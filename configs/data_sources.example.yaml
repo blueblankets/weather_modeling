@@ -1,0 +1,10 @@
+# Example data-source configuration. Copy to data_sources.yaml for local use.
+kalshi:
+  environment: demo
+  api_key_id_env: KALSHI_API_KEY_ID
+  private_key_path_env: KALSHI_PRIVATE_KEY_PATH
+
+weather:
+  default_timezone: America/New_York
+  sources: []
+

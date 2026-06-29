@@ -1,0 +1,4 @@
+weather_markets:
+  notes: "Add market families, cities, settlement references, and active tickers here."
+  families: []
+

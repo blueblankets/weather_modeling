@@ -1,0 +1,8 @@
+transaction_cost_cents: 1
+assume_cross_spread: true
+max_position_contracts: 100
+min_market_volume_contracts: 0
+validation:
+  require_no_lookahead_check: true
+  require_timestamp_alignment_check: true
+

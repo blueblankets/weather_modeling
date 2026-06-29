@@ -316,7 +316,21 @@ Run relevant tests or validation scripts before committing. Commit changes after
 
 Return to step 1 and repeat.
 
-The goal is not to generate many strategies. The goal is to develop a small number of well-researched, well-tested strategies with credible evidence of edge.
+**The loop does not stop after a fixed number of iterations.** You will generate many strategies. Most will fail. That is expected and useful. Each failure teaches you what does not work, which is necessary to eventually find what does.
+
+**Failed strategies are not wasted work.** Every rejected strategy contributes to the cumulative knowledge base:
+- It narrows the search space for future strategies
+- Its `experiment_log.md` and `status.md` tell future agents why that path is a dead end
+- The data and code from failed strategies can be reused
+- Patterns across multiple failures can reveal the correct direction
+
+**When reviewing past work (Step 1), pay special attention to failure patterns.** Ask:
+- Are there common reasons strategies fail? (e.g., bid/ask spread too large, fees too high, insufficient data, wrong time horizon)
+- Do failures tend to cluster in certain market conditions or city types?
+- Can the successful elements of a failed strategy be salvaged into a new one?
+- Is the failure due to a flawed hypothesis, bad implementation, or just bad luck (insufficient sample size)?
+
+The goal of each iteration is not to produce a profitable strategy. The goal is to produce one well-tested, well-documented result — whether that result is a validated edge or a clear rejection. Both are equally valuable.
 
 ## Exit Criteria for a Promising Strategy
 

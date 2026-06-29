@@ -318,6 +318,13 @@ Return to step 1 and repeat.
 
 **The loop does not stop after a fixed number of iterations.** You will generate many strategies. Most will fail. That is expected and useful. Each failure teaches you what does not work, which is necessary to eventually find what does.
 
+**Never stop the loop to ask the user for guidance.** Only contact the user when you definitively need:
+1. **Money for testing** (e.g., funding an account to place real trades)
+2. **Access to API keys** or other credentials
+3. **Logins** to platforms or services
+
+For everything else — strategy direction, research prioritization, interpretation of results, technical implementation, which path to pursue — use your own judgment and intuition. You have the tools, the data, and the research foundation. Make the call and keep going.
+
 **Failed strategies are not wasted work.** Every rejected strategy contributes to the cumulative knowledge base:
 - It narrows the search space for future strategies
 - Its `experiment_log.md` and `status.md` tell future agents why that path is a dead end

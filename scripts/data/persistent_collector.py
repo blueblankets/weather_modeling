@@ -105,15 +105,27 @@ def collect_batch(series, batch_size=10):
             ask_d = m.get("yes_ask_dollars")
             no_bid = m.get("no_bid_dollars")
             no_ask = m.get("no_ask_dollars")
-            mid = (float(bid_d) + float(ask_d)) / 2 if bid_d is not None and ask_d is not None else ""
+            
+            # Safely convert to float (some values come as strings)
+            def safe_float(v):
+                if v is None: return None
+                try: return float(v)
+                except: return None
+            
+            bid_f = safe_float(bid_d)
+            ask_f = safe_float(ask_d)
+            no_bid_f = safe_float(no_bid)
+            no_ask_f = safe_float(no_ask)
+            
+            mid = (bid_f + ask_f) / 2 if bid_f is not None and ask_f is not None else ""
             
             rows.append({
                 "event_date": date_str, "series_ticker": series, "event_ticker": ticker,
                 "bracket_ticker": m.get("ticker", ""), "strike_type": m.get("strike_type", ""),
                 "floor_strike": str(m.get("floor_strike", "") or ""), "cap_strike": str(m.get("cap_strike", "") or ""),
-                "yes_bid": f"{bid_d:.4f}" if bid_d is not None else "", "yes_ask": f"{ask_d:.4f}" if ask_d is not None else "",
-                "yes_mid": f"{mid:.4f}" if mid != "" else "", "no_bid": f"{no_bid:.4f}" if no_bid is not None else "",
-                "no_ask": f"{no_ask:.4f}" if no_ask is not None else "", "actual_temp": str(actual_temp) if actual_temp else "",
+                "yes_bid": f"{bid_f:.4f}" if bid_f is not None else "", "yes_ask": f"{ask_f:.4f}" if ask_f is not None else "",
+                "yes_mid": f"{mid:.4f}" if mid != "" else "", "no_bid": f"{no_bid_f:.4f}" if no_bid_f is not None else "",
+                "no_ask": f"{no_ask_f:.4f}" if no_ask_f is not None else "", "actual_temp": str(actual_temp) if actual_temp else "",
                 "result": m.get("result", ""), "close_time": close_time_str,
                 "open_interest": str(m.get("open_interest_fp", "")), "volume_fp": str(m.get("volume_fp", "")),
             })

@@ -1,0 +1,80 @@
+{
+  "variants": [
+    {
+      "name": "1. Vol trade unconditional",
+      "n": 1810,
+      "n_events": 362,
+      "net_pnl": 1488.57,
+      "sharpe": 0.54,
+      "p": 0.2255
+    },
+    {
+      "name": "2. Vol trade low sigma (<=2.83F)",
+      "n": 1410,
+      "n_events": 282,
+      "net_pnl": 1973.32,
+      "sharpe": 0.96,
+      "p": 0.0602
+    },
+    {
+      "name": "3. Vol trade NWS>METAR",
+      "n": 1150,
+      "n_events": 230,
+      "net_pnl": 1667.79,
+      "sharpe": 0.97,
+      "p": 0.0838
+    },
+    {
+      "name": "4. Vol trade NWS=METAR",
+      "n": 660,
+      "n_events": 132,
+      "net_pnl": -179.22,
+      "sharpe": -0.18,
+      "p": 0.8137
+    },
+    {
+      "name": "5. Vol trade high spread",
+      "n": 450,
+      "n_events": 90,
+      "net_pnl": 1514.78,
+      "sharpe": 2.48,
+      "p": 0.0061
+    },
+    {
+      "name": "6. Buy R1 high spread+NWS",
+      "n": 69,
+      "n_events": 69,
+      "net_pnl": 639.72,
+      "sharpe": 3.93,
+      "p": 0.0918
+    },
+    {
+      "name": "7. Buy R1 unconditional",
+      "n": 362,
+      "n_events": 362,
+      "net_pnl": 274.44,
+      "sharpe": 0.3,
+      "p": 0.7689
+    },
+    {
+      "name": "8. Vol trade low sigma+NWS",
+      "n": 870,
+      "n_events": 174,
+      "net_pnl": 1738.21,
+      "sharpe": 1.39,
+      "p": 0.032
+    },
+    {
+      "name": "9. Buy R1 sigma<=2.83+NWS",
+      "n": 174,
+      "n_events": 174,
+      "net_pnl": 624.6,
+      "sharpe": 1.4,
+      "p": 0.3335
+    }
+  ],
+  "best_variant": "Vol trade on NWS>METAR days (Buy R1, Sell R3+, maker fees)",
+  "train_holdout": {
+    "full_sample_net": 227.8
+  }
+}

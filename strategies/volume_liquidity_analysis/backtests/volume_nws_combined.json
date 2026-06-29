@@ -1,0 +1,65 @@
+[
+  {
+    "label": "All brackets",
+    "n": 1810,
+    "net": 1488.57,
+    "sharpe": 0.54,
+    "p": 0.2255
+  },
+  {
+    "label": "Low volume only",
+    "n": 944,
+    "net": 2799.39,
+    "sharpe": 2.88,
+    "p": 0.0
+  },
+  {
+    "label": "High volume only",
+    "n": 866,
+    "net": -1310.83,
+    "sharpe": -0.8,
+    "p": 0.2188
+  },
+  {
+    "label": "NWS>METAR only",
+    "n": 1150,
+    "net": 1667.79,
+    "sharpe": 0.97,
+    "p": 0.0838
+  },
+  {
+    "label": "NWS=METAR only",
+    "n": 660,
+    "net": -179.22,
+    "sharpe": -0.18,
+    "p": 0.8137
+  },
+  {
+    "label": "Low vol + NWS>METAR",
+    "n": 592,
+    "net": 2228.9,
+    "sharpe": 3.68,
+    "p": 0.0
+  },
+  {
+    "label": "Low vol + NWS=METAR",
+    "n": 352,
+    "net": 570.49,
+    "sharpe": 1.57,
+    "p": 0.124
+  },
+  {
+    "label": "High vol + NWS>METAR",
+    "n": 558,
+    "net": -561.11,
+    "sharpe": -0.54,
+    "p": 0.5016
+  },
+  {
+    "label": "High vol + NWS=METAR",
+    "n": 308,
+    "net": -749.71,
+    "sharpe": -1.23,
+    "p": 0.2589
+  }
+]

@@ -1,0 +1,152 @@
+{
+  "strategy": "rank_calibration_edge",
+  "data_range": "2025-02-01 to 2026-04-01",
+  "n_events": 362,
+  "n_brackets": 1448,
+  "variants": [
+    {
+      "label": "1. Buy YES Rank 1",
+      "n": 353,
+      "total_pnl_gross": 3.5000000000000004,
+      "total_pnl_net": 1.9099999999999993,
+      "sharpe": 0.2159939840057261,
+      "win_rate": 0.45042492917847027,
+      "max_dd": -7.620000000000001,
+      "p_value": 0.8319072288613855,
+      "significant": "False"
+    },
+    {
+      "label": "2. Buy NO Rank 3",
+      "n": 353,
+      "total_pnl_gross": 5.460000000000002,
+      "total_pnl_net": 2.29,
+      "sharpe": 0.42603702246462166,
+      "win_rate": 0.8413597733711048,
+      "max_dd": -6.020000000000004,
+      "p_value": 0.6754898406918972,
+      "significant": "False"
+    },
+    {
+      "label": "3. Buy NO Rank 4",
+      "n": 353,
+      "total_pnl_gross": 1.7400000000000002,
+      "total_pnl_net": -1.6999999999999995,
+      "sharpe": -0.5898728283121096,
+      "win_rate": 0.5354107648725213,
+      "max_dd": -4.3099999999999925,
+      "p_value": 0.562221517936051,
+      "significant": "False"
+    },
+    {
+      "label": "4. Spread: YES R1 + NO R3",
+      "n": 706,
+      "total_pnl_gross": 8.960000000000004,
+      "total_pnl_net": 4.200000000000003,
+      "sharpe": 0.2871919751473336,
+      "win_rate": 0.6458923512747875,
+      "max_dd": -9.770000000000007,
+      "p_value": 0.6897058045921378,
+      "significant": "False"
+    },
+    {
+      "label": "5. Spread: YES R1 + NO R3+R4",
+      "n": 1059,
+      "total_pnl_gross": 10.700000000000003,
+      "total_pnl_net": 2.500000000000001,
+      "sharpe": 0.1344774410220343,
+      "win_rate": 0.6090651558073654,
+      "max_dd": -8.93,
+      "p_value": 0.8188658438811953,
+      "significant": "False"
+    },
+    {
+      "label": "6. Buy YES R1 (low sigma)",
+      "n": 175,
+      "total_pnl_gross": 5.85,
+      "total_pnl_net": 4.920000000000002,
+      "sharpe": 1.0977612093751912,
+      "win_rate": 0.5314285714285715,
+      "max_dd": -3.1900000000000013,
+      "p_value": 0.4482133235828749,
+      "significant": "False"
+    },
+    {
+      "label": "7. Buy NO R3 (low sigma)",
+      "n": 175,
+      "total_pnl_gross": 5.159999999999999,
+      "total_pnl_net": 3.5700000000000003,
+      "sharpe": 1.3875328891258083,
+      "win_rate": 0.8514285714285714,
+      "max_dd": -2.6400000000000015,
+      "p_value": 0.33800497074509495,
+      "significant": "False"
+    },
+    {
+      "label": "8. Spread YES R1+NO R3 (low sigma)",
+      "n": 350,
+      "total_pnl_gross": 11.010000000000002,
+      "total_pnl_net": 8.49,
+      "sharpe": 1.1632794664242583,
+      "win_rate": 0.6914285714285714,
+      "max_dd": -5.069999999999998,
+      "p_value": 0.25543199152125745,
+      "significant": "False"
+    },
+    {
+      "label": "9. Buy YES R1 (high sigma)",
+      "n": 178,
+      "total_pnl_gross": -2.3499999999999996,
+      "total_pnl_net": -3.009999999999999,
+      "sharpe": -0.6901139166455765,
+      "win_rate": 0.3707865168539326,
+      "max_dd": -8.000000000000002,
+      "p_value": 0.6304507291337209,
+      "significant": "False"
+    },
+    {
+      "label": "10. Spread YES R1+NO R3 (no fees)",
+      "n": 706,
+      "total_pnl_gross": 8.960000000000004,
+      "total_pnl_net": 8.960000000000004,
+      "sharpe": 0.6064929035984002,
+      "win_rate": 0.6643059490084986,
+      "max_dd": -7.899999999999992,
+      "p_value": 0.3992387031303207,
+      "significant": "False"
+    },
+    {
+      "label": "11. Spread YES R1+NO R3 (2c fee)",
+      "n": 706,
+      "total_pnl_gross": 8.960000000000004,
+      "total_pnl_net": -0.5599999999999987,
+      "sharpe": -0.03868524008889325,
+      "win_rate": 0.623229461756374,
+      "max_dd": -11.720000000000002,
+      "p_value": 0.9571078822071117,
+      "significant": "False"
+    }
+  ],
+  "rolling_window": {
+    "n_windows": 5,
+    "positive_windows": "3",
+    "avg_test_sharpe": 0.36928982883439226,
+    "total_pnl_all_windows": 2.05
+  },
+  "statistical_tests": {
+    "rank1_buy_yes": {
+      "n": 362,
+      "mean_pnl": 0.0038674033149171294,
+      "p_value": 0.8779087510947028
+    },
+    "rank3_buy_no": {
+      "n": 362,
+      "mean_pnl": 0.008535911602209949,
+      "p_value": 0.5727621286580121
+    },
+    "spread_r1_r3": {
+      "n": 724,
+      "mean_pnl": 0.006201657458563539,
+      "p_value": 0.6725239881044988
+    }
+  }
+}

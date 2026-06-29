@@ -150,31 +150,38 @@ Ask:
 
 Update existing documentation if you discover a clearer interpretation of prior results.
 
-### 2. Research New Leads
+### 2. Research New Leads — Deep Research Required
 
-Research until you can state a specific, testable strategy hypothesis. Do not stop at a vague idea.
+Research until you can state a specific, testable strategy hypothesis. Do not stop at a vague idea. Do not stop at a number that looks interesting in the data. You must understand the mechanism.
+
+**This step is not optional and not quick.** Shallow research leads to false positives, data-mined patterns, and wasted backtesting. You should expect to spend more time on this step than on any other. If you find yourself writing backtest code before you understand the mechanism, stop and go back to research.
 
 Use relevant sources, such as:
 
-- Kalshi market rules and contract pages.
-- Weather-market education sources.
-- Meteorology references.
-- Forecast model documentation.
-- Historical weather data.
-- Quantitative finance literature.
-- Market microstructure literature.
+- Kalshi market rules and contract pages (read the actual Kalshi documentation, not summaries).
+- Weather-market education sources (wethr.net, NWS training materials, station metadata).
+- Meteorology references (NWP model documentation, boundary-layer physics, cloud microphysics).
+- Forecast model documentation (HRRR, GFS, ECMWF technical reports on known biases).
+- Historical weather data (NOAA, ACIS, IEM, NDBC).
+- Quantitative finance literature (market microstructure, option pricing, prediction markets).
+- Market microstructure literature (liquidity, spread dynamics, maker-taker dynamics, order book modeling).
+- Academic papers on ensemble forecasting, model bias, and statistical post-processing.
 - Prior strategy results in this repository.
+
+**Research depth heuristic**: If you can't explain why a pattern exists to someone who knows the basics of weather forecasting and prediction markets, you haven't researched enough. The "why" behind the edge is more important than the backtest number.
 
 Think across multiple time horizons:
 
-- Short horizon: spread capture, market making, stale prices, information-release timing.
-- Medium horizon: forecast update reactions, intraday repricing, station-specific weather evolution.
+- Short horizon: spread capture, market making, stale prices, information-release timing, forecast update reactions.
+- Medium horizon: forecast update reactions, intraday repricing, station-specific weather evolution, order book dynamics.
 - Long horizon: systematic forecast bias, seasonal effects, city-specific climatology, structural market mispricing.
+
+**For each time horizon, write down the specific mechanism that would produce an exploitable edge.** If you cannot articulate the mechanism, the horizon is not actionable.
 
 Before moving on, write a concise research conclusion:
 
 - What is the hypothesis?
-- Why should the edge exist?
+- Why should the edge exist? (the mechanism)
 - What data can test it?
 - What result would make you reject it?
 - What practical constraints could erase the edge?
@@ -238,6 +245,18 @@ The backtest must address:
 - Missing data.
 - Out-of-sample validation where possible.
 - Sensitivity analysis for important assumptions.
+
+**Execution model: test both taker and maker fills, separately.**
+
+Most strategy analyses only test taker fills (hitting the bid or lifting the ask). This is the worst-case execution. A maker (resting limit order) strategy can capture the spread, which may turn a losing taker strategy into a profitable one. Always model both:
+
+- **Taker execution**: Fill at the bid (when selling/buying NO) or ask (when buying YES). This is immediate but expensive.
+- **Maker execution**: Place a resting limit order inside the spread. The fill rate depends on how aggressive the order is. Common models:
+  - **Midpoint fill**: Assumes the order fills at (bid+ask)/2. Optimistic but useful as an upper bound.
+  - **Spread capture by 1/3 or 1/2**: Place the order 1/3 or 1/2 of the spread inside. More conservative than midpoint.
+  - **Fill rate adjustment**: Apply a fill probability to the maker PnL. For example, a 50% fill rate at a 1-cent better price may be more profitable than 100% fills at the market price.
+
+When evaluating a strategy, state clearly whether the edge survives (a) taker execution, (b) midpoint maker execution, and (c) a conservative maker model (e.g., 1/3 of the spread inside, 60% fill rate). If the strategy only works as a maker, document what market conditions are necessary for the orders to have reasonable fill rates (liquidity, time to settlement, number of contracts).
 
 Track metrics such as:
 

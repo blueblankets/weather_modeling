@@ -1,0 +1,84 @@
+# User's Research Priorities
+
+These are two high-level research directions the user wants pursued. They should be loaded at the start of any future work cycle.
+
+---
+
+## 1. Weather Modeling for Trading
+
+The user wants research and work on **modeling the weather itself** rather than just modeling market behavior. Two concrete directions mentioned:
+
+### A. Train an ensemble model to predict temperature
+
+Use an ensemble of existing weather models (GFS, HRRR, ECMWF via Open-Meteo, ICON, etc.) to predict the daily high/low temperature. Start with a simple ensemble (mean/median/weighted), then progressively improve:
+
+- Feature engineering from model outputs
+- Bias correction per city, season, and weather regime
+- Learn the systematic errors of each model component
+- Test whether the ensemble prediction is better than any single model
+- Eventually: is the ensemble good enough to trade against the market?
+
+**Data available**: Open-Meteo multi-model data exists in `data/external/openmeteo_*_models.csv` for 13 cities (same cities as ACIS data).
+**First step**: Read the Open-Meteo CSV files, understand the schema, build a simple ensemble.
+
+### B. Kalshi implied temperature vs real temperature
+
+Turn the bracket structure (prices of YES contracts across all brackets for an event) into an **implied temperature distribution** — extract the market's mu_k and sigma_k. Then find features that maximize the prediction error between the market's implied temperature and the actual temperature.
+
+This is essentially what `delta_mu = actual - mu_k` captures, but the user wants to take this further:
+
+- Better estimation of mu_k from bracket prices
+- Features that predict when the market will be most wrong
+- This aligns with the existing `weather_model_error_lax_t24h` strategy (which was abandoned because Tier C features didn't predict delta_mu — but the user wants to keep trying)
+
+**Relevant existing work**: `delta_mu` prediction failed with Ridge/Lasso using Tier C features. The user wants a different approach — perhaps deeper features, different models (GBM, neural nets), or a different decomposition of the prediction problem.
+
+---
+
+## 2. Market Making Strategies
+
+The user wants research into **market making** on Kalshi weather markets. This is a fundamentally different strategy type from directional or volatility trades.
+
+### What market making requires
+
+- Real-time or near-real-time order book data (not just T-24h snapshots)
+- Historical tick data or at least time-series of bid/ask/volume at higher frequency
+- Understanding of:
+  - Order book dynamics (depth, spread, order flow imbalance)
+  - Adverse selection risk (who is hitting your quotes)
+  - Inventory management (how to hedge or lay off risk)
+  - Fee structures (maker rebates vs taker fees)
+  - Competition from other market makers
+
+### Data needed
+
+The user explicitly said: **"ask me to get these datasets for you whenever you aren't busy with other things."** This means:
+
+- Do not start market making research until the weather modeling work is complete or blocked
+- When ready, ask the user for:
+  1. Higher-frequency Kalshi data (tick-level or minutely snapshots)
+  2. API access for live order book monitoring
+  3. Any existing market making literature or notes they have
+
+### Possible starter projects
+
+Even without live data:
+- Simulate a market making strategy using the T-24h snapshots (treat each day's snapshot as a price at which you could have quoted)
+- Estimate spread dynamics: how does bid-ask spread vary by city, time-to-close, volume?
+- Study the relationship between order book imbalance and subsequent price moves
+- Backtest simple spread capture strategies (buy bid, sell ask, hold to settlement)
+
+---
+
+## Priority Order
+
+1. **Weather modeling** first — this is the active research direction
+2. **Market making** — ask the user for data when weather modeling is complete or blocked
+
+## Where to Find Relevant Data
+
+- `data/external/openmeteo_*_models.csv` — multi-model forecast data (13 cities)
+- `data/external/acis_*_daily.csv` — actual temperature observations
+- `data/processed/kalshi_allcities_t24h_2026_with_ground_truth.csv` — market prices + ground truth
+- `strategies/weather_model_error_lax_t24h/` — prior (failed) attempt at delta_mu prediction
+- `strategies/model_spread_sigma_mispricing/` — prior work on model spread vs market pricing

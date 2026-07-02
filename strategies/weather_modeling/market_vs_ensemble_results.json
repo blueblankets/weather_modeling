@@ -1,0 +1,113 @@
+{
+  "market_mae": 1.608,
+  "ridge_mae": 1.934,
+  "ridge_advantage_mean": -0.326,
+  "ridge_advantage_pvalue": 0.0,
+  "n_events": 2128,
+  "per_city": [
+    {
+      "city": "Atlanta",
+      "market_mae": 1.764,
+      "ridge_mae": 1.514,
+      "ridge_advantage": 0.25,
+      "p_value": 0.1512,
+      "n": 144
+    },
+    {
+      "city": "Boston",
+      "market_mae": 1.976,
+      "ridge_mae": 1.905,
+      "ridge_advantage": 0.071,
+      "p_value": 0.6823,
+      "n": 143
+    },
+    {
+      "city": "Chicago",
+      "market_mae": 1.646,
+      "ridge_mae": 2.389,
+      "ridge_advantage": -0.743,
+      "p_value": 0.0014,
+      "n": 178
+    },
+    {
+      "city": "Denver",
+      "market_mae": 1.938,
+      "ridge_mae": 3.468,
+      "ridge_advantage": -1.53,
+      "p_value": 0.0,
+      "n": 178
+    },
+    {
+      "city": "Houston",
+      "market_mae": 1.31,
+      "ridge_mae": 1.324,
+      "ridge_advantage": -0.014,
+      "p_value": 0.9339,
+      "n": 137
+    },
+    {
+      "city": "Los Angeles",
+      "market_mae": 1.534,
+      "ridge_mae": 1.011,
+      "ridge_advantage": 0.523,
+      "p_value": 0.0007,
+      "n": 178
+    },
+    {
+      "city": "Miami",
+      "market_mae": 1.18,
+      "ridge_mae": 1.085,
+      "ridge_advantage": 0.095,
+      "p_value": 0.4321,
+      "n": 178
+    },
+    {
+      "city": "New York City",
+      "market_mae": 1.674,
+      "ridge_mae": 1.651,
+      "ridge_advantage": 0.023,
+      "p_value": 0.8842,
+      "n": 178
+    },
+    {
+      "city": "Philadelphia",
+      "market_mae": 1.629,
+      "ridge_mae": 1.96,
+      "ridge_advantage": -0.331,
+      "p_value": 0.0961,
+      "n": 178
+    },
+    {
+      "city": "Phoenix",
+      "market_mae": 1.076,
+      "ridge_mae": 1.45,
+      "ridge_advantage": -0.374,
+      "p_value": 0.0235,
+      "n": 144
+    },
+    {
+      "city": "San Francisco",
+      "market_mae": 1.779,
+      "ridge_mae": 2.242,
+      "ridge_advantage": -0.464,
+      "p_value": 0.0066,
+      "n": 165
+    },
+    {
+      "city": "Seattle",
+      "market_mae": 1.506,
+      "ridge_mae": 3.007,
+      "ridge_advantage": -1.501,
+      "p_value": 0.0,
+      "n": 165
+    },
+    {
+      "city": "Washington DC",
+      "market_mae": 1.846,
+      "ridge_mae": 1.91,
+      "ridge_advantage": -0.065,
+      "p_value": 0.7889,
+      "n": 162
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "n_cities": 20,
+  "maker_total_pnl": 83.65,
+  "maker_mean_pnl": 4.18,
+  "maker_median_pnl": 2.61,
+  "maker_mean_sharpe": 0.355,
+  "maker_median_sharpe": 0.226,
+  "maker_positive_cities": 14,
+  "maker_p_value": 0.0241,
+  "taker_total_pnl": 6.15,
+  "taker_mean_pnl": 0.31,
+  "taker_median_pnl": -0.99,
+  "taker_mean_sharpe": 0.045,
+  "taker_median_sharpe": -0.084,
+  "taker_positive_cities": 9
+}

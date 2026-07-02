@@ -1,0 +1,982 @@
+[
+  {
+    "city": "Atlanta",
+    "nws_station": "KATL",
+    "series_ticker": "KXHIGHTATL",
+    "events": 147,
+    "total_brackets": 882,
+    "results": {
+      "maker": {
+        "n_legs": 735,
+        "gross_pnl_cents": 399.48,
+        "buy_pnl_cents": 89.06,
+        "sell_pnl_cents": 310.42,
+        "sharpe": 0.342,
+        "p_value": 0.6275,
+        "win_rate": 0.7823,
+        "avg_pnl_cents_per_leg": 0.544
+      },
+      "taker": {
+        "n_legs": 735,
+        "gross_pnl_cents": 34.92,
+        "buy_pnl_cents": -93.74,
+        "sell_pnl_cents": 128.67,
+        "sharpe": 0.03,
+        "p_value": 0.9661,
+        "win_rate": 0.7823,
+        "avg_pnl_cents_per_leg": 0.048
+      },
+      "r1_only_maker": {
+        "n_events": 147,
+        "pnl_cents": 89.06,
+        "sharpe": 0.236,
+        "p_value": 0.8812,
+        "win_rate": 0.4558
+      },
+      "r1_only_taker": {
+        "n_events": 147,
+        "pnl_cents": -93.74,
+        "sharpe": -0.248,
+        "p_value": 0.875,
+        "win_rate": 0.4558
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 588,
+        "pnl_cents": 182.15,
+        "sharpe": 0.202,
+        "p_value": 0.7981
+      }
+    }
+  },
+  {
+    "city": "Austin",
+    "nws_station": "KAUS",
+    "series_ticker": "KXHIGHAUS",
+    "events": 181,
+    "total_brackets": 1086,
+    "results": {
+      "maker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 666.81,
+        "buy_pnl_cents": 33.27,
+        "sell_pnl_cents": 633.55,
+        "sharpe": 0.482,
+        "p_value": 0.4479,
+        "win_rate": 0.7624,
+        "avg_pnl_cents_per_leg": 0.737
+      },
+      "taker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 231.25,
+        "buy_pnl_cents": -190.93,
+        "sell_pnl_cents": 422.18,
+        "sharpe": 0.167,
+        "p_value": 0.7924,
+        "win_rate": 0.7624,
+        "avg_pnl_cents_per_leg": 0.256
+      },
+      "r1_only_maker": {
+        "n_events": 181,
+        "pnl_cents": 33.27,
+        "sharpe": 0.072,
+        "p_value": 0.9596,
+        "win_rate": 0.4641
+      },
+      "r1_only_taker": {
+        "n_events": 181,
+        "pnl_cents": -190.93,
+        "sharpe": -0.414,
+        "p_value": 0.7711,
+        "win_rate": 0.4641
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 724,
+        "pnl_cents": 304.7,
+        "sharpe": 0.282,
+        "p_value": 0.691
+      }
+    }
+  },
+  {
+    "city": "Boston",
+    "nws_station": "KBOS",
+    "series_ticker": "KXHIGHTBOS",
+    "events": 146,
+    "total_brackets": 876,
+    "results": {
+      "maker": {
+        "n_legs": 730,
+        "gross_pnl_cents": 204.04,
+        "buy_pnl_cents": 324.19,
+        "sell_pnl_cents": -120.15,
+        "sharpe": 0.17,
+        "p_value": 0.8106,
+        "win_rate": 0.7452,
+        "avg_pnl_cents_per_leg": 0.28
+      },
+      "taker": {
+        "n_legs": 730,
+        "gross_pnl_cents": -152.83,
+        "buy_pnl_cents": 150.78,
+        "sell_pnl_cents": -303.61,
+        "sharpe": -0.127,
+        "p_value": 0.8574,
+        "win_rate": 0.7452,
+        "avg_pnl_cents_per_leg": -0.209
+      },
+      "r1_only_maker": {
+        "n_events": 146,
+        "pnl_cents": 324.19,
+        "sharpe": 0.871,
+        "p_value": 0.5828,
+        "win_rate": 0.4863
+      },
+      "r1_only_taker": {
+        "n_events": 146,
+        "pnl_cents": 150.78,
+        "sharpe": 0.405,
+        "p_value": 0.7983,
+        "win_rate": 0.4863
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 584,
+        "pnl_cents": -152.5,
+        "sharpe": -0.161,
+        "p_value": 0.8386
+      }
+    }
+  },
+  {
+    "city": "Chicago",
+    "nws_station": "KMDW",
+    "series_ticker": "KXHIGHCHI",
+    "events": 181,
+    "total_brackets": 1086,
+    "results": {
+      "maker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 86.84,
+        "buy_pnl_cents": -63.58,
+        "sell_pnl_cents": 150.42,
+        "sharpe": 0.06,
+        "p_value": 0.9245,
+        "win_rate": 0.7337,
+        "avg_pnl_cents_per_leg": 0.096
+      },
+      "taker": {
+        "n_legs": 905,
+        "gross_pnl_cents": -363.65,
+        "buy_pnl_cents": -272.33,
+        "sell_pnl_cents": -91.32,
+        "sharpe": -0.252,
+        "p_value": 0.6915,
+        "win_rate": 0.7337,
+        "avg_pnl_cents_per_leg": -0.402
+      },
+      "r1_only_maker": {
+        "n_events": 181,
+        "pnl_cents": -63.58,
+        "sharpe": -0.141,
+        "p_value": 0.9208,
+        "win_rate": 0.4475
+      },
+      "r1_only_taker": {
+        "n_events": 181,
+        "pnl_cents": -272.33,
+        "sharpe": -0.606,
+        "p_value": 0.6703,
+        "win_rate": 0.4475
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 724,
+        "pnl_cents": 119.06,
+        "sharpe": 0.108,
+        "p_value": 0.8787
+      }
+    }
+  },
+  {
+    "city": "Dallas",
+    "nws_station": "KDFW",
+    "series_ticker": "KXHIGHTDAL",
+    "events": 140,
+    "total_brackets": 840,
+    "results": {
+      "maker": {
+        "n_legs": 700,
+        "gross_pnl_cents": 86.27,
+        "buy_pnl_cents": 52.37,
+        "sell_pnl_cents": 33.9,
+        "sharpe": 0.079,
+        "p_value": 0.9131,
+        "win_rate": 0.7486,
+        "avg_pnl_cents_per_leg": 0.123
+      },
+      "taker": {
+        "n_legs": 700,
+        "gross_pnl_cents": -254.92,
+        "buy_pnl_cents": -120.54,
+        "sell_pnl_cents": -134.38,
+        "sharpe": -0.233,
+        "p_value": 0.7473,
+        "win_rate": 0.7486,
+        "avg_pnl_cents_per_leg": -0.364
+      },
+      "r1_only_maker": {
+        "n_events": 140,
+        "pnl_cents": 52.37,
+        "sharpe": 0.149,
+        "p_value": 0.9265,
+        "win_rate": 0.4643
+      },
+      "r1_only_taker": {
+        "n_events": 140,
+        "pnl_cents": -120.54,
+        "sharpe": -0.343,
+        "p_value": 0.8319,
+        "win_rate": 0.4643
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 560,
+        "pnl_cents": 378.18,
+        "sharpe": 0.466,
+        "p_value": 0.5643
+      }
+    }
+  },
+  {
+    "city": "Denver",
+    "nws_station": "KDEN",
+    "series_ticker": "KXHIGHDEN",
+    "events": 181,
+    "total_brackets": 1086,
+    "results": {
+      "maker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 1104.17,
+        "buy_pnl_cents": 393.57,
+        "sell_pnl_cents": 710.6,
+        "sharpe": 0.775,
+        "p_value": 0.2224,
+        "win_rate": 0.7912,
+        "avg_pnl_cents_per_leg": 1.22
+      },
+      "taker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 633.66,
+        "buy_pnl_cents": 173.26,
+        "sell_pnl_cents": 460.4,
+        "sharpe": 0.445,
+        "p_value": 0.4837,
+        "win_rate": 0.7912,
+        "avg_pnl_cents_per_leg": 0.7
+      },
+      "r1_only_maker": {
+        "n_events": 181,
+        "pnl_cents": 393.57,
+        "sharpe": 0.866,
+        "p_value": 0.5426,
+        "win_rate": 0.4641
+      },
+      "r1_only_taker": {
+        "n_events": 181,
+        "pnl_cents": 173.26,
+        "sharpe": 0.381,
+        "p_value": 0.7886,
+        "win_rate": 0.4641
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 724,
+        "pnl_cents": 1213.35,
+        "sharpe": 1.139,
+        "p_value": 0.1092
+      }
+    }
+  },
+  {
+    "city": "Houston",
+    "nws_station": "KHOU",
+    "series_ticker": "KXHIGHTHOU",
+    "events": 140,
+    "total_brackets": 840,
+    "results": {
+      "maker": {
+        "n_legs": 700,
+        "gross_pnl_cents": 2119.33,
+        "buy_pnl_cents": 922.0,
+        "sell_pnl_cents": 1197.33,
+        "sharpe": 2.126,
+        "p_value": 0.0033,
+        "win_rate": 0.76,
+        "avg_pnl_cents_per_leg": 3.028
+      },
+      "taker": {
+        "n_legs": 700,
+        "gross_pnl_cents": 1793.34,
+        "buy_pnl_cents": 745.01,
+        "sell_pnl_cents": 1048.33,
+        "sharpe": 1.802,
+        "p_value": 0.0128,
+        "win_rate": 0.76,
+        "avg_pnl_cents_per_leg": 2.562
+      },
+      "r1_only_maker": {
+        "n_events": 140,
+        "pnl_cents": 922.0,
+        "sharpe": 2.577,
+        "p_value": 0.1127,
+        "win_rate": 0.5429
+      },
+      "r1_only_taker": {
+        "n_events": 140,
+        "pnl_cents": 745.01,
+        "sharpe": 2.083,
+        "p_value": 0.1992,
+        "win_rate": 0.5429
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 560,
+        "pnl_cents": 1643.6,
+        "sharpe": 2.137,
+        "p_value": 0.0084
+      }
+    }
+  },
+  {
+    "city": "Las Vegas",
+    "nws_station": "KLAS",
+    "series_ticker": "KXHIGHTLV",
+    "events": 168,
+    "total_brackets": 1008,
+    "results": {
+      "maker": {
+        "n_legs": 840,
+        "gross_pnl_cents": 1164.14,
+        "buy_pnl_cents": 717.27,
+        "sell_pnl_cents": 446.88,
+        "sharpe": 1.0,
+        "p_value": 0.1298,
+        "win_rate": 0.7357,
+        "avg_pnl_cents_per_leg": 1.386
+      },
+      "taker": {
+        "n_legs": 840,
+        "gross_pnl_cents": 822.57,
+        "buy_pnl_cents": 508.07,
+        "sell_pnl_cents": 314.5,
+        "sharpe": 0.707,
+        "p_value": 0.2839,
+        "win_rate": 0.7357,
+        "avg_pnl_cents_per_leg": 0.979
+      },
+      "r1_only_maker": {
+        "n_events": 168,
+        "pnl_cents": 717.27,
+        "sharpe": 1.707,
+        "p_value": 0.2484,
+        "win_rate": 0.5952
+      },
+      "r1_only_taker": {
+        "n_events": 168,
+        "pnl_cents": 508.07,
+        "sharpe": 1.209,
+        "p_value": 0.4131,
+        "win_rate": 0.5952
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 672,
+        "pnl_cents": 1045.77,
+        "sharpe": 1.151,
+        "p_value": 0.1187
+      }
+    }
+  },
+  {
+    "city": "Los Angeles",
+    "nws_station": "KLAX",
+    "series_ticker": "KXHIGHLAX",
+    "events": 181,
+    "total_brackets": 1086,
+    "results": {
+      "maker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 1674.59,
+        "buy_pnl_cents": 384.12,
+        "sell_pnl_cents": 1290.47,
+        "sharpe": 1.286,
+        "p_value": 0.0431,
+        "win_rate": 0.758,
+        "avg_pnl_cents_per_leg": 1.85
+      },
+      "taker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 1253.37,
+        "buy_pnl_cents": 159.49,
+        "sell_pnl_cents": 1093.88,
+        "sharpe": 0.963,
+        "p_value": 0.1298,
+        "win_rate": 0.758,
+        "avg_pnl_cents_per_leg": 1.385
+      },
+      "r1_only_maker": {
+        "n_events": 181,
+        "pnl_cents": 384.12,
+        "sharpe": 0.835,
+        "p_value": 0.5573,
+        "win_rate": 0.5138
+      },
+      "r1_only_taker": {
+        "n_events": 181,
+        "pnl_cents": 159.49,
+        "sharpe": 0.347,
+        "p_value": 0.8074,
+        "win_rate": 0.5138
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 724,
+        "pnl_cents": 1255.69,
+        "sharpe": 1.245,
+        "p_value": 0.08
+      }
+    }
+  },
+  {
+    "city": "Miami",
+    "nws_station": "KMIA",
+    "series_ticker": "KXHIGHMIA",
+    "events": 181,
+    "total_brackets": 1086,
+    "results": {
+      "maker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 1319.01,
+        "buy_pnl_cents": 819.0,
+        "sell_pnl_cents": 500.0,
+        "sharpe": 1.032,
+        "p_value": 0.1045,
+        "win_rate": 0.6961,
+        "avg_pnl_cents_per_leg": 1.457
+      },
+      "taker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 926.02,
+        "buy_pnl_cents": 591.01,
+        "sell_pnl_cents": 335.01,
+        "sharpe": 0.725,
+        "p_value": 0.2541,
+        "win_rate": 0.6961,
+        "avg_pnl_cents_per_leg": 1.023
+      },
+      "r1_only_maker": {
+        "n_events": 181,
+        "pnl_cents": 819.0,
+        "sharpe": 1.836,
+        "p_value": 0.1978,
+        "win_rate": 0.5801
+      },
+      "r1_only_taker": {
+        "n_events": 181,
+        "pnl_cents": 591.01,
+        "sharpe": 1.325,
+        "p_value": 0.3522,
+        "win_rate": 0.5801
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 724,
+        "pnl_cents": 1322.71,
+        "sharpe": 1.371,
+        "p_value": 0.0538
+      }
+    }
+  },
+  {
+    "city": "Minneapolis",
+    "nws_station": "KMSP",
+    "series_ticker": "KXHIGHTMIN",
+    "events": 147,
+    "total_brackets": 882,
+    "results": {
+      "maker": {
+        "n_legs": 735,
+        "gross_pnl_cents": 318.05,
+        "buy_pnl_cents": -181.25,
+        "sell_pnl_cents": 499.3,
+        "sharpe": 0.283,
+        "p_value": 0.6883,
+        "win_rate": 0.7483,
+        "avg_pnl_cents_per_leg": 0.433
+      },
+      "taker": {
+        "n_legs": 735,
+        "gross_pnl_cents": -44.79,
+        "buy_pnl_cents": -358.98,
+        "sell_pnl_cents": 314.19,
+        "sharpe": -0.04,
+        "p_value": 0.955,
+        "win_rate": 0.7483,
+        "avg_pnl_cents_per_leg": -0.061
+      },
+      "r1_only_maker": {
+        "n_events": 147,
+        "pnl_cents": -181.25,
+        "sharpe": -0.495,
+        "p_value": 0.7536,
+        "win_rate": 0.4354
+      },
+      "r1_only_taker": {
+        "n_events": 147,
+        "pnl_cents": -358.98,
+        "sharpe": -0.981,
+        "p_value": 0.5345,
+        "win_rate": 0.4354
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 588,
+        "pnl_cents": 446.9,
+        "sharpe": 0.531,
+        "p_value": 0.5008
+      }
+    }
+  },
+  {
+    "city": "New Orleans",
+    "nws_station": "KMSY",
+    "series_ticker": "KXHIGHTNOLA",
+    "events": 168,
+    "total_brackets": 1008,
+    "results": {
+      "maker": {
+        "n_legs": 840,
+        "gross_pnl_cents": -817.57,
+        "buy_pnl_cents": -292.37,
+        "sell_pnl_cents": -525.2,
+        "sharpe": -0.61,
+        "p_value": 0.3553,
+        "win_rate": 0.7357,
+        "avg_pnl_cents_per_leg": -0.973
+      },
+      "taker": {
+        "n_legs": 840,
+        "gross_pnl_cents": -1215.28,
+        "buy_pnl_cents": -500.49,
+        "sell_pnl_cents": -714.79,
+        "sharpe": -0.906,
+        "p_value": 0.1697,
+        "win_rate": 0.7357,
+        "avg_pnl_cents_per_leg": -1.447
+      },
+      "r1_only_maker": {
+        "n_events": 168,
+        "pnl_cents": -292.37,
+        "sharpe": -0.692,
+        "p_value": 0.6395,
+        "win_rate": 0.4464
+      },
+      "r1_only_taker": {
+        "n_events": 168,
+        "pnl_cents": -500.49,
+        "sharpe": -1.184,
+        "p_value": 0.4229,
+        "win_rate": 0.4464
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 672,
+        "pnl_cents": -464.44,
+        "sharpe": -0.463,
+        "p_value": 0.5297
+      }
+    }
+  },
+  {
+    "city": "New York City",
+    "nws_station": "KNYC",
+    "series_ticker": "KXHIGHNY",
+    "events": 181,
+    "total_brackets": 1086,
+    "results": {
+      "maker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 157.46,
+        "buy_pnl_cents": 464.31,
+        "sell_pnl_cents": -306.85,
+        "sharpe": 0.112,
+        "p_value": 0.8597,
+        "win_rate": 0.6873,
+        "avg_pnl_cents_per_leg": 0.174
+      },
+      "taker": {
+        "n_legs": 905,
+        "gross_pnl_cents": -249.15,
+        "buy_pnl_cents": 246.25,
+        "sell_pnl_cents": -495.4,
+        "sharpe": -0.178,
+        "p_value": 0.7796,
+        "win_rate": 0.6873,
+        "avg_pnl_cents_per_leg": -0.275
+      },
+      "r1_only_maker": {
+        "n_events": 181,
+        "pnl_cents": 464.31,
+        "sharpe": 1.027,
+        "p_value": 0.4705,
+        "win_rate": 0.5304
+      },
+      "r1_only_taker": {
+        "n_events": 181,
+        "pnl_cents": 246.25,
+        "sharpe": 0.545,
+        "p_value": 0.7018,
+        "win_rate": 0.5304
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 724,
+        "pnl_cents": 419.57,
+        "sharpe": 0.398,
+        "p_value": 0.5756
+      }
+    }
+  },
+  {
+    "city": "Oklahoma City",
+    "nws_station": "KOKC",
+    "series_ticker": "KXHIGHTOKC",
+    "events": 140,
+    "total_brackets": 840,
+    "results": {
+      "maker": {
+        "n_legs": 700,
+        "gross_pnl_cents": -182.5,
+        "buy_pnl_cents": -366.52,
+        "sell_pnl_cents": 184.02,
+        "sharpe": -0.163,
+        "p_value": 0.821,
+        "win_rate": 0.7514,
+        "avg_pnl_cents_per_leg": -0.261
+      },
+      "taker": {
+        "n_legs": 700,
+        "gross_pnl_cents": -534.99,
+        "buy_pnl_cents": -539.07,
+        "sell_pnl_cents": 4.08,
+        "sharpe": -0.479,
+        "p_value": 0.5074,
+        "win_rate": 0.7514,
+        "avg_pnl_cents_per_leg": -0.764
+      },
+      "r1_only_maker": {
+        "n_events": 140,
+        "pnl_cents": -366.52,
+        "sharpe": -1.031,
+        "p_value": 0.5243,
+        "win_rate": 0.4286
+      },
+      "r1_only_taker": {
+        "n_events": 140,
+        "pnl_cents": -539.07,
+        "sharpe": -1.516,
+        "p_value": 0.3495,
+        "win_rate": 0.4286
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 560,
+        "pnl_cents": -142.87,
+        "sharpe": -0.168,
+        "p_value": 0.8353
+      }
+    }
+  },
+  {
+    "city": "Philadelphia",
+    "nws_station": "KPHL",
+    "series_ticker": "KXHIGHPHIL",
+    "events": 181,
+    "total_brackets": 1086,
+    "results": {
+      "maker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 489.6,
+        "buy_pnl_cents": -31.6,
+        "sell_pnl_cents": 521.2,
+        "sharpe": 0.358,
+        "p_value": 0.5735,
+        "win_rate": 0.7359,
+        "avg_pnl_cents_per_leg": 0.541
+      },
+      "taker": {
+        "n_legs": 905,
+        "gross_pnl_cents": 62.4,
+        "buy_pnl_cents": -252.4,
+        "sell_pnl_cents": 314.8,
+        "sharpe": 0.046,
+        "p_value": 0.9428,
+        "win_rate": 0.7359,
+        "avg_pnl_cents_per_leg": 0.069
+      },
+      "r1_only_maker": {
+        "n_events": 181,
+        "pnl_cents": -31.6,
+        "sharpe": -0.07,
+        "p_value": 0.9609,
+        "win_rate": 0.4586
+      },
+      "r1_only_taker": {
+        "n_events": 181,
+        "pnl_cents": -252.4,
+        "sharpe": -0.556,
+        "p_value": 0.6958,
+        "win_rate": 0.4586
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 724,
+        "pnl_cents": 461.97,
+        "sharpe": 0.443,
+        "p_value": 0.5333
+      }
+    }
+  },
+  {
+    "city": "Phoenix",
+    "nws_station": "KPHX",
+    "series_ticker": "KXHIGHTPHX",
+    "events": 147,
+    "total_brackets": 882,
+    "results": {
+      "maker": {
+        "n_legs": 735,
+        "gross_pnl_cents": 802.07,
+        "buy_pnl_cents": 175.96,
+        "sell_pnl_cents": 626.12,
+        "sharpe": 0.773,
+        "p_value": 0.2731,
+        "win_rate": 0.7714,
+        "avg_pnl_cents_per_leg": 1.091
+      },
+      "taker": {
+        "n_legs": 735,
+        "gross_pnl_cents": 490.29,
+        "buy_pnl_cents": -10.18,
+        "sell_pnl_cents": 500.46,
+        "sharpe": 0.472,
+        "p_value": 0.5028,
+        "win_rate": 0.7714,
+        "avg_pnl_cents_per_leg": 0.667
+      },
+      "r1_only_maker": {
+        "n_events": 147,
+        "pnl_cents": 175.96,
+        "sharpe": 0.459,
+        "p_value": 0.7713,
+        "win_rate": 0.551
+      },
+      "r1_only_taker": {
+        "n_events": 147,
+        "pnl_cents": -10.18,
+        "sharpe": -0.027,
+        "p_value": 0.9866,
+        "win_rate": 0.551
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 588,
+        "pnl_cents": 932.71,
+        "sharpe": 1.187,
+        "p_value": 0.1325
+      }
+    }
+  },
+  {
+    "city": "San Antonio",
+    "nws_station": "KSAT",
+    "series_ticker": "KXHIGHTSATX",
+    "events": 140,
+    "total_brackets": 840,
+    "results": {
+      "maker": {
+        "n_legs": 700,
+        "gross_pnl_cents": -594.77,
+        "buy_pnl_cents": -906.48,
+        "sell_pnl_cents": 311.71,
+        "sharpe": -0.545,
+        "p_value": 0.4508,
+        "win_rate": 0.7186,
+        "avg_pnl_cents_per_leg": -0.85
+      },
+      "taker": {
+        "n_legs": 700,
+        "gross_pnl_cents": -939.08,
+        "buy_pnl_cents": -1081.91,
+        "sell_pnl_cents": 142.83,
+        "sharpe": -0.859,
+        "p_value": 0.2346,
+        "win_rate": 0.7186,
+        "avg_pnl_cents_per_leg": -1.342
+      },
+      "r1_only_maker": {
+        "n_events": 140,
+        "pnl_cents": -906.48,
+        "sharpe": -2.539,
+        "p_value": 0.1181,
+        "win_rate": 0.3786
+      },
+      "r1_only_taker": {
+        "n_events": 140,
+        "pnl_cents": -1081.91,
+        "sharpe": -3.031,
+        "p_value": 0.0626,
+        "win_rate": 0.3786
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 560,
+        "pnl_cents": -420.61,
+        "sharpe": -0.513,
+        "p_value": 0.5257
+      }
+    }
+  },
+  {
+    "city": "San Francisco",
+    "nws_station": "KSFO",
+    "series_ticker": "KXHIGHTSFO",
+    "events": 168,
+    "total_brackets": 1008,
+    "results": {
+      "maker": {
+        "n_legs": 840,
+        "gross_pnl_cents": -18.73,
+        "buy_pnl_cents": 239.58,
+        "sell_pnl_cents": -258.32,
+        "sharpe": -0.013,
+        "p_value": 0.984,
+        "win_rate": 0.7917,
+        "avg_pnl_cents_per_leg": -0.022
+      },
+      "taker": {
+        "n_legs": 840,
+        "gross_pnl_cents": -455.93,
+        "buy_pnl_cents": 31.33,
+        "sell_pnl_cents": -487.27,
+        "sharpe": -0.322,
+        "p_value": 0.6256,
+        "win_rate": 0.7917,
+        "avg_pnl_cents_per_leg": -0.543
+      },
+      "r1_only_maker": {
+        "n_events": 168,
+        "pnl_cents": 239.58,
+        "sharpe": 0.545,
+        "p_value": 0.7118,
+        "win_rate": 0.4345
+      },
+      "r1_only_taker": {
+        "n_events": 168,
+        "pnl_cents": 31.33,
+        "sharpe": 0.071,
+        "p_value": 0.9615,
+        "win_rate": 0.4345
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 672,
+        "pnl_cents": 185.67,
+        "sharpe": 0.171,
+        "p_value": 0.8163
+      }
+    }
+  },
+  {
+    "city": "Seattle",
+    "nws_station": "KSEA",
+    "series_ticker": "KXHIGHTSEA",
+    "events": 168,
+    "total_brackets": 1008,
+    "results": {
+      "maker": {
+        "n_legs": 840,
+        "gross_pnl_cents": -157.2,
+        "buy_pnl_cents": 2.86,
+        "sell_pnl_cents": -160.06,
+        "sharpe": -0.118,
+        "p_value": 0.8585,
+        "win_rate": 0.7714,
+        "avg_pnl_cents_per_leg": -0.187
+      },
+      "taker": {
+        "n_legs": 840,
+        "gross_pnl_cents": -559.79,
+        "buy_pnl_cents": -210.54,
+        "sell_pnl_cents": -349.25,
+        "sharpe": -0.419,
+        "p_value": 0.5257,
+        "win_rate": 0.7714,
+        "avg_pnl_cents_per_leg": -0.666
+      },
+      "r1_only_maker": {
+        "n_events": 168,
+        "pnl_cents": 2.86,
+        "sharpe": 0.007,
+        "p_value": 0.9965,
+        "win_rate": 0.4643
+      },
+      "r1_only_taker": {
+        "n_events": 168,
+        "pnl_cents": -210.54,
+        "sharpe": -0.478,
+        "p_value": 0.7459,
+        "win_rate": 0.4643
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 672,
+        "pnl_cents": 23.7,
+        "sharpe": 0.023,
+        "p_value": 0.975
+      }
+    }
+  },
+  {
+    "city": "Washington DC",
+    "nws_station": "KDCA",
+    "series_ticker": "KXHIGHTDC",
+    "events": 165,
+    "total_brackets": 990,
+    "results": {
+      "maker": {
+        "n_legs": 825,
+        "gross_pnl_cents": -456.42,
+        "buy_pnl_cents": 45.02,
+        "sell_pnl_cents": -501.44,
+        "sharpe": -0.338,
+        "p_value": 0.6112,
+        "win_rate": 0.7345,
+        "avg_pnl_cents_per_leg": -0.553
+      },
+      "taker": {
+        "n_legs": 825,
+        "gross_pnl_cents": -862.7,
+        "buy_pnl_cents": -152.94,
+        "sell_pnl_cents": -709.76,
+        "sharpe": -0.64,
+        "p_value": 0.3366,
+        "win_rate": 0.7345,
+        "avg_pnl_cents_per_leg": -1.046
+      },
+      "r1_only_maker": {
+        "n_events": 165,
+        "pnl_cents": 45.02,
+        "sharpe": 0.11,
+        "p_value": 0.941,
+        "win_rate": 0.4545
+      },
+      "r1_only_taker": {
+        "n_events": 165,
+        "pnl_cents": -152.94,
+        "sharpe": -0.375,
+        "p_value": 0.8013,
+        "win_rate": 0.4545
+      },
+      "vol_r1_sell_r4_maker": {
+        "n_legs": 660,
+        "pnl_cents": -542.03,
+        "sharpe": -0.518,
+        "p_value": 0.4864
+      }
+    }
+  }
+]

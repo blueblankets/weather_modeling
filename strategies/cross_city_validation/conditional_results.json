@@ -1,0 +1,172 @@
+[
+  {
+    "label": "All data (baseline)",
+    "n_legs": 16255,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": 8364.68,
+    "sharpe": 0.334,
+    "p_value": 0.026,
+    "win_rate": 0.7475
+  },
+  {
+    "label": "Low sigma (below city median)",
+    "n_legs": 14940,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": 7240.74,
+    "sharpe": 0.314,
+    "p_value": 0.0446,
+    "win_rate": 0.7444
+  },
+  {
+    "label": "High sigma (above city median)",
+    "n_legs": 1315,
+    "n_events": 148,
+    "n_cities": 20,
+    "pnl_cents": 1123.94,
+    "sharpe": 0.559,
+    "p_value": 0.289,
+    "win_rate": 0.7825
+  },
+  {
+    "label": "Tight spread (below median)",
+    "n_legs": 10013,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": 11202.14,
+    "sharpe": 0.823,
+    "p_value": 0.0,
+    "win_rate": 0.755
+  },
+  {
+    "label": "Wide spread (above median)",
+    "n_legs": 6242,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": -2837.47,
+    "sharpe": -0.253,
+    "p_value": 0.2954,
+    "win_rate": 0.7353
+  },
+  {
+    "label": "Tight spread + low sigma",
+    "n_legs": 9207,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": 10749.6,
+    "sharpe": 0.863,
+    "p_value": 0.0,
+    "win_rate": 0.7527
+  },
+  {
+    "label": "Wide spread + low sigma",
+    "n_legs": 5733,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": -3508.86,
+    "sharpe": -0.339,
+    "p_value": 0.1795,
+    "win_rate": 0.731
+  },
+  {
+    "label": "High volume (above median)",
+    "n_legs": 7541,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": -12526.95,
+    "sharpe": -0.838,
+    "p_value": 0.0001,
+    "win_rate": 0.7049
+  },
+  {
+    "label": "Low volume (below median)",
+    "n_legs": 8714,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": 20891.62,
+    "sharpe": 2.372,
+    "p_value": 0.0,
+    "win_rate": 0.7843
+  },
+  {
+    "label": "High vol + tight spread",
+    "n_legs": 4395,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": -2777.69,
+    "sharpe": -0.346,
+    "p_value": 0.2304,
+    "win_rate": 0.7174
+  },
+  {
+    "label": "Liquid cities (spread < 2.5\u00a2) only",
+    "n_legs": 6165,
+    "n_events": 181,
+    "n_cities": 7,
+    "pnl_cents": 5810.95,
+    "sharpe": 0.626,
+    "p_value": 0.0101,
+    "win_rate": 0.7421
+  },
+  {
+    "label": "Very liquid (spread < 2.0\u00a2) only",
+    "n_legs": 6165,
+    "n_events": 181,
+    "n_cities": 7,
+    "pnl_cents": 5810.95,
+    "sharpe": 0.626,
+    "p_value": 0.0101,
+    "win_rate": 0.7421
+  },
+  {
+    "label": "Liquid + low sigma",
+    "n_legs": 5395,
+    "n_events": 181,
+    "n_cities": 7,
+    "pnl_cents": 5459.28,
+    "sharpe": 0.671,
+    "p_value": 0.0099,
+    "win_rate": 0.7396
+  },
+  {
+    "label": "Sigma_k Q1 (lowest)",
+    "n_legs": 4065,
+    "n_events": 178,
+    "n_cities": 20,
+    "pnl_cents": 4107.28,
+    "sharpe": 0.662,
+    "p_value": 0.0271,
+    "win_rate": 0.7304
+  },
+  {
+    "label": "Sigma_k Q2",
+    "n_legs": 11285,
+    "n_events": 181,
+    "n_cities": 20,
+    "pnl_cents": 3233.67,
+    "sharpe": 0.185,
+    "p_value": 0.3031,
+    "win_rate": 0.7487
+  },
+  {
+    "label": "Sigma_k Q3",
+    "n_legs": 0,
+    "n_events": 0,
+    "n_cities": 0,
+    "pnl_cents": 0.0,
+    "sharpe": 0,
+    "p_value": NaN,
+    "win_rate": NaN
+  },
+  {
+    "label": "Sigma_k Q4 (highest)",
+    "n_legs": 905,
+    "n_events": 115,
+    "n_cities": 20,
+    "pnl_cents": 1023.73,
+    "sharpe": 0.723,
+    "p_value": 0.2554,
+    "win_rate": 0.8088
+  }
+]

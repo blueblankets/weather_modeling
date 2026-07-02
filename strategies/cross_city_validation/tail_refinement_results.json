@@ -1,0 +1,420 @@
+{
+  "all_lowvol": {
+    "sell_r3plus": {
+      "n": 7897,
+      "pnl_cents": 23066.62,
+      "sharpe": 4.167,
+      "p": 0.0,
+      "wr": 0.8213
+    },
+    "sell_r4plus": {
+      "n": 6541,
+      "pnl_cents": 14173.85,
+      "sharpe": 4.582,
+      "p": 0.0,
+      "wr": 0.8002
+    },
+    "sell_r3": {
+      "n": 1356,
+      "pnl_cents": 8892.77,
+      "sharpe": 4.972,
+      "p": 0.0,
+      "wr": 0.9233
+    },
+    "sell_r5plus": {
+      "n": 4670,
+      "pnl_cents": 6631.44,
+      "sharpe": 4.315,
+      "p": 0.0,
+      "wr": 0.739
+    },
+    "vol_trade": {
+      "n": 8714,
+      "pnl_cents": 20891.62,
+      "sharpe": 2.372,
+      "p": 0.0,
+      "buy_pnl": -2174.99,
+      "sell_pnl": 23066.62
+    }
+  },
+  "best5_lowvol": {
+    "sell_r3plus": {
+      "n": 1636,
+      "pnl_cents": 5135.88,
+      "sharpe": 6.72,
+      "p": 0.0,
+      "wr": 0.772
+    },
+    "sell_r4plus": {
+      "n": 1381,
+      "pnl_cents": 2967.05,
+      "sharpe": 7.834,
+      "p": 0.0,
+      "wr": 0.7364
+    },
+    "sell_r3": {
+      "n": 255,
+      "pnl_cents": 2168.83,
+      "sharpe": 8.952,
+      "p": 0.0,
+      "wr": 0.9647
+    },
+    "sell_r5plus": {
+      "n": 1005,
+      "pnl_cents": 1380.6,
+      "sharpe": 7.351,
+      "p": 0.0,
+      "wr": 0.6597
+    },
+    "vol_trade": {
+      "n": 1750,
+      "pnl_cents": 6508.57,
+      "sharpe": 4.815,
+      "p": 0.0,
+      "buy_pnl": 1372.69,
+      "sell_pnl": 5135.88
+    }
+  },
+  "tight_lowvol": {
+    "sell_r3plus": {
+      "n": 5271,
+      "pnl_cents": 13930.05,
+      "sharpe": 4.788,
+      "p": 0.0,
+      "wr": 0.8067
+    },
+    "sell_r4plus": {
+      "n": 4693,
+      "pnl_cents": 9830.91,
+      "sharpe": 5.761,
+      "p": 0.0,
+      "wr": 0.7929
+    },
+    "sell_r3": {
+      "n": 578,
+      "pnl_cents": 4099.14,
+      "sharpe": 5.528,
+      "p": 0.0,
+      "wr": 0.9187
+    },
+    "sell_r5plus": {
+      "n": 3687,
+      "pnl_cents": 5538.78,
+      "sharpe": 6.233,
+      "p": 0.0,
+      "wr": 0.748
+    },
+    "vol_trade": {
+      "n": 5618,
+      "pnl_cents": 13979.83,
+      "sharpe": 3.041,
+      "p": 0.0,
+      "buy_pnl": 49.78,
+      "sell_pnl": 13930.05
+    }
+  },
+  "first_half": {
+    "sell_r3plus": {
+      "n": 3989,
+      "pnl_cents": 12295.99,
+      "sharpe": 4.059,
+      "p": 0.0,
+      "wr": 0.9093
+    },
+    "sell_r4plus": {
+      "n": 3303,
+      "pnl_cents": 7776.71,
+      "sharpe": 4.265,
+      "p": 0.0,
+      "wr": 0.9077
+    },
+    "sell_r3": {
+      "n": 686,
+      "pnl_cents": 4519.28,
+      "sharpe": 4.847,
+      "p": 0.0,
+      "wr": 0.9169
+    },
+    "sell_r5plus": {
+      "n": 2366,
+      "pnl_cents": 4289.63,
+      "sharpe": 5.005,
+      "p": 0.0,
+      "wr": 0.888
+    },
+    "vol_trade": {
+      "n": 4380,
+      "pnl_cents": 11109.14,
+      "sharpe": 2.435,
+      "p": 0.0,
+      "buy_pnl": -1186.85,
+      "sell_pnl": 12295.99
+    }
+  },
+  "second_half": {
+    "sell_r3plus": {
+      "n": 3908,
+      "pnl_cents": 10770.62,
+      "sharpe": 4.335,
+      "p": 0.0,
+      "wr": 0.7316
+    },
+    "sell_r4plus": {
+      "n": 3238,
+      "pnl_cents": 6397.14,
+      "sharpe": 5.266,
+      "p": 0.0,
+      "wr": 0.6905
+    },
+    "sell_r3": {
+      "n": 670,
+      "pnl_cents": 4373.49,
+      "sharpe": 5.109,
+      "p": 0.0,
+      "wr": 0.9299
+    },
+    "sell_r5plus": {
+      "n": 2304,
+      "pnl_cents": 2341.82,
+      "sharpe": 3.507,
+      "p": 0.0,
+      "wr": 0.5859
+    },
+    "vol_trade": {
+      "n": 4334,
+      "pnl_cents": 9782.48,
+      "sharpe": 2.306,
+      "p": 0.0,
+      "buy_pnl": -988.14,
+      "sell_pnl": 10770.62
+    }
+  },
+  "strike_greater": {
+    "sell_r3plus": {
+      "n": 2214,
+      "pnl_cents": 3266.33,
+      "sharpe": 4.719,
+      "p": 0.0,
+      "wr": 0.6816
+    },
+    "sell_r4plus": {
+      "n": 2185,
+      "pnl_cents": 3073.18,
+      "sharpe": 5.219,
+      "p": 0.0,
+      "wr": 0.6787
+    },
+    "sell_r3": {
+      "n": 29,
+      "pnl_cents": 193.15,
+      "sharpe": 4.731,
+      "p": 0.1931,
+      "wr": 0.8966
+    },
+    "sell_r5plus": {
+      "n": 2016,
+      "pnl_cents": 2133.5,
+      "sharpe": 3.971,
+      "p": 0.0,
+      "wr": 0.6617
+    },
+    "vol_trade": {
+      "n": 2222,
+      "pnl_cents": 3245.3,
+      "sharpe": 4.323,
+      "p": 0.0,
+      "buy_pnl": -21.03,
+      "sell_pnl": 3266.33
+    }
+  },
+  "strike_less": {
+    "sell_r3plus": {
+      "n": 1615,
+      "pnl_cents": 3788.87,
+      "sharpe": 4.086,
+      "p": 0.0,
+      "wr": 0.7895
+    },
+    "sell_r4plus": {
+      "n": 1504,
+      "pnl_cents": 3256.08,
+      "sharpe": 5.467,
+      "p": 0.0,
+      "wr": 0.7832
+    },
+    "sell_r3": {
+      "n": 111,
+      "pnl_cents": 532.79,
+      "sharpe": 2.934,
+      "p": 0.1086,
+      "wr": 0.8739
+    },
+    "sell_r5plus": {
+      "n": 1159,
+      "pnl_cents": 1835.07,
+      "sharpe": 6.991,
+      "p": 0.0,
+      "wr": 0.7317
+    },
+    "vol_trade": {
+      "n": 1657,
+      "pnl_cents": 4121.34,
+      "sharpe": 3.827,
+      "p": 0.0,
+      "buy_pnl": 332.47,
+      "sell_pnl": 3788.87
+    }
+  },
+  "strike_between": {
+    "sell_r3plus": {
+      "n": 4068,
+      "pnl_cents": 16011.42,
+      "sharpe": 4.504,
+      "p": 0.0,
+      "wr": 0.91
+    },
+    "sell_r4plus": {
+      "n": 2852,
+      "pnl_cents": 7844.58,
+      "sharpe": 4.506,
+      "p": 0.0,
+      "wr": 0.9022
+    },
+    "sell_r3": {
+      "n": 1216,
+      "pnl_cents": 8166.84,
+      "sharpe": 5.226,
+      "p": 0.0,
+      "wr": 0.9285
+    },
+    "sell_r5plus": {
+      "n": 1495,
+      "pnl_cents": 2662.88,
+      "sharpe": 3.963,
+      "p": 0.0,
+      "wr": 0.8488
+    },
+    "vol_trade": {
+      "n": 4835,
+      "pnl_cents": 13524.98,
+      "sharpe": 2.182,
+      "p": 0.0,
+      "buy_pnl": -2486.44,
+      "sell_pnl": 16011.42
+    }
+  },
+  "climate_coastal": {
+    "sell_r3plus": {
+      "n": 2145,
+      "pnl_cents": 6728.26,
+      "sharpe": 5.358,
+      "p": 0.0,
+      "wr": 0.8009
+    },
+    "sell_r4plus": {
+      "n": 1829,
+      "pnl_cents": 4049.63,
+      "sharpe": 5.43,
+      "p": 0.0,
+      "wr": 0.7775
+    },
+    "sell_r3": {
+      "n": 316,
+      "pnl_cents": 2678.63,
+      "sharpe": 7.504,
+      "p": 0.0,
+      "wr": 0.9367
+    },
+    "sell_r5plus": {
+      "n": 1336,
+      "pnl_cents": 1660.8,
+      "sharpe": 3.813,
+      "p": 0.0,
+      "wr": 0.7088
+    },
+    "vol_trade": {
+      "n": 2324,
+      "pnl_cents": 7174.7,
+      "sharpe": 3.429,
+      "p": 0.0,
+      "buy_pnl": 446.43,
+      "sell_pnl": 6728.26
+    }
+  },
+  "climate_desert_sw": {
+    "sell_r3plus": {
+      "n": 1363,
+      "pnl_cents": 4223.2,
+      "sharpe": 7.533,
+      "p": 0.0,
+      "wr": 0.8158
+    },
+    "sell_r4plus": {
+      "n": 1155,
+      "pnl_cents": 2460.99,
+      "sharpe": 8.753,
+      "p": 0.0,
+      "wr": 0.7879
+    },
+    "sell_r3": {
+      "n": 208,
+      "pnl_cents": 1762.21,
+      "sharpe": 10.206,
+      "p": 0.0,
+      "wr": 0.9712
+    },
+    "sell_r5plus": {
+      "n": 830,
+      "pnl_cents": 1338.05,
+      "sharpe": 17.284,
+      "p": 0.0,
+      "wr": 0.7313
+    },
+    "vol_trade": {
+      "n": 1413,
+      "pnl_cents": 4759.06,
+      "sharpe": 5.776,
+      "p": 0.0,
+      "buy_pnl": 535.86,
+      "sell_pnl": 4223.2
+    }
+  },
+  "climate_inland": {
+    "sell_r3plus": {
+      "n": 2236,
+      "pnl_cents": 7201.5,
+      "sharpe": 5.228,
+      "p": 0.0,
+      "wr": 0.8309
+    },
+    "sell_r4plus": {
+      "n": 1895,
+      "pnl_cents": 4707.77,
+      "sharpe": 6.27,
+      "p": 0.0,
+      "wr": 0.8127
+    },
+    "sell_r3": {
+      "n": 341,
+      "pnl_cents": 2493.72,
+      "sharpe": 5.845,
+      "p": 0.0,
+      "wr": 0.9326
+    },
+    "sell_r5plus": {
+      "n": 1379,
+      "pnl_cents": 2215.23,
+      "sharpe": 5.617,
+      "p": 0.0,
+      "wr": 0.7563
+    },
+    "vol_trade": {
+      "n": 2415,
+      "pnl_cents": 6276.71,
+      "sharpe": 2.903,
+      "p": 0.0,
+      "buy_pnl": -924.79,
+      "sell_pnl": 7201.5
+    }
+  }
+}

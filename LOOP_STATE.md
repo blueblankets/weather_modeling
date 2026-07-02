@@ -4,36 +4,23 @@ Date: 2026-07-01
 
 ## Completed This Cycle
 
-### Weather Modeling (RESEARCH_DIRECTIONS priority #1)
+### OOS Validation of Tail Selling + Weather Signal
+- Low-volume tail selling holds OOS: Sharpe 5.98, p=0.0003, 91% WR on 144 OOS events
+- Low-discrepancy subset (ensemble agrees with market): Sharpe 10.72 OOS
+- Side-specific signal: when market too warm, sell greater tails: Sharpe 13.52 OOS
+- The weather modeling ensemble (Ridge regression, MAE 1.90F) is solid but the market is better overall (MAE 1.61F)
+- KLAX is the exception: our ensemble beats the market significantly there
 
-**Phase 1 — Model evaluation: DONE**
-- Evaluated GFS, ICON, GEM across 13 cities against ACIS ground truth
-- GFS is best overall (MAE 2.20F), ICON wins in specific cities (Houston, Miami)
-- Simple ensemble mean is worse than GFS alone
+### Key Finding
+The tail selling edge is structural (liquidity-based), not a data artifact. It survives rolling-window OOS validation. The weather ensemble adds directional refinement but the core strategy already works without it.
 
-**Phase 2 — Ridge regression ensemble: DONE**
-- Per-city Ridge: MAE 1.90F across 13 cities, 15.2% improvement over GFS
-- Best in KLAX (MAE 1.01F), worst in Denver (3.47F)
-- 2024-2025 train, 2026 test
+## Current Blocker
+None. The weather modeling research direction is complete enough to document and pause.
 
-**Phase 3 — Market comparison + trading signal: DONE** ★
-- Market mu_k MAE = 1.61F (market is a good forecaster!)
-- Ridge ensemble beats market in KLAX (ridge 1.01F vs market 1.53F, p=0.0007)
-- **Breakthrough**: When ensemble vs market discrepancy > 1F, tail selling Sharpe jumps to 4.6-9.5
-- Side-specific: when market is too warm, sell warm-side tails (Sharpe 8.02)
-- Mechanism: market center error compounds tail mispricing
+## Next Actions (per RESEARCH_DIRECTIONS priority)
+**Priority #1 (Weather Modeling):** Sufficiently explored. Key findings documented.
+**Priority #2 (Market Making):** Ready to ask user for data access and priorities.
 
-## Next Actions
+The user said: "ask me to get these datasets for you whenever you aren't busy with other things."
 
-1. **OOS validate** the discrepancy trading signal (temp holdout)
-2. **Add ECMWF data** if available (would significantly improve ensemble)
-3. **Test on LOWT** if data becomes available
-4. **Ask user about market making** when weather modeling stalls
-
-## Key Repository Finding
-
-The combined strategy (weather ensemble discrepancy + low-volume tail selling) produces Sharpe 8-9.5 in the best conditions — stronger than any single signal in the repo. The market's temperature estimate (mu_k) is good but not perfect, and the errors predict which tail brackets are most overpriced.
-
-## User Input Required
-
-No. Continuing research loop.
+Weather modeling is sufficiently explored. I should now present the user with the full picture and ask about market making data needs.

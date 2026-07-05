@@ -472,9 +472,19 @@ Otherwise, mark it as `idea`, `researching`, `backtesting`, `needs_review`, or `
 ## Extra
 
 When running Python commands, prefer the project venv:
-`.\.venv\Scripts\python.exe`
+`.\\.venv\\Scripts\\python.exe`
 
-|If dependencies are missing, do not install globally. Ask for permission or install into `.venv`.
+If dependencies are missing, do not install globally. Ask for permission or install into `.venv`.
+
+## Paper Trading Stage
+
+When a strategy is ready for paper trading (has passed all three robustness checks in Step 6), read `resources/paper_trading_guide.md` before building the paper trading system. Paper trading validates operational soundness, not profitability. The guide covers:
+
+- What paper trading actually validates (data pipeline, signal generation, order execution, risk management, operations).
+- What sends a strategy back a stage (unfillable quotes, signal timing issues, missing data, fill rate deviations).
+- What validates the strategy further for live consideration (extended paper trade history, cost model validation, ongoing backtest extension).
+- Architecture principles (separation of concerns, logging, idempotent signals, start small).
+- Pre-paper-trading checklist.
 
 ## Git Discipline
 

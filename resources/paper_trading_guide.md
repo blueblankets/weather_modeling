@@ -84,17 +84,28 @@ to backtesting.
 Paper trading by itself never validates a strategy. It only rules out
 operational failure modes. To move toward live trading, you need:
 
-1. **Extended paper trade history** (at least 3-6 months or 100+
-   signals, whichever is longer) showing consistent behavior.
-2. **No unresolved operational issues** — the system runs without
-   human intervention.
-3. **Cost model validated against real fills** — actual bid/ask
+1. **Minimum 30 independently resolved trades** — each trade settles
+   (contract expires) and the outcome is known. This is a hard minimum.
+   Fewer than 30 trades is insufficient to assess operational reliability.
+2. **Minimum 14 calendar days** of continuous running — enough time
+   for weekly patterns, API key rotations, weekend/holiday edge cases,
+   and any nightly maintenance windows to be observed.
+3. **Zero critical data or execution bugs** during the entire paper
+   trading period. Non-critical bugs (cosmetic, logging, minor latency)
+   are acceptable but must be documented. Critical bugs include:
+   - Signal generation running on stale/missing data
+   - Orders not placed or not cancelled as intended
+   - Position tracking desync (system thinks it has different positions
+     than it actually does)
+   - PnL calculation errors
+   - Any bug that would cause financial loss in live trading
+4. **Cost model validated against real fills** — actual bid/ask
    spreads observed during paper trading match the backtest assumptions
    within a reasonable margin (e.g., 20%).
-4. **Ongoing backtest check** — while paper trading, extend the
+5. **Ongoing backtest check** — while paper trading, extend the
    backtest with new data as it becomes available. The strategy should
    continue to perform in the extended backtest.
-5. **All three robustness checks re-run** on the expanded dataset.
+6. **All three robustness checks re-run** on the expanded dataset.
    If the p-values or Sharpe have degraded significantly, the strategy
    may have been a false positive or the edge may be decaying.
 

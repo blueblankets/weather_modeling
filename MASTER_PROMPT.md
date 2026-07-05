@@ -476,15 +476,23 @@ When running Python commands, prefer the project venv:
 
 If dependencies are missing, do not install globally. Ask for permission or install into `.venv`.
 
-## Paper Trading Stage
+## Deployment Stages
 
-When a strategy is ready for paper trading (has passed all three robustness checks in Step 6), read `resources/paper_trading_guide.md` before building the paper trading system. Paper trading validates operational soundness, not profitability. The guide covers:
+When a strategy is ready for deployment (has passed all three robustness checks in Step 6), read `resources/deployment_guide.md` before building any trading system. The guide covers two stages:
 
-- What paper trading actually validates (data pipeline, signal generation, order execution, risk management, operations).
-- What sends a strategy back a stage (unfillable quotes, signal timing issues, missing data, fill rate deviations).
-- What validates the strategy further for live consideration (extended paper trade history, cost model validation, ongoing backtest extension).
-- Architecture principles (separation of concerns, logging, idempotent signals, start small).
-- Pre-paper-trading checklist.
+### Paper Trading
+Validates operational soundness with fake orders. Entry criteria: all
+three robustness checks passed. Exit criteria: 30+ resolved trades,
+14+ calendar days, zero critical bugs. Failure sends back to backtesting.
+
+### Live Tiny
+Validates system integrity with real orders at minimal scale ($1/contract,
+$10 max exposure, $5 daily loss limit). Every order is confirmed,
+wallet balance is checked before every trade, daily PnL reconciliation
+is required. Any execution failure stops the system — the agent must
+fix the bug, replay-test the fix, and restart cleanly. Full details
+(including order confirmation, balance management, error handling,
+bug fix protocol, and pre-deployment checklists) are in the guide.
 
 ## Git Discipline
 

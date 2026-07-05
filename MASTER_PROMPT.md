@@ -332,12 +332,56 @@ If the strategy appears profitable, ask:
 - Is there enough liquidity?
 - Is the edge plausible in live markets?
 
-**Multiple comparison correction**: When you test N variants of a strategy
-and report the best one, note N explicitly. The expected best Sharpe
-among N independent variants scales with sqrt(log(N)). If N=20, the
-best of 20 null strategies has expected Sharpe ~1.5 by chance. Report
-how many variants were tested and whether the reported result survives
-a Bonferroni or Holm correction.
+**Required robustness checks — run all of them before marking a strategy as validated:**
+
+#### A. Multiple Comparison Correction
+When you test N variants of a strategy and report the best one, note N
+explicitly. The expected best Sharpe among N independent null variants
+scales with sqrt(log(N)). If N=20, the best of 20 null strategies has
+expected Sharpe ~1.5 by chance. Report how many variants were tested
+and whether the reported result survives a Bonferroni or Holm correction.
+If the p-value is 0.04 and you tested 10 variants, the corrected
+threshold is 0.05/10 = 0.005 — that result is not significant.
+
+#### B. Walk-Forward or Purged/Embargoed Cross-Validation
+Time-series data has serial dependence — standard k-fold CV leaks
+future into train. Use instead:
+
+- **Walk-forward validation**: Train on expanding window, test on the
+  next fixed window. Slide forward, retrain, repeat. Report the
+  distribution of test-window metrics, not just the pooled result.
+- **Purged cross-validation**: For each test fold, purge from the
+  training set any data within a minimum embargo period before the test
+  window. This prevents leakage from overlapping features, lagged
+  variables, or rolling statistics.
+- **Embargo**: For daily event data, a minimum embargo of 1-5 days
+  between train and test to prevent any information bleed.
+
+Document which method was used and why. "Shuffled k-fold" is never
+acceptable for time series.
+
+#### C. Placebo Tests
+Run a minimum set of placebo tests. The strategy must fail these
+convincingly — if a placebo also shows "profit," the backtest has
+a structural flaw.
+
+1. **Shuffled labels**: Randomly permute the outcome (result/won) while
+   keeping features intact. Run 100+ permutations. The true Sharpe
+   should be above the 95th percentile of the null distribution.
+2. **Shifted dates**: Shift all event dates forward/backward by
+   1-30 days while keeping prices and outcomes paired. If the strategy
+   still works with wrong dates, it's detecting a calendar artifact,
+   not a real signal.
+3. **Wrong markets**: Run the strategy on a different contract type
+   (e.g., test a daily-high strategy on daily-low data) or a different
+   city's data. The strategy should not work on unrelated data.
+4. **Random baselines**: Compare against a naive strategy (e.g.,
+   always buy the same bracket, random entry, momentum on coin flips).
+   The proposed strategy should clearly outperform.
+5. **Reversed signals**: Take the opposite side of every trade. If the
+   reverse also makes money, something is wrong with the backtest
+   (survivorship bias, lookahead, stale prices acting as signal).
+   The strategy and its reverse should sum to approximately zero.
 
 **Pre-register the hypothesis** before running the backtest. Write down
 the specific test in `research_plan.md` before coding. If you find

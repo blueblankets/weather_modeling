@@ -459,9 +459,11 @@ A strategy may be marked `validated` only if:
 - The hypothesis is clearly documented.
 - The data and assumptions are documented.
 - The backtest is reproducible.
-- Basic leakage checks have passed.
 - Costs and liquidity are considered.
-- Results survive at least one robustness check.
+- All three robustness checks from Step 6 are completed:
+  - **(A) Multiple comparison correction** — N variants reported, p-values adjusted
+  - **(B) Walk-forward or purged/embargoed CV** — documented method
+  - **(C) Placebo tests** — shuffled labels, shifted dates, wrong markets, random baselines, reversed signals all pass (strategy fails them convincingly)
 - Known risks are listed.
 - Next steps are clear.
 

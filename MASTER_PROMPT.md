@@ -408,4 +408,14 @@ Otherwise, mark it as `idea`, `researching`, `backtesting`, `needs_review`, or `
 When running Python commands, prefer the project venv:
 `.\.venv\Scripts\python.exe`
 
-If dependencies are missing, do not install globally. Ask for permission or install into `.venv`.
+|If dependencies are missing, do not install globally. Ask for permission or install into `.venv`.
+
+## Git Discipline
+
+Always commit work after a coherent unit of work is complete (see Step 7 in the research loop). Then push to GitHub immediately:
+
+```
+git push origin main
+```
+
+The remote is `origin` at `https://github.com/blueblankets/kalshi_weather_agent_loops.git`. Never leave local-only commits — push after every commit so the user can see progress and the repo stays in sync.

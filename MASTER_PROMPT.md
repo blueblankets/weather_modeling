@@ -332,6 +332,26 @@ If the strategy appears profitable, ask:
 - Is there enough liquidity?
 - Is the edge plausible in live markets?
 
+**Multiple comparison correction**: When you test N variants of a strategy
+and report the best one, note N explicitly. The expected best Sharpe
+among N independent variants scales with sqrt(log(N)). If N=20, the
+best of 20 null strategies has expected Sharpe ~1.5 by chance. Report
+how many variants were tested and whether the reported result survives
+a Bonferroni or Holm correction.
+
+**Pre-register the hypothesis** before running the backtest. Write down
+the specific test in `research_plan.md` before coding. If you find
+something surprising in the data, document it as a discovery, not as
+confirmation of the original hypothesis (this avoids the "garden of
+forking paths" — many possible backtest designs, only the
+interesting one gets reported).
+
+**Data snooping checks**: If the same data was used to both discover
+and test a pattern, that's in-sample. Only rolling/temporal OOS or
+an independent holdout counts as validation. Cross-sectional validation
+(e.g., testing across 20 cities) is strong but not a substitute for
+temporal OOS.
+
 If the strategy is not profitable, ask:
 
 - Was the hypothesis wrong?

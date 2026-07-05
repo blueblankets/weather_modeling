@@ -1,0 +1,534 @@
+{
+  "KXHIGHAUS": {
+    "spread_vs_ensemble_spread_corr": -0.0624,
+    "tail_bidask_spread": {
+      "mean": 0.0243,
+      "median": 0.02,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0271,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0213,
+        "mean_volume": 24.7,
+        "n_rows": 144558
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0204,
+        "mean_volume": 22.7,
+        "n_rows": 55442
+      }
+    },
+    "city": "Austin",
+    "series": "KXHIGHAUS",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHCHI": {
+    "spread_vs_ensemble_spread_corr": 0.0135,
+    "tail_bidask_spread": {
+      "mean": 0.0202,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.02
+    },
+    "between_bidask_spread": {
+      "mean": 0.0279,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0211,
+        "mean_volume": 68.9,
+        "n_rows": 147504
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0207,
+        "mean_volume": 51.8,
+        "n_rows": 52496
+      }
+    },
+    "city": "Chicago",
+    "series": "KXHIGHCHI",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHDEN": {
+    "spread_vs_ensemble_spread_corr": -0.0659,
+    "tail_bidask_spread": {
+      "mean": 0.0227,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0268,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0205,
+        "mean_volume": 17.6,
+        "n_rows": 144256
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0208,
+        "mean_volume": 14.6,
+        "n_rows": 55744
+      }
+    },
+    "city": "Denver",
+    "series": "KXHIGHDEN",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHLAX": {
+    "spread_vs_ensemble_spread_corr": -0.1469,
+    "tail_bidask_spread": {
+      "mean": 0.0176,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.02
+    },
+    "between_bidask_spread": {
+      "mean": 0.0239,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.019,
+        "mean_volume": 40.8,
+        "n_rows": 144668
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0179,
+        "mean_volume": 33.9,
+        "n_rows": 55332
+      }
+    },
+    "city": "Los Angeles",
+    "series": "KXHIGHLAX",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHMIA": {
+    "spread_vs_ensemble_spread_corr": -0.0306,
+    "tail_bidask_spread": {
+      "mean": 0.0228,
+      "median": 0.02,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0267,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0212,
+        "mean_volume": 42.2,
+        "n_rows": 142632
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0183,
+        "mean_volume": 56.5,
+        "n_rows": 57368
+      }
+    },
+    "city": "Miami",
+    "series": "KXHIGHMIA",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHNY": {
+    "spread_vs_ensemble_spread_corr": -0.0126,
+    "tail_bidask_spread": {
+      "mean": 0.0259,
+      "median": 0.02,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0281,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.021,
+        "mean_volume": 60.9,
+        "n_rows": 142415
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.023,
+        "mean_volume": 80.6,
+        "n_rows": 57585
+      }
+    },
+    "city": "NYC",
+    "series": "KXHIGHNY",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHPHIL": {
+    "spread_vs_ensemble_spread_corr": -0.0693,
+    "tail_bidask_spread": {
+      "mean": 0.0204,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.02
+    },
+    "between_bidask_spread": {
+      "mean": 0.0303,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0206,
+        "mean_volume": 25.3,
+        "n_rows": 137914
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0218,
+        "mean_volume": 16.1,
+        "n_rows": 62086
+      }
+    },
+    "city": "Philadelphia",
+    "series": "KXHIGHPHIL",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTATL": {
+    "spread_vs_ensemble_spread_corr": -0.1076,
+    "tail_bidask_spread": {
+      "mean": 0.0338,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0413,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0311,
+        "mean_volume": 15.7,
+        "n_rows": 139389
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0291,
+        "mean_volume": 13.2,
+        "n_rows": 60611
+      }
+    },
+    "city": "Atlanta",
+    "series": "KXHIGHTATL",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTBOS": {
+    "spread_vs_ensemble_spread_corr": -0.0356,
+    "tail_bidask_spread": {
+      "mean": 0.0253,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0398,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0283,
+        "mean_volume": 15.5,
+        "n_rows": 139754
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0294,
+        "mean_volume": 12.5,
+        "n_rows": 60246
+      }
+    },
+    "city": "Boston",
+    "series": "KXHIGHTBOS",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTDAL": {
+    "spread_vs_ensemble_spread_corr": -0.0198,
+    "tail_bidask_spread": {
+      "mean": 0.0222,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.02
+    },
+    "between_bidask_spread": {
+      "mean": 0.0368,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0288,
+        "mean_volume": 9.6,
+        "n_rows": 142732
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0235,
+        "mean_volume": 10.8,
+        "n_rows": 57268
+      }
+    },
+    "city": "Dallas",
+    "series": "KXHIGHTDAL",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTDC": {
+    "spread_vs_ensemble_spread_corr": -0.0169,
+    "tail_bidask_spread": {
+      "mean": 0.0414,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.05
+    },
+    "between_bidask_spread": {
+      "mean": 0.0673,
+      "median": 0.03
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0442,
+        "mean_volume": 10.9,
+        "n_rows": 146045
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0408,
+        "mean_volume": 7.7,
+        "n_rows": 53955
+      }
+    },
+    "city": "DC",
+    "series": "KXHIGHTDC",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTHOU": {
+    "spread_vs_ensemble_spread_corr": 0.0026,
+    "tail_bidask_spread": {
+      "mean": 0.0213,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.01
+    },
+    "between_bidask_spread": {
+      "mean": 0.0327,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0259,
+        "mean_volume": 10.1,
+        "n_rows": 140821
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0237,
+        "mean_volume": 6.4,
+        "n_rows": 59179
+      }
+    },
+    "city": "Houston",
+    "series": "KXHIGHTHOU",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTLV": {
+    "spread_vs_ensemble_spread_corr": 0.1723,
+    "tail_bidask_spread": {
+      "mean": 0.0317,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.02
+    },
+    "between_bidask_spread": {
+      "mean": 0.0552,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0392,
+        "mean_volume": 5.2,
+        "n_rows": 144153
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0324,
+        "mean_volume": 6.8,
+        "n_rows": 55847
+      }
+    },
+    "city": "Las Vegas",
+    "series": "KXHIGHTLV",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTMIN": {
+    "spread_vs_ensemble_spread_corr": -0.0797,
+    "tail_bidask_spread": {
+      "mean": 0.0354,
+      "median": 0.02,
+      "p25": 0.01,
+      "p75": 0.04
+    },
+    "between_bidask_spread": {
+      "mean": 0.0524,
+      "median": 0.03
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0387,
+        "mean_volume": 10.7,
+        "n_rows": 140764
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0342,
+        "mean_volume": 5.7,
+        "n_rows": 59236
+      }
+    },
+    "city": "Minneapolis",
+    "series": "KXHIGHTMIN",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTNOLA": {
+    "spread_vs_ensemble_spread_corr": -0.0976,
+    "tail_bidask_spread": {
+      "mean": 0.04,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0611,
+      "median": 0.03
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0403,
+        "mean_volume": 4.1,
+        "n_rows": 144491
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0375,
+        "mean_volume": 11.1,
+        "n_rows": 55509
+      }
+    },
+    "city": "NOLA",
+    "series": "KXHIGHTNOLA",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTOKC": {
+    "spread_vs_ensemble_spread_corr": 0.0014,
+    "tail_bidask_spread": {
+      "mean": 0.0268,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0354,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0271,
+        "mean_volume": 8.7,
+        "n_rows": 141359
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0312,
+        "mean_volume": 7.3,
+        "n_rows": 58641
+      }
+    },
+    "city": "OKC",
+    "series": "KXHIGHTOKC",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTPHX": {
+    "spread_vs_ensemble_spread_corr": -0.0345,
+    "tail_bidask_spread": {
+      "mean": 0.0162,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.01
+    },
+    "between_bidask_spread": {
+      "mean": 0.0361,
+      "median": 0.02
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0263,
+        "mean_volume": 13.8,
+        "n_rows": 138125
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0273,
+        "mean_volume": 7.0,
+        "n_rows": 61875
+      }
+    },
+    "city": "Phoenix",
+    "series": "KXHIGHTPHX",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTSEA": {
+    "spread_vs_ensemble_spread_corr": -0.0926,
+    "tail_bidask_spread": {
+      "mean": 0.0363,
+      "median": 0.01,
+      "p25": 0.01,
+      "p75": 0.03
+    },
+    "between_bidask_spread": {
+      "mean": 0.0692,
+      "median": 0.03
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.0466,
+        "mean_volume": 8.2,
+        "n_rows": 139268
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0437,
+        "mean_volume": 5.7,
+        "n_rows": 60732
+      }
+    },
+    "city": "Seattle",
+    "series": "KXHIGHTSEA",
+    "rows_analyzed": 200000
+  },
+  "KXHIGHTSFO": {
+    "spread_vs_ensemble_spread_corr": 0.0612,
+    "tail_bidask_spread": {
+      "mean": 0.0377,
+      "median": 0.02,
+      "p25": 0.01,
+      "p75": 0.05
+    },
+    "between_bidask_spread": {
+      "mean": 0.0667,
+      "median": 0.04
+    },
+    "weekend_vs_weekday": {
+      "weekday": {
+        "mean_bidask_spread": 0.051,
+        "mean_volume": 11.1,
+        "n_rows": 138574
+      },
+      "weekend": {
+        "mean_bidask_spread": 0.0471,
+        "mean_volume": 6.2,
+        "n_rows": 61426
+      }
+    },
+    "city": "SF",
+    "series": "KXHIGHTSFO",
+    "rows_analyzed": 200000
+  }
+}

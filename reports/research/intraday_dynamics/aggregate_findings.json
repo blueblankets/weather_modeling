@@ -1,0 +1,190 @@
+{
+  "n_cities": 19,
+  "total_rows_analyzed": 3800000,
+  "cross_city_hourly_bidask": {
+    "0": {
+      "mean": 0.037,
+      "median": 0.0301,
+      "n_cities": 19
+    },
+    "1": {
+      "mean": 0.0334,
+      "median": 0.0273,
+      "n_cities": 19
+    },
+    "2": {
+      "mean": 0.0326,
+      "median": 0.0253,
+      "n_cities": 19
+    },
+    "3": {
+      "mean": 0.0275,
+      "median": 0.0224,
+      "n_cities": 19
+    },
+    "4": {
+      "mean": 0.0297,
+      "median": 0.0238,
+      "n_cities": 19
+    },
+    "5": {
+      "mean": 0.0321,
+      "median": 0.0289,
+      "n_cities": 19
+    },
+    "6": {
+      "mean": 0.0311,
+      "median": 0.0261,
+      "n_cities": 19
+    },
+    "7": {
+      "mean": 0.031,
+      "median": 0.0254,
+      "n_cities": 19
+    },
+    "8": {
+      "mean": 0.0297,
+      "median": 0.0252,
+      "n_cities": 19
+    },
+    "9": {
+      "mean": 0.0302,
+      "median": 0.026,
+      "n_cities": 19
+    },
+    "10": {
+      "mean": 0.0306,
+      "median": 0.0273,
+      "n_cities": 19
+    },
+    "11": {
+      "mean": 0.0322,
+      "median": 0.0291,
+      "n_cities": 19
+    },
+    "12": {
+      "mean": 0.0299,
+      "median": 0.028,
+      "n_cities": 19
+    },
+    "13": {
+      "mean": 0.0274,
+      "median": 0.0258,
+      "n_cities": 19
+    },
+    "14": {
+      "mean": 0.0281,
+      "median": 0.0271,
+      "n_cities": 19
+    },
+    "15": {
+      "mean": 0.0335,
+      "median": 0.0309,
+      "n_cities": 19
+    },
+    "16": {
+      "mean": 0.0353,
+      "median": 0.0356,
+      "n_cities": 19
+    },
+    "17": {
+      "mean": 0.0433,
+      "median": 0.0435,
+      "n_cities": 19
+    },
+    "18": {
+      "mean": 0.05,
+      "median": 0.0504,
+      "n_cities": 19
+    },
+    "19": {
+      "mean": 0.0589,
+      "median": 0.0612,
+      "n_cities": 19
+    },
+    "20": {
+      "mean": 0.065,
+      "median": 0.0657,
+      "n_cities": 19
+    },
+    "21": {
+      "mean": 0.0685,
+      "median": 0.0793,
+      "n_cities": 19
+    },
+    "22": {
+      "mean": 0.0624,
+      "median": 0.0593,
+      "n_cities": 19
+    },
+    "23": {
+      "mean": 0.0507,
+      "median": 0.0363,
+      "n_cities": 19
+    }
+  },
+  "best_entry_hours_lowest_spread": [
+    {
+      "hour": 13,
+      "mean_spread": 0.0274,
+      "n_cities": 19
+    },
+    {
+      "hour": 3,
+      "mean_spread": 0.0275,
+      "n_cities": 19
+    },
+    {
+      "hour": 14,
+      "mean_spread": 0.0281,
+      "n_cities": 19
+    },
+    {
+      "hour": 4,
+      "mean_spread": 0.0297,
+      "n_cities": 19
+    },
+    {
+      "hour": 8,
+      "mean_spread": 0.0297,
+      "n_cities": 19
+    },
+    {
+      "hour": 12,
+      "mean_spread": 0.0299,
+      "n_cities": 19
+    }
+  ],
+  "worst_entry_hours_highest_spread": [
+    {
+      "hour": 18,
+      "mean_spread": 0.05,
+      "n_cities": 19
+    },
+    {
+      "hour": 23,
+      "mean_spread": 0.0507,
+      "n_cities": 19
+    },
+    {
+      "hour": 19,
+      "mean_spread": 0.0589,
+      "n_cities": 19
+    },
+    {
+      "hour": 22,
+      "mean_spread": 0.0624,
+      "n_cities": 19
+    },
+    {
+      "hour": 20,
+      "mean_spread": 0.065,
+      "n_cities": 19
+    },
+    {
+      "hour": 21,
+      "mean_spread": 0.0685,
+      "n_cities": 19
+    }
+  ]
+}

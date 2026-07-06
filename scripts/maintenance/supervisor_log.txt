@@ -1,0 +1,10 @@
+[2026-07-05 18:39:40] Kanban supervisor starting (daemon=True)
+[2026-07-05 18:39:40] Polling every 300s. Log to file recommended.
+[2026-07-05 18:39:41] Board: 5 total, 1 active, 4 done
+  ready    t_884173b7      (unassigned) Continue Kalshi weather research loop
+[2026-07-05 18:44:15] Kanban supervisor starting (daemon=True)
+[2026-07-05 18:44:15] Polling every 300s. Log to file recommended.
+[2026-07-05 18:44:16] Board: 7 total, 3 active, 4 done
+  blocked  t_884173b7      (unassigned) Continue Kalshi weather research loop
+  blocked  t_03b9d5f5      default Continue Kalshi weather research loop
+  running  t_d9ee756f      default Continue Kalshi weather research loop

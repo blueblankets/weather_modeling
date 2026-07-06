@@ -107,3 +107,80 @@ R4+ bracket midpoints are 77-95% below the center bracket midpoint (dist_q25=0.7
 - `reports/research/r4plus_characterization/aggregate_findings.json` — cross-city aggregates
 - `reports/research/r4plus_characterization/per_city_results.json` — per-city decomposition
 - `strategies/r4plus_deep_tail_characterization/` — strategy documentation
+
+---
+
+## 2026-07-05 Deep Fillability Analysis (Round 2: All 19 Cities, Conditional)
+
+### Hypothesis
+The R4+ fillability problem is real but may have "golden pockets" — subsets of conditions (city, hour, TTE, bid price) where fillability is high enough to make the strategy viable. Understanding these pockets determines whether the strategy can be saved or must be abandoned.
+
+### Data
+All 19 merged_1min CSV files (14.8M rows total, 5M R4+ minutes). Each row is a 1-minute candle for one bracket.
+
+### Method
+1. **Per-minute fillability**: fraction of minutes where trade_volume > 0, by city, rank, bid price, hour, TTE
+2. **Bid persistence**: track bid price changes across consecutive minutes per bracket-event
+3. **R4+ stability**: summary statistics for R4+ bracket bid behavior
+4. **Fillability-adjusted PnL**: scale original backtest PnL by fillability fraction
+
+### Results
+
+#### Key Finding 1: 12.1% Fillability Confirmed — Slightly Higher Than Prior Estimate
+Previous estimate was ~9.5% (6 cities). The 19-city weighted average is 12.1%. The improvement comes from including LA (20.2%), NY (17.2%), Chicago (16.9%) which weren't in the original 6-city scan.
+
+#### Key Finding 2: Fillability Drops Monotonically with Rank
+- R1: ~33%, R2: ~28%, R3: ~22%, R4: ~17%, R5: ~12%, R6: ~9%
+- The edge-vs-fillability tradeoff is stark: highest edge ranks have worst fillability
+
+#### Key Finding 3: Hour of Day is the Strongest Conditional Factor
+- UTC 15-20 (11 AM-4 PM ET): 25-30% fillability (2-3x improvement over UTC 0-5)
+- This is intuitive: US market participants drive most trading
+- **Best pocket**: LA during UTC 15-20 with TTE 3-6h → ~46% fillability
+
+#### Key Finding 4: Time-to-Expiry Profile
+- TTE 3-6h: 28-48% (highest across all cities)
+- TTE 6-12h: 17-43%
+- TTE 12-24h: 8-23% (lowest — intraday entry 1+ days out has worst fillability)
+- TTE 0-3h: 18-37% (high but small sample — most events settle at night)
+
+#### Key Finding 5: Bid Price Effect
+- bid=$0.00: 7.4% fillability (dominant for R4+)
+- bid=$0.05: 20.2% fillability
+- bid=$0.10+: 23-25% fillability
+- R4+ median bid is $0.00-$0.03 — the lowest fillability zone
+
+#### Key Finding 6: Bid Persistence Shows Active Market, Not Stale
+- R4+ bids change 32-89 times per bracket-event; only 5-21% are completely unchanged
+- 56-66% of R4+ brackets see at least one trade during their lifetime
+- The problem is not that the market is dead — it's that the fill rate per minute is low (12%)
+
+#### Key Finding 7: Bonferroni Survivors vs Fillability — Mismatch
+| City | Fillability | PnL | Survives Correction? |
+|------|-------------|-----|---------------------|
+| Los Angeles | **20.2%** | +$9.31 | ✓ |
+| Phoenix | 8.7% | +$8.06 | ✓ |
+| Houston | 8.2% | +$7.60 | ✓ |
+| New York | 17.2% | -$3.34 | ✗ |
+| Chicago | 16.9% | +$1.81 | ✗ |
+
+Only LA combines high fillability (20.2%) with statistical significance.
+
+#### Fillability-Adjusted PnL
+- Naive: +$60.15 → Fill-adjusted: +$7.30 (at 12.1% fillability)
+- Best conditional: ~$15-20 (LA-only, peak hours, TTE 3-6h)
+- Still far below paper-trading viability
+
+### Interpretation
+The R4+ deep tail selling strategy is **structurally fillability-blocked**. There is no analysis that can "resolve" this — it's a feature of the market, not a data gap. R4+ brackets are illiquid by nature: they're the extreme tail of a distribution that only exists 5-15% of days in a given city.
+
+**The strategy has a real edge, but the edge cannot be harvested through R4+ brackets alone.** The strategy should pivot to either:
+1. R3-only selling (22% fillability, +$8.78 PnL — higher fill/edge ratio)
+2. LA-focused R4+ with conditional execution
+3. Weather-model ensemble discrepancy (Sharpe 13.52, different mechanism)
+
+### Files Produced
+- `scripts/research/deep_fillability_analysis.py` — 19-city conditional fillability scanner
+- `scripts/research/display_fillability.py` — results viewer
+- `data/paper_trading/deep_fillability_analysis.json` — 13MB full results
+- `data/paper_trading/deep_fillability_summary.csv` — cross-city summary

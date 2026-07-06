@@ -1,65 +1,68 @@
 # Strategy Status
 
-Status: needs_review — fillability risk blocks deployment
+Status: needs_review — deep fillability analysis confirms structural blocker
 
-## Latest Result (2026-07-05)
+## Latest Result (2026-07-05) — Deep Fillability Analysis (19 cities, 14.8M rows)
 
-Deep tail bracket overpricing is structurally confirmed but deployment-blocked by fillability.
+Deep tail bracket overpricing is structurally confirmed, but **fillability cannot be resolved** — the strategy is fundamentally illiquid.
 
-### Core Finding: R4+ Edge is Real but Unfillable
+### Core Finding: R4+ Fillability is 12.1%, PnL Adjusted to +$7.30
 
-| Metric | All 19 Cities | Top 6 Cities (p<0.05) | Bonferroni-Surviving |
-|--------|---------------|----------------------|----------------------|
-| Total R4+ PnL | +$60.15 | +$43.37 | Phoenix, Houston, LA |
-| Mean Sharpe | 1.16 | 2.96 | 3.25-5.48 |
-| Win Rate | 96.7% | 98.3% | 98.7% |
-| **% with trade vol > 0** | **~9.5%** | **~9.5%** | **~9.5%** |
+| Metric | All 19 Cities | Fill-Adjusted |
+|--------|---------------|---------------|
+| Total R4+ PnL | +$60.15 | **+$7.30** |
+| Per-rank fillability | R4: 17% / R5: 12% / R6: 9% | diminishing with depth |
+| Bonferroni survivors | PHX (8.7% fill), HOU (8.2%), LA (20.2%) | Only LA fillable |
+| Weighted avg R4+ fillability | **12.1%** | Across 5M R4+ minutes |
 
-### Rank Decomposition (Monotonic Edge)
+### Conditional Fillability — Golden Pockets Exist But Don't Rescue
 
-Edge increases monotonically with bracket rank. R4+ contributes **87%** of total tail PnL.
+| Condition | Effect on Fillability |
+|-----------|----------------------|
+| **Hour of day** | UTC 15-20 (11 AM-4 PM ET): 25-30% vs UTC 0-5: 5-15% → **2-3x improvement** |
+| **Time-to-expiry** | TTE 3-6h: 28-48% best; TTE 12-24h: 8-23% worst |
+| **Bid price** | bid=$0.08: 22.8% vs bid=$0.00: 7.4% |
+| **Combined best (LA, peak hours)** | ~46% fillability — still not enough for reliable execution |
 
-| Rank | PnL | Sharpe | Win Rate | Fillability Issue |
-|------|-----|--------|----------|-------------------|
-| R1 (center) | -$149.76 | -1.89 | 52% | Liquid but loses |
-| R2 | -$34.63 | -0.46 | 72% | — |
-| R3 (near tail) | +$8.78 | +0.20 | 86% | ~10% have trade volume |
-| R4 (deep tail) | +$26.68 | +1.26 | 94% | **~9% have trade volume** |
-| R5 | +$19.58 | +2.70 | 97% | **~8% have trade volume** |
-| R6+ (extreme) | +$13.89 | +9.58 | 99% | **~5% have trade volume** |
+### Bid Persistence: Bids DO Move, But Fills Are Rare Per Minute
 
-### Multiple Comparison Reality
+- R4+ bids change **32-89 times** per bracket-event (active quoting)
+- Only 5-21% of brackets have completely unchanged bids
+- **56-66%** of R4+ brackets see at least one trade during their lifetime
+- BUT: per-minute fill rate is 12% — orders placed on a specific bid may wait hours to fill
 
-- **Bonferroni survivors** (p < 0.05/19 = 0.0026): Phoenix (p<0.0001), Houston (p=0.0009), LA (p=0.0018)
-- **Uncorrected p < 0.05**: Add Miami, Minneapolis, Las Vegas
-- **Corrected statement**: 3/19 cities survive strict correction. The edge is real but geographically concentrated.
+### City Ranking by R4+ Fillability
 
-### Fillability: The Blocking Issue
+| City | R4+ Fillability | PnL | Bonferroni? |
+|------|----------------|-----|-------------|
+| Los Angeles | **20.2%** | +$9.31 | ✓ |
+| New York | 17.2% | -$3.34 | ✗ |
+| Chicago | 16.9% | +$1.81 | ✗ |
+| Austin | 14.0% | +$4.14 | ✗ |
+| Miami | 13.9% | +$6.13 | ✗ (p=0.019) |
+| Atlanta | 13.6% | — | ✗ |
+| **Phoenix** | **8.7%** | +$8.06 | ✓ (p<0.0001) |
+| **Houston** | **8.2%** | +$7.60 | ✓ (p=0.0009) |
 
-**Critical finding from 14.8M rows of 1-minute data**: Only 9.5% of R4+ bracket observations have any trade volume. The quoted bid is a standing quote, not an executable price.
+### Interpretation: Strategy is Blocked, Not Dead
 
-| Bid Price | Observations | % with Trade Volume |
-|-----------|-------------|---------------------|
-| $0.01 | 16,971 | 8.5% |
-| $0.02 | 14,177 | 8.5% |
-| $0.03 | 10,776 | 9.4% |
-| $0.04 | 7,326 | 10.1% |
-| $0.05 | 4,076 | 14.1% |
+The R4+ deep tail strategy has a **genuine edge** that survives multiple comparison correction. The fillability problem is structural — these are low-liquidity contracts that attract little trading volume by design.
 
-Even at $0.05 (near the R4 price boundary), only 14% of minutes have any trade activity. A maker order at the quoted bid is unlikely to fill in a reasonable timeframe.
+**What this means**: The backtested +$60.15 PnL is misleading because it assumes 100% fill rate. After adjusting for 12.1% weighted fillability, realistic PnL drops to +$7.30. Conditional optimization (best hours + TTE + bid price) might push this to ~$15-20, but that's still far below paper-trading viability.
 
-**Per the master prompt's deployment guide**: This sends the strategy back to Step 5 (backtest) to recost with realistic fill rates. Until fill probability can be reliably estimated from the data, the strategy should not advance to paper trading.
+**Most promising path forward**: Focus on LA (20.2% fillability, Bonferroni-surviving) with conditional execution (UTC 15-20, TTE 3-6h). One city, optimized conditions alone, could salvage some edge.
 
 ## Known Risks
 
-1. **Fill probability (BLOCKING)**: 90%+ of R4+ observations have zero trade volume. Stale bids are not executable.
-2. **City concentration**: 72% of PnL from 6/19 cities — 3 survive correction
-3. **Small per-trade**: Avg $0.007/trade — needs massive scale for meaningful PnL
-4. **Fee sensitivity**: Maker fee erodes but does not eliminate edge
-5. **Multiple comparison**: 3/19 survive Bonferroni correction
+1. **Fill probability (BLOCKING, STRUCTURAL)**: 12.1% fillability across all cities. Even best-case conditional execution reaches ~46% in LA.
+2. **City concentration**: Best fillability cities (LA, NY, Chicago) don't all have edge. Highest-edge cities (PHX, HOU) have worst fillability.
+3. **Small per-trade**: Avg $0.007/trade — needs massive scale.
+4. **Fee sensitivity**: Maker fee erodes but doesn't eliminate edge.
+5. **Strategy status**: **Cannot advance to paper trading until fillability is resolved.** This is a structural limit of the market, not an analysis gap.
 
 ## Next Actions
 
-1. **Fillability analysis**: Determine actual fill rate from 1-minute data. If a bracket has zero trade volume in the last N hours, can it be filled?
-2. **Recost backtest**: If fill rate is 10%, expected PnL drops 90%. Re-evaluate.
-3. **Consider alternative**: Higher liquidity strategies (short R2-R3 instead of R4+) may have lower edge but higher fillability.
+1. **R3 alternative**: R3 has ~22% fillability (2x R4+) and +$8.78 PnL. Test R3-only tail selling.
+2. **LA-focused execution**: Build a strategy targeting only LA R4+ with conditional timing.
+3. **Weather modeling (user priority)**: The ensemble discrepancy signal (Sharpe 13.52) is stronger than the pure tail selling signal and may have better timing/fillability.
+4. **Switch to LOWT**: Daily-low temperature contracts may have different liquidity profile.

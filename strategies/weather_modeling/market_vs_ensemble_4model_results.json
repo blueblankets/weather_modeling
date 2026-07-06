@@ -1,0 +1,115 @@
+{
+  "n_cities": 13,
+  "n_events": 2128,
+  "market_mae": 1.608,
+  "ridge4_mae": 1.889,
+  "ridge4_advantage_mean": -0.282,
+  "ridge4_advantage_pvalue": 0.0,
+  "ridge4_advantage_pct_positive": 53.1,
+  "per_city": [
+    {
+      "city": "Atlanta",
+      "market_mae": 1.764,
+      "ridge4_mae": 1.373,
+      "improvement_pct": 22.1,
+      "p_value": 0.0181,
+      "n": 144
+    },
+    {
+      "city": "Boston",
+      "market_mae": 1.976,
+      "ridge4_mae": 1.522,
+      "improvement_pct": 22.9,
+      "p_value": 0.007,
+      "n": 143
+    },
+    {
+      "city": "Chicago",
+      "market_mae": 1.646,
+      "ridge4_mae": 2.526,
+      "improvement_pct": -53.5,
+      "p_value": 0.0,
+      "n": 178
+    },
+    {
+      "city": "Denver",
+      "market_mae": 1.938,
+      "ridge4_mae": 3.095,
+      "improvement_pct": -59.7,
+      "p_value": 0.0008,
+      "n": 178
+    },
+    {
+      "city": "Houston",
+      "market_mae": 1.31,
+      "ridge4_mae": 1.532,
+      "improvement_pct": -16.9,
+      "p_value": 0.2131,
+      "n": 137
+    },
+    {
+      "city": "Los Angeles",
+      "market_mae": 1.534,
+      "ridge4_mae": 0.974,
+      "improvement_pct": 36.5,
+      "p_value": 0.0002,
+      "n": 178
+    },
+    {
+      "city": "Miami",
+      "market_mae": 1.18,
+      "ridge4_mae": 1.019,
+      "improvement_pct": 13.6,
+      "p_value": 0.2047,
+      "n": 178
+    },
+    {
+      "city": "New York City",
+      "market_mae": 1.674,
+      "ridge4_mae": 1.778,
+      "improvement_pct": -6.2,
+      "p_value": 0.5043,
+      "n": 178
+    },
+    {
+      "city": "Philadelphia",
+      "market_mae": 1.629,
+      "ridge4_mae": 1.912,
+      "improvement_pct": -17.3,
+      "p_value": 0.1359,
+      "n": 178
+    },
+    {
+      "city": "Phoenix",
+      "market_mae": 1.076,
+      "ridge4_mae": 1.422,
+      "improvement_pct": -32.1,
+      "p_value": 0.0352,
+      "n": 144
+    },
+    {
+      "city": "San Francisco",
+      "market_mae": 1.779,
+      "ridge4_mae": 2.246,
+      "improvement_pct": -26.2,
+      "p_value": 0.0063,
+      "n": 165
+    },
+    {
+      "city": "Seattle",
+      "market_mae": 1.506,
+      "ridge4_mae": 2.939,
+      "improvement_pct": -95.1,
+      "p_value": 0.0,
+      "n": 165
+    },
+    {
+      "city": "Washington DC",
+      "market_mae": 1.846,
+      "ridge4_mae": 1.991,
+      "improvement_pct": -7.9,
+      "p_value": 0.5419,
+      "n": 162
+    }
+  ]
+}

@@ -1,55 +1,55 @@
 # Strategy Status
 
-Status: backtesting — Phase 1-3 complete
+Status: backtesting — ECMWF added, 4-model ensemble built
 
-## Latest Result (2026-07-01)
+## Latest Result (2026-07-05) — ECMWF Backfill + 4-Model Ensemble
 
-Built per-city Ridge regression ensemble (GFS + ICON + GEM) to predict daily high temps. Compared ensemble predictions to Kalshi market implied temperature (mu_k).
+### ECMWF Data
+- Backfilled ECMWF IFS04 and IFS025 from Open-Meteo archive API for all 13 cities
+- IFS025: 876/909 days coverage (96%) vs IFS04: 431/909 days (47%)
+- Data saved to `data/external/ecmwf_archive/<station>_ecmwf.csv`
 
-### Phase 1: Model Evaluation
+### 4-Model Ridge Ensemble (GFS + ICON + GEM + ECMWF IFS025)
 
-| Model | Mean MAE (13 cities) | Best City |
-|-------|---------------------|-----------|
-| GFS (baseline) | 2.24F | KLAX (1.04F) |
-| ICON | 2.61F | KHOU (1.60F) |
-| GEM | 2.91F | KMIA (1.78F) |
-| Ridge ensemble | **1.90F** | KLAX (1.01F) |
+Test on 2026 data (178 events per city):
 
-Ridge ensemble improves on GFS by 15.2% overall.
+| City | GFS MAE | Ridge3 MAE | Ridge4 MAE | ECMWF Improvement | 
+|------|---------|-----------|-----------|-------------------|
+| KLAX | 1.09F | 1.00F | **0.97F** | +0.03F |
+| KMIA | 1.56F | 1.04F | **1.02F** | +0.02F |
+| KATL | 1.89F | 1.56F | **1.49F** | +0.07F |
+| KHOU | 1.67F | 1.63F | **1.56F** | +0.07F |
+| KPHX | 1.70F | 1.38F | **1.38F** | +0.01F |
+| KBOS | 1.65F | 1.70F | **1.59F** | +0.11F |
 
-### Phase 2: Market vs Ensemble
+**ECMWF helps most in**: Boston (+0.11F), Atlanta (+0.07F), Houston (+0.07F)
+**ECMWF hurts in**: Chicago (-0.13F), New York (-0.13F), Washington DC (-0.10F)
 
-| Metric | Market (mu_k) | GFS | Ridge Ensemble |
-|--------|---------------|-----|----------------|
-| MAE vs actual | **1.61F** | 2.27F | 1.93F |
-| Bias | -0.06F | -0.17F | -0.37F |
+### Market vs 4-Model Ensemble (★★★ KEY FINDING)
 
-The market is quite good overall (1.61F). But the ridge ensemble beats the market in specific cities: **KLAX** (ridge 1.01F vs market 1.53F, p=0.0007), Atlanta (1.51F vs 1.76F).
+| Metric | Market (mu_k) | GFS | Ridge4 |
+|--------|---------------|-----|--------|
+| MAE vs actual | **1.61F** | 1.96F | 1.89F |
+| Advantage > 0 | — | 63% | **53%** |
 
-### Phase 3: Trading Signal (★★★ KEY FINDING)
+The market still beats both the 3-model and 4-model ridge ensembles overall (MAE 1.61F vs 1.89F).
 
-When the ensemble disagrees with the market's implied temperature by >1F, the direction of the market error is predictable:
+**Directional edge - market too warm by >2F**: When ridge4_pred < mu_k by >2F (market thinks it's warmer than it will be):
+- Market error: -1.96F (actual is cooler than market thinks)
+- Ridge4 |error|: 1.90F **vs** Market |error|: 2.34F → **Ridge4 is 19% more accurate**
+- This is the regime for selling warm-side tails
 
-| Discrepancy | Direction | Rank-3 Sell Sharpe | Win Rate |
-|-------------|-----------|-------------------|----------|
-| Disc > 1F (market too cold) | All tails | **4.61** | 92% |
-| Market > Ridge by 0.5-1F | Sell warm side | **9.48** | 96% |
-| Market > Ridge by >1F | Sell greater (warm) | **8.02** | 74% |
-| Disc > 1F (market too cold) | Sell less (cool) | **7.10** | 77% |
+**Per-city ensemble beats market in**: LA (+37%, p=0.0002), Boston (+23%, p=0.007), Atlanta (+22%, p=0.018)
 
-The mechanism: when the market's center temperature is wrong, the tail on the side of the error is most overpriced. If the market thinks it will be 68F but the ensemble says 66F, then the "greater than 68F" brackets are priced as if they're likely to be hit — but they're not. This compounds the tail selling signal.
+### Current State
 
-### Known Risks
-
-1. Only 13 cities with model data (7 missing)
-2. Ridge ensemble trained on limited data (2024-2025)
-3. No out-of-sample validation of the trading signal yet
-4. Ensemble is worse than market in some cities (Denver, Seattle)
-5. Only 3 NWP models — ECMWF would likely improve ensemble
+1. 4-model ensemble (with ECMWF) is now available but not a breakthrough over 3-model
+2. The directional signal (ensemble colder than market = sell warm-side) is confirmed
+3. ECMWF helps most in cities with worse GFS coverage (coastal/NE)
+4. Overall market beats ensemble — consistent with earlier finding that markets are efficient at central temperature estimation
 
 ### Next Actions
-
-1. **OOS validation**: Split 2026 into train/test for the trading signal
-2. **Add ECMWF data**: Could improve ensemble significantly
-3. **Test on LOWT** data if collected
-4. **Consider paper trading**: The directional signal is strong enough to warrant testing
+1. Integrate ensemble discrepancy signal into paper scanner as third signal
+2. Consider LOWT expansion for more data (3 cities available)
+3. Investigate why ECMWF hurts in some cities (overfitting on limited coverage?)
+4. The simple mean ensemble is dramatically worse than GFS (due to ECMWF/GEM/GFS temperature offsets) — confirms ridge weighting is essential

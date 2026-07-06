@@ -304,19 +304,103 @@ def evaluate_signals(series_ticker, event_ticker, ranked_brackets, city_vol_medi
                 "timestamp_utc": now.isoformat(),
             })
 
+    # -- Signal 3: Ensemble Discrepancy (significant cities only) --
+    if is_significant:
+        try:
+            ensemble_sigs = compute_ensemble_discrepancy_signal(
+                series_ticker, event_ticker, ranked_brackets
+            )
+            signals.extend(ensemble_sigs)
+            if ensemble_sigs:
+                print(f"      [SIGNAL] {len(ensemble_sigs)} ensemble discrepancy signals")
+        except Exception as e:
+            # Non-fatal: ensemble API may fail
+            pass
+
     return signals
 
 
-def estimate_mu_k(ranked_brackets):
-    """Estimate market-implied temperature mu_k from bracket midpoints."""
+# -- Signal 3: Ensemble Discrepancy --
+# Import the ensemble discrepancy signal module
+_ensemble_signal_module = None
+
+def _get_ensemble_signal_module():
+    global _ensemble_signal_module
+    if _ensemble_signal_module is not None:
+        return _ensemble_signal_module
+    try:
+        from scripts.execution.ensemble_discrepancy_signal import compute_ensemble_signal as ces
+        _ensemble_signal_module = ces
+        return ces
+    except ImportError as e:
+        print(f"  [ENSEMBLE] Import error: {e}")
+        return None
+    except Exception as e:
+        print(f"  [ENSEMBLE] Error: {e}")
+        return None
+
+
+def compute_ensemble_discrepancy_signal(series_ticker, event_ticker, ranked_brackets):
+    """Wrapper around ensemble_discrepancy_signal.compute_ensemble_signal."""
+    fn = _get_ensemble_signal_module()
+    if fn is None:
+        return []
+    try:
+        signals = fn(series_ticker, ranked_brackets)
+        # Fill in missing fields
+        city = SIGNIFICANT_CITIES.get(series_ticker, series_ticker)
+        now = datetime.now(timezone.utc)
+        for s in signals:
+            s['event_ticker'] = event_ticker
+            s['city'] = city
+            s['timestamp_utc'] = now.isoformat()
+        return signals
+    except Exception as e:
+        print(f"    [ENSEMBLE] Error computing signal: {e}")
+        return []
+
+
+def estimate_mu_k_from_brackets(ranked_brackets):
+    """Estimate market-implied temperature (mu_k) from ranked bracket prices.
+    
+    The bracket with highest midpoint (Rank 1) is the most likely bracket.
+    Extract strike info from ticker naming convention:
+      - Greater: KXHIGHTPHX-26JUL06-T72  → mu_k ≈ 72.5
+      - Between: KXHIGHTPHX-26JUL06-T68B72 → mu_k ≈ (68+72)/2 = 70
+      - Less: Some tickers use different convention
+    
+    Args:
+        ranked_brackets: list of bracket dicts sorted by midpoint descending
+    
+    Returns: mu_k (float) or None if can't determine
+    """
     if not ranked_brackets:
         return None
-    # R1 is the highest-midpoint bracket
-    # Try to parse temperature info from bracket ticker or sub_title
-    # The bracket is of form KXHIGHTPHX-26JUL06-T... but we need the strike values
-    # For now, use the midpoint as a proxy for implied probability
-    # This is a simplified approximation
-    return None  # Ensemble discrepancy requires model data — v2 enhancement
+    
+    # R1 = highest midpoint bracket = most likely
+    r1 = ranked_brackets[0]
+    ticker = r1.get('ticker', '')
+    if not ticker:
+        return None
+    
+    # Parse ticker: KXHIGHLAX-26JAN01-T68 (greater) or KXHIGHLAX-26JAN01-B67.5 (between)
+    try:
+        suffix = ticker.rsplit('-', 1)[-1]
+        
+        if suffix.startswith('B'):
+            # Between bracket: KXHIGHLAX-26JAN01-B67.5
+            # The center is the middle of the between range (+/−1F)
+            val = float(suffix[1:])
+            return val  # B67.5 means the bracket center is 67.5
+        
+        elif suffix.startswith('T'):
+            # Greater bracket: KXHIGHLAX-26JAN01-T68
+            val = float(suffix[1:])
+            return val + 0.5  # typical implied center for greater-than threshold
+        
+        return None
+    except (ValueError, IndexError):
+        return None
 
 
 # ---------------------------------------------------------------------------

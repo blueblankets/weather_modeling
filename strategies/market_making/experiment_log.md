@@ -62,7 +62,49 @@ Build a simulator that:
 4. Compares spread capture vs carry-to-settlement simulated PnL
 5. Models multi-bracket simultaneous quoting
 
-## 2026-07-06 — LOWT Fill Probability Model Completed
+## 2026-07-06 — KXHIGH Fill Probability Model Completed
+
+### Approach
+1. Built `scripts/research/kxhigh_fill_tracker.py`:
+   - Generalized from LOWT fill tracker, targets KXHIGH series for our 4 focus cities (ATL, BOS, DC, LAX)
+   - Same virtual limit order methodology: entry at bid+1tick, re-query after delay, check fill status
+   - Customized for KXHIGH's tighter spreads with `MIN_SPREAD_BPS = 20` threshold
+   - Configurable delay (default 60s for fast-moving KXHIGH), rounds, size
+
+2. Ran 15 rounds × 60s delay = 15 minutes of continuous collection
+   - 4 KXHIGH cities, ~12 brackets per snapshot
+   - 43 fill checks, 7 fills observed
+
+### Results
+
+**Fill Probability (within 60 seconds):**
+- Overall fill rate: 16.3% (7/43)
+- LAX: 25.0% — best KXHIGH city
+- BOS: 22.2% — solid
+- ATL: 14.3% — moderate
+- DC: 0.0% — no viable bracket entries at all
+
+**Critical Structural Discovery: 100bps Barrier**
+~70-75% of KXHIGH brackets have exactly 100bps spread. At this width:
+- bid+1tick == ask-1tick when mid ~0.50
+- No room for inside-spread price improvement
+- Maker entry must match best bid (no edge from rebate alone)
+
+**Inside-Spread vs Carry-to-Settlement (KXHIGH):**
+- Inside-spread: +$2.08 total, +$0.0462 mean, 55.6% win rate
+- Carry-to-settlement: -$40.41 total, -$0.1497 mean, 0.0% win rate
+
+### Key Insights
+1. KXHIGH maker strategy is structurally limited by the 100bps spread floor
+2. Where it works (200+bps brackets), fill rates are comparable to LOWT
+3. Carry-to-settlement is NEVER profitable on either market
+4. LAX remains the best city for maker fills across both markets
+5. Inside-spread PnL is much thinner on KXHIGH: +$0.046 vs +$0.425 on LOWT
+
+### Data Saved
+- `scripts/research/kxhigh_fill_tracker.py` — New KXHIGH fill tracking tool
+- `data/market_making/kxhigh_fill_tracking_20260706_061106.csv` — 43 fill check rows
+- `data/market_making/kxhigh_fill_analysis_summary_20260706_061106.json` — aggregated summary
 
 ### Approach
 1. Built `scripts/research/lowt_fill_tracker.py`:

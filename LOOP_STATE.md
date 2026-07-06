@@ -1,60 +1,60 @@
 # Loop State
 
-Date: 2026-07-06 (update 9)
+Date: 2026-07-06 (update 11)
 
 ## Current Objective
 
-Seasonal/rolling Ridge ensemble analysis completed — static Ridge confirmed as optimal.
-Paper trading executor fixed (dedup + settlement tracking). Next: per-city additive bias
-correction on GFS as simplest possible ensemble improvement.
+KXHIGH fill probability measured: 16.3% within 60s, but limited by 100bps spread barrier (~25-30% of brackets viable).
+LOWT fill probability validated previously: 19.9% within 120s, 82.3% win rate.
+Market making research progressing — Phase 4 (multi-bracket) in progress.
+2 paper trades (KATL + KDCA July 6) pending settlement expected July 7 UTC.
+Next: adverse selection modeling, or run fill tracking at different delays/times.
 
 ## Completed This Cycle
 
-### 1. Fixed Automated Signal Executor (Critical Bug)
-**Script**: `scripts/execution/automated_signal_executor.py` — Full rewrite
+### 1. KXHIGH Fill Probability Analysis
+**Script**: `scripts/research/kxhigh_fill_tracker.py` — New analysis
 
-Key fixes:
-- **Idempotency**: signal_file + event_ticker deduplication via processed_signals.json
-  Prevents re-trading the same event on every run (was placing 8+ duplicate trades)
-- **Settlement tracking**: fetches Kalshi API settlement status for open positions,
-  computes realized PnL on resolution, updates trade history + PnL summary
-- **State consolidation**: cleaned 8 duplicate trades down to 2 unique positions
-- **PnL fields**: added realized_pnl, settle_outcome, settle_time to trade records
+Generalized fill tracker from LOWT version. Ran 15 rounds × 60s = 15 min on 4 focus cities (ATL, BOS, DC, LAX).
 
-### 2. Seasonal & Rolling Ridge Ensemble Analysis
-**Script**: `scripts/research/seasonal_rolling_ridge.py`
+| Metric | Value |
+|--------|-------|
+| Overall fill rate (60s) | 16.3% (7/43) |
+| LAX fill rate | 25.0% (2/8) |
+| BOS fill rate | 22.2% (2/9) |
+| ATL fill rate | 14.3% (3/21) |
+| DC fill rate | 0.0% (0/5) |
+| Inside-spread win rate | 55.6% |
+| Carry-to-settlement win rate | 0.0% |
 
-Three experiments on 6 cities (KLAX, KBOS, KDCA, KATL, KSFO, KNYC):
+**Critical structural finding**: ~70-75% of KXHIGH brackets trade at exactly 100bps spreads.
+At 100bps and mid ~0.50, bid+1tick == ask-1tick — literally no room for inside-spread maker entry.
+The 1-tick improvement strategy is structurally blocked on most KXHIGH brackets.
 
-| Experiment | Static MAE | Alternative MAE | Delta |
-|------------|-----------|----------------|-------|
-| Seasonal Ridge (blended) | 1.653F | 1.671F | +0.018F (worse) |
-| Rolling Ridge (60-day) | 1.491F | 1.601F | +0.110F (worse) |
-| Prediction difference | — | 0.497F mean | 3.685F max |
+**Viable brackets** (200+bps spreads) are typically T-caps or brackets near temperature distribution edges.
+LAX has the most viable brackets; DC has none.
 
-**Key finding**: Neither seasonal nor rolling-window Ridge beats static 4-model Ridge.
-The existing `ridge_coefficients_4model.json` is confirmed optimal. Details:
-- Per-season coefficients are too noisy with only 2 years of training data (~180 days/season)
-- 60-day rolling window has too few observations for 4-parameter Ridge (30-50 valid days)
-- JJA-only models perform better in some cities (KLAX 0.634F, KDCA 1.358F) but only 27 test days
-- **Recommendation**: Static Ridge is sufficient. Revisit seasonal with 3+ years of data.
+### 2. Files Created/Updated
+- `scripts/research/kxhigh_fill_tracker.py` — New KXHIGH fill probability tracking tool
+- `data/market_making/kxhigh_fill_tracking_20260706_061106.csv` — 43 fill check rows
+- `data/market_making/kxhigh_fill_analysis_summary_20260706_061106.json` — Aggregated summary
+- `strategies/market_making/status.md` — Updated with KXHIGH findings + comparison table
+- `strategies/market_making/experiment_log.md` — Added KXHIGH experiment entry
+- `strategies/market_making/research_plan.md` — Updated Phase 4 status
+- `LOOP_STATE.md` — Updated
 
-### 3. Files Created/Updated
-- `scripts/research/seasonal_rolling_ridge.py` — New analysis pipeline
-- `reports/research/seasonal_rolling_ridge/` — Results CSV + seasonal coefficients
-- `strategies/weather_modeling/about.md` — Updated with seasonal/rolling findings
-- `strategies/weather_modeling/status.md` — New experiment logged
-- `scripts/execution/automated_signal_executor.py` — Rewritten with dedup + settlement
+### 3. Live System Status
+- Settlement check: KATL + KDCA July 6 not yet settled (still today's date UTC)
+- Live scan: KATL GFS-only signal, KDCA combined signal — both correctly deduplicated as existing orders
+- No new trades placed today
 
 ## Next Steps
 
-1. **Per-city additive bias on GFS** — simplest possible ensemble. Fit a per-city, per-month
-   additive correction to GFS predictions. Compare to 4-model Ridge. If competitive, it's
-   easier to maintain and deploy.
-2. **Monitor live signals** — check if KATL and KDCA July 6 signals pay out (settlement
-   expected July 7 UTC). This is the first live test of the combined signal.
-3. **Market making research** — per RESEARCH_DIRECTIONS.md priority #2. Ask user for
-   higher-frequency Kalshi data when weather modeling is exhausted/blocked.
+1. **Check July 7 settlement** — KATL and KDCA July 6 paper trades resolve tomorrow UTC.
+2. **Run KXHIGH fill tracking at longer delays** (120s, 300s) to compare fill-vs-time curves.
+3. **Model adverse selection risk** — do filled orders predict adverse price moves?
+4. **Spread forecasting** — predict when a KXHIGH bracket will widen beyond 100bps (making it viable).
+5. **Multi-bracket MM modeling** — YES side vs NO side simultaneous quoting.
 
 ## Blocker
-None. Research loop continues.
+None.

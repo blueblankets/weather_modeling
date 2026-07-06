@@ -40,9 +40,13 @@ careful inventory management.
 
 ## Phase 4: Multi-Bracket Market Making
 
-**Status**: Not started
+**Status**: In progress — KXHIGH fill probability measured
 
-1. Model YES-side vs NO-side simultaneous quoting
+1. ✅ Extend fill tracking to KXHIGH (tighter spreads, lower fill rates) — DONE
+   - Built `scripts/research/kxhigh_fill_tracker.py`
+   - Ran 15 rounds × 60s on 4 focus cities (ATL, BOS, DC, LAX)
+   - Found: 16.3% fill rate, but only 25-30% of brackets are viable due to 100bps barrier
+2. Model YES-side vs NO-side simultaneous quoting
 2. Test bracket pair hedging (e.g., buy rank 3, sell rank 2)
 3. Estimate capacity across multiple brackets
 4. Model stale-quote risk during fast markets

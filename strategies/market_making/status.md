@@ -1,13 +1,61 @@
 # Strategy Status
 
-Status: researching — fill probability model built and validated on LOWT
+Status: researching — LOWT fill probability validated; KXHIGH fill probability measured
 
-## Latest Result (2026-07-06) — LOWT Fill Probability Analysis
+## Latest Result (2026-07-06) — KXHIGH Fill Probability Analysis
 
 ### Key Finding
-The inside-spread maker strategy is validated on LOWT brackets. **~20% of virtual limit orders fill within 2 minutes**, and the strategy shows consistently positive expected PnL. Carry-to-settlement is confirmed NOT viable on LOWT.
+The inside-spread maker strategy has **limited viability on KXHIGH** due to structural spread tightness. Most KXHIGH brackets across all 4 focus cities trade at exactly 100bps spreads, which leaves NO room for a 1-tick inside spread maker entry (bid+1tick >= ask-1tick). Only brackets with 200+bps spreads are viable for maker entry, and those are a minority.
 
-### Fill Probability Model (15 rounds × 120s, LOWT KXLOWTLAX/CHI/SFO)
+**Overall KXHIGH fill rate: 16.3% (7/43) within 60 seconds** — comparable to LOWT's 19.9% within 120s, but on a much smaller set of viable brackets.
+
+### KXHIGH Fill Probability (15 rounds × 60s, 4 focus cities)
+| Metric | Value |
+|--------|-------|
+| Total fill checks | 43 |
+| Fills within 60s | 7 (16.3%) |
+| Inside-spread viable brackets (/snapshot) | ~3-4 of ~12 (25-30%) |
+| Fill type: no_fill | 36 (83.7%) |
+| Fill type: likely_full | 7 (16.3%) |
+
+### Per-City Fill Rates (KXHIGH, 60s delay)
+| City | Series | Checks | Fills | Fill Rate | Notes |
+|------|--------|--------|-------|-----------|-------|
+| LA | KXHIGHLAX | 8 | 2 | 25.0% | Best KXHIGH fill rate |
+| Boston | KXHIGHTBOS | 9 | 2 | 22.2% | Solid |
+| Atlanta | KXHIGHTATL | 21 | 3 | 14.3% | Most checkable brackets |
+| DC | KXHIGHTDC | 5 | 0 | 0.0% | 100bps brackets, never enough spread |
+
+### Structural Issue: 100bps Barrier
+**100bps spread = bid+1tick == ask-1tick** for most brackets when mid ~0.50.
+This means there is literally no room to improve the best bid by 1 tick.
+Maker entry must match the existing best bid (no price improvement), which
+eliminates the maker edge.
+
+Viable brackets (200+ bps) are typically:
+- T caps (close to 0 or 1.00, wider spread)
+- Brackets near the edges of the temperature distribution
+- At-the-money brackets with active two-sided markets
+
+### Key Insights
+1. **KXHIGH maker strategy is structurally limited**: ~70-75% of brackets have 100bps spreads with zero inside room
+2. **Where it works, it's comparable to LOWT**: 16.3% fill rate vs 19.9% for LOWT (LOWT has wider delays though)
+3. **Carry-to-settlement is NEVER profitable**: 0/270 observations positive on KXHIGH too — mid always below ask
+4. **Inside-spread PnL is positive but thin**: +$0.046 mean per bracket, 55.6% win rate (vs LOWT: +$0.425, 82.3%)
+5. **LAX is the best KXHIGH city for maker fills**: consistent with LOWT findings
+6. **DC is the worst**: all brackets at 100bps, zero viable inside entries
+
+### Comparison: KXHIGH vs LOWT
+| Dimension | LOWT | KXHIGH |
+|-----------|------|--------|
+| Typical spread | 300-3300bps | 100-500bps |
+| Inside-room brackets | ~80% | ~25-30% |
+| Fill rate (viable brackets) | 19.9% (120s) | 16.3% (60s) |
+| Inside-spread mean PnL | +$0.425 | +$0.046 |
+| Inside-spread win rate | 82.3% | 55.6% |
+
+## LOWT Fill Probability (Previous Result — 2026-07-06)
+### Fill Probability Model (15 rounds × 120s, KXLOWTLAX/CHI/SFO)
 | Metric | Value |
 |--------|-------|
 | Total fill checks | 136 |
@@ -15,61 +63,24 @@ The inside-spread maker strategy is validated on LOWT brackets. **~20% of virtua
 | Fill type: no_fill | 109 (80.1%) |
 | Fill type: likely_full | 27 (19.9%) |
 
-### Per-City Fill Rates (120s delay)
-| City | Checks | Fills | Fill Rate |
-|------|--------|-------|-----------|
-| KXLOWTLAX | 56 | 14 | 25.0% |
-| KXLOWTCHI | 48 | 10 | 20.8% |
-| KXLOWTSFO | 32 | 3 | 9.4% |
-
-### Fill Rate by Spread Tier
-| Spread Tier | Checks | Fills | Fill Rate |
-|-------------|--------|-------|-----------|
-| 0-300bps | 46 | 4 | 8.7% |
-| 301-500bps | 26 | 5 | 19.2% |
-| 501-1000bps | 36 | 14 | 38.9% |
-| 1000+bps | 28 | 4 | 14.3% |
-
-### Best Brackets for Fill Rate (120s)
-| Bracket | Fill Rate | Notes |
-|---------|-----------|-------|
-| KXLOWTLAX-26JUL06-T63 | 42.9% (6/14) | T63 cap, 800bps spread |
-| KXLOWTLAX-26JUL06-B62.5 | 35.7% (5/14) | 1800bps spread |
-| KXLOWTCHI-26JUL05-B66.5 | 25.0% (3/12) | 300bps spread |
-| KXLOWTCHI-26JUL06-T67 | 21.4% (3/14) | 700bps spread |
-| KXLOWTLAX-26JUL06-B56.5 | 16.7% (2/12) | 500bps spread |
-
 ### Inside-Spread vs Carry-to-Settlement (LOWT)
 | Strategy | Obs | Mean PnL | Positive | Total PnL |
 |----------|-----|----------|----------|-----------|
 | Inside Spread (maker→taker) | 147 | +$0.4251 | 82.3% | +$62.49 |
 | Carry to Settlement (taker→hold) | 302 | -$0.2622 | 0.0% | -$79.17 |
 
-### Key Insights
-1. **Inside-spread is structurally profitable**: 82.3% of brackets show positive per-contract PnL
-2. **Carry-to-settlement is NEVER profitable**: 0/302 observations positive — mid is always below ask
-3. **Fill rates are highest at 500-1000bps**: The Goldilocks zone for LOWT — wide enough for fills, not too wide for near-zero probability
-4. **LAX fills best**: 25% within 2 min vs 9.4% for SFO
-5. **Maker costs are negligible**: Entry (rebate + rebate) costs ~$0.005-$0.04 for 10 contracts vs $0.03-$0.12 exit taker fees
-6. **No market crossing required**: 100% of fills were "likely_full" (bid crossed or level disappeared) — no partial fills detected in this run
-
-## Backtest Summary (Historical Spread Capture, 1-min data)
-### Null Simulation
-- Self-cross spread capture (taker): Mostly unprofitable after fees
-- Maker approach (collect rebate, exit as maker): Positive on most brackets
-- **Key**: The edge comes from maker rebate + waiting for the inside spread to converge
-
 ## Known Risks and Limitations
-1. **Liquidity illusion**: Depth may disappear when actual orders are placed
-2. **Adverse selection**: Informed traders may take the other side of naive MM quotes — 20% fill rate suggests some adverse selection risk
-3. **Competition**: Other market makers may tighten spreads below viability
-4. **API rate limits**: 3 requests/s limits continuous collection frequency
-5. **No historical depth**: Cannot backtest depth-based strategies on historical data
-6. **Fill rate is time-dependent**: Overnight (UTC 0-4) vs daytime may differ significantly
+1. **100bps spread barrier**: On KXHIGH, most brackets have exactly 100bps spreads, making 1-tick inside spread impossible. This is a structural issue, not a data artifact.
+2. **Adverse selection**: LOWT's 20% fill rate suggests informed traders may be taking the other side. KXHIGH is even tighter.
+3. **Competition**: Spreads at 100bps are at the minimum tick — this is the spread floor. No room for further tightening.
+4. **API rate limits**: 3 requests/s limits continuous collection frequency.
+5. **Fill rate is time-dependent**: Overnight (UTC 0-4) vs daytime may differ significantly.
+6. **Sample size**: KXHIGH fill tracking only has 43 checks so far — needs more runs.
+7. **LOWT has 4x better PnL per fill**: +$0.425 vs +$0.046 per bracket.
 
 ## Next Actions
-1. Run fill probability tests at different delays (30s, 60s, 120s, 300s) to model fill-vs-time curve
-2. Model adverse selection risk — do filled orders tend to precede adverse price moves?
-3. Multi-bracket MM: YES side vs NO side simultaneously
-4. Extend fill tracking to KXHIGH (tighter spreads, potentially lower fill rates)
-5. Add bid/ask spread forecasting to time entries
+1. **Run KXHIGH fill tracking at different delays** (120s, 300s) to compare fill-vs-time curves
+2. **Model adverse selection risk** — do filled orders predict adverse price moves?
+3. **Multi-bracket MM**: YES side vs NO side simultaneously (especially on KXHIGH with inside-room brackets)
+4. **Spread forecasting**: Build a model to predict when a bracket will have >100bps spread (making it viable for maker entry)
+5. **Add KXHIGH at different times of day** — spreads may widen during US afternoon/morning volatility

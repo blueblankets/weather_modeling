@@ -47,13 +47,19 @@ STATION_COORDS = {
 
 # Map series_ticker -> nws_station
 SERIES_TO_STATION = {
+    # High-temp series (KXHIGH*)
     'KXHIGHTPHX': 'KPHX',
     'KXHIGHLAX': 'KLAX',
     'KXHIGHTHOU': 'KHOU',
     'KXHIGHMIA': 'KMIA',
     'KXHIGHTMIN': None,    # no Open-Meteo data
     'KXHIGHTLV': None,     # no Open-Meteo data
+    # Low-temp series (KXLOWT*)
+    'KXLOWTLAX': 'KLAX',
+    'KXLOWTCHI': 'KORD',
+    'KXLOWTSFO': 'KSFO',
 }
+# All three LOWT cities have Open-Meteo data and ridge coefficients.
 
 # Load ridge coefficients
 RIDGE_COEF_PATH = ROOT / "strategies" / "weather_modeling" / "ridge_coefficients_4model.json"

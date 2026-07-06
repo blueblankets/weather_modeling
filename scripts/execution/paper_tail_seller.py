@@ -329,6 +329,11 @@ def _get_ensemble_signal_module():
     if _ensemble_signal_module is not None:
         return _ensemble_signal_module
     try:
+        # Add project root to sys.path for local imports
+        import sys as _sys
+        _root = str(ROOT)
+        if _root not in _sys.path:
+            _sys.path.insert(0, _root)
         from scripts.execution.ensemble_discrepancy_signal import compute_ensemble_signal as ces
         _ensemble_signal_module = ces
         return ces

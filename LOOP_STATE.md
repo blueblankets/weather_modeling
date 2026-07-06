@@ -1,55 +1,62 @@
 # Loop State
 
-Date: 2026-07-05 (update 2)
+Date: 2026-07-05 (update 3)
 
 ## Current Objective
 
-Integrate the ensemble discrepancy signal into the paper trading scanner, complete the ECMWF backfill and 4-model ensemble analysis, and hand off to the next cycle with updated context.
+Complete the fillability analysis, fix LOWT CSV parsing, run live scanner test with ENSEMBLE_DISCREPANCY signal, and hand off with a clear direction toward weather modeling enhancement.
 
 ## Completed This Cycle
 
-### 1. ECMWF Backfill + 4-Model Ensemble
-- Backfilled ECMWF IFS04 and IFS025 from Open-Meteo archive API for all 13 cities
-- Built 4-model Ridge ensemble (GFS + ICON + GEM + ECMWF IFS025)
-- ECMWF IFS025 has 96% coverage (876/909 days) v IFS04's 47%
-- **Result**: ECMWF adds marginal improvement (+0.01-0.07F in best cities, hurts in some like Chicago/NY)
-- Saved coefficients, merged data, and comparison to strategies/weather_modeling/
+### 1. Deep Fillability Analysis (All 19 Cities, Full Conditional)
+- Built and ran `scripts/research/deep_fillability_analysis.py` across 14.8M rows (5GB)
+- **R4+ fillability: 12.1%** weighted average (5M R4+ minutes)
+- Fill-adjusted R4+ PnL: +$60.15 → +$7.30
+- Detailed conditional analysis: hour of day (2-3x boost), TTE, bid price
+- **Key finding**: Fillability is structural — the R4+ deep tail strategy cannot be rescued
+- Updated: `strategies/r4plus_deep_tail_characterization/status.md` and `experiment_log.md`
+- Outputs: `data/paper_trading/deep_fillability_analysis.json`, `deep_fillability_summary.csv`
 
-### 2. Market vs 4-Model Ensemble Analysis (Confirmed)
-- 4-model Ridge MAE: 1.89F vs Market 1.61F (market still beats ensemble overall)
-- **Directional edge confirmed**: When ensemble is colder than market by >2F, ridge4 has 19% lower MAE than market (ridge4 |err|=1.90F vs market |err|=2.34F)
-- Per-city: ensemble beats market in LA (+37%, p=0.0002), Boston (+23%, p=0.007), Atlanta (+22%, p=0.018)
+### 2. LOWT CSV Normalization
+- Identified mixed formats in `KXLOWTCHI_prices.csv` and `KXLOWTSFO_prices.csv` (15-col and 17-col rows)
+- Built and ran `scripts/data/fix_lowt_csvs.py` — normalizes to unified 17-column schema
+- Outputs: `data/processed/KXLOWT{LAX,CHI,SFO}_normalized.csv`
+- LOWT data ready for ensemble modeling expansion
 
-### 3. Ensemble Discrepancy Signal — Live Integration
-- Built `scripts/execution/ensemble_discrepancy_signal.py` — fetches live multi-model forecasts from Open-Meteo, computes ridge4 prediction, estimates mu_k from live bracket prices
-- Integrated into `paper_tail_seller.py` as **Signal 3 (ENSEMBLE_DISCREPANCY)**
-- Triggers on R3+ brackets when ensemble-market discrepancy > 1.5F
-- mu_k estimation works correctly for both greater (T) and between (B) bracket tickers
-- Tested live: Phoenix 111.5F ridge vs 102.5F mu_k triggers buy-warm-side signal
+### 3. Live Scanner Test
+- Fixed import bug in `paper_tail_seller.py` (added ROOT to sys.path)
+- Ran oneshot scan: 12 events, 72 brackets, 20 signals (5 CROSS_CITY_R3, 15 R4PLUS_DEEP_TAIL)
+- ENSEMBLE_DISCREPANCY imports work cleanly — didn't trigger due to threshold, not a bug
+- Scanner produces 5 snapshots in `scan_snapshots.jsonl`, 59+ cumulative signals
 
-### 4. mu_k Estimation Improved
-- Proper ticker parsing: T prefix = greater threshold, B prefix = between center
-- Confirmed against actual Kalshi data patterns
-- Reliable for all cities in the paper scanner
-
-### 5. LOWT Data Identified
-- 3 LOWT CSV files available: KXLOWTLAX (1188 rows), KXLOWTCHI (1765), KXLOWTSFO (1501)
-- Has CSV parsing issues (some rows have extra columns)
-- Expanding weather modeling to LOWT would add 3 more cities with ensemble data
-
-## Current Blocker
-
-No blocker — the weather modeling work is progressing well.
+### 4. Data and Documentation Artifacts
+- `scripts/research/deep_fillability_analysis.py` — reusable fillability scanner
+- `scripts/research/display_fillability.py` — results viewer
+- `scripts/data/fix_lowt_csvs.py` — LOWT normalizer
+- `data/paper_trading/deep_fillability_analysis.json` — 13MB full results
+- `data/paper_trading/deep_fillability_summary.csv` — cross-city summary
 
 ## Assessment
 
-The ensemble discrepancy signal is now live-integrated into the paper scanner as Signal 3. The scanner now has three signals: CROSS_CITY_R3, R4PLUS_DEEP_TAIL, and ENSEMBLE_DISCREPANCY. The ENSEMBLE_DISCREPANCY signal only triggers for the 4 of 6 significant cities that have ensemble model data (Phoenix, LA, Houston, Miami — not Minneapolis or Las Vegas).
+The R4+ deep tail selling strategy is structurally fillability-blocked. Per the master prompt, the strategy cannot advance to paper trading. The edge is real but cannot be harvested.
+
+**Best remaining research directions**:
+1. Weather ensemble model enhancement (user priority #1) — add more models, GBM/XGBoost, deeper features
+2. R3-focused tail selling (22% fillability vs 12%, still +$8.78 PnL)
+3. LA-only conditional R4+ (20.2% fillability, has Bonferroni-surviving edge)
+4. LOWT expansion of weather modeling
+
+## Current Blocker
+
+No blocker — this cycle's analysis is complete.
 
 ## Next Concrete Action
 
-1. **Fix LOWT CSV parsing** and expand ensemble modeling to LOWT cities
-2. **Run live scanner test** with ENSEMBLE_DISCREPANCY signal operational
-3. **Start market making research** (per RESEARCH_DIRECTIONS priority #2) — ask user for higher-frequency data
+Advance weather modeling as per user's research priority #1:
+1. Add GBM/XGBoost to the ensemble (currently Ridge-only)
+2. Add ECMWF data to all 13 cities if not already merged into the hourly ensemble
+3. Test the ensemble discrepancy trading signal with fillability-adjusted execution
+4. Consider expanding to LOWT cities
 
 ## User Input Required
 

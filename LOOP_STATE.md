@@ -1,41 +1,50 @@
 # Loop State
 
-Date: 2026-07-05 (Run 7)
+Date: 2026-07-05
 
-## Completed This Cycle (Run 7)
+## Current Objective
+
+Evaluate whether any strategy in the repository is operationally viable enough to advance toward paper trading, given the fillability constraint discovered in the R4+ analysis.
+
+## Completed Work
 
 ### R4+ Deep Tail Characterization
-- Analyzed all 19 cities (14.8M rows of merged 1-minute data)
-- **Confirmed monotonic edge**: R1 loses money (-$149.76), R4+ makes +$60.15 (87% of total tail PnL)
-- Edge increases with rank: R4 (Sharpe 1.26) → R5 (2.70) → R6+ (9.58)
-- **Critical finding**: Only 6/19 cities significant (Phoenix, Houston, LA, Miami, Minneapolis, Vegas)
-- City concentration: 72% of PnL from top 6 cities — warm/desert climates dominate
-- Time-to-expiry: edge present at all intraday TTE windows, strongest 6-12h out
-- **Major risk**: R4+ brackets have median trade volume = 0 across all 19 cities — fillability unvalidated
-- Script: `scripts/research/r4plus_deep_tail_characterization.py`
-- Reports: `reports/research/r4plus_characterization/`
-- Strategy folder: `strategies/r4plus_deep_tail_characterization/`
+- Monotonic rank edge confirmed across 19 cities (14.8M rows of 1-minute data)
+- R4+ contributes 87% of tail PnL
+- 3/19 cities survive Bonferroni correction (Phoenix, Houston, LA)
+- **Critical blocker**: 90%+ of R4+ bracket observations have zero trade volume — quoted bids are stale and likely unfillable
 
-## Research State Assessment
+### Intraday Execution Timing
+- Best-spread hours (3-5, 8-9, 13-14 UTC) show 5.1x PnL improvement over worst
+- R4+ dominates R3 (93% vs 7% of PnL)
+- Weekday edge (Sharpe 0.59) > weekend (Sharpe 0.29)
 
-### Cross-City Tail Selling (strategies/cross_city_validation/)
-- Status: **validated** — Sharpe ~5 OOS across 20 cities
+### Paper Trading System (Built by Kanban Worker)
+- `scripts/execution/paper_tail_seller.py` — real-time scanner operational, 3 live runs done, 59 paper trades logged
+- Deployment-blocked by fillability finding
 
-### Weather Modeling (strategies/weather_modeling/)
-- Status: **backtesting — Phase 1-3 complete**
-- Ridge ensemble beats market in some cities; ensemble discrepancy signal is strong
+## Assessment Per Master Prompt
 
-### R4+ Deep Tail Characterization (strategies/r4plus_deep_tail_characterization/)
-- Status: **backtesting — characterization complete**
-- Edge confirmed but concentrated in 6/19 cities; fillability is the #1 risk
+The R4+ deep tail strategy fails the robustness checks for advancing to paper trading:
+
+1. **Placebo test not passed**: The 90% zero-volume observation is effectively a natural placebo — if the trades can't be filled, the backtest PnL is imaginary.
+2. **Cost model not validated**: Realistic fill costs (slippage from trying to hit stale bids) would dramatically change the PnL picture.
+3. **Exit criteria not met**: The strategy cannot be marked "validated" until fillability is resolved.
 
 ## Current Blocker
-None. R4+ characterization is complete.
 
-## Next Actions
-1. **Paper trading system build**: Now that R4+ deep tail edge is characterized (3 strategies worth combining), build a real-time signal scanner and paper trading system to:
-   - Verify fillability of R4+ bracket bids
-   - Operaify the combined signals (cross-city R3 low-vol + R4+ deep tail + ensemble discrepancy)
-   - Start the 30-trade/14-day paper trading clock
-2. **LOWT expansion**: Check if same pattern holds for daily low temperature contracts
-3. **Fill probability analysis**: Deeper investigation of when R4+ bids actually fill
+Fillability. The strategy backtests well but the assumption that quoted bids are executable is false for the majority of R4+ brackets. Without resolving this, the strategy is research, not deployment-ready.
+
+## Next Concrete Action
+
+Run a proper fillability analysis on the merged 1-minute data to determine:
+1. For each bracket, what fraction of minutes with a given bid price result in a trade at or near that price?
+2. How long does a stale bid persist before it updates?
+3. Is there a subset of brackets (by city, time-to-expiry, time of day, price level) where fillability is meaningfully higher?
+4. If fill rate is ~10%, what happens to the strategy PnL after adjusting for expected wait time and partial fills?
+
+Only then decide whether the strategy can advance to paper trading.
+
+## User Input Required
+
+No — this analysis can be run on existing data.

@@ -1,0 +1,50 @@
+{
+  "1": {
+    "n": 48,
+    "pct_with_volume": 100.0,
+    "pct_with_volume_24h": 100.0,
+    "median_volume": 5246,
+    "median_volume_24h": 5209,
+    "median_yes_bid": 0.81
+  },
+  "2": {
+    "n": 48,
+    "pct_with_volume": 100.0,
+    "pct_with_volume_24h": 100.0,
+    "median_volume": 1993,
+    "median_volume_24h": 1598,
+    "median_yes_bid": 0.075
+  },
+  "3": {
+    "n": 48,
+    "pct_with_volume": 100.0,
+    "pct_with_volume_24h": 100.0,
+    "median_volume": 3333,
+    "median_volume_24h": 3264,
+    "median_yes_bid": 0.035
+  },
+  "4": {
+    "n": 48,
+    "pct_with_volume": 100.0,
+    "pct_with_volume_24h": 100.0,
+    "median_volume": 6049,
+    "median_volume_24h": 5685,
+    "median_yes_bid": 0.005
+  },
+  "5": {
+    "n": 48,
+    "pct_with_volume": 100.0,
+    "pct_with_volume_24h": 100.0,
+    "median_volume": 2242,
+    "median_volume_24h": 1917,
+    "median_yes_bid": 0.005
+  },
+  "6": {
+    "n": 48,
+    "pct_with_volume": 100.0,
+    "pct_with_volume_24h": 100.0,
+    "median_volume": 2142,
+    "median_volume_24h": 1260,
+    "median_yes_bid": 0.0
+  }
+}

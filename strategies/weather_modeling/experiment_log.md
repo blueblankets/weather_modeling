@@ -1,5 +1,23 @@
 # Experiment Log
 
+| Rolling 60-day Ridge | LAX +0.130F, BOS +0.188F, DCA +0.068F, ATL +0.054F | All worse |
+| Prediction diff (seasonal vs static) | Mean 0.497F, Max 3.685F across 720 predictions | Stable but no edge |
+
+### Interpretation
+Static Ridge is the optimal ensemble. Neither seasonal nor rolling approaches can
+improve on it with the current 2-year training window. The existing
+`ridge_coefficients_4model.json` is production-optimal.
+
+### Code / Config
+- `scripts/research/seasonal_rolling_ridge.py` — Full analysis pipeline
+
+### Next Steps
+1. Per-city additive bias on GFS alone (simplest approach)
+2. Re-test seasonal models when 3+ years of data are available
+3. Begin market making research per RESEARCH_DIRECTIONS.md
+
+---
+
 ## 2026-07-05 GBM/XGBoost/LightGBM Upgrade + Deeper Feature Engineering
 
 ### Approach

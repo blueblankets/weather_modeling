@@ -2,56 +2,43 @@
 
 Status: backtesting — GBM/XGBoost/LightGBM upgrade complete with deep feature engineering
 
-## Latest Result (2026-07-05) — GBM/XGBoost/LightGBM Upgrade + Deeper Feature Engineering
+## Latest Result (2026-07-06) — Seasonal & Rolling Ridge Analysis
 
 ### Key Findings
 
-#### 1. Ridge Still Beats Tree Models for Temperature Prediction
-- **Ridge (3-model)** mean MAE: **1.898F** across 13 cities
-- **Ridge (4-model with ECMWF)** slightly better at **1.510-1.744F** for most cities
-- **GBM/XGBoost/LightGBM** all perform **worse** than Ridge (MAE 2.12-2.24F)
-- **Why**: Temperature prediction from NWP outputs is essentially a linear calibration problem. Tree models overfit the relationship between model predictions and actual temperature. Ridge's linear combination of model outputs is the right inductive bias.
+#### 1. Seasonal Ridge: No Improvement Over Static
+- Tested per-season (DJF/MAM/JJA/SON) Ridge coefficients vs static year-round Ridge
+- **Result**: Blended seasonal MAE = 1.671F vs static 1.653F (delta = +0.018F, WORSE)
+- **Why**: Only 2 years of training data (~180 days/season) is insufficient for stable 4-parameter Ridge
+- JJA alone is sometimes better (KLAX 0.634F vs 0.968F, KDCA 1.358F vs 1.917F) but counts only 27 test days
+- **Recommendation**: Keep static Ridge. Revisit seasonal models with 3+ years of training data.
 
-#### 2. Feature Engineering Improves XGBoost
-- **XGBoost with advanced features** (lags, biases, regime) closes the gap:
-  - Denver: XGB+adv MAE=3.204F vs Ridge 3.468F (Ridge wins)
-  - San Francisco: XGB+adv MAE=1.662F vs Ridge 2.173F (XGB wins)
-  - Phoenix: XGB+adv MAE=1.367F vs Ridge 1.397F (close)
-- But Ridge still wins 11/13 cities.
-- **Recommendation**: Use Ridge for the production ensemble signal. Keep XGBoost+adv as an alternative for cities where linear models underperform (SF, Seattle).
+#### 2. Rolling Ridge: Worse Than Static
+- Tested 60-day rolling retrain vs static model for each month in 2026
+- **Result**: Rolling MAE = 1.601F vs static 1.491F (delta = +0.110F, WORSE for all 4 cities)
+- **Why**: 60 days of data = ~30-50 observations after dropping NaN models. 4-parameter Ridge overfits
+- **Recommendation**: Rolling window not viable at current sample sizes
 
-#### 3. Ensemble Discrepancy Signal — Fillability Tested
-- **Baseline (low volume, sell rank 3): Sharpe=4.12, PnL=$5,061**
-- **With |disc|>1F filter: Sharpe=4.62, PnL=$3,390** (improved risk-adjusted)
-- **Low fillability + |disc|>1F: Sharpe=5.49, WR=93%** — paradoxically better!
-- **High fillability + |disc|>1F: Sharpe=4.11, WR=90%** — still strong
-- **KEY: The ensemble discrepancy signal is MORE fillable than R4+** because it operates on more liquid strike prices (closer to center) and still delivers Sharpe 4+
-
-#### 4. LOWT Min-Temp Ridge Coefficients Built
-- All 3 LOWT cities now have **min-temp-specific ridge coefficients**
-- LAX: Ridge_min_MAE=1.371F (+18% vs GFS)
-- Chicago: Ridge_min_MAE=1.585F (+7% vs GFS)
-- San Francisco: Ridge_min_MAE=1.125F (+31% vs GFS)
-- Coefficients saved to `ridge_coefficients_lowt_min_temp.json`
+#### 3. Production Ensemble Confirmed
+- **Static 4-model Ridge remains the optimal production ensemble**
+- Seasonal coefficients saved as reference but not recommended for deployment
+- The existing `ridge_coefficients_4model.json` is the right model
 
 ### Files Created/Updated
-- `src/weather_model_gbm_upgrade.py` — full GBM/XGBoost/LightGBM training pipeline with fillability-adjusted trading signal test
-- `src/lowt_min_temp_ridge.py` — LOWT-specific min-temp ridge coefficients
-- `ridge_coefficients_lowt_min_temp.json` — min-temp coefficients for KLAX, KORD, KSFO
-- `model_comparison_gbm_upgrade.csv` — per-city model comparison (Ridge / GBM / XGBoost / LightGBM)
-- `lowt_min_temp_ridge_results.csv` — per-city min-temp ridge results
-- `signal_test_fillability_adjusted.csv` — fillability-adjusted trading signal results
-- `engineered_features_training.csv` — full training dataset with engineered features
+- `scripts/research/seasonal_rolling_ridge.py` — Full seasonal + rolling analysis pipeline
+- `reports/research/seasonal_rolling_ridge/seasonal_ridge_results.csv` — Per-city seasonal comparison
+- `reports/research/seasonal_rolling_ridge/seasonal_coefficients.json` — Per-season coefficients
+- `reports/research/seasonal_rolling_ridge/rolling_vs_static_comparison.csv` — Rolling comparison
+- `strategies/weather_modeling/about.md` — Updated with seasonal/rolling findings
 
 ### Current State
-1. Ridge remains the best production model for temperature prediction (linear calibration > tree-based)
-2. ECMWF IFS025 improves results for most cities (especially Atlanta, Boston, Houston)
-3. The discrepancy signal works at Sharpe 4+ even with fillability constraints
-4. LOWT now has its own min-temp coefficients for proper ensemble signal
-5. The learned features (lags, biases, regime) can improve edge cases but Ridge4 is hard to beat
+1. **Static 4-model Ridge = production optimal** ✓ (confirmed by seasonal/rolling tests)
+2. Seasonal and rolling approaches cannot improve on static with current data volume
+3. The GFS vs market disagreement signal (validated) and the Ridge ensemble discrepancy signal
+   (supported by 4-model coefficients) are the two active trading strategies
+4. Next frontier: consider simpler per-city bias corrections, or acquire more training data
 
 ### Next Steps
-1. ~~Integrate LOWT min-temp coefficients into the paper scanner for live LOWT ensemble signals~~ DONE
-2. ~~Test the discrepancy signal on LOWT brackets (low-temp versions)~~ DONE — live scan confirmed 2 LOWT signals
-3. Analyze LOWT signal performance on resolved events — how often does it trigger, does it have edge?
-4. Consider market making research per RESEARCH_DIRECTIONS.md priority #2
+1. Consider fitting per-city additive bias on GFS alone (simplest possible approach, compare to Ridge)
+2. If more data becomes available (2023+, or all-weather hours), re-test seasonal models
+3. Market making research per RESEARCH_DIRECTIONS.md priority #2

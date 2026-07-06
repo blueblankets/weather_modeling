@@ -1,0 +1,49 @@
+{
+  "orders": [
+    {
+      "trade_id": "PAPER_20260705_222412_591579",
+      "timestamp_utc": "2026-07-06T05:24:12.591579+00:00",
+      "city": "KATL",
+      "event_date": "2026-07-06",
+      "event_ticker": "KXHIGHTATL-26JUL06",
+      "bracket_ticker": "KXHIGHTATL-26JUL06-B89.5",
+      "side": "buy_yes",
+      "contracts": 1,
+      "limit_price": 0.33,
+      "expected_fill_price": 0.33,
+      "signal_type": "COMBINED",
+      "gfs_disc": -4.5,
+      "ridge_disc": -1.92,
+      "mu_k": 90.7,
+      "gfs_temp": 86.2,
+      "ridge_pred": 88.78,
+      "status": "filled",
+      "fill_price": 0.33,
+      "fill_time": "2026-07-06T05:24:12.591579+00:00",
+      "notes": "Paper order: COMBINED signal, Buy YES 89-90F (cool)"
+    },
+    {
+      "trade_id": "PAPER_20260705_222412_853483",
+      "timestamp_utc": "2026-07-06T05:24:12.853483+00:00",
+      "city": "KDCA",
+      "event_date": "2026-07-06",
+      "event_ticker": "KXHIGHTDC-26JUL06",
+      "bracket_ticker": "KXHIGHTDC-26JUL06-B88.5",
+      "side": "buy_yes",
+      "contracts": 1,
+      "limit_price": 0.3,
+      "expected_fill_price": 0.3,
+      "signal_type": "COMBINED",
+      "gfs_disc": 5.56,
+      "ridge_disc": 4.67,
+      "mu_k": 88.0,
+      "gfs_temp": 93.6,
+      "ridge_pred": 92.72,
+      "status": "filled",
+      "fill_price": 0.3,
+      "fill_time": "2026-07-06T05:24:12.853483+00:00",
+      "notes": "Paper order: COMBINED signal, Buy YES 88-89F (warm)"
+    }
+  ],
+  "last_updated": "2026-07-06T05:33:15.663719+00:00"
+}

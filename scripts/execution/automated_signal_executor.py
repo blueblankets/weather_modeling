@@ -7,13 +7,14 @@ Reads the latest live_signal_monitor JSON output and paper-trades
 the actionable signals: logs intended orders, tracks fills, PnL,
 and maintains a running log of all paper trades.
 
-Key features:
+|Key features:
   - Idempotent: each (signal_file, event_ticker) pair processed at most once
   - Settlement tracking: resolves open positions when events close
   - PnL reconciliation: realized + unrealized PnL tracked continuously
   - Duplicate detection: same event never traded twice
+  - Smart bracket selection: only trades brackets currently >100bps spread (83.3% filter)
 
-Design follows the deployment_guide.md separation-of-concerns:
+|Design follows the deployment_guide.md separation-of-concerns:
   - Data layer: live_signal_monitor.py (already handled)
   - Strategy layer: this script reads the signal and decides what to trade
   - Execution layer: paper-only (logging). Swap to live by changing

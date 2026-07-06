@@ -1,0 +1,371 @@
+{
+  "timestamp": "20260705_234852",
+  "datasets": {
+    "20260706_061106": {
+      "label": "20260706_061106",
+      "delay_sec": 60,
+      "total_checks": 43,
+      "total_fills": 7,
+      "fill_rate_pct": 16.3,
+      "per_city": {
+        "KXHIGHLAX": {
+          "checks": 8,
+          "fills": 2
+        },
+        "KXHIGHTATL": {
+          "checks": 21,
+          "fills": 3
+        },
+        "KXHIGHTBOS": {
+          "checks": 9,
+          "fills": 2
+        },
+        "KXHIGHTDC": {
+          "checks": 5,
+          "fills": 0
+        }
+      },
+      "fill_type_distribution": {
+        "no_fill": 36,
+        "likely_full": 7
+      },
+      "adverse_selection": {
+        "favorable": 2,
+        "adverse": 2,
+        "neutral": 3
+      },
+      "adverse_net": "NEUTRAL",
+      "spread_stats": {
+        "min_bps": 300.0,
+        "max_bps": 700.0,
+        "mean_bps": 395.3
+      },
+      "fill_by_spread_bucket": {
+        "300bps": {
+          "checks": 19,
+          "fills": 3
+        },
+        "400bps": {
+          "checks": 14,
+          "fills": 2
+        },
+        "500bps": {
+          "checks": 5,
+          "fills": 2
+        },
+        "600bps": {
+          "checks": 3,
+          "fills": 0
+        },
+        "700bps": {
+          "checks": 2,
+          "fills": 0
+        }
+      }
+    },
+    "20260706_064410": {
+      "label": "20260706_064410",
+      "delay_sec": 300,
+      "total_checks": 17,
+      "total_fills": 9,
+      "fill_rate_pct": 52.9,
+      "per_city": {
+        "KXHIGHTATL": {
+          "checks": 5,
+          "fills": 4
+        },
+        "KXHIGHTBOS": {
+          "checks": 5,
+          "fills": 2
+        },
+        "KXHIGHTDC": {
+          "checks": 7,
+          "fills": 3
+        }
+      },
+      "fill_type_distribution": {
+        "likely_full": 9,
+        "no_fill": 8
+      },
+      "adverse_selection": {
+        "favorable": 3,
+        "adverse": 3,
+        "neutral": 3
+      },
+      "adverse_net": "NEUTRAL",
+      "spread_stats": {
+        "min_bps": 300.0,
+        "max_bps": 700.0,
+        "mean_bps": 423.5
+      },
+      "fill_by_spread_bucket": {
+        "300bps": {
+          "checks": 6,
+          "fills": 4
+        },
+        "400bps": {
+          "checks": 5,
+          "fills": 2
+        },
+        "500bps": {
+          "checks": 3,
+          "fills": 1
+        },
+        "600bps": {
+          "checks": 2,
+          "fills": 1
+        },
+        "700bps": {
+          "checks": 1,
+          "fills": 1
+        }
+      }
+    },
+    "20260706_064524": {
+      "label": "20260706_064524",
+      "delay_sec": 120,
+      "total_checks": 43,
+      "total_fills": 18,
+      "fill_rate_pct": 41.9,
+      "per_city": {
+        "KXHIGHLAX": {
+          "checks": 3,
+          "fills": 2
+        },
+        "KXHIGHTATL": {
+          "checks": 16,
+          "fills": 10
+        },
+        "KXHIGHTBOS": {
+          "checks": 9,
+          "fills": 2
+        },
+        "KXHIGHTDC": {
+          "checks": 15,
+          "fills": 4
+        }
+      },
+      "fill_type_distribution": {
+        "likely_full": 18,
+        "no_fill": 25
+      },
+      "adverse_selection": {
+        "favorable": 5,
+        "adverse": 4,
+        "neutral": 9
+      },
+      "adverse_net": "FAVORABLE",
+      "spread_stats": {
+        "min_bps": 300.0,
+        "max_bps": 700.0,
+        "mean_bps": 432.6
+      },
+      "fill_by_spread_bucket": {
+        "300bps": {
+          "checks": 17,
+          "fills": 7
+        },
+        "400bps": {
+          "checks": 9,
+          "fills": 3
+        },
+        "500bps": {
+          "checks": 8,
+          "fills": 5
+        },
+        "600bps": {
+          "checks": 4,
+          "fills": 2
+        },
+        "700bps": {
+          "checks": 5,
+          "fills": 1
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "label": "20260706_061106",
+      "delay_sec": 60,
+      "total_checks": 43,
+      "total_fills": 7,
+      "fill_rate_pct": 16.3,
+      "per_city": {
+        "KXHIGHLAX": {
+          "checks": 8,
+          "fills": 2
+        },
+        "KXHIGHTATL": {
+          "checks": 21,
+          "fills": 3
+        },
+        "KXHIGHTBOS": {
+          "checks": 9,
+          "fills": 2
+        },
+        "KXHIGHTDC": {
+          "checks": 5,
+          "fills": 0
+        }
+      },
+      "fill_type_distribution": {
+        "no_fill": 36,
+        "likely_full": 7
+      },
+      "adverse_selection": {
+        "favorable": 2,
+        "adverse": 2,
+        "neutral": 3
+      },
+      "adverse_net": "NEUTRAL",
+      "spread_stats": {
+        "min_bps": 300.0,
+        "max_bps": 700.0,
+        "mean_bps": 395.3
+      },
+      "fill_by_spread_bucket": {
+        "300bps": {
+          "checks": 19,
+          "fills": 3
+        },
+        "400bps": {
+          "checks": 14,
+          "fills": 2
+        },
+        "500bps": {
+          "checks": 5,
+          "fills": 2
+        },
+        "600bps": {
+          "checks": 3,
+          "fills": 0
+        },
+        "700bps": {
+          "checks": 2,
+          "fills": 0
+        }
+      }
+    },
+    {
+      "label": "20260706_064410",
+      "delay_sec": 300,
+      "total_checks": 17,
+      "total_fills": 9,
+      "fill_rate_pct": 52.9,
+      "per_city": {
+        "KXHIGHTATL": {
+          "checks": 5,
+          "fills": 4
+        },
+        "KXHIGHTBOS": {
+          "checks": 5,
+          "fills": 2
+        },
+        "KXHIGHTDC": {
+          "checks": 7,
+          "fills": 3
+        }
+      },
+      "fill_type_distribution": {
+        "likely_full": 9,
+        "no_fill": 8
+      },
+      "adverse_selection": {
+        "favorable": 3,
+        "adverse": 3,
+        "neutral": 3
+      },
+      "adverse_net": "NEUTRAL",
+      "spread_stats": {
+        "min_bps": 300.0,
+        "max_bps": 700.0,
+        "mean_bps": 423.5
+      },
+      "fill_by_spread_bucket": {
+        "300bps": {
+          "checks": 6,
+          "fills": 4
+        },
+        "400bps": {
+          "checks": 5,
+          "fills": 2
+        },
+        "500bps": {
+          "checks": 3,
+          "fills": 1
+        },
+        "600bps": {
+          "checks": 2,
+          "fills": 1
+        },
+        "700bps": {
+          "checks": 1,
+          "fills": 1
+        }
+      }
+    },
+    {
+      "label": "20260706_064524",
+      "delay_sec": 120,
+      "total_checks": 43,
+      "total_fills": 18,
+      "fill_rate_pct": 41.9,
+      "per_city": {
+        "KXHIGHLAX": {
+          "checks": 3,
+          "fills": 2
+        },
+        "KXHIGHTATL": {
+          "checks": 16,
+          "fills": 10
+        },
+        "KXHIGHTBOS": {
+          "checks": 9,
+          "fills": 2
+        },
+        "KXHIGHTDC": {
+          "checks": 15,
+          "fills": 4
+        }
+      },
+      "fill_type_distribution": {
+        "likely_full": 18,
+        "no_fill": 25
+      },
+      "adverse_selection": {
+        "favorable": 5,
+        "adverse": 4,
+        "neutral": 9
+      },
+      "adverse_net": "FAVORABLE",
+      "spread_stats": {
+        "min_bps": 300.0,
+        "max_bps": 700.0,
+        "mean_bps": 432.6
+      },
+      "fill_by_spread_bucket": {
+        "300bps": {
+          "checks": 17,
+          "fills": 7
+        },
+        "400bps": {
+          "checks": 9,
+          "fills": 3
+        },
+        "500bps": {
+          "checks": 8,
+          "fills": 5
+        },
+        "600bps": {
+          "checks": 4,
+          "fills": 2
+        },
+        "700bps": {
+          "checks": 5,
+          "fills": 1
+        }
+      }
+    }
+  ]
+}

@@ -21,7 +21,9 @@ import sys
 import os
 from datetime import datetime, timezone
 
-ROOT = r"E:\Projects\kalshi_weather_agent_loops"
+ROOT = r"E:\\Projects\\kalshi_weather_agent_loops"
+# Redirect temporary files outside project to avoid .hermes-tmp.* clutter
+CLEAN_TEMP = r"C:\Users\Marcus\AppData\Local\Temp\hermes-kanban"
 POLL_INTERVAL_SECONDS = 300  # 5 minutes
 WORKSPACE = "dir:E:\\Projects\\kalshi_weather_agent_loops"
 CONTINUATION_BODY = """Read MASTER_PROMPT.md, LOOP_STATE.md, RESEARCH_DIRECTIONS.md, and all relevant resources. Run one complete Kalshi weather research cycle: inspect repo state, update data/modeling/research artifacts, run available validation/tests, commit coherent changes, and push to origin/main. Use .venv/Scripts/python.exe for Python.
@@ -32,9 +34,15 @@ MANDATORY LOOP HANDOFF: before marking this task done, create at least one concr
 
 def run_hermes(args):
     """Run a hermes command and return the output."""
+    # Set TMP/TEMP to a clean location so .hermes-tmp.* doesn't litter the project
+    env = os.environ.copy()
+    os.makedirs(CLEAN_TEMP, exist_ok=True)
+    env["TMP"] = CLEAN_TEMP
+    env["TEMP"] = CLEAN_TEMP
+    
     cmd = ["hermes"] + args
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, cwd=ROOT)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120, cwd=ROOT, env=env)
         return result.stdout, result.stderr, result.returncode
     except subprocess.TimeoutExpired:
         return "", "TIMEOUT", -1

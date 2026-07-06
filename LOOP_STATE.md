@@ -1,59 +1,55 @@
 # Loop State
 
-Date: 2026-07-06 (update 12)
+Date: 2026-07-06 (update 13)
 
 ## Current Objective
 
-2 paper trades (KATL @ $0.33, KDCA @ $0.30) awaiting July 7 settlement — FIRST realized PnL events.
-Second fill tracker batch (10 rounds × 120s) completed: 22.2% fill rate reconfirmed on >100bps spread brackets.
+3 paper trades (KATL @ $0.33, KDCA @ $0.30, KBOS @ $0.18) awaiting July 7 settlement — FIRST realized PnL events.
+Fill tracker round 3 running (10 rounds × 120s) in background.
 No July 7+ events exist on Kalshi yet (API only returns through July 6).
-Next: settlement capture after July 7 00:00 UTC (~22h from now).
+Next: settlement capture after July 7 05:00 UTC (~21.5h from now).
 
 ## Completed This Cycle
 
-### 1. July 7 Settlement Pre-check (too early)
-- Current UTC: July 6 07:05 — July 7 hasn't started
-- July 6 events strike date: 2026-07-07T05:00:00Z (NWS settlement source)
-- Settlement check via `automated_signal_executor.py --settle-only`: correctly reports "event date not yet reached"
-- Both positions (KATL @ $0.33, KDCA @ $0.30) still open
+### 1. July 7 Settlement Pre-check (too early — as expected)
+- Current UTC: July 6 07:30 — July 7 event date hasn't arrived
+- Both original positions (KATL @ $0.33, KDCA @ $0.30) still open, awaiting July 7 strike date
+- Settlement code correctly reports "event date not yet reached" (strict > comparison on dates)
+- No action needed until after July 7 05:00 UTC
 
-### 2. Live Signal Monitor Updated
-- `live_signal_monitor.py` re-run: found fresh GFS/Ridge forecasts
-- KDCA July 6 still shows combined actionable signal (Buy YES 90-91F warm)
-- Correctly idempotent: executor skipped as already traded
-- No July 7+ events available on Kalshi — can't trade future dates yet
-- Only July 6 events in API range for all 4 focus cities (ATL/BOS/DC/LAX)
+### 2. Live Signal Monitor Updated & New Paper Trade
+- `live_signal_monitor.py` re-run: found fresh GFS/Ridge forecasts for July 6
+- **New trade**: KBOS (KXHIGHTBOS-26JUL06) — Buy YES 75-76F @ $0.18 (GFS_ONLY signal)
+  - GFS 76.0F vs mu_k 73.8F: +2.19F discrepancy
+  - Ridge 74.38F vs mu_k 73.8F: +0.57F (below threshold, no combined signal)
+  - Bracket 75-76F was fillable at $0.18
+- KDCA July 6 combined signal still active but correctly idempotent (already traded)
+- KBOS GFS signal was NOT previously processed — this is the first non-KDCA/KATL trade
+- **No July 7+ events** available on Kalshi — can't trade future dates yet
 
-### 3. Fill Tracker Round 2 (10 rounds × 120s)
+### 3. Fill Tracker Round 3 (10 rounds × 120s) — RUNNING
 **Script**: `scripts/research/kxhigh_fill_tracker.py --delay 120 --rounds 10`
+- Running in background (~20 min total)
+- Results pending
 
-| Metric | Value |
-|--------|-------|
-| Overall fill rate (120s) | 22.2% (4/18) |
-| ATL fill rate | 14.3% (1/7) |
-| BOS fill rate | 33.3% (1/3) |
-| DC fill rate | 25.0% (2/8) |
-| Inside-spread mean PnL | $0.086/bracket (91.3% win rate) |
-| Carry-to-settlement mean PnL | -$0.246/bracket (0.0% win rate) |
+### 4. Portfolio Status
 
-**Key finding**: KXHIGHTDC-26JUL06-B86.5 filled twice across 8 checks (25%), demonstrating DC is fillable at 120s despite 0% at 60s in prior tests. This confirms the multi-delay analysis: longer delays capture more fills.
+| Position | City | Bracket | Side | Price | Cost Basis | Status |
+|----------|------|---------|------|-------|------------|--------|
+| 1 | KATL | KXHIGHTATL-26JUL06-B89.5 | Buy YES 89-90F | $0.33 | $0.33 | Filled (awaiting settle) |
+| 2 | KDCA | KXHIGHTDC-26JUL06-B88.5 | Buy YES 88-89F | $0.30 | $0.30 | Filled (awaiting settle) |
+| 3 | KBOS | KXHIGHTBOS-26JUL06-B75.5 | Buy YES 75-76F | $0.18 | $0.18 | Filled (awaiting settle) |
 
-**Files created**:
-- `data/market_making/kxhigh_fill_tracking_20260706_072601.csv` — 18 fill check rows
-- `data/market_making/kxhigh_fill_analysis_summary_20260706_072601.json` — Aggregated summary
-
-### 4. Market & Signal Status
-- **No July 7+ events** exist in Kalshi API for any KXHIGH series
-- **No new trades placed** — only 2 existing positions awaiting settlement
-- **Idempotency confirmed** — executor correctly skips already-processed signals
-- **Signals checked**: KDCA combined signal still active but correctly deduped
+- **Total cost basis**: $0.81 across 3 positions
+- **Total realized PnL**: $0.00 (all positions unsettled)
+- **Total trades placed**: 3 unique
 
 ## Next Steps
 
-1. **July 7 settlement capture** (CRITICAL) — After July 7 00:00 UTC, ideally after 05:00 UTC (strike date). Run `settlement_watch.py` or `--settle-only`. First realized PnL events.
+1. **July 7 settlement capture** (CRITICAL) — After July 7 05:00 UTC (~21.5h from now). Run `settlement_watch.py` or `--settle-only`. First realized PnL events — 3 positions to settle.
 2. **Post-settlement trading** — After settlement clears, check for new July 7+ events (Kalshi may open them). Run live_signal_monitor.py + automated_signal_executor.py.
-3. **Continue fill tracker rounds** — More rounds needed to reach 30+ round target for meaningful statistics.
+3. **Complete fill tracker rounds** — Round 3 running now. Continue until 30+ round target.
 4. **Live-tiny preparation** — After 30+ paper trades and verified settlement process, prepare for real-money phase.
 
 ## Blocker
-None. Settlement scheduled for July 7 UTC.
+None. Settlement scheduled for July 7 UTC. 3 positions awaiting settlement.

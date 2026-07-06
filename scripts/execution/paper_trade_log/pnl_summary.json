@@ -1,12 +1,13 @@
 {
   "total_realized_pnl": 0.0,
   "total_unrealized_pnl": 0.0,
-  "total_trades": 2,
-  "filled_trades": 2,
-  "open_positions": 2,
-  "last_updated": "2026-07-06T07:02:43.721480+00:00",
+  "total_trades": 3,
+  "filled_trades": 3,
+  "open_positions": 3,
+  "last_updated": "2026-07-06T07:30:21.399378+00:00",
   "trade_ids": [
     "PAPER_20260705_222412_591579",
-    "PAPER_20260705_222412_853483"
+    "PAPER_20260705_222412_853483",
+    "PAPER_20260706_003021_392376"
   ]
 }

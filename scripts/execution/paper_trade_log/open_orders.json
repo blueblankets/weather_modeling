@@ -43,7 +43,33 @@
       "fill_price": 0.3,
       "fill_time": "2026-07-06T05:24:12.853483+00:00",
       "notes": "Paper order: COMBINED signal, Buy YES 88-89F (warm)"
+    },
+    {
+      "trade_id": "PAPER_20260706_003021_392376",
+      "timestamp_utc": "2026-07-06T07:30:21.392376+00:00",
+      "city": "KBOS",
+      "event_date": "2026-07-06",
+      "event_ticker": "KXHIGHTBOS-26JUL06",
+      "bracket_ticker": "KXHIGHTBOS-26JUL06-B75.5",
+      "side": "buy_yes",
+      "contracts": 1,
+      "limit_price": 0.18,
+      "expected_fill_price": 0.18,
+      "signal_type": "GFS_ONLY",
+      "gfs_disc": 2.19,
+      "ridge_disc": 0.57,
+      "mu_k": 73.8,
+      "gfs_temp": 76.0,
+      "ridge_pred": 74.38,
+      "status": "filled",
+      "fill_price": 0.18,
+      "fill_time": "2026-07-06T07:30:21.392376+00:00",
+      "settle_time": null,
+      "settle_outcome": null,
+      "realized_pnl": null,
+      "signal_file": "signal_20260706_0030.json",
+      "notes": "Paper order: GFS_ONLY signal, Buy YES 75-76F (warm)"
     }
   ],
-  "last_updated": "2026-07-06T07:02:43.719480+00:00"
+  "last_updated": "2026-07-06T07:30:21.392376+00:00"
 }

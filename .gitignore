@@ -4,6 +4,15 @@
 venv/
 __pycache__/
 *.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Hermes kanban worker temp directories
+.hermes-tmp.*/
+
+# Temp files
+temp_*.txt
+temp_prompt.txt
 
 # Data and local artifacts
 data/raw/*

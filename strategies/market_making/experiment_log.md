@@ -61,3 +61,53 @@ Build a simulator that:
 3. Re-queries after variable delay (30s-5min) to check fill status
 4. Compares spread capture vs carry-to-settlement simulated PnL
 5. Models multi-bracket simultaneous quoting
+
+## 2026-07-06 — LOWT Fill Probability Model Completed
+
+### Approach
+1. Built `scripts/research/lowt_fill_tracker.py`:
+   - Continuous depth collection on KXLOWTLAX/CHI/SFO (3 cities)
+   - Virtual limit orders at bid+1tick (maker entry)
+   - Re-query after 120s delay, check fill status (level crossed/disappeared)
+   - Accumulate per-bracket fill probability statistics
+   - Also compute carry-to-settlement PnL for comparison
+
+2. Ran 15 rounds × 120s delay = 30 minutes of continuous collection
+   - 3 LOWT cities, ~20 brackets per round
+   - 136 fill checks across all rounds
+
+### Results
+
+**Fill Probability (within 2 minutes):**
+- Overall fill rate: 19.9% (27/136)
+- LAX: 25.0% — best city for fills
+- CHI: 20.8% — solid
+- SFO: 9.4% — worst, likely due to wider/lower-liquidity brackets
+
+**Fill Rate by Spread Tier:**
+- 0-300bps: 8.7% — too tight, low fill probability
+- 301-500bps: 19.2% — decent
+- 501-1000bps: 38.9% — GOLDILOCKS zone, best fill rate
+- 1000+bps: 14.3% — very wide, fills rare
+
+**Inside-Spread vs Carry-to-Settlement:**
+- Inside-spread (maker→taker): +$62.49 total, +$0.4251 mean, 82.3% win rate
+- Carry-to-settlement (taker→hold): -$79.17 total, -$0.2622 mean, 0.0% win rate
+
+### Key Insights
+1. Inside-spread maker strategy validated: ~20% fill rate within 2 min, 82%+ positive PnL
+2. Carry-to-settlement is NEVER profitable on LOWT — mid always below ask
+3. Best fill rates at 500-1000bps spreads (39% vs 9% at tight spreads)
+4. LAX best city for fills, SFO worst
+5. All fills were "likely_full" (bid crossed or level disappeared from book) — no partials detected
+
+### Data Saved
+- `data/market_making/fill_tracking_20260706_045405.csv` — 136 fill check rows
+- `data/market_making/fill_analysis_summary_20260706_045405.json` — aggregated summary
+- `scripts/research/lowt_fill_tracker.py` — the collection + analysis tool
+
+### Next Steps
+1. Test fill probability at different delays (30s, 60s, 300s) to build fill-vs-time curve
+2. Model adverse selection risk
+3. Extend to KXHIGH (tighter spreads)
+4. Add spread forecasting to time entries

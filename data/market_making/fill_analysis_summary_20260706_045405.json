@@ -1,0 +1,114 @@
+{
+  "timestamp": "20260706_045405",
+  "config": {
+    "series": [
+      "KXLOWTLAX",
+      "KXLOWTCHI",
+      "KXLOWTSFO"
+    ],
+    "rounds": 15,
+    "delay_sec": 120,
+    "virtual_size": 10
+  },
+  "fill_analysis": {
+    "total_checks": 136,
+    "total_fills": 27,
+    "overall_fill_rate_pct": 19.9,
+    "per_bracket": {
+      "KXLOWTCHI-26JUL05-B64.5": {
+        "checks": 2,
+        "fills": 1,
+        "fill_rate_pct": 50.0
+      },
+      "KXLOWTCHI-26JUL05-B66.5": {
+        "checks": 12,
+        "fills": 3,
+        "fill_rate_pct": 25.0
+      },
+      "KXLOWTCHI-26JUL06-B64.5": {
+        "checks": 12,
+        "fills": 1,
+        "fill_rate_pct": 8.3
+      },
+      "KXLOWTCHI-26JUL06-B66.5": {
+        "checks": 8,
+        "fills": 2,
+        "fill_rate_pct": 25.0
+      },
+      "KXLOWTCHI-26JUL06-T67": {
+        "checks": 14,
+        "fills": 3,
+        "fill_rate_pct": 21.4
+      },
+      "KXLOWTLAX-26JUL05-B62.5": {
+        "checks": 11,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTLAX-26JUL06-B56.5": {
+        "checks": 12,
+        "fills": 2,
+        "fill_rate_pct": 16.7
+      },
+      "KXLOWTLAX-26JUL06-B58.5": {
+        "checks": 2,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTLAX-26JUL06-B60.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTLAX-26JUL06-B62.5": {
+        "checks": 14,
+        "fills": 5,
+        "fill_rate_pct": 35.7
+      },
+      "KXLOWTLAX-26JUL06-T56": {
+        "checks": 2,
+        "fills": 1,
+        "fill_rate_pct": 50.0
+      },
+      "KXLOWTLAX-26JUL06-T63": {
+        "checks": 14,
+        "fills": 6,
+        "fill_rate_pct": 42.9
+      },
+      "KXLOWTSFO-26JUL05-B54.5": {
+        "checks": 14,
+        "fills": 1,
+        "fill_rate_pct": 7.1
+      },
+      "KXLOWTSFO-26JUL05-B56.5": {
+        "checks": 14,
+        "fills": 1,
+        "fill_rate_pct": 7.1
+      },
+      "KXLOWTSFO-26JUL06-B54.5": {
+        "checks": 2,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTSFO-26JUL06-B56.5": {
+        "checks": 2,
+        "fills": 1,
+        "fill_rate_pct": 50.0
+      }
+    }
+  },
+  "carry_vs_inside": {
+    "inside_spread": {
+      "n_observations": 147,
+      "mean_pnl_per_bracket": 0.4251,
+      "total_pnl_all_brackets": 62.49,
+      "positive_count": 121
+    },
+    "carry_to_settlement": {
+      "n_observations": 302,
+      "mean_pnl_per_bracket": -0.2622,
+      "total_pnl_all_brackets": -79.17,
+      "positive_count": 0
+    }
+  }
+}

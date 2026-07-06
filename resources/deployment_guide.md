@@ -285,4 +285,70 @@ Before starting live tiny, confirm each item:
       exchange)
 - [ ] Error handling stops the system, does not silently retry
 - [ ] Bug fix protocol documented (stop → fix → replay → restart)
-- [ ] Account funded with minimal balance ($20-50 recommended)
+|- [ ] Account funded with minimal balance ($20-50 recommended)
+
+---
+
+# KXHIGH Market Making Strategy
+
+## Viability Decision: VIABLE with constraints
+
+Based on 72+ orderbook snapshots, 378 carry-to-settlement observations, and 5 dedicated research cycles, KXHIGH market making is viable under specific constraints. Full decision report at `reports/research/kxhigh_mm_viability_report.md`.
+
+## Strategy Components
+
+### 1. Smart Bracket Filter (mandatory)
+
+Only place orders on brackets where the current spread exceeds 100bps (the structural tick-minimum barrier on Kalshi). ~83.3% of KXHIGH brackets sit exactly at 100bps with zero inside room — these are skipped. Brackets that are >100bps are 100% persistent (once wide, stays wide), so periodic checks catch them.
+
+```python
+# Pseudocode: bracket selection
+for bracket in all_brackets:
+    if bracket.current_spread_bps > 100:
+        place_maker_bid()  # Inside room exists
+    else:
+        skip()  # No room to improve
+```
+
+### 2. 120s Default Refresh Delay
+
+| Delay | Fill Rate | Benefit Captured |
+|-------|-----------|-----------------|
+| 60s   | 16.3%     | —               |
+| 120s  | 41.9%     | 79% of max      |
+| 300s  | 52.9%     | 100%            |
+
+120s captures 79% of the maximum fill rate benefit at 40% of the wait time. ~1 trade every 2.5 minutes per bracket set; 2-3 fills per 5-minute cycle across 4 cities.
+
+### 3. City Priority
+
+| Priority | Cities | Basis |
+|----------|--------|-------|
+| 1 | LAX, ATL | Best fill rate + depth |
+| 2 | DC, BOS | Medium fill rate |
+| 3 | MIA | Promising but under-sampled |
+| Skip | THOU, TLV | Low depth, insufficient fill data |
+
+### 4. Not Viable — Do Not Execute
+
+- **Dual-side (YES+NO) quoting**: Only 4.2% of brackets support it. Spread capture per dual bracket is ~2x a single-side entry (4.67c vs 2.3c), but automation complexity is not justified.
+- **Carry-to-settlement**: NEVER profitable (0/378 observations). PredictDiff-based carry from model disagreement has never produced positive carry in this regime. Removed from strategy.
+
+## Settlement Process
+
+- **Tool**: `scripts/execution/settlement_watch.py`
+- **Schedule**: Run on July 7+ after event close
+- **Mechanism**: Calls `automated_signal_executor.py --settle-only` in a loop with configurable interval (default 60 min, max 48 retries)
+- **Positions tracked**: Open orders from `scripts/execution/paper_trade_log/open_orders.json`
+- **Settlement data**: Fetches Kalshi API `settlement_value` to determine YES/NO outcome
+
+## Deployment State (July 2026)
+
+- **Phase**: Paper trading — 2 trades placed, awaiting first settlement (July 7)
+- **Signal**: KXHIGH combined GFS+Ridge ensemble
+- **System components deployed**:
+  - `live_signal_monitor.py` — data layer (GFS + Ridge fetch)
+  - `automated_signal_executor.py` — strategy + paper execution
+  - `kxhigh_fill_tracker.py` — MM viability research with smart bracket filter + 120s delay
+  - `settlement_watch.py` — settlement retry loop
+- **Next milestone**: July 7 settlement → first realized PnL → evaluate paper trading exit criteria

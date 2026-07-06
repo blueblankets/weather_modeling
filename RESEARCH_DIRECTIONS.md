@@ -59,9 +59,12 @@ demonstrably better than the market's — otherwise the "edge" is noise.
 5. Market make by posting quotes around your EV — tighter than the
    market when your confidence is high, wider when it's not.
 
-**If the gate fails:** fall back to the tail selling strategy
-(which doesn't require beating the market's temperature estimate —
-it exploits the market's sigma being systematically too wide).
+**If the gate fails:** the hypothesis is falsified for that city/season.
+Document it clearly in the strategy folder — the ensemble does not
+beat the market's temperature estimate here, so no EV edge exists.
+Mark the approach as rejected for that scope and move to a different
+research direction. Do not reuse the same approach under a different
+name.
 
 ---
 

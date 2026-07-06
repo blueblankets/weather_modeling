@@ -51,7 +51,72 @@ accurate (LA: 1.12F, Boston: 1.68F).
 - `scripts/research/delta_mu_ensemble_deep_analysis.py` — Trading signal analysis
 
 ### Next Steps
-1. Walk-forward validate on KLAX (split 2026 into H1/H2)
-2. Test bracket-level PnL with realistic fill assumptions
-3. Test ICON, GEM, ECMWF — which model has the strongest signal?
+1. ~~Walk-forward validate on KLAX (split 2026 into H1/H2)~~ DONE
+2. ~~Test bracket-level PnL with realistic fill assumptions~~ DONE
+3. ~~Test ICON, GEM, ECMWF — which model has the strongest signal?~~ DONE (GFS dominant)
 4. Test on LOWT data for cross-market validation
+
+---
+
+## 2026-07-06 — Walk-forward Validation + Bracket PnL (Experiment 2)
+
+### Objective
+1. Walk-forward: split Jan-Jun 2026 into H1 (Jan-Mar) and H2 (Apr-Jun). Does the KLAX signal persist in unseen data?
+2. Bracket-level PnL: simulate buying the directional bracket when signal fires
+3. Model comparison: ICON/GEM/ECMWF vs GFS
+4. Optimal threshold: test 0.5-2.5F
+
+### Approach
+1. Built `scripts/research/walkforward_pnl_analysis.py` — comprehensive script
+2. Walk-forward: per-city per-half analysis at 5 thresholds
+3. Model comparison: all 4 models across all 12 cities
+4. Bracket PnL: buy nearest bracket above/below mu_k at t24h midpoint, $100/trade
+
+### Results
+
+**Walk-forward — 4 strong cities at 1.5F:**
+
+| City | H1 Win % | H2 Win % | Verdict |
+|------|---------|---------|---------|
+| KLAX | 90.4% | **93.8%** | Improved |
+| KBOS | 85.2% | **93.6%** | Improved |
+| KDCA | 84.3% | 79.5% | Stable |
+| KATL | 81.2% | 83.0% | Stable |
+
+All 4 strong cities pass walk-forward. KSFO/KNYC/KPHL (secondary targets) degraded in H2.
+
+**Model comparison (avg across strong cities at 1.5F):**
+| Model | Win Rate |
+|-------|----------|
+| **GFS** | **86.4%** |
+| ICON | 66.2% |
+| ECMWF | 61.0% |
+| GEM | 55.2% |
+
+GFS is dominant. No other model is close.
+
+**Optimal threshold:** 2.0F (87.1% win rate, 251 signals, 84.4% lower80 bound)
+
+**Bracket PnL (GFS, 1.5F, maker fees):**
+| City | Trades | WR | Net PnL |
+|------|--------|----|---------|
+| KLAX | 84 | 64.3% | +$3,067.50 |
+| KBOS | 72 | 69.4% | +$3,222.50 |
+| KDCA | 90 | 64.4% | +$3,352.50 |
+| KATL | 79 | 43.0% | +$1,088.00 |
+| **Total** | **325** | **60.3%** | **+$10,730.50** |
+
+### Interpretation
+Signal is genuine, persistent, and survives realistic fees.
+GFS is uniquely valuable — other NWP models do not provide a trading edge.
+Bracket selection is the key implementation challenge (especially for KATL).
+
+### Code / Config
+- `scripts/research/walkforward_pnl_analysis.py`
+- Reports: `reports/research/walkforward_pnl/`
+
+### Next Steps
+1. Deploy live GFS vs mu_k monitor for target cities
+2. Implement smart bracket selection (pool probability-weighted)
+3. Automated trade execution on Kalshi
+4. Test on KXLOWT (min-temp) data

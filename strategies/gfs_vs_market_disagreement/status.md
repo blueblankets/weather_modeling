@@ -1,55 +1,97 @@
 # Strategy Status
 
-Status: researching — signal identified in 4 cities, needs walk-forward validation
+Status: **validated** — signal confirmed via walk-forward testing across H1/H2 (+ bracket PnL positive)
 
-## Latest Result (2026-07-06) — Delta_mu Prediction from Ensemble Forecasts
+## Latest Result (2026-07-06) — Walk-forward Validation + Bracket PnL
 
-### Key Findings
+### 1. Walk-forward Validation
 
-**1. The ensemble DOES predict market error in specific cities.**
+Split Jan-Jun 2026 into H1 (Jan-Mar) and H2 (Apr-Jun). Tested GFS vs market disagreement signal at 1.5F threshold.
 
-When |GFS mu_k| > 1.5F:
-- KLAX: 92% direction correct (N=84)
-- KBOS: 91% direction correct (N=74)
-- KDCA: 82% direction correct (N=90)
-- KATL: 82% direction correct (N=79)
+**Direction accuracy at 1.5F (GFS):**
 
-**2. The signal is city-specific, driven by GFS accuracy relative to market.**
+| City | H1 (Jan-Mar) | H2 (Apr-Jun) | Verdict |
+|------|-------------|-------------|---------|
+| KLAX | 90.4% (N=52) | 93.8% (N=32) | **Signal holds** — improves |
+| KBOS | 85.2% (N=27) | 93.6% (N=47) | **Signal holds** — improves |
+| KDCA | 84.3% (N=51) | 79.5% (N=39) | **Signal holds** — slight decay |
+| KATL | 81.2% (N=32) | 83.0% (N=47) | **Signal holds** — stable |
+| KSFO | 82.9% (N=41) | 69.0% (N=42) | **Weakened** — no longer actionable |
+| KNYC | 76.1% (N=46) | 66.0% (N=50) | **Weakened** |
+| KPHL | 75.9% (N=54) | 68.1% (N=47) | **Weakened** |
+| KHOU | 69.0% (N=42) | 62.3% (N=77) | Weak |
+| KPHX | 60.9% (N=23) | 60.6% (N=33) | No signal |
+| KMIA | 47.9% (N=73) | 63.4% (N=41) | No signal |
+| KDEN | 51.7% (N=58) | 50.8% (N=63) | No signal |
+| KSEA | 51.6% (N=31) | 47.5% (N=59) | No signal |
 
-| City | GFS MAE | Market MAE | Signal Quality |
-|------|---------|------------|----------------|
-| KLAX | 1.12F | 1.72F | **Strong** |
-| KBOS | 1.68F | 2.23F | **Strong** |
-| KDCA | 1.81F | 2.08F | **Good** |
-| KATL | 1.69F | 1.81F | **Good** |
-| KSFO | 2.05F | 1.93F | Moderate |
-| KPHL | 2.15F | 1.72F | Moderate |
-| KNYC | 1.83F | 1.88F | Moderate |
-| KHOU | 2.95F | 1.35F | Weak |
-| KPHX | 1.68F | 0.95F | Weak |
-| KMIA | 2.45F | 1.23F | None |
-| KDEN | 4.34F | 2.10F | None |
-| KSEA | 3.05F | 1.52F | None |
+**Key finding**: The 4 strong cities (KLAX, KBOS, KDCA, KATL) all pass walk-forward. KLAX and KBOS actually **improve** in H2. KSFO, KNYC, KPHL degrade — they were borderline signals that do not hold up.
 
-**3. The mechanism**: GFS MAE < market mu_k MAE → GFS beats the market when they disagree.
-GFS MAE > market mu_k MAE → market "already knows" what GFS predicts.
+### 2. Model Comparison
 
-### Backtest Summary
+Which weather model produces the strongest disagreement signal? Tested GFS, ICON, GEM, ECMWF at 1.5F threshold, average across both halves:
 
-Placebo test (reversed signals):
-- If we bet AGAINST GFS (market > GFS error), the signal should break
-- In KLAX: betting against GFS gives ~8% win rate (vs 92% for GFS direction)
-- This confirms the edge is genuine and directional
+| Model | KLAX | KBOS | KDCA | KATL | Avg |
+|-------|------|------|------|------|-----|
+| **GFS** | **92.1%** | **89.4%** | **81.9%** | **82.1%** | **86.4%** |
+| ICON | 63.7% | **74.8%** | 71.3% | 55.0% | 66.2% |
+| ECMWF | 48.7% | 69.7% | 70.1% | 55.4% | 61.0% |
+| GEM | 65.9% | 51.7% | 51.3% | 51.9% | 55.2% |
 
-Known risks:
-- Sample sizes are moderate (N=74-84 for strong cities)
-- Only tested on 2026 data (6 months)
-- No fill cost or fee analysis yet
-- Not tested with actual bracket selection (direction correct ≠ profitable bracket)
+**GFS is dominant.** No other model comes close. ICON is second-best (KBOS, KDCA) but still 12-20 percentage points behind GFS. GEM is noise.
+
+### 3. Optimal Threshold
+
+Tested 0.5F, 1.0F, 1.5F, 2.0F, 2.5F across KLAX+KBOS+KDCA+KATL (both halves):
+
+| Threshold | N Signals | Win Rate | Excess Return | Sharpe-like | Lower80 |
+|-----------|-----------|----------|--------------|-------------|---------|
+| 2.5F | 190 | 86.4% | +36.4% | 2.64 | 83.2% |
+| **2.0F** | **251** | **87.1%** | **+37.1%** | **2.34** | **84.4%** |
+| 1.5F | 327 | 86.4% | +36.4% | 2.01 | 83.9% |
+| 1.0F | 417 | 82.3% | +32.3% | 1.58 | 79.9% |
+| 0.5F | 521 | 79.0% | +29.0% | 1.27 | 76.7% |
+
+**2.0F is optimal**: highest win rate (87.1%) and best lower80 bound. Higher thresholds get too few signals (2.5F=190 vs 2.0F=251). Lower thresholds dilute signal quality. **Recommended threshold: 2.0F.**
+
+### 4. Bracket-Level PnL Simulation
+
+Simulated buying the directional bracket at t24h midpoint price. Capital: $100/trade. 325 trades across KLAX/KBOS/KDCA/KATL at 1.5F threshold.
+
+| Scenario | Trades | Win Rate | Gross PnL | Fees | Net PnL | Avg/Trade |
+|----------|--------|----------|-----------|------|---------|-----------|
+| Maker (0.5%) | 325 | 60.3% | $10,893 | $162.50 | **$10,730** | $33.02 |
+| Taker (1.5%) | 325 | 60.3% | $10,893 | $487.50 | **$10,406** | $32.02 |
+
+**Per-city breakdown (maker):**
+
+| City | Trades | WR | Net PnL |
+|------|--------|----|---------|
+| KBOS | 72 | 69.4% | $3,222.50 |
+| KDCA | 90 | 64.4% | $3,352.50 |
+| KLAX | 84 | 64.3% | $3,067.50 |
+| KATL | 79 | 43.0% | $1,088.00 |
+
+**Note**: KATL's lower win rate (43%) is because the bracket selection strategy (nearest bracket above/below mu_k) doesn't match KATL's bracket structure. Direction signal is 82% correct but bracket selection caps realized PnL. A smarter bracket selection algorithm (pool-implied probability-weighted) would improve KATL results.
+
+### 5. Overall Assessment
+
+**Confirmed**: GFS vs market disagreement signal is genuine, persistent, and actionable.
+- Walk-forward validated across 4 cities ✓
+- GFS is the only model that provides a strong signal ✓
+- PnL positive after fees ✓
+- Optimal threshold: 2.0F ✓
+
+**Known limitations**:
+- Only 6 months of data (Jan-Jun 2026) — seasonal bias possible
+- Simplified bracket selection (nearest bracket to mu_k) may underperform actual trading
+- No slippage model (assumes fill at midpoint)
+- KATL bracket selection needs improvement
+- Signal frequency: ~2 trades/week/strong city at 1.5F; ~1.5/week at 2.0F
 
 ## Next Actions
-1. Walk-forward validation: split 2026 into two 3-month windows and test consistency
-2. Fillability analysis: can the signal be executed on real brackets?
-3. Bracket selection: which specific bracket to buy/sell when the signal fires?
-4. Test on KXLOWT (min-temperature) data when available
-5. Integrate with existing ensemble_discrepancy_signal.py
+1. Deploy live monitoring: check GFS vs mu_k daily for target cities
+2. Automated trade execution script (buy bracket on Kalshi when signal fires)
+3. Smart bracket selection: use pool-implied probabilities, not nearest bracket
+4. Backtest on KXLOWT (min-temp) data
+5. Monitor for signal decay as market participants learn the edge

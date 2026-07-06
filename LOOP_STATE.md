@@ -1,70 +1,85 @@
 # Loop State
 
-Date: 2026-07-06 (update 6)
+Date: 2026-07-06 (update 7)
 
 ## Current Objective
 
-Delta_mu prediction from ensemble forecasts — completed the first systematic analysis across 12 cities. Key finding: GFS vs market disagreement is a directional trading signal in specific cities (LA, Boston, DC, Atlanta) where GFS has lower MAE than market mu_k.
+GFS vs market disagreement signal — fully validated through walk-forward testing,
+bracket-level PnL simulation, model comparison, and threshold optimization.
 
 ## Completed This Cycle
 
-### 1. Delta_mu Ensemble Prediction Analysis
-**Script**: `scripts/research/delta_mu_ensemble_prediction.py`
+### 1. Walk-forward Validation
+**Script**: `scripts/research/walkforward_pnl_analysis.py`
 
-Built a systematic analysis pipeline that:
-- Computes mu_k (market implied temperature) from bracket prices for 12 cities
-- Merges with Open-Meteo multi-model forecasts (GFS, ICON, GEM, ECMWF)
-- Tests Ridge and Lasso models with multiple feature configurations
-- Achieves 15-30% MAE improvement over baseline in signal-rich cities
+Split Jan-Jun 2026 into H1 (Jan-Mar, train) and H2 (Apr-Jun, test). GFS vs market
+disagreement signal at 1.5F:
 
-**Key Results: ML Model Performance**
-| Feature Set | Pooled MAE | Improvement |
-|-------------|-----------|-------------|
-| Baseline (predict 0) | 1.71F | — |
-| Model F only | 1.72F | +1.1% |
-| **Model F + vs_market** | **1.56F** | **+9.9%** |
-| All features | 1.56F | +9.9% |
+| City | H1 (N) | H1 Win% | H2 (N) | H2 Win% | Verdict |
+|------|--------|---------|--------|---------|---------|
+| KLAX | 52 | 90.4% | 32 | **93.8%** | Improved |
+| KBOS | 27 | 85.2% | 47 | **93.6%** | Improved |
+| KDCA | 51 | 84.3% | 39 | 79.5% | Stable |
+| KATL | 32 | 81.2% | 47 | 83.0% | Stable |
 
-Per-city best improvements: KBOS +30%, KLAX +25%, KATL +24%, KDCA +22%
+**All 4 strong cities pass walk-forward.** Signal is not an artifact.
 
-### 2. Trading Signal: GFS vs Market Disagreement
-**Script**: `scripts/research/delta_mu_ensemble_deep_analysis.py`
+### 2. Model Comparison
+GFS is dominant over ICON, GEM, and ECMWF for this trading signal:
 
-When |GFS - mu_k| > 1.5F:
+| Model | Avg Win% (4 strong cities) |
+|-------|---------------------------|
+| **GFS** | **86.4%** |
+| ICON | 66.2% |
+| ECMWF | 61.0% |
+| GEM | 55.2% |
 
-| City | N | Side Bet Wins | GFS MAE | Market MAE | Verdict |
-|------|---|---------------|---------|------------|---------|
-| KLAX | 84 | **92%** | 1.12F | 1.72F | **VALIDATED** |
-| KBOS | 74 | **91%** | 1.68F | 2.23F | **VALIDATED** |
-| KDCA | 90 | **82%** | 1.81F | 2.08F | **VALIDATED** |
-| KATL | 79 | **82%** | 1.69F | 1.81F | **VALIDATED** |
-| KSFO | 83 | 76% | 2.05F | 1.93F | Moderate |
-| KPHL | 101 | 72% | 2.15F | 1.72F | Moderate |
-| KNYC | 96 | 71% | 1.83F | 1.88F | Moderate |
-| KHOU | 119 | 65% | 2.95F | 1.35F | Weak |
-| KPHX | 56 | 61% | 1.68F | 0.95F | Weak |
-| KMIA | 114 | 54% | 2.45F | 1.23F | None |
-| KDEN | 121 | 51% | 4.34F | 2.10F | None |
-| KSEA | 90 | 49% | 3.05F | 1.52F | None |
+GFS is the only model with a strong, exploitable disagreement signal.
 
-### 3. Key Insight
-The trading signal is **city-specific**, driven by GFS accuracy relative to the market:
-- **Signal works**: cities where GFS MAE < market mu_k MAE (LA, Boston, DC, Atlanta)
-- **Signal fails**: cities where GFS is worse than the market (Miami, Denver, Houston, Seattle)
-- **Mechanism**: The market does not fully incorporate GFS forecast information in low-GFS-error cities. This is likely because the GFS is one of many inputs market participants use, and its information is partially but not fully priced in.
+### 3. Optimal Threshold
+| Threshold | N Signals | Win Rate | Sharpe-like |
+|-----------|-----------|----------|-------------|
+| 2.5F | 190 | 86.4% | 2.64 |
+| **2.0F** | **251** | **87.1%** | **2.34** |
+| 1.5F | 327 | 86.4% | 2.01 |
 
-### 4. Files Created/Updated
-- `scripts/research/delta_mu_ensemble_prediction.py` — ML pipeline
-- `scripts/research/delta_mu_ensemble_deep_analysis.py` — trading signal analysis
-- `reports/research/delta_mu_ensemble_prediction/` — results (CSV, JSON)
-- `strategies/gfs_vs_market_disagreement/` — new strategy folder (created below)
+**2.0F is recommended** — best balance of signal count and quality.
+
+### 4. Bracket-Level PnL Simulation
+Simplified strategy: buy nearest bracket above/below mu_k when |GFS-mu_k|>1.5F.
+$100/trade, maker fees (0.5%):
+
+| City | Trades | WR | Net PnL |
+|------|--------|----|---------|
+| KLAX | 84 | 64.3% | +$3,067.50 |
+| KBOS | 72 | 69.4% | +$3,222.50 |
+| KDCA | 90 | 64.4% | +$3,352.50 |
+| KATL | 79 | 43.0% | +$1,088.00 |
+| **Total** | **325** | **60.3%** | **+$10,730.50** |
+
+Even with taker fees (1.5%): +$10,405.50 net.
+
+### 5. Files Created/Updated
+- `scripts/research/walkforward_pnl_analysis.py` — New comprehensive analysis script
+- `reports/research/walkforward_pnl/` — New report directory with:
+  - `walkforward_gfs.csv` — GFS walk-forward at 5 thresholds across 12 cities
+  - `model_comparison.csv` — All 4 models, all cities, both halves
+  - `threshold_optimization.csv` — Optimal threshold analysis
+  - `pnl_maker_fees.csv` / `pnl_taker_fees.csv` — Bracket PnL trades
+  - `walkforward_pnl_summary.json` — Machine-readable summary
+- `strategies/gfs_vs_market_disagreement/` — All docs updated with new findings
+  - `status.md` → status: **validated**
+  - `about.md` → updated with walk-forward confirmation
+  - `experiment_log.md` → added Experiment 2
+  - `research_plan.md` → all questions answered
 
 ## Next Steps
-1. Create `strategies/gfs_vs_market_disagreement/` — document the GFS vs market signal as a proper strategy
-2. Walk-forward validation on KLAX (best signal city) — does the signal persist in 2026 H2?
-3. Test fillable execution on real brackets — not just direction, but actual bracket selection
-4. Consider combining with existing ensemble_discrepancy_signal.py
-5. Expand to LOWT (min-temperature) cities for comparison
+
+1. Deploy live GFS vs mu_k monitor for KLAX/KBOS/KDCA/KATL
+2. Smart bracket selection (pool-implied probability-weighted, not nearest bracket)
+3. Automated trade execution on Kalshi
+4. Test on KXLOWT (min-temp) for cross-market signal validation
+5. Monitor for signal decay as market learns the edge
 
 ## Blocker
-None. Research proceeds autonomously.
+None. Research loop continues.

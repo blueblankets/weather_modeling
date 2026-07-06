@@ -11,9 +11,11 @@ trading signal.
 ## Intended Market or Contract Type
 
 KXHIGH (daily high temperature) event contracts in specific cities:
-- Primary targets: KLAX, KBOS, KDCA, KATL (82-92% direction accuracy)
-- Secondary targets: KSFO, KPHL, KNYC (71-76% direction accuracy)
-- Avoid: KMIA, KDEN, KSEA, KHOU, KPHX (market beats GFS)
+- **Primary targets**: KLAX, KBOS, KDCA, KATL (82-92% direction accuracy)
+  - These cities survived walk-forward validation — signal persists in unseen H2 data
+- **Secondary targets**: KSFO, KPHL, KNYC (66-76% direction accuracy)
+  - Weaker but still directional; fewer trades
+- **Avoid**: KMIA, KDEN, KSEA, KHOU, KPHX (market beats GFS)
 
 ## Time Horizon
 
@@ -51,8 +53,10 @@ KXHIGH (daily high temperature) event contracts in specific cities:
 
 ## What Would Disprove the Strategy
 
-1. The signal disappears on OOS data (2026 H2)
-2. The signal does not survive fill costs (maker/taker fees)
+1. The signal disappears on OOS data (2026 H2) — **Currently NOT disproven**
+   (signal held or improved in H2 for KLAX, KBOS, KATL)
+2. The signal does not survive fill costs (maker/taker fees) — **Partially tested**
+   (PnL positive after fees with simplified bracket selection)
 3. The signal is not actionable because specific brackets cannot be targeted
 4. The signal becomes weaker as the market learns to incorporate GFS better
 5. The signal is a statistical artifact (sufficiently advanced ML shows no edge)

@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-07-06T05:08:46.015844+00:00",
+  "n_events": 1974,
+  "date_range": "2026-01-01 -> 2026-06-29",
+  "cities": [
+    "KLAX",
+    "KNYC",
+    "KMIA",
+    "KDEN",
+    "KPHL",
+    "KHOU",
+    "KATL",
+    "KSEA",
+    "KPHX",
+    "KBOS",
+    "KDCA",
+    "KSFO"
+  ],
+  "optimal_threshold_F": 1.5,
+  "walkforward_gfs": {
+    "n_results": 120
+  },
+  "model_comparison": {
+    "n_results": 480
+  },
+  "bracket_pnl": {
+    "n_trades_maker": 325,
+    "net_pnl_maker": 10730.5,
+    "n_trades_taker": 325,
+    "net_pnl_taker": 10405.5
+  },
+  "optimal_threshold_detail": {
+    "threshold_F": 2.5,
+    "sharpe_like": 2.640733550400443,
+    "win_rate_pct": 86.4,
+    "n_signals": 190
+  }
+}

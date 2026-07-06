@@ -39,7 +39,8 @@ At the end of each cycle, update `LOOP_STATE.md` with:
 - next concrete action
 - whether user input is required
 
-If user input is not required, immediately continue with the next concrete action.
+If user input is not required, immediately continue with the next concrete action. 
+If user input IS required, but you are prompted to keep working, focus on researching new directions. 
 
 ## Stop Policy
 

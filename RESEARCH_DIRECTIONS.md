@@ -44,8 +44,19 @@ demonstrably better than the market's — otherwise the "edge" is noise.
 
 The ensemble's temperature MAE must beat the market's implied
 temperature MAE in OOS testing for the specific city and season.
-The current ensemble beats the market in KLAX (p=0.0007) but not
-in Denver or Seattle.
+**Updated 2026-07-06**: The current ensemble beats the market in
+4 cities (see section_c_gate_results.csv):
+
+| City | Ensemble MAE | Market MAE | Advantage |
+|------|-------------|-----------|-----------|---|
+| KLAX | 0.988F | 1.539F | **+0.551F** |
+| KATL | 1.398F | 1.760F | **+0.362F** |
+| KMIA | 1.052F | 1.172F | **+0.120F** |
+| KBOS | 1.710F | 1.969F | **+0.259F** |
+
+Cities where market beats ensemble: KHOU, KPHX, KNYC, KPHL, KDCA,
+KSFO, KORD, KSEA, KDEN. These need ensemble improvement before EV
+trading is justified.
 
 If the gate fails, the research direction is not dead — it means
 the ensemble isn't good enough yet. The task is to **iteratively

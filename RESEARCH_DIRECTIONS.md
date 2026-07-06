@@ -96,8 +96,8 @@ Even without live data:
 - [x] LOWT mu_k estimation validated (LAX MAE=2.41F, CHI MAE=2.61F, SFO MAE=1.98F)
 - [x] LOWT-specific ridge coefficients trained on daily MIN temp
 - [x] Live LOWT ensemble signal integrated into scanner — live scan confirmed LOWT signals
-- [ ] LOWT signal performance analysis on resolved events
-- [ ] Fillability comparison: KXLOWT vs KXHIGH bracket liquidity
+- [x] LOWT signal performance analysis on resolved events (76% win rate, 1.48F Ridge MAE)
+- [x] Fillability comparison: KXLOWT vs KXHIGH bracket liquidity (LOWT less liquid, tighter spreads)
 
 ### Market Making
 - [ ] Data collected: existing spread_capture and volume_liquidity strategies reviewed

@@ -142,3 +142,10 @@
 [2026-07-06 13:59:25] Board: 22 total, 0 active, 22 done
 [2026-07-06 13:59:25] No active tasks — creating continuation...
 [2026-07-06 13:59:26] Created continuation task: t_f3d8bd58
+[2026-07-06 14:04:27] Board: 23 total, 1 active, 22 done
+  running  t_f3d8bd58      default Continue Kalshi weather research loop
+[2026-07-06 14:09:28] Board: 24 total, 1 active, 23 done
+  running  t_8557bc0c      default July 7 settlement capture + EV pipeline start
+[2026-07-06 14:14:29] Board: 24 total, 0 active, 24 done
+[2026-07-06 14:14:29] No active tasks — creating continuation...
+[2026-07-06 14:14:30] Created continuation task: t_cfff08f9

@@ -1,0 +1,10 @@
+station,city,ridge_mae_f,gbm_mae_f,mean_mae_f,market_mae_f,ridge_advantage_vs_market,gbm_advantage_vs_market,gate_status,n_test,n_train,n_features
+KHOU,Houston,1.174,1.259,1.817,1.299,0.125,0.04,FALSE,180,728,19
+KDCA,Washington DC,0.438,1.05,2.053,1.86,1.422,0.81,FALSE,180,729,19
+KNYC,New York City,0.194,0.832,2.055,1.672,1.478,0.84,FALSE,180,729,19
+KPHX,Phoenix,0.319,0.582,1.823,1.068,0.749,0.486,FALSE,180,729,19
+KSFO,San Francisco,0.063,0.485,2.94,1.763,1.7,1.278,FALSE,180,729,19
+KORD,Chicago,0.255,1.053,2.544,1.65,1.395,0.597,FALSE,180,729,19
+KSEA,Seattle,0.806,1.221,3.208,1.524,0.718,0.303,FALSE,180,729,19
+KDEN,Denver,1.203,1.746,3.263,1.928,0.725,0.182,FALSE,180,729,19
+KPHL,Philadelphia,0.864,1.316,2.478,1.617,0.753,0.301,FALSE,180,729,19

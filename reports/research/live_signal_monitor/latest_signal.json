@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-07-06T21:17:02.237061+00:00",
+  "pipeline": "section_c_ev_pipeline",
+  "gfs_threshold_F": 2.0,
+  "ridge_threshold_F": 1.5,
+  "forecast_days": 3,
+  "signals": [
+    {
+      "city": "KATL",
+      "series": "KXHIGHTATL",
+      "event_date": "2026-07-07",
+      "event_ticker": "KXHIGHTATL-26JUL07",
+      "title": "Highest temperature in Atlanta on Jul 7, 2026?",
+      "gfs_temp_F": 92.9,
+      "mu_k_F": null,
+      "gfs_disc_F": null,
+      "gfs_actionable": false,
+      "ridge_pred_F": 94.85,
+      "ridge_disc_F": null,
+      "ridge_actionable": true,
+      "ridge_n_models": 4,
+      "both_agree": false,
+      "combined_actionable": false,
+      "ev_pipeline": {
+        "p_hit": 0.281,
+        "net_ev_cents": 24.07,
+        "sigma_f": 1.24,
+        "kelly_fraction": 1.0
+      },
+      "action": "Buy YES 95-96F (hot) EV=+24.07\u00a2",
+      "n_brackets": 4
+    }
+  ]
+}

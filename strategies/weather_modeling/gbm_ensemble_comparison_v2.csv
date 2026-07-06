@@ -1,0 +1,10 @@
+station,ridge_mae_f,gbm_mae_f,mean_mae_f,market_mae_f,ridge_advantage_vs_market,gbm_advantage_vs_market,ridge_passes_gate,gbm_passes_gate,n_test,n_train,n_features
+KHOU,1.418,1.573,1.817,1.299,-0.119,-0.274,False,False,180,728,16
+KDCA,1.778,2.024,2.053,1.86,0.082,-0.164,True,False,180,729,16
+KNYC,1.563,1.825,2.055,1.672,0.109,-0.153,True,False,180,729,16
+KPHX,1.549,1.507,1.823,1.068,-0.481,-0.439,False,False,180,729,16
+KSFO,2.113,2.022,2.94,1.763,-0.35,-0.259,False,False,180,729,16
+KORD,2.273,2.705,2.544,1.65,-0.623,-1.055,False,False,180,729,16
+KSEA,2.194,2.258,3.208,1.524,-0.67,-0.734,False,False,180,729,16
+KDEN,2.999,2.944,3.263,1.928,-1.071,-1.016,False,False,180,729,16
+KPHL,1.982,2.352,2.478,1.617,-0.365,-0.735,False,False,180,729,16

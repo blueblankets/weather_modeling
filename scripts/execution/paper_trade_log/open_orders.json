@@ -69,7 +69,36 @@
       "realized_pnl": null,
       "signal_file": "signal_20260706_0030.json",
       "notes": "Paper order: GFS_ONLY signal, Buy YES 75-76F (warm)"
+    },
+    {
+      "trade_id": "EV_PAPER_20260706_211722_13654",
+      "timestamp_utc": "2026-07-06T21:17:22.019499+00:00",
+      "city": "KATL",
+      "event_date": "2026-07-07",
+      "event_ticker": "KXHIGHTATL-26JUL07",
+      "bracket_ticker": "KXHIGHTATL-26JUL07-B95.5",
+      "side": "buy_yes",
+      "contracts": 1,
+      "limit_price": 0.04,
+      "expected_fill_price": 0.04,
+      "signal_type": "EV_PIPELINE",
+      "gfs_disc": null,
+      "ridge_disc": null,
+      "mu_k": null,
+      "gfs_temp": 92.9,
+      "ridge_pred": 94.85,
+      "ev_p_hit": 0.281,
+      "ev_net_cents": 24.07,
+      "ev_sigma_f": 1.24,
+      "status": "filled",
+      "fill_price": 0.04,
+      "fill_time": "2026-07-06T21:17:22.019499+00:00",
+      "settle_time": null,
+      "settle_outcome": null,
+      "realized_pnl": null,
+      "signal_file": "signal_ev_live_scan",
+      "notes": "EV Pipeline signal: Buy YES 95-96F, P(hit)=28.1%, EV=+24.07\u00a2"
     }
   ],
-  "last_updated": "2026-07-06T21:01:03.835110+00:00"
+  "last_updated": "2026-07-06T21:20:28.993782+00:00"
 }

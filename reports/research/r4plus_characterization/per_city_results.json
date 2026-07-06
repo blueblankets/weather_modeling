@@ -1,0 +1,2991 @@
+{
+  "KXHIGHAUS": {
+    "city": "Austin",
+    "rows": 916762,
+    "per_rank": {
+      "1": {
+        "n_trades": 183,
+        "total_pnl_cents": -699.78,
+        "avg_pnl_cents": -3.8239,
+        "sharpe": -1.494,
+        "p_value": 0.291431,
+        "win_rate": 0.5246
+      },
+      "2": {
+        "n_trades": 182,
+        "total_pnl_cents": -274.44,
+        "avg_pnl_cents": -1.5079,
+        "sharpe": -0.639,
+        "p_value": 0.65214,
+        "win_rate": 0.6978
+      },
+      "3": {
+        "n_trades": 182,
+        "total_pnl_cents": 287.73,
+        "avg_pnl_cents": 1.581,
+        "sharpe": 0.93,
+        "p_value": 0.51208,
+        "win_rate": 0.8736
+      },
+      "4": {
+        "n_trades": 182,
+        "total_pnl_cents": 293.68,
+        "avg_pnl_cents": 1.6137,
+        "sharpe": 1.454,
+        "p_value": 0.306032,
+        "win_rate": 0.9505
+      },
+      "5": {
+        "n_trades": 174,
+        "total_pnl_cents": -27.69,
+        "avg_pnl_cents": -0.1591,
+        "sharpe": -0.167,
+        "p_value": 0.908424,
+        "win_rate": 0.9655
+      },
+      "6": {
+        "n_trades": 145,
+        "total_pnl_cents": 49.67,
+        "avg_pnl_cents": 0.3425,
+        "sharpe": 0.564,
+        "p_value": 0.722979,
+        "win_rate": 0.9862
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 683,
+      "total_pnl_cents": 603.4,
+      "avg_pnl_cents": 0.8835,
+      "sharpe": 0.746,
+      "p_value": 0.308123,
+      "win_rate": 0.9414
+    },
+    "tail_r3": {
+      "n_trades": 182,
+      "total_pnl_cents": 287.73,
+      "avg_pnl_cents": 1.581,
+      "sharpe": 0.93,
+      "p_value": 0.51208,
+      "win_rate": 0.8736
+    },
+    "tail_r4": {
+      "n_trades": 182,
+      "total_pnl_cents": 293.68,
+      "avg_pnl_cents": 1.6137,
+      "sharpe": 1.454,
+      "p_value": 0.306032,
+      "win_rate": 0.9505
+    },
+    "tail_r5": {
+      "n_trades": 174,
+      "total_pnl_cents": -27.69,
+      "avg_pnl_cents": -0.1591,
+      "sharpe": -0.167,
+      "p_value": 0.908424,
+      "win_rate": 0.9655
+    },
+    "tail_r4plus": {
+      "n_trades": 501,
+      "total_pnl_cents": 315.66,
+      "avg_pnl_cents": 0.6301,
+      "sharpe": 0.676,
+      "p_value": 0.428769,
+      "win_rate": 0.9661
+    },
+    "tail_r5plus": {
+      "n_trades": 319,
+      "total_pnl_cents": 21.98,
+      "avg_pnl_cents": 0.0689,
+      "sharpe": 0.085,
+      "p_value": 0.936965,
+      "win_rate": 0.9749
+    },
+    "tail_r6plus": {
+      "n_trades": 145,
+      "total_pnl_cents": 49.67,
+      "avg_pnl_cents": 0.3425,
+      "sharpe": 0.564,
+      "p_value": 0.722979,
+      "win_rate": 0.9862
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 501,
+      "total_pnl_cents": 315.66,
+      "avg_pnl_cents": 0.6301,
+      "sharpe": 0.676,
+      "p_value": 0.428769,
+      "win_rate": 0.9661
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 7,
+        "total_pnl_cents": 6.88,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 5.3
+      },
+      "6-12h": {
+        "n_trades": 20,
+        "total_pnl_cents": 20.64,
+        "avg_pnl_cents": 1.0318,
+        "sharpe": 89.682,
+        "win_rate": 1.0,
+        "median_tte_hours": 9.9
+      },
+      "12-24h": {
+        "n_trades": 474,
+        "total_pnl_cents": 288.15,
+        "avg_pnl_cents": 0.6079,
+        "sharpe": 0.634,
+        "win_rate": 0.9641,
+        "median_tte_hours": 14.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8434,
+      "q50": 0.9174,
+      "q75": 0.9529,
+      "q90": 0.9693
+    },
+    "r4plus_distance_pnl_corr": 0.0046,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 6.84,
+      "pct_zero_volume": 61.1,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.040898203592814375
+    }
+  },
+  "KXHIGHCHI": {
+    "city": "Chicago",
+    "rows": 1065293,
+    "per_rank": {
+      "1": {
+        "n_trades": 183,
+        "total_pnl_cents": -274.96,
+        "avg_pnl_cents": -1.5025,
+        "sharpe": -0.607,
+        "p_value": 0.667607,
+        "win_rate": 0.5574
+      },
+      "2": {
+        "n_trades": 182,
+        "total_pnl_cents": -394.15,
+        "avg_pnl_cents": -2.1657,
+        "sharpe": -0.939,
+        "p_value": 0.508039,
+        "win_rate": 0.7308
+      },
+      "3": {
+        "n_trades": 179,
+        "total_pnl_cents": -81.92,
+        "avg_pnl_cents": -0.4577,
+        "sharpe": -0.239,
+        "p_value": 0.867048,
+        "win_rate": 0.838
+      },
+      "4": {
+        "n_trades": 174,
+        "total_pnl_cents": -664.79,
+        "avg_pnl_cents": -3.8206,
+        "sharpe": -2.288,
+        "p_value": 0.115987,
+        "win_rate": 0.8793
+      },
+      "5": {
+        "n_trades": 164,
+        "total_pnl_cents": 526.89,
+        "avg_pnl_cents": 3.2128,
+        "sharpe": 5.446,
+        "p_value": 0.000352,
+        "win_rate": 0.9878
+      },
+      "6": {
+        "n_trades": 142,
+        "total_pnl_cents": 344.08,
+        "avg_pnl_cents": 2.4231,
+        "sharpe": 30.426,
+        "p_value": 0.0,
+        "win_rate": 1.0
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 659,
+      "total_pnl_cents": 124.26,
+      "avg_pnl_cents": 0.1886,
+      "sharpe": 0.139,
+      "p_value": 0.851503,
+      "win_rate": 0.9211
+    },
+    "tail_r3": {
+      "n_trades": 179,
+      "total_pnl_cents": -81.92,
+      "avg_pnl_cents": -0.4577,
+      "sharpe": -0.239,
+      "p_value": 0.867048,
+      "win_rate": 0.838
+    },
+    "tail_r4": {
+      "n_trades": 174,
+      "total_pnl_cents": -664.79,
+      "avg_pnl_cents": -3.8206,
+      "sharpe": -2.288,
+      "p_value": 0.115987,
+      "win_rate": 0.8793
+    },
+    "tail_r5": {
+      "n_trades": 164,
+      "total_pnl_cents": 526.89,
+      "avg_pnl_cents": 3.2128,
+      "sharpe": 5.446,
+      "p_value": 0.000352,
+      "win_rate": 0.9878
+    },
+    "tail_r4plus": {
+      "n_trades": 480,
+      "total_pnl_cents": 206.19,
+      "avg_pnl_cents": 0.4296,
+      "sharpe": 0.4,
+      "p_value": 0.647023,
+      "win_rate": 0.9521
+    },
+    "tail_r5plus": {
+      "n_trades": 306,
+      "total_pnl_cents": 870.98,
+      "avg_pnl_cents": 2.8463,
+      "sharpe": 6.541,
+      "p_value": 0.0,
+      "win_rate": 0.9935
+    },
+    "tail_r6plus": {
+      "n_trades": 142,
+      "total_pnl_cents": 344.08,
+      "avg_pnl_cents": 2.4231,
+      "sharpe": 30.426,
+      "p_value": 0.0,
+      "win_rate": 1.0
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 480,
+      "total_pnl_cents": 206.19,
+      "avg_pnl_cents": 0.4296,
+      "sharpe": 0.4,
+      "p_value": 0.647023,
+      "win_rate": 0.9521
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 4.91,
+        "avg_pnl_cents": 1.6381,
+        "sharpe": 27.567,
+        "win_rate": 1.0,
+        "median_tte_hours": 5.2
+      },
+      "6-12h": {
+        "n_trades": 7,
+        "total_pnl_cents": 8.84,
+        "avg_pnl_cents": 1.2635,
+        "sharpe": 50.326,
+        "win_rate": 1.0,
+        "median_tte_hours": 9.4
+      },
+      "12-24h": {
+        "n_trades": 470,
+        "total_pnl_cents": 192.43,
+        "avg_pnl_cents": 0.4094,
+        "sharpe": 0.377,
+        "win_rate": 0.9511,
+        "median_tte_hours": 14.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.7669,
+      "q50": 0.8794,
+      "q75": 0.9352,
+      "q90": 0.9635
+    },
+    "r4plus_distance_pnl_corr": 0.139,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 8.91,
+      "pct_zero_volume": 56.5,
+      "median_yes_bid": 0.04,
+      "mean_yes_bid": 0.05306250000000002
+    }
+  },
+  "KXHIGHDEN": {
+    "city": "Denver",
+    "rows": 921626,
+    "per_rank": {
+      "1": {
+        "n_trades": 183,
+        "total_pnl_cents": -1073.12,
+        "avg_pnl_cents": -5.864,
+        "sharpe": -2.316,
+        "p_value": 0.102774,
+        "win_rate": 0.5301
+      },
+      "2": {
+        "n_trades": 183,
+        "total_pnl_cents": -139.96,
+        "avg_pnl_cents": -0.7648,
+        "sharpe": -0.335,
+        "p_value": 0.81295,
+        "win_rate": 0.7322
+      },
+      "3": {
+        "n_trades": 183,
+        "total_pnl_cents": 1.6,
+        "avg_pnl_cents": 0.0087,
+        "sharpe": 0.005,
+        "p_value": 0.997405,
+        "win_rate": 0.8415
+      },
+      "4": {
+        "n_trades": 183,
+        "total_pnl_cents": 209.42,
+        "avg_pnl_cents": 1.1443,
+        "sharpe": 0.904,
+        "p_value": 0.522989,
+        "win_rate": 0.9344
+      },
+      "5": {
+        "n_trades": 181,
+        "total_pnl_cents": 359.33,
+        "avg_pnl_cents": 1.9853,
+        "sharpe": 2.544,
+        "p_value": 0.07493,
+        "win_rate": 0.9779
+      },
+      "6": {
+        "n_trades": 159,
+        "total_pnl_cents": 176.55,
+        "avg_pnl_cents": 1.1104,
+        "sharpe": 1.942,
+        "p_value": 0.201892,
+        "win_rate": 0.9874
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 706,
+      "total_pnl_cents": 746.9,
+      "avg_pnl_cents": 1.0579,
+      "sharpe": 0.844,
+      "p_value": 0.240813,
+      "win_rate": 0.9334
+    },
+    "tail_r3": {
+      "n_trades": 183,
+      "total_pnl_cents": 1.6,
+      "avg_pnl_cents": 0.0087,
+      "sharpe": 0.005,
+      "p_value": 0.997405,
+      "win_rate": 0.8415
+    },
+    "tail_r4": {
+      "n_trades": 183,
+      "total_pnl_cents": 209.42,
+      "avg_pnl_cents": 1.1443,
+      "sharpe": 0.904,
+      "p_value": 0.522989,
+      "win_rate": 0.9344
+    },
+    "tail_r5": {
+      "n_trades": 181,
+      "total_pnl_cents": 359.33,
+      "avg_pnl_cents": 1.9853,
+      "sharpe": 2.544,
+      "p_value": 0.07493,
+      "win_rate": 0.9779
+    },
+    "tail_r4plus": {
+      "n_trades": 523,
+      "total_pnl_cents": 745.3,
+      "avg_pnl_cents": 1.4251,
+      "sharpe": 1.529,
+      "p_value": 0.067741,
+      "win_rate": 0.9656
+    },
+    "tail_r5plus": {
+      "n_trades": 340,
+      "total_pnl_cents": 535.89,
+      "avg_pnl_cents": 1.5761,
+      "sharpe": 2.284,
+      "p_value": 0.028197,
+      "win_rate": 0.9824
+    },
+    "tail_r6plus": {
+      "n_trades": 159,
+      "total_pnl_cents": 176.55,
+      "avg_pnl_cents": 1.1104,
+      "sharpe": 1.942,
+      "p_value": 0.201892,
+      "win_rate": 0.9874
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 523,
+      "total_pnl_cents": 745.3,
+      "avg_pnl_cents": 1.4251,
+      "sharpe": 1.529,
+      "p_value": 0.067741,
+      "win_rate": 0.9656
+    },
+    "tte_r4plus": {
+      "6-12h": {
+        "n_trades": 19,
+        "total_pnl_cents": 33.44,
+        "avg_pnl_cents": 1.76,
+        "sharpe": 12.458,
+        "win_rate": 1.0,
+        "median_tte_hours": 10.6
+      },
+      "12-24h": {
+        "n_trades": 501,
+        "total_pnl_cents": 708.92,
+        "avg_pnl_cents": 1.415,
+        "sharpe": 1.487,
+        "win_rate": 0.9641,
+        "median_tte_hours": 13.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.7949,
+      "q50": 0.8904,
+      "q75": 0.9405,
+      "q90": 0.9647
+    },
+    "r4plus_distance_pnl_corr": 0.0559,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 5.72,
+      "pct_zero_volume": 59.3,
+      "median_yes_bid": 0.04,
+      "mean_yes_bid": 0.049464627151051634
+    }
+  },
+  "KXHIGHLAX": {
+    "city": "Los Angeles",
+    "rows": 1082632,
+    "per_rank": {
+      "1": {
+        "n_trades": 183,
+        "total_pnl_cents": -810.56,
+        "avg_pnl_cents": -4.4293,
+        "sharpe": -1.755,
+        "p_value": 0.215714,
+        "win_rate": 0.4918
+      },
+      "2": {
+        "n_trades": 183,
+        "total_pnl_cents": -845.52,
+        "avg_pnl_cents": -4.6203,
+        "sharpe": -1.905,
+        "p_value": 0.179136,
+        "win_rate": 0.6721
+      },
+      "3": {
+        "n_trades": 183,
+        "total_pnl_cents": 432.66,
+        "avg_pnl_cents": 2.3643,
+        "sharpe": 1.477,
+        "p_value": 0.297113,
+        "win_rate": 0.8907
+      },
+      "4": {
+        "n_trades": 183,
+        "total_pnl_cents": 584.31,
+        "avg_pnl_cents": 3.1929,
+        "sharpe": 3.808,
+        "p_value": 0.007664,
+        "win_rate": 0.9727
+      },
+      "5": {
+        "n_trades": 167,
+        "total_pnl_cents": 297.54,
+        "avg_pnl_cents": 1.7817,
+        "sharpe": 3.109,
+        "p_value": 0.036973,
+        "win_rate": 0.988
+      },
+      "6": {
+        "n_trades": 130,
+        "total_pnl_cents": 48.71,
+        "avg_pnl_cents": 0.3747,
+        "sharpe": 0.573,
+        "p_value": 0.732931,
+        "win_rate": 0.9846
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 663,
+      "total_pnl_cents": 1363.21,
+      "avg_pnl_cents": 2.0561,
+      "sharpe": 1.991,
+      "p_value": 0.007463,
+      "win_rate": 0.9563
+    },
+    "tail_r3": {
+      "n_trades": 183,
+      "total_pnl_cents": 432.66,
+      "avg_pnl_cents": 2.3643,
+      "sharpe": 1.477,
+      "p_value": 0.297113,
+      "win_rate": 0.8907
+    },
+    "tail_r4": {
+      "n_trades": 183,
+      "total_pnl_cents": 584.31,
+      "avg_pnl_cents": 3.1929,
+      "sharpe": 3.808,
+      "p_value": 0.007664,
+      "win_rate": 0.9727
+    },
+    "tail_r5": {
+      "n_trades": 167,
+      "total_pnl_cents": 297.54,
+      "avg_pnl_cents": 1.7817,
+      "sharpe": 3.109,
+      "p_value": 0.036973,
+      "win_rate": 0.988
+    },
+    "tail_r4plus": {
+      "n_trades": 480,
+      "total_pnl_cents": 930.55,
+      "avg_pnl_cents": 1.9387,
+      "sharpe": 2.743,
+      "p_value": 0.001761,
+      "win_rate": 0.9812
+    },
+    "tail_r5plus": {
+      "n_trades": 297,
+      "total_pnl_cents": 346.25,
+      "avg_pnl_cents": 1.1658,
+      "sharpe": 1.912,
+      "p_value": 0.085641,
+      "win_rate": 0.9865
+    },
+    "tail_r6plus": {
+      "n_trades": 130,
+      "total_pnl_cents": 48.71,
+      "avg_pnl_cents": 0.3747,
+      "sharpe": 0.573,
+      "p_value": 0.732931,
+      "win_rate": 0.9846
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 480,
+      "total_pnl_cents": 930.55,
+      "avg_pnl_cents": 1.9387,
+      "sharpe": 2.743,
+      "p_value": 0.001761,
+      "win_rate": 0.9812
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 5,
+        "total_pnl_cents": 4.91,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 3.8
+      },
+      "6-12h": {
+        "n_trades": 129,
+        "total_pnl_cents": 269.74,
+        "avg_pnl_cents": 2.091,
+        "sharpe": 4.31,
+        "win_rate": 0.9922,
+        "median_tte_hours": 11.9
+      },
+      "12-24h": {
+        "n_trades": 346,
+        "total_pnl_cents": 655.9,
+        "avg_pnl_cents": 1.8957,
+        "sharpe": 2.435,
+        "win_rate": 0.9769,
+        "median_tte_hours": 12.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8639,
+      "q50": 0.9222,
+      "q75": 0.962,
+      "q90": 0.9728
+    },
+    "r4plus_distance_pnl_corr": -0.0521,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 12.83,
+      "pct_zero_volume": 62.5,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.03877083333333333
+    }
+  },
+  "KXHIGHMIA": {
+    "city": "Miami",
+    "rows": 1014810,
+    "per_rank": {
+      "1": {
+        "n_trades": 183,
+        "total_pnl_cents": -1174.08,
+        "avg_pnl_cents": -6.4158,
+        "sharpe": -2.596,
+        "p_value": 0.067636,
+        "win_rate": 0.4262
+      },
+      "2": {
+        "n_trades": 183,
+        "total_pnl_cents": 571.15,
+        "avg_pnl_cents": 3.121,
+        "sharpe": 1.386,
+        "p_value": 0.327536,
+        "win_rate": 0.7486
+      },
+      "3": {
+        "n_trades": 183,
+        "total_pnl_cents": 31.79,
+        "avg_pnl_cents": 0.1737,
+        "sharpe": 0.103,
+        "p_value": 0.942119,
+        "win_rate": 0.8743
+      },
+      "4": {
+        "n_trades": 183,
+        "total_pnl_cents": 343.95,
+        "avg_pnl_cents": 1.8795,
+        "sharpe": 2.234,
+        "p_value": 0.115489,
+        "win_rate": 0.9727
+      },
+      "5": {
+        "n_trades": 175,
+        "total_pnl_cents": 143.07,
+        "avg_pnl_cents": 0.8175,
+        "sharpe": 1.454,
+        "p_value": 0.315428,
+        "win_rate": 0.9886
+      },
+      "6": {
+        "n_trades": 89,
+        "total_pnl_cents": 125.8,
+        "avg_pnl_cents": 1.4135,
+        "sharpe": 38.026,
+        "p_value": 0.0,
+        "win_rate": 1.0
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 630,
+      "total_pnl_cents": 644.62,
+      "avg_pnl_cents": 1.0232,
+      "sharpe": 0.966,
+      "p_value": 0.204906,
+      "win_rate": 0.9524
+    },
+    "tail_r3": {
+      "n_trades": 183,
+      "total_pnl_cents": 31.79,
+      "avg_pnl_cents": 0.1737,
+      "sharpe": 0.103,
+      "p_value": 0.942119,
+      "win_rate": 0.8743
+    },
+    "tail_r4": {
+      "n_trades": 183,
+      "total_pnl_cents": 343.95,
+      "avg_pnl_cents": 1.8795,
+      "sharpe": 2.234,
+      "p_value": 0.115489,
+      "win_rate": 0.9727
+    },
+    "tail_r5": {
+      "n_trades": 175,
+      "total_pnl_cents": 143.07,
+      "avg_pnl_cents": 0.8175,
+      "sharpe": 1.454,
+      "p_value": 0.315428,
+      "win_rate": 0.9886
+    },
+    "tail_r4plus": {
+      "n_trades": 447,
+      "total_pnl_cents": 612.82,
+      "avg_pnl_cents": 1.371,
+      "sharpe": 2.133,
+      "p_value": 0.018691,
+      "win_rate": 0.9843
+    },
+    "tail_r5plus": {
+      "n_trades": 264,
+      "total_pnl_cents": 268.87,
+      "avg_pnl_cents": 1.0184,
+      "sharpe": 2.223,
+      "p_value": 0.059746,
+      "win_rate": 0.9924
+    },
+    "tail_r6plus": {
+      "n_trades": 89,
+      "total_pnl_cents": 125.8,
+      "avg_pnl_cents": 1.4135,
+      "sharpe": 38.026,
+      "p_value": 0.0,
+      "win_rate": 1.0
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 447,
+      "total_pnl_cents": 612.82,
+      "avg_pnl_cents": 1.371,
+      "sharpe": 2.133,
+      "p_value": 0.018691,
+      "win_rate": 0.9843
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 2.95,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 5.0
+      },
+      "6-12h": {
+        "n_trades": 29,
+        "total_pnl_cents": 34.4,
+        "avg_pnl_cents": 1.1861,
+        "sharpe": 37.178,
+        "win_rate": 1.0,
+        "median_tte_hours": 8.5
+      },
+      "12-24h": {
+        "n_trades": 414,
+        "total_pnl_cents": 574.5,
+        "avg_pnl_cents": 1.3877,
+        "sharpe": 2.078,
+        "win_rate": 0.9831,
+        "median_tte_hours": 15.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.9035,
+      "q50": 0.9462,
+      "q75": 0.9693,
+      "q90": 0.9764
+    },
+    "r4plus_distance_pnl_corr": -0.0542,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 9.08,
+      "pct_zero_volume": 56.2,
+      "median_yes_bid": 0.02,
+      "mean_yes_bid": 0.029865771812080544
+    }
+  },
+  "KXHIGHNY": {
+    "city": "NYC",
+    "rows": 1066639,
+    "per_rank": {
+      "1": {
+        "n_trades": 183,
+        "total_pnl_cents": -797.28,
+        "avg_pnl_cents": -4.3567,
+        "sharpe": -1.749,
+        "p_value": 0.217233,
+        "win_rate": 0.4809
+      },
+      "2": {
+        "n_trades": 182,
+        "total_pnl_cents": 1007.01,
+        "avg_pnl_cents": 5.533,
+        "sharpe": 2.591,
+        "p_value": 0.06892,
+        "win_rate": 0.7747
+      },
+      "3": {
+        "n_trades": 179,
+        "total_pnl_cents": -504.89,
+        "avg_pnl_cents": -2.8206,
+        "sharpe": -1.437,
+        "p_value": 0.315471,
+        "win_rate": 0.8268
+      },
+      "4": {
+        "n_trades": 170,
+        "total_pnl_cents": 226.3,
+        "avg_pnl_cents": 1.3312,
+        "sharpe": 1.214,
+        "p_value": 0.408396,
+        "win_rate": 0.9529
+      },
+      "5": {
+        "n_trades": 154,
+        "total_pnl_cents": -197.87,
+        "avg_pnl_cents": -1.2849,
+        "sharpe": -1.265,
+        "p_value": 0.412443,
+        "win_rate": 0.961
+      },
+      "6": {
+        "n_trades": 111,
+        "total_pnl_cents": 84.79,
+        "avg_pnl_cents": 0.7639,
+        "sharpe": 1.563,
+        "p_value": 0.390498,
+        "win_rate": 0.991
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 614,
+      "total_pnl_cents": -391.67,
+      "avg_pnl_cents": -0.6379,
+      "sharpe": -0.481,
+      "p_value": 0.53281,
+      "win_rate": 0.9251
+    },
+    "tail_r3": {
+      "n_trades": 179,
+      "total_pnl_cents": -504.89,
+      "avg_pnl_cents": -2.8206,
+      "sharpe": -1.437,
+      "p_value": 0.315471,
+      "win_rate": 0.8268
+    },
+    "tail_r4": {
+      "n_trades": 170,
+      "total_pnl_cents": 226.3,
+      "avg_pnl_cents": 1.3312,
+      "sharpe": 1.214,
+      "p_value": 0.408396,
+      "win_rate": 0.9529
+    },
+    "tail_r5": {
+      "n_trades": 154,
+      "total_pnl_cents": -197.87,
+      "avg_pnl_cents": -1.2849,
+      "sharpe": -1.265,
+      "p_value": 0.412443,
+      "win_rate": 0.961
+    },
+    "tail_r4plus": {
+      "n_trades": 435,
+      "total_pnl_cents": 113.22,
+      "avg_pnl_cents": 0.2603,
+      "sharpe": 0.275,
+      "p_value": 0.764151,
+      "win_rate": 0.9655
+    },
+    "tail_r5plus": {
+      "n_trades": 265,
+      "total_pnl_cents": -113.08,
+      "avg_pnl_cents": -0.4267,
+      "sharpe": -0.51,
+      "p_value": 0.664207,
+      "win_rate": 0.9736
+    },
+    "tail_r6plus": {
+      "n_trades": 111,
+      "total_pnl_cents": 84.79,
+      "avg_pnl_cents": 0.7639,
+      "sharpe": 1.563,
+      "p_value": 0.390498,
+      "win_rate": 0.991
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 435,
+      "total_pnl_cents": 113.22,
+      "avg_pnl_cents": 0.2603,
+      "sharpe": 0.275,
+      "p_value": 0.764151,
+      "win_rate": 0.9655
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 2.95,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 3.9
+      },
+      "6-12h": {
+        "n_trades": 9,
+        "total_pnl_cents": 12.78,
+        "avg_pnl_cents": 1.4196,
+        "sharpe": 37.973,
+        "win_rate": 1.0,
+        "median_tte_hours": 10.0
+      },
+      "12-24h": {
+        "n_trades": 423,
+        "total_pnl_cents": 97.49,
+        "avg_pnl_cents": 0.2305,
+        "sharpe": 0.24,
+        "win_rate": 0.9645,
+        "median_tte_hours": 15.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8663,
+      "q50": 0.9326,
+      "q75": 0.9607,
+      "q90": 0.9714
+    },
+    "r4plus_distance_pnl_corr": -0.0669,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 13.27,
+      "pct_zero_volume": 55.9,
+      "median_yes_bid": 0.02,
+      "mean_yes_bid": 0.037701149425287364
+    }
+  },
+  "KXHIGHPHIL": {
+    "city": "Philadelphia",
+    "rows": 1102937,
+    "per_rank": {
+      "1": {
+        "n_trades": 183,
+        "total_pnl_cents": -846.29,
+        "avg_pnl_cents": -4.6245,
+        "sharpe": -1.845,
+        "p_value": 0.193107,
+        "win_rate": 0.5301
+      },
+      "2": {
+        "n_trades": 183,
+        "total_pnl_cents": -820.35,
+        "avg_pnl_cents": -4.4828,
+        "sharpe": -1.897,
+        "p_value": 0.180814,
+        "win_rate": 0.6885
+      },
+      "3": {
+        "n_trades": 182,
+        "total_pnl_cents": 91.68,
+        "avg_pnl_cents": 0.5037,
+        "sharpe": 0.285,
+        "p_value": 0.84095,
+        "win_rate": 0.8626
+      },
+      "4": {
+        "n_trades": 181,
+        "total_pnl_cents": 406.4,
+        "avg_pnl_cents": 2.2453,
+        "sharpe": 2.075,
+        "p_value": 0.145797,
+        "win_rate": 0.9558
+      },
+      "5": {
+        "n_trades": 169,
+        "total_pnl_cents": 427.04,
+        "avg_pnl_cents": 2.5268,
+        "sharpe": 6.067,
+        "p_value": 5.7e-05,
+        "win_rate": 0.9941
+      },
+      "6": {
+        "n_trades": 139,
+        "total_pnl_cents": -228.68,
+        "avg_pnl_cents": -1.6452,
+        "sharpe": -1.698,
+        "p_value": 0.296654,
+        "win_rate": 0.964
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 671,
+      "total_pnl_cents": 696.44,
+      "avg_pnl_cents": 1.0379,
+      "sharpe": 0.876,
+      "p_value": 0.235538,
+      "win_rate": 0.9419
+    },
+    "tail_r3": {
+      "n_trades": 182,
+      "total_pnl_cents": 91.68,
+      "avg_pnl_cents": 0.5037,
+      "sharpe": 0.285,
+      "p_value": 0.84095,
+      "win_rate": 0.8626
+    },
+    "tail_r4": {
+      "n_trades": 181,
+      "total_pnl_cents": 406.4,
+      "avg_pnl_cents": 2.2453,
+      "sharpe": 2.075,
+      "p_value": 0.145797,
+      "win_rate": 0.9558
+    },
+    "tail_r5": {
+      "n_trades": 169,
+      "total_pnl_cents": 427.04,
+      "avg_pnl_cents": 2.5268,
+      "sharpe": 6.067,
+      "p_value": 5.7e-05,
+      "win_rate": 0.9941
+    },
+    "tail_r4plus": {
+      "n_trades": 489,
+      "total_pnl_cents": 604.76,
+      "avg_pnl_cents": 1.2367,
+      "sharpe": 1.413,
+      "p_value": 0.102687,
+      "win_rate": 0.9714
+    },
+    "tail_r5plus": {
+      "n_trades": 308,
+      "total_pnl_cents": 198.36,
+      "avg_pnl_cents": 0.644,
+      "sharpe": 0.886,
+      "p_value": 0.416605,
+      "win_rate": 0.9805
+    },
+    "tail_r6plus": {
+      "n_trades": 139,
+      "total_pnl_cents": -228.68,
+      "avg_pnl_cents": -1.6452,
+      "sharpe": -1.698,
+      "p_value": 0.296654,
+      "win_rate": 0.964
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 489,
+      "total_pnl_cents": 604.76,
+      "avg_pnl_cents": 1.2367,
+      "sharpe": 1.413,
+      "p_value": 0.102687,
+      "win_rate": 0.9714
+    },
+    "tte_r4plus": {
+      "6-12h": {
+        "n_trades": 14,
+        "total_pnl_cents": 17.69,
+        "avg_pnl_cents": 1.2635,
+        "sharpe": 52.381,
+        "win_rate": 1.0,
+        "median_tte_hours": 10.1
+      },
+      "12-24h": {
+        "n_trades": 474,
+        "total_pnl_cents": 586.09,
+        "avg_pnl_cents": 1.2365,
+        "sharpe": 1.39,
+        "win_rate": 0.9705,
+        "median_tte_hours": 15.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8235,
+      "q50": 0.9067,
+      "q75": 0.9474,
+      "q90": 0.9677
+    },
+    "r4plus_distance_pnl_corr": -0.0608,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 8.21,
+      "pct_zero_volume": 54.2,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.04167689161554193
+    }
+  },
+  "KXHIGHTATL": {
+    "city": "Atlanta",
+    "rows": 592490,
+    "per_rank": {
+      "1": {
+        "n_trades": 150,
+        "total_pnl_cents": -626.01,
+        "avg_pnl_cents": -4.1734,
+        "sharpe": -1.624,
+        "p_value": 0.299498,
+        "win_rate": 0.5467
+      },
+      "2": {
+        "n_trades": 150,
+        "total_pnl_cents": -289.95,
+        "avg_pnl_cents": -1.933,
+        "sharpe": -0.81,
+        "p_value": 0.60435,
+        "win_rate": 0.7133
+      },
+      "3": {
+        "n_trades": 150,
+        "total_pnl_cents": 186.36,
+        "avg_pnl_cents": 1.2424,
+        "sharpe": 0.688,
+        "p_value": 0.659737,
+        "win_rate": 0.86
+      },
+      "4": {
+        "n_trades": 150,
+        "total_pnl_cents": 148.12,
+        "avg_pnl_cents": 0.9875,
+        "sharpe": 0.772,
+        "p_value": 0.621382,
+        "win_rate": 0.94
+      },
+      "5": {
+        "n_trades": 147,
+        "total_pnl_cents": -4.41,
+        "avg_pnl_cents": -0.03,
+        "sharpe": -0.032,
+        "p_value": 0.983796,
+        "win_rate": 0.966
+      },
+      "6": {
+        "n_trades": 129,
+        "total_pnl_cents": 5.43,
+        "avg_pnl_cents": 0.0421,
+        "sharpe": 0.066,
+        "p_value": 0.968844,
+        "win_rate": 0.9845
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 576,
+      "total_pnl_cents": 335.5,
+      "avg_pnl_cents": 0.5825,
+      "sharpe": 0.463,
+      "p_value": 0.561113,
+      "win_rate": 0.9358
+    },
+    "tail_r3": {
+      "n_trades": 150,
+      "total_pnl_cents": 186.36,
+      "avg_pnl_cents": 1.2424,
+      "sharpe": 0.688,
+      "p_value": 0.659737,
+      "win_rate": 0.86
+    },
+    "tail_r4": {
+      "n_trades": 150,
+      "total_pnl_cents": 148.12,
+      "avg_pnl_cents": 0.9875,
+      "sharpe": 0.772,
+      "p_value": 0.621382,
+      "win_rate": 0.94
+    },
+    "tail_r5": {
+      "n_trades": 147,
+      "total_pnl_cents": -4.41,
+      "avg_pnl_cents": -0.03,
+      "sharpe": -0.032,
+      "p_value": 0.983796,
+      "win_rate": 0.966
+    },
+    "tail_r4plus": {
+      "n_trades": 426,
+      "total_pnl_cents": 149.14,
+      "avg_pnl_cents": 0.3501,
+      "sharpe": 0.35,
+      "p_value": 0.705274,
+      "win_rate": 0.9624
+    },
+    "tail_r5plus": {
+      "n_trades": 276,
+      "total_pnl_cents": 1.02,
+      "avg_pnl_cents": 0.0037,
+      "sharpe": 0.005,
+      "p_value": 0.996841,
+      "win_rate": 0.9746
+    },
+    "tail_r6plus": {
+      "n_trades": 129,
+      "total_pnl_cents": 5.43,
+      "avg_pnl_cents": 0.0421,
+      "sharpe": 0.066,
+      "p_value": 0.968844,
+      "win_rate": 0.9845
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 426,
+      "total_pnl_cents": 149.14,
+      "avg_pnl_cents": 0.3501,
+      "sharpe": 0.35,
+      "p_value": 0.705274,
+      "win_rate": 0.9624
+    },
+    "tte_r4plus": {
+      "6-12h": {
+        "n_trades": 7,
+        "total_pnl_cents": 6.88,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 9.5
+      },
+      "12-24h": {
+        "n_trades": 412,
+        "total_pnl_cents": 134.4,
+        "avg_pnl_cents": 0.3262,
+        "sharpe": 0.321,
+        "win_rate": 0.9612,
+        "median_tte_hours": 15.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8267,
+      "q50": 0.9104,
+      "q75": 0.9539,
+      "q90": 0.9674
+    },
+    "r4plus_distance_pnl_corr": -0.0706,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 7.12,
+      "pct_zero_volume": 45.8,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.041737089201877936
+    }
+  },
+  "KXHIGHTBOS": {
+    "city": "Boston",
+    "rows": 578393,
+    "per_rank": {
+      "1": {
+        "n_trades": 149,
+        "total_pnl_cents": -833.48,
+        "avg_pnl_cents": -5.5938,
+        "sharpe": -2.189,
+        "p_value": 0.164092,
+        "win_rate": 0.5302
+      },
+      "2": {
+        "n_trades": 149,
+        "total_pnl_cents": 248.64,
+        "avg_pnl_cents": 1.6687,
+        "sharpe": 0.75,
+        "p_value": 0.632676,
+        "win_rate": 0.7718
+      },
+      "3": {
+        "n_trades": 147,
+        "total_pnl_cents": 292.98,
+        "avg_pnl_cents": 1.993,
+        "sharpe": 1.12,
+        "p_value": 0.478257,
+        "win_rate": 0.8707
+      },
+      "4": {
+        "n_trades": 147,
+        "total_pnl_cents": -240.41,
+        "avg_pnl_cents": -1.6355,
+        "sharpe": -1.059,
+        "p_value": 0.502448,
+        "win_rate": 0.9048
+      },
+      "5": {
+        "n_trades": 136,
+        "total_pnl_cents": -393.51,
+        "avg_pnl_cents": -2.8935,
+        "sharpe": -2.233,
+        "p_value": 0.175218,
+        "win_rate": 0.9338
+      },
+      "6": {
+        "n_trades": 116,
+        "total_pnl_cents": 132.99,
+        "avg_pnl_cents": 1.1464,
+        "sharpe": 2.326,
+        "p_value": 0.192399,
+        "win_rate": 0.9914
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 546,
+      "total_pnl_cents": -207.96,
+      "avg_pnl_cents": -0.3809,
+      "sharpe": -0.272,
+      "p_value": 0.739753,
+      "win_rate": 0.9212
+    },
+    "tail_r3": {
+      "n_trades": 147,
+      "total_pnl_cents": 292.98,
+      "avg_pnl_cents": 1.993,
+      "sharpe": 1.12,
+      "p_value": 0.478257,
+      "win_rate": 0.8707
+    },
+    "tail_r4": {
+      "n_trades": 147,
+      "total_pnl_cents": -240.41,
+      "avg_pnl_cents": -1.6355,
+      "sharpe": -1.059,
+      "p_value": 0.502448,
+      "win_rate": 0.9048
+    },
+    "tail_r5": {
+      "n_trades": 136,
+      "total_pnl_cents": -393.51,
+      "avg_pnl_cents": -2.8935,
+      "sharpe": -2.233,
+      "p_value": 0.175218,
+      "win_rate": 0.9338
+    },
+    "tail_r4plus": {
+      "n_trades": 399,
+      "total_pnl_cents": -500.94,
+      "avg_pnl_cents": -1.2555,
+      "sharpe": -1.018,
+      "p_value": 0.287884,
+      "win_rate": 0.9398
+    },
+    "tail_r5plus": {
+      "n_trades": 252,
+      "total_pnl_cents": -260.53,
+      "avg_pnl_cents": -1.0338,
+      "sharpe": -1.021,
+      "p_value": 0.397181,
+      "win_rate": 0.9603
+    },
+    "tail_r6plus": {
+      "n_trades": 116,
+      "total_pnl_cents": 132.99,
+      "avg_pnl_cents": 1.1464,
+      "sharpe": 2.326,
+      "p_value": 0.192399,
+      "win_rate": 0.9914
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 399,
+      "total_pnl_cents": -500.94,
+      "avg_pnl_cents": -1.2555,
+      "sharpe": -1.018,
+      "p_value": 0.287884,
+      "win_rate": 0.9398
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 3.93,
+        "avg_pnl_cents": 1.3104,
+        "sharpe": 44.109,
+        "win_rate": 1.0,
+        "median_tte_hours": 3.5
+      },
+      "6-12h": {
+        "n_trades": 11,
+        "total_pnl_cents": 11.79,
+        "avg_pnl_cents": 1.072,
+        "sharpe": 69.102,
+        "win_rate": 1.0,
+        "median_tte_hours": 8.5
+      },
+      "12-24h": {
+        "n_trades": 385,
+        "total_pnl_cents": -516.66,
+        "avg_pnl_cents": -1.342,
+        "sharpe": -1.069,
+        "win_rate": 0.9377,
+        "median_tte_hours": 15.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.7815,
+      "q50": 0.8923,
+      "q75": 0.9535,
+      "q90": 0.9677
+    },
+    "r4plus_distance_pnl_corr": -0.0519,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 10.19,
+      "pct_zero_volume": 45.1,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.04837092731829575
+    }
+  },
+  "KXHIGHTDAL": {
+    "city": "Dallas",
+    "rows": 545151,
+    "per_rank": {
+      "1": {
+        "n_trades": 142,
+        "total_pnl_cents": -1036.35,
+        "avg_pnl_cents": -7.2982,
+        "sharpe": -2.87,
+        "p_value": 0.075596,
+        "win_rate": 0.5141
+      },
+      "2": {
+        "n_trades": 142,
+        "total_pnl_cents": 327.88,
+        "avg_pnl_cents": 2.309,
+        "sharpe": 1.036,
+        "p_value": 0.519372,
+        "win_rate": 0.7535
+      },
+      "3": {
+        "n_trades": 142,
+        "total_pnl_cents": -360.36,
+        "avg_pnl_cents": -2.5378,
+        "sharpe": -1.284,
+        "p_value": 0.424443,
+        "win_rate": 0.8239
+      },
+      "4": {
+        "n_trades": 142,
+        "total_pnl_cents": 154.57,
+        "avg_pnl_cents": 1.0885,
+        "sharpe": 0.91,
+        "p_value": 0.571189,
+        "win_rate": 0.9437
+      },
+      "5": {
+        "n_trades": 135,
+        "total_pnl_cents": 141.55,
+        "avg_pnl_cents": 1.0485,
+        "sharpe": 1.387,
+        "p_value": 0.400425,
+        "win_rate": 0.9778
+      },
+      "6": {
+        "n_trades": 108,
+        "total_pnl_cents": 86.77,
+        "avg_pnl_cents": 0.8034,
+        "sharpe": 1.686,
+        "p_value": 0.361056,
+        "win_rate": 0.9907
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 527,
+      "total_pnl_cents": 22.52,
+      "avg_pnl_cents": 0.0427,
+      "sharpe": 0.033,
+      "p_value": 0.967916,
+      "win_rate": 0.9298
+    },
+    "tail_r3": {
+      "n_trades": 142,
+      "total_pnl_cents": -360.36,
+      "avg_pnl_cents": -2.5378,
+      "sharpe": -1.284,
+      "p_value": 0.424443,
+      "win_rate": 0.8239
+    },
+    "tail_r4": {
+      "n_trades": 142,
+      "total_pnl_cents": 154.57,
+      "avg_pnl_cents": 1.0885,
+      "sharpe": 0.91,
+      "p_value": 0.571189,
+      "win_rate": 0.9437
+    },
+    "tail_r5": {
+      "n_trades": 135,
+      "total_pnl_cents": 141.55,
+      "avg_pnl_cents": 1.0485,
+      "sharpe": 1.387,
+      "p_value": 0.400425,
+      "win_rate": 0.9778
+    },
+    "tail_r4plus": {
+      "n_trades": 385,
+      "total_pnl_cents": 382.88,
+      "avg_pnl_cents": 0.9945,
+      "sharpe": 1.12,
+      "p_value": 0.250615,
+      "win_rate": 0.9688
+    },
+    "tail_r5plus": {
+      "n_trades": 243,
+      "total_pnl_cents": 228.31,
+      "avg_pnl_cents": 0.9396,
+      "sharpe": 1.455,
+      "p_value": 0.236212,
+      "win_rate": 0.9835
+    },
+    "tail_r6plus": {
+      "n_trades": 108,
+      "total_pnl_cents": 86.77,
+      "avg_pnl_cents": 0.8034,
+      "sharpe": 1.686,
+      "p_value": 0.361056,
+      "win_rate": 0.9907
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 385,
+      "total_pnl_cents": 382.88,
+      "avg_pnl_cents": 0.9945,
+      "sharpe": 1.12,
+      "p_value": 0.250615,
+      "win_rate": 0.9688
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 6.88,
+        "avg_pnl_cents": 2.2937,
+        "sharpe": 29.172,
+        "win_rate": 1.0,
+        "median_tte_hours": 4.7
+      },
+      "6-12h": {
+        "n_trades": 10,
+        "total_pnl_cents": 14.75,
+        "avg_pnl_cents": 1.4745,
+        "sharpe": 18.112,
+        "win_rate": 1.0,
+        "median_tte_hours": 10.0
+      },
+      "12-24h": {
+        "n_trades": 369,
+        "total_pnl_cents": 358.31,
+        "avg_pnl_cents": 0.971,
+        "sharpe": 1.071,
+        "win_rate": 0.9675,
+        "median_tte_hours": 14.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8226,
+      "q50": 0.907,
+      "q75": 0.9508,
+      "q90": 0.9663
+    },
+    "r4plus_distance_pnl_corr": 0.0566,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 6.45,
+      "pct_zero_volume": 51.2,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.04179220779220779
+    }
+  },
+  "KXHIGHTDC": {
+    "city": "DC",
+    "rows": 763519,
+    "per_rank": {
+      "1": {
+        "n_trades": 168,
+        "total_pnl_cents": -339.08,
+        "avg_pnl_cents": -2.0183,
+        "sharpe": -0.832,
+        "p_value": 0.573425,
+        "win_rate": 0.5774
+      },
+      "2": {
+        "n_trades": 168,
+        "total_pnl_cents": -12.23,
+        "avg_pnl_cents": -0.0728,
+        "sharpe": -0.032,
+        "p_value": 0.982644,
+        "win_rate": 0.75
+      },
+      "3": {
+        "n_trades": 168,
+        "total_pnl_cents": 145.78,
+        "avg_pnl_cents": 0.8677,
+        "sharpe": 0.478,
+        "p_value": 0.745963,
+        "win_rate": 0.8571
+      },
+      "4": {
+        "n_trades": 165,
+        "total_pnl_cents": -191.44,
+        "avg_pnl_cents": -1.1603,
+        "sharpe": -0.801,
+        "p_value": 0.591093,
+        "win_rate": 0.9152
+      },
+      "5": {
+        "n_trades": 158,
+        "total_pnl_cents": -207.96,
+        "avg_pnl_cents": -1.3162,
+        "sharpe": -1.146,
+        "p_value": 0.452005,
+        "win_rate": 0.9494
+      },
+      "6": {
+        "n_trades": 130,
+        "total_pnl_cents": -118.82,
+        "avg_pnl_cents": -0.914,
+        "sharpe": -1.032,
+        "p_value": 0.539227,
+        "win_rate": 0.9692
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 621,
+      "total_pnl_cents": -372.45,
+      "avg_pnl_cents": -0.5998,
+      "sharpe": -0.43,
+      "p_value": 0.574719,
+      "win_rate": 0.9195
+    },
+    "tail_r3": {
+      "n_trades": 168,
+      "total_pnl_cents": 145.78,
+      "avg_pnl_cents": 0.8677,
+      "sharpe": 0.478,
+      "p_value": 0.745963,
+      "win_rate": 0.8571
+    },
+    "tail_r4": {
+      "n_trades": 165,
+      "total_pnl_cents": -191.44,
+      "avg_pnl_cents": -1.1603,
+      "sharpe": -0.801,
+      "p_value": 0.591093,
+      "win_rate": 0.9152
+    },
+    "tail_r5": {
+      "n_trades": 158,
+      "total_pnl_cents": -207.96,
+      "avg_pnl_cents": -1.3162,
+      "sharpe": -1.146,
+      "p_value": 0.452005,
+      "win_rate": 0.9494
+    },
+    "tail_r4plus": {
+      "n_trades": 453,
+      "total_pnl_cents": -518.23,
+      "avg_pnl_cents": -1.144,
+      "sharpe": -0.952,
+      "p_value": 0.289508,
+      "win_rate": 0.9426
+    },
+    "tail_r5plus": {
+      "n_trades": 288,
+      "total_pnl_cents": -326.79,
+      "avg_pnl_cents": -1.1347,
+      "sharpe": -1.095,
+      "p_value": 0.331743,
+      "win_rate": 0.9583
+    },
+    "tail_r6plus": {
+      "n_trades": 130,
+      "total_pnl_cents": -118.82,
+      "avg_pnl_cents": -0.914,
+      "sharpe": -1.032,
+      "p_value": 0.539227,
+      "win_rate": 0.9692
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 453,
+      "total_pnl_cents": -518.23,
+      "avg_pnl_cents": -1.144,
+      "sharpe": -0.952,
+      "p_value": 0.289508,
+      "win_rate": 0.9426
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 2.95,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 5.4
+      },
+      "6-12h": {
+        "n_trades": 12,
+        "total_pnl_cents": 14.74,
+        "avg_pnl_cents": 1.2284,
+        "sharpe": 52.788,
+        "win_rate": 1.0,
+        "median_tte_hours": 9.3
+      },
+      "12-24h": {
+        "n_trades": 436,
+        "total_pnl_cents": -537.89,
+        "avg_pnl_cents": -1.2337,
+        "sharpe": -1.007,
+        "win_rate": 0.9404,
+        "median_tte_hours": 15.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.7826,
+      "q50": 0.8889,
+      "q75": 0.9455,
+      "q90": 0.9669
+    },
+    "r4plus_distance_pnl_corr": 0.015,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 11.28,
+      "pct_zero_volume": 51.7,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.04671081677704196
+    }
+  },
+  "KXHIGHTHOU": {
+    "city": "Houston",
+    "rows": 510889,
+    "per_rank": {
+      "1": {
+        "n_trades": 142,
+        "total_pnl_cents": -1549.82,
+        "avg_pnl_cents": -10.9143,
+        "sharpe": -4.222,
+        "p_value": 0.009396,
+        "win_rate": 0.4577
+      },
+      "2": {
+        "n_trades": 142,
+        "total_pnl_cents": -259.31,
+        "avg_pnl_cents": -1.8261,
+        "sharpe": -0.767,
+        "p_value": 0.632969,
+        "win_rate": 0.7042
+      },
+      "3": {
+        "n_trades": 142,
+        "total_pnl_cents": 289.53,
+        "avg_pnl_cents": 2.039,
+        "sharpe": 1.195,
+        "p_value": 0.457158,
+        "win_rate": 0.8803
+      },
+      "4": {
+        "n_trades": 142,
+        "total_pnl_cents": 623.49,
+        "avg_pnl_cents": 4.3908,
+        "sharpe": 7.005,
+        "p_value": 2.4e-05,
+        "win_rate": 0.9859
+      },
+      "5": {
+        "n_trades": 128,
+        "total_pnl_cents": 115.57,
+        "avg_pnl_cents": 0.9029,
+        "sharpe": 1.383,
+        "p_value": 0.414215,
+        "win_rate": 0.9844
+      },
+      "6": {
+        "n_trades": 94,
+        "total_pnl_cents": 20.88,
+        "avg_pnl_cents": 0.2221,
+        "sharpe": 0.414,
+        "p_value": 0.834195,
+        "win_rate": 0.9894
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 506,
+      "total_pnl_cents": 1049.48,
+      "avg_pnl_cents": 2.0741,
+      "sharpe": 1.987,
+      "p_value": 0.019674,
+      "win_rate": 0.9565
+    },
+    "tail_r3": {
+      "n_trades": 142,
+      "total_pnl_cents": 289.53,
+      "avg_pnl_cents": 2.039,
+      "sharpe": 1.195,
+      "p_value": 0.457158,
+      "win_rate": 0.8803
+    },
+    "tail_r4": {
+      "n_trades": 142,
+      "total_pnl_cents": 623.49,
+      "avg_pnl_cents": 4.3908,
+      "sharpe": 7.005,
+      "p_value": 2.4e-05,
+      "win_rate": 0.9859
+    },
+    "tail_r5": {
+      "n_trades": 128,
+      "total_pnl_cents": 115.57,
+      "avg_pnl_cents": 0.9029,
+      "sharpe": 1.383,
+      "p_value": 0.414215,
+      "win_rate": 0.9844
+    },
+    "tail_r4plus": {
+      "n_trades": 364,
+      "total_pnl_cents": 759.94,
+      "avg_pnl_cents": 2.0878,
+      "sharpe": 3.364,
+      "p_value": 0.000863,
+      "win_rate": 0.9863
+    },
+    "tail_r5plus": {
+      "n_trades": 222,
+      "total_pnl_cents": 136.45,
+      "avg_pnl_cents": 0.6146,
+      "sharpe": 1.015,
+      "p_value": 0.429322,
+      "win_rate": 0.9865
+    },
+    "tail_r6plus": {
+      "n_trades": 94,
+      "total_pnl_cents": 20.88,
+      "avg_pnl_cents": 0.2221,
+      "sharpe": 0.414,
+      "p_value": 0.834195,
+      "win_rate": 0.9894
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 364,
+      "total_pnl_cents": 759.94,
+      "avg_pnl_cents": 2.0878,
+      "sharpe": 3.364,
+      "p_value": 0.000863,
+      "win_rate": 0.9863
+    },
+    "tte_r4plus": {
+      "6-12h": {
+        "n_trades": 15,
+        "total_pnl_cents": 16.71,
+        "avg_pnl_cents": 1.1137,
+        "sharpe": 61.516,
+        "win_rate": 1.0,
+        "median_tte_hours": 8.8
+      },
+      "12-24h": {
+        "n_trades": 346,
+        "total_pnl_cents": 740.29,
+        "avg_pnl_cents": 2.1396,
+        "sharpe": 3.362,
+        "win_rate": 0.9855,
+        "median_tte_hours": 14.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8567,
+      "q50": 0.9252,
+      "q75": 0.9612,
+      "q90": 0.9691
+    },
+    "r4plus_distance_pnl_corr": -0.1389,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 6.65,
+      "pct_zero_volume": 50.3,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.035192307692307696
+    }
+  },
+  "KXHIGHTLV": {
+    "city": "Las Vegas",
+    "rows": 781357,
+    "per_rank": {
+      "1": {
+        "n_trades": 171,
+        "total_pnl_cents": -1402.7,
+        "avg_pnl_cents": -8.2029,
+        "sharpe": -3.239,
+        "p_value": 0.027958,
+        "win_rate": 0.4094
+      },
+      "2": {
+        "n_trades": 171,
+        "total_pnl_cents": 164.09,
+        "avg_pnl_cents": 0.9596,
+        "sharpe": 0.428,
+        "p_value": 0.769684,
+        "win_rate": 0.7368
+      },
+      "3": {
+        "n_trades": 171,
+        "total_pnl_cents": 28.22,
+        "avg_pnl_cents": 0.165,
+        "sharpe": 0.106,
+        "p_value": 0.942103,
+        "win_rate": 0.9006
+      },
+      "4": {
+        "n_trades": 169,
+        "total_pnl_cents": 215.64,
+        "avg_pnl_cents": 1.276,
+        "sharpe": 1.635,
+        "p_value": 0.267414,
+        "win_rate": 0.9763
+      },
+      "5": {
+        "n_trades": 146,
+        "total_pnl_cents": 123.43,
+        "avg_pnl_cents": 0.8454,
+        "sharpe": 1.398,
+        "p_value": 0.378147,
+        "win_rate": 0.9863
+      },
+      "6": {
+        "n_trades": 111,
+        "total_pnl_cents": 163.15,
+        "avg_pnl_cents": 1.4698,
+        "sharpe": 37.517,
+        "p_value": 0.0,
+        "win_rate": 1.0
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 597,
+      "total_pnl_cents": 530.44,
+      "avg_pnl_cents": 0.8885,
+      "sharpe": 0.912,
+      "p_value": 0.243995,
+      "win_rate": 0.9615
+    },
+    "tail_r3": {
+      "n_trades": 171,
+      "total_pnl_cents": 28.22,
+      "avg_pnl_cents": 0.165,
+      "sharpe": 0.106,
+      "p_value": 0.942103,
+      "win_rate": 0.9006
+    },
+    "tail_r4": {
+      "n_trades": 169,
+      "total_pnl_cents": 215.64,
+      "avg_pnl_cents": 1.276,
+      "sharpe": 1.635,
+      "p_value": 0.267414,
+      "win_rate": 0.9763
+    },
+    "tail_r5": {
+      "n_trades": 146,
+      "total_pnl_cents": 123.43,
+      "avg_pnl_cents": 0.8454,
+      "sharpe": 1.398,
+      "p_value": 0.378147,
+      "win_rate": 0.9863
+    },
+    "tail_r4plus": {
+      "n_trades": 426,
+      "total_pnl_cents": 502.23,
+      "avg_pnl_cents": 1.1789,
+      "sharpe": 1.949,
+      "p_value": 0.03587,
+      "win_rate": 0.9859
+    },
+    "tail_r5plus": {
+      "n_trades": 257,
+      "total_pnl_cents": 286.58,
+      "avg_pnl_cents": 1.1151,
+      "sharpe": 2.444,
+      "p_value": 0.041284,
+      "win_rate": 0.9922
+    },
+    "tail_r6plus": {
+      "n_trades": 111,
+      "total_pnl_cents": 163.15,
+      "avg_pnl_cents": 1.4698,
+      "sharpe": 37.517,
+      "p_value": 0.0,
+      "win_rate": 1.0
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 426,
+      "total_pnl_cents": 502.23,
+      "avg_pnl_cents": 1.1789,
+      "sharpe": 1.949,
+      "p_value": 0.03587,
+      "win_rate": 0.9859
+    },
+    "tte_r4plus": {
+      "0-2h": {
+        "n_trades": 4,
+        "total_pnl_cents": 5.9,
+        "avg_pnl_cents": 1.4743,
+        "sharpe": 28.647,
+        "win_rate": 1.0,
+        "median_tte_hours": 1.3
+      },
+      "2-6h": {
+        "n_trades": 4,
+        "total_pnl_cents": 4.91,
+        "avg_pnl_cents": 1.2284,
+        "sharpe": 47.749,
+        "win_rate": 1.0,
+        "median_tte_hours": 4.4
+      },
+      "6-12h": {
+        "n_trades": 388,
+        "total_pnl_cents": 432.44,
+        "avg_pnl_cents": 1.1145,
+        "sharpe": 1.759,
+        "win_rate": 0.9845,
+        "median_tte_hours": 12.0
+      },
+      "12-24h": {
+        "n_trades": 29,
+        "total_pnl_cents": 57.01,
+        "avg_pnl_cents": 1.9659,
+        "sharpe": 38.192,
+        "win_rate": 1.0,
+        "median_tte_hours": 13.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.9124,
+      "q50": 0.9492,
+      "q75": 0.9708,
+      "q90": 0.976
+    },
+    "r4plus_distance_pnl_corr": 0.0723,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 3.77,
+      "pct_zero_volume": 65.3,
+      "median_yes_bid": 0.02,
+      "mean_yes_bid": 0.026314553990610338
+    }
+  },
+  "KXHIGHTMIN": {
+    "city": "Minneapolis",
+    "rows": 507181,
+    "per_rank": {
+      "1": {
+        "n_trades": 150,
+        "total_pnl_cents": -383.05,
+        "avg_pnl_cents": -2.5537,
+        "sharpe": -1.027,
+        "p_value": 0.511403,
+        "win_rate": 0.5667
+      },
+      "2": {
+        "n_trades": 149,
+        "total_pnl_cents": -1094.95,
+        "avg_pnl_cents": -7.3486,
+        "sharpe": -3.023,
+        "p_value": 0.055328,
+        "win_rate": 0.6711
+      },
+      "3": {
+        "n_trades": 149,
+        "total_pnl_cents": 22.45,
+        "avg_pnl_cents": 0.1507,
+        "sharpe": 0.082,
+        "p_value": 0.95839,
+        "win_rate": 0.8523
+      },
+      "4": {
+        "n_trades": 148,
+        "total_pnl_cents": 273.31,
+        "avg_pnl_cents": 1.8467,
+        "sharpe": 1.493,
+        "p_value": 0.343172,
+        "win_rate": 0.9392
+      },
+      "5": {
+        "n_trades": 142,
+        "total_pnl_cents": 235.01,
+        "avg_pnl_cents": 1.655,
+        "sharpe": 2.292,
+        "p_value": 0.154999,
+        "win_rate": 0.9789
+      },
+      "6": {
+        "n_trades": 115,
+        "total_pnl_cents": 214.29,
+        "avg_pnl_cents": 1.8634,
+        "sharpe": 28.13,
+        "p_value": 0.0,
+        "win_rate": 1.0
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 554,
+      "total_pnl_cents": 745.06,
+      "avg_pnl_cents": 1.3449,
+      "sharpe": 1.117,
+      "p_value": 0.169325,
+      "win_rate": 0.9386
+    },
+    "tail_r3": {
+      "n_trades": 149,
+      "total_pnl_cents": 22.45,
+      "avg_pnl_cents": 0.1507,
+      "sharpe": 0.082,
+      "p_value": 0.95839,
+      "win_rate": 0.8523
+    },
+    "tail_r4": {
+      "n_trades": 148,
+      "total_pnl_cents": 273.31,
+      "avg_pnl_cents": 1.8467,
+      "sharpe": 1.493,
+      "p_value": 0.343172,
+      "win_rate": 0.9392
+    },
+    "tail_r5": {
+      "n_trades": 142,
+      "total_pnl_cents": 235.01,
+      "avg_pnl_cents": 1.655,
+      "sharpe": 2.292,
+      "p_value": 0.154999,
+      "win_rate": 0.9789
+    },
+    "tail_r4plus": {
+      "n_trades": 405,
+      "total_pnl_cents": 722.61,
+      "avg_pnl_cents": 1.7842,
+      "sharpe": 2.075,
+      "p_value": 0.029427,
+      "win_rate": 0.9704
+    },
+    "tail_r5plus": {
+      "n_trades": 257,
+      "total_pnl_cents": 449.3,
+      "avg_pnl_cents": 1.7482,
+      "sharpe": 3.252,
+      "p_value": 0.006805,
+      "win_rate": 0.9883
+    },
+    "tail_r6plus": {
+      "n_trades": 115,
+      "total_pnl_cents": 214.29,
+      "avg_pnl_cents": 1.8634,
+      "sharpe": 28.13,
+      "p_value": 0.0,
+      "win_rate": 1.0
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 405,
+      "total_pnl_cents": 722.61,
+      "avg_pnl_cents": 1.7842,
+      "sharpe": 2.075,
+      "p_value": 0.029427,
+      "win_rate": 0.9704
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 2.95,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 3.4
+      },
+      "6-12h": {
+        "n_trades": 14,
+        "total_pnl_cents": 23.6,
+        "avg_pnl_cents": 1.6854,
+        "sharpe": 16.545,
+        "win_rate": 1.0,
+        "median_tte_hours": 9.3
+      },
+      "12-24h": {
+        "n_trades": 386,
+        "total_pnl_cents": 694.1,
+        "avg_pnl_cents": 1.7982,
+        "sharpe": 2.042,
+        "win_rate": 0.9689,
+        "median_tte_hours": 14.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.7719,
+      "q50": 0.8831,
+      "q75": 0.9494,
+      "q90": 0.9663
+    },
+    "r4plus_distance_pnl_corr": 0.0137,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 5.38,
+      "pct_zero_volume": 51.1,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.04824691358024692
+    }
+  },
+  "KXHIGHTNOLA": {
+    "city": "NOLA",
+    "rows": 646064,
+    "per_rank": {
+      "1": {
+        "n_trades": 171,
+        "total_pnl_cents": -587.75,
+        "avg_pnl_cents": -3.4372,
+        "sharpe": -1.38,
+        "p_value": 0.346057,
+        "win_rate": 0.5556
+      },
+      "2": {
+        "n_trades": 171,
+        "total_pnl_cents": -187.04,
+        "avg_pnl_cents": -1.0938,
+        "sharpe": -0.48,
+        "p_value": 0.742911,
+        "win_rate": 0.7193
+      },
+      "3": {
+        "n_trades": 170,
+        "total_pnl_cents": -1.82,
+        "avg_pnl_cents": -0.0107,
+        "sharpe": -0.006,
+        "p_value": 0.996901,
+        "win_rate": 0.8529
+      },
+      "4": {
+        "n_trades": 170,
+        "total_pnl_cents": -436.28,
+        "avg_pnl_cents": -2.5663,
+        "sharpe": -1.802,
+        "p_value": 0.22042,
+        "win_rate": 0.9118
+      },
+      "5": {
+        "n_trades": 162,
+        "total_pnl_cents": 31.59,
+        "avg_pnl_cents": 0.195,
+        "sharpe": 0.243,
+        "p_value": 0.871772,
+        "win_rate": 0.9753
+      },
+      "6": {
+        "n_trades": 122,
+        "total_pnl_cents": 96.58,
+        "avg_pnl_cents": 0.7916,
+        "sharpe": 1.652,
+        "p_value": 0.341479,
+        "win_rate": 0.9918
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 624,
+      "total_pnl_cents": -309.93,
+      "avg_pnl_cents": -0.4967,
+      "sharpe": -0.379,
+      "p_value": 0.620598,
+      "win_rate": 0.9279
+    },
+    "tail_r3": {
+      "n_trades": 170,
+      "total_pnl_cents": -1.82,
+      "avg_pnl_cents": -0.0107,
+      "sharpe": -0.006,
+      "p_value": 0.996901,
+      "win_rate": 0.8529
+    },
+    "tail_r4": {
+      "n_trades": 170,
+      "total_pnl_cents": -436.28,
+      "avg_pnl_cents": -2.5663,
+      "sharpe": -1.802,
+      "p_value": 0.22042,
+      "win_rate": 0.9118
+    },
+    "tail_r5": {
+      "n_trades": 162,
+      "total_pnl_cents": 31.59,
+      "avg_pnl_cents": 0.195,
+      "sharpe": 0.243,
+      "p_value": 0.871772,
+      "win_rate": 0.9753
+    },
+    "tail_r4plus": {
+      "n_trades": 454,
+      "total_pnl_cents": -308.12,
+      "avg_pnl_cents": -0.6787,
+      "sharpe": -0.661,
+      "p_value": 0.461189,
+      "win_rate": 0.9559
+    },
+    "tail_r5plus": {
+      "n_trades": 284,
+      "total_pnl_cents": 128.16,
+      "avg_pnl_cents": 0.4513,
+      "sharpe": 0.661,
+      "p_value": 0.560151,
+      "win_rate": 0.9824
+    },
+    "tail_r6plus": {
+      "n_trades": 122,
+      "total_pnl_cents": 96.58,
+      "avg_pnl_cents": 0.7916,
+      "sharpe": 1.652,
+      "p_value": 0.341479,
+      "win_rate": 0.9918
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 454,
+      "total_pnl_cents": -308.12,
+      "avg_pnl_cents": -0.6787,
+      "sharpe": -0.661,
+      "p_value": 0.461189,
+      "win_rate": 0.9559
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 3,
+        "total_pnl_cents": 2.95,
+        "avg_pnl_cents": 0.9827,
+        "sharpe": 0,
+        "win_rate": 1.0,
+        "median_tte_hours": 3.1
+      },
+      "6-12h": {
+        "n_trades": 16,
+        "total_pnl_cents": 18.67,
+        "avg_pnl_cents": 1.167,
+        "sharpe": 41.694,
+        "win_rate": 1.0,
+        "median_tte_hours": 8.5
+      },
+      "12-24h": {
+        "n_trades": 435,
+        "total_pnl_cents": -329.74,
+        "avg_pnl_cents": -0.758,
+        "sharpe": -0.723,
+        "win_rate": 0.954,
+        "median_tte_hours": 14.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.852,
+      "q50": 0.9138,
+      "q75": 0.9512,
+      "q90": 0.967
+    },
+    "r4plus_distance_pnl_corr": 0.2295,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 5.99,
+      "pct_zero_volume": 57.7,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.037885462555066085
+    }
+  },
+  "KXHIGHTOKC": {
+    "city": "OKC",
+    "rows": 475662,
+    "per_rank": {
+      "1": {
+        "n_trades": 143,
+        "total_pnl_cents": -395.02,
+        "avg_pnl_cents": -2.7624,
+        "sharpe": -1.068,
+        "p_value": 0.504984,
+        "win_rate": 0.5734
+      },
+      "2": {
+        "n_trades": 143,
+        "total_pnl_cents": -722.92,
+        "avg_pnl_cents": -5.0554,
+        "sharpe": -2.108,
+        "p_value": 0.18916,
+        "win_rate": 0.6853
+      },
+      "3": {
+        "n_trades": 141,
+        "total_pnl_cents": 212.62,
+        "avg_pnl_cents": 1.5079,
+        "sharpe": 0.833,
+        "p_value": 0.605439,
+        "win_rate": 0.8582
+      },
+      "4": {
+        "n_trades": 141,
+        "total_pnl_cents": 368.81,
+        "avg_pnl_cents": 2.6156,
+        "sharpe": 2.267,
+        "p_value": 0.161101,
+        "win_rate": 0.9504
+      },
+      "5": {
+        "n_trades": 138,
+        "total_pnl_cents": -93.54,
+        "avg_pnl_cents": -0.6778,
+        "sharpe": -0.652,
+        "p_value": 0.689242,
+        "win_rate": 0.9565
+      },
+      "6": {
+        "n_trades": 113,
+        "total_pnl_cents": 18.23,
+        "avg_pnl_cents": 0.1613,
+        "sharpe": 0.23,
+        "p_value": 0.898206,
+        "win_rate": 0.9823
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 533,
+      "total_pnl_cents": 506.11,
+      "avg_pnl_cents": 0.9496,
+      "sharpe": 0.751,
+      "p_value": 0.364572,
+      "win_rate": 0.9343
+    },
+    "tail_r3": {
+      "n_trades": 141,
+      "total_pnl_cents": 212.62,
+      "avg_pnl_cents": 1.5079,
+      "sharpe": 0.833,
+      "p_value": 0.605439,
+      "win_rate": 0.8582
+    },
+    "tail_r4": {
+      "n_trades": 141,
+      "total_pnl_cents": 368.81,
+      "avg_pnl_cents": 2.6156,
+      "sharpe": 2.267,
+      "p_value": 0.161101,
+      "win_rate": 0.9504
+    },
+    "tail_r5": {
+      "n_trades": 138,
+      "total_pnl_cents": -93.54,
+      "avg_pnl_cents": -0.6778,
+      "sharpe": -0.652,
+      "p_value": 0.689242,
+      "win_rate": 0.9565
+    },
+    "tail_r4plus": {
+      "n_trades": 392,
+      "total_pnl_cents": 293.5,
+      "avg_pnl_cents": 0.7487,
+      "sharpe": 0.748,
+      "p_value": 0.438691,
+      "win_rate": 0.9617
+    },
+    "tail_r5plus": {
+      "n_trades": 251,
+      "total_pnl_cents": -75.31,
+      "avg_pnl_cents": -0.3,
+      "sharpe": -0.333,
+      "p_value": 0.782785,
+      "win_rate": 0.9681
+    },
+    "tail_r6plus": {
+      "n_trades": 113,
+      "total_pnl_cents": 18.23,
+      "avg_pnl_cents": 0.1613,
+      "sharpe": 0.23,
+      "p_value": 0.898206,
+      "win_rate": 0.9823
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 392,
+      "total_pnl_cents": 293.5,
+      "avg_pnl_cents": 0.7487,
+      "sharpe": 0.748,
+      "p_value": 0.438691,
+      "win_rate": 0.9617
+    },
+    "tte_r4plus": {
+      "6-12h": {
+        "n_trades": 13,
+        "total_pnl_cents": 24.59,
+        "avg_pnl_cents": 1.8916,
+        "sharpe": 12.07,
+        "win_rate": 1.0,
+        "median_tte_hours": 8.1
+      },
+      "12-24h": {
+        "n_trades": 376,
+        "total_pnl_cents": 265.96,
+        "avg_pnl_cents": 0.7073,
+        "sharpe": 0.692,
+        "win_rate": 0.9601,
+        "median_tte_hours": 14.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8094,
+      "q50": 0.8933,
+      "q75": 0.9408,
+      "q90": 0.963
+    },
+    "r4plus_distance_pnl_corr": -0.0251,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 4.68,
+      "pct_zero_volume": 46.4,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.04650510204081633
+    }
+  },
+  "KXHIGHTPHX": {
+    "city": "Phoenix",
+    "rows": 598230,
+    "per_rank": {
+      "1": {
+        "n_trades": 149,
+        "total_pnl_cents": -620.12,
+        "avg_pnl_cents": -4.1619,
+        "sharpe": -1.592,
+        "p_value": 0.31074,
+        "win_rate": 0.4497
+      },
+      "2": {
+        "n_trades": 149,
+        "total_pnl_cents": -504.9,
+        "avg_pnl_cents": -3.3886,
+        "sharpe": -1.366,
+        "p_value": 0.384068,
+        "win_rate": 0.6846
+      },
+      "3": {
+        "n_trades": 149,
+        "total_pnl_cents": -6.01,
+        "avg_pnl_cents": -0.0404,
+        "sharpe": -0.025,
+        "p_value": 0.987393,
+        "win_rate": 0.8859
+      },
+      "4": {
+        "n_trades": 149,
+        "total_pnl_cents": 386.19,
+        "avg_pnl_cents": 2.5919,
+        "sharpe": 4.318,
+        "p_value": 0.006539,
+        "win_rate": 0.9866
+      },
+      "5": {
+        "n_trades": 142,
+        "total_pnl_cents": 283.1,
+        "avg_pnl_cents": 1.9937,
+        "sharpe": 30.066,
+        "p_value": 0.0,
+        "win_rate": 1.0
+      },
+      "6": {
+        "n_trades": 106,
+        "total_pnl_cents": 136.61,
+        "avg_pnl_cents": 1.2887,
+        "sharpe": 38.37,
+        "p_value": 0.0,
+        "win_rate": 1.0
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 546,
+      "total_pnl_cents": 799.89,
+      "avg_pnl_cents": 1.465,
+      "sharpe": 1.615,
+      "p_value": 0.048758,
+      "win_rate": 0.9652
+    },
+    "tail_r3": {
+      "n_trades": 149,
+      "total_pnl_cents": -6.01,
+      "avg_pnl_cents": -0.0404,
+      "sharpe": -0.025,
+      "p_value": 0.987393,
+      "win_rate": 0.8859
+    },
+    "tail_r4": {
+      "n_trades": 149,
+      "total_pnl_cents": 386.19,
+      "avg_pnl_cents": 2.5919,
+      "sharpe": 4.318,
+      "p_value": 0.006539,
+      "win_rate": 0.9866
+    },
+    "tail_r5": {
+      "n_trades": 142,
+      "total_pnl_cents": 283.1,
+      "avg_pnl_cents": 1.9937,
+      "sharpe": 30.066,
+      "p_value": 0.0,
+      "win_rate": 1.0
+    },
+    "tail_r4plus": {
+      "n_trades": 397,
+      "total_pnl_cents": 805.9,
+      "avg_pnl_cents": 2.03,
+      "sharpe": 5.479,
+      "p_value": 0.0,
+      "win_rate": 0.995
+    },
+    "tail_r5plus": {
+      "n_trades": 248,
+      "total_pnl_cents": 419.71,
+      "avg_pnl_cents": 1.6924,
+      "sharpe": 29.353,
+      "p_value": 0.0,
+      "win_rate": 1.0
+    },
+    "tail_r6plus": {
+      "n_trades": 106,
+      "total_pnl_cents": 136.61,
+      "avg_pnl_cents": 1.2887,
+      "sharpe": 38.37,
+      "p_value": 0.0,
+      "win_rate": 1.0
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 397,
+      "total_pnl_cents": 805.9,
+      "avg_pnl_cents": 2.03,
+      "sharpe": 5.479,
+      "p_value": 0.0,
+      "win_rate": 0.995
+    },
+    "tte_r4plus": {
+      "0-2h": {
+        "n_trades": 3,
+        "total_pnl_cents": 4.91,
+        "avg_pnl_cents": 1.638,
+        "sharpe": 55.14,
+        "win_rate": 1.0,
+        "median_tte_hours": 0.9
+      },
+      "2-6h": {
+        "n_trades": 6,
+        "total_pnl_cents": 9.83,
+        "avg_pnl_cents": 1.6384,
+        "sharpe": 19.489,
+        "win_rate": 1.0,
+        "median_tte_hours": 5.2
+      },
+      "6-12h": {
+        "n_trades": 33,
+        "total_pnl_cents": 48.16,
+        "avg_pnl_cents": 1.4594,
+        "sharpe": 30.181,
+        "win_rate": 1.0,
+        "median_tte_hours": 10.6
+      },
+      "12-24h": {
+        "n_trades": 352,
+        "total_pnl_cents": 740.05,
+        "avg_pnl_cents": 2.1024,
+        "sharpe": 5.35,
+        "win_rate": 0.9943,
+        "median_tte_hours": 13.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.9146,
+      "q50": 0.95,
+      "q75": 0.9703,
+      "q90": 0.9748
+    },
+    "r4plus_distance_pnl_corr": -0.0899,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 7.41,
+      "pct_zero_volume": 55.2,
+      "median_yes_bid": 0.02,
+      "mean_yes_bid": 0.025768261964735518
+    }
+  },
+  "KXHIGHTSEA": {
+    "city": "Seattle",
+    "rows": 838231,
+    "per_rank": {
+      "1": {
+        "n_trades": 170,
+        "total_pnl_cents": -441.93,
+        "avg_pnl_cents": -2.5996,
+        "sharpe": -1.002,
+        "p_value": 0.494916,
+        "win_rate": 0.5529
+      },
+      "2": {
+        "n_trades": 170,
+        "total_pnl_cents": -384.72,
+        "avg_pnl_cents": -2.2631,
+        "sharpe": -0.931,
+        "p_value": 0.525977,
+        "win_rate": 0.6941
+      },
+      "3": {
+        "n_trades": 170,
+        "total_pnl_cents": -131.55,
+        "avg_pnl_cents": -0.7739,
+        "sharpe": -0.421,
+        "p_value": 0.774446,
+        "win_rate": 0.8471
+      },
+      "4": {
+        "n_trades": 170,
+        "total_pnl_cents": 7.47,
+        "avg_pnl_cents": 0.0439,
+        "sharpe": 0.035,
+        "p_value": 0.980862,
+        "win_rate": 0.9412
+      },
+      "5": {
+        "n_trades": 165,
+        "total_pnl_cents": 65.01,
+        "avg_pnl_cents": 0.394,
+        "sharpe": 0.491,
+        "p_value": 0.741971,
+        "win_rate": 0.9758
+      },
+      "6": {
+        "n_trades": 135,
+        "total_pnl_cents": 108.36,
+        "avg_pnl_cents": 0.8027,
+        "sharpe": 1.781,
+        "p_value": 0.280602,
+        "win_rate": 0.9926
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 640,
+      "total_pnl_cents": 49.29,
+      "avg_pnl_cents": 0.077,
+      "sharpe": 0.063,
+      "p_value": 0.934024,
+      "win_rate": 0.9359
+    },
+    "tail_r3": {
+      "n_trades": 170,
+      "total_pnl_cents": -131.55,
+      "avg_pnl_cents": -0.7739,
+      "sharpe": -0.421,
+      "p_value": 0.774446,
+      "win_rate": 0.8471
+    },
+    "tail_r4": {
+      "n_trades": 170,
+      "total_pnl_cents": 7.47,
+      "avg_pnl_cents": 0.0439,
+      "sharpe": 0.035,
+      "p_value": 0.980862,
+      "win_rate": 0.9412
+    },
+    "tail_r5": {
+      "n_trades": 165,
+      "total_pnl_cents": 65.01,
+      "avg_pnl_cents": 0.394,
+      "sharpe": 0.491,
+      "p_value": 0.741971,
+      "win_rate": 0.9758
+    },
+    "tail_r4plus": {
+      "n_trades": 470,
+      "total_pnl_cents": 180.84,
+      "avg_pnl_cents": 0.3848,
+      "sharpe": 0.419,
+      "p_value": 0.635045,
+      "win_rate": 0.9681
+    },
+    "tail_r5plus": {
+      "n_trades": 300,
+      "total_pnl_cents": 173.38,
+      "avg_pnl_cents": 0.5779,
+      "sharpe": 0.866,
+      "p_value": 0.432835,
+      "win_rate": 0.9833
+    },
+    "tail_r6plus": {
+      "n_trades": 135,
+      "total_pnl_cents": 108.36,
+      "avg_pnl_cents": 0.8027,
+      "sharpe": 1.781,
+      "p_value": 0.280602,
+      "win_rate": 0.9926
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 470,
+      "total_pnl_cents": 180.84,
+      "avg_pnl_cents": 0.3848,
+      "sharpe": 0.419,
+      "p_value": 0.635045,
+      "win_rate": 0.9681
+    },
+    "tte_r4plus": {
+      "6-12h": {
+        "n_trades": 436,
+        "total_pnl_cents": 262.8,
+        "avg_pnl_cents": 0.6028,
+        "sharpe": 0.677,
+        "win_rate": 0.9702,
+        "median_tte_hours": 12.0
+      },
+      "12-24h": {
+        "n_trades": 30,
+        "total_pnl_cents": -86.87,
+        "avg_pnl_cents": -2.8957,
+        "sharpe": -2.187,
+        "win_rate": 0.9333,
+        "median_tte_hours": 13.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.8571,
+      "q50": 0.9143,
+      "q75": 0.9478,
+      "q90": 0.967
+    },
+    "r4plus_distance_pnl_corr": -0.0653,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 6.01,
+      "pct_zero_volume": 58.9,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.03636170212765958
+    }
+  },
+  "KXHIGHTSFO": {
+    "city": "San Francisco",
+    "rows": 839565,
+    "per_rank": {
+      "1": {
+        "n_trades": 170,
+        "total_pnl_cents": -1084.33,
+        "avg_pnl_cents": -6.3784,
+        "sharpe": -2.466,
+        "p_value": 0.094292,
+        "win_rate": 0.5588
+      },
+      "2": {
+        "n_trades": 170,
+        "total_pnl_cents": 148.85,
+        "avg_pnl_cents": 0.8756,
+        "sharpe": 0.381,
+        "p_value": 0.795141,
+        "win_rate": 0.7471
+      },
+      "3": {
+        "n_trades": 170,
+        "total_pnl_cents": -59.02,
+        "avg_pnl_cents": -0.3472,
+        "sharpe": -0.181,
+        "p_value": 0.901991,
+        "win_rate": 0.8353
+      },
+      "4": {
+        "n_trades": 170,
+        "total_pnl_cents": -40.79,
+        "avg_pnl_cents": -0.2399,
+        "sharpe": -0.164,
+        "p_value": 0.910784,
+        "win_rate": 0.9176
+      },
+      "5": {
+        "n_trades": 170,
+        "total_pnl_cents": 134.3,
+        "avg_pnl_cents": 0.79,
+        "sharpe": 0.877,
+        "p_value": 0.550081,
+        "win_rate": 0.9706
+      },
+      "6": {
+        "n_trades": 161,
+        "total_pnl_cents": -76.55,
+        "avg_pnl_cents": -0.4755,
+        "sharpe": -0.585,
+        "p_value": 0.697984,
+        "win_rate": 0.9752
+      }
+    },
+    "tail_total_tail": {
+      "n_trades": 671,
+      "total_pnl_cents": -42.06,
+      "avg_pnl_cents": -0.0627,
+      "sharpe": -0.046,
+      "p_value": 0.949936,
+      "win_rate": 0.924
+    },
+    "tail_r3": {
+      "n_trades": 170,
+      "total_pnl_cents": -59.02,
+      "avg_pnl_cents": -0.3472,
+      "sharpe": -0.181,
+      "p_value": 0.901991,
+      "win_rate": 0.8353
+    },
+    "tail_r4": {
+      "n_trades": 170,
+      "total_pnl_cents": -40.79,
+      "avg_pnl_cents": -0.2399,
+      "sharpe": -0.164,
+      "p_value": 0.910784,
+      "win_rate": 0.9176
+    },
+    "tail_r5": {
+      "n_trades": 170,
+      "total_pnl_cents": 134.3,
+      "avg_pnl_cents": 0.79,
+      "sharpe": 0.877,
+      "p_value": 0.550081,
+      "win_rate": 0.9706
+    },
+    "tail_r4plus": {
+      "n_trades": 501,
+      "total_pnl_cents": 16.96,
+      "avg_pnl_cents": 0.0339,
+      "sharpe": 0.031,
+      "p_value": 0.971199,
+      "win_rate": 0.9541
+    },
+    "tail_r5plus": {
+      "n_trades": 331,
+      "total_pnl_cents": 57.75,
+      "avg_pnl_cents": 0.1745,
+      "sharpe": 0.203,
+      "p_value": 0.84658,
+      "win_rate": 0.9728
+    },
+    "tail_r6plus": {
+      "n_trades": 161,
+      "total_pnl_cents": -76.55,
+      "avg_pnl_cents": -0.4755,
+      "sharpe": -0.585,
+      "p_value": 0.697984,
+      "win_rate": 0.9752
+    },
+    "r4plus_greater": null,
+    "r4plus_less": {
+      "n_trades": 501,
+      "total_pnl_cents": 16.96,
+      "avg_pnl_cents": 0.0339,
+      "sharpe": 0.031,
+      "p_value": 0.971199,
+      "win_rate": 0.9541
+    },
+    "tte_r4plus": {
+      "2-6h": {
+        "n_trades": 9,
+        "total_pnl_cents": 10.81,
+        "avg_pnl_cents": 1.2012,
+        "sharpe": 35.01,
+        "win_rate": 1.0,
+        "median_tte_hours": 3.7
+      },
+      "6-12h": {
+        "n_trades": 461,
+        "total_pnl_cents": 165.48,
+        "avg_pnl_cents": 0.359,
+        "sharpe": 0.336,
+        "win_rate": 0.9566,
+        "median_tte_hours": 12.0
+      },
+      "12-24h": {
+        "n_trades": 30,
+        "total_pnl_cents": -160.31,
+        "avg_pnl_cents": -5.3438,
+        "sharpe": -3.314,
+        "win_rate": 0.9,
+        "median_tte_hours": 13.0
+      }
+    },
+    "r4plus_distance_quantiles": {
+      "q25": 0.7857,
+      "q50": 0.8889,
+      "q75": 0.9367,
+      "q90": 0.9625
+    },
+    "r4plus_distance_pnl_corr": -0.0633,
+    "r4plus_volume_stats": {
+      "median_trade_volume": 0,
+      "mean_trade_volume": 5.54,
+      "pct_zero_volume": 58.5,
+      "median_yes_bid": 0.03,
+      "mean_yes_bid": 0.04700598802395211
+    }
+  }
+}

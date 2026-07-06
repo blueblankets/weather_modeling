@@ -1,0 +1,176 @@
+{
+  "per_rank": {
+    "1": {
+      "n_cities": 19,
+      "total_trades": 3156,
+      "total_pnl_cents": -14975.71,
+      "mean_sharpe": -1.888,
+      "median_sharpe": -1.749,
+      "mean_avg_pnl_cents": -4.79531,
+      "mean_win_rate": 0.5176
+    },
+    "2": {
+      "n_cities": 19,
+      "total_trades": 3152,
+      "total_pnl_cents": -3462.82,
+      "mean_sharpe": -0.456,
+      "median_sharpe": -0.639,
+      "mean_avg_pnl_cents": -1.16084,
+      "mean_win_rate": 0.7198
+    },
+    "3": {
+      "n_cities": 19,
+      "total_trades": 3140,
+      "total_pnl_cents": 877.83,
+      "mean_sharpe": 0.195,
+      "median_sharpe": 0.103,
+      "mean_avg_pnl_cents": 0.2952,
+      "mean_win_rate": 0.8596
+    },
+    "4": {
+      "n_cities": 19,
+      "total_trades": 3119,
+      "total_pnl_cents": 2667.95,
+      "mean_sharpe": 1.264,
+      "median_sharpe": 1.214,
+      "mean_avg_pnl_cents": 0.88554,
+      "mean_win_rate": 0.9437
+    },
+    "5": {
+      "n_cities": 19,
+      "total_trades": 2953,
+      "total_pnl_cents": 1958.45,
+      "mean_sharpe": 2.698,
+      "median_sharpe": 1.383,
+      "mean_avg_pnl_cents": 0.62037,
+      "mean_win_rate": 0.9746
+    },
+    "6": {
+      "n_cities": 19,
+      "total_trades": 2355,
+      "total_pnl_cents": 1388.84,
+      "mean_sharpe": 9.576,
+      "median_sharpe": 1.652,
+      "mean_avg_pnl_cents": 0.63078,
+      "mean_win_rate": 0.9884
+    }
+  },
+  "tail_groups": {
+    "total_tail": {
+      "n_cities": 19,
+      "total_trades": 11567,
+      "total_pnl_cents": 6893.05,
+      "mean_sharpe": 0.573,
+      "median_sharpe": 0.746,
+      "mean_avg_pnl_cents": 0.60492,
+      "mean_win_rate": 0.938,
+      "mean_p_value": 0.451344
+    },
+    "r3": {
+      "n_cities": 19,
+      "total_trades": 3140,
+      "total_pnl_cents": 877.83,
+      "mean_sharpe": 0.195,
+      "median_sharpe": 0.103,
+      "mean_avg_pnl_cents": 0.2952,
+      "mean_win_rate": 0.8596,
+      "mean_p_value": 0.721285
+    },
+    "r4": {
+      "n_cities": 19,
+      "total_trades": 3119,
+      "total_pnl_cents": 2667.95,
+      "mean_sharpe": 1.264,
+      "median_sharpe": 1.214,
+      "mean_avg_pnl_cents": 0.88554,
+      "mean_win_rate": 0.9437,
+      "mean_p_value": 0.357831
+    },
+    "r5": {
+      "n_cities": 19,
+      "total_trades": 2953,
+      "total_pnl_cents": 1958.45,
+      "mean_sharpe": 2.698,
+      "median_sharpe": 1.383,
+      "mean_avg_pnl_cents": 0.62037,
+      "mean_win_rate": 0.9746,
+      "mean_p_value": 0.39792
+    },
+    "r6plus": {
+      "n_cities": 19,
+      "total_trades": 2355,
+      "total_pnl_cents": 1388.84,
+      "mean_sharpe": 9.576,
+      "median_sharpe": 1.652,
+      "mean_avg_pnl_cents": 0.63078,
+      "mean_win_rate": 0.9884,
+      "mean_p_value": 0.392576
+    },
+    "r4plus": {
+      "n_cities": 19,
+      "total_trades": 8427,
+      "total_pnl_cents": 6015.21,
+      "mean_sharpe": 1.162,
+      "median_sharpe": 0.748,
+      "mean_avg_pnl_cents": 0.72664,
+      "mean_win_rate": 0.9672,
+      "mean_p_value": 0.322968
+    },
+    "r5plus": {
+      "n_cities": 19,
+      "total_trades": 5308,
+      "total_pnl_cents": 3347.28,
+      "mean_sharpe": 2.643,
+      "median_sharpe": 0.886,
+      "mean_avg_pnl_cents": 0.61798,
+      "mean_win_rate": 0.9807,
+      "mean_p_value": 0.381742
+    },
+    "r4plus_less": {
+      "n_cities": 19,
+      "total_trades": 8427,
+      "total_pnl_cents": 6015.21,
+      "mean_sharpe": 1.162,
+      "median_sharpe": 0.748,
+      "mean_avg_pnl_cents": 0.72664,
+      "mean_win_rate": 0.9672,
+      "mean_p_value": 0.322968
+    }
+  },
+  "time_to_expiry": {
+    "0-2h": {
+      "n_cities": 2,
+      "total_trades": 7,
+      "total_pnl_cents": 10.81,
+      "mean_sharpe": 41.894,
+      "mean_win_rate": 1.0,
+      "mean_median_tte": 1.1
+    },
+    "2-6h": {
+      "n_cities": 13,
+      "total_trades": 55,
+      "total_pnl_cents": 67.81,
+      "mean_sharpe": 15.623,
+      "mean_win_rate": 1.0,
+      "mean_median_tte": 4.4
+    },
+    "6-12h": {
+      "n_cities": 19,
+      "total_trades": 1643,
+      "total_pnl_cents": 1438.14,
+      "mean_sharpe": 31.005,
+      "mean_win_rate": 0.9949,
+      "mean_median_tte": 9.9
+    },
+    "12-24h": {
+      "n_cities": 19,
+      "total_trades": 6688,
+      "total_pnl_cents": 4462.13,
+      "mean_sharpe": 2.704,
+      "mean_win_rate": 0.962,
+      "mean_median_tte": 13.9
+    }
+  },
+  "n_cities": 19,
+  "total_rows_analyzed": 14847431
+}

@@ -35,32 +35,33 @@ This is essentially what `delta_mu = actual - mu_k` captures, but the user wants
 
 ### C. Bracket-level probability estimation → EV trading / market making
 
-Build a full probability distribution over brackets from the ensemble
-prediction + uncertainty estimate, compute expected value for each
-bracket, and trade or quote based on EV vs market price.
+**Core idea**: If your ensemble predicts weather better than the market
+prices it, you can compute expected value per bracket and trade or
+quote on that edge. But this only works if your distribution is
+demonstrably better than the market's — otherwise the "edge" is noise.
 
-Steps:
-1. **Estimate uncertainty (sigma)** around the ensemble point forecast.
-   Sigma varies by city, season, model spread, and time-to-settlement.
-   Use historical errors to calibrate a sigma model — not a fixed
-   value per city.
-2. **Map N(mu, sigma) onto bracket payoffs**: for each bracket
-   (greater-than, between, less-than), compute P(bracket hits) using
-   the CDF of the estimated distribution.
-3. **Compute expected value**: EV = P(hit) × $1 - current YES price.
-   A positive EV bracket is underpriced; negative EV is overpriced.
-4. **Trade the EV edge**: buy underpriced brackets, sell overpriced
-   ones. Size proportionally to |EV| / sigma of the estimate (Kelly
-   or half-Kelly).
-5. **Market make from EV**: instead of posting at the spread, post
-   quotes around your EV estimate. If your distribution is better
-   calibrated than the market's, you capture spread while bearing
-   less adverse selection risk.
+**Hard gate — do not trade until this passes:**
+- Your ensemble's temperature MAE must beat the market's implied
+  temperature MAE in OOS testing for the specific city and season.
+  The current ensemble beats the market in KLAX (p=0.0007) but not
+  in Denver or Seattle. Trade only where it wins.
+- Your uncertainty (sigma) calibration must also beat the market's
+  sigma_k calibration — a good mu_k with bad sigma still loses.
 
-This is distinct from the tail selling strategy — it applies to ALL
-brackets, not just deep tails, and can be used for market making
-(the inside-spread strategy the workers explored would benefit
-directly from a better-calibrated distribution).
+**If the gate passes, the pipeline is:**
+1. Estimate sigma around the ensemble point forecast, calibrated
+   per city-season from historical errors.
+2. Map N(mu, sigma) onto bracket payoffs using the CDF to get
+   P(bracket hits).
+3. Compute EV = P(hit) × $1 - current YES price for each bracket.
+4. Trade where |EV| exceeds the bid-ask spread + fees + a safety
+   margin. Size by Kelly fraction.
+5. Market make by posting quotes around your EV — tighter than the
+   market when your confidence is high, wider when it's not.
+
+**If the gate fails:** fall back to the tail selling strategy
+(which doesn't require beating the market's temperature estimate —
+it exploits the market's sigma being systematically too wide).
 
 ---
 

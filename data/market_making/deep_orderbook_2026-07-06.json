@@ -1,0 +1,6630 @@
+{
+  "timestamp": "2026-07-06T04:01:04.884453+00:00",
+  "n_brackets": 72,
+  "results": [
+    {
+      "ticker": "KXHIGHTPHX-26JUL06-T109",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 49,
+        "total_size": 2520.08,
+        "depth_by_delta": {
+          "0.01": 9.24,
+          "0.02": 209.24,
+          "0.03": 210.24,
+          "0.05": 465.24,
+          "0.10": 782.5,
+          "0.20": 884.78,
+          "0.50": 1125.08
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.24,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 209.24,
+            "pct": 8.3
+          },
+          "5": {
+            "volume": 465.24,
+            "pct": 18.5
+          },
+          "10": {
+            "volume": 782.5,
+            "pct": 31.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL06",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 109,
+      "yes_sub_title": "108\u00b0 or below",
+      "volume": 1279.43,
+      "volume_24h": 1279.43,
+      "open_interest": 811.65,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL06-B109.5",
+      "best_yes_bid": 0.1,
+      "best_yes_ask": 0.10999999999999999,
+      "midpoint": 0.105,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 10,
+        "total_size": 2178.14,
+        "best_size": 16.17,
+        "depth_by_delta": {
+          "0.01": 16.17,
+          "0.02": 51.14,
+          "0.03": 252.14,
+          "0.05": 285.14,
+          "0.10": 2178.14,
+          "0.20": 2178.14,
+          "0.50": 2178.14
+        },
+        "concentration": {
+          "1": {
+            "volume": 16.17,
+            "pct": 0.7
+          },
+          "3": {
+            "volume": 51.14,
+            "pct": 2.3
+          },
+          "5": {
+            "volume": 270.14,
+            "pct": 12.4
+          },
+          "10": {
+            "volume": 2178.14,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.01,
+        "slippage_to_1000": 0.09
+      },
+      "no_depth": {
+        "levels": 45,
+        "total_size": 2571.76,
+        "depth_by_delta": {
+          "0.01": 230.0,
+          "0.02": 237.0,
+          "0.03": 254.0,
+          "0.05": 302.79,
+          "0.10": 427.19,
+          "0.20": 593.55,
+          "0.50": 790.55
+        },
+        "concentration": {
+          "1": {
+            "volume": 230.0,
+            "pct": 8.9
+          },
+          "3": {
+            "volume": 254.0,
+            "pct": 9.9
+          },
+          "5": {
+            "volume": 324.79,
+            "pct": 12.6
+          },
+          "10": {
+            "volume": 512.19,
+            "pct": 19.9
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.1575,
+        "exit_fee_cents": 0.4797,
+        "net_per_contract_cents": 0.6778,
+        "max_yes_position_at_best": 16.17,
+        "max_net_profit_at_best": 10.96
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL06",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 110,
+      "yes_sub_title": "109\u00b0 to 110\u00b0",
+      "volume": 1616.77,
+      "volume_24h": 1569.74,
+      "open_interest": 1283.98,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL06-B111.5",
+      "best_yes_bid": 0.56,
+      "best_yes_ask": 0.5700000000000001,
+      "midpoint": 0.565,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 41,
+        "total_size": 1863.0,
+        "best_size": 5.0,
+        "depth_by_delta": {
+          "0.01": 5.0,
+          "0.02": 5.0,
+          "0.03": 206.0,
+          "0.05": 210.0,
+          "0.10": 230.0,
+          "0.20": 349.0,
+          "0.50": 983.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 5.0,
+            "pct": 0.3
+          },
+          "3": {
+            "volume": 208.0,
+            "pct": 11.2
+          },
+          "5": {
+            "volume": 220.0,
+            "pct": 11.8
+          },
+          "10": {
+            "volume": 318.0,
+            "pct": 17.1
+          }
+        },
+        "price_for_1000_contracts": 0.05,
+        "slippage_to_1000": 0.51
+      },
+      "no_depth": {
+        "levels": 33,
+        "total_size": 2507.44,
+        "depth_by_delta": {
+          "0.01": 225.0,
+          "0.02": 225.0,
+          "0.03": 237.0,
+          "0.05": 278.97,
+          "0.10": 398.97,
+          "0.20": 739.97,
+          "0.50": 2507.44
+        },
+        "concentration": {
+          "1": {
+            "volume": 209.0,
+            "pct": 8.3
+          },
+          "3": {
+            "volume": 237.0,
+            "pct": 9.5
+          },
+          "5": {
+            "volume": 288.97,
+            "pct": 11.5
+          },
+          "10": {
+            "volume": 521.97,
+            "pct": 20.8
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.4312,
+        "exit_fee_cents": 1.201,
+        "net_per_contract_cents": 0.2302,
+        "max_yes_position_at_best": 5.0,
+        "max_net_profit_at_best": 1.15
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL06",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 112,
+      "yes_sub_title": "111\u00b0 to 112\u00b0",
+      "volume": 1055.55,
+      "volume_24h": 1055.55,
+      "open_interest": 965.75,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL06-B113.5",
+      "best_yes_bid": 0.35,
+      "best_yes_ask": 0.36,
+      "midpoint": 0.355,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 29,
+        "total_size": 2825.54,
+        "best_size": 59.73,
+        "depth_by_delta": {
+          "0.01": 59.73,
+          "0.02": 59.73,
+          "0.03": 59.73,
+          "0.05": 69.73,
+          "0.10": 173.81,
+          "0.20": 822.32,
+          "0.50": 2825.54
+        },
+        "concentration": {
+          "1": {
+            "volume": 59.73,
+            "pct": 2.1
+          },
+          "3": {
+            "volume": 89.73,
+            "pct": 3.2
+          },
+          "5": {
+            "volume": 130.73,
+            "pct": 4.6
+          },
+          "10": {
+            "volume": 497.81,
+            "pct": 17.6
+          }
+        },
+        "price_for_1000_contracts": 0.1,
+        "slippage_to_1000": 0.25
+      },
+      "no_depth": {
+        "levels": 40,
+        "total_size": 2647.9,
+        "depth_by_delta": {
+          "0.01": 9.0,
+          "0.02": 9.0,
+          "0.03": 21.9,
+          "0.05": 127.9,
+          "0.10": 170.9,
+          "0.20": 466.9,
+          "0.50": 1846.9
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 21.9,
+            "pct": 0.8
+          },
+          "5": {
+            "volume": 127.9,
+            "pct": 4.8
+          },
+          "10": {
+            "volume": 317.9,
+            "pct": 12.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.3981,
+        "exit_fee_cents": 1.129,
+        "net_per_contract_cents": 0.2692,
+        "max_yes_position_at_best": 9.0,
+        "max_net_profit_at_best": 2.42
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL06",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 114,
+      "yes_sub_title": "113\u00b0 to 114\u00b0",
+      "volume": 1030.53,
+      "volume_24h": 1030.53,
+      "open_interest": 930.8,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL06-B115.5",
+      "best_yes_bid": 0.01,
+      "best_yes_ask": 0.020000000000000018,
+      "midpoint": 0.015,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 1,
+        "total_size": 430.27,
+        "best_size": 430.27,
+        "depth_by_delta": {
+          "0.01": 430.27,
+          "0.02": 430.27,
+          "0.03": 430.27,
+          "0.05": 430.27,
+          "0.10": 430.27,
+          "0.20": 430.27,
+          "0.50": 430.27
+        },
+        "concentration": {
+          "1": {
+            "volume": 430.27,
+            "pct": 100.0
+          },
+          "3": {
+            "volume": 430.27,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 430.27,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 430.27,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 49,
+        "total_size": 3513.44,
+        "depth_by_delta": {
+          "0.01": 260.0,
+          "0.02": 300.0,
+          "0.03": 300.0,
+          "0.05": 427.0,
+          "0.10": 757.43,
+          "0.20": 820.54,
+          "0.50": 1204.84
+        },
+        "concentration": {
+          "1": {
+            "volume": 49.0,
+            "pct": 1.4
+          },
+          "3": {
+            "volume": 300.0,
+            "pct": 8.5
+          },
+          "5": {
+            "volume": 427.0,
+            "pct": 12.2
+          },
+          "10": {
+            "volume": 761.67,
+            "pct": 21.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.096,
+        "net_per_contract_cents": 0.9213,
+        "max_yes_position_at_best": 49.0,
+        "max_net_profit_at_best": 45.14
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL06",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 116,
+      "yes_sub_title": "115\u00b0 to 116\u00b0",
+      "volume": 495.69,
+      "volume_24h": 495.69,
+      "open_interest": 493.73,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL06-T116",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 53,
+        "total_size": 2619.98,
+        "depth_by_delta": {
+          "0.01": 212.14,
+          "0.02": 312.14,
+          "0.03": 345.14,
+          "0.05": 378.14,
+          "0.10": 782.4,
+          "0.20": 939.68,
+          "0.50": 1218.98
+        },
+        "concentration": {
+          "1": {
+            "volume": 12.14,
+            "pct": 0.5
+          },
+          "3": {
+            "volume": 312.14,
+            "pct": 11.9
+          },
+          "5": {
+            "volume": 378.14,
+            "pct": 14.4
+          },
+          "10": {
+            "volume": 816.57,
+            "pct": 31.2
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL06",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "117\u00b0 or above",
+      "volume": 304.0,
+      "volume_24h": 304.0,
+      "open_interest": 304.0,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL05-T107",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 35,
+        "total_size": 165880.05,
+        "depth_by_delta": {
+          "0.01": 163639.64,
+          "0.02": 163718.64,
+          "0.03": 163718.64,
+          "0.05": 164128.64,
+          "0.10": 164128.64,
+          "0.20": 164128.64,
+          "0.50": 164337.64
+        },
+        "concentration": {
+          "1": {
+            "volume": 163534.64,
+            "pct": 98.6
+          },
+          "3": {
+            "volume": 163718.64,
+            "pct": 98.7
+          },
+          "5": {
+            "volume": 164157.64,
+            "pct": 99.0
+          },
+          "10": {
+            "volume": 164250.64,
+            "pct": 99.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL05",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 107,
+      "yes_sub_title": "106\u00b0 or below",
+      "volume": 22881.39,
+      "volume_24h": 21003.09,
+      "open_interest": 16869.21,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL05-B107.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 52,
+        "total_size": 158309.41,
+        "depth_by_delta": {
+          "0.01": 150048.63,
+          "0.02": 150088.63,
+          "0.03": 151023.82,
+          "0.05": 151123.82,
+          "0.10": 151333.82,
+          "0.20": 151333.82,
+          "0.50": 153700.32
+        },
+        "concentration": {
+          "1": {
+            "volume": 149943.63,
+            "pct": 94.7
+          },
+          "3": {
+            "volume": 150088.63,
+            "pct": 94.8
+          },
+          "5": {
+            "volume": 151123.82,
+            "pct": 95.5
+          },
+          "10": {
+            "volume": 151491.33,
+            "pct": 95.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL05",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 108,
+      "yes_sub_title": "107\u00b0 to 108\u00b0",
+      "volume": 42943.72,
+      "volume_24h": 42590.3,
+      "open_interest": 32646.67,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL05-B109.5",
+      "best_yes_bid": 0.99,
+      "best_yes_ask": 1.0,
+      "midpoint": 0.995,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 46,
+        "total_size": 15918.96,
+        "best_size": 13134.76,
+        "depth_by_delta": {
+          "0.01": 13223.76,
+          "0.02": 13223.76,
+          "0.03": 13223.76,
+          "0.05": 13467.55,
+          "0.10": 13568.48,
+          "0.20": 14010.32,
+          "0.50": 14165.15
+        },
+        "concentration": {
+          "1": {
+            "volume": 13134.76,
+            "pct": 82.5
+          },
+          "3": {
+            "volume": 13231.76,
+            "pct": 83.1
+          },
+          "5": {
+            "volume": 13468.48,
+            "pct": 84.6
+          },
+          "10": {
+            "volume": 14028.32,
+            "pct": 88.1
+          }
+        },
+        "price_for_1000_contracts": 0.99,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.0,
+        "net_per_contract_cents": 1.0173,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL05",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 110,
+      "yes_sub_title": "109\u00b0 to 110\u00b0",
+      "volume": 18373.59,
+      "volume_24h": 18032.04,
+      "open_interest": 8824.84,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL05-B111.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 47,
+        "total_size": 16524.36,
+        "depth_by_delta": {
+          "0.01": 13724.62,
+          "0.02": 13732.62,
+          "0.03": 13910.62,
+          "0.05": 14267.15,
+          "0.10": 14477.24,
+          "0.20": 14477.24,
+          "0.50": 14762.51
+        },
+        "concentration": {
+          "1": {
+            "volume": 13724.62,
+            "pct": 83.1
+          },
+          "3": {
+            "volume": 13910.62,
+            "pct": 84.2
+          },
+          "5": {
+            "volume": 14377.24,
+            "pct": 87.0
+          },
+          "10": {
+            "volume": 14601.3,
+            "pct": 88.4
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL05",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 112,
+      "yes_sub_title": "111\u00b0 to 112\u00b0",
+      "volume": 11490.16,
+      "volume_24h": 11417.99,
+      "open_interest": 8022.81,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL05-B113.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 43,
+        "total_size": 17241.39,
+        "depth_by_delta": {
+          "0.01": 15142.12,
+          "0.02": 15336.04,
+          "0.03": 15336.04,
+          "0.05": 15545.04,
+          "0.10": 15764.04,
+          "0.20": 15817.32,
+          "0.50": 16039.32
+        },
+        "concentration": {
+          "1": {
+            "volume": 14759.87,
+            "pct": 85.6
+          },
+          "3": {
+            "volume": 15336.04,
+            "pct": 88.9
+          },
+          "5": {
+            "volume": 15545.04,
+            "pct": 90.2
+          },
+          "10": {
+            "volume": 15776.32,
+            "pct": 91.5
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL05",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 114,
+      "yes_sub_title": "113\u00b0 to 114\u00b0",
+      "volume": 2468.69,
+      "volume_24h": 1917.76,
+      "open_interest": 2209.7,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTPHX-26JUL05-T114",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 47,
+        "total_size": 16465.2,
+        "depth_by_delta": {
+          "0.01": 13994.32,
+          "0.02": 13994.32,
+          "0.03": 13994.32,
+          "0.05": 14294.32,
+          "0.10": 14514.32,
+          "0.20": 14603.32,
+          "0.50": 15104.32
+        },
+        "concentration": {
+          "1": {
+            "volume": 13229.32,
+            "pct": 80.3
+          },
+          "3": {
+            "volume": 14144.32,
+            "pct": 85.9
+          },
+          "5": {
+            "volume": 14300.32,
+            "pct": 86.9
+          },
+          "10": {
+            "volume": 14563.32,
+            "pct": 88.4
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTPHX-26JUL05",
+      "series_ticker": "KXHIGHTPHX",
+      "event_title": "Highest temperature in Phoenix on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "115\u00b0 or above",
+      "volume": 2509.75,
+      "volume_24h": 676.1,
+      "open_interest": 2501.75,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL06-T70",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 38,
+        "total_size": 18488.23,
+        "depth_by_delta": {
+          "0.01": 14488.77,
+          "0.02": 14488.77,
+          "0.03": 15118.77,
+          "0.05": 15218.77,
+          "0.10": 15449.2,
+          "0.20": 15635.89,
+          "0.50": 15901.23
+        },
+        "concentration": {
+          "1": {
+            "volume": 14038.77,
+            "pct": 75.9
+          },
+          "3": {
+            "volume": 15118.77,
+            "pct": 81.8
+          },
+          "5": {
+            "volume": 15256.77,
+            "pct": 82.5
+          },
+          "10": {
+            "volume": 15457.65,
+            "pct": 83.6
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHLAX-26JUL06",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 70,
+      "yes_sub_title": "69\u00b0 or below",
+      "volume": 3931.0,
+      "volume_24h": 3931.0,
+      "open_interest": 3473.0,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL06-B70.5",
+      "best_yes_bid": 0.01,
+      "best_yes_ask": 0.020000000000000018,
+      "midpoint": 0.015,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 1,
+        "total_size": 520.93,
+        "best_size": 520.93,
+        "depth_by_delta": {
+          "0.01": 520.93,
+          "0.02": 520.93,
+          "0.03": 520.93,
+          "0.05": 520.93,
+          "0.10": 520.93,
+          "0.20": 520.93,
+          "0.50": 520.93
+        },
+        "concentration": {
+          "1": {
+            "volume": 520.93,
+            "pct": 100.0
+          },
+          "3": {
+            "volume": 520.93,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 520.93,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 520.93,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 46,
+        "total_size": 8581.45,
+        "depth_by_delta": {
+          "0.01": 2886.99,
+          "0.02": 3886.99,
+          "0.03": 3996.99,
+          "0.05": 4268.99,
+          "0.10": 4648.99,
+          "0.20": 4888.25,
+          "0.50": 5152.45
+        },
+        "concentration": {
+          "1": {
+            "volume": 2878.99,
+            "pct": 33.5
+          },
+          "3": {
+            "volume": 3886.99,
+            "pct": 45.3
+          },
+          "5": {
+            "volume": 4218.99,
+            "pct": 49.2
+          },
+          "10": {
+            "volume": 4690.99,
+            "pct": 54.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.096,
+        "net_per_contract_cents": 0.9213,
+        "max_yes_position_at_best": 520.93,
+        "max_net_profit_at_best": 479.92
+      },
+      "event_ticker": "KXHIGHLAX-26JUL06",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 71,
+      "yes_sub_title": "70\u00b0 to 71\u00b0",
+      "volume": 2855.49,
+      "volume_24h": 2655.07,
+      "open_interest": 2301.98,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL06-B72.5",
+      "best_yes_bid": 0.09,
+      "best_yes_ask": 0.09999999999999998,
+      "midpoint": 0.095,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 9,
+        "total_size": 6868.89,
+        "best_size": 131.0,
+        "depth_by_delta": {
+          "0.01": 541.28,
+          "0.02": 787.28,
+          "0.03": 1250.28,
+          "0.05": 2183.89,
+          "0.10": 6868.89,
+          "0.20": 6868.89,
+          "0.50": 6868.89
+        },
+        "concentration": {
+          "1": {
+            "volume": 131.0,
+            "pct": 1.9
+          },
+          "3": {
+            "volume": 787.28,
+            "pct": 11.5
+          },
+          "5": {
+            "volume": 1628.89,
+            "pct": 23.7
+          },
+          "10": {
+            "volume": 6868.89,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.06,
+        "slippage_to_1000": 0.03
+      },
+      "no_depth": {
+        "levels": 64,
+        "total_size": 6448.48,
+        "depth_by_delta": {
+          "0.01": 79.0,
+          "0.02": 305.0,
+          "0.03": 535.36,
+          "0.05": 919.36,
+          "0.10": 1449.97,
+          "0.20": 1853.19,
+          "0.50": 2506.48
+        },
+        "concentration": {
+          "1": {
+            "volume": 4.0,
+            "pct": 0.1
+          },
+          "3": {
+            "volume": 305.0,
+            "pct": 4.7
+          },
+          "5": {
+            "volume": 778.36,
+            "pct": 12.1
+          },
+          "10": {
+            "volume": 1340.97,
+            "pct": 20.8
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.1433,
+        "exit_fee_cents": 0.441,
+        "net_per_contract_cents": 0.7023,
+        "max_yes_position_at_best": 4.0,
+        "max_net_profit_at_best": 2.81
+      },
+      "event_ticker": "KXHIGHLAX-26JUL06",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 73,
+      "yes_sub_title": "72\u00b0 to 73\u00b0",
+      "volume": 8574.89,
+      "volume_24h": 7341.31,
+      "open_interest": 6179.93,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL06-B74.5",
+      "best_yes_bid": 0.56,
+      "best_yes_ask": 0.5800000000000001,
+      "midpoint": 0.57,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 43,
+        "total_size": 6293.51,
+        "best_size": 185.11,
+        "depth_by_delta": {
+          "0.01": 525.86,
+          "0.02": 555.86,
+          "0.03": 782.22,
+          "0.05": 801.22,
+          "0.10": 965.22,
+          "0.20": 1650.81,
+          "0.50": 3321.51
+        },
+        "concentration": {
+          "1": {
+            "volume": 185.11,
+            "pct": 2.9
+          },
+          "3": {
+            "volume": 555.86,
+            "pct": 8.8
+          },
+          "5": {
+            "volume": 792.22,
+            "pct": 12.6
+          },
+          "10": {
+            "volume": 965.22,
+            "pct": 15.3
+          }
+        },
+        "price_for_1000_contracts": 0.45,
+        "slippage_to_1000": 0.11
+      },
+      "no_depth": {
+        "levels": 35,
+        "total_size": 7669.09,
+        "depth_by_delta": {
+          "0.01": 14.71,
+          "0.02": 40.71,
+          "0.03": 121.71,
+          "0.05": 182.71,
+          "0.10": 2521.55,
+          "0.20": 4732.25,
+          "0.50": 7669.09
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 40.71,
+            "pct": 0.5
+          },
+          "5": {
+            "volume": 146.71,
+            "pct": 1.9
+          },
+          "10": {
+            "volume": 2471.55,
+            "pct": 32.2
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.4312,
+        "exit_fee_cents": 1.1936,
+        "net_per_contract_cents": 1.2376,
+        "max_yes_position_at_best": 14.71,
+        "max_net_profit_at_best": 18.2
+      },
+      "event_ticker": "KXHIGHLAX-26JUL06",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 75,
+      "yes_sub_title": "74\u00b0 to 75\u00b0",
+      "volume": 8138.09,
+      "volume_24h": 7628.82,
+      "open_interest": 5490.02,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL06-B76.5",
+      "best_yes_bid": 0.27,
+      "best_yes_ask": 0.29000000000000004,
+      "midpoint": 0.28,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 23,
+        "total_size": 11164.92,
+        "best_size": 3.0,
+        "depth_by_delta": {
+          "0.01": 102.0,
+          "0.02": 231.08,
+          "0.03": 231.08,
+          "0.05": 955.08,
+          "0.10": 2101.37,
+          "0.20": 3337.92,
+          "0.50": 11164.92
+        },
+        "concentration": {
+          "1": {
+            "volume": 3.0,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 231.08,
+            "pct": 2.1
+          },
+          "5": {
+            "volume": 955.08,
+            "pct": 8.6
+          },
+          "10": {
+            "volume": 2141.37,
+            "pct": 19.2
+          }
+        },
+        "price_for_1000_contracts": 0.22,
+        "slippage_to_1000": 0.05
+      },
+      "no_depth": {
+        "levels": 45,
+        "total_size": 7024.77,
+        "depth_by_delta": {
+          "0.01": 312.85,
+          "0.02": 315.85,
+          "0.03": 374.05,
+          "0.05": 823.47,
+          "0.10": 1607.59,
+          "0.20": 2492.36,
+          "0.50": 3607.58
+        },
+        "concentration": {
+          "1": {
+            "volume": 14.0,
+            "pct": 0.2
+          },
+          "3": {
+            "volume": 315.85,
+            "pct": 4.5
+          },
+          "5": {
+            "volume": 688.47,
+            "pct": 9.8
+          },
+          "10": {
+            "volume": 1385.59,
+            "pct": 19.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.3449,
+        "exit_fee_cents": 1.0089,
+        "net_per_contract_cents": 1.336,
+        "max_yes_position_at_best": 3.0,
+        "max_net_profit_at_best": 4.01
+      },
+      "event_ticker": "KXHIGHLAX-26JUL06",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 77,
+      "yes_sub_title": "76\u00b0 to 77\u00b0",
+      "volume": 6225.37,
+      "volume_24h": 6198.95,
+      "open_interest": 4246.18,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL06-T77",
+      "best_yes_bid": 0.06,
+      "best_yes_ask": 0.07999999999999996,
+      "midpoint": 0.07,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 6,
+        "total_size": 13497.5,
+        "best_size": 469.02,
+        "depth_by_delta": {
+          "0.01": 973.48,
+          "0.02": 2799.5,
+          "0.03": 5339.5,
+          "0.05": 13497.5,
+          "0.10": 13497.5,
+          "0.20": 13497.5,
+          "0.50": 13497.5
+        },
+        "concentration": {
+          "1": {
+            "volume": 469.02,
+            "pct": 3.5
+          },
+          "3": {
+            "volume": 2799.5,
+            "pct": 20.7
+          },
+          "5": {
+            "volume": 7531.5,
+            "pct": 55.8
+          },
+          "10": {
+            "volume": 13497.5,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.04,
+        "slippage_to_1000": 0.02
+      },
+      "no_depth": {
+        "levels": 42,
+        "total_size": 9202.78,
+        "depth_by_delta": {
+          "0.01": 691.34,
+          "0.02": 1812.17,
+          "0.03": 2054.17,
+          "0.05": 2936.77,
+          "0.10": 3817.49,
+          "0.20": 4555.26,
+          "0.50": 4769.26
+        },
+        "concentration": {
+          "1": {
+            "volume": 38.0,
+            "pct": 0.4
+          },
+          "3": {
+            "volume": 1812.17,
+            "pct": 19.7
+          },
+          "5": {
+            "volume": 2574.68,
+            "pct": 28.0
+          },
+          "10": {
+            "volume": 3817.49,
+            "pct": 41.5
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.0987,
+        "exit_fee_cents": 0.3606,
+        "net_per_contract_cents": 1.7381,
+        "max_yes_position_at_best": 38.0,
+        "max_net_profit_at_best": 66.05
+      },
+      "event_ticker": "KXHIGHLAX-26JUL06",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "78\u00b0 or above",
+      "volume": 10431.43,
+      "volume_24h": 9962.48,
+      "open_interest": 8303.74,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL05-T70",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 38,
+        "total_size": 196049.6,
+        "depth_by_delta": {
+          "0.01": 191104.38,
+          "0.02": 191125.38,
+          "0.03": 192072.41,
+          "0.05": 192412.41,
+          "0.10": 192470.41,
+          "0.20": 192615.41,
+          "0.50": 192857.41
+        },
+        "concentration": {
+          "1": {
+            "volume": 190766.38,
+            "pct": 97.3
+          },
+          "3": {
+            "volume": 191125.38,
+            "pct": 97.5
+          },
+          "5": {
+            "volume": 192382.41,
+            "pct": 98.1
+          },
+          "10": {
+            "volume": 192615.41,
+            "pct": 98.2
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHLAX-26JUL05",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 70,
+      "yes_sub_title": "69\u00b0 or below",
+      "volume": 3705.14,
+      "volume_24h": 1765.66,
+      "open_interest": 3389.14,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL05-B70.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 44,
+        "total_size": 166907.39,
+        "depth_by_delta": {
+          "0.01": 157031.37,
+          "0.02": 157153.15,
+          "0.03": 159713.53,
+          "0.05": 160091.53,
+          "0.10": 160138.53,
+          "0.20": 160363.04,
+          "0.50": 162062.82
+        },
+        "concentration": {
+          "1": {
+            "volume": 156636.09,
+            "pct": 93.8
+          },
+          "3": {
+            "volume": 157153.15,
+            "pct": 94.2
+          },
+          "5": {
+            "volume": 160073.53,
+            "pct": 95.9
+          },
+          "10": {
+            "volume": 160333.04,
+            "pct": 96.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHLAX-26JUL05",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 71,
+      "yes_sub_title": "70\u00b0 to 71\u00b0",
+      "volume": 31543.15,
+      "volume_24h": 26178.05,
+      "open_interest": 27483.6,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL05-B72.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 45,
+        "total_size": 324038.26,
+        "depth_by_delta": {
+          "0.01": 314606.77,
+          "0.02": 315626.77,
+          "0.03": 315877.7,
+          "0.05": 316187.7,
+          "0.10": 316211.7,
+          "0.20": 316682.95,
+          "0.50": 317035.4
+        },
+        "concentration": {
+          "1": {
+            "volume": 314297.77,
+            "pct": 97.0
+          },
+          "3": {
+            "volume": 315626.77,
+            "pct": 97.4
+          },
+          "5": {
+            "volume": 316187.7,
+            "pct": 97.6
+          },
+          "10": {
+            "volume": 316715.95,
+            "pct": 97.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHLAX-26JUL05",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 73,
+      "yes_sub_title": "72\u00b0 to 73\u00b0",
+      "volume": 82414.59,
+      "volume_24h": 72951.73,
+      "open_interest": 43138.36,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL05-B74.5",
+      "best_yes_bid": 0.99,
+      "best_yes_ask": 1.0,
+      "midpoint": 0.995,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 39,
+        "total_size": 88258.53,
+        "best_size": 83396.51,
+        "depth_by_delta": {
+          "0.01": 83476.51,
+          "0.02": 83477.51,
+          "0.03": 83910.51,
+          "0.05": 83964.28,
+          "0.10": 83964.28,
+          "0.20": 84501.31,
+          "0.50": 84731.82
+        },
+        "concentration": {
+          "1": {
+            "volume": 83396.51,
+            "pct": 94.5
+          },
+          "3": {
+            "volume": 83477.51,
+            "pct": 94.6
+          },
+          "5": {
+            "volume": 83964.28,
+            "pct": 95.1
+          },
+          "10": {
+            "volume": 84547.31,
+            "pct": 95.8
+          }
+        },
+        "price_for_1000_contracts": 0.99,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.0,
+        "net_per_contract_cents": 1.0173,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHLAX-26JUL05",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 75,
+      "yes_sub_title": "74\u00b0 to 75\u00b0",
+      "volume": 77461.31,
+      "volume_24h": 71501.74,
+      "open_interest": 38958.85,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL05-B76.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 52,
+        "total_size": 108412.25,
+        "depth_by_delta": {
+          "0.01": 78251.9,
+          "0.02": 78251.9,
+          "0.03": 78351.9,
+          "0.05": 78601.9,
+          "0.10": 79400.19,
+          "0.20": 79400.19,
+          "0.50": 79760.7
+        },
+        "concentration": {
+          "1": {
+            "volume": 78134.78,
+            "pct": 72.1
+          },
+          "3": {
+            "volume": 78351.9,
+            "pct": 72.3
+          },
+          "5": {
+            "volume": 79145.9,
+            "pct": 73.0
+          },
+          "10": {
+            "volume": 79465.02,
+            "pct": 73.3
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHLAX-26JUL05",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 77,
+      "yes_sub_title": "76\u00b0 to 77\u00b0",
+      "volume": 160368.09,
+      "volume_24h": 149842.19,
+      "open_interest": 105500.43,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHLAX-26JUL05-T77",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 65,
+        "total_size": 528083.86,
+        "depth_by_delta": {
+          "0.01": 476888.43,
+          "0.02": 477213.43,
+          "0.03": 481874.32,
+          "0.05": 482191.32,
+          "0.10": 482327.08,
+          "0.20": 485573.21,
+          "0.50": 492267.73
+        },
+        "concentration": {
+          "1": {
+            "volume": 476583.93,
+            "pct": 90.2
+          },
+          "3": {
+            "volume": 477213.43,
+            "pct": 90.4
+          },
+          "5": {
+            "volume": 482042.32,
+            "pct": 91.3
+          },
+          "10": {
+            "volume": 483262.27,
+            "pct": 91.5
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHLAX-26JUL05",
+      "series_ticker": "KXHIGHLAX",
+      "event_title": "Highest temperature in LA on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "78\u00b0 or above",
+      "volume": 394970.2,
+      "volume_24h": 378076.0,
+      "open_interest": 334111.98,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL06-T93",
+      "best_yes_bid": 0.02,
+      "best_yes_ask": 0.030000000000000027,
+      "midpoint": 0.025,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 2,
+        "total_size": 1113.0,
+        "best_size": 599.0,
+        "depth_by_delta": {
+          "0.01": 1113.0,
+          "0.02": 1113.0,
+          "0.03": 1113.0,
+          "0.05": 1113.0,
+          "0.10": 1113.0,
+          "0.20": 1113.0,
+          "0.50": 1113.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 599.0,
+            "pct": 53.8
+          },
+          "3": {
+            "volume": 1113.0,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 1113.0,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 1113.0,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.01,
+        "slippage_to_1000": 0.01
+      },
+      "no_depth": {
+        "levels": 55,
+        "total_size": 2501.3,
+        "depth_by_delta": {
+          "0.01": 8.0,
+          "0.02": 45.0,
+          "0.03": 249.0,
+          "0.05": 271.0,
+          "0.10": 293.0,
+          "0.20": 412.71,
+          "0.50": 809.3
+        },
+        "concentration": {
+          "1": {
+            "volume": 2.0,
+            "pct": 0.1
+          },
+          "3": {
+            "volume": 45.0,
+            "pct": 1.8
+          },
+          "5": {
+            "volume": 271.0,
+            "pct": 10.8
+          },
+          "10": {
+            "volume": 381.0,
+            "pct": 15.2
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0343,
+        "exit_fee_cents": 0.1426,
+        "net_per_contract_cents": 0.8917,
+        "max_yes_position_at_best": 2.0,
+        "max_net_profit_at_best": 1.78
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL06",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 93,
+      "yes_sub_title": "92\u00b0 or below",
+      "volume": 1089.1,
+      "volume_24h": 1089.1,
+      "open_interest": 1047.06,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL06-B93.5",
+      "best_yes_bid": 0.29,
+      "best_yes_ask": 0.31000000000000005,
+      "midpoint": 0.3,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 19,
+        "total_size": 1749.36,
+        "best_size": 209.0,
+        "depth_by_delta": {
+          "0.01": 217.0,
+          "0.02": 229.0,
+          "0.03": 244.0,
+          "0.05": 259.0,
+          "0.10": 789.0,
+          "0.20": 958.92,
+          "0.50": 1749.36
+        },
+        "concentration": {
+          "1": {
+            "volume": 209.0,
+            "pct": 11.9
+          },
+          "3": {
+            "volume": 229.0,
+            "pct": 13.1
+          },
+          "5": {
+            "volume": 259.0,
+            "pct": 14.8
+          },
+          "10": {
+            "volume": 885.0,
+            "pct": 50.6
+          }
+        },
+        "price_for_1000_contracts": 0.04,
+        "slippage_to_1000": 0.25
+      },
+      "no_depth": {
+        "levels": 47,
+        "total_size": 2664.04,
+        "depth_by_delta": {
+          "0.01": 1.0,
+          "0.02": 201.0,
+          "0.03": 207.0,
+          "0.05": 227.0,
+          "0.10": 319.04,
+          "0.20": 556.04,
+          "0.50": 1159.04
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 207.0,
+            "pct": 7.8
+          },
+          "5": {
+            "volume": 227.0,
+            "pct": 8.5
+          },
+          "10": {
+            "volume": 372.04,
+            "pct": 14.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.3603,
+        "exit_fee_cents": 1.0481,
+        "net_per_contract_cents": 1.3122,
+        "max_yes_position_at_best": 1.0,
+        "max_net_profit_at_best": 1.31
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL06",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 94,
+      "yes_sub_title": "93\u00b0 to 94\u00b0",
+      "volume": 1784.55,
+      "volume_24h": 1783.55,
+      "open_interest": 1304.53,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL06-B95.5",
+      "best_yes_bid": 0.34,
+      "best_yes_ask": 0.36,
+      "midpoint": 0.35,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 26,
+        "total_size": 1728.92,
+        "best_size": 30.0,
+        "depth_by_delta": {
+          "0.01": 235.0,
+          "0.02": 235.0,
+          "0.03": 235.0,
+          "0.05": 290.47,
+          "0.10": 716.47,
+          "0.20": 823.28,
+          "0.50": 1728.92
+        },
+        "concentration": {
+          "1": {
+            "volume": 30.0,
+            "pct": 1.7
+          },
+          "3": {
+            "volume": 244.0,
+            "pct": 14.1
+          },
+          "5": {
+            "volume": 521.47,
+            "pct": 30.2
+          },
+          "10": {
+            "volume": 785.47,
+            "pct": 45.4
+          }
+        },
+        "price_for_1000_contracts": 0.04,
+        "slippage_to_1000": 0.3
+      },
+      "no_depth": {
+        "levels": 47,
+        "total_size": 2843.69,
+        "depth_by_delta": {
+          "0.01": 225.0,
+          "0.02": 225.0,
+          "0.03": 231.0,
+          "0.05": 262.31,
+          "0.10": 310.31,
+          "0.20": 640.31,
+          "0.50": 1858.74
+        },
+        "concentration": {
+          "1": {
+            "volume": 25.0,
+            "pct": 0.9
+          },
+          "3": {
+            "volume": 231.0,
+            "pct": 8.1
+          },
+          "5": {
+            "volume": 262.31,
+            "pct": 9.2
+          },
+          "10": {
+            "volume": 472.68,
+            "pct": 16.6
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.3927,
+        "exit_fee_cents": 1.129,
+        "net_per_contract_cents": 1.2637,
+        "max_yes_position_at_best": 30.0,
+        "max_net_profit_at_best": 37.91
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL06",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 96,
+      "yes_sub_title": "95\u00b0 to 96\u00b0",
+      "volume": 1416.95,
+      "volume_24h": 1414.95,
+      "open_interest": 603.93,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL06-B97.5",
+      "best_yes_bid": 0.27,
+      "best_yes_ask": 0.28,
+      "midpoint": 0.275,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 19,
+        "total_size": 2088.52,
+        "best_size": 3.83,
+        "depth_by_delta": {
+          "0.01": 4.83,
+          "0.02": 26.28,
+          "0.03": 26.28,
+          "0.05": 226.98,
+          "0.10": 527.05,
+          "0.20": 689.52,
+          "0.50": 2088.52
+        },
+        "concentration": {
+          "1": {
+            "volume": 3.83,
+            "pct": 0.2
+          },
+          "3": {
+            "volume": 26.28,
+            "pct": 1.3
+          },
+          "5": {
+            "volume": 226.98,
+            "pct": 10.9
+          },
+          "10": {
+            "volume": 535.01,
+            "pct": 25.6
+          }
+        },
+        "price_for_1000_contracts": 0.03,
+        "slippage_to_1000": 0.24
+      },
+      "no_depth": {
+        "levels": 54,
+        "total_size": 3009.0,
+        "depth_by_delta": {
+          "0.01": 255.0,
+          "0.02": 265.0,
+          "0.03": 273.0,
+          "0.05": 283.0,
+          "0.10": 382.55,
+          "0.20": 671.81,
+          "0.50": 1504.21
+        },
+        "concentration": {
+          "1": {
+            "volume": 246.0,
+            "pct": 8.2
+          },
+          "3": {
+            "volume": 265.0,
+            "pct": 8.8
+          },
+          "5": {
+            "volume": 283.0,
+            "pct": 9.4
+          },
+          "10": {
+            "volume": 404.55,
+            "pct": 13.4
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.3449,
+        "exit_fee_cents": 0.9878,
+        "net_per_contract_cents": 0.3571,
+        "max_yes_position_at_best": 3.83,
+        "max_net_profit_at_best": 1.37
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL06",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 98,
+      "yes_sub_title": "97\u00b0 to 98\u00b0",
+      "volume": 1517.85,
+      "volume_24h": 1516.85,
+      "open_interest": 1078.22,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL06-B99.5",
+      "best_yes_bid": 0.05,
+      "best_yes_ask": 0.06000000000000005,
+      "midpoint": 0.055,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 5,
+        "total_size": 5971.53,
+        "best_size": 181.69,
+        "depth_by_delta": {
+          "0.01": 1333.61,
+          "0.02": 1333.61,
+          "0.03": 2131.53,
+          "0.05": 5971.53,
+          "0.10": 5971.53,
+          "0.20": 5971.53,
+          "0.50": 5971.53
+        },
+        "concentration": {
+          "1": {
+            "volume": 181.69,
+            "pct": 3.0
+          },
+          "3": {
+            "volume": 2131.53,
+            "pct": 35.7
+          },
+          "5": {
+            "volume": 5971.53,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 5971.53,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.04,
+        "slippage_to_1000": 0.01
+      },
+      "no_depth": {
+        "levels": 51,
+        "total_size": 2893.76,
+        "depth_by_delta": {
+          "0.01": 242.81,
+          "0.02": 264.81,
+          "0.03": 274.31,
+          "0.05": 296.31,
+          "0.10": 338.31,
+          "0.20": 407.31,
+          "0.50": 1528.76
+        },
+        "concentration": {
+          "1": {
+            "volume": 42.81,
+            "pct": 1.5
+          },
+          "3": {
+            "volume": 264.81,
+            "pct": 9.2
+          },
+          "5": {
+            "volume": 296.31,
+            "pct": 10.2
+          },
+          "10": {
+            "volume": 392.31,
+            "pct": 13.6
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0831,
+        "exit_fee_cents": 0.2764,
+        "net_per_contract_cents": 0.8068,
+        "max_yes_position_at_best": 181.69,
+        "max_net_profit_at_best": 146.58
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL06",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 100,
+      "yes_sub_title": "99\u00b0 to 100\u00b0",
+      "volume": 893.18,
+      "volume_24h": 893.18,
+      "open_interest": 530.63,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL06-T100",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.020000000000000018,
+      "midpoint": 0.01,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 54,
+        "total_size": 3837.93,
+        "depth_by_delta": {
+          "0.01": 994.57,
+          "0.02": 1216.57,
+          "0.03": 1254.57,
+          "0.05": 1373.57,
+          "0.10": 1426.57,
+          "0.20": 1499.02,
+          "0.50": 1814.3
+        },
+        "concentration": {
+          "1": {
+            "volume": 268.57,
+            "pct": 7.0
+          },
+          "3": {
+            "volume": 1216.57,
+            "pct": 31.7
+          },
+          "5": {
+            "volume": 1367.57,
+            "pct": 35.6
+          },
+          "10": {
+            "volume": 1456.57,
+            "pct": 38.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.096,
+        "net_per_contract_cents": 1.904,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL06",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "101\u00b0 or above",
+      "volume": 1060.41,
+      "volume_24h": 1060.41,
+      "open_interest": 774.98,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL05-T93",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 46,
+        "total_size": 152079.01,
+        "depth_by_delta": {
+          "0.01": 149692.98,
+          "0.02": 149713.98,
+          "0.03": 149713.98,
+          "0.05": 150305.98,
+          "0.10": 150312.98,
+          "0.20": 150317.98,
+          "0.50": 150791.98
+        },
+        "concentration": {
+          "1": {
+            "volume": 149587.98,
+            "pct": 98.4
+          },
+          "3": {
+            "volume": 149713.98,
+            "pct": 98.4
+          },
+          "5": {
+            "volume": 150305.98,
+            "pct": 98.8
+          },
+          "10": {
+            "volume": 150346.98,
+            "pct": 98.9
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL05",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 93,
+      "yes_sub_title": "92\u00b0 or below",
+      "volume": 1292.62,
+      "volume_24h": 527.17,
+      "open_interest": 1013.62,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL05-B93.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 47,
+        "total_size": 155931.67,
+        "depth_by_delta": {
+          "0.01": 153340.85,
+          "0.02": 153360.85,
+          "0.03": 153360.85,
+          "0.05": 153800.85,
+          "0.10": 153819.18,
+          "0.20": 153836.18,
+          "0.50": 154391.37
+        },
+        "concentration": {
+          "1": {
+            "volume": 153235.85,
+            "pct": 98.3
+          },
+          "3": {
+            "volume": 153360.85,
+            "pct": 98.4
+          },
+          "5": {
+            "volume": 153800.85,
+            "pct": 98.6
+          },
+          "10": {
+            "volume": 153835.18,
+            "pct": 98.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL05",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 94,
+      "yes_sub_title": "93\u00b0 to 94\u00b0",
+      "volume": 5236.64,
+      "volume_24h": 5061.97,
+      "open_interest": 4426.44,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL05-B95.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 42,
+        "total_size": 128017.51,
+        "depth_by_delta": {
+          "0.01": 123279.01,
+          "0.02": 124279.01,
+          "0.03": 124279.01,
+          "0.05": 124717.01,
+          "0.10": 124723.01,
+          "0.20": 125229.01,
+          "0.50": 125412.01
+        },
+        "concentration": {
+          "1": {
+            "volume": 123167.01,
+            "pct": 96.2
+          },
+          "3": {
+            "volume": 124279.01,
+            "pct": 97.1
+          },
+          "5": {
+            "volume": 124723.01,
+            "pct": 97.4
+          },
+          "10": {
+            "volume": 125231.01,
+            "pct": 97.8
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL05",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 96,
+      "yes_sub_title": "95\u00b0 to 96\u00b0",
+      "volume": 23364.27,
+      "volume_24h": 22747.2,
+      "open_interest": 17760.12,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL05-B97.5",
+      "best_yes_bid": 0.99,
+      "best_yes_ask": 1.0,
+      "midpoint": 0.995,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 31,
+        "total_size": 7548.11,
+        "best_size": 5613.53,
+        "depth_by_delta": {
+          "0.01": 5622.53,
+          "0.02": 5622.53,
+          "0.03": 5622.53,
+          "0.05": 5630.53,
+          "0.10": 6129.53,
+          "0.20": 6129.53,
+          "0.50": 6804.42
+        },
+        "concentration": {
+          "1": {
+            "volume": 5613.53,
+            "pct": 74.4
+          },
+          "3": {
+            "volume": 5630.53,
+            "pct": 74.6
+          },
+          "5": {
+            "volume": 6129.53,
+            "pct": 81.2
+          },
+          "10": {
+            "volume": 6229.53,
+            "pct": 82.5
+          }
+        },
+        "price_for_1000_contracts": 0.99,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.0,
+        "net_per_contract_cents": 1.0173,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL05",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 98,
+      "yes_sub_title": "97\u00b0 to 98\u00b0",
+      "volume": 13785.16,
+      "volume_24h": 12245.85,
+      "open_interest": 8829.16,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL05-B99.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 39,
+        "total_size": 14903.56,
+        "depth_by_delta": {
+          "0.01": 12091.78,
+          "0.02": 12091.78,
+          "0.03": 12091.78,
+          "0.05": 12597.78,
+          "0.10": 12597.78,
+          "0.20": 13242.78,
+          "0.50": 13420.78
+        },
+        "concentration": {
+          "1": {
+            "volume": 12091.78,
+            "pct": 81.1
+          },
+          "3": {
+            "volume": 12597.78,
+            "pct": 84.5
+          },
+          "5": {
+            "volume": 13241.78,
+            "pct": 88.8
+          },
+          "10": {
+            "volume": 13341.78,
+            "pct": 89.5
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL05",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 100,
+      "yes_sub_title": "99\u00b0 to 100\u00b0",
+      "volume": 9026.67,
+      "volume_24h": 7220.92,
+      "open_interest": 5640.09,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTHOU-26JUL05-T100",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 44,
+        "total_size": 20236.39,
+        "depth_by_delta": {
+          "0.01": 18330.97,
+          "0.02": 18376.47,
+          "0.03": 18378.11,
+          "0.05": 18546.11,
+          "0.10": 18552.11,
+          "0.20": 18574.11,
+          "0.50": 18738.11
+        },
+        "concentration": {
+          "1": {
+            "volume": 17810.86,
+            "pct": 88.0
+          },
+          "3": {
+            "volume": 18376.47,
+            "pct": 90.8
+          },
+          "5": {
+            "volume": 18516.11,
+            "pct": 91.5
+          },
+          "10": {
+            "volume": 18599.11,
+            "pct": 91.9
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTHOU-26JUL05",
+      "series_ticker": "KXHIGHTHOU",
+      "event_title": "Highest temperature in Houston on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "101\u00b0 or above",
+      "volume": 3208.82,
+      "volume_24h": 2763.82,
+      "open_interest": 2834.09,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL06-T87",
+      "best_yes_bid": 0.01,
+      "best_yes_ask": 0.020000000000000018,
+      "midpoint": 0.015,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 1,
+        "total_size": 497.43,
+        "best_size": 497.43,
+        "depth_by_delta": {
+          "0.01": 497.43,
+          "0.02": 497.43,
+          "0.03": 497.43,
+          "0.05": 497.43,
+          "0.10": 497.43,
+          "0.20": 497.43,
+          "0.50": 497.43
+        },
+        "concentration": {
+          "1": {
+            "volume": 497.43,
+            "pct": 100.0
+          },
+          "3": {
+            "volume": 497.43,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 497.43,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 497.43,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 41,
+        "total_size": 4286.35,
+        "depth_by_delta": {
+          "0.01": 333.0,
+          "0.02": 506.0,
+          "0.03": 506.0,
+          "0.05": 645.0,
+          "0.10": 847.21,
+          "0.20": 1051.18,
+          "0.50": 1418.32
+        },
+        "concentration": {
+          "1": {
+            "volume": 258.0,
+            "pct": 6.0
+          },
+          "3": {
+            "volume": 506.0,
+            "pct": 11.8
+          },
+          "5": {
+            "volume": 645.0,
+            "pct": 15.0
+          },
+          "10": {
+            "volume": 882.77,
+            "pct": 20.6
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.096,
+        "net_per_contract_cents": 0.9213,
+        "max_yes_position_at_best": 258.0,
+        "max_net_profit_at_best": 237.69
+      },
+      "event_ticker": "KXHIGHMIA-26JUL06",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 87,
+      "yes_sub_title": "86\u00b0 or below",
+      "volume": 5188.68,
+      "volume_24h": 5182.68,
+      "open_interest": 3483.08,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL06-B87.5",
+      "best_yes_bid": 0.03,
+      "best_yes_ask": 0.040000000000000036,
+      "midpoint": 0.035,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 3,
+        "total_size": 1763.0,
+        "best_size": 65.0,
+        "depth_by_delta": {
+          "0.01": 617.0,
+          "0.02": 1763.0,
+          "0.03": 1763.0,
+          "0.05": 1763.0,
+          "0.10": 1763.0,
+          "0.20": 1763.0,
+          "0.50": 1763.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 65.0,
+            "pct": 3.7
+          },
+          "3": {
+            "volume": 1763.0,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 1763.0,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 1763.0,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.01,
+        "slippage_to_1000": 0.02
+      },
+      "no_depth": {
+        "levels": 44,
+        "total_size": 3743.3,
+        "depth_by_delta": {
+          "0.01": 88.0,
+          "0.02": 388.1,
+          "0.03": 389.1,
+          "0.05": 513.1,
+          "0.10": 709.35,
+          "0.20": 999.63,
+          "0.50": 1245.06
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 388.1,
+            "pct": 10.4
+          },
+          "5": {
+            "volume": 500.1,
+            "pct": 13.4
+          },
+          "10": {
+            "volume": 679.35,
+            "pct": 18.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0509,
+        "exit_fee_cents": 0.1882,
+        "net_per_contract_cents": 0.8628,
+        "max_yes_position_at_best": 1.0,
+        "max_net_profit_at_best": 0.86
+      },
+      "event_ticker": "KXHIGHMIA-26JUL06",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 88,
+      "yes_sub_title": "87\u00b0 to 88\u00b0",
+      "volume": 3904.72,
+      "volume_24h": 3827.47,
+      "open_interest": 2625.52,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL06-B89.5",
+      "best_yes_bid": 0.25,
+      "best_yes_ask": 0.28,
+      "midpoint": 0.265,
+      "spread": 0.03,
+      "spread_bps": 300,
+      "yes_depth": {
+        "levels": 19,
+        "total_size": 11983.71,
+        "best_size": 91.58,
+        "depth_by_delta": {
+          "0.01": 192.58,
+          "0.02": 192.58,
+          "0.03": 192.58,
+          "0.05": 205.58,
+          "0.10": 899.58,
+          "0.20": 3781.71,
+          "0.50": 11983.71
+        },
+        "concentration": {
+          "1": {
+            "volume": 91.58,
+            "pct": 0.8
+          },
+          "3": {
+            "volume": 205.58,
+            "pct": 1.7
+          },
+          "5": {
+            "volume": 589.58,
+            "pct": 4.9
+          },
+          "10": {
+            "volume": 1424.33,
+            "pct": 11.9
+          }
+        },
+        "price_for_1000_contracts": 0.1,
+        "slippage_to_1000": 0.15
+      },
+      "no_depth": {
+        "levels": 39,
+        "total_size": 4016.35,
+        "depth_by_delta": {
+          "0.01": 84.94,
+          "0.02": 140.64,
+          "0.03": 145.64,
+          "0.05": 150.64,
+          "0.10": 589.64,
+          "0.20": 777.64,
+          "0.50": 2440.72
+        },
+        "concentration": {
+          "1": {
+            "volume": 9.0,
+            "pct": 0.2
+          },
+          "3": {
+            "volume": 140.64,
+            "pct": 3.5
+          },
+          "5": {
+            "volume": 150.64,
+            "pct": 3.8
+          },
+          "10": {
+            "volume": 589.64,
+            "pct": 14.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 3.0,
+        "rebate_per_contract_cents": 0.3281,
+        "exit_fee_cents": 0.9878,
+        "net_per_contract_cents": 2.3403,
+        "max_yes_position_at_best": 84.94,
+        "max_net_profit_at_best": 198.78
+      },
+      "event_ticker": "KXHIGHMIA-26JUL06",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 90,
+      "yes_sub_title": "89\u00b0 to 90\u00b0",
+      "volume": 5502.07,
+      "volume_24h": 5425.87,
+      "open_interest": 4151.93,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL06-B91.5",
+      "best_yes_bid": 0.43,
+      "best_yes_ask": 0.45999999999999996,
+      "midpoint": 0.445,
+      "spread": 0.03,
+      "spread_bps": 300,
+      "yes_depth": {
+        "levels": 32,
+        "total_size": 4195.16,
+        "best_size": 1.0,
+        "depth_by_delta": {
+          "0.01": 26.0,
+          "0.02": 136.0,
+          "0.03": 206.56,
+          "0.05": 207.04,
+          "0.10": 658.02,
+          "0.20": 749.04,
+          "0.50": 4195.16
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 136.0,
+            "pct": 3.2
+          },
+          "5": {
+            "volume": 207.04,
+            "pct": 4.9
+          },
+          "10": {
+            "volume": 728.02,
+            "pct": 17.4
+          }
+        },
+        "price_for_1000_contracts": 0.21,
+        "slippage_to_1000": 0.22
+      },
+      "no_depth": {
+        "levels": 41,
+        "total_size": 6112.24,
+        "depth_by_delta": {
+          "0.01": 128.83,
+          "0.02": 178.83,
+          "0.03": 200.83,
+          "0.05": 625.83,
+          "0.10": 1072.01,
+          "0.20": 2537.07,
+          "0.50": 3981.18
+        },
+        "concentration": {
+          "1": {
+            "volume": 8.0,
+            "pct": 0.1
+          },
+          "3": {
+            "volume": 178.83,
+            "pct": 2.9
+          },
+          "5": {
+            "volume": 625.83,
+            "pct": 10.2
+          },
+          "10": {
+            "volume": 1079.01,
+            "pct": 17.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 3.0,
+        "rebate_per_contract_cents": 0.4289,
+        "exit_fee_cents": 1.2172,
+        "net_per_contract_cents": 2.2118,
+        "max_yes_position_at_best": 1.0,
+        "max_net_profit_at_best": 2.21
+      },
+      "event_ticker": "KXHIGHMIA-26JUL06",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 92,
+      "yes_sub_title": "91\u00b0 to 92\u00b0",
+      "volume": 3084.0,
+      "volume_24h": 3073.91,
+      "open_interest": 2173.29,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL06-B93.5",
+      "best_yes_bid": 0.26,
+      "best_yes_ask": 0.29000000000000004,
+      "midpoint": 0.275,
+      "spread": 0.03,
+      "spread_bps": 300,
+      "yes_depth": {
+        "levels": 22,
+        "total_size": 4693.26,
+        "best_size": 55.06,
+        "depth_by_delta": {
+          "0.01": 75.06,
+          "0.02": 75.06,
+          "0.03": 83.06,
+          "0.05": 183.06,
+          "0.10": 262.73,
+          "0.20": 932.72,
+          "0.50": 4693.26
+        },
+        "concentration": {
+          "1": {
+            "volume": 55.06,
+            "pct": 1.2
+          },
+          "3": {
+            "volume": 83.06,
+            "pct": 1.8
+          },
+          "5": {
+            "volume": 203.06,
+            "pct": 4.3
+          },
+          "10": {
+            "volume": 346.73,
+            "pct": 7.4
+          }
+        },
+        "price_for_1000_contracts": 0.05,
+        "slippage_to_1000": 0.21
+      },
+      "no_depth": {
+        "levels": 48,
+        "total_size": 5886.97,
+        "depth_by_delta": {
+          "0.01": 88.0,
+          "0.02": 160.41,
+          "0.03": 265.41,
+          "0.05": 278.41,
+          "0.10": 916.35,
+          "0.20": 1232.41,
+          "0.50": 3051.36
+        },
+        "concentration": {
+          "1": {
+            "volume": 8.0,
+            "pct": 0.1
+          },
+          "3": {
+            "volume": 160.41,
+            "pct": 2.7
+          },
+          "5": {
+            "volume": 278.41,
+            "pct": 4.7
+          },
+          "10": {
+            "volume": 1003.41,
+            "pct": 17.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 3.0,
+        "rebate_per_contract_cents": 0.3367,
+        "exit_fee_cents": 1.0089,
+        "net_per_contract_cents": 2.3278,
+        "max_yes_position_at_best": 55.06,
+        "max_net_profit_at_best": 128.17
+      },
+      "event_ticker": "KXHIGHMIA-26JUL06",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 94,
+      "yes_sub_title": "93\u00b0 to 94\u00b0",
+      "volume": 3206.26,
+      "volume_24h": 3193.26,
+      "open_interest": 2292.85,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL06-T94",
+      "best_yes_bid": 0.02,
+      "best_yes_ask": 0.030000000000000027,
+      "midpoint": 0.025,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 2,
+        "total_size": 1652.8,
+        "best_size": 363.68,
+        "depth_by_delta": {
+          "0.01": 1652.8,
+          "0.02": 1652.8,
+          "0.03": 1652.8,
+          "0.05": 1652.8,
+          "0.10": 1652.8,
+          "0.20": 1652.8,
+          "0.50": 1652.8
+        },
+        "concentration": {
+          "1": {
+            "volume": 363.68,
+            "pct": 22.0
+          },
+          "3": {
+            "volume": 1652.8,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 1652.8,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 1652.8,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.01,
+        "slippage_to_1000": 0.01
+      },
+      "no_depth": {
+        "levels": 52,
+        "total_size": 4479.02,
+        "depth_by_delta": {
+          "0.01": 154.0,
+          "0.02": 365.0,
+          "0.03": 617.87,
+          "0.05": 782.87,
+          "0.10": 1018.0,
+          "0.20": 1281.07,
+          "0.50": 1655.05
+        },
+        "concentration": {
+          "1": {
+            "volume": 100.0,
+            "pct": 2.2
+          },
+          "3": {
+            "volume": 365.0,
+            "pct": 8.1
+          },
+          "5": {
+            "volume": 728.87,
+            "pct": 16.3
+          },
+          "10": {
+            "volume": 1018.0,
+            "pct": 22.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0343,
+        "exit_fee_cents": 0.1426,
+        "net_per_contract_cents": 0.8917,
+        "max_yes_position_at_best": 100.0,
+        "max_net_profit_at_best": 89.17
+      },
+      "event_ticker": "KXHIGHMIA-26JUL06",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "95\u00b0 or above",
+      "volume": 804.42,
+      "volume_24h": 798.42,
+      "open_interest": 739.67,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL05-T87",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 40,
+        "total_size": 51853.29,
+        "depth_by_delta": {
+          "0.01": 43861.75,
+          "0.02": 44148.75,
+          "0.03": 44416.75,
+          "0.05": 44756.75,
+          "0.10": 44774.75,
+          "0.20": 44904.75,
+          "0.50": 45194.75
+        },
+        "concentration": {
+          "1": {
+            "volume": 42695.75,
+            "pct": 82.3
+          },
+          "3": {
+            "volume": 44148.75,
+            "pct": 85.1
+          },
+          "5": {
+            "volume": 44726.75,
+            "pct": 86.3
+          },
+          "10": {
+            "volume": 44904.75,
+            "pct": 86.6
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHMIA-26JUL05",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 87,
+      "yes_sub_title": "86\u00b0 or below",
+      "volume": 15661.17,
+      "volume_24h": 13826.15,
+      "open_interest": 15041.75,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL05-B87.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 51,
+        "total_size": 132239.79,
+        "depth_by_delta": {
+          "0.01": 128805.85,
+          "0.02": 129400.16,
+          "0.03": 129684.67,
+          "0.05": 130014.67,
+          "0.10": 130167.67,
+          "0.20": 130278.67,
+          "0.50": 130856.37
+        },
+        "concentration": {
+          "1": {
+            "volume": 128680.85,
+            "pct": 97.3
+          },
+          "3": {
+            "volume": 129400.16,
+            "pct": 97.9
+          },
+          "5": {
+            "volume": 129995.67,
+            "pct": 98.3
+          },
+          "10": {
+            "volume": 130180.67,
+            "pct": 98.4
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHMIA-26JUL05",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 88,
+      "yes_sub_title": "87\u00b0 to 88\u00b0",
+      "volume": 23848.58,
+      "volume_24h": 22357.56,
+      "open_interest": 19021.8,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL05-B89.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 46,
+        "total_size": 171066.7,
+        "depth_by_delta": {
+          "0.01": 167667.43,
+          "0.02": 167957.43,
+          "0.03": 168675.02,
+          "0.05": 168995.02,
+          "0.10": 169013.02,
+          "0.20": 169101.02,
+          "0.50": 169730.09
+        },
+        "concentration": {
+          "1": {
+            "volume": 167461.43,
+            "pct": 97.9
+          },
+          "3": {
+            "volume": 167957.43,
+            "pct": 98.2
+          },
+          "5": {
+            "volume": 168985.02,
+            "pct": 98.8
+          },
+          "10": {
+            "volume": 169101.02,
+            "pct": 98.9
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHMIA-26JUL05",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 90,
+      "yes_sub_title": "89\u00b0 to 90\u00b0",
+      "volume": 33339.74,
+      "volume_24h": 30578.32,
+      "open_interest": 25306.88,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL05-B91.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 40,
+        "total_size": 147615.07,
+        "depth_by_delta": {
+          "0.01": 143334.28,
+          "0.02": 143624.28,
+          "0.03": 144341.87,
+          "0.05": 144651.87,
+          "0.10": 144693.99,
+          "0.20": 144712.99,
+          "0.50": 145114.76
+        },
+        "concentration": {
+          "1": {
+            "volume": 143229.28,
+            "pct": 97.0
+          },
+          "3": {
+            "volume": 143624.28,
+            "pct": 97.3
+          },
+          "5": {
+            "volume": 144651.87,
+            "pct": 98.0
+          },
+          "10": {
+            "volume": 144765.99,
+            "pct": 98.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHMIA-26JUL05",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 92,
+      "yes_sub_title": "91\u00b0 to 92\u00b0",
+      "volume": 43370.55,
+      "volume_24h": 40030.64,
+      "open_interest": 35923.55,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL05-B93.5",
+      "best_yes_bid": 0.99,
+      "best_yes_ask": 1.0,
+      "midpoint": 0.995,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 28,
+        "total_size": 36143.95,
+        "best_size": 33905.19,
+        "depth_by_delta": {
+          "0.01": 34073.19,
+          "0.02": 34656.9,
+          "0.03": 34656.9,
+          "0.05": 34664.9,
+          "0.10": 34711.65,
+          "0.20": 35062.65,
+          "0.50": 35289.16
+        },
+        "concentration": {
+          "1": {
+            "volume": 33905.19,
+            "pct": 93.8
+          },
+          "3": {
+            "volume": 34656.9,
+            "pct": 95.9
+          },
+          "5": {
+            "volume": 34711.65,
+            "pct": 96.0
+          },
+          "10": {
+            "volume": 35200.16,
+            "pct": 97.4
+          }
+        },
+        "price_for_1000_contracts": 0.99,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.0,
+        "net_per_contract_cents": 1.0173,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHMIA-26JUL05",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 94,
+      "yes_sub_title": "93\u00b0 to 94\u00b0",
+      "volume": 27799.49,
+      "volume_24h": 25126.85,
+      "open_interest": 17300.7,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHMIA-26JUL05-T94",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 44,
+        "total_size": 36246.59,
+        "depth_by_delta": {
+          "0.01": 33423.03,
+          "0.02": 33522.03,
+          "0.03": 33632.03,
+          "0.05": 33632.03,
+          "0.10": 33650.03,
+          "0.20": 33669.03,
+          "0.50": 34085.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 33345.03,
+            "pct": 92.0
+          },
+          "3": {
+            "volume": 33522.03,
+            "pct": 92.5
+          },
+          "5": {
+            "volume": 33645.03,
+            "pct": 92.8
+          },
+          "10": {
+            "volume": 33722.03,
+            "pct": 93.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHMIA-26JUL05",
+      "series_ticker": "KXHIGHMIA",
+      "event_title": "Highest temperature in Miami on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "95\u00b0 or above",
+      "volume": 19239.04,
+      "volume_24h": 18655.19,
+      "open_interest": 11190.1,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL06-T85",
+      "best_yes_bid": 0.02,
+      "best_yes_ask": 0.030000000000000027,
+      "midpoint": 0.025,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 2,
+        "total_size": 784.0,
+        "best_size": 310.0,
+        "depth_by_delta": {
+          "0.01": 784.0,
+          "0.02": 784.0,
+          "0.03": 784.0,
+          "0.05": 784.0,
+          "0.10": 784.0,
+          "0.20": 784.0,
+          "0.50": 784.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 310.0,
+            "pct": 39.5
+          },
+          "3": {
+            "volume": 784.0,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 784.0,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 784.0,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 50,
+        "total_size": 2307.02,
+        "depth_by_delta": {
+          "0.01": 251.81,
+          "0.02": 276.81,
+          "0.03": 280.81,
+          "0.05": 393.81,
+          "0.10": 449.52,
+          "0.20": 796.05,
+          "0.50": 1038.02
+        },
+        "concentration": {
+          "1": {
+            "volume": 243.81,
+            "pct": 10.6
+          },
+          "3": {
+            "volume": 276.81,
+            "pct": 12.0
+          },
+          "5": {
+            "volume": 302.81,
+            "pct": 13.1
+          },
+          "10": {
+            "volume": 456.42,
+            "pct": 19.8
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0343,
+        "exit_fee_cents": 0.1426,
+        "net_per_contract_cents": 0.8917,
+        "max_yes_position_at_best": 243.81,
+        "max_net_profit_at_best": 217.41
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL06",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 85,
+      "yes_sub_title": "84\u00b0 or below",
+      "volume": 416.17,
+      "volume_24h": 416.17,
+      "open_interest": 410.17,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL06-B85.5",
+      "best_yes_bid": 0.04,
+      "best_yes_ask": 0.050000000000000044,
+      "midpoint": 0.045,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 4,
+        "total_size": 637.99,
+        "best_size": 2.0,
+        "depth_by_delta": {
+          "0.01": 44.34,
+          "0.02": 140.34,
+          "0.03": 140.34,
+          "0.05": 637.99,
+          "0.10": 637.99,
+          "0.20": 637.99,
+          "0.50": 637.99
+        },
+        "concentration": {
+          "1": {
+            "volume": 2.0,
+            "pct": 0.3
+          },
+          "3": {
+            "volume": 140.34,
+            "pct": 22.0
+          },
+          "5": {
+            "volume": 637.99,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 637.99,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 59,
+        "total_size": 2989.92,
+        "depth_by_delta": {
+          "0.01": 226.0,
+          "0.02": 236.0,
+          "0.03": 262.0,
+          "0.05": 292.0,
+          "0.10": 567.41,
+          "0.20": 1001.42,
+          "0.50": 1576.92
+        },
+        "concentration": {
+          "1": {
+            "volume": 204.0,
+            "pct": 6.8
+          },
+          "3": {
+            "volume": 236.0,
+            "pct": 7.9
+          },
+          "5": {
+            "volume": 264.0,
+            "pct": 8.8
+          },
+          "10": {
+            "volume": 567.41,
+            "pct": 19.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0672,
+        "exit_fee_cents": 0.2328,
+        "net_per_contract_cents": 0.8345,
+        "max_yes_position_at_best": 2.0,
+        "max_net_profit_at_best": 1.67
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL06",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 86,
+      "yes_sub_title": "85\u00b0 to 86\u00b0",
+      "volume": 813.4,
+      "volume_24h": 810.4,
+      "open_interest": 502.34,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL06-B87.5",
+      "best_yes_bid": 0.27,
+      "best_yes_ask": 0.29000000000000004,
+      "midpoint": 0.28,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 27,
+        "total_size": 1612.59,
+        "best_size": 30.0,
+        "depth_by_delta": {
+          "0.01": 231.33,
+          "0.02": 238.76,
+          "0.03": 238.76,
+          "0.05": 245.35,
+          "0.10": 276.13,
+          "0.20": 355.49,
+          "0.50": 1612.59
+        },
+        "concentration": {
+          "1": {
+            "volume": 30.0,
+            "pct": 1.9
+          },
+          "3": {
+            "volume": 238.76,
+            "pct": 14.8
+          },
+          "5": {
+            "volume": 245.35,
+            "pct": 15.2
+          },
+          "10": {
+            "volume": 274.95,
+            "pct": 17.1
+          }
+        },
+        "price_for_1000_contracts": 0.03,
+        "slippage_to_1000": 0.24
+      },
+      "no_depth": {
+        "levels": 54,
+        "total_size": 2505.38,
+        "depth_by_delta": {
+          "0.01": 203.54,
+          "0.02": 203.54,
+          "0.03": 203.54,
+          "0.05": 219.54,
+          "0.10": 313.87,
+          "0.20": 441.07,
+          "0.50": 1343.98
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.0
+          },
+          "3": {
+            "volume": 208.54,
+            "pct": 8.3
+          },
+          "5": {
+            "volume": 230.54,
+            "pct": 9.2
+          },
+          "10": {
+            "volume": 330.87,
+            "pct": 13.2
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.3449,
+        "exit_fee_cents": 1.0089,
+        "net_per_contract_cents": 1.336,
+        "max_yes_position_at_best": 30.0,
+        "max_net_profit_at_best": 40.08
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL06",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 88,
+      "yes_sub_title": "87\u00b0 to 88\u00b0",
+      "volume": 419.65,
+      "volume_24h": 402.18,
+      "open_interest": 403.64,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL06-B89.5",
+      "best_yes_bid": 0.59,
+      "best_yes_ask": 0.6,
+      "midpoint": 0.595,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 41,
+        "total_size": 1849.75,
+        "best_size": 200.0,
+        "depth_by_delta": {
+          "0.01": 201.0,
+          "0.02": 201.0,
+          "0.03": 201.0,
+          "0.05": 205.0,
+          "0.10": 219.24,
+          "0.20": 255.24,
+          "0.50": 903.38
+        },
+        "concentration": {
+          "1": {
+            "volume": 200.0,
+            "pct": 10.8
+          },
+          "3": {
+            "volume": 205.0,
+            "pct": 11.1
+          },
+          "5": {
+            "volume": 219.24,
+            "pct": 11.9
+          },
+          "10": {
+            "volume": 277.24,
+            "pct": 15.0
+          }
+        },
+        "price_for_1000_contracts": 0.05,
+        "slippage_to_1000": 0.54
+      },
+      "no_depth": {
+        "levels": 36,
+        "total_size": 2555.5,
+        "depth_by_delta": {
+          "0.01": 230.67,
+          "0.02": 277.54,
+          "0.03": 513.54,
+          "0.05": 532.32,
+          "0.10": 668.14,
+          "0.20": 1111.19,
+          "0.50": 2555.5
+        },
+        "concentration": {
+          "1": {
+            "volume": 218.67,
+            "pct": 8.6
+          },
+          "3": {
+            "volume": 277.54,
+            "pct": 10.9
+          },
+          "5": {
+            "volume": 532.32,
+            "pct": 20.8
+          },
+          "10": {
+            "volume": 668.14,
+            "pct": 26.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.4233,
+        "exit_fee_cents": 1.176,
+        "net_per_contract_cents": 0.2473,
+        "max_yes_position_at_best": 200.0,
+        "max_net_profit_at_best": 49.47
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL06",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 90,
+      "yes_sub_title": "89\u00b0 to 90\u00b0",
+      "volume": 568.67,
+      "volume_24h": 565.67,
+      "open_interest": 475.67,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL06-B91.5",
+      "best_yes_bid": 0.07,
+      "best_yes_ask": 0.07999999999999996,
+      "midpoint": 0.075,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 7,
+        "total_size": 1121.67,
+        "best_size": 1.0,
+        "depth_by_delta": {
+          "0.01": 1.0,
+          "0.02": 24.33,
+          "0.03": 24.33,
+          "0.05": 260.56,
+          "0.10": 1121.67,
+          "0.20": 1121.67,
+          "0.50": 1121.67
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.1
+          },
+          "3": {
+            "volume": 24.33,
+            "pct": 2.2
+          },
+          "5": {
+            "volume": 260.56,
+            "pct": 23.2
+          },
+          "10": {
+            "volume": 1121.67,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.01,
+        "slippage_to_1000": 0.06
+      },
+      "no_depth": {
+        "levels": 50,
+        "total_size": 2470.61,
+        "depth_by_delta": {
+          "0.01": 210.0,
+          "0.02": 232.0,
+          "0.03": 232.0,
+          "0.05": 422.36,
+          "0.10": 494.1,
+          "0.20": 551.14,
+          "0.50": 1199.61
+        },
+        "concentration": {
+          "1": {
+            "volume": 210.0,
+            "pct": 8.5
+          },
+          "3": {
+            "volume": 254.0,
+            "pct": 10.3
+          },
+          "5": {
+            "volume": 444.36,
+            "pct": 18.0
+          },
+          "10": {
+            "volume": 529.96,
+            "pct": 21.5
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.1139,
+        "exit_fee_cents": 0.3606,
+        "net_per_contract_cents": 0.7533,
+        "max_yes_position_at_best": 1.0,
+        "max_net_profit_at_best": 0.75
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL06",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 92,
+      "yes_sub_title": "91\u00b0 to 92\u00b0",
+      "volume": 716.57,
+      "volume_24h": 711.57,
+      "open_interest": 282.38,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL06-T92",
+      "best_yes_bid": 0.02,
+      "best_yes_ask": 0.030000000000000027,
+      "midpoint": 0.025,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 2,
+        "total_size": 480.65,
+        "best_size": 1.0,
+        "depth_by_delta": {
+          "0.01": 480.65,
+          "0.02": 480.65,
+          "0.03": 480.65,
+          "0.05": 480.65,
+          "0.10": 480.65,
+          "0.20": 480.65,
+          "0.50": 480.65
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.2
+          },
+          "3": {
+            "volume": 480.65,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 480.65,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 480.65,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 47,
+        "total_size": 1985.69,
+        "depth_by_delta": {
+          "0.01": 203.0,
+          "0.02": 226.0,
+          "0.03": 226.0,
+          "0.05": 259.0,
+          "0.10": 321.33,
+          "0.20": 341.72,
+          "0.50": 839.69
+        },
+        "concentration": {
+          "1": {
+            "volume": 203.0,
+            "pct": 10.2
+          },
+          "3": {
+            "volume": 248.0,
+            "pct": 12.5
+          },
+          "5": {
+            "volume": 281.0,
+            "pct": 14.2
+          },
+          "10": {
+            "volume": 334.31,
+            "pct": 16.8
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0343,
+        "exit_fee_cents": 0.1426,
+        "net_per_contract_cents": 0.8917,
+        "max_yes_position_at_best": 1.0,
+        "max_net_profit_at_best": 0.89
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL06",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "93\u00b0 or above",
+      "volume": 2020.69,
+      "volume_24h": 2020.69,
+      "open_interest": 689.02,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL05-T82",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 48,
+        "total_size": 153857.92,
+        "depth_by_delta": {
+          "0.01": 151255.92,
+          "0.02": 151275.92,
+          "0.03": 151277.92,
+          "0.05": 151743.92,
+          "0.10": 151860.92,
+          "0.20": 151878.92,
+          "0.50": 152361.92
+        },
+        "concentration": {
+          "1": {
+            "volume": 150940.92,
+            "pct": 98.1
+          },
+          "3": {
+            "volume": 151275.92,
+            "pct": 98.3
+          },
+          "5": {
+            "volume": 151619.92,
+            "pct": 98.5
+          },
+          "10": {
+            "volume": 151905.92,
+            "pct": 98.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL05",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 82,
+      "yes_sub_title": "81\u00b0 or below",
+      "volume": 990.66,
+      "volume_24h": 638.66,
+      "open_interest": 973.77,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL05-B82.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 42,
+        "total_size": 153304.44,
+        "depth_by_delta": {
+          "0.01": 147734.42,
+          "0.02": 147754.42,
+          "0.03": 147754.42,
+          "0.05": 148098.42,
+          "0.10": 148215.42,
+          "0.20": 148240.42,
+          "0.50": 148430.42
+        },
+        "concentration": {
+          "1": {
+            "volume": 147412.0,
+            "pct": 96.2
+          },
+          "3": {
+            "volume": 147754.42,
+            "pct": 96.4
+          },
+          "5": {
+            "volume": 148098.42,
+            "pct": 96.6
+          },
+          "10": {
+            "volume": 148267.42,
+            "pct": 96.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL05",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 83,
+      "yes_sub_title": "82\u00b0 to 83\u00b0",
+      "volume": 1133.25,
+      "volume_24h": 850.97,
+      "open_interest": 915.33,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL05-B84.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 52,
+        "total_size": 146399.85,
+        "depth_by_delta": {
+          "0.01": 144550.03,
+          "0.02": 144770.03,
+          "0.03": 144770.03,
+          "0.05": 144770.03,
+          "0.10": 144887.03,
+          "0.20": 144911.03,
+          "0.50": 145163.03
+        },
+        "concentration": {
+          "1": {
+            "volume": 144395.03,
+            "pct": 98.6
+          },
+          "3": {
+            "volume": 144770.03,
+            "pct": 98.9
+          },
+          "5": {
+            "volume": 144908.03,
+            "pct": 99.0
+          },
+          "10": {
+            "volume": 144998.03,
+            "pct": 99.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL05",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 85,
+      "yes_sub_title": "84\u00b0 to 85\u00b0",
+      "volume": 5643.74,
+      "volume_24h": 5108.86,
+      "open_interest": 3931.2,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL05-B86.5",
+      "best_yes_bid": 0.99,
+      "best_yes_ask": 1.0,
+      "midpoint": 0.995,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 48,
+        "total_size": 12484.93,
+        "best_size": 10989.8,
+        "depth_by_delta": {
+          "0.01": 11114.8,
+          "0.02": 11211.8,
+          "0.03": 11411.8,
+          "0.05": 11421.8,
+          "0.10": 11422.8,
+          "0.20": 11434.8,
+          "0.50": 11926.6
+        },
+        "concentration": {
+          "1": {
+            "volume": 10989.8,
+            "pct": 88.0
+          },
+          "3": {
+            "volume": 11211.8,
+            "pct": 89.8
+          },
+          "5": {
+            "volume": 11421.8,
+            "pct": 91.5
+          },
+          "10": {
+            "volume": 11637.8,
+            "pct": 93.2
+          }
+        },
+        "price_for_1000_contracts": 0.99,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.0,
+        "net_per_contract_cents": 1.0173,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL05",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 87,
+      "yes_sub_title": "86\u00b0 to 87\u00b0",
+      "volume": 4836.66,
+      "volume_24h": 4435.66,
+      "open_interest": 2933.1,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL05-B88.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 41,
+        "total_size": 12619.99,
+        "depth_by_delta": {
+          "0.01": 10738.41,
+          "0.02": 10938.41,
+          "0.03": 10938.41,
+          "0.05": 10938.41,
+          "0.10": 11142.41,
+          "0.20": 11144.41,
+          "0.50": 11364.5
+        },
+        "concentration": {
+          "1": {
+            "volume": 10688.41,
+            "pct": 84.7
+          },
+          "3": {
+            "volume": 10938.41,
+            "pct": 86.7
+          },
+          "5": {
+            "volume": 11143.41,
+            "pct": 88.3
+          },
+          "10": {
+            "volume": 11247.43,
+            "pct": 89.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL05",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 89,
+      "yes_sub_title": "88\u00b0 to 89\u00b0",
+      "volume": 4307.47,
+      "volume_24h": 4017.39,
+      "open_interest": 3010.05,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTMIN-26JUL05-T89",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 45,
+        "total_size": 12513.72,
+        "depth_by_delta": {
+          "0.01": 10991.85,
+          "0.02": 10991.85,
+          "0.03": 10991.85,
+          "0.05": 11162.49,
+          "0.10": 11344.72,
+          "0.20": 11366.72,
+          "0.50": 11568.72
+        },
+        "concentration": {
+          "1": {
+            "volume": 10791.85,
+            "pct": 86.2
+          },
+          "3": {
+            "volume": 11021.85,
+            "pct": 88.1
+          },
+          "5": {
+            "volume": 11267.49,
+            "pct": 90.0
+          },
+          "10": {
+            "volume": 11368.72,
+            "pct": 90.9
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTMIN-26JUL05",
+      "series_ticker": "KXHIGHTMIN",
+      "event_title": "Highest temperature in Minneapolis on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "90\u00b0 or above",
+      "volume": 1719.04,
+      "volume_24h": 1196.04,
+      "open_interest": 1425.97,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL06-T104",
+      "best_yes_bid": 0.01,
+      "best_yes_ask": 0.020000000000000018,
+      "midpoint": 0.015,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 1,
+        "total_size": 437.0,
+        "best_size": 437.0,
+        "depth_by_delta": {
+          "0.01": 437.0,
+          "0.02": 437.0,
+          "0.03": 437.0,
+          "0.05": 437.0,
+          "0.10": 437.0,
+          "0.20": 437.0,
+          "0.50": 437.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 437.0,
+            "pct": 100.0
+          },
+          "3": {
+            "volume": 437.0,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 437.0,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 437.0,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 43,
+        "total_size": 1920.35,
+        "depth_by_delta": {
+          "0.01": 30.98,
+          "0.02": 65.98,
+          "0.03": 75.98,
+          "0.05": 197.98,
+          "0.10": 237.01,
+          "0.20": 366.3,
+          "0.50": 590.35
+        },
+        "concentration": {
+          "1": {
+            "volume": 13.0,
+            "pct": 0.7
+          },
+          "3": {
+            "volume": 65.98,
+            "pct": 3.4
+          },
+          "5": {
+            "volume": 97.98,
+            "pct": 5.1
+          },
+          "10": {
+            "volume": 261.15,
+            "pct": 13.6
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.096,
+        "net_per_contract_cents": 0.9213,
+        "max_yes_position_at_best": 13.0,
+        "max_net_profit_at_best": 11.98
+      },
+      "event_ticker": "KXHIGHTLV-26JUL06",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 104,
+      "yes_sub_title": "103\u00b0 or below",
+      "volume": 319.0,
+      "volume_24h": 319.0,
+      "open_interest": 236.0,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL06-B104.5",
+      "best_yes_bid": 0.1,
+      "best_yes_ask": 0.10999999999999999,
+      "midpoint": 0.105,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 8,
+        "total_size": 1237.0,
+        "best_size": 1.0,
+        "depth_by_delta": {
+          "0.01": 1.0,
+          "0.02": 1.0,
+          "0.03": 7.0,
+          "0.05": 236.0,
+          "0.10": 1237.0,
+          "0.20": 1237.0,
+          "0.50": 1237.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 1.0,
+            "pct": 0.1
+          },
+          "3": {
+            "volume": 41.0,
+            "pct": 3.3
+          },
+          "5": {
+            "volume": 246.0,
+            "pct": 19.9
+          },
+          "10": {
+            "volume": 1237.0,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": 0.01,
+        "slippage_to_1000": 0.09
+      },
+      "no_depth": {
+        "levels": 53,
+        "total_size": 2370.95,
+        "depth_by_delta": {
+          "0.01": 147.0,
+          "0.02": 147.0,
+          "0.03": 147.0,
+          "0.05": 147.0,
+          "0.10": 206.74,
+          "0.20": 423.71,
+          "0.50": 1107.95
+        },
+        "concentration": {
+          "1": {
+            "volume": 144.0,
+            "pct": 6.1
+          },
+          "3": {
+            "volume": 148.43,
+            "pct": 6.3
+          },
+          "5": {
+            "volume": 175.36,
+            "pct": 7.4
+          },
+          "10": {
+            "volume": 330.2,
+            "pct": 13.9
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.1575,
+        "exit_fee_cents": 0.4797,
+        "net_per_contract_cents": 0.6778,
+        "max_yes_position_at_best": 1.0,
+        "max_net_profit_at_best": 0.68
+      },
+      "event_ticker": "KXHIGHTLV-26JUL06",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 105,
+      "yes_sub_title": "104\u00b0 to 105\u00b0",
+      "volume": 267.75,
+      "volume_24h": 267.75,
+      "open_interest": 187.19,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL06-B106.5",
+      "best_yes_bid": 0.64,
+      "best_yes_ask": 0.65,
+      "midpoint": 0.645,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 44,
+        "total_size": 1912.46,
+        "best_size": 4.14,
+        "depth_by_delta": {
+          "0.01": 14.04,
+          "0.02": 85.59,
+          "0.03": 92.02,
+          "0.05": 216.95,
+          "0.10": 301.07,
+          "0.20": 415.46,
+          "0.50": 521.46
+        },
+        "concentration": {
+          "1": {
+            "volume": 4.14,
+            "pct": 0.2
+          },
+          "3": {
+            "volume": 85.59,
+            "pct": 4.5
+          },
+          "5": {
+            "volume": 105.45,
+            "pct": 5.5
+          },
+          "10": {
+            "volume": 277.83,
+            "pct": 14.5
+          }
+        },
+        "price_for_1000_contracts": 0.05,
+        "slippage_to_1000": 0.59
+      },
+      "no_depth": {
+        "levels": 27,
+        "total_size": 2426.1,
+        "depth_by_delta": {
+          "0.01": 25.02,
+          "0.02": 25.02,
+          "0.03": 41.02,
+          "0.05": 253.72,
+          "0.10": 340.1,
+          "0.20": 1376.1,
+          "0.50": 2426.1
+        },
+        "concentration": {
+          "1": {
+            "volume": 25.02,
+            "pct": 1.0
+          },
+          "3": {
+            "volume": 50.02,
+            "pct": 2.1
+          },
+          "5": {
+            "volume": 275.72,
+            "pct": 11.4
+          },
+          "10": {
+            "volume": 607.1,
+            "pct": 25.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.4032,
+        "exit_fee_cents": 1.1148,
+        "net_per_contract_cents": 0.2885,
+        "max_yes_position_at_best": 4.14,
+        "max_net_profit_at_best": 1.19
+      },
+      "event_ticker": "KXHIGHTLV-26JUL06",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 107,
+      "yes_sub_title": "106\u00b0 to 107\u00b0",
+      "volume": 934.96,
+      "volume_24h": 931.96,
+      "open_interest": 794.83,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL06-B108.5",
+      "best_yes_bid": 0.16,
+      "best_yes_ask": 0.24,
+      "midpoint": 0.2,
+      "spread": 0.08,
+      "spread_bps": 800,
+      "yes_depth": {
+        "levels": 16,
+        "total_size": 1572.24,
+        "best_size": 17.25,
+        "depth_by_delta": {
+          "0.01": 119.25,
+          "0.02": 120.25,
+          "0.03": 121.25,
+          "0.05": 125.19,
+          "0.10": 364.52,
+          "0.20": 1572.24,
+          "0.50": 1572.24
+        },
+        "concentration": {
+          "1": {
+            "volume": 17.25,
+            "pct": 1.1
+          },
+          "3": {
+            "volume": 120.25,
+            "pct": 7.6
+          },
+          "5": {
+            "volume": 122.25,
+            "pct": 7.8
+          },
+          "10": {
+            "volume": 163.12,
+            "pct": 10.4
+          }
+        },
+        "price_for_1000_contracts": 0.02,
+        "slippage_to_1000": 0.14
+      },
+      "no_depth": {
+        "levels": 52,
+        "total_size": 2805.67,
+        "depth_by_delta": {
+          "0.01": 136.04,
+          "0.02": 138.17,
+          "0.03": 139.6,
+          "0.05": 169.17,
+          "0.10": 277.13,
+          "0.20": 364.14,
+          "0.50": 1232.37
+        },
+        "concentration": {
+          "1": {
+            "volume": 26.04,
+            "pct": 0.9
+          },
+          "3": {
+            "volume": 138.17,
+            "pct": 4.9
+          },
+          "5": {
+            "volume": 163.17,
+            "pct": 5.8
+          },
+          "10": {
+            "volume": 237.13,
+            "pct": 8.5
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 8.0,
+        "rebate_per_contract_cents": 0.2352,
+        "exit_fee_cents": 0.8938,
+        "net_per_contract_cents": 7.3414,
+        "max_yes_position_at_best": 17.25,
+        "max_net_profit_at_best": 126.64
+      },
+      "event_ticker": "KXHIGHTLV-26JUL06",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 109,
+      "yes_sub_title": "108\u00b0 to 109\u00b0",
+      "volume": 82.02,
+      "volume_24h": 81.02,
+      "open_interest": 71.0,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL06-B110.5",
+      "best_yes_bid": 0.01,
+      "best_yes_ask": 0.020000000000000018,
+      "midpoint": 0.015,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 1,
+        "total_size": 577.0,
+        "best_size": 577.0,
+        "depth_by_delta": {
+          "0.01": 577.0,
+          "0.02": 577.0,
+          "0.03": 577.0,
+          "0.05": 577.0,
+          "0.10": 577.0,
+          "0.20": 577.0,
+          "0.50": 577.0
+        },
+        "concentration": {
+          "1": {
+            "volume": 577.0,
+            "pct": 100.0
+          },
+          "3": {
+            "volume": 577.0,
+            "pct": 100.0
+          },
+          "5": {
+            "volume": 577.0,
+            "pct": 100.0
+          },
+          "10": {
+            "volume": 577.0,
+            "pct": 100.0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 52,
+        "total_size": 2725.78,
+        "depth_by_delta": {
+          "0.01": 33.41,
+          "0.02": 58.41,
+          "0.03": 58.41,
+          "0.05": 288.68,
+          "0.10": 438.44,
+          "0.20": 659.73,
+          "0.50": 959.78
+        },
+        "concentration": {
+          "1": {
+            "volume": 21.41,
+            "pct": 0.8
+          },
+          "3": {
+            "volume": 58.41,
+            "pct": 2.1
+          },
+          "5": {
+            "volume": 288.68,
+            "pct": 10.6
+          },
+          "10": {
+            "volume": 438.44,
+            "pct": 16.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.096,
+        "net_per_contract_cents": 0.9213,
+        "max_yes_position_at_best": 21.41,
+        "max_net_profit_at_best": 19.72
+      },
+      "event_ticker": "KXHIGHTLV-26JUL06",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 111,
+      "yes_sub_title": "110\u00b0 to 111\u00b0",
+      "volume": 806.59,
+      "volume_24h": 806.59,
+      "open_interest": 545.0,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL06-T111",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.020000000000000018,
+      "midpoint": 0.01,
+      "spread": 0.02,
+      "spread_bps": 200,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 49,
+        "total_size": 2705.35,
+        "depth_by_delta": {
+          "0.01": 541.98,
+          "0.02": 563.98,
+          "0.03": 563.98,
+          "0.05": 691.98,
+          "0.10": 1080.01,
+          "0.20": 1172.3,
+          "0.50": 1453.35
+        },
+        "concentration": {
+          "1": {
+            "volume": 537.98,
+            "pct": 19.9
+          },
+          "3": {
+            "volume": 563.98,
+            "pct": 20.8
+          },
+          "5": {
+            "volume": 691.98,
+            "pct": 25.6
+          },
+          "10": {
+            "volume": 1084.15,
+            "pct": 40.1
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 2.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.096,
+        "net_per_contract_cents": 1.904,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTLV-26JUL06",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 6, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "112\u00b0 or above",
+      "volume": 815.0,
+      "volume_24h": 815.0,
+      "open_interest": 815.0,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL05-T102",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 51,
+        "total_size": 92907.57,
+        "depth_by_delta": {
+          "0.01": 51483.1,
+          "0.02": 51542.1,
+          "0.03": 51542.1,
+          "0.05": 51979.1,
+          "0.10": 52179.71,
+          "0.20": 52189.99,
+          "0.50": 52803.02
+        },
+        "concentration": {
+          "1": {
+            "volume": 51378.1,
+            "pct": 55.3
+          },
+          "3": {
+            "volume": 51542.1,
+            "pct": 55.5
+          },
+          "5": {
+            "volume": 51979.1,
+            "pct": 55.9
+          },
+          "10": {
+            "volume": 52189.99,
+            "pct": 56.2
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTLV-26JUL05",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "less",
+      "cap_strike": 102,
+      "yes_sub_title": "101\u00b0 or below",
+      "volume": 5495.92,
+      "volume_24h": 4318.02,
+      "open_interest": 4441.47,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL05-B102.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 32,
+        "total_size": 117058.93,
+        "depth_by_delta": {
+          "0.01": 113978.03,
+          "0.02": 113998.03,
+          "0.03": 113998.03,
+          "0.05": 114098.03,
+          "0.10": 114308.03,
+          "0.20": 114308.03,
+          "0.50": 114507.98
+        },
+        "concentration": {
+          "1": {
+            "volume": 113873.03,
+            "pct": 97.3
+          },
+          "3": {
+            "volume": 113998.03,
+            "pct": 97.4
+          },
+          "5": {
+            "volume": 114308.03,
+            "pct": 97.6
+          },
+          "10": {
+            "volume": 114427.03,
+            "pct": 97.8
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTLV-26JUL05",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 103,
+      "yes_sub_title": "102\u00b0 to 103\u00b0",
+      "volume": 25092.08,
+      "volume_24h": 23817.38,
+      "open_interest": 21040.71,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL05-B104.5",
+      "best_yes_bid": 0.99,
+      "best_yes_ask": 1.0,
+      "midpoint": 0.995,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 25,
+        "total_size": 8451.57,
+        "best_size": 5834.01,
+        "depth_by_delta": {
+          "0.01": 5843.01,
+          "0.02": 5847.01,
+          "0.03": 6512.07,
+          "0.05": 6787.09,
+          "0.10": 6787.09,
+          "0.20": 6788.09,
+          "0.50": 7738.57
+        },
+        "concentration": {
+          "1": {
+            "volume": 5834.01,
+            "pct": 69.0
+          },
+          "3": {
+            "volume": 5847.01,
+            "pct": 69.2
+          },
+          "5": {
+            "volume": 6687.09,
+            "pct": 79.1
+          },
+          "10": {
+            "volume": 6833.09,
+            "pct": 80.8
+          }
+        },
+        "price_for_1000_contracts": 0.99,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0173,
+        "exit_fee_cents": 0.0,
+        "net_per_contract_cents": 1.0173,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTLV-26JUL05",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 105,
+      "yes_sub_title": "104\u00b0 to 105\u00b0",
+      "volume": 10278.45,
+      "volume_24h": 9901.28,
+      "open_interest": 6307.71,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL05-B106.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 42,
+        "total_size": 8511.63,
+        "depth_by_delta": {
+          "0.01": 6141.93,
+          "0.02": 6141.93,
+          "0.03": 6141.93,
+          "0.05": 7207.93,
+          "0.10": 7291.93,
+          "0.20": 7291.93,
+          "0.50": 7522.65
+        },
+        "concentration": {
+          "1": {
+            "volume": 6141.93,
+            "pct": 72.2
+          },
+          "3": {
+            "volume": 7207.93,
+            "pct": 84.7
+          },
+          "5": {
+            "volume": 7309.93,
+            "pct": 85.9
+          },
+          "10": {
+            "volume": 7408.65,
+            "pct": 87.0
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTLV-26JUL05",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 107,
+      "yes_sub_title": "106\u00b0 to 107\u00b0",
+      "volume": 6493.37,
+      "volume_24h": 5948.62,
+      "open_interest": 4021.22,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL05-B108.5",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 46,
+        "total_size": 4928.91,
+        "depth_by_delta": {
+          "0.01": 2558.32,
+          "0.02": 3058.32,
+          "0.03": 3161.32,
+          "0.05": 3483.32,
+          "0.10": 3724.32,
+          "0.20": 3769.32,
+          "0.50": 3965.32
+        },
+        "concentration": {
+          "1": {
+            "volume": 2311.77,
+            "pct": 46.9
+          },
+          "3": {
+            "volume": 3058.32,
+            "pct": 62.0
+          },
+          "5": {
+            "volume": 3286.32,
+            "pct": 66.7
+          },
+          "10": {
+            "volume": 3724.32,
+            "pct": 75.6
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTLV-26JUL05",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "between",
+      "cap_strike": 109,
+      "yes_sub_title": "108\u00b0 to 109\u00b0",
+      "volume": 2623.71,
+      "volume_24h": 2018.97,
+      "open_interest": 2297.54,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    },
+    {
+      "ticker": "KXHIGHTLV-26JUL05-T109",
+      "best_yes_bid": 0,
+      "best_yes_ask": 0.010000000000000009,
+      "midpoint": 0.005,
+      "spread": 0.01,
+      "spread_bps": 100,
+      "yes_depth": {
+        "levels": 0,
+        "total_size": 0,
+        "best_size": 0,
+        "depth_by_delta": {
+          "0.01": 0,
+          "0.02": 0,
+          "0.03": 0,
+          "0.05": 0,
+          "0.10": 0,
+          "0.20": 0,
+          "0.50": 0
+        },
+        "concentration": {
+          "1": {
+            "volume": 0,
+            "pct": 0
+          },
+          "3": {
+            "volume": 0,
+            "pct": 0
+          },
+          "5": {
+            "volume": 0,
+            "pct": 0
+          },
+          "10": {
+            "volume": 0,
+            "pct": 0
+          }
+        },
+        "price_for_1000_contracts": null,
+        "slippage_to_1000": null
+      },
+      "no_depth": {
+        "levels": 49,
+        "total_size": 16534.54,
+        "depth_by_delta": {
+          "0.01": 14088.47,
+          "0.02": 14088.47,
+          "0.03": 14088.47,
+          "0.05": 14408.47,
+          "0.10": 14636.47,
+          "0.20": 14673.47,
+          "0.50": 15178.47
+        },
+        "concentration": {
+          "1": {
+            "volume": 12137.47,
+            "pct": 73.4
+          },
+          "3": {
+            "volume": 14378.47,
+            "pct": 87.0
+          },
+          "5": {
+            "volume": 14414.47,
+            "pct": 87.2
+          },
+          "10": {
+            "volume": 14671.47,
+            "pct": 88.7
+          }
+        }
+      },
+      "maker_strategy": {
+        "gross_per_contract_cents": 1.0,
+        "rebate_per_contract_cents": 0.0,
+        "exit_fee_cents": 0.0485,
+        "net_per_contract_cents": 0.9515,
+        "max_yes_position_at_best": 0,
+        "max_net_profit_at_best": 0
+      },
+      "event_ticker": "KXHIGHTLV-26JUL05",
+      "series_ticker": "KXHIGHTLV",
+      "event_title": "Highest temperature in Las Vegas on Jul 5, 2026?",
+      "close_time": "",
+      "strike_type": "greater",
+      "cap_strike": null,
+      "yes_sub_title": "110\u00b0 or above",
+      "volume": 1547.28,
+      "volume_24h": 1015.14,
+      "open_interest": 1273.28,
+      "scan_timestamp": "2026-07-06T04:01:04.884453+00:00"
+    }
+  ]
+}

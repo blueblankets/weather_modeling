@@ -1,0 +1,86 @@
+{
+  "timestamp": "20260706_041035",
+  "n_brackets": 66,
+  "strategies": {
+    "spread_capture": {
+      "n": 66,
+      "total_pnl": -13.91,
+      "mean_pnl": -0.2108,
+      "win_rate": 0.0
+    },
+    "inside_spread": {
+      "n": 15,
+      "total_pnl": 7.86,
+      "mean_pnl": 0.524,
+      "win_rate": 80.0
+    },
+    "carry_to_settlement": {
+      "n": 66,
+      "total_pnl": -12.8,
+      "mean_pnl": -0.1939,
+      "win_rate": 0.0
+    }
+  },
+  "cities": {
+    "KXHIGHCHI": {
+      "n": 6,
+      "total_pnl": -0.89,
+      "mean_spread_bps": 133.0
+    },
+    "KXHIGHDEN": {
+      "n": 5,
+      "total_pnl": -0.76,
+      "mean_spread_bps": 140.0
+    },
+    "KXHIGHLAX": {
+      "n": 5,
+      "total_pnl": -0.66,
+      "mean_spread_bps": 100.0
+    },
+    "KXHIGHMIA": {
+      "n": 6,
+      "total_pnl": -0.79,
+      "mean_spread_bps": 100.0
+    },
+    "KXHIGHNY": {
+      "n": 3,
+      "total_pnl": -0.3,
+      "mean_spread_bps": 100.0
+    },
+    "KXHIGHTHOU": {
+      "n": 5,
+      "total_pnl": -0.93,
+      "mean_spread_bps": 180.0
+    },
+    "KXHIGHTLV": {
+      "n": 5,
+      "total_pnl": -0.82,
+      "mean_spread_bps": 180.0
+    },
+    "KXHIGHTMIN": {
+      "n": 6,
+      "total_pnl": -0.75,
+      "mean_spread_bps": 117.0
+    },
+    "KXHIGHTPHX": {
+      "n": 4,
+      "total_pnl": -0.57,
+      "mean_spread_bps": 100.0
+    },
+    "KXLOWTCHI": {
+      "n": 6,
+      "total_pnl": -1.28,
+      "mean_spread_bps": 267.0
+    },
+    "KXLOWTLAX": {
+      "n": 8,
+      "total_pnl": -3.06,
+      "mean_spread_bps": 650.0
+    },
+    "KXLOWTSFO": {
+      "n": 7,
+      "total_pnl": -3.1,
+      "mean_spread_bps": 786.0
+    }
+  }
+}

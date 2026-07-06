@@ -100,6 +100,8 @@ Even without live data:
 - [x] Fillability comparison: KXLOWT vs KXHIGH bracket liquidity (LOWT less liquid, tighter spreads)
 
 ### Market Making
-- [ ] Data collected: existing spread_capture and volume_liquidity strategies reviewed
-- [ ] Tick-level data needed for order book analysis
-- [ ] Preliminary research folder created
+- [x] Data collected: existing spread_capture and volume_liquidity strategies reviewed
+- [x] Spread capture simulation with 1-min data completed (maker strategy viable on all brackets)
+- [x] Data schema and minimum requirements documented
+- [ ] Tick-level data needed for order book depth analysis
+- [ ] Preliminary research folder created at reports/research/market_making/

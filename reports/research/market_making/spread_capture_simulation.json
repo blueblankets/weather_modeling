@@ -1,0 +1,1219 @@
+{
+  "timestamp": "2026-07-06T03:49:07.521443+00:00",
+  "config": {
+    "sample_rows_per_city": 500000,
+    "cities": [
+      "KXHIGHLAX",
+      "KXHIGHCHI",
+      "KXHIGHNY"
+    ]
+  },
+  "results": {
+    "KXHIGHLAX": {
+      "city": "KXHIGHLAX",
+      "spread_stats": {
+        "n_valid": 500000,
+        "mean_spread": 0.01674598,
+        "median_spread": 0.010000000000000002,
+        "p25_spread": 0.01,
+        "p75_spread": 0.019999999999999997,
+        "mean_spread_bps": 167.4598,
+        "median_spread_bps": 100.00000000000001
+      },
+      "mp_spread": [
+        {
+          "mp_bucket": "0-10c",
+          "n": 299828,
+          "mean_spread_bps": 126.86740397828088,
+          "median_spread_bps": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n": 43734,
+          "mean_spread_bps": 223.55604335299768,
+          "median_spread_bps": 100.00000000000009
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n": 33677,
+          "mean_spread_bps": 228.01615345784955,
+          "median_spread_bps": 100.00000000000009
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n": 31745,
+          "mean_spread_bps": 254.84643250905657,
+          "median_spread_bps": 199.99999999999963
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n": 24694,
+          "mean_spread_bps": 277.0470559650117,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n": 13643,
+          "mean_spread_bps": 278.31122187202226,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n": 5444,
+          "mean_spread_bps": 339.84202792064656,
+          "median_spread_bps": 299.99999999999915
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n": 3120,
+          "mean_spread_bps": 355.320512820513,
+          "median_spread_bps": 300.0000000000003
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n": 3924,
+          "mean_spread_bps": 314.8063200815494,
+          "median_spread_bps": 299.99999999999915
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n": 40191,
+          "mean_spread_bps": 132.19626284491557,
+          "median_spread_bps": 100.00000000000009
+        }
+      ],
+      "hourly": [
+        {
+          "hour_utc": 0,
+          "n": 18197,
+          "mean_spread_bps": 121.92669121283728,
+          "median_spread_bps": 100.0,
+          "mean_volume": 79.79837335824587,
+          "hour_et": 19
+        },
+        {
+          "hour_utc": 1,
+          "n": 17712,
+          "mean_spread_bps": 119.09439927732613,
+          "median_spread_bps": 100.0,
+          "mean_volume": 47.78658536585366,
+          "hour_et": 20
+        },
+        {
+          "hour_utc": 2,
+          "n": 17016,
+          "mean_spread_bps": 113.41090738128821,
+          "median_spread_bps": 100.0,
+          "mean_volume": 48.209920075223316,
+          "hour_et": 21
+        },
+        {
+          "hour_utc": 3,
+          "n": 17335,
+          "mean_spread_bps": 109.78944332275744,
+          "median_spread_bps": 100.0,
+          "mean_volume": 50.194750504759156,
+          "hour_et": 22
+        },
+        {
+          "hour_utc": 4,
+          "n": 16277,
+          "mean_spread_bps": 108.2939116544818,
+          "median_spread_bps": 100.0,
+          "mean_volume": 36.98986299686675,
+          "hour_et": 23
+        },
+        {
+          "hour_utc": 5,
+          "n": 16203,
+          "mean_spread_bps": 111.05968030611616,
+          "median_spread_bps": 100.0,
+          "mean_volume": 46.73955440350552,
+          "hour_et": 0
+        },
+        {
+          "hour_utc": 6,
+          "n": 16003,
+          "mean_spread_bps": 112.42267074923453,
+          "median_spread_bps": 100.0,
+          "mean_volume": 48.639255139661316,
+          "hour_et": 1
+        },
+        {
+          "hour_utc": 7,
+          "n": 15888,
+          "mean_spread_bps": 115.72885196374624,
+          "median_spread_bps": 100.0,
+          "mean_volume": 43.57873867069486,
+          "hour_et": 2
+        },
+        {
+          "hour_utc": 8,
+          "n": 21171,
+          "mean_spread_bps": 169.65660573425913,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 11.341032544518445,
+          "hour_et": 3
+        },
+        {
+          "hour_utc": 9,
+          "n": 21188,
+          "mean_spread_bps": 174.5374740419105,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 11.616103454785728,
+          "hour_et": 4
+        },
+        {
+          "hour_utc": 10,
+          "n": 24199,
+          "mean_spread_bps": 177.73461713293938,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 10.241952146782925,
+          "hour_et": 5
+        },
+        {
+          "hour_utc": 11,
+          "n": 24473,
+          "mean_spread_bps": 197.30723654639806,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 9.513627262697668,
+          "hour_et": 6
+        },
+        {
+          "hour_utc": 12,
+          "n": 24674,
+          "mean_spread_bps": 191.96320012969116,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 16.57919267244873,
+          "hour_et": 7
+        },
+        {
+          "hour_utc": 13,
+          "n": 24970,
+          "mean_spread_bps": 168.0456547857429,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 26.560552663195836,
+          "hour_et": 8
+        },
+        {
+          "hour_utc": 14,
+          "n": 24162,
+          "mean_spread_bps": 185.9945368760864,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 28.484769472725766,
+          "hour_et": 9
+        },
+        {
+          "hour_utc": 15,
+          "n": 24132,
+          "mean_spread_bps": 194.28973976462788,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 35.463285264379245,
+          "hour_et": 10
+        },
+        {
+          "hour_utc": 16,
+          "n": 23926,
+          "mean_spread_bps": 197.50062693304355,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 39.30021733678843,
+          "hour_et": 11
+        },
+        {
+          "hour_utc": 17,
+          "n": 23702,
+          "mean_spread_bps": 207.4803814024133,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 52.0453970129103,
+          "hour_et": 12
+        },
+        {
+          "hour_utc": 18,
+          "n": 23745,
+          "mean_spread_bps": 208.19540955990735,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 74.99275636976205,
+          "hour_et": 13
+        },
+        {
+          "hour_utc": 19,
+          "n": 23641,
+          "mean_spread_bps": 219.82572649211116,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 116.01840023687662,
+          "hour_et": 14
+        },
+        {
+          "hour_utc": 20,
+          "n": 22370,
+          "mean_spread_bps": 206.7948144836835,
+          "median_spread_bps": 100.0,
+          "mean_volume": 119.38140366562361,
+          "hour_et": 15
+        },
+        {
+          "hour_utc": 21,
+          "n": 21130,
+          "mean_spread_bps": 185.27212494084242,
+          "median_spread_bps": 100.0,
+          "mean_volume": 126.13918599148131,
+          "hour_et": 16
+        },
+        {
+          "hour_utc": 22,
+          "n": 19696,
+          "mean_spread_bps": 156.0621445978879,
+          "median_spread_bps": 100.0,
+          "mean_volume": 129.9034829406986,
+          "hour_et": 17
+        },
+        {
+          "hour_utc": 23,
+          "n": 18190,
+          "mean_spread_bps": 133.90874106652007,
+          "median_spread_bps": 100.0,
+          "mean_volume": 83.3604178119846,
+          "hour_et": 18
+        }
+      ],
+      "taker_viable_pct": 83.5,
+      "taker_by_mp": [
+        {
+          "mp_bucket": "0-10c",
+          "n_total": 299828,
+          "n_viable": 299828,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n_total": 43734,
+          "n_viable": 26332,
+          "pct": 60.2
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n_total": 33677,
+          "n_viable": 14840,
+          "pct": 44.1
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n_total": 31745,
+          "n_viable": 12089,
+          "pct": 38.1
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n_total": 24694,
+          "n_viable": 10355,
+          "pct": 41.9
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n_total": 13643,
+          "n_viable": 5711,
+          "pct": 41.9
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n_total": 5444,
+          "n_viable": 2911,
+          "pct": 53.5
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n_total": 3120,
+          "n_viable": 2226,
+          "pct": 71.3
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n_total": 3924,
+          "n_viable": 3158,
+          "pct": 80.5
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n_total": 40191,
+          "n_viable": 40191,
+          "pct": 100.0
+        }
+      ],
+      "maker_viable_pct": 100.0,
+      "maker_by_mp": [
+        {
+          "mp_bucket": "0-10c",
+          "n_total": 299828,
+          "n_viable": 299828,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n_total": 43734,
+          "n_viable": 43734,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n_total": 33677,
+          "n_viable": 33677,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n_total": 31745,
+          "n_viable": 31745,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n_total": 24694,
+          "n_viable": 24694,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n_total": 13643,
+          "n_viable": 13643,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n_total": 5444,
+          "n_viable": 5444,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n_total": 3120,
+          "n_viable": 3120,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n_total": 3924,
+          "n_viable": 3924,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n_total": 40191,
+          "n_viable": 40191,
+          "pct": 100.0
+        }
+      ],
+      "maker_avg_profit_cents": 1.41,
+      "maker_avg_rebate_cents": 0.12,
+      "ofi": {
+        "n_trades": 138006,
+        "mean_trade_mid_diff": 0.002836796950857312,
+        "pct_buyer": 58.240221439647556,
+        "pct_seller": 38.09979276263351
+      }
+    },
+    "KXHIGHCHI": {
+      "city": "KXHIGHCHI",
+      "spread_stats": {
+        "n_valid": 500000,
+        "mean_spread": 0.01921678,
+        "median_spread": 0.010000000000000002,
+        "p25_spread": 0.01,
+        "p75_spread": 0.02,
+        "mean_spread_bps": 192.1678,
+        "median_spread_bps": 100.00000000000001
+      },
+      "mp_spread": [
+        {
+          "mp_bucket": "0-10c",
+          "n": 297067,
+          "mean_spread_bps": 136.08680869972093,
+          "median_spread_bps": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n": 47174,
+          "mean_spread_bps": 263.29757917496926,
+          "median_spread_bps": 199.9999999999999
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n": 37324,
+          "mean_spread_bps": 269.8719322687815,
+          "median_spread_bps": 199.99999999999963
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n": 35627,
+          "mean_spread_bps": 274.93754736576193,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n": 22288,
+          "mean_spread_bps": 322.32591529073943,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n": 9506,
+          "mean_spread_bps": 402.66147696191877,
+          "median_spread_bps": 300.0000000000003
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n": 5579,
+          "mean_spread_bps": 487.21993188743505,
+          "median_spread_bps": 399.99999999999926
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n": 3650,
+          "mean_spread_bps": 517.1506849315069,
+          "median_spread_bps": 400.00000000000034
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n": 4186,
+          "mean_spread_bps": 467.94075489727663,
+          "median_spread_bps": 399.99999999999926
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n": 37599,
+          "mean_spread_bps": 154.04665017686645,
+          "median_spread_bps": 100.00000000000009
+        }
+      ],
+      "hourly": [
+        {
+          "hour_utc": 0,
+          "n": 17785,
+          "mean_spread_bps": 145.46527973010964,
+          "median_spread_bps": 100.0,
+          "mean_volume": 34.53601349451785,
+          "hour_et": 19
+        },
+        {
+          "hour_utc": 1,
+          "n": 17348,
+          "mean_spread_bps": 141.1113673045884,
+          "median_spread_bps": 100.0,
+          "mean_volume": 46.7805510721697,
+          "hour_et": 20
+        },
+        {
+          "hour_utc": 2,
+          "n": 17151,
+          "mean_spread_bps": 134.79097428721357,
+          "median_spread_bps": 100.0,
+          "mean_volume": 46.95959419275844,
+          "hour_et": 21
+        },
+        {
+          "hour_utc": 3,
+          "n": 17267,
+          "mean_spread_bps": 138.36219378004284,
+          "median_spread_bps": 100.0,
+          "mean_volume": 40.18219725487925,
+          "hour_et": 22
+        },
+        {
+          "hour_utc": 4,
+          "n": 16389,
+          "mean_spread_bps": 144.6885105863689,
+          "median_spread_bps": 100.0,
+          "mean_volume": 33.43895295625114,
+          "hour_et": 23
+        },
+        {
+          "hour_utc": 5,
+          "n": 17018,
+          "mean_spread_bps": 138.48278293571516,
+          "median_spread_bps": 100.0,
+          "mean_volume": 59.28728405218004,
+          "hour_et": 0
+        },
+        {
+          "hour_utc": 6,
+          "n": 23889,
+          "mean_spread_bps": 183.46519318514797,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 20.80652183013102,
+          "hour_et": 1
+        },
+        {
+          "hour_utc": 7,
+          "n": 23171,
+          "mean_spread_bps": 176.40585214276467,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 15.598549911527341,
+          "hour_et": 2
+        },
+        {
+          "hour_utc": 8,
+          "n": 20156,
+          "mean_spread_bps": 176.82079777733676,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 13.995038698154396,
+          "hour_et": 3
+        },
+        {
+          "hour_utc": 9,
+          "n": 20272,
+          "mean_spread_bps": 181.3141278610892,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 11.667719021310182,
+          "hour_et": 4
+        },
+        {
+          "hour_utc": 10,
+          "n": 23536,
+          "mean_spread_bps": 186.45054384772263,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 12.409372875594833,
+          "hour_et": 5
+        },
+        {
+          "hour_utc": 11,
+          "n": 23952,
+          "mean_spread_bps": 208.29158316633266,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 17.991023714094858,
+          "hour_et": 6
+        },
+        {
+          "hour_utc": 12,
+          "n": 23569,
+          "mean_spread_bps": 203.46217489074633,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 30.443379014807586,
+          "hour_et": 7
+        },
+        {
+          "hour_utc": 13,
+          "n": 23238,
+          "mean_spread_bps": 192.7962819519752,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 49.31947671916688,
+          "hour_et": 8
+        },
+        {
+          "hour_utc": 14,
+          "n": 22796,
+          "mean_spread_bps": 200.36848569924547,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 45.714072644323565,
+          "hour_et": 9
+        },
+        {
+          "hour_utc": 15,
+          "n": 22951,
+          "mean_spread_bps": 210.73155853775435,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 53.20809550782101,
+          "hour_et": 10
+        },
+        {
+          "hour_utc": 16,
+          "n": 22874,
+          "mean_spread_bps": 220.5954358660488,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 64.81975168313369,
+          "hour_et": 11
+        },
+        {
+          "hour_utc": 17,
+          "n": 23355,
+          "mean_spread_bps": 237.5251552130165,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 61.09758081781203,
+          "hour_et": 12
+        },
+        {
+          "hour_utc": 18,
+          "n": 22294,
+          "mean_spread_bps": 248.50632457163363,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 66.08562842020274,
+          "hour_et": 13
+        },
+        {
+          "hour_utc": 19,
+          "n": 21723,
+          "mean_spread_bps": 265.51581273304794,
+          "median_spread_bps": 100.00000000000001,
+          "mean_volume": 73.98370390829996,
+          "hour_et": 14
+        },
+        {
+          "hour_utc": 20,
+          "n": 20984,
+          "mean_spread_bps": 254.80365993137627,
+          "median_spread_bps": 100.0,
+          "mean_volume": 84.74780785360275,
+          "hour_et": 15
+        },
+        {
+          "hour_utc": 21,
+          "n": 20614,
+          "mean_spread_bps": 222.25186766275345,
+          "median_spread_bps": 100.0,
+          "mean_volume": 132.0088289511982,
+          "hour_et": 16
+        },
+        {
+          "hour_utc": 22,
+          "n": 19225,
+          "mean_spread_bps": 170.20546163849156,
+          "median_spread_bps": 100.0,
+          "mean_volume": 66.92228868660598,
+          "hour_et": 17
+        },
+        {
+          "hour_utc": 23,
+          "n": 18443,
+          "mean_spread_bps": 149.17312801604945,
+          "median_spread_bps": 100.0,
+          "mean_volume": 66.79856856259828,
+          "hour_et": 18
+        }
+      ],
+      "taker_viable_pct": 84.7,
+      "taker_by_mp": [
+        {
+          "mp_bucket": "0-10c",
+          "n_total": 297067,
+          "n_viable": 297067,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n_total": 47174,
+          "n_viable": 30905,
+          "pct": 65.5
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n_total": 37324,
+          "n_viable": 18593,
+          "pct": 49.8
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n_total": 35627,
+          "n_viable": 13991,
+          "pct": 39.3
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n_total": 22288,
+          "n_viable": 10336,
+          "pct": 46.4
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n_total": 9506,
+          "n_viable": 5172,
+          "pct": 54.4
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n_total": 5579,
+          "n_viable": 3557,
+          "pct": 63.8
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n_total": 3650,
+          "n_viable": 2846,
+          "pct": 78.0
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n_total": 4186,
+          "n_viable": 3562,
+          "pct": 85.1
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n_total": 37599,
+          "n_viable": 37599,
+          "pct": 100.0
+        }
+      ],
+      "maker_viable_pct": 100.0,
+      "maker_by_mp": [
+        {
+          "mp_bucket": "0-10c",
+          "n_total": 297067,
+          "n_viable": 297067,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n_total": 47174,
+          "n_viable": 47174,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n_total": 37324,
+          "n_viable": 37324,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n_total": 35627,
+          "n_viable": 35627,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n_total": 22288,
+          "n_viable": 22288,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n_total": 9506,
+          "n_viable": 9506,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n_total": 5579,
+          "n_viable": 5579,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n_total": 3650,
+          "n_viable": 3650,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n_total": 4186,
+          "n_viable": 4186,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n_total": 37599,
+          "n_viable": 37599,
+          "pct": 100.0
+        }
+      ],
+      "maker_avg_profit_cents": 1.65,
+      "maker_avg_rebate_cents": 0.12,
+      "ofi": {
+        "n_trades": 113661,
+        "mean_trade_mid_diff": 0.0027229216705819126,
+        "pct_buyer": 57.912564556004256,
+        "pct_seller": 38.60866964042196
+      }
+    },
+    "KXHIGHNY": {
+      "city": "KXHIGHNY",
+      "spread_stats": {
+        "n_valid": 500000,
+        "mean_spread": 0.018724900000000006,
+        "median_spread": 0.010000000000000002,
+        "p25_spread": 0.01,
+        "p75_spread": 0.020000000000000004,
+        "mean_spread_bps": 187.249,
+        "median_spread_bps": 100.00000000000001
+      },
+      "mp_spread": [
+        {
+          "mp_bucket": "0-10c",
+          "n": 297619,
+          "mean_spread_bps": 136.9966299194608,
+          "median_spread_bps": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n": 44391,
+          "mean_spread_bps": 266.182334256944,
+          "median_spread_bps": 199.9999999999999
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n": 32228,
+          "mean_spread_bps": 281.48194116916966,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n": 31049,
+          "mean_spread_bps": 270.2341460272473,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n": 24694,
+          "mean_spread_bps": 292.80796954725844,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n": 15168,
+          "mean_spread_bps": 296.2618670886075,
+          "median_spread_bps": 200.00000000000017
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n": 7266,
+          "mean_spread_bps": 331.86072116707953,
+          "median_spread_bps": 299.99999999999915
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n": 6539,
+          "mean_spread_bps": 365.22404037314595,
+          "median_spread_bps": 300.0000000000003
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n": 6156,
+          "mean_spread_bps": 327.5666016894087,
+          "median_spread_bps": 299.99999999999915
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n": 34890,
+          "mean_spread_bps": 144.25910002866152,
+          "median_spread_bps": 100.00000000000009
+        }
+      ],
+      "hourly": [
+        {
+          "hour_utc": 0,
+          "n": 17783,
+          "mean_spread_bps": 131.1758420963842,
+          "median_spread_bps": 100.0,
+          "mean_volume": 48.57836135635157,
+          "hour_et": 19
+        },
+        {
+          "hour_utc": 1,
+          "n": 17611,
+          "mean_spread_bps": 130.64561921526322,
+          "median_spread_bps": 100.0,
+          "mean_volume": 53.27443075350633,
+          "hour_et": 20
+        },
+        {
+          "hour_utc": 2,
+          "n": 17504,
+          "mean_spread_bps": 130.52445155393056,
+          "median_spread_bps": 100.0,
+          "mean_volume": 48.69384140767824,
+          "hour_et": 21
+        },
+        {
+          "hour_utc": 3,
+          "n": 17751,
+          "mean_spread_bps": 123.01842149738046,
+          "median_spread_bps": 100.0,
+          "mean_volume": 41.5812066925807,
+          "hour_et": 22
+        },
+        {
+          "hour_utc": 4,
+          "n": 16785,
+          "mean_spread_bps": 139.41018766756034,
+          "median_spread_bps": 100.0,
+          "mean_volume": 70.42097110515341,
+          "hour_et": 23
+        },
+        {
+          "hour_utc": 5,
+          "n": 23602,
+          "mean_spread_bps": 212.4650453351411,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 45.32878569612745,
+          "hour_et": 0
+        },
+        {
+          "hour_utc": 6,
+          "n": 23351,
+          "mean_spread_bps": 198.1756669949895,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 23.288253179735342,
+          "hour_et": 1
+        },
+        {
+          "hour_utc": 7,
+          "n": 22780,
+          "mean_spread_bps": 206.25548726953468,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 17.754872695346794,
+          "hour_et": 2
+        },
+        {
+          "hour_utc": 8,
+          "n": 19916,
+          "mean_spread_bps": 211.73428399276963,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 12.35659771038361,
+          "hour_et": 3
+        },
+        {
+          "hour_utc": 9,
+          "n": 19767,
+          "mean_spread_bps": 214.74174128598167,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 12.089492588657864,
+          "hour_et": 4
+        },
+        {
+          "hour_utc": 10,
+          "n": 23253,
+          "mean_spread_bps": 213.1724938717585,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 16.32279705844407,
+          "hour_et": 5
+        },
+        {
+          "hour_utc": 11,
+          "n": 23083,
+          "mean_spread_bps": 214.59082441623707,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 23.809166919377898,
+          "hour_et": 6
+        },
+        {
+          "hour_utc": 12,
+          "n": 23469,
+          "mean_spread_bps": 208.6411862456858,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 39.730112062721034,
+          "hour_et": 7
+        },
+        {
+          "hour_utc": 13,
+          "n": 23299,
+          "mean_spread_bps": 206.21056697712348,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 55.99708141980342,
+          "hour_et": 8
+        },
+        {
+          "hour_utc": 14,
+          "n": 22660,
+          "mean_spread_bps": 206.76963812886143,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 66.89135039717564,
+          "hour_et": 9
+        },
+        {
+          "hour_utc": 15,
+          "n": 22595,
+          "mean_spread_bps": 201.93405620712548,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 73.67103341447223,
+          "hour_et": 10
+        },
+        {
+          "hour_utc": 16,
+          "n": 23351,
+          "mean_spread_bps": 202.17121322427306,
+          "median_spread_bps": 100.00000000000009,
+          "mean_volume": 74.284912851698,
+          "hour_et": 11
+        },
+        {
+          "hour_utc": 17,
+          "n": 22503,
+          "mean_spread_bps": 212.42056614673598,
+          "median_spread_bps": 100.00000000000001,
+          "mean_volume": 104.78078478425098,
+          "hour_et": 12
+        },
+        {
+          "hour_utc": 18,
+          "n": 21636,
+          "mean_spread_bps": 209.93714180070253,
+          "median_spread_bps": 100.0,
+          "mean_volume": 91.96806248844518,
+          "hour_et": 13
+        },
+        {
+          "hour_utc": 19,
+          "n": 21118,
+          "mean_spread_bps": 207.70432806136944,
+          "median_spread_bps": 100.0,
+          "mean_volume": 105.89942229377782,
+          "hour_et": 14
+        },
+        {
+          "hour_utc": 20,
+          "n": 21011,
+          "mean_spread_bps": 185.70272714292514,
+          "median_spread_bps": 100.0,
+          "mean_volume": 146.93136928275666,
+          "hour_et": 15
+        },
+        {
+          "hour_utc": 21,
+          "n": 19423,
+          "mean_spread_bps": 156.24259898059003,
+          "median_spread_bps": 100.0,
+          "mean_volume": 91.96061370540082,
+          "hour_et": 16
+        },
+        {
+          "hour_utc": 22,
+          "n": 17862,
+          "mean_spread_bps": 145.35886238943007,
+          "median_spread_bps": 100.0,
+          "mean_volume": 59.6402978389878,
+          "hour_et": 17
+        },
+        {
+          "hour_utc": 23,
+          "n": 17887,
+          "mean_spread_bps": 143.02566109464973,
+          "median_spread_bps": 100.0,
+          "mean_volume": 50.82562755073517,
+          "hour_et": 18
+        }
+      ],
+      "taker_viable_pct": 85.2,
+      "taker_by_mp": [
+        {
+          "mp_bucket": "0-10c",
+          "n_total": 297619,
+          "n_viable": 297619,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n_total": 44391,
+          "n_viable": 30567,
+          "pct": 68.9
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n_total": 32228,
+          "n_viable": 18578,
+          "pct": 57.6
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n_total": 31049,
+          "n_viable": 12682,
+          "pct": 40.8
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n_total": 24694,
+          "n_viable": 11367,
+          "pct": 46.0
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n_total": 15168,
+          "n_viable": 6972,
+          "pct": 46.0
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n_total": 7266,
+          "n_viable": 3851,
+          "pct": 53.0
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n_total": 6539,
+          "n_viable": 4791,
+          "pct": 73.3
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n_total": 6156,
+          "n_viable": 4793,
+          "pct": 77.9
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n_total": 34890,
+          "n_viable": 34890,
+          "pct": 100.0
+        }
+      ],
+      "maker_viable_pct": 100.0,
+      "maker_by_mp": [
+        {
+          "mp_bucket": "0-10c",
+          "n_total": 297619,
+          "n_viable": 297619,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "10-20c",
+          "n_total": 44391,
+          "n_viable": 44391,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "20-30c",
+          "n_total": 32228,
+          "n_viable": 32228,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "30-40c",
+          "n_total": 31049,
+          "n_viable": 31049,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "40-50c",
+          "n_total": 24694,
+          "n_viable": 24694,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "50-60c",
+          "n_total": 15168,
+          "n_viable": 15168,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "60-70c",
+          "n_total": 7266,
+          "n_viable": 7266,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "70-80c",
+          "n_total": 6539,
+          "n_viable": 6539,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "80-90c",
+          "n_total": 6156,
+          "n_viable": 6156,
+          "pct": 100.0
+        },
+        {
+          "mp_bucket": "90-100c",
+          "n_total": 34890,
+          "n_viable": 34890,
+          "pct": 100.0
+        }
+      ],
+      "maker_avg_profit_cents": 1.6,
+      "maker_avg_rebate_cents": 0.13,
+      "ofi": {
+        "n_trades": 147237,
+        "mean_trade_mid_diff": 0.0025609731249617296,
+        "pct_buyer": 56.44029693623206,
+        "pct_seller": 40.235131115140895
+      }
+    }
+  }
+}

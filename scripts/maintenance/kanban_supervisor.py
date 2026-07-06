@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 
 ROOT = r"E:\Projects\kalshi_weather_agent_loops"
 POLL_INTERVAL_SECONDS = 300  # 5 minutes
+WORKSPACE = "dir:E:\\Projects\\kalshi_weather_agent_loops"
 CONTINUATION_PROMPT = "Continue the Kalshi weather research loop: review existing work, identify the highest-value next research question, and execute it. Document findings per the master prompt."
 
 def run_hermes(args):
@@ -70,7 +71,8 @@ def create_continuation_task():
     """Create a new continuation task on the board."""
     stdout, stderr, rc = run_hermes([
         "kanban", "create", "Continue Kalshi weather research loop",
-        "--body", CONTINUATION_PROMPT
+        "--body", CONTINUATION_PROMPT,
+        "--workspace", WORKSPACE,
     ])
     
     if rc == 0:

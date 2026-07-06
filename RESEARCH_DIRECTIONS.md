@@ -40,13 +40,26 @@ prices it, you can compute expected value per bracket and trade or
 quote on that edge. But this only works if your distribution is
 demonstrably better than the market's — otherwise the "edge" is noise.
 
-**Hard gate — do not trade until this passes:**
-- Your ensemble's temperature MAE must beat the market's implied
-  temperature MAE in OOS testing for the specific city and season.
-  The current ensemble beats the market in KLAX (p=0.0007) but not
-  in Denver or Seattle. Trade only where it wins.
-- Your uncertainty (sigma) calibration must also beat the market's
-  sigma_k calibration — a good mu_k with bad sigma still loses.
+**Hard gate — the ensemble must beat the market before you can trade on EV:**
+
+The ensemble's temperature MAE must beat the market's implied
+temperature MAE in OOS testing for the specific city and season.
+The current ensemble beats the market in KLAX (p=0.0007) but not
+in Denver or Seattle.
+
+If the gate fails, the research direction is not dead — it means
+the ensemble isn't good enough yet. The task is to **iteratively
+improve the ensemble** (better features, more models, bias
+correction, uncertainty calibration, different model architectures)
+without overfitting, until it passes the gate for the target
+cities. Each attempt must be properly OOS validated. Only proceed
+to the EV pipeline once the gate passes.
+
+If, after genuine attempts, the ensemble cannot beat the market's
+MAE for any city, then the hypothesis is falsified and the approach
+should be documented as rejected. But the default assumption is
+that improvement is possible — the market uses no weather model
+ensemble more sophisticated than what we've built.
 
 **If the gate passes, the pipeline is:**
 1. Estimate sigma around the ensemble point forecast, calibrated

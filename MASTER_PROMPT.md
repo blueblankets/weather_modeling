@@ -495,6 +495,17 @@ fix the bug, replay-test the fix, and restart cleanly. Full details
 (including order confirmation, balance management, error handling,
 bug fix protocol, and pre-deployment checklists) are in the guide.
 
+## Strategy Documentation
+
+Every active strategy lives under `strategies/<name>/` with:
+- `about.md` — hypothesis, what it trades, why the edge may exist
+- `status.md` — current status, latest findings, next actions
+- `research_plan.md` — phased plan with gates between each phase
+- `experiment_log.md` — chronological log of experiments run
+
+When starting work on a strategy, read all three docs first. When
+finishing a cycle, update `status.md` and `experiment_log.md`.
+
 ## Git Discipline
 
 Always commit work after a coherent unit of work is complete (see Step 7 in the research loop). Then push to GitHub immediately:

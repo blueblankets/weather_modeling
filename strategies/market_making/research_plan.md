@@ -27,53 +27,89 @@ careful inventory management.
 4. ✅ Identify best hours, cities, and bracket ranks
 5. ✅ Report: `scripts/research/spread_capture_simulation.py`
 
-## Phase 3: Live Market Making Simulator ✅
+## Phase 3: Live Fill Tracking ✅
 
 **Status**: Complete
 
-1. ✅ Build virtual limit order model using live API — `scripts/research/lowt_fill_tracker.py`
-2. ✅ Track fill probability via re-querying order book — 27/136 (19.9%) fill rate within 2 min
-3. ✅ Compare spread capture vs carry-to-settlement PnL — inside-spread profitable (+$62.49 total), carry NEVER profitable (-$79.17)
-4. ✅ Continuous depth collection on LOWT only (15 rounds × 120s = 30 min)
-5. ✅ Fill probability model produces per-bracket fill rates
-6. ✅ Strategy documentation updated with findings
+1. ✅ LOWT fill tracking: 15 rounds × 120s, ~20% fill rate per leg
+2. ✅ KXHIGH fill tracking: 15 rounds × 60s, 16.3% fill rate, 100bps barrier identified
+3. ✅ Inside-spread profitable (+$0.425 LOWT, +$0.046 KXHIGH)
+4. ✅ Carry-to-settlement NEVER profitable (0/572 observations)
+5. ✅ Full order book depth available via Kalshi public API
 
-## Phase 4: Multi-Bracket Market Making
+## Phase 4: Historical Validation (Current)
 
-**Status**: In progress — KXHIGH fill probability measured
+**Status**: Active — needs data from continuous collection
 
-1. ✅ Extend fill tracking to KXHIGH (tighter spreads, lower fill rates) — DONE
-   - Built `scripts/research/kxhigh_fill_tracker.py`
-   - Ran 15 rounds × 60s on 4 focus cities (ATL, BOS, DC, LAX)
-   - Found: 16.3% fill rate, but only 25-30% of brackets are viable due to 100bps barrier
-2. Model YES-side vs NO-side simultaneous quoting
-2. Test bracket pair hedging (e.g., buy rank 3, sell rank 2)
-3. Estimate capacity across multiple brackets
-4. Model stale-quote risk during fast markets
+This phase validates the inside-spread strategy with sufficient data before considering
+live deployment. The current estimates come from ~30 min of live data on LOWT — far
+too small to trust.
 
-## Phase 5: Backtesting on 1-min Data
+### Sub-tasks
+1. **Collect 24-48h of continuous order book snapshots** (GCP VM running
+   `market_making_simulator.py --all --rounds 4000 --delay 30`)
+2. **Adverse selection check**: After 100+ fills, compare price 5/15/60 min
+   after fill vs at fill time. If prices move against fills, informed traders
+   are fading you and the strategy is dead.
+3. **Spread forecasting model**: Can you predict which brackets will have
+   >100bps spread and when?
+4. **Historical KXHIGH simulation**: Use merged 1-minute data to simulate
+   inside-spread strategy historically. Compare fill rates from live data
+   to historical data for consistency.
 
-**Status**: Not started
+### Gates for Phase 4 completion
+- [ ] 100+ fill observations across multiple time windows
+- [ ] Adverse selection check passes (no significant price movement after fills)
+- [ ] Spread forecasting model identifies viable windows
+- [ ] Conservative PnL estimate (lower quartile of fill rates) is positive
+- [ ] Held-out data test passes (last 20% of snapshots reserved, untouched)
 
-1. Build a proper event-based backtest using 1-min OHLC
-2. Entry at maker prices, exit at taker or settlement
-3. Walk-forward validation across 2026 time windows
-4. Compare with placebo (random entry, reverse signals)
+## Phase 5: Live Tiny
 
-## Phase 6: Robustness Checks
+**Status**: Not started — blocked by Phase 4
 
-**Status**: Not started
+After Phase 4 passes, deploy the inside-spread strategy with hard limits.
 
-1. Multiple comparison correction
-2. Walk-forward validation
-3. Placebo tests (shuffled labels, shifted dates, wrong markets)
-4. Sensitivity analysis (fee assumptions, fill rate, spread assumptions)
+### Deployment Rules
+1. **Max 1 contract per leg**
+2. **Max $10 total exposure**
+3. **Max $5 daily loss limit** — stop if exceeded, review before restarting
+4. **Only trade brackets that have shown inside-room (>100bps spread)
+   in at least 3 prior snapshots**
+5. **Log every fill attempt, every PnL event, every error**
 
-## Acceptance Criteria
+### Good Practices
+- Start with 1 contract, 1 city, 1 bracket. Prove it works before expanding.
+- If any critical bug occurs (wrong position, unconfirmed order, PnL desync):
+  STOP. Fix the bug, replay-test the fix on historical data, THEN restart.
+  Do not patch live.
+- After 30 resolved trades, do a full review before expanding.
 
-A market making strategy is validated when:
-- Net PnL after fees is positive at 95%+ confidence
-- At least 100+ simulated trades per city
-- Passes all three robustness checks (A, B, C from MASTER_PROMPT)
-- Minimum capacity of 5+ contracts per bracket at best prices
-- Adverse selection risk quantified and manageable
+### Before Phase 5 gates
+- [ ] Placebo test: shift timestamps by 24h, strategy should lose money
+- [ ] Reversed signal test: do opposite of every trade, should lose money
+- [ ] Fee sensitivity: vary maker/taker fees by ±20%, should still be profitable
+- [ ] Live tiny script built and tested (dry run first)
+
+## Phase 6: Scale and Automate
+
+**Status**: Not started — blocked by Phase 5
+
+1. Gradually increase size based on live tiny PnL
+2. Add more cities (KXHIGH cities with >100bps spread)
+3. Integrate ensemble discrepancy signal as overlay (from weather_modeling Section C)
+4. Build persistent dashboard/monitoring
+
+## Known Risks
+1. **Small sample**: current estimates from ~30 min live data
+2. **Adverse selection**: informed traders may be fading fills
+3. **Competition**: spreads could narrow if strategy works
+4. **100bps barrier**: KXHIGH mostly not viable
+5. **API rate limits**: ~3 req/s
+6. **Market maturity**: weather markets may change structure over time
+
+## Data Sources
+- Kalshi public API (no auth): `https://api.elections.kalshi.com/trade-api/v2`
+- `data/market_making/` — existing snapshots and fill tracking
+- GCP VM: running `market_making_simulator.py` for continuous collection
+- `data/processed/merged_1min/` — KXHIGH historical 1-minute data

@@ -95,103 +95,18 @@ name.
 ## 2. Market Making Strategies
 
 The user wants research into **market making** on Kalshi weather
-markets. Recent work has identified LOWT inside-spread as the most
-promising candidate: ~$0.425 mean PnL per round-trip, 82.3% win rate,
-~20% fill rate per leg within 2 minutes.
-
-### Current Best Hypothesis: LOWT Inside-Spread Market Making
-
-**The strategy**: Post limit orders 1 tick inside the best bid/ask
-on LOWT (daily min temp) brackets. Enter as maker, exit as taker
-when the spread narrows. Hold both legs to completion.
-
-**Estimated potential** (rough, needs validation):
-- ~14 viable brackets per snapshot (3 cities × 6 brackets × ~80% viability)
-- ~25% round-trip fill rate at 5-min patience (extrapolated from 19.9% at 2-min)
-- ~$0.20-0.40 net per round-trip after fees
-- ~$60-400/day estimated at realistic scale
-- Competes on speed and patience, not capital
-
-### What Needs to Be Validated Before Deployment
-
-The estimates above are from 147 simulated trades and ~136 fill
-checks across ~30 minutes of live data. That's far from sufficient.
-The recursive research plan is:
-
-#### Phase 1: Historical Validation (Days 1-3)
-1. **Merge the existing 1-minute KXHIGH data** with the market-making
-   order book snapshots already collected. Compute: for each bracket,
-   how often would the inside-spread strategy have been viable?
-2. **LOWT historical fill proxy**: Since we don't have historical
-   LOWT 1-minute data, use the LIVE collection (GCP VM running
-   `market_making_simulator.py --all --rounds 4000 --delay 30`) as
-   the primary source. Let that run for 24-48 hours minimum.
-3. **Adverse selection check**: After 100+ fills, compare the
-   price 5/15/60 minutes after a fill vs at fill time. If prices
-   systematically move against filled trades, informed traders are
-   fading you.
-4. **Spread forecasting model**: Can you predict which brackets
-   will have >100bps spread (making them viable) and when?
-
-#### Phase 2: Live Tiny (Day 4+)
-1. Deploy the inside-spread strategy with hard limits:
-   - Max 1 contract per leg
-   - Max $10 total exposure
-   - Max $5 daily loss
-   - Only trade brackets that have shown inside-room (>100bps spread)
-     in at least 3 prior snapshots
-2. Run for minimum 30 resolved trades and 14 calendar days
-3. Log every fill attempt (success or failure), every PnL event
-4. The agent must verify every order was placed and track every fill.
-   Any execution failure stops the system.
-
-#### Phase 3: Scale and Automate (Day 14+)
-1. Gradually increase size and scope based on live tiny PnL
-2. Add more cities (KXHIGH cities with >100bps spread)
-3. Integrate ensemble discrepancy signal as an overlay
-
-### Good Practices for Testing
-
-**Before live tiny, pass these checks:**
-1. **Historical fill simulation**: Use the collected order book
-   snapshots to simulate a full day of trading. The expected PnL
-   should be positive after conservative fill rate assumptions
-   (use the lower quartile, not the mean).
-2. **Backtest on held-out data**: Reserve the last 20% of collected
-   snapshots. Don't touch them until the strategy is defined.
-3. **Placebo test**: Shift all timestamps by 24 hours and re-run.
-   The strategy should not show positive PnL with wrong dates.
-4. **Reversed signal test**: Do the opposite of every trade. If
-   reverse also makes money, something is structurally wrong with
-   the fill simulation.
-5. **Fee sensitivity**: Vary the maker rebate and taker fee by ±20%.
-   The strategy should remain profitable.
-
-**During live tiny:**
-1. Start with 1 contract, 1 city, 1 bracket. Prove it works before
-   expanding.
-2. Log everything — every API call, every fill attempt, every error.
-3. If any critical bug occurs (wrong position, unconfirmed order,
-   PnL desync), STOP. Fix the bug, replay-test the fix on
-   historical data, then restart. Do not patch live.
-4. After 30 resolved trades, do a full review before scaling.
-
-### Data Sources
-- Live Kalshi public API (no auth needed) — order book snapshots
-- `data/market_making/` — existing snapshots and fill tracking
-- GCP VM running `market_making_simulator.py` — continuous collection
-- `data/processed/merged_1min/` — KXHIGH historical 1-minute data
+markets. See `strategies/market_making/` for the full research plan,
+current status, and deployment roadmap. The current best candidate
+is LOWT inside-spread market making (~$0.425/trade, 82% WR).
 
 ---
 
 ## Priority Order
 
-1. **Market making — LOWT inside-spread** — this is the active
-   research direction. Strong preliminary signal, needs validation
-   and live tiny deployment.
-2. **Weather modeling (Section C)** — ensemble improvement and EV
-   pipeline. Continue in parallel if workers are available, but
-   market making takes priority.
+1. **Market making — LOWT inside-spread** — active direction.
+   See `strategies/market_making/` for the full plan.
+2. **Weather modeling (Section C)** — EV pipeline in parallel.
+   See `strategies/weather_modeling/` for status.
 
 ## Where to Find Relevant Data
 

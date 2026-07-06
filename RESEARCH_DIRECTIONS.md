@@ -33,6 +33,35 @@ This is essentially what `delta_mu = actual - mu_k` captures, but the user wants
 
 **Relevant existing work**: `delta_mu` prediction failed with Ridge/Lasso using Tier C features. The user wants a different approach — perhaps deeper features, different models (GBM, neural nets), or a different decomposition of the prediction problem.
 
+### C. Bracket-level probability estimation → EV trading / market making
+
+Build a full probability distribution over brackets from the ensemble
+prediction + uncertainty estimate, compute expected value for each
+bracket, and trade or quote based on EV vs market price.
+
+Steps:
+1. **Estimate uncertainty (sigma)** around the ensemble point forecast.
+   Sigma varies by city, season, model spread, and time-to-settlement.
+   Use historical errors to calibrate a sigma model — not a fixed
+   value per city.
+2. **Map N(mu, sigma) onto bracket payoffs**: for each bracket
+   (greater-than, between, less-than), compute P(bracket hits) using
+   the CDF of the estimated distribution.
+3. **Compute expected value**: EV = P(hit) × $1 - current YES price.
+   A positive EV bracket is underpriced; negative EV is overpriced.
+4. **Trade the EV edge**: buy underpriced brackets, sell overpriced
+   ones. Size proportionally to |EV| / sigma of the estimate (Kelly
+   or half-Kelly).
+5. **Market make from EV**: instead of posting at the spread, post
+   quotes around your EV estimate. If your distribution is better
+   calibrated than the market's, you capture spread while bearing
+   less adverse selection risk.
+
+This is distinct from the tail selling strategy — it applies to ALL
+brackets, not just deep tails, and can be used for market making
+(the inside-spread strategy the workers explored would benefit
+directly from a better-calibrated distribution).
+
 ---
 
 ## 2. Market Making Strategies

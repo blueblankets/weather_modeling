@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-07-06T05:18:24.302398+00:00",
+  "threshold_F": 2.0,
+  "signals": [],
+  "summary": {
+    "total_events_scanned": 0,
+    "gfs_aligned": 0,
+    "actionable_trades": 0,
+    "pct_actionable": 0
+  }
+}

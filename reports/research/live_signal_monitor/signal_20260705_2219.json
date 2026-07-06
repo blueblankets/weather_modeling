@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-07-06T05:19:41.213660+00:00",
+  "threshold_F": 2.0,
+  "forecast_days": 5,
+  "signals": [
+    {
+      "city": "KATL",
+      "series": "KXHIGHTATL",
+      "event_date": "2026-07-06",
+      "event_ticker": "KXHIGHTATL-26JUL06",
+      "gfs_temp_F": 86.2,
+      "mu_k_F": 90.8,
+      "disc_F": -4.56,
+      "actionable": true,
+      "action": "Buy YES 89-90F (cool)",
+      "n_brackets": 4,
+      "title": "Highest temperature in Atlanta on Jul 6, 2026?"
+    },
+    {
+      "city": "KBOS",
+      "series": "KXHIGHTBOS",
+      "event_date": "2026-07-06",
+      "event_ticker": "KXHIGHTBOS-26JUL06",
+      "gfs_temp_F": 74.0,
+      "mu_k_F": 74.0,
+      "disc_F": 0.0,
+      "actionable": false,
+      "action": "Buy YES 69-70F (cool)",
+      "n_brackets": 4,
+      "title": "Highest temperature in Boston on Jul 6, 2026?"
+    },
+    {
+      "city": "KDCA",
+      "series": "KXHIGHTDC",
+      "event_date": "2026-07-06",
+      "event_ticker": "KXHIGHTDC-26JUL06",
+      "gfs_temp_F": 93.6,
+      "mu_k_F": 88.1,
+      "disc_F": 5.54,
+      "actionable": true,
+      "action": "Buy YES 88-89F (warm)",
+      "n_brackets": 4,
+      "title": "Highest temperature in Washington DC on Jul 6, 2026?"
+    },
+    {
+      "city": "KLAX",
+      "series": "KXHIGHLAX",
+      "event_date": "2026-07-06",
+      "event_ticker": "KXHIGHLAX-26JUL06",
+      "gfs_temp_F": 74.3,
+      "mu_k_F": 74.7,
+      "disc_F": -0.39,
+      "actionable": false,
+      "action": "Buy YES 70-71F (cool)",
+      "n_brackets": 4,
+      "title": "Highest temperature in LA on Jul 6, 2026?"
+    }
+  ],
+  "summary": {
+    "events_scanned": 4,
+    "gfs_aligned": 4,
+    "actionable": 2,
+    "weak": 2
+  }
+}

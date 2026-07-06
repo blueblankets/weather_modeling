@@ -116,7 +116,70 @@ Bracket selection is the key implementation challenge (especially for KATL).
 - Reports: `reports/research/walkforward_pnl/`
 
 ### Next Steps
-1. Deploy live GFS vs mu_k monitor for target cities
-2. Implement smart bracket selection (pool probability-weighted)
+1. ~~Deploy live GFS vs mu_k monitor for target cities~~ DONE
+2. ~~Implement smart bracket selection (pool probability-weighted)~~ DONE — found not materially better
 3. Automated trade execution on Kalshi
 4. Test on KXLOWT (min-temp) data
+
+---
+
+## 2026-07-06 — Smart Bracket Selection Analysis (Experiment 3)
+
+### Objective
+Replace naive "nearest bracket above/below mu_k" selection with pool-implied probability-weighted bracket selection. Expected: improve KATL's 43% bracket PnL win rate (direction signal is 82%).
+
+### Approach
+1. Built `scripts/research/smart_bracket_selection.py` — compares 3 strategies:
+   - A. Naive nearest bracket (baseline)
+   - B. Pool-probability-weighted: use all bracket midpoint prices to reconstruct probability distribution, select bracket with highest EV
+   - C. Oracle: ex-post optimal bracket selection (upper bound)
+2. Same 325 trades, 4 cities, 1.5F threshold
+
+### Results
+
+| Strategy | Trades | PnL | WR | Avg/Trade |
+|----------|--------|-----|----|-----------|
+| A. Naive | 325 | $10,730 | 60.3% | $33.02 |
+| B. Prob-weighted | 325 | $10,714 | 58.5% | $32.96 |
+| C. Oracle | 325 | $12,491 | 60.3% | $38.43 |
+
+**Key finding**: Probability-weighted selection (B) doesn't improve over naive. The problem is structural: for KATL's narrow 1F brackets with 2F gaps, when mu_k=48.1F and actual=55.0F, the nearest warm bracket (50-51F) caps at 51F — way below 55F. Even the oracle bracket only gets to $1,710 (vs KLAX $3,526). The bracket design itself limits KATL's tradeability.
+
+### Interpretation
+Smart bracket selection is NOT the bottleneck. The 60.3% overall win rate and $10,730 PnL are real and actionable with the naive approach. KATL's structural issue requires a different approach (buy multiple brackets or use wider-side alternatives).
+
+---
+
+## 2026-07-06 — Live Signal Monitor Deployed (Experiment 4)
+
+### Objective
+Deploy a daily actionable signal monitor that checks GFS vs mu_k for the 4 strong cities on open Kalshi events.
+
+### Approach
+Built `scripts/research/live_signal_monitor.py` that:
+1. Fetches GFS seamless forecast from Open-Meteo (5-day horizon)
+2. Fetches open Kalshi events for each series (KXHIGHLAX, KXHIGHTBOS, KXHIGHTDC, KXHIGHTATL)
+3. Retrieves live bracket prices, computes mu_k, compares with GFS
+4. Outputs clean signal table with recommended bracket action
+
+API details discovered:
+- Events endpoint: GET /events?series_ticker=X&limit=100 (not /event/series/X/events)
+- Market object has floor_strike, cap_strike, strike_type, yes_bid_dollars, yes_ask_dollars as strings
+- Event date parsed from ticker suffix (e.g., KXHIGHLAX-26JUL06 = 2026-07-06)
+
+### Result
+Live scan at 2026-07-06 05:19 UTC:
+
+| City | GFS | mu_k | Disc | Action |
+|------|-----|------|------|--------|
+| KATL | 86.2F | 90.8F | -4.56F | Buy YES 89-90F (cool) |
+| KDCA | 93.6F | 88.1F | +5.54F | Buy YES 88-89F (warm) |
+| KLAX | 74.3F | 74.7F | -0.39F | — |
+| KBOS | 74.0F | 74.0F | 0.00F | — |
+
+**2/4 cities have actionable signals at 2.0F threshold.**
+
+### Code / Config
+- `scripts/research/live_signal_monitor.py` — daily monitor
+- `scripts/research/smart_bracket_selection.py` — bracket selection analysis
+- Reports: `reports/research/smart_bracket_selection/` and `reports/research/live_signal_monitor/`

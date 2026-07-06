@@ -1,8 +1,34 @@
 # Strategy Status
 
-Status: **validated** — signal confirmed via walk-forward testing across H1/H2 (+ bracket PnL positive)
+Status: **validated** — signal confirmed via walk-forward testing + live monitor deployed
 
-## Latest Result (2026-07-06) — Walk-forward Validation + Bracket PnL
+## Latest Result (2026-07-06) — Smart Bracket Selection Analysis + Live Monitor
+
+### 1. Smart Bracket Selection Analysis
+Three strategies compared on 325 trades across KLAX/KBOS/KDCA/KATL:
+
+| Strategy | Trades | PnL | WR | Avg/Trade |
+|----------|--------|-----|----|-----------|
+| A. Naive nearest bracket (baseline) | 325 | $10,730 | 60.3% | $33.02 |
+| B. Pool-probability-weighted | 325 | $10,714 | 58.5% | $32.96 |
+| **C. Oracle (ex-post optimal)** | **325** | **$12,491** | **60.3%** | **$38.43** |
+
+**Key finding**: Probability-weighted bracket selection (B) doesn't materially improve over naive (A) — only $16 difference. The main limitation is structural: for cities with narrow 1F brackets and 2F gaps (KATL), even the optimal bracket only achieves 43% WR. The oracle bound (+$1,760 vs naive) shows ceiling: ~16% improvement possible through bracket selection, but the real value is in the direction signal itself.
+
+**KATL bracket structure insight**: KATL uses 4 narrow brackets (1F each, 2F spacing). When mu_k=48.1F and actual=55.0F, the nearest warm bracket (50-51F) caps at 51F — way below 55F. The bracket doesn't pay out despite correct direction. This is a structural limitation of KATL's bracket design, not a selection problem. Strategy may need to buy multiple brackets or use wider-side alternatives.
+
+### 2. Live Signal Monitor Deployed
+`scripts/research/live_signal_monitor.py` — fetches GFS forecast + live Kalshi bracket prices for the 4 strong cities. Produces a daily actionable signal table.
+
+**Live scan (2026-07-06 UTC):**
+| City | GFS | mu_k | Disc | Signal | Action |
+|------|-----|------|------|--------|--------|
+| KATL | 86.2F | 90.8F | -4.56F | **STRONG** | Buy YES 89-90F (cool) |
+| KDCA | 93.6F | 88.1F | +5.54F | **STRONG** | Buy YES 88-89F (warm) |
+| KLAX | 74.3F | 74.7F | -0.39F | Weak | — |
+| KBOS | 74.0F | 74.0F | 0.00F | Weak | — |
+
+**2/4 cities have actionable signals today (>=2.0F threshold).**
 
 ### 1. Walk-forward Validation
 

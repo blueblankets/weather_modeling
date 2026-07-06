@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-07-06T05:17:40.569522+00:00",
+  "threshold_F": 1.5,
+  "n_cities": 4,
+  "strategies": [
+    {
+      "strategy": "A_naive",
+      "n_trades": 325,
+      "total_pnl": 10730.5,
+      "win_rate_pct": 60.3,
+      "avg_pnl_per_trade": 33.02
+    },
+    {
+      "strategy": "B_prob_weighted",
+      "n_trades": 325,
+      "total_pnl": 10713.5,
+      "win_rate_pct": 58.5,
+      "avg_pnl_per_trade": 32.96
+    },
+    {
+      "strategy": "C_oracle",
+      "n_trades": 325,
+      "total_pnl": 12491.0,
+      "win_rate_pct": 60.3,
+      "avg_pnl_per_trade": 38.43
+    }
+  ],
+  "total_events": 1962
+}

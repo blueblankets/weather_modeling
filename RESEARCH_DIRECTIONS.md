@@ -82,3 +82,24 @@ Even without live data:
 - `data/processed/kalshi_allcities_t24h_2026_with_ground_truth.csv` — market prices + ground truth
 - `strategies/weather_model_error_lax_t24h/` — prior (failed) attempt at delta_mu prediction
 - `strategies/model_spread_sigma_mispricing/` — prior work on model spread vs market pricing
+- `data/raw/KXLOWT*_prices.csv` — LOWT (low temperature) contract data for LAX/CHI/SFO
+- `scripts/lowt_csv_fix.py` — CSV normalization script
+- `scripts/lowt_analysis.py` — LOWT market analysis + offline ensemble test
+
+## Progress Status
+
+### Weather Modeling
+- [x] ECMWF backfill + 4-model ensemble (GFS/ICON/GEM/ECMWF IFS025)
+- [x] Ridge coefficients for all 13 cities
+- [x] Ensemble discrepancy signal live in paper scanner (Signal 3)
+- [x] LOWT CSV parsing fixed for LAX/CHI/SFO (19-col unified schema)
+- [x] LOWT mu_k estimation validated (LAX MAE=2.41F, CHI MAE=2.61F, SFO MAE=1.98F)
+- [x] LOWT-specific ridge coefficients trained on daily MIN temp
+- [x] Live LOWT ensemble signal integrated into scanner — live scan confirmed LOWT signals
+- [ ] LOWT signal performance analysis on resolved events
+- [ ] Fillability comparison: KXLOWT vs KXHIGH bracket liquidity
+
+### Market Making
+- [ ] Data collected: existing spread_capture and volume_liquidity strategies reviewed
+- [ ] Tick-level data needed for order book analysis
+- [ ] Preliminary research folder created

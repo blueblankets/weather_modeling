@@ -1,63 +1,47 @@
 # Loop State
 
-Date: 2026-07-05 (update 3)
+Date: 2026-07-06 (update 1)
 
 ## Current Objective
 
-Complete the fillability analysis, fix LOWT CSV parsing, run live scanner test with ENSEMBLE_DISCREPANCY signal, and hand off with a clear direction toward weather modeling enhancement.
+Integrate LOWT ensemble discrepancy signal into the paper scanner — use min-temp ridge coefficients and proper bracket semantics.
 
 ## Completed This Cycle
 
-### 1. Deep Fillability Analysis (All 19 Cities, Full Conditional)
-- Built and ran `scripts/research/deep_fillability_analysis.py` across 14.8M rows (5GB)
-- **R4+ fillability: 12.1%** weighted average (5M R4+ minutes)
-- Fill-adjusted R4+ PnL: +$60.15 → +$7.30
-- Detailed conditional analysis: hour of day (2-3x boost), TTE, bid price
-- **Key finding**: Fillability is structural — the R4+ deep tail strategy cannot be rescued
-- Updated: `strategies/r4plus_deep_tail_characterization/status.md` and `experiment_log.md`
-- Outputs: `data/paper_trading/deep_fillability_analysis.json`, `deep_fillability_summary.csv`
+### 1. LOWT Integration into Ensemble Discrepancy Signal
+- Updated `ensemble_discrepancy_signal.py` to detect KXLOWT* series and:
+  - Load LOWT-specific min-temp ridge coefficients (3-model: GFS/ICON/GEM)
+  - Fetch `temperature_2m_min` from Open-Meteo instead of `temperature_2m_max`
+  - Use separate bracket T-prefix semantics for LOWT ("less than" vs "greater than")
+  - Handle mu_k estimation correctly: LOWT T66 means "temp < 66" => center = 65.5
 
-### 2. LOWT CSV Normalization
-- Identified mixed formats in `KXLOWTCHI_prices.csv` and `KXLOWTSFO_prices.csv` (15-col and 17-col rows)
-- Built and ran `scripts/data/fix_lowt_csvs.py` — normalizes to unified 17-column schema
-- Outputs: `data/processed/KXLOWT{LAX,CHI,SFO}_normalized.csv`
-- LOWT data ready for ensemble modeling expansion
+### 2. LOWT Added to Paper Scanner
+- Added `LOWT_SERIES` dict to `paper_tail_seller.py` with KXLOWTLAX/CHI/SFO
+- Extended `ALL_SERIES` from 6 to 9 series (6 KXHIGH + 3 KXLOWT)
+- Updated city lookup in both `evaluate_signals` and `compute_ensemble_discrepancy_signal` to check LOWT_SERIES
+- ENSEMBLE_DISCREPANCY signal now fires on both significant cities and LOWT cities
+- R4+ deep tail remains exclusive to 6 significant cities (unchanged)
 
-### 3. Live Scanner Test
-- Fixed import bug in `paper_tail_seller.py` (added ROOT to sys.path)
-- Ran oneshot scan: 12 events, 72 brackets, 20 signals (5 CROSS_CITY_R3, 15 R4PLUS_DEEP_TAIL)
-- ENSEMBLE_DISCREPANCY imports work cleanly — didn't trigger due to threshold, not a bug
-- Scanner produces 5 snapshots in `scan_snapshots.jsonl`, 59+ cumulative signals
+### 3. Fixed Open-Meteo API Issue
+- Fixed `daily` parameter: Open-Meteo's forecast API expects a single variable name (e.g., `temperature_2m_min`) with models specified separately, not comma-joined model-suffixed variables.
+- Verified: LOWT min-temp forecasts now fetch correctly for all 3 cities
 
-### 4. Data and Documentation Artifacts
-- `scripts/research/deep_fillability_analysis.py` — reusable fillability scanner
-- `scripts/research/display_fillability.py` — results viewer
-- `scripts/data/fix_lowt_csvs.py` — LOWT normalizer
-- `data/paper_trading/deep_fillability_analysis.json` — 13MB full results
-- `data/paper_trading/deep_fillability_summary.csv` — cross-city summary
-
-## Assessment
-
-The R4+ deep tail selling strategy is structurally fillability-blocked. Per the master prompt, the strategy cannot advance to paper trading. The edge is real but cannot be harvested.
-
-**Best remaining research directions**:
-1. Weather ensemble model enhancement (user priority #1) — add more models, GBM/XGBoost, deeper features
-2. R3-focused tail selling (22% fillability vs 12%, still +$8.78 PnL)
-3. LA-only conditional R4+ (20.2% fillability, has Bonferroni-surviving edge)
-4. LOWT expansion of weather modeling
+### 4. Live Integration Test Passed
+- Ran `paper_tail_seller.py --oneshot`: 18 events, 108 brackets, 21 signals
+- Signal breakdown: CROSS_CITY_R3=5, R4PLUS_DEEP_TAIL=14, ENSEMBLE_DISCREPANCY=2
+- LOWT Chicago: disc=-1.8F (market too warm by ~2F), proper Ridge3 min-temp prediction at 64.7F vs mu_k 66.5F
+- City labels correct ("Chicago LOWT", "Los Angeles LOWT", "San Francisco LOWT")
 
 ## Current Blocker
 
-No blocker — this cycle's analysis is complete.
+No blocker — LOWT ensemble signal integrated and verified live.
+
+## Assessment
+
+The ensemble discrepancy signal now supports both KXHIGH (max-temp) and KXLOWT (min-temp) markets with correct ridge coefficients and bracket semantics. The paper scanner covers 9 series total. Next steps should focus on deeper analysis of LOWT signal performance or market making research per RESEARCH_DIRECTIONS.md.
 
 ## Next Concrete Action
 
-Advance weather modeling as per user's research priority #1:
-1. Add GBM/XGBoost to the ensemble (currently Ridge-only)
-2. Add ECMWF data to all 13 cities if not already merged into the hourly ensemble
-3. Test the ensemble discrepancy trading signal with fillability-adjusted execution
-4. Consider expanding to LOWT cities
-
-## User Input Required
-
-No
+1. Option A: Analyze LOWT ensemble signal backtest performance — how often does it trigger, does it have edge on resolved events?
+2. Option B: Start market making research per RESEARCH_DIRECTIONS.md priority #2
+3. Continue monitoring scanner with all 9 series

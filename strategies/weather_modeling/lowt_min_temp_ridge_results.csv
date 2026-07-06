@@ -1,0 +1,4 @@
+city,type,gfs_min_mae,ridge_min_mae,improvement_pct,n_train,n_test,gfs_coef,icon_coef,gem_coef,intercept
+Los Angeles,min_temp,1.677,1.371,18.3,415,166,0.1845,0.3947,0.2987,8.396
+Chicago,min_temp,1.711,1.585,7.4,414,165,0.4958,0.3609,0.1386,-0.2286
+San Francisco,min_temp,1.628,1.125,30.9,415,166,0.2338,0.1491,0.5668,2.1188

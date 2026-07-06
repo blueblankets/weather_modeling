@@ -55,8 +55,16 @@ SIGNIFICANT_CITIES = {
     "KXHIGHTLV": "Las Vegas",
 }
 
-# Extended city set for Signal 1 (cross-city R3 low-vol) — includes all 19
-ALL_SERIES = list(SIGNIFICANT_CITIES.keys())
+# LOWT (low-temperature) series — ensemble discrepancy only, no R4+ signal
+LOWT_SERIES = {
+    "KXLOWTLAX": "Los Angeles LOWT",
+    "KXLOWTCHI": "Chicago LOWT",
+    "KXLOWTSFO": "San Francisco LOWT",
+}
+
+# Extended city set: all 6 significant + 3 LOWT series
+# LOWT series get scanned for ensemble discrepancy signal only
+ALL_SERIES = list(SIGNIFICANT_CITIES.keys()) + list(LOWT_SERIES.keys())
 # Note: R4+ signal only triggers on the 6 significant cities above.
 # Cross-city R3 low-vol can trigger on any of these.
 
@@ -246,8 +254,9 @@ def evaluate_signals(series_ticker, event_ticker, ranked_brackets, city_vol_medi
     vol_median = city_vol_median or compute_signal_volume_median(ranked_brackets)
 
     # Determine city name
-    city = SIGNIFICANT_CITIES.get(series_ticker, series_ticker)
+    city = SIGNIFICANT_CITIES.get(series_ticker, LOWT_SERIES.get(series_ticker, series_ticker))
     is_significant = series_ticker in SIGNIFICANT_CITIES
+    is_lowt = series_ticker in LOWT_SERIES
 
     now = datetime.now(timezone.utc)
     prev_bids = prev_bids or {}
@@ -304,8 +313,8 @@ def evaluate_signals(series_ticker, event_ticker, ranked_brackets, city_vol_medi
                 "timestamp_utc": now.isoformat(),
             })
 
-    # -- Signal 3: Ensemble Discrepancy (significant cities only) --
-    if is_significant:
+    # -- Signal 3: Ensemble Discrepancy (significant cities + LOWT) --
+    if is_significant or is_lowt:
         try:
             ensemble_sigs = compute_ensemble_discrepancy_signal(
                 series_ticker, event_ticker, ranked_brackets
@@ -353,7 +362,7 @@ def compute_ensemble_discrepancy_signal(series_ticker, event_ticker, ranked_brac
     try:
         signals = fn(series_ticker, ranked_brackets)
         # Fill in missing fields
-        city = SIGNIFICANT_CITIES.get(series_ticker, series_ticker)
+        city = SIGNIFICANT_CITIES.get(series_ticker, LOWT_SERIES.get(series_ticker, series_ticker))
         now = datetime.now(timezone.utc)
         for s in signals:
             s['event_ticker'] = event_ticker
@@ -365,44 +374,52 @@ def compute_ensemble_discrepancy_signal(series_ticker, event_ticker, ranked_brac
         return []
 
 
-def estimate_mu_k_from_brackets(ranked_brackets):
+def estimate_mu_k_from_brackets(ranked_brackets, series_ticker=''):
     """Estimate market-implied temperature (mu_k) from ranked bracket prices.
-    
+
     The bracket with highest midpoint (Rank 1) is the most likely bracket.
     Extract strike info from ticker naming convention:
-      - Greater: KXHIGHTPHX-26JUL06-T72  → mu_k ≈ 72.5
-      - Between: KXHIGHTPHX-26JUL06-T68B72 → mu_k ≈ (68+72)/2 = 70
-      - Less: Some tickers use different convention
-    
+      - Greater: KXHIGHTPHX-26JUL06-T72  => mu_k approx 72.5
+      - Between: KXHIGHTPHX-26JUL06-T68B72 => mu_k approx (68+72)/2 = 70
+      - Less: KXLOWTLAX-26JUL06-T66 => mu_k approx 65.5 (T means less-than in LOWT)
+
     Args:
         ranked_brackets: list of bracket dicts sorted by midpoint descending
-    
+        series_ticker: series ticker (for KXHIGH vs KXLOWT bracket semantics)
+
     Returns: mu_k (float) or None if can't determine
     """
     if not ranked_brackets:
         return None
-    
+
     # R1 = highest midpoint bracket = most likely
     r1 = ranked_brackets[0]
     ticker = r1.get('ticker', '')
     if not ticker:
         return None
-    
+
     # Parse ticker: KXHIGHLAX-26JAN01-T68 (greater) or KXHIGHLAX-26JAN01-B67.5 (between)
     try:
         suffix = ticker.rsplit('-', 1)[-1]
-        
+
         if suffix.startswith('B'):
             # Between bracket: KXHIGHLAX-26JAN01-B67.5
-            # The center is the middle of the between range (+/−1F)
+            # The center is the middle of the between range (+/-1F)
             val = float(suffix[1:])
             return val  # B67.5 means the bracket center is 67.5
-        
+
         elif suffix.startswith('T'):
-            # Greater bracket: KXHIGHLAX-26JAN01-T68
+            # T semantics differ by series type:
+            # KXHIGH: T68 means "greater than 68" -> center = 68.5
+            # KXLOWT: T66 means "less than 66"  -> center = 65.5
             val = float(suffix[1:])
-            return val + 0.5  # typical implied center for greater-than threshold
-        
+            if series_ticker.startswith('KXLOWT'):
+                # LOWT: T prefix = less-than, center = val - 0.5
+                return val - 0.5
+            else:
+                # KXHIGH: T prefix = greater-than, center = val + 0.5
+                return val + 0.5
+
         return None
     except (ValueError, IndexError):
         return None

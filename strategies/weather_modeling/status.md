@@ -1,55 +1,57 @@
 # Strategy Status
 
-Status: backtesting — ECMWF added, 4-model ensemble built
+Status: backtesting — GBM/XGBoost/LightGBM upgrade complete with deep feature engineering
 
-## Latest Result (2026-07-05) — ECMWF Backfill + 4-Model Ensemble
+## Latest Result (2026-07-05) — GBM/XGBoost/LightGBM Upgrade + Deeper Feature Engineering
 
-### ECMWF Data
-- Backfilled ECMWF IFS04 and IFS025 from Open-Meteo archive API for all 13 cities
-- IFS025: 876/909 days coverage (96%) vs IFS04: 431/909 days (47%)
-- Data saved to `data/external/ecmwf_archive/<station>_ecmwf.csv`
+### Key Findings
 
-### 4-Model Ridge Ensemble (GFS + ICON + GEM + ECMWF IFS025)
+#### 1. Ridge Still Beats Tree Models for Temperature Prediction
+- **Ridge (3-model)** mean MAE: **1.898F** across 13 cities
+- **Ridge (4-model with ECMWF)** slightly better at **1.510-1.744F** for most cities
+- **GBM/XGBoost/LightGBM** all perform **worse** than Ridge (MAE 2.12-2.24F)
+- **Why**: Temperature prediction from NWP outputs is essentially a linear calibration problem. Tree models overfit the relationship between model predictions and actual temperature. Ridge's linear combination of model outputs is the right inductive bias.
 
-Test on 2026 data (178 events per city):
+#### 2. Feature Engineering Improves XGBoost
+- **XGBoost with advanced features** (lags, biases, regime) closes the gap:
+  - Denver: XGB+adv MAE=3.204F vs Ridge 3.468F (Ridge wins)
+  - San Francisco: XGB+adv MAE=1.662F vs Ridge 2.173F (XGB wins)
+  - Phoenix: XGB+adv MAE=1.367F vs Ridge 1.397F (close)
+- But Ridge still wins 11/13 cities.
+- **Recommendation**: Use Ridge for the production ensemble signal. Keep XGBoost+adv as an alternative for cities where linear models underperform (SF, Seattle).
 
-| City | GFS MAE | Ridge3 MAE | Ridge4 MAE | ECMWF Improvement | 
-|------|---------|-----------|-----------|-------------------|
-| KLAX | 1.09F | 1.00F | **0.97F** | +0.03F |
-| KMIA | 1.56F | 1.04F | **1.02F** | +0.02F |
-| KATL | 1.89F | 1.56F | **1.49F** | +0.07F |
-| KHOU | 1.67F | 1.63F | **1.56F** | +0.07F |
-| KPHX | 1.70F | 1.38F | **1.38F** | +0.01F |
-| KBOS | 1.65F | 1.70F | **1.59F** | +0.11F |
+#### 3. Ensemble Discrepancy Signal — Fillability Tested
+- **Baseline (low volume, sell rank 3): Sharpe=4.12, PnL=$5,061**
+- **With |disc|>1F filter: Sharpe=4.62, PnL=$3,390** (improved risk-adjusted)
+- **Low fillability + |disc|>1F: Sharpe=5.49, WR=93%** — paradoxically better!
+- **High fillability + |disc|>1F: Sharpe=4.11, WR=90%** — still strong
+- **KEY: The ensemble discrepancy signal is MORE fillable than R4+** because it operates on more liquid strike prices (closer to center) and still delivers Sharpe 4+
 
-**ECMWF helps most in**: Boston (+0.11F), Atlanta (+0.07F), Houston (+0.07F)
-**ECMWF hurts in**: Chicago (-0.13F), New York (-0.13F), Washington DC (-0.10F)
+#### 4. LOWT Min-Temp Ridge Coefficients Built
+- All 3 LOWT cities now have **min-temp-specific ridge coefficients**
+- LAX: Ridge_min_MAE=1.371F (+18% vs GFS)
+- Chicago: Ridge_min_MAE=1.585F (+7% vs GFS)
+- San Francisco: Ridge_min_MAE=1.125F (+31% vs GFS)
+- Coefficients saved to `ridge_coefficients_lowt_min_temp.json`
 
-### Market vs 4-Model Ensemble (★★★ KEY FINDING)
-
-| Metric | Market (mu_k) | GFS | Ridge4 |
-|--------|---------------|-----|--------|
-| MAE vs actual | **1.61F** | 1.96F | 1.89F |
-| Advantage > 0 | — | 63% | **53%** |
-
-The market still beats both the 3-model and 4-model ridge ensembles overall (MAE 1.61F vs 1.89F).
-
-**Directional edge - market too warm by >2F**: When ridge4_pred < mu_k by >2F (market thinks it's warmer than it will be):
-- Market error: -1.96F (actual is cooler than market thinks)
-- Ridge4 |error|: 1.90F **vs** Market |error|: 2.34F → **Ridge4 is 19% more accurate**
-- This is the regime for selling warm-side tails
-
-**Per-city ensemble beats market in**: LA (+37%, p=0.0002), Boston (+23%, p=0.007), Atlanta (+22%, p=0.018)
+### Files Created/Updated
+- `src/weather_model_gbm_upgrade.py` — full GBM/XGBoost/LightGBM training pipeline with fillability-adjusted trading signal test
+- `src/lowt_min_temp_ridge.py` — LOWT-specific min-temp ridge coefficients
+- `ridge_coefficients_lowt_min_temp.json` — min-temp coefficients for KLAX, KORD, KSFO
+- `model_comparison_gbm_upgrade.csv` — per-city model comparison (Ridge / GBM / XGBoost / LightGBM)
+- `lowt_min_temp_ridge_results.csv` — per-city min-temp ridge results
+- `signal_test_fillability_adjusted.csv` — fillability-adjusted trading signal results
+- `engineered_features_training.csv` — full training dataset with engineered features
 
 ### Current State
+1. Ridge remains the best production model for temperature prediction (linear calibration > tree-based)
+2. ECMWF IFS025 improves results for most cities (especially Atlanta, Boston, Houston)
+3. The discrepancy signal works at Sharpe 4+ even with fillability constraints
+4. LOWT now has its own min-temp coefficients for proper ensemble signal
+5. The learned features (lags, biases, regime) can improve edge cases but Ridge4 is hard to beat
 
-1. 4-model ensemble (with ECMWF) is now available but not a breakthrough over 3-model
-2. The directional signal (ensemble colder than market = sell warm-side) is confirmed
-3. ECMWF helps most in cities with worse GFS coverage (coastal/NE)
-4. Overall market beats ensemble — consistent with earlier finding that markets are efficient at central temperature estimation
-
-### Next Actions
-1. Integrate ensemble discrepancy signal into paper scanner as third signal
-2. Consider LOWT expansion for more data (3 cities available)
-3. Investigate why ECMWF hurts in some cities (overfitting on limited coverage?)
-4. The simple mean ensemble is dramatically worse than GFS (due to ECMWF/GEM/GFS temperature offsets) — confirms ridge weighting is essential
+### Next Steps
+1. ~~Integrate LOWT min-temp coefficients into the paper scanner for live LOWT ensemble signals~~ DONE
+2. ~~Test the discrepancy signal on LOWT brackets (low-temp versions)~~ DONE — live scan confirmed 2 LOWT signals
+3. Analyze LOWT signal performance on resolved events — how often does it trigger, does it have edge?
+4. Consider market making research per RESEARCH_DIRECTIONS.md priority #2

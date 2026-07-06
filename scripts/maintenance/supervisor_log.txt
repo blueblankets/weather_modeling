@@ -18,3 +18,8 @@
   blocked  t_884173b7      (unassigned) Continue Kalshi weather research loop
   blocked  t_03b9d5f5      default Continue Kalshi weather research loop
   running  t_d9ee756f      default Continue Kalshi weather research loop
+[2026-07-05 20:29:06] Kanban supervisor starting (daemon=True)
+[2026-07-05 20:29:06] Polling every 300s. Log to file recommended.
+[2026-07-05 20:29:07] Board: 6 total, 0 active, 6 done
+[2026-07-05 20:29:07] No active tasks — creating continuation...
+[2026-07-05 20:29:08] Created continuation task: t_5ff48034

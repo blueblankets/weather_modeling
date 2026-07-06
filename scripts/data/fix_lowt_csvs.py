@@ -23,15 +23,14 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "processed"
 
-# Columns from Format 1 that match KXHIGH schema (plus we keep candle_ts_utc for datetime)
-FINAL_COLS_15 = [
-    "event_date", "series_ticker", "event_ticker", "bracket_ticker",
-    "strike_type", "floor_strike", "cap_strike",
-    "yes_bid", "yes_ask", "yes_mid",
-    "actual_temp", "result", "candle_ts_utc"
-]
+# All three files now consistently use this 19-column format:
+# event_date, series_ticker, event_ticker, bracket_ticker, strike_type,
+# floor_strike, cap_strike, yes_bid, yes_ask, yes_mid, actual_temp, result,
+# candle_ts_utc, hours_from_close, target_hours_before, no_bid, no_ask,
+# open_interest, volume_fp
 
-FINAL_COLS_17 = [
+# Target columns matching KXHIGH schema (17-col format):
+FINAL_COLS = [
     "event_date", "series_ticker", "event_ticker", "bracket_ticker",
     "strike_type", "floor_strike", "cap_strike",
     "yes_bid", "yes_ask", "yes_mid",
@@ -41,81 +40,37 @@ FINAL_COLS_17 = [
 
 
 def fix_csv(input_path, output_path):
-    """Read input CSV handling both 15-col and 17-col formats, write unified 17-col."""
+    """Read 19-col CSV, write 17-col unified format matching KXHIGH schema."""
     with open(input_path, "r", newline="") as f:
         reader = csv.reader(f)
         rows = list(reader)
 
-    header = rows[0]
-    n_header = len(header)
-
     print(f"  Input:  {input_path.name} ({len(rows)-1} data rows)")
-    print(f"  Header cols: {n_header}")
+    print(f"  Rows: {len(rows)-1}")
 
-    # Detect which format the _data_ rows use
-    # Count column lengths of all data rows
-    from collections import Counter
-    col_counts = Counter(len(r) for r in rows[1:])
-    print(f"  Data row column counts: {dict(col_counts)}")
+    # Map 19-col indices to 17-col output:
+    # 0=event_date, 1=series_ticker, 2=event_ticker, 3=bracket_ticker,
+    # 4=strike_type, 5=floor_strike, 6=cap_strike,
+    # 7=yes_bid, 8=yes_ask, 9=yes_mid,
+    # 10=actual_temp, 11=result, 12=candle_ts_utc,
+    # 13=hours_from_close, 14=target_hours_before,
+    # 15=no_bid, 16=no_ask, 17=open_interest, 18=volume_fp
+    #
+    # Target: event_date(0), series_ticker(1), event_ticker(2), bracket_ticker(3),
+    #   strike_type(4), floor_strike(5), cap_strike(6),
+    #   yes_bid(7), yes_ask(8), yes_mid(9),
+    #   no_bid(15), no_ask(16), actual_temp(10), result(11), close_time(12),
+    #   open_interest(17), volume_fp(18)
 
-    # Dominant format
-    dominant = col_counts.most_common(1)[0][0]
-    print(f"  Dominant format: {dominant} cols")
+    col_map = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 10, 11, 12, 17, 18]
 
-    final_cols = FINAL_COLS_17 if dominant == 17 else FINAL_COLS_15
-
-    out_rows = [final_cols]
+    out_rows = [FINAL_COLS]
     for row in rows[1:]:
-        n = len(row)
-        if n == 17:
-            # Map to final columns using known format 2 indices
-            out_row = [
-                row[0],  # event_date
-                row[1],  # series_ticker
-                row[2],  # event_ticker
-                row[3],  # bracket_ticker
-                row[4],  # strike_type
-                row[5],  # floor_strike
-                row[6],  # cap_strike
-                row[7],  # yes_bid
-                row[8],  # yes_ask
-                row[9],  # yes_mid
-                row[10],  # no_bid
-                row[11],  # no_ask
-                row[12],  # actual_temp
-                row[13],  # result
-                row[14],  # close_time/candle_ts_utc
-                row[15],  # open_interest / hours_from_close
-                row[16],  # volume_fp / target_hours_before
-            ]
-        elif n == 15:
-            # Map using format 1 indices
-            out_row = [
-                row[0],  # event_date
-                row[1],  # series_ticker
-                row[2],  # event_ticker
-                row[3],  # bracket_ticker
-                row[4],  # strike_type
-                row[5],  # floor_strike
-                row[6],  # cap_strike
-                row[7],  # yes_bid
-                row[8],  # yes_ask
-                row[9],  # yes_mid
-                "",  # no_bid (not available)
-                "",  # no_ask (not available)
-                row[10],  # actual_temp
-                row[11],  # result
-                row[12],  # candle_ts_utc
-                row[13],  # hours_from_close
-                row[14],  # target_hours_before
-            ]
-        else:
-            print(f"    WARNING: skipping row with {n} cols: {str(row)[:100]}")
+        if len(row) != 19:
+            print(f"    WARNING: skipping row with {len(row)} cols")
             continue
-
-        if len(out_row) != 17:
-            print(f"    WARNING: out_row has {len(out_row)} cols instead of 17: {out_row}")
-            continue
+        out_row = [row[i] for i in col_map]
+        # Map candle_ts_utc -> close_time (rename for KXHIGH compatibility)
         out_rows.append(out_row)
 
     # Write output

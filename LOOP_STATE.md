@@ -45,6 +45,12 @@ Run a proper fillability analysis on the merged 1-minute data to determine:
 
 Only then decide whether the strategy can advance to paper trading.
 
+## Autonomous Loop Rules
+
+1. **Supervisor daemon**: `scripts/maintenance/kanban_supervisor.py` polls the board every 5 minutes and creates a continuation task if no active tasks exist. This is the primary mechanism — it does not depend on any agent's memory.
+2. **Agent-side rule**: Before completing any Kanban task, the agent must create at least one concrete successor task and include its task ID in completion metadata. If no valid successor exists (edge case, blocker), block the task instead and explain the blocker.
+3. **Board must never stay empty** — if the supervisor finds the board empty, it creates a continuation task. If the supervisor itself fails, a human check is the fallback.
+
 ## User Input Required
 
 No — this analysis can be run on existing data.

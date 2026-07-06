@@ -1,0 +1,84 @@
+{
+  "timestamp": "20260706_042237",
+  "config": {
+    "series": [
+      "KXLOWTLAX",
+      "KXLOWTCHI",
+      "KXLOWTSFO"
+    ],
+    "rounds": 2,
+    "delay_sec": 15,
+    "virtual_size": 10
+  },
+  "fill_analysis": {
+    "total_checks": 10,
+    "total_fills": 0,
+    "overall_fill_rate_pct": 0.0,
+    "per_bracket": {
+      "KXLOWTCHI-26JUL05-B64.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTCHI-26JUL05-B66.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTCHI-26JUL06-B64.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTCHI-26JUL06-B66.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTCHI-26JUL06-T67": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTLAX-26JUL06-B56.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTLAX-26JUL06-B62.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTLAX-26JUL06-T63": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTSFO-26JUL05-B54.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXLOWTSFO-26JUL05-B56.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      }
+    }
+  },
+  "carry_vs_inside": {
+    "inside_spread": {
+      "n_observations": 20,
+      "mean_pnl_per_bracket": 0.733,
+      "total_pnl_all_brackets": 14.66,
+      "positive_count": 20
+    },
+    "carry_to_settlement": {
+      "n_observations": 42,
+      "mean_pnl_per_bracket": -0.3362,
+      "total_pnl_all_brackets": -14.12,
+      "positive_count": 0
+    }
+  }
+}

@@ -24,7 +24,11 @@ from datetime import datetime, timezone
 ROOT = r"E:\Projects\kalshi_weather_agent_loops"
 POLL_INTERVAL_SECONDS = 300  # 5 minutes
 WORKSPACE = "dir:E:\\Projects\\kalshi_weather_agent_loops"
-CONTINUATION_PROMPT = "Continue the Kalshi weather research loop: review existing work, identify the highest-value next research question, and execute it. Document findings per the master prompt."
+CONTINUATION_BODY = """Read MASTER_PROMPT.md, LOOP_STATE.md, RESEARCH_DIRECTIONS.md, and all relevant resources. Run one complete Kalshi weather research cycle: inspect repo state, update data/modeling/research artifacts, run available validation/tests, commit coherent changes, and push to origin/main. Use .venv/Scripts/python.exe for Python.
+
+Do not ask the user for ordinary research, implementation, naming, prioritization, or next-step decisions. Block only for missing API credentials, live trading authorization, destructive actions, or three repeated unrecoverable failures.
+
+MANDATORY LOOP HANDOFF: before marking this task done, create at least one concrete successor kanban task for the next research cycle with updated context reflecting what was just done and what the next cycle should tackle. Include the successor task ID in completion metadata/verified_cards. If no valid successor exists, block the task instead and explain the blocker."""
 
 def run_hermes(args):
     """Run a hermes command and return the output."""
@@ -71,8 +75,10 @@ def create_continuation_task():
     """Create a new continuation task on the board."""
     stdout, stderr, rc = run_hermes([
         "kanban", "create", "Continue Kalshi weather research loop",
-        "--body", CONTINUATION_PROMPT,
+        "--body", CONTINUATION_BODY,
         "--workspace", WORKSPACE,
+        "--goal", "--goal-max-turns", "30",
+        "--assignee", "default",
     ])
     
     if rc == 0:

@@ -33,8 +33,9 @@ Built and tested several approaches on 2026 holdout:
 | **Ridge regression (per city, 4-model)** | **1.65F** | **+26.3%** |
 | Seasonal Ridge (blended) | 1.671F | +0.018F vs static Ridge (worse) |
 | Rolling Ridge (60-day) | 1.601F | +0.110F vs static Ridge (worse) |
+| GFS per-city additive bias | 1.612F | +0.032F vs static Ridge on 4-city set (worse) |
 
-**Best approach**: Per-city static Ridge regression on 4 NWP model predictions (GFS + ICON + GEM + ECMWF IFS025). Static Ridge trained on all 2024-2025 data is optimal — neither seasonal splits nor rolling windows improve accuracy.
+**Best approach**: Static per-city Ridge regression on 4 NWP model predictions (GFS + ICON + GEM + ECMWF IFS025). Confirmed optimal by 3 independent tests — seasonal splits, rolling windows, and simple bias correction all fail to improve.
 
 ### Phase 3: Kalshi Market Comparison (Complete)
 Merged Ridge predictions with Kalshi T-24h market prices:
@@ -48,7 +49,12 @@ Merged Ridge predictions with Kalshi T-24h market prices:
 ## Key Insight
 The Ridge ensemble predicts actual temperature with MAE 1.65-1.93F. The Kalshi market's implied temperature (mu_k) also predicts with some error. The difference between these two errors — where the ensemble is systematically better than the market — represents a potential trading edge.
 
+## Current Status (2026-07-06)
+- **Weather modeling at ensemble level is complete** — static 4-model Ridge confirmed optimal
+- **2 live paper trades pending settlement** (KATL & KDCA July 6 events)
+- **Next frontier**: Market making research per RESEARCH_DIRECTIONS.md priority #2
+
 ## Next Steps
-1. Consider simpler bias correction approaches (per-city, per-month additive bias on GFS alone)
-2. Investigate whether adding more training data (3+ years) would make seasonal models viable
-3. Explore non-linear ensemble methods (quantile regression, Huber) if ridge improvement plateaus
+1. Monitor July 7 settlement of KATL and KDCA paper trades
+2. Begin market making research — higher-frequency Kalshi data analysis for bid/ask spread capture
+3. If more training data (2023+) becomes available, re-test seasonal models and bias correction

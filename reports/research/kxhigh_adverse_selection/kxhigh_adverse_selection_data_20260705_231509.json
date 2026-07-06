@@ -1,0 +1,360 @@
+{
+  "timestamp": "20260705_231509",
+  "data_file": "data/market_making/kxhigh_fill_tracking_20260706_061106.csv",
+  "delay_sec": 60,
+  "adverse_selection": {
+    "total_checks": 43,
+    "total_fills": 7,
+    "fill_rate_pct": 16.3,
+    "adverse_selection": {
+      "favorable": 2,
+      "adverse": 2,
+      "neutral": 3,
+      "details": [
+        {
+          "bracket": "KXHIGHTATL-26JUL06-B89.5",
+          "virtual_level": 0.34,
+          "prior_ask": 0.37,
+          "current_ask": 0.36,
+          "prior_spread_bps": 400.0,
+          "current_spread_bps": 100.0,
+          "spread_change_bps": -300.0,
+          "selection": "adverse",
+          "exit_pnl_est": 0.2,
+          "bid_crossed": true,
+          "level_disappeared": false
+        },
+        {
+          "bracket": "KXHIGHTBOS-26JUL06-B75.5",
+          "virtual_level": 0.25,
+          "prior_ask": 0.27,
+          "current_ask": 0.27,
+          "prior_spread_bps": 300.0,
+          "current_spread_bps": 200.0,
+          "spread_change_bps": -100.0,
+          "selection": "neutral",
+          "exit_pnl_est": 0.0,
+          "bid_crossed": true,
+          "level_disappeared": false
+        },
+        {
+          "bracket": "KXHIGHTATL-26JUL06-T89",
+          "virtual_level": 0.41,
+          "prior_ask": 0.44999999999999996,
+          "current_ask": 0.44999999999999996,
+          "prior_spread_bps": 500.0,
+          "current_spread_bps": 400.0,
+          "spread_change_bps": -100.0,
+          "selection": "neutral",
+          "exit_pnl_est": 0.0,
+          "bid_crossed": true,
+          "level_disappeared": false
+        },
+        {
+          "bracket": "KXHIGHTATL-26JUL06-T89",
+          "virtual_level": 0.42,
+          "prior_ask": 0.44999999999999996,
+          "current_ask": 0.45999999999999996,
+          "prior_spread_bps": 400.0,
+          "current_spread_bps": 200.0,
+          "spread_change_bps": -200.0,
+          "selection": "favorable",
+          "exit_pnl_est": 0.4,
+          "bid_crossed": true,
+          "level_disappeared": false
+        },
+        {
+          "bracket": "KXHIGHTBOS-26JUL06-B75.5",
+          "virtual_level": 0.25,
+          "prior_ask": 0.29000000000000004,
+          "current_ask": 0.26,
+          "prior_spread_bps": 500.0,
+          "current_spread_bps": 100.0,
+          "spread_change_bps": -400.0,
+          "selection": "adverse",
+          "exit_pnl_est": 0.1,
+          "bid_crossed": true,
+          "level_disappeared": false
+        },
+        {
+          "bracket": "KXHIGHLAX-26JUL06-B74.5",
+          "virtual_level": 0.57,
+          "prior_ask": 0.5900000000000001,
+          "current_ask": 0.61,
+          "prior_spread_bps": 300.0,
+          "current_spread_bps": 300.0,
+          "spread_change_bps": 0.0,
+          "selection": "favorable",
+          "exit_pnl_est": 0.4,
+          "bid_crossed": true,
+          "level_disappeared": false
+        },
+        {
+          "bracket": "KXHIGHLAX-26JUL06-B76.5",
+          "virtual_level": 0.24,
+          "prior_ask": 0.26,
+          "current_ask": 0.26,
+          "prior_spread_bps": 300.0,
+          "current_spread_bps": 200.0,
+          "spread_change_bps": -100.0,
+          "selection": "neutral",
+          "exit_pnl_est": 0.0,
+          "bid_crossed": true,
+          "level_disappeared": false
+        }
+      ]
+    },
+    "adverse_vs_favorable": {
+      "favorable_pct": 28.6,
+      "adverse_pct": 28.6,
+      "neutral_pct": 42.9,
+      "net_outcome": "neutral",
+      "favorable_count": 2,
+      "adverse_count": 2,
+      "neutral_count": 3,
+      "total_non_neutral": 4
+    },
+    "spread_change_on_fill": [
+      -300.0,
+      -100.0,
+      -100.0,
+      -200.0,
+      -400.0,
+      0.0,
+      -100.0
+    ],
+    "best_fill_scenarios": [
+      {
+        "bracket": "KXHIGHTATL-26JUL06-T89",
+        "virtual_level": 0.42,
+        "prior_ask": 0.44999999999999996,
+        "current_ask": 0.45999999999999996,
+        "prior_spread_bps": 400.0,
+        "current_spread_bps": 200.0,
+        "spread_change_bps": -200.0,
+        "selection": "favorable",
+        "exit_pnl_est": 0.4,
+        "bid_crossed": true,
+        "level_disappeared": false
+      },
+      {
+        "bracket": "KXHIGHLAX-26JUL06-B74.5",
+        "virtual_level": 0.57,
+        "prior_ask": 0.5900000000000001,
+        "current_ask": 0.61,
+        "prior_spread_bps": 300.0,
+        "current_spread_bps": 300.0,
+        "spread_change_bps": 0.0,
+        "selection": "favorable",
+        "exit_pnl_est": 0.4,
+        "bid_crossed": true,
+        "level_disappeared": false
+      },
+      {
+        "bracket": "KXHIGHTATL-26JUL06-B89.5",
+        "virtual_level": 0.34,
+        "prior_ask": 0.37,
+        "current_ask": 0.36,
+        "prior_spread_bps": 400.0,
+        "current_spread_bps": 100.0,
+        "spread_change_bps": -300.0,
+        "selection": "adverse",
+        "exit_pnl_est": 0.2,
+        "bid_crossed": true,
+        "level_disappeared": false
+      }
+    ],
+    "worst_fill_scenarios": [
+      {
+        "bracket": "KXHIGHTBOS-26JUL06-B75.5",
+        "virtual_level": 0.25,
+        "prior_ask": 0.27,
+        "current_ask": 0.27,
+        "prior_spread_bps": 300.0,
+        "current_spread_bps": 200.0,
+        "spread_change_bps": -100.0,
+        "selection": "neutral",
+        "exit_pnl_est": 0.0,
+        "bid_crossed": true,
+        "level_disappeared": false
+      },
+      {
+        "bracket": "KXHIGHTATL-26JUL06-T89",
+        "virtual_level": 0.41,
+        "prior_ask": 0.44999999999999996,
+        "current_ask": 0.44999999999999996,
+        "prior_spread_bps": 500.0,
+        "current_spread_bps": 400.0,
+        "spread_change_bps": -100.0,
+        "selection": "neutral",
+        "exit_pnl_est": 0.0,
+        "bid_crossed": true,
+        "level_disappeared": false
+      },
+      {
+        "bracket": "KXHIGHLAX-26JUL06-B76.5",
+        "virtual_level": 0.24,
+        "prior_ask": 0.26,
+        "current_ask": 0.26,
+        "prior_spread_bps": 300.0,
+        "current_spread_bps": 200.0,
+        "spread_change_bps": -100.0,
+        "selection": "neutral",
+        "exit_pnl_est": 0.0,
+        "bid_crossed": true,
+        "level_disappeared": false
+      }
+    ],
+    "spread_stats": {
+      "filled_avg_spread_change_bps": -171.4,
+      "unfilled_avg_spread_change_bps": -55.6,
+      "filled_spread_changes": [
+        -300.0,
+        -100.0,
+        -100.0,
+        -200.0,
+        -400.0,
+        0.0,
+        -100.0
+      ],
+      "unfilled_spread_changes": [
+        0.0,
+        100.0,
+        0.0,
+        -200.0,
+        -200.0,
+        200.0,
+        0.0,
+        0.0,
+        -300.0,
+        -100.0,
+        0.0,
+        100.0,
+        100.0,
+        200.0,
+        100.0,
+        -100.0,
+        -100.0,
+        -100.0,
+        -600.0,
+        0.0,
+        0.0,
+        0.0,
+        -200.0,
+        -200.0,
+        0.0,
+        -200.0,
+        0.0,
+        -100.0,
+        0.0,
+        100.0,
+        0.0,
+        -100.0,
+        0.0,
+        0.0,
+        -400.0,
+        0.0
+      ]
+    }
+  },
+  "spread_forecasting": {
+    "total_observations": 43,
+    "spread_barrier": {
+      "already_wide_100bps": 43,
+      "became_wide": 43,
+      "stayed_narrow": 0,
+      "widened_from_narrow": 0,
+      "narrowed_from_wide": 0
+    },
+    "viable_brackets": [
+      {
+        "bracket": "KXHIGHTATL-26JUL06-T89",
+        "max_spread_bps": 600.0,
+        "n_observations": 10,
+        "n_fills": 2,
+        "any_wide": true
+      },
+      {
+        "bracket": "KXHIGHTBOS-26JUL06-B75.5",
+        "max_spread_bps": 700.0,
+        "n_observations": 9,
+        "n_fills": 2,
+        "any_wide": true
+      },
+      {
+        "bracket": "KXHIGHTDC-26JUL06-B88.5",
+        "max_spread_bps": 300.0,
+        "n_observations": 1,
+        "n_fills": 0,
+        "any_wide": true
+      },
+      {
+        "bracket": "KXHIGHTATL-26JUL06-B89.5",
+        "max_spread_bps": 500.0,
+        "n_observations": 10,
+        "n_fills": 1,
+        "any_wide": true
+      },
+      {
+        "bracket": "KXHIGHLAX-26JUL06-B74.5",
+        "max_spread_bps": 300.0,
+        "n_observations": 6,
+        "n_fills": 1,
+        "any_wide": true
+      },
+      {
+        "bracket": "KXHIGHTDC-26JUL06-T91",
+        "max_spread_bps": 300.0,
+        "n_observations": 4,
+        "n_fills": 0,
+        "any_wide": true
+      },
+      {
+        "bracket": "KXHIGHTATL-26JUL06-B91.5",
+        "max_spread_bps": 300.0,
+        "n_observations": 1,
+        "n_fills": 0,
+        "any_wide": true
+      },
+      {
+        "bracket": "KXHIGHLAX-26JUL06-B76.5",
+        "max_spread_bps": 300.0,
+        "n_observations": 2,
+        "n_fills": 1,
+        "any_wide": true
+      }
+    ],
+    "spread_barrier_summary": {
+      "pct_already_wide": 50.0,
+      "pct_widened_from_narrow": 0.0,
+      "pct_narrowed_from_wide": 0.0,
+      "pct_stayed_narrow": 0.0
+    },
+    "fill_by_spread": {
+      "wide_ge_100bps": {
+        "checks": 43,
+        "fills": 7,
+        "fill_rate_pct": 16.3
+      },
+      "narrow_lt_100bps": {
+        "checks": 0,
+        "fills": 0,
+        "fill_rate_pct": 0
+      }
+    },
+    "fill_by_depth": {
+      "shallow_depth_bottom_quartile": {
+        "threshold": 1369.0,
+        "checks": 11,
+        "fills": 2,
+        "fill_rate_pct": 18.2
+      },
+      "deep_depth_top_quartile": {
+        "threshold": 1691.0,
+        "checks": 11,
+        "fills": 2,
+        "fill_rate_pct": 18.2
+      }
+    }
+  }
+}

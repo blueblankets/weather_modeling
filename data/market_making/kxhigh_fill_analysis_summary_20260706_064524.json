@@ -1,0 +1,103 @@
+{
+  "timestamp": "20260706_064524",
+  "config": {
+    "series": [
+      "KXHIGHTATL",
+      "KXHIGHTBOS",
+      "KXHIGHTDC",
+      "KXHIGHLAX"
+    ],
+    "rounds": 15,
+    "delay_sec": 120,
+    "virtual_size": 10,
+    "min_spread_bps": 20
+  },
+  "fill_analysis": {
+    "total_checks": 43,
+    "total_fills": 18,
+    "overall_fill_rate_pct": 41.9,
+    "per_city": {
+      "KXHIGHLAX": {
+        "checks": 3,
+        "fills": 2,
+        "fill_rate_pct": 66.7
+      },
+      "KXHIGHTATL": {
+        "checks": 16,
+        "fills": 10,
+        "fill_rate_pct": 62.5
+      },
+      "KXHIGHTBOS": {
+        "checks": 9,
+        "fills": 2,
+        "fill_rate_pct": 22.2
+      },
+      "KXHIGHTDC": {
+        "checks": 15,
+        "fills": 4,
+        "fill_rate_pct": 26.7
+      }
+    },
+    "per_bracket": {
+      "KXHIGHLAX-26JUL06-B74.5": {
+        "checks": 2,
+        "fills": 2,
+        "fill_rate_pct": 100.0
+      },
+      "KXHIGHLAX-26JUL06-B76.5": {
+        "checks": 1,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXHIGHTATL-26JUL06-B89.5": {
+        "checks": 3,
+        "fills": 1,
+        "fill_rate_pct": 33.3
+      },
+      "KXHIGHTATL-26JUL06-B91.5": {
+        "checks": 10,
+        "fills": 7,
+        "fill_rate_pct": 70.0
+      },
+      "KXHIGHTATL-26JUL06-T89": {
+        "checks": 3,
+        "fills": 2,
+        "fill_rate_pct": 66.7
+      },
+      "KXHIGHTBOS-26JUL06-B75.5": {
+        "checks": 9,
+        "fills": 2,
+        "fill_rate_pct": 22.2
+      },
+      "KXHIGHTDC-26JUL06-B86.5": {
+        "checks": 7,
+        "fills": 1,
+        "fill_rate_pct": 14.3
+      },
+      "KXHIGHTDC-26JUL06-B90.5": {
+        "checks": 4,
+        "fills": 3,
+        "fill_rate_pct": 75.0
+      },
+      "KXHIGHTDC-26JUL06-T91": {
+        "checks": 4,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      }
+    }
+  },
+  "carry_vs_inside": {
+    "inside_spread": {
+      "n_observations": 47,
+      "mean_pnl_per_bracket": 0.0917,
+      "total_pnl_all_brackets": 4.31,
+      "positive_count": 31
+    },
+    "carry_to_settlement": {
+      "n_observations": 270,
+      "mean_pnl_per_bracket": -0.1526,
+      "total_pnl_all_brackets": -41.19,
+      "positive_count": 0
+    }
+  }
+}

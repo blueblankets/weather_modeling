@@ -1,0 +1,78 @@
+{
+  "timestamp": "20260706_072601",
+  "config": {
+    "series": [
+      "KXHIGHTATL",
+      "KXHIGHTBOS",
+      "KXHIGHTDC",
+      "KXHIGHLAX"
+    ],
+    "rounds": 10,
+    "delay_sec": 120,
+    "virtual_size": 10,
+    "min_spread_bps": 20
+  },
+  "fill_analysis": {
+    "total_checks": 18,
+    "total_fills": 4,
+    "overall_fill_rate_pct": 22.2,
+    "per_city": {
+      "KXHIGHTATL": {
+        "checks": 7,
+        "fills": 1,
+        "fill_rate_pct": 14.3
+      },
+      "KXHIGHTBOS": {
+        "checks": 3,
+        "fills": 1,
+        "fill_rate_pct": 33.3
+      },
+      "KXHIGHTDC": {
+        "checks": 8,
+        "fills": 2,
+        "fill_rate_pct": 25.0
+      }
+    },
+    "per_bracket": {
+      "KXHIGHTATL-26JUL06-B91.5": {
+        "checks": 6,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXHIGHTATL-26JUL06-T89": {
+        "checks": 1,
+        "fills": 1,
+        "fill_rate_pct": 100.0
+      },
+      "KXHIGHTBOS-26JUL06-B73.5": {
+        "checks": 1,
+        "fills": 1,
+        "fill_rate_pct": 100.0
+      },
+      "KXHIGHTBOS-26JUL06-B75.5": {
+        "checks": 2,
+        "fills": 0,
+        "fill_rate_pct": 0.0
+      },
+      "KXHIGHTDC-26JUL06-B86.5": {
+        "checks": 8,
+        "fills": 2,
+        "fill_rate_pct": 25.0
+      }
+    }
+  },
+  "carry_vs_inside": {
+    "inside_spread": {
+      "n_observations": 23,
+      "mean_pnl_per_bracket": 0.0861,
+      "total_pnl_all_brackets": 1.98,
+      "positive_count": 21
+    },
+    "carry_to_settlement": {
+      "n_observations": 46,
+      "mean_pnl_per_bracket": -0.2457,
+      "total_pnl_all_brackets": -11.3,
+      "positive_count": 0
+    }
+  }
+}

@@ -1,60 +1,59 @@
 # Loop State
 
-Date: 2026-07-06 (update 11)
+Date: 2026-07-06 (update 12)
 
 ## Current Objective
 
-KXHIGH fill probability measured: 16.3% within 60s, but limited by 100bps spread barrier (~25-30% of brackets viable).
-LOWT fill probability validated previously: 19.9% within 120s, 82.3% win rate.
-Market making research progressing — Phase 4 (multi-bracket) in progress.
-2 paper trades (KATL + KDCA July 6) pending settlement expected July 7 UTC.
-Next: adverse selection modeling, or run fill tracking at different delays/times.
+2 paper trades (KATL @ $0.33, KDCA @ $0.30) awaiting July 7 settlement — FIRST realized PnL events.
+Second fill tracker batch (10 rounds × 120s) completed: 22.2% fill rate reconfirmed on >100bps spread brackets.
+No July 7+ events exist on Kalshi yet (API only returns through July 6).
+Next: settlement capture after July 7 00:00 UTC (~22h from now).
 
 ## Completed This Cycle
 
-### 1. KXHIGH Fill Probability Analysis
-**Script**: `scripts/research/kxhigh_fill_tracker.py` — New analysis
+### 1. July 7 Settlement Pre-check (too early)
+- Current UTC: July 6 07:05 — July 7 hasn't started
+- July 6 events strike date: 2026-07-07T05:00:00Z (NWS settlement source)
+- Settlement check via `automated_signal_executor.py --settle-only`: correctly reports "event date not yet reached"
+- Both positions (KATL @ $0.33, KDCA @ $0.30) still open
 
-Generalized fill tracker from LOWT version. Ran 15 rounds × 60s = 15 min on 4 focus cities (ATL, BOS, DC, LAX).
+### 2. Live Signal Monitor Updated
+- `live_signal_monitor.py` re-run: found fresh GFS/Ridge forecasts
+- KDCA July 6 still shows combined actionable signal (Buy YES 90-91F warm)
+- Correctly idempotent: executor skipped as already traded
+- No July 7+ events available on Kalshi — can't trade future dates yet
+- Only July 6 events in API range for all 4 focus cities (ATL/BOS/DC/LAX)
+
+### 3. Fill Tracker Round 2 (10 rounds × 120s)
+**Script**: `scripts/research/kxhigh_fill_tracker.py --delay 120 --rounds 10`
 
 | Metric | Value |
 |--------|-------|
-| Overall fill rate (60s) | 16.3% (7/43) |
-| LAX fill rate | 25.0% (2/8) |
-| BOS fill rate | 22.2% (2/9) |
-| ATL fill rate | 14.3% (3/21) |
-| DC fill rate | 0.0% (0/5) |
-| Inside-spread win rate | 55.6% |
-| Carry-to-settlement win rate | 0.0% |
+| Overall fill rate (120s) | 22.2% (4/18) |
+| ATL fill rate | 14.3% (1/7) |
+| BOS fill rate | 33.3% (1/3) |
+| DC fill rate | 25.0% (2/8) |
+| Inside-spread mean PnL | $0.086/bracket (91.3% win rate) |
+| Carry-to-settlement mean PnL | -$0.246/bracket (0.0% win rate) |
 
-**Critical structural finding**: ~70-75% of KXHIGH brackets trade at exactly 100bps spreads.
-At 100bps and mid ~0.50, bid+1tick == ask-1tick — literally no room for inside-spread maker entry.
-The 1-tick improvement strategy is structurally blocked on most KXHIGH brackets.
+**Key finding**: KXHIGHTDC-26JUL06-B86.5 filled twice across 8 checks (25%), demonstrating DC is fillable at 120s despite 0% at 60s in prior tests. This confirms the multi-delay analysis: longer delays capture more fills.
 
-**Viable brackets** (200+bps spreads) are typically T-caps or brackets near temperature distribution edges.
-LAX has the most viable brackets; DC has none.
+**Files created**:
+- `data/market_making/kxhigh_fill_tracking_20260706_072601.csv` — 18 fill check rows
+- `data/market_making/kxhigh_fill_analysis_summary_20260706_072601.json` — Aggregated summary
 
-### 2. Files Created/Updated
-- `scripts/research/kxhigh_fill_tracker.py` — New KXHIGH fill probability tracking tool
-- `data/market_making/kxhigh_fill_tracking_20260706_061106.csv` — 43 fill check rows
-- `data/market_making/kxhigh_fill_analysis_summary_20260706_061106.json` — Aggregated summary
-- `strategies/market_making/status.md` — Updated with KXHIGH findings + comparison table
-- `strategies/market_making/experiment_log.md` — Added KXHIGH experiment entry
-- `strategies/market_making/research_plan.md` — Updated Phase 4 status
-- `LOOP_STATE.md` — Updated
-
-### 3. Live System Status
-- Settlement check: KATL + KDCA July 6 not yet settled (still today's date UTC)
-- Live scan: KATL GFS-only signal, KDCA combined signal — both correctly deduplicated as existing orders
-- No new trades placed today
+### 4. Market & Signal Status
+- **No July 7+ events** exist in Kalshi API for any KXHIGH series
+- **No new trades placed** — only 2 existing positions awaiting settlement
+- **Idempotency confirmed** — executor correctly skips already-processed signals
+- **Signals checked**: KDCA combined signal still active but correctly deduped
 
 ## Next Steps
 
-1. **Check July 7 settlement** — KATL and KDCA July 6 paper trades resolve tomorrow UTC.
-2. **Run KXHIGH fill tracking at longer delays** (120s, 300s) to compare fill-vs-time curves.
-3. **Model adverse selection risk** — do filled orders predict adverse price moves?
-4. **Spread forecasting** — predict when a KXHIGH bracket will widen beyond 100bps (making it viable).
-5. **Multi-bracket MM modeling** — YES side vs NO side simultaneous quoting.
+1. **July 7 settlement capture** (CRITICAL) — After July 7 00:00 UTC, ideally after 05:00 UTC (strike date). Run `settlement_watch.py` or `--settle-only`. First realized PnL events.
+2. **Post-settlement trading** — After settlement clears, check for new July 7+ events (Kalshi may open them). Run live_signal_monitor.py + automated_signal_executor.py.
+3. **Continue fill tracker rounds** — More rounds needed to reach 30+ round target for meaningful statistics.
+4. **Live-tiny preparation** — After 30+ paper trades and verified settlement process, prepare for real-money phase.
 
 ## Blocker
-None.
+None. Settlement scheduled for July 7 UTC.

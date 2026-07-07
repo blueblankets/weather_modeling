@@ -45,11 +45,12 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 ### Station Settlement Mechanics Phase 2
 **[COMPLETED 2026-07-07]** 13-city wind-direction bias analysis complete. KDEN bias correction actionable (+18.3% OOS). See `reports/research/station_settlement_mechanics/`.
 
-### Precipitation Edge A (GFS vs Market)
-**[COMPLETED 2026-07-07]** Hypothesis FALSIFIED. GFS prob_max and market have identical 90% directional accuracy on KXRAINNYC daily rain. NO tradeable GFS-vs-market discrepancy signal.
+### Precipitation Markets — Phase 2 (Rain Overpricing Validation)
+**[COMPLETED 2026-07-07]** 18.2% overpricing confirmed across 33 KXRAINNYC daily events at $0.98+. June strongest (28.6% overpricing). Low-price accuracy 100% (30/30). BUT: KXRAINNYC is the only daily rain market — no scalability. Monthly markets use threshold brackets (not binary) with no settled data yet. Trade simulation: +$0.154/taker share EV.
 
-**Discovery**: The market is strongly bimodal (prices at $0.01 or $0.99). At $0.99, actual rain rate is 79.3% — 21% overpricing. Phase 2 candidate: sell YES at $0.99.
-See `strategies/precipitation_edge/` and `reports/research/precipitation_markets/edge_a_results/`.
+Key limitation: the overpricing pattern is confirmed and positive-EV but confined to a single daily market. Monthly rain markets are structurally different and can't be validated with the same methodology.
+
+See `strategies/precipitation_edge/status.md` and `reports/research/precipitation_markets/phase2_results/`.
 
 ## Ready Research Arcs
 
@@ -69,18 +70,7 @@ See `strategies/precipitation_edge/` and `reports/research/precipitation_markets
 
 **Expected output**: Update the EV pipeline to apply quadrant bias corrections for KDEN; re-run Section C gate.
 
-### 3. Precipitation Markets — Phase 2 (Rain Overpricing Validation)
-
-**Question**: Does the $0.99 rain overpricing pattern (21% overpricing on 29 events) replicate across:
-- More KXRAINNYC events (expand beyond May-Jun 2026)
-- Monthly rain markets (KXRAINNYCM, KXRAINLAXM, etc.)
-- Other daily rain markets (if available)
-
-**Status**: Edge A (GFS vs market) falsified. Phase 2 hypothesis discovered: market systematically overprices rain at $0.99. Strong risk/reward asymmetry (risk 1¢ to make 99¢). Needs larger N and multi-city validation.
-
-**Expected output**: Extended backtest with 100+ KXRAINNYC events. Multi-city check on 2-3 additional rain markets. Seasonality analysis.
-
-### 4. Multi-City Volatility Curve Trade Expansion
+### 3. Multi-City Volatility Curve Trade Expansion
 
 **Question**: Does the volatility curve trade (Buy R1, Sell R3+) replicate across NYC, Chicago, and other cities in the existing 1-minute merged dataset?
 
@@ -88,7 +78,7 @@ See `strategies/precipitation_edge/` and `reports/research/precipitation_markets
 
 **Expected output**: Multi-city backtest. If successful (Sharpe > 0.5 in >1 additional city), promotes to Tier 1.
 
-### 5. Forecast Assimilation — Price-Following Data Analysis
+### 4. Forecast Assimilation — Price-Following Data Analysis
 
 **Question**: After 14+ days of continuous intraday price + forecast data collection, does the market price incorporate fresher NWP model data within the first hour?
 
@@ -107,4 +97,4 @@ See `strategies/precipitation_edge/` and `reports/research/precipitation_markets
 3. **Tree-based models for temperature prediction** (GBM/XGB/LightGBM in weather_modeling) — Ridge4 wins 11/13 cities.
 4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard. KDEN partially redeemable with wind-direction correction.
 5. **Empty/superseded folders** — never started or superseded by active strategies.
-6. **Precipitation Edge A (GFS vs market)** — FALSIFIED, no tradeable GFS-vs-market discrepancy signal on KXRAINNYC.
+6. **Precipitation markets (Edge A + Phase 2)** — Edge A FALSIFIED (GFS vs market no tradeable signal). Phase 2 PARTIALLY SUPPORTED (18.2% overpricing, N=33) but single-market (KXRAINNYC only daily rain market). Monthly markets use threshold brackets — different structure. Full precipitation arc complete.

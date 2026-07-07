@@ -1,0 +1,23 @@
+{
+  "analysis_date": "2026-07-07T23:55:27.574404+00:00",
+  "total_settled_matched": 67,
+  "bimodal_high_count": 33,
+  "bimodal_high_rain_rate": 0.8182,
+  "bimodal_high_overpricing_pct": 18.2,
+  "strict_099_count": 33,
+  "strict_099_rain_rate": 0.8182,
+  "strict_099_overpricing_pct": 18.2,
+  "low_price_dry_count": 30,
+  "low_price_dry_accuracy_pct": 100.0,
+  "trade_simulation": {
+    "total_trades": 33,
+    "wins": 6,
+    "losses": 27,
+    "win_rate_pct": 18.2,
+    "gross_pnl": 5.67,
+    "taker_pnl": 5.09,
+    "maker_pnl": 5.52,
+    "avg_gross_per_trade": 0.1718,
+    "avg_taker_per_trade": 0.1543
+  }
+}

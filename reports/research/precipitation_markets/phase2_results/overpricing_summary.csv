@@ -1,0 +1,10 @@
+metric,value
+total_settled,67
+date_min,2026-05-01
+date_max,2026-07-06
+bimodal_high_events_n,33
+bimodal_high_rain_rate,81.8%
+bimodal_high_overpricing,18.2%
+strict_099_events_n,33
+strict_099_rain_rate,81.8%
+low_price_dry_accuracy,100.0%

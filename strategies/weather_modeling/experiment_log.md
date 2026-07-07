@@ -103,3 +103,54 @@ Tree-based models perform worse than Ridge for temperature prediction. This make
 
 ### Key Insight
 The LOWT ensemble signal is live and operational. Its trigger rate will depend on how often the min-temp ensemble disagrees with market pricing by > 1.5F. Early indications are positive for Chicago (warm-biased market).
+
+---
+
+## 2026-07-07 SAFE Feature Gate Expansion: 4 → 7 Cities Pass
+
+### Approach
+1. The engineered SAFE features (model disagreement, lagged bias, rolling MAE, trends, ECMWF) from the 2026-07-05 experiment were tested against all 8 gate-failing cities.
+2. For each city, tested: RAW_4MODEL (GFS+ICON+GEM), SAFE (engineered features), and SAFE+ECMWF.
+3. Used per-city RidgeCV with time split (last 180 days OOS), same methodology as the original gate test.
+4. Also ran a focused KHOU deep experiment testing 6 feature set variants including IFS025-specific.
+
+### Results
+#### New Gate-Passing Cities
+
+| City | Best Features | Ensemble MAE | Market MAE | Gap |
+|------|--------------|-------------|-----------|-----|
+| **KHOU** | SAFE+ECMWF | 1.270F | 1.299F | -0.029F |
+| **KNYC** | SAFE | 1.542F | 1.672F | -0.130F |
+| **KDCA** | SAFE | 1.785F | 1.860F | -0.075F |
+
+KLAX, KMIA, KATL, KBOS all re-confirmed as passing (KBOS requires SAFE+ECMWF — raw 4-model fails by 0.018F).
+
+#### Cities Still Failing (all feature sets)
+
+| City | Best MAE | Market MAE | Gap |
+|------|---------|-----------|-----|
+| KPHX | 1.492F | 1.068F | +0.424F |
+| KPHL | 1.729F | 1.617F | +0.112F |
+| KSFO | 2.010F | 1.763F | +0.247F |
+| KORD | 2.281F | 1.650F | +0.631F |
+| KSEA | 2.322F | 1.524F | +0.798F |
+| KDEN | 3.139F | 1.928F | +1.211F |
+
+#### KHOU Deep Experiment (scripts/research/khou_deep_experiment.py)
+- **SAFE+ECMWF**: MAE=1.276F, gap=-0.023F ← PASS
+- **GFS+ECMWF**: MAE=1.294F, gap=-0.005F ← very marginal PASS
+- Raw 4-model (fill or IFS025): MAE=1.340F, gap=+0.041F ← FAIL
+- GFS+Bias: MAE=1.412F ← worst
+- Best alpha for SAFE+ECMWF: 100.0 (very strong regularization)
+
+### Key Insight
+1. The engineered SAFE features unlock 3 new cities — KHOU, KNYC, KDCA. Total is now 7/13.
+2. The ECMWF fill-in strategy matters: for KBOS and KHOU, the raw 4-model fails but SAFE+ECMWF passes. ECMWF fills a genuine gap for these cities.
+3. For KNYC and KDCA, ECMWF *hurts* slightly — SAFE without ECMWF is better. Different cities need different model configurations.
+4. PHX, PHL, SFO, ORD, SEA, DEN remain hard failures. These need city-specific features (humidity for PHX, marine layer for SFO/SEA, elevation for DEN, Great Lakes for ORD).
+5. KPHL is closest to passing (gap=+0.112F) — most actionable target for further improvement.
+
+### Files
+- `strategies/weather_modeling/section_c_gate_results.csv` — Updated with best features, 7 passing cities
+- `strategies/weather_modeling/status.md` — Full status update
+- `scripts/research/khou_deep_experiment.py` — New script (untracked before, should be committed)

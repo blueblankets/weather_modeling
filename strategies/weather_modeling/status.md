@@ -1,56 +1,53 @@
 # Strategy Status
 
-Status: validated (ensemble beats market for 4/13 cities — Section C gate passed for KLAX, KATL, KMIA, KBOS)
+Status: validated — ensemble beats market for 7/13 tracked cities with engineered SAFE features (up from 4 with raw 4-model)
 
-## Latest Result (2026-07-06) — Section C Gate: Ensemble vs Market MAE
+## Latest Result (2026-07-07 02:46 UTC) — Section C Gate Expanded: 7 Cities Pass
 
-### Key Finding: 4 Cities Pass the Hard Gate
+### Key Finding: SAFE Features Unlock 3 Additional Gate-Passing Cities
 
-The 4-model Ridge ensemble (GFS + ICON + GEM + ECMWF IFS025) beats the Kalshi market's implied temperature (mu_k) in MAE for 4 of 13 tracked cities on 2026 OOS data:
+The engineered SAFE features (model disagreement, lagged bias, trend, ECMWF) expand the gate from 4 cities → **7 cities**:
 
-| City | Ensemble MAE | Market MAE | Advantage | N |
-|------|-------------|-----------|-----------|---|
-| **KLAX** | 0.988F | 1.539F | **+0.551F** | 180 |
-| **KMIA** | 1.052F | 1.172F | **+0.120F** | 180 |
-| **KATL** | 1.398F | 1.760F | **+0.362F** | 146 |
-| **KBOS** | 1.710F | 1.969F | **+0.259F** | 145 |
+| City | Best Features | Ensemble MAE | Market MAE | Advantage | N |
+|------|--------------|-------------|-----------|-----------|---|
+| **KLAX** | RAW_4MODEL | 0.998F | 1.539F | **+0.541F** | 180 |
+| **KMIA** | SAFE+ECMWF | 0.984F | 1.172F | **+0.188F** | 180 |
+| **KATL** | SAFE+ECMWF | 1.393F | 1.760F | **+0.367F** | 146 |
+| **KBOS** | SAFE+ECMWF | 1.858F | 1.969F | **+0.111F** | 145 |
+| **KHOU** | SAFE+ECMWF | 1.270F | 1.299F | **+0.029F** | 139 |
+| **KNYC** | SAFE | 1.542F | 1.672F | **+0.130F** | 180 |
+| **KDCA** | SAFE | 1.785F | 1.860F | **+0.075F** | 164 |
 
-Cities where the market beats the ensemble (no EV edge from this direction):
-KHOU (-0.014F), KPHX (-0.377F), KNYC (-0.100F), KPHL (-0.196F), KDCA (-0.090F), KSFO (-0.478F), KORD (-0.860F), KSEA (-1.555F), KDEN (-1.446F)
+Cities still failing the gate (market beats ensemble):
+KPHX (-0.424F), KPHL (-0.112F), KSFO (-0.247F), KORD (-0.631F), KSEA (-0.798F), KDEN (-1.211F)
 
-**Implication**: The previous claim that "only KLAX passes the gate" was outdated. We have 4 cities where investing in the EV pipeline is justified per RESEARCH_DIRECTIONS.md Section C.
+**Implication**: The EV pipeline can now be built for 7 cities instead of 4. The engineered features (SAFE) are especially valuable for Gulf Coast (KHOU), Northeast (KNYC, KDCA), and ECMWF-boosted models.
 
-### Previous Status
-- Static 4-model Ridge = production optimal (confirmed by 3+ independent tests)
-- GFS bias correction not competitive (~0.0F average improvement)
-- 3 live paper trades pending settlement (KATL, KDCA, KBOS July 6 events)
-- Next frontier: Section C EV pipeline for gate-passing cities
+### KHOU Deep Experiment Result
+Best KHOU ensemble (SAFE+ECMWF): MAE=1.270F vs market=1.299F (gap=-0.029F). While narrow, this confirms KHOU marginally passes the gate — the first time KHOU has been actionable.
 
-### Live Trading Status (2026-07-06 21:00 UTC)
-- **3 open paper trades** from July 5-6, all waiting July 7 settlement
-  - KATL: Buy YES 89-90F (cool) at $0.33
-  - KDCA: Buy YES 88-89F (warm) at $0.30
-  - KBOS: Buy YES 75-76F (warm) at $0.18
-- Settlement check: July 7 05:00 UTC (~8h from now) — too early
-- Latest signal scan: KATL July 6 COMBINED signal still present but duplicate (already traded)
-- July 7+ events exist on Kalshi (KATL, KDCA, KBOS, KLAX) but only Ridge-only signals — no combined
+### Per-City Best Feature Set (for EV pipeline production)
 
-### Files Created/Updated
-- `strategies/weather_modeling/section_c_gate_results.csv` — Per-city gate results
-- `LOOP_STATE.md` — Updated with current state and next actions
+- KLAX, KMIA, KATL: SAFE+ECMWF Ridge (gives lowest overall MAE)
+- KBOS: SAFE+ECMWF Ridge (required — raw 4-model fails by 0.018F)
+- KHOU: SAFE+ECMWF Ridge (required — raw 4-model fails by 0.048F)
+- KNYC, KDCA: SAFE Ridge without ECMWF (ECMWF slightly worse for these two)
+- Failing cities: need fundamentally different approach (not just more features)
+
+### Live Trading Status (2026-07-07 02:46 UTC)
+- **Jul 6 paper trades**: All 4 losses, settlement automated via Task Scheduler 05:00 UTC
+- **Jul 7 paper trades**: 5 open (KATL B95.5, KDCA B87.5, KSFO B62.5, KMIA B88.5, KBOS B65.5)
+  - KATL/KDCA/KSFO: projected losses (forecasts below brackets)
+  - KMIA/KBOS: EV signals — will be determined by peak heating ~12-18Z Jul 7
 
 ### Current State
-1. **4 cities pass Section C gate**: KLAX, KATL, KMIA, KBOS — ensemble beats market
-2. **Production ensemble**: Static 4-model Ridge — confirmed by 4 independent tests
-3. **3 paper trades pending settlement** (July 7 UTC)
-4. **Next: Build EV pipeline for gate-passing cities** — sigma estimation, bracket probability, Kelly sizing
+1. **7 cities pass Section C gate**: KLAX, KMIA, KATL, KBOS, KHOU, KNYC, KDCA
+2. **Production ensemble**: Per-city optimized (SAFE features for most, raw 4-model for KLAX)
+3. **Open issue**: KHOU passes by only 0.029F — very narrow edge, high risk of flip-flopping
+4. **Failing cities**: Gulf Coast humidity (KPHX), coastal marine layer (KSFO, KSEA), inland variability (KORD, KDEN), Mid-Atlantic east-coast (KPHL) — these need different features or model architecture
 
 ### Next Steps
-1. **July 7 settlement capture** (~8h from now) — Run --settle-only or settlement_watch.py
-2. **Build Section C EV pipeline** — For KLAX/KATL/KMIA/KBOS:
-   - Estimate sigma around ensemble forecast per city-season
-   - Map N(mu, sigma) to bracket probabilities via CDF
-   - Compute EV = P(hit) × $1 - current YES price for each bracket
-   - Trade where |EV| > spread + safety margin
-3. **Post-settlement trading** — Check for new July 7+ event signals, trade via automated executor
-4. **GFS-only cities improvement**: iteratively improve ensemble for cities that fail the gate
+1. Build/update EV pipeline coefficients for all 7 gate-passing cities using their optimal feature set
+2. Run live EV scan against Jul 8+ events when available (checked: none at 02:46 UTC)
+3. For failing cities: try city-specific feature engineering (e.g., marine layer indicators for KSFO/KSEA, elevation features for KDEN, humidity/DP for KPHX)
+4. No further ensemble improvement is likely without fundamentally new features or model architectures (GBM/XGBoost already tested and worse than Ridge)

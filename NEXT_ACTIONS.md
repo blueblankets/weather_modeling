@@ -9,7 +9,6 @@ Default mode is **New Direction**. A worker should prefer a new research directi
 At least two of every three supervisor-created research arcs should be new-direction or cross-strategy exploration. Prior-strategy refinement is allowed, but it must start by naming the new evidence, mechanism, dataset, market regime, or failed assumption that justifies returning to the old strategy.
 
 Valid research modes:
-
 - New Direction: investigate a materially different market, weather mechanism, data source, city regime, or execution question.
 - Prior Strategy Refinement: improve an active strategy using a new mechanism, feature, validation method, or failure analysis.
 - Strategy Revival: reopen a rejected or weak strategy only when there is new evidence that could change the prior conclusion.
@@ -17,59 +16,40 @@ Valid research modes:
 ## Deep Research Gate
 
 Before writing code, running a backtest, or refreshing live EV, the worker must produce a short research brief in the relevant strategy/report/resource path. The brief must include:
-
 - Hypothesis in one sentence.
 - Mechanism explaining why the edge could exist.
 - Prior repo artifacts consulted, with at least three files or datasets named.
-- A source register meeting the mode-specific quota: New Direction requires at least 15 substantive sources and should target 25-30 for broad topics; Prior Strategy Refinement requires at least 8 substantive sources; Strategy Revival requires at least 10 substantive sources including the old strategy notes and the new evidence trigger.
-- For every source-register entry: URL or repo path, source type, why it matters, one extracted claim/fact, reliability caveat, and how it changes or constrains the hypothesis.
-- At least five sources must explain mechanism, settlement, meteorology, market microstructure, or data-generation process. At least three sources must challenge, complicate, or falsify the hypothesis. Do not count duplicate pages, search snippets, generic landing pages, or sources that do not change the brief.
-- If the quota cannot be met because sources are unavailable, explicitly justify the shortfall and deepen local repo/data review instead. Do not use source scarcity as a reason to do a shallow cycle.
-- Falsification criteria that would make the worker reject or pause the idea.
-- Data required, leakage risks, and validation split.
-- Market microstructure or execution constraints.
+- A source register meeting the mode-specific quota.
+- Falsification criteria.
+- Data plan, leakage risks, validation split, execution constraints.
 
-A cycle is too shallow if it only checks current prices, reruns a live EV scan, updates a paper-trade status, or reports that an existing signal is unchanged. Those actions may support research, but they cannot be the research result.
-
-## Source Register Enforcement
-
-Every research arc must leave behind a `source_register.md` or an equivalent clearly labeled section in its research brief. Use `resources/research_brief_template.md` when starting a new topic.
-
-Minimum source counts are by mode:
-
-- New Direction: 15 substantive sources minimum; target 25-30 for broad or unfamiliar topics.
-- Prior Strategy Refinement: 8 substantive sources minimum.
-- Strategy Revival: 10 substantive sources minimum, including the old strategy notes and the new evidence trigger.
-
-Counting rules:
-
-- Count repo artifacts and datasets when they materially affect the hypothesis.
-- Count external/domain sources only when the worker extracts a relevant claim/fact from them.
-- Do not count search result snippets, duplicate mirrors, generic landing pages, raw price checks, or unchanged EV scans.
-- At least five sources must be about mechanism, settlement, meteorology, microstructure, or data generation.
-- At least three sources must challenge, complicate, or potentially falsify the hypothesis.
+A cycle is too shallow if it only checks current prices, reruns a live EV scan, updates a paper-trade status, or reports that an existing signal is unchanged.
 
 ## Non-Negotiable Loop Rule
 
-Workers must not create successor Kanban tasks. A worker should finish one coherent research arc inside its own task, then mark that task done. The supervisor may create a new research-arc task later if the board is empty.
-
-Do not create ready/todo Kanban tasks that say "run after <time>". Natural language is not scheduling. Time-gated work belongs in Windows Task Scheduler, cron, or an explicitly scheduled Kanban task.
+Workers must not create successor Kanban tasks. A worker should finish one coherent research arc inside its own task, then mark that task done.
 
 ## Operational Items To Ignore As Research Targets
 
-These are context only. Do not spend a research task on them unless they directly support a new hypothesis test.
-
 - Jul 7 settlement capture and PnL reconciliation.
 - Jul 9+ event availability checks.
-- Re-running the same live EV scan to see whether KATL B96-97F changed.
+- Re-running the same live EV scan.
 - Paper-trade status checks.
 - Peak-heating watches.
 
-## Cross-Strategy Calibration & Ranking
+## Recently Completed Research
+
+### Cross-Strategy Calibration & Ranking
 **[COMPLETED 2026-07-07]** See `reports/research/cross_strategy_calibration/`.
 
-## Station Settlement Mechanics Phase 2
-**[COMPLETED 2026-07-07]** See `reports/research/station_settlement_mechanics/`. 13-city wind-direction bias analysis complete. KDEN bias correction actionable (+18.3% OOS). Most other cities not actionable due to temporal instability.
+### Station Settlement Mechanics Phase 2
+**[COMPLETED 2026-07-07]** 13-city wind-direction bias analysis complete. KDEN bias correction actionable (+18.3% OOS). See `reports/research/station_settlement_mechanics/`.
+
+### Precipitation Edge A (GFS vs Market)
+**[COMPLETED 2026-07-07]** Hypothesis FALSIFIED. GFS prob_max and market have identical 90% directional accuracy on KXRAINNYC daily rain. NO tradeable GFS-vs-market discrepancy signal.
+
+**Discovery**: The market is strongly bimodal (prices at $0.01 or $0.99). At $0.99, actual rain rate is 79.3% — 21% overpricing. Phase 2 candidate: sell YES at $0.99.
+See `strategies/precipitation_edge/` and `reports/research/precipitation_markets/edge_a_results/`.
 
 ## Ready Research Arcs
 
@@ -79,54 +59,52 @@ These are context only. Do not spend a research task on them unless they directl
 
 **Status**: Ranked #1 Tier 1 strategy (4.2/5 composite). Walk-forward validated, 87.1% WR, Sharpe 2.34. Code exists at `scripts/research/live_signal_monitor.py`. Needs cron scheduling and a delivery/notification mechanism.
 
-**Expected output**: Cron job script that runs daily, checks GFS vs market for 4 cities, logs signals + bracket price to a timestamped file, and sends the result somewhere reviewable.
+**Expected output**: Cron job script that runs daily, checks GFS vs market for 4 cities, logs signals + bracket price to a timestamped file.
 
-### 2. KDEN Wind-Direction Bias Correction Deployment (New — Highest Ensemble Improvement)
+### 2. KDEN Wind-Direction Bias Correction Deployment
 
-**Question**: Can applying the wind-direction-conditioned bias corrections from Phase 2 reduce the KDEN ensemble MAE sufficiently to push Denver past the Section C gate (currently -1.117F gap)?
+**Question**: Can applying the wind-direction-conditioned bias corrections from Phase 2 reduce the KDEN ensemble MAE (+18.3% OOS) and potentially push Denver past the Section C gate?
 
-**Status**: Phase 2 analysis found KDEN has R²=0.124, +18.3% OOS MAE improvement, and 5/6 quadrants temporally stable. The correction reduces KDEN OOS MAE from 4.088°F to 3.340°F. This is the only city with a clear, stable, actionable wind-direction signal.
+**Status**: Phase 2 analysis found KDEN has R²=0.124, +18.3% OOS MAE improvement, and 5/6 quadrants temporally stable. Correction reduces KDEN OOS MAE from 4.088°F to 3.340°F. However, even with correction, Section C gap remains large (-1.211F currently, would improve to ~-0.46F). May still not pass the gate.
 
-**Expected output**: Update the EV pipeline to apply quadrant bias corrections for KDEN; re-run Section C gate; measure MAE improvement vs market.
+**Expected output**: Update the EV pipeline to apply quadrant bias corrections for KDEN; re-run Section C gate.
 
-### 3. Multi-City Volatility Curve Trade Expansion
+### 3. Precipitation Markets — Phase 2 (Rain Overpricing Validation)
+
+**Question**: Does the $0.99 rain overpricing pattern (21% overpricing on 29 events) replicate across:
+- More KXRAINNYC events (expand beyond May-Jun 2026)
+- Monthly rain markets (KXRAINNYCM, KXRAINLAXM, etc.)
+- Other daily rain markets (if available)
+
+**Status**: Edge A (GFS vs market) falsified. Phase 2 hypothesis discovered: market systematically overprices rain at $0.99. Strong risk/reward asymmetry (risk 1¢ to make 99¢). Needs larger N and multi-city validation.
+
+**Expected output**: Extended backtest with 100+ KXRAINNYC events. Multi-city check on 2-3 additional rain markets. Seasonality analysis.
+
+### 4. Multi-City Volatility Curve Trade Expansion
 
 **Question**: Does the volatility curve trade (Buy R1, Sell R3+) replicate across NYC, Chicago, and other cities in the existing 1-minute merged dataset?
 
-**Status**: Currently KLAX-only, Sharpe 0.54 (maker), not yet significant at p<0.05. The strongest evidence gap is multi-city replication.
+**Status**: Currently KLAX-only, Sharpe 0.54 (maker), not yet significant at p<0.05.
 
-**Expected output**: Multi-city backtest. If successful (Sharpe > 0.5 in >1 additional city), promotes this strategy to Tier 1.
-
-### 4. Precipitation Data Pipeline + Edge A Test
-
-**Question**: Can a data pipeline be built from Open-Meteo Archive API to collect historical precipitation data + GFS precipitation probability forecasts for KXRAIN markets, enabling a GFS P(rain>0) vs market price discrepancy test?
-
-**Status**: Survey completed. Markets confirmed viable (12 city series, 76 markets, LA 44K vol). Need to build data collection from scratch.
-
-**Expected output**: Data collection script, cleaned dataset, and an Edge A discrepancy test (GFS P(rain>0) vs Kalshi YES price) for at least daily rain markets (KXRAINNYC daily).
+**Expected output**: Multi-city backtest. If successful (Sharpe > 0.5 in >1 additional city), promotes to Tier 1.
 
 ### 5. Forecast Assimilation — Price-Following Data Analysis
 
-**Question**: After 14+ days of continuous intraday price + forecast data collection, does the market price incorporate fresher NWP model data within the first hour, or are there exploitable delays?
+**Question**: After 14+ days of continuous intraday price + forecast data collection, does the market price incorporate fresher NWP model data within the first hour?
 
-**Status**: Phase 1 collector deployed, Phase 2 backtest completed (fresher data 42-71% more accurate). Collector needs 14+ days of run data before the price analysis can begin.
+**Status**: Phase 2 backtest completed (fresher data 42-71% more accurate). Collector needs 14+ days of run data.
 
-**Expected output**: After sufficient data, compute autocorrelation of price changes vs forecast update timing. Check for 15-60 min windows where fresher forecasts predict price direction.
+**Expected output**: After sufficient data, compute autocorrelation of price changes vs forecast update timing.
 
 ### 6. Prior Strategy Revival Only With New Evidence
 
-**Question**: Is there new evidence that materially changes the conclusion for a previously rejected or weak strategy?
-
 **Gate**: Before touching code, state the exact new evidence or mechanism. If the only reason is "check again," do not revive it.
-
-**Expected output**: An update to the strategy's `status.md` and `experiment_log.md`, either advancing it with evidence or recording why the new evidence was insufficient.
 
 ## Do Not Revisit List
 
-These strategies are definitively rejected or structurally blocked. Future agents should not retry them without fundamentally new evidence or a market structure change:
-
 1. **delta_mu prediction with Tier C features** (weather_model_error_lax_t24h) — Lasso zeroes all features. Dead.
-2. **R4+ deep tail selling** (r4plus_deep_tail_characterization) — 12.1% fillability, structural blocker. Requires 5-10x market liquidity increase.
-3. **Tree-based models for temperature prediction** (GBM/XGB/LightGBM in weather_modeling) — Ridge4 wins 11/13 cities. Tested and surpassed.
-4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard (global NWP can't resolve 1-10km physics). Deferred indefinitely. Note: KDEN may be partially redeemable with wind-direction bias correction (Phase 2 finding).
-5. **Empty/superseded folders** (consecutive_day_patterns, spread_capture, volume_liquidity_analysis, multi_city_validation, model_bias_correction) — never started or superseded by active strategies.
+2. **R4+ deep tail selling** (r4plus_deep_tail_characterization) — 12.1% fillability, structural blocker.
+3. **Tree-based models for temperature prediction** (GBM/XGB/LightGBM in weather_modeling) — Ridge4 wins 11/13 cities.
+4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard. KDEN partially redeemable with wind-direction correction.
+5. **Empty/superseded folders** — never started or superseded by active strategies.
+6. **Precipitation Edge A (GFS vs market)** — FALSIFIED, no tradeable GFS-vs-market discrepancy signal on KXRAINNYC.

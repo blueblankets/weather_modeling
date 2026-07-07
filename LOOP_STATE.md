@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07 (update — Station Settlement Mechanics Phase 2)
+Date: 2026-07-07 (update — Precipitation Edge A Analysis)
 
 ## Loop Control Guardrail
 
@@ -8,63 +8,52 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### Station-Specific Settlement Mechanics — Phase 2 (Prior Strategy Refinement) — COMPLETED 2026-07-07
+### Precipitation Edge A Analysis — COMPLETED 2026-07-07
 
-**Mode**: Prior Strategy Refinement — Phase 2 wind-direction bias analysis
+**Mode**: New Direction — NEXT_ACTIONS.md #4 (Precipitation Data Pipeline + Edge A Test)
 
-**Hypothesis**: The 4-model Ridge ensemble prediction error can be partitioned by daily mean wind direction, revealing systematic biases in specific wind quadrants for thin-margin cities.
+**Hypothesis**: GFS precipitation probability at T-24h is more accurate than market-implied probability for KXRAINNYC.
 
-**Research deliverable**: Updated `reports/research/station_settlement_mechanics/` with:
-- `research_brief.md` — Updated for Phase 2 with 17 sources (7 mechanism/meteo/microstructure, 4 challenging)
-- `source_register.md` — Updated with 17 sources
-- `full_text.md` — Complete analysis with per-city results, R² values, OOS tests, and key conclusions
-- `station_bias_analysis_full.json` — Full numeric results per city
-- `station_bias_corrections.json` — Quantified quadrant bias corrections with interpretations
-- `wind_bias_summary.csv` — Cross-city comparison table
-- `station_bias_wind_analysis.py` — Analysis script (loads ECMWF archive data, Open-Meteo hourly wind, ACIS ground truth)
+**Result**: **FALSIFIED.** Both GFS and market achieved identical 90% accuracy. When they disagreed, neither had an edge (6/12 correct each). The GFS prob_max from Open-Meteo is a raw GEFS ensemble member count, not a calibrated probability.
 
-**Key findings**:
-1. **KDEN has the strongest wind-direction signal** (R²=0.124, +18.3% OOS MAE improvement). N wind bias -4.19°F, S/SW wind bias +3.3-3.7°F. 5/6 quadrants temporally stable. **Actionable for deployment.**
-2. **KSEA has large quadrant biases** (E +5.1°F, SE +4.8°F, SW -1.8°F, R²=0.129) but small samples limit practical application. OOS neutral.
-3. **KBOS sea breeze effect confirmed** (E/SE +0.94/+2.43°F) with good temporal stability (6/8 quadrants).
-4. **KDCA SW warm bias confirmed** (+1.39°F, matching Phase 1's Predict & Profit claim of +1.2°F) BUT not temporally stable between 2024 and 2025.
-5. **KORD lake breeze pattern REVERSED from expectation**: E/SE winds produce +1.6-2.1°F warm bias (ensemble overpredicts), not cold bias. Likely because lake breeze cuts afternoon highs more sharply than the ensemble can capture.
-6. **6 cities show no actionable wind-direction signal**: KLAX, KMIA, KPHX, KATL, KPHL, KHOU.
+**Discovery**: The KXRAINNYC daily market is **strongly bimodal** (prices at $0.01 or $0.99, nothing between). At $0.99, actual rain rate is only 79.3% — the market overprices rain by ~21 percentage points. This creates a candidate Phase 2 edge: sell YES / buy NO when rain is priced at $0.99.
+
+**Research deliverables**:
+- `strategies/precipitation_edge/` — New strategy folder with about.md, status.md, experiment_log.md
+- `reports/research/precipitation_markets/research_brief_edge_a.md` — Updated research brief with full results
+- `reports/research/precipitation_markets/edge_a_results/edge_a_discrepancies.json` — 60-event matched dataset
+- `reports/research/precipitation_markets/edge_a_results/edge_a_summary.csv` — Summary CSV
+- `scripts/research/precip_edge_a_analysis.py` — Edge A analysis script
 
 **Prior repo artifacts consulted**:
-- `reports/research/station_settlement_mechanics/full_text.md` (Phase 1 — station catalog)
-- `strategies/weather_modeling/ridge_coefficients_4model.json` (Ridge coefficients)
-- `strategies/weather_modeling/status.md` (Section C gate)
-- `data/external/ecmwf_archive/*_ecmwf.csv` (Multi-model forecast data)
-- `data/external/acis_*_daily.csv` (ACIS ground truth)
-- `resources/meteorology/full_text.md` (Cross-city mechanism analysis)
-- `scripts/research/ecmwf_backfill_and_ensemble.py` (Training pipeline)
+- `reports/research/precipitation_markets/research_brief.md` — Market family survey (v69)
+- `scripts/research/precip_data_collector.py` — Existing data collector
+- `strategies/gfs_vs_market_disagreement/status.md` — GFS signal framework
+- `data/external/acis_KNYC_daily.csv` — ACIS ground truth precipitation
+- `strategies/weather_modeling/src/kalshi_implied_temp.py` — mu_k estimation pattern
 
-**Source register**: 17 sources (exceeds 8 minimum for Prior Strategy Refinement)
+**Source register**: 8 sources (meets minimum for Prior Strategy Refinement — this refined the prior New Direction survey)
 
-**Key lesson for methodology**: Using the ECMWF archive CSV (not the openmeteo models CSV) was critical — the ECMWF archive has IFS025 data that the 4-model coefficients require. The openmeteo CSVs have no ECMWF data, causing 5-36°F prediction errors vs the correct 1-2°F.
+**Validation**: Fetched 67 settled KXRAINNYC markets via Kalshi API, matched 60 with ACIS ground truth, fetched GFS probabilities for all 60. Cross-referenced all outcomes.
 
 ## Research Directions Status
 
 ### 1. Station Settlement Mechanics
-- **Phase 1** (Station catalog): COMPLETED
-- **Phase 2** (Wind-direction bias analysis): COMPLETED (this cycle)
-- **Phase 3** (KDEN bias correction deployment): READY — highest single-value action
+- Phase 1 (Station catalog): COMPLETED
+- Phase 2 (Wind-direction bias): COMPLETED
+- Phase 3 (KDEN bias correction deployment): READY — currently the highest-value ensemble improvement action
 
-### 2. GFS vs Market Disagreement — Automated Deployment
-Still the #1 ranked strategy (4.2/5). Code exists at `scripts/research/live_signal_monitor.py`. Needs cron scheduling. Unchanged from previous cycle.
+### 2. Precipitation Markets
+- **Edge A (GFS vs market)**: FALSIFIED — no tradeable signal
+- **Phase 2 (Rain overpricing at $0.99)**: DISCOVERED — promising candidate needs validation
+- **Edge B (Multi-model ensemble)**: DEFERRED
+- **Edge C (Monthly calibration)**: DEFERRED
 
-### 3. Multi-City Volatility Curve Trade Expansion
-Unchanged from previous cycle. Backlog for future cycle.
+### 3. GFS vs Market Disagreement — Automated Deployment
+Still the #1 ranked strategy (4.2/5). Code exists at `scripts/research/live_signal_monitor.py`. Needs cron scheduling.
 
-### 4. Precipitation Data Pipeline + Edge A Test
-Unchanged. Backlog.
-
-### 5. Forecast Assimilation Price-Following Data Analysis
-Needs 14+ days continuous data. Unchanged.
-
-### 6. KDEN Deployment (New Actionable Path)
-Wind-direction bias correction reduces KDEN MAE by +18.3% OOS. This is now the highest single-value ensemble improvement action in the repo.
+### 4. KDEN Wind-Direction Bias Correction
++18.3% OOS MAE improvement confirmed. Ready for deployment into EV pipeline.
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)

@@ -24,6 +24,41 @@ When uncertain, make a conservative assumption, document it in the relevant `ass
 
 Do not end a work cycle just because one experiment failed. If a strategy fails, document it, commit the result, return to the research loop, and continue.
 
+### Value Principle: Do Thinking Work, Not Monitoring
+
+You are the brain of the operation. Your time is valuable because you
+can reason, design experiments, interpret results, and make decisions.
+**Do not spend your cycles running scripts that a cron job could run.**
+
+Concrete rules:
+- **Operational monitoring is not research.** If a task involves
+  polling an API, checking a timer, watching for settlements, or
+  waiting for a condition — write a script and schedule it as a
+  cron job (or a background process). Do not stay alive doing
+  the monitoring yourself.
+- **Build it once, then automate it.** If you find yourself doing
+  the same API call, report, or check more than twice in a session,
+  stop and write a script that does it. Then schedule it and move on.
+- **Block / needs_input is for research blockers, not timers.**
+  If your only reason to block is "waiting for time X," you should
+  have written a cron job instead. A blocked task with "too early"
+  is a sign you should have automated the wait.
+- **The supervisor is not a timer.** If the supervisor keeps
+  re-dispatching a task that correctly identifies "too early,"
+  the task is fundamentally wrong — the agent should have automated
+  the check and completed.
+
+Examples of waste vs. good:
+| Waste (agent monitors) | Good (agent automates) |
+|---|---|
+| Polling API every 5 min for settlement | Write settlement_watch.py, cron it |
+| Checking forecast every cycle | Write forecast_scanner.py, cron it |
+| Re-checking same EV signals | Write once, cache results |
+| Watching for new events | Write scan script, check once per cycle |
+
+Exception: If you are *debugging* a script or *validating* that a
+new automation works, a few manual rounds are fine. Then cron it.
+
 Use these files as loop memory:
 
 - `LOOP_STATE.md`

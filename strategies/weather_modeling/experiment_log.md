@@ -316,4 +316,39 @@ All 3 failing cities share a common failure mode: relevant physics operates at 1
 - `scripts/research/kphl_data_extension_experiment.py` — Data-extension experiment
 - `LOOP_STATE.md` — Updated research direction status
 - `NEXT_ACTIONS.md` — Direction #4 marked completed
-- `resources/market_mechanics/failing_cities_diagnosis.md` — Updated with experiment results
+|- `resources/market_mechanics/failing_cities_diagnosis.md` — Updated with experiment results
+
+---
+
+## 2026-07-07 Cross-Strategy Calibration And Ranking (New Direction, NEXT_ACTIONS.md #8)
+
+### Mode
+New Direction — Cross-Strategy Calibration And Ranking
+
+### Hypothesis
+The project's ~20 strategy folders and ~18 research reports have varying statistical confidence, economic viability, and operational readiness. A structured comparison will surface the true best candidate for deployment.
+
+### Approach
+1. Read all 20 strategy status files, 18 research reports, and 4 resource docs
+2. Normalize metrics: apply correct Kalshi fee schedule, fillability penalties, sample-size corrections
+3. Score each strategy on 6 dimensions (statistical confidence, economic viability, liquidity, operational readiness, mechanism strength, diversification value)
+4. Build a decision framework for future research cycles
+
+### Key Findings
+
+**Ranked Tier 1 (ready for paper trading):**
+1. GFS vs market disagreement (4.2/5) — walk-forward validated, 87.1% WR, Sharpe 2.34
+2. Cross-city R3 low-vol selling (3.9/5) — Sharpe 4.97, 1,356 trades, 20 cities
+3. LOWT inside-spread market making (3.7/5) — +$0.425/trade, 82.3% WR
+
+**Only 3 genuinely independent signal families**: Directional (temperature vs market), Calibration (distribution width), Market Making (spread capture).
+
+**Fillability is the largest PnL distortion**: R4+ deep tail raw PnL ($60.15) is 8x fill-adjusted ($7.30).
+
+**Five strategies definitively rejected**: delta_mu prediction, R4+ deep tail (structural), and 3 empty folders.
+
+### Files Created
+- `reports/research/cross_strategy_calibration/research_brief.md` — Full brief (28 sources)
+- `reports/research/cross_strategy_calibration/source_register.md` — 28 categorized sources
+- `reports/research/cross_strategy_calibration/full_text.md` — Complete ranking table, PnL normalization, decision framework
+- LOOP_STATE.md, NEXT_ACTIONS.md updated

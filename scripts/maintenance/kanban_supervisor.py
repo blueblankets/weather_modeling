@@ -30,7 +30,10 @@ CONTINUATION_BODY = """Read MASTER_PROMPT.md, LOOP_STATE.md, RESEARCH_DIRECTIONS
 
 Do not ask the user for ordinary research, implementation, naming, prioritization, or next-step decisions. Block only for missing API credentials, live trading authorization, destructive actions, or three repeated unrecoverable failures.
 
-MANDATORY LOOP HANDOFF: before marking this task done, create at least one concrete successor kanban task for the next research cycle with updated context reflecting what was just done and what the next cycle should tackle. Include the successor task ID in completion metadata/verified_cards. If no valid successor exists, block the task instead and explain the blocker."""
+MANDATORY LOOP HANDOFF: before marking this task done, create at least one concrete successor kanban task for the next research cycle with updated context reflecting what was just done and what the next cycle should tackle. Include the successor task ID in completion metadata/verified_cards. If no valid successor exists, block the task instead and explain the blocker.
+
+VALUE PRINCIPLE - Do thinking work, not monitoring:
+You are the brain of the operation. Do not spend your cycles running scripts that a cron job could run. If your task involves polling an API, checking a timer, watching for settlements, or waiting for a condition - write a script, schedule it as a cron job or background process, and COMPLETE your task. Do not block on timers. Block is for research blockers, not waiting for a future time. If you block with "too early, waiting for X", that is a sign you should have automated the wait instead. See MASTER_PROMPT.md for details and examples."""
 
 def run_hermes(args):
     """Run a hermes command and return the output."""

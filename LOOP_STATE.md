@@ -1,26 +1,27 @@
 # Loop State
 
-Date: 2026-07-07 (update 43 — 03:05 UTC)
+Date: 2026-07-07 (update 44 — 03:10 UTC)
 
 ## Current Objective
 
-**v43 cycle: Jul 7 peak heating pre-check + EV scan + price check. No Jul 8+ events found. Jul 6 settlement task scheduled at 05:00 UTC Jul 7 (~2h away). Running market prices show KATL and KMIA positive unrealized PnL.**
+**v44 cycle: Built Jul 7 peak heating auto-monitor, adverse selection analysis tool for market making, and external weather fetcher for failing cities. Failing cities experiment re-confirmed — no progress without external data. Market making Phase 1 shows promising early signals (76% projected WR, 89% actual exit PnL positive). Next cycle should run Jul 7 peak heating analysis on collected data, then tackle KPHX/KSFO/KSEA with NWS hourly data or move to market making Phase 2.**
 
 ### Timing
-03:05 UTC Jul 7 — ~2h to Jul 6 trade settlement (~05:00 UTC Jul 7),
-~26h to Jul 7 trade settlement (~05:00 UTC Jul 8).
+03:10 UTC Jul 7 — ~2h to Jul 6 settlement (~05:00 UTC),
+~26h to Jul 7 settlement (~05:00 UTC Jul 8).
 
 ## Settlement Schedule
 
-| Event Date | Settlement Time | Positions | Status |
-|---|---|---|---|
-| Jul 6 | ~05:00 UTC Jul 7 (in ~2h) | KATL B89.5, KDCA B88.5, KBOS B75.5, KDEN B98.5 | All LOSSES confirmed. Bid=0.000 today. Automated settlement via Windows Task Scheduler (`\HermesAgent\HermesAgent_Jul6Settlement`) — trigger set for 2026-07-06T05:00:00-07:00 but hasn't fired yet (StartWhenAvailable enabled). Manual check recommended if not settled by 06:00 UTC. |
-| Jul 7 | ~05:00 UTC Jul 8 | KATL B95.5, KDCA B87.5, KSFO B62.5, KBOS B65.5, KMIA B88.5 | Trade day TODAY (Jul 7). Peak heating ~12-18Z (09:00-15:00 UTC). |
+|| Event Date | Settlement Time | Positions | Status |
+|---|---|---|---|---|
+|| Jul 6 | ~05:00 UTC Jul 7 (in ~2h) | KATL B89.5, KDCA B88.5, KBOS B75.5, KDEN B98.5 | All LOSSES confirmed. Bid=0.000 today. Automated settlement via Windows Task Scheduler (`\HermesAgent\HermesAgent_Jul6Settlement`) — trigger set for 2026-07-06T05:00:00-07:00. Manual check at ~05:00 UTC. |
+|| Jul 7 | ~05:00 UTC Jul 8 | KATL B95.5, KDCA B87.5, KSFO B62.5, KBOS B65.5, KMIA B88.5 | Trade day TODAY. Peak heating ~12-18Z (05:00-11:00 PDT). Auto-monitor scheduled. |
 
 ## Automated Tasks
 
-- **Jul 6 settlement**: Windows Task Scheduler `\HermesAgent\HermesAgent_Jul6Settlement` — trigger set for Jul 6 05:00 PDT. May need manual check at ~05:00 UTC if it hasn't fired.
-- **Jul 7 peak temp check**: ~12-18Z Jul 7 (~09:00-15:00 UTC). Not yet due (~6h away).
+- **Jul 6 settlement**: Windows Task Scheduler `\HermesAgent\HermesAgent_Jul6Settlement` — trigger set for Jul 6 05:00 PDT (~12:00 UTC). Check at ~05:00 UTC if still pending.
+- **Jul 7 peak temp auto-monitor**: `scripts/research/jul7_peak_heating_check.py` — run manually or schedule via Hermes cron (`scripts/maintenance/create_jul7_cron.py`). Checks NWS actuals for all 5 open positions.
+- **Market making data collection**: Run `market_making_simulator.py` for continuous fill tracking.
 
 ## Jul 7 Live Price Check (03:04 UTC)
 
@@ -79,11 +80,36 @@ Jul 6 positions (settled, at 0.005¢ each): KATL B89.5, KDCA B88.5, KBOS B75.5, 
 ## Portfolio Summary
 - **Total cost basis**: $1.305 across 9 positions (4 Jul 6 + 5 Jul 7)
 - **Jul 6 trades**: All LOSSES = -$0.86 realized (settlement pending)
-- **Jul 7 trades**: Current market value = $0.485, cost = $0.445, unrealized PnL = +$0.040
-- **Total portfolio (all positions)**: value = $0.505, cost = $1.305, total PnL = -$0.800
+| **Jul 7 trades**: Current market value = $0.485, cost = $0.445, unrealized PnL = +$0.040
+| **Total portfolio (all positions)**: value = $0.505, cost = $1.305, total PnL = -$0.800
+
+## v44 Cycle Completed (03:10 UTC Jul 7)
+
+### What was done
+1. **EV pipeline scan**: Confirmed no Jul 8+ events (only Jul 7 events for all 16 cities).
+2. **Failing cities re-test**: Ran `failing_cities_expanded_features.py` for all 6 gate-failing cities. Results unchanged — KSFO closest at +0.076F but none pass.
+3. **External weather fetcher**: Built `scripts/research/fetch_external_weather_variables.py` for ACIS extra variables (avgt, wspd, wdir, rh). Hit ACIS API limit — ACIS Daily Summary does NOT support wind/humidity elements. Need different data source (NWS hourly obs, NOAA ISD).
+4. **Jul 7 peak heating monitor**: Built `scripts/research/jul7_peak_heating_check.py` — checks NWS API for actual temps vs all 5 open positions. Initial reading at 03:08Z: KBOS already 66.2F (above B65.5 bracket), others well below brackets (pre-dawn).
+5. **Market making adverse selection analysis**: Built `scripts/research/market_making_adverse_selection.py`. Early results on 273 observations / 66 fills: **76% projected WR, 89% actual exit PnL positive** — very promising. Low adverse selection signal (mean spread narrowed by 53.8 bps after fill).
+6. **Cron/scheduler**: Created `scripts/maintenance/schedule_jul7_checks.py` and `scripts/maintenance/create_jul7_cron.py` for automated checks.
+
+### Files created/modified
+- `scripts/research/jul7_peak_heating_check.py` — NWS actuals check for all 5 Jul 7 positions
+- `scripts/research/fetch_external_weather_variables.py` — ACIS extra variables fetcher (blocked: ACIS daily doesn't have wind/humidity)
+- `scripts/research/market_making_adverse_selection.py` — adverse selection analysis from fill tracking data
+- `scripts/maintenance/schedule_jul7_checks.py` — check scheduler
+- `scripts/maintenance/create_jul7_cron.py` — Hermes cron job creator
+- `LOOP_STATE.md` — updated
+
+### Known issues
+- KBOS overnight min already 66.2F at 03Z — B65.5 bracket may be in trouble if daily max exceeds 65.5F
+- ACIS daily data doesn't support wind/humidity for failing cities — need NOAA ISD, NWS hourly, or HRRR model data
+- Market making fill tracking data still sparse (273 obs) — need continuous collection for Phase 1 validation
+- No Jul 8+ market events yet
 
 ## Next Steps
-1. **~05:00 UTC Jul 7** — Settlement capture for Jul 6 trades (Windows Task Scheduler)
-2. **Jul 7 peak heating (~12-18Z / 08:00-14:00 EDT)** — Check NWS actuals for KATL/KDCA/KSFO/KMIA/KBOS
-3. **Jul 8+ events** — Check again tomorrow; none exist today
-4. **Failing cities round 2** — Next research direction: try external humidity/wind data from ACIS or NWS for coastal cities (KSFO marine layer, KSEA Puget Sound) or KPHX humidity. This is the highest-ROI research item given KSFO is within 0.076F of passing the gate.
+1. **~05:00 UTC Jul 7** — Settlement capture for Jul 6 trades (Windows Task Scheduler). Verify manually.
+2. **Jul 7 peak heating (~12-18Z)** — Run `jul7_peak_heating_check.py` to check actuals. KBOS at risk.
+3. **Jul 8+ events** — Check again tomorrow; none exist today.
+4. **Failing cities round 3** — Next direction: fetch NWS hourly observations (temperature + humidity + wind) via `api.weather.gov/stations/{icao}/observations`. This is the highest-ROI: KSFO within 0.076F with only temperature features — marine layer humidity/wind data is the missing piece.
+5. **Market making Phase 1** — Start continuous data collection via `market_making_simulator.py --all --rounds 4000 --delay 30`. After 500+ fills, re-run adverse selection analysis. If still favorable (WR>70%, adverse selection <30%), proceed to Phase 2 (live tiny).

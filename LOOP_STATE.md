@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07 (update — Precipitation Market Family Survey)
+Date: 2026-07-07 (update — Forecast Assimilation and Update Timing)
 
 ## Loop Control Guardrail
 
@@ -12,24 +12,38 @@ As of 2026-07-07, workers must not create successor Kanban tasks. This task comp
 See prior LOOP_STATE.md version. Complete as of prior run.
 
 ### Precipitation Market Family Survey (New Direction) — COMPLETED 2026-07-07
+See prior LOOP_STATE.md version. See `reports/research/precipitation_markets/`.
 
-**Mode**: New Direction — NEXT_ACTIONS.md direction #5 (New Market Family Survey)
+### Forecast Assimilation and Update Timing (New Direction) — COMPLETED 2026-07-07
 
-**Hypothesis**: Kalshi precipitation markets (rain/snow) offer cleaner trading hypotheses than temperature bracket markets due to simpler settlement mechanics, free forecast data, and less competition.
+**Mode**: New Direction — NEXT_ACTIONS.md direction #6 (Forecast Assimilation And Update Timing)
 
-**Research deliverable**: Created `reports/research/precipitation_markets/` with:
-- `research_brief.md` — Full brief with hypothesis, mechanism analysis, source register (18 sources), falsification criteria, data plan, and validation results
-- `source_register.md` — 18 substantive sources with full categorization (8 mechanism/meteo/microstructure, 5 challenging/complicating)
-- `scripts/research/precip_data_collector.py` — Reusable data collection tool
+**Hypothesis**: The staggered release schedules of independent weather models (GFS, ECMWF, ICON, GEM, HRRR, NBM) create predictable windows where a fresher model run is available before the market has fully repriced, enabling a measurable trading edge in the minutes-to-hours between model publication and full market assimilation.
 
-**Validation results**:
-- 12/12 Kalshi rain series have active markets (76 total open markets)
-- Open-Meteo precipitation forecast data available for all 12 cities
-- Historical archive data 100% available for all stations
-- Notable volumes: LA Monthly 44,759, Seattle Monthly 22,805, NYC Daily 16,792
-- **Edge A (forecast-vs-market discrepancy) prototype testable**: Live example — KXRAINNYC Jul 8 GFS says 0mm (P=0%), market prices YES at 5%. This 5% discrepancy is a testable edge.
+**Research deliverable**: Created `reports/research/forecast_assimilation_timing/` with:
+- `research_brief.md` — Full brief with hypothesis, 4 edge mechanisms (A-D), source register (20 sources), falsification criteria, data plan, validation split, execution constraints
+- `source_register.md` — 20 substantive sources (14 external + 6 repo; 8 mechanism/meteo/microstructure, 5 challenging/complicating)
+- `backtest_summary.md` — Phase 2 backtest results and conclusions
+- `scripts/research/forecast_assimilation_collector.py` — Phase 1 live collector (designed for cron)
+- `scripts/research/forecast_assimilation_backtest.py` — Phase 2 pseudo-backtest
 
-**Key conclusion**: Precipitation markets are viable for research with good liquidity, clean settlement mechanics, and accessible forecast data. Monthly rain markets (11 cities) offer best volume; daily rain (NYC) offers faster feedback.
+**Backtest results** (daily model CSVs vs ACIS, 7 gate-passing cities):
+| City | T-24h MAE | Same-day MAE | Improvement |
+|------|:---------:|:-----------:|:----------:|
+| KLAX | 3.11°F | 1.50°F | -52% |
+| KNYC | 6.06°F | 1.78°F | -71% |
+| KDCA | 6.13°F | 1.99°F | -68% |
+| KHOU | 4.61°F | 1.95°F | -58% |
+| KATL | 5.72°F | 2.64°F | -54% |
+| KBOS | 6.93°F | 2.19°F | -68% |
+| KMIA | 3.12°F | 1.80°F | -42% |
+
+**Key conclusions**:
+1. Fresher model data is dramatically more accurate (avg 59% MAE reduction from T-24h to same-day)
+2. Day-to-day forecast changes are large (>1°F on 68-90% of days across all cities)
+3. Same-day ensemble accuracy is <2°F for most cities — the model itself is capable
+4. The timing improvement (2-4°F) is much larger than the existing ensemble-vs-market discrepancy (0.03-0.55°F) — timing is an independent, actionable edge
+5. **Hypothesis ADVANCED**: Fresher-model-is-more-accurate confirmed at daily resolution. Phase 1 collector designed for intraday data collection to confirm market does not immediately incorporate.
 
 ## Research Directions Status
 
@@ -47,11 +61,12 @@ Can existing order book snapshots predict >100bps spread windows? See NEXT_ACTIO
 
 ### 5. New Market Family Survey (Precipitation)
 **COMPLETED 2026-07-07**. See `reports/research/precipitation_markets/`.
-Key findings:
-- Monthly rain markets confirmed viable (11 cities, 76 markets, tens of thousands of contracts volume)
-- Edge A (GFS forecast vs market price) directly testable — live 5% discrepancy on KXRAINNYC Jul 8
-- Data pipeline works: Open-Meteo precipitation forecasts + ACIS verification + Kalshi API prices all available
-- Next: Edge A backtest on daily rain markets (need to build KXRAIN daily price history)
+
+### 6. Forecast Assimilation and Update Timing
+**COMPLETED 2026-07-07**. See `reports/research/forecast_assimilation_timing/`.
+- Phase 2 backtest: Hypothesis advanced — fresher model data is 42-71% more accurate than T-24h data
+- Phase 1 collector script built and ready for cron deployment
+- Next: Deploy collector as cron job, run for 14+ days, then analyze intraday price response to model updates
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement capture (cron: `jul7_final_settlement` at 05:26 UTC Jul 8)

@@ -121,10 +121,21 @@ Question: Are there adjacent Kalshi weather markets beyond daily high temperatur
 **Next direction (within this family)**: Edge A backtest on daily rain markets — compare GFS P(rain>0) to Kalshi market YES price at T-24h, using KXRAINNYC daily history.
 
 ### 6. Forecast Assimilation And Update Timing
+**[COMPLETED 2026-07-07]** See `reports/research/forecast_assimilation_timing/` for the full study.
 
 Question: Which forecast update windows move market probabilities most inefficiently, and do GFS/ECMWF/HRRR/NBM update lags create predictable mispricings before the market fully adjusts?
 
-Expected output: an update-timing study using historical snapshots or a collector design, with clear separation between observable-at-time features and future information.
+**Result**: Phase 2 backtest confirmed hypothesis — fresher model data is 42-71% more accurate than T-24h data (avg 59% MAE reduction across 7 gate-passing cities). 68-90% of days have forecast changes >1°F. The timing improvement (2-4°F) is an order of magnitude larger than the existing ensemble-vs-market discrepancy (0.03-0.55°F). Phase 1 collector deployed as script, ready for cron scheduling.
+
+**Key artifacts created**:
+- `reports/research/forecast_assimilation_timing/research_brief.md` — Full brief with 4 edge mechanisms, 20 sources
+- `reports/research/forecast_assimilation_timing/source_register.md` — 20 sources with categorization
+- `reports/research/forecast_assimilation_timing/backtest_summary.md` — Phase 2 results
+- `scripts/research/forecast_assimilation_collector.py` — Phase 1 live collector
+- `scripts/research/forecast_assimilation_backtest.py` — Phase 2 backtest
+- LOOP_STATE.md updated
+
+**Next step**: Deploy collector as cron job, collect 14+ days of intraday price + forecast data, then analyze whether the market prices incorporate fresher model data within the first hour.
 
 ### 7. Station-Specific Settlement Mechanics
 

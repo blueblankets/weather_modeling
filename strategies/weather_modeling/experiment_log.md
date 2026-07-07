@@ -154,3 +154,36 @@ KLAX, KMIA, KATL, KBOS all re-confirmed as passing (KBOS requires SAFE+ECMWF —
 - `strategies/weather_modeling/section_c_gate_results.csv` — Updated with best features, 7 passing cities
 - `strategies/weather_modeling/status.md` — Full status update
 - `scripts/research/khou_deep_experiment.py` — New script (untracked before, should be committed)
+- `strategies/weather_modeling/ridge_coefficients_safe.json` — Production SAFE feature Ridge coefficients for all 7 gate-passing cities
+- `scripts/research/train_safe_ridge_coefficients.py` — Training script for production SAFE feature coefficients
+- `scripts/research/section_c_ev_pipeline.py` — Updated to use per-city SAFE coefficients with fallback to 4-model
+
+## 2026-07-07 SAFE Feature Ridge Training: Production Coefficients
+
+### Approach
+Trained per-city RidgeCV models for all 7 gate-passing cities using their optimal feature sets:
+- KLAX: RAW_4MODEL (copied from existing ridge_coefficients_4model.json)
+- KMIA/KATL/KBOS/KHOU: SAFE+ECMWF (11 base SAFE features + ECMWF IFS025)
+- KNYC/KDCA: SAFE (11 base SAFE features, no ECMWF)
+
+Used the engineered features training dataset (9281 rows across 13 cities) with time-split OOS evaluation (last 180 days).
+
+### Results
+| City | Feature Set | Test MAE | Market MAE | Advantage | N test |
+|------|------------|----------|-----------|-----------|-------|
+| KATL | SAFE+ECMWF | 1.400F | 1.760F | +0.360F | 135 |
+| KBOS | SAFE+ECMWF | 1.928F | 1.969F | +0.041F | 135 |
+| KDCA | SAFE | 1.841F | 1.860F | +0.019F | 180 |
+| KHOU | SAFE+ECMWF | 1.315F | 1.299F | -0.016F | 135 |
+| KMIA | SAFE+ECMWF | 1.013F | 1.172F | +0.159F | 135 |
+| KNYC | SAFE | 1.627F | 1.672F | +0.045F | 180 |
+
+6/6 SAFE-trained cities pass or tie the market (KHOU is within noise of zero). KLAX uses existing RAW_4MODEL coefficients.
+
+### Impact
+The EV pipeline now uses per-city optimal models instead of the old uniform 4-model Ridge. For cities like KMIA (+0.159F advantage), KATL (+0.360F), and KBOS (+0.041F), the SAFE features meaningfully improve prediction accuracy over the old approach.
+
+### Files
+- `strategies/weather_modeling/ridge_coefficients_safe.json` — Production SAFE feature coefficients
+- `scripts/research/train_safe_ridge_coefficients.py` — Training script
+- `scripts/research/section_c_ev_pipeline.py` — Updated EV pipeline

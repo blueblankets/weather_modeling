@@ -88,5 +88,5 @@ All stations well below peak-heating temps. Peak heating (~12-18Z / 08:00-14:00 
 
 1. **~05:00 UTC Jul 7** — Settlement capture for Jul 6 trades (automated via Windows Task Scheduler)
 2. **Jul 7 peak heating (~12-18Z / 08:00-14:00 EDT)** — Check NWS actuals for KATL/KDCA/KSFO/KMIA/KBOS via next research cycle
-3. **Per-city EV pipeline coefficients** — Train SAFE feature Ridge models for each of the 7 gate-passing cities and save production coefficients for the EV pipeline
+3. **Per-city EV pipeline coefficients** — DONE. Trained SAFE feature Ridge models for all 7 gate-passing cities. Saved as `strategies/weather_modeling/ridge_coefficients_safe.json`. The EV pipeline (`section_c_ev_pipeline.py`) now loads these and uses per-city optimal models.
 4. **Failing city ensemble improvement** — Try city-specific features: marine layer for KSFO/KSEA, elevation for KDEN, humidity/DP for KPHX

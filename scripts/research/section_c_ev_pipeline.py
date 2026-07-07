@@ -47,19 +47,41 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 # Configuration
 # ---------------------------------------------------------------------------
 
-# Gate-passing cities (Section C)
+# Gate-passing cities (Section C) — 16 active cities
+# Priority 1: Southern heat cities (PHX, SATX, DAL, AUS)
+# Priority 2: LV, DEN, PHIL, CHI
+# Priority 3: SEA, SFO
 CITIES = {
     "KLAX": ("KXHIGHLAX", 33.94, -118.41),
     "KMIA": ("KXHIGHMIA", 25.79, -80.29),
     "KATL": ("KXHIGHTATL", 33.64, -84.43),
     "KBOS": ("KXHIGHTBOS", 42.36, -71.01),
+    "KDCA": ("KXHIGHTDC", 38.85, -77.04),
+    "KNYC": ("KXHIGHNY", 40.71, -74.01),
+    # Priority 1 — southern heat
+    "KPHX": ("KXHIGHTPHX", 33.45, -112.07),
+    "KSAT": ("KXHIGHTSATX", 29.42, -98.49),
+    "KDAL": ("KXHIGHTDAL", 32.78, -96.80),
+    "KAUS": ("KXHIGHAUS", 30.30, -97.70),
+    # Priority 2
+    "KLV":  ("KXHIGHTLV", 36.17, -115.14),
+    "KDEN": ("KXHIGHDEN", 39.74, -104.99),
+    "KPHL": ("KXHIGHPHIL", 39.95, -75.17),
+    "KCHI": ("KXHIGHCHI", 41.88, -87.63),
+    # Priority 3
+    "KSEA": ("KXHIGHTSEA", 47.61, -122.33),
+    "KSFO": ("KXHIGHTSFO", 37.77, -122.42),
 }
 
 # Sigma estimates (from section_c_sigma_estimates.json)
 SIGMA_PATH = ROOT / "strategies" / "weather_modeling" / "section_c_sigma_estimates.json"
 
-# Ridge coefficients (4-model: GFS/ICON/GEM/ECMWF)
+# Ridge coefficients (4-model: GFS/ICON/GEM/ECMWF) — fallback for non-gate cities
 RIDGE_COEF_PATH = ROOT / "strategies" / "weather_modeling" / "ridge_coefficients_4model.json"
+
+# SAFE feature Ridge coefficients (per-city optimal: SAFE, SAFE+ECMWF, or RAW_4MODEL)
+# Used for the 7 gate-passing cities. Loaded alongside the 4-model coefficients.
+SAFE_RIDGE_PATH = ROOT / "strategies" / "weather_modeling" / "ridge_coefficients_safe.json"
 
 # Market data for historical mode
 MARKET_DATA_PATH = ROOT / "data" / "processed" / "kalshi_allcities_t24h_2026_with_ground_truth.csv"
@@ -69,6 +91,9 @@ ECMWF_DIR = ROOT / "data" / "external" / "ecmwf_archive"
 
 # ACIS ground truth for historical verification
 ACIS_DIR = ROOT / "data" / "external"
+
+# Gate results (from section_c_gate_results.csv)
+GATE_RESULTS_PATH = ROOT / "strategies" / "weather_modeling" / "section_c_gate_results.csv"
 
 # Output
 OUTPUT_DIR = ROOT / "strategies" / "weather_modeling" / "ev_pipeline"
@@ -80,6 +105,35 @@ KALSHI_FEE_RATE = 0.005       # 0.5% per contract (taker fee)
 SAFETY_MARGIN = 0.10          # 10% safety margin on EV
 MIN_EV_TO_TRADE = 0.08        # |EV| must exceed this (net of fees + margin)
 KELLY_FRACTION = 0.25         # Fraction of Kelly (conservative: 25%)
+
+# Gate filter: if True, skip cities where ensemble_advantage_vs_market is
+# not convincingly positive (i.e. the ensemble predictor does not beat the
+# market's pricing). Prevents trading brackets where the market knows more
+# than our model.
+USE_GATE_FILTER = True
+
+
+def load_gate_results():
+    """Load gate-passing results from section_c_gate_results.csv.
+
+    Returns dict: {station: {"gate_pass": bool, "ensemble_advantage": float}}
+    or empty dict if file missing.
+    """
+    if not GATE_RESULTS_PATH.exists():
+        print(f"WARNING: {GATE_RESULTS_PATH} not found. Gate filter disabled.",
+              file=sys.stderr)
+        return {}
+    df = pd.read_csv(GATE_RESULTS_PATH)
+    gates = {}
+    for _, row in df.iterrows():
+        station = row.get("station", "")
+        if not station:
+            continue
+        gates[station] = {
+            "gate_pass": str(row.get("gate_pass", "FALSE")).strip().upper() == "TRUE",
+            "ensemble_advantage": float(row.get("ensemble_advantage_vs_market", 0) or 0),
+        }
+    return gates
 
 
 def load_sigma_estimates():
@@ -101,18 +155,149 @@ def load_ridge_coefficients():
 
 
 def predict_ridge_f(temps_f_dict, station, ridge_coefs):
-    """Compute Ridge ensemble prediction from model temps in Fahrenheit."""
+    '''Compute Ridge ensemble prediction from model temps in Fahrenheit.'''
     coef = ridge_coefs.get(station)
     if not coef:
         return None
-    vals = [temps_f_dict.get(m) for m in ["gfs", "icon", "gem", "ecmwf"]]
+    vals = [temps_f_dict.get(m) for m in ['gfs', 'icon', 'gem', 'ecmwf']]
     if any(v is None for v in vals):
         return None
-    pred = (vals[0] * coef["gfs"]
-            + vals[1] * coef["icon"]
-            + vals[2] * coef["gem"]
-            + vals[3] * coef["ecmwf"]
-            + coef.get("intercept", 0))
+    pred = (vals[0] * coef['gfs']
+            + vals[1] * coef['icon']
+            + vals[2] * coef['gem']
+            + vals[3] * coef['ecmwf']
+            + coef.get('intercept', 0))
+    return pred
+
+
+# ---------------------------------------------------------------------------
+# SAFE feature Ridge -- per-city optimal models for gate-passing cities
+# ---------------------------------------------------------------------------
+
+def load_safe_coefficients():
+    '''Load per-city SAFE feature Ridge coefficients.'''
+    if not SAFE_RIDGE_PATH.exists():
+        print(f'WARNING: {SAFE_RIDGE_PATH} not found. Falling back to 4-model Ridge.',
+              file=sys.stderr)
+        return {}
+    with open(SAFE_RIDGE_PATH) as f:
+        return json.load(f)
+
+
+def compute_safe_features(temps_f_dict, date_obj):
+    '''Compute SAFE features from 4-model forecast temps and date.
+
+    Args:
+        temps_f_dict: dict with keys 'gfs', 'icon', 'gem', (optionally 'ecmwf')
+        date_obj: datetime.date or datetime.datetime for calendar features
+
+    Returns:
+        dict of {feature_name: value} for all SAFE features.
+        Missing ECMWF is returned as None (caller handles).
+    '''
+    gfs = temps_f_dict.get('gfs')
+    icon = temps_f_dict.get('icon')
+    gem = temps_f_dict.get('gem')
+    ecmwf = temps_f_dict.get('ecmwf')
+
+    features = {}
+
+    # Raw model temps
+    features['temp_gfs_seamless_f'] = gfs
+    features['temp_icon_global_f'] = icon
+    features['temp_gem_global_f'] = gem
+
+    # Model disagreement (using available models)
+    model_vals = [v for v in [gfs, icon, gem] if v is not None]
+    if len(model_vals) >= 2:
+        features['model_spread'] = max(model_vals) - min(model_vals)
+        features['model_range'] = features['model_spread']
+        features['model_std'] = float(np.std(model_vals, ddof=0))
+    else:
+        features['model_spread'] = 0.0
+        features['model_range'] = 0.0
+        features['model_std'] = 0.0
+
+    # Model diffs
+    features['gfs_icon_diff'] = (gfs - icon) if (gfs is not None and icon is not None) else 0.0
+    features['gfs_gem_diff'] = (gfs - gem) if (gfs is not None and gem is not None) else 0.0
+    features['icon_gem_diff'] = (icon - gem) if (icon is not None and gem is not None) else 0.0
+
+    # Calendar
+    if date_obj is not None:
+        try:
+            features['month'] = date_obj.month
+            features['day_of_year'] = date_obj.timetuple().tm_yday
+        except AttributeError:
+            features['month'] = 7
+            features['day_of_year'] = 187
+    else:
+        features['month'] = 7
+        features['day_of_year'] = 187
+
+    # ECMWF (if available)
+    if ecmwf is not None:
+        features['temp_ecmwf_f'] = ecmwf
+
+    return features
+
+
+def predict_safe_f(temps_f_dict, date_obj, station, safe_coefs, fallback_ridge=None):
+    '''Compute SAFE Ridge prediction for a gate-passing city.
+
+    Uses the per-city optimal feature set (SAFE, SAFE+ECMWF, or RAW_4MODEL).
+    Falls back to predict_ridge_f for RAW_4MODEL cities or if SAFE coefs missing.
+
+    Args:
+        temps_f_dict: dict with keys 'gfs', 'icon', 'gem', 'ecmwf' (temps in F)
+        date_obj: datetime.date or datetime.datetime
+        station: ICAO station code
+        safe_coefs: dict loaded from ridge_coefficients_safe.json
+        fallback_ridge: optional dict from ridge_coefficients_4model.json (fallback)
+
+    Returns:
+        float: predicted temperature in Fahrenheit, or None.
+    '''
+    coef_entry = safe_coefs.get(station)
+    if not coef_entry:
+        # Fallback to old 4-model Ridge
+        if fallback_ridge:
+            return predict_ridge_f(temps_f_dict, station, fallback_ridge)
+        return None
+
+    feature_set = coef_entry.get('feature_set', 'RAW_4MODEL')
+
+    # RAW_4MODEL: coefficients are in order [gfs, icon, gem, ecmwf]
+    if feature_set == 'RAW_4MODEL':
+        coefs = coef_entry.get('coefs', [])
+        intercept = coef_entry.get('intercept', 0)
+        vals = [temps_f_dict.get(m) for m in ['gfs', 'icon', 'gem', 'ecmwf']]
+        if any(v is None for v in vals) or len(coefs) < 4:
+            return None
+        pred = (vals[0] * coefs[0] + vals[1] * coefs[1]
+                + vals[2] * coefs[2] + vals[3] * coefs[3]
+                + intercept)
+        return pred
+
+    # SAFE or SAFE+ECMWF: compute features and apply linear model
+    features = compute_safe_features(temps_f_dict, date_obj)
+
+    feat_names = coef_entry.get('features', [])
+    coefs = coef_entry.get('coefs', [])
+    intercept = coef_entry.get('intercept', 0)
+
+    if len(feat_names) != len(coefs):
+        return None
+
+    # Build value vector from computed features
+    values = []
+    for fn in feat_names:
+        v = features.get(fn)
+        if v is None:
+            return None
+        values.append(v)
+
+    pred = sum(v * c for v, c in zip(values, coefs)) + intercept
     return pred
 
 
@@ -244,19 +429,50 @@ def run_live_scan():
     """Live mode: fetch current forecasts and Kalshi events, compute EV."""
     sigma_estimates = load_sigma_estimates()
     ridge_coefs = load_ridge_coefficients()
+    safe_coefs = load_safe_coefficients()
 
-    if not sigma_estimates or not ridge_coefs:
-        print("ERROR: Missing sigma estimates or ridge coefficients.")
+    if not sigma_estimates:
+        print("ERROR: Missing sigma estimates.")
         return []
+
+    if not ridge_coefs:
+        print("ERROR: Missing ridge coefficients (4-model fallback).")
+        return []
+
+    # If we have SAFE coefficients, prefer them for gate-passing cities
+    use_safe = bool(safe_coefs)
+    if use_safe:
+        print(f"  SAFE feature coefficients loaded: {list(safe_coefs.keys())}")
+
+    # Load gate filter
+    gates = load_gate_results() if USE_GATE_FILTER else {}
 
     print("=" * 72)
     print("  SECTION C EV PIPELINE — LIVE SCAN")
     print(f"  {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
     print("=" * 72)
 
+    if USE_GATE_FILTER and gates:
+        gate_passed = sum(1 for g in gates.values() if g["gate_pass"])
+        gate_failed = sum(1 for g in gates.values() if not g["gate_pass"])
+        print(f"  Gate filter: ON ({gate_passed} passed, {gate_failed} blocked)")
+    elif USE_GATE_FILTER and not gates:
+        print("  Gate filter: requested but no gate data loaded — all cities included")
+    else:
+        print("  Gate filter: OFF")
+
     all_ev = []
 
     for station, (series, lat, lon) in sorted(CITIES.items()):
+        # Gate check: skip if ensemble doesn't beat the market
+        if USE_GATE_FILTER and gates:
+            gate_info = gates.get(station)
+            if gate_info is not None and not gate_info["gate_pass"]:
+                print(f"\n{'─' * 72}")
+                print(f"  {station} ({series})")
+                print(f"{'─' * 72}")
+                print(f"  SKIPPED: gate-fail (ensemble_advantage={gate_info['ensemble_advantage']:+.3f}F vs market)")
+                continue
         print(f"\n{'─' * 72}")
         print(f"  {station} ({series})")
         print(f"{'─' * 72}")
@@ -298,9 +514,12 @@ def run_live_scan():
             date_str = ev_date.isoformat()
             month = ev_date.month
 
-            # Get ensemble prediction
+            # Get ensemble prediction — use SAFE model for gate-passing cities
             model_temps = forecast[date_str]
-            ridge_temp = predict_ridge_f(model_temps, station, ridge_coefs)
+            if use_safe and station in safe_coefs:
+                ridge_temp = predict_safe_f(model_temps, ev_date, station, safe_coefs, fallback_ridge=ridge_coefs)
+            else:
+                ridge_temp = predict_ridge_f(model_temps, station, ridge_coefs)
             if ridge_temp is None:
                 continue
 
@@ -412,15 +631,37 @@ def run_historical_scan(start_date=None, end_date=None):
     """Historical mode: compute EV for historical dates from saved data."""
     sigma_estimates = load_sigma_estimates()
     ridge_coefs = load_ridge_coefficients()
+    safe_coefs = load_safe_coefficients()
 
-    if not sigma_estimates or not ridge_coefs:
-        print("ERROR: Missing sigma estimates or ridge coefficients.")
+    if not sigma_estimates:
+        print("ERROR: Missing sigma estimates.")
         return []
+
+    if not ridge_coefs:
+        print("ERROR: Missing ridge coefficients (4-model fallback).")
+        return []
+
+    # If we have SAFE coefficients, prefer them for gate-passing cities
+    use_safe = bool(safe_coefs)
+    if use_safe:
+        print(f"  SAFE feature coefficients loaded: {list(safe_coefs.keys())}")
+
+    # Load gate filter
+    gates = load_gate_results() if USE_GATE_FILTER else {}
 
     print("=" * 72)
     print("  SECTION C EV PIPELINE — HISTORICAL BACKTEST")
     print(f"  {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}")
     print("=" * 72)
+
+    if USE_GATE_FILTER and gates:
+        gate_passed = sum(1 for g in gates.values() if g["gate_pass"])
+        gate_failed = sum(1 for g in gates.values() if not g["gate_pass"])
+        print(f"  Gate filter: ON ({gate_passed} passed, {gate_failed} blocked)")
+    elif USE_GATE_FILTER and not gates:
+        print("  Gate filter: requested but no gate data loaded — all cities included")
+    else:
+        print("  Gate filter: OFF")
 
     # Load market data
     print("\nLoading market data...")
@@ -428,7 +669,8 @@ def run_historical_scan(start_date=None, end_date=None):
     market["event_date"] = market["event_date"].astype(str)
     
     # City name mapping
-    city_name_map = {"Los Angeles": "KLAX", "Miami": "KMIA", "Atlanta": "KATL", "Boston": "KBOS"}
+    city_name_map = {"Los Angeles": "KLAX", "Miami": "KMIA", "Atlanta": "KATL", "Boston": "KBOS",
+                         "Washington DC": "KDCA", "New York": "KNYC"}
     market["station"] = market["city"].map(city_name_map)
     market = market.dropna(subset=["station"])
 
@@ -472,6 +714,13 @@ def run_historical_scan(start_date=None, end_date=None):
     total_tradable = 0
 
     for station in sorted(CITIES):
+        # Gate check: skip if ensemble doesn't beat the market
+        if USE_GATE_FILTER and gates:
+            gate_info = gates.get(station)
+            if gate_info is not None and not gate_info["gate_pass"]:
+                print(f"\n  {station}: SKIPPED — gate-fail (ensemble_advantage={gate_info['ensemble_advantage']:+.3f}F vs market)")
+                continue
+
         station_market = market[market["station"] == station]
         ecmwf = ecmwf_dfs.get(station)
         if ecmwf is None:
@@ -495,6 +744,12 @@ def run_historical_scan(start_date=None, end_date=None):
             }
 
             ridge_temp = predict_ridge_f(temps_f, station, ridge_coefs)
+            if use_safe and station in safe_coefs:
+                # Also try SAFE model (which uses the date for calendar features)
+                ev_date = pd.to_datetime(event_date).date()
+                safe_temp = predict_safe_f(temps_f, ev_date, station, safe_coefs, fallback_ridge=ridge_coefs)
+                if safe_temp is not None:
+                    ridge_temp = safe_temp
             if ridge_temp is None:
                 continue
 

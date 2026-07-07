@@ -47,7 +47,7 @@ Best KHOU ensemble (SAFE+ECMWF): MAE=1.270F vs market=1.299F (gap=-0.029F). Whil
 4. **Failing cities**: Gulf Coast humidity (KPHX), coastal marine layer (KSFO, KSEA), inland variability (KORD, KDEN), Mid-Atlantic east-coast (KPHL) — these need different features or model architecture
 
 ### Next Steps
-1. Build/update EV pipeline coefficients for all 7 gate-passing cities using their optimal feature set
+1. ~~Build/update EV pipeline coefficients for all 7 gate-passing cities using their optimal feature set~~ **DONE** — saved as `ridge_coefficients_safe.json`
 2. Run live EV scan against Jul 8+ events when available (checked: none at 02:46 UTC)
 3. For failing cities: try city-specific feature engineering (e.g., marine layer indicators for KSFO/KSEA, elevation features for KDEN, humidity/DP for KPHX)
 4. No further ensemble improvement is likely without fundamentally new features or model architectures (GBM/XGBoost already tested and worse than Ridge)

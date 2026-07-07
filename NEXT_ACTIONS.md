@@ -31,8 +31,6 @@ Before writing code, running a backtest, or refreshing live EV, the worker must 
 
 A cycle is too shallow if it only checks current prices, reruns a live EV scan, updates a paper-trade status, or reports that an existing signal is unchanged. Those actions may support research, but they cannot be the research result.
 
-
-
 ## Source Register Enforcement
 
 Every research arc must leave behind a `source_register.md` or an equivalent clearly labeled section in its research brief. Use `resources/research_brief_template.md` when starting a new topic.
@@ -67,106 +65,75 @@ These are context only. Do not spend a research task on them unless they directl
 - Paper-trade status checks.
 - Peak-heating watches.
 
+## Cross-Strategy Calibration & Ranking
+**[COMPLETED 2026-07-07]** See `reports/research/cross_strategy_calibration/` for the full strategy inventory and decision framework.
+
+**Question**: Can all candidate strategies be ranked by calibration, expected value, liquidity, drawdown risk, and operational complexity so the loop stops over-focusing on one familiar signal?
+
+**Result**: Complete ranking of 20 strategies across 4 tiers. Only 3 genuinely independent signal families exist (directional, calibration, market making). Top ranked: #1 GFS vs market disagreement (4.2/5), #2 Cross-city R3 low-vol selling (3.9/5), #3 LOWT inside-spread market making (3.7/5). Five strategies definitively rejected ("do not revisit"). Fillability is the largest PnL distortion in the repo.
+
+**Key artifacts created**:
+- `reports/research/cross_strategy_calibration/research_brief.md` — Full brief with 28 sources, falsification, validation plan
+- `reports/research/cross_strategy_calibration/source_register.md` — 28 categorized sources
+- `reports/research/cross_strategy_calibration/full_text.md` — Complete ranking: 20 strategies, 4 tiers, fillability-adjusted PnL, correlation analysis, decision framework
+- LOOP_STATE.md updated
+
 ## Ready Research Arcs
 
-### 1. Failing-City Ensemble Improvement
+### 1. GFS vs Market Disagreement — Automated Deployment (Highest Priority)
 
-Question: Why do KPHL, KORD, and KDEN still fail the ensemble-vs-market gate, and can city-specific features improve out-of-sample MAE without data leakage?
+**Question**: Deploy the live_signal_monitor.py as a cron job that checks GFS vs market mu_k daily for the 4 strong cities (KLAX, KBOS, KDCA, KATL) at the 2.0F threshold, and alerts when an actionable signal fires.
 
-Expected output: a documented experiment in `strategies/weather_modeling/` with OOS validation, feature rationale, failure analysis, and an update to `experiment_log.md`.
+**Status**: Ranked #1 Tier 1 strategy (4.2/5 composite). Walk-forward validated, 87.1% WR, Sharpe 2.34. Code exists at `scripts/research/live_signal_monitor.py`. Needs cron scheduling and a delivery/notification mechanism.
 
-### 2. Market-Making Spread Forecasting From Existing Snapshots
-**COMPLETED 2026-07-07**. See `reports/research/spread_forecasting/`.
+**Expected output**: Cron job script that runs daily, checks GFS vs market for 4 cities, logs signals + bracket price to a timestamped file, and sends the result somewhere reviewable.
 
-Question: Can existing order book snapshots predict when a KXHIGH bracket will have enough persistent spread and queue quality to justify inside-spread maker orders?
+### 2. Station Settlement Mechanics — Phase 2 (Highest-Upside Refinement)
 
-**Result**: Yes — logistic regression achieves mean AUC 0.880 (7 cities), cross-city generalization 0.871-0.945. Key finding: ensemble spread is NOT a useful predictor. Spread persistence (lagged spread) dominates. Model is <1MB, suitable as a real-time pre-scan filter.
+**Question**: Can per-city ensemble residuals be partitioned by wind direction using Open-Meteo hourly data, producing a `station_bias_corrections.json` that improves Section C gate performance for KDCA, KBOS, KLAX, and potentially pushes 2 more cities past the gate?
 
-**Key artifacts created**:
-- `scripts/research/spread_forecast_model.py` — Full model pipeline
-- `reports/research/spread_forecasting/research_brief.md` — Full brief with falsification, 15 sources
-- `reports/research/spread_forecasting/source_register.md` — 15 categorized sources
-- `reports/research/spread_forecasting/model_results.md` — Full results report
+**Status**: Phase 1 complete (station catalog at `reports/research/station_settlement_mechanics/full_text.md`). Phase 2 is the natural next step — compute ensemble residual vs ACIS, partition by wind direction, produce quantifiable bias corrections.
 
-**Next direction (within this family)**: Deploy the spread filter as a lightweight pre-scanner in the live market making workflow. Skip brackets with recent spread ≤ $0.02. This directly addresses the 100bps barrier. Combine with the GCP VM continuous collection when available.
+**Expected output**: A script that computes per-city, per-regime bias corrections; a `station_bias_corrections.json`; and a test of whether applying the corrections improves Section C gate MAE.
 
-### 3. Prior Strategy Revival Only With New Evidence
+### 3. Multi-City Volatility Curve Trade Expansion
 
-Question: Is there new evidence that materially changes the conclusion for a previously rejected or weak strategy?
+**Question**: Does the volatility curve trade (Buy R1, Sell R3+) replicate across NYC, Chicago, and other cities in the existing 1-minute merged dataset?
 
-Gate: Before touching code, state the exact new evidence or mechanism. If the only reason is "check again," do not revive it.
+**Status**: Currently KLAX-only, Sharpe 0.54 (maker), not yet significant at p<0.05. The strongest evidence gap is multi-city replication. The 1-minute merged data likely contains NYC and CHI brackets.
 
-Expected output: an update to the strategy's `status.md` and `experiment_log.md`, either advancing it with evidence or recording why the new evidence was insufficient.
+**Expected output**: Multi-city backtest. If successful (Sharpe > 0.5 in >1 additional city), promotes this strategy to Tier 1.
 
-### 4. Cross-City Weather Mechanism Research
-**[COMPLETED 2026-07-07]** See `resources/meteorology/` for the full research artifact.
+### 4. Precipitation Data Pipeline + Edge A Test
 
-Question: Are there station/city-specific meteorological regimes that explain model residuals better than generic ensemble spread?
+**Question**: Can a data pipeline be built from Open-Meteo Archive API to collect historical precipitation data + GFS precipitation probability forecasts for KXRAIN markets, enabling a GFS P(rain>0) vs market price discrepancy test?
 
-**Result**: All 3 failing cities (KPHL, KORD, KDEN) confirmed structurally hard. Global NWP models at 25-50km cannot resolve the mesoscale (1-10km) physics. A data-extension experiment on KPHL (545→911 rows) showed the gap is structural, not data-quantity-limited. KDEN improved -0.427F from more data but still fails by +1.386F. KORD needs Lake Michigan SST data. Recommend deferring ensemble improvement for these cities.
+**Status**: Survey completed. Markets confirmed viable (12 city series, 76 markets, LA 44K vol). Need to build data collection from scratch.
 
-**Key artifacts created**:
-- `resources/meteorology/full_text.md` — Station-by-station mechanism analysis
-- `resources/meteorology/abridged.md` — Condensed summary
-- `resources/meteorology/sources.md` — 32 sources (18 external + 14 repo)
-- `resources/meteorology/research_brief.md` — Full brief with falsification
-- `scripts/research/kphl_data_extension_experiment.py` — Data-extension test
+**Expected output**: Data collection script, cleaned dataset, and an Edge A discrepancy test (GFS P(rain>0) vs Kalshi YES price) for at least daily rain markets (KXRAINNYC daily).
 
-### 5. New Market Family Survey
-**[COMPLETED 2026-07-07]** See `reports/research/precipitation_markets/` for the full survey.
+### 5. Forecast Assimilation — Price-Following Data Analysis
 
-Question: Are there adjacent Kalshi weather markets beyond daily high temperature where forecast-model structure, reporting lag, or liquidity creates a better research target?
+**Question**: After 14+ days of continuous intraday price + forecast data collection, does the market price incorporate fresher NWP model data within the first hour, or are there exploitable delays?
 
-**Result**: Precipitation markets (rain) are viable for research with good liquidity and accessible forecast data. 12 city series identified (76 total open markets). Edge A (GFS forecast vs market price) prototype testable — live 5% discrepancy on KXRAINNYC Jul 8. Monthly rain markets have highest volume (LA 44K, SEA 22K, NYC 11K). Daily rain markets offer faster feedback. Snow markets, hurricane markets, and drought markets also exist but have lower current activity.
+**Status**: Phase 1 collector deployed, Phase 2 backtest completed (fresher data 42-71% more accurate). Collector needs 14+ days of run data before the price analysis can begin.
 
-**Key artifacts created**:
-- `reports/research/precipitation_markets/research_brief.md` — Full brief with 18 sources, falsification, data plan, validation
-- `reports/research/precipitation_markets/source_register.md` — 18 sources with categorization
-- `scripts/research/precip_data_collector.py` — Reusable data collection and analysis tool
-- LOOP_STATE.md updated
+**Expected output**: After sufficient data, compute autocorrelation of price changes vs forecast update timing. Check for 15-60 min windows where fresher forecasts predict price direction.
 
-**Next direction (within this family)**: Edge A backtest on daily rain markets — compare GFS P(rain>0) to Kalshi market YES price at T-24h, using KXRAINNYC daily history.
+### 6. Prior Strategy Revival Only With New Evidence
 
-### 6. Forecast Assimilation And Update Timing
-**[COMPLETED 2026-07-07]** See `reports/research/forecast_assimilation_timing/` for the full study.
+**Question**: Is there new evidence that materially changes the conclusion for a previously rejected or weak strategy?
 
-Question: Which forecast update windows move market probabilities most inefficiently, and do GFS/ECMWF/HRRR/NBM update lags create predictable mispricings before the market fully adjusts?
+**Gate**: Before touching code, state the exact new evidence or mechanism. If the only reason is "check again," do not revive it.
 
-**Result**: Phase 2 backtest confirmed hypothesis — fresher model data is 42-71% more accurate than T-24h data (avg 59% MAE reduction across 7 gate-passing cities). 68-90% of days have forecast changes >1°F. The timing improvement (2-4°F) is an order of magnitude larger than the existing ensemble-vs-market discrepancy (0.03-0.55°F). Phase 1 collector deployed as script, ready for cron scheduling.
+**Expected output**: An update to the strategy's `status.md` and `experiment_log.md`, either advancing it with evidence or recording why the new evidence was insufficient.
 
-**Key artifacts created**:
-- `reports/research/forecast_assimilation_timing/research_brief.md` — Full brief with 4 edge mechanisms, 20 sources
-- `reports/research/forecast_assimilation_timing/source_register.md` — 20 sources with categorization
-- `reports/research/forecast_assimilation_timing/backtest_summary.md` — Phase 2 results
-- `scripts/research/forecast_assimilation_collector.py` — Phase 1 live collector
-- `scripts/research/forecast_assimilation_backtest.py` — Phase 2 backtest
-- LOOP_STATE.md updated
+## Do Not Revisit List
 
-**Next step**: Deploy collector as cron job, collect 14+ days of intraday price + forecast data, then analyze whether the market prices incorporate fresher model data within the first hour.
+These strategies are definitively rejected or structurally blocked. Future agents should not retry them without fundamentally new evidence or a market structure change:
 
-### 7. Station-Specific Settlement Mechanics
-**[COMPLETED 2026-07-07]** See `reports/research/station_settlement_mechanics/` for the full station catalog.
-
-Question: Which stations have settlement quirks, observation gaps, siting effects, or microclimates that make generic city-level forecasts systematically wrong?
-
-**Result**: Created a comprehensive 13-city station catalog. Key findings:
-1. The two-layer rounding (C→F conversion + truncation) creates an irreducible ±0.5-1.0°F noise floor
-2. Wind direction is the single most informative missing feature — at least 4 stations (KDCA, KORD, KLAX, KBOS) have wind-direction-dependent biases
-3. KDCA SW flow warm bias (~1.2°F) is the highest-value single correction — alone could close the thin +0.075F ensemble gap
-4. KHOU has a station-ID inconsistency (ticker KHOU → actual ASOS KIAH)
-5. KNYC (Central Park) is the only non-airport station in the 13-city set
-
-**Key artifacts created**:
-- `reports/research/station_settlement_mechanics/research_brief.md` — Full brief with 21 sources
-- `reports/research/station_settlement_mechanics/source_register.md` — 21 sources with categorization
-- `reports/research/station_settlement_mechanics/full_text.md` — Complete 13-city catalog
-- `reports/research/station_settlement_mechanics/abridged.md` — Condensed summary + trading table
-- LOOP_STATE.md updated
-
-**Next direction (Phase 2)**: Historical bias analysis — compute per-city ensemble residual vs ACIS, partition by wind direction using Open-Meteo hourly data, produce a `station_bias_corrections.json` overlay for the EV pipeline.
-
-### 8. Cross-Strategy Calibration And Ranking
-
-Question: Can the project rank all candidate weather strategies by calibration, expected value decay, liquidity, drawdown risk, and operational complexity so the loop stops over-focusing on one familiar signal?
-
-Expected output: a strategy-ranking artifact under `reports/research/` or `strategies/` that compares active, paused, and rejected ideas using common criteria.
+1. **delta_mu prediction with Tier C features** (weather_model_error_lax_t24h) — Lasso zeroes all features. Dead.
+2. **R4+ deep tail selling** (r4plus_deep_tail_characterization) — 12.1% fillability, structural blocker. Requires 5-10x market liquidity increase.
+3. **Tree-based models for temperature prediction** (GBM/XGB/LightGBM in weather_modeling) — Ridge4 wins 11/13 cities. Tested and surpassed.
+4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard (global NWP can't resolve 1-10km physics). Deferred indefinitely.
+5. **Empty/superseded folders** (consecutive_day_patterns, spread_capture, volume_liquidity_analysis, multi_city_validation, model_bias_correction) — never started or superseded by active strategies.

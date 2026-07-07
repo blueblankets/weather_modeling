@@ -149,3 +149,150 @@
 [2026-07-06 14:14:29] Board: 24 total, 0 active, 24 done
 [2026-07-06 14:14:29] No active tasks — creating continuation...
 [2026-07-06 14:14:30] Created continuation task: t_cfff08f9
+[2026-07-06 14:19:31] Board: 25 total, 1 active, 24 done
+  running  t_cfff08f9      default Continue Kalshi weather research loop
+[2026-07-06 14:24:32] Board: 26 total, 1 active, 25 done
+  running  t_f2fb38b0      default July 7 settlement capture + EV pipeline expansion
+[2026-07-06 14:29:34] Board: 27 total, 1 active, 26 done
+  running  t_d90f7162      default July 7 settlement + EV pipeline continuation + KHOU 
+[2026-07-06 14:34:35] Board: 28 total, 1 active, 27 done
+  running  t_21f65b74      default July 7 settlement capture + EV live re-scan + KHOU m
+[2026-07-06 14:39:36] Board: 29 total, 1 active, 28 done
+  running  t_575acdc9      default July 7 settlement capture + KBOS heat wave watch + n
+[2026-07-06 14:44:37] Board: 30 total, 1 active, 29 done
+  running  t_22c399b1      default July 7 settlement capture + pipeline expansion (PHX/
+[2026-07-06 14:49:38] Board: 31 total, 1 active, 30 done
+  running  t_a41155f1      default July 7 settlement (4 trades) + Jul 8 settlement + ne
+[2026-07-06 14:54:39] Board: 32 total, 1 active, 31 done
+  running  t_eb9b6245      default July 7 settlement (4 trades) + Jul 8 settlement prep
+[2026-07-06 14:59:40] Board: 33 total, 1 active, 32 done
+  running  t_fe6c64ab      default Jul 7 API settlement capture + Jul 6 actuals check +
+[2026-07-06 15:04:41] Board: 34 total, 1 active, 33 done
+  running  t_6c563af0      default Jul 7 API settlement capture (Jul 6 trades) + Jul 8 
+[2026-07-06 15:09:42] Board: 36 total, 1 active, 35 done
+  running  t_b685c693      default Jul 7 API settlement capture + NWS check + successio
+[2026-07-06 15:14:44] Board: 38 total, 2 active, 36 done
+  running  t_4b9a7251      default Jul 8 API settlement capture + NWS Jul 7 actuals che
+  ready    t_aa9c0f40      default Jul 9 API settlement capture (Jul 7 trades) + NWS Ju
+[2026-07-06 15:19:45] Board: 40 total, 2 active, 38 done
+  running  t_2357a37c      default Jul 7 API settlement capture (Jul 6 trades) + Jul 7 
+  todo     t_b2e2d359      default Jul 9 final settlement capture (Jul 7 trades) + full
+[2026-07-06 15:24:46] Board: 41 total, 1 active, 40 done
+  ready    t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 15:29:47] Board: 41 total, 1 active, 40 done
+  running  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 15:34:48] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 15:39:49] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 15:44:51] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 15:49:52] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 15:54:53] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 15:59:55] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:04:56] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:09:57] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:14:58] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:19:59] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:25:01] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:30:02] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:35:03] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:40:04] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:45:06] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:50:07] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 16:55:08] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:00:09] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:05:11] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:10:12] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:15:13] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:20:14] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:25:15] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:30:16] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:35:17] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:40:18] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:45:19] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:50:21] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 17:55:22] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:00:23] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:05:24] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:10:26] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:15:27] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:20:28] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:25:30] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:30:31] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:35:32] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:40:34] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:45:35] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:50:36] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 18:55:37] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 19:00:38] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 19:05:39] Board: 41 total, 1 active, 40 done
+  blocked  t_1f209e01      default Jul 9 final settlement capture (Jul 7 trades) + port
+[2026-07-06 19:10:40] Board: 40 total, 0 active, 40 done
+[2026-07-06 19:10:40] No active tasks — creating continuation...
+[2026-07-06 19:10:42] Created continuation task: t_3e54f948
+[2026-07-06 19:15:43] Board: 42 total, 2 active, 40 done
+  running  t_3e54f948      default Continue Kalshi weather research loop
+  ready    t_5f21a64d      default Jul 6 settlement capture + Jul 7 trade day NWS monit
+[2026-07-06 19:20:44] Board: 42 total, 1 active, 41 done
+  running  t_5f21a64d      default Jul 6 settlement capture + Jul 7 trade day NWS monit
+[2026-07-06 19:25:45] Board: 43 total, 1 active, 42 done
+  ready    t_7b8b2b4b      default Continue Kalshi weather research loop
+[2026-07-06 19:30:46] Board: 44 total, 1 active, 43 done
+  ready    t_b0d4afcf      default Jul 7 peak-heating check + settlement capture for Ju
+[2026-07-06 19:35:47] Board: 44 total, 0 active, 44 done
+[2026-07-06 19:35:47] No active tasks — creating continuation...
+[2026-07-06 19:35:48] Created continuation task: t_817f13b2
+[2026-07-06 19:40:49] Board: 46 total, 1 active, 45 done
+  running  t_b38851ab      default Jul 6 settlement capture + Jul 7 peak-heating check 
+[2026-07-06 19:45:50] Board: 47 total, 1 active, 46 done
+  running  t_9aff26ee      default Continue Kalshi weather research loop
+[2026-07-06 19:50:51] Board: 48 total, 1 active, 47 done
+  running  t_2d423981      default Jul 7 peak-heating check + train per-city SAFE featu
+[2026-07-06 19:55:52] Board: 48 total, 0 active, 48 done
+[2026-07-06 19:55:52] No active tasks — creating continuation...
+[2026-07-06 19:55:53] Created continuation task: t_650418bd
+[2026-07-06 20:00:55] Board: 49 total, 1 active, 48 done
+  running  t_650418bd      default Continue Kalshi weather research loop
+ty SAFE featu
+[2026-07-06 20:00:20] Board: 49 total, 1 active, 48 done
+  running  t_650418bd      default Continue Kalshi weather research loop

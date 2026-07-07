@@ -21,6 +21,13 @@
     ],
     "signal_20260706_1400.json": [
       "KXHIGHTATL-26JUL06"
+    ],
+    "signal_ev_20260706_2125.json": [
+      "KXHIGHTDC-26JUL07"
+    ],
+    "signal_ev_20260706_1937.json": [
+      "KXHIGHTBOS-26JUL07",
+      "KXHIGHMIA-26JUL07"
     ]
   }
 }

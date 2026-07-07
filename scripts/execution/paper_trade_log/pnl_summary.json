@@ -1,14 +1,19 @@
 {
   "total_realized_pnl": 0.0,
   "total_unrealized_pnl": 0.0,
-  "total_trades": 4,
-  "filled_trades": 4,
-  "open_positions": 4,
-  "last_updated": "2026-07-06T21:20:28.996783+00:00",
+  "total_trades": 9,
+  "filled_trades": 9,
+  "open_positions": 9,
+  "last_updated": "2026-07-07T02:42:24.690516+00:00",
   "trade_ids": [
     "PAPER_20260705_222412_591579",
     "PAPER_20260705_222412_853483",
     "PAPER_20260706_003021_392376",
-    "EV_PAPER_20260706_211722_13654"
+    "EV_PAPER_20260706_211722_13654",
+    "EV_PAPER_20260706_212555_001365",
+    "EV_PAPER_20260706_144735_951072",
+    "EV_PAPER_20260706_144735_961929",
+    "PAPER_20260706_194224_545344",
+    "PAPER_20260706_194224_682516"
   ]
 }

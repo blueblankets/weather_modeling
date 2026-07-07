@@ -187,3 +187,39 @@ The EV pipeline now uses per-city optimal models instead of the old uniform 4-mo
 - `strategies/weather_modeling/ridge_coefficients_safe.json` — Production SAFE feature coefficients
 - `scripts/research/train_safe_ridge_coefficients.py` — Training script
 - `scripts/research/section_c_ev_pipeline.py` — Updated EV pipeline
+
+---
+
+## 2026-07-07 Failing Cities Expanded Features Experiment
+
+### Approach
+Tested 5 feature sets per city (Raw model, SAFE+ECMWF, SAFE+Expanded, Expanded only, GFS+Bias) on all 6 gate-failing cities. The expanded features added: nonlinear model terms (model spread squared/cubed, GFS squared/cubed), rolling bias features, month×model temp interactions, seasonal cycle harmonics (sin/cos of day-of-year), lagged error features, and city-specific features (marine layer for KSFO/KSEA, lake effect for KORD, desert spread for KPHX, terrain std for KDEN).
+
+Used the engineered_features_training.csv with a 75/25 time-split and RidgeCV.
+
+### Results
+
+| City | Best Set | Best MAE | Market MAE | Gap |
+|------|---------|---------|-----------|-----|
+| KPHX | GFS+Bias | 1.337F | 1.068F | +0.269F |
+| KPHL | Raw model | 1.780F | 1.617F | +0.163F |
+| KSFO | SAFE+Expanded | 1.839F | 1.763F | +0.076F |
+| KORD | GFS+Bias | 2.259F | 1.650F | +0.609F |
+| KSEA | Expanded only | 2.092F | 1.524F | +0.568F |
+| KDEN | SAFE+Expanded | 3.045F | 1.928F | +1.117F |
+
+### KSFO Deep Dive
+Follow-up experiment with 180-day OOS split and marine-layer-specific features:
+- Raw 4-model: 2.193F
+- SAFE+ECMWF: 2.140F
+- Marine+Models (marine features + model temps): 1.916F
+- **All features (28): 1.867F** — best
+- Market MAE: 1.763F
+- Top coefficients: gfs_sq (+1.76), temp_trend_3d (+1.35), ecmwf (+1.13), model_spread_sq (-1.11)
+
+### Key Insight
+The expanded features help coastal cities (KSFO, KSEA) significantly (marine layer proxy + nonlinear model terms) but do not close the gate. KPHL and KPHX are closest but still fail. KORD and KDEN are fundamentally harder (Great Lakes thermal mass, complex terrain) and likely need external data (humidity, pressure, wind) or a different model architecture.
+
+### Files
+- `scripts/research/failing_cities_expanded_features.py` — Main experiment across all 6 failing cities
+- `scripts/research/ksfo_marine_layer_experiment.py` — KSFO-focused deep experiment with 180-day OOS

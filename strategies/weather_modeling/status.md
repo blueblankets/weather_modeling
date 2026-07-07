@@ -48,6 +48,16 @@ Best KHOU ensemble (SAFE+ECMWF): MAE=1.270F vs market=1.299F (gap=-0.029F). Whil
 
 ### Next Steps
 1. ~~Build/update EV pipeline coefficients for all 7 gate-passing cities using their optimal feature set~~ **DONE** — saved as `ridge_coefficients_safe.json`
-2. Run live EV scan against Jul 8+ events when available (checked: none at 02:46 UTC)
-3. For failing cities: try city-specific feature engineering (e.g., marine layer indicators for KSFO/KSEA, elevation features for KDEN, humidity/DP for KPHX)
-4. No further ensemble improvement is likely without fundamentally new features or model architectures (GBM/XGBoost already tested and worse than Ridge)
+2. Run live EV scan against Jul 8+ events when available (checked: none at 03:00 UTC)
+3. For failing cities: **Expanded features tested — KSFO improved to +0.076F gap but no city passed.** Next: try external humidity/wind data for coastal cities (KSFO, KSEA) and humidity for KPHX.
+4. No further ensemble improvement is likely without fundamentally new features or model architectures (GBM/XGBoost already tested and worse than Ridge). Coastal cities (KSFO, KSEA) respond best to marine layer + nonlinear features.
+
+### Failing Cities Diagnosis
+| City | Best MAE | Market MAE | Gap | Bottleneck |
+|------|---------|-----------|-----|-----------|
+| KPHX | 1.337F (GFS+Bias) | 1.068F | +0.269F | Desert microclimate — needs humidity data |
+| KPHL | 1.780F (Raw 4-model) | 1.617F | +0.163F | Limited data (545 rows) — more data may help |
+| KSFO | 1.839F (SAFE+Expanded) | 1.763F | +0.076F | **Closest to passing** — marine layer features working |
+| KORD | 2.259F (GFS+Bias) | 1.650F | +0.609F | Great Lakes thermal mass — needs different approach |
+| KSEA | 2.092F (Expanded only) | 1.524F | +0.568F | Marine layer helps but far from market |
+| KDEN | 3.045F (SAFE+Expanded) | 1.928F | +1.117F | Complex terrain — needs external data

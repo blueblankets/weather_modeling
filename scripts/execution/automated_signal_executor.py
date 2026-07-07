@@ -496,7 +496,14 @@ def place_paper_order(signal, signal_file_name):
     # --- Determine signal type ---
     gfs_act = signal.get("gfs_actionable", False)
     ridge_act = signal.get("ridge_actionable", False)
-    if gfs_act and ridge_act and signal.get("both_agree"):
+    ev_pipeline = signal.get("ev_pipeline")
+    
+    if ev_pipeline is not None:
+        signal_type = "EV_PIPELINE"
+    elif signal.get("net_ev_cents", 0) > 0:
+        signal_type = "EV_PIPELINE"
+        ev_pipeline = {"p_hit": signal.get("p_hit", 0), "net_ev_cents": signal.get("net_ev_cents", 0), "sigma_f": signal.get("sigma_f", 0)}
+    elif gfs_act and ridge_act and signal.get("both_agree"):
         signal_type = "COMBINED"
     elif gfs_act:
         signal_type = "GFS_ONLY"
@@ -617,7 +624,9 @@ def execute_once():
     # Step 3: Find actionable signals
     signals = data.get("signals", [])
     actionable = [s for s in signals if s.get("combined_actionable", False)
-                  or s.get("gfs_actionable", False)]
+                  or s.get("gfs_actionable", False)
+                  or s.get("ev_pipeline") is not None
+                  or s.get("net_ev_cents", 0) > 0]
 
     if not actionable:
         print("\n  No actionable signals at current thresholds.")
@@ -630,7 +639,9 @@ def execute_once():
         traded = 0
         for sig in sorted(actionable, key=lambda x: (x["city"], x["event_date"])):
             signal_type = ""
-            if sig.get("combined_actionable"):
+            if sig.get("ev_pipeline") or sig.get("net_ev_cents", 0) > 0:
+                signal_type = "EV_PIPELINE"
+            elif sig.get("combined_actionable"):
                 signal_type = "COMBINED"
             elif sig.get("gfs_actionable"):
                 signal_type = "GFS"
@@ -640,21 +651,30 @@ def execute_once():
             print(f"\n  [{traded + 1}] {sig['city']} {sig['event_date']} "
                   f"({signal_type} signal)")
             print(f"      Action: {sig.get('action', 'N/A')}")
-            gd = sig.get("gfs_disc_F", 0)
-            rd = sig.get("ridge_disc_F")
-            if rd is not None:
-                print(f"      GFS disc: {gd:+.2f}F  Ridge disc: {rd:+.2f}F")
+            if signal_type == "EV_PIPELINE":
+                evp = sig.get("ev_pipeline", {})
+                p_hit = evp.get("p_hit", sig.get("p_hit", 0))
+                ev_cents = evp.get("net_ev_cents", sig.get("net_ev_cents", 0))
+                sigma = evp.get("sigma_f", sig.get("sigma_f", 0))
+                print(f"      P(hit)={p_hit*100:.1f}%, "
+                      f"EV={ev_cents:+.2f}¢, "
+                      f"σ={sigma:.1f}F")
             else:
-                print(f"      GFS disc: {gd:+.2f}F")
+                gd = sig.get("gfs_disc_F", 0)
+                rd = sig.get("ridge_disc_F")
+                if rd is not None:
+                    print(f"      GFS disc: {gd:+.2f}F  Ridge disc: {rd:+.2f}F")
+                else:
+                    print(f"      GFS disc: {gd:+.2f}F")
 
             order = place_paper_order(sig, signal_file_name)
             if order is not None:
-                print(f"      \u2713 Paper trade placed: {order['trade_id']}")
+                print(f"      ✓ Paper trade placed: {order['trade_id']}")
                 print(f"         Side: {order['side']}, "
                       f"{order['contracts']} contract(s) @ ${order['fill_price']:.2f}")
                 traded += 1
             else:
-                print("      \u2192 Skipped (duplicate or already traded)")
+                print("      → Skipped (duplicate or already traded)")
 
     # Summary
     pnl = load_pnl()

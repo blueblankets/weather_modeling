@@ -243,7 +243,29 @@
       "realized_pnl": null,
       "signal_file": "signal_ev_20260706_1937.json",
       "notes": "Paper order: EV_PIPELINE signal, Buy YES 88-89F @ $0.050 (P(hit)=16.3%, EV=+11.80\u00a2, Kelly=65.6%)"
+    },
+    {
+      "trade_id": "PAPER_20260707_143055_269822",
+      "timestamp_utc": "2026-07-07T21:30:55.269822+00:00",
+      "city": "KATL",
+      "event_date": "2026-07-08",
+      "event_ticker": "KXHIGHTATL-26JUL08",
+      "bracket_ticker": "KXHIGHTATL-26JUL08-B96.5",
+      "side": "buy_yes",
+      "contracts": 1,
+      "limit_price": 0.04,
+      "expected_fill_price": 0.04,
+      "signal_type": "EV_PIPELINE",
+      "ridge_pred": 95.44,
+      "status": "filled",
+      "fill_price": 0.04,
+      "fill_time": "2026-07-07T21:30:55.269822+00:00",
+      "settle_time": null,
+      "settle_outcome": null,
+      "realized_pnl": null,
+      "signal_file": "v62_manual_paper_trial",
+      "notes": "v62 paper trial: KATL B96-97F @ 4\u00a2, EV+17.62\u00a2, P(hit)=22.1%, entry at bid side"
     }
   ],
-  "last_updated": "2026-07-07T20:29:54.179393+00:00"
+  "last_updated": "2026-07-07T21:30:55.269822+00:00"
 }

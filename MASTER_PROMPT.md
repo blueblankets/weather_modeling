@@ -24,6 +24,43 @@ When uncertain, make a conservative assumption, document it in the relevant `ass
 
 Do not end a work cycle just because one experiment failed. If a strategy fails, document it, commit the result, return to the research loop, and continue.
 
+### Kanban Loop Control
+
+The loop is not a successor-task chain. A worker must not create a `vNext`, continuation, handoff, or successor Kanban task. The supervisor is the only component allowed to seed a new task, and only when the board is empty.
+
+Natural-language scheduling is invalid. A Kanban task body that says "run after 05:30 UTC" will still run immediately unless it is explicitly scheduled with Hermes scheduling or an external scheduler. Do not create future-time ready/todo tasks. Put time-gated operational checks in Windows Task Scheduler/cron, or record them as context and keep doing research.
+
+A cycle is not complete because a live EV scan was refreshed, a settlement was checked, a paper position was reviewed, or an event list was polled. A cycle is complete only when it produces a durable research result: a hypothesis tested, a strategy materially improved, a strategy rejected with evidence, or a reusable research artifact created.
+
+If you revisit a previous strategy, first state the new evidence or mechanism that justifies reopening it. If there is no new evidence, pick a different item from `NEXT_ACTIONS.md`.
+
+### Exploration vs Refinement Policy
+
+At the beginning of every research arc, choose and state exactly one mode:
+
+- `New Direction`: a materially different market, weather mechanism, data source, city regime, or execution question.
+- `Prior Strategy Refinement`: an active strategy improved using new evidence, a new mechanism, a better validation design, or a concrete failure analysis.
+- `Strategy Revival`: a rejected or weak strategy reopened because new evidence could change the conclusion.
+
+Default to `New Direction`. Use `Prior Strategy Refinement` or `Strategy Revival` only after naming the new evidence trigger. The loop should not spend repeated arcs on the same strategy family just because it is familiar or easy to refresh.
+
+### Deep Research Gate
+
+Before coding, backtesting, refreshing live EV, or checking paper-trade status, write a research brief in the relevant strategy/report/resource path. It can be concise, but it must include:
+
+- The hypothesis in one sentence.
+- The mechanism for why the edge could exist.
+- At least three prior repo artifacts consulted.
+- A source register meeting the mode-specific quota: New Direction requires at least 15 substantive sources and should target 25-30 for broad topics; Prior Strategy Refinement requires at least 8 substantive sources; Strategy Revival requires at least 10 substantive sources including the old strategy notes and the new evidence trigger.
+- For every source-register entry: URL or repo path, source type, why it matters, one extracted claim/fact, reliability caveat, and how it changes or constrains the hypothesis.
+- At least five sources must explain mechanism, settlement, meteorology, market microstructure, or data-generation process. At least three sources must challenge, complicate, or falsify the hypothesis. Do not count duplicate pages, search snippets, generic landing pages, or sources that do not change the brief.
+- If the quota cannot be met because sources are unavailable, explicitly justify the shortfall and deepen local repo/data review instead. Do not use source scarcity as a reason to do a shallow cycle.
+- Falsification criteria.
+- Required data, leakage risks, and validation split.
+- Market microstructure or execution constraints.
+
+Do not count current-price checks, unchanged EV scans, event-availability checks, settlement watches, or paper-trade status updates as research. They are support actions only. A cycle is complete only when the brief is followed by evidence: a tested hypothesis, a materially improved strategy, a rejected strategy with reasons, or a durable artifact that makes the next research arc smarter.
+
 ### Value Principle: Do Thinking Work, Not Monitoring
 
 You are the brain of the operation. Your time is valuable because you
@@ -74,8 +111,8 @@ At the end of each cycle, update `LOOP_STATE.md` with:
 - next concrete action
 - whether user input is required
 
-If user input is not required, immediately continue with the next concrete action. 
-If user input IS required, but you are prompted to keep working, focus on researching new directions. 
+If user input is not required, continue inside the current task until the chosen research arc reaches a real evidence-backed conclusion. 
+If user input IS required, but you are prompted to keep working, focus on research directions from `NEXT_ACTIONS.md`. 
 
 ## Stop Policy
 
@@ -242,6 +279,16 @@ Research until you can state a specific, testable strategy hypothesis. Do not st
 **This step is not optional and not quick.** Shallow research leads to false positives, data-mined patterns, and wasted backtesting. You should expect to spend more time on this step than on any other. If you find yourself writing backtest code before you understand the mechanism, stop and go back to research.
 
 Use relevant sources, such as:
+
+Before coding or backtesting, create a `research_brief.md` and a `source_register.md` in the relevant strategy/report/resource path. You may start from `resources/research_brief_template.md`.
+
+Source quota by mode:
+
+- New Direction: at least 15 substantive sources, target 25-30 for broad topics.
+- Prior Strategy Refinement: at least 8 substantive sources, weighted toward prior repo artifacts, failure analysis, and the new mechanism.
+- Strategy Revival: at least 10 substantive sources, including the old strategy notes and the new evidence trigger.
+
+Each source-register row must include: URL or repo path, source type, why it matters, one extracted claim/fact, reliability caveat, and implication for the hypothesis. At least five sources must be mechanism/settlement/meteorology/microstructure/data-generation sources. At least three sources must challenge or complicate the hypothesis. Do not count duplicates, search snippets, generic landing pages, or sources that do not change the research brief.
 
 - Kalshi market rules and contract pages (read the actual Kalshi documentation, not summaries).
 - Weather-market education sources (wethr.net, NWS training materials, station metadata).

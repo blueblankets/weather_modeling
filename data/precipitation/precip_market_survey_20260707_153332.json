@@ -1,0 +1,930 @@
+{
+  "collected_at": "2026-07-07T22:33:32.507991+00:00",
+  "scan": [
+    {
+      "series": "KXRAINAUSM",
+      "name": "Austin Monthly",
+      "station": "CLIAUS",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINAUSM-26JUL-5",
+          "title": "Rain in Austin in Jul 2026?",
+          "last_price": "0.1400",
+          "yes_bid": "0.0700",
+          "yes_ask": "0.1500",
+          "volume": "1398.37",
+          "open_interest": "745.26",
+          "rules": "If the total precipitation at CLIAUS in Austin in Jul 2026 is strictly greater than 5 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINAUSM-26JUL-2",
+          "title": "Rain in Austin in Jul 2026?",
+          "last_price": "0.3600",
+          "yes_bid": "0.3100",
+          "yes_ask": "0.3900",
+          "volume": "1359.13",
+          "open_interest": "758.05",
+          "rules": "If the total precipitation at CLIAUS in Austin in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINAUSM-26JUL-1",
+          "title": "Rain in Austin in Jul 2026?",
+          "last_price": "0.6400",
+          "yes_bid": "0.5900",
+          "yes_ask": "0.6700",
+          "volume": "1272.78",
+          "open_interest": "749.15",
+          "rules": "If the total precipitation at CLIAUS in Austin in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 7
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 3
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.016,
+          "prob_max": 7
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.004,
+          "prob_max": 26
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 19
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 18
+        }
+      ]
+    },
+    {
+      "series": "KXRAINCHIM",
+      "name": "Chicago Monthly",
+      "station": "CLIMDW",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINCHIM-26JUL-3",
+          "title": "Rain in Chicago in Jul 2026?",
+          "last_price": "0.9900",
+          "yes_bid": "0.9900",
+          "yes_ask": "1.0000",
+          "volume": "9144.96",
+          "open_interest": "6101.71",
+          "rules": "If the total precipitation at CLIMDW in Chicago in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINCHIM-26JUL-4",
+          "title": "Rain in Chicago in Jul 2026?",
+          "last_price": "0.9200",
+          "yes_bid": "0.9200",
+          "yes_ask": "0.9300",
+          "volume": "6892.19",
+          "open_interest": "3409.28",
+          "rules": "If the total precipitation at CLIMDW in Chicago in Jul 2026 is strictly greater than 4 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINCHIM-26JUL-2",
+          "title": "Rain in Chicago in Jul 2026?",
+          "last_price": "0.9900",
+          "yes_bid": "0.9900",
+          "yes_ask": "1.0000",
+          "volume": "6524.25",
+          "open_interest": "4325.05",
+          "rules": "If the total precipitation at CLIMDW in Chicago in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.191,
+          "prob_max": 67
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.201,
+          "prob_max": 67
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.0,
+          "prob_max": 9
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.012,
+          "prob_max": 6
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 3
+        }
+      ]
+    },
+    {
+      "series": "KXRAINDALM",
+      "name": "Dallas Monthly",
+      "station": "CLIDFW",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINDALM-26JUL-1",
+          "title": "Rain in Dallas in Jul 2026?",
+          "last_price": "0.7100",
+          "yes_bid": "0.6700",
+          "yes_ask": "0.7700",
+          "volume": "5266.34",
+          "open_interest": "2962.46",
+          "rules": "If the total precipitation at CLIDFW in Dallas in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINDALM-26JUL-2",
+          "title": "Rain in Dallas in Jul 2026?",
+          "last_price": "0.7900",
+          "yes_bid": "0.3400",
+          "yes_ask": "0.7900",
+          "volume": "2034.81",
+          "open_interest": "1257.35",
+          "rules": "If the total precipitation at CLIDFW in Dallas in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINDALM-26JUL-3",
+          "title": "Rain in Dallas in Jul 2026?",
+          "last_price": "0.4800",
+          "yes_bid": "0.1200",
+          "yes_ask": "0.4800",
+          "volume": "899.02",
+          "open_interest": "799.02",
+          "rules": "If the total precipitation at CLIDFW in Dallas in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 25
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 4
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.004,
+          "prob_max": 9
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.055,
+          "prob_max": 19
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 16
+        }
+      ]
+    },
+    {
+      "series": "KXRAINDENM",
+      "name": "Denver Monthly",
+      "station": "CLIDEN",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINDENM-26JUL-2",
+          "title": "Rain in Denver in Jul 2026?",
+          "last_price": "0.1800",
+          "yes_bid": "0.1600",
+          "yes_ask": "0.1800",
+          "volume": "5962.16",
+          "open_interest": "2307.73",
+          "rules": "If the total precipitation at CLIDEN in Denver in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINDENM-26JUL-1",
+          "title": "Rain in Denver in Jul 2026?",
+          "last_price": "0.6200",
+          "yes_bid": "0.5900",
+          "yes_ask": "0.6100",
+          "volume": "5721.67",
+          "open_interest": "2646.93",
+          "rules": "If the total precipitation at CLIDEN in Denver in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINDENM-26JUL-3",
+          "title": "Rain in Denver in Jul 2026?",
+          "last_price": "0.0800",
+          "yes_bid": "0.0200",
+          "yes_ask": "0.0800",
+          "volume": "4221.60",
+          "open_interest": "2396.73",
+          "rules": "If the total precipitation at CLIDEN in Denver in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.016,
+          "prob_max": 21
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.016,
+          "prob_max": 32
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.004,
+          "prob_max": 44
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.004,
+          "prob_max": 32
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.0,
+          "prob_max": 10
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 2
+        }
+      ]
+    },
+    {
+      "series": "KXRAINHOUM",
+      "name": "Houston Monthly",
+      "station": "CLIHOU",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINHOUM-26JUL-1",
+          "title": "Rain in Houston in Jul 2026?",
+          "last_price": "0.9900",
+          "yes_bid": "0.9900",
+          "yes_ask": "1.0000",
+          "volume": "6978.84",
+          "open_interest": "4884.36",
+          "rules": "If the total precipitation at CLIHOU in Houston in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINHOUM-26JUL-2",
+          "title": "Rain in Houston in Jul 2026?",
+          "last_price": "0.9100",
+          "yes_bid": "0.8800",
+          "yes_ask": "0.9300",
+          "volume": "2805.00",
+          "open_interest": "1448.79",
+          "rules": "If the total precipitation at CLIHOU in Houston in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINHOUM-26JUL-3",
+          "title": "Rain in Houston in Jul 2026?",
+          "last_price": "0.7600",
+          "yes_bid": "0.7400",
+          "yes_ask": "0.7800",
+          "volume": "2776.40",
+          "open_interest": "1865.01",
+          "rules": "If the total precipitation at CLIHOU in Houston in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 21
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 3.303,
+          "prob_max": 26
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.0,
+          "prob_max": 7
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.0,
+          "prob_max": 14
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.0,
+          "prob_max": 37
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 37
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.047,
+          "prob_max": 31
+        }
+      ]
+    },
+    {
+      "series": "KXRAINLAXM",
+      "name": "LA Monthly",
+      "station": "CLILAX",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINLAXM-26JUL-1",
+          "title": "Rain in Los Angeles in Jul 2026?",
+          "last_price": "0.0200",
+          "yes_bid": "0.0100",
+          "yes_ask": "0.0200",
+          "volume": "44759.00",
+          "open_interest": "26159.44",
+          "rules": "If the total precipitation at CLILAX in Los Angeles in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINLAXM-26JUL-2",
+          "title": "Rain in Los Angeles in Jul 2026?",
+          "last_price": "0.0200",
+          "yes_bid": "0.0000",
+          "yes_ask": "0.0200",
+          "volume": "6690.03",
+          "open_interest": "5083.11",
+          "rules": "If the total precipitation at CLILAX in Los Angeles in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINLAXM-26JUL-3",
+          "title": "Rain in Los Angeles in Jul 2026?",
+          "last_price": "0.0200",
+          "yes_bid": "0.0000",
+          "yes_ask": "0.0100",
+          "volume": "4060.45",
+          "open_interest": "2990.45",
+          "rules": "If the total precipitation at CLILAX in Los Angeles in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 10
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 7
+        }
+      ]
+    },
+    {
+      "series": "KXRAINMIAM",
+      "name": "Miami Monthly",
+      "station": "CLIMIA",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINMIAM-26JUL-6",
+          "title": "Rain in Miami in Jul 2026?",
+          "last_price": "0.2100",
+          "yes_bid": "0.2000",
+          "yes_ask": "0.2100",
+          "volume": "3584.44",
+          "open_interest": "1585.15",
+          "rules": "If the total precipitation at CLIMIA in Miami in Jul 2026 is strictly greater than 6 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINMIAM-26JUL-7",
+          "title": "Rain in Miami in Jul 2026?",
+          "last_price": "0.1200",
+          "yes_bid": "0.0400",
+          "yes_ask": "0.1100",
+          "volume": "2917.43",
+          "open_interest": "1130.75",
+          "rules": "If the total precipitation at CLIMIA in Miami in Jul 2026 is strictly greater than 7 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINMIAM-26JUL-5",
+          "title": "Rain in Miami in Jul 2026?",
+          "last_price": "0.3900",
+          "yes_bid": "0.3900",
+          "yes_ask": "0.4000",
+          "volume": "2776.25",
+          "open_interest": "990.73",
+          "rules": "If the total precipitation at CLIMIA in Miami in Jul 2026 is strictly greater than 5 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 24
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.028,
+          "prob_max": 5
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.004,
+          "prob_max": 3
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.004,
+          "prob_max": 22
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.004,
+          "prob_max": 22
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 6
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 19
+        }
+      ]
+    },
+    {
+      "series": "KXRAINNYC",
+      "name": "NYC",
+      "station": "Central Park",
+      "n_markets": 2,
+      "top_markets": [
+        {
+          "ticker": "KXRAINNYC-26JUL07-T0",
+          "title": "Will it **rain** in New York City on Tuesday?",
+          "last_price": "0.9900",
+          "yes_bid": "0.9900",
+          "yes_ask": "1.0000",
+          "volume": "16792.36",
+          "open_interest": "15235.82",
+          "rules": "If the number of inches of precipitation recorded at Central Park, New York on July 07, 2026 is strictly greater than 0, then the market resolves to Yes.",
+          "close_time": "2026-07-08T03:59:00Z"
+        },
+        {
+          "ticker": "KXRAINNYC-26JUL08-T0",
+          "title": "Will it **rain** in New York City on Wednesday?",
+          "last_price": "0.0500",
+          "yes_bid": "0.0500",
+          "yes_ask": "0.1000",
+          "volume": "59.00",
+          "open_interest": "57.00",
+          "rules": "If the number of inches of precipitation recorded at Central Park, New York on July 08, 2026 is strictly greater than 0, then the market resolves to Yes.",
+          "close_time": "2026-07-09T03:59:00Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 18
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.405,
+          "prob_max": 43
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.335,
+          "prob_max": 44
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.343,
+          "prob_max": 31
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 7
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 13
+        }
+      ]
+    },
+    {
+      "series": "KXRAINNYCM",
+      "name": "NYC Monthly",
+      "station": "Central Park",
+      "n_markets": 4,
+      "top_markets": [
+        {
+          "ticker": "KXRAINNYCM-26JUL-4",
+          "title": "Rain in NYC in Jul 2026?",
+          "last_price": "0.4800",
+          "yes_bid": "0.4500",
+          "yes_ask": "0.4800",
+          "volume": "11166.31",
+          "open_interest": "3645.70",
+          "rules": "If the total precipitation at Central Park, New York City in Jul 2026 is strictly greater than 4 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:00Z"
+        },
+        {
+          "ticker": "KXRAINNYCM-26JUL-3",
+          "title": "Rain in NYC in Jul 2026?",
+          "last_price": "0.8600",
+          "yes_bid": "0.7600",
+          "yes_ask": "0.8200",
+          "volume": "1868.30",
+          "open_interest": "920.59",
+          "rules": "If the total precipitation at Central Park, New York City in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:00Z"
+        },
+        {
+          "ticker": "KXRAINNYCM-26JUL-1",
+          "title": "Rain in NYC in Jul 2026?",
+          "last_price": "0.9900",
+          "yes_bid": "0.9900",
+          "yes_ask": "1.0000",
+          "volume": "625.62",
+          "open_interest": "625.62",
+          "rules": "If the total precipitation at Central Park, New York City in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:00Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 18
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.405,
+          "prob_max": 43
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.335,
+          "prob_max": 44
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.343,
+          "prob_max": 31
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 7
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 13
+        }
+      ]
+    },
+    {
+      "series": "KXRAINSEAM",
+      "name": "Seattle Monthly",
+      "station": "CLISEA",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINSEAM-26JUL-1",
+          "title": "Rain in Seattle in Jul 2026?",
+          "last_price": "0.1200",
+          "yes_bid": "0.1100",
+          "yes_ask": "0.1200",
+          "volume": "22804.68",
+          "open_interest": "8427.46",
+          "rules": "If the total precipitation at CLISEA in Seattle in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINSEAM-26JUL-3",
+          "title": "Rain in Seattle in Jul 2026?",
+          "last_price": "0.0200",
+          "yes_bid": "0.0100",
+          "yes_ask": "0.0200",
+          "volume": "11918.79",
+          "open_interest": "7262.49",
+          "rules": "If the total precipitation at CLISEA in Seattle in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINSEAM-26JUL-2",
+          "title": "Rain in Seattle in Jul 2026?",
+          "last_price": "0.0500",
+          "yes_bid": "0.0400",
+          "yes_ask": "0.0500",
+          "volume": "11183.69",
+          "open_interest": "6058.38",
+          "rules": "If the total precipitation at CLISEA in Seattle in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.0,
+          "prob_max": 3
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.0,
+          "prob_max": 8
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        }
+      ]
+    },
+    {
+      "series": "KXRAINSFOM",
+      "name": "SF Monthly",
+      "station": "CLISFO",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINSFOM-26JUL-1",
+          "title": "Rain in San Francisco in Jul 2026?",
+          "last_price": "0.0100",
+          "yes_bid": "0.0000",
+          "yes_ask": "0.0400",
+          "volume": "19966.61",
+          "open_interest": "10982.77",
+          "rules": "If the total precipitation at CLISFO in San Francisco in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINSFOM-26JUL-2",
+          "title": "Rain in San Francisco in Jul 2026?",
+          "last_price": "0.0100",
+          "yes_bid": "0.0000",
+          "yes_ask": "0.0100",
+          "volume": "3703.85",
+          "open_interest": "2635.69",
+          "rules": "If the total precipitation at CLISFO in San Francisco in Jul 2026 is strictly greater than 2 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        },
+        {
+          "ticker": "KXRAINSFOM-26JUL-7",
+          "title": "Rain in San Francisco in Jul 2026?",
+          "last_price": "0.0100",
+          "yes_bid": "0.0000",
+          "yes_ask": "0.0100",
+          "volume": "2111.52",
+          "open_interest": "2111.52",
+          "rules": "If the total precipitation at CLISFO in San Francisco in Jul 2026 is strictly greater than 7 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:59Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.0,
+          "prob_max": 3
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.0,
+          "prob_max": 1
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 4
+        }
+      ]
+    },
+    {
+      "series": "KXRAINSTPM",
+      "name": "St Pete Monthly",
+      "station": "CLISPG",
+      "n_markets": 7,
+      "top_markets": [
+        {
+          "ticker": "KXRAINSTPM-26JUL-3",
+          "title": "Rain in St. Petersburg in Jul 2026?",
+          "last_price": "0.9900",
+          "yes_bid": "0.7600",
+          "yes_ask": "0.8400",
+          "volume": "544.02",
+          "open_interest": "292.00",
+          "rules": "If the total precipitation at CLISPG in St. Petersburg in Jul 2026 is strictly greater than 3 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:00Z"
+        },
+        {
+          "ticker": "KXRAINSTPM-26JUL-1",
+          "title": "Rain in St. Petersburg in Jul 2026?",
+          "last_price": "0.9200",
+          "yes_bid": "0.9700",
+          "yes_ask": "0.9900",
+          "volume": "416.02",
+          "open_interest": "416.00",
+          "rules": "If the total precipitation at CLISPG in St. Petersburg in Jul 2026 is strictly greater than 1 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:00Z"
+        },
+        {
+          "ticker": "KXRAINSTPM-26JUL-7",
+          "title": "Rain in St. Petersburg in Jul 2026?",
+          "last_price": "0.0100",
+          "yes_bid": "0.1300",
+          "yes_ask": "0.1500",
+          "volume": "157.78",
+          "open_interest": "41.03",
+          "rules": "If the total precipitation at CLISPG in St. Petersburg in Jul 2026 is strictly greater than 7 inches, then the market resolves to Yes.",
+          "close_time": "2026-08-01T03:59:00Z"
+        }
+      ],
+      "forecast": [
+        {
+          "date": "2026-07-07",
+          "precip_sum": 0.0,
+          "prob_max": 34
+        },
+        {
+          "date": "2026-07-08",
+          "precip_sum": 0.0,
+          "prob_max": 9
+        },
+        {
+          "date": "2026-07-09",
+          "precip_sum": 0.085,
+          "prob_max": 5
+        },
+        {
+          "date": "2026-07-10",
+          "precip_sum": 0.043,
+          "prob_max": 38
+        },
+        {
+          "date": "2026-07-11",
+          "precip_sum": 0.319,
+          "prob_max": 29
+        },
+        {
+          "date": "2026-07-12",
+          "precip_sum": 0.142,
+          "prob_max": 17
+        },
+        {
+          "date": "2026-07-13",
+          "precip_sum": 0.0,
+          "prob_max": 18
+        }
+      ]
+    }
+  ]
+}

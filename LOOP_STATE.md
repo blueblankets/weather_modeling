@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07 (update — Cross-City Weather Mechanism Research)
+Date: 2026-07-07 (update — Precipitation Market Family Survey)
 
 ## Loop Control Guardrail
 
@@ -8,41 +8,50 @@ As of 2026-07-07, workers must not create successor Kanban tasks. This task comp
 
 ## Completed Work
 
-### Cross-City Weather Mechanism Research Arc (New Direction)
+### Cross-City Weather Mechanism Research Arc (New Direction) — Prior
+See prior LOOP_STATE.md version. Complete as of prior run.
 
-**Mode**: New Direction — NEXT_ACTIONS.md direction #4 (Cross-City Weather Mechanism Research)
+### Precipitation Market Family Survey (New Direction) — COMPLETED 2026-07-07
 
-**Hypothesis**: The 3 failing cities (KPHL, KORD, KDEN) each have distinct meteorological regimes that global NWP models systematically misrepresent at 25-50km resolution.
+**Mode**: New Direction — NEXT_ACTIONS.md direction #5 (New Market Family Survey)
 
-**Research deliverable**: Created `resources/meteorology/` with:
-- `full_text.md` — Detailed station-by-station mechanism analysis for KDEN, KORD, KPHL
-- `abridged.md` — Condensed summary
-- `sources.md` — 18 external + 14 repo sources (32 total)
-- `research_brief.md` — Full brief with hypothesis, falsification criteria, experimental results
+**Hypothesis**: Kalshi precipitation markets (rain/snow) offer cleaner trading hypotheses than temperature bracket markets due to simpler settlement mechanics, free forecast data, and less competition.
 
-**Experimental result (data-extension test)**:
-- Ran `kphl_data_extension_experiment.py` — built extended dataset from ECMWF archive (911 rows, 2024-2026) vs truncated training CSV (545 rows, 2025-2026)
-- **KPHL**: Extended data improved MAE marginally (1.887F→1.784F) but gap remains (+0.167F vs market's 1.617F) — hypothesis partially falsified, KPHL is NOT solely data-limited
-- **KDEN**: Extended data improved MAE meaningfully (3.741F→3.314F, -0.427F) but gap still +1.386F — confirms mechanism-limited
-- KORD was not tested (already has 911 rows)
+**Research deliverable**: Created `reports/research/precipitation_markets/` with:
+- `research_brief.md` — Full brief with hypothesis, mechanism analysis, source register (18 sources), falsification criteria, data plan, and validation results
+- `source_register.md` — 18 substantive sources with full categorization (8 mechanism/meteo/microstructure, 5 challenging/complicating)
+- `scripts/research/precip_data_collector.py` — Reusable data collection tool
 
-**Key conclusion**: All 3 failing cities are confirmed structurally hard. Global NWP models at 25-50km cannot resolve the mesoscale (1-10km) physics that drive each city's temperature errors. Defer ensemble improvement and focus on:
-1. Market making (Phase 1 LOWT validation — best candidate)
-2. Spread forecasting from existing snapshots
+**Validation results**:
+- 12/12 Kalshi rain series have active markets (76 total open markets)
+- Open-Meteo precipitation forecast data available for all 12 cities
+- Historical archive data 100% available for all stations
+- Notable volumes: LA Monthly 44,759, Seattle Monthly 22,805, NYC Daily 16,792
+- **Edge A (forecast-vs-market discrepancy) prototype testable**: Live example — KXRAINNYC Jul 8 GFS says 0mm (P=0%), market prices YES at 5%. This 5% discrepancy is a testable edge.
+
+**Key conclusion**: Precipitation markets are viable for research with good liquidity, clean settlement mechanics, and accessible forecast data. Monthly rain markets (11 cities) offer best volume; daily rain (NYC) offers faster feedback.
 
 ## Research Directions Status
 
 ### 1. Ensemble Improvement (failing cities)
-**Conclusion: DEFERRED**. All 3 failing cities confirmed structurally hard after 7 experiments + the new data-extension test. No path forward without new data sources (HRRR, lake SST).
+**Conclusion: DEFERRED**. All 3 failing cities confirmed structurally hard.
 
 ### 2. Market Making — Phase 1
-Still the most promising direction. LOWT inside-spread shows +$0.425/trade, 82.3% WR from 147 observations. Phase 1 validation needs continuous collection data. See `strategies/market_making/`.
+Still the most promising direction. LOWT inside-spread shows +$0.425/trade, 82.3% WR. See `strategies/market_making/`.
 
 ### 3. Section C — EV Pipeline
-10/13 cities passing. The 3 failing cities are low-volume markets. No value in further ensemble refinement.
+10/13 cities passing. 3 failing cities low-volume.
 
 ### 4. Spread Forecasting
-Can existing order book snapshots predict >100bps spread windows for market making? See NEXT_ACTIONS.md direction #2.
+Can existing order book snapshots predict >100bps spread windows? See NEXT_ACTIONS.md direction #2.
+
+### 5. New Market Family Survey (Precipitation)
+**COMPLETED 2026-07-07**. See `reports/research/precipitation_markets/`.
+Key findings:
+- Monthly rain markets confirmed viable (11 cities, 76 markets, tens of thousands of contracts volume)
+- Edge A (GFS forecast vs market price) directly testable — live 5% discrepancy on KXRAINNYC Jul 8
+- Data pipeline works: Open-Meteo precipitation forecasts + ACIS verification + Kalshi API prices all available
+- Next: Edge A backtest on daily rain markets (need to build KXRAIN daily price history)
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement capture (cron: `jul7_final_settlement` at 05:26 UTC Jul 8)

@@ -1,0 +1,262 @@
+{
+  "timestamp_utc": "2026-07-07T21:24:34.208401+00:00",
+  "utc_hour": 21,
+  "in_peak_window": false,
+  "results": {
+    "KATL": {
+      "position": {
+        "ticker": "KXHIGHATL",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 93.2,
+        "temp_c": 34,
+        "timestamp": "2026-07-07T21:10:00+00:00",
+        "station": "KATL"
+      },
+      "daily_max": {
+        "daily_max_f": 93.2,
+        "at_time": "2026-07-07T21:10:00+00:00",
+        "readings": 50
+      }
+    },
+    "KDCA": {
+      "position": {
+        "ticker": "KXHIGHDCA",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 82.4,
+        "temp_c": 28,
+        "timestamp": "2026-07-07T21:00:00+00:00",
+        "station": "KDCA"
+      },
+      "daily_max": {
+        "daily_max_f": 82.9,
+        "at_time": "2026-07-07T20:52:00+00:00",
+        "readings": 50
+      }
+    },
+    "KSFO": {
+      "position": {
+        "ticker": "KXHIGHSFO",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 62.6,
+        "temp_c": 17,
+        "timestamp": "2026-07-07T21:05:00+00:00",
+        "station": "KSFO"
+      },
+      "daily_max": {
+        "daily_max_f": 62.6,
+        "at_time": "2026-07-07T21:05:00+00:00",
+        "readings": 50
+      }
+    },
+    "KMIA": {
+      "position": {
+        "ticker": "KXHIGHMIA",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 89.6,
+        "temp_c": 32,
+        "timestamp": "2026-07-07T21:00:00+00:00",
+        "station": "KMIA"
+      },
+      "daily_max": {
+        "daily_max_f": 91.9,
+        "at_time": "2026-07-07T18:53:00+00:00",
+        "readings": 50
+      }
+    },
+    "KBOS": {
+      "position": {
+        "ticker": "KXHIGHBOS",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 64.4,
+        "temp_c": 18,
+        "timestamp": "2026-07-07T21:00:00+00:00",
+        "station": "KBOS"
+      },
+      "daily_max": {
+        "daily_max_f": 68.0,
+        "at_time": "2026-07-07T17:25:00+00:00",
+        "readings": 50
+      }
+    },
+    "KLAX": {
+      "position": {
+        "ticker": "KXHIGHLAX",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 73.4,
+        "temp_c": 23,
+        "timestamp": "2026-07-07T21:05:00+00:00",
+        "station": "KLAX"
+      },
+      "daily_max": {
+        "daily_max_f": 73.9,
+        "at_time": "2026-07-07T20:53:00+00:00",
+        "readings": 50
+      }
+    },
+    "KNYC": {
+      "position": {
+        "ticker": "KXHIGHNYC",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 69.1,
+        "temp_c": 20.6,
+        "timestamp": "2026-07-07T20:51:00+00:00",
+        "station": "KNYC"
+      },
+      "daily_max": {
+        "daily_max_f": 70.0,
+        "at_time": "2026-07-07T20:26:00+00:00",
+        "readings": 29
+      }
+    },
+    "KCHI": {
+      "position": {
+        "ticker": "KXHIGHCHI",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": null,
+        "station": "KCHI",
+        "error": "HTTP 404"
+      },
+      "daily_max": null
+    },
+    "KPHX": {
+      "position": {
+        "ticker": "KXHIGHPHX",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 111.2,
+        "temp_c": 44,
+        "timestamp": "2026-07-07T21:10:00+00:00",
+        "station": "KPHX"
+      },
+      "daily_max": {
+        "daily_max_f": 111.2,
+        "at_time": "2026-07-07T21:10:00+00:00",
+        "readings": 50
+      }
+    },
+    "KDEN": {
+      "position": {
+        "ticker": "KXHIGHDEN",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 97.0,
+        "temp_c": 36.1,
+        "timestamp": "2026-07-07T20:53:00+00:00",
+        "station": "KDEN"
+      },
+      "daily_max": {
+        "daily_max_f": 97.0,
+        "at_time": "2026-07-07T20:53:00+00:00",
+        "readings": 21
+      }
+    },
+    "KSEA": {
+      "position": {
+        "ticker": "KXHIGHSEA",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 69.8,
+        "temp_c": 21,
+        "timestamp": "2026-07-07T21:05:00+00:00",
+        "station": "KSEA"
+      },
+      "daily_max": {
+        "daily_max_f": 69.8,
+        "at_time": "2026-07-07T21:05:00+00:00",
+        "readings": 50
+      }
+    },
+    "KORD": {
+      "position": {
+        "ticker": "KXHIGHORD",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 84.2,
+        "temp_c": 29,
+        "timestamp": "2026-07-07T21:10:00+00:00",
+        "station": "KORD"
+      },
+      "daily_max": {
+        "daily_max_f": 84.9,
+        "at_time": "2026-07-07T20:51:00+00:00",
+        "readings": 50
+      }
+    },
+    "KPHL": {
+      "position": {
+        "ticker": "KXHIGHPHL",
+        "bracket": 0,
+        "type": "B",
+        "cost": 0,
+        "note": "reference only"
+      },
+      "observation": {
+        "temp_f": 77.0,
+        "temp_c": 25,
+        "timestamp": "2026-07-07T21:00:00+00:00",
+        "station": "KPHL"
+      },
+      "daily_max": {
+        "daily_max_f": 78.8,
+        "at_time": "2026-07-07T19:25:00+00:00",
+        "readings": 50
+      }
+    }
+  }
+}

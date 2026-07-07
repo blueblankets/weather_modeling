@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-07-07T21:45:39.129020+00:00",
+  "utc_hour": 21,
+  "in_peak_window": false,
+  "results": {
+    "KATL": {
+      "position": {
+        "ticker": "KXHIGHTATL-26JUL08",
+        "bracket": 96.5,
+        "type": "B",
+        "cost": 0.04
+      },
+      "observation": {
+        "temp_f": 91.4,
+        "temp_c": 33,
+        "timestamp": "2026-07-07T21:20:00+00:00",
+        "station": "KATL"
+      },
+      "daily_max": {
+        "daily_max_f": 93.2,
+        "at_time": "2026-07-07T21:15:00+00:00",
+        "readings": 50
+      }
+    }
+  }
+}

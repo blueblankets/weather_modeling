@@ -4,3 +4,8 @@
   Jul 8 events: NOW AVAILABLE — prices & EV scan completed
   Created: jul8_peak_heating_check.py, settlement cron setup
   Estimated combined PnL (Jul 6 + Jul 7): +$3.695
+[2026-07-07 15:18:15] Kanban supervisor starting (daemon=True)
+[2026-07-07 15:18:15] Polling every 600s.
+[2026-07-07 15:18:17] Board: 70 total, 0 active, 70 done
+[2026-07-07 15:18:17] No active tasks - creating one research-arc task...
+[2026-07-07 15:18:18] Created research-arc task: t_bf5746fe

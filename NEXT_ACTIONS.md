@@ -106,12 +106,19 @@ Question: Are there station/city-specific meteorological regimes that explain mo
 - `scripts/research/kphl_data_extension_experiment.py` — Data-extension test
 
 ### 5. New Market Family Survey
+**[COMPLETED 2026-07-07]** See `reports/research/precipitation_markets/` for the full survey.
 
 Question: Are there adjacent Kalshi weather markets beyond daily high temperature where forecast-model structure, reporting lag, or liquidity creates a better research target?
 
-Examples: precipitation, wind, snow, daily low temperature, temperature ranges, city/regional aggregation, or contract families with cleaner settlement mechanics.
+**Result**: Precipitation markets (rain) are viable for research with good liquidity and accessible forecast data. 12 city series identified (76 total open markets). Edge A (GFS forecast vs market price) prototype testable — live 5% discrepancy on KXRAINNYC Jul 8. Monthly rain markets have highest volume (LA 44K, SEA 22K, NYC 11K). Daily rain markets offer faster feedback. Snow markets, hurricane markets, and drought markets also exist but have lower current activity.
 
-Expected output: a ranked market-family research memo under `reports/research/` with data availability, settlement rules, liquidity, forecast-source requirements, and at least one testable strategy candidate.
+**Key artifacts created**:
+- `reports/research/precipitation_markets/research_brief.md` — Full brief with 18 sources, falsification, data plan, validation
+- `reports/research/precipitation_markets/source_register.md` — 18 sources with categorization
+- `scripts/research/precip_data_collector.py` — Reusable data collection and analysis tool
+- LOOP_STATE.md updated
+
+**Next direction (within this family)**: Edge A backtest on daily rain markets — compare GFS P(rain>0) to Kalshi market YES price at T-24h, using KXRAINNYC daily history.
 
 ### 6. Forecast Assimilation And Update Timing
 

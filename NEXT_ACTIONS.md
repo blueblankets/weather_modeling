@@ -76,12 +76,19 @@ Question: Why do KPHL, KORD, and KDEN still fail the ensemble-vs-market gate, an
 Expected output: a documented experiment in `strategies/weather_modeling/` with OOS validation, feature rationale, failure analysis, and an update to `experiment_log.md`.
 
 ### 2. Market-Making Spread Forecasting From Existing Snapshots
+**COMPLETED 2026-07-07**. See `reports/research/spread_forecasting/`.
 
 Question: Can existing order book snapshots predict when a KXHIGH bracket will have enough persistent spread and queue quality to justify inside-spread maker orders?
 
-Constraint: Do not turn this into live monitoring. Use existing snapshots first. If more data is required, write/schedule a collector and move to another research question.
+**Result**: Yes — logistic regression achieves mean AUC 0.880 (7 cities), cross-city generalization 0.871-0.945. Key finding: ensemble spread is NOT a useful predictor. Spread persistence (lagged spread) dominates. Model is <1MB, suitable as a real-time pre-scan filter.
 
-Expected output: a model or negative result under `strategies/market_making/` or `reports/research/market_making/`, with practical fill/adverse-selection assumptions.
+**Key artifacts created**:
+- `scripts/research/spread_forecast_model.py` — Full model pipeline
+- `reports/research/spread_forecasting/research_brief.md` — Full brief with falsification, 15 sources
+- `reports/research/spread_forecasting/source_register.md` — 15 categorized sources
+- `reports/research/spread_forecasting/model_results.md` — Full results report
+
+**Next direction (within this family)**: Deploy the spread filter as a lightweight pre-scanner in the live market making workflow. Skip brackets with recent spread ≤ $0.02. This directly addresses the 100bps barrier. Combine with the GCP VM continuous collection when available.
 
 ### 3. Prior Strategy Revival Only With New Evidence
 

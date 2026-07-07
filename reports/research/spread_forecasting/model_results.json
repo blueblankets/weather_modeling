@@ -1,0 +1,450 @@
+{
+  "per_city": {
+    "KXHIGHLAX": {
+      "city": "Los Angeles",
+      "series": "KXHIGHLAX",
+      "n_train": 32869,
+      "n_test": 13501,
+      "train_target_rate": 0.5757096352185951,
+      "test_target_rate": 0.6006962447226132,
+      "baseline": {
+        "baseline_accuracy": 0.6007,
+        "baseline_class": 1
+      },
+      "logistic_regression": {
+        "accuracy": 0.7808,
+        "precision": 0.877,
+        "recall": 0.7387,
+        "f1": 0.802,
+        "auc_roc": 0.8676,
+        "confusion_matrix": [
+          [
+            4551,
+            840
+          ],
+          [
+            2119,
+            5991
+          ]
+        ]
+      },
+      "gbt": {
+        "accuracy": 0.832,
+        "precision": 0.8562,
+        "recall": 0.8657,
+        "f1": 0.8609,
+        "auc_roc": 0.8948,
+        "confusion_matrix": [
+          [
+            4212,
+            1179
+          ],
+          [
+            1089,
+            7021
+          ]
+        ]
+      }
+    },
+    "KXHIGHTPHX": {
+      "city": "Phoenix",
+      "series": "KXHIGHTPHX",
+      "n_train": 33168,
+      "n_test": 19679,
+      "train_target_rate": 0.5738362276893392,
+      "test_target_rate": 0.5529752528075613,
+      "baseline": {
+        "baseline_accuracy": 0.553,
+        "baseline_class": 1
+      },
+      "logistic_regression": {
+        "accuracy": 0.828,
+        "precision": 0.9268,
+        "recall": 0.7481,
+        "f1": 0.8279,
+        "auc_roc": 0.9233,
+        "confusion_matrix": [
+          [
+            8154,
+            643
+          ],
+          [
+            2741,
+            8141
+          ]
+        ]
+      },
+      "gbt": {
+        "accuracy": 0.8969,
+        "precision": 0.9064,
+        "recall": 0.9072,
+        "f1": 0.9068,
+        "auc_roc": 0.948,
+        "confusion_matrix": [
+          [
+            7778,
+            1019
+          ],
+          [
+            1010,
+            9872
+          ]
+        ]
+      }
+    },
+    "KXHIGHMIA": {
+      "city": "Miami",
+      "series": "KXHIGHMIA",
+      "n_train": 31357,
+      "n_test": 14906,
+      "train_target_rate": 0.6006314379564371,
+      "test_target_rate": 0.6608748155105326,
+      "baseline": {
+        "baseline_accuracy": 0.6609,
+        "baseline_class": 1
+      },
+      "logistic_regression": {
+        "accuracy": 0.7654,
+        "precision": 0.8838,
+        "recall": 0.7427,
+        "f1": 0.8071,
+        "auc_roc": 0.8556,
+        "confusion_matrix": [
+          [
+            4093,
+            962
+          ],
+          [
+            2535,
+            7316
+          ]
+        ]
+      },
+      "gbt": {
+        "accuracy": 0.8195,
+        "precision": 0.864,
+        "recall": 0.8627,
+        "f1": 0.8633,
+        "auc_roc": 0.8765,
+        "confusion_matrix": [
+          [
+            3717,
+            1338
+          ],
+          [
+            1353,
+            8498
+          ]
+        ]
+      }
+    },
+    "KXHIGHTATL": {
+      "city": "Atlanta",
+      "series": "KXHIGHTATL",
+      "n_train": 33787,
+      "n_test": 23416,
+      "train_target_rate": 0.668393168970314,
+      "test_target_rate": 0.5827212162623847,
+      "baseline": {
+        "baseline_accuracy": 0.5827,
+        "baseline_class": 1
+      },
+      "logistic_regression": {
+        "accuracy": 0.7838,
+        "precision": 0.9315,
+        "recall": 0.6789,
+        "f1": 0.7854,
+        "auc_roc": 0.9153,
+        "confusion_matrix": [
+          [
+            9090,
+            681
+          ],
+          [
+            4381,
+            9264
+          ]
+        ]
+      },
+      "gbt": {
+        "accuracy": 0.8879,
+        "precision": 0.9078,
+        "recall": 0.8989,
+        "f1": 0.9033,
+        "auc_roc": 0.9417,
+        "confusion_matrix": [
+          [
+            8525,
+            1246
+          ],
+          [
+            1380,
+            12265
+          ]
+        ]
+      }
+    },
+    "KXHIGHNY": {
+      "city": "NYC",
+      "series": "KXHIGHNY",
+      "n_train": 30707,
+      "n_test": 18396,
+      "train_target_rate": 0.6302146090467972,
+      "test_target_rate": 0.6928136551424222,
+      "baseline": {
+        "baseline_accuracy": 0.6928,
+        "baseline_class": 1
+      },
+      "logistic_regression": {
+        "accuracy": 0.7261,
+        "precision": 0.8967,
+        "recall": 0.6833,
+        "f1": 0.7756,
+        "auc_roc": 0.8375,
+        "confusion_matrix": [
+          [
+            4648,
+            1003
+          ],
+          [
+            4036,
+            8709
+          ]
+        ]
+      },
+      "gbt": {
+        "accuracy": 0.8031,
+        "precision": 0.8653,
+        "recall": 0.8478,
+        "f1": 0.8565,
+        "auc_roc": 0.8536,
+        "confusion_matrix": [
+          [
+            3969,
+            1682
+          ],
+          [
+            1940,
+            10805
+          ]
+        ]
+      }
+    },
+    "KXHIGHCHI": {
+      "city": "Chicago",
+      "series": "KXHIGHCHI",
+      "n_train": 27941,
+      "n_test": 16506,
+      "train_target_rate": 0.6136501914748935,
+      "test_target_rate": 0.6734520780322307,
+      "baseline": {
+        "baseline_accuracy": 0.6735,
+        "baseline_class": 1
+      },
+      "logistic_regression": {
+        "accuracy": 0.7405,
+        "precision": 0.901,
+        "recall": 0.6905,
+        "f1": 0.7819,
+        "auc_roc": 0.8555,
+        "confusion_matrix": [
+          [
+            4547,
+            843
+          ],
+          [
+            3440,
+            7676
+          ]
+        ]
+      },
+      "gbt": {
+        "accuracy": 0.8216,
+        "precision": 0.8698,
+        "recall": 0.8645,
+        "f1": 0.8671,
+        "auc_roc": 0.8765,
+        "confusion_matrix": [
+          [
+            3951,
+            1439
+          ],
+          [
+            1506,
+            9610
+          ]
+        ]
+      }
+    },
+    "KXHIGHTHOU": {
+      "city": "Houston",
+      "series": "KXHIGHTHOU",
+      "n_train": 33771,
+      "n_test": 19074,
+      "train_target_rate": 0.5399899321903409,
+      "test_target_rate": 0.6362587815875013,
+      "baseline": {
+        "baseline_accuracy": 0.6363,
+        "baseline_class": 1
+      },
+      "logistic_regression": {
+        "accuracy": 0.8398,
+        "precision": 0.9325,
+        "recall": 0.8065,
+        "f1": 0.865,
+        "auc_roc": 0.9041,
+        "confusion_matrix": [
+          [
+            6230,
+            708
+          ],
+          [
+            2348,
+            9788
+          ]
+        ]
+      },
+      "gbt": {
+        "accuracy": 0.8947,
+        "precision": 0.9118,
+        "recall": 0.9238,
+        "f1": 0.9178,
+        "auc_roc": 0.9416,
+        "confusion_matrix": [
+          [
+            5854,
+            1084
+          ],
+          [
+            925,
+            11211
+          ]
+        ]
+      }
+    }
+  },
+  "walk_forward": [
+    {
+      "city": "Atlanta",
+      "series": "KXHIGHTATL",
+      "n_windows": 2,
+      "auc_mean": 0.8683,
+      "auc_std": 0.0022,
+      "f1_mean": 0.7832
+    }
+  ],
+  "cross_city": {
+    "KXHIGHAUS": {
+      "city": "Austin",
+      "n_test": 22137,
+      "auc_roc": 0.8713,
+      "accuracy": 0.785,
+      "f1": 0.8184,
+      "target_rate": 0.6410986131815513
+    },
+    "KXHIGHCHI": {
+      "city": "Chicago",
+      "n_test": 21640,
+      "auc_roc": 0.8725,
+      "accuracy": 0.7743,
+      "f1": 0.7969,
+      "target_rate": 0.613909426987061
+    },
+    "KXHIGHDEN": {
+      "city": "Denver",
+      "n_test": 23932,
+      "auc_roc": 0.9019,
+      "accuracy": 0.7931,
+      "f1": 0.791,
+      "target_rate": 0.5549055657696808
+    },
+    "KXHIGHPHIL": {
+      "city": "Philadelphia",
+      "n_test": 22276,
+      "auc_roc": 0.8868,
+      "accuracy": 0.7949,
+      "f1": 0.8155,
+      "target_rate": 0.6057640509965883
+    },
+    "KXHIGHTBOS": {
+      "city": "Boston",
+      "n_test": 28105,
+      "auc_roc": 0.9409,
+      "accuracy": 0.8622,
+      "f1": 0.8819,
+      "target_rate": 0.6167230030243729
+    },
+    "KXHIGHTDAL": {
+      "city": "Dallas",
+      "n_test": 27781,
+      "auc_roc": 0.9171,
+      "accuracy": 0.8374,
+      "f1": 0.8626,
+      "target_rate": 0.6302148950721717
+    },
+    "KXHIGHTDC": {
+      "city": "DC",
+      "n_test": 23129,
+      "auc_roc": 0.9212,
+      "accuracy": 0.8701,
+      "f1": 0.9137,
+      "target_rate": 0.7699424964330495
+    },
+    "KXHIGHTHOU": {
+      "city": "Houston",
+      "n_test": 27464,
+      "auc_roc": 0.9321,
+      "accuracy": 0.8395,
+      "f1": 0.8381,
+      "target_rate": 0.5435843285755899
+    },
+    "KXHIGHTLV": {
+      "city": "Las Vegas",
+      "n_test": 21142,
+      "auc_roc": 0.9445,
+      "accuracy": 0.8693,
+      "f1": 0.9071,
+      "target_rate": 0.7388137356919875
+    },
+    "KXHIGHTMIN": {
+      "city": "Minneapolis",
+      "n_test": 28569,
+      "auc_roc": 0.9322,
+      "accuracy": 0.8754,
+      "f1": 0.9142,
+      "target_rate": 0.7530890125660681
+    },
+    "KXHIGHTNOLA": {
+      "city": "NOLA",
+      "n_test": 23117,
+      "auc_roc": 0.9165,
+      "accuracy": 0.9118,
+      "f1": 0.9493,
+      "target_rate": 0.8859281048578967
+    },
+    "KXHIGHTOKC": {
+      "city": "OKC",
+      "n_test": 28736,
+      "auc_roc": 0.9306,
+      "accuracy": 0.8421,
+      "f1": 0.8638,
+      "target_rate": 0.6249652004454342
+    },
+    "KXHIGHTSEA": {
+      "city": "Seattle",
+      "n_test": 22633,
+      "auc_roc": 0.9238,
+      "accuracy": 0.8374,
+      "f1": 0.8838,
+      "target_rate": 0.7451067026023948
+    },
+    "KXHIGHTSFO": {
+      "city": "SF",
+      "n_test": 26212,
+      "auc_roc": 0.9392,
+      "accuracy": 0.8806,
+      "f1": 0.922,
+      "target_rate": 0.7926140698916527
+    }
+  }
+}

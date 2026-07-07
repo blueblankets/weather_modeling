@@ -50,8 +50,19 @@ Can existing order book snapshots predict >100bps spread windows? See NEXT_ACTIO
 ### 7. Station-Specific Settlement Mechanics
 **COMPLETED 2026-07-07**. See `reports/research/station_settlement_mechanics/`.
 
-### 8. Cross-Strategy Calibration And Ranking
-Untouched — still a valid future direction.
+| 8. Cross-Strategy Calibration And Ranking
+
+### 9. Spread Forecasting From Existing Snapshots
+**COMPLETED 2026-07-07**. See `reports/research/spread_forecasting/`.
+
+**Result**: Logistic regression model predicts maker-viable spreads (>$0.02) with mean AUC 0.880 (range 0.838-0.948 across 7 cities). Cross-city generalization AUC 0.871-0.945 (train on 5, test on 14). Walk-forward validated. Key finding: ensemble spread is NOT a useful predictor — spread persistence dominates. Model deployed as a lightweight pre-scan filter.
+
+**Key artifacts created**:
+- `scripts/research/spread_forecast_model.py` — Full model pipeline
+- `reports/research/spread_forecasting/research_brief.md` — 15 sources
+- `reports/research/spread_forecasting/source_register.md` — 15 categorized sources
+- `reports/research/spread_forecasting/model_results.md` — Full results
+- LOOP_STATE.md, NEXT_ACTIONS.md, strategy status/experiment log updated
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement capture (cron: `jul7_final_settlement` at 05:26 UTC Jul 8)

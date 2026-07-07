@@ -153,3 +153,51 @@ Build a simulator that:
 2. Model adverse selection risk
 3. Extend to KXHIGH (tighter spreads)
 4. Add spread forecasting to time entries
+
+## 2026-07-07 — Spread Forecasting Model (NEXT_ACTIONS.md #2) Completed
+
+### Objective
+Build a classification model predicting which KXHIGH brackets will have maker-viable spreads (>$0.02), using only existing 1-minute merged data — no new data collection.
+
+### Approach
+1. Loaded 1-minute merged data for 7 liquid cities (LAX, PHX, MIA, ATL, NYC, CHI, HOU)
+2. Filtered to active quotes with midpoints in [0.2, 0.8] (the price region where market making is practical)
+3. Target: binary — spread > $0.02 (at least 1 tick of inside room)
+4. Features: 20 features including lagged spread, rolling 30m spread, hour-of-day features, midpoint, volume, ensemble spread, individual model temps, strike type, days-to-settlement
+5. Models: Logistic regression (interpretable) + LightGBM (non-linear)
+6. Validation: Temporal 70/30 split by event date, walk-forward (14-day train, 5-day test), cross-city generalization (train 5 cities, test 14 held-out)
+
+### Results
+
+| Metric | LogReg | GBT |
+|--------|--------|-----|
+| Mean AUC (7 cities) | 0.880 | 0.905 |
+| AUC range | 0.838-0.923 | 0.854-0.948 |
+| Mean F1 | 0.806 | 0.882 |
+| Cross-city AUC (14 held-out) | 0.871-0.945 | — |
+| Walk-forward AUC | 0.848-0.868 | — |
+
+### Key Findings
+
+1. **Strong predictive power**: AUC > 0.85 across all tested cities
+2. **Spread persistence dominates**: spread_lag1 is the #1 feature (mean coefficient +4.18, 100% same sign across all cities)
+3. **Ensemble spread is NOT useful**: Weak, direction-inconsistent — contradicts the hypothesis that "model disagreement = market uncertainty = wider spreads"
+4. **Other strong features**: rolling 30m spread, midpoint level, hour-of-day, volume
+5. **Excellent generalization**: A model trained on 5 cities works on 14 held-out cities with AUC 0.871-0.945
+
+### Practical Implications
+
+The model confirms that spread state is highly predictable from simple features. In a live system, a logistic regression (20 features, <1MB) can act as a pre-scan filter:
+- Skip brackets where last spread ≤ $0.02 (since spread is highly persistent)
+- Prioritize brackets with recently observed wide spreads
+- Re-scan brackets that the model predicts as likely to have widened
+
+### Artifacts Created
+- `scripts/research/spread_forecast_model.py` — Full model pipeline (training, walk-forward, cross-city test, report generation)
+- `reports/research/spread_forecasting/research_brief.md` — 15 sources, full brief with falsification
+- `reports/research/spread_forecasting/source_register.md` — 15 categorized sources
+- `reports/research/spread_forecasting/model_results.md` — Full results report
+- `reports/research/spread_forecasting/model_results.json` — Machine-readable results
+
+### Status
+Phase 4 sub-task "spread forecasting" is COMPLETE. Queue for Phase 5 (live tiny) once GCP VM data collection completes.

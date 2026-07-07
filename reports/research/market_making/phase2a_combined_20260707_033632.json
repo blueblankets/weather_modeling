@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-07-07T03:36:32.625435+00:00",
+  "phase": "Phase 2a \u2014 Combined EV + MM Simulator Report",
+  "ev_pipeline": {
+    "total_brackets_scanned": 33,
+    "tradable_opportunities": 20,
+    "by_city": {
+      "KATL": {
+        "total": 4,
+        "tradable": 2,
+        "avg_advantage": 0.124
+      },
+      "KBOS": {
+        "total": 4,
+        "tradable": 4,
+        "avg_advantage": 0.192
+      },
+      "KDCA": {
+        "total": 4,
+        "tradable": 2,
+        "avg_advantage": 0.115
+      },
+      "KLAX": {
+        "total": 3,
+        "tradable": 2,
+        "avg_advantage": 0.204
+      },
+      "KMIA": {
+        "total": 4,
+        "tradable": 1,
+        "avg_advantage": 0.155
+      },
+      "KNYC": {
+        "total": 2,
+        "tradable": 1,
+        "avg_advantage": 0.059
+      },
+      "KPHX": {
+        "total": 4,
+        "tradable": 2,
+        "avg_advantage": 0.123
+      },
+      "KSEA": {
+        "total": 4,
+        "tradable": 3,
+        "avg_advantage": 0.208
+      },
+      "KSFO": {
+        "total": 4,
+        "tradable": 3,
+        "avg_advantage": 0.186
+      }
+    },
+    "advantage_distribution": {
+      "mean": 0.1559,
+      "max": 0.498,
+      "over_10pct": 18,
+      "over_15pct": 13,
+      "over_20pct": 10
+    }
+  },
+  "mm_simulator": {
+    "ev_screen_enabled": true
+  },
+  "comparison": {}
+}

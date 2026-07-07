@@ -142,7 +142,11 @@ def load_pnl():
         "last_updated": None,
         "trade_ids": [],
     }
-    return _load_json(PNL_PATH, default)
+    pnl = _load_json(PNL_PATH, default)
+    # Ensure all expected keys exist (fixes stale file with missing keys)
+    for k, v in default.items():
+        pnl.setdefault(k, v)
+    return pnl
 
 
 def save_pnl(pnl):
@@ -212,6 +216,12 @@ def load_latest_signals():
 def fetch_market_status(event_ticker):
     """Check if an event's markets have settled / what the outcome was.
 
+    Uses Kalshi API v2 fields:
+      - result: "yes" or "no" (not "settled")
+      - status: "finalized" when resolved
+      - settlement_value_dollars: payout (0.0 or 1.0) as string
+      - expiration_value: observed temperature that resolved the market
+
     Returns dict with keys: settled (bool), outcome_temp (float or None),
     winning_brackets (list of tickers), or None on failure.
     """
@@ -226,28 +236,23 @@ def fetch_market_status(event_ticker):
         if not markets:
             return None
 
-        # Check settlement status
-        settled = all(m.get("result") == "settled" for m in markets
-                      if m.get("strike_type") == "between")
-        if not settled:
-            # Check if any market has a settlement value
-            settlement_value = None
-            for m in markets:
-                val = m.get("settlement_value")
-                if val is not None:
-                    try:
-                        settlement_value = float(val)
-                    except (ValueError, TypeError):
-                        pass
-            if settlement_value is not None:
-                settled = True
-            else:
-                return {"settled": False, "outcome_temp": None, "winning_brackets": []}
+        # --- Settlement detection ---
+        # Kalshi v2 API: status="finalized" + result="yes"/"no" = settled
+        # Some markets may be "open" alongside finalized ones, so check if ANY
+        # market has a settlement value or result.
+        any_finalized = any(
+            m.get("status") == "finalized" or
+            m.get("result") in ("yes", "no") or
+            (m.get("settlement_value_dollars") or "0") != "0"
+            for m in markets
+        )
+        if not any_finalized:
+            return {"settled": False, "outcome_temp": None, "winning_brackets": []}
 
-        # Determine outcome temperature from settlement
+        # --- Determine outcome temperature from expiration_value ---
         outcome_temp = None
         for m in markets:
-            val = m.get("settlement_value")
+            val = m.get("expiration_value")
             if val is not None:
                 try:
                     outcome_temp = float(val)
@@ -256,9 +261,20 @@ def fetch_market_status(event_ticker):
                     pass
 
         if outcome_temp is None:
+            # Fallback: look at any market's settlement
+            for m in markets:
+                val = m.get("settlement_value_dollars")
+                if val is not None:
+                    try:
+                        outcome_temp = float(val)
+                        break
+                    except (ValueError, TypeError):
+                        pass
+
+        if outcome_temp is None:
             outcome_temp = 0.0  # fallback
 
-        # Determine which brackets (between-type) pay out
+        # --- Determine which brackets (between-type) pay out ---
         winning_brackets = []
         for m in markets:
             if m.get("strike_type") != "between":
@@ -278,7 +294,7 @@ def fetch_market_status(event_ticker):
             "winning_brackets": winning_brackets,
         }
     except Exception as e:
-        print(f"    \u26a0 Settlement check error: {e}")
+        print(f"    ⚠ Settlement check error: {e}")
         return None
 
 
@@ -338,7 +354,7 @@ def settle_position(order_record):
           f"fill=${fill_price:.2f}, PnL=${realized_pnl:+.2f})")
     if not is_winner:
         print(f"      Settlement temp: {settlement_value:.1f}F, "
-              f"bracket: {order_record.get('expected_fill_price', '?')}")
+              f"bracket_ticker: {order_record.get('bracket_ticker', '?')}")
 
     return order_record, round(realized_pnl, 2)
 

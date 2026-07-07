@@ -1,0 +1,77 @@
+{
+  "timestamp_utc": "2026-07-07T20:23:28.845781+00:00",
+  "utc_hour": 20,
+  "in_peak_window": false,
+  "results": {
+    "KATL": {
+      "position": {
+        "ticker": "KXHIGHTATL",
+        "bracket": 95.5,
+        "type": "B",
+        "cost": 0.04
+      },
+      "observation": {
+        "temp_f": 89.6,
+        "temp_c": 32,
+        "timestamp": "2026-07-07T20:10:00+00:00",
+        "station": "KATL"
+      }
+    },
+    "KDCA": {
+      "position": {
+        "ticker": "KXHIGHTDC",
+        "bracket": 87.5,
+        "type": "B",
+        "cost": 0.115
+      },
+      "observation": {
+        "temp_f": 82.4,
+        "temp_c": 28,
+        "timestamp": "2026-07-07T20:10:00+00:00",
+        "station": "KDCA"
+      }
+    },
+    "KSFO": {
+      "position": {
+        "ticker": "KXHIGHTSFO",
+        "bracket": 62.5,
+        "type": "B",
+        "cost": 0.15
+      },
+      "observation": {
+        "temp_f": 60.8,
+        "temp_c": 16,
+        "timestamp": "2026-07-07T20:00:00+00:00",
+        "station": "KSFO"
+      }
+    },
+    "KBOS": {
+      "position": {
+        "ticker": "KXHIGHTBOS",
+        "bracket": 65.5,
+        "type": "B",
+        "cost": 0.1
+      },
+      "observation": {
+        "temp_f": 66.2,
+        "temp_c": 19,
+        "timestamp": "2026-07-07T20:00:00+00:00",
+        "station": "KBOS"
+      }
+    },
+    "KMIA": {
+      "position": {
+        "ticker": "KXHIGHMIA",
+        "bracket": 88.5,
+        "type": "B",
+        "cost": 0.04
+      },
+      "observation": {
+        "temp_f": 91.4,
+        "temp_c": 33,
+        "timestamp": "2026-07-07T20:10:00+00:00",
+        "station": "KMIA"
+      }
+    }
+  }
+}

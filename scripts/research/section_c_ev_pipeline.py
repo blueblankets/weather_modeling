@@ -112,6 +112,25 @@ KELLY_FRACTION = 0.25         # Fraction of Kelly (conservative: 25%)
 # than our model.
 USE_GATE_FILTER = True
 
+# Open-Meteo Ridge coefficients for KSFO, KPHX, KSEA (SAFE+ECMWF+OM)
+OPENMETEO_RIDGE_PATH = ROOT / "strategies" / "weather_modeling" / "ridge_coefficients_openmeteo.json"
+
+# Open-Meteo forecast API (hourly data — needed for OM feature computation)
+OPENMETEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+
+# Hourly variables needed for OM daily features
+OM_HOURLY_VARS = [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "dewpoint_2m",
+    "precipitation",
+    "windspeed_10m",
+    "winddirection_10m",
+    "cloud_cover",
+    "pressure_msl",
+    "shortwave_radiation",
+]
+
 
 def load_gate_results():
     """Load gate-passing results from section_c_gate_results.csv.
@@ -182,6 +201,207 @@ def load_safe_coefficients():
         return {}
     with open(SAFE_RIDGE_PATH) as f:
         return json.load(f)
+
+
+def load_openmeteo_coefficients():
+    '''Load Open-Meteo enhanced Ridge coefficients for KSFO, KPHX, KSEA.'''
+    if not OPENMETEO_RIDGE_PATH.exists():
+        print(f'WARNING: {OPENMETEO_RIDGE_PATH} not found.',
+              file=sys.stderr)
+        return {}
+    with open(OPENMETEO_RIDGE_PATH) as f:
+        return json.load(f)
+
+
+# ---------------------------------------------------------------------------
+# Open-Meteo hourly forecast — needed for OM feature computation
+# ---------------------------------------------------------------------------
+
+def fetch_openmeteo_hourly_forecast(lat, lon, forecast_days=3):
+    """Fetch hourly forecast data from Open-Meteo for OM feature computation.
+
+    Returns dict:
+      {date_str: {variable_name: [hourly_values]}}
+    where date_str is 'YYYY-MM-DD' and hourly_values is a list of 24 values.
+    """
+    if requests is None:
+        return {}
+
+    params = {
+        "latitude": lat,
+        "longitude": lon,
+        "hourly": ",".join(OM_HOURLY_VARS),
+        "forecast_days": forecast_days,
+        "timezone": "America/Los_Angeles",
+        "temperature_unit": "fahrenheit",
+        "windspeed_unit": "mph",
+    }
+
+    for attempt in range(3):
+        try:
+            r = requests.get(OPENMETEO_FORECAST_URL, params=params, timeout=30)
+            if r.status_code == 200:
+                break
+            print(f"    OM forecast HTTP {r.status_code}, retrying...", file=sys.stderr)
+        except Exception as e:
+            print(f"    OM forecast error: {e}, retrying...", file=sys.stderr)
+    else:
+        return {}
+
+    data = r.json()
+    hourly = data.get("hourly", {})
+    if not hourly:
+        return {}
+
+    # Group by date
+    times = hourly.get("time", [])
+    result = {}
+    for i, t in enumerate(times):
+        d = t[:10]  # YYYY-MM-DD
+        if d not in result:
+            result[d] = {var: [] for var in OM_HOURLY_VARS}
+        for var in OM_HOURLY_VARS:
+            vals = hourly.get(var, [])
+            v = vals[i] if i < len(vals) and vals[i] is not None else None
+            result[d][var].append(v)
+
+    return result
+
+
+def compute_openmeteo_daily_features(hourly_by_date, station):
+    """Aggregate hourly OM forecast data into daily feature dict.
+
+    Args:
+        hourly_by_date: dict from fetch_openmeteo_hourly_forecast(),
+                       {date_str: {var: [24 hourly values]}}
+        station: ICAO code (KSFO, KPHX, or KSEA) — controls city-specific features
+
+    Returns:
+        dict {date_str: {feature_name: value}} matching the feature schema
+        used by ridge_coefficients_openmeteo.json.
+    """
+    features_by_date = {}
+
+    for d, g in sorted(hourly_by_date.items()):
+        # Basic hourly lists
+        valid_temp = [x for x in g.get("temperature_2m", []) if x is not None]
+        valid_rh = [x for x in g.get("relative_humidity_2m", []) if x is not None]
+        valid_ws = [x for x in g.get("windspeed_10m", []) if x is not None]
+        valid_wd = [x for x in g.get("winddirection_10m", []) if x is not None]
+        valid_cc = [x for x in g.get("cloud_cover", []) if x is not None]
+
+        if not valid_temp:
+            continue
+
+        temp_min = min(valid_temp)
+        temp_max = max(valid_temp)
+        temp_mean = np.mean(valid_temp)
+        temp_range = temp_max - temp_min
+
+        # Time partitions (local time — America/Los_Angeles)
+        morning_hours = list(range(6, 13))    # 6AM-12PM
+        afternoon_hours = list(range(12, 19))  # 12PM-6PM
+        night_hours = list(range(0, 6)) + list(range(19, 24))
+
+        def hv(hrs, var):
+            vals = [g[var][h] for h in hrs if h < len(g[var]) and g[var][h] is not None]
+            return np.mean(vals) if vals else None
+
+        morning_temp = hv(morning_hours, "temperature_2m")
+        afternoon_temp = hv(afternoon_hours, "temperature_2m")
+        morning_rh = hv(morning_hours, "relative_humidity_2m")
+        afternoon_rh = hv(afternoon_hours, "relative_humidity_2m")
+        morning_wind = hv(morning_hours, "windspeed_10m")
+        afternoon_wind = hv(afternoon_hours, "windspeed_10m")
+        morning_cloud = hv(morning_hours, "cloud_cover")
+        afternoon_cloud = hv(afternoon_hours, "cloud_cover")
+        night_cloud = hv(night_hours, "cloud_cover")
+
+        wind_mean = np.mean(valid_ws) if valid_ws else None
+        wind_max = max(valid_ws) if valid_ws else None
+
+        if valid_wd:
+            rad = np.radians(valid_wd)
+            u = np.mean(np.sin(rad))
+            v = np.mean(np.cos(rad))
+            wind_dir = np.degrees(np.arctan2(u, v)) % 360
+        else:
+            wind_dir = None
+
+        cloud_mean = np.mean(valid_cc) if valid_cc else None
+        rh_mean = np.mean(valid_rh) if valid_rh else None
+        rh_range = (max(valid_rh) - min(valid_rh)) if valid_rh and len(valid_rh) > 1 else None
+
+        # Marine suppression = temp_mean - morning_temp
+        marine_suppression = (temp_mean - morning_temp) if morning_temp is not None else None
+        cloud_humidity = (
+            (morning_cloud if morning_cloud else 0) * (morning_rh if morning_rh else 0) / 100.0
+        ) if morning_cloud is not None and morning_rh is not None else None
+
+        valid_p = [x for x in g.get("pressure_msl", []) if x is not None]
+        pressure_mean = np.mean(valid_p) if valid_p else None
+
+        # Shortwave radiation
+        valid_sr = [x for x in g.get("shortwave_radiation", []) if x is not None and x > 0]
+        radiation_sum = sum(valid_sr) if valid_sr else None
+
+        f = {
+            "om_diurnal_range": temp_range,
+            "om_morning_temp": morning_temp,
+            "om_afternoon_temp": afternoon_temp,
+            "om_rh_mean": rh_mean,
+            "om_rh_range": rh_range,
+            "om_morning_rh": morning_rh,
+            "om_afternoon_rh": afternoon_rh,
+            "om_wind_mean": wind_mean,
+            "om_wind_max": wind_max,
+            "om_wind_dir": wind_dir,
+            "om_morning_wind": morning_wind,
+            "om_afternoon_wind": afternoon_wind,
+            "om_cloud_mean": cloud_mean,
+            "om_morning_cloud": morning_cloud,
+            "om_afternoon_cloud": afternoon_cloud,
+            "om_night_cloud": night_cloud,
+            "om_marine_suppression": marine_suppression,
+            "om_cloud_humidity": cloud_humidity,
+            "om_pressure": pressure_mean,
+        }
+
+        # City-specific features (same logic as train_openmeteo_ridge_coefficients.py)
+        if station in ("KSFO", "KSEA"):
+            if wind_dir is not None and wind_mean is not None:
+                f["om_onshore_wind"] = float(200 <= wind_dir <= 330) * wind_mean
+            else:
+                f["om_onshore_wind"] = 0.0
+            marine = (
+                (1.0 if morning_cloud is not None and morning_cloud > 60 else 0.0)
+                + (1.0 if morning_rh is not None and morning_rh > 80 else 0.0)
+                + (1.0 if wind_dir is not None and 200 <= wind_dir <= 330 else 0.0)
+            )
+            f["om_marine_composite"] = marine
+            f["om_temp_winddir"] = (temp_mean * (wind_dir or 0)) / 100.0
+
+        if station == "KPHX":
+            f["om_desert_dryness"] = (100 - (rh_mean or 100)) * ((wind_mean or 0) / 10.0)
+            afternoon = afternoon_temp if afternoon_temp is not None else 70
+            afternoon_rh_val = afternoon_rh if afternoon_rh is not None else 50
+            f["om_dewpoint_depression"] = afternoon - (afternoon - (100.0 - afternoon_rh_val) / 5.0)
+            f["om_heat_accumulation"] = (temp_mean or 70) - (night_cloud or 50) / 10.0
+
+        # Nonlinear expansions (squared terms)
+        _sq_map = {
+            "om_rh_mean": "rh_mean",
+            "om_wind_mean": "wind_speed_mean_mph",
+            "om_cloud_mean": "cloud_mean_pct",
+            "om_diurnal_range": "temp_diurnal_range",
+        }
+        for feat_key, _ in _sq_map.items():
+            val = f.get(feat_key)
+            f[f"{feat_key}_sq"] = (val ** 2) if val is not None else None
+
+        features_by_date[d] = f
+
+    return features_by_date
 
 
 def compute_safe_features(temps_f_dict, date_obj):
@@ -298,6 +518,70 @@ def predict_safe_f(temps_f_dict, date_obj, station, safe_coefs, fallback_ridge=N
         values.append(v)
 
     pred = sum(v * c for v, c in zip(values, coefs)) + intercept
+    return pred
+
+
+def predict_openmeteo_f(temps_f_dict, date_obj, station, openmeteo_coefs,
+                         om_daily_features):
+    '''Compute prediction for KSFO/KPHX/KSEA using SAFE + ECMWF + OM features.
+
+    The OM coefficient entries in ridge_coefficients_openmeteo.json include
+    both SAFE features (12) and OM features (~26) in `features`. This function:
+      1. Computes SAFE features from model temps + date
+      2. Merges OM daily features from hourly forecast
+      3. Applies scaled Ridge coefficients (same method as during training)
+
+    Returns predicted temperature in Fahrenheit, or None.
+    '''
+    coef_entry = openmeteo_coefs.get(station)
+    if not coef_entry:
+        return None
+
+    # Compute SAFE features
+    safe_feats = compute_safe_features(temps_f_dict, date_obj)
+
+    # Get OM daily features for this date
+    date_str = date_obj.isoformat() if hasattr(date_obj, 'isoformat') else str(date_obj)
+    om_feats = om_daily_features.get(date_str, {})
+
+    if not om_feats:
+        # Can't predict without OM data for these cities
+        return None
+
+    # Build complete feature vector matching the coefficient's feature list
+    feat_names = coef_entry.get('features', [])
+    coefs_scaled = coef_entry.get('coefs_scaled', [])
+    intercept_scaled = coef_entry.get('intercept_scaled', 0)
+    scaler_mean = coef_entry.get('scaler_mean', [])
+    scaler_std = coef_entry.get('scaler_std', [])
+
+    if len(feat_names) != len(coefs_scaled):
+        return None
+
+    # Build raw (unscaled) feature vector
+    values = []
+    for fn in feat_names:
+        # First try the OM features dict
+        v = om_feats.get(fn)
+        if v is not None:
+            values.append(v)
+            continue
+        # Then try SAFE features dict
+        v = safe_feats.get(fn)
+        if v is not None:
+            values.append(v)
+            continue
+        # Fallback — feature not found
+        return None
+
+    # Scale features
+    values_sc = [
+        (v - m) / s if s > 0 else 0.0
+        for v, m, s in zip(values, scaler_mean, scaler_std)
+    ]
+
+    # Predict using scaled coefficients
+    pred = sum(v * c for v, c in zip(values_sc, coefs_scaled)) + intercept_scaled
     return pred
 
 
@@ -430,6 +714,7 @@ def run_live_scan():
     sigma_estimates = load_sigma_estimates()
     ridge_coefs = load_ridge_coefficients()
     safe_coefs = load_safe_coefficients()
+    openmeteo_coefs = load_openmeteo_coefficients()
 
     if not sigma_estimates:
         print("ERROR: Missing sigma estimates.")
@@ -443,6 +728,12 @@ def run_live_scan():
     use_safe = bool(safe_coefs)
     if use_safe:
         print(f"  SAFE feature coefficients loaded: {list(safe_coefs.keys())}")
+
+    # Open-Meteo enhanced coefficients for KSFO, KPHX, KSEA
+    use_openmeteo = bool(openmeteo_coefs)
+    om_cities = {"KSFO", "KPHX", "KSEA"} if use_openmeteo else set()
+    if use_openmeteo:
+        print(f"  Open-Meteo coefficients loaded: {list(openmeteo_coefs.keys())}")
 
     # Load gate filter
     gates = load_gate_results() if USE_GATE_FILTER else {}
@@ -487,6 +778,17 @@ def run_live_scan():
         dates_str = ", ".join(f"{d}: {len(forecast[d])} models" for d in sorted(forecast))
         print(f"  Forecast dates: {dates_str}")
 
+        # For OM cities (KSFO, KPHX, KSEA), also fetch hourly forecast for feature computation
+        om_daily = None
+        if station in om_cities:
+            print("  Fetching Open-Meteo hourly forecast for OM features...")
+            om_hourly = fetch_openmeteo_hourly_forecast(lat, lon, forecast_days=3)
+            if om_hourly:
+                om_daily = compute_openmeteo_daily_features(om_hourly, station)
+                print(f"    OM daily features computed for {len(om_daily)} dates")
+            else:
+                print("    WARNING: No OM hourly forecast — will fall back to SAFE prediction")
+
         # Step 2: Fetch events
         print("  [2/3] Fetching Kalshi events...")
         events = fetch_live_events(series)
@@ -514,10 +816,18 @@ def run_live_scan():
             date_str = ev_date.isoformat()
             month = ev_date.month
 
-            # Get ensemble prediction — use SAFE model for gate-passing cities
+            # Get ensemble prediction — use OM model for KSFO/KPHX/KSEA, then SAFE for others
             model_temps = forecast[date_str]
-            if use_safe and station in safe_coefs:
-                ridge_temp = predict_safe_f(model_temps, ev_date, station, safe_coefs, fallback_ridge=ridge_coefs)
+            if station in om_cities and om_daily is not None:
+                ridge_temp = predict_openmeteo_f(model_temps, ev_date, station,
+                                                  openmeteo_coefs, om_daily)
+                if ridge_temp is None and use_safe and station in safe_coefs:
+                    # Fallback to SAFE model if OM fails
+                    ridge_temp = predict_safe_f(model_temps, ev_date, station,
+                                                safe_coefs, fallback_ridge=ridge_coefs)
+            elif use_safe and station in safe_coefs:
+                ridge_temp = predict_safe_f(model_temps, ev_date, station,
+                                            safe_coefs, fallback_ridge=ridge_coefs)
             else:
                 ridge_temp = predict_ridge_f(model_temps, station, ridge_coefs)
             if ridge_temp is None:

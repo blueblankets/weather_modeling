@@ -47,6 +47,10 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 
+# EV pipeline output — loaded when --ev-screen is active
+EV_PIPELINE_LATEST = ROOT / "strategies" / "weather_modeling" / "ev_pipeline" / "ev_pipeline_live_latest.csv"
+EV_MODEL_ADVANTAGE_THRESHOLD = 0.15  # |model P(hit) - market P(hit)| must exceed 15%
+
 API_BASE = "https://api.elections.kalshi.com/trade-api/v2"
 API_DELAY = 0.35  # seconds between API calls
 API_TIMEOUT = 30
@@ -117,6 +121,48 @@ class RateLimiter:
 
 
 rate_limiter = RateLimiter()
+
+
+# ---------------------------------------------------------------------------
+# EV screen — load pipeline output for model-advantage filtering
+# ---------------------------------------------------------------------------
+
+def load_ev_screen():
+    """Load the latest EV pipeline live output and return a set of bracket_tickers
+    where our model has significant advantage over the market price.
+
+    Model advantage = |model P(hit) - market P(hit)| > EV_MODEL_ADVANTAGE_THRESHOLD
+
+    Returns a set of bracket_ticker strings, or None if EV data is unavailable.
+    """
+    if not EV_PIPELINE_LATEST.exists():
+        print("  [EV SCREEN] No EV pipeline data found at", EV_PIPELINE_LATEST)
+        return None
+    try:
+        df = pd.read_csv(EV_PIPELINE_LATEST)
+        if df.empty:
+            print("  [EV SCREEN] EV pipeline data is empty.")
+            return None
+
+        # Compute model advantage = |model P(hit) - market midpoint|
+        df["model_advantage"] = (df["p_hit"] - df["midpoint"]).abs()
+        screened = df[df["model_advantage"] >= EV_MODEL_ADVANTAGE_THRESHOLD]
+
+        tickers = set(screened["bracket_ticker"].dropna().unique())
+        print(f"  [EV SCREEN] Loaded {len(df)} EV brackets, "
+              f"{len(tickers)} pass model-advantage threshold "
+              f"(|P(hit) - mid| > {EV_MODEL_ADVANTAGE_THRESHOLD:.0%})")
+        if len(tickers) < 20:
+            for _, r in screened.iterrows():
+                adv = r.get("model_advantage", 0)
+                print(f"    {r['city']:6s} {r['event_date']:12s} "
+                      f"B{int(r['floor'])}-{int(r['cap'])}F "
+                      f"P(hit)={r['p_hit']:.1%} mid={r['midpoint']:.3f} "
+                      f"advantage={adv:.1%}")
+        return tickers
+    except Exception as e:
+        print(f"  [EV SCREEN] Error loading EV pipeline data: {e}")
+        return None
 
 
 def api_get(path, params=None):
@@ -255,9 +301,12 @@ def no_depth_within_ticks(no_bids, ticks=5, tick_size=0.01):
 # Simulator
 # ---------------------------------------------------------------------------
 
-def simulate_round(events_data, virtual_size=VIRTUAL_SIZE):
+def simulate_round(events_data, virtual_size=VIRTUAL_SIZE, ev_screen_tickers=None):
     """
     For each event bracket, simulate placing virtual limit orders.
+    
+    When ev_screen_tickers is a set of bracket_ticker strings, only those
+    brackets are simulated (model advantage filter for Phase 2a).
     
     Returns a list of simulation results dicts.
     """
@@ -284,7 +333,12 @@ def simulate_round(events_data, virtual_size=VIRTUAL_SIZE):
             
             if yes_bid <= 0 or yes_ask <= 0 or yes_ask <= yes_bid:
                 continue
-            
+
+            # ---- EV Screen: skip brackets where model has no advantage ----
+            if ev_screen_tickers is not None:
+                if ticker not in ev_screen_tickers:
+                    continue
+
             # Fetch order book for detailed depth
             yes_bids, no_bids = fetch_order_book(ticker)
             if not yes_bids or not no_bids:
@@ -396,12 +450,21 @@ def simulate_round(events_data, virtual_size=VIRTUAL_SIZE):
     return results
 
 
-def run_simulation(series_list=None, virtual_size=VIRTUAL_SIZE, rounds=1, delay_sec=60):
+def run_simulation(series_list=None, virtual_size=VIRTUAL_SIZE, rounds=1, delay_sec=60, ev_screen=False):
     """Run one or more simulation rounds on specified series."""
     if series_list is None:
         series_list = DEFAULT_SERIES
     
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+
+    # Phase 2a: EV screen — load model-advantage brackets if requested
+    ev_screen_tickers = None
+    if ev_screen:
+        print(f"\n  [Phase 2a] EV screen enabled — filtering to model-advantage brackets only\n")
+        ev_screen_tickers = load_ev_screen()
+        if ev_screen_tickers is None:
+            print("  [Phase 2a] WARNING: No EV screen data. Running unfiltered.\n")
+    
     all_results = []
     
     for round_num in range(1, rounds + 1):
@@ -425,7 +488,7 @@ def run_simulation(series_list=None, virtual_size=VIRTUAL_SIZE, rounds=1, delay_
             continue
         
         print(f"\nSimulating {len(round_events)} events...")
-        round_results = simulate_round(round_events, virtual_size)
+        round_results = simulate_round(round_events, virtual_size, ev_screen_tickers)
         all_results.extend(round_results)
         
         # Summary
@@ -571,7 +634,7 @@ def summarize_results(all_results, output_prefix=None):
     return summary
 
 
-def run_continuous_collection(series_list=None, rounds=5, delay_sec=120, virtual_size=VIRTUAL_SIZE):
+def run_continuous_collection(series_list=None, rounds=5, delay_sec=120, virtual_size=VIRTUAL_SIZE, ev_screen=False):
     """Run simulation rounds at intervals to track changes."""
     if series_list is None:
         series_list = DEFAULT_SERIES
@@ -584,7 +647,7 @@ def run_continuous_collection(series_list=None, rounds=5, delay_sec=120, virtual
     
     all_rounds = []
     for round_num in range(1, rounds + 1):
-        results = run_simulation(series_list, virtual_size, rounds=1)
+        results = run_simulation(series_list, virtual_size, rounds=1, ev_screen=ev_screen)
         if results:
             all_rounds.extend(results)
         
@@ -637,6 +700,11 @@ if __name__ == "__main__":
         "--all", action="store_true",
         help="Scan all 18 KXHIGH + 3 LOWT cities"
     )
+    parser.add_argument(
+        "--ev-screen", action="store_true",
+        help="Phase 2a: only simulate brackets where model has significant advantage "
+             "(|model P(hit) - market P(hit)| > 15%) per latest EV pipeline output"
+    )
     
     args = parser.parse_args()
     
@@ -671,12 +739,14 @@ if __name__ == "__main__":
     print(f"Series: {', '.join(SERIES_LABEL.get(s, s) for s in series)}")
     print(f"Virtual order size: {args.size} contracts")
     print(f"Strategies: {', '.join(STRATEGIES)}")
-    
+    if args.ev_screen:
+        print(f"EV Screen (Phase 2a): ON — model advantage threshold = {EV_MODEL_ADVANTAGE_THRESHOLD:.0%}")
+
     if args.rounds > 1 or args.continuous:
         rounds = args.rounds if not args.continuous else 5
         delay = args.delay if args.delay else 120
-        all_results = run_continuous_collection(series, rounds, delay, args.size)
+        all_results = run_continuous_collection(series, rounds, delay, args.size, ev_screen=args.ev_screen)
     else:
-        all_results = run_simulation(series, args.size, args.rounds)
+        all_results = run_simulation(series, args.size, args.rounds, ev_screen=args.ev_screen)
         if all_results:
             summarize_results(all_results)

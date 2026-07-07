@@ -1,0 +1,41 @@
+{
+  "timestamp": "20260707_052154",
+  "n_brackets": 5,
+  "strategies": {
+    "spread_capture": {
+      "n": 5,
+      "total_pnl": -1.23,
+      "mean_pnl": -0.246,
+      "win_rate": 0.0
+    },
+    "inside_spread": {
+      "n": 2,
+      "total_pnl": 0.04,
+      "mean_pnl": 0.02,
+      "win_rate": 50.0
+    },
+    "carry_to_settlement": {
+      "n": 5,
+      "total_pnl": -1.07,
+      "mean_pnl": -0.214,
+      "win_rate": 0.0
+    }
+  },
+  "cities": {
+    "KXHIGHLAX": {
+      "n": 1,
+      "total_pnl": -0.25,
+      "mean_spread_bps": 200.0
+    },
+    "KXHIGHMIA": {
+      "n": 1,
+      "total_pnl": -0.21,
+      "mean_spread_bps": 100.0
+    },
+    "KXHIGHTPHX": {
+      "n": 3,
+      "total_pnl": -0.77,
+      "mean_spread_bps": 267.0
+    }
+  }
+}

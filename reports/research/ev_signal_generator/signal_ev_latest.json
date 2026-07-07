@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-07-07T02:37:56.291718+00:00",
+  "pipeline": "section_c_ev_pipeline",
+  "city_count": 16,
+  "total_ev_records": 15,
+  "signals": [
+    {
+      "event_date": "2026-07-07",
+      "event_ticker": "KXHIGHMIA-26JUL07",
+      "bracket_ticker": "KXHIGHMIA-26JUL07-B88.5",
+      "floor": 88,
+      "cap": 89,
+      "city": "KMIA",
+      "direction": "buy_yes",
+      "limit_price": 0.05,
+      "ridge_pred_f": 89.95,
+      "sigma_f": 1.215,
+      "p_hit": 0.163,
+      "ev_cents": 11.8,
+      "net_ev_cents": 11.8,
+      "kelly_fraction": 0.656,
+      "action": "Buy YES 88-89F @ $0.050 (P(hit)=16.3%, EV=+11.80\u00a2, Kelly=65.6%)"
+    },
+    {
+      "event_date": "2026-07-07",
+      "event_ticker": "KXHIGHTBOS-26JUL07",
+      "bracket_ticker": "KXHIGHTBOS-26JUL07-B65.5",
+      "floor": 65,
+      "cap": 66,
+      "city": "KBOS",
+      "direction": "buy_yes",
+      "limit_price": 0.09,
+      "ridge_pred_f": 66.67,
+      "sigma_f": 2.046,
+      "p_hit": 0.164,
+      "ev_cents": 8.41,
+      "net_ev_cents": 8.41,
+      "kelly_fraction": 0.263,
+      "action": "Buy YES 65-66F @ $0.090 (P(hit)=16.4%, EV=+8.41\u00a2, Kelly=26.3%)"
+    }
+  ]
+}

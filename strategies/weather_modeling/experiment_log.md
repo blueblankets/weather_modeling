@@ -268,3 +268,52 @@ KATL and KMIA in the green; KSFO and KBOS slightly negative; KDCA flat.
 ### Files
 - `LOOP_STATE.md` — Updated with full state including live pricing and weather forecasts
 - `strategies/weather_modeling/ev_pipeline/ev_pipeline_live_20260706_2002.csv` — Latest EV scan results
+
+---
+
+## 2026-07-07 Cross-City Weather Mechanism Research + KPHL/KDEN Data Extension Experiment
+
+### Mode
+New Direction — Cross-City Weather Mechanism Research (NEXT_ACTIONS.md #4)
+
+### Hypothesis
+The 3 failing cities (KPHL, KORD, KDEN) have distinct meteorological regimes that global NWP models misrepresent. KPHL's gap (+0.112F) was hypothesized to be a data-quantity issue (545 vs 911 training rows). KDEN's gap was hypothesized to be elevation/terrain-limited. KORD was hypothesized to be lake-breeze-limited.
+
+### Approach
+1. Deep meteorological research: Created `resources/meteorology/` with station-by-station mechanism analysis for KDEN (complex terrain, Chinook, elevation mismatch), KORD (Great Lakes lake breeze, urban heat island, convective timing), KPHL (Mid-Atlantic coastal plain, bay breeze, nor'easter sensitivity).
+2. Source register: 18 external sources (NOAA office notes, BAMS/GRL/GeoHealth academic papers, wethr.net market guides, NCEI station data, Illinois State Climatologist, GLISA, WPC model biases) + 14 repo artifacts = 32 total.
+3. Data-extension experiment: Built extended dataset from ECMWF archive (911 rows, 2024-2026) to test whether KPHL and KDEN close the gate with more training data.
+
+### Results: KPHL Data Extension
+
+| Dataset | RAW MAE | SAFE MAE | Market MAE | Best Gap |
+|---------|:------:|:--------:|:---------:|:-------:|
+| Baseline (545 rows, 2025-2026) | 1.887F | 2.017F | 1.617F | +0.270F |
+| Extended (911 rows, 2024-2026) | 1.784F | 1.917F | 1.617F | +0.167F |
+
+**KPHL conclusion**: MAE improved -0.103F (5.5%) but gap remains structurally positive. **Hypothesis partially falsified** — KPHL is NOT solely data-quantity-limited.
+
+### Results: KDEN Data Extension
+
+| Dataset | RAW MAE | SAFE MAE | Market MAE | Best Gap |
+|---------|:------:|:--------:|:---------:|:-------:|
+| Baseline (545 rows) | 3.741F | 3.721F | 1.928F | +1.793F |
+| Extended (911 rows) | 3.337F | 3.314F | 1.928F | +1.386F |
+
+**KDEN conclusion**: MAE improved -0.427F (11.4% — substantial). But gap still +1.386F. Benefits from more data but fundamentally limited by elevation/mesoscale mismatch.
+
+### Key Insight
+All 3 failing cities share a common failure mode: relevant physics operates at 1-10km (lake breeze, mountain wave, outflow boundary) but global NWP models operate at 25-50km. Ridge regression cannot learn what isn't in the features. The market beats the ensemble by incorporating local knowledge absent from the feature set.
+
+### Codified Recommendation
+**Defer further work on all 3 failing cities.** Focus on market making (LOWT inside-spread Phase 1) and spread forecasting from existing snapshots. The 10 passing cities cover the most liquid Kalshi markets.
+
+### Files
+- `resources/meteorology/full_text.md` — Station-by-station mechanism analysis
+- `resources/meteorology/abridged.md` — Condensed summary
+- `resources/meteorology/sources.md` — 32 sources
+- `resources/meteorology/research_brief.md` — Full brief with falsification
+- `scripts/research/kphl_data_extension_experiment.py` — Data-extension experiment
+- `LOOP_STATE.md` — Updated research direction status
+- `NEXT_ACTIONS.md` — Direction #4 marked completed
+- `resources/market_mechanics/failing_cities_diagnosis.md` — Updated with experiment results

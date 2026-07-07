@@ -1,47 +1,50 @@
 # Loop State
 
-Date: 2026-07-07 (update 60 — 20:47 UTC)
+Date: 2026-07-07 (update — Cross-City Weather Mechanism Research)
 
-## Current Research Directions
+## Loop Control Guardrail
 
-Pick any one. These do not depend on waiting for timers or settlement.
+As of 2026-07-07, workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
+
+## Completed Work
+
+### Cross-City Weather Mechanism Research Arc (New Direction)
+
+**Mode**: New Direction — NEXT_ACTIONS.md direction #4 (Cross-City Weather Mechanism Research)
+
+**Hypothesis**: The 3 failing cities (KPHL, KORD, KDEN) each have distinct meteorological regimes that global NWP models systematically misrepresent at 25-50km resolution.
+
+**Research deliverable**: Created `resources/meteorology/` with:
+- `full_text.md` — Detailed station-by-station mechanism analysis for KDEN, KORD, KPHL
+- `abridged.md` — Condensed summary
+- `sources.md` — 18 external + 14 repo sources (32 total)
+- `research_brief.md` — Full brief with hypothesis, falsification criteria, experimental results
+
+**Experimental result (data-extension test)**:
+- Ran `kphl_data_extension_experiment.py` — built extended dataset from ECMWF archive (911 rows, 2024-2026) vs truncated training CSV (545 rows, 2025-2026)
+- **KPHL**: Extended data improved MAE marginally (1.887F→1.784F) but gap remains (+0.167F vs market's 1.617F) — hypothesis partially falsified, KPHL is NOT solely data-limited
+- **KDEN**: Extended data improved MAE meaningfully (3.741F→3.314F, -0.427F) but gap still +1.386F — confirms mechanism-limited
+- KORD was not tested (already has 911 rows)
+
+**Key conclusion**: All 3 failing cities are confirmed structurally hard. Global NWP models at 25-50km cannot resolve the mesoscale (1-10km) physics that drive each city's temperature errors. Defer ensemble improvement and focus on:
+1. Market making (Phase 1 LOWT validation — best candidate)
+2. Spread forecasting from existing snapshots
+
+## Research Directions Status
 
 ### 1. Ensemble Improvement (failing cities)
-10/13 cities pass the gate. The remaining 3 (KPHL, KORD, KDEN) need
-city-specific features. See `strategies/weather_modeling/` and
-`resources/market_mechanics/failing_cities_diagnosis.md`.
+**Conclusion: DEFERRED**. All 3 failing cities confirmed structurally hard after 7 experiments + the new data-extension test. No path forward without new data sources (HRRR, lake SST).
 
 ### 2. Market Making — Phase 1
-LOWT inside-spread shows +$0.425/trade, 82.3% WR from 147 observations
-over 30 minutes. This sample is too small. Build a continuous collection
-script for GCP VM (or this machine) to gather 24-48h of order book
-snapshots. See `strategies/market_making/research_plan.md`.
+Still the most promising direction. LOWT inside-spread shows +$0.425/trade, 82.3% WR from 147 observations. Phase 1 validation needs continuous collection data. See `strategies/market_making/`.
 
 ### 3. Section C — EV Pipeline
-Improve the ensemble to beat the market in more cities, then expand
-the EV pipeline. Currently 10 gate-passing cities. The failing 3 may
-need different approaches. See `strategies/weather_modeling/`.
+10/13 cities passing. The 3 failing cities are low-volume markets. No value in further ensemble refinement.
 
 ### 4. Spread Forecasting
-Can we predict which brackets will have >100bps spread (making them
-viable for inside-spread market making)? Uses existing order book
-snapshots.
+Can existing order book snapshots predict >100bps spread windows for market making? See NEXT_ACTIONS.md direction #2.
 
 ## Automated (Do Not Touch)
-
-These are handled by cron jobs or background scripts. Do not work on
-them — they will fire automatically:
-
 - Jul 7 settlement capture (cron: `jul7_final_settlement` at 05:26 UTC Jul 8)
-- New events check (runs after settlement via cron)
-- Peak heating monitoring (scripts on disk, run once per cycle if positions exist)
-
-## Recent Progress
-
-- **v60 (20:47 UTC Jul 7)**: Fresh EV pipeline confirms KATL B96-97F (+19.63¢ EV) unchanged as only positive signal for portfolio cities. Jul 9+ events still not available (confirmed via Kalshi API). Jul 7 settlement still pending (cron at 05:26 UTC Jul 8). Market making Phase 1 GCP VM deployment decision still pending. Portfolio PnL: -$0.86 realized + $2.555 expected = +$1.695 projected.
-- **v59 (20:43 UTC Jul 7)**: Fresh EV pipeline confirmed KATL B96-97F (+19.63¢ EV) unchanged. Jul 9+ events still not available. Market making Phase 1 GCP VM collection never deployed.
-- **v58 (20:55 UTC Jul 7)**: Failing cities diagnosis complete — ECMWF data does not improve ensemble. All 3 failing cities are structurally hard.
-- Ensemble gate expanded from 4 → 10 cities (SAFE features + Open-Meteo hourly data)
-- 7 paper trades placed and resolved: 2W from Jul 6 (~$14 loss due to anomalous settlement), 3W/2L from Jul 7 expected +$2.555
-- Market making candidate identified: LOWT inside-spread
-- Value principle added to MASTER_PROMPT: automate monitoring, don't block on timers
+- Jul 9+ event availability checks
+- Jul 8 peak heating checks

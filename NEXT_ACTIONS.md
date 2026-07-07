@@ -1,0 +1,132 @@
+# Next Actions
+
+This file is the research queue for autonomous workers. It exists to prevent the loop from drifting into operational monitoring.
+
+## Exploration Policy
+
+Default mode is **New Direction**. A worker should prefer a new research direction unless `LOOP_STATE.md`, `NEXT_ACTIONS.md`, or a strategy log identifies a specific new evidence trigger for refining an existing strategy.
+
+At least two of every three supervisor-created research arcs should be new-direction or cross-strategy exploration. Prior-strategy refinement is allowed, but it must start by naming the new evidence, mechanism, dataset, market regime, or failed assumption that justifies returning to the old strategy.
+
+Valid research modes:
+
+- New Direction: investigate a materially different market, weather mechanism, data source, city regime, or execution question.
+- Prior Strategy Refinement: improve an active strategy using a new mechanism, feature, validation method, or failure analysis.
+- Strategy Revival: reopen a rejected or weak strategy only when there is new evidence that could change the prior conclusion.
+
+## Deep Research Gate
+
+Before writing code, running a backtest, or refreshing live EV, the worker must produce a short research brief in the relevant strategy/report/resource path. The brief must include:
+
+- Hypothesis in one sentence.
+- Mechanism explaining why the edge could exist.
+- Prior repo artifacts consulted, with at least three files or datasets named.
+- A source register meeting the mode-specific quota: New Direction requires at least 15 substantive sources and should target 25-30 for broad topics; Prior Strategy Refinement requires at least 8 substantive sources; Strategy Revival requires at least 10 substantive sources including the old strategy notes and the new evidence trigger.
+- For every source-register entry: URL or repo path, source type, why it matters, one extracted claim/fact, reliability caveat, and how it changes or constrains the hypothesis.
+- At least five sources must explain mechanism, settlement, meteorology, market microstructure, or data-generation process. At least three sources must challenge, complicate, or falsify the hypothesis. Do not count duplicate pages, search snippets, generic landing pages, or sources that do not change the brief.
+- If the quota cannot be met because sources are unavailable, explicitly justify the shortfall and deepen local repo/data review instead. Do not use source scarcity as a reason to do a shallow cycle.
+- Falsification criteria that would make the worker reject or pause the idea.
+- Data required, leakage risks, and validation split.
+- Market microstructure or execution constraints.
+
+A cycle is too shallow if it only checks current prices, reruns a live EV scan, updates a paper-trade status, or reports that an existing signal is unchanged. Those actions may support research, but they cannot be the research result.
+
+
+
+## Source Register Enforcement
+
+Every research arc must leave behind a `source_register.md` or an equivalent clearly labeled section in its research brief. Use `resources/research_brief_template.md` when starting a new topic.
+
+Minimum source counts are by mode:
+
+- New Direction: 15 substantive sources minimum; target 25-30 for broad or unfamiliar topics.
+- Prior Strategy Refinement: 8 substantive sources minimum.
+- Strategy Revival: 10 substantive sources minimum, including the old strategy notes and the new evidence trigger.
+
+Counting rules:
+
+- Count repo artifacts and datasets when they materially affect the hypothesis.
+- Count external/domain sources only when the worker extracts a relevant claim/fact from them.
+- Do not count search result snippets, duplicate mirrors, generic landing pages, raw price checks, or unchanged EV scans.
+- At least five sources must be about mechanism, settlement, meteorology, microstructure, or data generation.
+- At least three sources must challenge, complicate, or potentially falsify the hypothesis.
+
+## Non-Negotiable Loop Rule
+
+Workers must not create successor Kanban tasks. A worker should finish one coherent research arc inside its own task, then mark that task done. The supervisor may create a new research-arc task later if the board is empty.
+
+Do not create ready/todo Kanban tasks that say "run after <time>". Natural language is not scheduling. Time-gated work belongs in Windows Task Scheduler, cron, or an explicitly scheduled Kanban task.
+
+## Operational Items To Ignore As Research Targets
+
+These are context only. Do not spend a research task on them unless they directly support a new hypothesis test.
+
+- Jul 7 settlement capture and PnL reconciliation.
+- Jul 9+ event availability checks.
+- Re-running the same live EV scan to see whether KATL B96-97F changed.
+- Paper-trade status checks.
+- Peak-heating watches.
+
+## Ready Research Arcs
+
+### 1. Failing-City Ensemble Improvement
+
+Question: Why do KPHL, KORD, and KDEN still fail the ensemble-vs-market gate, and can city-specific features improve out-of-sample MAE without data leakage?
+
+Expected output: a documented experiment in `strategies/weather_modeling/` with OOS validation, feature rationale, failure analysis, and an update to `experiment_log.md`.
+
+### 2. Market-Making Spread Forecasting From Existing Snapshots
+
+Question: Can existing order book snapshots predict when a KXHIGH bracket will have enough persistent spread and queue quality to justify inside-spread maker orders?
+
+Constraint: Do not turn this into live monitoring. Use existing snapshots first. If more data is required, write/schedule a collector and move to another research question.
+
+Expected output: a model or negative result under `strategies/market_making/` or `reports/research/market_making/`, with practical fill/adverse-selection assumptions.
+
+### 3. Prior Strategy Revival Only With New Evidence
+
+Question: Is there new evidence that materially changes the conclusion for a previously rejected or weak strategy?
+
+Gate: Before touching code, state the exact new evidence or mechanism. If the only reason is "check again," do not revive it.
+
+Expected output: an update to the strategy's `status.md` and `experiment_log.md`, either advancing it with evidence or recording why the new evidence was insufficient.
+
+### 4. Cross-City Weather Mechanism Research
+**[COMPLETED 2026-07-07]** See `resources/meteorology/` for the full research artifact.
+
+Question: Are there station/city-specific meteorological regimes that explain model residuals better than generic ensemble spread?
+
+**Result**: All 3 failing cities (KPHL, KORD, KDEN) confirmed structurally hard. Global NWP models at 25-50km cannot resolve the mesoscale (1-10km) physics. A data-extension experiment on KPHL (545→911 rows) showed the gap is structural, not data-quantity-limited. KDEN improved -0.427F from more data but still fails by +1.386F. KORD needs Lake Michigan SST data. Recommend deferring ensemble improvement for these cities.
+
+**Key artifacts created**:
+- `resources/meteorology/full_text.md` — Station-by-station mechanism analysis
+- `resources/meteorology/abridged.md` — Condensed summary
+- `resources/meteorology/sources.md` — 32 sources (18 external + 14 repo)
+- `resources/meteorology/research_brief.md` — Full brief with falsification
+- `scripts/research/kphl_data_extension_experiment.py` — Data-extension test
+
+### 5. New Market Family Survey
+
+Question: Are there adjacent Kalshi weather markets beyond daily high temperature where forecast-model structure, reporting lag, or liquidity creates a better research target?
+
+Examples: precipitation, wind, snow, daily low temperature, temperature ranges, city/regional aggregation, or contract families with cleaner settlement mechanics.
+
+Expected output: a ranked market-family research memo under `reports/research/` with data availability, settlement rules, liquidity, forecast-source requirements, and at least one testable strategy candidate.
+
+### 6. Forecast Assimilation And Update Timing
+
+Question: Which forecast update windows move market probabilities most inefficiently, and do GFS/ECMWF/HRRR/NBM update lags create predictable mispricings before the market fully adjusts?
+
+Expected output: an update-timing study using historical snapshots or a collector design, with clear separation between observable-at-time features and future information.
+
+### 7. Station-Specific Settlement Mechanics
+
+Question: Which stations have settlement quirks, observation gaps, siting effects, or microclimates that make generic city-level forecasts systematically wrong?
+
+Expected output: station notes in `resources/meteorology/` plus a prioritized list of cities where settlement-station mechanics could produce durable edge.
+
+### 8. Cross-Strategy Calibration And Ranking
+
+Question: Can the project rank all candidate weather strategies by calibration, expected value decay, liquidity, drawdown risk, and operational complexity so the loop stops over-focusing on one familiar signal?
+
+Expected output: a strategy-ranking artifact under `reports/research/` or `strategies/` that compares active, paused, and rejected ideas using common criteria.

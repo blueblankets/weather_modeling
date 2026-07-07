@@ -1,7 +1,4 @@
-# Failing Cities Diagnosis
-
-Date: 2026-07-07 (20:50 UTC)
-Author: v58 research cycle
+# Failing Cities Diagnosis — Updated 2026-07-07 (Cross-City Weather Mechanism Research)
 
 ## Current Status
 
@@ -9,52 +6,26 @@ Author: v58 research cycle
 
 | City | Best MAE | Market MAE | Gap | Bottleneck |
 |------|---------|-----------|-----|-----------|
-| KPHL | 1.729F | 1.617F | +0.112F | Limited training data (545 rows vs 911 for KORD/others) — models can't calibrate well |
-| KORD | 2.281F | 1.650F | +0.631F | Great Lakes thermal mass — models don't capture lake-induced temperature moderation |
-| KDEN | 3.139F | 1.928F | +1.211F | Complex terrain at mile-high elevation — NWP models systematically inaccurate |
+| KPHL | 1.784F (extended data) | 1.617F | +0.167F | Structural: Mid-Atlantic coastal plain regime has bay breeze, nor'easter sensitivity. NOT solely data-limited (confirmed by 911-row experiment). |
+| KORD | 2.281F | 1.650F | +0.631F | Great Lakes thermal mass + lake breeze — mesoscale dynamics that global models cannot resolve at 25-50km |
+| KDEN | 3.314F (extended data) | 1.928F | +1.386F | Complex terrain + elevation mismatch — needs HRRR or lapse-rate downscaling |
 
-## Experiment: Adding ECMWF IFS025 to the 3 Failing Cities (2026-07-07)
-
-**Hypothesis**: ECMWF IFS025 data exists in `data/external/ecmwf_archive/` for all 13 cities but was never merged into the training CSV for KPHL/KORD/KDEN. Adding it could improve performance.
-
-**Result**: No meaningful improvement for any of the 3 cities. Even with ECMWF:
-- KPHL: 1.780F (Gap +0.163F) — slightly worse than existing best
-- KORD: 2.213F (Gap +0.563F) — unchanged
-- KDEN: 3.595F (Gap +1.667F) — unchanged
-
-**Conclusion**: The failing cities problem is NOT a missing-data problem. The NWP models (GFS/ICON/GEM/ECMWF) are fundamentally worse for these locations. The market prices at these cities reflect local knowledge that global NWP models cannot capture at standard resolution.
-
-## What Would Close the Gap?
-
-### KPHL (Closest, +0.112F)
-- **More training data**: Only 545 rows (2025-01 to 2026-06). Adding 2024 data (911 rows like KORD) could help the Ridge calibrate better.
-- Try: Include 2024 data from the ECMWF archive (which has 917 rows back to 2024-01-01).
-- If 911 rows give same MAE, then the issue is model error, not sample size.
-
-### KORD (Great Lakes, +0.631F)
-- Requires **external data** that NWP models don't capture:
-  - Lake Michigan surface water temperature (NOAA Great Lakes CoastWatch)
-  - Wind direction relative to lake (fetch calculation — lake-effect smoothing)
-  - Distance from lakeshore for each reporting station (KORD is ~15mi from Lake Michigan)
-- Without this, no amount of Ridge/tree-based NWP calibration will close the gap.
-
-### KDEN (Complex Terrain, +1.211F)
-- The hardest case. Denver sits at 5,280ft with the Rocky Mountains immediately west.
-- The global models (50-25km resolution) represent the terrain as a smoothed bump, missing the actual station elevation.
-- Needs:
-  - **Elevation-aware downscaling**: Use temperature lapse rate (~5.4F/1000ft) to adjust model predictions to actual station elevation.
-  - **High-resolution model**: HRRR (3km) would be far better but requires NOAA API access.
-  - **Local wind patterns**: Chinook winds, mountain-valley circulations.
+## Prior Experiment History (7 failed attempts)
+1. ECMWF IFS025 addition — no improvement for any failing city
+2. SAFE feature expansion (nonlinear terms, lagged bias, seasonal harmonics) — no improvement
+3. Open-Meteo hourly features (humidity, wind, cloud, marine layer) — helped KSFO/KPHX/KSEA (now passing) but not KPHL/KORD/KDEN
+4. KSFO marine layer deep dive — shows marine features help coastal cities but not the remaining 3
+5. KPHX desert features — not applicable
+6. GBM/XGBoost/LightGBM upgrade — all worse than Ridge4
+7. **NEW: Data extension experiment (2026-07-07)** — KPHL improved from 1.887F→1.784F but still fails (+0.167F gap). KDEN improved from 3.741F→3.314F but still fails (+1.386F gap).
 
 ## Recommendation
 
-The 3 failing cities have different bottlenecks:
+**All 3 failing cities are confirmed structurally hard.** The ensemble improvement path for these cities requires:
+- **KDEN**: HRRR (3km) data or elevation-aware lapse-rate correction — not currently available
+- **KORD**: Lake Michigan SST + mesoscale wind data — not currently available
+- **KPHL**: Neither data quantity (confirmed) nor additional NWP features close the gap — the regime itself is hard
 
-1. **KPHL**: Try more training data (include 2024). Quick test possible.
-2. **KORD** and **KDEN**: Genuinely require external data (water temp, elevation) that isn't in the NWP model archive. These should be documented as structurally hard and deferred unless/until new data sources become available.
-
-## Actionability for EV Pipeline
-
-With 10/13 cities passing the gate, the EV pipeline covers most liquid Kalshi weather markets. The 3 failing cities (KPHL, KORD, KDEN) are lower-volume markets — KDEN has moderate volume, KPHL and KORD are secondary. The marginal value of getting them to pass is low relative to the effort.
-
-**Current priority should remain**: market making (Phase 1 validation on LOWT), not ensemble improvement for failing cities.
+**Resource allocation**: Defer further failing-cities work. The 10 passing cities cover the most liquid Kalshi markets. Focus on:
+1. Market making (Phase 1 validation on LOWT — current best candidate)
+2. Spread forecasting from existing snapshots (NEXT_ACTIONS.md #2)

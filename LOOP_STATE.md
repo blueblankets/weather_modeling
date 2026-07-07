@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07
+Date: 2026-07-07 (update 60 — 20:47 UTC)
 
 ## Current Research Directions
 
@@ -37,6 +37,10 @@ them — they will fire automatically:
 - Peak heating monitoring (scripts on disk, run once per cycle if positions exist)
 
 ## Recent Progress
+
+- **v60 (20:47 UTC Jul 7)**: Fresh EV pipeline confirms KATL B96-97F (+19.63¢ EV) unchanged as only positive signal for portfolio cities. Jul 9+ events still not available (confirmed via Kalshi API). Jul 7 settlement still pending (cron at 05:26 UTC Jul 8). Market making Phase 1 GCP VM deployment decision still pending. Portfolio PnL: -$0.86 realized + $2.555 expected = +$1.695 projected.
+- **v59 (20:43 UTC Jul 7)**: Fresh EV pipeline confirmed KATL B96-97F (+19.63¢ EV) unchanged. Jul 9+ events still not available. Market making Phase 1 GCP VM collection never deployed.
+- **v58 (20:55 UTC Jul 7)**: Failing cities diagnosis complete — ECMWF data does not improve ensemble. All 3 failing cities are structurally hard.
 - Ensemble gate expanded from 4 → 10 cities (SAFE features + Open-Meteo hourly data)
 - 7 paper trades placed and resolved: 2W from Jul 6 (~$14 loss due to anomalous settlement), 3W/2L from Jul 7 expected +$2.555
 - Market making candidate identified: LOWT inside-spread

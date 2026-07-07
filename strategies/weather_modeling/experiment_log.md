@@ -240,8 +240,10 @@ Live cycle at 03:00 UTC Jul 7:
 **No Jul 8+ Events**: EV pipeline confirmed 0 Jul 8+ events exist for any gate-passing city. All cities have exactly 1 event in forecast range (Jul 7, today). Historical scan for Jul 8-15 also returned 0 records.
 
 **Live Market Prices (03:04 UTC)**:
-| Position | Cost | Current Value | Unrealized PnL |
+| Experiment | Date | Key Result | Verdict |
 |---|---|---|---|
+| **Phase 2 — Wind-Direction Bias Analysis** | 2026-07-07 | 13-city analysis: KDEN R²=0.124 (+18.3% OOS), KSEA R²=0.129, KBOS +8.8%. KDCA SW warm bias confirmed (+1.39°F) but not temporally stable. KORD lake breeze pattern REVERSED (E/SE warm bias +1.6–2.1°F). Only KDEN bias correction ready for deployment. | **Partially Confirmed** — wind direction matters for complex-terrain/coastal cities but not for most cities. Only KDEN actionable. |
+
 | KATL B95.5 @ $0.04 | $0.040 | $0.105 | **+$0.065 (+163%)** |
 | KDCA B87.5 @ $0.115 | $0.115 | $0.110 | -$0.005 (-4%) |
 | KSFO B62.5 @ $0.15 | $0.150 | $0.130 | -$0.020 (-13%) |

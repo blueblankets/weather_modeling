@@ -66,17 +66,10 @@ These are context only. Do not spend a research task on them unless they directl
 - Peak-heating watches.
 
 ## Cross-Strategy Calibration & Ranking
-**[COMPLETED 2026-07-07]** See `reports/research/cross_strategy_calibration/` for the full strategy inventory and decision framework.
+**[COMPLETED 2026-07-07]** See `reports/research/cross_strategy_calibration/`.
 
-**Question**: Can all candidate strategies be ranked by calibration, expected value, liquidity, drawdown risk, and operational complexity so the loop stops over-focusing on one familiar signal?
-
-**Result**: Complete ranking of 20 strategies across 4 tiers. Only 3 genuinely independent signal families exist (directional, calibration, market making). Top ranked: #1 GFS vs market disagreement (4.2/5), #2 Cross-city R3 low-vol selling (3.9/5), #3 LOWT inside-spread market making (3.7/5). Five strategies definitively rejected ("do not revisit"). Fillability is the largest PnL distortion in the repo.
-
-**Key artifacts created**:
-- `reports/research/cross_strategy_calibration/research_brief.md` — Full brief with 28 sources, falsification, validation plan
-- `reports/research/cross_strategy_calibration/source_register.md` — 28 categorized sources
-- `reports/research/cross_strategy_calibration/full_text.md` — Complete ranking: 20 strategies, 4 tiers, fillability-adjusted PnL, correlation analysis, decision framework
-- LOOP_STATE.md updated
+## Station Settlement Mechanics Phase 2
+**[COMPLETED 2026-07-07]** See `reports/research/station_settlement_mechanics/`. 13-city wind-direction bias analysis complete. KDEN bias correction actionable (+18.3% OOS). Most other cities not actionable due to temporal instability.
 
 ## Ready Research Arcs
 
@@ -88,19 +81,19 @@ These are context only. Do not spend a research task on them unless they directl
 
 **Expected output**: Cron job script that runs daily, checks GFS vs market for 4 cities, logs signals + bracket price to a timestamped file, and sends the result somewhere reviewable.
 
-### 2. Station Settlement Mechanics — Phase 2 (Highest-Upside Refinement)
+### 2. KDEN Wind-Direction Bias Correction Deployment (New — Highest Ensemble Improvement)
 
-**Question**: Can per-city ensemble residuals be partitioned by wind direction using Open-Meteo hourly data, producing a `station_bias_corrections.json` that improves Section C gate performance for KDCA, KBOS, KLAX, and potentially pushes 2 more cities past the gate?
+**Question**: Can applying the wind-direction-conditioned bias corrections from Phase 2 reduce the KDEN ensemble MAE sufficiently to push Denver past the Section C gate (currently -1.117F gap)?
 
-**Status**: Phase 1 complete (station catalog at `reports/research/station_settlement_mechanics/full_text.md`). Phase 2 is the natural next step — compute ensemble residual vs ACIS, partition by wind direction, produce quantifiable bias corrections.
+**Status**: Phase 2 analysis found KDEN has R²=0.124, +18.3% OOS MAE improvement, and 5/6 quadrants temporally stable. The correction reduces KDEN OOS MAE from 4.088°F to 3.340°F. This is the only city with a clear, stable, actionable wind-direction signal.
 
-**Expected output**: A script that computes per-city, per-regime bias corrections; a `station_bias_corrections.json`; and a test of whether applying the corrections improves Section C gate MAE.
+**Expected output**: Update the EV pipeline to apply quadrant bias corrections for KDEN; re-run Section C gate; measure MAE improvement vs market.
 
 ### 3. Multi-City Volatility Curve Trade Expansion
 
 **Question**: Does the volatility curve trade (Buy R1, Sell R3+) replicate across NYC, Chicago, and other cities in the existing 1-minute merged dataset?
 
-**Status**: Currently KLAX-only, Sharpe 0.54 (maker), not yet significant at p<0.05. The strongest evidence gap is multi-city replication. The 1-minute merged data likely contains NYC and CHI brackets.
+**Status**: Currently KLAX-only, Sharpe 0.54 (maker), not yet significant at p<0.05. The strongest evidence gap is multi-city replication.
 
 **Expected output**: Multi-city backtest. If successful (Sharpe > 0.5 in >1 additional city), promotes this strategy to Tier 1.
 
@@ -135,5 +128,5 @@ These strategies are definitively rejected or structurally blocked. Future agent
 1. **delta_mu prediction with Tier C features** (weather_model_error_lax_t24h) — Lasso zeroes all features. Dead.
 2. **R4+ deep tail selling** (r4plus_deep_tail_characterization) — 12.1% fillability, structural blocker. Requires 5-10x market liquidity increase.
 3. **Tree-based models for temperature prediction** (GBM/XGB/LightGBM in weather_modeling) — Ridge4 wins 11/13 cities. Tested and surpassed.
-4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard (global NWP can't resolve 1-10km physics). Deferred indefinitely.
+4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard (global NWP can't resolve 1-10km physics). Deferred indefinitely. Note: KDEN may be partially redeemable with wind-direction bias correction (Phase 2 finding).
 5. **Empty/superseded folders** (consecutive_day_patterns, spread_capture, volume_liquidity_analysis, multi_city_validation, model_bias_correction) — never started or superseded by active strategies.

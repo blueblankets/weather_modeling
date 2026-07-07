@@ -1,99 +1,83 @@
-# Research Brief: Station-Specific Settlement Mechanics
+# Research Brief: Station-Specific Settlement Mechanics — Phase 2
 
 ## Mode
 
-**New Direction** — NEXT_ACTIONS.md direction #7 (Station-Specific Settlement Mechanics). No prior repo work on this topic — this is the first systematic survey.
+**Prior Strategy Refinement** — Phase 2 of the Station-Specific Settlement Mechanics research arc. Phase 1 produced a station catalog with qualitative descriptions of wind-direction-dependent biases. Phase 2 quantifies those biases numerically using the repo's existing ensemble residuals and hourly wind data from Open-Meteo.
 
 ## Hypothesis
 
-Which Kalshi settlement stations have documented observation gaps, siting issues, microclimate effects, sensor conventions, or operational quirks that cause systematic divergence between NWP model predictions and the actual settlement temperature, and can these quirks be catalogued into actionable trading intelligence for edge detection and market-making overlay?
-
-## Mechanism
-
-Kalshi temperature contracts settle against the NWS CLI (Climatological Report) from a *specific* ASOS station (always the named airport, e.g., KLAX, KNYC/Central Park, KDCA). That station has:
-- A precise sensor location with local microclimate (runway asphalt, proximity to water, elevation)
-- Hardware with known calibration tolerances (HO-1088 hygrothermometer, ±0.2-0.5°F accuracy in ideal conditions)
-- A two-layer rounding pipeline: sensor→Celsius→rounded→Fahrenheit→rounded
-- A 5-minute running average extreme-selection methodology (not instantaneous max)
-- Documented systematic biases depending on wind direction, time of day, and season
-- For stations with incomplete records or missing data, well-defined backup procedures
-
-If an NWP model predicts temperature at a 25-50km grid cell, but the ASOS sensor sits on a runway heat island 2 miles from a lake, the model prediction has a *station-specific systematic error* that no generic ensemble can correct. Cataloguing these errors by station:
-1. Makes the existing Ridge ensemble more interpretable (separate model error from station error)
-2. Identifies bracket-threshold trades where measurement noise dominates signal
-3. Creates an overlay for market-making strategies (avoid quoting near measurement-ambiguous boundaries)
-4. Flags settlement-station substitution risks (e.g., what happens if KMDW replaces KORD?)
+The 4-model Ridge ensemble's prediction error (residual vs ACIS ground truth) can be partitioned by daily mean wind direction, revealing consistent, systematic biases of >0.5°F in specific wind quadrants for KDCA (SW warm bias), KORD (E/NE lake-breeze cold bias), KSFO (W marine layer cool), KBOS (onshore sea breeze), and KLAX (marine layer modulation). Quantifying these biases produces a `station_bias_corrections.json` that reduces ensemble MAE for thin-margin gate-passing cities.
 
 ## New Evidence Trigger
 
-N/A — this is a New Direction with no prior work in the repo. The trigger is the observation from the failing-cities research (resources/meteorology/) that KORD's lake breeze, KDEN's complex terrain, and KPHL's urban heat island each defeat global NWP models for structurally different reasons. These are not forecast errors — they are *settlement station microclimate* errors that the market may already price but the ensemble cannot.
+This is a Prior Strategy Refinement (Phase 2). The new evidence is:
+1. **Phase 1 identified wind direction as the common conditioning variable** across 5+ cities with documented station biases.
+2. **Open-Meteo Archive API** can provide hourly wind direction data for all 13 cities at no cost, enabling the partitioning analysis.
+3. **The ridge coefficients already exist** — we don't need to retrain the ensemble, just compute residuals and explore the wind-direction structure.
 
 ## Prior Repo Artifacts Consulted
 
-1. `resources/meteorology/full_text.md` — Cross-city mechanism analysis for 3 failing cities (KPHL, KORD, KDEN)
-2. `resources/meteorology/abridged.md` — Summary of why global NWP fails at each station
-3. `strategies/weather_modeling/about.md` — Ensemble building methodology and station mapping
-4. `strategies/weather_modeling/status.md` — Section C gate results showing which cities pass/fail
-5. `scripts/data/collect_acis_weather.py` — Station ID mapping used for ACIS data collection
-6. `scripts/data/collect_open_meteo_models.py` — Station coordinate mapping for model data
-7. `scripts/data/build_master_dataset.py` — Kalshi ticker-to-station mapping
+1. `reports/research/station_settlement_mechanics/full_text.md` — Phase 1 station catalog
+2. `strategies/weather_modeling/ridge_coefficients_4model.json` — Per-city Ridge coefficients
+3. `strategies/weather_modeling/status.md` — Section C gate results
+4. `data/external/openmeteo_K*_models.csv` (13 files) — Multi-model forecast data in °C
+5. `data/external/acis_K*_daily.csv` (13 files) — ACIS ground truth daily max temp in °F
+6. `resources/meteorology/full_text.md` — Cross-city mechanism analysis
+7. `scripts/research/fetch_openmeteo_hourly_features.py` — Template for fetching hourly wind data
+8. `reports/research/station_settlement_mechanics/source_register.md` — Updated source register
 
 ## Source Register
 
-See `source_register.md` — 21 substantive sources (meets 15 minimum for New Direction). 8 mechanism/settlement/meteorology/microstructure/data-generation sources (exceeds 5 minimum). 4 sources challenging/complicating the hypothesis (exceeds 3 minimum).
+See `source_register.md` — 17 substantive sources (meets 8 minimum for Prior Strategy Refinement). 7 mechanism/settlement/meteorology/microstructure sources. 4 challenging sources.
 
 ## Falsification Criteria
 
-This hypothesis would be falsified or materially weakened if:
+This hypothesis is falsified or materially weakened if:
 
-1. **No station-specific bias found**: If all 13 cities' ASOS stations have indistinguishable measurement characteristics (same hardware, same siting quality, same microclimate relative to model grid), the catalog reduces to a null result.
-2. **Biases already priced**: If the Kalshi market already reflects all station-specific nuances and no predictable discrepancy remains.
-3. **Station effects are random**: If station biases are uncorrelated with any observable feature (wind direction, season, time of day, weather regime), they are noise and not exploitable.
-4. **Bias magnitude < rounding noise**: If the average station bias (e.g., 0.3°F) is smaller than the two-layer rounding uncertainty (±0.5°F), it is practically irrelevant for bracket-threshold trading.
+1. **No quadrant has >0.5°F mean bias**: If the maximum mean bias across all 8 wind quadrants (N/NE/E/SE/S/SW/W/NW) for all 13 cities is <0.5°F, the biases are smaller than the rounding noise floor and not actionable.
+2. **Within-quadrant variance > between-quadrant variance**: If wind direction explains <5% of residual variance (R² < 0.05) for the best city, wind direction is not a useful conditioning variable.
+3. **Biases are not consistent over time**: If the bias in a quadrant flips sign between 2024 and 2025, it's noise, not a systematic effect.
+4. **Applying corrections does not improve ensemble MAE**: If the corrected ensemble does not reduce MAE vs the uncorrected ensemble for at least 2 gate-passing cities.
 
 ## Data Plan
 
-### Phase 1 — Station Metadata Collection (this arc)
-Compile for each of the 13 cities:
-- ICAO code and full station name
-- ASOS or AWOS type, installation year
-- Sensor model (HO-1088 or successor)
-- Siting: distance from runways, surrounding surface type (asphalt/grass/water)
-- Elevation (affects lapse-rate correction to model grid)
-- Proximity to coastline, lake, or other large water body
-- Known relocation history (if any)
-- Backup/redundancy sensor details
-- Nearby reference stations for comparison
-- Documented wind-direction-dependent bias studies (from external sources)
+**Data already available:**
+- Open-Meteo multi-model forecasts (`data/external/openmeteo_K*_models.csv`) — 4 models (GFS, ECMWF, ICON, GEM) per city, 2024-present, in °C
+- ACIS ground truth (`data/external/acis_K*_daily.csv`) — daily max temp in °F
+- Ridge coefficients (`ridge_coefficients_4model.json`) — per-city weights
 
-### Phase 2 — Historical Bias Analysis (future arc — requires code)
-Compare for each station:
-- NWS CLI-reported daily max temp vs. the 4-model Ridge ensemble prediction
-- Partition residuals by season, wind direction, cloud cover, and time of day
-- Measure bias magnitude and direction by regime
-- Compare station-to-station correlation of residuals
+**Data to fetch:**
+- Hourly wind direction and speed from Open-Meteo Archive API for all 13 cities
 
-### Phase 3 — Trading Implication (future arc)
-- Identify bracket thresholds where station bias ± rounding uncertainty exceeds the market spread
-- Recommend minimum EV thresholds per city that account for station-measurement noise
-- Create a "trust score" per station for market-making quoting decisions
+**Method:**
+1. For each city, load model temps (°C) and compute Ridge prediction (°C)
+2. Convert Ridge prediction to °F using: °F = °C × 9/5 + 32
+3. Load ACIS maxt (°F) and compute residuals = ACIS - Ridge_pred_F
+4. Fetch hourly wind direction data from Open-Meteo Archive API
+5. Compute daily mean wind direction (circular mean) and partition residuals into 8 wind quadrants + 1 calm category
+6. Measure bias (mean residual) and bias stability (std/season) per quadrant
+7. Compute within-quadrant to between-quadrant variance ratio
+8. Apply corrections and test MAE improvement
 
 ## Leakage Risks
 
-1. **Survivorship bias in station metadata**: Stations that had major relocations or sensor changes may have been excluded from the ACIS dataset used for training.
-2. **Circularity**: If the Ridge ensemble was trained on ACIS data at the same station, the residual already contains station bias — cataloguing it separately requires an independent reference.
-3. **Variable importance**: Station metadata is static (elevation, distance from water) — these can't change over time and may be collinear with city-level features already in the model.
+1. **Circular mean of wind direction**: A daily mean of 180° could mean consistent S wind or equal N+S. Use circular variance as a quality filter — exclude days with high directional variance.
+2. **Temporal overlap**: The same data period (2024-2026) is used for both discovery and validation. Use 2024 as discovery, 2025-2026 for OOS validation.
+3. **Data snooping**: If we test all 13 cities for quadrant effects and report only the significant ones, we inflate Type I error. Apply Bonferroni correction: p < 0.05 / (13 cities × 8 quadrants) = ~0.0005.
 
 ## Validation Split
 
-This is a cataloguing and survey project, not a predictive backtest. Validation is:
-- **Cross-source consistency**: For each station, compare ACIS records (current training data) against an independent source (NOAA ISD hourly data, NWS CLI reports, wethr.net time series)
-- **Published literature**: Validate station bias claims against peer-reviewed literature and NOAA technical reports
-- **Spatial consistency**: Compare adjacent stations where available (e.g., KNYC Central Park vs KLGA LaGuardia vs KJFK JFK)
+- **Discovery**: 2024 data — compute quadrant biases
+- **OOS Validation**: 2025-2026 data — test whether applying 2024's quadrant biases reduces MAE in the out-of-sample period
+- **Sanity check**: Verify that the same quadrants show same-sign biases in both periods (not just MAE reduction by random chance)
 
 ## Execution Constraints
 
-1. **Station metadata is mostly static** — once compiled, it doesn't need frequent refresh. This is a durable research artifact.
-2. **No API rate limits** on the data sources used (ACIS, ISD, NWS text products are all public).
-3. **The key operational question** is whether these notes change how we set minimum EV thresholds or minimum spread requirements per city — that heuristic must be simple enough to use in a live pipeline.
-4. **Station substitution risk** (e.g., if the primary ASOS fails and a backup is used) is a tail risk worth documenting but probably not worth hedging against.
+1. **Open-Meteo Archive API has rate limits**: Query 1 city at a time with 0.3s delay. 13 cities × 3 years → manageable (~40 requests total with yearly chunks).
+2. **Output**: `station_bias_corrections.json` in `reports/research/station_settlement_mechanics/`
+3. **No operational costs**: Open-Meteo Archive API is free with no auth
+4. **Wind direction is not the only useful variable**: Cloud cover, humidity, and pressure may also partition residuals. Start with wind direction as the highest-ROI feature.
+
+## Result Summary
+
+*To be filled after analysis.*

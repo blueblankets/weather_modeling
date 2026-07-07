@@ -1,0 +1,221 @@
+{
+  "KATL": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 0.0,
+      "S": 0.0,
+      "SW": 0.0,
+      "W": 1.184,
+      "NW": 1.271
+    },
+    "overall_mean_bias_F": 0.69,
+    "calm_bias_F": 0.373,
+    "interpretation": {
+      "strong_bias_quadrants": "W=+1.2F, NW=+1.3F"
+    }
+  },
+  "KBOS": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.942,
+      "SE": 2.429,
+      "S": 1.581,
+      "SW": 1.317,
+      "W": 1.021,
+      "NW": 0.847
+    },
+    "overall_mean_bias_F": 1.06,
+    "calm_bias_F": 1.523,
+    "interpretation": {
+      "strong_bias_quadrants": "E=+0.9F, SE=+2.4F, S=+1.6F, SW=+1.3F, W=+1.0F, NW=+0.8F"
+    }
+  },
+  "KDCA": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": -0.966,
+      "SE": 0.0,
+      "S": 0.0,
+      "SW": 1.39,
+      "W": 1.149,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": 0.501,
+    "calm_bias_F": 0.279,
+    "interpretation": {
+      "strong_bias_quadrants": "E=-1.0F, SW=+1.4F, W=+1.1F"
+    }
+  },
+  "KDEN": {
+    "quadrant_bias_corrections_F": {
+      "N": -4.19,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 2.861,
+      "S": 3.706,
+      "SW": 3.28,
+      "W": 0.0,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": 1.698,
+    "calm_bias_F": 2.745,
+    "interpretation": {
+      "strong_bias_quadrants": "N=-4.2F, SE=+2.9F, S=+3.7F, SW=+3.3F"
+    }
+  },
+  "KHOU": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": -0.846,
+      "SE": 0.0,
+      "S": -0.982,
+      "SW": 0.0,
+      "W": 0.0,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": -0.112,
+    "calm_bias_F": -0.868,
+    "interpretation": {
+      "strong_bias_quadrants": "E=-0.8F, S=-1.0F"
+    }
+  },
+  "KLAX": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 0.0,
+      "S": 0.0,
+      "SW": 0.0,
+      "W": 0.0,
+      "NW": 1.298
+    },
+    "overall_mean_bias_F": 0.061,
+    "calm_bias_F": 0.066,
+    "interpretation": {
+      "strong_bias_quadrants": "NW=+1.3F"
+    }
+  },
+  "KMIA": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 0.0,
+      "S": 0.0,
+      "SW": 0.0,
+      "W": 0.0,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": -0.022,
+    "calm_bias_F": 0.447,
+    "interpretation": {}
+  },
+  "KNYC": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 1.0,
+      "S": 0.58,
+      "SW": 0.752,
+      "W": 0.0,
+      "NW": -0.498
+    },
+    "overall_mean_bias_F": 0.352,
+    "calm_bias_F": 0.829,
+    "interpretation": {
+      "strong_bias_quadrants": "SE=+1.0F, S=+0.6F, SW=+0.8F"
+    }
+  },
+  "KORD": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 1.56,
+      "SE": 2.052,
+      "S": 1.26,
+      "SW": 0.802,
+      "W": 0.0,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": 0.515,
+    "calm_bias_F": 0.579,
+    "interpretation": {
+      "strong_bias_quadrants": "E=+1.6F, SE=+2.1F, S=+1.3F, SW=+0.8F"
+    }
+  },
+  "KPHL": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 0.0,
+      "S": 0.0,
+      "SW": 0.821,
+      "W": 0.0,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": 0.343,
+    "calm_bias_F": 0.194,
+    "interpretation": {
+      "strong_bias_quadrants": "SW=+0.8F"
+    }
+  },
+  "KPHX": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 1.058,
+      "S": 0.0,
+      "SW": -1.513,
+      "W": -0.566,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": 0.033,
+    "calm_bias_F": 0.39,
+    "interpretation": {
+      "strong_bias_quadrants": "SE=+1.1F, SW=-1.5F, W=-0.6F"
+    }
+  },
+  "KSEA": {
+    "quadrant_bias_corrections_F": {
+      "N": 1.48,
+      "NE": 1.057,
+      "E": 5.08,
+      "SE": 4.793,
+      "S": 0.0,
+      "SW": -1.842,
+      "W": 0.0,
+      "NW": 0.0
+    },
+    "overall_mean_bias_F": 0.374,
+    "calm_bias_F": 1.407,
+    "interpretation": {
+      "strong_bias_quadrants": "N=+1.5F, NE=+1.1F, E=+5.1F, SE=+4.8F, SW=-1.8F"
+    }
+  },
+  "KSFO": {
+    "quadrant_bias_corrections_F": {
+      "N": 0.0,
+      "NE": 0.0,
+      "E": 0.0,
+      "SE": 0.0,
+      "S": 2.133,
+      "SW": 0.0,
+      "W": 0.461,
+      "NW": 1.557
+    },
+    "overall_mean_bias_F": 0.556,
+    "calm_bias_F": -0.929,
+    "interpretation": {
+      "strong_bias_quadrants": "S=+2.1F, NW=+1.6F"
+    }
+  }
+}

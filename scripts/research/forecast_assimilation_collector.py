@@ -327,17 +327,17 @@ def main():
             today_file = new_today_file
             print(f"  Day rollover: new file = {today_file}", file=sys.stderr)
 
-        # Wait until next poll interval
-        elapsed = (datetime.now(timezone.utc) - poll_start).total_seconds()
-        sleep_seconds = max(0, poll_interval_min * 60 - elapsed)
-        print(f"  Sleeping {sleep_seconds:.0f}s until next poll...", file=sys.stderr)
-        time.sleep(sleep_seconds)
-
         # Check for day rollover during sleep (re-check at top of loop)
         # If run as a cron job, don't loop — just do one poll and exit
         if "--once" in sys.argv:
             print("  --once mode: single poll complete.", file=sys.stderr)
             break
+
+        # Wait until next poll interval
+        elapsed = (datetime.now(timezone.utc) - poll_start).total_seconds()
+        sleep_seconds = max(0, poll_interval_min * 60 - elapsed)
+        print(f"  Sleeping {sleep_seconds:.0f}s until next poll...", file=sys.stderr)
+        time.sleep(sleep_seconds)
 
 
 if __name__ == "__main__":

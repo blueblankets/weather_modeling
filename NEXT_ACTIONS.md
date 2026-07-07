@@ -138,10 +138,25 @@ Question: Which forecast update windows move market probabilities most inefficie
 **Next step**: Deploy collector as cron job, collect 14+ days of intraday price + forecast data, then analyze whether the market prices incorporate fresher model data within the first hour.
 
 ### 7. Station-Specific Settlement Mechanics
+**[COMPLETED 2026-07-07]** See `reports/research/station_settlement_mechanics/` for the full station catalog.
 
 Question: Which stations have settlement quirks, observation gaps, siting effects, or microclimates that make generic city-level forecasts systematically wrong?
 
-Expected output: station notes in `resources/meteorology/` plus a prioritized list of cities where settlement-station mechanics could produce durable edge.
+**Result**: Created a comprehensive 13-city station catalog. Key findings:
+1. The two-layer rounding (C→F conversion + truncation) creates an irreducible ±0.5-1.0°F noise floor
+2. Wind direction is the single most informative missing feature — at least 4 stations (KDCA, KORD, KLAX, KBOS) have wind-direction-dependent biases
+3. KDCA SW flow warm bias (~1.2°F) is the highest-value single correction — alone could close the thin +0.075F ensemble gap
+4. KHOU has a station-ID inconsistency (ticker KHOU → actual ASOS KIAH)
+5. KNYC (Central Park) is the only non-airport station in the 13-city set
+
+**Key artifacts created**:
+- `reports/research/station_settlement_mechanics/research_brief.md` — Full brief with 21 sources
+- `reports/research/station_settlement_mechanics/source_register.md` — 21 sources with categorization
+- `reports/research/station_settlement_mechanics/full_text.md` — Complete 13-city catalog
+- `reports/research/station_settlement_mechanics/abridged.md` — Condensed summary + trading table
+- LOOP_STATE.md updated
+
+**Next direction (Phase 2)**: Historical bias analysis — compute per-city ensemble residual vs ACIS, partition by wind direction using Open-Meteo hourly data, produce a `station_bias_corrections.json` overlay for the EV pipeline.
 
 ### 8. Cross-Strategy Calibration And Ranking
 

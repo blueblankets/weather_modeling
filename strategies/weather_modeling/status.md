@@ -34,11 +34,16 @@ Best KHOU ensemble (SAFE+ECMWF): MAE=1.270F vs market=1.299F (gap=-0.029F). Whil
 - KNYC, KDCA: SAFE Ridge without ECMWF (ECMWF slightly worse for these two)
 - Failing cities: need fundamentally different approach (not just more features)
 
-### Live Trading Status (2026-07-07 02:46 UTC)
-- **Jul 6 paper trades**: All 4 losses, settlement automated via Task Scheduler 05:00 UTC
+### Live Trading Status (2026-07-07 03:05 UTC)
+- **Jul 6 paper trades**: All 4 confirmed LOSSES (bid=0.000). Settlement via Task Scheduler pending (~05:00 UTC).
 - **Jul 7 paper trades**: 5 open (KATL B95.5, KDCA B87.5, KSFO B62.5, KMIA B88.5, KBOS B65.5)
-  - KATL/KDCA/KSFO: projected losses (forecasts below brackets)
-  - KMIA/KBOS: EV signals — will be determined by peak heating ~12-18Z Jul 7
+  - Current market value: $0.485, cost: $0.445, unrealized: **+$0.040**
+  - KATL B95.5: bid 0.100 (+$0.065) — market thinks higher than model
+  - KMIA B88.5: bid 0.055 (+$0.015) — positive EV signal holding
+  - KSFO B62.5: bid 0.130 (-$0.020) — marine layer suppressing
+  - KBOS B65.5: bid 0.085 (-$0.015) — model may be underestimating
+  - KDCA B87.5: bid 0.110 (-$0.005) — near certain loss (overcast)
+- **Jul 8+ events**: NONE found. Next check: tomorrow's cycle.
 
 ### Current State
 1. **7 cities pass Section C gate**: KLAX, KMIA, KATL, KBOS, KHOU, KNYC, KDCA

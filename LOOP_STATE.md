@@ -1,101 +1,89 @@
 # Loop State
 
-Date: 2026-07-07 (update 42 — 03:00 UTC)
+Date: 2026-07-07 (update 43 — 03:05 UTC)
 
 ## Current Objective
 
-**v42 research cycle: Deep failing cities experiment — expanded features tested on all 6 gate-failing cities. KSFO shows most improvement (-0.247F → +0.076F gap) with marine layer + nonlinear features, but none pass the gate yet.**
+**v43 cycle: Jul 7 peak heating pre-check + EV scan + price check. No Jul 8+ events found. Jul 6 settlement task scheduled at 05:00 UTC Jul 7 (~2h away). Running market prices show KATL and KMIA positive unrealized PnL.**
 
 ### Timing
-03:00 UTC Jul 7 — about 2h to Jul 6 trade settlement (~05:00 UTC Jul 7),
+03:05 UTC Jul 7 — ~2h to Jul 6 trade settlement (~05:00 UTC Jul 7),
 ~26h to Jul 7 trade settlement (~05:00 UTC Jul 8).
 
 ## Settlement Schedule
 
 | Event Date | Settlement Time | Positions | Status |
 |---|---|---|---|
-| Jul 6 | ~05:00 UTC Jul 7 (in ~2h) | KATL B89.5, KDCA B88.5, KBOS B75.5, KDEN B98.5 | All LOSSES confirmed. Automated settlement via Windows Task Scheduler (`\HermesAgent\HermesAgent_Jul6Settlement` at 05:00 UTC Jul 7, repeats every 10 min for 1 hour) — STATUS: Ready, verified. |
-| Jul 7 | ~05:00 UTC Jul 8 | KATL B95.5, KDCA B87.5, KSFO B62.5, KBOS B65.5, KMIA B88.5 | Trade day TODAY (Jul 7). Peak heating ~12-18Z. |
+| Jul 6 | ~05:00 UTC Jul 7 (in ~2h) | KATL B89.5, KDCA B88.5, KBOS B75.5, KDEN B98.5 | All LOSSES confirmed. Bid=0.000 today. Automated settlement via Windows Task Scheduler (`\HermesAgent\HermesAgent_Jul6Settlement`) — trigger set for 2026-07-06T05:00:00-07:00 but hasn't fired yet (StartWhenAvailable enabled). Manual check recommended if not settled by 06:00 UTC. |
+| Jul 7 | ~05:00 UTC Jul 8 | KATL B95.5, KDCA B87.5, KSFO B62.5, KBOS B65.5, KMIA B88.5 | Trade day TODAY (Jul 7). Peak heating ~12-18Z (09:00-15:00 UTC). |
 
 ## Automated Tasks
 
-- **Jul 6 settlement**: Windows Task Scheduler `\HermesAgent\HermesAgent_Jul6Settlement` at 05:00 UTC Jul 7, retries every 10 min for 1 hour — STATUS: READY
-- **Jul 7 peak temp check**: ~12-18Z Jul 7 (~09:00-15:00 UTC). Not yet due. Automated via next research cycle.
+- **Jul 6 settlement**: Windows Task Scheduler `\HermesAgent\HermesAgent_Jul6Settlement` — trigger set for Jul 6 05:00 PDT. May need manual check at ~05:00 UTC if it hasn't fired.
+- **Jul 7 peak temp check**: ~12-18Z Jul 7 (~09:00-15:00 UTC). Not yet due (~6h away).
 
-## Major Research Result: Failing Cities Expanded Features Experiment
+## Jul 7 Live Price Check (03:04 UTC)
 
-### What Was Tested
-Tested 5 feature sets per city (Raw model, SAFE+ECMWF, SAFE+Expanded, Expanded only, GFS+Bias) on all 6 gate-failing cities using the engineered_features_training.csv dataset with a 75/25 time-split and RidgeCV.
+| Position | Cost | Current Bid/Ask | Current Value | Unrealized PnL |
+|---|---|---|---|---|
+| KATL B95.5 @ 4¢ | $0.040 | 0.100/0.110 | $0.105 | +$0.065 (+163%) |
+| KDCA B87.5 @ $0.115 | $0.115 | 0.100/0.120 | $0.110 | -$0.005 (-4%) |
+| KSFO B62.5 @ $0.15 | $0.150 | 0.120/0.140 | $0.130 | -$0.020 (-13%) |
+| KBOS B65.5 @ $0.10 | $0.100 | 0.080/0.090 | $0.085 | -$0.015 (-15%) |
+| KMIA B88.5 @ $0.04 | $0.040 | 0.050/0.060 | $0.055 | +$0.015 (+38%) |
+| **Portfolio** | **$0.445** | | **$0.485** | **+$0.040** |
 
-### Results
+Jul 6 positions (settled, at 0.005¢ each): KATL B89.5, KDCA B88.5, KBOS B75.5, KDEN B98.5 — all confirmed LOSSES.
 
-| City | Best Set | Best MAE | Market MAE | Gap | Was Gap |
-|------|---------|---------|-----------|-----|---------|
-| KPHX | GFS+Bias | 1.337F | 1.068F | +0.269F | -0.424F |
-| KPHL | Raw model | 1.780F | 1.617F | +0.163F | -0.112F |
-| KSFO | SAFE+Expanded | 1.839F | 1.763F | +0.076F | -0.247F |
-| KORD | GFS+Bias | 2.259F | 1.650F | +0.609F | -0.631F |
-| KSEA | Expanded only | 2.092F | 1.524F | +0.568F | -0.798F |
-| KDEN | SAFE+Expanded | 3.045F | 1.928F | +1.117F | -1.211F |
+## Jul 7 Weather Outlooks (from wttr.in forecasts at 03:00 UTC)
 
-Note: These use a different time split (75/25) than the original gate test (last 180 days OOS), so MAEs are not directly comparable to the original gate results.
+### KATL (B95.5 @ $0.04 — projected LOSS)
+- Max temp: 95F forecast, Ridge pred 93.5F. The forecast still puts it above 95F — actuals may hit 95-96F.
+- Current: 81F at 03:00 UTC (nighttime). Sunny day expected, SW wind.
+- **Assessment**: 95F is borderline. If actual peak hits 95F+, we LOSE the B95.5. If it peaks at 94F, we WIN. Too close to call at this point — peak heating will tell.
 
-### Key Findings
+### KDCA (B87.5 @ $0.115 — projected LOSS)
+- Max temp: 80F forecast (overcast/rainy!), Ridge pred 83.6F. Both well below 87F.
+- Current: 81F at 03:00 UTC.
+- **Assessment**: LOSS nearly certain. Overcast + drizzle suppressing max temps well below bracket.
 
-1. **KSFO most improved**: Marine layer + nonlinear features cut MAE by ~0.17F vs SAFE+ECMWF. The `gfs_sq` and `model_spread_sq` nonlinear terms, plus temperature trend, are the strongest signals. Gap improved from -0.247F to +0.076F — still not passing, but much closer.
+### KSFO (B62.5 @ $0.15 — MARGINAL)
+- Max temp: 64F forecast, Ridge pred 63.4F. Marine layer active (W 13-20mph winds).
+- Current: 60F at 03:00 UTC (night). Morning fog/clouds then clearing.
+- **Assessment**: MARGINAL. Forecast suggests 63-64F. If peak is 63F+, we're in bracket range. Marine layer brings cool air onshore — this is the key uncertainty.
 
-2. **KSEA also improved**: Expanded-only features dropped MAE substantially (2.092F vs 2.322F original). Marine layer signal helps coastal cities.
+### KMIA (B88.5 @ $0.04 — POSITIVE EV signal)
+- Max temp: 91F forecast, Ridge pred 90.0F. Partly cloudy with thunder risk PM.
+- Current: 78F at 03:00 UTC.
+- **Assessment**: PM thunderstorms could suppress peak — good for our B88.5 bet (need actual < 88F). 16.3% P(hit) per model, but afternoon storms add uncertainty.
 
-3. **KPHX best raw improvement**: GFS+Bias (simple bias correction) gave 1.337F vs 1.492F original. Still far from market's 1.068F.
+### KBOS (B65.5 @ $0.10 — POSITIVE EV signal)
+- Max temp: 74F forecast (!), Ridge pred 66.7F. Sunny day expected.
+- Current: 66F at 03:00 UTC (overcast with patchy rain).
+- **Assessment**: The wttr.in forecast of 74F well above our Ridge 66.7F. If actuals reach 70F+, B65.5 loses. Ridge model may be underestimating today.
 
-4. **KDEN still hardest**: Even with expanded features, MAE=3.045F vs market 1.928F. The terrain/elevation complexity requires fundamentally different modeling.
+## Jul 8+ Events Scan
+- **Result: No Jul 8+ events found** for any gate-passing city (all cities show exactly 1 event in forecast range: Jul 7 today).
+- Live EV pipeline: 16 cities scanned, 7 gate-passing processed. All only have Jul 7 events.
+- Historical scan for Jul 8-15: 0 market rows found.
+- **Next check**: tomorrow's research cycle when Jul 8+ events may appear.
 
-5. **KPHL simplest**: Raw 4-model was the best — expanded features overfit the limited (545 row) data.
+## Key Observations for Today's Peak Heating
 
-6. **KORD**: Great Lakes thermal regulation resistant to all feature sets tested.
-
-### Conclusion
-The expanded features help but do not close the gate for any failing city. Coastal cities (KSFO, KSEA) respond best to marine layer + nonlinear features. The remaining gap likely requires:
-- More data (3+ years for seasonal patterns)
-- Different model architectures (not linear Ridge for complex terrain)
-- External humidity/pressure/wind data (currently not in the training set)
-
-### Files Updated
-- `scripts/research/failing_cities_expanded_features.py` — New experiment script
-- `scripts/research/ksfo_marine_layer_experiment.py` — KSFO-focused deep experiment
-
-## Jul 6 Trades: All 4 Confirmed LOSSES — Awaiting API Settlement (~05:00 UTC)
-
-Not yet settled (03:00 UTC — settlement at ~05:00 UTC). Task Scheduler auto-runs.
-
-## Jul 7 Trades (5 open, trade day TODAY, settling ~05:00 UTC Jul 8)
-
-### Existing Positions:
-1. **KATL B95.5 @ $0.04** — Ridge pred ~93.5F, well below 95F bracket. LIKELY LOSS.
-2. **KDCA B87.5 @ $0.115** — Ridge pred ~84.5F, well below 87F bracket. LIKELY LOSS.
-3. **KSFO B62.5 @ $0.15** — Ridge pred ~63.4F, at bracket boundary (62-63F). MARGINAL LOSS (~85% loss, ~15% win).
-
-### Newly Paper-Traded (from previous cycle):
-4. **KMIA B88.5 (88-89F) @ $0.04** — Ridge pred 90.0F, sigma 1.2F, P(hit)=16.3%, EV=+11.80¢, Kelly=65.6%.
-5. **KBOS B65.5 (65-66F) @ $0.10** — Ridge pred 66.7F, sigma 2.0F, P(hit)=16.4%, EV=+8.41¢, Kelly=26.3%.
+1. **KATL (95.5):** NWS advisory mentions extreme heat returning to SW US, but KATL forecast at 95F. At 3am it's already 81F — warming trajectory suggests 95F possible.
+2. **KDCA (87.5):** Overcast skies and patchy drizzle forecast. Max temp only 80F — almost certainly a loss.
+3. **KSFO (62.5):** Marine layer active with W winds 13-20mph. This suppresses afternoon temps. 63-64F peak makes this a genuine 50/50 call on the 62-63F bracket.
+4. **KMIA (88.5):** PM thunderstorms could help (suppress peak). 16.3% P(hit) from model. Storm timing is key.
+5. **KBOS (65.5):** Ridge's 66.7F seems low vs wttr.in's 74F. Need to check if this is a model miss or just different forecast sources.
 
 ## Portfolio Summary
-- **Total cost basis**: $1.305 across 9 positions
-- **Jul 6 trades (4)**: All LOSSES = -$0.86 realized (settlement automated)
-- **Jul 7 trades (5)**: Trade day today
-  - KATL B95.5, KDCA B87.5, KSFO B62.5 — projected losses
-  - **KMIA B88.5** — 16.3% P(hit) positive EV
-  - **KBOS B65.5** — 16.4% P(hit) positive EV
-- **Current market value**: ~$0.365 (cost=$1.305, unrealized PnL=-$0.940)
-
-## Jul 8+ Events Check
-No Jul 8+ events active for any gate-passing city as of 03:00 UTC Jul 7.
-
-## Current Weather Observations (03:00 UTC = nighttime)
-- All stations well below peak-heating temps. Peak heating (~12-18Z) is ~6h from now.
+- **Total cost basis**: $1.305 across 9 positions (4 Jul 6 + 5 Jul 7)
+- **Jul 6 trades**: All LOSSES = -$0.86 realized (settlement pending)
+- **Jul 7 trades**: Current market value = $0.485, cost = $0.445, unrealized PnL = +$0.040
+- **Total portfolio (all positions)**: value = $0.505, cost = $1.305, total PnL = -$0.800
 
 ## Next Steps
-1. **~05:00 UTC Jul 7** — Settlement capture for Jul 6 trades (automated via Windows Task Scheduler)
-2. **Jul 7 peak heating (~12-18Z / 08:00-14:00 EDT)** — Check NWS actuals for KATL/KDCA/KSFO/KMIA/KBOS via next research cycle
-3. **Failing city ensemble improvement** — Coastal cities (KSFO, KSEA) respond to marine layer features but still don't pass. Next attempt: add external humidity/wind data from NWS or ACIS to improve marine layer detection.
-4. **Market making Phase 1** — Continuous order book collection needed. Check if GCP VM data is available.
+1. **~05:00 UTC Jul 7** — Settlement capture for Jul 6 trades (Windows Task Scheduler)
+2. **Jul 7 peak heating (~12-18Z / 08:00-14:00 EDT)** — Check NWS actuals for KATL/KDCA/KSFO/KMIA/KBOS
+3. **Jul 8+ events** — Check again tomorrow; none exist today
+4. **Failing cities round 2** — Next research direction: try external humidity/wind data from ACIS or NWS for coastal cities (KSFO marine layer, KSEA Puget Sound) or KPHX humidity. This is the highest-ROI research item given KSFO is within 0.076F of passing the gate.

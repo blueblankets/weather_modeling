@@ -223,3 +223,48 @@ The expanded features help coastal cities (KSFO, KSEA) significantly (marine lay
 ### Files
 - `scripts/research/failing_cities_expanded_features.py` — Main experiment across all 6 failing cities
 - `scripts/research/ksfo_marine_layer_experiment.py` — KSFO-focused deep experiment with 180-day OOS
+
+---
+
+## 2026-07-07 v43: Jul 7 Peak Heating Pre-Check + EV Scan + Live Pricing
+
+### Approach
+Live cycle at 03:00 UTC Jul 7:
+1. Run EV pipeline live scan against Kalshi to check for Jul 8+ events
+2. Check NWS METAR actuals via wttr.in for 5 Jul 7 positions
+3. Run settlement_watch.py --check-price for live market pricing
+4. Update LOOP_STATE.md with current projections
+
+### Key Findings
+
+**No Jul 8+ Events**: EV pipeline confirmed 0 Jul 8+ events exist for any gate-passing city. All cities have exactly 1 event in forecast range (Jul 7, today). Historical scan for Jul 8-15 also returned 0 records.
+
+**Live Market Prices (03:04 UTC)**:
+| Position | Cost | Current Value | Unrealized PnL |
+|---|---|---|---|
+| KATL B95.5 @ $0.04 | $0.040 | $0.105 | **+$0.065 (+163%)** |
+| KDCA B87.5 @ $0.115 | $0.115 | $0.110 | -$0.005 (-4%) |
+| KSFO B62.5 @ $0.15 | $0.150 | $0.130 | -$0.020 (-13%) |
+| KBOS B65.5 @ $0.10 | $0.100 | $0.085 | -$0.015 (-15%) |
+| KMIA B88.5 @ $0.04 | $0.040 | $0.055 | **+$0.015 (+38%)** |
+| Jul 7 sub-total | $0.445 | $0.485 | **+$0.040** |
+
+KATL and KMIA in the green; KSFO and KBOS slightly negative; KDCA flat.
+
+**Jul 6 settled positions**: All at 0.000/0.010 bid/ask, confirming LOSSES. Settlement via Windows Task Scheduler still pending (trigger set for Jul 6 05:00 PDT, may need manual activation).
+
+**Weather Forecasts**:
+- KATL: 95F forecast vs Ridge 93.5F — borderline, peak heating will decide
+- KDCA: 80F (overcast/drizzle) — well below 87F bracket, near-certain loss
+- KSFO: 64F vs Ridge 63.4F — marine layer active, marginal for 62-63F bracket
+- KMIA: 91F vs Ridge 90.0F — PM thunderstorms could suppress peak, helping the B88.5
+- KBOS: 74F vs Ridge 66.7F — significant divergence, model may be underestimating
+
+### Impact
+- Jul 7 positions tracking +$0.040 unrealized PnL — first time Jul 7 trades are positive at start of day
+- No Jul 8+ events means no new trades possible today
+- Settlement for Jul 6 automated but needs verification at 05:00 UTC
+
+### Files
+- `LOOP_STATE.md` — Updated with full state including live pricing and weather forecasts
+- `strategies/weather_modeling/ev_pipeline/ev_pipeline_live_20260706_2002.csv` — Latest EV scan results

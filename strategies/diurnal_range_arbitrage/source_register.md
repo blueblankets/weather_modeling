@@ -1,0 +1,33 @@
+# Source Register: Diurnal Range Arbitrage
+
+## Summary
+- Total substantive sources: 15
+- Mechanism/meteorology/settlement sources: 5
+- Challenging/complicating sources: 3
+- Supporting/context sources: 7
+
+## Source Register
+
+| # | URL or repo path | Source type | Why it matters | Extracted claim/fact | Reliability caveat | Implication for hypothesis |
+|---|---|---|---|---|---|---|
+| 1 | `data/external/ensemble_hourly/ensemble_KMDW_hourly.csv` | Meteorology data (hourly forecast) | Hourly GFS/ICON/GEM forecasts at KMDW for 912 days — first time being used for min-temp prediction | 21,888 rows; daily min(ensemble_mean_f) can be computed for each day; 2-model average (GFS+ICON) for most hours; GEM mostly NaN | GEM is NaN for most rows — effectively a 2-model ensemble, not 3-model | We can compute a consistent ensemble diurnal range = daily max of hourly mean - daily min of hourly mean, comparing forecast vs market-implied range |
+| 2 | NWS/AMS: Diurnal Temperature Range | Meteorology mechanism | Physical basis for why DTR is constrained and predictable | DTR largest in dry/arid climates, smallest in coastal/maritime; controlled by cloud cover, soil moisture, wind speed, and humidity | General meteorological knowledge, not specific to Kalshi stations | Understanding the physical bounds of DTR helps set expectations for the magnitude of any pricing discrepancy |
+| 3 | `data/external/acis_KORD_daily.csv` | Ground truth | Official NWS daily max and min temps for Chicago (KORD) | 909 days (2024-01-01 to 2026-06-28); maxt and mint in °F; KORD min temp range: -10.0 to 82.0°F | ACIS data is official NWS — high reliability | Ground truth for verifying ensemble min-temp forecast accuracy |
+| 4 | `data/external/acis_KSFO_daily.csv` | Ground truth | Official NWS daily max and min temps for San Francisco (KSFO) | 908 days; KSFO min temp range: 36.0 to 64.0°F | Same — high reliability | Ground truth for verifying ensemble min-temp forecast accuracy at KSFO (gate-passing candidate) |
+| 5 | Kalshi KXHIGH/KXLOWT contract docs | Market mechanics | Settlement definitions for max-temp and min-temp contracts | KXHIGH: daily max temp from NWS ASOS at reference station; KXLOWT: daily min temp from same station; bracket payouts are independent | Standard — high reliability | The joint distribution IS physically linked through the same station, same day, same air mass |
+| 6 | `strategies/weather_modeling/status.md` | Prior strategy | KMDW min-temp ensemble MAE=1.697F vs market=1.551F — Section C FAILS | The 3-model Ridge for min temp does not beat the market at Chicago (KMDW) | Old result — used 3-model Ridge, not hourly ensemble min which is a different methodology | Challenges the hypothesis: if even the trained Ridge can't beat the market on min temp, the untrained hourly ensemble might not either |
+| 7 | `strategies/model_spread_sigma_mispricing/directional_backtest/analysis_report.md` | Prior analysis | Directional backtest showed only KHOU short-YES works; coastal LONG fails | KHOU short-YES: 21 trades, +$3.89 maker, p=0.008; coastal LONG direction (KBOS/KNYC/KLAX) NOT tradeable after execution costs | Single-city signal, limited sample | Cross-market diurnal range trades on coastal cities may similarly fail due to spread costs |
+| 8 | `LOOP_STATE.md` — KXLOWT EV pipeline | Prior analysis | KXLOWT EV pipeline permutation test p=0.996 — NOT significant | Edge from structural SELL bias, not predictive skill; +$36.60 maker but p=0.996 | Old analysis without hourly min-temp data | Fundamental challenge: min-temp forecasting is harder, which constrains any diurnal range strategy |
+| 9 | `NEXT_ACTIONS.md` Direction 4 | Loop memory | Explicitly identifies diurnal range arbitrage as a ready research arc | "Can the joint distribution of daily max (KXHIGH) and daily low (KXLOWT) be used to trade the diurnal temperature range?" | States KXLOWT only has T-24h for CHI and SFO (LAX recently added) | This direction is explicitly queued and awaited |
+| 10 | `data/processed/KXLOWTLAX_normalized.csv` | Market data | KLAX LOWT T-24h data collected Dec 2025–Mar 2026 | 1,189 rows across 73 resolved events; GFS+HRRR direct mean passes Section C gate at -0.016F | 73 events is a small sample; dates are Dec-Mar only | LAX is now the most data-rich LOWT city with both T-24h data AND hourly ensemble forecasts — primary testbed |
+| 11 | `reports/research/online_cdf_recalibration/` | Prior analysis | Rolling bias correction improves EV pipeline +$14.84 (+9.1%) | 60-day rolling bias correction shifts 1,020 trades (8.6%); flipped trades gain $33.28 | Uneven city-level impact | Diurnal range analysis should incorporate the same bias correction mechanism |
+| 12 | `data/external/ensemble_hourly/ensemble_*_hourly.csv` | Meteorology data | 20 stations of hourly forecast data enables computing daily min from the same model run as daily max | ensemble_max_f and ensemble_min_f per hour; range = max hourly mean - min hourly mean across 24h | 2-model average (GFS+ICON) for many hours | The hourly ensemble provides a self-consistent framework: same model initialization, independent max/min predictions for any station |
+| 13 | `strategies/weather_modeling/ridge_coefficients_4model.json` | Model data | Static Ridge coefficients for 4-model max-temp ensemble at each of 13 cities | Coefficients for GFS/ICON/GEM/ECMWF per city; intercepts 1-15°F | Trained on 2024-2025 data; not applicable to min-temp hourly ensemble | The architecture used for max-temp (Ridge on model outputs) could be replicated for min-temp Ridge on hourly data |
+| 14 | `data/external/ecmwf_archive/KATL_ecmwf.csv` | Model data | ECMWF IFS025 hourly forecast data | ECMWF hourly data for Atlanta; 8,760 rows per year | Only available for ATL (not all 20 hourly stations) | ECMWF is NOT in the hourly ensemble for most stations — the hourly ensemble is 2-model (GFS+ICON) — limiting accuracy |
+| 15 | Prior literature: ensemble spread predicts prediction error | Quantitative finance / meteorology | Model spread forecasts uncertainty — demonstrated for max temp in v97 | Pooled r=0.21 between model spread and |delta_mu| for max temp across 12 cities | Same logic should apply to min temp: high-spread days imply higher min-temp prediction uncertainty, potentially larger market error |
+
+## Notes
+
+1. The hourly ensemble data has not been used for ANY prior analysis in this repo — this is genuinely novel
+2. The ACIS maxt/mint data and hourly ensemble forecasts both span 2024-01-01 to 2026-06-28, making them perfectly aligned temporally
+3. The primary constraint is LOWT T-24h data availability: only KMDW (178 dates), KSFO (165 dates), and KLAX (178 dates) from the 13-city set have both KXHIGH and KXLOWT T-24h data

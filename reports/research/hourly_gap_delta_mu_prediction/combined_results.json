@@ -1,0 +1,20 @@
+{
+  "n_cities": 13,
+  "n_cities_positive_r2": 7,
+  "n_cities_xgb_positive_r2": 1,
+  "n_cities_significant_spearman_gfs": 11,
+  "n_cities_positive_mw_test": 3,
+  "mean_ridge_r2": -0.0288,
+  "max_ridge_r2": 0.1536,
+  "best_ridge_city": "KPHX",
+  "mean_xgb_r2": -0.3811,
+  "max_xgb_r2": 0.1579,
+  "best_xgb_city": "KPHX",
+  "mean_gbm_r2": -0.4372,
+  "mean_directional_accuracy": 53.1,
+  "mean_xgb_dir_acc": 53.4,
+  "mean_gfs_spearman": 0.2173,
+  "mean_icon_spearman": 0.1652,
+  "mean_high_gap_abs_delta_mu": 1.8452,
+  "mean_low_gap_abs_delta_mu": 1.4551
+}

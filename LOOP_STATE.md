@@ -1,12 +1,33 @@
 # Loop State
 
-Date: 2026-07-08 (update — Signal Fusion EV + Volume COMPLETED)
+Date: 2026-07-08 (update — Hourly-Gap delta_mu Prediction COMPLETED)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
-|## Completed Work
+## Completed Work
+
+### Hourly-Gap delta_mu Prediction (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — First test of whether the discrepancy between hourly-derived daily max and model-supplied daily max (the "hourly gap") predicts the market's implied temperature error (delta_mu).
+
+**Result**: **HYPOTHESIS CONFIRMED — All 4 falsification criteria pass.** The hourly gap has a consistent positive correlation with delta_mu across 11/13 cities (mean GFS Spearman +0.217). Strongest cities: KPHX (Ridge R²=+0.154, XGBoost R²=+0.158, 62.7% directional accuracy), KSEA (Ridge R²=+0.104, strong quintile separation 2.50°F vs 1.24°F, p=0.014), KSFO (Ridge R²=+0.076). High-gap events have 0.39°F higher |delta_mu| than low-gap events (1.845°F vs 1.455°F).
+
+#### Key findings
+1. **Correlation is consistent and directional**: Mean GFS Spearman = +0.217 across 13 cities, 11/13 significant at p<0.10. Always positive direction (larger hourly gap → market under-estimated temp).
+2. **Signal is orthogonal to v103 error persistence features**: v103 found KLAX signal (R²=+0.505). This study finds KPHX, KSEA, KSFO signal. Different cities, different feature families — combined model could be stronger.
+3. **Linear models beat tree models here**: Ridge R² positive for 7/13 cities. XGBoost overfits on only 4 features (positive for 1/13). Opposite of v103 where tree models beat linear.
+4. **High-gap events identify larger market errors**: 0.39°F (26.8%) higher |delta_mu| on high-gap quintile events. KDEN shows the largest absolute separation (2.77°F vs 1.38°F, p=0.010).
+5. **KPHX is the standout city**: Desert diurnal cycle creates consistent forecast artifact (GFS supplied max -1.25°F below hourly-derived max). Market inherits the cold bias.
+6. **Do NOT deploy standalone**: Max R² +0.158 is too low for standalone delta_mu trading. Use as EV pipeline overlay or combined feature.
+
+#### Files
+- `reports/research/hourly_gap_delta_mu_prediction/research_brief.md`
+- `reports/research/hourly_gap_delta_mu_prediction/source_register.md` (15 sources)
+- `reports/research/hourly_gap_delta_mu_prediction/analysis_report.md`
+- `reports/research/hourly_gap_delta_mu_prediction/hourly_gap_features.csv`
+- `reports/research/hourly_gap_delta_mu_prediction/per_city_results.csv`
+- `scripts/research/hourly_gap_delta_mu_prediction.py`
 
 ### Hourly-to-Daily Aggregation for Ensemble Improvement (New Direction) — COMPLETED 2026-07-08
 **Mode**: New Direction — First test of whether computing daily max temperatures from hourly forecast trajectories (max of hourly GFS and ICON forecasts) improves the 5-model rolling Ridge ensemble MAE and EV pipeline PnL over the current approach of model-supplied daily max temps.

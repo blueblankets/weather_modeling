@@ -1,0 +1,3 @@
+station,n_events,ensemble_mae,market_mae,advantage,gate_pass
+KMDW,68,1.697,,,False
+KSFO,60,1.005,1.036,-0.031,True

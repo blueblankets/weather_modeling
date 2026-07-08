@@ -1,0 +1,10 @@
+execution,city,n_trades,total_pnl,avg_per_trade,win_rate_pct,gross_winning,gross_losing
+Maker,KMDW,198,9.95,0.0503,48.0,27.73,-17.78
+Maker,KSFO,105,18.53,0.1765,61.9,24.12,-5.59
+Maker,TOTAL,303,28.48,0.094,52.8,51.85,-23.37
+Taker,KMDW,198,20.32,0.1026,48.0,34.03,-13.71
+Taker,KSFO,105,25.72,0.245,61.9,29.84,-4.12
+Taker,TOTAL,303,46.04,0.1519,52.8,63.87,-17.83
+Inside,KMDW,198,15.14,0.0764,48.0,30.88,-15.74
+Inside,KSFO,105,22.12,0.2107,61.9,26.98,-4.86
+Inside,TOTAL,303,37.26,0.123,52.8,57.86,-20.6

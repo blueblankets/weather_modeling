@@ -1,0 +1,4 @@
+city,v91_n_trades,v91_maker_pnl,v91_wr,hrrr_n_trades,hrrr_maker_pnl,hrrr_taker_pnl,hrrr_inside_pnl,hrrr_wr,n_trades_delta,maker_pnl_delta,wr_delta
+KMDW,66,18.23,81.0,198,9.95,20.32,15.14,48.0,132,-8.28,-33.0
+KSFO,60,18.38,81.0,105,18.53,25.72,22.12,61.9,45,0.15,-19.1
+TOTAL,126,36.61,81.0,303,28.48,46.04,37.26,52.8,177,-8.13,-28.2

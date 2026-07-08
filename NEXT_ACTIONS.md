@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### HRRR Integration for MIN Temperature (New Direction)
+**[COMPLETED 2026-07-08]** Added HRRR (3km CONUS) daily min temperature forecasts to the LOWT ensemble for 3 cities (KLAX, KMDW, KSFO). HRRR improves 2/3 cities (KLAX +10.1%, KSFO +9.3%) but degrades Chicago (-4.6%). Section C gate closes for **KSFO** (3-model FAIL → 4-model PASS, -0.035°F advantage). KMDW passes on 3-model alone (different OOS methodology vs v91). LAX has no T-24h market data. KSFO EV pipeline with HRRR: +$18.53 maker, 61.9% WR. **Recommendation**: deploy KSFO LOWT as conditional overlay; collect LAX T-24h data as priority. See `reports/research/hrrr_lowt_min_temp_integration/`.
+
 ### KXLOWT EV Pipeline Backtest (New Direction)
 **[COMPLETED 2026-07-08]** Tested the EV pipeline on KXLOWT (min temperature) markets for Chicago (66 events) and San Francisco (60 events) using 3-model Ridge (GFS/ICON/GEM). **PARTIALLY CONFIRMED with critical caveat**: Pipeline is profitable (+$36.60 maker, 81% WR) BUT Section C gate fails for both cities (ensemble MAE > market MAE). Edge comes from bracket selection not absolute probability accuracy. Permutation test fails (p=0.996) — PnL driven by structural SELL bias more than predictive skill. **Recommendation**: Do not deploy standalone; requires HRRR integration for min temp first. See `reports/research/lowt_ev_pipeline_backtest/`.
 
@@ -46,15 +49,11 @@ Workers must not create successor Kanban tasks.
 
 ## Ready Research Arcs
 
-### 1. HRRR Integration for MIN Temperature (New Direction)
-**Question**: Can HRRR (3km CONUS) daily min temperature forecasts close the Section C gate for KXLOWT markets, similar to how HRRR integration closed the gate for KXHIGH in v87?
-**[NOT STARTED]** — The LOWT 3-model ensemble (GFS/ICON/GEM) fails the Section C gate for both CHI and SFO. HRRR integration for min temp would be the logical next step. Requires: (a) fetching HRRR min-temp forecasts via Open-Meteo Historical Forecast API (similar to v87 HRRR max-temp integration), (b) training new ridge coefficients with HRRR+3models, (c) re-running Section C gate assessment. If HRRR closes the gate, the LOWT EV pipeline would be validated without the caveats found in this cycle.
-
-### 2. LAX KXLOWT T-24h Data Collection
+### 1. LAX KXLOWT T-24h Data Collection
 **Question**: Can LAX T-24h LOWT prices be collected to enable LAX inclusion in the LOWT EV pipeline?
-**[NOT STARTED]** — LAX is the most active LOWT city but existing data has only settlement-time prices. A data collection script (similar to the KXHIGH T-24h collector) running for LAX LOWT would unlock the most important LOWT city for backtesting.
+**[NOT STARTED]** — LAX is the most active LOWT city but existing data has only settlement-time prices. HRRR improves LAX min-temp ensemble by +10.1% (largest of all 3 cities). A data collection script (similar to the KXHIGH T-24h collector) running for LAX LOWT would unlock the most important LOWT city for backtesting.
 
-### 3. Market Making — Phase 2 Live Tiny Deployment
+### 2. Market Making — Phase 2 Live Tiny Deployment
 **Question**: Can the validated KXHIGH maker strategy (no adverse selection risk) be deployed as a live tiny market maker?
 **Status**: Phase 1 complete (adverse selection resolved). Phase 2 (live tiny) requires:
 - Building the live trading script with hard limits
@@ -77,3 +76,5 @@ Workers must not create successor Kanban tasks.
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 - **KXLOWT EV pipeline standalone deployment** — NOT recommended without HRRR min-temp integration first. Permutation test fails.
+- **KMDW LOWT standalone** — 48% WR, near-random. Do not deploy standalone.
+- **KSFO LOWT with HRRR** is the only LOWT configuration with verified Section C gate passing. Recommended for conditional overlay deployment.

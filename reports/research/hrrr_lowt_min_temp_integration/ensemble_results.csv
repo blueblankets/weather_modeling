@@ -1,0 +1,4 @@
+city,n_train,n_test,mae_3model,mae_4model,mae_gfs_hrrr,improvement_3to4,improvement_pct,alpha_3model,alpha_4model
+KLAX,387,194,1.5043,1.3523,1.2773,0.152,10.11,,
+KMDW,386,193,1.6111,1.6843,1.7389,-0.0733,-4.55,,
+KSFO,387,194,1.1575,1.0501,1.2189,0.1074,9.28,,

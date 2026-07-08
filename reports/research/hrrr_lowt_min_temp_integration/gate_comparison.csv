@@ -1,0 +1,4 @@
+city,n_market_dates,mae_3model,mae_4model,market_mae_muk,delta_3model,delta_4model,gate_3model,gate_4model,improvement_3to4,improvement_pct
+KLAX,0,1.5043,1.3523,,,,INSUFFICIENT,INSUFFICIENT,0.152,10.11
+KMDW,66,1.7,1.681,1.877,-0.177,-0.196,PASS,PASS,0.02,1.16
+KSFO,60,1.078,0.99,1.025,0.053,-0.035,FAIL,PASS,0.088,8.13

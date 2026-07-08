@@ -1,12 +1,24 @@
 # Loop State
 
-Date: 2026-07-08 (update — HRRR Integration for MIN Temperature Completed)
+Date: 2026-07-08 (update — LAX KXLOWT EV Pipeline Backtest Completed)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### LAX KXLOWT EV Pipeline Backtest (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — Run the full EV pipeline on LAX LOWT (min temp) using T-24h prices (v93) and HRRR-enhanced ensemble, testing GFS+HRRR direct mean and 4-model Ridge.
+
+**Result**: **HYPOTHESIS PARTIALLY CONFIRMED with critical caveat.** GFS+HRRR direct mean generates +$20.24 maker PnL (212 trades, $0.0955/trade) BUT the permutation test is borderline (p=0.0500) and win rate is only 14.2%. The edge comes from structural SELL bias (market overpricing), not temperature prediction skill. The 4-model Ridge produces higher PnL (+$28.08, p=0.0035) but fails Section C gate (MAE=3.344°F vs market 1.556°F) — PnL is spurious.
+
+**Key findings**:
+1. GFS+HRRR direct mean: 212 trades, +$20.24 maker, p=0.0500 (borderline), 14.2% WR
+2. 4-model Ridge: 228 trades, +$28.08 maker, p=0.0035, but Section C gate FAILS
+3. LAX LOWT per-trade PnL ($0.0955) is comparable to KMDW/KSFO combined ($0.0940) but with much lower WR (14.2% vs 52.8%)
+4. LAX does NOT add a strong new LOWT signal — same structural issue as v91
+5. Recommendation: LAX LOWT not viable as standalone; KXHIGH max-temp remains primary focus
 
 ### LAX KXLOWT T-24h Data Collection (New Direction) — COMPLETED 2026-07-07
 **Mode**: New Direction — Collect T-24h candlestick prices for LAX KXLOWT events, filling the data gap that prevented LAX inclusion in the LOWT EV pipeline.

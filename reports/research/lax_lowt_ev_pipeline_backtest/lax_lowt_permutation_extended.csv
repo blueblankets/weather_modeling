@@ -1,0 +1,3 @@
+model,actual_maker_pnl,p_value_2000,significant_005
+GFS+HRRR,20.24,0.05,True
+4-model Ridge,28.08,0.0035,True

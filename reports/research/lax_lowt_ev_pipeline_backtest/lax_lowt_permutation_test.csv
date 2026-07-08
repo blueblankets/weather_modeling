@@ -1,0 +1,3 @@
+model,actual_maker_pnl,p_value,significant_005,n_permutations
+GFS+HRRR,20.24,0.0579,False,500
+4-model Ridge,28.08,0.004,True,500

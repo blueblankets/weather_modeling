@@ -1,0 +1,11 @@
+model,criterion,pass
+GFS+HRRR,F1: Negative maker PnL,True
+GFS+HRRR,F2: Permutation test p<0.05,False
+GFS+HRRR,F3: Both execution models lose,True
+GFS+HRRR,F4: Section C gate passes,True
+GFS+HRRR,F5: BUY_YES doesn't dominate SELL_YES,True
+4-model Ridge,F1: Negative maker PnL,True
+4-model Ridge,F2: Permutation test p<0.05,True
+4-model Ridge,F3: Both execution models lose,True
+4-model Ridge,F4: Section C gate passes,False
+4-model Ridge,F5: BUY_YES doesn't dominate SELL_YES,True

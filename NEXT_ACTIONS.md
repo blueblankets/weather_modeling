@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### LAX KXLOWT EV Pipeline Backtest (New Direction)
+**[COMPLETED 2026-07-08]** Tested the full EV pipeline on LAX KXLOWT (min temp) using T-24h prices (v93) and two ensemble configurations. **GFS+HRRR direct mean**: 212 trades, +$20.24 maker ($0.0955/trade), 14.2% WR, permutation p=0.0500 (borderline). Section C gate passes (-0.016°F). **4-model Ridge**: 228 trades, +$28.08 maker, p=0.0035, but Section C gate FAILS (MAE=3.344°F). The edge comes from structural SELL bias, not prediction skill. **Recommendation**: LAX LOWT does NOT add a strong new signal. LOWT remains a conditional overlay only. KXHIGH max-temp (13 cities, +$162.33 maker) remains the primary EV pipeline focus. See `reports/research/lax_lowt_ev_pipeline_backtest/`.
+
 ### LAX KXLOWT T-24h Data Collection (New Direction)
 **[COMPLETED 2026-07-07]** Collected T-24h candlestick prices for 73 LAX KXLOWT events (438 rows, Dec 2025–Mar 2026). All 4 falsification checks passed: 100% midpoint coverage, 0 degenerate events, avg 0.08h from target. **GFS+HRRR direct mean PASSES the Section C gate** (-0.016F advantage). LAX now has T-24h data ready for EV pipeline integration. See `reports/research/lax_lowt_t24h_data_collection/`.
 
@@ -81,3 +84,4 @@ Workers must not create successor Kanban tasks.
 - **KMDW LOWT standalone** — 48% WR, near-random. Do not deploy standalone.
 - **KSFO LOWT with HRRR** is the only LOWT configuration with verified Section C gate passing. Recommended for conditional overlay deployment.
 - **LAX LOWT T-24h data gap** — NOW RESOLVED. LAX joins KSFO as LOWT cities with T-24h data and verified Section C gate pass (GFS+HRRR direct mean). LAX has the most LOWT events and 3 of 4 monthly periods show ensemble advantage.
+- **LAX LOWT EV pipeline standalone** — Do NOT deploy. Permutation test borderline (p=0.0500), 14.2% WR, edge from structural SELL bias not prediction skill. LAX LOWT does not add a strong new signal to the LOWT pipeline.

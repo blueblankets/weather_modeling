@@ -1,0 +1,3 @@
+station,series,model,ensemble_mae_f,market_mae_f,advantage_f,gate_pass
+KLAX,KXLOWTLAX,GFS+HRRR direct mean,1.541,1.556,-0.016,True
+KLAX,KXLOWTLAX,4-model Ridge (GFS/ICON/GEM/HRRR),3.344,1.556,1.788,False

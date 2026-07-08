@@ -1,0 +1,1452 @@
+{
+  "n_cities": 19,
+  "n_pos_sharpe_maker": 11,
+  "n_neg_sharpe_maker": 8,
+  "n_significant": 1,
+  "results": {
+    "KXHIGHLAX": {
+      "city": "LA",
+      "ticker": "KXHIGHLAX",
+      "n_events": 171,
+      "implied_sigma_mean": 2.0860986666759427,
+      "realized_sigma": 1.9472470348304527,
+      "sigma_ratio": 0.933439566371642,
+      "sigma_bootstrap_p": 0.0005,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 43,
+          "mean_sigma": 1.6091429408696971,
+          "realized_sigma": 1.295518324566953,
+          "ratio": 0.805098348731382
+        },
+        "Q2": {
+          "n": 43,
+          "mean_sigma": 1.9106504553894479,
+          "realized_sigma": 1.5704179107063467,
+          "ratio": 0.8219284203851135
+        },
+        "Q3": {
+          "n": 42,
+          "mean_sigma": 2.1686386593904365,
+          "realized_sigma": 1.9450292323045468,
+          "ratio": 0.896889495113611
+        },
+        "Q4(high)": {
+          "n": 43,
+          "mean_sigma": 2.6578821457684785,
+          "realized_sigma": 2.723950238061181,
+          "ratio": 1.0248574198061742
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": 19.610000000000007,
+          "mean_pnl": 0.10774725274725279,
+          "std_pnl": 0.7056669216072795,
+          "sharpe": 2.917110481356184,
+          "win_rate": 0.5494505494505495,
+          "p_value": 0.04139251279314777,
+          "significant_5pct": true
+        },
+        "maker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": 15.597200000000003,
+          "mean_pnl": 0.08569890109890112,
+          "std_pnl": 0.7056076448426073,
+          "sharpe": 2.3203762296927954,
+          "win_rate": 0.5494505494505495,
+          "p_value": 0.10399762111600912,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": 3.6500000000000097,
+          "mean_pnl": 0.02005494505494511,
+          "std_pnl": 0.7054328982292489,
+          "sharpe": 0.5431405145031125,
+          "win_rate": 0.532967032967033,
+          "p_value": 0.7025565018303356,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 182,
+          "total_pnl": 15.597200000000003,
+          "mean_pnl": 0.08569890109890112,
+          "sharpe": 2.3203762296927954
+        }
+      }
+    },
+    "KXHIGHNY": {
+      "city": "NYC",
+      "ticker": "KXHIGHNY",
+      "n_events": 169,
+      "implied_sigma_mean": 2.0251140995037504,
+      "realized_sigma": 2.155553464056014,
+      "sigma_ratio": 1.0644108717549432,
+      "sigma_bootstrap_p": 0.9992,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 43,
+          "mean_sigma": 1.5192467999063566,
+          "realized_sigma": 2.001972291487091,
+          "ratio": 1.317740008806001
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 1.91463774677355,
+          "realized_sigma": 1.717534795938735,
+          "ratio": 0.8970547033416829
+        },
+        "Q3": {
+          "n": 42,
+          "mean_sigma": 2.1275143397774166,
+          "realized_sigma": 1.7432704633988865,
+          "ratio": 0.819393049816656
+        },
+        "Q4(high)": {
+          "n": 42,
+          "mean_sigma": 2.5511019710719034,
+          "realized_sigma": 2.865635550375725,
+          "ratio": 1.1232932210748374
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": -3.2199999999999953,
+          "mean_pnl": -0.017692307692307667,
+          "std_pnl": 0.8077789069221237,
+          "sharpe": -0.4184450237073127,
+          "win_rate": 0.532967032967033,
+          "p_value": 0.7685860871932404,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": -7.232799999999999,
+          "mean_pnl": -0.03974065934065934,
+          "std_pnl": 0.8077776788552083,
+          "sharpe": -0.9399173194757621,
+          "win_rate": 0.521978021978022,
+          "p_value": 0.508886742819859,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": -19.179999999999993,
+          "mean_pnl": -0.10538461538461534,
+          "std_pnl": 0.8077755647827043,
+          "sharpe": -2.492487192867976,
+          "win_rate": 0.5054945054945055,
+          "p_value": 0.08091749791340629,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 182,
+          "total_pnl": -7.232799999999999,
+          "mean_pnl": -0.03974065934065934,
+          "sharpe": -0.9399173194757621
+        }
+      }
+    },
+    "KXHIGHCHI": {
+      "city": "CHI",
+      "ticker": "KXHIGHCHI",
+      "n_events": 170,
+      "implied_sigma_mean": 2.298490519887763,
+      "realized_sigma": 2.062541524012092,
+      "sigma_ratio": 0.8973461087465382,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 43,
+          "mean_sigma": 1.6596989268257827,
+          "realized_sigma": 1.9498399291452073,
+          "ratio": 1.1748154425057844
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 2.1652006129432046,
+          "realized_sigma": 1.6309883157713896,
+          "ratio": 0.7532735331874636
+        },
+        "Q3": {
+          "n": 42,
+          "mean_sigma": 2.4704860754159346,
+          "realized_sigma": 1.8982151895020112,
+          "ratio": 0.768356967639425
+        },
+        "Q4(high)": {
+          "n": 43,
+          "mean_sigma": 2.899476595728542,
+          "realized_sigma": 2.646173846075603,
+          "ratio": 0.9126384568766307
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": 0.9600000000000071,
+          "mean_pnl": 0.005274725274725314,
+          "std_pnl": 0.8104534623505001,
+          "sharpe": 0.12434209927914171,
+          "win_rate": 0.5274725274725275,
+          "p_value": 0.9303223432600711,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": -3.0527999999999964,
+          "mean_pnl": -0.016773626373626355,
+          "std_pnl": 0.8104533102502826,
+          "sharpe": -0.39540794991505607,
+          "win_rate": 0.5,
+          "p_value": 0.7809892001508988,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": -14.99999999999999,
+          "mean_pnl": -0.08241758241758236,
+          "std_pnl": 0.8104543945373635,
+          "sharpe": -1.9428430665705891,
+          "win_rate": 0.45604395604395603,
+          "p_value": 0.17296423471968625,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 182,
+          "total_pnl": -3.0527999999999964,
+          "mean_pnl": -0.016773626373626355,
+          "sharpe": -0.39540794991505607
+        }
+      }
+    },
+    "KXHIGHPHIL": {
+      "city": "PHL",
+      "ticker": "KXHIGHPHIL",
+      "n_events": 167,
+      "implied_sigma_mean": 2.1680086481665533,
+      "realized_sigma": 1.9348287125887325,
+      "sigma_ratio": 0.8924451081987071,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 42,
+          "mean_sigma": 1.685974106582638,
+          "realized_sigma": 1.27781105713775,
+          "ratio": 0.7579066915373875
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 2.0632834676829583,
+          "realized_sigma": 1.3495036716642623,
+          "ratio": 0.6540563586154927
+        },
+        "Q3": {
+          "n": 41,
+          "mean_sigma": 2.277185063153262,
+          "realized_sigma": 2.288780205501044,
+          "ratio": 1.0050918752873454
+        },
+        "Q4(high)": {
+          "n": 42,
+          "mean_sigma": 2.64819139369942,
+          "realized_sigma": 2.5436014487092855,
+          "ratio": 0.9605051412677441
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 182,
+          "n_legs": 930,
+          "total_pnl": 8.100000000000003,
+          "mean_pnl": 0.04450549450549452,
+          "std_pnl": 0.7741848087515529,
+          "sharpe": 1.0982859248018397,
+          "win_rate": 0.489010989010989,
+          "p_value": 0.4402902654429377,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 182,
+          "n_legs": 930,
+          "total_pnl": 4.008000000000004,
+          "mean_pnl": 0.022021978021978042,
+          "std_pnl": 0.7744227152754165,
+          "sharpe": 0.5432811965111755,
+          "win_rate": 0.4835164835164835,
+          "p_value": 0.7024831628924938,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 182,
+          "n_legs": 930,
+          "total_pnl": -8.17499999999999,
+          "mean_pnl": -0.04491758241758236,
+          "std_pnl": 0.7752116824119729,
+          "sharpe": -1.1069869386942206,
+          "win_rate": 0.4725274725274725,
+          "p_value": 0.4366829966514518,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 182,
+          "total_pnl": 4.008000000000004,
+          "mean_pnl": 0.022021978021978042,
+          "sharpe": 0.5432811965111755
+        }
+      }
+    },
+    "KXHIGHMIA": {
+      "city": "MIA",
+      "ticker": "KXHIGHMIA",
+      "n_events": 168,
+      "implied_sigma_mean": 1.8285873332098004,
+      "realized_sigma": 1.4443707033182525,
+      "sigma_ratio": 0.7898833580909065,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 42,
+          "mean_sigma": 1.4849872763866263,
+          "realized_sigma": 0.8001451002124239,
+          "ratio": 0.5388228659840051
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 1.6959765611666313,
+          "realized_sigma": 1.2044190895109788,
+          "ratio": 0.7101625795361705
+        },
+        "Q3": {
+          "n": 42,
+          "mean_sigma": 1.8772187390366664,
+          "realized_sigma": 1.633704244874713,
+          "ratio": 0.8702791054137261
+        },
+        "Q4(high)": {
+          "n": 42,
+          "mean_sigma": 2.2561667562492778,
+          "realized_sigma": 1.8746213365379434,
+          "ratio": 0.830887757452101
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": 14.150000000000006,
+          "mean_pnl": 0.07774725274725278,
+          "std_pnl": 0.7079306493228658,
+          "sharpe": 2.0981704628149753,
+          "win_rate": 0.5879120879120879,
+          "p_value": 0.14127397679868958,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": 10.137200000000004,
+          "mean_pnl": 0.05569890109890112,
+          "std_pnl": 0.7079193744827325,
+          "sharpe": 1.503174019108548,
+          "win_rate": 0.5879120879120879,
+          "p_value": 0.29122566221131063,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 182,
+          "n_legs": 912,
+          "total_pnl": -1.8099999999999956,
+          "mean_pnl": -0.009945054945054922,
+          "std_pnl": 0.7078875649941512,
+          "sharpe": -0.2684042174779526,
+          "win_rate": 0.5769230769230769,
+          "p_value": 0.8502976312030478,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 182,
+          "total_pnl": 10.137200000000004,
+          "mean_pnl": 0.05569890109890112,
+          "sharpe": 1.503174019108548
+        }
+      }
+    },
+    "KXHIGHDEN": {
+      "city": "DEN",
+      "ticker": "KXHIGHDEN",
+      "n_events": 172,
+      "implied_sigma_mean": 2.3757169822549087,
+      "realized_sigma": 2.370512524583784,
+      "sigma_ratio": 0.9978093107428205,
+      "sigma_bootstrap_p": 0.4486,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 43,
+          "mean_sigma": 1.9524217427629698,
+          "realized_sigma": 2.121074225129853,
+          "ratio": 1.086381174042968
+        },
+        "Q2": {
+          "n": 43,
+          "mean_sigma": 2.227542136045574,
+          "realized_sigma": 1.6437008338287011,
+          "ratio": 0.7378988739340606
+        },
+        "Q3": {
+          "n": 43,
+          "mean_sigma": 2.4218529995886526,
+          "realized_sigma": 2.4840897054943674,
+          "ratio": 1.025697970073446
+        },
+        "Q4(high)": {
+          "n": 43,
+          "mean_sigma": 2.901051050622439,
+          "realized_sigma": 2.9023069099766654,
+          "ratio": 1.0004328980539507
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 182,
+          "n_legs": 911,
+          "total_pnl": 10.380000000000006,
+          "mean_pnl": 0.057032967032967063,
+          "std_pnl": 0.7921912779696559,
+          "sharpe": 1.3754421886871067,
+          "win_rate": 0.510989010989011,
+          "p_value": 0.3340475882870976,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 182,
+          "n_legs": 911,
+          "total_pnl": 6.3716000000000035,
+          "mean_pnl": 0.035008791208791225,
+          "std_pnl": 0.7922544232325281,
+          "sharpe": 0.8442262956237478,
+          "win_rate": 0.5054945054945055,
+          "p_value": 0.5529202531650195,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 182,
+          "n_legs": 911,
+          "total_pnl": -5.562499999999989,
+          "mean_pnl": -0.030563186813186753,
+          "std_pnl": 0.7924431845108874,
+          "sharpe": -0.7368463450851357,
+          "win_rate": 0.4835164835164835,
+          "p_value": 0.6044758716502728,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 182,
+          "total_pnl": 6.3716000000000035,
+          "mean_pnl": 0.035008791208791225,
+          "sharpe": 0.8442262956237478
+        }
+      }
+    },
+    "KXHIGHAUS": {
+      "city": "AUS",
+      "ticker": "KXHIGHAUS",
+      "n_events": 170,
+      "implied_sigma_mean": 2.1378540558800463,
+      "realized_sigma": 2.1068096769040214,
+      "sigma_ratio": 0.9854787192368726,
+      "sigma_bootstrap_p": 0.2072,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 43,
+          "mean_sigma": 1.6962796840126304,
+          "realized_sigma": 1.9162041256709712,
+          "ratio": 1.1296510497243586
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 1.97698487774094,
+          "realized_sigma": 1.6419336705939067,
+          "ratio": 0.8305241426379096
+        },
+        "Q3": {
+          "n": 42,
+          "mean_sigma": 2.211088790037939,
+          "realized_sigma": 1.6493604818938625,
+          "ratio": 0.7459494568128864
+        },
+        "Q4(high)": {
+          "n": 43,
+          "mean_sigma": 2.665024861403532,
+          "realized_sigma": 2.8818584862829857,
+          "ratio": 1.0813627024722234
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 182,
+          "n_legs": 911,
+          "total_pnl": 9.990000000000006,
+          "mean_pnl": 0.05489010989010992,
+          "std_pnl": 0.7646451011948658,
+          "sharpe": 1.3714520309612332,
+          "win_rate": 0.5164835164835165,
+          "p_value": 0.3354481479356938,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 182,
+          "n_legs": 911,
+          "total_pnl": 5.981600000000001,
+          "mean_pnl": 0.03286593406593407,
+          "std_pnl": 0.7646168691127733,
+          "sharpe": 0.8211992359187061,
+          "win_rate": 0.510989010989011,
+          "p_value": 0.5637910114468657,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 182,
+          "n_legs": 911,
+          "total_pnl": -5.952499999999994,
+          "mean_pnl": -0.03270604395604392,
+          "std_pnl": 0.7645336275865983,
+          "sharpe": -0.8172931443160891,
+          "win_rate": 0.489010989010989,
+          "p_value": 0.5656452731820169,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 182,
+          "total_pnl": 5.981600000000001,
+          "mean_pnl": 0.03286593406593407,
+          "sharpe": 0.8211992359187061
+        }
+      }
+    },
+    "KXHIGHTATL": {
+      "city": "ATL",
+      "ticker": "KXHIGHTATL",
+      "n_events": 147,
+      "implied_sigma_mean": 2.19204575185539,
+      "realized_sigma": 2.276468420525386,
+      "sigma_ratio": 1.0385131873267421,
+      "sigma_bootstrap_p": 0.9953,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 37,
+          "mean_sigma": 1.7942521172681174,
+          "realized_sigma": 1.5604856241801048,
+          "ratio": 0.869713686923809
+        },
+        "Q2": {
+          "n": 37,
+          "mean_sigma": 2.0613686778193836,
+          "realized_sigma": 1.6690208438898642,
+          "ratio": 0.8096663453989394
+        },
+        "Q3": {
+          "n": 36,
+          "mean_sigma": 2.28072117117762,
+          "realized_sigma": 2.158875988825308,
+          "ratio": 0.9465760287175311
+        },
+        "Q4(high)": {
+          "n": 37,
+          "mean_sigma": 2.6342376741110956,
+          "realized_sigma": 3.2013024696171155,
+          "ratio": 1.2152671344271817
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": 5.2800000000000065,
+          "mean_pnl": 0.03567567567567572,
+          "std_pnl": 0.805282527357813,
+          "sharpe": 0.8463896876091346,
+          "win_rate": 0.5202702702702703,
+          "p_value": 0.5919871932742227,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": 2.019600000000003,
+          "mean_pnl": 0.013645945945945967,
+          "std_pnl": 0.8052466367499327,
+          "sharpe": 0.323758485090724,
+          "win_rate": 0.5067567567567568,
+          "p_value": 0.8374947397834617,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": -7.687499999999995,
+          "mean_pnl": -0.05194256756756753,
+          "std_pnl": 0.8051407265856827,
+          "sharpe": -1.2325315652625204,
+          "win_rate": 0.4864864864864865,
+          "p_value": 0.4353631286970828,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 148,
+          "total_pnl": 2.019600000000003,
+          "mean_pnl": 0.013645945945945967,
+          "sharpe": 0.323758485090724
+        }
+      }
+    },
+    "KXHIGHTBOS": {
+      "city": "BOS",
+      "ticker": "KXHIGHTBOS",
+      "n_events": 146,
+      "implied_sigma_mean": 2.3508715423832727,
+      "realized_sigma": 2.5515839982058783,
+      "sigma_ratio": 1.0853778916474215,
+      "sigma_bootstrap_p": 1.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 37,
+          "mean_sigma": 1.8648892767082494,
+          "realized_sigma": 1.8489537894163144,
+          "ratio": 0.9914549954836659
+        },
+        "Q2": {
+          "n": 36,
+          "mean_sigma": 2.28853791795223,
+          "realized_sigma": 2.298949058803304,
+          "ratio": 1.0045492542506744
+        },
+        "Q3": {
+          "n": 36,
+          "mean_sigma": 2.4564953040096906,
+          "realized_sigma": 2.499844837477168,
+          "ratio": 1.0176469026408146
+        },
+        "Q4(high)": {
+          "n": 37,
+          "mean_sigma": 2.7947336745709044,
+          "realized_sigma": 3.2991072469799763,
+          "ratio": 1.180472857574349
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 147,
+          "n_legs": 736,
+          "total_pnl": 0.6800000000000077,
+          "mean_pnl": 0.004625850340136107,
+          "std_pnl": 0.8502326789246293,
+          "sharpe": 0.10394418945356057,
+          "win_rate": 0.564625850340136,
+          "p_value": 0.9476746963445164,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 147,
+          "n_legs": 736,
+          "total_pnl": -2.558399999999997,
+          "mean_pnl": -0.017404081632653043,
+          "std_pnl": 0.8502290462009331,
+          "sharpe": -0.39107639783081377,
+          "win_rate": 0.5374149659863946,
+          "p_value": 0.8049937986712695,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 147,
+          "n_legs": 736,
+          "total_pnl": -12.199999999999992,
+          "mean_pnl": -0.08299319727891151,
+          "std_pnl": 0.8502191413918515,
+          "sharpe": -1.8649107394682551,
+          "win_rate": 0.5102040816326531,
+          "p_value": 0.24012822518313956,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 147,
+          "total_pnl": -2.558399999999997,
+          "mean_pnl": -0.017404081632653043,
+          "sharpe": -0.39107639783081377
+        }
+      }
+    },
+    "KXHIGHTDC": {
+      "city": "DCA",
+      "ticker": "KXHIGHTDC",
+      "n_events": 162,
+      "implied_sigma_mean": 2.2718658554010065,
+      "realized_sigma": 2.3514821740528187,
+      "sigma_ratio": 1.035044462886106,
+      "sigma_bootstrap_p": 0.9807,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 41,
+          "mean_sigma": 1.7810841934384234,
+          "realized_sigma": 1.620219675110885,
+          "ratio": 0.9096816877494232
+        },
+        "Q2": {
+          "n": 40,
+          "mean_sigma": 2.184241536141932,
+          "realized_sigma": 2.2517815380701887,
+          "ratio": 1.0309214895929293
+        },
+        "Q3": {
+          "n": 40,
+          "mean_sigma": 2.406821526098108,
+          "realized_sigma": 2.127266164455782,
+          "ratio": 0.8838487363475032
+        },
+        "Q4(high)": {
+          "n": 41,
+          "mean_sigma": 2.7164705891313674,
+          "realized_sigma": 3.1779094333678,
+          "ratio": 1.1698670495762609
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 166,
+          "n_legs": 831,
+          "total_pnl": -3.0699999999999945,
+          "mean_pnl": -0.018493975903614426,
+          "std_pnl": 0.7866212767884176,
+          "sharpe": -0.449170298280949,
+          "win_rate": 0.5060240963855421,
+          "p_value": 0.7630325798716507,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 166,
+          "n_legs": 831,
+          "total_pnl": -6.726399999999998,
+          "mean_pnl": -0.04052048192771083,
+          "std_pnl": 0.7865893893333522,
+          "sharpe": -0.9841764086146149,
+          "win_rate": 0.4879518072289157,
+          "p_value": 0.5090793604325698,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 166,
+          "n_legs": 831,
+          "total_pnl": -17.61249999999999,
+          "mean_pnl": -0.10609939759036138,
+          "std_pnl": 0.786495316700874,
+          "sharpe": -2.5772895295827163,
+          "win_rate": 0.46987951807228917,
+          "p_value": 0.08499230263816444,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 166,
+          "total_pnl": -6.726399999999998,
+          "mean_pnl": -0.04052048192771083,
+          "sharpe": -0.9841764086146149
+        }
+      }
+    },
+    "KXHIGHTHOU": {
+      "city": "HOU",
+      "ticker": "KXHIGHTHOU",
+      "n_events": 140,
+      "implied_sigma_mean": 2.0568890669974937,
+      "realized_sigma": 1.6313948072154592,
+      "sigma_ratio": 0.7931369918732943,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 35,
+          "mean_sigma": 1.634795921762119,
+          "realized_sigma": 1.0530821179638203,
+          "ratio": 0.6441673262976585
+        },
+        "Q2": {
+          "n": 35,
+          "mean_sigma": 1.9954172339318839,
+          "realized_sigma": 1.1289530145710944,
+          "ratio": 0.5657729097320369
+        },
+        "Q3": {
+          "n": 35,
+          "mean_sigma": 2.1686489318352318,
+          "realized_sigma": 1.7411091917824169,
+          "ratio": 0.8028543330473472
+        },
+        "Q4(high)": {
+          "n": 35,
+          "mean_sigma": 2.428694180460739,
+          "realized_sigma": 2.3149923930992604,
+          "ratio": 0.9531839832794804
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 141,
+          "n_legs": 706,
+          "total_pnl": 20.710000000000008,
+          "mean_pnl": 0.14687943262411354,
+          "std_pnl": 0.7321416507828424,
+          "sharpe": 3.8327659916292207,
+          "win_rate": 0.5673758865248227,
+          "p_value": 0.018967656189732115,
+          "significant_5pct": true
+        },
+        "maker": {
+          "n_trades": 141,
+          "n_legs": 706,
+          "total_pnl": 17.603600000000004,
+          "mean_pnl": 0.12484822695035463,
+          "std_pnl": 0.732113905760227,
+          "sharpe": 3.257993063659872,
+          "win_rate": 0.5673758865248227,
+          "p_value": 0.04552798055714817,
+          "significant_5pct": true
+        },
+        "taker": {
+          "n_trades": 141,
+          "n_legs": 706,
+          "total_pnl": 8.355000000000008,
+          "mean_pnl": 0.059255319148936225,
+          "std_pnl": 0.7320323976888132,
+          "sharpe": 1.5464770225520017,
+          "win_rate": 0.5531914893617021,
+          "p_value": 0.33982999098278266,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 141,
+          "total_pnl": 17.603600000000004,
+          "mean_pnl": 0.12484822695035463,
+          "sharpe": 3.257993063659872
+        }
+      }
+    },
+    "KXHIGHTPHX": {
+      "city": "PHX",
+      "ticker": "KXHIGHTPHX",
+      "n_events": 147,
+      "implied_sigma_mean": 1.7815111105875643,
+      "realized_sigma": 1.2308413099267559,
+      "sigma_ratio": 0.6908973525968127,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 37,
+          "mean_sigma": 1.4497779300808495,
+          "realized_sigma": 1.1004835569890803,
+          "ratio": 0.7590704301366415
+        },
+        "Q2": {
+          "n": 37,
+          "mean_sigma": 1.6926988148240913,
+          "realized_sigma": 1.1801494333916387,
+          "ratio": 0.6971998934815123
+        },
+        "Q3": {
+          "n": 36,
+          "mean_sigma": 1.8311496612422395,
+          "realized_sigma": 1.0830406090972229,
+          "ratio": 0.5914539002576641
+        },
+        "Q4(high)": {
+          "n": 37,
+          "mean_sigma": 2.1537596186532038,
+          "realized_sigma": 1.527683532250225,
+          "ratio": 0.709310137964942
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": 10.680000000000007,
+          "mean_pnl": 0.0721621621621622,
+          "std_pnl": 0.6821632329627094,
+          "sharpe": 2.0210062719702173,
+          "win_rate": 0.5608108108108109,
+          "p_value": 0.2016627191462201,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": 7.4196000000000035,
+          "mean_pnl": 0.050132432432432456,
+          "std_pnl": 0.6821438104515253,
+          "sharpe": 1.4040716372728321,
+          "win_rate": 0.5540540540540541,
+          "p_value": 0.37435907741325947,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": -2.2874999999999965,
+          "mean_pnl": -0.015456081081081059,
+          "std_pnl": 0.6820871088685388,
+          "sharpe": -0.43291833344782366,
+          "win_rate": 0.5540540540540541,
+          "p_value": 0.7839035306440054,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 148,
+          "total_pnl": 7.4196000000000035,
+          "mean_pnl": 0.050132432432432456,
+          "sharpe": 1.4040716372728321
+        }
+      }
+    },
+    "KXHIGHTSFO": {
+      "city": "SFO",
+      "ticker": "KXHIGHTSFO",
+      "n_events": 167,
+      "implied_sigma_mean": 2.360317819324665,
+      "realized_sigma": 2.225135924739185,
+      "sigma_ratio": 0.9427272490684504,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 42,
+          "mean_sigma": 1.9703862529977556,
+          "realized_sigma": 1.9490315864807186,
+          "ratio": 0.9891621926997572
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 2.237873181498805,
+          "realized_sigma": 2.026856512419442,
+          "ratio": 0.9057066008816301
+        },
+        "Q3": {
+          "n": 41,
+          "mean_sigma": 2.4460794061906777,
+          "realized_sigma": 2.05100007838457,
+          "ratio": 0.8384846678295814
+        },
+        "Q4(high)": {
+          "n": 42,
+          "mean_sigma": 2.7889743791558503,
+          "realized_sigma": 2.818913173972275,
+          "ratio": 1.0107346969696747
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": 3.500000000000008,
+          "mean_pnl": 0.02071005917159768,
+          "std_pnl": 0.8511193979364959,
+          "sharpe": 0.46487616881467114,
+          "win_rate": 0.48520710059171596,
+          "p_value": 0.7528583216548853,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -0.22239999999999283,
+          "mean_pnl": -0.0013159763313609044,
+          "std_pnl": 0.8511133685910831,
+          "sharpe": -0.029539769244375052,
+          "win_rate": 0.47928994082840237,
+          "p_value": 0.9840345980364499,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -11.304999999999989,
+          "mean_pnl": -0.0668934911242603,
+          "std_pnl": 0.8510962095360481,
+          "sharpe": -1.5015909355032562,
+          "win_rate": 0.47337278106508873,
+          "p_value": 0.30979514031765654,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 169,
+          "total_pnl": -0.22239999999999283,
+          "mean_pnl": -0.0013159763313609044,
+          "sharpe": -0.029539769244375052
+        }
+      }
+    },
+    "KXHIGHTSEA": {
+      "city": "SEA",
+      "ticker": "KXHIGHTSEA",
+      "n_events": 167,
+      "implied_sigma_mean": 2.0679905433133117,
+      "realized_sigma": 2.119949360018417,
+      "sigma_ratio": 1.0251252680400837,
+      "sigma_bootstrap_p": 0.9908,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 42,
+          "mean_sigma": 1.8312041010879225,
+          "realized_sigma": 2.3668223723723294,
+          "ratio": 1.2924951243644522
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 1.9856811965881063,
+          "realized_sigma": 1.7721755659660712,
+          "ratio": 0.8924773871108359
+        },
+        "Q3": {
+          "n": 41,
+          "mean_sigma": 2.1106609850621587,
+          "realized_sigma": 2.5053657722243448,
+          "ratio": 1.187005298319172
+        },
+        "Q4(high)": {
+          "n": 42,
+          "mean_sigma": 2.3454318534138414,
+          "realized_sigma": 1.7265893510144503,
+          "ratio": 0.7361498687337052
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -0.5099999999999927,
+          "mean_pnl": -0.0030177514792898976,
+          "std_pnl": 0.8151035834517542,
+          "sharpe": -0.07073218941710478,
+          "win_rate": 0.46745562130177515,
+          "p_value": 0.9617834518054409,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -4.232399999999995,
+          "mean_pnl": -0.02504378698224849,
+          "std_pnl": 0.8150696983881986,
+          "sharpe": -0.5870183610444341,
+          "win_rate": 0.46745562130177515,
+          "p_value": 0.6909487915090943,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -15.314999999999987,
+          "mean_pnl": -0.09062130177514785,
+          "std_pnl": 0.8149696322919453,
+          "sharpe": -2.1243951564027608,
+          "win_rate": 0.46153846153846156,
+          "p_value": 0.15137146269973265,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 169,
+          "total_pnl": -4.232399999999995,
+          "mean_pnl": -0.02504378698224849,
+          "sharpe": -0.5870183610444341
+        }
+      }
+    },
+    "KXHIGHTLV": {
+      "city": "LV",
+      "ticker": "KXHIGHTLV",
+      "n_events": 168,
+      "implied_sigma_mean": 1.7754802514469066,
+      "realized_sigma": 1.2192456398442475,
+      "sigma_ratio": 0.68671315203345,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 42,
+          "mean_sigma": 1.358982764783455,
+          "realized_sigma": 0.8539757078814976,
+          "ratio": 0.6283933321388171
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 1.6485424456110385,
+          "realized_sigma": 0.9804881160789679,
+          "ratio": 0.594760613346262
+        },
+        "Q3": {
+          "n": 42,
+          "mean_sigma": 1.8570323803738351,
+          "realized_sigma": 1.134096796614334,
+          "ratio": 0.6107038351081587
+        },
+        "Q4(high)": {
+          "n": 42,
+          "mean_sigma": 2.2373634150192983,
+          "realized_sigma": 1.7014460639996924,
+          "ratio": 0.7604692436543737
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": 13.810000000000008,
+          "mean_pnl": 0.08171597633136099,
+          "std_pnl": 0.6991008695742207,
+          "sharpe": 2.2331277268944687,
+          "win_rate": 0.6035502958579881,
+          "p_value": 0.13164352351684594,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": 10.087600000000002,
+          "mean_pnl": 0.05968994082840238,
+          "std_pnl": 0.6991121872576574,
+          "sharpe": 1.6311755668141283,
+          "win_rate": 0.6035502958579881,
+          "p_value": 0.2700288694359502,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -0.9949999999999948,
+          "mean_pnl": -0.00588757396449701,
+          "std_pnl": 0.6991468463807682,
+          "sharpe": -0.16088457415939234,
+          "win_rate": 0.6035502958579881,
+          "p_value": 0.9132140051108772,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 169,
+          "total_pnl": 10.087600000000002,
+          "mean_pnl": 0.05968994082840238,
+          "sharpe": 1.6311755668141283
+        }
+      }
+    },
+    "KXHIGHTMIN": {
+      "city": "MIN",
+      "ticker": "KXHIGHTMIN",
+      "n_events": 148,
+      "implied_sigma_mean": 2.3250417549526996,
+      "realized_sigma": 1.9887146436112584,
+      "sigma_ratio": 0.85534577578015,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 37,
+          "mean_sigma": 1.833627900234746,
+          "realized_sigma": 1.6454522517399268,
+          "ratio": 0.8973752262000767
+        },
+        "Q2": {
+          "n": 37,
+          "mean_sigma": 2.202220981395558,
+          "realized_sigma": 2.1349916440891605,
+          "ratio": 0.9694720294310364
+        },
+        "Q3": {
+          "n": 37,
+          "mean_sigma": 2.4276743582033955,
+          "realized_sigma": 2.0985876072884055,
+          "ratio": 0.8644436187238345
+        },
+        "Q4(high)": {
+          "n": 37,
+          "mean_sigma": 2.8366437799770963,
+          "realized_sigma": 2.082005740837945,
+          "ratio": 0.7339679925742228
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": 5.870000000000004,
+          "mean_pnl": 0.03966216216216219,
+          "std_pnl": 0.7670233932974895,
+          "sharpe": 0.9879027820714515,
+          "win_rate": 0.5202702702702703,
+          "p_value": 0.5316706184052484,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": 2.609600000000003,
+          "mean_pnl": 0.017632432432432454,
+          "std_pnl": 0.7670699753322675,
+          "sharpe": 0.4391609102906701,
+          "win_rate": 0.5067567567567568,
+          "p_value": 0.7808672567737318,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 148,
+          "n_legs": 741,
+          "total_pnl": -7.097499999999995,
+          "mean_pnl": -0.04795608108108105,
+          "std_pnl": 0.7672096486818892,
+          "sharpe": -1.1941972369408245,
+          "win_rate": 0.5,
+          "p_value": 0.4497487289801009,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 148,
+          "total_pnl": 2.609600000000003,
+          "mean_pnl": 0.017632432432432454,
+          "sharpe": 0.4391609102906701
+        }
+      }
+    },
+    "KXHIGHTDAL": {
+      "city": "DAL",
+      "ticker": "KXHIGHTDAL",
+      "n_events": 141,
+      "implied_sigma_mean": 2.213831572832745,
+      "realized_sigma": 2.0717760890881936,
+      "sigma_ratio": 0.935832750111707,
+      "sigma_bootstrap_p": 0.0,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 36,
+          "mean_sigma": 1.8419926807584863,
+          "realized_sigma": 1.7877909964605707,
+          "ratio": 0.9705744301461628
+        },
+        "Q2": {
+          "n": 35,
+          "mean_sigma": 2.0991558985962686,
+          "realized_sigma": 1.4947270746047612,
+          "ratio": 0.7120610125261795
+        },
+        "Q3": {
+          "n": 35,
+          "mean_sigma": 2.2916939626519324,
+          "realized_sigma": 2.160286025117637,
+          "ratio": 0.9426590375172822
+        },
+        "Q4(high)": {
+          "n": 35,
+          "mean_sigma": 2.6331077176692728,
+          "realized_sigma": 2.6306275498939917,
+          "ratio": 0.9990580834355397
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 141,
+          "n_legs": 706,
+          "total_pnl": 4.180000000000004,
+          "mean_pnl": 0.029645390070922015,
+          "std_pnl": 0.7955865950857687,
+          "sharpe": 0.7118953305048639,
+          "win_rate": 0.5177304964539007,
+          "p_value": 0.6599701562940091,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 141,
+          "n_legs": 706,
+          "total_pnl": 1.073600000000003,
+          "mean_pnl": 0.007614184397163142,
+          "std_pnl": 0.7955529339527249,
+          "sharpe": 0.18285243186906347,
+          "win_rate": 0.5177304964539007,
+          "p_value": 0.909998694681262,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 141,
+          "n_legs": 706,
+          "total_pnl": -8.174999999999994,
+          "mean_pnl": -0.05797872340425527,
+          "std_pnl": 0.7954537218850519,
+          "sharpe": -1.3925158998660148,
+          "win_rate": 0.48936170212765956,
+          "p_value": 0.3899324851203253,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 141,
+          "total_pnl": 1.073600000000003,
+          "mean_pnl": 0.007614184397163142,
+          "sharpe": 0.18285243186906347
+        }
+      }
+    },
+    "KXHIGHTNOLA": {
+      "city": "NOLA",
+      "ticker": "KXHIGHTNOLA",
+      "n_events": 167,
+      "implied_sigma_mean": 2.1270064050316164,
+      "realized_sigma": 2.1442073082838453,
+      "sigma_ratio": 1.0080869071252154,
+      "sigma_bootstrap_p": 0.7154,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 42,
+          "mean_sigma": 1.7636985286194986,
+          "realized_sigma": 2.258376447526408,
+          "ratio": 1.2804775934661063
+        },
+        "Q2": {
+          "n": 42,
+          "mean_sigma": 2.0387971890114294,
+          "realized_sigma": 1.4150234621786046,
+          "ratio": 0.6940481720326093
+        },
+        "Q3": {
+          "n": 41,
+          "mean_sigma": 2.2294520052999705,
+          "realized_sigma": 2.5045333697421306,
+          "ratio": 1.1233851923200062
+        },
+        "Q4(high)": {
+          "n": 42,
+          "mean_sigma": 2.478517078154338,
+          "realized_sigma": 2.2878783834525014,
+          "ratio": 0.9230835662250919
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -5.569999999999992,
+          "mean_pnl": -0.032958579881656756,
+          "std_pnl": 0.8109309454474986,
+          "sharpe": -0.7764813860477405,
+          "win_rate": 0.46745562130177515,
+          "p_value": 0.5990328329605499,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -9.292399999999997,
+          "mean_pnl": -0.05498461538461537,
+          "std_pnl": 0.8109976977765205,
+          "sharpe": -1.2952929518982448,
+          "win_rate": 0.4556213017751479,
+          "p_value": 0.38078004891915707,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 169,
+          "n_legs": 846,
+          "total_pnl": -20.374999999999993,
+          "mean_pnl": -0.12056213017751476,
+          "std_pnl": 0.8111972363112515,
+          "sharpe": -2.8394281437410864,
+          "win_rate": 0.44970414201183434,
+          "p_value": 0.055746600511990645,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 169,
+          "total_pnl": -9.292399999999997,
+          "mean_pnl": -0.05498461538461537,
+          "sharpe": -1.2952929518982448
+        }
+      }
+    },
+    "KXHIGHTOKC": {
+      "city": "OKC",
+      "ticker": "KXHIGHTOKC",
+      "n_events": 140,
+      "implied_sigma_mean": 2.281940687782827,
+      "realized_sigma": 2.354738166194527,
+      "sigma_ratio": 1.0319015646644307,
+      "sigma_bootstrap_p": 0.9854,
+      "quantile_ratios": {
+        "Q1(low)": {
+          "n": 35,
+          "mean_sigma": 1.9087035097736054,
+          "realized_sigma": 1.6753681808261245,
+          "ratio": 0.8777519254548041
+        },
+        "Q2": {
+          "n": 35,
+          "mean_sigma": 2.189243061075248,
+          "realized_sigma": 1.8617215266760814,
+          "ratio": 0.8503950793666994
+        },
+        "Q3": {
+          "n": 35,
+          "mean_sigma": 2.3354883035621894,
+          "realized_sigma": 2.3556048205724824,
+          "ratio": 1.0086134094440167
+        },
+        "Q4(high)": {
+          "n": 35,
+          "mean_sigma": 2.694327876720268,
+          "realized_sigma": 3.2914135679964365,
+          "ratio": 1.2216084005347503
+        }
+      },
+      "trade_stats": {
+        "gross": {
+          "n_trades": 141,
+          "n_legs": 705,
+          "total_pnl": 0.9400000000000048,
+          "mean_pnl": 0.006666666666666701,
+          "std_pnl": 0.7883978427116826,
+          "sharpe": 0.16155103544196778,
+          "win_rate": 0.46099290780141844,
+          "p_value": 0.9204458899411802,
+          "significant_5pct": false
+        },
+        "maker": {
+          "n_trades": 141,
+          "n_legs": 705,
+          "total_pnl": -2.1619999999999973,
+          "mean_pnl": -0.015333333333333313,
+          "std_pnl": 0.7883978427116826,
+          "sharpe": -0.3715673815165235,
+          "win_rate": 0.4326241134751773,
+          "p_value": 0.8183340949659764,
+          "significant_5pct": false
+        },
+        "taker": {
+          "n_trades": 141,
+          "n_legs": 705,
+          "total_pnl": -11.397499999999997,
+          "mean_pnl": -0.08083333333333331,
+          "std_pnl": 0.7883978427116826,
+          "sharpe": -1.958806304733849,
+          "win_rate": 0.41843971631205673,
+          "p_value": 0.22712116072008737,
+          "significant_5pct": false
+        },
+        "maker_2026": {
+          "n_trades": 141,
+          "total_pnl": -2.1619999999999973,
+          "mean_pnl": -0.015333333333333313,
+          "sharpe": -0.3715673815165235
+        }
+      }
+    }
+  }
+}

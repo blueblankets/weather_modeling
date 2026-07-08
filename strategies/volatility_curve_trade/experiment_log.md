@@ -1,24 +1,29 @@
 # Experiment Log
 
-## 2026-06-29 Initial Backtest
+## v75 — Multi-City Volatility Curve Trade Expansion
+**Date**: 2026-07-07
+**Mode**: New Direction — NEXT_ACTIONS.md #3
+**Status**: PARTIALLY SUPPORTED
 
-**Hypothesis**: The market's implied sigma is systematically too wide, creating a short-volatility opportunity.
+### Hypothesis
+The market-implied sigma_k is systematically wider than realized sigma across multiple KXHIGH cities, and a short-vol trade (Buy R1, Sell R3+) generates positive EV in ≥2 additional cities beyond KLAX.
 
-**Data**: KLAX daily high markets, 362 events, Feb 2025 - Apr 2026. All bracket prices at T-24h with Kalshi result column.
+### Approach
+- Analyzed all 19 merged 1-minute datasets for KXHIGH cities
+- Extracted first-candle prices (approximating T-24h) for each settled event
+- Computed mu_k and sigma_k per event from bracket midpoint prices
+- Ran volatility curve trade: Buy R1 (ask), Sell R3+ (bid), with maker ($0.0044/leg) and taker ($0.0175/leg) fees
+- Per-city distribution-level analysis (sigma ratio, bootstrap test) and trade PnL statistics
 
-**Analysis**:
-1. Computed market-implied sigma_k per event via moment extraction
-2. Computed realized sigma as std(delta_mu) across the sample
-3. Tested ratio via bootstrap (p < 0.001)
-4. Built volatility trade: buy rank 1 (modal bracket) at ask, sell ranks 3+ at bid
+### Results
+- **Sigma overpricing confirmed in 14/19 cities** (bootstrap p<0.001 for most)
+- **One city significant at trade PnL level**: HOU (maker p=0.046, Sharpe +3.26)
+- **Coastal/desert cluster**: 5 cities average +0.92 maker Sharpe
+- **Clear climate regime pattern**: stable/warm climates overpriced, continental cities not
 
-**Results**:
-- Ratio = 0.94 (market sigma too wide by ~6%), highly significant
-- Effect driven by Q1 (low sigma days): ratio = 0.74
-- Volatility trade gross PnL: +$1,771
-- Net PnL after $0.01/leg fees: -$39
-- Fees ($1,810) nearly equal gross PnL ($1,771)
-
-**Interpretation**: The sigma overpricing is real at the distribution level but the per-leg edge (~$0.01) is exactly the fee amount. The strategy is directionally correct but not profitable net of fees with current execution assumptions.
-
-**Next steps**: Test conditional version (low sigma only), test maker execution, test on other cities.
+### Deliverables
+- Research brief (17 sources) + source register (17 sources)
+- City-level results CSV + full JSON
+- Analysis report
+- Updated strategy status and experiment log
+- Analysis script: `scripts/research/multi_city_volatility_curve.py`

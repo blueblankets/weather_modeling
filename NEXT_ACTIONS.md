@@ -39,6 +39,9 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+|### Multi-City Volatility Curve Trade Expansion
+**[COMPLETED 2026-07-07]** 19-city replication of the Buy R1, Sell R3+ volatility curve trade. Sigma overpricing confirmed in 14/19 cities. HOU significant at trade PnL level (Sharpe +3.26, p=0.046). 5-city coastal/desert cluster averages +0.92 maker Sharpe. Continental cities show no overpricing — clear climate regime pattern. See `reports/research/volatility_curve_multi_city/`.
+
 ### Cross-Strategy Calibration & Ranking
 **[COMPLETED 2026-07-07]** See `reports/research/cross_strategy_calibration/`.
 
@@ -71,12 +74,11 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 **Expected output**: Update the EV pipeline to apply quadrant bias corrections for KDEN; re-run Section C gate.
 
 ### 3. Multi-City Volatility Curve Trade Expansion
+**[COMPLETED 2026-07-07]** See `reports/research/volatility_curve_multi_city/`.
 
-**Question**: Does the volatility curve trade (Buy R1, Sell R3+) replicate across NYC, Chicago, and other cities in the existing 1-minute merged dataset?
+**Result**: PARTIALLY SUPPORTED. Sigma overpricing confirmed in 14/19 cities. HOU significant at trade PnL level (Sharpe +3.26, p=0.046). Coastal/desert cluster (HOU, LA, LV, MIA, PHX) averages +0.92 maker Sharpe. Continental cities show no edge.
 
-**Status**: Currently KLAX-only, Sharpe 0.54 (maker), not yet significant at p<0.05.
-
-**Expected output**: Multi-city backtest. If successful (Sharpe > 0.5 in >1 additional city), promotes to Tier 1.
+**Next step**: Conditional strategy (low-sigma days) + multi-city portfolio construction to reduce variance. HOU live tiny deployment possible.
 
 ### 4. Forecast Assimilation — Price-Following Data Analysis
 

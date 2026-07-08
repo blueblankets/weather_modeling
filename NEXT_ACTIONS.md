@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### Ensemble Error Persistence → Market Misprediction Transfer (New Direction)
+**[COMPLETED 2026-07-08]** Tested whether lagged ensemble prediction errors (1-7 days, rolling MAE, error streaks) predict the market's implied temperature error (delta_mu) using Ridge, XGBoost, and GBM across 9 KXHIGH cities with walk-forward validation. **HYPOTHESIS PARTIALLY CONFIRMED** — tree-based models (XGBoost) find a real but small delta_mu signal, especially for KLAX (R²=+0.505, 64.6% directional accuracy, +$14 simple PnL). Prior delta_mu prediction attempts used only linear models on static features and found 0% improvement — this is the first positive R². However, pooled PnL of +$38 across all cities is too small for standalone trading after execution costs. **Recommendation**: Do NOT deploy standalone. Consider KLAX-only conditional Kelly overlay. Do NOT pursue cross-city delta_mu prediction further. See `reports/research/ensemble_to_market_error_transfer/analysis_report.md`.
+
 ### Rolling Ridge EV Pipeline Backtest (New Direction)
 **[COMPLETED 2026-07-08]** First end-to-end EV pipeline backtest with 120-day rolling 5-model Ridge (GFS/ICON/GEM/ECMWF/HRRR) retraining using real bracket prices across 13 KXHIGH cities. **HYPOTHESIS STRONGLY CONFIRMED** — Rolling Ridge PnL: $1,580.51 vs Static $1,497.48 → **+$83.03 (+5.5%)**, paired permutation p=0.0000. Win rate: 65.5% vs 62.7%. 8/11 actionable cities improve. The v101 estimated +$227 improvement was over-optimistic (linear MAE→PnL elasticity assumption), but the real +$83 improvement is statistically significant. **Recommendation**: Deploy 120-day rolling Ridge as standard ensemble method for KXHIGH EV pipeline. Keep static fallback for KBOS (rolling Ridge underperforms by -$7.64). See `reports/research/rolling_ridge_ev_backtest/comparison_report.md`.
 
@@ -104,3 +107,4 @@ Workers must not create successor Kanban tasks.
 - **KSFO LOWT with HRRR** is the only LOWT configuration with verified Section C gate passing. Recommended for conditional overlay deployment.
 - **LAX LOWT T-24h data gap** — NOW RESOLVED. LAX joins KSFO as LOWT cities with T-24h data and verified Section C gate pass (GFS+HRRR direct mean). LAX has the most LOWT events and 3 of 4 monthly periods show ensemble advantage.
 - **LAX LOWT EV pipeline standalone** — Do NOT deploy. Permutation test borderline (p=0.0500), 14.2% WR, edge from structural SELL bias not prediction skill. LAX LOWT does not add a strong new signal to the LOWT pipeline.
+- **Delta_mu prediction with linear models on static features** — Rejected. Two prior attempts (Tier C physical, model-spread) showed 0% improvement. HOWEVER, temporal features + tree-based models (XGBoost) find a real (if small) signal for KLAX (R²=+0.505). See `reports/research/ensemble_to_market_error_transfer/`.

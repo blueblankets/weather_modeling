@@ -602,3 +602,77 @@ The 3 previously "structurally hard" cities (KPHL, KORD, KDEN) were NOT fundamen
 |- `scripts/research/rolling_ensemble_retraining.py` — Analysis script
 |- `reports/research/rolling_ensemble_retraining/` — Full output directory (7 files)
 |- `reports/research/rolling_ensemble_retraining/analysis_report.md` — Full report
+|
+|---|
+|
+|## 2026-07-08 Ensemble Error Persistence → Market Misprediction Transfer (New Direction)
+|
+|### Mode
+|New Direction — First systematic test of using lagged ensemble prediction errors (1-7 days) to predict the market's implied temperature error (delta_mu).
+|
+|### Hypothesis
+|When the 5-model rolling Ridge ensemble has been overpredicting temperatures for 3+ consecutive days, the market has not yet adjusted its implied mu_k and will tend to be similarly over-biased — creating a delta_mu that is itself forecastable using time-series features and nonlinear models.
+|
+|### Approach
+|1. Run rolling Ridge (120d) for all 13 KXHIGH cities, computing per-date ensemble residuals
+|2. Compute market mu_k via probability-weighted mean from T-24h bracket prices
+|3. Build 29 lagged features per city: ensemble error lags (1-7d), delta_mu lags (1-7d), rolling MAE/bias (3/7/14/30d), error streak length, model spread/range, seasonal features, streak×spread interaction
+|4. Walk-forward validation with 60-day test windows, 7-day embargo, expanding training
+|5. Compare Ridge vs XGBoost vs GBM
+|6. Backtest directional trading signal
+|
+|### Results
+|
+|#### Per-City R² (walk-forward, higher is better for prediction):
+|| City | Ridge R² | XGBoost R² | GBM R² |
+||------|:--------:|:----------:|:------:|
+|| KLAX | +0.227 | **+0.505** | +0.470 |
+|| KNYC | **+0.367** | +0.048 | -0.551 |
+|| KPHL | **+0.228** | +0.074 | -0.113 |
+|| KORD | +0.141 | **+0.214** | +0.097 |
+|| KDEN | -0.831 | +0.082 | **+0.113** |
+|| KDCA | -0.283 | -0.072 | -0.451 |
+|| KMIA | -0.348 | -0.312 | -0.408 |
+|| KSFO | -0.159 | -0.210 | -0.381 |
+|| KSEA | -1.597 | -0.808 | -0.871 |
+|
+|#### Directional Accuracy (trading signal):
+|| City | Ridge Acc | XGBoost Acc | GBM Acc |
+||------|:---------:|:-----------:|:-------:|
+|| **KLAX** | 55.0% | **64.6%** | 60.4% |
+|| KSEA | 56.7% | 55.0% | **67.3%** |
+|| KPHL | **60.0%** | 51.0% | 44.6% |
+|| KMIA | 43.8% | **57.1%** | 53.1% |
+|| KSFO | 44.2% | **55.2%** | 51.7% |
+|| KDEN | 50.9% | 51.7% | 50.0% |
+|| KORD | 41.7% | **52.8%** | 46.7% |
+|| KNYC | 43.3% | **50.9%** | 45.8% |
+|| KDCA | **50.8%** | 45.5% | 46.4% |
+|
+|#### Trading PnL (simple $1/trade directional bet):
+|| Model | Pooled PnL | Best City |
+||-------|:----------:|:---------:|
+|| Ridge | +$8 | KPHL (+$10), KSEA (+$10) |
+|| **XGBoost** | **+$38** | **KLAX (+$14)** |
+|| GBM | +$15 | KSEA (+$17) |
+|
+|### Key Insight
+|**Delta_mu IS partially predictable**, contrary to the 3 prior failed attempts (Tier C physical features, model-spread features, both with linear models). The key advance: using temporal features (lagged errors, error streaks) with tree-based models that capture nonlinear threshold effects. Ensemble residuals have AR(1) coefficients of 0.05-0.26 across cities, and the market's mu_k responds slowly to multi-day error persistence — creating a small but exploitable window.
+|
+|However, the signal is too weak for standalone trading. Pooled PnL of +$38 across 9 cities over ~3 years is not enough to survive Kalshi execution costs.
+|
+|### Falsification Assessment
+|1. **No city R² > 0.03?** — FALSIFIED. KLAX XGBoost R²=+0.505
+|2. **No model Acc > 55%?** — FALSIFIED. KLAX XGBoost Acc=64.6%
+|3. **PnL < +$10 total?** — FALSIFIED. Pooled +$38 for XGBoost
+|BUT: The signal is too small for real trading after costs (spreads, fees, fill probability)
+|
+|### Files
+|- `scripts/research/ensemble_to_market_error_transfer.py` — Full analysis pipeline
+|- `scripts/research/delta_mu_trading_backtest.py` — Trading backtest
+|- `reports/research/ensemble_to_market_error_transfer/research_brief.md`
+|- `reports/research/ensemble_to_market_error_transfer/source_register.md` (19 sources)
+|- `reports/research/ensemble_to_market_error_transfer/analysis_report.md`
+|- `reports/research/ensemble_to_market_error_transfer/rolling_ridge_predictions.csv`
+|- `reports/research/ensemble_to_market_error_transfer/delta_mu_prediction_results.csv`
+|- `reports/research/ensemble_to_market_error_transfer/delta_mu_trades_all.csv`

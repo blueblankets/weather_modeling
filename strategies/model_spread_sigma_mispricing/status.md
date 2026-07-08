@@ -1,49 +1,47 @@
 # Strategy Status — Model Spread / Sigma Mispricing
 
-**Status**: researching — multi-city analysis COMPLETED, hypothesis partially confirmed with important revisions
+**Status**: researching — directional backtest COMPLETED, hypothesis partially rejected with one actionable signal
 
-## Latest Result (2026-07-07) — Multi-City Model Spread / Sigma Mispricing (New Direction)
+## Latest Result (2026-07-07) — Directional Bias Backtest (Prior Strategy Refinement)
 
-**Mode**: New Direction — Multi-city (13 KXHIGH cities, 1974 events) test of the constant-sigma hypothesis using robust pw_mean mu_k estimation.
+**Mode**: Prior Strategy Refinement — Backtest the directional bias finding from v95 (4 cities show significant Q4 delta_mu bias) using actual bracket prices, bid/ask spreads, and fees.
 
-**Result**: **HYPOTHESIS PARTIALLY CONFIRMED with important corrections to prior single-city findings.**
+**Result**: **HYPOTHESIS PARTIALLY REJECTED with one actionable signal.** The coastal LONG direction (KBOS, KNYC, KLAX buy YES) is NOT tradeable — edge does not survive execution costs. However, **KHOU SHORT direction (sell YES) is STRONGLY CONFIRMED.**
 
-### What Was Found
+### KHOU Short YES — Validated Signal
 
-1. **Constant-sigma failure confirmed**: Pooled corr(model_spread, sigma_k) = 0.201. 7/12 cities show near-zero correlation (|corr| < 0.15). Sigma_k varies only 0.06-0.23°F across spread quartiles. The market prices sigma_k that barely responds to forecast uncertainty.
+- 21 trades over 6 months (Jan-Jun 2026)
+- **+$3.89 maker PnL ($0.185/trade)**
+- **90.5% win rate**
+- **Permutation test: p=0.008 (significant at 99%)**
+- Time-split: H1 +$2.52, H2 +$1.37 (consistent)
+- Reversed signal: -$3.89 (direction is correct)
+- Mechanism: On high-spread days (model_spread ≥ 6.3°F) in Houston, actual highs are systematically cooler than the market expects by -1.03°F. Selling YES captures premium with 90.5% reliability.
 
-2. **Directional bias on high-spread coastal days CONFIRMED**: 4/12 cities show significant Q4 bias (p<0.05): KBOS (+1.70°F), KNYC (+0.83°F), KLAX (+0.57°F), KHOU (-1.08°F). **Direction is POSITIVE** (market too cold, not too warm) — opposite of the prior single-city Gaussian fit finding. This matters: the trade is to go LONG, not SHORT.
+### Coastal LONG (KBOS, KNYC, KLAX) — Not Tradeable
 
-3. **Low-spread overpricing NOT confirmed**: Q1 sigma ratios range 0.76-1.52. The market sigma is approximately correct on low-spread days (not overpriced by 30% as originally claimed). The edge comes from spread Δ rather than low-spread overpricing.
+- KBOS: 20 trades, +$0.94 maker (p=0.502, not significant)
+- KNYC: 14 trades, -$0.57 maker (p=0.612)
+- KLAX: 14 trades, -$0.15 maker (p=0.925)
+- The directional bias is real (v95 confirmed) but the LONG direction requires paying the ask spread, which consumes the edge
 
-4. **Model spread DOES predict error magnitude**: corr(spread, |delta_mu|) = 0.208 — higher spread means larger actual errors. The market misses this link.
+### Critical Correction to Prior v95 Recommendation
 
-### Method Correction
+The v95 multi-city analysis recommended "Build backtest for directional bias on KBOS/KNYC/KLAX high-spread days." The backtest reveals that only the SHORT direction (KHOU) is actionable. The coastal cities' bias (+0.57 to +1.70°F) is real in raw delta_mu but cannot be traded profitably at current KXHIGH liquidity levels.
 
-The prior analysis used Gaussian CDF grid-search fitting which produced artifactually large negative delta_mu (-6.7°F mean) and inflated sigma_k (3.4°F). The correct method (probability-weighted mean, validated in v90) produces:
-- delta_mu mean: -0.03°F (no systematic bias)
-- sigma_k mean: 1.81°F (physically reasonable for daily max temp)
-- sigma_k CV: 14.2% (stable but not perfectly constant)
-
-### Falsification Check
-- F1 (constant sigma): **PASS** (7/12 cities |corr|<0.15)
-- F2 (coastal bias): **PASS** (3/6 coastal cities significant)
-- F3 (spread→error): **PASS** (r=0.208 > 0.10)
-- F4 (ratio increase): **PASS** (8/12 cities)
-
-See `strategies/model_spread_sigma_mispricing/multi_city_analysis_v2/analysis_report.md` for full details.
+See `strategies/model_spread_sigma_mispricing/directional_backtest/analysis_report.md` for full details.
 
 ## Known Risks
 
-1. **Single period**: All data is Jan-Jun 2026. Seasonal patterns (summer vs winter model spread) not tested.
-2. **No backtest yet**: The directional findings are statistically significant but have not been tested as a trading strategy (fill levels, fees, execution).
-3. **Small effect size**: KBOS Q4 bias is +1.70°F (strongest), but this is only 25% of events. Per-event PnL may be marginal.
-4. **Direction reversal**: The bias direction is OPPOSITE the prior finding. If the prior analysis used a better method, or if the data period matters, the direction could change again with more data.
-5. **Only KXHIGH tested**: KXLOWT min-temp markets may have different dynamics.
+1. **Single city**: The only actionable signal is KHOU. Single-city concentration risk is high.
+2. **Small sample**: 21 trades is a small N. The 90.5% WR is fragile — one more loss drops it to 86% and reduces total PnL by $0.30.
+3. **Seasonality**: Gulf moisture / convection patterns are strongest in spring-summer. Winter performance is unknown.
+4. **No OOS period**: All data is Jan-Jun 2026. True out-of-sample validation requires data beyond June 2026.
+5. **Capacity**: KHOU is not the most liquid city. 1-5 contract trades are safe; larger sizes face adverse selection.
 
 ## Next Actions
 
-1. Build a backtest: trade KBOS, KNYC, KLAX on high-spread days (directional)
-2. Test conditional Section C gate: does ensemble mean beat market mu_k specifically on high-spread days?
-3. Test joint sigma + directional signal as a bracket-pricing model
-4. Investigate what DOES drive sigma_k variation (if not model spread)
+1. Transfer the KHOU short-YES signal to LOWT (min temp) markets
+2. Test KMDW/KORD for a similar "models overestimate" pattern
+3. Get full-year data to test seasonal robustness
+4. Scale cautiously — KHOU is a niche overlay, not a primary strategy

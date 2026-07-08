@@ -130,3 +130,5 @@
 [2026-07-07 22:59:46] Board: 99 total, 0 active, 99 done
 [2026-07-07 22:59:46] No active tasks - creating one research-arc task...
 [2026-07-07 22:59:48] Created research-arc task: t_7d16c4a3
+[2026-07-07 23:09:49] Board: 100 total, 1 active, 99 done
+  running   t_7d16c4a3      default Full Kalshi weather research arc (no successor handoff)

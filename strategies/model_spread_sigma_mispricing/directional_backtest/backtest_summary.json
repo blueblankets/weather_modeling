@@ -1,0 +1,142 @@
+{
+  "analysis_date": "2026-07-07 23:24",
+  "analysis_type": "Directional Bias Backtest (Prior Strategy Refinement)",
+  "v95_reference": "Multi-City Model Spread / Sigma Mispricing",
+  "total_trades": 69,
+  "target_cities": [
+    "KBOS",
+    "KNYC",
+    "KLAX",
+    "KHOU"
+  ],
+  "taker": {
+    "total_pnl": 2.0,
+    "mean_pnl": 0.029,
+    "win_rate": 0.406,
+    "n_trades": 69
+  },
+  "maker": {
+    "total_pnl": 4.11,
+    "mean_pnl": 0.0595,
+    "win_rate": 0.406,
+    "n_trades": 69
+  },
+  "inside": {
+    "total_pnl": 5.14,
+    "mean_pnl": 0.0746,
+    "win_rate": 0.406,
+    "n_trades": 69
+  },
+  "permutation_tests": [
+    {
+      "city": "KBOS",
+      "model": "maker",
+      "actual_pnl": 0.94,
+      "pctile": 0.257,
+      "significant": "False"
+    },
+    {
+      "city": "KBOS",
+      "model": "inside",
+      "actual_pnl": 1.33,
+      "pctile": 0.183,
+      "significant": "False"
+    },
+    {
+      "city": "KBOS",
+      "model": "taker",
+      "actual_pnl": 0.2,
+      "pctile": 0.408,
+      "significant": "False"
+    },
+    {
+      "city": "KHOU",
+      "model": "maker",
+      "actual_pnl": 3.89,
+      "pctile": 0.008,
+      "significant": "False"
+    },
+    {
+      "city": "KHOU",
+      "model": "inside",
+      "actual_pnl": 4.27,
+      "pctile": 0.003,
+      "significant": "False"
+    },
+    {
+      "city": "KHOU",
+      "model": "taker",
+      "actual_pnl": 3.15,
+      "pctile": 0.014,
+      "significant": "False"
+    },
+    {
+      "city": "KLAX",
+      "model": "maker",
+      "actual_pnl": -0.15,
+      "pctile": 0.521,
+      "significant": "False"
+    },
+    {
+      "city": "KLAX",
+      "model": "inside",
+      "actual_pnl": -0.01,
+      "pctile": 0.525,
+      "significant": "False"
+    },
+    {
+      "city": "KLAX",
+      "model": "taker",
+      "actual_pnl": -0.47,
+      "pctile": 0.586,
+      "significant": "False"
+    },
+    {
+      "city": "KNYC",
+      "model": "maker",
+      "actual_pnl": -0.57,
+      "pctile": 0.664,
+      "significant": "False"
+    },
+    {
+      "city": "KNYC",
+      "model": "inside",
+      "actual_pnl": -0.44,
+      "pctile": 0.609,
+      "significant": "False"
+    },
+    {
+      "city": "KNYC",
+      "model": "taker",
+      "actual_pnl": -0.89,
+      "pctile": 0.774,
+      "significant": "False"
+    }
+  ],
+  "falsification_checks": {
+    "all": {},
+    "f1_at_least_2_cities_profitable": {
+      "pass": true,
+      "result": "2/4 cities profitable (maker)"
+    },
+    "f2_permutation_significant": {
+      "pass": "False",
+      "result": "Best city pctl=0.774 (threshold 0.95)"
+    },
+    "f3_per_trade_pnl_above_spread": {
+      "pass": "True",
+      "result": "Mean maker PnL=$0.0595 (threshold $0.01)"
+    },
+    "f5_reversed_signal_loses_money": {
+      "pass": "True",
+      "result": "Reversed PnL=$-4.11 (negative = PASS)"
+    }
+  },
+  "quartile_thresholds": {
+    "KBOS": 5.04,
+    "KNYC": 4.68,
+    "KLAX": 3.78,
+    "KHOU": 6.3
+  },
+  "recommendation": "Directional bias signal detected but NOISE-LEVEL PnL. Permutation test fails for all cities. Recommend: wait for more data before deploying directional trade."
+}

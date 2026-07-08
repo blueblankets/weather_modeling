@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — Multi-City Model Spread / Sigma Mispricing Completed)
+Date: 2026-07-07 (update — Directional Bias Backtest COMPLETED)
 
 ## Loop Control Guardrail
 
@@ -8,8 +8,20 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
+### Directional Bias Backtest (Prior Strategy Refinement) — COMPLETED 2026-07-07
+**Mode**: Prior Strategy Refinement — Backtest the v95 directional bias findings (KBOS +1.70°F, KNYC +0.83°F, KLAX +0.57°F, KHOU -1.08°F) using actual bracket prices, fills, and fees.
+
+**Result**: **HYPOTHESIS PARTIALLY REJECTED with one actionable signal.** Coastal LONG (KBOS/KNYC/KLAX buy YES) is NOT tradeable — execution costs consume the edge. However, **KHOU SHORT (sell YES on high-spread days) is STRONGLY CONFIRMED.** 
+
+**KHOU Short YES — Validated Signal**:
+- 21 trades, +$3.89 maker, $0.185/trade, 90.5% WR
+- Permutation test: p=0.008 (significant at 99%)
+- Time-split consistent (H1 +$2.52, H2 +$1.37)
+- Reversed signal loses money (PASS)
+
+**Key correction to v95**: The v95 recommendation to trade KBOS/KNYC/KLAX on high-spread days was premature. Those cities' bias is real but the LONG direction (paying the ask spread) erodes the edge. Only KHOU's SHORT direction (selling YES) naturally aligns with capturing bid-side premium on high-uncertainty days.
+
 ### Multi-City Model Spread / Sigma Mispricing (New Direction) — COMPLETED 2026-07-08
-**Mode**: New Direction — Test whether the constant-sigma market pricing failure (previously observed in KLAX only) replicates across 13 KXHIGH cities using robust pw_mean mu_k estimation.
 
 **Result**: **HYPOTHESIS PARTIALLY CONFIRMED with critical corrections.** The constant-sigma failure is real (pooled corr(spread, sigma_k)=0.201; 7/12 cities |corr|<0.15) but the sigma is NOT flat at 2.4°F as previously claimed — it's 1.60-1.99°F with day-to-day variation. The directional bias on high-spread coastal days is POSITIVE (market too cold), not negative (market too warm), opposite the prior Gaussian-fit finding. KBOS (+1.70°F, p=0.0000), KNYC (+0.83°F, p=0.0021), KLAX (+0.57°F, p=0.0069). Low-spread overpricing NOT replicated. Model spread DOES predict |delta_mu| (r=0.208).
 

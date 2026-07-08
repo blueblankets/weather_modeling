@@ -1,0 +1,13 @@
+city,model,actual_pnl,null_mean,null_std,null_p95,pctile,significant
+KBOS,maker,0.94,0.0,1.36,2.37,0.257,False
+KBOS,inside,1.33,0.01,1.42,2.38,0.183,False
+KBOS,taker,0.2,-0.09,1.25,2.0,0.408,False
+KHOU,maker,3.89,0.12,1.63,2.74,0.008,False
+KHOU,inside,4.27,-0.01,1.65,2.62,0.003,False
+KHOU,taker,3.15,0.07,1.47,2.44,0.014,False
+KLAX,maker,-0.15,-0.04,1.45,2.38,0.521,False
+KLAX,inside,-0.01,0.07,1.52,2.62,0.525,False
+KLAX,taker,-0.47,0.01,1.49,2.53,0.586,False
+KNYC,maker,-0.57,-0.03,1.07,1.81,0.664,False
+KNYC,inside,-0.44,-0.04,1.09,1.7,0.609,False
+KNYC,taker,-0.89,-0.01,1.09,1.8,0.774,False

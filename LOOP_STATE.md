@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — KXHIGH Historical Adverse Selection Analysis Completed)
+Date: 2026-07-08 (update — CDF Calibration Quality Analysis Completed)
 
 ## Loop Control Guardrail
 
@@ -279,6 +279,34 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 **Total for this direction**: 35+ substantive sources
 
 **Next steps**: Model-specific breakdown (GFS vs ICON vs GEM), hour-of-day analysis, bracket depth filtering, pre-event price drift detection, LOWT replication.
+
+### CDF Calibration Quality for Bracket-Level EV Estimation (New Direction) — COMPLETED 2026-07-08
+
+**Mode**: New Direction — Test whether the EV pipeline's CDF-based bracket probability estimates (N(mu, sigma) assumption) are well-calibrated against actual outcomes across 12 gate-passing cities.
+
+**Result**: **HYPOTHESIS FALSIFIED for absolute probability estimation.** The Gaussian CDF calibration fails systematically:
+- Pooled Brier Skill Score: **-0.211** (worse than constant base-rate prediction)
+- Only **1/12 cities** (KHOU) shows uniform PIT histogram
+- Only **1/12 cities** (KATL) has >50% calibration in reliability diagrams
+- 8/12 cities show warm bias (ensemble predicts too high); KPHL and KDEN cold bias
+- KSFO worst: +9.6°F bias (4-model Ridge misses marine-layer influence)
+
+**However, the EV pipeline is NOT invalidated.** Three critical findings:
+
+1. **EV ranking is completely robust to sigma misspecification**: Sigma ±50% changes the EV ranking in 0.0% of events across ALL 12 cities. The CDF-based bracket ordering is determined by (a) midpoint price and (b) ensemble mean position relative to bracket strikes — not by sigma.
+
+2. **The EV pipeline selects the correct bracket** via relative comparison of EV values. This is the reason it produces +$162.33 PnL — the edge is in bracket selection, not absolute probability accuracy.
+
+3. **The Gaussian error assumption is wrong** — errors have heavier tails and systematic bias per city. Expanding sigma or using non-parametric calibration would improve absolute P(hit) accuracy but would NOT change bracket selection or PnL.
+
+**Recommendation**: No changes to EV pipeline. Current calibration is adequate for bracket selection. Only consider calibration refinement if implementing Kelly sizing or portfolio-level risk allocation that depends on absolute probability estimates.
+
+**Research deliverables**:
+- Brief: `reports/research/ev_cdf_calibration/research_brief.md` (18 sources)
+- Source register: `reports/research/ev_cdf_calibration/source_register.md` (18 sources)
+- Analysis report: `reports/research/ev_cdf_calibration/analysis_report.md`
+- Script: `scripts/research/ev_cdf_calibration_analysis.py`
+- Calibration results: `reports/research/ev_cdf_calibration/calibration_results.json`
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)

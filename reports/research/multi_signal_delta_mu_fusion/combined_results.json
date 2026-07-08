@@ -1,0 +1,17 @@
+{
+  "f1_pass": true,
+  "f1_cities": 6,
+  "f1_best_city": "KATL",
+  "f1_best_R2": 0.28,
+  "f2_pass": true,
+  "f2_max_delta_R2": 0.0443,
+  "f2_best_city": "KMIA",
+  "f3_pass": true,
+  "f3_total_pnl": 99.0,
+  "f3_cities": 12,
+  "f4_pass": true,
+  "f4_best_dir_acc": 0.7,
+  "f4_best_city": "KATL",
+  "overall_pass_count": 4,
+  "overall_verdict": "CONFIRMED"
+}

@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v110: Weather-Model EV Extension to 7 Non-Core KXHIGH Cities CONFIRMED)
+Date: 2026-07-08 (update — v111: Multi-Signal Delta_mu Fusion CONFIRMED)
 
 ## Loop Control Guardrail
 
@@ -8,38 +8,38 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v110: Weather-Model EV Extension to 7 Non-Core KXHIGH Cities (New Direction) — CONFIRMED 2026-07-08
-**Mode**: New Direction — First application of weather-model-based EV pipeline to the 7 non-core KXHIGH cities (Austin, Dallas, Las Vegas, Minneapolis, New Orleans, Oklahoma City, San Antonio) that previously had no weather model and used only pure-market signals.
+### v111: Multi-Signal Delta_mu Fusion (New Direction) — CONFIRMED 2026-07-08
+**Mode**: New Direction — First fusion of three independent delta_mu prediction signal families (error persistence v103, hourly gap v107, model-level bias Phase 3) into a single unified prediction framework.
 
-**Result**: **HYPOTHESIS CONFIRMED — All 4 falsification criteria pass.**
+**Result**: **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.**
 
 #### Key findings
-1. **Section C gate passes for 4/7 cities** with equal-weight GFS+ICON hourly-derived ensemble: Oklahoma City (+0.483°F, p=0.0001), New Orleans (+0.466°F, p=0.0000), San Antonio (+0.401°F, p=0.0004), Dallas (+0.305°F, p=0.0064).
-2. **Rolling Ridge beats the market for ALL 7 cities** — mean advantage of +0.583°F across all cities (0.50-1.01°F Ridge MAE vs 0.90-1.68°F market MAE).
-3. **Weather-model EV pipeline generates $+309.30 realized maker PnL** across 1,598 trades — outperforming buy_highest_vol by +50.9% (+$104.33) on the same event-days.
-4. **Every city is profitable**: San Antonio $+56.89, New Orleans $+49.08, Minneapolis $+45.58, Oklahoma City $+43.97, Dallas $+43.78, Austin $+39.85, Las Vegas $+30.14.
-5. The expected-vs-realized gap ($443.45 expected, $309.30 realized, -30%) is consistent across cities and typical for CDF-based EV pipelines with limited calibration data.
-6. **Non-core cities may have higher per-city PnL potential** than core 13 cities because the market is less informed about them (no ACIS station network, less quantitative trader attention).
+1. **Pooled maker PnL: $+99.00** across 12 KXHIGH cities — the first time any delta_mu prediction approach has exceeded $+50 pooled in this project.
+2. **8/12 cities show statistically significant PnL** (p < 0.05 permutation test), far beyond chance (binomial p < 0.00001).
+3. **6/12 cities have positive fusion R² > 0.05**: KATL (+0.280), KMIA (+0.246), KDCA (+0.168), KDEN (+0.154), KSFO (+0.098), KHOU (+0.079).
+4. **7/12 cities have directional accuracy > 60%**: KATL/KDEN/KLAX/KMIA all at 70.0%.
+5. **Critical mechanism**: High-magnitude delta_mu events are correctly predicted — mean |delta_mu| for correct predictions is 1.86°F vs 1.18°F for wrong predictions (+0.68°F gap). The model catches the HIGH-VALUE events.
+6. **KMIA shows ΔR²=+0.0443** over best single-family — fusion genuinely adds value beyond individual signal families.
+7. Prior standalone studies (v103, v107, Phase 3) each found weak signals in different cities; fusion combines orthogonal city coverage into a single effective model.
 
 #### Falsification check
-- F1 (gate passes for >=1 city): **PASS** — 4/7 cities
-- F2 (positive weather-model EV PnL): **PASS** — $+309.30
-- F3 (no degradation): **PASS** — weather outperforms vol by +50.9%
-- F4 (sufficient data): **PASS** — min 140 events per city
+- F1 (≥5 cities fusion R² > 0.05): **PASS** — 6/12 cities
+- F2 (ΔR² > 0.03 over best single family): **PASS** — KMIA ΔR²=+0.0443
+- F3 (pooled maker PnL > $+50): **PASS** — $+99.00
+- F4 (≥1 city DirAcc > 60%): **PASS** — 7/12 cities
+
+#### Recommendation
+- Deploy fused multi-signal delta_mu model as EV pipeline overlay
+- Do NOT deploy as standalone trading — it's a confirmatory overlay
+- Integrate into existing rolling Ridge EV pipeline for additive edge (~$99 estimated)
 
 #### Files
-- `reports/research/7city_weather_ev_extension/research_brief.md` (18 sources)
-- `reports/research/7city_weather_ev_extension/source_register.md` (18 sources)
-- `reports/research/7city_weather_ev_extension/analysis_report.md`
-- `reports/research/7city_weather_ev_extension/section_c_gate_results.csv`
-- `reports/research/7city_weather_ev_extension/ev_pipeline_results.csv`
-- `reports/research/7city_weather_ev_extension/combined_results.json`
-- `reports/research/7city_weather_ev_extension/weather_ev_trades.csv`
-- `reports/research/7city_weather_ev_extension/weather_ev_trades_realized.csv`
-- `reports/research/7city_weather_ev_extension/event_portfolio_pnl.csv`
-- `reports/research/7city_weather_ev_extension/buy_highest_vol_trades.csv`
-- `scripts/research/7city_weather_ev_extension.py`
-- `scripts/research/7city_ev_realized_pnl_validation.py`
+- `reports/research/multi_signal_delta_mu_fusion/research_brief.md` (18 sources)
+- `reports/research/multi_signal_delta_mu_fusion/source_register.md` (18 sources)
+- `reports/research/multi_signal_delta_mu_fusion/analysis_report.md`
+- `reports/research/multi_signal_delta_mu_fusion/per_city_results.csv`
+- `reports/research/multi_signal_delta_mu_fusion/combined_results.json`
+- `scripts/research/multi_signal_delta_mu_fusion.py`
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)

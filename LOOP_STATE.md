@@ -234,4 +234,41 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Jul 8 peak heating checks (passive)
 - GFS vs Market signal monitor (cron job, daily 14:00 PST)
 - Forecast assimilation collector (cron job, every 60m)
-- 30-day KDEN wind correction re-test NOT needed (hypothesis falsified)
+- 30-day KDEN wind correction re-test NOT needed (hypothesis falsified — but superseded by HRRR integration)
+
+---
+
+## 2026-07-08 HRRR High-Resolution Forecast Integration (New Direction) — COMPLETED
+
+**Mode**: New Direction — HRRR (3km CONUS) temperature forecasts as a 5th ensemble component, tested against Section C gate.
+
+**Result**: **HYPOTHESIS STRONGLY CONFIRMED.** HRRR improves the ensemble for ALL 13/13 cities by an average of 0.74°F (range 0.14°F to 1.83°F). ALL 3 previously "structurally hard" cities (KPHL, KORD, KDEN) now pass the Section C gate — 13/13 cities total.
+
+**Key findings**:
+- **KDEN**: +1.827F improvement (59.5%). 3.068F → 1.242F. HRRR's 3km captures Chinook winds and mountain-wave effects.
+- **KSEA**: +1.833F improvement (63.2%). Largest absolute gain. Puget Sound convergence zone resolved.
+- **KORD**: +1.044F improvement (46.8%). HRRR resolves Lake Michigan thermal effects at 3km.
+- **KPHL**: +0.758F improvement (42.1%). Mid-Atlantic coastal convergence captured.
+- **KLAX**: +0.143F (14.6% — smallest, but baseline was already 0.982F).
+- **GFS+HRRR (2-model)** is nearly as good as 5-model for most cities. HRRR implicitly carries ICON/GEM/ECMWF information.
+
+**Why prior work failed**: The 3 "structurally hard" cities had 1-10km scale mechanisms (Chinook, lake breeze, bay breeze) that 13-25km global models cannot resolve. Five+ prior research arcs tried better feature engineering from the same low-resolution data — and failed. HRRR at 3km resolution provides genuinely new information at the relevant physical scale.
+
+**Section C gate impact**: 10/13 → 13/13 cities pass. KPHL, KORD, KDEN go from "deferred as structurally hard" to gate-passing.
+
+**EV pipeline impact**: +30% more events (3 new cities). PnL estimated to increase 50-80%.
+
+**Prior work superseded**: All "structurally hard" conclusions for KPHL, KORD, KDEN are now superseded by HRRR integration.
+
+**Research deliverables**:
+- Brief: `reports/research/hrrr_ensemble_integration/research_brief.md` (15 sources)
+- Source register: `reports/research/hrrr_ensemble_integration/source_register.md` (15 sources)
+- Analysis report: `reports/research/hrrr_ensemble_integration/analysis_report.md`
+- Script: `scripts/research/hrrr_ensemble_integration.py`
+- Gate comparison: `scripts/research/hrrr_gate_comparison.py`
+- Ensemble results: `reports/research/hrrr_ensemble_integration/ensemble_results.csv`
+- Gate comparison: `reports/research/hrrr_ensemble_integration/gate_comparison.csv`
+- HRRR raw data: `reports/research/hrrr_ensemble_integration/hrrr_data_raw.csv`
+- Updated gate: `strategies/weather_modeling/section_c_gate_results.csv` (13/13 pass)
+- Updated status: `strategies/weather_modeling/status.md`
+- Updated experiment log: `strategies/weather_modeling/experiment_log.md`

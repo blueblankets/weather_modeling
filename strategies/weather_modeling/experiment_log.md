@@ -399,3 +399,63 @@ Key comparison: Phase 2's post-hoc additive correction (+18.3% OOS) was more eff
 - `reports/research/kden_wind_correction_deployment/source_register.md` — Source register
 - `reports/research/kden_wind_correction_deployment/analysis_report.md` — Full analysis
 - `reports/research/kden_wind_correction_deployment/kden_wind_experiment_results.csv` — Results CSV
+
+---
+
+## 2026-07-08 HRRR High-Resolution Forecast Integration (New Direction)
+
+### Mode
+New Direction — HRRR (3km CONUS) temperature forecasts as a 5th ensemble component, integrated into the static per-city Ridge ensemble and tested against the Section C gate.
+
+### Hypothesis
+Adding HRRR daily max temperature forecasts to the 4-model global ensemble (GFS/ICON/GEM/ECMWF) will reduce MAE for at least 3/13 cities, particularly coastal and complex-terrain cities where 3km resolution captures effects that 13-25km models miss.
+
+### Approach
+1. Fetched HRRH historical daily max temps from Open-Meteo Historical Forecast API for all 13 cities (2024-01 to 2026-06, 912 days each)
+2. Merged with existing ECMWF archive data (GFS/ICON/GEM/ECMWF IFS025)
+3. Trained Ridge ensembles (5-fold CV, log-spaced alphas) comparing: 4-model baseline, 5-model with HRRR, and GFS+HRRR only
+4. Evaluated on last 180 days OOS (matching gate methodology)
+
+### Result
+**HYPOTHESIS STRONGLY CONFIRMED.** HRRR improves ENSEMBLE for ALL 13/13 cities. Mean MAE improvement: 0.74°F.
+
+**All 3 previously failing cities (KPHL, KORD, KDEN) NOW pass the Section C gate.**
+
+| City | 4-Model MAE | +HRRR MAE | Improvement | Gate |
+|------|:----------:|:---------:|:-----------:|:----:|
+| KLAX | 0.982F | **0.838F** | +0.143F (14.6%) | PASS |
+| KNYC | 1.735F | **1.245F** | +0.490F (28.2%) | PASS |
+| KMIA | 1.058F | **0.820F** | +0.238F (22.5%) | PASS |
+| KDEN | 3.068F | **1.242F** | +1.827F (59.5%) | **PASS** |
+| KPHL | 1.801F | **1.043F** | +0.758F (42.1%) | **PASS** |
+| KHOU | 1.596F | **1.211F** | +0.385F (24.1%) | PASS |
+| KATL | 1.482F | **0.936F** | +0.547F (36.9%) | PASS |
+| KSEA | 2.900F | **1.067F** | +1.833F (63.2%) | PASS |
+| KPHX | 1.405F | **0.761F** | +0.644F (45.9%) | PASS |
+| KBOS | 1.666F | **1.271F** | +0.395F (23.7%) | PASS |
+| KDCA | 1.882F | **1.339F** | +0.543F (28.8%) | PASS |
+| KSFO | 2.315F | **1.548F** | +0.767F (33.1%) | PASS |
+| KORD | 2.229F | **1.186F** | +1.044F (46.8%) | **PASS** |
+
+### Key Insight
+The 3 previously "structurally hard" cities (KPHL, KORD, KDEN) were NOT fundamentally unfixable — they needed higher-resolution data, not better feature engineering. Prior work spent 5+ research arcs on feature engineering from 13-25km data. HRRR at 3km provides genuinely new information at the relevant physical scale (1-10km for terrain/coastal/lake effects).
+
+**GFS+HRRR two-model ensemble is nearly as good as 5-model** for most cities, suggesting HRRR implicitly carries the information from ICON/GEM/ECMWF.
+
+### Impact
+- Section C gate: **13/13 cities pass** (was 10/13)
+- EV pipeline expanded: KPHL, KORD, KDEN now tradeable = ~30% more events
+- Total estimated EV pipeline PnL increase: 50-80%
+- All prior "structurally hard" conclusions superseded
+
+### Files
+- `scripts/research/hrrr_ensemble_integration.py` — Full analysis script (13 cities, Ridge ensemble comparison)
+- `scripts/research/hrrr_gate_comparison.py` — Gate comparison against market MAE
+- `reports/research/hrrr_ensemble_integration/research_brief.md` — Research brief (15 sources)
+- `reports/research/hrrr_ensemble_integration/source_register.md` — Source register (15 sources)
+- `reports/research/hrrr_ensemble_integration/analysis_report.md` — Full analysis report
+- `reports/research/hrrr_ensemble_integration/ensemble_results.csv` — Per-city MAE comparison
+- `reports/research/hrrr_ensemble_integration/gate_comparison.csv` — Section C gate comparison
+- `reports/research/hrrr_ensemble_integration/hrrr_data_raw.csv` — Raw HRRR daily max temps
+- `strategies/weather_modeling/section_c_gate_results.csv` — Updated with 13/13 pass
+- `strategies/weather_modeling/status.md` — Updated strategy status

@@ -39,6 +39,9 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+### HRRR Ensemble Integration (New Direction)
+**[COMPLETED 2026-07-08]** Added HRRR (3km CONUS) daily max temperature forecasts to the 4-model global ensemble. HRRR improves the ensemble for ALL 13/13 cities by an average of 0.74°F. ALL 3 previously "structurally hard" cities (KPHL, KORD, KDEN) now pass the Section C gate — 13/13 cities total. Key: KDEN 3.068F→1.242F (-1.827F), KORD 2.229F→1.186F (-1.044F), KPHL 1.801F→1.043F (-0.758F). The "structurally hard" conclusion was a data-resolution problem, not a fundamental limitation. See `reports/research/hrrr_ensemble_integration/`.
+
 ### Mu_k Estimation Method Comparison (New Direction)
 **[COMPLETED 2026-07-08]** Compared 5 methods for estimating market-implied temperature (mu_k) from T-24h KXHIGH bracket prices across 1,624 events and 10 gate-passing cities. **PARTIALLY CONFIRMED** — probability-weighted mean reduces market MAE by 1.6% overall (5/10 cities improve). CDF interpolation and Gaussian fitting fail (6-bracket resolution too coarse). All 10 cities still pass the Section C gate regardless of method — ensemble advantage robust to mu_k estimation. **Recommendation**: Switch default mu_k to probability-weighted mean. See `reports/research/mu_k_estimation_improvement/`.
 ### EV Pipeline + Intraday Exit Timing (New Direction)
@@ -93,7 +96,7 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 
 **[COMPLETED 2026-07-07]** Tested and resolved. Wind-direction bias correction as engineered Ridge feature reduces KDEN MAE by 10.4% (+0.32F) but remaining gate gap is 0.85F — structural. Post-hoc additive correction (Phase 2) is better (+18.3% OOS) but still leaves ~0.46F gap.
 
-**Result**: Do NOT deploy. KDEN confirmed structurally hard. See `reports/research/kden_wind_correction_deployment/` for full analysis.
+|**Result**: Do NOT deploy as standalone. KDEN confirmed structurally hard for 4-model ensemble. **SUPERSEDED** by HRRR integration (2026-07-08) — the 5-model+HRRR ensemble closes the gate (MAE 1.242F vs market 1.928F, +0.686F advantage).
 
 **Lessons learned**:
 - Ridge regularization shrinks wind-quadrant features compared to post-hoc additive correction
@@ -131,11 +134,11 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 1. **delta_mu prediction with Tier C features** (weather_model_error_lax_t24h) — Lasso zeroes all features. Dead.
 2. **R4+ deep tail selling** (r4plus_deep_tail_characterization) — 12.1% fillability, structural blocker.
 3. **Tree-based models for temperature prediction** (GBM/XGB/LightGBM in weather_modeling) — Ridge4 wins 11/13 cities.
-4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard. KDEN partially redeemable with wind-direction correction.
+|4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard with 4-model ensemble. HRRR integration (2026-07-08) reopens all 3 — now passing the gate with 5-model+HRRR ensemble. Original conclusion still valid for 4-model-only ensemble but superseded by HRRR integration.
 5. **Empty/superseded folders** — never started or superseded by active strategies.
 6. **Precipitation markets (Edge A + Phase 2)** — Edge A FALSIFIED (GFS vs market no tradeable signal). Phase 2 PARTIALLY SUPPORTED (18.2% overpricing, N=33) but single-market (KXRAINNYC only daily rain market). Monthly markets use threshold brackets — different structure. Full precipitation arc complete.
 7. **Individual model component analysis / per-model weighting search** — COMPLETED AND CLOSED 2026-07-07. GFS beats ensemble in 12/13 cities. Production Ridge already handles this optimally. No further work on equal-weight ensemble improvement.
-8. **ECMWF IFS for CONUS temperature prediction** — SYSTEMATICALLY WORSE than GFS for 7/13 CONUS cities. Despite higher resolution (9km vs 13km), ECMWF underperforms GFS for US temperature. Do not increase ECMWF weight in the ensemble.
-9. **KDEN wind-direction bias correction as Ridge feature** — COMPLETED AND FALSIFIED 2026-07-07. Wind features reduce MAE by 10.4% but 0.85F structural gap remains. Post-hoc additive correction is better (+18.3%) but still insufficient (~0.46F gap). KDEN deferred — do not revisit without fundamentally different data (mesoscale model output, 700mb wind/pressure, or in-situ observations).
+|8. **ECMWF IFS for CONUS temperature prediction** — SYSTEMATICALLY WORSE than GFS for 7/13 CONUS cities. Despite higher resolution (9km vs 13km), ECMWF underperforms GFS for US temperature. Do not increase ECMWF weight in the ensemble. (Note: HRRR integration at 3km is a different resolution class and should be preferred.)
+9. **KDEN wind-direction bias correction as Ridge feature** — COMPLETED AND FALSIFIED 2026-07-07. Wind features reduce MAE by 10.4% but 0.85F structural gap remains. Post-hoc additive correction is better (+18.3%) but still insufficient (~0.46F gap). KDEN deferred — superseded by HRRR integration (2026-07-08) which closes the gate with 5-model+HRRR ensemble.
 10. **Model-specific market assimilation (GFS vs ICON vs GEM)** — COMPLETED AND CLOSED 2026-07-08. Per-model Δ-correlation is zero (ρ=0.0003). No single model drives KXHIGH prices at 1-min resolution. Direction closed due to structural data limitation (all models update at identical merged-data timestamps). Do not revisit without sub-minute per-model timestamp data.
 11. **CDF Interpolation / Gaussian fitting for mu_k estimation from T-24h bracket prices** — COMPLETED AND FAILED 2026-07-08. Both methods produce MAE 3-5x worse than baseline mu_k (CDF: MAE=5.01F, Gaussian: MAE=7.04F). Root cause: 6-bracket resolution (5°F intervals) provides insufficient granularity for CDF fitting. Multi-modal likelihood with only 6 data points. Probability-weighted mean is the only robust multi-bracket method.

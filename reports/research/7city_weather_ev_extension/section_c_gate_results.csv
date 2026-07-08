@@ -1,0 +1,8 @@
+city,icao,n_events,equal_weight_mae,market_mae,advantage,pct_improvement,p_value_less,ridge_mae,ridge_advantage,gate_passes_equal,gate_passes_ridge
+Austin,KAUS,181,1.6074,1.4551,-0.1523,-10.47,0.9124,0.8594,0.5957,False,True
+Dallas,KDFW,140,1.2189,1.5234,0.3046,19.99,0.0064,0.927,0.5964,True,True
+Las Vegas,KLAS,168,1.1606,0.8973,-0.2633,-29.34,0.9993,0.502,0.3953,False,True
+Minneapolis,KMSP,147,1.3929,1.4766,0.0836,5.67,0.243,0.8066,0.67,False,True
+New Orleans,KMSY,168,0.9557,1.4215,0.4659,32.77,0.0,0.8926,0.5289,True,True
+Oklahoma City,KOKC,140,1.1975,1.6808,0.4833,28.75,0.0001,1.0078,0.673,True,True
+San Antonio,KSAT,140,1.0769,1.4781,0.4011,27.14,0.0004,0.8583,0.6198,True,True

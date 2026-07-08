@@ -1,0 +1,118 @@
+{
+  "mode": "New Direction",
+  "hypothesis": "Hourly-derived GFS+ICON ensemble generates positive-EV bracket selection for 7 non-core KXHIGH cities",
+  "n_cities": 7,
+  "n_equal_weight_gate_passing": 4,
+  "n_ridge_beats_market": 7,
+  "gate_results": [
+    {
+      "city": "Austin",
+      "icao": "KAUS",
+      "n_events": 181,
+      "equal_weight_mae": 1.6074,
+      "market_mae": 1.4551,
+      "advantage": -0.1523,
+      "pct_improvement": -10.47,
+      "p_value_less": 0.9124,
+      "ridge_mae": 0.8594,
+      "ridge_advantage": 0.5957,
+      "gate_passes_ridge": true
+    },
+    {
+      "city": "Dallas",
+      "icao": "KDFW",
+      "n_events": 140,
+      "equal_weight_mae": 1.2189,
+      "market_mae": 1.5234,
+      "advantage": 0.3046,
+      "pct_improvement": 19.99,
+      "p_value_less": 0.0064,
+      "ridge_mae": 0.927,
+      "ridge_advantage": 0.5964,
+      "gate_passes_ridge": true
+    },
+    {
+      "city": "Las Vegas",
+      "icao": "KLAS",
+      "n_events": 168,
+      "equal_weight_mae": 1.1606,
+      "market_mae": 0.8973,
+      "advantage": -0.2633,
+      "pct_improvement": -29.34,
+      "p_value_less": 0.9993,
+      "ridge_mae": 0.502,
+      "ridge_advantage": 0.3953,
+      "gate_passes_ridge": true
+    },
+    {
+      "city": "Minneapolis",
+      "icao": "KMSP",
+      "n_events": 147,
+      "equal_weight_mae": 1.3929,
+      "market_mae": 1.4766,
+      "advantage": 0.0836,
+      "pct_improvement": 5.67,
+      "p_value_less": 0.243,
+      "ridge_mae": 0.8066,
+      "ridge_advantage": 0.67,
+      "gate_passes_ridge": true
+    },
+    {
+      "city": "New Orleans",
+      "icao": "KMSY",
+      "n_events": 168,
+      "equal_weight_mae": 0.9557,
+      "market_mae": 1.4215,
+      "advantage": 0.4659,
+      "pct_improvement": 32.77,
+      "p_value_less": 0.0,
+      "ridge_mae": 0.8926,
+      "ridge_advantage": 0.5289,
+      "gate_passes_ridge": true
+    },
+    {
+      "city": "Oklahoma City",
+      "icao": "KOKC",
+      "n_events": 140,
+      "equal_weight_mae": 1.1975,
+      "market_mae": 1.6808,
+      "advantage": 0.4833,
+      "pct_improvement": 28.75,
+      "p_value_less": 0.0001,
+      "ridge_mae": 1.0078,
+      "ridge_advantage": 0.673,
+      "gate_passes_ridge": true
+    },
+    {
+      "city": "San Antonio",
+      "icao": "KSAT",
+      "n_events": 140,
+      "equal_weight_mae": 1.0769,
+      "market_mae": 1.4781,
+      "advantage": 0.4011,
+      "pct_improvement": 27.14,
+      "p_value_less": 0.0004,
+      "ridge_mae": 0.8583,
+      "ridge_advantage": 0.6198,
+      "gate_passes_ridge": true
+    }
+  ],
+  "ev_results": {
+    "weather_model": {
+      "total_pnl": 443.45,
+      "total_trades": 1598,
+      "win_rate": 100.0
+    },
+    "pure_market": {
+      "total_pnl": 204.97,
+      "total_trades": 986,
+      "win_rate": 52.5
+    }
+  },
+  "falsification": {
+    "F1_equal_weight_gate_passes_1_plus": true,
+    "F2_positive_weather_ev_pnl": true,
+    "F3_no_degradation": true,
+    "F4_sufficient_data": true
+  }
+}

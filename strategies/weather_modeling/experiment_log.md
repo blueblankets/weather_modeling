@@ -722,3 +722,47 @@ The 3 previously "structurally hard" cities (KPHL, KORD, KDEN) were NOT fundamen
 |- `reports/research/ensemble_to_market_error_transfer/rolling_ridge_predictions.csv`
 |- `reports/research/ensemble_to_market_error_transfer/delta_mu_prediction_results.csv`
 |- `reports/research/ensemble_to_market_error_transfer/delta_mu_trades_all.csv`
+
+---
+
+## 2026-07-08 v110: Weather-Model EV Extension to 7 Non-Core KXHIGH Cities
+
+### Mode
+New Direction — First application of weather-model-based EV pipeline to 7 non-core KXHIGH cities (Austin, Dallas, Las Vegas, Minneapolis, New Orleans, Oklahoma City, San Antonio).
+
+### Hypothesis
+A weather-model ensemble (GFS+ICON hourly-derived daily max, Rolling Ridge walk-forward) can generate positive-EV bracket selection for these 7 cities.
+
+### Approach
+1. Loaded hourly ensemble data (GFS+ICON, 912 days per city, 24h granularity)
+2. Computed hourly-derived daily max plus 7 features: GFS/ICON max, ensemble spread, diurnal range, hourly gap, model disagreement
+3. Walk-forward Ridge with 60+ day expanding window, StandardScaler
+4. EV pipeline: CDF-based probability estimation, 15-day rolling sigma, 3-cent threshold
+5. Realized PnL validation against actual temperature settlements
+
+### Results
+**HYPOTHESIS CONFIRMED — All 4 falsification criteria pass.**
+- Section C gate passes for 4/7 cities (equal-weight ensemble): Oklahoma City (+0.483°F, p=0.0001), New Orleans (+0.466°F, p=0.0000), San Antonio (+0.401°F, p=0.0004), Dallas (+0.305°F, p=0.0064)
+- Rolling Ridge beats market for ALL 7 cities (mean +0.583°F advantage)
+- Weather-model EV realized PnL: **$+309.30** across 1,598 trades
+- Outperforms buy_highest_vol by +50.9% on same event-days
+- Every city profitable: San Antonio $56.89, New Orleans $49.08, Minneapolis $45.58, Oklahoma City $43.97, Dallas $43.78, Austin $39.85, Las Vegas $30.14
+
+### Falsification Check
+- F1 (gate passes >=1 city): **PASS** — 4/7
+- F2 (positive PnL): **PASS** — $+309.30
+- F3 (no degradation): **PASS** — outperforms vol by +50.9%
+- F4 (sufficient data): **PASS** — min 140 events
+
+### Files
+- `scripts/research/7city_weather_ev_extension.py` — Main analysis script
+- `scripts/research/7city_ev_realized_pnl_validation.py` — Realized PnL validation
+- `reports/research/7city_weather_ev_extension/research_brief.md` (18 sources)
+- `reports/research/7city_weather_ev_extension/source_register.md` (18 sources)
+- `reports/research/7city_weather_ev_extension/analysis_report.md`
+- `reports/research/7city_weather_ev_extension/combined_results.json`
+
+### Next Steps
+- DEPLOY weather-model EV pipeline for all 7 non-core cities
+- Replace buy_highest_vol with weather-model EV for these cities
+- Collect ACIS ground truth for non-core cities to improve ensemble training

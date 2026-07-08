@@ -183,3 +183,42 @@ Live scan at 2026-07-06 05:19 UTC:
 - `scripts/research/live_signal_monitor.py` — daily monitor
 - `scripts/research/smart_bracket_selection.py` — bracket selection analysis
 - Reports: `reports/research/smart_bracket_selection/` and `reports/research/live_signal_monitor/`
+
+---
+
+## 2026-07-07 — GFS vs Market Cron Deployment
+
+### Hypothesis
+Deploy the existing `live_signal_monitor.py` as a daily cron job producing persistent, actionable signal logs without manual polling.
+
+### Approach
+1. Created research brief and source register at `reports/research/gfs_disagreement_deployment/` (17 sources)
+2. Ran `live_signal_monitor.py` live — confirmed it works: KBOS combined signal active (-2.85F disc)
+3. Created `~/.hermes/scripts/gfs_daily_signal.sh` wrapper script
+4. Registered cron job via `hermes cron create`:
+   - Name: `gfs-vs-market-daily-signal`
+   - Schedule: `0 14 * * *` (daily 14:00 PST / 21:00 UTC)
+   - Workdir: project root
+   - Script: `gfs_daily_signal.sh`
+   - Repeat: infinite
+
+### Results
+- **Cron job created** (id: 07d2fb1bc14f), next run: 2026-07-08T14:00 PST
+- **Live scan during deployment (2026-07-08 forecast)**:
+  - KBOS: GFS=75.5F, mu_k=78.4F, disc=-2.85F [COMBINED SIGNAL — Buy YES 76-77F cool]
+  - KATL: GFS=92.2F, mu_k=93.3F, disc=-1.07F (sub-threshold)
+  - KDCA: GFS=85.1F, mu_k=84.0F, disc=+1.13F (sub-threshold)
+  - KLAX: GFS=75.4F, mu_k=75.4F, disc=0.00F (no signal)
+- Output saved to `reports/research/live_signal_monitor/signal_20260707_1731.json`
+- Updated LOOP_STATE.md and NEXT_ACTIONS.md
+
+### Interpretation
+The cron deployment is complete. The signal is alive — KBOS shows a combined actionable signal on deployment day. The cron will produce daily snapshots automatically. After 30 days, compare signal frequency and direction accuracy against actual settled temperatures to validate signal persistence.
+
+### Key Risk
+No delivery notification yet. Signal data is saved to disk but not pushed to user unless the user checks the output file. Future enhancement: add Telegram/Discord delivery for actionable signals.
+
+### Code / Config
+- `~/.hermes/scripts/gfs_daily_signal.sh` — cron wrapper
+- Hermes cron job: `gfs-vs-market-daily-signal` (id: 07d2fb1bc14f)
+- Reports: `reports/research/gfs_disagreement_deployment/research_brief.md`, `source_register.md`

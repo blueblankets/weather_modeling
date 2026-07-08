@@ -116,7 +116,7 @@ Simulated buying the directional bracket at t24h midpoint price. Capital: $100/t
 - Signal frequency: ~2 trades/week/strong city at 1.5F; ~1.5/week at 2.0F
 
 ## Next Actions
-1. Deploy live monitoring: check GFS vs mu_k daily for target cities
+1. [DONE] ~~Deploy live monitoring: check GFS vs mu_k daily for target cities~~ — **Cron deployed 2026-07-07** (job: `gfs-vs-market-daily-signal`)
 2. Automated trade execution script (buy bracket on Kalshi when signal fires)
 3. Smart bracket selection: use pool-implied probabilities, not nearest bracket
 4. Backtest on KXLOWT (min-temp) data

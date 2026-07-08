@@ -57,13 +57,13 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 
 ## Ready Research Arcs
 
-### 1. GFS vs Market Disagreement — Automated Deployment (Highest Priority)
+### 1. GFS vs Market Disagreement — Automated Deployment (COMPLETED 2026-07-07)
 
-**Question**: Deploy the live_signal_monitor.py as a cron job that checks GFS vs market mu_k daily for the 4 strong cities (KLAX, KBOS, KDCA, KATL) at the 2.0F threshold, and alerts when an actionable signal fires.
+**[COMPLETED 2026-07-07]** Cron job `gfs-vs-market-daily-signal` deployed. Runs daily at 14:00 PST. Script: `scripts/research/live_signal_monitor.py`. Output: `reports/research/live_signal_monitor/signal_{timestamp}.json`.
 
-**Status**: Ranked #1 Tier 1 strategy (4.2/5 composite). Walk-forward validated, 87.1% WR, Sharpe 2.34. Code exists at `scripts/research/live_signal_monitor.py`. Needs cron scheduling and a delivery/notification mechanism.
+**During deployment**: Live scan found 1 combined actionable signal (KBOS: -2.85F disc, Buy YES 76-77F cool). Ridge signals on KATL (+2.74F) and KDCA (+1.52F) sub-threshold.
 
-**Expected output**: Cron job script that runs daily, checks GFS vs market for 4 cities, logs signals + bracket price to a timestamped file.
+**Post-deployment recommendation**: After 30 days, compare signal frequency and accuracy against actual settlements. Consider adding delivery notification for Telegram/Discord.
 
 ### 2. KDEN Wind-Direction Bias Correction Deployment
 

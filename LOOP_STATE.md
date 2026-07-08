@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07 (update — Weather Model Gate Expansion)
+Date: 2026-07-07 (update — GFS vs Market Disagreement: Automated Cron Deployment)
 
 ## Loop Control Guardrail
 
@@ -8,50 +8,58 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### Weather Model Section C Gate Expansion — COMPLETED 2026-07-07
+### GFS vs Market Disagreement — Automated Cron Deployment — COMPLETED 2026-07-07
 
-**Mode**: New Direction — Weather Model Improvement (NEXT_ACTIONS.md #1 direction)
+**Mode**: New Direction — Deployment/Automation (NEXT_ACTIONS.md #1)
 
-**Hypothesis**: Open-Meteo hourly features + wind-direction quadrant bias corrections could push KPHL, KORD, and KDEN past the Section C gate.
+**Hypothesis**: Deploying the existing `live_signal_monitor.py` as a daily cron job will produce a persistent, actionable signal log that surfaces GFS vs market-implied temperature disagreements at the proven 2.0F threshold, making the Tier 1 strategy operational without manual daily polling.
 
-**Result**: **FALSIFIED — 0/3 cities passed.** However, meaningful improvements found:
-- **KPHL**: SAFE+H hourly features reduce MAE by 10.1% (Δ=+0.205F), cutting the gap from -0.410F to -0.205F. Closest to the gate — likely to pass with another year of training data.
-- **KDEN**: SAFE+H reduces MAE by 10.9% (Δ=+0.405F), wind-direction signals (SW upslope +1.75, N downslope +1.26) confirm Phase 2 station mechanics findings. Gap remains -1.375F — structural limitation.
-- **KORD**: Hourly features provide zero improvement. Wind-direction signals are strong but regularized away by Ridge. Great Lakes thermal mass requires lake surface temperature data (NOAA GLCFS) not currently available.
+**Result**: **DEPLOYED.** Cron job `gfs-vs-market-daily-signal` created (id: 07d2fb1bc14f), schedule `0 14 * * *` (daily 14:00 PST / 21:00 UTC), next run 2026-07-08.
+
+**Live scan during deployment**: 2026-07-08 forecast period — 1 combined actionable signal detected:
+- **KBOS**: GFS=75.5F, mu_k=78.4F, GFS_disc=-2.85F [ACTIONABLE] — Buy YES 76-77F (cool)
+- Ridge-only signals: KATL (+2.74F), KDCA (+1.52F) — sub-threshold but consistent direction
 
 **Research deliverables**:
-- Reports: `reports/research/weather_model_gate_expansion/research_brief.md`, `source_register.md`, `analysis_report.md`
-- Results: `reports/research/weather_model_gate_expansion/section_c_gate_expansion_v2_results.csv`
-- Coefficients: `reports/research/weather_model_gate_expansion/ridge_coefficients_gate_expansion.json`
-- New scripts: `scripts/research/fetch_openmeteo_hourly_features_failing.py`, `scripts/research/section_c_gate_expansion_v2.py`
+- Brief: `reports/research/gfs_disagreement_deployment/research_brief.md`
+- Source register: `reports/research/gfs_disagreement_deployment/source_register.md` (17 sources)
+- Cron job: `gfs-vs-market-daily-signal` (id: 07d2fb1bc14f)
+- Wrapper script: `~/.hermes/scripts/gfs_daily_signal.sh`
+- Live scan output: `reports/research/live_signal_monitor/signal_20260707_1731.json`
 
 **Prior repo artifacts consulted**: 8 files
-- `strategies/weather_modeling/status.md` — Section C gate results
-- `strategies/weather_modeling/experiment_log.md` — Ridge methodology
-- `reports/research/station_settlement_mechanics/full_text.md` — Wind-direction bias
-- `scripts/research/fetch_openmeteo_hourly_features.py` — Hourly feature fetch template
-- `scripts/research/train_safe_ridge_coefficients.py` — Ridge training methodology
-- `strategies/weather_modeling/engineered_features_training.csv` — Training data
-- `strategies/weather_modeling/section_c_gate_results.csv` — Baseline gate results
-- `strategies/weather_modeling/ridge_coefficients_4model.json` — Production coefficients
+- `strategies/gfs_vs_market_disagreement/status.md` — Core strategy result (87.1% WR, 2.34 Sharpe)
+- `strategies/gfs_vs_market_disagreement/research_plan.md` — Original hypothesis and test design
+- `scripts/research/live_signal_monitor.py` — The script deployed as cron
+- `reports/research/cross_strategy_calibration/full_text.md` — Ranked #1 Tier 1 (4.2/5)
+- `reports/research/cross_strategy_calibration/research_brief.md` — 28-source register
+- `scripts/maintenance/create_settlement_cron.py` — Reference for cron creation pattern
+- `NEXT_ACTIONS.md` — Item #1 explicit directive
+- `MASTER_PROMPT.md` — Autonomy contract, deep research gate
 
-**Source register**: 17 sources (meets New Direction 15 minimum). 13 mechanism/meteorology/microstructure/data-generation sources. 4 challenging/complicating.
+**Source register**: 17 substantive sources (meets New Direction 15 minimum). 6 mechanism/meteorology/microstructure/data-generation sources. 5 challenging/complicating.
 
-**Validation**: RidgeCV with StandardScaler, last 180-day OOS split, alpha search 0.1-1000. 3 feature sets tested per city (SAFE, SAFE+H, SAFE+H+W). All 3 cities fail all feature sets.
+**Validation**: Deployed cron job verified by running the script live. Produces structured JSON to `reports/research/live_signal_monitor/signal_{timestamp}.json`. Next cron tick: 2026-07-08T14:00 PST.
 
-**Key recommendation**: KPHL should be re-tested in 6-12 months when 2+ years of data are available. The 0.205F remaining gap is the smallest and most likely to close with more training data.
+**Key recommendation**: After 30 days of cron data, compare signal frequency and direction accuracy against actual settlements to validate signal persistence. Consider adding telegram/discord delivery notification for actionable signals.
 
 ## Research Directions Status
 
 ### 1. Weather Modeling Section C Gate
 - **10 cities PASS**: KLAX, KMIA, KATL, KBOS, KHOU, KNYC, KDCA, KSFO, KPHX, KSEA
-- **3 cities FAIL**: KPHL (-0.205F gap even with best features), KORD (-0.534F gap, structurally hard), KDEN (-1.375F gap, terrain complexity)
-- KDEN wind-direction bias correction confirmed (+1.75 SW upslope coefficient) but insufficient alone
-- **Gate expansion attempted**: 0/3 — hypothesis falsified for current data
+- **3 cities FAIL**: KPHL, KORD, KDEN (structurally hard, deferred)
+- **Gate expansion**: See prior cycle entry for detailed results
 
-### 2. All other directions — unchanged from prior state
+### 2. GFS vs Market Disagreement — Automated Cron
+- **DEPLOYED**: Daily signal monitor as cron job `gfs-vs-market-daily-signal`
+- **Script**: `scripts/research/live_signal_monitor.py`
+- **Output**: `reports/research/live_signal_monitor/signal_{timestamp}.json`
+- **Next**: 30-day validation period, then consider delivery notification
+
+### 3. All other directions — unchanged from prior state
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)
 - Jul 9+ event availability checks (passive)
 - Jul 8 peak heating checks (passive)
+- GFS vs Market signal monitor (cron job, daily 14:00 PST)

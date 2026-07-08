@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — Systematic Model-Level Error Decomposition COMPLETED)
+Date: 2026-07-08 (update — Phase 3: Model-Level Bias Features for delta_mu Prediction COMPLETED)
 
 ## Loop Control Guardrail
 
@@ -8,46 +8,35 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### Systematic Model-Level Error Decomposition (New Direction) — COMPLETED 2026-07-08
-**Mode**: New Direction — First systematic decomposition of individual weather model (GFS, ICON, GEM) daily max temperature forecast errors by city, season, temperature regime, and model spread regime, using Open-Meteo multi-model data across all 13 KXHIGH cities.
+### Phase 3: Model-Level Bias Features for delta_mu Prediction (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — First test of individual model-level bias features (bias leader, sign agreement, model rank reversal, regime-conditional bias) as predictors of the market's delta_mu, extending v108's systematic model error decomposition into the market prediction domain.
 
-**Result**: **HYPOTHESIS STRONGLY CONFIRMED — All 4 diagnostic falsification criteria pass.** Model-level error decomposition reveals systematic, city-specific, and regime-dependent bias structures that the equal-weight ensemble mean obscures.
+**Result**: **MAIN HYPOTHESIS NOT CONFIRMED** — Combined H1+H2+H3 model-level bias features achieve negative R² for all 12 cities (mean -0.43). However, two valuable sub-findings emerge:
+1. **H2 (Sign Agreement) works standalone** for KATL (R²=+0.1314, DirAcc=70.2%) and KMIA (R²=+0.0900, DirAcc=67.8%).
+2. **KSFO Full All Features**: R²=+0.3458 vs ensemble error alone +0.2233 (+0.1225 improvement) — the largest incremental gain from model-level features, driven by KSFO's unique marine-layer regime.
 
 #### Key findings
-1. **GFS dominates overall** — best MAE in 10/13 cities (mean 1.170°F). ICON wins coastal/humid cluster (Houston, Miami, Denver).
-2. **Model biases are large and systematic** — KSFO range 2.36°F between models, KHOU 1.84°F. All 13 cities show significant pairwise model differences (p<0.05).
-3. **Model ranking reverses by regime for 7/13 cities** — ensemble beats best single model in 4-38% of regime cells, confirming regime-conditional compositing has headroom.
-4. **Critical finding: equal-weight ensemble underperforms best single model in 12/13 cities** — the model_mean is 8-44% worse than the city-specific best model. A simple city-specific model selector would immediately improve accuracy.
-5. **ECMWF is entirely absent from the dataset** — this is the single largest data gap. ECMWF IFS is the highest-skill global model and its addition would likely improve all 13 cities.
-6. **Seasonal bias patterns confirm physical mechanisms**: KHOU JJA GFS cold bias (-1.80°F) from over-convection; KDEN GFS warm bias (+1.69°F) from orographic noise; KSFO summer GEM cold bias (-2.66°F) from marine-layer failure.
-7. **Model errors are moderately correlated** (r=0.57-0.70) — not colinear, ensemble averaging provides real error reduction.
-8. **Sign agreement analysis**: 12.9-61.1% mixed-sign rates confirm models disagree on error direction enough for ensemble to cancel noise.
+1. **Main hypothesis rejected** — H1+H2+H3 combined achieves negative R² for ALL 12 cities. The market already prices individual model bias information into ensemble estimates.
+2. **H2 is the only standalone sub-hypothesis that works** — sign agreement (all 3 models err in same direction) is weakly predictive for KATL and KMIA.
+3. **KSFO Full Features is promising** — +0.1225 R² improvement over ensemble error baseline. KSFO's marine-layer regime has the largest model bias range (2.36°F from v108), making individual model bias information uniquely valuable there.
+4. **H1 and H3 are counterproductive** — bias leader and rank reversal features add noise. With only 6 months of merged market data, the 60-day rolling bias windows are too short for stable estimation.
+5. **Data limitation is the binding constraint** — all 3 prior delta_mu studies (v103, v107, Phase 3) share the same 6-month window. The v108 decomposition which generated the hypotheses used 2.5 years of data.
 
 #### Falsification check
-- F1 (systematic biases): PASS — 13/13 cities, all pairs significant at p<0.05
-- F2 (not equally accurate): PASS — mean GFS vs GEM gap 0.44°F (27.4%), no city <0.1°F range
-- F3 (regime reversal): PASS — 7/13 cities show <80% top-model win rate; reversal exists
-- F4 (ensemble suboptimal): PASS — equal-weight ensemble beats best single model in 1/13 cities
-- F5 (market delta_mu link): DEFERRED to Phase 3
-
-#### Recommendation
-- **IMMEDIATE**: City-specific model selection (pick best single model per city) for 10-44% MAE improvement. Zero cost.
-- **SHORT-TERM**: Regime-conditional composite for KHOU (drop GFS in JJA), KDEN (use ICON), KSFO (drop GEM spring/summer).
-- **MEDIUM-TERM**: Collect ECMWF IFS data — it's the single biggest accuracy improvement available.
-- **NEXT RESEARCH**: Phase 3 — merge model-level bias features with T-24h market data to test delta_mu prediction improvement.
+- F1 (model-level features achieve positive R²): FAIL — 0/12 cities
+- F2 (add >0.03 R² over baseline): FAIL — max ΔR² = -0.0209
+- F3 (any R² > 0): FAIL — best R² = -0.1015
+- F4 (DirAcc > 55%): PASS — 62.5% (KSFO)
 
 #### Files
-- `reports/research/model_error_decomposition/research_brief.md`
-- `reports/research/model_error_decomposition/source_register.md` (25 sources)
-- `reports/research/model_error_decomposition/analysis_report.md`
-- `reports/research/model_error_decomposition/per_city_model_metrics.csv`
-- `reports/research/model_error_decomposition/ensemble_improvement.csv`
-- `reports/research/model_error_decomposition/seasonal_model_bias.csv`
-- `reports/research/model_error_decomposition/regime_wins.csv`
-- `reports/research/model_error_decomposition/model_errors_full.csv`
-- `reports/research/model_error_decomposition/sign_agreement.csv`
-- `reports/research/model_error_decomposition/summary.json`
-- `scripts/research/model_error_decomposition.py`
+- `reports/research/model_error_decomposition/phase3_delta_mu/research_brief.md`
+- `reports/research/model_error_decomposition/phase3_delta_mu/source_register.md` (18 sources)
+- `reports/research/model_error_decomposition/phase3_delta_mu/analysis_report.md`
+- `reports/research/model_error_decomposition/phase3_delta_mu/phase3_features.csv`
+- `reports/research/model_error_decomposition/phase3_delta_mu/per_city_results.csv`
+- `reports/research/model_error_decomposition/phase3_delta_mu/combined_results.json`
+- `reports/research/model_error_decomposition/phase3_delta_mu/summary_results.csv`
+- `scripts/research/phase3_model_bias_delta_mu.py`
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)

@@ -1,5 +1,51 @@
 # Experiment Log
 
+## 2026-07-08 Phase 3: Model-Level Bias Features for delta_mu Prediction
+
+### Mode
+New Direction — First test of individual model-level bias features (bias leader, sign agreement, model rank reversal, regime-conditional bias) as predictors of the market's delta_mu (actual_temp - market_mu_k).
+
+### Hypothesis
+Individual model bias features at T-24h predict the market's delta_mu beyond what the ensemble mean error alone explains. Three sub-hypotheses: H1 (bias leader), H2 (sign agreement), H3 (model rank/regime reversal).
+
+### Approach
+1. Merged ECMWF archive (GFS/ICON/GEM daily max temps), ACIS ground truth, and T-24h Kalshi market data (13 KXHIGH cities, 1974 events, Jan-Jun 2026)
+2. Generated 15+ model-level bias features: rolling bias per model, bias leader, sign agreement, outlier model, regime bias, model rank reversal
+3. Walk-forward evaluation (3-month train, 1-month test) with Ridge, XGBoost, GBM across 7 feature sets
+4. Tested incremental R² over ensemble error baseline
+
+### Results
+**MAIN HYPOTHESIS NOT CONFIRMED** — Combined H1+H2+H3 model-level bias features achieve negative R² for all 12 cities (mean -0.43).
+
+Key findings:
+1. **H2 (Sign Agreement) works standalone** for KATL (R²=+0.1314, DirAcc=70.2%) and KMIA (R²=+0.0900, DirAcc=67.8%). When all 3 models err in the same direction, delta_mu is more predictable.
+2. **KSFO Full All Features**: R²=+0.3458 vs ensemble error alone +0.2233 (+0.1225 improvement). KSFO's marine-layer regime (largest bias range 2.36°F) makes individual model bias information uniquely valuable.
+3. **H1 and H3 are counterproductive** — negative R² for all 12 cities. 60-day rolling bias windows with only 6 months of market data produce unstable estimates.
+4. **Baseline ensemble error** remains the strongest predictor (10/12 positive R², mean +0.1724).
+
+### Falsification Check
+- F1 (model-level features achieve positive R²): **FAIL** — 0/12 cities
+- F2 (add >0.03 R² over baseline): **FAIL** — max ΔR² = -0.0209
+- F3 (any R² > 0): **FAIL** — best R² = -0.1015
+- F4 (DirAcc > 55%): **PASS** — 62.5% (KSFO)
+
+### Files
+- `scripts/research/phase3_model_bias_delta_mu.py` — Analysis script
+- `reports/research/model_error_decomposition/phase3_delta_mu/research_brief.md` — Research brief (18 sources)
+- `reports/research/model_error_decomposition/phase3_delta_mu/source_register.md` — Source register (18 sources)
+- `reports/research/model_error_decomposition/phase3_delta_mu/analysis_report.md` — Full analysis
+- `reports/research/model_error_decomposition/phase3_delta_mu/phase3_features.csv` — Merged feature-target dataset
+- `reports/research/model_error_decomposition/phase3_delta_mu/per_city_results.csv` — Per-city metrics
+- `reports/research/model_error_decomposition/phase3_delta_mu/combined_results.json` — Summary
+- `reports/research/model_error_decomposition/phase3_delta_mu/summary_results.csv` — Feature set comparison
+
+### Next Steps
+- H2 sign agreement is a cheap boolean overlay for KATL/KMIA combined delta_mu models
+- KSFO Full Features (+0.1225 improvement) justifies follow-up with longer training windows
+- Re-run with 2024+ market data when available — the data limitation (6 months) is the binding constraint
+
+---
+
 | Rolling 60-day Ridge | LAX +0.130F, BOS +0.188F, DCA +0.068F, ATL +0.054F | All worse |
 | Prediction diff (seasonal vs static) | Mean 0.497F, Max 3.685F across 720 predictions | Stable but no edge |
 

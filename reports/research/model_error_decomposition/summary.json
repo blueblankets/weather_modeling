@@ -1,0 +1,29 @@
+{
+  "n_cities": 13,
+  "n_days": 9281,
+  "n_total_model_obs": 27762,
+  "date_range": [
+    "2024-01-01 00:00:00",
+    "2026-06-29 00:00:00"
+  ],
+  "falsification_f1_systematic_biases": "13/13 cities show systematic bias",
+  "falsification_f3_regime_reversal": null,
+  "best_single_model_per_city": {
+    "KATL": "gfs",
+    "KBOS": "gfs",
+    "KDCA": "gfs",
+    "KDEN": "icon",
+    "KHOU": "icon",
+    "KLAX": "gfs",
+    "KMIA": "icon",
+    "KNYC": "gfs",
+    "KORD": "gfs",
+    "KPHL": "gfs",
+    "KPHX": "gfs",
+    "KSEA": "gfs",
+    "KSFO": "gfs"
+  },
+  "ensemble_vs_best_single_n_cities_winning": 1,
+  "ensemble_vs_best_single_total_cities": 13,
+  "ensemble_vs_best_single_avg_improvement_pct": -17.11403136421721
+}

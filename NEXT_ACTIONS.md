@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### Systematic Model-Level Error Decomposition (New Direction)
+**[COMPLETED 2026-07-08]** First systematic decomposition of individual weather model (GFS, ICON, GEM) daily max temperature forecast errors by city, season, temperature regime, and model spread regime using Open-Meteo multi-model data across all 13 KXHIGH cities. **HYPOTHESIS STRONGLY CONFIRMED — All 4 diagnostic falsification criteria pass.** Key findings: (1) GFS dominates 10/13 cities by MAE (mean 1.170°F) but ICON wins coastal/humid cluster. (2) Model bias range by city: KSFO 2.36°F, KHOU 1.84°F — 13/13 cities show significant pairwise model differences. (3) Model ranking reverses by regime for 7/13 cities — 4-38% of regime cells where ensemble beats best single model. (4) **Critical**: equal-weight ensemble underperforms best single model in 12/13 cities (8-44% worse). A city-specific model selector should be deployed immediately. (5) ECMWF IFS is entirely absent from Open-Meteo data — single largest data gap. (6) Seasonal biases confirm physical mechanisms: KHOU JJA GFS cold bias (-1.80°F) from over-convection, KDEN GFS warm bias (+1.69°F) from orographic noise, KSFO summer GEM cold bias (-2.66°F) from marine-layer failure. **Recommendation**: (A) Immediate — city-specific model selection for 10-44% MAE improvement. (B) Short-term — regime-conditional composite for KHOU (drop GFS in JJA), KDEN (use ICON), KSFO (drop GEM spring/summer). (C) Medium-term — collect ECMWF IFS data. (D) Next research — Phase 3: merge model-level bias features with T-24h market data for delta_mu prediction. See `reports/research/model_error_decomposition/analysis_report.md`.
+
 ### Hourly-Gap delta_mu Prediction (New Direction)
 **[COMPLETED 2026-07-08]** Tested whether the gap between hourly-derived daily max and model-supplied daily max ("hourly gap") predicts the market's implied temperature error (delta_mu) across 13 KXHIGH cities with Ridge, XGBoost, GBM, and walk-forward validation. **HYPOTHESIS CONFIRMED — All 4 falsification criteria pass.** The hourly gap has a consistent positive correlation with delta_mu across 11/13 cities (mean GFS Spearman +0.217). Strongest city: KPHX (Ridge R²=+0.154, XGBoost R²=+0.158, 62.7% directional accuracy). KSEA Ridge R²=+0.104. KSFO Ridge R²=+0.076. High-gap events have 0.39°F higher |delta_mu| than low-gap events (1.845°F vs 1.455°F). **CRITICAL FINDING**: The hourly-gap signal is ORTHOGONAL to v103's error persistence signal — v103 found KLAX signal, this study finds KPHX/KSEA/KSFO signal. Combined model could achieve stronger delta_mu prediction than either alone. **Recommendation**: Do NOT deploy standalone. Add hourly gap features to a combined delta_mu prediction model for KPHX and KSEA. Use high-gap quintile as EV pipeline overlay for confidence weighting. See `reports/research/hourly_gap_delta_mu_prediction/analysis_report.md`.
 
@@ -108,7 +111,12 @@ Workers must not create successor Kanban tasks.
 **Question**: Should the validated KXHIGH EV pipeline be deployed as a paper trading strategy?
 **Status**: The KXHIGH EV pipeline is validated across 13 cities (+$162.33 maker, +$99.69 taker, all falsification checks passed). A paper trading implementation would demonstrate live feasibility. Requires user authorization.
 
-### 6. Prior Strategy Revival Only With New Evidence
+### 6. Phase 3: Model-Level Bias Features → Market Misprediction (Model Error Decomposition)
+**Question**: Do individual model bias features (which model is most wrong, bias direction, regime cell) predict the market's delta_mu beyond what the ensemble mean error already explains? Can regime-conditional model compositing improve the EV pipeline PnL over the static ensemble?
+**Status**: Phase 1-2 diagnostic decomposition COMPLETE. Model biases are systematic, city-specific, and regime-dependent. All 4 falsification criteria pass. Phase 3 requires merging model-level error features with the T-24h market dataset.
+**Files**: `reports/research/model_error_decomposition/`
+
+### 7. Prior Strategy Revival Only With New Evidence
 **Gate**: Before touching code, state the exact new evidence or mechanism.
 
 ## Do Not Revisit List

@@ -1,93 +1,50 @@
-# Strategy Status
+# Strategy Status — Weather Modeling (KXHIGH / KXLOWT)
 
-|Status: validated — EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced)
+**Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). KXLOWT EV pipeline tested (New Direction) — PARTIALLY CONFIRMED but Section C gate fails without HRRR.
 
-## Latest Result (2026-07-08) — 13-City HRRR-Enhanced EV Pipeline Backtest CONFIRMS 49% PnL Increase
+## Latest Result (2026-07-08) — KXLOWT EV Pipeline Backtest (New Direction)
 
-**HRRR-enhanced 13-city EV pipeline produces +$162.33 maker PnL — a 49% increase over the original +$108.85 10-city 4-model baseline.**
+**Mode**: New Direction — First-ever EV pipeline test on KXLOWT (min temp) markets.
 
-### Key Finding: ALL 13/13 Cities Now Profitable
+**Result**: **PARTIALLY CONFIRMED with critical caveat.** The EV pipeline is profitable on LOWT (+$36.60 maker, 81.0% WR, both cities positive) BUT the Section C gate fails for both cities (ensemble min-temp MAE > market mu_k MAE). The edge comes from bracket selection (selling overpriced brackets collects $0.45 avg premium) rather than accurate absolute probability estimation.
 
-Re-running the EV pipeline backtest with HRRR-enhanced ensemble predictions across all 13 gate-passing cities confirmed that:
-- **All 13 cities individually profitable** (was 8/10 in original 4-model backtest)
-- **3 new cities** (KPHL, KORD/Chicago, KDEN) contribute +$27.77 combined
-- **2 previously losing cities turned**: KHOU -$5.48 → +$2.71, KSEA -$0.65 → +$3.41
-- **HRRR blend beats Ridge-only** by +26% on same 2,859 trades
+### Key Finding: Section C Gate Fails for LOWT Min Temp
 
-See `reports/research/ev_pipeline_backtest_hrrr13/analysis_report.md` for full details.
+| City | Ensemble MAE | Market MAE | Advantage | Gate |
+|------|-------------|-----------|-----------|------|
+| Chicago (KMDW/KORD) | 1.697F | 1.551F | +0.146F (worse) | FAIL |
+| San Francisco (KSFO) | 1.093F | 1.036F | +0.057F (worse) | FAIL |
 
-### Pipeline Summary (13-city HRRR-enhanced)
+**Root cause**: The LOWT ensemble has NO HRRR component (3-model only). Min-temp forecasting is harder than max-temp. The Section C gate passes for MAX temp (13/13, HRRR-enhanced) but fails for MIN temp (0/2, no HRRR).
 
-| Execution | Total PnL | Trades | Avg/Trade | WR |
-|:---|---:|---:|---:|---:|
-| Maker (midpoint + rebate) | **$162.33** | 2,859 | $0.0568 | 65.5% |
-| Taker (bid/ask + fee) | **$99.69** | 3,022 | $0.0330 | — |
-| Inside (1/3 spread + rebate) | **$181.59** | 2,859 | $0.0635 | — |
+### Despite Gate Failure: EV Pipeline Profitable
 
-### Strongest Cities (Maker PnL)
+| Execution | Total PnL | Avg/Trade | Win Rate |
+|-----------|-----------|-----------|----------|
+| Maker | **+$36.60** | $0.2905 | 81.0% |
+| Taker | **+$25.37** | $0.2013 | 81.0% |
+| Inside | **+$40.01** | $0.3176 | 81.0% |
 
-| City | Maker PnL | Per-Trade | Win Rate |
-|:---|---:|---:|---:|
-| KLAX | $23.39 | $0.1224 | 73.3% |
-| KBOS | $20.99 | $0.1060 | 70.2% |
-| KSFO | $14.68 | $0.0730 | 69.5% |
-| KATL | $16.63 | $0.0800 | 66.0% |
-| KNYC | $15.61 | $0.0591 | 61.5% |
+Both cities profitable: KMDW +$18.23 (66 trades), KSFO +$18.38 (60 trades).
 
-### Comparison with Original 10-City Baseline
+### Recommendation
+- **Do NOT deploy** LOWT EV pipeline as standalone — permutation test fails (p=0.996)
+- **HRRR integration for min temp** is the #1 improvement to close Section C gate
+- LOWT can be used as **conditional overlay** on main KXHIGH pipeline given high $0.29/trade profitability
+- LAX T-24h data collection needed (LAX is the most active LOWT city but has no T-24h price snapshots)
 
-| Metric | Original | HRRR 13-City | Change |
-|:---|---:|---:|---:|
-| Maker PnL | $108.85 | **$162.33** | **+$53.48 (+49%)** |
-| Maker Trades | 2,057 | **2,859** | +802 (+39%) |
-| Profitable Cities | 8/10 | **13/13** | +5 cities |
-| Best City | KLAX $23.38 | **KLAX $23.39** | +$0.01 |
+See `reports/research/lowt_ev_pipeline_backtest/analysis_report.md` for full details.
 
-**ALL 13 CITIES NOW PASS THE SECTION C GATE.**
+## Gate-Passing Cities — KXHIGH MAX TEMP (HRRR-enhanced, 13/13)
 
-### Key Finding: HRRR (3km CONUS) Closes All 3 Previously Failing Cities
+All 13 cities pass Section C gate for KXHIGH max-temp ensemble. See earlier status entries.
 
-HRRR high-resolution forecasts integrated into the 4-model ensemble improve prediction MAE for ALL 13 cities by an average of 0.74°F (range 0.14°F to 1.83°F). The 3 cities previously confirmed as "structurally hard" — KPHL, KORD, KDEN — all pass the Section C gate with large margins:
+## KXLOWT MIN TEMP — Current Status
 
-- **KDEN**: 3.068F → 1.242F (Δ=-1.827F, 59.5% improvement)
-- **KORD**: 2.229F → 1.186F (Δ=-1.044F, 46.8% improvement)
-- **KPHL**: 1.801F → 1.043F (Δ=-0.758F, 42.1% improvement)
-
-**Why this works**: All 3 cities had 1-10km scale effects (Chinook winds, lake breeze, bay breeze) that 13-25km global models cannot resolve. HRRR at 3km captures these. The "structurally hard" conclusion was correct for the 4-model ensemble but superseded by 3km resolution data.
-
-See `reports/research/hrrr_ensemble_integration/analysis_report.md` for full details.
-
-### Gate-Passing Cities (13/13 confirmed — HRRR-enhanced)
-
-| City | Best Features | Ensemble MAE | Market MAE | Advantage | N |
-|---|---|---|---|---|---|
-| **KLAX** | 4MODEL+HRRR | **0.838F** | 1.539F | **+0.701F** | 180 |
-| **KMIA** | 4MODEL+HRRR | **0.820F** | 1.172F | **+0.352F** | 180 |
-| **KATL** | 4MODEL+HRRR | **0.936F** | 1.760F | **+0.824F** | 180 |
-| **KBOS** | 4MODEL+HRRR | **1.271F** | 1.969F | **+0.698F** | 180 |
-| **KHOU** | 4MODEL+HRRR | **1.211F** | 1.299F | **+0.088F** | 180 |
-| **KNYC** | 4MODEL+HRRR | **1.245F** | 1.672F | **+0.427F** | 180 |
-| **KDCA** | 4MODEL+HRRR | **1.339F** | 1.860F | **+0.521F** | 180 |
-| **KSFO** | 4MODEL+HRRR | **1.548F** | 1.763F | **+0.215F** | 180 |
-| **KPHX** | 4MODEL+HRRR | **0.761F** | 1.068F | **+0.307F** | 180 |
-| **KSEA** | 4MODEL+HRRR | **1.067F** | 1.524F | **+0.457F** | 180 |
-| **KPHL** | 4MODEL+HRRR | **1.043F** | 1.617F | **+0.574F** | 180 |
-| **KORD** | 4MODEL+HRRR | **1.186F** | 1.650F | **+0.464F** | 180 |
-| **KDEN** | 4MODEL+HRRR | **1.242F** | 1.928F | **+0.686F** | 180 |
-
-### Failing Cities — NONE REMAINING
-
-All 3 previous "structurally hard" cities (KPHL, KORD, KDEN) now pass the Section C gate with HRRR-enhanced ensemble.
-
-### Implications for EV Pipeline
-1. **Total tradeable cities expands from 10 → 13** (+30% event universe)
-2. **KPHL, KORD, KDEN should be EV-profitable** — their ensemble advantages (0.464-0.686F) exceed KLAX's (0.541F) which produced +$23.38
-3. **KHOU** goes from -$5.48 loser to +$0.088F advantage — should now be profitable
-4. **KSEA** improvement from marginal to strong (+0.457F advantage)
-5. **Total estimated PnL increase**: ~50-80% from new cities alone
-6. **EV pipeline backtest needs re-running** with 13 cities and HRRR-enhanced coefficients
-
-### Research completed this cycle
-- HRRR ensemble integration: ALL 13 cities pass Section C gate. HRRR improves MAE for 13/13 cities.
-- KPHL, KORD, KDEN all pass the gate for the first time — the "structurally hard" conclusion is superseded.
-- Prior research on KDEN wind-direction bias, KPHL data extension, and SAFE feature expansion is still valid for the 4-model ensemble but redundant with HRRR integration.
+- [x] LOWT ridge coefficients trained (GFS/ICON/GEM, LAX +18.3%, CHI +7.4%, SFO +30.9%)
+- [x] LOWT mu_k estimation validated (pw_mean MAE: CHI 1.55F, SFO 1.04F)
+- [x] LOWT T-24h price data collected (CHI 68 events, SFO 60 events; LAX missing T-24h)
+- [x] Section C gate assessment for min temp (FAILS without HRRR)
+- [x] EV pipeline backtest (marginally profitable, 81% WR, but structural concerns)
+- [ ] HRRR integration for min-temp ensemble (NOT STARTED — would likely close gate)
+- [ ] LAX T-24h data collection (NOT STARTED)

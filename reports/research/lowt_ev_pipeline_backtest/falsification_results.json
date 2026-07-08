@@ -1,0 +1,45 @@
+{
+  "actual_maker_pnl": 36.605,
+  "shuffled_mean": 38.675,
+  "shuffled_std": 1.878057507106745,
+  "shuffled_95th_pct": 42.605,
+  "permutation_p_value": 0.996,
+  "reversed_maker_pnl": -36.605,
+  "both_cities_profitable": true,
+  "all_months_profitable": true,
+  "win_rate_pct": 80.95238095238095,
+  "naive_baseline_pnl": -48.530000000000015,
+  "all_criteria_pass": false,
+  "criteria": [
+    {
+      "name": "1. Shuffled labels (p < 0.05)",
+      "passed": false,
+      "detail": "p=0.9960"
+    },
+    {
+      "name": "2. Reversed signals lose",
+      "passed": true,
+      "detail": "Reversed=$-36.60"
+    },
+    {
+      "name": "3. Both cities profitable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "4. Maker PnL > $0 at |EV|>=2c",
+      "passed": true,
+      "detail": "$+36.60"
+    },
+    {
+      "name": "5. Win rate > 55%",
+      "passed": true,
+      "detail": "WR=81.0%"
+    },
+    {
+      "name": "6. Outperforms naive strategy",
+      "passed": true,
+      "detail": "EV=$+36.60 vs Naive=$-48.53"
+    }
+  ]
+}

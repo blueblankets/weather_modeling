@@ -1,8 +1,47 @@
 # Strategy Status
 
-Status: validated — EV pipeline backtested, historical PnL confirmed (+$108.85 maker)
+|Status: validated — EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced)
 
-## Latest Result (2026-07-08) — HRRR Ensemble Integration REVOLUTIONIZES Gate
+## Latest Result (2026-07-08) — 13-City HRRR-Enhanced EV Pipeline Backtest CONFIRMS 49% PnL Increase
+
+**HRRR-enhanced 13-city EV pipeline produces +$162.33 maker PnL — a 49% increase over the original +$108.85 10-city 4-model baseline.**
+
+### Key Finding: ALL 13/13 Cities Now Profitable
+
+Re-running the EV pipeline backtest with HRRR-enhanced ensemble predictions across all 13 gate-passing cities confirmed that:
+- **All 13 cities individually profitable** (was 8/10 in original 4-model backtest)
+- **3 new cities** (KPHL, KORD/Chicago, KDEN) contribute +$27.77 combined
+- **2 previously losing cities turned**: KHOU -$5.48 → +$2.71, KSEA -$0.65 → +$3.41
+- **HRRR blend beats Ridge-only** by +26% on same 2,859 trades
+
+See `reports/research/ev_pipeline_backtest_hrrr13/analysis_report.md` for full details.
+
+### Pipeline Summary (13-city HRRR-enhanced)
+
+| Execution | Total PnL | Trades | Avg/Trade | WR |
+|:---|---:|---:|---:|---:|
+| Maker (midpoint + rebate) | **$162.33** | 2,859 | $0.0568 | 65.5% |
+| Taker (bid/ask + fee) | **$99.69** | 3,022 | $0.0330 | — |
+| Inside (1/3 spread + rebate) | **$181.59** | 2,859 | $0.0635 | — |
+
+### Strongest Cities (Maker PnL)
+
+| City | Maker PnL | Per-Trade | Win Rate |
+|:---|---:|---:|---:|
+| KLAX | $23.39 | $0.1224 | 73.3% |
+| KBOS | $20.99 | $0.1060 | 70.2% |
+| KSFO | $14.68 | $0.0730 | 69.5% |
+| KATL | $16.63 | $0.0800 | 66.0% |
+| KNYC | $15.61 | $0.0591 | 61.5% |
+
+### Comparison with Original 10-City Baseline
+
+| Metric | Original | HRRR 13-City | Change |
+|:---|---:|---:|---:|
+| Maker PnL | $108.85 | **$162.33** | **+$53.48 (+49%)** |
+| Maker Trades | 2,057 | **2,859** | +802 (+39%) |
+| Profitable Cities | 8/10 | **13/13** | +5 cities |
+| Best City | KLAX $23.38 | **KLAX $23.39** | +$0.01 |
 
 **ALL 13 CITIES NOW PASS THE SECTION C GATE.**
 

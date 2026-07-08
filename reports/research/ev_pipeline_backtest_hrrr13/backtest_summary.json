@@ -1,0 +1,27 @@
+{
+  "total_taker_pnl": 99.69,
+  "total_maker_pnl": 162.33,
+  "total_inside_pnl": 181.59,
+  "total_taker_trades": 3022,
+  "total_maker_trades": 2859,
+  "total_inside_trades": 2859,
+  "overall_win_rate_pct": 65.5,
+  "overall_wins": 7784,
+  "overall_losses": 4096,
+  "n_cities_with_trades": 13,
+  "n_cities_positive_maker": 13,
+  "total_records_analyzed": 11880,
+  "ridge_only_maker_pnl": 128.86,
+  "ridge_only_maker_wr": 26.1,
+  "n_new_cities": 3,
+  "new_cities_list": [
+    "KPHL",
+    "KORD",
+    "KDEN"
+  ],
+  "hrrr_blend_weight": 0.4,
+  "n_gate_cities": 13,
+  "original_10city_maker_pnl": 108.85,
+  "original_10city_maker_trades": 2057,
+  "hrrr_vs_original_delta_pnl": 53.48
+}

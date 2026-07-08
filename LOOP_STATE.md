@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07 (update — Multi-City Volatility Curve Trade Expansion)
+Date: 2026-07-07 (update — Weather Model Gate Expansion)
 
 ## Loop Control Guardrail
 
@@ -8,58 +8,48 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### Multi-City Volatility Curve Trade Expansion — COMPLETED 2026-07-07
+### Weather Model Section C Gate Expansion — COMPLETED 2026-07-07
 
-**Mode**: New Direction — NEXT_ACTIONS.md #3
+**Mode**: New Direction — Weather Model Improvement (NEXT_ACTIONS.md #1 direction)
 
-**Hypothesis**: The market-implied sigma_k is systematically wider than realized sigma across multiple KXHIGH cities, and a short-vol trade (Buy R1, Sell R3+) generates positive EV.
+**Hypothesis**: Open-Meteo hourly features + wind-direction quadrant bias corrections could push KPHL, KORD, and KDEN past the Section C gate.
 
-**Result**: **PARTIALLY SUPPORTED.** Sigma overpricing confirmed in 14/19 cities (bootstrap p<0.001). **HOU is significant at trade PnL level** (maker p=0.046, Sharpe +3.26). Coastal/desert cluster (LA, LV, MIA, PHX, HOU) averages +0.92 maker Sharpe. Continental cities (NYC, DCA, BOS) show no overpricing — clear climate regime pattern.
-
-**Critical limitation**: Only 1/19 cities significant at trade PnL level. Multi-leg structure (5+ legs per event) adds variance. Fillability unchecked — multi-leg fill probability is <0.1% per full trade at per-leg rates.
+**Result**: **FALSIFIED — 0/3 cities passed.** However, meaningful improvements found:
+- **KPHL**: SAFE+H hourly features reduce MAE by 10.1% (Δ=+0.205F), cutting the gap from -0.410F to -0.205F. Closest to the gate — likely to pass with another year of training data.
+- **KDEN**: SAFE+H reduces MAE by 10.9% (Δ=+0.405F), wind-direction signals (SW upslope +1.75, N downslope +1.26) confirm Phase 2 station mechanics findings. Gap remains -1.375F — structural limitation.
+- **KORD**: Hourly features provide zero improvement. Wind-direction signals are strong but regularized away by Ridge. Great Lakes thermal mass requires lake surface temperature data (NOAA GLCFS) not currently available.
 
 **Research deliverables**:
-- Reports: `reports/research/volatility_curve_multi_city/research_brief.md`, `source_register.md`, `analysis_report.md`
-- Results: `reports/research/volatility_curve_multi_city/multi_city_results.csv`, `results_summary.json`
-- Script: `scripts/research/multi_city_volatility_curve.py`
-- Updated: `strategies/volatility_curve_trade/status.md`, `strategies/volatility_curve_trade/experiment_log.md`
+- Reports: `reports/research/weather_model_gate_expansion/research_brief.md`, `source_register.md`, `analysis_report.md`
+- Results: `reports/research/weather_model_gate_expansion/section_c_gate_expansion_v2_results.csv`
+- Coefficients: `reports/research/weather_model_gate_expansion/ridge_coefficients_gate_expansion.json`
+- New scripts: `scripts/research/fetch_openmeteo_hourly_features_failing.py`, `scripts/research/section_c_gate_expansion_v2.py`
 
-**Prior repo artifacts consulted**:
-- `strategies/volatility_curve_trade/status.md` — Baseline KLAX-only results
-- `strategies/volatility_curve_trade/src/volatility_backtest.py` — Original backtest methodology
-- `reports/research/cross_strategy_calibration/full_text.md` — Strategy ranking #4, multi-city as path to Tier 1
-- `data/processed/merged_1min/` — 19 KXHIGH city merged datasets
-- `strategies/weather_modeling/status.md` — Section C gate (ensemble vs market)
-- `strategies/weather_model_error_lax_t24h/` — Prior delta_mu prediction work
+**Prior repo artifacts consulted**: 8 files
+- `strategies/weather_modeling/status.md` — Section C gate results
+- `strategies/weather_modeling/experiment_log.md` — Ridge methodology
+- `reports/research/station_settlement_mechanics/full_text.md` — Wind-direction bias
+- `scripts/research/fetch_openmeteo_hourly_features.py` — Hourly feature fetch template
+- `scripts/research/train_safe_ridge_coefficients.py` — Ridge training methodology
+- `strategies/weather_modeling/engineered_features_training.csv` — Training data
+- `strategies/weather_modeling/section_c_gate_results.csv` — Baseline gate results
+- `strategies/weather_modeling/ridge_coefficients_4model.json` — Production coefficients
 
-**Source register**: 17 sources (meets New Direction 15 minimum). 9 mechanism/settlement/microstructure sources, 4 challenging/complicating hypothesis.
+**Source register**: 17 sources (meets New Direction 15 minimum). 13 mechanism/meteorology/microstructure/data-generation sources. 4 challenging/complicating.
 
-**Validation**: Analyzed all 19 KXHIGH merged datasets (Jan-Jul 2026). 140-172 settled events per city. Bootstrap test for sigma ratio significance. Student's t-test for trade PnL significance. Quantile analysis for sigma conditional.
+**Validation**: RidgeCV with StandardScaler, last 180-day OOS split, alpha search 0.1-1000. 3 feature sets tested per city (SAFE, SAFE+H, SAFE+H+W). All 3 cities fail all feature sets.
+
+**Key recommendation**: KPHL should be re-tested in 6-12 months when 2+ years of data are available. The 0.205F remaining gap is the smallest and most likely to close with more training data.
 
 ## Research Directions Status
 
-### 1. Station Settlement Mechanics
-- Phase 1 (Station catalog): COMPLETED
-- Phase 2 (Wind-direction bias): COMPLETED
-- Phase 3 (KDEN bias correction deployment): READY — currently the highest-value ensemble improvement action
+### 1. Weather Modeling Section C Gate
+- **10 cities PASS**: KLAX, KMIA, KATL, KBOS, KHOU, KNYC, KDCA, KSFO, KPHX, KSEA
+- **3 cities FAIL**: KPHL (-0.205F gap even with best features), KORD (-0.534F gap, structurally hard), KDEN (-1.375F gap, terrain complexity)
+- KDEN wind-direction bias correction confirmed (+1.75 SW upslope coefficient) but insufficient alone
+- **Gate expansion attempted**: 0/3 — hypothesis falsified for current data
 
-### 2. Precipitation Markets
-- **Edge A (GFS vs market)**: FALSIFIED — no tradeable GFS-vs-market discrepancy signal
-- **Phase 2 (Rain overpricing at $0.99)**: PARTIALLY SUPPORTED — 18.2% overpricing on 33 events. Single-market limitation.
-- **Edge B (Multi-model ensemble)**: DEFERRED
-- **Edge C (Monthly calibration)**: DEFERRED
-- **Full precipitation arc**: COMPLETE (both Edge A and Phase 2 done)
-
-### 3. GFS vs Market Disagreement — Automated Deployment
-Still the #1 ranked strategy (4.2/5). Code exists at `scripts/research/live_signal_monitor.py`. Needs cron scheduling.
-
-### 4. KDEN Wind-Direction Bias Correction
-+18.3% OOS MAE improvement confirmed. Ready for deployment into EV pipeline.
-
-### 5. Volatility Curve Trade
-- **KLAX baseline**: Sharpe +0.54 (original T-24h), +2.32 (first-candle method)
-- **Multi-city expansion**: PARTIALLY SUPPORTED — sigma overpricing robust, trade PnL significant only for HOU
-- **Next**: Conditional strategy (low-sigma days) + multi-city portfolio construction
+### 2. All other directions — unchanged from prior state
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)

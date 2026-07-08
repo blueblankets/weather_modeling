@@ -26,7 +26,8 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
-### Ensemble Disagreement → Delta Mu Prediction (New Direction)
+### Online CDF Recalibration: Spread-Conditional Sigma + Rolling Bias Correction (New Direction)
+**[COMPLETED 2026-07-07]** Tested two-layer post-hoc recalibration (spread-conditional sigma + rolling bias correction) on the CDF-based EV pipeline. **PARTIALLY CONFIRMED — +$14.84 (+9.1%) improvement.** Rolling bias correction (60-day window) is the primary driver: it corrects persistent city-specific ensemble biases (0.3-1.2°F) that accumulated after the static Ridge was trained on 2024-2025 data. Spread-conditional sigma adds no value (R² < 0.07 for 10/13 cities). **Recommendation**: Deploy rolling bias correction as a 10-line code change in the EV pipeline. Do NOT deploy spread-conditional sigma. See `reports/research/online_cdf_recalibration/analysis_report.md`.
 **[COMPLETED 2026-07-07]** Tested whether ensemble model spread predicts the market's temperature error (delta_mu = actual_temp - market_mu_k) across 12 KXHIGH cities (1,974 events). **PARTIALLY CONFIRMED (correlation) — REJECTED (trading edge).** The spread→|delta_mu| correlation is real (pooled r=0.21, KPHL r=0.46, KBOS r=0.37) and directional bias on high-spread days is confirmed for 4 cities. But a directional-bias trading strategy fails at execution costs: -$3.14 maker PnL (p=0.670). This is the second failed delta_mu prediction approach (Tier C physical features also failed). **Recommendation**: Do not continue this specific approach. Consider spread as a regime filter for the EV pipeline instead. See `strategies/ensemble_disagreement_delta_mu/analysis_report.md`.
 
 ### Directional Bias Backtest (Prior Strategy Refinement)

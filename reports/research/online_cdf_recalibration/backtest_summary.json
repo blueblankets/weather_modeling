@@ -1,0 +1,80 @@
+{
+  "date": "2026-07-07 23:51",
+  "mode": "New Direction",
+  "hypothesis": "Spread-conditional sigma + rolling bias correction improves EV pipeline PnL",
+  "n_total_trades": 11881,
+  "recal_maker_pnl": 437.01,
+  "baseline_maker_pnl": 407.39,
+  "delta_maker_pnl": 29.62,
+  "recal_taker_pnl": 201.6,
+  "recal_inside_pnl": 530.39,
+  "rolling_window_days": 14,
+  "per_city_pnl": {
+    "KATL": {
+      "recal": 39.89,
+      "baseline": 38.7,
+      "delta": 1.19
+    },
+    "KBOS": {
+      "recal": 43.64,
+      "baseline": 47.44,
+      "delta": -3.79
+    },
+    "KDCA": {
+      "recal": 44.01,
+      "baseline": 37.7,
+      "delta": 6.31
+    },
+    "KDEN": {
+      "recal": 16.91,
+      "baseline": 17.74,
+      "delta": -0.83
+    },
+    "KHOU": {
+      "recal": 9.62,
+      "baseline": 10.1,
+      "delta": -0.48
+    },
+    "KLAX": {
+      "recal": 61.07,
+      "baseline": 55.34,
+      "delta": 5.73
+    },
+    "KMIA": {
+      "recal": 36.01,
+      "baseline": 34.04,
+      "delta": 1.97
+    },
+    "KNYC": {
+      "recal": 46.77,
+      "baseline": 39.2,
+      "delta": 7.57
+    },
+    "KORD": {
+      "recal": 23.11,
+      "baseline": 25.92,
+      "delta": -2.82
+    },
+    "KPHL": {
+      "recal": 36.84,
+      "baseline": 29.8,
+      "delta": 7.04
+    },
+    "KPHX": {
+      "recal": 28.0,
+      "baseline": 22.35,
+      "delta": 5.65
+    },
+    "KSEA": {
+      "recal": 12.07,
+      "baseline": 13.54,
+      "delta": -1.48
+    },
+    "KSFO": {
+      "recal": 39.08,
+      "baseline": 35.52,
+      "delta": 3.56
+    }
+  },
+  "window_sweep": {}
+}

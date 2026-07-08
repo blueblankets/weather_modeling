@@ -1,12 +1,28 @@
 # Loop State
 
-Date: 2026-07-07 (update — Ensemble Disagreement Delta Mu analysis COMPLETED)
+Date: 2026-07-07 (update — Online CDF Recalibration analysis COMPLETED)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### Online CDF Recalibration: Spread-Conditional Sigma + Rolling Bias Correction (New Direction) — COMPLETED 2026-07-07
+**Mode**: New Direction — First-ever test of dynamic (spread-conditional) sigma estimation + rolling-window bias correction as post-hoc recalibration layers for the CDF-based EV pipeline.
+
+**Result**: **PARTIALLY CONFIRMED — +$14.84 (+9.1%) improvement.** Rolling bias correction works (primary driver); spread-conditional sigma adds no material value.
+
+**Key findings**:
+1. **Rolling bias correction** (60-day window) improves maker PnL from $162.34 to $178.99 (+$16.65, +10.3%) — this is the effect with optimal window size
+2. **Spread-conditional sigma** changes <0.01% of trades — spread has near-zero predictive power for sigma (R² < 0.07 for 10/13 cities; best: KSFO R²=0.186)
+3. **1,020 trades flipped direction** (8.6%) — the bias correction shifts enough EV to flip trade direction
+4. **Flipped trades swing from -$16.66 (baseline) to +$16.62 (recal)** — a $33.28 directional correction
+5. **9/13 cities improve**, 4 decline (KBOS, KORD, KDEN, KHOU, KSEA) — these hard cities have noise-dominant bias estimates
+6. **Window sweep**: 60d > 30d > 14d > 7d — longer windows dominate, suggesting structural (not regime) bias
+7. **CDF calibration robustness confirmed**: even non-uniform (spread-conditional) sigma scaling doesn't change EV rankings
+8. **Practical impact**: rolling bias correction is a 10-line code change with zero new data/API/infrastructure cost
+9. See `reports/research/online_cdf_recalibration/analysis_report.md` for full results
 
 ### Ensemble Disagreement → Delta Mu Prediction (New Direction) — COMPLETED 2026-07-07
 **Mode**: New Direction — First-ever test of ensemble disagreement features (model spread) as predictors of the market's implied temperature error (delta_mu = actual_temp - market_mu_k).

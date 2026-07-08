@@ -159,6 +159,11 @@ Build a simulator that:
 ### Objective
 Build a classification model predicting which KXHIGH brackets will have maker-viable spreads (>$0.02), using only existing 1-minute merged data — no new data collection.
 
+### Approach...
+
+### Objective
+Build a classification model predicting which KXHIGH brackets will have maker-viable spreads (>$0.02), using only existing 1-minute merged data — no new data collection.
+
 ### Approach
 1. Loaded 1-minute merged data for 7 liquid cities (LAX, PHX, MIA, ATL, NYC, CHI, HOU)
 2. Filtered to active quotes with midpoints in [0.2, 0.8] (the price region where market making is practical)
@@ -201,3 +206,43 @@ The model confirms that spread state is highly predictable from simple features.
 
 ### Status
 Phase 4 sub-task "spread forecasting" is COMPLETE. Queue for Phase 5 (live tiny) once GCP VM data collection completes.
+
+## 2026-07-08 — KXHIGH Historical Adverse Selection Analysis (New Direction) — COMPLETED
+
+### Objective
+Test whether KXHIGH maker limit order fills systematically suffer from adverse selection, using the full 1-minute merged OHLC dataset across ALL 13 gate-passing cities.
+
+### Approach
+1. Loaded 1-minute merged OHLC data for all 13 gate-passing cities (LAX, MIA, ATL, BOS, HOU, NYC, DC, SFO, PHX, SEA, PHL, CHI, DEN)
+2. For each 1-min candle with spread >$0.03, simulated maker buy at bid_open+1tick and maker sell at ask_open-1tick
+3. Used bid_high/ask_low touch detection to determine fills (more realistic than close-based detection)
+4. Measured adverse selection as midpoint change 5min post-fill < -$0.005 (1 tick)
+5. Aggregated by city, spread tier, hour, model-update proximity
+6. Tested 5 falsification criteria
+
+### Results
+- 179,074 simulated maker order attempts across ALL 13 cities
+- 81,214 fills (45.4% fill rate)
+- **Only 7.5% of fills show adverse midpoint movement**
+- Mean adv_5min: -$0.0001 (essentially zero)
+- **Net PnL: +$0.0419/trade, 92.7% positive**
+- Buy/sell symmetric: 7.4% vs 7.5% adverse
+- Model update windows SAFE: 7.3% adverse vs 7.5% non-update
+- KLAX worst city: 10.4% adverse; KDCA/KSEA best: 5.8%
+- All 5 falsification criteria PASSED
+
+### Key Findings
+1. **Adverse selection concern resolved** — 7.5% is far below the 40% threshold
+2. **Informed trading at model updates is economically negligible** — confirmed forecast-assimilation finding
+3. **KKHIGH inside-spread market making is viable** — the 100bps spread barrier is now the binding constraint, not adverse selection
+
+### Artifacts Created
+- Brief: `reports/research/kxhigh_adverse_selection_historical/research_brief.md` (18 sources)
+- Source register: `reports/research/kxhigh_adverse_selection_historical/source_register.md` (18 sources)
+- Analysis report: `reports/research/kxhigh_adverse_selection_historical/analysis_report.md`
+- Script: `scripts/research/kxhigh_adverse_selection_historical.py`
+- Full results: `reports/research/kxhigh_adverse_selection_historical/adverse_selection_results.csv`
+- Per-city results: `reports/research/kxhigh_adverse_selection_historical/per_city_adverse_selection.csv`
+
+### Status
+Phase 1 (Historical Validation) of market making strategy is COMPLETE. Phase 2 (Live Tiny) is the next step.

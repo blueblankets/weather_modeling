@@ -39,6 +39,9 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+### KXHIGH Historical Adverse Selection Analysis (New Direction)
+**[COMPLETED 2026-07-08]** Tested whether KXHIGH maker limit order fills suffer from adverse selection across ALL 13 gate-passing cities using 1-minute merged OHLC data (179K simulated maker order attempts). **HYPOTHESIS STRONGLY CONFIRMED** — only 7.5% of fills show adverse midpoint movement. Net PnL: +$0.0419/trade, 92.7% positive rate. All 5 falsification criteria passed. Model update windows are NOT more toxic (7.3% vs 7.5%). The adverse selection concern blocking Phase 1 of market making is resolved. See `reports/research/kxhigh_adverse_selection_historical/`.
+
 ### HRRR Ensemble Integration (New Direction)
 **[COMPLETED 2026-07-08]** Added HRRR (3km CONUS) daily max temperature forecasts to the 4-model global ensemble. HRRR improves the ensemble for ALL 13/13 cities by an average of 0.74°F. ALL 3 previously "structurally hard" cities (KPHL, KORD, KDEN) now pass the Section C gate — 13/13 cities total. Key: KDEN 3.068F→1.242F (-1.827F), KORD 2.229F→1.186F (-1.044F), KPHL 1.801F→1.043F (-0.758F). The "structurally hard" conclusion was a data-resolution problem, not a fundamental limitation. See `reports/research/hrrr_ensemble_integration/`.
 

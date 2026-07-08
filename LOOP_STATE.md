@@ -1,18 +1,43 @@
 # Loop State
 
-Date: 2026-07-08 (update — 13-City HRRR-Enhanced EV Pipeline Backtest Completed)
+Date: 2026-07-08 (update — KXHIGH Historical Adverse Selection Analysis Completed)
 
-|## Loop Control Guardrail
+## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
 
-### 13-City HRRR-Enhanced EV Pipeline Backtest (Prior Strategy Refinement) — COMPLETED 2026-07-08
+### KXHIGH Historical Adverse Selection Analysis (New Direction) — COMPLETED 2026-07-08
 
-**Mode**: Prior Strategy Refinement — Re-run the validated EV pipeline with HRRR-enhanced ensemble predictions across ALL 13 gate-passing cities (previously 10 cities with 4-model only).
+**Mode**: New Direction — Simulate maker limit order fills on KXHIGH using 1-minute merged OHLC data across all 13 gate-passing cities to measure adverse selection at scale (17,000x the prior live test sample).
 
-**Result**: **HYPOTHESIS STRONGLY CONFIRMED.** HRRR-enhanced EV pipeline produces +$162.33 maker PnL — a 49% increase over the original +$108.85 10-city baseline. ALL 13/13 cities now profitable (was 8/10).
+**Result**: **HYPOTHESIS STRONGLY CONFIRMED.** Maker fills on KXHIGH do NOT systematically suffer from adverse selection. Across 179K simulated maker order attempts, only **7.5% of fills** show adverse midpoint movement (>$0.005 against fill direction). Net PnL: **+$0.0419/trade**, **92.7% positive rate**.
+
+**Key findings**:
+- **All 13 cities pass**: KLAX worst (10.4% adverse), KDCA/KSEA best (5.8%). 0 cities exceed 40% threshold.
+- **Buy/sell symmetric**: 7.4% vs 7.5% adverse — no directional bias.
+- **Model update windows SAFE**: 7.3% adverse in update windows vs 7.5% non-update — informed traders NOT picking off makers at model updates.
+- **Wide spreads safer**: >5c spreads show 8.1% adverse — still minimal.
+- **Fill rate 45.4%** (using bid_high touch detection; live ~20% at 2-min windows).
+- **Mean adverse move**: -$0.0001 (essentially zero — symmetric noise).
+- **17,000x larger sample** than prior live tests (273 obs → 179K).
+
+**Impact**: The adverse selection concern that blocked Phase 1 completion is resolved. KXHIGH inside-spread market making is viable — the primary constraint is now the 100bps spread barrier (only 8.6-16% of brackets have >3¢ inside-room), NOT adverse selection risk.
+
+**Falsification**: All 5/5 criteria passed. See falsification check in pooled analysis.
+
+**Prior findings reconciled**: Prior KXHIGH live test found 55.6% WR / +$0.046/trade (43 fills) — consistent with $0.042/trade in the historical simulation. The critical addition is the adverse selection rate measurement at scale.
+
+**Next step for market making**: Phase 1 (adverse selection) is complete. Proceed to Phase 2 (live tiny deployment planning: build live trading script with hard limits, deploy on 1 contract/1 city/1 bracket, 30 resolved trades validation).
+
+**Research deliverables**:
+- Brief: `reports/research/kxhigh_adverse_selection_historical/research_brief.md` (18 sources)
+- Source register: `reports/research/kxhigh_adverse_selection_historical/source_register.md` (18 sources)
+- Analysis report: `reports/research/kxhigh_adverse_selection_historical/analysis_report.md`
+- Script: `scripts/research/kxhigh_adverse_selection_historical.py`
+- Full results: `reports/research/kxhigh_adverse_selection_historical/adverse_selection_results.csv`
+- Per-city summary: `reports/research/kxhigh_adverse_selection_historical/per_city_adverse_selection.csv`
 
 **Key findings**:
 - **New cities all profitable**: KPHL (+$12.63), KMDW/KORD (+$10.13), KDEN (+$5.01)

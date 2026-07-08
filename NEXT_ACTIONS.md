@@ -39,6 +39,9 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+### Model-Specific Market Assimilation (New Direction)
+**[COMPLETED 2026-07-08]** Tested whether Kalshi KXHIGH market reacts differently to GFS vs ICON vs GEM temperature updates using three approaches: (1) per-model event attribution — infeasible due to 97.9% multi-model event overlap, (2) cross-sectional level-correlation — spurious time-trend artifact, (3) change-correlation — the definitive result: Δmidpoint vs Δmodel_temp correlation is 0.0003 for GFS, pure noise. **HYPOTHESIS FALSIFIED — no single model drives prices at 1-min resolution.** Direction CLOSED. See `reports/research/model_specific_assimilation/`.
+
 ### EV Pipeline + Intraday Exit Timing (New Direction)
 **[COMPLETED 2026-07-07]** Tested whether combining EV pipeline bracket selection with T-8h→T-1h intraday exit produces better PnL. **HYPOTHESIS FALSIFIED** — Combined PnL is $20.37 (81% less than EV hold-to-settlement baseline of $109.50). The EV signal decays over the day — EV-identified brackets are cheapest at T-24h and already priced in by T-8h. Key finding: EV pipeline and drift strategy identify DIFFERENT brackets and should run as separate orthogonal strategies. See `reports/research/ev_pipeline_intraday_exit/`.
 
@@ -135,3 +138,4 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 7. **Individual model component analysis / per-model weighting search** — COMPLETED AND CLOSED 2026-07-07. GFS beats ensemble in 12/13 cities. Production Ridge already handles this optimally. No further work on equal-weight ensemble improvement.
 8. **ECMWF IFS for CONUS temperature prediction** — SYSTEMATICALLY WORSE than GFS for 7/13 CONUS cities. Despite higher resolution (9km vs 13km), ECMWF underperforms GFS for US temperature. Do not increase ECMWF weight in the ensemble.
 9. **KDEN wind-direction bias correction as Ridge feature** — COMPLETED AND FALSIFIED 2026-07-07. Wind features reduce MAE by 10.4% but 0.85F structural gap remains. Post-hoc additive correction is better (+18.3%) but still insufficient (~0.46F gap). KDEN deferred — do not revisit without fundamentally different data (mesoscale model output, 700mb wind/pressure, or in-situ observations).
+10. **Model-specific market assimilation (GFS vs ICON vs GEM)** — COMPLETED AND CLOSED 2026-07-08. Per-model Δ-correlation is zero (ρ=0.0003). No single model drives KXHIGH prices at 1-min resolution. Direction closed due to structural data limitation (all models update at identical merged-data timestamps). Do not revisit without sub-minute per-model timestamp data.

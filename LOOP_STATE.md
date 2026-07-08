@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07 (update — EV Pipeline Intraday Exit Analysis Completed)
+Date: 2026-07-08 (update — Model-Specific Market Assimilation Analysis Completed)
 
 ## Loop Control Guardrail
 
@@ -8,7 +8,33 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### EV Pipeline + Intraday Exit Timing (New Direction) — COMPLETED 2026-07-07
+### Model-Specific Market Assimilation (New Direction) — COMPLETED 2026-07-08
+
+**Mode**: New Direction — Test whether the Kalshi KXHIGH market reacts differently to temperature updates from GFS vs ICON vs GEM weather models.
+
+**Result**: **HYPOTHESIS FALSIFIED.** No single weather model drives KXHIGH market prices at 1-minute resolution. The change-correlation between model temperature updates and market midpoint changes is essentially zero for all three models:
+- GFS: ρ = 0.0003 (41.6% positive — pure noise)
+- ICON: ρ = 0.0005 (41.4% positive)
+- GEM: ρ = -0.0001 (41.5% positive)
+- Only 0.4% of date-bracket-model pairs show |ρ| > 0.1
+
+**Why analysis changed direction**: The per-model event attribution approach (V1) failed because 97.9% of model temperature changes occur at identical timestamps in the merged 1-min data — all three models update at the same hourly boundary. Only 92 single-model events across all models.
+
+**V2 analysis** (level-correlation): KLAX shows the strongest model-price relationship (GFS ρ=0.27) but this is driven by shared time trends (both prices and temps increase during the day), not causation.
+
+**V3 analysis** (change-correlation): The definitive result — Δmidpoint vs Δmodel_temp has near-zero correlation for all models. The Phase 3 finding of 1.4-2.6x larger volatility at model update times is driven by the **information-arrival event**, not by the content of any specific model's update.
+
+**Key finding**: GEM is the most frequent outlier in 9/10 cities (GEM deviates furthest from ensemble mean). KPHX has highest model disagreement (3.6°F σ). GFS only 15% outlier for KLAX (consistency matches 97% ensemble weight).
+
+**Implication**: The EV pipeline's ensemble approach is the correct abstraction. No single-model timing edge exists at 1-min resolution. Direction CLOSED — do not revisit without sub-minute per-model timestamp data.
+
+**Research deliverables**:
+- Brief: `reports/research/model_specific_assimilation/research_brief.md` (15 sources)
+- Source register: `reports/research/model_specific_assimilation/source_register.md` (15 sources)
+- Analysis report: `reports/research/model_specific_assimilation/analysis_report.md`
+- V1 script: `scripts/research/model_specific_assimilation_analysis.py`
+- V2/V3 script: `scripts/research/model_specific_assimilation_v2.py`
+- Per-city correlation data: `reports/research/model_specific_assimilation/data/<city>_model_correlation.csv`
 
 **Mode**: New Direction — Test whether combining the EV pipeline's CDF-based bracket selection with T-8h→T-1h intraday exit timing (from pre-event drift strategy) produces better PnL than either standalone.
 

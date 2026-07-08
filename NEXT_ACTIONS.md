@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### Rolling Ridge EV Pipeline Backtest (New Direction)
+**[COMPLETED 2026-07-08]** First end-to-end EV pipeline backtest with 120-day rolling 5-model Ridge (GFS/ICON/GEM/ECMWF/HRRR) retraining using real bracket prices across 13 KXHIGH cities. **HYPOTHESIS STRONGLY CONFIRMED** — Rolling Ridge PnL: $1,580.51 vs Static $1,497.48 → **+$83.03 (+5.5%)**, paired permutation p=0.0000. Win rate: 65.5% vs 62.7%. 8/11 actionable cities improve. The v101 estimated +$227 improvement was over-optimistic (linear MAE→PnL elasticity assumption), but the real +$83 improvement is statistically significant. **Recommendation**: Deploy 120-day rolling Ridge as standard ensemble method for KXHIGH EV pipeline. Keep static fallback for KBOS (rolling Ridge underperforms by -$7.64). See `reports/research/rolling_ridge_ev_backtest/comparison_report.md`.
+
 ### Rolling Ensemble Retraining with HRRR (New Direction)
 **[COMPLETED 2026-07-08]** Tested continuous rolling Ridge retraining (30/60/90/120d windows) with 5-model HRRR-enhanced ensemble across all 13 KXHIGH cities. **HYPOTHESIS STRONGLY CONFIRMED — 12/13 cities improve.** Mean ΔMAE: +0.422°F (120d window). Only KMIA is neutral (-0.006°F). The prior v83 finding (rolling Ridge worse than static) is REVERSED because HRRR's skill varies 2-3x more than global models (drift std 1.97 vs GFS 0.86). Estimated EV pipeline PnL improvement: +$227 (+140%). **Recommendation**: Deploy 120-day rolling Ridge as new standard ensemble method. See `reports/research/rolling_ensemble_retraining/analysis_report.md`.
 

@@ -1,0 +1,2 @@
+station,series_ticker,n_events,model,ensemble_mae_f,market_mae_f,advantage_f,gate_pass,market_mae_baseline_f
+KLAX,KXLOWTLAX,73,4-model (GFS/ICON/GEM/HRRR),1.612,1.556,0.056,False,1.658

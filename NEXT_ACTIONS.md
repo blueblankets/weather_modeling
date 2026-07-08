@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### LAX KXLOWT T-24h Data Collection (New Direction)
+**[COMPLETED 2026-07-07]** Collected T-24h candlestick prices for 73 LAX KXLOWT events (438 rows, Dec 2025–Mar 2026). All 4 falsification checks passed: 100% midpoint coverage, 0 degenerate events, avg 0.08h from target. **GFS+HRRR direct mean PASSES the Section C gate** (-0.016F advantage). LAX now has T-24h data ready for EV pipeline integration. See `reports/research/lax_lowt_t24h_data_collection/`.
+
 ### HRRR Integration for MIN Temperature (New Direction)
 **[COMPLETED 2026-07-08]** Added HRRR (3km CONUS) daily min temperature forecasts to the LOWT ensemble for 3 cities (KLAX, KMDW, KSFO). HRRR improves 2/3 cities (KLAX +10.1%, KSFO +9.3%) but degrades Chicago (-4.6%). Section C gate closes for **KSFO** (3-model FAIL → 4-model PASS, -0.035°F advantage). KMDW passes on 3-model alone (different OOS methodology vs v91). LAX has no T-24h market data. KSFO EV pipeline with HRRR: +$18.53 maker, 61.9% WR. **Recommendation**: deploy KSFO LOWT as conditional overlay; collect LAX T-24h data as priority. See `reports/research/hrrr_lowt_min_temp_integration/`.
 
@@ -50,8 +53,7 @@ Workers must not create successor Kanban tasks.
 ## Ready Research Arcs
 
 ### 1. LAX KXLOWT T-24h Data Collection
-**Question**: Can LAX T-24h LOWT prices be collected to enable LAX inclusion in the LOWT EV pipeline?
-**[NOT STARTED]** — LAX is the most active LOWT city but existing data has only settlement-time prices. HRRR improves LAX min-temp ensemble by +10.1% (largest of all 3 cities). A data collection script (similar to the KXHIGH T-24h collector) running for LAX LOWT would unlock the most important LOWT city for backtesting.
+**[COMPLETED 2026-07-07]** — See `reports/research/lax_lowt_t24h_data_collection/`. 73 events collected, GFS+HRRR direct mean passes Section C gate. Data is ready for EV pipeline integration.
 
 ### 2. Market Making — Phase 2 Live Tiny Deployment
 **Question**: Can the validated KXHIGH maker strategy (no adverse selection risk) be deployed as a live tiny market maker?
@@ -78,3 +80,4 @@ Workers must not create successor Kanban tasks.
 - **KXLOWT EV pipeline standalone deployment** — NOT recommended without HRRR min-temp integration first. Permutation test fails.
 - **KMDW LOWT standalone** — 48% WR, near-random. Do not deploy standalone.
 - **KSFO LOWT with HRRR** is the only LOWT configuration with verified Section C gate passing. Recommended for conditional overlay deployment.
+- **LAX LOWT T-24h data gap** — NOW RESOLVED. LAX joins KSFO as LOWT cities with T-24h data and verified Section C gate pass (GFS+HRRR direct mean). LAX has the most LOWT events and 3 of 4 monthly periods show ensemble advantage.

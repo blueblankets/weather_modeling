@@ -1,0 +1,4 @@
+group,n_cities,n_trades,total_pnl,avg_pnl,win_rate,avg_midpoint,avg_volume
+extra_7,7,1084,140.95,0.13,0.4668,0.318,20711.0
+core_13,13,2167,96.99,0.0448,0.3447,0.285,58809.0
+all_20,20,3251,237.94,0.0732,0.3854,0.296,46105.0

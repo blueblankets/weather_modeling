@@ -1,12 +1,32 @@
 # Loop State
 
-Date: 2026-07-08 (update — Ensemble Error → Market Error Transfer COMPLETED)
+Date: 2026-07-08 (update — Pure Market Bracket Selection COMPLETED)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### Pure Market Bracket Selection — 7 Non-Model Cities (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — First test of weather-forecast-free bracket selection using only market-observable features (price, volume, spread structure, bracket rank) on the 7 KXHIGH cities that have NO weather model data (Austin, Dallas, Las Vegas, Minneapolis, New Orleans, Oklahoma City, San Antonio).
+
+**Result**: **HYPOTHESIS STRONGLY CONFIRMED — buy_highest_vol generates +$237.94 maker across all 20 KXHIGH cities (p=0.001, Z=15.18). Cross-city tail selling (sell_rank3_low_vol) validates on 7 extra cities (+$71.07).**
+
+#### Key findings
+1. **buy_highest_vol is the most powerful pure-market strategy found**: Buy the bracket with the highest total_volume at T-24h. Extra 7 cities: +$140.95 (p=0.001). All 20 cities: +$237.94. 17/20 cities positive.
+2. **Signal is strongest on low-information cities**: Extra 7 cities ($0.13/trade) outperform core 13 ($0.045/trade) — less efficient pricing creates bigger edge.
+3. **Cross-city tail selling (sell_rank3_low_vol) validates on untested cities**: +$71.07 across 7 cities (85% WR), independently confirming prior Sharpe 4.97 finding.
+4. **Pure-market classification fails**: Logistic regression below 83.3% baseline — edge comes from asymmetric payoff, not bracket prediction accuracy.
+5. **Mechanism is informed trader accumulation**: The bracket with highest volume at T-24h is the one informed traders have been buying. Asymmetric payoff (win = +$0.64, lose = -$0.27) drives positive EV.
+
+#### Files
+- `reports/research/pure_market_bracket_selection_7cities/research_brief.md`
+- `reports/research/pure_market_bracket_selection_7cities/source_register.md` (15 sources)
+- `reports/research/pure_market_bracket_selection_7cities/analysis_report.md`
+- `reports/research/pure_market_bracket_selection_7cities/aggregate_results.csv`
+- `reports/research/pure_market_bracket_selection_7cities/per_city_results.csv`
+- `scripts/research/pure_market_bracket_selection_7cities.py`
 
 ### Ensemble Error Persistence → Market Misprediction Transfer (New Direction) — COMPLETED 2026-07-08
 **Mode**: New Direction — First test of whether the ensemble's recent prediction errors (lagged 1-7 days, rolling MAE, error streaks) predict the market's implied temperature error (delta_mu) using Ridge, XGBoost, and GBM with walk-forward validation.

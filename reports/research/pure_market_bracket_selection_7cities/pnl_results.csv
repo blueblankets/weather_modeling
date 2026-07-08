@@ -1,0 +1,43 @@
+city,strategy,n_trades,total_maker,total_taker,avg_maker,avg_taker,win_rate,n_wins
+Austin,sell_top3_vol_rank3,59,5.57,5.57,0.0944,0.0944,0.9492,56
+Austin,buy_lowest_midpoint,181,-2.46,-2.46,-0.0136,-0.0136,0.011,2
+Austin,buy_highest_volume_bracket,181,22.27,22.27,0.123,0.123,0.453,82
+Austin,sell_non_consensus,141,0.25,0.25,0.0018,0.0018,0.7801,110
+Austin,highest_vol_pctile_tail,181,-1.02,-1.02,-0.0057,-0.0057,0.0663,12
+Austin,gap_arb,181,-3.19,-3.19,-0.0176,-0.0176,0.0939,17
+Dallas,sell_top3_vol_rank3,40,3.86,3.86,0.0965,0.0965,0.95,38
+Dallas,buy_lowest_midpoint,140,-2.51,-2.51,-0.0179,-0.0179,0.0071,1
+Dallas,buy_highest_volume_bracket,140,8.4,8.4,0.06,0.06,0.3929,55
+Dallas,sell_non_consensus,139,-1.08,-1.08,-0.0078,-0.0078,0.7842,109
+Dallas,highest_vol_pctile_tail,140,-2.67,-2.67,-0.0191,-0.0191,0.0571,8
+Dallas,gap_arb,140,-6.63,-6.63,-0.0473,-0.0473,0.0786,11
+Las Vegas,sell_top3_vol_rank3,55,5.07,5.07,0.0923,0.0923,0.9818,54
+Las Vegas,buy_lowest_midpoint,168,-3.39,-3.39,-0.0202,-0.0202,0.0,0
+Las Vegas,buy_highest_volume_bracket,168,9.91,9.91,0.059,0.059,0.4405,74
+Las Vegas,sell_non_consensus,142,-2.44,-2.44,-0.0172,-0.0172,0.7042,100
+Las Vegas,highest_vol_pctile_tail,168,-2.0,-2.0,-0.0119,-0.0119,0.0357,6
+Las Vegas,gap_arb,167,-7.99,-7.99,-0.0479,-0.0479,0.1138,19
+Minneapolis,sell_top3_vol_rank3,56,7.16,7.16,0.1278,0.1278,0.9643,54
+Minneapolis,buy_lowest_midpoint,147,-4.1,-4.1,-0.0279,-0.0279,0.0,0
+Minneapolis,buy_highest_volume_bracket,147,15.84,15.84,0.1078,0.1078,0.4286,63
+Minneapolis,sell_non_consensus,152,3.15,3.15,0.0207,0.0207,0.7697,117
+Minneapolis,highest_vol_pctile_tail,147,-4.26,-4.26,-0.029,-0.029,0.068,10
+Minneapolis,gap_arb,147,1.59,1.59,0.0108,0.0108,0.1361,20
+New Orleans,sell_top3_vol_rank3,64,7.99,7.99,0.1248,0.1248,0.9844,63
+New Orleans,buy_lowest_midpoint,168,-3.41,-3.41,-0.0203,-0.0203,0.006,1
+New Orleans,buy_highest_volume_bracket,168,37.7,37.7,0.2244,0.2244,0.5417,91
+New Orleans,sell_non_consensus,177,-4.24,-4.24,-0.024,-0.024,0.7345,130
+New Orleans,highest_vol_pctile_tail,168,3.05,3.05,0.0181,0.0181,0.0952,16
+New Orleans,gap_arb,168,-4.66,-4.66,-0.0278,-0.0278,0.119,20
+Oklahoma City,sell_top3_vol_rank3,50,6.63,6.63,0.1325,0.1325,0.96,48
+Oklahoma City,buy_lowest_midpoint,140,-2.15,-2.15,-0.0154,-0.0154,0.0143,2
+Oklahoma City,buy_highest_volume_bracket,140,19.1,19.1,0.1364,0.1364,0.4714,66
+Oklahoma City,sell_non_consensus,130,-3.51,-3.51,-0.027,-0.027,0.7769,101
+Oklahoma City,highest_vol_pctile_tail,140,-1.15,-1.15,-0.0082,-0.0082,0.0786,11
+Oklahoma City,gap_arb,140,-6.93,-6.93,-0.0495,-0.0495,0.0857,12
+San Antonio,sell_top3_vol_rank3,41,5.31,5.31,0.1295,0.1295,0.9756,40
+San Antonio,buy_lowest_midpoint,140,-1.47,-1.47,-0.0105,-0.0105,0.0143,2
+San Antonio,buy_highest_volume_bracket,140,27.73,27.73,0.1981,0.1981,0.5214,73
+San Antonio,sell_non_consensus,140,-6.46,-6.46,-0.0462,-0.0462,0.7143,100
+San Antonio,highest_vol_pctile_tail,140,-1.61,-1.61,-0.0115,-0.0115,0.0714,10
+San Antonio,gap_arb,140,3.29,3.29,0.0235,0.0235,0.15,21

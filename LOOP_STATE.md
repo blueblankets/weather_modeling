@@ -1,12 +1,28 @@
 # Loop State
 
-Date: 2026-07-07 (update — Directional Bias Backtest COMPLETED)
+Date: 2026-07-07 (update — Ensemble Disagreement Delta Mu analysis COMPLETED)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### Ensemble Disagreement → Delta Mu Prediction (New Direction) — COMPLETED 2026-07-07
+**Mode**: New Direction — First-ever test of ensemble disagreement features (model spread) as predictors of the market's implied temperature error (delta_mu = actual_temp - market_mu_k).
+
+**Result**: **PARTIALLY CONFIRMED (correlation) — REJECTED (trading edge).** The spread→error correlation exists (pooled r=0.21, KPHL r=0.46, KBOS r=0.37, KDCA r=0.32) and directional bias on high-spread days is confirmed for 4 cities (KBOS +0.77°F, KHOU -0.67°F, KSFO +0.70°F, KMIA +0.30°F). However, a simple directional-bias trading strategy fails at bracket-level execution costs: -$3.14 maker PnL, p=0.670, not significant.
+
+**Key findings**:
+1. Spread vs |delta_mu| Pearson r=0.2079 pooled across 1,974 events
+2. 6/12 cities show significant correlation (all coastal except KATL)
+3. Coastal correlation r=0.24, inland r=0.11 — mechanism is geographically structured
+4. Top spread decile has 2.27°F |delta_mu| vs bottom 1.34°F (+70%)
+5. Directional bias on high-spread days: KBOS (+0.77F, p=0.012), KHOU (-0.67F, p=0.004), KSFO (+0.70F, p=0.018), KMIA (+0.30F, p=0.021)
+6. Trading fails because signal-to-cost ratio is too small for bracket-level execution
+7. OOS (May-Jun): +$2.14 maker (p=0.352) — positive but not significant, regime-dependent
+8. This is the **second failed delta_mu prediction approach** (Tier C physical features in weather_model_error_lax_t24h was the first)
+9. See `strategies/ensemble_disagreement_delta_mu/analysis_report.md` for full 8-step analysis
 
 ### Directional Bias Backtest (Prior Strategy Refinement) — COMPLETED 2026-07-07
 **Mode**: Prior Strategy Refinement — Backtest the v95 directional bias findings (KBOS +1.70°F, KNYC +0.83°F, KLAX +0.57°F, KHOU -1.08°F) using actual bracket prices, fills, and fees.

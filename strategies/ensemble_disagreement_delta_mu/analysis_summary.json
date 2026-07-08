@@ -1,0 +1,14 @@
+{
+  "n_events": 1974,
+  "n_trades": 226,
+  "maker_pnl_total": -3.14,
+  "taker_pnl_total": -11.42,
+  "maker_per_trade": -0.0139,
+  "win_rate_pct": 35.4,
+  "permutation_p": 0.6701,
+  "pooled_pearson_r": 0.2079,
+  "pooled_spearman_r": 0.137,
+  "oos_trades": 127,
+  "oos_maker_pnl": 2.14,
+  "oos_permutation_p": 0.3521
+}

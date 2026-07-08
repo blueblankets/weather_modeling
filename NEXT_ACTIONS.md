@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### Ensemble Disagreement → Delta Mu Prediction (New Direction)
+**[COMPLETED 2026-07-07]** Tested whether ensemble model spread predicts the market's temperature error (delta_mu = actual_temp - market_mu_k) across 12 KXHIGH cities (1,974 events). **PARTIALLY CONFIRMED (correlation) — REJECTED (trading edge).** The spread→|delta_mu| correlation is real (pooled r=0.21, KPHL r=0.46, KBOS r=0.37) and directional bias on high-spread days is confirmed for 4 cities. But a directional-bias trading strategy fails at execution costs: -$3.14 maker PnL (p=0.670). This is the second failed delta_mu prediction approach (Tier C physical features also failed). **Recommendation**: Do not continue this specific approach. Consider spread as a regime filter for the EV pipeline instead. See `strategies/ensemble_disagreement_delta_mu/analysis_report.md`.
+
 ### Directional Bias Backtest (Prior Strategy Refinement)
 **[COMPLETED 2026-07-07]** Backtested the v95 directional bias findings across 4 cities (KBOS, KNYC, KLAX, KHOU) with actual bracket prices, fills, and fees. **Hypothesis PARTIALLY REJECTED with one actionable signal.** Coastal LONG (KBOS/KNYC/KLAX buy YES) is NOT tradeable — execution costs consume the edge. **KHOU SHORT (sell YES on high-spread days) is CONFIRMED**: 21 trades, +$3.89 maker (p=0.008 perm), 90.5% WR. The asymmetry is structural: selling YES captures bid-side premium; buying YES must cross the spread. **Recommendation**: Deploy KHOU short-YES as conditional overlay on high-spread days (model_spread ≥ 6.3°F); do NOT trade the coastal LONG direction. See `strategies/model_spread_sigma_mispricing/directional_backtest/`.
 

@@ -1,0 +1,5 @@
+event_date,actual_temp,bracket_correct,drift,entry_mid,exit_mid,pnl,bracket_ticker,strike_type,floor,cap
+2026-03-31,90.0,True,0.72,0.87,1.0,0.109,KXHIGHTPHX-26MAR31-T91,less,,91.0
+2026-05-04,80.0,True,0.715,0.86,1.0,0.119,KXHIGHTPHX-26MAY04-T81,less,,81.0
+2026-06-24,107.0,True,0.93,0.945,1.0,0.034,KXHIGHTPHX-26JUN24-T109,less,,109.0
+2026-06-25,110.0,False,0.325,0.46,0.0,-0.481,KXHIGHTPHX-26JUN25-T109,less,,109.0

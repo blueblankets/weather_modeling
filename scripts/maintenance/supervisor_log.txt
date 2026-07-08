@@ -65,3 +65,11 @@
   running   t_8f5371a0      default Full Kalshi weather research arc (no successor handoff)
 [2026-07-07 18:48:59] Board: 85 total, 1 active, 84 done
   running   t_8f5371a0      default Full Kalshi weather research arc (no successor handoff)
+[2026-07-07 18:59:01] Board: 85 total, 0 active, 85 done
+[2026-07-07 18:59:01] No active tasks - creating one research-arc task...
+[2026-07-07 18:59:02] Created research-arc task: t_6c80fc2b
+[2026-07-07 19:09:03] Board: 86 total, 1 active, 85 done
+  running   t_6c80fc2b      default Full Kalshi weather research arc (no successor handoff)
+[2026-07-07 19:19:04] Board: 86 total, 0 active, 86 done
+[2026-07-07 19:19:04] No active tasks - creating one research-arc task...
+[2026-07-07 19:19:05] Created research-arc task: t_74e76695

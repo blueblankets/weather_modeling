@@ -1,0 +1,17 @@
+experiment,n_trades,total_pnl,avg_pnl,win_rate,correct_rate,sharpe,mean_drift
+drift_buy_hold_taker,141,-49.46,-0.3508,0.227,0.589,-8.69,0.554
+drift_buy_hold_maker,141,-45.8,-0.3248,0.589,0.589,-8.05,0.554
+drift_min05_hold_taker,140,-49.36,-0.3526,0.229,0.593,-8.68,0.5578
+drift_min05_hold_maker,140,-45.72,-0.3266,0.593,0.593,-8.04,0.5578
+drift_min10_hold_taker,139,-48.85,-0.3515,0.23,0.597,-8.6,0.5612
+drift_min10_hold_maker,139,-45.24,-0.3255,0.597,0.597,-7.96,0.5612
+drift_min20_hold_taker,136,-48.96,-0.36,0.221,0.596,-8.73,0.57
+drift_min20_hold_maker,136,-45.42,-0.334,0.596,0.596,-8.1,0.57
+drift_min50_hold_taker,94,-30.73,-0.327,0.202,0.66,-6.76,0.6564
+drift_min50_hold_maker,94,-28.29,-0.301,0.66,0.66,-6.22,0.6564
+drift_ensemble_taker,15,-1.41,-0.094,0.333,0.8,-1.12,0.5653
+drift_ensemble_maker,15,-1.02,-0.068,0.8,0.8,-0.81,0.5653
+drift_exit_taker,141,2.3,0.0163,0.411,0.589,1.5,0.554
+drift_exit_maker,141,5.97,0.0423,0.943,0.589,3.87,0.554
+drift_exit_min05_maker,140,6.04,0.0431,0.95,0.593,3.93,0.5578
+drift_T6_min10_maker,141,-53.65,-0.3805,0.603,0.603,-9.22,0.6154

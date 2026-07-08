@@ -555,9 +555,50 @@ The 3 previously "structurally hard" cities (KPHL, KORD, KDEN) were NOT fundamen
 |### Recommendation
 |Do NOT pursue regime-aware ensemble weighting further. The static per-city Ridge ensemble is robust and well-calibrated. For ensemble improvement, pursue new data sources (additional NWP models) or probabilistic calibration of ensemble spread.
 |
+### Files
+- `scripts/research/regime_aware_weighted_ensemble.py` — Analysis script
+- `reports/research/regime_aware_weighted_ensemble/research_brief.md` — Research brief (22 sources)
+- `reports/research/regime_aware_weighted_ensemble/source_register.md` — Source register
+- `reports/research/regime_aware_weighted_ensemble/regime_ensemble_results.csv` — Per-city results
+- `reports/research/regime_aware_weighted_ensemble/analysis_report.md` — Full analysis report
+|---
+|
+|## 2026-07-08 Rolling Ensemble Retraining with HRRR — BREAKTHROUGH (12/13 cities win)
+|
+|### Mode
+|New Direction — Continuous rolling Ridge retraining with 5-model HRRR-enhanced ensemble
+|
+|### Hypothesis
+|Continuously retraining the 5-model Ridge weights (GFS/ICON/GEM/ECMWF/HRRR) on a rolling window will produce lower MAE than the current static 4-model + 0.4 HRRR blend for at least 8/13 cities.
+|
+|### Approach
+|1. Loaded 5-model data for all 13 cities (ECMWF archive + HRRR data from integration experiment)
+|2. Tested 4 rolling windows (30/60/90/120 days), retraining Ridge on each window before predicting the next day
+|3. Compared against static 4-model Ridge coefficients + 0.4 HRRR blend (current production approach)
+|4. Computed weight drift over time by fitting Ridge at 30-day intervals across the full 2.5-year span
+|5. Estimated EV pipeline PnL impact using actual per-city PnL from HRRR13 backtest
+|
+|### Results
+|**12/13 cities improve** with 120-day rolling window. Mean ΔMAE: +0.422°F vs static baseline.
+|
+|**Largest improvements:**
+|- KDEN: +1.801°F (62.6%) — previously "structurally hard" — HRRR + rolling unlocks
+|- KSEA: +0.870°F (45.7%)
+|- KPHX: +0.719°F (50.0%)
+|- KORD: +0.423°F (27.8%)
+|
+|**Only 1 neutral**: KMIA -0.006°F (effectively zero)
+|
+|**Weight drift**: HRRR weight std=1.97 vs GFS 0.86 — HRRR is 2.3x more variable, confirming that dynamic weighting captures genuine skill shifts.
+|
+|**Estimated PnL**: +$227 (+140%) over $162.33 baseline → $389.15 projected total.
+|
+|### Interpretation
+|**BREAKTHROUGH — reverses v83 finding (rolling Ridge worse than static).** The pre-HRRR v83 experiment had only 4 global models with similar skill profiles (nothing worth tracking). HRRR's skill varies dramatically over time (summer > winter, coastal > plains), and rolling Ridge captures this continuously.
+|
+|Continuous rolling > discrete regime splitting. Rolling Ridge subsumes both model reweighting and bias correction in one step.
+|
 |### Files
-|- `scripts/research/regime_aware_weighted_ensemble.py` — Analysis script
-|- `reports/research/regime_aware_weighted_ensemble/research_brief.md` — Research brief (22 sources)
-|- `reports/research/regime_aware_weighted_ensemble/source_register.md` — Source register
-|- `reports/research/regime_aware_weighted_ensemble/regime_ensemble_results.csv` — Per-city results
-|- `reports/research/regime_aware_weighted_ensemble/analysis_report.md` — Full analysis report
+|- `scripts/research/rolling_ensemble_retraining.py` — Analysis script
+|- `reports/research/rolling_ensemble_retraining/` — Full output directory (7 files)
+|- `reports/research/rolling_ensemble_retraining/analysis_report.md` — Full report

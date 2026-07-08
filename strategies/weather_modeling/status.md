@@ -2,36 +2,40 @@
 
 **Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). KXLOWT EV pipeline tested (New Direction) — PARTIALLY CONFIRMED but Section C gate fails without HRRR.
 
-## Latest Result (2026-07-08) — KXLOWT EV Pipeline Backtest (New Direction)
+## Latest Result (2026-07-08) — Rolling Ensemble Retraining with HRRR (New Direction)
 
-**Mode**: New Direction — First-ever EV pipeline test on KXLOWT (min temp) markets.
+**Mode**: New Direction — First test of continuous rolling Ridge retraining with 5-model HRRR-enhanced ensemble (GFS/ICON/GEM/ECMWF/HRRR).
 
-**Result**: **PARTIALLY CONFIRMED with critical caveat.** The EV pipeline is profitable on LOWT (+$36.60 maker, 81.0% WR, both cities positive) BUT the Section C gate fails for both cities (ensemble min-temp MAE > market mu_k MAE). The edge comes from bracket selection (selling overpriced brackets collects $0.45 avg premium) rather than accurate absolute probability estimation.
+**Result**: **HYPOTHESIS STRONGLY CONFIRMED — Rolling Ridge beats static baseline for 12/13 cities. Mean ΔMAE: +0.422°F.**
 
-### Key Finding: Section C Gate Fails for LOWT Min Temp
+This is a **breakthrough finding** that reverses the pre-HRRR v83 result (where rolling Ridge was worse than static). HRRR's time-varying skill (drift std 1.97 vs GFS 0.86) is the key — rolling Ridge captures when HRRR is most valuable.
 
-| City | Ensemble MAE | Market MAE | Advantage | Gate |
-|------|-------------|-----------|-----------|------|
-| Chicago (KMDW/KORD) | 1.697F | 1.551F | +0.146F (worse) | FAIL |
-| San Francisco (KSFO) | 1.093F | 1.036F | +0.057F (worse) | FAIL |
+### City-by-City Improvement (120d window)
 
-**Root cause**: The LOWT ensemble has NO HRRR component (3-model only). Min-temp forecasting is harder than max-temp. The Section C gate passes for MAX temp (13/13, HRRR-enhanced) but fails for MIN temp (0/2, no HRRR).
+| City | Static MAE | Rolling MAE | ΔMAE | Δ% |
+|------|:----------:|:-----------:|:----:|:--:|
+| KDEN | 2.878°F | 1.076°F | **+1.801°F** | +62.6% |
+| KSEA | 1.906°F | 1.036°F | **+0.870°F** | +45.7% |
+| KPHX | 1.439°F | 0.720°F | **+0.719°F** | +50.0% |
+| KORD | 1.518°F | 1.096°F | **+0.423°F** | +27.8% |
+| KATL | 1.257°F | 0.937°F | **+0.320°F** | +25.4% |
+| KHOU | 1.290°F | 0.976°F | **+0.313°F** | +24.3% |
+| KBOS | 1.364°F | 1.103°F | **+0.261°F** | +19.1% |
+| KPHL | 1.164°F | 0.919°F | **+0.245°F** | +21.0% |
+| KNYC | 1.319°F | 1.079°F | **+0.241°F** | +18.2% |
+| KDCA | 1.395°F | 1.161°F | **+0.234°F** | +16.8% |
+| KSFO | 1.689°F | 1.463°F | **+0.226°F** | +13.4% |
+| KLAX | 0.893°F | 0.862°F | **+0.031°F** | +3.5% |
+| KMIA | 0.889°F | 0.895°F | -0.006°F | -0.6% |
 
-### Despite Gate Failure: EV Pipeline Profitable
+### Estimated EV Pipeline Impact: +$227 (+140%)
 
-| Execution | Total PnL | Avg/Trade | Win Rate |
-|-----------|-----------|-----------|----------|
-| Maker | **+$36.60** | $0.2905 | 81.0% |
-| Taker | **+$25.37** | $0.2013 | 81.0% |
-| Inside | **+$40.01** | $0.3176 | 81.0% |
-
-Both cities profitable: KMDW +$18.23 (66 trades), KSFO +$18.38 (60 trades).
+Estimated total maker PnL improvement from $162.33 to $389.15. See `reports/research/rolling_ensemble_retraining/analysis_report.md`.
 
 ### Recommendation
-- **Do NOT deploy** LOWT EV pipeline as standalone — permutation test fails (p=0.996)
-- **HRRR integration for min temp** is the #1 improvement to close Section C gate
-- LOWT can be used as **conditional overlay** on main KXHIGH pipeline given high $0.29/trade profitability
-- LAX T-24h data collection needed (LAX is the most active LOWT city but has no T-24h price snapshots)
+**DEPLOY** 120-day rolling Ridge as the new standard ensemble method. Weekly retrain via cron.
+
+### Previous Result — KXLOWT EV Pipeline Backtest
 
 See `reports/research/lowt_ev_pipeline_backtest/analysis_report.md` for full details.
 

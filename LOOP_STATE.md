@@ -6,9 +6,30 @@ Date: 2026-07-08 (update — Signal Fusion EV + Volume COMPLETED)
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
-## Completed Work
+|## Completed Work
 
-### Cross-Signal Fusion: EV Pipeline + Pure-Market Bracket Selection (New Direction) — COMPLETED 2026-07-08
+### Hourly-to-Daily Aggregation for Ensemble Improvement (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — First test of whether computing daily max temperatures from hourly forecast trajectories (max of hourly GFS and ICON forecasts) improves the 5-model rolling Ridge ensemble MAE and EV pipeline PnL over the current approach of model-supplied daily max temps.
+
+**Result**: **HYPOTHESIS CONFIRMED — Hourly-derived daily max improves rolling Ridge ensemble MAE for 10/13 KXHIGH cities. Mean ΔMAE: +0.0419°F (+4.05%). Binomial sign test p=0.0461 (significant).**
+
+#### Key findings
+1. **Hourly-derived vs model-supplied daily max differ by 1.24°F (GFS) and 0.86°F (ICON) on average** — the model-supplied daily max is NOT the same as max of hourly forecasts. The difference is large enough to matter.
+2. **10/13 cities improve** with hourly-derived temps. Estimated EV pipeline PnL impact: +$107 (+6.8% on top of $1,580 rolling Ridge baseline).
+3. **Strongest improvements**: KSEA (+14.61%, p=0.0000), KHOU (+9.32%, p=0.0000), KPHL (+9.49%, p=0.0005) — all cities with strong diurnal timing effects (marine layer, coastal stratus).
+4. **3 neutral/slightly negative**: KSFO (-2.7%, p=0.93), KPHX (-0.78%, p=0.57), KORD (0.00%, p=1.0) — diurnal timing patterns not captured by GFS/ICON hourly alone.
+5. **All 4 falsification criteria pass**: F1 (diff > 0.3°F), F2 (≥8/13 cities improve), F3 (PnL > $10), F4 (no city degrades > 0.1°F).
+6. **Low deployment cost**: Hourly data already exists for 20 cities. Replace GFS/ICON daily max before each rolling Ridge retrain. No new API calls needed.
+
+#### Files
+- `reports/research/hourly_to_daily_ensemble_improvement/research_brief.md`
+- `reports/research/hourly_to_daily_ensemble_improvement/source_register.md` (15 sources)
+- `reports/research/hourly_to_daily_ensemble_improvement/analysis_report.md`
+- `reports/research/hourly_to_daily_ensemble_improvement/hourly_vs_supplied_daily_max_comparison.csv`
+- `reports/research/hourly_to_daily_ensemble_improvement/rolling_ridge_mae_comparison_hourly.csv`
+- `scripts/research/hourly_to_daily_ensemble_improvement.py`
+
+### Cross-Signal Fusion: EV Pipeline + Volume (New Direction) — COMPLETED 2026-07-08
 **Mode**: New Direction — First systematic test of combining the two strongest confirmed strategies on the same cities/events. Tested whether the rolling Ridge EV pipeline ($1,580.51 maker) and buy_highest_vol ($96.99 on core 13) select orthogonal brackets for the same event.
 
 **Result**: **HYPOTHESIS PARTIALLY CONFIRMED — Signals ARE partially orthogonal (47.5% disagree), and combined PnL reaches $1,702.83 (+$122.31, +7.7% over EV pipeline alone).** However, overlap rate of 52.5% is higher than the hypothesized <30% — the EV pipeline already captures the highest-volume bracket for most events.

@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### Hourly-to-Daily Aggregation for Ensemble Improvement (New Direction)
+**[COMPLETED 2026-07-08]** Tested whether computing daily max temperatures from hourly forecast trajectories (max of hourly GFS/ICON) improves the 5-model rolling Ridge ensemble over model-supplied daily max. **HYPOTHESIS CONFIRMED — 10/13 cities improve, mean ΔMAE +0.042°F (+4.05%), binomial p=0.0461.** Estimated EV pipeline PnL improvement: +$107 (+6.8%) on top of $1,580 rolling Ridge baseline. Strongest in diurnal-sensitive cities (KSEA +14.6%, KHOU +9.3%, KPHL +9.5%). All 4 falsification criteria pass. **Recommendation**: Deploy — replace GFS/ICON daily max with hourly-derived values before each rolling Ridge retrain. Low cost, no new API calls needed. See `reports/research/hourly_to_daily_ensemble_improvement/analysis_report.md`.
+
 ### Cross-Signal Fusion: EV Pipeline + Volume (New Direction)
 **[COMPLETED 2026-07-08]** Tested whether the rolling Ridge EV pipeline ($1,580.51 maker) and buy_highest_vol ($96.99 on core 13) select orthogonal brackets for the same event, and whether combining them yields additive PnL. **HYPOTHESIS PARTIALLY CONFIRMED — Combined PnL reaches $1,702.83 (+$122.31, +7.7%).** Signals overlap 52.5% of events (higher than hypothesized <30%) but the 47.5% of non-overlapping events contribute genuine additive value. Key finding: the volume signal is BETTER when it disagrees with the EV pipeline (p=0.0000), because when they select the same bracket the volume ask-entry kills the edge. Per-city overlap ranges from 26.0% (KLAX) to 68.0% (KPHX). **Recommendation**: Deploy fusion with city-specific rules — only add volume bracket when not already in EV trade set. Skip volume add-on for high-overlap cities (KMIA, KSEA, KHOU, KPHX). See `reports/research/signal_fusion_ev_volume/analysis_report.md`.
 

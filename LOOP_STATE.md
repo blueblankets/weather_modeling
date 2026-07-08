@@ -1,12 +1,36 @@
 # Loop State
 
-Date: 2026-07-08 (update — Pure Market Bracket Selection COMPLETED)
+Date: 2026-07-08 (update — Signal Fusion EV + Volume COMPLETED)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### Cross-Signal Fusion: EV Pipeline + Pure-Market Bracket Selection (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — First systematic test of combining the two strongest confirmed strategies on the same cities/events. Tested whether the rolling Ridge EV pipeline ($1,580.51 maker) and buy_highest_vol ($96.99 on core 13) select orthogonal brackets for the same event.
+
+**Result**: **HYPOTHESIS PARTIALLY CONFIRMED — Signals ARE partially orthogonal (47.5% disagree), and combined PnL reaches $1,702.83 (+$122.31, +7.7% over EV pipeline alone).** However, overlap rate of 52.5% is higher than the hypothesized <30% — the EV pipeline already captures the highest-volume bracket for most events.
+
+#### Key findings
+1. **52.5% overlap**: For 1,025/1,952 common events, the highest-volume bracket is already in the EV pipeline's trade set. For 927 events (47.5%), it is not — these add genuine value.
+2. **Combined PnL: +$1,702.83** — $122.31 improvement over EV pipeline alone. Modest but real.
+3. **Volume signal better when it DISAGREES** with EV pipeline (p=0.0000). When same bracket: volume avg -$0.0247 (ask entry kills edge). When different: volume avg +$0.1224 (profitable).
+4. **215 volume-only events** (no EV trades) contribute +$8.85.
+5. **Per-city overlap varies** from 26.0% (KLAX) to 68.0% (KPHX) — deploy fusion city-selectively.
+6. **Placebo test**: p=0.002, Z=8.39 — volume signal strongly significant.
+
+#### Files
+- `reports/research/signal_fusion_ev_volume/research_brief.md`
+- `reports/research/signal_fusion_ev_volume/source_register.md` (20 sources)
+- `reports/research/signal_fusion_ev_volume/analysis_report.md`
+- `reports/research/signal_fusion_ev_volume/combined_pnl.csv`
+- `reports/research/signal_fusion_ev_volume/city_overlap.csv`
+- `reports/research/signal_fusion_ev_volume/summary.json`
+- `reports/research/signal_fusion_ev_volume/placebo_results.json`
+- `scripts/research/signal_fusion_ev_volume.py`
+- `scripts/research/signal_fusion_placebo.py`
 
 ### Pure Market Bracket Selection — 7 Non-Model Cities (New Direction) — COMPLETED 2026-07-08
 **Mode**: New Direction — First test of weather-forecast-free bracket selection using only market-observable features (price, volume, spread structure, bracket rank) on the 7 KXHIGH cities that have NO weather model data (Austin, Dallas, Las Vegas, Minneapolis, New Orleans, Oklahoma City, San Antonio).

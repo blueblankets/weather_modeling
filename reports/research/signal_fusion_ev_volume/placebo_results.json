@@ -1,0 +1,9 @@
+{
+  "real_pnl": 96.99,
+  "null_mean": -38.66,
+  "null_std": 16.17,
+  "p_value": 0.002,
+  "z_score": 8.39,
+  "n_shuffles": 500,
+  "n_exceedances": 0
+}

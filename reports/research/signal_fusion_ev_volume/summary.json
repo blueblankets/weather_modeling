@@ -1,0 +1,16 @@
+{
+  "standalone_volume_pnl": 96.99,
+  "standalone_ev_pnl": 1580.52,
+  "combined_pnl": 1702.83,
+  "improvement_vs_best": 122.31,
+  "improvement_pct": 7.7,
+  "n_both_events": 1952,
+  "overlap_rate": 0.5251,
+  "n_overlap_events": 1025,
+  "n_volume_only_events": 215,
+  "n_ev_only_events": 0,
+  "overlap_vol_avg_pnl": -0.0247,
+  "overlap_ev_avg_pnl": 0.7753,
+  "non_overlap_vol_avg_pnl": 0.1224,
+  "non_overlap_ev_avg_pnl": 0.8477
+}

@@ -39,6 +39,9 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+### Pre-Event Price Drift Detection (New Direction)
+**[COMPLETED 2026-07-08]** New Direction — tested whether KXHIGH bracket prices drift systematically toward the eventual settlement outcome during the trading day. Confirmed across ALL 10 gate-passing cities: the bracket with maximum positive drift is the correct bracket 41-63% of the time vs 16.7% expected by chance (6 brackets). All p < 10⁻⁶. Signal is present from T-8h (not dependent on model-update accumulation). Mean drift of correct bracket = $0.536, incorrect = -$0.046. Coastal cities outperform (KLAX: 63.4%, KSFO: 63.3%, KHOU: 61.0%). See `reports/research/pre_event_price_drift/`.
+
 ### KDEN Wind-Direction Bias Correction as Engineered Feature
 **[COMPLETED 2026-07-07]** New Direction — tested whether wind-direction quadrant features can close KDEN's Section C gate. Wind features reduce MAE by 10.4% (0.32F) but 0.85F structural gap remains. Post-hoc additive correction (Phase 2, +18.3%) is more effective than Ridge-integrated features (+10.4%). HYPOTHESIS FALSIFIED — KDEN deferred. See `reports/research/kden_wind_correction_deployment/`.
 

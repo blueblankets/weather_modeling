@@ -1,12 +1,39 @@
 # Loop State
 
-Date: 2026-07-07 (update — KDEN Wind-Direction Bias Correction Tested, Deferred)
+Date: 2026-07-07 (update — Pre-Event Price Drift Detection Completed)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### Pre-Event Price Drift Detection (New Direction) — COMPLETED 2026-07-08
+
+**Mode**: New Direction — detect whether KXHIGH bracket prices drift systematically toward the eventual settlement outcome during the trading day, creating a tradeable directional signal.
+
+**Result**: **HYPOTHESIS CONFIRMED.** All 10 gate-passing cities show statistically significant pre-event price drift. The bracket with maximum positive drift is the correct bracket 41-63% of the time vs 16.7% expected by random chance (6 brackets). All p < 10⁻⁶.
+
+**Key findings**:
+- Signal is present from T-8h (accuracy nearly identical to T-1h across all cities)
+- Drift is not a subtype of the model-update effect — accuracy is stable from first hours of the day
+- Mean drift of correct bracket: $0.536 vs incorrect: -$0.046 (15-20x spread+friction)
+- Drift direction accuracy crosses coastal, continental, tropical, and transition climate regimes
+- KPHX (desert) weakest at 41.9% — still 2.5x random
+
+**Research deliverables**:
+- Brief: `reports/research/pre_event_price_drift/research_brief.md` (20 sources)
+- Source register: `reports/research/pre_event_price_drift/source_register.md` (20 sources)
+- Analysis report: `reports/research/pre_event_price_drift/analysis_report.md`
+- KLAX script: `scripts/research/pre_event_price_drift_analysis.py`
+- Multi-city script: `scripts/research/pre_event_drift_multi_city.py`
+- Results: `reports/research/pre_event_price_drift/pre_event_drift_multi_city_results.csv`
+
+**Prior repo artifacts consulted**: 8 files (see research_brief.md)
+
+**Source register**: 20 substantive sources (exceeds 15 minimum). 6 mechanism/meteorology/microstructure sources. 5 challenging/complicating.
+
+**Validation**: 10-city cross-validation across 1,187-1,432 events per city, binomial test vs 1/6 chance, all horizons independently tested.
 
 ### Individual Model Component Analysis (New Direction) — COMPLETED 2026-07-07
 

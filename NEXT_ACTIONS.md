@@ -39,7 +39,10 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
-|### Multi-City Volatility Curve Trade Expansion
+|### Individual Model Component Analysis for Ensemble Skill
+**[COMPLETED 2026-07-07]** New Direction — tested whether equal-weight ensemble (model_mean) is suboptimal vs per-city best-model selection. GFS dominates 10/13 cities (avg improvement +0.29°F, p<0.10 in 12/13). ECMWF IFS is the WORST model for 7/13 CONUS cities — despite higher resolution. Production Ridge coefficients already handle GFS dominance (KLAX: 97% GFS weight). Direction CLOSED — no production changes needed. See `reports/research/individual_model_skill_analysis/`.
+
+### Multi-City Volatility Curve Trade Expansion
 **[COMPLETED 2026-07-07]** 19-city replication of the Buy R1, Sell R3+ volatility curve trade. Sigma overpricing confirmed in 14/19 cities. HOU significant at trade PnL level (Sharpe +3.26, p=0.046). 5-city coastal/desert cluster averages +0.92 maker Sharpe. Continental cities show no overpricing — clear climate regime pattern. See `reports/research/volatility_curve_multi_city/`.
 
 ### Cross-Strategy Calibration & Ranking
@@ -100,3 +103,5 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 4. **KPHL/KORD/KDEN ensemble improvement** — All 3 confirmed structurally hard. KDEN partially redeemable with wind-direction correction.
 5. **Empty/superseded folders** — never started or superseded by active strategies.
 6. **Precipitation markets (Edge A + Phase 2)** — Edge A FALSIFIED (GFS vs market no tradeable signal). Phase 2 PARTIALLY SUPPORTED (18.2% overpricing, N=33) but single-market (KXRAINNYC only daily rain market). Monthly markets use threshold brackets — different structure. Full precipitation arc complete.
+7. **Individual model component analysis / per-model weighting search** — COMPLETED AND CLOSED 2026-07-07. GFS beats ensemble in 12/13 cities. Production Ridge already handles this optimally. No further work on equal-weight ensemble improvement.
+8. **ECMWF IFS for CONUS temperature prediction** — SYSTEMATICALLY WORSE than GFS for 7/13 CONUS cities. Despite higher resolution (9km vs 13km), ECMWF underperforms GFS for US temperature. Do not increase ECMWF weight in the ensemble.

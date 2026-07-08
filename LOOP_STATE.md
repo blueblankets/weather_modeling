@@ -1,14 +1,43 @@
 # Loop State
 
-Date: 2026-07-08 (update — Model-Specific Market Assimilation Analysis Completed)
+Date: 2026-07-08 (update — Mu_k Estimation Method Comparison Completed)
 
-## Loop Control Guardrail
+|## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
 
-### Model-Specific Market Assimilation (New Direction) — COMPLETED 2026-07-08
+### Mu_k Estimation Method Comparison (New Direction) — COMPLETED 2026-07-08
+
+**Mode**: New Direction — Compare 5 methods for estimating market-implied temperature (mu_k) from Kalshi KXHIGH bracket prices and test whether a multi-bracket approach changes the Section C gate assessment.
+
+**Result**: **PARTIALLY CONFIRMED.** Probability-weighted mean mu_k IS a material improvement over the current highest-midpoint baseline (1.6% mean MAE reduction, 5/10 cities improve). However, ALL 10 cities still pass the Section C gate regardless of method — the ensemble advantage is robust to mu_k estimation method.
+
+**Key findings**:
+- **PW Mean wins**: Best method for 5/10 cities. Reduces market MAE by 1-12% vs baseline. Most reliable multi-bracket approach.
+- **KHOU gate status improves**: With pw_mean, ensemble advantage shifts from -0.030F (baseline) to +0.025F (pw_mean) — now passes by a wider margin.
+- **KDCA**: Volume-weighted method reduces market MAE by 12% (1.912F → 1.682F) — worth investigating why volume helps KDCA specifically.
+- **CDF Interpolation FAILS**: 10x worse than baseline (MAE=5.01F). 6-bracket resolution (5°F intervals) is too coarse for CDF fitting.
+- **Gaussian Fitting FAILS**: MAE=7.04F, worse than all other methods. Likelihood surface is multi-modal with only 6 data points.
+- **Method concordance**: PW Mean and baseline agree within 1°F 80.9% of the time. Mean diff=0.649F, max diff=3.359F.
+- **Volume-weighted**: 42.5% within 1°F of baseline — picks different bracket 57.5% of the time (often volume from stale OTM quotes).
+
+**Integration impact**:
+- GFS vs market disagreement signal trigger rate changes for ~19% of events (mu_k shifts >1°F that often).
+- EV pipeline (uses ensemble mu, not market mu_k) — unaffected.
+- Live signal monitoring — would see 19% of events change discrepancy magnitude.
+
+**Recommendation**: Switch the default mu_k estimation to probability-weighted mean. ~20 line code change in `estimate_mu_k()` in ecmwf_backfill_and_ensemble.py and ensemble_discrepancy_signal.py.
+
+**Research deliverables**:
+- Brief: `reports/research/mu_k_estimation_improvement/research_brief.md` (16 sources)
+- Source register: `reports/research/mu_k_estimation_improvement/source_register.md` (21 sources)
+- Analysis report: `reports/research/mu_k_estimation_improvement/analysis_report.md`
+- Script: `scripts/research/mu_k_estimation_comparison.py` (534 lines)
+- Per-city results: `reports/research/mu_k_estimation_improvement/per_city_results.csv`
+- Event-level results: `reports/research/mu_k_estimation_improvement/event_level_results.csv`
+- Gate comparison: `reports/research/mu_k_estimation_improvement/gate_comparison.csv`
 
 **Mode**: New Direction — Test whether the Kalshi KXHIGH market reacts differently to temperature updates from GFS vs ICON vs GEM weather models.
 

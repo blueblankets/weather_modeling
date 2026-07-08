@@ -1,0 +1,14 @@
+{
+  "total_ev_hold_maker_pnl": 109.5,
+  "total_intraday_maker_pnl": 20.37,
+  "total_intraday_taker_pnl": -53.18,
+  "total_intraday_inside_pnl": 47.54,
+  "total_trades": 2043,
+  "intraday_maker_advantage_over_hold": -89.13,
+  "intraday_maker_win_rate_pct": 90.1,
+  "intraday_maker_wins": 1803,
+  "intraday_maker_losses": 199,
+  "n_cities_analysed": 10,
+  "n_cities_positive_intraday_maker": 9,
+  "n_cities_positive_ev_hold": 8
+}

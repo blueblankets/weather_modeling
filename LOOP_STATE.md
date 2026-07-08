@@ -1,12 +1,42 @@
 # Loop State
 
-Date: 2026-07-07 (update — EV Pipeline Historical Backtest Completed)
+Date: 2026-07-07 (update — EV Pipeline Intraday Exit Analysis Completed)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### EV Pipeline + Intraday Exit Timing (New Direction) — COMPLETED 2026-07-07
+
+**Mode**: New Direction — Test whether combining the EV pipeline's CDF-based bracket selection with T-8h→T-1h intraday exit timing (from pre-event drift strategy) produces better PnL than either standalone.
+
+**Result**: **HYPOTHESIS FALSIFIED.** The combined strategy (EV selection + T-8h→T-1h exit) produces +$20.37 maker — 81% LESS than the EV hold-to-settlement baseline (+$109.50).
+
+| Strategy | Total PnL | Avg/Trade | Win Rate |
+|----------|-----------|-----------|----------|
+| EV Hold-to-Settlement (maker) | +$109.50 | $0.0536 | 65.8% |
+| EV + Intraday Exit (maker) | +$20.37 | $0.0100 | **90.1%** |
+| EV + Intraday Exit (inside 1/3) | +$47.54 | $0.0233 | — |
+
+**Key finding**: The EV signal decays over the trading day. EV-identified brackets are cheapest at T-24h (08:00 UTC morning snapshot). By T-8h, the market has partially priced in the mispricing, reducing the remaining profit opportunity.
+
+**Important secondary findings**:
+1. **Win rate jumps to 90.1%** — intraday exit produces extremely reliable small profits but the total is smaller
+2. **KSEA improves**: -$0.65 → +$2.37 (intraday exit rescues the weak city)
+3. **KHOU improves**: -$5.45 → -$0.09 (nearly breakeven from losing)
+4. **KLAX degrades most**: +$23.38 → +$1.20 (strongest ensemble advantage loses from exiting early)
+
+**Implication**: The EV pipeline and drift strategy are separate orthogonal strategies. The EV pipeline should be traded hold-to-settlement from T-24h. The drift strategy should trade max-drift brackets with T-8h→T-1h exit. A combined portfolio can run both in parallel for diversification.
+
+**Research deliverables**:
+- Brief: `reports/research/ev_pipeline_intraday_exit/research_brief.md` (17 sources)
+- Source register: `reports/research/ev_pipeline_intraday_exit/source_register.md` (17 sources)
+- Analysis report: `reports/research/ev_pipeline_intraday_exit/analysis_report.md`
+- Combined results: `reports/research/ev_pipeline_intraday_exit/combined_results.csv`
+- Per-city results: `reports/research/ev_pipeline_intraday_exit/per_city_results.csv`
+- Script: `scripts/research/ev_pipeline_intraday_exit_analysis.py`
 
 ### EV Pipeline Historical Backtest (New Direction) — COMPLETED 2026-07-07
 

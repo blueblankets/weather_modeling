@@ -39,6 +39,9 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+### EV Pipeline + Intraday Exit Timing (New Direction)
+**[COMPLETED 2026-07-07]** Tested whether combining EV pipeline bracket selection with T-8h→T-1h intraday exit produces better PnL. **HYPOTHESIS FALSIFIED** — Combined PnL is $20.37 (81% less than EV hold-to-settlement baseline of $109.50). The EV signal decays over the day — EV-identified brackets are cheapest at T-24h and already priced in by T-8h. Key finding: EV pipeline and drift strategy identify DIFFERENT brackets and should run as separate orthogonal strategies. See `reports/research/ev_pipeline_intraday_exit/`.
+
 ### EV Pipeline Historical Backtest (New Direction)
 **[COMPLETED 2026-07-07]** Full historical backtest of the Section C EV pipeline across all 10 gate-passing cities (Jan-Jun 2026). **HYPOTHESIS CONFIRMED** — Total maker PnL: +$108.85 (2,057 trades), taker PnL: +$66.22 (2,233 trades). 8/10 cities profitable. KLAX strongest ($0.1306/trade, 74.2% WR). All 6 falsification criteria survived. The EV pipeline is validated as a tradeable strategy for KXHIGH markets. See `reports/research/ev_pipeline_backtest/`.
 

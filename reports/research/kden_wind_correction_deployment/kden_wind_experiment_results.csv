@@ -1,0 +1,5 @@
+feature_set,mae_75,bias_75,advantage_75,gate_pass_75,mae_180,bias_180,advantage_180,gate_pass_180,n_train_75,n_test_75,n_train_180,n_test_180,alpha,n_features
+BASELINE,3.101,1.226,-1.173,False,3.115,1.551,-1.187,False,657,219,696,180,8.5317,4
+WIND_ONLY,13.322,5.577,-11.394,False,12.805,2.634,-10.877,False,657,219,696,180,1000.0,9
+MODEL+WIND,2.802,1.427,-0.874,False,2.887,1.542,-0.959,False,657,219,696,180,5.2983,13
+MODEL+WIND+INTERACTION,2.78,1.457,-0.852,False,2.892,1.569,-0.964,False,657,219,696,180,3.2903,17

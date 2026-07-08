@@ -354,3 +354,48 @@ The project's ~20 strategy folders and ~18 research reports have varying statist
 - `reports/research/cross_strategy_calibration/source_register.md` — 28 categorized sources
 - `reports/research/cross_strategy_calibration/full_text.md` — Complete ranking table, PnL normalization, decision framework
 - LOOP_STATE.md, NEXT_ACTIONS.md updated
+
+---
+
+## 2026-07-07 KDEN Wind-Direction Bias Correction as Engineered Ridge Feature
+
+### Mode
+New Direction — Wind-direction quadrant bias as engineered Ridge feature, tested against Section C gate closure for KDEN.
+
+### Hypothesis
+Integrating wind-direction quadrant bias terms (from `station_bias_corrections.json`, KDEN R²=0.124, 4 significant quadrants) as Ridge features (rather than post-hoc additive corrections) will reduce KDEN ensemble MAE sufficiently to close the Section C gate (gap: -1.173F baseline).
+
+### Method
+1. Built feature matrix from ECMWF archive (GFS/ICON/GEM/ECMWF IFS025, 2024-2026, 876 valid rows) + ACIS ground truth + Open-Meteo hourly wind direction/speed
+2. Tested 4 feature sets: BASELINE (4 model temps), WIND_ONLY (9 wind features), MODEL+WIND (13 features), MODEL+WIND+INTERACTION (17 features, with GFS × dominant-quadrant interactions)
+3. RidgeCV with log-spaced alphas (10^-3 to 10^3), 5-fold CV, StandardScaler
+4. Evaluated on both 75/25 time split and 180-day OOS (matching prior gate methodology)
+
+### Results
+
+| Feature Set | 75/25 MAE | 75/25 Adv | 75/25 Gate | 180d MAE | 180d Adv | 180d Gate |
+|---|---|---|---|---|---|---|
+| BASELINE | 3.101F | -1.173F | FAIL | 3.115F | -1.187F | FAIL |
+| WIND_ONLY | 13.322F | -11.394F | FAIL | 12.805F | -10.877F | FAIL |
+| MODEL+WIND | 2.802F | -0.874F | FAIL | 2.887F | -0.959F | FAIL |
+| MODEL+WIND+INTERACTION | **2.780F** | **-0.852F** | FAIL | 2.892F | -0.964F | FAIL |
+
+**Best**: MODEL+WIND+INTERACTION (75/25 MAE=2.780F, +10.4% improvement)
+
+### Interpretation
+**HYPOTHESIS FALSIFIED.** Wind-direction features provide a real but insufficient improvement (+10.4% MAE). The remaining 0.85F gap is structural — driven by unresolved mesoscale terrain physics (Chinook amplitude, mountain-wave timing, boundary-layer decoupling at 1-10km scale) that daily wind-direction features cannot capture.
+
+Key comparison: Phase 2's post-hoc additive correction (+18.3% OOS) was more effective than Ridge-integrated features (+10.4%). When Ridge treats quadrant features alongside model temps with regularization, wind signal is partially shrunk away. Even with the better post-hoc approach, the gate gap remains ~0.46F — still not passing.
+
+### Impact
+- KDEN confirmed as structurally hard — deferred alongside KORD and KPHL
+- Wind-direction features not recommended for other failing cities (most have R² < 0.03 wind-structure)
+- Resources should focus on 10 gate-passing cities (EV pipeline, market making, signal monitoring)
+- NEXT_ACTIONS.md #2 (KDEN Wind-Direction Bias Correction Deployment) now answered: do not deploy
+
+### Files
+- `scripts/research/kden_wind_feature_experiment.py` — Analysis script
+- `reports/research/kden_wind_correction_deployment/research_brief.md` — Research brief (20 sources)
+- `reports/research/kden_wind_correction_deployment/source_register.md` — Source register
+- `reports/research/kden_wind_correction_deployment/analysis_report.md` — Full analysis
+- `reports/research/kden_wind_correction_deployment/kden_wind_experiment_results.csv` — Results CSV

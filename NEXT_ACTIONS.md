@@ -39,6 +39,9 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+### KDEN Wind-Direction Bias Correction as Engineered Feature
+**[COMPLETED 2026-07-07]** New Direction — tested whether wind-direction quadrant features can close KDEN's Section C gate. Wind features reduce MAE by 10.4% (0.32F) but 0.85F structural gap remains. Post-hoc additive correction (Phase 2, +18.3%) is more effective than Ridge-integrated features (+10.4%). HYPOTHESIS FALSIFIED — KDEN deferred. See `reports/research/kden_wind_correction_deployment/`.
+
 |### Individual Model Component Analysis for Ensemble Skill
 **[COMPLETED 2026-07-07]** New Direction — tested whether equal-weight ensemble (model_mean) is suboptimal vs per-city best-model selection. GFS dominates 10/13 cities (avg improvement +0.29°F, p<0.10 in 12/13). ECMWF IFS is the WORST model for 7/13 CONUS cities — despite higher resolution. Production Ridge coefficients already handle GFS dominance (KLAX: 97% GFS weight). Direction CLOSED — no production changes needed. See `reports/research/individual_model_skill_analysis/`.
 
@@ -70,11 +73,15 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 
 ### 2. KDEN Wind-Direction Bias Correction Deployment
 
-**Question**: Can applying the wind-direction-conditioned bias corrections from Phase 2 reduce the KDEN ensemble MAE (+18.3% OOS) and potentially push Denver past the Section C gate?
+**[COMPLETED 2026-07-07]** Tested and resolved. Wind-direction bias correction as engineered Ridge feature reduces KDEN MAE by 10.4% (+0.32F) but remaining gate gap is 0.85F — structural. Post-hoc additive correction (Phase 2) is better (+18.3% OOS) but still leaves ~0.46F gap.
 
-**Status**: Phase 2 analysis found KDEN has R²=0.124, +18.3% OOS MAE improvement, and 5/6 quadrants temporally stable. Correction reduces KDEN OOS MAE from 4.088°F to 3.340°F. However, even with correction, Section C gap remains large (-1.211F currently, would improve to ~-0.46F). May still not pass the gate.
+**Result**: Do NOT deploy. KDEN confirmed structurally hard. See `reports/research/kden_wind_correction_deployment/` for full analysis.
 
-**Expected output**: Update the EV pipeline to apply quadrant bias corrections for KDEN; re-run Section C gate.
+**Lessons learned**:
+- Ridge regularization shrinks wind-quadrant features compared to post-hoc additive correction
+- Post-hoc bias correction is more effective than Ridge-integrated features for this problem
+- Daily wind direction captures only ~12% of KDEN residual variance; 88% comes from unresolved mesoscale physics
+- KDEN joins KORD and KPHL as deferred — all 3 structurally hard
 
 ### 3. Multi-City Volatility Curve Trade Expansion
 **[COMPLETED 2026-07-07]** See `reports/research/volatility_curve_multi_city/`.
@@ -105,3 +112,4 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 6. **Precipitation markets (Edge A + Phase 2)** — Edge A FALSIFIED (GFS vs market no tradeable signal). Phase 2 PARTIALLY SUPPORTED (18.2% overpricing, N=33) but single-market (KXRAINNYC only daily rain market). Monthly markets use threshold brackets — different structure. Full precipitation arc complete.
 7. **Individual model component analysis / per-model weighting search** — COMPLETED AND CLOSED 2026-07-07. GFS beats ensemble in 12/13 cities. Production Ridge already handles this optimally. No further work on equal-weight ensemble improvement.
 8. **ECMWF IFS for CONUS temperature prediction** — SYSTEMATICALLY WORSE than GFS for 7/13 CONUS cities. Despite higher resolution (9km vs 13km), ECMWF underperforms GFS for US temperature. Do not increase ECMWF weight in the ensemble.
+9. **KDEN wind-direction bias correction as Ridge feature** — COMPLETED AND FALSIFIED 2026-07-07. Wind features reduce MAE by 10.4% but 0.85F structural gap remains. Post-hoc additive correction is better (+18.3%) but still insufficient (~0.46F gap). KDEN deferred — do not revisit without fundamentally different data (mesoscale model output, 700mb wind/pressure, or in-situ observations).

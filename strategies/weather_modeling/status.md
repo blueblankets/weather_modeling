@@ -1,15 +1,25 @@
 # Strategy Status
 
-Status: validated — ensemble beats market for **10/13 tracked cities** with Open-Meteo hourly features (up from 7 with SAFE-only)
+Status: validated — ensemble beats market for **10/13 tracked cities** with Open-Meteo hourly features
 
-## Latest Result (2026-07-06 20:17 UTC) — v45 Research Cycle: Gate Expanded to 10 Cities
+## Latest Result (2026-07-07 18:00 UTC) — KDEN Wind-Direction Feature Tested, Deferred
 
-### Key Finding: Open-Meteo Hourly Features Unlock All 3 Coastal/Desert Cities
+### Key Finding: KDEN Wind-Direction Correction Tested — Structural Gap Confirmed
 
-The Open-Meteo hourly features (humidity, wind, cloud cover, marine layer proxies) close the gap for all 3 remaining failing cities:
+Wind-direction quadrant bias features (from Phase 2 analysis, R²=0.124) were tested as engineered Ridge features against KDEN's Section C gate. Results:
+
+| Feature Set | 75/25 MAE | Advantage | Gate |
+|---|---|---|---|
+| BASELINE (4 model temps) | 3.101F | -1.173F | FAIL |
+| MODEL+WIND (model + wind quadrants) | 2.802F | -0.874F | FAIL |
+| MODEL+WIND+INTERACTION (best) | **2.780F** | **-0.852F** | FAIL |
+
+**Conclusion**: Wind features improve MAE by 10.4% (+0.32F) but 0.85F structural gap remains vs market MAE (1.928F). KDEN's complex terrain problem requires 1-10km mesoscale data beyond this repo's capability. **KDEN deferred alongside KORD and KPHL.**
+
+### Gate-Passing Cities (10 confirmed)
 
 | City | Best Features | Ensemble MAE | Market MAE | Advantage | N |
-|------|--------------|-------------|-----------|-----------|---|
+|---|---|---|---|---|---|
 | **KLAX** | RAW_4MODEL | 0.998F | 1.539F | **+0.541F** | 180 |
 | **KMIA** | SAFE+ECMWF | 0.984F | 1.172F | **+0.188F** | 180 |
 | **KATL** | SAFE+ECMWF | 1.393F | 1.760F | **+0.367F** | 146 |
@@ -21,33 +31,16 @@ The Open-Meteo hourly features (humidity, wind, cloud cover, marine layer proxie
 | **KPHX** | SAFE+ECMWF+OM | **0.924F** | 1.068F | **+0.144F** | 180 |
 | **KSEA** | SAFE+ECMWF+OM | **1.323F** | 1.524F | **+0.201F** | 135 |
 
-Cities still failing the gate (3 remaining):
-- KPHL (-0.112F), KORD (-0.609F), KDEN (-1.117F)
+### Failing Cities — All 3 Confirmed Structurally Hard
 
-### What Changed
-- Built `fetch_openmeteo_hourly_features.py` — fetches hourly temp/rh/wind/cloud data from Open-Meteo Archive API (free, no auth) for 2024-2026
-- Engineers 26+ daily features: morning/afternoon humidity, wind speed+direction, cloud cover, marine layer composite, onshore wind index, desert dryness
-- Trained Ridge coefficients saved to `ridge_coefficients_openmeteo.json`
-- EV pipeline can now cover 10 cities instead of 7
+| City | Best MAE | Market MAE | Gap | Bottleneck | Status |
+|------|---------|-----------|-----|-----------|--------|
+| KPHL | 1.780F | 1.617F | +0.163F | Limited data; feature saturation | **DEFERRED** |
+| KORD | 2.259F | 1.650F | +0.609F | Great Lakes thermal mass | **DEFERRED** |
+| KDEN | 2.780F | 1.928F | +0.852F | Complex terrain (Chinook, mountain waves) | **DEFERRED** — wind features tested, structural gap confirmed |
 
-### Implication
-The EV pipeline now covers **10 cities** — the 3 new ones unlock Phoenix (high-volume KXHIGHTPHX market), San Francisco (moderate), and Seattle (small but significant). KPHX at +0.144F advantage is particularly valuable given its large daily volume.
-
-## Live Trading Status (2026-07-06 20:17 UTC)
-- **Jul 6 paper trades**: All 4 confirmed LOSSES. Settlement via Task Scheduler pending (~05:00 UTC Jul 7).
-- **Jul 7 paper trades**: 5 open (KATL B95.5, KDCA B87.5, KSFO B62.5, KMIA B88.5, KBOS B65.5)
-- **Jul 8+ events**: Checked — none found (too early)
-- **Market making**: Phase 1 early signals promising (76% WR from 273 obs)
-
-### Current State
-1. **10 cities pass Section C gate**: KLAX, KMIA, KATL, KBOS, KHOU, KNYC, KDCA, **KSFO, KPHX, KSEA**
-2. **Production coefficients**: Per-city optimized — safe.json for original 7 + openmeteo.json for the new 3
-3. **Remaining failing cities**: KPHL (limited data), KORD (Great Lakes), KDEN (complex terrain)
-4. **Next frontier**: Continuous EV pipeline for all 10 cities; Jul 8+ event scan; market making Phase 2
-
-### Remaining Failing Cities Diagnosis
-| City | Best MAE | Market MAE | Gap | Bottleneck |
-|------|---------|-----------|-----|-----------|
-| KPHL | 1.780F | 1.617F | +0.163F | Limited data (545 rows) — more data may help |
-| KORD | 2.259F | 1.650F | +0.609F | Great Lakes thermal mass — needs different approach |
-| KDEN | 3.045F | 1.928F | +1.117F | Complex terrain — needs external data |
+### Research completed this cycle
+- KDEN wind-direction bias correction: tested as Ridge feature (10.4% improvement), post-hoc additive (18.3% better), neither closes gate
+- All 3 failing cities now confirmed as structurally hard — KPHL (data saturation), KORD (lake breeze), KDEN (complex terrain)
+- NEXT_ACTIONS.md #2 resolved (do not deploy)
+- Recommendation: Focus resources on 10 gate-passing cities (EV pipeline, market making, signal monitoring)

@@ -511,4 +511,53 @@ The 3 previously "structurally hard" cities (KPHL, KORD, KDEN) were NOT fundamen
 - `reports/research/hrrr_ensemble_integration/gate_comparison.csv` — Section C gate comparison
 - `reports/research/hrrr_ensemble_integration/hrrr_data_raw.csv` — Raw HRRR daily max temps
 - `strategies/weather_modeling/section_c_gate_results.csv` — Updated with 13/13 pass
-- `strategies/weather_modeling/status.md` — Updated strategy status
+|- `strategies/weather_modeling/status.md` — Updated strategy status
+|
+|---
+|
+|## 2026-07-08 Regime-Aware Weighted Ensemble (New Direction)
+|
+|### Mode
+|New Direction — First-ever test of weather-regime-conditioned ensemble weighting for Kalshi daily max temperature prediction.
+|
+|### Hypothesis
+|A regime-aware weighted ensemble — where individual NWP model weights vary by weather regime (model spread, model disagreement, season, temperature anomaly) — will achieve lower temperature MAE than the static per-city Ridge ensemble across at least 8 of 13 KXHIGH cities.
+|
+|### Approach
+|1. Built merged 5-model dataset (GFS/ICON/GEM/ECMWF/HRRR) + ACIS ground truth for all 13 cities
+|2. Engineered 6 regime features from forecast data only (model spread, model_range, gfs_icon_diff, season, n_models, ensemble_mean_f)
+|3. Tested 6 regime-aware methods against static Ridge baseline:
+|   - **Spread Regime (3-bin)**: Separate Ridge per model spread bin
+|   - **Season Regime (4-season)**: Separate Ridge per meteorological season
+|   - **Temperature Regime (3-bin)**: Separate Ridge per cold/normal/hot temp bin
+|   - **Disagreement Regime (2-bin)**: Separate Ridge per high/low model_range
+|   - **K-Means Clustering (k=3, k=4)**: Soft-weighted ensemble of cluster-specific Ridges
+|4. Evaluated on 180-day OOS test split per city (same methodology as Section C gate)
+|
+|### Results
+|**HYPOTHESIS REJECTED.** None of the 6 regime-aware methods achieves consistent MAE improvement across 8+ cities.
+|
+|| Method | Wins | Losses | Win% | Best City | Best Δ |
+||--------|------|--------|------|-----------|-------|
+|| Spread Regime | 3/13 | 9 | 23% | LAX | +0.056°F (+5.4%) |
+|| Season Regime | 3/13 | 9 | 23% | KHOU | +0.174°F (+9.6%) |
+|| Temperature Regime | 3/13 | 7 | 23% | KPHL | +0.176°F (+9.0%) |
+|| Disagreement Regime | 5/13 | 7 | 38% | KSFO | +0.081°F (+3.6%) |
+|| K-Means (k=3) | 3/13 | 5 | 23% | KPHL | +0.083°F (+4.3%) |
+|| K-Means (k=4) | 3/13 | 9 | 23% | KDCA | +0.054°F (+2.9%) |
+|
+|### Key Findings
+|1. **Disagreement Regime** (model_range split) is the best method at 38% win rate. Cities where it helps are coastal/complex-terrain cities (LAX, KDEN, KSEA, KPHX, KSFO) where model disagreement carries information about which model to trust.
+|2. **Static Ridge is hard to beat** because it already captures regime information implicitly through per-model weights. When different models excel in different regimes, Ridge learns this automatically.
+|3. **Small training data per regime** (split 729 train days into 3-4 bins → ~180-240 per bin) makes sub-population Ridge models more unstable.
+|4. Even for cities where regime methods help, the improvement is marginal (+0.04-0.18°F, or +1-9% MAE reduction) compared to Section C gate advantage (+0.4-0.8°F).
+|
+|### Recommendation
+|Do NOT pursue regime-aware ensemble weighting further. The static per-city Ridge ensemble is robust and well-calibrated. For ensemble improvement, pursue new data sources (additional NWP models) or probabilistic calibration of ensemble spread.
+|
+|### Files
+|- `scripts/research/regime_aware_weighted_ensemble.py` — Analysis script
+|- `reports/research/regime_aware_weighted_ensemble/research_brief.md` — Research brief (22 sources)
+|- `reports/research/regime_aware_weighted_ensemble/source_register.md` — Source register
+|- `reports/research/regime_aware_weighted_ensemble/regime_ensemble_results.csv` — Per-city results
+|- `reports/research/regime_aware_weighted_ensemble/analysis_report.md` — Full analysis report

@@ -26,7 +26,8 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
-### Diurnal Range Arbitrage (New Direction)
+### Regime-Aware Weighted Ensemble (New Direction)
+**[COMPLETED 2026-07-08]** Tested whether regime-conditioned ensemble weighting (spread, season, temperature anomaly, model disagreement, and k-means clustering) improves MAE over static Ridge across 13 cities. **HYPOTHESIS REJECTED** — best method (Disagreement Regime) wins only 5/13 cities (38%), far below the 8/13 threshold. Improvement even for winning cities is marginal (+0.04-0.18°F vs Section C advantage of 0.4-0.8°F). Static Ridge already captures regime information implicitly. **Recommendation**: Do not pursue regime-aware ensemble further. See `reports/research/regime_aware_weighted_ensemble/analysis_report.md`.
 **[COMPLETED 2026-07-08]** Tested cross-market joint diurnal range hypothesis using hourly ensemble forecasts (GFS+ICON) for both daily max and min temperatures across 3 cities with KXLOWT T-24h data. **BREAKTHROUGH discovery: Hourly ensemble min-temp Section C gate PASSES for ALL 3 KXLOWT cities** (KMDW: 1.42F vs 2.53F market, KSFO: 0.72F vs 1.98F, KLAX: 1.84F vs 2.41F). Prior 0/3 failure was an artifact of using max-temp-trained Ridge for min-temp. **Cross-market diurnal range strategy REJECTED** — range delta is dominated by ensemble bias, not market mispricing. Chicago KXHIGH +$14.23 from existing EV signal, not range filter. Hourly ensemble data (20 stations, 912 days) is a new reusable asset. See `strategies/diurnal_range_arbitrage/analysis_report.md`.
 
 ### Online CDF Recalibration: Spread-Conditional Sigma + Rolling Bias Correction (New Direction)

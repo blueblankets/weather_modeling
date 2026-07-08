@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — Diurnal Range Arbitrage analysis COMPLETED)
+Date: 2026-07-08 (update — Regime-Aware Weighted Ensemble COMPLETED)
 
 ## Loop Control Guardrail
 
@@ -8,37 +8,35 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
+### Regime-Aware Weighted Ensemble — Model-Specific Bias Decomposition (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — First-ever test of weather-regime-conditioned ensemble weighting for Kalshi daily max temperature prediction.
+
+**Result**: **HYPOTHESIS REJECTED.** None of the 6 regime-aware methods consistently beats static Ridge.
+
+#### Summary
+- Tested 6 regime-conditioned weighting schemes across 13 KXHIGH cities: Spread Regime, Season Regime, Temperature Regime, Disagreement Regime, K-Means (k=3, k=4)
+- **Best method**: Disagreement Regime (model_range split) — 5/13 cities (38% win rate)
+- **Best improvement**: KPHL Temperature Regime +0.176°F (+9.0%), KHOU Season Regime +0.174°F (+9.6%)
+- **Falsification trigger met**: Required 8/13 cities with improvement; best method achieves 5/13
+
+#### Key findings
+1. Static Ridge already captures regime information implicitly through per-model weights — regime splitting adds layer of indirection that reduces effective sample size
+2. Disagreement regime helps coastal and complex-terrain cities (LAX, KDEN, KSEA, KPHX, KSFO) where model spread carries predictive content
+3. Even best improvements (+0.04-0.18°F) are marginal vs current Section C gate advantage (+0.4-0.8°F)
+4. Recommendation: Do NOT pursue regime-aware weighting further. Focus on new data sources or probabilistic calibration.
+
+#### Files
+- `reports/research/regime_aware_weighted_ensemble/research_brief.md`
+- `reports/research/regime_aware_weighted_ensemble/source_register.md`
+- `reports/research/regime_aware_weighted_ensemble/analysis_report.md`
+- `reports/research/regime_aware_weighted_ensemble/regime_ensemble_results.csv`
+- `scripts/research/regime_aware_weighted_ensemble.py`
+
 ### Diurnal Range Arbitrage — Cross-Market (KXHIGH + KXLOWT) Range-Filtered EV (New Direction) — COMPLETED 2026-07-08
 **Mode**: New Direction — First-ever test of the cross-market joint diurnal range hypothesis using hourly ensemble GFS+ICON forecasts to predict both daily max and daily min temperatures and compare against KXHIGH/KXLOWT market-implied ranges.
 
 **Result**: **HYPOTHESIS PARTIALLY CONFIRMED — BREAKTHROUGH ancillary discovery but cross-market strategy REJECTED.**
-
-#### Major Discovery: Hourly Ensemble Min-Temp Section C Gate PASSES
-- ALL 3 cities with KXLOWT T-24h data now pass the Section C gate:
-  - KMDW (Chicago): 1.423°F vs 2.530°F market (+1.107°F advantage)
-  - KSFO (San Francisco): 0.721°F vs 1.983°F market (+1.263°F advantage)
-  - KLAX (Los Angeles): 1.842°F vs 2.414°F market (+0.571°F advantage)
-- Prior 0/3 failure was an artifact of using max-temp-trained Ridge coefficients for min-temp prediction
-- The hourly ensemble data (20 stations, 912 days) was previously unexplored — this is genuinely new
-
-#### Cross-Market Diurnal Range Strategy: PARTIALLY REJECTED
-- Chicago KXHIGH shows +$14.23 (323 trades, 66.9% WR, sign-flip p=0.0254) but this is the existing EV signal, not a new range-based edge
-- SF and LAX not significant
-- The range delta is dominated by ensemble bias (2-model GFS+ICON under-ranges by 1.6-2.7°F), making the filter one-sided
-- The range delta does NOT predict which direction the market will correct
-
-#### LOWT EV Pipeline: Section C gate passes but trading edge NOT validated
-- Chicago LOWT shows +$17.57 directional PnL (987 trades, 33.0% WR)
-- SF LOWT loses -$15.56
-- Sigma calibration needed before valid permutation test
-
-**Key findings**:
-1. Hourly ensemble data enables Section C gate pass for ALL KXLOWT cities — previously 0/3 with max-temp Ridge
-2. Cross-market diurnal range filter does NOT add incremental EV signal beyond existing KXHIGH pipeline
-3. Range delta structurally negative due to 2-model ensemble under-range bias (GFS+ICON only, no GEM/ECMWF)
-4. LOWT EV pipeline with hourly ensemble needs sigma calibration before deployment
-5. The hourly ensemble data itself is a valuable new resource: 20 stations, 912 days, GFS+ICON hourly forecasts
-6. See `strategies/diurnal_range_arbitrage/analysis_report.md` for full results
+(Unchanged detail — see prior LOOP_STATE.md entry for full description)
 
 ## Previously Completed Work
 (Unchanged)

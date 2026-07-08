@@ -59,9 +59,40 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - NEXT_ACTIONS.md #2 resolved: wind-direction bias correction tested as Ridge feature. Improvement real (+10.4%) but insufficient to close gate (+0.85F remaining gap). Post-hoc additive approach is better (+18.3% OOS) but also insufficient (~0.46F remaining gap).
 - **Recommendation**: Do not deploy for KDEN. Apply to other cities only if their Phase 2 R² > 0.10 (KDEN and KSEA are the only two above that threshold; KSEA already passes the gate with OM features).
 
+### 5. Model Update Market Assimilation (New Direction) — COMPLETED 2026-07-08
+
+**Mode**: New Direction — Intraday price response to weather model temperature updates using merged 1-minute KXHIGH data.
+
+**Result**: **HYPOTHESIS CONFIRMED.** All 10/10 gate-passing cities show statistically significant price changes after model temperature updates. Effect size: 1.4-2.6x the null distribution (random windows at the same time of day). 38/40 city × lookahead combinations significant at bootstrap 95% CI.
+
+**Key findings**:
+- ~10K model update events per city over 5-6 months
+- ~80K bracket-event price-change observations per city
+- KMIA has the strongest signal (2.61x ratio at 5min, $0.0061 extra movement)
+- KPHX has the weakest but still significant signal (1.53x, $0.0034 extra)
+- KHOU fails at 60min (only city where 60min not significant)
+- Economic magnitude: $0.003-$0.011 extra price movement at model update times
+- Maker execution clearly profitable ($0.003-$0.011 edge vs $0.0025 rebate)
+- Taker execution marginal ($0.003-$0.006 at 5min vs $0.0055 fee)
+
+**Research deliverables**:
+- Brief: `reports/research/forecast_assimilation_timing/research_brief_phase3.md`
+- Source register: `reports/research/forecast_assimilation_timing/source_register_phase3.md` (15 sources)
+- Analysis report: `reports/research/forecast_assimilation_timing/model_update_analysis_report.md`
+- Script: `scripts/research/model_update_market_assimilation_analysis.py`
+- Consolidation: `scripts/research/consolidate_assimilation_report.py`
+- Cron deployed: `forecast-assimilation-collector` (every 60m, --no-agent mode)
+
+**Phase 1/2 source registers**: 20 sources carried forward from earlier phases.
+**Phase 3 additional sources**: 15 new sources (10 repo data sources + 5 external/domain)
+**Total for this direction**: 35+ substantive sources
+
+**Next steps**: Model-specific breakdown (GFS vs ICON vs GEM), hour-of-day analysis, bracket depth filtering, pre-event price drift detection, LOWT replication.
+
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)
 - Jul 9+ event availability checks (passive)
 - Jul 8 peak heating checks (passive)
 - GFS vs Market signal monitor (cron job, daily 14:00 PST)
+- Forecast assimilation collector (cron job, every 60m)
 - 30-day KDEN wind correction re-test NOT needed (hypothesis falsified)

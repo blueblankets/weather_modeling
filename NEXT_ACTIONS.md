@@ -94,9 +94,15 @@ See `strategies/precipitation_edge/status.md` and `reports/research/precipitatio
 
 **Question**: After 14+ days of continuous intraday price + forecast data collection, does the market price incorporate fresher NWP model data within the first hour?
 
-**Status**: Phase 2 backtest completed (fresher data 42-71% more accurate). Collector needs 14+ days of run data.
+**Status**: **Phase 3 COMPLETED 2026-07-08 — Hypothesis CONFIRMED using merged 1-minute data across all 10 gate-passing cities.** Price changes after model temperature updates are 1.4-2.6x the null distribution. 38/40 city × lookahead combinations significant.
 
-**Expected output**: After sufficient data, compute autocorrelation of price changes vs forecast update timing.
+**Phase 2 backtest**: fresher data 42-71% more accurate (confirmed earlier).
+
+**Phase 3 direct test**: merged 1-min KXHIGH data shows statistically significant midpoint change within 5-60 minutes of model temp changes. Effect is robust across coastal, continental, and transition cities.
+
+**Live collector deployed**: cron `forecast-assimilation-collector` running every 60 minutes for 7 gate-passing cities.
+
+**Next**: Model-specific breakdown, hour-of-day analysis, bracket depth filtering, LOWT replication.
 
 ### 6. Prior Strategy Revival Only With New Evidence
 

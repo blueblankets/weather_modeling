@@ -1,20 +1,39 @@
 # Strategy Status
 
-Status: validated — ensemble beats market for **10/13 tracked cities** with Open-Meteo hourly features
+Status: validated — EV pipeline backtested, historical PnL confirmed (+$108.85 maker)
 
-## Latest Result (2026-07-07 18:00 UTC) — KDEN Wind-Direction Feature Tested, Deferred
+## Latest Result (2026-07-07) — EV Pipeline Historical Backtest CONFIRMED
 
-### Key Finding: KDEN Wind-Direction Correction Tested — Structural Gap Confirmed
+### Key Finding: The EV Pipeline Produces Profitable Trades
 
-Wind-direction quadrant bias features (from Phase 2 analysis, R²=0.124) were tested as engineered Ridge features against KDEN's Section C gate. Results:
+Full historical backtest across all 10 gate-passing cities (Jan-Jun 2026):
 
-| Feature Set | 75/25 MAE | Advantage | Gate |
-|---|---|---|---|
-| BASELINE (4 model temps) | 3.101F | -1.173F | FAIL |
-| MODEL+WIND (model + wind quadrants) | 2.802F | -0.874F | FAIL |
-| MODEL+WIND+INTERACTION (best) | **2.780F** | **-0.852F** | FAIL |
+| Execution | Total PnL | Trades | Avg/Trade |
+|-----------|-----------|--------|-----------|
+| Maker (midpoint + rebate) | **+$108.85** | 2,057 | $0.0529 |
+| Taker (hit bid / lift ask + fee) | **+$66.22** | 2,233 | $0.0297 |
+| Inside (1/3 spread + rebate) | **+$122.54** | 2,057 | $0.0596 |
 
-**Conclusion**: Wind features improve MAE by 10.4% (+0.32F) but 0.85F structural gap remains vs market MAE (1.928F). KDEN's complex terrain problem requires 1-10km mesoscale data beyond this repo's capability. **KDEN deferred alongside KORD and KPHL.**
+**8/10 cities positive** (maker):
+- KLAX: +$23.38 ($0.1306/trade, 74.2% WR) ← strongest
+- KBOS: +$17.35 ($0.0890/trade)
+- KATL: +$16.42 ($0.0782/trade)
+- KDCA: +$13.91 ($0.0592/trade)
+- KNYC: +$12.87 ($0.0480/trade)
+- KPHX: +$11.73 ($0.1096/trade)
+- KMIA: +$10.71 ($0.0530/trade)
+- KSFO: +$8.61 ($0.0404/trade)
+- KHOU: -$5.48 (-$0.0248/trade) ← only loser (smallest ensemble advantage)
+- KSEA: -$0.65 (-$0.0029/trade) ← near break-even (needs OM features)
+
+See `reports/research/ev_pipeline_backtest/analysis_report.md` for full details.
+
+### Implications
+1. **EV pipeline is validated as a tradeable strategy** — not just a forecast tool
+2. **Both taker and maker execution profitable** — the signal is strong enough to overcome fees
+3. **KLAX and KPHX are the best targets** for live deployment
+4. **KHOU and KSEA should be excluded** until ensemble predictions improve
+5. **8/10 cities working** provides strong diversification
 
 ### Gate-Passing Cities (10 confirmed)
 

@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-07 (update — Pre-Event Drift Trading PnL Simulation Completed)
+Date: 2026-07-07 (update — EV Pipeline Historical Backtest Completed)
 
 ## Loop Control Guardrail
 
@@ -8,7 +8,37 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### Pre-Event Drift Trading Strategy — PnL Simulation (New Direction) — COMPLETED 2026-07-07
+### EV Pipeline Historical Backtest (New Direction) — COMPLETED 2026-07-07
+
+**Mode**: New Direction — Test whether the Section C EV pipeline produces actual trading profit when run on historical data with realistic execution across all 10 gate-passing cities.
+
+**Result**: **HYPOTHESIS CONFIRMED.** The EV pipeline produces positive net PnL with both taker AND maker execution.
+
+| Execution | Total PnL | Trades | Avg/Trade |
+|-----------|-----------|--------|-----------|
+| Maker (midpoint + rebate) | **+$108.85** | 2,057 | $0.0529 |
+| Taker (hit bid / lift ask + fee) | **+$66.22** | 2,233 | $0.0297 |
+| Inside (1/3 spread + rebate) | **+$122.54** | 2,057 | $0.0596 |
+
+**Why it works**: The 4-model Ridge ensemble beats the market's implied temperature MAE for 8/10 cities. The CDF-based bracket probability estimates are well-calibrated. The market systematically misprices brackets relative to the ensemble distribution. Both maker (~0.25¢ rebate) and taker (~0.55¢ fee) execution produce profit — the signal is strong enough to overcome transaction costs.
+
+**8/10 cities positive** (maker): KLAX (+$23.38), KBOS (+$17.35), KATL (+$16.42), KDCA (+$13.91), KNYC (+$12.87), KPHX (+$11.73), KMIA (+$10.71), KSFO (+$8.61). Only KHOU (-$5.48) and KSEA (-$0.65) lose — both have marginal ensemble advantage or use OM features not included in this simple Ridge backtest.
+
+**Strongest cities**: KLAX ($0.1306/trade, 74.2% WR) and KPHX ($0.1096/trade) — both have the largest ensemble advantages.
+
+**Optimal threshold**: |EV| >= $0.02 gives maximum total PnL ($113.77). Higher thresholds improve per-trade quality.
+
+**All 6 falsification criteria survived.** No seasonal concentration, no single-city dominance, positive at all threshold levels.
+
+**Key caveats**: Single T-24h snapshot only (no intraday timing), 100% fill rate assumed for maker, 1 contract per trade. Real-world fills may reduce total PnL by 75-85%, but taker results show the edge survives even poor fill rates.
+
+**Research deliverables**:
+- Brief: `reports/research/ev_pipeline_backtest/research_brief.md` (20 sources)
+- Source register: `reports/research/ev_pipeline_backtest/source_register.md` (20 sources)
+- Analysis report: `reports/research/ev_pipeline_backtest/analysis_report.md`
+- Full results: `reports/research/ev_pipeline_backtest/backtest_results.csv`
+- Per-city summary: `reports/research/ev_pipeline_backtest/per_city_results.csv`
+- Script: `scripts/research/ev_pipeline_historical_backtest.py`
 
 **Mode**: New Direction — Turn the confirmed pre-event price drift phenomenon (v81) into a tradeable strategy with realistic execution costs.
 

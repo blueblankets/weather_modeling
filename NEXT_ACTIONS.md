@@ -39,6 +39,13 @@ Workers must not create successor Kanban tasks. A worker should finish one coher
 
 ## Recently Completed Research
 
+### EV Pipeline Historical Backtest (New Direction)
+**[COMPLETED 2026-07-07]** Full historical backtest of the Section C EV pipeline across all 10 gate-passing cities (Jan-Jun 2026). **HYPOTHESIS CONFIRMED** — Total maker PnL: +$108.85 (2,057 trades), taker PnL: +$66.22 (2,233 trades). 8/10 cities profitable. KLAX strongest ($0.1306/trade, 74.2% WR). All 6 falsification criteria survived. The EV pipeline is validated as a tradeable strategy for KXHIGH markets. See `reports/research/ev_pipeline_backtest/`.
+
+**Key insight**: Even taker execution (paying full spread + 0.55¢ fee) is profitable — the signal is strong enough to withstand realistic execution costs.
+
+**Next steps**: Incorporate SAFE features, OM features for KSEA/KSFO, intraday exit simulation, multi-contract scaling analysis.
+
 ### Pre-Event Drift Trading Strategy — PnL Simulation (New Direction)
 **[COMPLETED 2026-07-07]** Turned the confirmed pre-event drift phenomenon (v81) into a tradeable strategy. Key finding: hold-to-settlement is NOT profitable (entry price premium kills it), but the T-8h→T-1h exit strategy with maker execution IS consistently profitable across all 10 cities: +$73.84 total, +$0.0465/trade, 1,589 trades. Drift is persistent throughout the day — the bracket that drifts up early keeps drifting up until settlement approach. See `reports/research/pre_event_drift_trading/`.
 

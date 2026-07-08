@@ -1,0 +1,14 @@
+{
+  "total_taker_pnl": 66.22,
+  "total_maker_pnl": 108.85,
+  "total_inside_pnl": 122.54,
+  "total_taker_trades": 2233,
+  "total_maker_trades": 2057,
+  "total_inside_trades": 2057,
+  "overall_win_rate_pct": 65.8,
+  "overall_wins": 5830,
+  "overall_losses": 3035,
+  "n_cities_with_trades": 10,
+  "n_cities_positive_maker": 8,
+  "total_records_analyzed": 8865
+}

@@ -1,0 +1,13 @@
+city,coastal,q4_n,non_q4_n,q4_mean_delta_mu,non_q4_mean_delta_mu,bias,t_stat,p_value,significant_05,significant_01
+KLAX,True,39,141,-5.693,-6.896,-5.693,2.067,0.0402,True,False
+KMIA,True,40,140,-4.265,-4.756,-4.265,0.984,0.3265,False,False
+KATL,False,37,109,-6.215,-6.896,-6.215,1.064,0.2891,False,False
+KBOS,True,35,110,-4.643,-7.495,-4.643,4.266,0.0,True,True
+KHOU,False,32,107,-8.989,-7.808,-8.989,-3.031,0.0029,True,True
+KNYC,True,40,140,-5.179,-6.957,-5.179,2.598,0.0102,True,False
+KDCA,False,40,124,-7.168,-6.604,-7.168,-0.892,0.3738,False,False
+KSFO,True,40,127,-4.296,-6.542,-4.296,3.934,0.0001,True,True
+KPHX,False,30,116,-7.733,-7.714,-7.733,-0.063,0.9499,False,False
+KSEA,True,41,126,-7.263,-7.502,-7.263,0.536,0.5924,False,False
+KPHL,False,41,139,-4.968,-5.975,-4.968,1.52,0.1303,False,False
+KDEN,False,44,136,-7.129,-7.598,-7.129,0.742,0.4592,False,False

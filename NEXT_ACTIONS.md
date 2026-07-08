@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### Multi-City Model Spread / Sigma Mispricing (New Direction)
+**[COMPLETED 2026-07-08]** Extended the constant-sigma hypothesis to 13 KXHIGH cities (1974 events) using robust pw_mean mu_k estimation. **Hypothesis PARTIALLY CONFIRMED with critical corrections.** Constant-sigma failure is real (pooled corr(spread, sigma_k)=0.201, 7/12 cities near-zero) but sigma_k = 1.60-1.99°F (not 2.4F). Directional bias on high-spread coastal days is POSITIVE (market too cold) — opposite the prior Gaussian-fit finding. KBOS +1.70°F (p=0.0000), KNYC +0.83°F (p=0.0021), KLAX +0.57°F (p=0.0069). Low-spread overpricing NOT confirmed. **Recommendation**: Build backtest for directional bias on KBOS/KNYC/KLAX high-spread days; do NOT trade low-spread overpricing. The prior resource notes on model_spread_uncertainty need revision. See `strategies/model_spread_sigma_mispricing/multi_city_analysis_v2/analysis_report.md`.
+
 ### LAX KXLOWT EV Pipeline Backtest (New Direction)
 **[COMPLETED 2026-07-08]** Tested the full EV pipeline on LAX KXLOWT (min temp) using T-24h prices (v93) and two ensemble configurations. **GFS+HRRR direct mean**: 212 trades, +$20.24 maker ($0.0955/trade), 14.2% WR, permutation p=0.0500 (borderline). Section C gate passes (-0.016°F). **4-model Ridge**: 228 trades, +$28.08 maker, p=0.0035, but Section C gate FAILS (MAE=3.344°F). The edge comes from structural SELL bias, not prediction skill. **Recommendation**: LAX LOWT does NOT add a strong new signal. LOWT remains a conditional overlay only. KXHIGH max-temp (13 cities, +$162.33 maker) remains the primary EV pipeline focus. See `reports/research/lax_lowt_ev_pipeline_backtest/`.
 

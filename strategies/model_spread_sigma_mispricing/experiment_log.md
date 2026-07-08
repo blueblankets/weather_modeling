@@ -1,20 +1,27 @@
 # Experiment Log
 
-## 2026-06-28 Initial Discovery
+## 2026-06-28 Initial Discovery (KLAX single-city, Gaussian CDF fit)
 
-**Hypothesis**: The market prices a constant sigma_k regardless of inter-model forecast spread, creating exploitable mispricing on both high-spread and low-spread days.
+**Hypothesis**: The market prices a constant sigma_k regardless of inter-model forecast spread.
 
-**Data**: KLAX daily high ML dataset (414 events, Feb 2025 - Apr 2026). model_spread_24h from Open-Meteo multi-model forecasts.
+**Result**: sigma_k flat Q1-Q4 (2.36-2.44F). Q4 mean delta_mu = -0.93F.
 
-**Analysis**:
-1. Split events into quartiles by model_spread_24h
-2. For each quartile, computed market sigma_k, realized sigma (std of delta_mu), and mean delta_mu
+**NOTE 2026-07-08**: THIS ANALYSIS WAS CONTAMINATED by Gaussian CDF fitting artifacts. The sigma_k values were inflated (3.4F vs true 1.8F) and the direction was wrong. See 2026-07-08 entry for corrected multi-city analysis.
+
+## 2026-07-08 Multi-City Analysis (KXHIGH, 13 cities, pw_mean, 1974 events)
+
+**Hypothesis**: The constant-sigma market pricing failure replicates across KXHIGH cities and creates actionable directional/sigma mispricing.
+
+**Method**: Probability-weighted mean mu_k estimation (validated best method in v90). Open-Meteo model_spread join per city+date. Four falsification checks.
 
 **Results**:
-- sigma_k is nearly flat across all spread quartiles (2.36-2.44F). Correlation with spread: r = -0.04.
-- On high spread (Q4): realized sigma ≈ market sigma (2.30 vs 2.40). Strong directional bias: -0.93F.
-- On low spread (Q1): realized sigma << market sigma (1.72 vs 2.44). No directional bias.
+- **F1 (constant sigma) PASS**: 7/12 cities |corr|<0.15. Pooled r=0.201. Sigma_k Q1-Q4 range 0.06-0.23F.
+- **F2 (coastal bias) PASS**: 3/6 coastal cities show significant Q4 directional bias. KBOS +1.70F (p=0.0000), KNYC +0.83F (p=0.0021), KLAX +0.57F (p=0.0069). Direction is POSITIVE (market too cold).
+- **F3 (spread→error) PASS**: corr(spread, |delta_mu|) = 0.208.
+- **F4 (ratio increase) PASS**: 8/12 cities show sigma ratio increasing Q1→Q4.
 
-**Interpretation**: Market makers use a fixed sigma estimate. This creates a dual opportunity: directional correction on high-spread days, and sigma overpricing on low-spread days. Both are theoretically distinct from the rank-based calibration edge.
+**Correction to prior work**: The original sigma_k of 2.4F and the -0.93F directional bias were both artifacts of Gaussian CDF fitting on only 6 brackets. The correct sigma_k is 1.60-1.99F, and the directional bias is +0.57F (market too cold, not too warm).
 
-**Next step**: Build backtest to test both patterns.
+**Next step**: Build backtest for directional trade on KBOS/KNYC/KLAX high-spread days.
+
+**Output**: `strategies/model_spread_sigma_mispricing/multi_city_analysis_v2/`

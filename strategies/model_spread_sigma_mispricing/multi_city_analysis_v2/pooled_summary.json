@@ -1,0 +1,13 @@
+{
+  "analysis_date": "2026-07-07 23:08",
+  "n_cities": 12,
+  "n_events": 1974,
+  "pooled_corr_spread_sigma": 0.2014,
+  "pooled_corr_spread_abs_delta": 0.2079,
+  "n_cities_constant_sigma": 7,
+  "n_significant_bias_cities": 4,
+  "n_coastal_sig_bias": 3,
+  "n_ratio_increase": 8,
+  "falsification_f1_constant_sigma": true,
+  "falsification_f2_coastal_bias": true,
+  "falsification_f3_spread_error_corr": 

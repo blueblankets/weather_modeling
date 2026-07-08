@@ -1,12 +1,26 @@
 # Loop State
 
-Date: 2026-07-08 (update — LAX KXLOWT EV Pipeline Backtest Completed)
+Date: 2026-07-08 (update — Multi-City Model Spread / Sigma Mispricing Completed)
 
 ## Loop Control Guardrail
 
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
 
 ## Completed Work
+
+### Multi-City Model Spread / Sigma Mispricing (New Direction) — COMPLETED 2026-07-08
+**Mode**: New Direction — Test whether the constant-sigma market pricing failure (previously observed in KLAX only) replicates across 13 KXHIGH cities using robust pw_mean mu_k estimation.
+
+**Result**: **HYPOTHESIS PARTIALLY CONFIRMED with critical corrections.** The constant-sigma failure is real (pooled corr(spread, sigma_k)=0.201; 7/12 cities |corr|<0.15) but the sigma is NOT flat at 2.4°F as previously claimed — it's 1.60-1.99°F with day-to-day variation. The directional bias on high-spread coastal days is POSITIVE (market too cold), not negative (market too warm), opposite the prior Gaussian-fit finding. KBOS (+1.70°F, p=0.0000), KNYC (+0.83°F, p=0.0021), KLAX (+0.57°F, p=0.0069). Low-spread overpricing NOT replicated. Model spread DOES predict |delta_mu| (r=0.208).
+
+**Key findings**:
+1. 1974 events across 12/13 KXHIGH cities analyzed
+2. sigma_k = 1.60-1.99°F (not 2.4F), CV=10-21%, near-zero correlation with spread
+3. 4 cities show significant directional bias on high-spread days (3 coastal)
+4. Direction is POSITIVE (market too cold) — trade BUY, not SELL
+5. Low-spread overpricing NOT confirmed (Q1 ratio 0.76-1.52)
+6. Prior single-city analysis was contaminated by Gaussian CDF fitting artifacts
+7. See `strategies/model_spread_sigma_mispricing/multi_city_analysis_v2/analysis_report.md`
 
 ### LAX KXLOWT EV Pipeline Backtest (New Direction) — COMPLETED 2026-07-08
 **Mode**: New Direction — Run the full EV pipeline on LAX LOWT (min temp) using T-24h prices (v93) and HRRR-enhanced ensemble, testing GFS+HRRR direct mean and 4-model Ridge.

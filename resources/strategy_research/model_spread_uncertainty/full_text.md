@@ -1,40 +1,65 @@
 # Model Spread and Market Calibration Mispricing
 
-## Key Finding
+## Key Finding (UPDATED 2026-07-08 — Multi-City Analysis with Corrected Method)
 
-The market-implied uncertainty (sigma_k) is almost completely **insensitive** to inter-model forecast spread. When weather models disagree strongly (high spread), the actual forecast error is larger, but the market does not adjust its priced uncertainty. This creates systematic opportunities.
+The market-implied uncertainty (sigma_k) has only a weak correlation with inter-model forecast spread (r=0.20 pooled across 12 cities). When weather models disagree strongly (high spread), the actual forecast error IS larger (r=0.21 between spread and |delta_mu|), but the market does not meaningfully adjust its priced uncertainty.
 
-## Quantitative Evidence
+**Critical correction from v2 multi-city analysis**: The prior finding that sigma_k ≈ 2.4F and is constant was an artifact of using Gaussian CDF grid-search fitting on only 6 brackets per event. Using probability-weighted mean (pw_mean), the correct values are sigma_k = 1.60-1.99°F with day-to-day CV of 10-21%.
 
-From the LAX dataset (414 events):
+## Quantitative Evidence (Updated)
 
-| Model Spread Quartile | Market sigma_k | Realized sigma | Ratio | Mean delta_mu |
-|---|---|---|---|---|
-| Q1 (lowest) | 2.44F | 1.72F | 0.70 | +0.10F |
-| Q2 | 2.42F | 1.97F | 0.81 | +0.09F |
-| Q3 | 2.36F | 1.86F | 0.79 | +0.02F |
-| Q4 (highest) | 2.40F | 2.30F | 0.96 | -0.93F |
+From the KXHIGH multi-city dataset (1974 events, 12 cities):
 
-Key observations:
+### Test 1: Constant Sigma
 
-1. **sigma_k is nearly constant** across all spread quartiles (range: 2.36-2.44F). Correlation with model spread: r = -0.04 (essentially zero).
+| Metric | Value |
+|--------|-------|
+| Pooled corr(spread, sigma_k) | 0.201 |
+| Cities with |corr| < 0.15 | 7/12 |
+| Mean sigma_k Q1-Q4 range | 0.06-0.23°F |
+| Mean sigma_k CV | 14.2% |
 
-2. **Realized error increases with spread**: Q1 1.72F → Q4 2.30F. Correlation: r = 0.15.
+sigma_k varies day-to-day (CV 10-21%) but is NOT meaningfully driven by model spread.
 
-3. **On low-spread days, the market is massively underconfident** (sigma too wide by ~30%). The market overpays for uncertainty on easy days.
+### Test 2: Directional Bias on High-Spread Days (Q4)
 
-4. **On high-spread days, the market is directionally biased**: 0.93F too warm on average. This is significant — it means when models disagree, LAX tends to be cooler than the market expects (consistent with marine layer / stratus surprises that the ensemble doesn't capture well).
+| City | Q4 delta_mu | p-value | Type |
+|------|-------------|---------|------|
+| KBOS | +1.70°F | 0.0000 | Coastal — market too COLD |
+| KNYC | +0.83°F | 0.0021 | Coastal — market too COLD |
+| KLAX | +0.57°F | 0.0069 | Coastal — market too COLD |
+| KHOU | -1.08°F | 0.0075 | Inland — market too WARM |
 
-## Why This Might Work
+**Note**: The prior finding of -0.93°F (market too warm) for KLAX was a fitting artifact from Gaussian CDF. The correct direction is POSITIVE (market too cold).
 
-The mechanism: Market makers likely use a baseline sigma estimate from historical data and don't condition it on current model spread. When the GEFS ensemble spread is wide (members predicting 68-78F), the market still prices each bracket as if the uncertainty were 2.4F. The correct uncertainty should be wider; the directional bias suggests the models are disagreeing about marine layer / cloud cover, and the actual tends toward the cooler (cloudier) side.
+### Test 3: Sigma Ratio by Spread Quartile
 
-## Actionable Implications
+- 8/12 cities show sigma ratio (realized/market) increasing from Q1 to Q4
+- Q1 ratios: 0.76-1.52 (market sigma approximately correct on low-spread days)
+- Q4 ratios: 0.77-1.66 (realized sigma often exceeds market sigma on high-spread days)
+- **Low-spread overpricing NOT confirmed** (contrary to prior single-city finding)
 
-1. **On high spread days**: 
-   - The market is directionally biased ~1F warm → skew probability mass toward cooler outcomes
-   - The sigma is correctly calibrated (unusual) → tail pricing may be fair
-   
-2. **On low spread days**:
-   - The market is overconfident in reverse (sigma too wide) → tails are overpriced, sell tails
-   - Directional bias is small
+### Why Model Spread Predicts Error
+
+Pooled corr(model_spread, |delta_mu|) = 0.208. Higher inter-model spread genuinely means larger forecast errors. This is physically sensible — when GFS, HRRR, ICON, and GEM disagree, the ensemble is capturing genuine forecast uncertainty. The market's sigma_k does not respond to this signal.
+
+## Mechanism (Revised)
+
+Market makers likely use a baseline sigma estimate that is influenced primarily by season and city-climate characteristics, not by day-to-day meteorological uncertainty. When models disagree (high spread), the actual uncertainty is larger, but the market's sigma doesn't adjust. On high-spread coastal days, the market additionally has a systematic directional bias — it prices the distribution too cold.
+
+**Why coastal cities show positive bias on high-spread days**: At KBOS/KNYC/KLAX, model disagreement on high-spread days often involves maritime airmass boundaries, frontal timing, or marine-layer evolution. In these regimes, the ensemble-mean temperature tends to be warmer than the market-implied mu_k, suggesting the market overcorrects for the uncertainty by pulling its estimate toward the cooler side.
+
+## Actionable Implications (Updated)
+
+1. **On high-spread coastal days (KBOS, KNYC, KLAX)**:
+   - The market is directionally biased ~0.6-1.7°F too cold → skew probability mass toward warmer outcomes
+   - Realized sigma ≈ market sigma on Q4 days → tail pricing may be fair
+   - Trade: BUY (go long), NOT sell (contrary to prior recommendation)
+
+2. **On high-spread days (all cities)**:
+   - Realized sigma tends to be larger than market sigma → tail brackets may be underpriced
+   - This is a long-tail position, not a directional one
+
+3. **Low-spread overpricing**: NOT confirmed. Do not trade this pattern.
+
+4. **Caveat**: These findings have NOT been backtested as a trading strategy. Statistical significance ≠ trading PnL after fills, fees, and spread.

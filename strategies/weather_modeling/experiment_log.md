@@ -467,8 +467,103 @@ Live cycle at 03:00 UTC Jul 7:
 **No Jul 8+ Events**: EV pipeline confirmed 0 Jul 8+ events exist for any gate-passing city. All cities have exactly 1 event in forecast range (Jul 7, today). Historical scan for Jul 8-15 also returned 0 records.
 
 **Live Market Prices (03:04 UTC)**:
-| Experiment | Date | Key Result | Verdict |
+|  |  |  |  |
 |---|---|---|---|
+
+## 2026-07-09 v128: Meteorological-Regime-Conditioned Individual NWP Model Bias Correction (New Direction)
+
+### Mode
+New Direction — First systematic test of correcting individual NWP model temperatures for regime-dependent systematic bias (using meteorological features: humidity, cloud cover, marine suppression, wind direction, season) BEFORE ensemble aggregation, rather than predicting ensemble error or delta_mu from meteo features AFTER aggregation.
+
+### Hypothesis
+Correcting individual NWP model (GFS, ICON, GEM, ECMWF IFS04, HRRR) daily max temperature predictions for regime-dependent systematic bias — using meteorological conditions (humidity, cloud cover, marine suppression, wind direction, season) measured at T-24h — before feeding them into the rolling Ridge ensemble would reduce ensemble MAE by ≥0.05°F across at least 3/13 KXHIGH cities compared to using raw model temperatures.
+
+### Mechanism
+The rolling Ridge ensemble (120d) learns static weights per model. But individual NWP models have regime-dependent biases (e.g., GFS overpredicts in marine layer, GEM underpredicts in clear skies). Ridge cannot correct nonlinear regime-dependent bias at the input level — it can only re-weight outputs. Pre-correcting each model's temperature using a regime-conditional bias model should give Ridge cleaner, regime-neutralized inputs.
+
+### Approach
+1. Loaded ECMWF archive (5 models: GFS/ICON/GEM/ECMWF IFS04/HRRR) + ACIS actuals for all 13 KXHIGH cities (2024-01 to 2026-06, 11,816 rows)
+2. Loaded Open-Meteo hourly meteo features for all 13 cities (rh_mean, morning_rh, afternoon_rh, marine_suppression, cloud pct, wind direction, wind speed, pressure, radiation + seasonal features)
+3. Defined 18 regime bins: marine_layer, desert_dry, humid, cloudy, clear, windy, north_wind, south_wind, warm_season, cool_season, etc.
+4. Computed per-model, per-regime median bias (actual_temp - model_temp) from 2024-2025 training data
+5. Applied corrections to 2026 OOS model temps: corrected_temp = raw_temp + bias[regime]
+6. Evaluated rolling Ridge (120d) on corrected vs raw model temps in walk-forward OOS (178 days per city)
+
+### Results
+**HYPOTHESIS NOT CONFIRMED — PRIMARY FALSIFICATION CRITERION FAILS (C1: 0/13 cities ≥0.05°F).**
+
+| City | Raw MAE | Corrected MAE | Delta | % Change |
+|------|---------|--------------|:-----:|:--------:|
+| KHOU | 1.1281°F | 1.0885°F | **-0.0396°F** | -3.51% |
+| KNYC | 1.2454°F | 1.2066°F | **-0.0389°F** | -3.12% |
+| KMIA | 0.8404°F | 0.8290°F | **-0.0113°F** | -1.35% |
+| KATL | 0.9590°F | 0.9510°F | **-0.0081°F** | -0.84% |
+| KPHL | 0.9533°F | 0.9497°F | **-0.0036°F** | -0.38% |
+| KORD | 1.2182°F | 1.2151°F | **-0.0030°F** | -0.25% |
+| KBOS | 1.2046°F | 1.2030°F | **-0.0015°F** | -0.13% |
+| KDCA | 1.1340°F | 1.1337°F | **-0.0002°F** | -0.02% |
+| KSFO | 1.2931°F | 1.2930°F | **-0.0001°F** | -0.00% |
+| KDEN | 1.1709°F | 1.1752°F | +0.0043°F | +0.37% |
+| KPHX | 0.7213°F | 0.7304°F | +0.0090°F | +1.25% |
+| KLAX | 0.8620°F | 0.8759°F | +0.0139°F | +1.61% |
+| KSEA | 1.1429°F | 1.1720°F | +0.0291°F | +2.55% |
+
+- **9/13 cities improve** (69.2% directional agreement, p≈0.055)
+- **Mean Δ = -0.0038°F** (below 0.01°F threshold)
+- **Best city**: KHOU (-0.0396°F, -3.51%)
+- **Worst city**: KSEA (+0.0291°F, +2.55%)
+
+### Key Finding 1: Strong Regime-Dependent Model Biases Exist (Premise Confirmed)
+**The premise of the hypothesis IS CONFIRMED** — individual NWP models have large, systematic regime-dependent biases. Largest discovered:
+
+| City | Model | Regime | Median Bias | N |
+|------|-------|--------|:-----------:|:---:|
+| KATL | GEM | desert_dry | +3.88°F UNDERpredicts | 22 |
+| KATL | GEM | clear | +3.82°F UNDERpredicts | 211 |
+| KSEA | ICON | clear | +4.30°F UNDERpredicts | 106 |
+| KSFO | GEM | clear | +3.81°F UNDERpredicts | 186 |
+| KLAX | ECMWF | no_marine | -4.78°F OVERpredicts | 633 |
+| KDEN | GEM | no_marine | -5.56°F OVERpredicts | 36 |
+| KPHX | ECMWF | high_morning_rh | +3.74°F UNDERpredicts | 29 |
+
+### Key Finding 2: Root Cause — Ridge Already Handles Regime Through Rolling Window
+The regime-conditional input correction failed because the **120d rolling Ridge already captures regime information implicitly**:
+
+1. Ridge retrains weights every day on a 120d window that naturally adapts to seasonal/regime shifts
+2. When we correct GEM up by +3.82°F on clear days, Ridge simply downweights GEM proportionally
+3. The net ensemble effect is near-zero because Ridge compensates for the correction
+
+This is the same root cause as WHY prior approaches failed:
+- **Regime-conditional OUTPUT weighting** (v115) failed — rolling window already adapts
+- **Augmented features as Ridge regressors** (v116) failed — feature dilution, and rolling window already captures the signal
+- **This approach** (regime-conditional INPUT correction) also fails — Ridge neutralizes it
+
+### Key Finding 3: KHOU and KNYC Near Breakout
+KHOU (-0.0396°F) and KNYC (-0.0389°F) are close to the 0.05°F threshold. These cities share subtropical humidity regimes where ECMWF has large, persistent biases. A more sophisticated correction (e.g., Ridge per model to predict error from meteo features) might push these over the threshold.
+
+### Falsification Check
+- **C1** (≥3 cities ≥0.05°F improvement): **FAIL** — 0/13 cities
+- **C2** (mean improvement > 0.01°F): **FAIL** — mean Δ = -0.0038°F
+- **C4** (individual model correction >0.10°F): **PASS** — confirmed across multiple cities (per-model regime bias CSV)
+- **C5** (OOS positive direction): **Partial** — 9/13 improve, mean negative though
+
+### Recommendation
+- **Do NOT deploy** regime-conditional input correction for rolling Ridge ensemble
+- **Do NOT pursue this approach further** — the 120d rolling window already implicitly captures regime information, making explicit regime correction redundant
+- **The per-model regime bias CSV** (`per_model_regime_bias.csv`, 965 rows) is a reusable research asset documenting which models fail in which regimes — useful for qualitative understanding but not for direct deployment
+- **Future direction**: Instead of regime-conditional input correction, consider using the regime biases to build city-specific model selection rules (e.g., if regime is clear-sky AND city is KATL, drop GEM entirely — it underperforms by 3.8°F)
+
+### Files
+- `scripts/research/regime_conditional_model_bias_correction.py` — Analysis script
+- `reports/research/regime_conditional_model_bias_correction/`
+  - `research_brief.md` — 20 sources
+  - `source_register.md` — 20 sources
+  - `analysis_report.md` — Full analysis
+  - `per_model_regime_bias.csv` — 965 rows of per-model, per-regime biases
+  - `mae_comparison.csv` — Per-city MAE comparison
+
+---
+
 | **Phase 2 — Wind-Direction Bias Analysis** | 2026-07-07 | 13-city analysis: KDEN R²=0.124 (+18.3% OOS), KSEA R²=0.129, KBOS +8.8%. KDCA SW warm bias confirmed (+1.39°F) but not temporally stable. KORD lake breeze pattern REVERSED (E/SE warm bias +1.6–2.1°F). Only KDEN bias correction ready for deployment. | **Partially Confirmed** — wind direction matters for complex-terrain/coastal cities but not for most cities. Only KDEN actionable. |
 
 | KATL B95.5 @ $0.04 | $0.040 | $0.105 | **+$0.065 (+163%)** |

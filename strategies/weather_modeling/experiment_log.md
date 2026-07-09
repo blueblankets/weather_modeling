@@ -981,3 +981,62 @@ Do NOT pursue quantile mapping or any distributional post-processing for the rol
 - `reports/research/quantile_mapping_calibration/qm_mae_comparison.csv`
 - `reports/research/quantile_mapping_calibration/qm_results_summary.json`
 
+
+## 2026-07-08 v119: Empirical CDF vs Gaussian CDF for EV Pipeline Bracket Selection (New Direction)
+
+### Mode
+New Direction — First systematic test of replacing the Gaussian CDF (N(μ, σ)) with an empirical CDF (ECDF) from historical rolling Ridge (120d) ensemble residuals for bracket-level EV estimation.
+
+### Hypothesis
+Replacing the Gaussian CDF (N(μ, σ)) with an empirical CDF (ECDF) derived from historical ensemble prediction errors (binned by city and predicted temperature range) changes bracket EV ranking for at least 5% of KXHIGH events, and the ECDF-based bracket selection produces higher realized PnL than Gaussian-based selection.
+
+### Approach
+1. Ran 120d rolling Ridge for all 13 KXHIGH cities to produce 10,256 daily predictions
+2. Tested residual normality per city (D'Agostino-Pearson, Shapiro-Wilk)
+3. Constructed per-city, per-temperature-bin (5°F) ECDFs from 120d rolling residuals
+4. Forked the rolling Ridge EV pipeline to compare Gaussian CDF vs ECDF bracket selection
+5. For each of 2,035 events, computed P(hit) and EV using both methods
+6. Compared bracket selection and realized maker PnL
+
+### Results
+**HYPOTHESIS CONFIRMED — ALL 3 FALSIFICATION CRITERIA PASS.**
+
+| Metric | Gaussian CDF | ECDF | Delta |
+|--------|:-----------:|:----:|:-----:|
+| Maker PnL | $119.35 | **$178.98** | **+$59.64 (+50.0%)** |
+| Tradeable events | 913 | 913 | — |
+| Different bracket selection | — | 451 (49.4%) | **451** |
+
+Breakout cities: KPHL +$13.19 (+170.7%), KLAX +$10.46 (+94.9%), KMIA +$8.57 (+131.6%), KPHX +$6.75 (+116.7%).
+
+**12/13 cities improve.** Only KORD degrades (-$3.20, -18.6%).
+
+### Key Findings
+1. **ALL 13 cities have statistically significant non-normal residuals** — contradicting the v118 informal assessment. KDEN excess kurtosis = 46.25, KSEA = 15.20, KLAX = 9.99.
+2. **ECDF changes bracket selection for 49.4% of tradeable events** — the Gaussian assumption was systematically biasing bracket selection.
+3. **First EVER successful non-input change to the rolling Ridge EV pipeline.** All prior post-processing attempts (QM, augmented features, spread-conditional sigma) failed. ECDF works because it directly models the empirically observed non-normal error distribution.
+4. **Zero-cost improvement**: uses existing residuals (no API calls), no retraining needed.
+
+### Falsification Check
+- F1 (Residual non-normality for ≥3 cities): **PASS** — 13/13 cities
+- F2 (ECDF changes bracket selection for ≥5%): **PASS** — 49.4%
+- F3 (ECDF PnL improvement > +$5): **PASS** — +$59.64
+
+### Recommendation
+- **DEPLOY** ECDF-based CDF in EV pipeline. Estimated PnL increase: +$59.64 (+50.0%)
+- **KORD fallback**: Keep Gaussian CDF for KORD (or broaden temperature bins)
+- **Rebuild ECDF periodically** (monthly/quarterly) as model error distributions drift
+
+### Files
+- `scripts/research/ecdf_cdf_ev_comparison.py` — Analysis script
+- `reports/research/ecdf_cdf_ev_comparison/research_brief.md` (18 sources)
+- `reports/research/ecdf_cdf_ev_comparison/source_register.md` (18 sources)
+- `reports/research/ecdf_cdf_ev_comparison/analysis_report.md` — Full analysis
+- `reports/research/ecdf_cdf_ev_comparison/normality_test_results.csv` — Per-city normality tests
+- `reports/research/ecdf_cdf_ev_comparison/ecdf_vs_gaussian_results.csv` — Full per-event comparison
+- `reports/research/ecdf_cdf_ev_comparison/ranking_changes.csv` — Events where bracket selection differed
+- `reports/research/ecdf_cdf_ev_comparison/per_city_comparison.csv` — Per-city PnL breakdown
+- `reports/research/ecdf_cdf_ev_comparison/comparison_summary.json` — JSON summary
+
+---
+

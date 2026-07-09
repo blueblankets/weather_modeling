@@ -1,0 +1,20 @@
+{
+  "hypothesis": "ECDF-based CDF bracket selection produces different and better PnL than Gaussian CDF",
+  "mode": "New Direction",
+  "date": "2026-07-08 18:38",
+  "rolling_window_days": 120,
+  "metrics": {
+    "total_events": 2035,
+    "n_tradeable": 913,
+    "diff_bracket_total": 981,
+    "diff_bracket_tradeable": 451,
+    "change_rate_tradeable_pct": 49.4,
+    "gauss_total_pnl": 119.35,
+    "ecdf_total_pnl": 178.98,
+    "pnl_diff": 59.64,
+    "pnl_diff_pct": 49.97
+  },
+  "non_normal_cities": 13,
+  "total_cities_normality_tested": 13,
+  "total_ecdf_bins": 149
+}

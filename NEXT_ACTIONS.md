@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### v119: Empirical CDF vs Gaussian CDF for EV Pipeline Bracket Selection (New Direction)
+**[COMPLETED 2026-07-08]** First systematic test of replacing the Gaussian CDF (N(mu, sigma)) with an empirical CDF (ECDF) from historical ensemble residuals for bracket-level EV estimation in the rolling Ridge (120d) EV pipeline across all 13 KXHIGH cities. **HYPOTHESIS CONFIRMED — ALL 3 FALSIFICATION CRITERIA PASS.** ECDF changes bracket selection for 49.4% of tradeable events vs Gaussian CDF (far above 5% threshold). ECDF PnL: $178.98 vs Gaussian $119.35 = +$59.64 (+50.0%). 12/13 cities improve; only KORD degrades (-$3.20). Breakout cities: KPHL +$13.19 (+170.7%), KLAX +$10.46 (+94.9%), KMIA +$8.57 (+131.6%), KPHX +$6.75 (+116.7%). **Root cause**: ALL 13 cities have statistically significant non-normal residuals (KDEN excess kurtosis=46.25, KSEA=15.20). Gaussian CDF systematically mis-prices bracket probabilities for these asymmetric/heavy-tailed error distributions. ECDF captures non-Gaussian structure natively. **This is the first EVER successful non-input change to the rolling Ridge EV pipeline** — all prior post-processing attempts (QM, augmented features, spread-conditional sigma) failed. **Recommendation**: DEPLOY ECDF-based CDF in EV pipeline. Zero-cost improvement (uses existing residuals, no API calls, no retraining). Keep Gaussian CDF fallback for KORD. See `reports/research/ecdf_cdf_ev_comparison/analysis_report.md`.
+
 ### v118: Quantile Mapping Calibration — Post-Processing Correction (New Direction)
 **[COMPLETED 2026-07-08]** First systematic test of quantile mapping / local median correction as a post-processing step on rolling Ridge (120d) ensemble predictions for KXHIGH max temp across 13 cities. **HYPOTHESIS FALSIFIED — ALL 5 FALSIFICATION CRITERIA FAIL.** Pooled MAE: Raw Ridge 1.0310°F, BC 1.0329°F, QM-Simple 1.1014°F (-0.0685°F), QM-Rolling 1.0763°F (-0.0434°F). 0/13 cities improve with QMS, 1/13 (KPHL, +0.010°F) with QMR. EV PnL: -$5.71 (-2.9%). **Root cause**: rolling Ridge already captures all distributional structure through weight adaptation — residuals are i.i.d. zero-mean normal. Post-processing adds noise. **Recommendation**: Do NOT pursue quantile mapping or any distributional post-processing for rolling Ridge. Rolling bias correction is also redundant. See `reports/research/quantile_mapping_calibration/analysis_report.md`.
 
@@ -146,6 +149,7 @@ Workers must not create successor Kanban tasks.
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 - **Quantile mapping / distributional post-processing for rolling Ridge ensemble** — v118 HYPOTHESIS FALSIFIED. Rolling Ridge (120d) already captures all distributional structure. QM degrades MAE by -0.07°F (0/13 cities). See `reports/research/quantile_mapping_calibration/`.
+- **ECDF is NOT post-processing. ECDF changes the probability model, not the temperature prediction.** It is the first successful non-input change (v119, CONFIRMED). See `reports/research/ecdf_cdf_ev_comparison/`.
 - **Rolling bias correction for rolling Ridge ensemble** — Redundant. The v103 finding (+$14.84) was specific to the static ensemble. With 120d rolling Ridge, bias correction adds -0.002°F MAE. Skip it.
 - **KXLOWT EV pipeline standalone deployment** — NOT recommended without HRRR min-temp integration first. Permutation test fails.
 - **KMDW LOWT standalone** — 48% WR, near-random. Do not deploy standalone.

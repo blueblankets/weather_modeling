@@ -765,4 +765,67 @@ A weather-model ensemble (GFS+ICON hourly-derived daily max, Rolling Ridge walk-
 ### Next Steps
 - DEPLOY weather-model EV pipeline for all 7 non-core cities
 - Replace buy_highest_vol with weather-model EV for these cities
-- Collect ACIS ground truth for non-core cities to improve ensemble training
+|- Collect ACIS ground truth for non-core cities to improve ensemble training
+
+---
+
+## 2026-07-08 v112: Meteorological-Context-Aware Error Prediction (New Direction)
+
+### Mode
+New Direction — First systematic test of using exogenous meteorological variables (humidity, cloud cover, wind, pressure, radiation, marine suppression) from the Open-Meteo hourly features data to predict both weather ensemble error and market delta_mu.
+
+### Hypothesis
+Exogenous meteorological conditions at T-24h predict when the 5-model rolling Ridge ensemble will be most wrong, and whether that ensemble error propagates into the market's implied temperature error (delta_mu).
+
+### Approach
+1. Loaded and merged ECMWF archive (GFS/ICON/GEM/ECMWF) + ACIS + HRRR + Open-Meteo hourly features for 6 cities (KDEN, KORD, KPHL, KPHX, KSEA, KSFO) — 2024-01 to 2026-06
+2. Trained rolling Ridge (120d) per city to compute ensemble predictions and errors
+3. Computed 18 exogenous meteo features + 4 derived features
+4. H1: Predicted |ensemble_error| from meteo features (Ridge, expanding window)
+5. H2: Predicted delta_mu from ensemble error + meteo features vs baseline (error only)
+6. H3: Tested univariate directional accuracy for ensemble bias sign
+7. Computed feature importance via Ridge coefficients
+
+### Results
+**PARTIALLY CONFIRMED — 1/4 falsification criteria PASS (H3), 2 partially confirmed.**
+
+#### H1 (Error Regime)
+- KDEN: best R²=+0.142 (afternoon_rh), KPHX: R²=+0.097 (morning_wind)
+- Only 1/126 feature×city pairs exceed r=0.20
+- Coastal cities (KSEA, KSFO) show near-zero R² — marine layer too persistent
+
+#### H2 (Delta_mu Prediction)
+- **KSFO breakout**: meteo + error achieves R²=+0.344 (RidgeCV), ΔR²=+0.1299 over error alone, directional accuracy=74.0%
+- Replicates v109 Phase 3 KSFO finding using purely exogenous features
+- Other cities (KDEN, KPHL, KPHX, KSEA) show negative ΔR²
+
+#### H3 (Bias Direction) — CONFIRMED
+- 20/84 feature×city pairs exceed 60% directional accuracy
+- KSEA morning_rh = 64.1%, KDEN wind_dir = 62.2%, KPHL rh_mean = 61.4%
+- Three physical mechanisms confirmed: marine layer suppression, desert insolation, mid-Atlantic cloud cover
+
+#### Feature Importance
+- **afternoon_rh**: top-3 for 3/6 cities, largest coefficient magnitudes
+- cloud_humidity_prod: top-3 for 2/6 cities, large in KSEA/KSFO
+
+### Falsification Check
+- F1 (error prediction R² improvement): **PARTIAL** — KDEN R²=+0.142 but only 1/126 pairs > r=0.20
+- F2 (ΔR² > +0.02 for ≥3 cities): **FAIL** — only KSFO positive
+- F3 (bias direction >60%): **PASS** — 20 pairs >60%, 4 cities
+- F4 (new gate-passing city): **PARTIAL** — KSFO delta_mu improvement real
+
+### Recommendation
+- Deploy meteo-context bias direction as rule overlay (KSEA morning_rh > 81% → ensemble overpredicts; KDEN wind_dir > 205° → overpredicts; KPHL rh_mean > 65.3% → overpredicts)
+- Add afternoon_rh, cloud_humidity_prod, marine_suppression to KSFO delta_mu fusion model
+- Extend hourly features to remaining 7 core cities (script: fetch_openmeteo_hourly_features.py)
+
+### Files
+- `scripts/research/meteo_context_error_prediction.py` — Analysis script
+- `reports/research/meteo_context_error_prediction/research_brief.md` (20 sources)
+- `reports/research/meteo_context_error_prediction/source_register.md` (20 sources)
+- `reports/research/meteo_context_error_prediction/analysis_report.md`
+- `reports/research/meteo_context_error_prediction/meteo_error_correlations.csv`
+- `reports/research/meteo_context_error_prediction/delta_mu_meteo_results.csv`
+- `reports/research/meteo_context_error_prediction/bias_direction_results.csv`
+- `reports/research/meteo_context_error_prediction/feature_importance.csv`
+

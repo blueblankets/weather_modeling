@@ -1,8 +1,8 @@
-|# Strategy Status — Weather Modeling (KXHIGH / KXLOWT)
-|
-|**Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). ECDF-based CDF tested (New Direction, v119) — HYPOTHESIS CONFIRMED: +$59.64 (+50.0%) over Gaussian CDF.
+# Strategy Status — Weather Modeling (KXHIGH / KXLOWT)
 
-**New (2026-07-08) — V125: Non-Core Cities ECDF + Rolling Ridge EV Pipeline (New Direction)**: First application of rolling Ridge (120d) + ECDF-based CDF + volume-tiebreaking EV pipeline to the 7 non-core KXHIGH cities. **HYPOTHESIS PARTIALLY CONFIRMED — 3/4 FALSIFICATION CRITERIA PASS.** Rolling Ridge beats the market for ALL 7 cities (mean +0.583°F MAE advantage). ECDF pipeline generates $+200.35 (1,653 trades, 56.6% WR). **Key finding: ECDF underperforms Gaussian (-$63.53, -24.1%) on 2-model ensembles** — opposite of v119 core-city finding. Root cause: 2-model (GFS+ICON) ensemble produces near-Gaussian residuals; ECDF requires complex 5-model+HRRR interactions for non-normal structure. Sell-side structural bias confirmed: $+171.34 (78.6% WR) from 975 sells. **Recommendation**: Deploy rolling Ridge + Gaussian CDF (60d window) for all 7 non-core cities. Do NOT use ECDF for 2-model ensembles. See `reports/research/noncore_ecdf_ev_pipeline/analysis_report.md` (20 sources).
+**Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). ECDF-based CDF tested (v119, CONFIRMED: +$59.64, +50.0% over Gaussian). **Rolling ECDF tested (v126, CONFIRMED: +$45.50, +32.4% over static ECDF).**
+
+**New (2026-07-09) — V126: Rolling ECDF EV Pipeline (New Direction)**: First test of building the ECDF-based CDF from a rolling window (30/60/90/120/180d) of recent ensemble residuals rather than from the static (all-history) residual pool. **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.** Rolling ECDF (60-120d) consistently beats static ECDF. Best: 90d window achieves $+186.07 (+$45.50, +32.4%) vs static ECDF at $140.57. Bracket selection changes for 16-24% of events. **Root cause**: Rolling Ridge (120d) adapts weights to current conditions but ECDF was using all-history residuals — a mismatch. Rolling ECDF fixes this by using only recent residuals, naturally tracking seasonal error regimes. **Recommendation**: DEPLOY rolling ECDF (90d or 120d) in EV pipeline. See `reports/research/rolling_ecdf_ev_pipeline/analysis_report.md` (20 sources).
 
 **New (2026-07-08) — V124: NWS CLI Settlement Resolution Mispricing — KLAX (New Direction)**: First systematic test of settlement source resolution (NWS CLI vs hourly METAR) as a structural trading edge for KLAX KXHIGH temperature markets. **HYPOTHESIS FALSIFIED — 1/4 FALSIFICATION CRITERIA PASS.** NWS > METAR discrepancy confirmed (+0.764°F, 62.1% of days, p<0.000001) but does NOT produce a tradeable edge. NWS > METAR Predictor AUC = 0.5508. Warm-side overlay on high-spread days generates -$84.03 maker vs +$617.87 on low-spread days. **Root cause**: The +0.764°F effect is too small relative to market uncertainty pricing. The rolling Ridge + ECDF pipeline already captures the NWS CLI settlement source. **Do NOT deploy the warm-side overlay.** See `reports/research/nws_cli_settlement_edge/analysis_report.md`.
 
@@ -40,6 +40,7 @@ All 13 cities pass Section C gate for KXHIGH max-temp ensemble. See earlier stat
 
 ## Next Actions
 
-1. **DEPLOY** ECDF-based CDF in EV pipeline (v119, +$59.64 PnL improvement)
-2. **DROP** ICON from KSFO ensemble (ICON adds noise — confirmed v115/v121)
-3. **HANDOFF** to market making Phase 2 (live tiny) when user authorizes live trading
+1. **DEPLOY** rolling ECDF (90d or 120d) in EV pipeline — zero-cost code change, +$45.50 PnL improvement
+2. **DEPLOY** ECDF-based CDF in EV pipeline (v119, +$59.64 PnL improvement)
+3. **DROP** ICON from KSFO ensemble (ICON adds noise — confirmed v115/v121)
+4. **HANDOFF** to market making Phase 2 (live tiny) when user authorizes live trading

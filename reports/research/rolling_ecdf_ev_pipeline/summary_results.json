@@ -1,0 +1,71 @@
+{
+  "static": {
+    "method": "static_ecdf",
+    "total_events": 1866,
+    "tradable_events": 773,
+    "maker_pnl": 140.57,
+    "trades": 773,
+    "win_rate": 0.4088,
+    "total_fees": 0.87
+  },
+  "rolling_30d": {
+    "window_days": 30,
+    "total_events": 808,
+    "tradable_events": 472,
+    "common_events": 206,
+    "bracket_changes": 47,
+    "bracket_change_pct": 22.8,
+    "maker_pnl": 91.51,
+    "trades": 472,
+    "win_rate": 0.4788,
+    "total_fees": 0.67
+  },
+  "rolling_60d": {
+    "window_days": 60,
+    "total_events": 1724,
+    "tradable_events": 942,
+    "common_events": 454,
+    "bracket_changes": 107,
+    "bracket_change_pct": 23.6,
+    "maker_pnl": 183.38,
+    "trades": 942,
+    "win_rate": 0.466,
+    "total_fees": 1.27
+  },
+  "rolling_90d": {
+    "window_days": 90,
+    "total_events": 1796,
+    "tradable_events": 962,
+    "common_events": 489,
+    "bracket_changes": 96,
+    "bracket_change_pct": 19.6,
+    "maker_pnl": 186.07,
+    "trades": 962,
+    "win_rate": 0.4595,
+    "total_fees": 1.27
+  },
+  "rolling_120d": {
+    "window_days": 120,
+    "total_events": 1803,
+    "tradable_events": 966,
+    "common_events": 510,
+    "bracket_changes": 93,
+    "bracket_change_pct": 18.2,
+    "maker_pnl": 185.63,
+    "trades": 966,
+    "win_rate": 0.4607,
+    "total_fees": 1.29
+  },
+  "rolling_180d": {
+    "window_days": 180,
+    "total_events": 1806,
+    "tradable_events": 936,
+    "common_events": 522,
+    "bracket_changes": 84,
+    "bracket_change_pct": 16.1,
+    "maker_pnl": 169.44,
+    "trades": 936,
+    "win_rate": 0.4434,
+    "total_fees": 1.22
+  }
+}

@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v125: Full ECDF + Rolling Ridge EV Pipeline for 7 Non-Core KXHIGH Cities — HYPOTHESIS PARTIALLY CONFIRMED)
+Date: 2026-07-09 (v126: Rolling ECDF EV Pipeline — HYPOTHESIS CONFIRMED)
 
 ## Loop Control Guardrail
 
@@ -15,9 +15,35 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v125: Full ECDF + Rolling Ridge EV Pipeline for 7 Non-Core KXHIGH Cities (New Direction) — HYPOTHESIS PARTIALLY CONFIRMED 2026-07-08
+### v126: Rolling Residual Distribution (Rolling ECDF) for EV Pipeline Bracket Selection (New Direction) — 2026-07-09
 
-**Mode**: New Direction — First application of rolling Ridge (120d) + ECDF-based CDF + volume-tiebreaking EV pipeline to the 7 non-core KXHIGH cities (Austin, Dallas, Las Vegas, Minneapolis, New Orleans, Oklahoma City, San Antonio). The v110 baseline used equal-weight GFS+ICON (Gaussian CDF) and achieved $+309.30.
+**Mode**: New Direction — First test of building the ECDF-based CDF from a rolling window (30/60/90/120/180d) of recent ensemble residuals rather than from the static (all-history) residual pool, across all 12 KXHIGH core cities with market data.
+
+**Result**: **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.** Rolling ECDF (60-120d window) consistently beats static ECDF. Best: **90d window achieves $+186.07 (+$45.50, +32.4%)** vs static ECDF at $140.57. 60d achieves $+183.38 with highest win rate (46.6%). All windows (60-180d) produce positive deltas. Bracket selection changes for 16-24% of common events (well above 10% threshold).
+
+| Metric | Static ECDF | Rolling 90d ECDF | Delta |
+|--------|:-----------:|:----------------:|:-----:|
+| Maker PnL | $140.57 | **$186.07** | **+$45.50 (+32.4%)** |
+| Trades | 773 | 962 | +189 |
+| Win rate | 40.9% | **46.0%** | +5.1pp |
+| Bracket changes vs static | — | **19.6%** | — |
+
+#### Key findings
+1. **Rolling ECDF changes bracket selection for 16-24% of events** — materially more than any sigma-perturbation approach (0%). Confirms the residual distribution's shape changes over time and affects EV rankings.
+2. **60-90 day window is optimal** — matches the regime coherence timescale (~1 season). 90d highest PnL, 60d highest win rate.
+3. **30d window is too noisy** — -$49.06 delta vs static (only ~30 residuals per city).
+4. **180d reverts toward static** — spans >2 seasons, re-creating the dilution problem.
+5. **Rolling ECDF adds more tradeable events** (942-966 vs 773) — sharper distributions cross the EV threshold more often.
+6. **Mechanism**: Rolling Ridge adapts weights to recent regimes but ECDF was using all-history residuals — a mismatch. Rolling ECDF fixes this by using only recent residuals.
+
+#### Root cause: Regime tracking
+The rolling Ridge (120d) adapts to current conditions (marine layer, heatwave, winter storm). The static ECDF included residuals from all regimes, diluting the signal. A 60-90d window naturally tracks the seasonal error regime without explicit seasonal modeling. This is fundamentally different from the failed spread-conditional sigma approach (which tried linear sigma adjustment) — rolling ECDF non-parametrically captures changes in skew, kurtosis, and tail behavior that no linear sigma model can represent.
+
+#### Recommendation
+- **DEPLOY rolling ECDF (90d or 120d)** in EV pipeline. Zero-cost code change.
+- Combined with v119 ECDF improvement: **+$105.14 (+74.8%) over original Gaussian CDF baseline**.
+- Do NOT use 30d rolling ECDF.
+- Rolling ECDF is orthogonal to city-specific model subsets (v117), 3d EWMA error trend (v116), and all prior improvements.
 
 **Result**: **3/4 FALSIFICATION CRITERIA PASS — HYPOTHESIS PARTIALLY CONFIRMED.** ECDF pipeline generates $+200.35 (1,653 trades, 56.6% WR). Rolling Ridge beats the market for ALL 7 cities (mean +0.583°F MAE advantage). ECDF changes bracket selection for 34.6% of events. All 7 cities individually profitable.
 

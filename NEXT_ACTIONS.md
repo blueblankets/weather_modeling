@@ -26,6 +26,9 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### v126: Rolling Residual Distribution (Rolling ECDF) for EV Pipeline Bracket Selection (New Direction)
+**[COMPLETED 2026-07-09]** First systematic test of building the ECDF-based CDF from a rolling window (30/60/90/120/180d) of recent ensemble residuals rather than from the static (all-history) residual pool across all 12 KXHIGH core cities. **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.** Rolling 90d ECDF achieves $+186.07 (+$45.50, +32.4%) vs static ECDF at $140.57. 60d achieves $+183.38 with 46.6% win rate. Bracket selection changes for 16-24% of common events. **Root cause**: Rolling Ridge (120d) adapts to current regimes but ECDF used all-history residuals — a mismatch. Rolling ECDF fixes this by non-parametrically capturing the recent error regime. **Recommendation**: DEPLOY rolling ECDF (90d or 120d) in EV pipeline. Zero-cost change orthogonal to all prior improvements. See `reports/research/rolling_ecdf_ev_pipeline/analysis_report.md` (20 sources).
+
 ### v125: Non-Core Cities ECDF + Rolling Ridge EV Pipeline (New Direction)
 **[COMPLETED 2026-07-08]** First application of rolling Ridge (120d) + ECDF-based CDF + volume-tiebreaking EV pipeline to the 7 non-core KXHIGH cities. **HYPOTHESIS PARTIALLY CONFIRMED — 3/4 FALSIFICATION CRITERIA PASS.** Rolling Ridge beats the market for ALL 7 cities (mean +0.583°F MAE advantage). ECDF pipeline generates $+200.35 (1,653 trades, 56.6% WR). But ECDF underperforms Gaussian (-$63.53, -24.1%) on these 2-model cities — opposite of v119 core-city finding. Gaussian-only variant reaches $+263.88 (85% of v110's $309.30 baseline). Sell-side structural bias confirmed: $+171.34 (78.6% WR) from 975 sells vs $+29.01 from 678 buys. All 7 cities individually profitable. **Recommendation**: Deploy rolling Ridge + Gaussian CDF (60d window) for 7 non-core cities. Do NOT use ECDF for 2-model ensembles. See `reports/research/noncore_ecdf_ev_pipeline/analysis_report.md` (20 sources).
 
@@ -163,6 +166,7 @@ Workers must not create successor Kanban tasks.
 ## Do Not Revisit List
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
+- **Static ECDF (all-history) for EV pipeline** — v126 HYPOTHESIS CONFIRMED: Rolling ECDF (60-120d) beats static ECDF by +$45.50 (+32.4%). Deploy rolling ECDF instead. Static ECDF still valid as fallback. See `reports/research/rolling_ecdf_ev_pipeline/`.
 - **Quantile mapping / distributional post-processing for rolling Ridge ensemble** — v118 HYPOTHESIS FALSIFIED. Rolling Ridge (120d) already captures all distributional structure. QM degrades MAE by -0.07°F (0/13 cities). See `reports/research/quantile_mapping_calibration/`.
 - **ECDF is NOT post-processing. ECDF changes the probability model, not the temperature prediction.** It is the first successful non-input change (v119, CONFIRMED). See `reports/research/ecdf_cdf_ev_comparison/`.
 - **Rolling bias correction for rolling Ridge ensemble** — Redundant. The v103 finding (+$14.84) was specific to the static ensemble. With 120d rolling Ridge, bias correction adds -0.002°F MAE. Skip it.

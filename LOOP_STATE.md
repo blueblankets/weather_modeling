@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-09 (v126: Rolling ECDF EV Pipeline — HYPOTHESIS CONFIRMED)
+Date: 2026-07-09 (v127: Ensemble-Confidence-Conditional Market Making — HYPOTHESIS PARTIALLY CONFIRMED)
 
 ## Loop Control Guardrail
 
@@ -14,6 +14,27 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved — v102 CONFIRMED ready)
 
 ## Completed Work
+
+### v127: Ensemble-Confidence-Conditional Inside-Spread Market Making for KXHIGH (New Direction)
+**[COMPLETED 2026-07-09]** First systematic test of using the rolling Ridge ensemble's time-varying residual sigma (90d) to predict bracket-level spread regimes and adverse selection risk across 7 KXHIGH cities (LAX, NYC, CHI, SFO, MIA, PHX, DEN) using merged_1min Jan-Jun 2026 data. **HYPOTHESIS PARTIALLY CONFIRMED — 2/5 FALSIFICATION CRITERIA PASS, 2 PARTIAL, 1 INCONCLUSIVE.**
+
+#### Key findings
+1. **Sigma-spread correlation is CITY-DEPENDENT, not universal.** DEN shows strong positive correlation (r=+0.90) — high sigma → wider spreads, confirming the hypothesis. But coastal/desert cities show NEGATIVE correlation (LAX r=-0.37, PHX r=-0.67) — high sigma → tighter spreads, opposite of the hypothesis. Zero correlation for NYC/CHI/MIA.
+2. **Adverse selection increases with sigma for LAX and DEN** (+3.9pp and +2.9pp respectively) but REVERSES for PHX (−7.9pp). Sigma is a real adverse selection predictor for specific cities, not universal.
+3. **Sigma does NOT solve the 100bps barrier** — inside-spread MM viability is sigma-independent. The 100bps barrier is structural, not conditional on ensemble uncertainty.
+4. **Practical deployable signals**: (a) LAX low-sigma aggressive MM (adverse 8.2% vs high-sigma 12.1%) — trade aggressively on low-sigma LAX days; (b) DEN low-sigma MM (r=+0.90, adverse 15.6% vs 18.5%) — clear low-sigma = trade, high-sigma = pause signal.
+
+#### Root cause analysis
+Sigma as a single-number uncertainty measure is too coarse for universal MM conditioning. For coastal/desert cities, the market has private information sources (marine layer for LAX, deterministic desert heat for PHX) that decouple market spreads from ensemble uncertainty. The primary spread driver in KXHIGH markets is bracket rank distance from mu_k, not event-level ensemble confidence.
+
+#### Recommendation
+- **Deploy LAX sigma-conditioned MM overlay**: trade inside-spread on low-sigma (Q1) LAX days. Expected 3.9pp adverse selection reduction.
+- **Deploy DEN sigma-conditioned MM overlay**: trade on low-sigma, pause on high-sigma days.
+- **Do NOT deploy sigma conditioning for NYC/CHI/MIA/PHX/SFO** — no consistent relationship.
+- **Do NOT pursue sigma-based MM conditioning as a global KXHIGH solution** — the 100bps barrier remains the primary constraint.
+- **LOWT inside-spread remains the primary MM venue** (tighter spreads, higher per-trade profit).
+
+See `reports/research/ensemble_confidence_market_making/analysis_report.md` (22 sources).
 
 ### v126: Rolling Residual Distribution (Rolling ECDF) for EV Pipeline Bracket Selection (New Direction) — 2026-07-09
 

@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "n_cities": 7,
+  "rolling_window_days": 90,
+  "sigma_mean": 6.734976807205058,
+  "sigma_median": 6.811980121728988,
+  "sigma_std": 1.6119830098535493,
+  "cities_analyzed": [
+    "KXHIGHLAX",
+    "KXHIGHNY",
+    "KXHIGHCHI",
+    "KXHIGHTSFO",
+    "KXHIGHMIA",
+    "KXHIGHTPHX",
+    "KXHIGHDEN"
+  ],
+  "falsification_checks": {
+    "fc1_spread_sigma_correlation": null,
+    "fc2_low_sigma_viability": {
+      "mean_pct_viable": 100.0,
+      "fc2_passes": true,
+      "interpretation": "Low-sigma (Q1) brackets have 100.0% viable on average. PASSES threshold of 10%"
+    },
+    "fc3_high_sigma_adverse": null,
+    "fc4_rank_interaction": null,
+    "fc5_net_pnl": null
+  }
+}

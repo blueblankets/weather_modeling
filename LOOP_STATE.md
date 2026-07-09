@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-09 (v128: Regime-Conditional Per-Model Bias Correction — HYPOTHESIS NOT CONFIRMED)
+Date: 2026-07-09 (v129: Regime-Aware Model Exclusion — HYPOTHESIS NOT CONFIRMED)
 
 ## Loop Control Guardrail
 
@@ -15,23 +15,32 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v128: Meteorological-Regime-Conditioned Individual NWP Model Bias Correction (New Direction)
-**[COMPLETED 2026-07-09]** First systematic test of correcting individual NWP model temperatures for regime-dependent systematic bias (using meteorological features: humidity, cloud cover, marine suppression, wind direction, season) **BEFORE** ensemble aggregation, rather than predicting ensemble error/delta_mu from meteo features AFTER aggregation. Tested across all 13 KXHIGH cities with rolling Ridge (120d) evaluation. **HYPOTHESIS NOT CONFIRMED — PRIMARY FALSIFICATION CRITERION FAILS (C1: 0/13 cities ≥0.05°F improvement).**
+### v129: Regime-Aware Model Exclusion (New Direction)
+**[COMPLETED 2026-07-09]** First systematic test of **excluding** individual NWP models from the rolling Ridge ensemble on days when their meteorological regime produces extreme systematic bias (|bias| > 2.5°F with ≥50 samples), as an alternative to regime-conditional input correction (v128, falsified) or static city-specific subsets (v115/v117, confirmed). Tested across all 13 KXHIGH cities with rolling Ridge (120d) evaluation at two exclusion thresholds (2.5°F and 3.0°F). **HYPOTHESIS NOT CONFIRMED — PRIMARY FALSIFICATION CRITERION FAILS (C1: 0/13 cities ≥0.03°F improvement).**
 
 #### Key findings
-1. **Per-model regime biases are large and real (premise confirmed)** — individual NWP models have massive regime-dependent systematic errors: e.g., GEM underpredicts KATL clear-sky max by +3.82°F (n=211), ECMWF overpredicts KLAX "no marine" temps by -4.78°F (n=633), ICON underpredicts KSEA clear-sky by +4.30°F (n=106). This confirms the premise — models have strong regime-dependent biases.
-2. **Regime-conditional input correction fails because rolling Ridge already adapts** — the 120d rolling Ridge implicitly captures regime information through its rolling weight window. When we correct GEM's temperature up by 3.8°F on clear days, Ridge simply reduces GEM's weight. The net ensemble effect is near-zero.
-3. **9/13 cities improve (69.2%)** but mean Δ = only -0.0038°F. KHOU (-0.0396°F, -3.51%) and KNYC (-0.0389°F, -3.12%) are closest but still below the 0.05°F threshold.
-4. **Root cause**: The 120d rolling window is the key — it's short enough (4 months) that it already adapts to seasonal and regime shifts. Any explicit regime correction is redundant because Ridge implicitly handles it through weight retraining.
-5. **Same root cause as prior failures**: regime-conditional output weighting (v115), augmented features as Ridge regressors (v116), and now regime-conditional input correction — all fail because the rolling Ridge ensemble already captures regime information through weight adaptation.
+1. **Regime-conditional exclusion degenerates to static (permanent) exclusion** for most cities. At 2.5°F threshold, KATL ICON/GEM/ECMWF are excluded in 8-10 regimes each spanning all conditions → effective 100% exclusion rate. KLAX ECMWF excluded on 92.1% of days. KSFO GEM excluded on 97.2% of days. When exclusion is nearly universal, the approach is equivalent to v115's permanent subset dropping.
+2. **6/13 cities improve (46.2%)** at 2.5°F threshold, but mean Δ = only -0.0033°F. Best city: KHOU (-0.0193°F, -1.71%) — the best individual city improvement across ANY regime-conditional approach. But still below the 0.03°F threshold.
+3. **At 3.0°F threshold, only 2/13 cities improve** and KATL degrades by +0.0309°F (ECMWF exclusion on 10 regimes + GEM exclusion on 6 regimes leaves only GFS+HRRR, a 2-model Ridge that underperforms).
+4. **Regime exclusion accuracy is near-random (46-57%)** — on excluded days, the exclusion helps only ~half the time. The rolling Ridge is already learning to downweight these models on the same days.
+5. **Root cause**: Same as v128 — the 120d rolling Ridge already captures regime information through weight adaptation. Regime-aware exclusion is redundant with the Ridge's implicit adaptive weighting.
+
+#### Larger pattern
+v129 confirms the **fourth consecutive failure of regime-conditional approaches** to improve the rolling Ridge ensemble:
+| v115 | Regime-conditional output weighting | 5/13 cities, marginal |
+| v116 | Augmented features as Ridge regressors | 12/13 degrade |
+| v128 | Regime-conditional input correction | 0/13 ≥0.05°F |
+| **v129** | **Regime-aware model exclusion** | **0/13 ≥0.03°F** |
+
+**All fail for the same root cause**: the 120d rolling window is short enough that it naturally adapts to seasonal and regime shifts. Any explicit regime conditioning is redundant with what Ridge already learns through weight retraining.
 
 #### Recommendation
-- **Do NOT deploy** regime-conditional input correction for rolling Ridge ensemble
-- **Do NOT pursue this approach further** — the 120d rolling window already implicitly captures regime information
-- **The per-model regime bias CSV** (965 rows) is a reusable research asset for qualitative understanding
-- **Alternative future direction**: Use regime biases to build city-specific model selection rules (e.g., drop GEM on clear-sky days at KATL) rather than correcting model temps
+- **Do NOT deploy** regime-aware model exclusion
+- **Do NOT pursue any further regime-conditional approaches** for rolling Ridge temperature prediction — this research direction is exhausted
+- **The v128 per-model regime bias CSV** (965 rows) is a reusable research asset for qualitative understanding but its four derivative approaches have all been tested and rejected
+- **Next research directions should focus on non-ensemble-aggregation approaches**: market microstructure, execution optimization, cross-market signals, or fundamentally different prediction methods (e.g., neural network temperature prediction from raw NWP grid data, not ensemble aggregation)
 
-See `reports/research/regime_conditional_model_bias_correction/analysis_report.md` (20 sources).
+See `reports/research/regime_model_exclusion/analysis_report.md` (20 sources).
 
 ### v127: Ensemble-Confidence-Conditional Inside-Spread Market Making for KXHIGH (New Direction)
 **[COMPLETED 2026-07-09]** First systematic test of using the rolling Ridge ensemble's time-varying residual sigma (90d) to predict bracket-level spread regimes and adverse selection risk across 7 KXHIGH cities (LAX, NYC, CHI, SFO, MIA, PHX, DEN) using merged_1min Jan-Jun 2026 data. **HYPOTHESIS PARTIALLY CONFIRMED — 2/5 FALSIFICATION CRITERIA PASS, 2 PARTIAL, 1 INCONCLUSIVE.**

@@ -1,0 +1,252 @@
+{
+  "KATL": {
+    "GEM": [
+      {
+        "regime": "north_wind",
+        "median_bias": 3.74,
+        "n_samples": 240,
+        "mad": 1.38,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "south_wind",
+        "median_bias": 3.33,
+        "n_samples": 424,
+        "mad": 1.55,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "marine_layer",
+        "median_bias": 3.2,
+        "n_samples": 547,
+        "mad": 1.42,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "weak_marine",
+        "median_bias": 3.06,
+        "n_samples": 637,
+        "mad": 1.56,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "clear",
+        "median_bias": 3.86,
+        "n_samples": 181,
+        "mad": 1.0,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "cool_season",
+        "median_bias": 3.16,
+        "n_samples": 244,
+        "mad": 1.27,
+        "direction": "UNDERpredicts"
+      }
+    ],
+    "ECMWF": [
+      {
+        "regime": "north_wind",
+        "median_bias": 3.53,
+        "n_samples": 240,
+        "mad": 1.05,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "south_wind",
+        "median_bias": 3.38,
+        "n_samples": 424,
+        "mad": 1.17,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "marine_layer",
+        "median_bias": 3.3,
+        "n_samples": 547,
+        "mad": 1.04,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "weak_marine",
+        "median_bias": 3.18,
+        "n_samples": 637,
+        "mad": 1.08,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "clear",
+        "median_bias": 3.7,
+        "n_samples": 181,
+        "mad": 0.78,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "warm_season",
+        "median_bias": 3.06,
+        "n_samples": 179,
+        "mad": 1.44,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "cool_season",
+        "median_bias": 3.46,
+        "n_samples": 244,
+        "mad": 0.96,
+        "direction": "UNDERpredicts"
+      }
+    ]
+  },
+  "KBOS": {},
+  "KDCA": {},
+  "KDEN": {},
+  "KHOU": {
+    "ECMWF": [
+      {
+        "regime": "no_marine",
+        "median_bias": 3.76,
+        "n_samples": 199,
+        "mad": 1.44,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "humid",
+        "median_bias": 3.32,
+        "n_samples": 518,
+        "mad": 1.32,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "high_morning_rh",
+        "median_bias": 3.34,
+        "n_samples": 415,
+        "mad": 1.36,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "north_wind",
+        "median_bias": 3.1,
+        "n_samples": 101,
+        "mad": 1.36,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "south_wind",
+        "median_bias": 3.06,
+        "n_samples": 225,
+        "mad": 1.38,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "cool_season",
+        "median_bias": 3.02,
+        "n_samples": 244,
+        "mad": 1.54,
+        "direction": "UNDERpredicts"
+      }
+    ]
+  },
+  "KLAX": {
+    "ECMWF": [
+      {
+        "regime": "humid",
+        "median_bias": -3.16,
+        "n_samples": 602,
+        "mad": 3.24,
+        "direction": "OVERpredicts"
+      },
+      {
+        "regime": "clear",
+        "median_bias": -3.16,
+        "n_samples": 201,
+        "mad": 3.64,
+        "direction": "OVERpredicts"
+      },
+      {
+        "regime": "no_marine",
+        "median_bias": -4.23,
+        "n_samples": 516,
+        "mad": 3.52,
+        "direction": "OVERpredicts"
+      },
+      {
+        "regime": "south_wind",
+        "median_bias": -4.34,
+        "n_samples": 468,
+        "mad": 3.79,
+        "direction": "OVERpredicts"
+      },
+      {
+        "regime": "cool_season",
+        "median_bias": -4.7,
+        "n_samples": 244,
+        "mad": 3.57,
+        "direction": "OVERpredicts"
+      }
+    ]
+  },
+  "KMIA": {},
+  "KNYC": {
+    "GEM": [
+      {
+        "regime": "warm_season",
+        "median_bias": 3.12,
+        "n_samples": 179,
+        "mad": 2.02,
+        "direction": "UNDERpredicts"
+      }
+    ]
+  },
+  "KORD": {},
+  "KPHL": {},
+  "KPHX": {},
+  "KSEA": {
+    "ICON": [
+      {
+        "regime": "clear",
+        "median_bias": 4.34,
+        "n_samples": 87,
+        "mad": 1.58,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "north_wind",
+        "median_bias": 3.01,
+        "n_samples": 62,
+        "mad": 1.54,
+        "direction": "UNDERpredicts"
+      }
+    ]
+  },
+  "KSFO": {
+    "GEM": [
+      {
+        "regime": "no_marine",
+        "median_bias": 3.32,
+        "n_samples": 535,
+        "mad": 1.86,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "south_wind",
+        "median_bias": 3.22,
+        "n_samples": 592,
+        "mad": 1.83,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "clear",
+        "median_bias": 3.7,
+        "n_samples": 153,
+        "mad": 2.5,
+        "direction": "UNDERpredicts"
+      },
+      {
+        "regime": "cool_season",
+        "median_bias": 3.07,
+        "n_samples": 244,
+        "mad": 1.72,
+        "direction": "UNDERpredicts"
+      }
+    ]
+  }
+}

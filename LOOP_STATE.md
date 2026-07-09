@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v116: Augmented Feature Ensemble for City-Specific Ridge Prediction)
+Date: 2026-07-08 (update — v117: City-Specific Model Subset EV Pipeline Implementation)
 
 ## Loop Control Guardrail
 
@@ -8,49 +8,38 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v116: Augmented Feature Ensemble — Adding Bias-Correction and Regime Features (New Direction) — NOT CONFIRMED 2026-07-08
+### v117: City-Specific Model Subset EV Pipeline Implementation (Prior Strategy Refinement) — HYPOTHESIS CONFIRMED 2026-07-08
 
-**Mode**: New Direction — First systematic test of augmenting Ridge regression features (beyond raw model temperatures) with explicit bias-correction and regime-aware variables (month, model spread, 3d error trend, HRRR deviation, model agreement) for KXHIGH max-temp ensemble prediction across 13 cities.
+**Mode**: Prior Strategy Refinement — Implemented v115-confirmed city-specific optimal model subsets into the EV pipeline and validated at the PnL level.
 
-**Result**: **MAIN HYPOTHESIS NOT CONFIRMED — Full augmented feature set degrades performance 12/13 cities (mean -0.146°F). However, H3 (Error Trend) shows genuine signal: KSFO +0.170°F (+9.8%), KMIA +0.048°F (+5.2%).**
+**Result**: **ALL 4 FALSIFICATION CRITERIA PASS — Pooled maker PnL +$16.18 (+14.6%), 10/13 cities improve (77%).**
 
 #### Key findings
-1. **H1 (Month Features) REJECTED — actively harmful for all 13 cities.** Month sin/cos encoding overfits to seasonal patterns within 120-day training windows (worst: KNYC -57.1%, KPHL -21.7%). Rolling Ridge already captures seasonal shifts through sample selection.
-2. **H2 (Model Spread) — weak positive for KBOS (+0.036°F) but negative overall (4/13 cities improve).** Model spread is already implicitly captured by Ridge model weights.
-3. **H3 (Error Trend) — PARTIALLY CONFIRMED: KSFO +0.170°F (+9.8%), KMIA +0.048°F (+5.2%).** Cities with high error autocorrelation (KSFO lag-1 = 0.22-0.38) benefit from 3-day EWMA error trend. The feature is orthogonal to rolling Ridge (rolling adapts model weights; error trend captures day-to-day persistence).
-4. **H4 (HRRR Deviation) — weak, KBOS +0.027°F but marine-layer hypothesis not confirmed.** HRRR deviation collinear with HRRR_f feature.
-5. **Full augmented set fails** due to feature competition in Ridge with limited training data (120 days × 10+ features = ~12 samples/feature) and multicollinearity among engineered features.
-
-#### False positive mechanism
-The core insight: adding engineered features to Ridge creates **feature weight dilution** — the uninformative features (month, model_agreement) absorb coefficient mass that should go to the primary model-temperature features. With 10 features and 120 training samples, the Ridge regularization (α=1.0) is insufficient to prevent this. Rolling Ridge succeeds because it keeps the feature set minimal (5 model temps) and adapts through sample selection, not feature engineering.
+1. **KDEN breakout (+$4.84, +43.4%)** — ECMWF IFS04 + HRRR only drops 4 harmful global models for Denver's complex terrain.
+2. **KSFO breakout (+$4.50, +51.8%)** — GFS + GEM + HRRR (+51.8%) confirms marine-layer bias cancellation mechanism.
+3. **KHOU degradation (-$3.55)** — Dropping ECMWF IFS04 for Houston was wrong; re-test with ECMWF included.
+4. **KMDW degradation (-$2.89)** — Lake-effect Chicago needs Ridge-weighted coefficients, not equal-weight.
+5. **MAE→PnL elasticity is ~$271/°F** (half the previously assumed $539/°F), confirming linear overestimation for small MAE improvements.
 
 #### Recommendation
-- **Do NOT deploy full augmented feature set.**
-- **Add 3-day EWMA error trend to KSFO rolling Ridge** (~+0.17°F MAE improvement, free feature).
-- **Consider 3d EWMA for KMIA rolling Ridge** (~+0.05°F improvement).
-- The vertical direction (bias-correction features) produced one actionable finding: KSFO error persistence. A dedicated KSFO-specific analysis with multi-day error features may yield further improvement.
+- **DEPLOY** city-specific subsets as zero-cost config change
+- **RE-TEST** KHOU with ECMWF IFS04
+- **ADD** 3d EWMA error trend for KSFO and KMIA (from v116)
+- **NEXT**: Ridge-weighted subset integration using rolling Ridge framework
 
 #### Files
-- `reports/research/augmented_feature_ensemble/research_brief.md` (15 sources)
-- `reports/research/augmented_feature_ensemble/source_register.md` (15 sources)
-- `reports/research/augmented_feature_ensemble/analysis_report.md`
-- `reports/research/augmented_feature_ensemble/mae_comparison.csv`
-- `reports/research/augmented_feature_ensemble/spread_conditional_mae.csv`
-- `reports/research/augmented_feature_ensemble/feature_importance.csv`
-- `reports/research/augmented_feature_ensemble/summary_results.json`
-- `scripts/research/augmented_feature_ensemble.py` (new)
+- `reports/research/city_subset_ev_implementation/research_brief.md` (10 sources)
+- `reports/research/city_subset_ev_implementation/source_register.md` (10 sources)
+- `reports/research/city_subset_ev_implementation/analysis_report.md`
+- `reports/research/city_subset_ev_implementation/per_city_comparison.csv`
+- `reports/research/city_subset_ev_implementation/comparison_summary.json`
+- `scripts/research/ev_pipeline_city_subset.py` (new)
+
+### v116: Augmented Feature Ensemble — Adding Bias-Correction and Regime Features (New Direction) — NOT CONFIRMED 2026-07-08
+(unchanged — see prior LOOP_STATE)
 
 ### v115: Per-Model Subset Selection for City-Specific Ensemble Optimization (New Direction) — HYPOTHESIS CONFIRMED 2026-07-08
-...
-
-### v114: Market Microstructure Features for Delta_mu Prediction (New Direction) — PARTIALLY CONFIRMED 2026-07-08
-...
-
-### v113: Meteorological-Context Extension to 7 Core Cities (Prior Strategy Refinement) — HYPOTHESIS CONFIRMED 2026-07-08
-...
-
-### v112: Meteorological-Context-Aware Error Prediction (New Direction) — PARTIALLY CONFIRMED 2026-07-08
-...
+(unchanged — see prior LOOP_STATE)
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)

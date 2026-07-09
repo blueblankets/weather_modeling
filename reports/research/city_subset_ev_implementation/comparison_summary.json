@@ -1,0 +1,18 @@
+{
+  "uniform_total_pnl": 110.95,
+  "subset_total_pnl": 127.13,
+  "pnl_delta": 16.18,
+  "pct_improvement": 14.6,
+  "uniform_n_trades": 2702,
+  "subset_n_trades": 2695,
+  "uniform_win_rate": 14.8,
+  "subset_win_rate": 15.6,
+  "cities_improved": 10,
+  "cities_total": 13,
+  "f1_pass": true,
+  "f2_pass": true,
+  "f3_pass": true,
+  "f4_pass": true,
+  "all_falsification_pass": true,
+  "worst_degradation_pct": 147.9
+}

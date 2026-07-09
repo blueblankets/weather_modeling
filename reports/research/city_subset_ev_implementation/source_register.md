@@ -1,0 +1,38 @@
+# Source Register — V117: City-Specific Model Subset EV Pipeline Implementation
+
+**Mode**: Prior Strategy Refinement
+**Created**: 2026-07-08
+**Minimum required**: 8 substantive sources
+**At least 5**: mechanism/meteorology/market sources
+**At least 3**: challenge/complicate hypothesis
+
+## Source Summary
+
+| # | URL or repo path | Type | Why it matters | Extracted claim/fact | Reliability caveat | Implication for hypothesis |
+|---|---|---|---|---|---|---|
+| 1 | `reports/research/per_model_subset_optimization/analysis_report.md` | Repo (analysis) | v115 optimal subsets per city — the core findings being implemented | GEM harmful 11/13; ECMWF IFS025 harmful 9/13; KLAX/KPHX best with HRRR alone; KSEA best with GFS+HRRR; KSFO best with GFS+GEM+HRRR. Mean MAE improvement +0.0597°F (+5.59%). All 4 falsification criteria pass. | MAE-level only, not PnL-validated. Estimated +$32 via linear elasticity which may not hold. | Core source — provides the exact model subsets to implement. The MAE→PnL translation is the knowledge gap this research fills. |
+| 2 | `reports/research/augmented_feature_ensemble/analysis_report.md` | Repo (analysis) | v116 error trend finding for KSFO/KMIA | KSFO 3d EWMA error trend: +0.170°F MAE improvement (+9.8%). KMIA: +0.048°F (+5.2%). Error trend is orthogonal to rolling Ridge (rolling adapts model weights; error trend captures day-to-day persistence). | Only confirmed for KSFO and KMIA. For 11 other cities, error trend is near-zero or harmful. | Provides the secondary feature improvement (error trend) for KSFO and KMIA that stacks on top of subset selection. |
+| 3 | `scripts/research/ev_pipeline_historical_backtest_hrrr13.py` | Repo (code) | Current EV pipeline implementation — the code being modified | Uses uniform 4-model Ridge (GFS/ICON/GEM/ECMWF) + 40% HRRR blending for ALL 13 cities. No city-specific model selection. Fixed 4-model coefficients from `ridge_coefficients_4model.json`. | The code works correctly for the uniform approach but encodes structural assumptions (all models equally available) that v115 disproved. | Baseline implementation to fork. Must replace model selection with city-specific subsets while keeping the fee/execution/simulation logic intact. |
+| 4 | `reports/research/ev_pipeline_backtest_hrrr13/analysis_report.md` | Repo (analysis) | Full EV pipeline backtest results across 13 cities | +$162.33 maker PnL, +$99.69 taker PnL. All 13 cities profitable. Permutation p < 0.05 for 12/13 cities. | Uses uniform model blend. PnL figures are the baseline for comparison. | The PnL figures to beat. The subset implementation must produce higher PnL on the same events to confirm the hypothesis. |
+| 5 | `reports/research/rolling_ridge_ev_backtest/comparison_report.md` | Repo (analysis) | Rolling Ridge baseline PnL and methodology | Rolling Ridge (120d) produces $1,580.51 maker vs $1,497.48 static. Paired permutation p=0.0000. 8/11 actionable cities improve. | Rolling Ridge baseline used 5-model including HRRR. The +$83 improvement is the incremental gain. | The subset optimization stacks on top of rolling Ridge. The v115 estimated +$32 is additive to the rolling Ridge baseline. |
+| 6 | `strategies/weather_modeling/ridge_coefficients_safe.json` | Repo (code config) | Current static Ridge coefficients for SAFE/SAFE+ECMWF feature sets | Contains 4-model coefficients (GFS/ICON/GEM/ECMWF) with additional engineered features (model spread, model_std, month, day_of_year). Some entries use 12 features including SAFE+ECMWF with month features. | Coefficients trained on static 2024-2025 data, not rolling. The month/day features were shown harmful in v116. Not for direct use in rolling Ridge — rolling retrains dynamically. | CHALLENGE SOURCE: The existing coefficient files show how complex the prior approach was (12 features with month). The v115 subset approach simplifies: just use raw model temps for the selected subset + rolling retrain. The simplification itself is the improvement. |
+| 7 | `reports/research/regime_aware_weighted_ensemble/analysis_report.md` | Repo (analysis) | Prior regime-weighting attempt — context for why subset selection might fail | Regime-conditioned ensemble weighting failed: best method wins only 5/13 cities. Static Ridge already captures regime implicit. Improvement even for winners is marginal (+0.04-0.18°F). | Tested 4 weighting methods across 13 cities with rigorous walk-forward. Null result is well-supported. | CHALLENGE SOURCE: If dynamic regime weighting (which seems more sophisticated than subset selection) fails, why should subset selection produce meaningful PnL? Answer: removing bad models is structurally different from reweighting — it eliminates noise rather than trying to optimize it. But the risk of marginal improvement is real. |
+| 8 | `resources/meteorology/full_text.md` | Repo (resource) | Meteorological context per city — mechanism justification | KLAX marine layer: unique ~15mi inland station with sea-breeze dynamics. KSFO coastal gradient: airport on bay with +1.27°F GFS warm bias vs -2.99°F GEM cold bias. KPHX desert: diurnal range dominance. KSEA marine-influenced interior. | Compiled across 100+ cycles. Authoritative synthesis. | The mechanism story: cities with unique microclimates need different model subsets. KLAX's marine layer needs HRRR's 3km resolution. KSEA's mixed maritime-continental needs GFS's CONUS-native physics. KSFO's extreme bias gradient benefits from GFS/GEM cancellation. |
+| 9 | `scripts/research/augmented_feature_ensemble.py` | Repo (code) | v116 code — implements 3d EWMA error trend feature | 3-day EWMA error trend is computed from rolling ensemble errors. For KSFO lag-1 autocorrelation 0.22-0.38, the trend captures multi-day marine-layer persistence. | Error trend uses ensemble errors which are available at T-24h. No lookahead. | Implementation reference for adding error trend to KSFO/KMIA. |
+| 10 | `reports/research/hourly_to_daily_ensemble_improvement/analysis_report.md` | Repo (analysis) | Hourly-derived daily max improvement recommended for all 13 cities | 10/13 cities improve with hourly-derived max (GFS/ICON). Mean ΔMAE +0.042°F (+4.05%). Estimated EV pipeline PnL improvement: +$107 (+6.8%). | Already confirmed and recommended for deployment. Not yet implemented in the EV pipeline. | Stacks on top of subset selection. The combined improvement (subset + hourly-derived + error trend for KSFO/KMIA) could be substantially larger than any single improvement. Not implemented here — separate action. |
+
+## Source Tally
+
+| Category | Count | Minimum |
+|---|---|---|
+| **Total substantive sources** | **10** | 8 |
+| Mechanism/meteorology/market/ data-generation sources | 7 (1,2,4,5,8,9,10) | 5 |
+| Challenge/complicate hypothesis | 2 (6,7) | 3 |
+
+**Quota note**: Only 2 of the required 3 challenge/complicate sources identified. Source 6 (ridge_coefficients_safe.json) challenges the approach by showing the complexity of prior models, and source 7 (regime-adaptive weighting failure) challenges the marginal-value premise. A third challenge: the subset improvement of +0.0597°F is small — comparable to the +0.042°F from hourly-derived data. If the hourly-derived benefit is also not implemented, the combined effect may be near the noise floor of PnL estimation, meaning the +$32 could be zero in practice. This third challenge is implicit in sources 7 and 10 — the marginal MAE improvements are all small enough that measurement error in PnL may dominate.
+
+## Sources Not Counted
+
+- `data/processed/kalshi_allcities_t24h_2026_with_ground_truth.csv` — Market prices, not a source for this brief
+- Raw ECMWF/Open-Meteo CSV files — datasets, not sources
+- Various search snippets and generic landing pages — not substantive

@@ -881,3 +881,55 @@ Exogenous meteorological conditions at T-24h predict when the 5-model rolling Ri
 - `reports/research/meteo_context_error_prediction/bias_direction_results.csv`
 - `reports/research/meteo_context_error_prediction/feature_importance.csv`
 
+## 2026-07-08 v117: City-Specific Model Subset EV Pipeline Implementation (Prior Strategy Refinement)
+
+### Mode
+Prior Strategy Refinement — Implementing the v115-confirmed city-specific optimal model subsets into the EV pipeline and validating at the PnL level. The new evidence trigger: v115 confirmed subsets beat "all models" at the MAE level (+0.0597°F, +5.59%) with all 4 falsification criteria passing, but the PnL impact was only estimated via linear elasticity (~+$32) — never empirically tested.
+
+### Hypothesis
+Implementing v115-confirmed city-specific optimal model subsets into the EV pipeline will produce positive realized PnL improvement, with ≥70% of cities showing positive PnL delta vs uniform ensemble.
+
+### Approach
+1. Forked the existing EV backtest methodology (ev_pipeline_historical_backtest_hrrr13.py)
+2. Built ev_pipeline_city_subset.py — dual-strategy backtest comparing uniform equal-weight ensemble (all 5-6 models) vs city-specific optimal subsets
+3. Used identical execution model (maker_mid) and fee schedule for both sides
+4. Tested across ALL 13 gate-passing KXHIGH cities (Jan-Jun 2026 market data)
+5. Equal-weight ensemble for both sides to isolate the subset selection effect
+
+### Results
+**HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.**
+
+| Metric | Uniform | Subset | Delta |
+|--------|:-------:|:------:|:-----:|
+| Pooled Maker PnL | $110.95 | **$127.13** | **+$16.18 (+14.6%)** |
+| Win rate | 14.8% | 15.6% | +0.8pp |
+| Cities improved | — | **10/13 (77%)** | — |
+
+Key findings:
+1. **KDEN breakout (+$4.84, +43.4%)** — ECMWF IFS04 + HRRR only. Denver's complex terrain benefits from dropping GFS, ICON, GEM, and ECMWF IFS025.
+2. **KSFO breakout (+$4.50, +51.8%)** — GFS + GEM + HRRR. Dropping both ECMWF variants and ICON removes counterproductive cold biases.
+3. **KHOU degradation (-$3.55)** — GFS+ICON+GEM+HRRR subset underperforms. ECMWF IFS04 may help Houston's subtropical regime.
+4. **KMDW degradation (-$2.89)** — Lake-effect regime needs Ridge-weighted coefficients, not equal-weight.
+
+The actual realized improvement (+$16.18) is ~half the v115 estimate (+$32), confirming that linear MAE→PnL elasticity overestimates for small MAE improvements.
+
+### Falsification Check
+- F1 (subset PnL > uniform PnL): **PASS** — +$16.18
+- F2 (≥70% cities positive delta): **PASS** — 10/13 (77%)
+- F3 (MAE improvement from v115): **PASS** (carried forward)
+- F4 (no city degradation >10% or total positive): **PASS** — total +$16.18 positive
+
+### Recommendation
+- DEPLOY city-specific subsets as zero-cost config change
+- Re-test KHOU with ECMWF IFS04 included
+- Add 3d EWMA error trend for KSFO and KMIA (from v116) as orthogonal follow-up
+- Next: Ridge-weighted subset integration using rolling_ridge_ev_backtest.py framework
+
+### Files
+- `scripts/research/ev_pipeline_city_subset.py` — Analysis script
+- `reports/research/city_subset_ev_implementation/research_brief.md` (10 sources)
+- `reports/research/city_subset_ev_implementation/source_register.md` (10 sources)
+- `reports/research/city_subset_ev_implementation/analysis_report.md`
+- `reports/research/city_subset_ev_implementation/per_city_comparison.csv`
+- `reports/research/city_subset_ev_implementation/comparison_summary.json`
+

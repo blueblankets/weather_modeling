@@ -1,0 +1,95 @@
+{
+  "cities_analyzed": 13,
+  "baseline_mean_mae": 1.0551,
+  "baseline_config": "optimal city-specific model subset from v115",
+  "augmented_features": [
+    "month_sin",
+    "month_cos",
+    "model_spread",
+    "hrrr_deviation",
+    "model_agreement",
+    "error_trend_3d"
+  ],
+  "augmented_mean_mae": 1.2011,
+  "mean_improvement_f": -0.146,
+  "mean_improvement_pct": -13.84,
+  "cities_improved": 1,
+  "wilcoxon_p": 0.9999,
+  "falsification": {
+    "F1_augmented_not_better": true,
+    "F1_pass": false,
+    "F2_improvement_below_0_015f": true,
+    "F2_pass": false,
+    "F3_no_subhypo_3_cities": true,
+    "F4_gate_not_improved": true,
+    "F3_pass": false,
+    "passing_sub_hypotheses": []
+  },
+  "per_city": {
+    "KATL": {
+      "baseline_mae_f": 0.8389985211387391,
+      "augmented_mae_f": 0.9015675909745616,
+      "delta_f": 0.0626
+    },
+    "KBOS": {
+      "baseline_mae_f": 1.1773135825299545,
+      "augmented_mae_f": 1.2114616075695743,
+      "delta_f": 0.0341
+    },
+    "KDCA": {
+      "baseline_mae_f": 1.0715313157638746,
+      "augmented_mae_f": 1.2257585085391982,
+      "delta_f": 0.1542
+    },
+    "KDEN": {
+      "baseline_mae_f": 1.1180993103040542,
+      "augmented_mae_f": 1.3349281048349284,
+      "delta_f": 0.2168
+    },
+    "KHOU": {
+      "baseline_mae_f": 1.1871681963900231,
+      "augmented_mae_f": 1.2643514999847827,
+      "delta_f": 0.0772
+    },
+    "KLAX": {
+      "baseline_mae_f": 0.8536997401388252,
+      "augmented_mae_f": 0.9291252489053894,
+      "delta_f": 0.0754
+    },
+    "KMIA": {
+      "baseline_mae_f": 0.9129004275322392,
+      "augmented_mae_f": 0.9790305872313635,
+      "delta_f": 0.0661
+    },
+    "KNYC": {
+      "baseline_mae_f": 1.2480968756463955,
+      "augmented_mae_f": 1.6740091094632241,
+      "delta_f": 0.4259
+    },
+    "KORD": {
+      "baseline_mae_f": 0.927424269857456,
+      "augmented_mae_f": 1.0957924689228873,
+      "delta_f": 0.1684
+    },
+    "KPHL": {
+      "baseline_mae_f": 0.7986393071694352,
+      "augmented_mae_f": 1.0262511315159208,
+      "delta_f": 0.2276
+    },
+    "KPHX": {
+      "baseline_mae_f": 0.7387950887802273,
+      "augmented_mae_f": 0.8641631317770749,
+      "delta_f": 0.1254
+    },
+    "KSEA": {
+      "baseline_mae_f": 1.115820447845929,
+      "augmented_mae_f": 1.3852519533393752,
+      "delta_f": 0.2694
+    },
+    "KSFO": {
+      "baseline_mae_f": 1.7283168121368095,
+      "augmented_mae_f": 1.7232087848623978,
+      "delta_f": -0.0051
+    }
+  }
+}

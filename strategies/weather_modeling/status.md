@@ -1,10 +1,10 @@
 # Strategy Status — Weather Modeling (KXHIGH / KXLOWT)
 
-**Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). ECDF-based CDF tested (New Direction, v119) — HYPOTHESIS CONFIRMED: +$59.64 (+50.0%) over Gaussian CDF. KXLOWT EV pipeline tested — PARTIALLY CONFIRMED but Section C gate fails without HRRR.
+**Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). ECDF-based CDF tested (New Direction, v119) — HYPOTHESIS CONFIRMED: +$59.64 (+50.0%) over Gaussian CDF.
 
-**New (2026-07-08) — V121: Multi-Hour Ensemble Prediction (New Direction)**: First systematic test of using all 24 hourly GFS + 24 hourly ICON forecasts (48 features/day) as Ridge predictors of daily max ACIS temperature. **HYPOTHESIS FALSIFIED — ALL 4 FALSIFICATION CRITERIA FAIL.** 48-feature approach degrades MAE for 10/12 cities (mean -0.499°F). Feature dilution on 120-day windows is the binding constraint (48 features on ~180 training samples).
+**New (2026-07-08) — V122: KSFO GFS h14 Single-Hour Predictor in ECDF-based EV Pipeline (New Direction)**: First test of the v121 KSFO GFS h14 serendipitous finding (MAE=1.855°F vs 2.265°F baseline, +18.1%) in the ECDF-based rolling Ridge EV pipeline. **HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.** GFS h14 underperforms the 5-model baseline: KSFO MAE 1.739°F vs 1.551°F, KSFO Maker PnL $6.94 vs $15.25 (-54.5%). **Root cause**: v121 finding valid against old 2-model static Ridge (2.265°F) but cannot beat current 5-model rolling Ridge + HRRR (1.551°F). **The v121 KSFO GFS h14 recommendation is SUPERSEDED — do NOT deploy.** 5-model rolling Ridge + ECDF remains the strongest KSFO configuration. See `reports/research/ksfo_gfs_h14_ev_pipeline/research_brief.md`.
 
-**Critical serendipitous finding: KSFO GFS h14 as single predictor achieves MAE=1.855°F vs 2.265°F daily-max baseline — +0.410°F (+18.1%) improvement, the largest per-city ensemble improvement in this project.** ICON adds noise for KSFO (GFS-only: 1.846°F, GFS+ICON: 2.265°F). **Recommendation**: Deploy KSFO GFS h14 as single predictor in rolling Ridge; drop ICON from KSFO ensemble. See `reports/research/multi_hour_ensemble_prediction/analysis_report.md`.
+**NOTE**: The v121 KSFO GFS h14 finding (MAE=1.855°F, +18.1%) was valid against the old 2-model static Ridge baseline but is SUPERSEDED by v122 — GFS h14 underperforms the current 5-model rolling Ridge + ECDF (MAE=1.739°F vs 1.551°F). Do NOT deploy GFS h14 for KSFO.
 
 **New (2026-07-08) — V118: Quantile Mapping Calibration**: First systematic test of distributional post-processing (quantile mapping / local median correction) on rolling Ridge (120d) ensemble predictions. **HYPOTHESIS FALSIFIED** — all 5 falsification criteria fail. QM-Simple degrades pooled MAE by -0.0685°F (0/13 cities). QM-Rolling degrades by -0.0434°F (1/13 cities). Rolling Ridge already captures all distributional structure. **Recommendation**: Do NOT pursue QM or any distributional post-processing for rolling Ridge. Rolling bias correction is also redundant. See `reports/research/quantile_mapping_calibration/analysis_report.md`.
 
@@ -34,9 +34,6 @@ All 13 cities pass Section C gate for KXHIGH max-temp ensemble. See earlier stat
 
 ## Next Actions
 
-1. **DEPLOY** KSFO GFS h14 single-hour predictor in EV pipeline (18% MAE improvement)
-2. **DROP** ICON from KSFO ensemble (ICON adds +0.419°F noise to GFS for KSFO)
-3. **DEPLOY** ECDF-based CDF in EV pipeline (v119, +$59.64 PnL improvement)
-4. **TEST** KSFO GFS h14 + h15 combined (achieved 1.768°F in preliminary test — better than h14 alone)
-5. **INVESTIGATE** why GFS daily max from hourly data differs from GFS-supplied daily max for KSFO
-6. **HANDOFF** to market making Phase 2 (live tiny) when user authorizes live trading
+1. **DEPLOY** ECDF-based CDF in EV pipeline (v119, +$59.64 PnL improvement)
+2. **DROP** ICON from KSFO ensemble (ICON adds noise — confirmed v115/v121)
+3. **HANDOFF** to market making Phase 2 (live tiny) when user authorizes live trading

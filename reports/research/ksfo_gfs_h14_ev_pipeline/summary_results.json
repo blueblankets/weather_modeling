@@ -1,0 +1,53 @@
+{
+  "hypothesis": "GFS h14 single-hour predictor in ECDF-based EV pipeline improves KSFO maker PnL by >=15% vs 5-model rolling Ridge + ECDF",
+  "mode": "New Direction",
+  "date": "2026-07-08 20:38",
+  "rolling_window_days": 120,
+  "ksfo_baseline": {
+    "total_pnl": 15.25,
+    "n_trades": 165,
+    "win_rate": 0.6545,
+    "mean_pnl_per_trade": 0.0924
+  },
+  "ksfo_gfs_h14": {
+    "total_pnl": 6.94,
+    "n_trades": 162,
+    "win_rate": 0.6296,
+    "mean_pnl_per_trade": 0.0428
+  },
+  "pnl_delta": -8.309999999999999,
+  "pnl_delta_pct": -54.5,
+  "mae_5model_ksfo": 1.5509,
+  "mae_gfs_h14_ksfo": 1.7394,
+  "mae_delta": -0.1885,
+  "normality_5model": {
+    "n": 789,
+    "skew": 0.1611,
+    "excess_kurtosis": 0.4588,
+    "dp_p": 0.012191315751368833,
+    "is_normal": "False",
+    "label": "5-model Ridge"
+  },
+  "normality_gfs_h14": {
+    "n": 789,
+    "skew": -0.1634,
+    "excess_kurtosis": 0.6731,
+    "dp_p": 0.0013728527425002101,
+    "is_normal": "False",
+    "label": "GFS h14"
+  },
+  "total_ecdf_bins_5model": 37,
+  "total_ecdf_bins_h14": 39,
+  "falsification": {
+    "F1_PnL_improvement_pass": "False",
+    "F1_PnL_improvement": -8.309999999999999,
+    "F1_PnL_improvement_threshold": 2.0,
+    "F2_WR_preservation_pass": "True",
+    "F2_WR_baseline": 0.6545,
+    "F2_WR_h14": 0.6296,
+    "F2_WR_delta": -0.024899999999999922,
+    "F3_directional_signal_pass": null,
+    "F4_no_ICON_dependence": "GFS h14 single predictor \u2014 ICON not involved",
+    "F5_city_specificity": true
+  }
+}

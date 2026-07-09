@@ -1,5 +1,56 @@
 # Experiment Log
 
+## 2026-07-08 v122: KSFO GFS h14 Single-Hour Predictor in ECDF-based EV Pipeline (New Direction)
+
+### Mode
+New Direction — First test of a single-hour, non-ensemble predictor (GFS h14) in the ECDF-based rolling Ridge EV pipeline for KSFO's KXHIGH daily max temperature.
+
+### Hypothesis
+Replacing KSFO's current 5-model rolling Ridge ensemble with GFS hour-14 as the sole temperature predictor improves EV pipeline maker PnL for KSFO by at least 15% ($2.00) relative to the 5-model rolling Ridge + ECDF baseline.
+
+### Approach
+1. Loaded KSFO hourly ensemble data (GFS h14 at 14Z for each date)
+2. Built parallel feature datasets: 5-model (GFS+ICON+GEM+ECMWF+HRRR) and GFS h14 single-feature
+3. Ran 120d rolling Ridge with ECDF-based P(hit) for both pipelines on KSFO + 3 F5 test cities
+4. Compared maker PnL, trade count, win rate, and residual normality
+5. F5 check: tested GFS h14 on KLAX, KSEA, KBOS to confirm KSFO-specificity
+
+### Results
+**HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.**
+
+| Metric | 5-model rolling Ridge (baseline) | GFS h14 single-hour | Delta |
+|--------|:--------------------------------:|:-------------------:|:-----:|
+| KSFO MAE | 1.551°F | 1.739°F | -0.189°F |
+| KSFO Maker PnL | $15.25 (165 trades) | $6.94 (162 trades) | **-$8.31 (-54.5%)** |
+| Win rate | 65.5% | 63.0% | -2.5pp |
+
+- **All 4 coastal cities degrade**: KLAX -$19.15, KSEA -$9.54, KBOS -$9.54
+- Both GFS h14 and 5-model residuals are non-normal (p<0.05)
+
+### Falsification Check
+- F1 (PnL >= +$2.00): **FAIL** — -$8.31
+- F2 (WR >= -5pp): **PASS** — -2.5pp
+- F5 (City specificity): **FAIL** — ALL 4 coastal cities degrade
+
+### Root Cause
+The v121 finding was valid only against the old 2-model static Ridge baseline (2.265°F MAE). The current 5-model rolling Ridge + HRRR ensemble achieves 1.551°F — too strong for GFS h14 to beat. **The 5-model rolling Ridge + ECDF is now the dominant temperature predictor for KSFO.**
+
+### Recommendation
+- Do NOT deploy GFS h14 for KSFO EV pipeline
+- 5-model rolling Ridge + ECDF remains the strongest KSFO configuration
+- v121 KSFO GFS h14 recommendation is SUPERSEDED
+
+### Files
+- `scripts/research/ksfo_gfs_h14_ev_pipeline.py` — Experiment script
+- `reports/research/ksfo_gfs_h14_ev_pipeline/research_brief.md` — Research brief (16 sources)
+- `reports/research/ksfo_gfs_h14_ev_pipeline/source_register.md` — Source register (16 sources)
+- `reports/research/ksfo_gfs_h14_ev_pipeline/ksfo_comparison_results.csv` — Per-event results
+- `reports/research/ksfo_gfs_h14_ev_pipeline/ksfo_h14_vs_baseline.csv` — Per-city summary
+- `reports/research/ksfo_gfs_h14_ev_pipeline/gfs_h14_error_analysis.csv` — GFS h14 error stats
+- `reports/research/ksfo_gfs_h14_ev_pipeline/summary_results.json` — JSON summary
+
+---
+
 ## 2026-07-08 v115: Per-Model Subset Selection for City-Specific Ensemble Optimization (New Direction)
 
 ### Mode

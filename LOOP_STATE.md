@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v111: Multi-Signal Delta_mu Fusion CONFIRMED)
+Date: 2026-07-08 (update — v112: Meteorological-Context-Aware Error Prediction)
 
 ## Loop Control Guardrail
 
@@ -8,38 +8,38 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v111: Multi-Signal Delta_mu Fusion (New Direction) — CONFIRMED 2026-07-08
-**Mode**: New Direction — First fusion of three independent delta_mu prediction signal families (error persistence v103, hourly gap v107, model-level bias Phase 3) into a single unified prediction framework.
+### v112: Meteorological-Context-Aware Error Prediction (New Direction) — PARTIALLY CONFIRMED 2026-07-08
+**Mode**: New Direction — First systematic test of using exogenous meteorological variables (humidity, cloud cover, wind, pressure, radiation, marine suppression) to predict ensemble error and market delta_mu.
 
-**Result**: **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.**
+**Result**: **PARTIALLY CONFIRMED — 1/4 falsification criteria PASS, 2 partially confirmed.**
 
 #### Key findings
-1. **Pooled maker PnL: $+99.00** across 12 KXHIGH cities — the first time any delta_mu prediction approach has exceeded $+50 pooled in this project.
-2. **8/12 cities show statistically significant PnL** (p < 0.05 permutation test), far beyond chance (binomial p < 0.00001).
-3. **6/12 cities have positive fusion R² > 0.05**: KATL (+0.280), KMIA (+0.246), KDCA (+0.168), KDEN (+0.154), KSFO (+0.098), KHOU (+0.079).
-4. **7/12 cities have directional accuracy > 60%**: KATL/KDEN/KLAX/KMIA all at 70.0%.
-5. **Critical mechanism**: High-magnitude delta_mu events are correctly predicted — mean |delta_mu| for correct predictions is 1.86°F vs 1.18°F for wrong predictions (+0.68°F gap). The model catches the HIGH-VALUE events.
-6. **KMIA shows ΔR²=+0.0443** over best single-family — fusion genuinely adds value beyond individual signal families.
-7. Prior standalone studies (v103, v107, Phase 3) each found weak signals in different cities; fusion combines orthogonal city coverage into a single effective model.
+1. **H3 (Bias Direction) CONFIRMED**: 20 feature×city pairs exceed 60% directional accuracy for predicting ensemble bias direction. KSEA morning_rh = 64.1%, KDEN wind_dir = 62.2%, KPHL rh_mean = 61.4%.
+2. **H2 (Delta_mu) — KSFO only**: Meteo features + ensemble error achieve R²=+0.344 (RidgeCV), ΔR²=+0.1299 over error alone, directional accuracy=74.0%. This replicates the v109 Phase 3 KSFO finding using purely exogenous features.
+3. **H1 (Error Regime)**: KDEN R²=0.142 (afternoon_rh), KPHX R²=0.097 (morning_wind). Only 1/126 feature×city pairs exceed r=0.20. Meteo features explain 10-14% of error variance in desert cities but near-zero in coastal cities.
+4. **afternoon_rh is the single most important meteo variable**: top-3 for 3/6 cities, largest coefficients.
 
 #### Falsification check
-- F1 (≥5 cities fusion R² > 0.05): **PASS** — 6/12 cities
-- F2 (ΔR² > 0.03 over best single family): **PASS** — KMIA ΔR²=+0.0443
-- F3 (pooled maker PnL > $+50): **PASS** — $+99.00
-- F4 (≥1 city DirAcc > 60%): **PASS** — 7/12 cities
+- F1 (meteo features reduce error prediction RMSE): **PARTIAL** — KDEN R²=0.142, KPHX R²=0.097 but 4/6 near zero
+- F2 (ΔR² > +0.02 for ≥3 cities): **FAIL** — only KSFO
+- F3 (bias direction >60%): **PASS** — 20 pairs >60%, 4 cities
+- F4 (new city through gate): **PARTIAL** — KSFO delta_mu improvement real but no new Section C city
 
 #### Recommendation
-- Deploy fused multi-signal delta_mu model as EV pipeline overlay
-- Do NOT deploy as standalone trading — it's a confirmatory overlay
-- Integrate into existing rolling Ridge EV pipeline for additive edge (~$99 estimated)
+- Deploy meteo-context bias direction as simple rule overlay (KSEA morning_rh, KDEN wind_dir, KPHL rh_mean)
+- Add afternoon_rh + cloud_humidity_prod + marine_suppression to KSFO's v111 fusion delta_mu model
+- Do NOT deploy standalone meteo-context error prediction
+- Consider extending hourly features to remaining 7 core cities
 
 #### Files
-- `reports/research/multi_signal_delta_mu_fusion/research_brief.md` (18 sources)
-- `reports/research/multi_signal_delta_mu_fusion/source_register.md` (18 sources)
-- `reports/research/multi_signal_delta_mu_fusion/analysis_report.md`
-- `reports/research/multi_signal_delta_mu_fusion/per_city_results.csv`
-- `reports/research/multi_signal_delta_mu_fusion/combined_results.json`
-- `scripts/research/multi_signal_delta_mu_fusion.py`
+- `reports/research/meteo_context_error_prediction/research_brief.md` (20 sources)
+- `reports/research/meteo_context_error_prediction/source_register.md` (20 sources)
+- `reports/research/meteo_context_error_prediction/analysis_report.md`
+- `reports/research/meteo_context_error_prediction/meteo_error_correlations.csv`
+- `reports/research/meteo_context_error_prediction/delta_mu_meteo_results.csv`
+- `reports/research/meteo_context_error_prediction/bias_direction_results.csv`
+- `reports/research/meteo_context_error_prediction/feature_importance.csv`
+- `scripts/research/meteo_context_error_prediction.py`
 
 ## Automated (Do Not Touch)
 - Jul 7 settlement monitoring (passive)

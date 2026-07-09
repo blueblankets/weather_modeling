@@ -933,3 +933,51 @@ The actual realized improvement (+$16.18) is ~half the v115 estimate (+$32), con
 - `reports/research/city_subset_ev_implementation/per_city_comparison.csv`
 - `reports/research/city_subset_ev_implementation/comparison_summary.json`
 
+## 2026-07-08 v118: Quantile Mapping Calibration — Post-Processing Correction (New Direction)
+
+### Mode
+New Direction — First application of distributional post-processing (quantile mapping / local median correction) to the rolling Ridge ensemble predictions, testing whether CDF-based residual correction improves MAE beyond the existing rolling bias correction.
+
+### Hypothesis
+Post-processing rolling Ridge predictions via quantile mapping reduces MAE by ≥0.05°F for ≥8/13 cities over rolling bias correction alone, by correcting non-Gaussian residual structure (skew, fat tails) that mean-only bias correction misses.
+
+### Approach
+1. Generated 120d rolling Ridge predictions for all 13 KXHIGH cities (10,256 predictions, 2024-04-30 to 2026-06-27)
+2. Applied 60d rolling bias correction as baseline
+3. Tested two QM variants:
+   - QM-Simple: per-city-season local median correction (±2°F bin, trained 2024-2025, tested 2026)
+   - QM-Rolling: same method but with rolling 120d windows
+4. Compared MAE for each city and ran EV pipeline PnL for best variant
+
+### Results
+**HYPOTHESIS FALSIFIED — ALL 5 FALSIFICATION CRITERIA FAIL.**
+
+| Method | Pooled MAE | Δ vs Raw | Δ vs BC |
+|--------|:---------:|:--------:|:-------:|
+| Raw Ridge (120d rolling) | **1.0310°F** | — | — |
+| + Rolling Bias Correction | **1.0329°F** | **-0.0019°F** | — |
+| + QM-Simple | **1.1014°F** | **-0.0704°F** | **-0.0685°F** |
+| + QM-Rolling | **1.0763°F** | **-0.0453°F** | **-0.0434°F** |
+
+QM improves **0/13 cities** (QMS) and **1/13** (QMR, KPHL +0.010°F — negligible). EV PnL: BC=$197.30, QMS=$191.59 (−$5.71, −2.9%).
+
+### Root Cause
+The rolling Ridge (120d window) already captures all distributional structure through weight adaptation — residuals are approximately i.i.d. zero-mean normal with no persistent bias or skew. The local median correction adds sampling noise (10-40 nearby samples per prediction) without capturing real structure. Rolling bias correction is also redundant with rolling Ridge — the v103 finding was specific to a static ensemble.
+
+### Key Insights
+1. **Rolling bias correction is redundant with rolling Ridge.** Do not deploy.
+2. **Post-processing improvements to rolling Ridge consistently fail** (v116 augmented features: −0.146°F; v118 QM: −0.069°F).
+3. **The only successful improvements change the model INPUTS** — city-specific subsets (+0.06°F), hourly-derived data (+0.04°F), 3d EWMA error trend for KSFO/KMIA.
+4. **The rolling Ridge with HRRR is remarkably efficient** — MAEs 0.71-1.32°F across all 13 cities with a simple linear model.
+
+### Recommendation
+Do NOT pursue quantile mapping or any distributional post-processing for the rolling Ridge ensemble. All post-processing signal is already captured by the rolling retrain.
+
+### Files
+- `scripts/research/quantile_mapping_calibration.py` — Analysis script
+- `reports/research/quantile_mapping_calibration/research_brief.md` (20 sources)
+- `reports/research/quantile_mapping_calibration/source_register.md` (20 sources)
+- `reports/research/quantile_mapping_calibration/analysis_report.md`
+- `reports/research/quantile_mapping_calibration/qm_mae_comparison.csv`
+- `reports/research/quantile_mapping_calibration/qm_results_summary.json`
+

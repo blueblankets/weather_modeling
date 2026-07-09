@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v117: City-Specific Model Subset EV Pipeline Implementation)
+Date: 2026-07-08 (update — v118: Quantile Mapping Calibration Post-Processing Correction)
 
 ## Loop Control Guardrail
 
@@ -8,32 +8,33 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v117: City-Specific Model Subset EV Pipeline Implementation (Prior Strategy Refinement) — HYPOTHESIS CONFIRMED 2026-07-08
+### v118: Quantile Mapping Calibration — Post-Processing Correction (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
 
-**Mode**: Prior Strategy Refinement — Implemented v115-confirmed city-specific optimal model subsets into the EV pipeline and validated at the PnL level.
+**Mode**: New Direction — First test of distributional post-processing (quantile mapping/local median correction) on rolling Ridge ensemble predictions across all 13 KXHIGH cities.
 
-**Result**: **ALL 4 FALSIFICATION CRITERIA PASS — Pooled maker PnL +$16.18 (+14.6%), 10/13 cities improve (77%).**
+**Result**: **ALL 5 FALSIFICATION CRITERIA FAIL — QM-Simple degrades pooled MAE by -0.0685°F (0/13 cities improve), QM-Rolling degrades by -0.0434°F (1/13 cities). EV PnL: -$5.71 (-2.9%).**
 
 #### Key findings
-1. **KDEN breakout (+$4.84, +43.4%)** — ECMWF IFS04 + HRRR only drops 4 harmful global models for Denver's complex terrain.
-2. **KSFO breakout (+$4.50, +51.8%)** — GFS + GEM + HRRR (+51.8%) confirms marine-layer bias cancellation mechanism.
-3. **KHOU degradation (-$3.55)** — Dropping ECMWF IFS04 for Houston was wrong; re-test with ECMWF included.
-4. **KMDW degradation (-$2.89)** — Lake-effect Chicago needs Ridge-weighted coefficients, not equal-weight.
-5. **MAE→PnL elasticity is ~$271/°F** (half the previously assumed $539/°F), confirming linear overestimation for small MAE improvements.
+1. **Rolling bias correction is redundant with rolling Ridge (120d)** — the v103 finding (+$14.84) was specific to the static ensemble.
+2. **Post-processing improvements to rolling Ridge consistently fail** — v116 augmented features (-0.146°F), v118 QM (-0.069°F).
+3. **The only successful improvements change the model INPUTS** — city subsets (+0.06°F), hourly-derived data (+0.04°F), error trend for KSFO/KMIA.
+4. **Rolling Ridge with HRRR is remarkably efficient** — MAEs 0.71-1.32°F across all 13 cities.
 
 #### Recommendation
-- **DEPLOY** city-specific subsets as zero-cost config change
-- **RE-TEST** KHOU with ECMWF IFS04
-- **ADD** 3d EWMA error trend for KSFO and KMIA (from v116)
-- **NEXT**: Ridge-weighted subset integration using rolling Ridge framework
+- Do NOT pursue quantile mapping or any distributional post-processing for rolling Ridge.
+- Rolling bias correction is also redundant — skip it when using rolling Ridge.
+- Focus future ensemble improvements on model INPUTS, not post-processing.
 
 #### Files
-- `reports/research/city_subset_ev_implementation/research_brief.md` (10 sources)
-- `reports/research/city_subset_ev_implementation/source_register.md` (10 sources)
-- `reports/research/city_subset_ev_implementation/analysis_report.md`
-- `reports/research/city_subset_ev_implementation/per_city_comparison.csv`
-- `reports/research/city_subset_ev_implementation/comparison_summary.json`
-- `scripts/research/ev_pipeline_city_subset.py` (new)
+- `scripts/research/quantile_mapping_calibration.py`
+- `reports/research/quantile_mapping_calibration/research_brief.md` (20 sources)
+- `reports/research/quantile_mapping_calibration/source_register.md` (20 sources)
+- `reports/research/quantile_mapping_calibration/analysis_report.md`
+- `reports/research/quantile_mapping_calibration/qm_mae_comparison.csv`
+- `reports/research/quantile_mapping_calibration/qm_results_summary.json`
+
+### v117: City-Specific Model Subset EV Pipeline Implementation (Prior Strategy Refinement) — HYPOTHESIS CONFIRMED 2026-07-08
+(unchanged — see prior LOOP_STATE)
 
 ### v116: Augmented Feature Ensemble — Adding Bias-Correction and Regime Features (New Direction) — NOT CONFIRMED 2026-07-08
 (unchanged — see prior LOOP_STATE)

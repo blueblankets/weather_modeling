@@ -1,0 +1,18 @@
+{
+  "n_predictions": 10256,
+  "n_test_2026": 2314,
+  "raw_mae_f": 1.031,
+  "bc_mae_f": 1.0329,
+  "qms_mae_f": 1.1014,
+  "qmr_mae_f": 1.0763,
+  "bc_gain_f": -0.0019,
+  "qms_gain_f": -0.0685,
+  "qmr_gain_f": -0.0434,
+  "cities_qms_improve": "0/13",
+  "cities_qmr_improve": "1/13",
+  "bc_pnl_maker_cents": 19729.5,
+  "bc_trades": 4626,
+  "qms_pnl_maker_cents": 19158.5,
+  "qms_trades": 4670,
+  "qm_approach": "NN_in_nearby_window_median_correction"
+}

@@ -1,0 +1,113 @@
+{
+  "KATL": {
+    "baseline_mae": 1.0659,
+    "multi_hour_mae": 1.8945,
+    "delta_mae": -0.8286,
+    "delta_pct": -77.74,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KBOS": {
+    "baseline_mae": 1.4078,
+    "multi_hour_mae": 2.4529,
+    "delta_mae": -1.045,
+    "delta_pct": -74.23,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KDCA": {
+    "baseline_mae": 1.2924,
+    "multi_hour_mae": 1.9754,
+    "delta_mae": -0.6829,
+    "delta_pct": -52.84,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KDEN": {
+    "baseline_mae": 1.4296,
+    "multi_hour_mae": 1.8993,
+    "delta_mae": -0.4697,
+    "delta_pct": -32.86,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KHOU": {
+    "baseline_mae": 1.69,
+    "multi_hour_mae": 1.9156,
+    "delta_mae": -0.2256,
+    "delta_pct": -13.35,
+    "n_predictions": 20970,
+    "improves": "False",
+    "error": null
+  },
+  "KLAX": {
+    "baseline_mae": 1.0999,
+    "multi_hour_mae": 1.6271,
+    "delta_mae": -0.5272,
+    "delta_pct": -47.93,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KMIA": {
+    "baseline_mae": 1.0888,
+    "multi_hour_mae": 1.5041,
+    "delta_mae": -0.4153,
+    "delta_pct": -38.14,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KNYC": {
+    "baseline_mae": 1.5773,
+    "multi_hour_mae": 2.5675,
+    "delta_mae": -0.9902,
+    "delta_pct": -62.77,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KORD": {
+    "error": "No hourly data"
+  },
+  "KPHL": {
+    "baseline_mae": 1.0145,
+    "multi_hour_mae": 1.7475,
+    "delta_mae": -0.7329,
+    "delta_pct": -72.24,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KPHX": {
+    "baseline_mae": 1.2377,
+    "multi_hour_mae": 1.1861,
+    "delta_mae": 0.0516,
+    "delta_pct": 4.17,
+    "n_predictions": 21000,
+    "improves": "True",
+    "error": null
+  },
+  "KSEA": {
+    "baseline_mae": 1.1283,
+    "multi_hour_mae": 1.3873,
+    "delta_mae": -0.259,
+    "delta_pct": -22.95,
+    "n_predictions": 21000,
+    "improves": "False",
+    "error": null
+  },
+  "KSFO": {
+    "baseline_mae": 2.2648,
+    "multi_hour_mae": 2.1282,
+    "delta_mae": 0.1366,
+    "delta_pct": 6.03,
+    "n_predictions": 21000,
+    "improves": "True",
+    "error": null
+  }
+}

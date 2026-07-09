@@ -1,0 +1,3 @@
+city,baseline_mae,multi_hour_mae,best_single_mae,best_single_model,best_single_hour,best_beats_baseline,best_beats_48
+KPHX,1.2377,1.1861,1.5389,ICON,13,False,False
+KSFO,2.2648,2.1282,1.8553,GFS,14,True,True

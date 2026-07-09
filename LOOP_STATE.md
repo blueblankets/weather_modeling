@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v120: Intraday Ensemble Forecast Convergence as Error Predictor — HYPOTHESIS FALSIFIED)
+Date: 2026-07-08 (update — v121: Multi-Hour Ensemble Prediction — HYPOTHESIS FALSIFIED)
 
 ## Loop Control Guardrail
 
@@ -15,34 +15,43 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v120: Intraday Ensemble Forecast Convergence as Predictor of Prediction Error (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
+### v121: Multi-Hour Ensemble Prediction via Full Diurnal Forecast Cycle (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
 
-**Mode**: New Direction — First systematic test of whether the intraday trajectory of model forecast convergence/divergence (using hourly GFS/ICON/GEM ensemble data) predicts the ensemble's final prediction error for KXHIGH max-temperature events across all 13 core cities. Used 5,148 event-date pairs with hourly convergence metrics over T-48h to T-24h windows.
+**Mode**: New Direction — First systematic test of using all 24 hourly GFS + 24 hourly ICON forecasts (48 features/day) as Ridge predictors of daily max ACIS temperature, rather than reducing each model to a single daily max value.
 
-**Result**: **ALL 3 PRIMARY FALSIFICATION CRITERIA FAIL.** The global hypothesis is falsified. However, **2 city-specific sub-signals are deployable** (KSFO divergence→error, KSFO directional bias, KHOU convergence→lower error).
+**Result**: **ALL 4 FALSIFICATION CRITERIA FAIL.** The 48-feature approach degrades MAE for 10/12 cities (mean -0.499°F). Feature dilution — 48 features on 120 rolling training days (~3.75 obs/feature) — overwhelms Ridge regularization.
 
 #### Key findings
-1. **F1 (Correlation) FAIL**: Only 2/12 core cities have |r|>0.10 for spread_trend_12h vs abs_error (KSFO r=+0.1656, KMIA r=+0.1265). Mean |r|=0.0522. The 3-model ensemble provides too few members for reliable spread-skill relationship at intraday scale.
-2. **F2 (Directional PnL) FAIL**: Paradoxically, CONVERGING events have HIGHER abs_error (1.606°F) than NEUTRAL (1.371°F) — the opposite of the hypothesis. "Convergent bias": all three models agree on the wrong answer in challenging regimes.
-3. **F3 (Orthogonality) FAIL**: Only KSFO exceeds the 0.02 ΔR² threshold (+0.0705). KMIA (+0.0526) and KSEA (+0.0344) notable but below threshold.
-4. **KSFO breakout**: Q4(div) abs_err=2.493°F vs Q1(conv)=1.685°F — a +0.808°F delta (p=0.0008). Strongest in summer marine layer months. KSFO model trend→error r=+0.3347 (p<0.0001): when both GFS+ICON cool, ensemble overpredicts by -1.72°F.
-5. **KHOU convergence→lower error**: CONVERGING abs_err=1.070°F vs NEUTRAL 1.376°F (-0.306°F improvement). The one city where the mechanism works in the hypothesized direction.
+1. **F1 (Pooled ΔMAE) FAIL**: Mean ΔMAE = -0.499°F (threshold: +0.03°F).
+2. **F2 (City Count) FAIL**: Only 2/12 cities improve (threshold: 8).
+3. **F3 (Breakout) FAIL**: KSFO +0.137°F misses 0.15°F threshold by 0.013°F. KPHX +0.052°F.
+4. **F4 (Full vs Single Best Hour) FAIL**: For KSFO, best single hour (GFS h14, MAE=1.855°F) beats the full 48-hour set (2.128°F).
+5. **KSFO BREAKOUT**: GFS h14 as a single predictor achieves MAE=1.855°F — beating the 2-model daily-max baseline (2.265°F) by **+0.410°F (+18.1%)**, the largest per-city improvement of any ensemble change in this project. KSFO's daily max typically occurs at 14-15h PDT, aligning with GFS h14. GFS's "daily max" may use a UTC day window that conflates marine-layer-cooled afternoon hours.
+6. **KSFO ICON penalty**: Adding ICON's daily max to GFS alone makes KSFO prediction WORSE (GFS-only: 1.846°F, GFS+ICON: 2.265°F). Reaffirms v115: ICON is harmful for marine-layer cities.
+7. **Root cause**: v116 failure mode identical — Ridge with >10 features and 180 training samples cannot separate signal from noise. v104 succeeded because it distilled hourly data to 1 value (max), preserving the signal without dilution.
 
 #### Recommendation
-- **Do NOT deploy global convergence overlay** — the pooled signal is anti-predictive.
-- **Deploy KSFO divergence filter**: when spread_trend_12h > 0.05, reduce KSFO trade size by 50% or skip (avoids worst-performing 25% of events).
-- **Deploy KSFO directional bias**: when both GFS+ICON 12h trends are negative (cooling), the ensemble overpredicts by -1.72°F — usable as delta_mu overlay.
-- **Do NOT pursue intraday convergence as global research direction** — 3-model ensemble insufficient for reliable spread-skill relationship. Revisit if EPS/SREF data becomes available.
+- **Do NOT deploy 48-hourly Ridge ensemble** — degrades 10/12 cities.
+- **Deploy KSFO GFS h14 as single predictor** — immediately actionable. Change KSFO's rolling Ridge features from [gfs_max, icon_max] to [gfs_h14]. Zero cost, no new API calls. Achieves 18% MAE improvement for KSFO.
+- **Drop ICON from KSFO ensemble** — ICON adds noise. GFS h14 alone (or GFS h14 + h15) is better.
+- **For GFS daily max vs provided daily max**: GFS max from hourly data (max of 24 hourly values) outperforms GFS-supplied daily max for KSFO. Check if this is a general data-source issue (Open-Meteo vs ECMWF archive).
+- **Do NOT pursue multi-hour Ridge feature approach for other cities** — feature dilution is binding for all cities except KSFO (unique marine-layer timing).
 
 #### Files
-- `scripts/research/intraday_convergence_error_prediction.py`
-- `scripts/research/intraday_convergence_deep_analysis.py`
-- `reports/research/intraday_convergence_error_prediction/research_brief.md` (18 sources)
-- `reports/research/intraday_convergence_error_prediction/source_register.md` (18 sources)
-- `reports/research/intraday_convergence_error_prediction/analysis_report.md`
-- `reports/research/intraday_convergence_error_prediction/convergence_raw_data.csv` (5,148 events)
-- `reports/research/intraday_convergence_error_prediction/convergence_by_city.csv`
-- `reports/research/intraday_convergence_error_prediction/per_city_regime_analysis.csv`
+- `scripts/research/multi_hour_ensemble_prediction.py` — Main experiment
+- `scripts/research/f4_single_hour_fast.py` — F4 single-hour analysis for KSFO/KPHX
+- `scripts/research/f4_single_hour_all_cities_fast.py` — GFS h14 vs baseline all cities
+- `scripts/research/f4_peak_hours_only.py` — Peak-hour single-hour analysis
+- `reports/research/multi_hour_ensemble_prediction/research_brief.md` (17 sources)
+- `reports/research/multi_hour_ensemble_prediction/source_register.md` (17 sources)
+- `reports/research/multi_hour_ensemble_prediction/analysis_report.md` — Full analysis
+- `reports/research/multi_hour_ensemble_prediction/multi_hour_ensemble_results.csv` — Per-city MAE
+- `reports/research/multi_hour_ensemble_prediction/gfs_h14_vs_baseline.csv` — GFS h14 comparison
+- `reports/research/multi_hour_ensemble_prediction/summary_results.json` — Full results
+
+### v120: Intraday Ensemble Forecast Convergence as Predictor of Prediction Error (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
+
+**(unchanged — see prior LOOP_STATE for full details)**
 
 ### v119: Empirical CDF vs Gaussian CDF for EV Pipeline Bracket Selection (New Direction) — HYPOTHESIS CONFIRMED 2026-07-08
 

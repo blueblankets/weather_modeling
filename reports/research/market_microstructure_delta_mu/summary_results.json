@@ -1,0 +1,17 @@
+{
+  "n_events": 1986,
+  "n_cities_analyzed": 12,
+  "n_features": 38,
+  "n_cities_pos_r2": 2,
+  "n_cities_p_lt_01": 2,
+  "best_city_r2": 0.1645,
+  "best_city": "KNYC",
+  "best_feature": "greater_less_diff",
+  "best_feature_spearman_r": 0.294,
+  "global_ridge_r2": 0.1048,
+  "global_dir_acc": 57.3,
+  "f1_pass": true,
+  "f2_pass": true,
+  "f3_pass": true,
+  "f4_pass": true
+}

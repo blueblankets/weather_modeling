@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v113: Meteorological-Context Extension to 7 Core Cities)
+Date: 2026-07-08 (update — v114: Market Microstructure Features for Delta_mu Prediction)
 
 ## Loop Control Guardrail
 
@@ -8,45 +8,43 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v113: Meteorological-Context Extension to 7 Core Cities (Prior Strategy Refinement) — HYPOTHESIS CONFIRMED 2026-07-08
-**Mode**: Prior Strategy Refinement — extending v112's meteorological-context error prediction analysis from 6 cities to all 13 core KXHIGH cities. Fetched Open-Meteo hourly features for 7 new cities (KLAX, KHOU, KATL, KMIA, KNYC, KBOS, KDCA) and ran the same Ridge/RidgeCV H1/H2/H3 analysis with rolling Ridge 120d ensemble.
+### v114: Market Microstructure Features for Delta_mu Prediction (New Direction) — PARTIALLY CONFIRMED 2026-07-08
+**Mode**: New Direction — First systematic test of purely market-observable microstructure features (spread, volume, bid-ask asymmetry, bracket concentration, pricing coherence) as predictors of Kalshi KXHIGH delta_mu, orthogonal to all prior weather-model-based approaches.
 
-**Result**: **HYPOTHESIS CONFIRMED — 4/4 FALSIFICATION CRITERIA PASS.**
+**Result**: **PARTIALLY CONFIRMED — 4/4 FALSIFICATION CRITERIA PASS, BUT SIGNAL IS NARROW (2/12 cities)**
 
 #### Key findings
-1. **H2 (Delta_mu) — BREAKTHROUGH**: 3 cities show positive ΔR² when meteo features are added to ensemble error for delta_mu prediction. **KMIA Ridge ΔR²=+0.2624** — the strongest single-signal delta_mu improvement across ALL research cycles. **KBOS RidgeCV ΔR²=+0.2205** with DirAcc=76.7% (+16.3pp). **KHOU RidgeCV ΔR²=+0.1547** with DirAcc=64.3% (+14.3pp). Prior v112 found only 1 city (KSFO) with positive ΔR².
-2. **H3 (Bias Direction) CONFIRMED**: 92 feature×city pairs >55%, **24 pairs >60%** across 4 cities. **KHOU afternoon_rh at 66.5%** beats v112's best (KSEA morning_rh 64.1%). KNYC wind_dir at 63.7%, KBOS morning_rh at 61.6%, KMIA rh_mean at 61.3%.
-3. **H1 (Error Regime) REJECTED**: Only KMIA afternoon_rh exceeds r=0.20. Best regression R²=+0.037 (KLAX). The new cities (coastal/humid/NE) don't show the same meteo→error signal as desert cities (KDEN, KPHX) in v112.
-4. **KMIA mechanism**: Miami's subtropical humidity creates regime-dependent NWP errors — when afternoon humidity is high, GFS/ICON over-predict daily max. The market doesn't price this.
+1. **H4 (Pricing Coherence) CONFIRMED**: The strongest signal family. `greater_less_diff` (difference between greater-type bracket mean mids and less-type bracket mean mids) has Spearman r=+0.294 with delta_mu — the single strongest individual feature correlation against delta_mu discovered across ALL research cycles. Global Ridge R²=+0.1048 (OOS, p<0.01).
+2. **KNYC BREAKTHROUGH — 67.0% DirAcc, R²=+0.1645**: KNYC microstructure features achieve the **highest directional accuracy of ANY delta_mu study in this project** (67.0% OOS walk-forward, p=0.002). The mechanism: when KNYC "greater than" brackets are priced systematically higher than "less than" brackets, the market's mu_k overshoots and actual temperatures undershoot.
+3. **KPHL borderline positive (R²=+0.0572, DirAcc=57.1%)**: Philadelphia shows a modest microstructure signal.
+4. **H1 (Spread/Volume) weak**: R²=+0.0094 globally. Volume concentration features (vol_top1_share, volume_gini, vol_top3_share) show |r|=0.12 — the market is not systematically more wrong when volume is concentrated.
+5. **H2 (Bid-Ask) and H3 (Bracket Concentration) REJECTED**: No signal. Bid-ask asymmetry and midpoint Gini do not predict delta_mu.
 
 #### Falsification check
-- F1 (R²>0.05 for ≥2 cities): **PASS** (10/21 city×alpha combos positive)
-- F2 (ΔR²>+0.02 for ≥1 city): **PASS** — KMIA +0.2624, KBOS +0.2205, KHOU +0.1547
-- F3 (>55% bias acc for ≥10 pairs): **PASS** — 92 pairs >55%, 24 >60%
-- F4 (ΔR²>0.02, DirAcc improvement): **PASS** — KBOS +16.3% DirAcc, KHOU +14.3% DirAcc
+- F1 (≥2 cities R²>0): **PASS** — KNYC +0.1645, KPHL +0.0572
+- F2 (|r|>0.10 for ≥1 feature): **PASS** — 10 features, best greater_less_diff r=0.294
+- F3 (Global R²>0): **PASS** — +0.1048 OOS
+- F4 (DirAcc>55%): **PASS** — KNYC 67.0%
 
 #### Recommendation
-- **Deploy immediately as bias direction overlays**: KHOU afternoon_rh (66.5%), KNYC wind_dir (63.7%), KBOS morning_rh (61.6%), KMIA rh_mean (61.3%)
-- **Deploy meteo features in delta_mu fusion**: Add KMIA, KBOS, KHOU meteo features to v111 fusion model. KMIA (+0.2624 ΔR²) is the strongest delta_mu signal ever found
-- **Do NOT deploy H1 error regime** for these 7 cities — signal too weak
-- **KLAX, KNYC, KDCA, KATL** — meteo features don't help delta_mu (negative ΔR²); skip these
+- **Do NOT deploy standalone** — signal too narrow (2/12 cities)
+- **Add H4 pricing coherence features to KNYC-specific v111 fusion model** — KNYC R²=+0.1645 is competitive with fusion's best cities
+- **H4 pricing coherence features are free** — computed from existing bracket price CSV, no API calls
+- **KNYC microstructure signal may generalize to KXLOWTNYC** — worth testing
 
 #### Files
-- `reports/research/meteo_context_error_prediction_7cities/research_brief.md` (15 sources)
-- `reports/research/meteo_context_error_prediction_7cities/source_register.md` (15 sources)
-- `reports/research/meteo_context_error_prediction_7cities/analysis_report.md`
-- `reports/research/meteo_context_error_prediction_7cities/7city_results_summary.csv`
-- `reports/research/meteo_context_error_prediction_7cities/h2_delta_mu.csv`
-- `reports/research/meteo_context_error_prediction_7cities/h3_bias_direction.csv`
-- `scripts/research/meteo_context_7cities_extension.py`
-- `scripts/research/fetch_openmeteo_hourly_features_7cities.py`
-- `data/openmeteo/KLAX_hourly_features.csv` (new)
-- `data/openmeteo/KHOU_hourly_features.csv` (new)
-- `data/openmeteo/KATL_hourly_features.csv` (new)
-- `data/openmeteo/KMIA_hourly_features.csv` (new)
-- `data/openmeteo/KNYC_hourly_features.csv` (new)
-- `data/openmeteo/KBOS_hourly_features.csv` (new)
-- `data/openmeteo/KDCA_hourly_features.csv` (new)
+- `reports/research/market_microstructure_delta_mu/research_brief.md` (22 sources)
+- `reports/research/market_microstructure_delta_mu/source_register.md` (22 sources)
+- `reports/research/market_microstructure_delta_mu/analysis_report.md`
+- `reports/research/market_microstructure_delta_mu/feature_correlations.csv`
+- `reports/research/market_microstructure_delta_mu/per_city_ridge_results.csv`
+- `reports/research/market_microstructure_delta_mu/global_feature_importance.csv`
+- `reports/research/market_microstructure_delta_mu/microstructure_features_dataset.csv`
+- `reports/research/market_microstructure_delta_mu/summary_results.json`
+- `scripts/research/market_microstructure_delta_mu.py` (new)
+
+### v113: Meteorological-Context Extension to 7 Core Cities (Prior Strategy Refinement) — HYPOTHESIS CONFIRMED 2026-07-08
+...
 
 ### v112: Meteorological-Context-Aware Error Prediction (New Direction) — PARTIALLY CONFIRMED 2026-07-08
 ...

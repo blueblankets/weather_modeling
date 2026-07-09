@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-07-09T03:57:26.670671+00:00",
+  "n_baseline": 311,
+  "baseline_mae": 1.6438,
+  "n_lb": 204,
+  "lb_mae": 1.7944,
+  "baseline_mae_same": 1.5257,
+  "improvement_f": -0.2687,
+  "improvement_pct": -17.62,
+  "f1_delta_t_corr": -0.0851,
+  "n_breeze_days": 10
+}

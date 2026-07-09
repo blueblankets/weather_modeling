@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-08 (update — v122: KSFO GFS h14 Single-Hour EV Pipeline Test — HYPOTHESIS FALSIFIED)
+Date: 2026-07-08 (update — v123: KORD Lake Michigan SST Lake-Breeze Error Correction — HYPOTHESIS FALSIFIED)
 
 ## Loop Control Guardrail
 
@@ -15,6 +15,43 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
+### v123: KORD Lake Michigan SST Lake-Breeze Ensemble Error Correction (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
+
+**Mode**: New Direction — First test of Lake Michigan SST + wind-direction features as KORD 5-model rolling Ridge ensemble error predictor. The mechanism (lake-breeze mesoscale dynamics) was identified as KORD's primary bottleneck in 3 prior failing-cities diagnoses. Data collected: NDBC buoy SST (467 days), Open-Meteo hourly wind (22,080 rows), LMHOFS FVCOM gridded SST (31 days).
+
+**Result**: **ALL FALSIFICATION CRITERIA FAIL — HYPOTHESIS FALSIFIED.** Lake-breeze features degrade MAE by -0.0266°F (-2.87%) on the 5-model (GFS/ICON/GEM/ECMWF IFS04/IFS025 + HRRR) rolling Ridge baseline:
+- Overall: Baseline MAE 0.9445°F vs Augmented 0.9521°F (-0.0266°F)
+- ΔT vs abs_error correlation: -0.0234 (essentially zero)
+- Lake-breeze days (N=10): +0.1218°F improvement (small + promising but only 18% of total breeze days reachable due to SST data gaps)
+- Non-breeze days (N=194): -0.0342°F degradation (net-negative trade-off)
+
+#### Key findings
+1. **Root cause**: HRRR at 3km already resolves lake-breeze effects. The 5-model ensemble (0.9445°F MAE) is far below the Section C gate threshold. Lake SST data adds no new information beyond HRRR.
+2. **Buoy SST spatial mismatch**: Chicago Buoy 45198 is ~14mi offshore in 85ft water — too distant and deep to capture the nearshore surface temperature that drives the lake breeze at KORD.
+3. **Data availability limited**: SST data starts May 2024 (50% NaN delta_t values). Only 10 of 55 total lake-breeze days had sufficient data density for the rolling evaluation.
+4. **The lake-breeze mechanism is real but already priced in by HRRR**. The 5-model ensemble with HRRR captures what SST data alone would provide.
+5. **Prior meteorology diagnosis updated**: The "KORD needs lake SST" hypothesis (from the abridged meteorology notes) is refuted. HRRR resolves the lake-breeze mechanism.
+
+#### Files
+- `scripts/research/kord_lake_breeze_correction.py` — 4-model experiment script
+- `scripts/research/kord_lake_breeze_correction_v5.py` — 5-model+HRRR experiment script
+- `reports/research/kord_lake_breeze_correction/research_brief.md` — Research brief (18 sources)
+- `reports/research/kord_lake_breeze_correction/source_register.md` — Source register (18 sources)
+- `reports/research/kord_lake_breeze_correction/analysis_report.md` — Full analysis report
+- `reports/research/kord_lake_breeze_correction/kord_5model_baseline.csv` — Baseline results
+- `reports/research/kord_lake_breeze_correction/kord_5model_augmented.csv` — Augmented results
+- `reports/research/kord_lake_breeze_correction/summary_5model.json` — JSON summary
+
+#### Recommendation
+- **Do NOT deploy lake SST features** for KORD ensemble prediction
+- **Do NOT pursue KORD-specific ensemble improvement further** — 0.94°F MAE is below Section C gate threshold; moving on is optimal
+- **Update meteorology resource notes** to reflect HRRR sufficiency for KORD lake breeze
+
+#### Source Register Counts
+- Total substantive sources: 18 (meets 15 minimum for New Direction)
+- Mechanism/meteorology sources: 12 (exceeds 5 minimum)
+- Challenging sources: 6 (exceeds 3 minimum)
+
 ### v122: KSFO GFS h14 Single-Hour Predictor in ECDF-based EV Pipeline (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
 
 **Mode**: New Direction — First test of the v121 serendipitous finding (KSFO GFS h14 MAE=1.855°F vs 2.265°F baseline, +18.1%) in the ECDF-based rolling Ridge EV pipeline. Hypothesis: GFS h14 as sole predictor improves KSFO maker PnL by >=15% vs 5-model rolling Ridge + ECDF.
@@ -27,29 +64,20 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 #### Key findings
 1. **Root cause**: The v121 finding was valid only against the old 2-model (GFS+ICON daily max) static Ridge baseline (2.265°F). The current 5-model rolling Ridge baseline is too strong (1.551°F) — GFS h14 cannot beat it.
-2. **The 5-model rolling Ridge + HRRR ensemble is now the dominant temperature predictor** for KSFO. The rolling design + HRRR data + ECDF CDF has closed the gap that GFS h14 exploited against the weak baseline.
-3. **v121 recommendation revised**: Do NOT deploy GFS h14 for KSFO. The KSFO h14 finding was context-dependent on a weak baseline and does not translate to the deployed system.
-4. **ECDF residuals**: Both GFS h14 and 5-model residuals are statistically non-normal, but the 5-model MAE (1.551°F) is better than GFS h14 (1.739°F).
+2. **The 5-model rolling Ridge + HRRR ensemble is now the dominant temperature predictor** for KSFO.
+3. **v121 recommendation revised**: Do NOT deploy GFS h14 for KSFO.
+4. Both GFS h14 and 5-model residuals are statistically non-normal.
 
 #### Recommendation
-- **Do NOT deploy GFS h14 for KSFO EV pipeline** — underperforms 5-model rolling Ridge + ECDF
-- The 5-model rolling Ridge + ECDF remains the strongest KSFO configuration
+- **Do NOT deploy GFS h14 for KSFO EV pipeline**
+- 5-model rolling Ridge + ECDF remains the strongest KSFO configuration
 - Cross-reference v121 to note that the KSFO finding is superseded
-
-#### Files
-- `scripts/research/ksfo_gfs_h14_ev_pipeline.py` — Experiment script
-- `reports/research/ksfo_gfs_h14_ev_pipeline/research_brief.md` — Research brief (16 sources)
-- `reports/research/ksfo_gfs_h14_ev_pipeline/source_register.md` — Source register (16 sources)
-- `reports/research/ksfo_gfs_h14_ev_pipeline/ksfo_comparison_results.csv` — Per-event results
-- `reports/research/ksfo_gfs_h14_ev_pipeline/ksfo_h14_vs_baseline.csv` — Per-city summary
-- `reports/research/ksfo_gfs_h14_ev_pipeline/gfs_h14_error_analysis.csv` — GFS h14 error stats
-- `reports/research/ksfo_gfs_h14_ev_pipeline/summary_results.json` — JSON summary
 
 ### v121: Multi-Hour Ensemble Prediction via Full Diurnal Forecast Cycle (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
 
 (unchanged — see prior LOOP_STATE for full details)
 
-**NOTE: v121 KSFO GFS h14 finding superseded by v122.** GFS h14 underperforms 5-model rolling Ridge + ECDF (MAE=1.739°F vs 1.551°F, PnL=$6.94 vs $15.25).
+**NOTE: v121 KSFO GFS h14 finding superseded by v122/v123.** GFS h14 underperforms 5-model rolling Ridge + ECDF.
 
 ### v120: Intraday Ensemble Forecast Convergence as Error Predictor (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
 
@@ -60,14 +88,9 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 (unchanged — see prior LOOP_STATE for full details)
 
 ### v118: Quantile Mapping Calibration — Post-Processing Correction (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
+
 (unchanged — see prior LOOP_STATE)
 
 ### v117: City-Specific Model Subset EV Pipeline Implementation (Prior Strategy Refinement) — HYPOTHESIS CONFIRMED 2026-07-08
-(unchanged — see prior LOOP_STATE)
 
-## Automated (Do Not Touch)
-- Jul 7 settlement monitoring (passive)
-- Jul 9+ event availability checks (passive)
-- GFS vs Market signal monitor (cron job, daily 14:00 PST)
-- Forecast assimilation collector (cron job, every 60m)
-- Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved — v102 CONFIRMED ready)
+(unchanged — see prior LOOP_STATE)

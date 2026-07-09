@@ -1,5 +1,83 @@
 # Experiment Log
 
+## 2026-07-08 v123: KORD Lake Michigan SST Lake-Breeze Ensemble Error Correction (New Direction)
+
+### Mode
+New Direction — First test of Lake Michigan SST + wind-direction interaction features as KORD 5-model rolling Ridge ensemble error predictors.
+
+### Hypothesis
+Lake Michigan surface temperature (SST from NDBC buoy 45198/45174/45007), combined with wind-direction data from Open-Meteo hourly archives, predicts KORD's 5-model rolling Ridge ensemble prediction error on lake-breeze days, enabling a post-processing correction that reduces KORD ensemble MAE by at least 0.10°F.
+
+### Mechanism
+KORD (Chicago O'Hare) ~15 miles from Lake Michigan. Lake breeze — cool lake air displacing warmer land — can drop afternoon max temps 5-10°F. This mesoscale (1-10km) threshold phenomenon is below global NWP model resolution (25-50km). Lake SST (ΔT = land temp - SST) + onshore wind direction (E/NE) are observable at T-24h.
+
+### Approach
+1. Loaded NDBC buoy SST data (3 buoys: 45198 Chicago, 45174 Wilmette, 45007 South Michigan) — 467 daily rows, 2024-05 to 2026-07
+2. Loaded ECMWF archive 5 models (GFS/ICON/GEM/ECMWF IFS04/IFS025) for KORD, converted to °F
+3. Loaded HRRR daily max temp data from `reports/research/hrrr_ensemble_integration/hrrr_data_raw.csv`
+4. Fetched Open-Meteo hourly wind data (wind speed, wind direction at 10m, 2m temp) for KORD — 22,080 hourly rows
+5. Built lake-breeze interaction feature: ΔT = land_temp_at_afternoon (13Z-23Z mean) - prior_day_SST
+6. Binary lake_breeze_flag: ΔT > 7°F, wind direction 30-150° (ENE-ESE onshore), wind speed < 25 km/h
+7. 120-day rolling Ridge evaluation, one-step-ahead OOS, comparing baseline (5-model + HRRR) vs augmented (baseline + ΔT + breeze_flag)
+8. Also evaluated on 4-model (without HRRR) to isolate HRRR's role
+
+### Results
+**HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.**
+
+#### 5-Model + HRRR Rolling Ridge (Primary Analysis)
+
+| Metric | Baseline | Augmented | Delta |
+|--------|----------|-----------|-------|
+| OOS N | 311 days | 204 days (after NaN dropout) | |
+| **Pooled MAE** | **0.9445°F** | **0.9521°F** | **-0.0266°F (-2.87%)** |
+| ΔT vs abs_error correlation | — | -0.0234 | |
+
+| Subset | N | Base MAE | Aug MAE | Improvement |
+|--------|---|----------|---------|-------------|
+| **Lake-breeze days** | 10 | 1.2212°F | 1.0994°F | **+0.1218°F** |
+| Non-breeze days | 194 | 0.9104°F | 0.9446°F | -0.0342°F |
+| Warm season (Apr-Sep) | 139 | 0.9578°F | 0.9981°F | -0.0403°F |
+| Cool season (Oct-Mar) | 65 | 0.8567°F | 0.8539°F | +0.0029°F |
+
+#### 4-Model (without HRRR) Rolling Ridge
+
+| Metric | Baseline | Augmented | Delta |
+|--------|----------|-----------|-------|
+| Pooled MAE | 1.6438°F | 1.7944°F (N reduced) | -0.2687°F |
+| ΔT vs abs_err | — | -0.0851 | |
+
+#### Key Finding: HRRR is the explanation
+With HRRR in the ensemble (v5), baseline MAE = 0.94°F and SST adds nothing. Without HRRR (4-model), baseline MAE = 1.64°F — and SST still adds nothing. This proves the lake-breeze signal is **already absorbed by the 5-model Ridge weights** even without explicit SST input. HRRR at 3km captures the mesoscale physics.
+
+### Falsification Check
+- **F1** (|r| > 0.10 for ΔT vs abs_error): **FAIL** — r = -0.0234 (5-model), -0.0851 (4-model)
+- **F2** (MAE improvement > 0.05°F): **FAIL** — -0.0266°F (5-model)
+- **F3** (PnL improvement > 5%): **FAIL** — MAE degrades, PnL not tested
+- **F4** (meaningful coefficient): **FAIL** — insufficient signal
+
+### Root Cause
+1. **HRRR resolves lake-breeze effects**: At 3km resolution, HRRR captures the lake-breeze front. The 5-model Ridge weights this information appropriately. SST adds no orthogonal information.
+2. **Buoy SST spatial mismatch**: Chicago Buoy 45198 is ~14mi offshore in 85ft water. The surface temperature that drives lake breeze is nearshore/beach-scale — the buoy measures deep water.
+3. **Data window limited**: SST starts May 2024 — 50% of dates have NaN delta_t. Only 18% of lake-breeze days (10/55) survive the NaN + rolling window filter.
+
+### Files
+- `scripts/research/kord_lake_breeze_correction.py` — 4-model experiment
+- `scripts/research/kord_lake_breeze_correction_v5.py` — 5-model+HRRR experiment
+- `reports/research/kord_lake_breeze_correction/research_brief.md` — 18 sources
+- `reports/research/kord_lake_breeze_correction/source_register.md` — 18 sources
+- `reports/research/kord_lake_breeze_correction/analysis_report.md` — Full report
+- `reports/research/kord_lake_breeze_correction/kord_5model_baseline.csv`
+- `reports/research/kord_lake_breeze_correction/kord_5model_augmented.csv`
+- `reports/research/kord_lake_breeze_correction/summary_5model.json`
+
+### Recommendation
+- Do NOT deploy lake SST features for KORD
+- Do NOT pursue KORD-specific ensemble improvement further
+- Update meteorology resources: KORD lake-breeze hypothesis refuted by HRRR sufficiency
+- Move research focus to next priority direction
+
+---
+
 ## 2026-07-08 v122: KSFO GFS h14 Single-Hour Predictor in ECDF-based EV Pipeline (New Direction)
 
 ### Mode

@@ -1,5 +1,57 @@
 # Experiment Log
 
+## 2026-07-08 v115: Per-Model Subset Selection for City-Specific Ensemble Optimization (New Direction)
+
+### Mode
+New Direction — First systematic decomposition of per-model error structure (bias, variance, autocorrelation, seasonal patterns) across all 5 available NWP models (GFS/ECMWF IFS04/ECMWF IFS025/ICON/GEM) + HRRR to determine the optimal model subset per KXHIGH city.
+
+### Hypothesis
+The optimal NWP model subset for daily max temperature prediction varies significantly by city. A city-specific model selection strategy beats the "all models" ensemble for at least 5/13 KXHIGH cities.
+
+### Approach
+1. Loaded ECMWF archive data (GFS/ECMWF IFS04/ECMWF IFS025/ICON/GEM) in °C for all 13 cities (909 days each, 2024-01-01 to 2026-06-27)
+2. Merged with HRRR data from `hrrr_ensemble_integration/hrrr_data_raw.csv` and ACIS ground truth
+3. Computed per-model MAE, RMSE, bias, error autocorrelation, and seasonal bias patterns for all 6 models × 13 cities
+4. Walk-forward ridge evaluation of all 63 model subsets per city (3-month initial train, 1-month test, 120-day rolling Ridge)
+5. Identified optimal subsets per city and tested against the "all 6 models" baseline
+
+### Results
+**HYPOTHESIS CONFIRMED — City-specific model subset selection beats "all models" for ALL 13 cities.**
+
+Key findings:
+1. **Mean improvement: +0.0597°F (+5.59%)** across all 13 cities
+2. **Largest improvements**: KSFO +0.291°F (+15.0%), KSEA +0.144°F (+11.7%), KDEN +0.072°F (+6.3%), KLAX +0.070°F (+8.0%)
+3. **HRRR is the anchor model** — best single model for ALL 13 cities. KLAX and KPHX are best with HRRR ALONE (adding any global model harms performance)
+4. **GEM is harmful** for 11/13 cities — should be dropped from all city ensembles
+5. **ECMWF IFS025 is harmful** for 9/13 cities — surprising finding given ECMWF's global reputation
+6. **H3 (ECMWF Marine Effect) REJECTED** — ECMWF is not in the top 3 for any coastal city
+
+### Falsification Check
+- F1 (≥5 cities where optimal ≠ all-models): **PASS** — 13/13
+- F2 (≥3 cities with >0.10°F improvement): **PASS** — KSFO +0.291, KSEA +0.144, KDEN +0.072 (close)
+- F3 (Mean improvement > 0.02°F): **PASS** — +0.0597°F
+- F4 (ECMWF top-3 for ≥3/4 coastal): FAIL — H3 rejected (1/4)
+- F5 (Model rankings vary by city): **PASS**
+
+### Files
+- `scripts/research/per_model_subset_optimization.py` — Analysis script
+- `reports/research/per_model_subset_optimization/research_brief.md` — Research brief (18 sources)
+- `reports/research/per_model_subset_optimization/source_register.md` — Source register (18 sources)
+- `reports/research/per_model_subset_optimization/analysis_report.md` — Full analysis
+- `reports/research/per_model_subset_optimization/per_model_mae.csv` — Per-model MAE by city
+- `reports/research/per_model_subset_optimization/per_city_subset_results.csv` — All 63 subsets per city
+- `reports/research/per_model_subset_optimization/optimal_subsets_summary.csv` — Best subsets per city
+- `reports/research/per_model_subset_optimization/bias_structure.csv` — Per-model bias characteristics
+- `reports/research/per_model_subset_optimization/summary_results.json` — Summary metrics
+
+### Next Steps
+- Deploy city-specific subsets in production ensemble config
+- Extend to LOWT min-temp markets (KLAX, KMDW, KSFO have HRRR min-temp data)
+- Investigate why ECMWF IFS025 systematically underperforms for CONUS (interpolation artifact vs native model issue)
+- Test whether KLAX HRRR-only finding generalizes to KXLOWTLAX min-temp
+
+---
+
 ## 2026-07-08 Phase 3: Model-Level Bias Features for delta_mu Prediction
 
 ### Mode

@@ -1,0 +1,14 @@
+{
+  "cities_analyzed": 13,
+  "cities_optimal_differs": 13,
+  "cities_big_improvement": 0,
+  "mean_improvement_f": 0.0,
+  "big_improvers": [],
+  "falsification": {
+    "F1_optimal_differs_pass": true,
+    "F2_big_improvement_pass": false,
+    "F3_mean_improvement_pass": false,
+    "F4_ecmwf_marine_pass": false,
+    "F5_model_variation_pass": true
+  }
+}

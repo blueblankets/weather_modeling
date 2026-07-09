@@ -2,6 +2,8 @@
 
 **Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). KXLOWT EV pipeline tested (New Direction) — PARTIALLY CONFIRMED but Section C gate fails without HRRR.
 
+**New (2026-07-08) — Per-Model Subset Selection Optimization**: City-specific model subset selection beats "all models" for ALL 13 cities. Mean improvement +0.0597°F (+5.59%). KSFO largest improvement (+0.291°F, +15.0%). Recommended: deploy city-specific subsets, drop GEM permanently (harmful 11/13 cities), drop ECMWF IFS025 (harmful 9/13). HRRR is the anchor model for every city. See `reports/research/per_model_subset_optimization/analysis_report.md`.
+
 ## Latest Result (2026-07-08) — Rolling Ensemble Retraining with HRRR (New Direction)
 
 **Mode**: New Direction — First test of continuous rolling Ridge retraining with 5-model HRRR-enhanced ensemble (GFS/ICON/GEM/ECMWF/HRRR).

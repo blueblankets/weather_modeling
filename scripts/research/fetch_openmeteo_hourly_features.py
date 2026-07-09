@@ -31,12 +31,24 @@ import numpy as np
 OUTPUT_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "openmeteo"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Target failing cities — focus on the 3 most promising
-# KSFO (coastal marine layer), KPHX (desert humidity), KSEA (marine layer)
+# All 13 core KXHIGH cities — extended from v112's 6 cities
+# Each city gets its own timezone for correct morning/afternoon/night partitioning
 TARGET_CITIES = {
-    "KSFO": {"lat": 37.62, "lon": -122.38, "name": "San Francisco"},
-    "KPHX": {"lat": 33.43, "lon": -112.01, "name": "Phoenix"},
-    "KSEA": {"lat": 47.45, "lon": -122.31, "name": "Seattle"},
+    # v112 original 6 cities
+    "KSFO": {"lat": 37.62, "lon": -122.38, "name": "San Francisco", "tz": "America/Los_Angeles"},
+    "KPHX": {"lat": 33.43, "lon": -112.01, "name": "Phoenix", "tz": "America/Phoenix"},
+    "KSEA": {"lat": 47.45, "lon": -122.31, "name": "Seattle", "tz": "America/Los_Angeles"},
+    "KDEN": {"lat": 39.74, "lon": -104.99, "name": "Denver", "tz": "America/Denver"},
+    "KORD": {"lat": 41.98, "lon": -87.90, "name": "Chicago O'Hare (rekeyed as KORD)", "tz": "America/Chicago"},
+    "KPHL": {"lat": 39.87, "lon": -75.24, "name": "Philadelphia", "tz": "America/New_York"},
+    # 7 new core cities for this extension
+    "KLAX": {"lat": 33.94, "lon": -118.41, "name": "Los Angeles", "tz": "America/Los_Angeles"},
+    "KHOU": {"lat": 29.99, "lon": -95.34, "name": "Houston", "tz": "America/Chicago"},
+    "KATL": {"lat": 33.64, "lon": -84.43, "name": "Atlanta", "tz": "America/New_York"},
+    "KMIA": {"lat": 25.80, "lon": -80.29, "name": "Miami", "tz": "America/New_York"},
+    "KNYC": {"lat": 40.71, "lon": -74.01, "name": "New York City", "tz": "America/New_York"},
+    "KBOS": {"lat": 42.36, "lon": -71.01, "name": "Boston", "tz": "America/New_York"},
+    "KDCA": {"lat": 38.85, "lon": -77.04, "name": "Washington DC", "tz": "America/New_York"},
 }
 
 # Open-Meteo Archive API endpoint
@@ -56,7 +68,7 @@ HOURLY_VARS = [
 ]
 
 
-def fetch_hourly(station, lat, lon, start_date, end_date):
+def fetch_hourly(station, lat, lon, start_date, end_date, timezone="America/Los_Angeles"):
     """Fetch hourly data from Open-Meteo Archive for a lat/lon."""
     params = {
         "latitude": lat,
@@ -64,7 +76,7 @@ def fetch_hourly(station, lat, lon, start_date, end_date):
         "start_date": start_date,
         "end_date": end_date,
         "hourly": ",".join(HOURLY_VARS),
-        "timezone": "America/Los_Angeles",
+        "timezone": timezone,
         "temperature_unit": "fahrenheit",
         "windspeed_unit": "mph",
     }
@@ -259,7 +271,7 @@ def main():
                 end_date = datetime.now().strftime("%Y-%m-%d")
 
             print(f"  Fetching {year}...", end=" ")
-            hourly = fetch_hourly(station, info["lat"], info["lon"], start_date, end_date)
+            hourly = fetch_hourly(station, info["lat"], info["lon"], start_date, end_date, info.get("tz", "America/Los_Angeles"))
             if hourly:
                 rows = aggregate_daily_features(hourly)
                 print(f"{len(rows)} days")

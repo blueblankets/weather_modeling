@@ -1,6 +1,8 @@
-# Strategy Status — Weather Modeling (KXHIGH / KXLOWT)
-
-**Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). ECDF-based CDF tested (New Direction, v119) — HYPOTHESIS CONFIRMED: +$59.64 (+50.0%) over Gaussian CDF.
+|# Strategy Status — Weather Modeling (KXHIGH / KXLOWT)
+|
+|**Status**: validated — KXHIGH EV pipeline backtested, historical PnL confirmed (+$162.33 maker with 13-city HRRR-enhanced). ECDF-based CDF tested (New Direction, v119) — HYPOTHESIS CONFIRMED: +$59.64 (+50.0%) over Gaussian CDF.
+|
+|**New (2026-07-08) — V124: NWS CLI Settlement Resolution Mispricing — KLAX (New Direction)**: First systematic test of settlement source resolution (NWS CLI vs hourly METAR) as a structural trading edge for KLAX KXHIGH temperature markets. **HYPOTHESIS FALSIFIED — 1/4 FALSIFICATION CRITERIA PASS.** NWS > METAR discrepancy confirmed (+0.764°F, 62.1% of days, p<0.000001) but does NOT produce a tradeable edge. NWS > METAR Predictor AUC = 0.5508. Warm-side overlay on high-spread days generates -$84.03 maker vs +$617.87 on low-spread days. **Root cause**: The +0.764°F effect is too small relative to market uncertainty pricing. The rolling Ridge + ECDF pipeline already captures the NWS CLI settlement source. **Do NOT deploy the warm-side overlay.** See `reports/research/nws_cli_settlement_edge/analysis_report.md`.
 
 **New (2026-07-08) — V123: KORD Lake Michigan SST Lake-Breeze Error Correction (New Direction)**: First test of Lake Michigan SST + wind-direction features as KORD 5-model rolling Ridge ensemble error predictor. **HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.** 5-model + HRRR baseline achieves 0.9445°F MAE for KORD. SST features degrade MAE by -0.0266°F (-2.87%). ΔT vs abs_error correlation: -0.0234. Lake-breeze days (N=10) show +0.1218°F improvement but are too sparse; non-breeze days degrade (-0.0342°F). **Root cause**: HRRR at 3km already resolves lake-breeze effects. SST adds no new information. **Do NOT deploy lake SST features. Do NOT pursue KORD-specific ensemble improvement further.** The "KORD needs lake SST" hypothesis from prior meteorology notes is refuted. See `reports/research/kord_lake_breeze_correction/analysis_report.md`.
 

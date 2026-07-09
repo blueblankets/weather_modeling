@@ -1169,3 +1169,68 @@ Breakout cities: KPHL +$13.19 (+170.7%), KLAX +$10.46 (+94.9%), KMIA +$8.57 (+13
 
 ---
 
+## 2026-07-08 v124: NWS CLI Settlement Resolution Mispricing — KLAX (New Direction)
+
+### Mode
+New Direction — First systematic test of settlement source resolution (NWS CLI vs hourly METAR) as a structural trading edge for KLAX KXHIGH temperature markets, integrated into the ECDF-based rolling Ridge EV pipeline.
+
+### Hypothesis
+Kalshi temperature contracts settle using the NWS Climate Report (CLI), which captures intra-hour temperature extremes that hourly METAR observations systematically miss. This creates a structural warm-side bias: warm-side YES brackets are undervalued because market participants implicitly price using METAR-accessible data.
+
+### Approach
+1. Loaded ACIS daily max (NWS CLI) for KLAX (911 days) and IEM hourly METAR data (10,751 rows, 2025-01-15 to 2026-04-08)
+2. Computed daily NWS > METAR discrepancy: max of 24 hourly METAR observations vs ACIS daily max
+3. Built T-24h predictor of NWS > METAR using logistic regression on ensemble features (model spread, range, GFS-ICON disagreement)
+4. Tested conditional warm-side overlay: buy rank-1 and greater-type brackets on high model-spread days
+5. Compared PnL against baseline rolling Ridge ECDF EV pipeline
+
+### Results
+**HYPOTHESIS FALSIFIED — 1/4 FALSIFICATION CRITERIA PASS.**
+
+#### Discrepancy Analysis
+| Metric | Value |
+|--------|-------|
+| NWS > METAR | **62.1%** |
+| NWS = METAR | 34.3% |
+| NWS < METAR | **3.6%** |
+| Mean discrepancy | **+0.764°F** |
+| |Diff| >= 2°F | **16.9%** |
+| Asymmetry p-value | **p < 0.000001** (279 vs 16) |
+
+#### Predictor Results
+| Metric | Value |
+|--------|-------|
+| Model | Logistic Regression (L2) |
+| AUC | **0.5508** (near-random) |
+| Top feature | ensemble_spread_mean (+0.5228) |
+
+#### EV Pipeline Overlay
+| Strategy | N Trades | Maker PnL | Win Rate |
+|----------|----------|-----------|----------|
+| Baseline (all rank-1) | 181 | **$+573.15** | 51.4% |
+| **High-spread rank-1** | 48 | **$-84.03** | 41.7% |
+| Low-spread rank-1 | 50 | **$+617.87** | 58.0% |
+| Greater-type + high spread | 48 | +$139.16 | 14.6% |
+| Combined overlay | 96 | +$55.13 | p=0.8875 |
+
+### Falsification Check
+- **F1 (NWS > METAR > 55%)**: **PASS** — 62.1%
+- **F2 (Predictor AUC > 0.60)**: **FAIL** — AUC 0.5508
+- **F3 (Additive PnL > $5.00)**: **FAIL** — -$657.17 vs baseline
+- **F4 (Positive Sharpe, p < 0.10)**: **FAIL** — Sharpe 0.28, p=0.8875
+
+### Root Cause
+The NWS > METAR effect (+0.764°F mean) is a real physical phenomenon, but it operates at a scale too small relative to the market's correct uncertainty pricing. On high-spread days, the market correctly widens its probability distribution — each individual bracket has lower win probability. The rolling Ridge + ECDF EV pipeline already captures the NWS CLI settlement source through its ACIS training data.
+
+### Files
+- `scripts/research/nws_cli_settlement_edge.py` — Analysis script
+- `reports/research/nws_cli_settlement_edge/research_brief.md` — 18 sources
+- `reports/research/nws_cli_settlement_edge/source_register.md` — 18 sources
+- `reports/research/nws_cli_settlement_edge/analysis_report.md` — Full report
+- `reports/research/nws_cli_settlement_edge/summary_results.json` — JSON summary
+
+### Recommendation
+- Do NOT deploy the NWS CLI warm-side overlay
+- Do NOT pursue NWS CLI vs METAR settlement edge further
+- Document the +0.764°F discrepancy as a confirmed KLAX physical phenomenon
+

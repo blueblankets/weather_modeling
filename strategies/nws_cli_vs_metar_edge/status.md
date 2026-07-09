@@ -1,6 +1,6 @@
-# Strategy Status
-
-Status: researching
+|# Strategy Status
+|
+|Status: **rejected** — Multi-city extension with EV pipeline integration tested and HYPOTHESIS FALSIFIED (1/4 falsification criteria pass).
 
 ## Latest Result
 

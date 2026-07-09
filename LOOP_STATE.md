@@ -1,6 +1,6 @@
-# Loop State
-
-Date: 2026-07-08 (update — v123: KORD Lake Michigan SST Lake-Breeze Error Correction — HYPOTHESIS FALSIFIED)
+|# Loop State
+|
+|Date: 2026-07-08 (update — v124: NWS CLI Settlement Resolution Mispricing — KLAX — HYPOTHESIS FALSIFIED)
 
 ## Loop Control Guardrail
 
@@ -42,12 +42,33 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - `reports/research/kord_lake_breeze_correction/kord_5model_augmented.csv` — Augmented results
 - `reports/research/kord_lake_breeze_correction/summary_5model.json` — JSON summary
 
-#### Recommendation
-- **Do NOT deploy lake SST features** for KORD ensemble prediction
-- **Do NOT pursue KORD-specific ensemble improvement further** — 0.94°F MAE is below Section C gate threshold; moving on is optimal
-- **Update meteorology resource notes** to reflect HRRR sufficiency for KORD lake breeze
-
-#### Source Register Counts
+|#### Recommendation
+|- **Do NOT deploy lake SST features** for KORD ensemble prediction
+|- **Do NOT pursue KORD-specific ensemble improvement further** — 0.94°F MAE is below Section C gate threshold; moving on is optimal
+|- **Update meteorology resource notes** to reflect HRRR sufficiency for KORD lake breeze
+|
+|### v124: NWS CLI Settlement Resolution Mispricing — KLAX (New Direction) — HYPOTHESIS FALSIFIED 2026-07-08
+|
+|**Mode**: New Direction — First systematic test of settlement source resolution (NWS CLI vs hourly METAR) as a structural trading edge for KLAX KXHIGH temperature markets, integrated into the ECDF-based rolling Ridge EV pipeline.
+|
+|**Result**: **1/4 FALSIFICATION CRITERIA PASS — HYPOTHESIS FALSIFIED.** The NWS > METAR discrepancy is confirmed (+0.764°F, 62.1% of days, N=449, p<0.000001) but does NOT produce a tradeable edge:
+|- F1 (NWS > METAR > 55%): **PASS** — 62.1%
+|- F2 (Predictor AUC > 0.60): **FAIL** — AUC 0.5508
+|- F3 (Additive PnL > $5.00): **FAIL** — High-spread overlay generates -$84.03 maker vs +$617.87 low-spread
+|- F4 (Positive Sharpe, p < 0.10): **FAIL** — Combined overlay Sharpe 0.28, p = 0.8875
+|
+|#### Key findings
+|1. **NWS > METAR discrepancy confirmed**: +0.764°F mean, 62.1% of days, 16.9% >= 2°F. Asymmetric (279 vs 16). This is a robust physical phenomenon.
+|2. **But the market correctly prices warm-side brackets**: On low-spread (certain) days, the warmest bracket wins 58%. On high-spread (uncertain) days, it wins 41.7%. The NWS > METAR effect (+0.764°F) is too small to overcome market uncertainty pricing.
+|3. **The existing EV pipeline already captures the settlement source**: Rolling Ridge + ECDF trains on ACIS (NWS CLI) ground truth. No conditional overlay can add PnL beyond what the baseline pipeline already achieves.
+|4. **Greater-type brackets show promise but not actionable**: $+139.16 on high-spread days (14.6% WR, Sharpe 1.81) driven by outlier events.
+|
+|#### Recommendation
+|- **Do NOT deploy the NWS CLI warm-side overlay**
+|- **Do NOT pursue NWS CLI vs METAR settlement edge further**
+|- **Do update meteorology resources**: Document the +0.764°F discrepancy as a confirmed KLAX physical phenomenon
+|
+|#### Source Register Counts
 - Total substantive sources: 18 (meets 15 minimum for New Direction)
 - Mechanism/meteorology sources: 12 (exceeds 5 minimum)
 - Challenging sources: 6 (exceeds 3 minimum)

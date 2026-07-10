@@ -30,10 +30,14 @@ These are the proven improvements (all confirmed, not hypothetical):
   - Non-core cities with 2-model ensembles (residuals are near-Gaussian)
 
 ### Execution (from v82/v83/v89)
-- Maker execution default (midpoint fill, earn rebate)
-- Enter at T-8h optimal time window
-- Sell-side priority for non-core cities (structural warm bias)
-- Adverse selection risk is negligible for all 13 cities
+- **Maker execution**: post limit order at `best_bid + 1¢` for buys,
+  `best_ask - 1¢` for sells. This is inside-spread pricing, NOT midpoint.
+  Midpoint fills are not achievable with limit orders.
+- **Taker execution**: hit bid / lift ask (always fillable, pays spread + fee)
+- Default to maker execution. Report taker variant as sensitivity check.
+- Enter at T-8h optimal time window from pre-event drift findings
+- Sell-side priority for non-core cities (structural warm bias confirmed)
+- Adverse selection risk is negligible (v89, 179K simulated fills)
 
 ### Model Refresh (from v68 forecast timing)
 - The collection pipeline at data/intraday_weather_model/ captures model

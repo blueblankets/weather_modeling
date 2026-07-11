@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-11 (v130: Neural Network Weather Prediction — HYPOTHESIS FALSIFIED)
+Date: 2026-07-11 (v131: Intraday Fresh Forecast Validation — HYPOTHESIS NOT CONFIRMED)
 
 ## Loop Control Guardrail
 
@@ -14,6 +14,9 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved — v102 CONFIRMED ready)
 
 ## Completed Work
+
+### v131: Intraday Fresh Forecast Validation — H1 Fresh HRRR Forecasts (New Direction)
+**[COMPLETED 2026-07-11]** First systematic PnL-level test of using freshest-available intraday HRRR forecasts for KXHIGH EV bracket selection across all 13 core cities. Two-phase validation: Phase 1 (temperature delta) — PASS. Fresh HRRR daily_max differs from stale HRRR by **3.49°F mean |delta|** (74.8% exceed 1°F). Fresh HRRR is **0.63°F more accurate** vs actual temps (2.56°F vs 3.19°F MAE). Phase 2 (bracket selection change) — FAIL. Substituting fresh HRRR into the 4-model ensemble changes bracket selection for only **1.0% of events** (7/684, below 5% threshold). **Root cause**: ensemble averaging dilutes the 3.49°F HRRR delta to ~0.87°F ensemble mean delta, below the typical bracket spacing (1-2°F). PnL signal is directionally positive (+$0.72 on 684 events) but too small to be tradeable. **Do NOT deploy intraday fresh HRRR substitution. Do NOT pursue H1 further.** H2 (METAR observation-based spike trading) is the next intraday hypothesis. See `reports/research/intraday_freshness_validation/analysis_report.md` (17 sources).
 
 ### v130: Neural Network Weather Prediction — First MLP for Ensemble Temp (New Direction)
 **[COMPLETED 2026-07-11]** First systematic test of neural network (MLP) for KXHIGH daily max temperature prediction from raw multi-model NWP outputs across all 13 cities. Two approaches: (A) per-city MLP (1×16, 120d windows) — ABANDONED, MAE 50-60°F vs Ridge 1.4-3.3°F (non-convergent, 120 training rows × 8 features is hopeless). (B) Cross-city MLP (2×[32,16], L2=1.0, pooled 13-city data, ~1560 rows/window) — HYPOTHESIS FALSIFIED. **0/13 cities improve.** Global MAE: Ridge 1.9066°F vs MLP 2.4025°F (+0.4959°F, +26.0%). Worst: KLAX (+0.596°F, +55.0%). Best: KDEN (+0.127°F, +3.9%). **All 4 falsification criteria fail.** Root cause: (1) 1560 training rows insufficient for MLP's 816 parameters — bias-variance tradeoff favors Ridge; (2) temperature prediction from ensemble means is approximately linear — Ridge captures nearly all explainable variance; (3) 120d rolling window already handles non-stationarity. This is the **fifth consecutive failure of non-baseline approaches** to improve the rolling Ridge (v115 output weighting, v116 augmented features, v118 quantile mapping, v128 input correction, v129 model exclusion, **v130 neural network**). **Recommendation**: Do NOT deploy neural networks for KXHIGH temperature prediction from ensemble means. Further improvements require new data sources (HRRR v5, EPS/SREF, hourly resolution), not new methods. See `reports/research/nn_weather_prediction/analysis_report.md` (15 sources).

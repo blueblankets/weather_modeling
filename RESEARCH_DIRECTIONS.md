@@ -22,7 +22,7 @@ on streaming data), and validation requirements (walk-forward + full
 OOS + mix-and-match + placebos + fee sensitivity).
 
 ### Status
-- [ ] H1: Fresh model forecasts
+- [x] H1: Fresh model forecasts (v131 — HYPOTHESIS NOT CONFIRMED, ensemble averaging dilutes freshness advantage)
 - [ ] H2: METAR observation-based spike trading
 - [ ] H3: ML on streaming features
 
@@ -76,7 +76,7 @@ documented in prior research briefs.)
 ## Progress Status
 
 ### Intraday Trading
-- [ ] H1 fresh forecasts tested and validated or rejected
+- [x] H1 fresh forecasts tested and validated or rejected — v131: HYPOTHESIS NOT CONFIRMED (ensemble averaging dilutes freshness)
 - [ ] H2 METAR spike trading tested and validated or rejected
 - [ ] H3 ML on streaming features tested and validated or rejected
 - [ ] At least one intraday approach passes all validation gates

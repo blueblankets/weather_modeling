@@ -1,0 +1,93 @@
+{
+  "KXHIGHATL": {
+    "station": "KATL",
+    "n": 57,
+    "mean_delta": -1.386,
+    "mean_abs_delta": 2.8596,
+    "frac_gt_1F": 0.7368
+  },
+  "KXHIGHBOS": {
+    "station": "KBOS",
+    "n": 57,
+    "mean_delta": -1.9579,
+    "mean_abs_delta": 4.5509,
+    "frac_gt_1F": 0.8596
+  },
+  "KXHIGHDCA": {
+    "station": "KDCA",
+    "n": 57,
+    "mean_delta": -2.3877,
+    "mean_abs_delta": 4.1807,
+    "frac_gt_1F": 0.807
+  },
+  "KXHIGHDEN": {
+    "station": "KDEN",
+    "n": 57,
+    "mean_delta": -4.5439,
+    "mean_abs_delta": 5.186,
+    "frac_gt_1F": 0.7544
+  },
+  "KXHIGHTHOU": {
+    "station": "KHOU",
+    "n": 57,
+    "mean_delta": -1.0263,
+    "mean_abs_delta": 3.2544,
+    "frac_gt_1F": 0.7719
+  },
+  "KXHIGHLAX": {
+    "station": "KLAX",
+    "n": 57,
+    "mean_delta": 0.4053,
+    "mean_abs_delta": 1.8368,
+    "frac_gt_1F": 0.6316
+  },
+  "KXHIGHMIA": {
+    "station": "KMIA",
+    "n": 57,
+    "mean_delta": -0.6368,
+    "mean_abs_delta": 1.7246,
+    "frac_gt_1F": 0.6491
+  },
+  "KXHIGHNY": {
+    "station": "KNYC",
+    "n": 57,
+    "mean_delta": -1.7807,
+    "mean_abs_delta": 3.7491,
+    "frac_gt_1F": 0.8246
+  },
+  "KXHIGHCHI": {
+    "station": "KORD",
+    "n": 57,
+    "mean_delta": -2.8053,
+    "mean_abs_delta": 5.3702,
+    "frac_gt_1F": 0.8246
+  },
+  "KXHIGHPHIL": {
+    "station": "KPHL",
+    "n": 57,
+    "mean_delta": -1.8596,
+    "mean_abs_delta": 3.8842,
+    "frac_gt_1F": 0.7193
+  },
+  "KXHIGHTPHX": {
+    "station": "KPHX",
+    "n": 57,
+    "mean_delta": -2.193,
+    "mean_abs_delta": 2.4737,
+    "frac_gt_1F": 0.7193
+  },
+  "KXHIGHSEA": {
+    "station": "KSEA",
+    "n": 57,
+    "mean_delta": -2.9982,
+    "mean_abs_delta": 4.1596,
+    "frac_gt_1F": 0.7544
+  },
+  "KXHIGHTSFO": {
+    "station": "KSFO",
+    "n": 57,
+    "mean_delta": 0.7719,
+    "mean_abs_delta": 2.1263,
+    "frac_gt_1F": 0.6667
+  }
+}

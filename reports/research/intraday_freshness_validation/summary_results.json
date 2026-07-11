@@ -1,0 +1,20 @@
+{
+  "phase2": {
+    "n_events_analyzed": 684,
+    "n_selection_changes": 7,
+    "selection_change_rate": 0.0102,
+    "total_baseline_pnl": -0.147,
+    "total_fresh_pnl": 0.568,
+    "total_pnl_delta": 0.715,
+    "phase2_pass": false
+  },
+  "timestamp": "2026-07-11T23:22:02.457845",
+  "phase1": {
+    "n_pairs": 741,
+    "n_cities": 13,
+    "mean_abs_delta_f": 3.4889,
+    "mean_delta_f": -1.7229,
+    "frac_gt_1F": 0.7476,
+    "phase1_pass": true
+  }
+}

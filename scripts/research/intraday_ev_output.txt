@@ -1,0 +1,64 @@
+Intraday EV Pipeline Test
+EV threshold: $0.02
+Trade hours: 8:00 - 23:00 UTC
+============================================================
+
+============================================================
+  Los Angeles (KXHIGHLAX)
+============================================================
+  Loading data...
+E:\Projects\kalshi_weather_agent_loops\scripts\research\intraday_ev_pipeline_test.py:67: DtypeWarning: Columns (26) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(path)
+  1,082,632 rows, 37 cols
+  After hour filter: 781,657 rows
+  With valid prices + weather: 620,685 rows
+  Signals: 517,585 (83.4%)
+    Buy YES:  36226
+    Sell YES: 481359
+  Trades with settlement data: 517585
+
+  RESULTS:
+    Total PnL:    $-0.34
+    N trades:     181
+    Avg/trade:    $-0.0019
+    Win rate:     77.3%
+    Buy trades:   0
+    Sell trades:  181
+    Permutation p: 0.5250
+
+============================================================
+  New York (KXHIGHNY)
+============================================================
+  Loading data...
+E:\Projects\kalshi_weather_agent_loops\scripts\research\intraday_ev_pipeline_test.py:67: DtypeWarning: Columns (26) have mixed types. Specify dtype option on import or set low_memory=False.
+  df = pd.read_csv(path)
+  1,066,639 rows, 37 cols
+  After hour filter: 725,960 rows
+  With valid prices + weather: 506,917 rows
+  Signals: 418,083 (82.5%)
+    Buy YES:  24570
+    Sell YES: 393513
+  Trades with settlement data: 418083
+
+  RESULTS:
+    Total PnL:    $+6.55
+    N trades:     179
+    Avg/trade:    $+0.0366
+    Win rate:     80.4%
+    Buy trades:   0
+    Sell trades:  179
+    Permutation p: 0.0800
+
+============================================================
+  Atlanta (KXHIGHATL)
+============================================================
+  File not found: E:\Projects\kalshi_weather_agent_loops\data\processed\merged_1min\KXHIGHATL_merged.csv
+
+============================================================
+  SUMMARY
+============================================================
+  Combined PnL: $+6.21 across 360 trades
+  Los Angeles    : $  -0.34   181 trades   77.3% WR  p=0.525
+  New York       : $  +6.55   179 trades   80.4% WR  p=0.080
+
+  Results saved to E:\Projects\kalshi_weather_agent_loops\reports\research\intraday_ev_test

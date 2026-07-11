@@ -1,0 +1,4 @@
+station,model_key,run_time_utc,expected_forecast_hours,collected_forecast_hours,status,error
+KORD,hrrr_conus,2026-04-23T00:00:00Z,6,6,ok,
+KORD,gfs_025,2026-04-23T00:00:00Z,6,6,ok,
+KORD,hrrr_conus,2026-04-23T00:00:00Z,48,48,ok,

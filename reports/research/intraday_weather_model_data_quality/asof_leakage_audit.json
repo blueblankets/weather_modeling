@@ -1,0 +1,414 @@
+{
+  "certified_for_strict_asof_backtest": false,
+  "examples": [
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "file": "single_runs_snapshots_20260710.csv",
+      "kind": "duplicate_snapshot",
+      "snapshot_id": "wxmodel_backfill_hrrr_conus_20260423_0000"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KLAX"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KBOS"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KDCA"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KATL"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KSFO"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KNYC"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KPHL"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KHOU"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KPHX"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KMIA"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KDEN"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KSEA"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-12T18:00:00Z",
+      "station": "KORD"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-14T15:00:00Z",
+      "station": "KLAX"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-14T15:00:00Z",
+      "station": "KBOS"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-14T15:00:00Z",
+      "station": "KDCA"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-14T15:00:00Z",
+      "station": "KATL"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-14T15:00:00Z",
+      "station": "KSFO"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-14T15:00:00Z",
+      "station": "KNYC"
+    },
+    {
+      "error": "{\"error\":true,\"reason\":\"Too many concurrent requests\"}",
+      "kind": "unresolved_model_run",
+      "model_key": "hrrr_conus",
+      "run_time_utc": "2026-04-14T15:00:00Z",
+      "station": "KPHL"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB01",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB01",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB01",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB01",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB01",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB01",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB02",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB02",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB02",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB02",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB02",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB02",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB03",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB03",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB03",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB03",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB03",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB03",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB04",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    },
+    {
+      "event_ticker": "KXHIGHNY-25FEB04",
+      "file": "KXHIGHNY_prices.csv",
+      "kind": "unproven_candle_lineage",
+      "timestamp": "0.00"
+    }
+  ],
+  "generated_at_utc": "2026-07-10T01:30:41Z",
+  "market_candles": {
+    "counts": {
+      "accepted_api_candle_rows": 6291,
+      "candle_rows": 8740,
+      "invalid_api_candle_timestamp_rows": 60,
+      "quarantined_legacy_close_time_rows": 499,
+      "unproven_candle_lineage_rows": 1890
+    },
+    "files": [
+      "data\\raw\\KXHIGHNY_prices.csv",
+      "data\\raw\\KXHIGHTSFO_prices.csv",
+      "data\\raw\\KXLOWTCHI_prices.csv",
+      "data\\raw\\KXLOWTLAX_prices.csv",
+      "data\\raw\\KXLOWTSFO_prices.csv"
+    ]
+  },
+  "policy": {
+    "market_join": "Accept documented Kalshi API candle lineage; quarantine legacy close-time rows.",
+    "source_availability": "Strict mode accepts only NOAA archive Last-Modified provenance.",
+    "weather_join": "Require model_availability_time_utc <= market_timestamp_utc."
+  },
+  "weather_snapshot_summaries": {
+    "completed_station_model_runs": 5707,
+    "files": [
+      "data\\intraday_weather_model_backfill\\single_runs_summary_20260709.csv",
+      "data\\intraday_weather_model_backfill\\single_runs_summary_20260710.csv"
+    ],
+    "total_summary_rows": 7592,
+    "unique_station_model_runs": 6838,
+    "unresolved_station_model_runs": 1131
+  },
+  "weather_snapshots": {
+    "availability_methods": {
+      "static_lag_by_model_from_current_open_meteo_metadata": 278304
+    },
+    "counts": {
+      "duplicate_snapshot_rows": 4368,
+      "provisional_availability_rows": 278304,
+      "rows": 278304
+    },
+    "files": [
+      "data\\intraday_weather_model_backfill\\single_runs_snapshots_20260709.csv",
+      "data\\intraday_weather_model_backfill\\single_runs_snapshots_20260710.csv"
+    ],
+    "source_kinds": {
+      "open_meteo_single_runs": 278304
+    }
+  }
+}

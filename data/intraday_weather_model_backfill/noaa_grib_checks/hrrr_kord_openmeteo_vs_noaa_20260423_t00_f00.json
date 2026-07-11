@@ -1,0 +1,15 @@
+{
+  "byte_range": "570216766-571452589",
+  "decoded_variable": "t2m",
+  "difference_f_noaa_minus_open_meteo": 0.1799,
+  "forecast_hour": 0,
+  "forecast_valid_time_utc": "2026-04-23T00:00:00Z",
+  "model": "hrrr_conus",
+  "nearest_noaa_grid_lat": 41.979677729815016,
+  "nearest_noaa_grid_lon": -87.88952508688783,
+  "noaa_grib_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20260423/conus/hrrr.t00z.wrfnatf00.grib2",
+  "noaa_tmp2m_f": 58.7799,
+  "open_meteo_single_run_tmp2m_f": 58.6,
+  "run": "2026-04-23T00:00Z",
+  "station": "KORD"
+}

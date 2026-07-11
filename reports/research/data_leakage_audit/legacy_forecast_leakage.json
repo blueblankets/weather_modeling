@@ -1,0 +1,63 @@
+{
+  "conclusion": {
+    "proven_asof_leakage_rate": null,
+    "proven_numerical_drift": "Reported in the comparison sections.",
+    "reason_proven_asof_rate_is_unavailable": "Legacy rows did not store the information required to compare their availability to a decision timestamp.",
+    "temporally_unverifiable_legacy_row_rate_pct": 100.0
+  },
+  "definition": {
+    "proven_future_value_leakage": "Cannot be inferred where no availability timestamp was stored.",
+    "temporal_provenance_exposure": "Rows lacking model_init_time and availability_time; these cannot support as-of claims."
+  },
+  "generated_at_utc": "2026-07-10T23:45:11Z",
+  "historical_forecast_vs_exact_single_run_existing_comparisons": {
+    "gfs_013": {
+      "matched_hourly_values": 24,
+      "max_abs_difference_f": 1.3,
+      "mean_abs_difference_f": 0.4083
+    },
+    "hrrr_conus": {
+      "matched_hourly_values": 24,
+      "max_abs_difference_f": 2.8,
+      "mean_abs_difference_f": 0.8708
+    }
+  },
+  "historical_forecast_vs_native_hrrr_overlap": {
+    "date_window_utc": {
+      "end": "2026-04-25",
+      "start": "2026-04-23"
+    },
+    "historical_model": "ncep_hrrr_conus",
+    "max_abs_difference_f": 9.2363,
+    "mean_abs_difference_f": 2.0539,
+    "mean_signed_native_minus_historical_f": -1.5586,
+    "native_rows_matched": 162
+  },
+  "legacy_corpus": {
+    "daily_model_files": 13,
+    "daily_model_rows": 9281,
+    "hourly_ensemble_files": 20,
+    "hourly_ensemble_rows": 437760,
+    "rows_without_model_run_or_availability_timestamp": 447041,
+    "temporal_provenance_exposure_pct": 100.0
+  },
+  "native_vs_static_lag_sample": {
+    "gfs_025": {
+      "maximum_too_early_minutes": 0.0,
+      "mean_static_minus_actual_minutes": 139.38,
+      "minimum_static_minus_actual_minutes": 120.87,
+      "native_rows": 287,
+      "rows_where_static_time_would_be_too_early": 0,
+      "static_lag_minutes": 360
+    },
+    "hrrr_conus": {
+      "maximum_too_early_minutes": 1.63,
+      "mean_static_minus_actual_minutes": 31.13,
+      "minimum_static_minus_actual_minutes": -1.63,
+      "native_rows": 162,
+      "rows_where_static_time_would_be_too_early": 2,
+      "static_lag_minutes": 105
+    }
+  },
+  "research_scripts_referencing_legacy_forecast_corpora": 36
+}

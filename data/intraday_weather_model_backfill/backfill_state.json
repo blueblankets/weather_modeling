@@ -1,0 +1,43 @@
+{
+  "attempted_model_runs": 50,
+  "backfill_collected_at_utc": "2026-07-10T00:58:55Z",
+  "cities": [
+    "KLAX",
+    "KBOS",
+    "KDCA",
+    "KATL",
+    "KSFO",
+    "KNYC",
+    "KPHL",
+    "KHOU",
+    "KPHX",
+    "KMIA",
+    "KDEN",
+    "KSEA",
+    "KORD"
+  ],
+  "error_rows": 104,
+  "forecast_hours": 48,
+  "models": [
+    "hrrr_conus",
+    "nbm_conus",
+    "gfs_013"
+  ],
+  "outputs": {
+    "snapshot_csv": "data\\intraday_weather_model_backfill\\single_runs_snapshots_20260710.csv",
+    "summary_csv": "data\\intraday_weather_model_backfill\\single_runs_summary_20260710.csv"
+  },
+  "requested_end_utc": "2026-06-29T11:00:00Z",
+  "requested_start_utc": "2026-04-02T00:00:00Z",
+  "selection": "market_observed_runs",
+  "single_runs_min_run_utc": "2026-04-02T00:00:00Z",
+  "skipped_completed_model_runs": 230,
+  "snapshot_rows": 26208,
+  "sources": {
+    "historical_forecast_api": "https://open-meteo.com/en/docs/historical-forecast-api",
+    "noaa_gfs_archive": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+    "noaa_hrrr_archive": "https://registry.opendata.aws/noaa-hrrr-pds/",
+    "single_runs_api": "https://open-meteo.com/en/docs/single-runs-api"
+  },
+  "summary_rows": 546
+}

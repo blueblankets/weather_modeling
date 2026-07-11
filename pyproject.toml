@@ -20,6 +20,11 @@ dev = [
   "pytest",
   "ruff",
 ]
+grib = [
+  "cfgrib",
+  "eccodes",
+  "xarray",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

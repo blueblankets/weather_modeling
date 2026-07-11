@@ -1,0 +1,31 @@
+{
+  "asof_join": {
+    "asof_feature_rows": 499,
+    "daily_aggregate_rows": 6792,
+    "future_daily_feature_violations": 0,
+    "invalid_native_rows": 0,
+    "native_snapshot_rows": 21317
+  },
+  "certified_no_leakage_path": true,
+  "native_noaa": {
+    "canonical_forecast_hour_rows": 21317,
+    "complete_runs": 690,
+    "incomplete_runs_excluded": 0
+  },
+  "policy": "Strict Kalshi rows require a documented candle timestamp and positive target offset. NOAA features require native S3 Last-Modified availability no later than the Kalshi candle. Missing source data is excluded rather than estimated.",
+  "strict_kalshi_candles": {
+    "canonical_rows": 8509,
+    "canonical_unique_keys": 8509,
+    "coverage_gap_pct_of_identified_keys": 0.011751,
+    "invalid_or_unproven_rows_admitted": 0,
+    "unresolved_api_404_keys_excluded": [
+      {
+        "bracket_ticker": "KXLOWTCHI-26JUN12-B55.5",
+        "event_ticker": "KXLOWTCHI-26JUN12",
+        "reason": "HTTP 404: 404 page not found",
+        "target_hours_before": "24",
+        "treatment": "excluded from strict inputs; no timestamp or price was inferred"
+      }
+    ]
+  }
+}

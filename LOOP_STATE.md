@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-11 (v131: Intraday Fresh Forecast Validation — HYPOTHESIS NOT CONFIRMED)
+|Date: 2026-07-11 (v132: Intraday METAR Spike Trading — H2 HYPOTHESIS FALSIFIED)
 
 ## Loop Control Guardrail
 
@@ -15,8 +15,19 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v131: Intraday Fresh Forecast Validation — H1 Fresh HRRR Forecasts (New Direction)
-**[COMPLETED 2026-07-11]** First systematic PnL-level test of using freshest-available intraday HRRR forecasts for KXHIGH EV bracket selection across all 13 core cities. Two-phase validation: Phase 1 (temperature delta) — PASS. Fresh HRRR daily_max differs from stale HRRR by **3.49°F mean |delta|** (74.8% exceed 1°F). Fresh HRRR is **0.63°F more accurate** vs actual temps (2.56°F vs 3.19°F MAE). Phase 2 (bracket selection change) — FAIL. Substituting fresh HRRR into the 4-model ensemble changes bracket selection for only **1.0% of events** (7/684, below 5% threshold). **Root cause**: ensemble averaging dilutes the 3.49°F HRRR delta to ~0.87°F ensemble mean delta, below the typical bracket spacing (1-2°F). PnL signal is directionally positive (+$0.72 on 684 events) but too small to be tradeable. **Do NOT deploy intraday fresh HRRR substitution. Do NOT pursue H1 further.** H2 (METAR observation-based spike trading) is the next intraday hypothesis. See `reports/research/intraday_freshness_validation/analysis_report.md` (17 sources).
+### v132: METAR Observation-Based Spike Trading — H2 (New Direction)
+**[COMPLETED 2026-07-11]** First systematic test of using hourly IFS analysis temperature observations (as METAR proxy) for KXHIGH bracket spike trading across all 13 core cities. **HYPOTHESIS FALSIFIED — 1/5 FALSIFICATION CRITERIA PASS (F1 trivial pass due to reanalysis data).** Key findings:
+1. **F1 (prediction, trivial)**: Observed temp at T-4h correlates at r=0.96 with actual daily max — IFS reanalysis is a good proxy for actual temps.
+2. **F2 (gap closure) FAIL**: Only 4/13 cities have monotonic gap closure. By 22 UTC (~5pm PDT/8pm EDT), many cities are already cooling from daily max.
+3. **F3 (spike probability) FAIL**: 0/13 cities show empirical hit rate >5pp above market-implied probability. Mean |delta| = 3.0pp. Market-implied (21.2%) ≈ empirical (19.7%).
+4. **F4 (simple rule PnL) FAIL**: "Buy YES at bid if obs within 1°F at T-4h" loses -$25.97 on 2,359 trades (19.0% positive events).
+5. **F5 (city generality) PASS**: 5/13 cities have positive PnL, but individual signals are weak ($0.01-0.05/trade).
+
+**Root cause**: The market already prices near-observation brackets efficiently. Real-time METAR data is widely available — the T-24h market accounts for it. Low-probability bracket trading is structurally loss-making at bid execution.
+
+**Recommendation**: Do NOT deploy METAR spike trading. Do NOT pursue H2 further with this methodology. H3 (ML on streaming features) is the remaining intraday hypothesis. Consider switching focus to unified integration arc of proven T-24h improvements.
+
+See `reports/research/intraday_metar_spike_trading/analysis_report.md` (20 sources).
 
 ### v130: Neural Network Weather Prediction — First MLP for Ensemble Temp (New Direction)
 **[COMPLETED 2026-07-11]** First systematic test of neural network (MLP) for KXHIGH daily max temperature prediction from raw multi-model NWP outputs across all 13 cities. Two approaches: (A) per-city MLP (1×16, 120d windows) — ABANDONED, MAE 50-60°F vs Ridge 1.4-3.3°F (non-convergent, 120 training rows × 8 features is hopeless). (B) Cross-city MLP (2×[32,16], L2=1.0, pooled 13-city data, ~1560 rows/window) — HYPOTHESIS FALSIFIED. **0/13 cities improve.** Global MAE: Ridge 1.9066°F vs MLP 2.4025°F (+0.4959°F, +26.0%). Worst: KLAX (+0.596°F, +55.0%). Best: KDEN (+0.127°F, +3.9%). **All 4 falsification criteria fail.** Root cause: (1) 1560 training rows insufficient for MLP's 816 parameters — bias-variance tradeoff favors Ridge; (2) temperature prediction from ensemble means is approximately linear — Ridge captures nearly all explainable variance; (3) 120d rolling window already handles non-stationarity. This is the **fifth consecutive failure of non-baseline approaches** to improve the rolling Ridge (v115 output weighting, v116 augmented features, v118 quantile mapping, v128 input correction, v129 model exclusion, **v130 neural network**). **Recommendation**: Do NOT deploy neural networks for KXHIGH temperature prediction from ensemble means. Further improvements require new data sources (HRRR v5, EPS/SREF, hourly resolution), not new methods. See `reports/research/nn_weather_prediction/analysis_report.md` (15 sources).

@@ -1,0 +1,16 @@
+{
+  "certified_native_kord_asof_path": true,
+  "counts": {
+    "asof_feature_rows": 499,
+    "daily_aggregate_rows": 6792,
+    "future_daily_feature_violations": 0,
+    "invalid_native_rows": 0,
+    "native_snapshot_rows": 21317
+  },
+  "examples": [],
+  "policy": {
+    "daily_extrema": "daily_extrema_availability_time_utc <= candle_ts_utc",
+    "hourly": "model_availability_time_utc <= candle_ts_utc",
+    "source": "availability must equal NOAA S3 object's Last-Modified header"
+  }
+}

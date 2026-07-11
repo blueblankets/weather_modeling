@@ -1,0 +1,9 @@
+{
+  "mode": "New Direction \u2014 H2: METAR Spike Trading",
+  "hypothesis": "Hourly observations predict daily max with enough precision for bracket-level spike trades",
+  "F1_prediction_correlation": "TBD",
+  "F2_gap_closure": "FAIL",
+  "F3_spike_probability": "FAIL (0/13 cities)",
+  "F4_simple_rule_pnl": "FAIL (19.0% positive)",
+  "F5_city_generality": "PASS (5/13)"
+}

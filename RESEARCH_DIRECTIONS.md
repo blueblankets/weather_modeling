@@ -23,7 +23,7 @@ OOS + mix-and-match + placebos + fee sensitivity).
 
 ### Status
 - [x] H1: Fresh model forecasts (v131 — HYPOTHESIS NOT CONFIRMED, ensemble averaging dilutes freshness advantage)
-- [ ] H2: METAR observation-based spike trading
+- [x] H2: METAR observation-based spike trading (v132 — HYPOTHESIS FALSIFIED, market already prices near-observation brackets efficiently)
 - [ ] H3: ML on streaming features
 
 ---
@@ -77,7 +77,7 @@ documented in prior research briefs.)
 
 ### Intraday Trading
 - [x] H1 fresh forecasts tested and validated or rejected — v131: HYPOTHESIS NOT CONFIRMED (ensemble averaging dilutes freshness)
-- [ ] H2 METAR spike trading tested and validated or rejected
+- [x] H2 METAR spike trading tested and validated or rejected — v132: HYPOTHESIS FALSIFIED (market prices near-observation brackets efficiently)
 - [ ] H3 ML on streaming features tested and validated or rejected
 - [ ] At least one intraday approach passes all validation gates
 

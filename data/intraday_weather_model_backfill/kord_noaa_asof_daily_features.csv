@@ -1,0 +1,1 @@
+event_date_local,candle_ts_utc,event_ticker,model_key,model_init_time_utc,daily_extrema_availability_time_utc,daily_max_temp_f,daily_min_temp_f,source_kind,noaa_grib_url

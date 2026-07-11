@@ -1,0 +1,8 @@
+{
+  "asof_rule": "daily_extrema_availability_time_utc <= candle_ts_utc",
+  "candidate_rows_rejected_for_future_daily_availability": 0,
+  "candle_rows_without_admissible_daily_feature": 422,
+  "candles_considered": 422,
+  "features_emitted": 0,
+  "output": "data\\intraday_weather_model_backfill\\kord_noaa_asof_daily_features.csv"
+}

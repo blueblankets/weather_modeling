@@ -1,0 +1,13 @@
+{
+  "asof_rule": "temperature_2m_f requires model_availability_time_utc <= candle timestamp; daily extrema require daily_extrema_availability_time_utc <= candle timestamp.",
+  "generated_at_utc": "2026-07-10T02:15:32Z",
+  "jobs_attempted": 1,
+  "models": [
+    "hrrr_conus"
+  ],
+  "run_selection": "continuous",
+  "snapshot_csv": "data\\intraday_weather_model_backfill\\noaa_native_snapshots_kord.csv",
+  "station": "KORD",
+  "successful_runs": 1,
+  "summary_csv": "data\\intraday_weather_model_backfill\\noaa_native_summary_kord.csv"
+}

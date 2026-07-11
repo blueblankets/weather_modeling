@@ -1,0 +1,38 @@
+{
+  "cities": [
+    "KLAX",
+    "KBOS",
+    "KDCA",
+    "KATL",
+    "KSFO",
+    "KNYC",
+    "KPHL",
+    "KHOU",
+    "KPHX",
+    "KMIA",
+    "KDEN",
+    "KSEA",
+    "KORD"
+  ],
+  "forecast_hours": 48,
+  "last_error_count": 0,
+  "last_queried_at_utc": "2026-07-09T04:21:48Z",
+  "last_snapshot_id": "wxmodel_20260709_042148",
+  "last_snapshot_rows": 1872,
+  "last_summary_rows": 39,
+  "models": [
+    "hrrr_conus",
+    "nbm_conus",
+    "gfs_013"
+  ],
+  "outputs": {
+    "metadata_jsonl": "data\\intraday_weather_model\\model_metadata_20260709.jsonl",
+    "snapshot_csv": "data\\intraday_weather_model\\snapshots_20260709.csv",
+    "summary_csv": "data\\intraday_weather_model\\snapshot_summary_20260709.csv"
+  },
+  "sources": {
+    "open_meteo_docs": "https://open-meteo.com/en/docs",
+    "open_meteo_gfs_hrrr_docs": "https://open-meteo.com/en/docs/gfs-api",
+    "open_meteo_model_updates": "https://open-meteo.com/en/docs/model-updates"
+  }
+}

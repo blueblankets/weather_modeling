@@ -82,10 +82,10 @@ information. In an information void, nobody has better information.
 The edge comes from being willing to quote when others aren't.
 
 **Signals that an information void is active**:
-- Last routine METAR was > 45 min ago (ASOS reports hourly; SPECI
-  can interrupt at any time if conditions cross thresholds)
-- For AWOS stations: minute-by-minute obs available, so voids
-  are shorter (< 5 min). H4 applies mainly to ASOS airports.
+- No new temperature observation for > 5 min. ASOS samples every
+  minute and raw observations are available via NWS API / IEM at
+  1-5 minute granularity, even though formal METAR reports are hourly.
+- For AWOS stations: minute-by-minute obs available continuously.
 - No model run expected in the next 60 min (check run schedules:
   HRRR top of hour, GFS 00/06/12/18Z + ~4h latency)
 - Time between 06Z and 12Z (overnight US) — lowest information density

@@ -68,6 +68,47 @@ static T-24h ensemble.
 - The model must NOT use future data (no lookahead — feature
   timestamps must precede the prediction timestamp)
 
+### H4: Information-Void Market Making
+**Theory**: Between data updates — no new METAR observation for 20 min,
+no new model run for 4 hours, overnight when nothing happens — the
+market's information flow pauses but order flow continues. Market makers
+widen spreads or withdraw during these voids. A patient maker who
+recognizes "no new information expected for the next N minutes" can
+post tighter spreads and capture the spread without adverse selection
+risk, because there's nothing to be adversely selected on.
+
+**Key insight**: Adverse selection happens when someone has better
+information. In an information void, nobody has better information.
+The edge comes from being willing to quote when others aren't.
+
+**Signals that an information void is active**:
+- Minutes since last METAR observation > 15
+- No model run expected in the next 60 min (check run schedules:
+  HRRR top of hour, GFS 00/06/12/18Z + ~4h latency)
+- Time between 06Z and 12Z (overnight US) — lowest information density
+- Low trade volume (last 5 min volume = 0)
+- Stable bracket prices (midpoint unchanged for > 10 min)
+
+**During a void, deploy inside-spread market making**:
+- Post limit orders at best_bid + 1¢ / best_ask - 1¢
+- Withdraw immediately when new information arrives (METAR update,
+  model run availability, or sudden price movement)
+- Hold positions only until the void ends or the spread captures
+
+**Must test**:
+- Can we reliably detect information voids from the Kalshi API
+  and external data sources?
+- What is the fill rate during information voids vs normal periods?
+- What is the adverse selection rate during voids vs normal periods?
+- Does the inside-spread strategy generate positive PnL during
+  voids, controlling for overall market conditions?
+- Walk-forward validation, permutation test, shifted-date placebo,
+  fee sensitivity — same as other hypotheses.
+
+**Data available**: 1-minute merged Kalshi data for bid/ask/volume
+history; intraday weather model snapshots for model run timing;
+Open-Meteo hourly obs for METAR timing.
+
 ## Validation Requirements (ALL hypotheses)
 
 Each hypothesis must pass ALL THREE validation schemes (they test

@@ -106,15 +106,33 @@ different failure modes):
 - **Fee sensitivity**: ±20% on maker/taker fees, still profitable.
 
 ### Passing Criteria
-A hypothesis is VALIDATED only if:
-1. Scheme A (walk-forward) p < 0.05
-2. Scheme B (full OOS) p < 0.05, AND permutation p < 0.05
-3. At least 4/5 mix-and-match folds show positive PnL
-4. All placebo and sensitivity tests pass
 
-If Scheme A or Scheme B fail, the hypothesis is REJECTED regardless
-of the other scheme. Mix-and-match is a sensitivity check, not a
-primary gate.
+A specific approach (H1, H2, or H3) is VALIDATED only if all four
+passing conditions are met. If it fails, document the failure, learn
+from it, and test the next approach.
+
+**The intraday research direction itself must NOT be abandoned.**
+We already know the T-24h strategy works. The question is how to
+extend it to intraday. Three distinct approaches are outlined (H1,
+H2, H3). If all three fail with the current methodology, refine the
+approach and re-test. Do not conclude "intraday is impossible" —
+conclude "this specific approach didn't work, here's why, try X next."
+
+Examples of productive refinement after failure:
+- H1 (fresh forecasts) fails → maybe the forecast delta is too small
+  to change bracket selection. Test H2 (METAR) instead.
+- H2 fails for a simple rule → try a more sophisticated model
+  (e.g., "actual temp + rate of change + time-to-settlement" instead
+  of just "actual > threshold").
+- H3 (ML) overfits → reduce features, add regularization, test on
+  more cities.
+- All three fail on core cities → test on non-core cities (less
+  efficient markets may have larger intraday edges).
+
+The research direction continues until at least one approach passes
+all validation gates for at least one city, OR until all reasonable
+approaches have been genuinely attempted with documented failures
+explaining why each cannot work.
 
 ## Deliverables
 

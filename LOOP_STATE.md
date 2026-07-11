@@ -25,9 +25,27 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 **Root cause**: The market already prices near-observation brackets efficiently. Real-time METAR data is widely available — the T-24h market accounts for it. Low-probability bracket trading is structurally loss-making at bid execution.
 
-**Recommendation**: Do NOT deploy METAR spike trading. Do NOT pursue H2 further with this methodology. H3 (ML on streaming features) is the remaining intraday hypothesis. Consider switching focus to unified integration arc of proven T-24h improvements.
+**Recommendation**: Do NOT deploy METAR spike trading. Do NOT pursue H2 further with this methodology.
 
 See `reports/research/intraday_metar_spike_trading/analysis_report.md` (20 sources).
+
+### v133: Intraday ML on Streaming Features — H3 (New Direction)
+**[COMPLETED 2026-07-11]** First systematic test of Ridge regression on streaming hourly temperature observations (T-8h/T-12h/T-16h obs, rate-of-change, daily meteo features) for KXHIGH daily max temperature prediction across all core cities. **HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.** Key findings:
+1. **C1 (accuracy) FAIL**: 0/8 cities improve. Mean ΔMAE = -3.28°F (streaming Ridge is 270% worse than GFS+ICON hourly-derived ensemble at 1.924°F baseline).
+2. **C2 (bracket change) FAIL**: 98.3% change rate is spurious — predictions are so inaccurate they reliably pick wrong brackets.
+3. **C3 (correlation) FAIL**: r = 0.826 vs actual temps (threshold: 0.90).
+4. **Root cause**: Streaming obs at T-8h (midnight) are AFTER the daily max has already occurred for the target date. Single point measurements at intraday times are fundamentally less informative than physics-based NWP at T-24h.
+5. **Worst cities**: KDEN MAE 8.488°F (Δ=-6.94°F), KSEA 6.936°F (Δ=-4.80°F), KPHL 5.877°F (Δ=-3.61°F). Best (least bad): KLAX 2.078°F (Δ=-0.60°F).
+6. **4/13 cities had no valid walk-forward windows** (KATL, KPHX, KHOU, KBOS) — temporal data sparsity.
+
+**Implication**: All three intraday hypotheses are now tested and rejected/not-confirmed:
+- H1 (fresh forecasts, v131): NOT CONFIRMED — ensemble averaging dilutes freshness
+- H2 (METAR observations, v132): FALSIFIED — market prices near-observation brackets
+- H3 (ML on streaming features, v133): FALSIFIED — streaming obs less informative than T-24h ensemble
+
+**Recommendation**: H3 rejected. Switch research focus to unified integration arc (stacking all proven T-24h improvements). See `resources/integration_arc_prompt.md`.
+
+See `reports/research/intraday_ml_streaming_features/analysis_report.md` (20 sources).
 
 ### v130: Neural Network Weather Prediction — First MLP for Ensemble Temp (New Direction)
 **[COMPLETED 2026-07-11]** First systematic test of neural network (MLP) for KXHIGH daily max temperature prediction from raw multi-model NWP outputs across all 13 cities. Two approaches: (A) per-city MLP (1×16, 120d windows) — ABANDONED, MAE 50-60°F vs Ridge 1.4-3.3°F (non-convergent, 120 training rows × 8 features is hopeless). (B) Cross-city MLP (2×[32,16], L2=1.0, pooled 13-city data, ~1560 rows/window) — HYPOTHESIS FALSIFIED. **0/13 cities improve.** Global MAE: Ridge 1.9066°F vs MLP 2.4025°F (+0.4959°F, +26.0%). Worst: KLAX (+0.596°F, +55.0%). Best: KDEN (+0.127°F, +3.9%). **All 4 falsification criteria fail.** Root cause: (1) 1560 training rows insufficient for MLP's 816 parameters — bias-variance tradeoff favors Ridge; (2) temperature prediction from ensemble means is approximately linear — Ridge captures nearly all explainable variance; (3) 120d rolling window already handles non-stationarity. This is the **fifth consecutive failure of non-baseline approaches** to improve the rolling Ridge (v115 output weighting, v116 augmented features, v118 quantile mapping, v128 input correction, v129 model exclusion, **v130 neural network**). **Recommendation**: Do NOT deploy neural networks for KXHIGH temperature prediction from ensemble means. Further improvements require new data sources (HRRR v5, EPS/SREF, hourly resolution), not new methods. See `reports/research/nn_weather_prediction/analysis_report.md` (15 sources).

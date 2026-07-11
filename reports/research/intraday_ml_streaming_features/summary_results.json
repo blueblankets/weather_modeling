@@ -1,0 +1,12 @@
+{
+  "mode": "New Direction",
+  "hypothesis": "H3: ML on streaming features for intraday daily max prediction",
+  "n_total_events": 11916,
+  "n_cities_analyzed": 8,
+  "n_cities_improving_0_05f": 0,
+  "n_cities_degrading": 8,
+  "mean_delta_mae_f": -3.2818963878155327,
+  "bracket_selection_change_pct": 98.33333333333333,
+  "C1_accuracy_improvement": false,
+  "C2_bracket_selection_change": true
+}

@@ -24,7 +24,9 @@ OOS + mix-and-match + placebos + fee sensitivity).
 ### Status
 - [x] H1: Fresh model forecasts (v131 — HYPOTHESIS NOT CONFIRMED, ensemble averaging dilutes freshness advantage)
 - [x] H2: METAR observation-based spike trading (v132 — HYPOTHESIS FALSIFIED, market already prices near-observation brackets efficiently)
-- [ ] H3: ML on streaming features
+- [x] H3: ML on streaming features (v133 — HYPOTHESIS FALSIFIED, streaming obs less informative than T-24h ensemble)
+
+**All three intraday hypotheses tested and rejected. No remaining intraday hypotheses per the research plan.**
 
 ---
 
@@ -78,8 +80,8 @@ documented in prior research briefs.)
 ### Intraday Trading
 - [x] H1 fresh forecasts tested and validated or rejected — v131: HYPOTHESIS NOT CONFIRMED (ensemble averaging dilutes freshness)
 - [x] H2 METAR spike trading tested and validated or rejected — v132: HYPOTHESIS FALSIFIED (market prices near-observation brackets efficiently)
-- [ ] H3 ML on streaming features tested and validated or rejected
-- [ ] At least one intraday approach passes all validation gates
+- [x] H3 ML on streaming features tested and validated or rejected — v133: HYPOTHESIS FALSIFIED (streaming obs less informative than T-24h ensemble)
+- [ ] At least one intraday approach passes all validation gates **— ALL THREE REJECTED**
 
 ### Weather Modeling (T-24h)
 - [x] HRRR integration: 13/13 cities pass Section C gate

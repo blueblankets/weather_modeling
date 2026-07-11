@@ -24,23 +24,26 @@ PnL improve vs stale T-24h forecast? See
 validation protocol.
 
 ### H2: METAR Observations
-**Theory**: ASOS/METAR weather observations update every 5-60 minutes
-(depending on station). These report actual current temperature at the
-airport. If actual temp is already at or near a bracket boundary hours
-before settlement, the bracket's probability shifts dramatically.
-Traders use this for "spike" trades — when a bracket that seemed
-impossible suddenly becomes plausible.
+**Theory**: ASOS/METAR weather observations update every 1-5 minutes
+(raw sensor data, not just the hourly formal report). These report
+actual current temperature at the airport. If actual temp is already
+at or near a bracket boundary minutes before settlement, the bracket's
+probability shifts dramatically. A sudden observation spike (e.g., +2°F
+in 5 minutes) could push the daily high past a bracket threshold before
+the market fully prices it in.
 
-**Data available**: Open-Meteo's historical weather API provides
-hourly observations. METAR via aviationweather.gov or NOAA's
+**Status**: Initial test (v132) was FALSIFIED, but it used **hourly
+IFS analysis data** as a METAR proxy — NOT actual 1-5 minute ASOS
+observations. The hourly data is too coarse to detect the intra-hour
+spike dynamic. The hypothesis should be re-tested with proper
+sub-hourly ASOS data before being abandoned.
 
-**Must test**: 
-- At what time before settlement do actual observations become
-  predictive of the final daily max/min?
-- For a bracket at temperature T, if actual temp at t-6h is already
-  within 1°F of T, what is the empirical P(bracket hits)?
-- Can a simple rule ("if actual > bracket floor at t-3h, buy YES")
-  generate positive EV?
+**Proper test would require**:
+- 1-5 minute ASOS observations from the NWS API / IEM (not hourly
+  IFS reanalysis)
+- Focus on sudden dT/dt > 1°F in < 10 minutes near bracket boundaries
+- Test: does the bracket's YES price react within 1-5 minutes of the
+  observation spike? If lag exists, there's a tradeable edge.
 
 ### H3: Machine Learning on Fresh Data
 **Theory**: A model trained on streaming features (fresh forecasts,

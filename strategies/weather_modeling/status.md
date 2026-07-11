@@ -22,7 +22,9 @@
 
 **New (2026-07-08) — V115: Per-Model Subset Selection Optimization**: City-specific model subset selection beats "all models" for ALL 13 cities. Mean improvement +0.0597°F (+5.59%). KSFO largest improvement (+0.291°F, +15.0%). Recommended: deploy city-specific subsets, drop GEM permanently (harmful 11/13 cities), drop ECMWF IFS025 (harmful 9/13). HRRR is the anchor model for every city. See `reports/research/per_model_subset_optimization/analysis_report.md`.
 
-## Latest Result (2026-07-08) — Rolling Ensemble Retraining with HRRR (New Direction)
+## Latest Result (2026-07-11) — v130: Neural Network Weather Prediction (New Direction)
+
+First systematic test of neural network (MLP) for KXHIGH daily max temperature prediction from raw multi-model NWP outputs across all 13 cities. Two approaches tested: (A) per-city MLP (1×16, 120d windows) — ABANDONED (MAE 50-60°F, non-convergent, 120 training rows × 8 features hopeless). (B) Cross-city MLP (2×[32,16], L2=1.0, pooled 13-city data, ~1560 rows/window) — **HYPOTHESIS FALSIFIED — ALL 4 FALSIFICATION CRITERIA FAIL.** 0/13 cities improve. Global MAE: Ridge 1.9066°F vs MLP 2.4025°F (+0.4959°F, +26.0%). Worst: KLAX (+0.596°F, +55.0%). Best: KDEN (+0.127°F, +3.9%). Root cause: (1) 1560 training rows insufficient for 816-parameter MLP's bias-variance tradeoff; (2) temperature prediction from ensemble means is approximately linear — Ridge captures nearly all explainable variance; (3) rolling 120d window handles non-stationarity. This is the **fifth consecutive failure** of non-baseline approaches (v115, v116, v118, v128, v129, v130). **Recommendation**: Do NOT deploy neural networks for KXHIGH temperature prediction from ensemble means. Further improvements require new data sources, not new methods. See `reports/research/nn_weather_prediction/analysis_report.md` (15 sources).
 
 (unchanged — see prior status)
 

@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-07-11 15:52",
+  "experiment": "v130 - Neural Network Weather Prediction",
+  "mode": "New Direction",
+  "hypothesis": "MLP can beat rolling Ridge for KXHIGH temp prediction",
+  "status": "FALSIFIED - ALL 4 FALSIFICATION CRITERIA FAIL",
+  "ridge_global_mae_f": 1.9066,
+  "nn_global_mae_f": 2.4025,
+  "delta_mae_f": 0.4959,
+  "delta_pct": 26.01,
+  "n_cities": 13,
+  "n_cities_nn_better": 0,
+  "n_cities_c1": 0,
+  "n_ridge_predictions": 8561,
+  "n_nn_predictions": 8561,
+  "best_city_delta": "KDEN +0.1271°F",
+  "worst_city_delta": "KLAX +0.5964°F",
+  "mlp_config": {
+    "hidden_layer_sizes": [32, 16],
+    "activation": "relu",
+    "alpha": 1.0,
+    "batch_size": 64,
+    "early_stopping": true,
+    "n_iter_no_change": 15
+  },
+  "features": ["ecmwf_f", "gem_f", "gfs_f", "icon_f", "model_mean_f", "model_spread_f", "day_sin", "day_cos", "city_enc"],
+  "root_cause": [
+    "1560 training rows insufficient for 816-parameter MLP",
+    "Temp prediction from ensemble means is approximately linear",
+    "Rolling 120d window handles non-stationarity"
+  ],
+  "files": {
+    "research_brief": "reports/research/nn_weather_prediction/research_brief.md",
+    "source_register": "reports/research/nn_weather_prediction/source_register.md",
+    "analysis_report": "reports/research/nn_weather_prediction/analysis_report.md",
+    "ridge_predictions": "reports/research/nn_weather_prediction/cross_city_ridge_predictions.csv",
+    "nn_predictions": "reports/research/nn_weather_prediction/cross_city_nn_predictions.csv"
+  }
+}

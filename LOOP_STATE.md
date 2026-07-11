@@ -1,6 +1,6 @@
 # Loop State
 
-Date: 2026-07-09 (v129: Regime-Aware Model Exclusion — HYPOTHESIS NOT CONFIRMED)
+Date: 2026-07-11 (v130: Neural Network Weather Prediction — HYPOTHESIS FALSIFIED)
 
 ## Loop Control Guardrail
 
@@ -14,6 +14,9 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved — v102 CONFIRMED ready)
 
 ## Completed Work
+
+### v130: Neural Network Weather Prediction — First MLP for Ensemble Temp (New Direction)
+**[COMPLETED 2026-07-11]** First systematic test of neural network (MLP) for KXHIGH daily max temperature prediction from raw multi-model NWP outputs across all 13 cities. Two approaches: (A) per-city MLP (1×16, 120d windows) — ABANDONED, MAE 50-60°F vs Ridge 1.4-3.3°F (non-convergent, 120 training rows × 8 features is hopeless). (B) Cross-city MLP (2×[32,16], L2=1.0, pooled 13-city data, ~1560 rows/window) — HYPOTHESIS FALSIFIED. **0/13 cities improve.** Global MAE: Ridge 1.9066°F vs MLP 2.4025°F (+0.4959°F, +26.0%). Worst: KLAX (+0.596°F, +55.0%). Best: KDEN (+0.127°F, +3.9%). **All 4 falsification criteria fail.** Root cause: (1) 1560 training rows insufficient for MLP's 816 parameters — bias-variance tradeoff favors Ridge; (2) temperature prediction from ensemble means is approximately linear — Ridge captures nearly all explainable variance; (3) 120d rolling window already handles non-stationarity. This is the **fifth consecutive failure of non-baseline approaches** to improve the rolling Ridge (v115 output weighting, v116 augmented features, v118 quantile mapping, v128 input correction, v129 model exclusion, **v130 neural network**). **Recommendation**: Do NOT deploy neural networks for KXHIGH temperature prediction from ensemble means. Further improvements require new data sources (HRRR v5, EPS/SREF, hourly resolution), not new methods. See `reports/research/nn_weather_prediction/analysis_report.md` (15 sources).
 
 ### v129: Regime-Aware Model Exclusion (New Direction)
 **[COMPLETED 2026-07-09]** First systematic test of **excluding** individual NWP models from the rolling Ridge ensemble on days when their meteorological regime produces extreme systematic bias (|bias| > 2.5°F with ≥50 samples), as an alternative to regime-conditional input correction (v128, falsified) or static city-specific subsets (v115/v117, confirmed). Tested across all 13 KXHIGH cities with rolling Ridge (120d) evaluation at two exclusion thresholds (2.5°F and 3.0°F). **HYPOTHESIS NOT CONFIRMED — PRIMARY FALSIFICATION CRITERION FAILS (C1: 0/13 cities ≥0.03°F improvement).**

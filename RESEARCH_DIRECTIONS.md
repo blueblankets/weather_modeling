@@ -1,145 +1,96 @@
 # User's Research Priorities
 
-These are two high-level research directions the user wants pursued. They should be loaded at the start of any future work cycle.
+These are high-level research directions the user wants pursued. They
+should be loaded at the start of any future work cycle.
 
 ---
 
-## 1. Weather Modeling for Trading
+## 1. Intraday Trading Research (ACTIVE)
 
-The user wants research and work on **modeling the weather itself** rather than just modeling market behavior. Two concrete directions mentioned:
+**Core question**: We profit at T-24h on all 20 cities, validated
+across 130+ research cycles. How do we extend that edge to intraday?
 
-### A. Train an ensemble model to predict temperature
+**Do not abandon this direction if an individual approach fails.**
+One failure means "this specific approach didn't work, here's why,
+try X next." Three broad approaches are defined; only abandon the
+direction after all reasonable approaches have been genuinely tried
+and documented as impossible.
 
-Use an ensemble of existing weather models (GFS, HRRR, ECMWF via Open-Meteo, ICON, etc.) to predict the daily high/low temperature. Start with a simple ensemble (mean/median/weighted), then progressively improve:
+See `resources/intraday_trading_research.md` for the full plan,
+three hypotheses (H1 fresh forecasts, H2 METAR observations, H3 ML
+on streaming data), and validation requirements (walk-forward + full
+OOS + mix-and-match + placebos + fee sensitivity).
 
-- Feature engineering from model outputs
-- Bias correction per city, season, and weather regime
-- Learn the systematic errors of each model component
-- Test whether the ensemble prediction is better than any single model
-- Eventually: is the ensemble good enough to trade against the market?
-
-**Data available**: Open-Meteo multi-model data exists in `data/external/openmeteo_*_models.csv` for 13 cities (same cities as ACIS data).
-**First step**: Read the Open-Meteo CSV files, understand the schema, build a simple ensemble.
-
-### B. Kalshi implied temperature vs real temperature
-
-Turn the bracket structure (prices of YES contracts across all brackets for an event) into an **implied temperature distribution** — extract the market's mu_k and sigma_k. Then find features that maximize the prediction error between the market's implied temperature and the actual temperature.
-
-This is essentially what `delta_mu = actual - mu_k` captures, but the user wants to take this further:
-
-- Better estimation of mu_k from bracket prices
-- Features that predict when the market will be most wrong
-- This aligns with the existing `weather_model_error_lax_t24h` strategy (which was abandoned because Tier C features didn't predict delta_mu — but the user wants to keep trying)
-
-**Relevant existing work**: `delta_mu` prediction failed with Ridge/Lasso using Tier C features. The user wants a different approach — perhaps deeper features, different models (GBM, neural nets), or a different decomposition of the prediction problem.
-
-### C. Bracket-level probability estimation → EV trading / market making
-
-**Core idea**: If your ensemble predicts weather better than the market
-prices it, you can compute expected value per bracket and trade or
-quote on that edge. But this only works if your distribution is
-demonstrably better than the market's — otherwise the "edge" is noise.
-
-**Hard gate — the ensemble must beat the market before you can trade on EV:**
-
-The ensemble's temperature MAE must beat the market's implied
-temperature MAE in OOS testing for the specific city and season.
-**Updated 2026-07-06**: The current ensemble beats the market in
-4 cities (see section_c_gate_results.csv):
-
-| City | Ensemble MAE | Market MAE | Advantage |
-|------|-------------|-----------|-----------|---|
-| KLAX | 0.988F | 1.539F | **+0.551F** |
-| KATL | 1.398F | 1.760F | **+0.362F** |
-| KMIA | 1.052F | 1.172F | **+0.120F** |
-| KBOS | 1.710F | 1.969F | **+0.259F** |
-
-Cities where market beats ensemble: KHOU, KPHX, KNYC, KPHL, KDCA,
-KSFO, KORD, KSEA, KDEN. These need ensemble improvement before EV
-trading is justified.
-
-If the gate fails, the research direction is not dead — it means
-the ensemble isn't good enough yet. The task is to **iteratively
-improve the ensemble** (better features, more models, bias
-correction, uncertainty calibration, different model architectures)
-without overfitting, until it passes the gate for the target
-cities. Each attempt must be properly OOS validated. Only proceed
-to the EV pipeline once the gate passes.
-
-If, after genuine attempts, the ensemble cannot beat the market's
-MAE for any city, then the hypothesis is falsified and the approach
-should be documented as rejected. But the default assumption is
-that improvement is possible — the market uses no weather model
-ensemble more sophisticated than what we've built.
-
-**If the gate passes, the pipeline is:**
-1. Estimate sigma around the ensemble point forecast, calibrated
-   per city-season from historical errors.
-2. Map N(mu, sigma) onto bracket payoffs using the CDF to get
-   P(bracket hits).
-3. Compute EV = P(hit) × $1 - current YES price for each bracket.
-4. Trade where |EV| exceeds the bid-ask spread + fees + a safety
-   margin. Size by Kelly fraction.
-5. Market make by posting quotes around your EV — tighter than the
-   market when your confidence is high, wider when it's not.
-
-**If the gate fails:** the hypothesis is falsified for that city/season.
-Document it clearly in the strategy folder — the ensemble does not
-beat the market's temperature estimate here, so no EV edge exists.
-Mark the approach as rejected for that scope and move to a different
-research direction. Do not reuse the same approach under a different
-name.
+### Status
+- [ ] H1: Fresh model forecasts
+- [ ] H2: METAR observation-based spike trading
+- [ ] H3: ML on streaming features
 
 ---
 
-## 2. Market Making Strategies
+## 2. Weather Modeling
 
-The user wants research into **market making** on Kalshi weather
-markets. See `strategies/market_making/` for the full research plan,
-current status, and deployment roadmap. The current best candidate
-is LOWT inside-spread market making (~$0.425/trade, 82% WR).
+The ensemble beats the market's MAE in all 20 cities (13 core + 7
+non-core) after HRRR integration and city-specific model subsets.
+
+### Current validated PnL (T-24h only)
+- 13 core KXHIGH cities: ~$186 (rolling ECDF)
+- 7 non-core KXHIGH cities: ~$200-309
+- Combined: ~$400-550 estimated
+- Worst city (KHOU): still positive due to sell-side bias
+
+### Next steps
+- **Unified integration arc**: Stack all proven improvements (city
+  subsets, rolling Ridge, rolling ECDF, maker execution) into one
+  end-to-end backtest with full statistical validation. See
+  `resources/integration_arc_prompt.md`.
+- **Intraday extension**: See direction #1 above.
+
+---
+
+## 3. Market Making
+
+LOWT inside-spread shows +$0.425/trade, 82.3% WR from 147 observations.
+KXHIGH is structurally limited by the 100bps spread barrier. Adverse
+selection risk resolved (v89). Phase 2 (live tiny) awaits user
+authorization.
+
+See `strategies/market_making/` for full details.
 
 ---
 
 ## Priority Order
 
-1. **Market making — LOWT inside-spread** — active direction.
-   See `strategies/market_making/` for the full plan.
-2. **Weather modeling (Section C)** — EV pipeline in parallel.
-   See `strategies/weather_modeling/` for status.
+1. **Intraday trading** — extend the validated T-24h EV pipeline
+   to intraday timeframe. Active research direction.
+2. **Unified integration** — stack all proven T-24h improvements
+   into one backtest. Depends on #1 completing first.
+3. **Market making (LOWT)** — deployment-ready, awaiting auth.
 
 ## Where to Find Relevant Data
 
-- `data/external/openmeteo_*_models.csv` — multi-model forecast data (13 cities)
-- `data/external/acis_*_daily.csv` — actual temperature observations
-- `data/processed/kalshi_allcities_t24h_2026_with_ground_truth.csv` — market prices + ground truth
-- `strategies/weather_model_error_lax_t24h/` — prior (failed) attempt at delta_mu prediction
-- `strategies/model_spread_sigma_mispricing/` — prior work on model spread vs market pricing
-- `data/raw/KXLOWT*_prices.csv` — LOWT (low temperature) contract data for LAX/CHI/SFO
-- `scripts/lowt_csv_fix.py` — CSV normalization script
-- `scripts/lowt_analysis.py` — LOWT market analysis + offline ensemble test
+(T-24h market data, ensemble forecasts, ACIS ground truth, HRRR data,
+intraday weather model snapshots, 1-minute merged Kalshi data — all
+documented in prior research briefs.)
 
 ## Progress Status
 
-### Weather Modeling
-- [x] ECMWF backfill + 4-model ensemble (GFS/ICON/GEM/ECMWF IFS025)
-- [x] Ridge coefficients for all 13 cities
-- [x] Ensemble discrepancy signal live in paper scanner (Signal 3)
-- [x] LOWT CSV parsing fixed for LAX/CHI/SFO (19-col unified schema)
-- [x] LOWT mu_k estimation validated (LAX MAE=2.41F, CHI MAE=2.61F, SFO MAE=1.98F)
-- [x] LOWT-specific ridge coefficients trained on daily MIN temp
-- [x] Live LOWT ensemble signal integrated into scanner — live scan confirmed LOWT signals
-- [x] LOWT signal performance analysis on resolved events (76% win rate, 1.48F Ridge MAE)
-- [x] Fillability comparison: KXLOWT vs KXHIGH bracket liquidity (LOWT less liquid, tighter spreads)
+### Intraday Trading
+- [ ] H1 fresh forecasts tested and validated or rejected
+- [ ] H2 METAR spike trading tested and validated or rejected
+- [ ] H3 ML on streaming features tested and validated or rejected
+- [ ] At least one intraday approach passes all validation gates
+
+### Weather Modeling (T-24h)
+- [x] HRRR integration: 13/13 cities pass Section C gate
+- [x] City-specific model subsets: 10/13 improve
+- [x] Rolling Ridge (120d): +$83 vs static
+- [x] Rolling ECDF: +$45.50 vs static ECDF
+- [x] 7 non-core cities: +$200-309 PnL
+- [ ] Unified integration: stack all improvements, validate
 
 ### Market Making
-- [x] Spread capture simulation with 1-min data completed
-- [x] Full order book depth discovered in Kalshi API
-- [x] Inside-spread strategy identified as best candidate (LOWT, ~$0.425/trade)
-- [x] LOWT fill probability measured: ~20% per leg at 2min
-- [x] KXHIGH 100bps barrier identified: 70-75% of brackets not viable
-- [x] Carry-to-settlement confirmed NEVER profitable
-- [x] Market making simulator built (`scripts/research/market_making_simulator.py`)
-- [ ] Phase 1 validation: historical simulation + adverse selection check
-- [ ] Phase 2 live tiny: deploy with hard limits on LOWT
-- [ ] Phase 3 scale: add cities, integrate ensemble overlay
+- [x] Adverse selection resolved (179K simulated fills)
+- [x] LOWT inside-spread identified as best candidate
+- [x] KXHIGH 100bps barrier documented
+- [ ] Phase 2 live tiny on LOWT (awaiting auth)

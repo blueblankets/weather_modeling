@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "city": "Los Angeles",
+      "series": "KXHIGHLAX",
+      "total_pnl": 0.71,
+      "n_trades": 181,
+      "avg_pnl": 0.0039,
+      "win_rate": 76.2,
+      "n_buys": 3,
+      "n_sells": 178,
+      "permutation_p": 0.45,
+      "n_total_rows": 1082632,
+      "n_valid_rows": 620685,
+      "n_signals": 506814,
+      "signal_rate_pct": 81.7,
+      "hour_range": "8-23"
+    },
+    {
+      "city": "New York",
+      "series": "KXHIGHNY",
+      "total_pnl": 0.56,
+      "n_trades": 179,
+      "avg_pnl": 0.0031,
+      "win_rate": 76.0,
+      "n_buys": 0,
+      "n_sells": 179,
+      "permutation_p": 0.457,
+      "n_total_rows": 1066639,
+      "n_valid_rows": 506917,
+      "n_signals": 403134,
+      "signal_rate_pct": 79.5,
+      "hour_range": "8-23"
+    }
+  ],
+  "combined_pnl": 1.27,
+  "total_trades": 360,
+  "ev_threshold": 0.02,
+  "trade_hours": "8-23"
+}

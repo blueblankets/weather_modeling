@@ -7,6 +7,8 @@ EV trading pipeline that incorporates every proven improvement from 130+
 prior research cycles. This is an engineering integration task, not a
 hypothesis test. The deliverable is a deployable, validated strategy.
 
+Note: You must read all RELEVANT resources and files to truly understand this project BEFORE you start writing code. 
+
 ## Strategy Definition
 
 ### Assets

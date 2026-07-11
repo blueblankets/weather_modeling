@@ -70,14 +70,51 @@ static T-24h ensemble.
 
 ## Validation Requirements (ALL hypotheses)
 
-Each hypothesis must pass:
-1. **Out-of-sample test**: Train on pre-2026, test on Jan-Jun 2026
-2. **Permutation test**: 5000 shuffles, p < 0.05
-3. **Placebo — shifted dates**: Shift by 7 days, PnL must be zero
-4. **Placebo — reversed signals**: Flip buys/sells, must lose money
-5. **Multiple comparison correction**: If testing N variants/cities,
-   use Bonferroni threshold = 0.05 / N
-6. **Fee sensitivity**: ±20% on maker/taker fees, still profitable
+Each hypothesis must pass ALL THREE validation schemes (they test
+different failure modes):
+
+### Scheme A: Walk-Forward (Primary)
+- Rolling window: train on 120 days, test on next 30 days, slide
+  forward by 30 days. This produces ~6 non-overlapping test periods
+  across 2026.
+- Report: mean PnL per period, standard error, one-sample t-test
+  against zero (p < 0.05).
+- Tests adaptability: can the strategy perform across different
+  weather regimes (winter, spring, summer)?
+
+### Scheme B: Full OOS Split (Secondary)
+- Train on 2024-01 to 2025-12-31, test on 2026-01-01 to 2026-06-30.
+- Report: aggregate PnL, permutation test (5000 shuffles, p < 0.05).
+- Tests absolute performance: does the strategy work on unseen data?
+
+### Scheme C: Mix-and-Match (Sensitivity)
+- Randomly sample 80% of dates (preserving temporal order within
+  each date), train, test on remaining 20%. Repeat 5x with different
+  seeds.
+- Report: mean PnL across 5 folds, min/max, fraction of folds with
+  positive PnL.
+- Tests sensitivity: is the result dependent on one specific
+  train/test composition?
+
+### Additional Tests (Apply to all schemes)
+- **Placebo — shifted dates**: Shift all timestamps by 7 days.
+  PnL must be indistinguishable from zero (p > 0.50).
+- **Placebo — reversed signals**: Flip buys/sells. Must lose money
+  (p < 0.05 one-sided).
+- **Multiple comparison correction**: If testing N variants/cities,
+  use Bonferroni threshold = 0.05 / N.
+- **Fee sensitivity**: ±20% on maker/taker fees, still profitable.
+
+### Passing Criteria
+A hypothesis is VALIDATED only if:
+1. Scheme A (walk-forward) p < 0.05
+2. Scheme B (full OOS) p < 0.05, AND permutation p < 0.05
+3. At least 4/5 mix-and-match folds show positive PnL
+4. All placebo and sensitivity tests pass
+
+If Scheme A or Scheme B fail, the hypothesis is REJECTED regardless
+of the other scheme. Mix-and-match is a sensitivity check, not a
+primary gate.
 
 ## Deliverables
 

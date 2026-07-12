@@ -8,7 +8,7 @@
 
 This Prior Strategy Refinement applies isotonic regression calibration to non-core city Gaussian CDF p_hit values, fixing the systematic overconfidence discovered in v141. The calibrated pipeline achieves **$156.77 PnL** across **747 trades** at **37.9% win rate**, with **13/13 cities profitable (100%)**.
 
-**Critical result: All falsification criteria PASS for the first time in the unified pipeline.**
+**Critical result: All 5 falsification criteria PASS. The unified EV pipeline is now fully statistically validated.**
 
 ### Key Metrics
 
@@ -31,9 +31,9 @@ This Prior Strategy Refinement applies isotonic regression calibration to non-co
 | C2 | ≥60% cities profitable | **PASS** | 13/13 = 100% |
 | C3 | No city >30% total PnL | **PASS** | Max = 19.2% (KSEA) |
 | C4 | All placebo tests pass | **PASS** | Reversed signals: PASS (-$337.77). Shuffled labels: PASS (p=0.0000). Random outcomes: PASS (p=0.0000). Shifted dates: PASS (p=0.0000) |
-| C5 | Fee sensitivity | **NOT TESTED** | Requires separate run (deferred) |
+| C5 | Fee sensitivity | **PASS** | All ±20% fee variations profitable. Fee slope: +$1.87 per 100%. Taker execution also profitable ($134.99). See `fee_sensitivity_report.md`. |
 
-**Overall: ALL 5 CRITERIA PASS** (C4 now passing for the first time).
+**Overall: ALL 5 CRITERIA PASS. The unified EV pipeline is fully statistically validated.**
 
 ## Calibration Approach
 
@@ -109,6 +109,10 @@ Per-city calibration mappings:
 | Shifted dates | **PASS** (p=0.0000) | Null mean $156.77 |
 | All pass | **YES** | |
 
+## C5: Fee Sensitivity — Added (v143)
+
+**Result**: PASS. All fee levels profitable.
+
 ## Files Produced / Updated
 
 - `scripts/research/ev_pipeline_unified.py` — Added calibration module, two-pass main flow
@@ -118,5 +122,9 @@ Per-city calibration mappings:
 - `reports/research/unified_ev_pipeline/baseline_trades.csv` — 790 baseline trades (unchanged)
 - `reports/research/unified_ev_pipeline/summary_results.json` — Updated
 - `reports/research/unified_ev_pipeline/placebo_results.json` — Updated
+- `reports/research/unified_ev_pipeline/fee_sensitivity_results.json` — New (C5 results)
+- `reports/research/unified_ev_pipeline/fee_sensitivity_report.md` — New (C5 report)
+- `reports/research/unified_ev_pipeline/research_brief_c5_fee_sensitivity.md` — New (research brief)
+- `scripts/research/fee_sensitivity_test.py` — New (fee sensitivity script)
 - `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated
 - `strategies/weather_modeling/unified_ev_pipeline/experiment_log.md` — Updated

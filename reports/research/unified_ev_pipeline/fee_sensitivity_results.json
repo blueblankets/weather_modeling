@@ -1,0 +1,61 @@
+{
+  "fee_-20%": {
+    "fee_variation": -0.2,
+    "maker_rebate": 0.002,
+    "taker_fee": 0.0044,
+    "total_pnl": 156.41,
+    "positive_trades": 298,
+    "negative_trades": 449,
+    "zero_trades": 0,
+    "profitable": true
+  },
+  "fee_-10%": {
+    "fee_variation": -0.1,
+    "maker_rebate": 0.00225,
+    "taker_fee": 0.00495,
+    "total_pnl": 156.6,
+    "positive_trades": 298,
+    "negative_trades": 449,
+    "zero_trades": 0,
+    "profitable": true
+  },
+  "fee_+0%": {
+    "fee_variation": 0.0,
+    "maker_rebate": 0.0025,
+    "taker_fee": 0.0055,
+    "total_pnl": 156.78,
+    "positive_trades": 298,
+    "negative_trades": 449,
+    "zero_trades": 0,
+    "profitable": true
+  },
+  "fee_+10%": {
+    "fee_variation": 0.1,
+    "maker_rebate": 0.00275,
+    "taker_fee": 0.00605,
+    "total_pnl": 156.97,
+    "positive_trades": 298,
+    "negative_trades": 449,
+    "zero_trades": 0,
+    "profitable": true
+  },
+  "fee_+20%": {
+    "fee_variation": 0.2,
+    "maker_rebate": 0.003,
+    "taker_fee": 0.0066,
+    "total_pnl": 157.16,
+    "positive_trades": 298,
+    "negative_trades": 449,
+    "zero_trades": 0,
+    "profitable": true
+  },
+  "summary": {
+    "all_levels_profitable": true,
+    "c5_pass": true,
+    "num_levels": 5,
+    "num_failures": 0,
+    "fee_sensitivity_slope": 1.87,
+    "maker_execution_baseline_pnl": 156.78,
+    "taker_execution_baseline_pnl": 134.99
+  }
+}

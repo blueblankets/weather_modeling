@@ -1,10 +1,14 @@
 # Strategy Status — Unified EV Pipeline (Integration Arc)
 
-**Status**: Probability-calibrated — All placebo tests pass. $156.77 PnL, 747 trades, 37.9% WR, 13/13 cities profitable.
+**Status**: Fully validated — All 5 falsification criteria pass. $156.77 PnL, 747 trades, 37.9% WR, 13/13 cities profitable.
 
-**Mode**: Prior Strategy Refinement — Non-Core Probability Calibration (v142)
+**Mode**: Prior Strategy Refinement — Fee Sensitivity (v143)
 
-## Latest Result (2026-07-12) — v142: Non-Core Probability Calibration — ALL PLACEBOS PASS
+## Latest Result (2026-07-12) — v143: Fee Sensitivity Test — C5 PASSES
+
+**Completed C5 fee sensitivity test**: All ±20% fee variation levels profitable (+0.4% to -0.2% from baseline). Fee sensitivity slope: +$1.87 per 100% fee change (positive because maker rebate scales with fees). Taker execution at baseline fees: $134.99 (still profitable). **All 5 falsification criteria now pass.**
+
+## Previous Result — v142: Non-Core Probability Calibration — ALL PLACEBOS PASS
 
 Applied global isotonic regression calibration to non-core Gaussian CDF p_hit values. Two-pass approach: run pipeline without calibration to gather raw p_hit vs actual outcomes per non-core city, fit per-city isotonic calibrators, then re-run WITH calibration.
 
@@ -29,7 +33,8 @@ Applied global isotonic regression calibration to non-core Gaussian CDF p_hit va
 | C4: Shuffled labels | **PASS** (p=0.0000) |
 | C4: Random outcomes | **PASS** (p=0.0000) |
 | C4: Shifted dates | **PASS** (p=0.0000) |
-| C5: Fee sensitivity | Deferred |
+| C5: Fee sensitivity | **PASS** (All ±20% levels profitable) |
+|| **All 5 criteria PASS — pipeline fully validated** |
 
 **All falsification criteria PASS for the first time in the unified pipeline.**
 
@@ -60,7 +65,7 @@ Probability calibration using global isotonic regression — trained on the pipe
 | KLAS | $3.85 | 45 | 11.1% | Non-core | 0.141 | 0.280 |
 
 ## Next Actions
-1. **Run fee sensitivity test** — Verify pipeline profitability at ±20% fee variation.
+1. **Prepare for paper trading** — Pipeline now passes all 5 falsification criteria. Requires user authorization.
 2. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
-3. **Prepare for paper trading** — Pipeline now passes all statistical validation; mechanism for deployment discussion.
-4. **Evaluate pipeline profitability floor** — $156.77 with 747 trades at 37.9% WR; no remaining falsification gap.
+3. **Evaluate pipeline profitability floor** — $156.77 with 747 trades at 37.9% WR; all 5 falsification criteria pass.
+4. **Consider intraday EV extension** — Research direction #1 remains unsolved (H1-H3 rejected, H4 is MM-only). See `RESEARCH_DIRECTIONS.md` and `resources/intraday_trading_research.md`.

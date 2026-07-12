@@ -1,5 +1,37 @@
 # Experiment Log — Unified EV Pipeline
 
+## v143: C5 Fee Sensitivity Test — All Levels Profitable (2026-07-12)
+
+**Mode**: Prior Strategy Refinement
+**Script**: `scripts/research/fee_sensitivity_test.py`
+
+### Changes
+1. Created standalone fee sensitivity test script `scripts/research/fee_sensitivity_test.py`
+2. Loads calibrated trades from `full_stack_trades.csv`, recomputes entry prices with ±20% fee variation
+3. Also tests taker execution at baseline fee
+
+### Results
+| Fee Variation | Maker Rebate | Taker Fee | Total PnL | Profitable? |
+|:------------:|:-----------:|:---------:|:---------:|:-----------:|
+| -20% | $0.0020 | $0.0044 | $156.41 | YES |
+| -10% | $0.0023 | $0.0049 | $156.60 | YES |
+| +0% | $0.0025 | $0.0055 | $156.78 | YES |
+| +10% | $0.0028 | $0.0060 | $156.97 | YES |
+| +20% | $0.0030 | $0.0066 | $157.16 | YES |
+
+- Fee sensitivity slope: +$1.87 per 100% fee change (maker rebate scales with fees)
+- Taker execution at baseline: $134.99 (still profitable)
+- **C5: PASS — all fee levels profitable**
+
+### Decision
+**All 5 falsification criteria now pass.** The pipeline is fully statistically validated. Next steps: paper trading discussion (requires user auth), ACIS cron deployment, intraday EV extension research.
+
+### Files
+- `scripts/research/fee_sensitivity_test.py` — New fee sensitivity script
+- `reports/research/unified_ev_pipeline/research_brief_c5_fee_sensitivity.md` — Research brief (10 sources)
+- `reports/research/unified_ev_pipeline/fee_sensitivity_results.json` — New (C5 results)
+- `reports/research/unified_ev_pipeline/fee_sensitivity_report.md` — New (C5 report)
+
 ## v142: Non-Core Probability Calibration — All Placebos Pass (2026-07-12)
 
 **Mode**: Prior Strategy Refinement

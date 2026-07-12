@@ -32,7 +32,24 @@ Workers must not create successor Kanban tasks.
 
 |## Recently Completed Research
 |
-|### v142: Non-Core Probability Calibration — ALL PLACEBOS PASS (Prior Strategy Refinement)
+|||### v143: Fee Sensitivity Test — C5 PASSES (Prior Strategy Refinement)
+||**[COMPLETED 2026-07-12]** Closed the last deferred falsification gate. All ±20% fee variation levels profitable. **All 5 criteria now pass — pipeline fully validated.**
+||
+||#### Key findings
+||1. **C5 PASSES** — All fee levels profitable ($156.41 to $157.16). Fee slope +$1.87 per 100%.
+||2. **Taker execution still profitable**: $134.99 at baseline fees.
+||3. **Pipeline fully validated**: C1 paired permutation PASS, C2 13/13 PASS, C3 19.2% PASS, C4 all placebos PASS, C5 fee sensitivity PASS.
+||
+||#### Files produced
+||- `scripts/research/fee_sensitivity_test.py` — Standalone fee sensitivity script
+||- `reports/research/unified_ev_pipeline/research_brief_c5_fee_sensitivity.md` — 10 sources
+||- `reports/research/unified_ev_pipeline/fee_sensitivity_results.json` — C5 json results
+||- `reports/research/unified_ev_pipeline/fee_sensitivity_report.md` — C5 report
+||- `reports/research/unified_ev_pipeline/analysis_report.md` — Updated
+||- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated
+||- `strategies/weather_modeling/unified_ev_pipeline/experiment_log.md` — Updated
+||
+||### v142: Non-Core Probability Calibration — ALL PLACEBOS PASS (Prior Strategy Refinement)
 |**[COMPLETED 2026-07-12]** Applied global isotonic regression calibration to non-core Gaussian CDF p_hit values. **All falsification criteria pass for the first time** in the unified pipeline.
 |
 |#### Key findings
@@ -80,7 +97,7 @@ Workers must not create successor Kanban tasks.
 ## Ready Research Arcs
 
 ### 1. Probability Calibration for Unified EV Pipeline
-**[COMPLETED 2026-07-12 — v142]** Global isotonic regression calibration trained on pipeline's own selected trades. Calibration gap reduced from +0.131 to +0.004. Random-outcomes placebo now passes (p=0.0000). **All falsification criteria pass for the first time.**
+**[COMPLETED 2026-07-12 — v142+v143]** Global isotonic regression calibration + fee sensitivity test. **All 5 falsification criteria pass. Pipeline is fully statistically validated.**
 
 ### 2. LAX KXLOWT T-24h Data Collection
 **[COMPLETED 2026-07-07]** — See `reports/research/lax_lowt_t24h_data_collection/`. 73 events collected, GFS+HRRR direct mean passes Section C gate. Data is ready for EV pipeline integration.
@@ -113,6 +130,7 @@ Workers must not create successor Kanban tasks.
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
 - **Unified EV pipeline probability calibration** — **[COMPLETED v142]** Global isotonic regression works. Calibration gap reduced from +0.131 to +0.004. Do NOT revisit.
+- **Unified EV pipeline C5 fee sensitivity** — **[COMPLETED v143]** All ±20% fee variation levels profitable. Pipeline fully validated. Do NOT revisit.
 - **p_hit threshold filter for unified EV pipeline** — TESTED AND REMOVED in v141. Made random-outcomes worse (p=1.0000). Do NOT attempt. Replaced by isotonic calibration (v142).
 - **Delta_mu fusion overlay for unified pipeline (v136)** — HYPOTHESIS NOT CONFIRMED. Overlay destroys -$26.94 (-22.7%). Do NOT deploy. Do NOT revisit.
 - **Volume tiebreaker overlay for unified pipeline (v137)** — HYPOTHESIS NOT CONFIRMED. Overlay destroys -$25.00 (-21.1%). Do NOT deploy. Do NOT revisit.

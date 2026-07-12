@@ -26,7 +26,26 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
-### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
+|### v140: KXRAIN Monthly Phase 2 — CLI Station Validation + Market Efficiency Check (Prior Strategy Refinement)
+|**[COMPLETED 2026-07-12]** Extended KXRAIN Phase 1 with settled market data collection (134 markets across 10 series) and CLI vs ICAO station validation (10 cities × 30 months).
+|
+|#### Key findings
+|1. **CLI vs ICAO station data are IDENTICAL** — 0/300 city-months show any difference > 0.01in. The critical blocker from Phase 1 is RESOLVED. ACIS airport data IS valid for KXRAIN backtesting.
+|2. **KXRAIN monthly markets are near-efficient**: 56.7% accuracy, $9.00 gross PnL on 134 markets.
+|3. **>1in threshold structurally overpriced** (20% accuracy), >7in well-calibrated (83.3%).
+|4. **Only 2 months of settled data available** — insufficient for any statistical conclusion.
+|
+|#### Recommendation
+|**Do NOT pursue KXRAIN monthly EV pipeline.** The monthly market is roughly efficient and data-limited. The CLI vs ICAO station equivalence is a durable positive finding that benefits any future precipitation research. See `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`.
+|
+|#### Files produced
+|- `scripts/data/collect_kxrain_monthly.py` — KXRAIN data collector
+|- `scripts/data/validate_cli_icao_stations.py` — CLI vs ICAO station validation
+|- `data/precipitation/kxrain_monthly_all.csv` — 134 settled markets
+|- `data/precipitation/kxrain_monthly_analysis.csv` — Detailed analysis
+|- `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`
+|
+|### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
 **[COMPLETED 2026-07-12]** First systematic exploration of Kalshi KXRAIN monthly total precipitation markets. 12 series, ~60 threshold contracts, $220K total volume. ACIS pcpn validated (923 rows, 20 cities). GFS precipitation forecasts collected for 13 cities (108 days). GFS bias analysis: strong wet bias in KHOU (+9.5in/mo), dry bias in KNYC (-2.5in/mo), KATL (-2.8in/mo), KORD (-1.5in/mo). Market pricing shows significant deviations from climatology. Phase 1 complete — full EV pipeline backtest blocked by lack of historical KXRAIN T-24h prices and unresolved CLI vs ICAO station mapping. See `reports/research/kxrain_monthly_precipitation/`.
 
 ### v138: Non-Core ACIS Ground Truth Collection (New Direction)

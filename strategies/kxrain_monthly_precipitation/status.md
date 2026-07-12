@@ -1,11 +1,13 @@
 # Strategy Status — KXRAIN Monthly Precipitation Markets (New Direction)
 
-**Status**: exploratory — Phase 1 data collection and analysis complete. Phase 2 (price data collection) not started.
-
-## Hypothesis
-Weather model ensemble precipitation forecasts (GFS/ICON/GEM/ECMWF) can generate positive EV for KXRAIN monthly cumulative precipitation threshold markets after correcting for systematic model biases.
-
-## Key Findings
+|**Status**: exploratory — Phase 1 and Phase 2 complete. CLI vs ICAO station risk resolved. Monthly markets near-efficient. Recommendation: do NOT pursue monthly EV pipeline.
+|
+|## Hypothesis
+|Weather model ensemble precipitation forecasts (GFS/ICON/GEM/ECMWF) can generate positive EV for KXRAIN monthly cumulative precipitation threshold markets after correcting for systematic model biases.
+|
+|**Phase 2 finding**: Hypothesis NOT confirmed for available settled market data (2 months, 134 markets). Market accuracy is 56.7% (near-random) with only $9 gross edge. Data insufficient for statistical validation.
+|
+|## Key Findings
 
 ### Phase 1 Results (2026-07-12)
 1. **KXRAIN market structure understood**: 12 series, ~60 threshold contracts, $220K total volume. Settlement uses first Daily Climate Report (NOWData), not final LCD. Trace=0.00", Missing=0.00".

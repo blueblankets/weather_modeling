@@ -1,0 +1,94 @@
+{
+  "total_collected": 134,
+  "matched_acis": 134,
+  "overall_accuracy_pct": 56.7,
+  "overall_buy_yes_pnl": -9.0,
+  "overall_sell_yes_pnl": 9.0,
+  "overall_sell_at_bid_pnl": -58.0,
+  "settled_months": [
+    "2026-05",
+    "2026-06"
+  ],
+  "by_city": {
+    "KAUS": {
+      "n": 14,
+      "accuracy_pct": 14.3,
+      "sell_pnl": -5.0
+    },
+    "KORD": {
+      "n": 14,
+      "accuracy_pct": 42.9,
+      "sell_pnl": -1.0
+    },
+    "KDFW": {
+      "n": 14,
+      "accuracy_pct": 35.7,
+      "sell_pnl": -2.0
+    },
+    "KDEN": {
+      "n": 14,
+      "accuracy_pct": 85.7,
+      "sell_pnl": 5.0
+    },
+    "KHOU": {
+      "n": 14,
+      "accuracy_pct": 14.3,
+      "sell_pnl": -5.0
+    },
+    "KLAX": {
+      "n": 14,
+      "accuracy_pct": 100.0,
+      "sell_pnl": 7.0
+    },
+    "KMIA": {
+      "n": 14,
+      "accuracy_pct": 50.0,
+      "sell_pnl": 0.0
+    },
+    "KNYC": {
+      "n": 8,
+      "accuracy_pct": 25.0,
+      "sell_pnl": -2.0
+    },
+    "KSEA": {
+      "n": 14,
+      "accuracy_pct": 85.7,
+      "sell_pnl": 5.0
+    },
+    "KSFO": {
+      "n": 14,
+      "accuracy_pct": 100.0,
+      "sell_pnl": 7.0
+    }
+  },
+  "by_threshold": {
+    ">7in": {
+      "n": 18,
+      "sell_pnl": 6.0
+    },
+    ">6in": {
+      "n": 18,
+      "sell_pnl": 3.0
+    },
+    ">5in": {
+      "n": 18,
+      "sell_pnl": 2.0
+    },
+    ">4in": {
+      "n": 20,
+      "sell_pnl": 3.0
+    },
+    ">3in": {
+      "n": 20,
+      "sell_pnl": 1.0
+    },
+    ">2in": {
+      "n": 20,
+      "sell_pnl": 0.0
+    },
+    ">1in": {
+      "n": 20,
+      "sell_pnl": -6.0
+    }
+  }
+}

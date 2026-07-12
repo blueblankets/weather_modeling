@@ -1,6 +1,6 @@
-# Loop State
-
-**Date**: 2026-07-12 (v139: KXRAIN Monthly Precipitation Markets — Phase 1 Exploratory COMPLETE)
+|# Loop State
+|
+|**Date**: 2026-07-12 (v140: KXRAIN Monthly Phase 2 — CLI Station Validation + Market Efficiency Check COMPLETE)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -12,9 +12,25 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Forecast assimilation collector (cron job, every 60m)
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved)
 
-## Completed Work
-
-### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
+|## Completed Work
+|
+|### v140: KXRAIN Monthly Phase 2 — CLI Station Validation + Market Efficiency Check (Prior Strategy Refinement)
+|**[COMPLETED 2026-07-12]** Extended KXRAIN Phase 1 with settled market data collection and CLI vs ICAO station validation.
+|
+|#### Key findings
+|1. **CLI vs ICAO station mapping — CONFIRMED IDENTICAL**. 10 cities × 30 months = 0/300 differences > 0.01in. The critical station-mismatch risk from v139 is RESOLVED. ACIS airport data IS valid for KXRAIN backtesting.
+|2. **KXRAIN monthly markets are near-efficient**: 56.7% accuracy, $9.00 gross edge on 134 markets. No extreme-price events to exploit.
+|3. **>1in threshold structurally overpriced**: 20.0% accuracy (80% settle YES, market overprices). >7in well-calibrated at 83.3%.
+|4. **Humid cities least accurate**: KAUS 14.3%, KHOU 14.3%. Dry cities perfectly predicted (KLAX 100%, KSFO 100%).
+|5. Only 2 months of settled data (May-Jun 2026) available — insufficient for statistical validation.
+|
+|#### Recommendation
+|Do NOT pursue KXRAIN monthly EV pipeline. Market roughly efficient, data-limited. CLI vs ICAO equivalence is a durable positive research artifact.
+|
+|#### Files produced
+|See `reports/research/kxrain_monthly_precipitation/phase2_analysis.md` for full report.
+|
+|### v139: KXRAIN Monthly Precipitation Markets — Phase 1 Exploratory (New Direction)
 **[COMPLETED 2026-07-12]** First systematic exploration of Kalshi KXRAIN monthly total precipitation markets. Phase 1: market structure analysis, ACIS pcpn data validation (923 rows, 20 cities, ~100% coverage), GFS precipitation forecast collection (13 cities, 108 days each), GFS bias analysis (wet bias KHOU +9.5in/mo, dry bias KNYC -2.5in/mo, KORD -1.5in/mo), and climatological comparison with market pricing. **NEXT: KXRAIN T-24h price collection needed before full EV pipeline backtest.** See `reports/research/kxrain_monthly_precipitation/`.
 
 #### Key findings
@@ -80,8 +96,10 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 ### Earlier cycles
 v130-v135, v128-v129, v119-v127, v110-v118 — See prior LOOP_STATE for full details.
 
-## Next Actions
-1. **Apply p_hit threshold filter** — MIN_NET_EV + min_p_hit >= 0.15 preserves >95% PnL, improves WR to ~36%
-2. **Update v125 non-core status** — warm bias finding superseded by cold bias
-3. **Deploy ACIS collector as cron** — keep ACIS data updated weekly
-4. **Pipeline at $174.87** — all 6 improvements + ACIS ground truth validated
+|## Next Actions
+|1. **Apply p_hit threshold filter** — MIN_NET_EV + min_p_hit >= 0.15 preserves >95% PnL, improves WR to ~36%
+|2. **Update v125 non-core status** — warm bias finding superseded by cold bias
+|3. **Deploy ACIS collector as cron** — keep ACIS data updated weekly
+|4. **Pipeline at $174.87** — all 6 improvements + ACIS ground truth validated
+|5. **KXRAIN direction**: Do NOT pursue monthly EV pipeline. CLI vs ICAO resolved. Market efficient for monthly precip.
+|

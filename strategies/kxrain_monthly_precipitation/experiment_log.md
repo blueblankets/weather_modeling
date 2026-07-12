@@ -38,4 +38,47 @@ Weather model precipitation forecasts can generate positive EV for KXRAIN thresh
 1. Collect KXRAIN T-24h price data from Kalshi API
 2. Validate CLI vs ACIS station correlation
 3. Collect ICON/GEM/ECMWF ensemble precipitation
-4. Full backtest with proper walk-forward validation
+| 4. Full backtest with proper walk-forward validation
+|
+|## 2026-07-12: Phase 2 Settled Market Analysis + CLI Validation (Prior Strategy Refinement)
+|
+|### Mode
+|Prior Strategy Refinement — Extended Phase 1 with Kalshi API settled market collection and CLI vs ICAO station validation.
+|
+|### Hypothesis
+|(H1) CLI and ICAO ACIS precipitation data are interchangeable for KXRAIN settlement purposes.
+|(H2) KXRAIN monthly markets show systematic pricing biases that can be exploited.
+|
+|### Data Collected
+|1. **Settled KXRAIN monthly markets**: 134 markets across 10 series, 2 months (May-Jun 2026)
+|2. **CLI station validation**: 10 cities × 30 months via ACIS api with `cli` suffix
+|
+|### Results
+|
+|**H1 CONFIRMED**: CLI and ICAO ACIS data are IDENTICAL. 0/300 city-months show any difference
+|> 0.01in. The critical station-mismatch risk from Phase 1 is resolved. ACIS airport pcpn data
+|IS valid for KXRAIN backtesting.
+|
+|**H2 NOT CONFIRMED**: KXRAIN monthly markets are near-efficient. 56.7% accuracy (76/134 correct)
+|with only $9.00 gross sell-YES PnL across all markets. No extreme-price events available for
+|sell-high/buy-low strategies.
+|
+|### Key Findings
+|- **>1in threshold is structurally overpriced**: 20% accuracy, 80% settle YES but market overprices
+|- **>7in threshold well-calibrated**: 83.3% accuracy (low-probability events easier to price)
+|- **Dry cities perfectly predicted**: KLAX 100%, KSFO 100% (all zero-precip, correctly priced NO)
+|- **Humid cities least accurate**: KAUS 14.3%, KHOU 14.3% (convective uncertainty)
+|- **Data limitation**: Only 2 months of settled data (May+Jun) — cannot draw statistical conclusions
+|
+|### Recommendation
+|Do NOT pursue KXRAIN monthly EV pipeline. Market is roughly efficient and data-limited.
+|CLI vs ICAO station equivalence is a durable positive finding.
+|
+|### Files Created
+|- `data/precipitation/kxrain_monthly_all.csv` — 134 settled markets
+|- `data/precipitation/kxrain_monthly_analysis.csv` — Detailed analysis
+|- `data/precipitation/kxrain_monthly_summary.json` — Summary
+|- `scripts/data/collect_kxrain_monthly.py` — Data collector
+|- `scripts/data/validate_cli_icao_stations.py` — Station validation
+|- `reports/research/kxrain_monthly_precipitation/phase2_analysis.md` — Phase 2 report
+|

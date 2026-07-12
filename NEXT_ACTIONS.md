@@ -26,6 +26,17 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### v137: Volume Tiebreaker Overlay on Unified EV Pipeline (New Direction)
+**[COMPLETED 2026-07-12]** Tested whether buy_highest_vol ($+96.99 standalone) adds value as a disagreement-add overlay on the unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — 2/5 criteria pass. Overlay destroys PnL (-$25.00, -21.1%).**
+
+- Overlap rate 26.8% (signals orthogonal) but **disagreement PnL is NEGATIVE** (-$0.08/trade) — reverses prior fusion finding (+$0.12/trade)
+- Volume-on-agreement IS profitable (+$0.15/trade) but not additive (EV already trades these brackets)
+- Only 2/6 cities positive (KSFO +$2.00, KHOU +$1.53)
+- Placebo strongly passes (p=0.9962) — negative PnL is significantly worse than random
+- **Volume-only events** (EV had no trades): 1,749 events, +$105.47 — genuine additive value but not an "overlay"
+- **Both overlay candidates now tested**: delta_mu (-$26.94, v136) and volume (-$25.00, v137). Both fail. The unified pipeline captures all available signal.
+- **Recommendation**: Do NOT deploy volume tiebreaker. Do NOT pursue overlay strategies further for this pipeline. Shift focus to operational deployment, non-core ACIS ground truth, or new data sources.
+
 ### v136: Delta_mu Fusion Overlay Test + C5 Fee Sensitivity (New Direction)
 **[COMPLETED 2026-07-11]** Tested whether v111's multi-signal delta_mu fusion ($+99 standalone) adds value as a Kelly overlay on the unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — overlay destroys PnL (-$26.94, -22.7%).**
 

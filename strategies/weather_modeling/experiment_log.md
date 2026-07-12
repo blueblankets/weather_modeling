@@ -1532,7 +1532,44 @@ Difference: $0.058/trade — not enough to justify skipping 99 trades.
 - `reports/research/delta_mu_overlay_unified_pipeline/analysis_report.md` — Full report
 - `reports/research/delta_mu_overlay_unified_pipeline/results.json` — Summary results
 - `reports/research/delta_mu_overlay_unified_pipeline/trades_with_delta_mu_pred.csv` — 644 trades with delta_mu predictions
-- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated (C5 confirmed PASS)
+|- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated (C5 confirmed PASS)|
+
+---
+
+## 2026-07-12 v137: Volume Tiebreaker Overlay on Unified EV Pipeline (New Direction)
+
+### Mode
+New Direction — Tested whether the validated buy_highest_vol pure-market signal, applied as a disciplined tiebreaker overlay on the final unified EV pipeline (v135/v136 baseline, $118.66), produces additive PnL.
+
+### Results
+**HYPOTHESIS NOT CONFIRMED — 2/5 criteria pass. Volume tiebreaker destroys PnL (-$25.00).**
+
+| Strategy | PnL | Δ vs Baseline |
+|----------|:---:|:-------------:|
+| EV Baseline | $118.66 | — |
+| A: Simple add | $110.18 | -$8.48 |
+| B: Disagreement add (best) | **$93.66** | **-$25.00** |
+| C: 2nd-highest disagreement | $112.55 | +$7.26 |
+
+#### Key findings
+1. **Overlap 26.8%** — signals are orthogonal (good) but disagreement PnL is **negative** (-$0.08/trade), REVERSING the prior fusion finding (+$0.12/trade on older pipeline)
+2. **Volume-on-agreement IS profitable** (+$0.15/trade) but not additive (EV already trades these brackets)
+3. **Only 2/6 cities positive** (KSFO +$2.00, KHOU +$1.53); KPHX worst at -$10.19
+4. **Placebo passes** (p=0.9962) — negative PnL is significantly worse than random (confirms harm)
+5. **Volume-only events** (EV had no trades): 1,749 events, +$105.47 — genuine additive value but not an "overlay"
+
+#### Root cause
+The unified pipeline's ECDF selection is smarter than the older Gaussian CDF pipeline. When it skips the volume bracket, it's because that bracket has negative expected value. The ECDF improvement (v119, +$59.64) captured the same bracket-selection edge that volume was providing on the older pipeline.
+
+#### Files
+- `scripts/research/volume_tiebreaker_overlay.py` — Analysis script
+- `reports/research/volume_tiebreaker_overlay/` — Full report, 20 sources, 7 files
+
+#### Recommendation
+- **Do NOT deploy** volume tiebreaker on unified pipeline
+- **Second consecutive overlay failure** — volume (-$25.00), delta_mu (-$26.94)
+- Volume-only fallback strategy may be worth testing separately
+- Shift focus to: operational deployment, non-core ACIS ground truth, LOWT MM (awaiting auth)
 
 
 

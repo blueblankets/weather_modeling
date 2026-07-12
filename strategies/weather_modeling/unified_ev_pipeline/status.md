@@ -48,6 +48,7 @@ The integration is sound engineering but the combined edge is moderate (p=0.072 
 ## Next Actions
 1. **Re-run with full 2024+ data** when ECMWF archive is backfilled for all cities
 2. **Add non-core ACIS ground truth** to improve non-core results
-3. **Add delta_mu fusion (v111)** as optional Kelly overlay
-4. **Add volume tiebreakers** from signal fusion (v114)
-5. **Deploy as default pipeline** — all six improvements are individually validated, the integration is sound, and the combined result is positive
+3. ~~**Add delta_mu fusion (v111)** as optional Kelly overlay — **NOT additive** (v136, -$26.94). Do not deploy.~~
+4. ~~**Add volume tiebreakers** from signal fusion (v114) — **NOT additive** (v137, -$25.00). Do not deploy.~~
+5. **Deploy as default pipeline** — all six improvements are individually validated, integration is sound
+6. **Shift research focus**: no additive overlay found. Next: operational deployment, new data sources, or cross-market signals.

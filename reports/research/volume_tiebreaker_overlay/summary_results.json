@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-07-12 01:01 UTC",
+  "baseline": {
+    "label": "unified_ev_pipeline",
+    "pnl": 118.66,
+    "trades": 644
+  },
+  "volume_standalone": {
+    "buy_highest_vol_pnl": 96.99,
+    "buy_highest_vol_trades": 2167,
+    "buy_2nd_highest_vol_pnl": 183.11,
+    "buy_2nd_highest_vol_trades": 2167
+  },
+  "overlay_strategies": {
+    "A_simple_add": {
+      "pnl": 110.18
+    },
+    "B_disagreement_add": {
+      "pnl": 93.66,
+      "delta_vs_baseline": -25.0,
+      "n_added_trades": 306
+    },
+    "C_2nd_high_disagreement": {
+      "pnl": 112.55,
+      "delta_vs_baseline": 7.26
+    }
+  },
+  "overlap_analysis": {
+    "total_events": 418,
+    "overall_overlap_rate": 0.2679,
+    "agree_pnl": 16.52,
+    "disagree_pnl": -25.0
+  },
+  "volume_only_events": {
+    "n_events": 1749,
+    "pnl": 105.47
+  },
+  "city_generality": {
+    "n_cities": 6,
+    "n_positive_contribution": 2,
+    "n_negative_contribution": 4
+  },
+  "placebo_test": {
+    "n_permutations": 5000,
+    "real_pnl": -25.0,
+    "shuffled_mean": -7.21,
+    "shuffled_std": 6.88,
+    "shuffled_p5": -18.34,
+    "shuffled_p95": 4.13,
+    "p_value": 0.9962
+  },
+  "falsification": {
+    "F1_combined_gt_baseline": {
+      "pass": false,
+      "delta_pnl": -25.0
+    },
+    "F2_overlap_lt_60": {
+      "pass": true,
+      "observed_overlap": 0.2679
+    },
+    "F3_city_generality": {
+      "pass": false,
+      "positive_cities": 2,
+      "total_cities": 6
+    },
+    "F4_placebo": {
+      "pass": true,
+      "p_value": 0.9962
+    },
+    "F5_disagree_pnl_positive": {
+      "pass": false,
+      "disagree_pnl": -25.0
+    },
+    "all_pass": false
+  }
+}

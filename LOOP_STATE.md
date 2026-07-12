@@ -1,6 +1,6 @@
 # Loop State
 
-**Date**: 2026-07-11 (v136: Delta_mu Fusion Overlay Test + C5 Fee Sensitivity — COMPLETED)
+**Date**: 2026-07-12 (v137: Volume Tiebreaker Overlay — NOT CONFIRMED)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -37,6 +37,37 @@ The delta_mu overlay fails because its signal is not orthogonal to the pipeline'
 - `reports/research/delta_mu_overlay_unified_pipeline/results.json` — Summary results
 - `reports/research/delta_mu_overlay_unified_pipeline/trades_with_delta_mu_pred.csv` — Trade-level predictions
 - `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated (C5 confirmed PASS)
+
+### v137: Volume Tiebreaker Overlay on Unified EV Pipeline (New Direction)
+**[COMPLETED 2026-07-12]** Tested whether the validated buy_highest_vol signal ($+96.99 standalone) adds value as a disagreement-add overlay on the unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — 2/5 criteria pass. Overlay destroys PnL (-$25.00, -21.1%).**
+
+#### Key findings
+1. **Overlap 26.8%** — signals are orthogonal but disagreement PnL is **negative** (-$0.08/trade), reversing the prior fusion study finding (+$0.12/trade on older pipeline)
+2. **Volume-on-agreement IS profitable** (+$0.15/trade) but not additive — EV already trades these brackets
+3. **Only 2/6 cities positive** (KSFO +$2.00, KHOU +$1.53)
+4. **Placebo strongly passes** (p=0.9962) — negative PnL is significantly worse than random, confirming genuine harm
+5. **Volume-only events** (EV had no trades): 1,749 events, +$105.47 — genuine additive value but not an "overlay" (EV intentionally skipped these events)
+
+#### Root cause analysis
+The unified pipeline's ECDF selection is smarter than the older Gaussian CDF pipeline. When it skips the volume bracket, it's because that bracket has negative expected value. The ECDF improvement (v119, +$59.64) captured the same bracket-selection edge that volume was providing on the older pipeline — volume signal is no longer orthogonal to the improved pipeline.
+
+#### Comparison to delta_mu overlay (v136)
+| Dimension | Delta_mu (v136) | Volume (v137) |
+|-----------|:---------------:|:-------------:|
+| Best combined | $91.72 | $93.66 |
+| Delta | -$26.94 | -$25.00 |
+| Standalone signal | +$99 (v111 fusion) | +$96.99 (core 13) |
+
+Both overlays fail in remarkably similar magnitude. The unified pipeline captures all available signal.
+
+#### Files produced
+- `scripts/research/volume_tiebreaker_overlay.py` — Analysis script
+- `reports/research/volume_tiebreaker_overlay/research_brief.md` — Research brief (20 sources)
+- `reports/research/volume_tiebreaker_overlay/source_register.md` — Source register (20 sources)
+- `reports/research/volume_tiebreaker_overlay/analysis_report.md` — Full report
+- `reports/research/volume_tiebreaker_overlay/overlay_analysis.csv` — 418 events with overlap
+- `reports/research/volume_tiebreaker_overlay/per_city_results.csv` — Per-city stats
+- `reports/research/volume_tiebreaker_overlay/summary_results.json` — JSON summary
 
 - **Full stack PnL**: $118.66 (644 trades, 35.6% WR, 13/13 cities profitable)
 - **Baseline (v119)**: $103.87 (782 trades, 24.6% WR, 12/12 profitable)
@@ -81,6 +112,6 @@ v130-v132, v128-v129, v119-v127, v110-v118 — See prior LOOP_STATE for full det
 ## Next Actions
 1. ~~**Fee sensitivity analysis** — C5 CONFIRMED PASS (v136).~~ ✅ Done
 2. **Add non-core ACIS ground truth** — improves non-core training data quality and volume.
-3. **Add delta_mu fusion overlay (v111)** — **NOT additive** (v136). Tested — overlay destroys PnL (-$26.94). Do not deploy.
-4. **Add volume tiebreakers** (v114, $+122) as orthogonal signal for non-overlapping events.
+3. ~~**Add delta_mu fusion overlay (v111)** — **NOT additive** (v136). Do not deploy.~~ ✅ Done
+4. ~~**Add volume tiebreakers** (v114, $+122) — **NOT additive** (v137). Do not deploy.~~ ✅ Done
 5. **Deploy rolling Ridge weekly retrain cron job** — script exists, needs scheduling.

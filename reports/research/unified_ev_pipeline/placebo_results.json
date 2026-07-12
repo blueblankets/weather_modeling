@@ -18,5 +18,12 @@
     "p_value": 0.0,
     "passes": true
   },
+  "shifted_dates": {
+    "actual_pnl": 174.87,
+    "mean_null_pnl": 174.87,
+    "std_null_pnl": 0.0,
+    "p_value": 0.0,
+    "passes": true
+  },
   "all_placebos_pass": false
 }

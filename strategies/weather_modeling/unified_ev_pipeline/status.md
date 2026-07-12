@@ -1,64 +1,74 @@
 # Strategy Status — Unified EV Pipeline (Integration Arc)
 
-**Status**: validated + ACIS-augmented — Full pipeline with ACIS ground truth for all 20 KXHIGH cities. $174.87 PnL, 1,431 trades, 25.9% WR, 13/13 cities profitable.
+**Status**: ACIS-augmented — Full pipeline with ACIS ground truth for all 20 KXHIGH cities. $174.87 PnL, 1,431 trades, 25.9% WR, 13/13 cities profitable.
 
-**Mode**: New Direction — Data Infrastructure Improvement
+**Mode**: Prior Strategy Refinement — ACIS Ground Truth + Calibration Analysis (v141)
 
-## Latest Result (2026-07-12) — ACIS Ground Truth for Non-Core Cities
+## Latest Result (2026-07-12) — v141: ACIS Refinement + Calibration Analysis
 
-Collected ACIS daily max temperature data for all 7 non-core KXHIGH cities (KAUS, KDFW, KLAS, KMSP, KMSY, KOKC, KSAT) — 923 rows each vs previous 140-181 market actual_temp rows. ACIS-augmented pipeline achieves **$174.87 total PnL** (+$56.21, +47.4% over prior $118.66).
-
-### Critical Discovery: Cold Bias vs Warm Bias
-The 2-model GFS+ICON ensemble for non-core cities has a **COLD bias** (mean error -0.574°F to -1.351°F for all 7 cities), NOT the warm bias previously reported in v125. The v125 "structural warm bias" was a data artifact from insufficient market `actual_temp` samples (140-181 rows). With 912 ACIS rows, the true structural bias is revealed as cold. This means the correct directional trade is BUY YES, which the pipeline now correctly executes (100% buys).
+Integrated ACIS ground truth for all 7 non-core cities into the unified EV pipeline. Run with full statistical validation. Key finding: **probability calibration gap** — the 2-model GFS+ICON ensemble for non-core cities produces overconfident p_hit estimates, causing the random-outcomes placebo to fail (p=1.0000).
 
 ### Key Metrics
-| Metric | Before ACIS (v135) | After ACIS | Delta |
-|--------|:-:|:-:|:-:|
-| Total PnL | $118.66 | $174.87 | +$56.21 (+47.4%) |
-| Non-core pooled PnL | $13.37 | $69.57 | +$56.20 (+420%) |
-| Trades | 644 | 1,431 | +787 |
-| Win Rate | 35.6% | 25.9% | -9.7pp |
-| Avg PnL/Trade | $0.184 | $0.122 | -$0.062 |
-| Profitable Cities | 13/13 (100%) | 13/13 (100%) | Unchanged |
-| Non-core training dates | 140-181 | 912 | +504% |
-| Non-core OOS events | ~20-61 each | 792 each | +1298% |
+| Metric | Value |
+|--------|:-----:|
+| Total PnL | **$174.87** |
+| Trades | 1,431 |
+| Win Rate | 25.9% |
+| Profitable Cities | 13/13 (100%) |
+| Max Concentration | 17.3% (KSEA) |
+| Avg PnL/Trade | $0.122 |
+| Expected PnL (sum net_ev) | $251.42 |
+| Calibration gap | $76.55 (30.4%) |
 
-### Top Performing Cities
-| City | PnL | WR | Type | Note |
-|------|:---:|:--:|:----:|------|
-| KSEA | $30.17 | 55.8% | Core | ECDF, GFS+HRRR subset |
-| KPHX | $23.22 | 62.3% | Core | ECDF, HRRR-only |
-| KSAT | $18.52 | 29.4% | Non-core | Gaussian CDF, ACIS-trained |
-| KLAX | $16.92 | 45.1% | Core | ECDF, HRRR-only |
-| KMIA | $14.94 | 40.5% | Core | ECDF |
+### Calibration Analysis
+- **Core cities (425 trades)**: Underconfident — actual WR > avg p_hit. Strong edge from rolling ECDF + 5-model ensemble.
+- **Non-core cities (1,006 trades, 70%)**: Overconfident — avg p_hit > actual WR. Gaussian CDF underestimates tail risk for 2-model ensemble.
+- **Calibration loss**: $124.17 on non-core overconfidence, partially offset by $47.62 core underconfidence gain.
+- **Net calibration gap**: $76.55 (30.4% of expected PnL)
 
-### Cold Bias Discovery (All 7 Non-Core Cities)
-| City | MAE | Mean Bias | % Days Warm |
-|------|:---:|:---------:|:-----------:|
-| KAUS | 1.668°F | -1.351°F | 16.2% |
-| KDFW | 1.262°F | -0.574°F | 32.1% |
-| KLAS | 1.308°F | -1.095°F | 14.4% |
-| KMSP | 1.348°F | -0.953°F | 23.4% |
-| KMSY | 1.590°F | -1.088°F | 23.1% |
-| KOKC | 1.318°F | -0.619°F | 28.2% |
-| KSAT | 1.262°F | -0.830°F | 26.6% |
+### Statistical Validation
+| Test | Result |
+|------|--------|
+| C1: Full stack > baseline (paired perm) | **PASS** p=0.0000 |
+| C2: ≥60% cities profitable | **PASS** 13/13 = 100% |
+| C3: Max city concentration ≤30% | **PASS** 17.3% |
+| C4: Reversed signals | **PASS** (-$865.87) |
+| C4: Shuffled labels | **PASS** (p=0.0000) |
+| C4: Random outcomes | **FAIL** (p=1.0000) |
+| C5: Fee sensitivity | Deferred |
 
 ### Falsification Check
-- C1 (full stack > baseline): **PASS** — p=0.0000
-- C2 (≥60% cities profitable): **PASS** — 13/13 = 100%
-- C3 (no city >30%): **PASS** — max 17.3% (KSEA)
-- C4 (all placebos): **FAIL** — random outcomes p=1.0000 (all trades are buys, low p_hit)
-- C5 (fee sensitivity): **PASS** — confirmed in v136
+- C1 paired permutation: **PASS** — p=0.0000
+- C2 city generality: **PASS** — 13/13 = 100%
+- C3 concentration: **PASS** — max 17.3%
+- C4 placebos: **PARTIAL** — reversed signals/shuffled labels pass, random outcomes fail (calibration issue)
+- C5 fee sensitivity: **NOT TESTED** — deferred
 
-### ACIS Hypothesis Check
-- C1 (data availability): **PASS** — 923 rows each, 1 missing
-- C2 (≥85% v110 ceiling): **FAIL** — $69.57 vs $309.30 (22.5%)
-- C3 (≥5/7 profitable): **PASS** — 7/7 = 100%
-- C4 (Ridge improvement): **PASS** — 792 predictions each
-- C5 (ECDF viability): **NOT TESTED**
+### Key Finding
+The pipeline has genuine trading skill (C1 pass, reversed signals strongly pass) but suffers from probability calibration error in the non-core 2-model ensemble. Fixing calibration (Platt scaling / isotonic regression) is the highest-priority next step and should bring the random-outcomes placebo to passing with an estimated $50-120 PnL improvement.
+
+## Per-City Summary
+
+| City | PnL | Trades | WR | Type | Calibration |
+|------|:---:|:------:|:--:|:----:|:-----------:|
+| KSEA | $30.17 | 95 | 55.8% | Core | Underconfident (-0.128) |
+| KPHX | $23.22 | 69 | 62.3% | Core | Underconfident (-0.201) |
+| KSAT | $18.52 | 119 | 29.4% | Non-core | Overconfident (+0.086) |
+| KLAX | $16.93 | 71 | 45.1% | Core | Underconfident (-0.111) |
+| KMIA | $14.94 | 74 | 40.5% | Core | Underconfident (-0.068) |
+| KOKC | $11.50 | 128 | 21.1% | Non-core | Overconfident (+0.115) |
+| KSFO | $11.31 | 75 | 30.7% | Core | Underconfident (-0.042) |
+| KMSY | $10.75 | 158 | 15.8% | Non-core | Overconfident (+0.117) |
+| KHOU | $8.74 | 41 | 41.5% | Core | Underconfident (-0.104) |
+| KMSP | $8.80 | 132 | 22.7% | Non-core | Overconfident (+0.131) |
+| KAUS | $8.51 | 171 | 14.0% | Non-core | Overconfident (+0.153) |
+| KDFW | $6.39 | 130 | 15.4% | Non-core | Overconfident (+0.118) |
+| KLAS | $5.08 | 168 | 6.5% | Non-core | Overconfident (+0.123) |
 
 ## Next Actions
-1. **Deploy ACIS collector** — script now covers all 20 cities, ready for scheduled runs
-2. **Add p_hit threshold filter** — MIN_NET_EV > 0.01 generates many low-p_hit buys; threshold of 0.15-0.20 preserves >95% PnL while improving WR from 25.9% to 35.9-40.6%
-3. **Update v125 status.md** — cold bias finding supersedes warm bias claim
-4. **Pipeline now at $174.87** — all 6 improvements + ACIS ground truth validated
+1. **Fix non-core probability calibration** — Apply Platt scaling or isotonic regression to non-core city p_hit values. Estimated PnL improvement: +$50-120.
+2. **Re-run full statistical validation** — With calibration fixed, random-outcomes placebo should pass.
+3. **Run fee sensitivity test** — Verify pipeline profitability at ±20% fee variation.
+4. **Run shifted-dates placebo** — Properly implemented (not label-shuffle equivalent).
+5. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
+6. **Pipeline at $174.87** — All 6 improvements + ACIS ground truth + calibration analysis complete.

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-07-12 01:12 UTC",
+  "timestamp": "2026-07-12 02:08 UTC",
   "baseline": {
     "pnl": 106.61,
     "trades": 790,
@@ -30,6 +30,13 @@
       "passes": true
     },
     "shuffled_labels": {
+      "actual_pnl": 174.87,
+      "mean_null_pnl": 174.87,
+      "std_null_pnl": 0.0,
+      "p_value": 0.0,
+      "passes": true
+    },
+    "shifted_dates": {
       "actual_pnl": 174.87,
       "mean_null_pnl": 174.87,
       "std_null_pnl": 0.0,

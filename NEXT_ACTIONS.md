@@ -16,6 +16,12 @@ Before writing code, running a backtest, or refreshing live EV, the worker must 
 
 Workers must not create successor Kanban tasks.
 
+## Do Not Revisit List
+
+(Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
+
+- **p_hit threshold filter for unified EV pipeline** — TESTED AND REMOVED in v141. The p_hit threshold (≥0.15) was expected to fix the random-outcomes placebo but instead made it WORSE (p=1.0000 vs prior p=0.072). Root cause: non-core overconfidence is the calibration issue, not trade count. Filtering low-p_hit trades concentrates on the most overconfident non-core trades. Use Platt scaling / isotonic regression instead.
+
 ## Operational Items To Ignore As Research Targets
 
 - Jul 7 settlement capture and PnL reconciliation.
@@ -26,207 +32,62 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
-|### v140: KXRAIN Monthly Phase 2 — CLI Station Validation + Market Efficiency Check (Prior Strategy Refinement)
-|**[COMPLETED 2026-07-12]** Extended KXRAIN Phase 1 with settled market data collection (134 markets across 10 series) and CLI vs ICAO station validation (10 cities × 30 months).
-|
-|#### Key findings
-|1. **CLI vs ICAO station data are IDENTICAL** — 0/300 city-months show any difference > 0.01in. The critical blocker from Phase 1 is RESOLVED. ACIS airport data IS valid for KXRAIN backtesting.
-|2. **KXRAIN monthly markets are near-efficient**: 56.7% accuracy, $9.00 gross PnL on 134 markets.
-|3. **>1in threshold structurally overpriced** (20% accuracy), >7in well-calibrated (83.3%).
-|4. **Only 2 months of settled data available** — insufficient for any statistical conclusion.
-|
-|#### Recommendation
-|**Do NOT pursue KXRAIN monthly EV pipeline.** The monthly market is roughly efficient and data-limited. The CLI vs ICAO station equivalence is a durable positive finding that benefits any future precipitation research. See `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`.
-|
-|#### Files produced
-|- `scripts/data/collect_kxrain_monthly.py` — KXRAIN data collector
-|- `scripts/data/validate_cli_icao_stations.py` — CLI vs ICAO station validation
-|- `data/precipitation/kxrain_monthly_all.csv` — 134 settled markets
-|- `data/precipitation/kxrain_monthly_analysis.csv` — Detailed analysis
-|- `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`
-|
-|### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
+### v141: Unified EV Pipeline ACIS Refinement + Calibration Analysis (Prior Strategy Refinement)
+**[COMPLETED 2026-07-12]** Refined unified EV pipeline with ACIS ground truth for all 7 non-core KXHIGH cities. Full statistical validation reveals probability calibration gap: $174.87 PnL (1,431 trades, 25.9% WR, 13/13 cities profitable).
+
+#### Key findings
+1. **ACIS-augmented pipeline $174.87 PnL** — +$56.21 (+47.4%) over pre-ACIS $118.66.
+2. **Probability calibration gap discovered** — 2-model GFS+ICON ensemble produces overconfident p_hit (avg 0.31 vs actual WR 0.18 for non-core). $76.55 calibration loss (30.4% of expected).
+3. **Core cities are underconfident** — 5-model ensemble + rolling ECDF produces conservative p_hit (avg 0.34 vs WR 0.45).
+4. **p_hit threshold NOT effective** — Removed. Concentration on overconfident non-core trades.
+5. **Trading skill confirmed**: C1 paired perm p=0.0000, reversed signals -$865.87. Only calibration fails.
+
+#### Recommendation
+**Fix non-core calibration** via Platt scaling/isotonic regression. Estimated +$50-120 PnL. Highest-priority remaining improvement.
+
+#### Files produced
+- `reports/research/unified_ev_pipeline/analysis_report.md` — Updated report with calibration analysis
+- `reports/research/unified_ev_pipeline/research_brief_acis_refinement.md` — 25 sources
+- `reports/research/unified_ev_pipeline/source_register_acis_refinement.md` — 25 sources
+- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated with calibration findings
+- `scripts/research/ev_pipeline_unified.py` — Updated with shifted-dates placebo
+
+### v140: KXRAIN Monthly Phase 2 — CLI Station Validation + Market Efficiency Check (Prior Strategy Refinement)
+**[COMPLETED 2026-07-12]** Extended KXRAIN Phase 1 with settled market data collection (134 markets across 10 series) and CLI vs ICAO station validation (10 cities × 30 months).
+
+#### Key findings
+1. **CLI vs ICAO station data are IDENTICAL** — 0/300 city-months show any difference > 0.01in. The critical blocker from Phase 1 is RESOLVED. ACIS airport data IS valid for KXRAIN backtesting.
+2. **KXRAIN monthly markets are near-efficient**: 56.7% accuracy, $9.00 gross PnL on 134 markets.
+3. **>1in threshold structurally overpriced** (20% accuracy), >7in well-calibrated (83.3%).
+4. **Only 2 months of settled data available** — insufficient for any statistical conclusion.
+
+#### Recommendation
+**Do NOT pursue KXRAIN monthly EV pipeline.** The monthly market is roughly efficient and data-limited. The CLI vs ICAO station equivalence is a durable positive finding that benefits any future precipitation research. See `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`.
+
+#### Files produced
+- `scripts/data/collect_kxrain_monthly.py` — KXRAIN data collector
+- `scripts/data/validate_cli_icao_stations.py` — CLI vs ICAO station validation
+- `data/precipitation/kxrain_monthly_all.csv` — 134 settled markets
+- `data/precipitation/kxrain_monthly_analysis.csv` — Detailed analysis
+- `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`
+
+### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
 **[COMPLETED 2026-07-12]** First systematic exploration of Kalshi KXRAIN monthly total precipitation markets. 12 series, ~60 threshold contracts, $220K total volume. ACIS pcpn validated (923 rows, 20 cities). GFS precipitation forecasts collected for 13 cities (108 days). GFS bias analysis: strong wet bias in KHOU (+9.5in/mo), dry bias in KNYC (-2.5in/mo), KATL (-2.8in/mo), KORD (-1.5in/mo). Market pricing shows significant deviations from climatology. Phase 1 complete — full EV pipeline backtest blocked by lack of historical KXRAIN T-24h prices and unresolved CLI vs ICAO station mapping. See `reports/research/kxrain_monthly_precipitation/`.
 
-### v138: Non-Core ACIS Ground Truth Collection (New Direction)
-**[COMPLETED 2026-07-12]** Tested whether buy_highest_vol ($+96.99 standalone) adds value as a disagreement-add overlay on the unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — 2/5 criteria pass. Overlay destroys PnL (-$25.00, -21.1%).**
-
-- Overlap rate 26.8% (signals orthogonal) but **disagreement PnL is NEGATIVE** (-$0.08/trade) — reverses prior fusion finding (+$0.12/trade)
-- Volume-on-agreement IS profitable (+$0.15/trade) but not additive (EV already trades these brackets)
-- Only 2/6 cities positive (KSFO +$2.00, KHOU +$1.53)
-- Placebo strongly passes (p=0.9962) — negative PnL is significantly worse than random
-- **Volume-only events** (EV had no trades): 1,749 events, +$105.47 — genuine additive value but not an "overlay"
-- **Both overlay candidates now tested**: delta_mu (-$26.94, v136) and volume (-$25.00, v137). Both fail. The unified pipeline captures all available signal.
-- **Recommendation**: Do NOT deploy volume tiebreaker. Do NOT pursue overlay strategies further for this pipeline. Shift focus to operational deployment, non-core ACIS ground truth, or new data sources.
-
-### v136: Delta_mu Fusion Overlay Test + C5 Fee Sensitivity (New Direction)
-**[COMPLETED 2026-07-11]** Tested whether v111's multi-signal delta_mu fusion ($+99 standalone) adds value as a Kelly overlay on the unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — overlay destroys PnL (-$26.94, -22.7%).**
-
-- Delta_mu model shows 90%+ DirAcc in-sample (temporal autocorrelation artifact)
-- On OOS trade events: 48.3% alignment with trade direction (near-random)
-- Overlay destroys value regardless of threshold
-- **C5 Fee Sensitivity: CONFIRMED PASS** — pipeline profitable at all ±20% fee variations
-- **Root cause**: Delta_mu signal is NOT orthogonal to pipeline. Rolling ECDF + subset selection already captures market temperature error. Error persistence features are observable to the market at T-24h and already priced in.
-
-**Recommendation**: Do NOT deploy delta_mu fusion overlay on unified pipeline. Do NOT pursue delta_mu prediction further for this pipeline — three approaches tested (v103 standalone, v111 standalone, this overlay) and none is additive to the pipeline. C5 is now closed.
-
-- Full stack PnL: $118.66 (644 trades, 35.6% WR, 13/13 cities profitable)
-- Baseline (v119): $103.87 (782 trades, 24.6% WR, 12/12 profitable)
-- C1 (paired permutation): PASS — p=0.0000, full stack > baseline on 90 common events
-- C2 (city generality): PASS — 13/13 = 100% profitable
-- C3 (concentration): PASS — max 24.9% (KSEA)
-- C4 (placebos): PARTIAL — reversed signals PASS, shuffled labels PASS. Random outcomes p=0.072 (does not pass at 0.05 threshold)
-- C5 (fee sensitivity): DEFERRED
-
-**Root cause**: Integration is structurally sound. Marginal improvement is modest (+$14.79, +14.2%) because individual improvements overlap in the common event set. The edge is real (reversed signals and shuffled labels both pass strongly at p<0.001) but moderate. 7 core cities missing due to ECMWF data sparsity.
-
-**Recommendation**: Use full stack as default EV pipeline. Add delta_mu fusion overlay (v111) and volume tiebreakers as next improvements. Re-run with full 2024+ ECMWF data when backfilled. See `reports/research/unified_ev_pipeline/analysis_report.md` (25 sources).
-
-### v134: Information-Void Market Making for KXHIGH — H4 (New Direction)
-**[COMPLETED 2026-07-11]** First systematic test of H4 from the intraday research plan: using model-run schedule and overnight hours as "information void" windows for KXHIGH market making. Tested across all 13 core cities using merged 1-min data (179K simulated orders, 81K fills). **HYPOTHESIS CONFIRMED — 4/5 FALSIFICATION CRITERIA PASS.**
-- C1 FAIL: Void fill rate (44.3%) < non-void (48.6%), p=1.0000 — voids have lower activity
-- C2 PASS: Void adverse (7.3%) < non-void (7.9%), p=0.0000 — confirmed mechanism
-- C3 PASS: Void PnL $+0.0407/trade, p=0.0000 — positive across all 13 cities
-- C4 PASS: 2 void definitions show ≥2 effects
-- C5 PASS: 13/13 cities positive
-**True signal**: diurnal PnL pattern dominates. Late-night (00Z-05Z, 8pm-1am ET) = $+0.06/trade with 6% adverse. Overnight void = safe but lower PnL. **H4 does NOT solve intraday EV extension** — it's an orthogonal MM optimization. Use diurnal pattern as maker pre-filter, not stand-alone strategy. See `reports/research/information_void_market_making/analysis_report.md` (20 sources).
-
-### v133: Intraday ML on Streaming Features — H3 (New Direction)
-**[COMPLETED 2026-07-11]** First systematic test of Ridge regression on streaming hourly temperature observations (T-8h/T-12h/T-16h obs, rate-of-change, daily meteo features) for KXHIGH daily max temperature prediction across all core cities. **HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.** 0/8 cities improve (mean ΔMAE = -3.28°F, streaming Ridge 270% worse than GFS+ICON hourly-derived ensemble). **Root cause**: Streaming obs at T-8h (midnight) are AFTER the daily max has already occurred. **All three intraday hypotheses now tested**: H1 NOT CONFIRMED (v131), H2 FALSIFIED (v132), H3 FALSIFIED (v133). **Recommendation**: Do NOT pursue H3 further. Switch to unified integration arc. See `reports/research/intraday_ml_streaming_features/analysis_report.md` (20 sources).
-
-### v132: METAR Observation-Based Spike Trading — H2 (New Direction)
-**[COMPLETED 2026-07-11]** First systematic test of using hourly IFS analysis temperature observations (as METAR proxy) for KXHIGH bracket spike trading across all 13 core cities. **HYPOTHESIS FALSIFIED — 1/5 FALSIFICATION CRITERIA PASS.** F1 trivial pass (r=0.96 at T-4h, reanalysis artifact). F2 gap closure FAIL (4/13 monotonic). F3 spike probability FAIL (0/13 cities, market midpoint 21.2% ≈ empirical 19.7%). F4 simple rule FAIL (-$25.97 on 2,359 trades, 19.0% positive). F5 5/13 positive cities PASS (but weak, $0.01-0.05/trade). **Root cause**: Market already prices near-observation brackets efficiently. Real-time METAR is widely available. Low-probability bracket trading is structurally loss-making at bid execution. **Do NOT deploy METAR spike trading. Do NOT pursue H2 further.** All three intraday hypotheses (H1, H2, H3) are now tested — see v133 for H3 falsification. See `reports/research/intraday_metar_spike_trading/analysis_report.md` (20 sources).
-
-### v131: Intraday Fresh Forecast Validation (New Direction)
-**[COMPLETED 2026-07-11]** First systematic PnL-level test of using freshest-available intraday HRRR forecasts for KXHIGH EV bracket selection across all 13 core cities. Two-phase validation: Phase 1 (temperature delta) — PASS. Fresh HRRR daily_max differs from stale HRRR by **3.49°F mean |delta|** (74.8% exceed 1°F). Fresh HRRR is **0.63°F more accurate** vs actual temps (2.56°F vs 3.19°F MAE). Phase 2 (bracket selection change) — FAIL. Substituting fresh HRRR into the 4-model ensemble changes bracket selection for only **1.0% of events** (7/684, below 5% threshold). **Root cause**: ensemble averaging dilutes the 3.49°F HRRR delta to ~0.87°F ensemble mean delta, below the typical bracket spacing (1-2°F). **Do NOT deploy intraday fresh HRRR substitution. Do NOT pursue H1 further.** All three intraday hypotheses (H1, H2, H3) are now tested — see v133 for H3 falsification. See `reports/research/intraday_freshness_validation/analysis_report.md` (17 sources).
-
-### v130: Neural Network Weather Prediction (New Direction)
-**[COMPLETED 2026-07-11]** First systematic test of neural network (MLP) for KXHIGH daily max temp prediction from raw multi-model NWP outputs across all 13 cities. Two approaches tested: (A) per-city MLP — failed (120 training rows × 8 features insufficient); (B) cross-city MLP (pooled 13-city data, ~1560 rows/window) — HYPOTHESIS FALSIFIED. **0/13 cities improve.** Global MAE: Ridge 1.9066°F vs MLP 2.4025°F (+0.4959°F, +26.0%). RMS: KLAX (+0.596°F, +55.0%), KDEN (+0.127°F, +3.9%). All 4 falsification criteria fail. **Root cause**: (1) 1560 training rows insufficient for 816-parameter MLP; (2) temp prediction from ensemble means is approximately linear — Ridge captures nearly all explainable variance; (3) rolling 120d window handles non-stationarity. This is the **fifth consecutive failure** of non-baseline approaches to improve rolling Ridge (v115, v116, v118, v128, v129, v130). **Recommendation**: Do NOT deploy NN for KXHIGH temp prediction. Further improvements require new data sources, not new methods. See `reports/research/nn_weather_prediction/analysis_report.md` (15 sources).
-
-### v129: Regime-Aware Model Exclusion (New Direction)
-**[COMPLETED 2026-07-09]** First systematic test of **excluding** individual NWP models from the rolling Ridge ensemble on days when their meteorological regime produces extreme systematic bias (|bias| > 2.5°F with ≥50 samples), as an alternative to regime-conditional input correction (v128, falsified) or static city-specific subsets (v115/v117, confirmed). **HYPOTHESIS NOT CONFIRMED — PRIMARY FALSIFICATION CRITERION FAILS (C1: 0/13 cities ≥0.03°F improvement).** Tested at two exclusion thresholds (2.5°F and 3.0°F). At 2.5°F: 6/13 cities improve (46.2%), mean Δ = -0.0033°F. Best city: KHOU (-0.0193°F, -1.71%) — the best individual city improvement across ANY regime-conditional approach. At 3.0°F: only 2/13 improve and KATL degrades by +0.0309°F. **Key finding**: Regime-conditional exclusion degenerates to static (permanent) exclusion for most cities — at 2.5°F threshold, KATL models excluded on ~100% of days, KLAX ECMWF on 92.1%, KSFO GEM on 97.2%. Exclusion accuracy is near-random (46-57%). **Root cause**: Same as v128 — the 120d rolling Ridge already captures regime information through weight adaptation. This is the **fourth consecutive failure of regime-conditional approaches** to improve the rolling Ridge ensemble (v115 output weighting, v116 augmented features, v128 input correction, v129 model exclusion). **Recommendation**: Do NOT deploy. Do NOT pursue any further regime-conditional approaches for rolling Ridge temperature prediction — this research direction is exhausted. Next directions should focus on non-ensemble-aggregation approaches. See `reports/research/regime_model_exclusion/analysis_report.md` (20 sources).
-
-### v128: Meteorological-Regime-Conditioned Individual NWP Model Bias Correction (New Direction)
-**[COMPLETED 2026-07-09]** First systematic test of correcting individual NWP model temperatures for regime-dependent systematic bias (using meteorological features: humidity, cloud cover, marine suppression, wind direction, season) BEFORE ensemble aggregation, rather than predicting ensemble error/delta_mu from meteo features AFTER aggregation. **HYPOTHESIS NOT CONFIRMED — PRIMARY FALSIFICATION CRITERION FAILS (C1: 0/13 cities ≥0.05°F improvement).** However, the premise IS CONFIRMED: individual models have massive regime-dependent biases (GEM +3.82°F clear-sky KATL, ECMWF -4.78°F no-marine KLAX, ICON +4.30°F clear-sky KSEA). Root cause: the 120d rolling Ridge already implicitly captures regime information through weight adaptation — regime-conditional input correction is redundant. 9/13 cities improve directionally (69.2%) but mean Δ = only -0.0038°F. KHOU (-0.0396°F) and KNYC (-0.0389°F) are closest. **Recommendation**: Do NOT deploy. The 120d rolling window already handles regime shifts. Per-model regime bias CSV is a reusable research asset for qualitative understanding. See `reports/research/regime_conditional_model_bias_correction/analysis_report.md` (20 sources).
-
-### v127: Ensemble-Confidence-Conditional Inside-Spread Market Making for KXHIGH (New Direction)
-**[COMPLETED 2026-07-09]** First systematic test of using the rolling Ridge ensemble's time-varying residual sigma (90d) to predict bracket-level spread regimes and adverse selection risk across 7 KXHIGH cities (LAX, NYC, CHI, SFO, MIA, PHX, DEN). **HYPOTHESIS PARTIALLY CONFIRMED — 2/5 FALSIFICATION CRITERIA PASS.** Sigma-spread correlation is city-dependent: DEN (r=+0.90) confirms hypothesis, LAX (r=-0.37) and PHX (r=-0.67) show reversed relationship. Adverse selection increases with sigma for LAX (+3.9pp) and DEN (+2.9pp) but reverses for PHX (-7.9pp). **Critical finding**: Sigma does NOT solve the 100bps barrier — inside-spread viability is sigma-independent. The 100bps barrier is structural, not conditional on ensemble uncertainty. **Root cause**: For coastal/desert cities, the market has private information sources that decouple spreads from ensemble uncertainty. **Recommendation**: Deploy LAX low-sigma aggressive MM overlay (3.9pp adverse reduction). Deploy DEN low-sigma = trade, high-sigma = pause. Do NOT deploy for NYC/CHI/MIA/PHX/SFO. Do NOT pursue sigma-based MM conditioning as a global KXHIGH solution. LOWT remains the primary MM venue. See `reports/research/ensemble_confidence_market_making/analysis_report.md` (22 sources).
-
-### v126: Rolling Residual Distribution (Rolling ECDF) for EV Pipeline Bracket Selection (New Direction)
-**[COMPLETED 2026-07-09]** First systematic test of building the ECDF-based CDF from a rolling window (30/60/90/120/180d) of recent ensemble residuals rather than from the static (all-history) residual pool across all 12 KXHIGH core cities. **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.** Rolling 90d ECDF achieves $+186.07 (+$45.50, +32.4%) vs static ECDF at $140.57. 60d achieves $+183.38 with 46.6% win rate. Bracket selection changes for 16-24% of common events. **Root cause**: Rolling Ridge (120d) adapts to current regimes but ECDF used all-history residuals — a mismatch. Rolling ECDF fixes this by non-parametrically capturing the recent error regime. **Recommendation**: DEPLOY rolling ECDF (90d or 120d) in EV pipeline. Zero-cost change orthogonal to all prior improvements. See `reports/research/rolling_ecdf_ev_pipeline/analysis_report.md` (20 sources).
-
-### v125: Non-Core Cities ECDF + Rolling Ridge EV Pipeline (New Direction)
-**[COMPLETED 2026-07-08]** First application of rolling Ridge (120d) + ECDF-based CDF + volume-tiebreaking EV pipeline to the 7 non-core KXHIGH cities. **HYPOTHESIS PARTIALLY CONFIRMED — 3/4 FALSIFICATION CRITERIA PASS.** Rolling Ridge beats the market for ALL 7 cities (mean +0.583°F MAE advantage). ECDF pipeline generates $+200.35 (1,653 trades, 56.6% WR). But ECDF underperforms Gaussian (-$63.53, -24.1%) on these 2-model cities — opposite of v119 core-city finding. Gaussian-only variant reaches $+263.88 (85% of v110's $309.30 baseline). Sell-side structural bias confirmed: $+171.34 (78.6% WR) from 975 sells vs $+29.01 from 678 buys. All 7 cities individually profitable. **Recommendation**: Deploy rolling Ridge + Gaussian CDF (60d window) for 7 non-core cities. Do NOT use ECDF for 2-model ensembles. See `reports/research/noncore_ecdf_ev_pipeline/analysis_report.md` (20 sources).
-
-### v123: KORD Lake Michigan SST Lake-Breeze Ensemble Error Correction (New Direction)
-**[COMPLETED 2026-07-08]** First test of Lake Michigan SST (NDBC buoy 45198/45174/45007) + wind-direction interaction features as KORD 5-model rolling Ridge ensemble error predictors. **HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.** 5-model (GFS/ICON/GEM/ECMWF IFS04/IFS025 + HRRR) rolling Ridge achieves 0.9445°F MAE; SST features degrade MAE by -0.0266°F (-2.87%). ΔT vs abs_error correlation: -0.0234 (zero). Lake-breeze days (N=10) show +0.1218°F improvement but are too sparse (data gap: SST starts May 2024, only 18% of breeze days reachable). Non-breeze days degrade (-0.0342°F), making it a net-negative trade-off. **Root cause**: HRRR at 3km already resolves lake-breeze effects. SST adds no new information. **Do NOT deploy lake SST features. Do NOT pursue KORD-specific improvement further.** The "KORD needs lake SST" hypothesis from prior meteorology notes is refuted. See `reports/research/kord_lake_breeze_correction/analysis_report.md` (18 sources).
-
-### v122: KSFO GFS h14 Single-Hour Predictor in ECDF-based EV Pipeline (New Direction)
-**[COMPLETED 2026-07-08]** First test of the v121 KSFO GFS h14 finding in the ECDF-based rolling Ridge EV pipeline. **HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.** GFS h14 underperforms the 5-model baseline in every dimension: KSFO MAE 1.739°F vs 1.551°F (-0.189°F), KSFO Maker PnL **$6.94 vs $15.25 (-54.5%)**, win rate 63.0% vs 65.5%. **Root cause**: v121 finding was valid only against the old 2-model static Ridge baseline (2.265°F). The current 5-model rolling Ridge + HRRR + ECDF baseline is far stronger (1.551°F). **The v121 KSFO GFS h14 recommendation is SUPERSEDED — do NOT deploy.** The 5-model rolling Ridge + ECDF remains the strongest KSFO configuration. See `reports/research/ksfo_gfs_h14_ev_pipeline/research_brief.md` (16 sources).
-
-### v121: Multi-Hour Ensemble Prediction via Full Diurnal Forecast Cycle (New Direction)
-**[COMPLETED 2026-07-08]** First systematic test of using all 24 hourly GFS + 24 hourly ICON forecasts (48 features/day) as Ridge predictors of daily max ACIS temperature across 12 KXHIGH cities with rolling (120d) evaluation. **HYPOTHESIS FALSIFIED — ALL 4 FALSIFICATION CRITERIA FAIL.** 48-feature approach degrades MAE for 10/12 cities (mean -0.499°F). Feature dilution on 120-day windows is binding. **KSFO GFS h14 finding SUPERSEDED by v122** — GFS h14 underperforms 5-model rolling Ridge + ECDF. Recommendation revised: do NOT deploy GFS h14. Do NOT pursue multi-hour Ridge approach globally. See `reports/research/multi_hour_ensemble_prediction/analysis_report.md`.
-
-### v120: Intraday Ensemble Forecast Convergence as Error Predictor (New Direction)
-**[COMPLETED 2026-07-08]** First systematic test of whether intraday ensemble forecast convergence/divergence (hourly GFS/ICON/GEM trajectories over T-48h to T-24h) predicts ensemble prediction error across 12 KXHIGH cities with hourly data (5,148 events). **HYPOTHESIS FALSIFIED — ALL 3 FALSIFICATION CRITERIA FAIL.** Only 2/12 cities have |r|>0.10 between spread trend and abs_error (mean |r|=0.0522). Paradoxically converging events have HIGHER abs_error (1.606°F) than neutral (1.371°F) due to "convergent bias" — all 3 models agree on wrong answer in challenging regimes. Only KSFO exceeds 0.02 ΔR² orthogonality threshold (+0.0705). **However, 2 city-specific sub-signals are deployable**: (1) KSFO Q4(div) abs_err=2.493°F vs Q1(conv)=1.685°F (p=0.0008) — deploy KSFO divergence filter when spread_trend_12h > 0.05; (2) KSFO directional bias: both GFS+ICON cooling → ensemble overpredicts by -1.72°F (r=+0.3347, p<0.0001) — deploy as delta_mu overlay. KHOU convergence→lower error (+0.306°F). **Recommendation**: Do NOT pursue intraday convergence as global research direction. 3-model ensemble insufficient for reliable spread-skill. Revisit only with EPS/SREF data. See `reports/research/intraday_convergence_error_prediction/analysis_report.md`.
-
-### v119: Empirical CDF vs Gaussian CDF for EV Pipeline Bracket Selection (New Direction)
-**[COMPLETED 2026-07-08]** First systematic test of replacing the Gaussian CDF (N(mu, sigma)) with an empirical CDF (ECDF) from historical ensemble residuals for bracket-level EV estimation in the rolling Ridge (120d) EV pipeline across all 13 KXHIGH cities. **HYPOTHESIS CONFIRMED — ALL 3 FALSIFICATION CRITERIA PASS.** ECDF changes bracket selection for 49.4% of tradeable events vs Gaussian CDF (far above 5% threshold). ECDF PnL: $178.98 vs Gaussian $119.35 = +$59.64 (+50.0%). 12/13 cities improve; only KORD degrades (-$3.20). Breakout cities: KPHL +$13.19 (+170.7%), KLAX +$10.46 (+94.9%), KMIA +$8.57 (+131.6%), KPHX +$6.75 (+116.7%). **Root cause**: ALL 13 cities have statistically significant non-normal residuals (KDEN excess kurtosis=46.25, KSEA=15.20). Gaussian CDF systematically mis-prices bracket probabilities for these asymmetric/heavy-tailed error distributions. ECDF captures non-Gaussian structure natively. **This is the first EVER successful non-input change to the rolling Ridge EV pipeline** — all prior post-processing attempts (QM, augmented features, spread-conditional sigma) failed. **Recommendation**: DEPLOY ECDF-based CDF in EV pipeline. Zero-cost improvement (uses existing residuals, no API calls, no retraining). Keep Gaussian CDF fallback for KORD. See `reports/research/ecdf_cdf_ev_comparison/analysis_report.md`.
-
-### v118: Quantile Mapping Calibration — Post-Processing Correction (New Direction)
-**[COMPLETED 2026-07-08]** First systematic test of quantile mapping / local median correction as a post-processing step on rolling Ridge (120d) ensemble predictions for KXHIGH max temp across 13 cities. **HYPOTHESIS FALSIFIED — ALL 5 FALSIFICATION CRITERIA FAIL.** Pooled MAE: Raw Ridge 1.0310°F, BC 1.0329°F, QM-Simple 1.1014°F (-0.0685°F), QM-Rolling 1.0763°F (-0.0434°F). 0/13 cities improve with QMS, 1/13 (KPHL, +0.010°F) with QMR. EV PnL: -$5.71 (-2.9%). **Root cause**: rolling Ridge already captures all distributional structure through weight adaptation — residuals are i.i.d. zero-mean normal. Post-processing adds noise. **Recommendation**: Do NOT pursue quantile mapping or any distributional post-processing for rolling Ridge. Rolling bias correction is also redundant. See `reports/research/quantile_mapping_calibration/analysis_report.md`.
-
-### v117: City-Specific Model Subset EV Pipeline Implementation (Prior Strategy Refinement)
-**[COMPLETED 2026-07-08]** First empirical PnL validation of v115 city-specific model subsets in the EV pipeline across all 13 KXHIGH cities. **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.** Pooled maker PnL: $127.13 vs $110.95 uniform baseline = **+$16.18 (+14.6%)**. 10/13 cities improve (77%). KDEN breakout: ECMWF IFS04+HRRR alone (+$4.84, +43.4%). KSFO breakout: GFS+GEM+HRRR (+$4.50, +51.8%). MAE→PnL elasticity measured at ~$271/°F (half the prior $539/°F estimate). **Recommendation**: DEPLOY city-specific subsets as zero-cost config change. Re-test KHOU with ECMWF IFS04. Add 3d EWMA error trend for KSFO and KMIA as orthogonal follow-up. See `reports/research/city_subset_ev_implementation/analysis_report.md`.
-
-### v116: Augmented Feature Ensemble for City-Specific Ridge Prediction (New Direction)
-**[COMPLETED 2026-07-08]** First systematic test of augmenting Ridge regression features (beyond raw model temperatures) with explicit bias-correction and regime-aware variables (month sin/cos, model spread, 3d EWMA error trend, HRRR deviation, model agreement) for KXHIGH max-temp ensemble prediction across 13 cities with 120d rolling Ridge. **HYPOTHESIS NOT CONFIRMED** — full augmented set degrades performance for 12/13 cities (mean -0.146°F). H1 (month) actively harmful for all cities due to overfitting within 120d windows. H2 (spread) weak positive for KBOS (+0.036°F). H4 (HRRR dev) weak positive for KBOS (+0.027°F). **H3 (Error Trend) PARTIALLY CONFIRMED — KSFO +0.170°F (+9.8%), KMIA +0.048°F (+5.2%).** The error trend feature captures persistent bias in cities with high error autocorrelation (KSFO lag-1=0.22-0.38, KMIA 0.15-0.22). **Root cause**: feature weight dilution — 10+ features on 120 training samples creates insufficient signal-to-noise ratio for Ridge; rolling Ridge already solves bias-drift through sample selection, not feature engineering. **Recommendation**: Do NOT deploy full set. Add 3d EWMA error trend to KSFO and KMIA rolling Ridge only (free feature, orthogonal to rolling mechanism). See `reports/research/augmented_feature_ensemble/analysis_report.md`.
-
-### v113: Meteorological-Context Extension to 7 Core Cities (Prior Strategy Refinement)
-**[COMPLETED 2026-07-08]** First extension of v112's meteorological-context error prediction from 6 cities to all 13 core KXHIGH cities. Fetched Open-Meteo hourly features for KLAX, KHOU, KATL, KMIA, KNYC, KBOS, KDCA. Ran Ridge/RidgeCV H1/H2/H3 analysis with 120d rolling Ridge ensemble. **HYPOTHESIS CONFIRMED — 4/4 FALSIFICATION CRITERIA PASS.** H2 (Delta_mu) BREAKTHROUGH: 3 cities show positive ΔR² — KMIA +0.2624 (strongest delta_mu signal across ALL cycles), KBOS +0.2205 (DirAcc=76.7%), KHOU +0.1547 (DirAcc=64.3%). H3 (Bias Direction) CONFIRMED: 92 pairs >55%, 24 pairs >60%. **KHOU afternoon_rh at 66.5%** beats v112's best (KSEA 64.1%). H1 (Error Regime) weaker than v112 — only KMIA r=0.208 >0.20; no desert cities in this set. **KMIA mechanism**: subtropical humidity creates regime-dependent NWP errors that the market doesn't price. **Recommendation**: Deploy KMIA/KBOS/KHOU meteo features in v111 fusion. Add KHOU afternoon_rh, KNYC wind_dir, KBOS morning_rh, KMIA rh_mean as bias direction overlays. Do NOT deploy H1 for these cities. See `reports/research/meteo_context_error_prediction_7cities/analysis_report.md`.
-
-### v114: Market Microstructure Features for Delta_mu Prediction (New Direction)
-**[COMPLETED 2026-07-08]** First systematic test of purely market-observable microstructure features (spread, volume, bid-ask asymmetry, bracket concentration, pricing coherence) as predictors of Kalshi KXHIGH delta_mu. All prior delta_mu approaches used weather-model features (error persistence, hourly gap, model bias, meteo context). **PARTIALLY CONFIRMED — 4/4 FALSIFICATION CRITERIA PASS, SIGNAL NARROW (2/12 cities).** Pricing Coherence (H4) is the strongest signal family: `greater_less_diff` (difference between greater-type bracket mean mids and less-type bracket mean mids) achieves Spearman r=+0.294 with delta_mu — the strongest individual feature correlation of any delta_mu study in this project. **KNYC BREAKTHROUGH**: microstructure features achieve R²=+0.1645, **DirAcc=67.0% (walk-forward OOS, p=0.002)** — the highest directional accuracy of ANY delta_mu approach. H1 (Spread/Volume) weak at R²=+0.0094 global. H2 (Bid-Ask) and H3 (Bracket Concentration) rejected. Global Ridge OOS R²=+0.1048. **Recommendation**: Do NOT deploy standalone. Add H4 pricing coherence features to KNYC-specific v111 fusion model. Features are free (computed from existing bracket CSV, no API calls). KNYC microstructure signal may generalize to KXLOWTNYC — test if data exists. See `reports/research/market_microstructure_delta_mu/analysis_report.md`.
-
-### v112: Meteorological-Context-Aware Error Prediction (New Direction)
-**[COMPLETED 2026-07-08]** First systematic test of using exogenous meteorological variables (humidity, cloud cover, wind, pressure, radiation, marine suppression) to predict ensemble error and delta_mu across 6 cities with Open-Meteo hourly features data (KDEN, KORD, KPHL, KPHX, KSEA, KSFO). **PARTIALLY CONFIRMED — H3 (Bias Direction) PASSES** (20 feature×city pairs >60% accuracy; KSEA morning_rh at 64.1%). **KSFO delta_mu breakout**: meteo features + ensemble error achieve R²=+0.344 (RidgeCV), ΔR²=+0.1299 over error alone, directional accuracy 74.0% — replicating the v109 Phase 3 KSFO finding using purely exogenous features. **H1 (Error Regime)**: KDEN R²=+0.142 (afternoon_rh best variable), but only 1/126 feature×city pairs exceed r=0.20. Meteo features explain 10-14% of error variance in desert cities but near-zero in coastal cities. **H2 (Delta_mu)**: only KSFO positive ΔR² (other 4 cities negative). **Recommendation**: Deploy meteo-context bias direction as simple rule overlay (KSEA morning_rh, KDEN wind_dir, KPHL rh_mean). Add afternoon_rh + cloud_humidity_prod + marine_suppression to KSFO delta_mu fusion model. Extend hourly features to remaining 7 core cities. See `reports/research/meteo_context_error_prediction/analysis_report.md`.
-
-### v111: Multi-Signal Delta_mu Fusion (New Direction)
-**[COMPLETED 2026-07-08]** First fusion of three independent delta_mu prediction signal families (error persistence v103, hourly gap v107, model-level bias Phase 3) into a single unified prediction framework. **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.** Pooled maker PnL: **$+99.00** across 12 KXHIGH cities — the first time any delta_mu prediction approach has exceeded $50 pooled in this project. 8/12 cities show statistically significant PnL (p < 0.05). 6/12 cities have positive fusion R² > 0.05. 7/12 cities have DirAcc > 60%. Critical mechanism: high-magnitude delta_mu events are correctly predicted (mean |delta| correct=1.86°F vs wrong=1.18°F, +0.68°F gap). Prior standalone studies each failed; fusion of orthogonal city coverage succeeds. **Recommendation**: Deploy fused model as EV pipeline overlay (not standalone). Integrate into rolling Ridge EV pipeline for additive ~$99 edge. See `reports/research/multi_signal_delta_mu_fusion/analysis_report.md`.
-
-### v110: Weather-Model EV Extension to 7 Non-Core KXHIGH Cities (New Direction)
-**[COMPLETED 2026-07-08]** First application of weather-model-based EV pipeline to 7 non-core KXHIGH cities (Austin, Dallas, Las Vegas, Minneapolis, New Orleans, Oklahoma City, San Antonio) using hourly-derived GFS+ICON ensemble. **HYPOTHESIS CONFIRMED — ALL 4 FALSIFICATION CRITERIA PASS.** Section C gate passes for 4/7 cities with equal-weight ensemble (Oklahoma City +0.483°F p=0.0001, New Orleans +0.466°F p=0.0000, San Antonio +0.401°F p=0.0004, Dallas +0.305°F p=0.0064). Rolling Ridge beats market for ALL 7 cities (mean +0.583°F advantage). Weather-model EV pipeline generates **$+309.30 realized maker PnL** across 1,598 trades, outperforming buy_highest_vol by +50.9% on the same event-days. Every city profitable (range $30-57). Non-core cities may have higher per-city PnL potential than core 13 because the market is less informed about them. **Recommendation**: DEPLOY weather-model EV pipeline for all 7 non-core cities. Replace buy_highest_vol with weather-model EV for these cities. See `reports/research/7city_weather_ev_extension/analysis_report.md`.
-
-### Phase 3: Model-Level Bias Features for delta_mu Prediction (New Direction)
-**[COMPLETED 2026-07-08]** Tested whether individual model-level bias features (bias leader, sign agreement, model rank reversal, regime-conditional bias) predict the market's delta_mu beyond ensemble mean error across 13 KXHIGH cities (1974 events, Jan-Jun 2026) with Ridge, XGBoost, walk-forward validation. **MAIN HYPOTHESIS NOT CONFIRMED** — Combined H1+H2+H3 features achieve negative R² for ALL 12 cities (mean -0.43). The market already prices individual model bias information into ensemble estimates. However, two sub-findings: (1) **H2 (Sign Agreement)** works standalone for KATL (R²=+0.1314, DirAcc=70.2%) and KMIA (R²=+0.0900, DirAcc=67.8%) — when all 3 models err in same direction, delta_mu is more predictable. (2) **KSFO Full All Features** achieves R²=+0.3458 vs ensemble error alone +0.2233 (+0.1225 improvement) — the largest incremental gain from model-level features, driven by KSFO's marine-layer regime (largest bias range 2.36°F from v108). **Data limitation is binding** — all 3 delta_mu studies (v103/v107/Phase 3) share the same 6-month market data window; model bias features need >1 year for stable estimation. **Recommendation**: Do NOT deploy model-level bias features standalone. H2 sign agreement is a cheap boolean overlay for KATL/KMIA combined delta_mu models. KSFO Full Features justifies follow-up with longer training windows. Re-run with 2024+ market data when available. See `reports/research/model_error_decomposition/phase3_delta_mu/analysis_report.md`.
-
-### Hourly-Gap delta_mu Prediction (New Direction)
-**[COMPLETED 2026-07-08]** Tested whether the gap between hourly-derived daily max and model-supplied daily max ("hourly gap") predicts the market's implied temperature error (delta_mu) across 13 KXHIGH cities with Ridge, XGBoost, GBM, and walk-forward validation. **HYPOTHESIS CONFIRMED — All 4 falsification criteria pass.** The hourly gap has a consistent positive correlation with delta_mu across 11/13 cities (mean GFS Spearman +0.217). Strongest city: KPHX (Ridge R²=+0.154, XGBoost R²=+0.158, 62.7% directional accuracy). KSEA Ridge R²=+0.104. KSFO Ridge R²=+0.076. High-gap events have 0.39°F higher |delta_mu| than low-gap events (1.845°F vs 1.455°F). **CRITICAL FINDING**: The hourly-gap signal is ORTHOGONAL to v103's error persistence signal — v103 found KLAX signal, this study finds KPHX/KSEA/KSFO signal. Combined model could achieve stronger delta_mu prediction than either alone. **Recommendation**: Do NOT deploy standalone. Add hourly gap features to a combined delta_mu prediction model for KPHX and KSEA. Use high-gap quintile as EV pipeline overlay for confidence weighting. See `reports/research/hourly_gap_delta_mu_prediction/analysis_report.md`.
-
-### Hourly-to-Daily Aggregation for Ensemble Improvement (New Direction)
-**[COMPLETED 2026-07-08]** Tested whether computing daily max temperatures from hourly forecast trajectories (max of hourly GFS/ICON) improves the 5-model rolling Ridge ensemble over model-supplied daily max. **HYPOTHESIS CONFIRMED — 10/13 cities improve, mean ΔMAE +0.042°F (+4.05%), binomial p=0.0461.** Estimated EV pipeline PnL improvement: +$107 (+6.8%) on top of $1,580 rolling Ridge baseline. Strongest in diurnal-sensitive cities (KSEA +14.6%, KHOU +9.3%, KPHL +9.5%). All 4 falsification criteria pass. **Recommendation**: Deploy — replace GFS/ICON daily max with hourly-derived values before each rolling Ridge retrain. Low cost, no new API calls needed. See `reports/research/hourly_to_daily_ensemble_improvement/analysis_report.md`.
-
-### Cross-Signal Fusion: EV Pipeline + Volume (New Direction)
-**[COMPLETED 2026-07-08]** Tested whether the rolling Ridge EV pipeline ($1,580.51 maker) and buy_highest_vol ($96.99 on core 13) select orthogonal brackets for the same event, and whether combining them yields additive PnL. **HYPOTHESIS PARTIALLY CONFIRMED — Combined PnL reaches $1,702.83 (+$122.31, +7.7%).** Signals overlap 52.5% of events (higher than hypothesized <30%) but the 47.5% of non-overlapping events contribute genuine additive value. Key finding: the volume signal is BETTER when it disagrees with the EV pipeline (p=0.0000), because when they select the same bracket the volume ask-entry kills the edge. Per-city overlap ranges from 26.0% (KLAX) to 68.0% (KPHX). **Recommendation**: Deploy fusion with city-specific rules — only add volume bracket when not already in EV trade set. Skip volume add-on for high-overlap cities (KMIA, KSEA, KHOU, KPHX). See `reports/research/signal_fusion_ev_volume/analysis_report.md`.
-
-### Pure Market Bracket Selection — 7 Non-Model Cities (New Direction)
-**[COMPLETED 2026-07-08]** Tested weather-forecast-free bracket selection using only market-observable features (volume, price, spread, bracket rank) on 7 non-model KXHIGH cities (Austin, Dallas, Las Vegas, Minneapolis, New Orleans, Oklahoma City, San Antonio). **HYPOTHESIS STRONGLY CONFIRMED — buy_highest_vol generates +$237.94 maker across all 20 KXHIGH cities (p=0.001, Z=15.18).** The strategy: at T-24h, buy the bracket with highest total_volume. Strongest on low-information cities ($0.13/trade on extra 7 vs $0.045 on core 13). Cross-city tail selling (sell_rank3_low_vol) validates on extra 7 cities (+$71.07). **Recommendation**: Deploy buy_highest_vol as standalone pure-market strategy on 17 positive cities (exclude LAX, MIA, PHX). Test on KXLOWT and non-weather markets. See `reports/research/pure_market_bracket_selection_7cities/analysis_report.md`.
-
-### Ensemble Error Persistence → Market Misprediction Transfer (New Direction)
-**[COMPLETED 2026-07-08]** Tested whether lagged ensemble prediction errors (1-7 days, rolling MAE, error streaks) predict the market's implied temperature error (delta_mu) using Ridge, XGBoost, and GBM across 9 KXHIGH cities with walk-forward validation. **HYPOTHESIS PARTIALLY CONFIRMED** — tree-based models (XGBoost) find a real but small delta_mu signal, especially for KLAX (R²=+0.505, 64.6% directional accuracy, +$14 simple PnL). Prior delta_mu prediction attempts used only linear models on static features and found 0% improvement — this is the first positive R². However, pooled PnL of +$38 across all cities is too small for standalone trading after execution costs. **Recommendation**: Do NOT deploy standalone. Consider KLAX-only conditional Kelly overlay. Do NOT pursue cross-city delta_mu prediction further. See `reports/research/ensemble_to_market_error_transfer/analysis_report.md`.
-
-### Rolling Ridge EV Pipeline Backtest (New Direction)
-**[COMPLETED 2026-07-08]** First end-to-end EV pipeline backtest with 120-day rolling 5-model Ridge (GFS/ICON/GEM/ECMWF/HRRR) retraining using real bracket prices across 13 KXHIGH cities. **HYPOTHESIS STRONGLY CONFIRMED** — Rolling Ridge PnL: $1,580.51 vs Static $1,497.48 → **+$83.03 (+5.5%)**, paired permutation p=0.0000. Win rate: 65.5% vs 62.7%. 8/11 actionable cities improve. The v101 estimated +$227 improvement was over-optimistic (linear MAE→PnL elasticity assumption), but the real +$83 improvement is statistically significant. **Recommendation**: Deploy 120-day rolling Ridge as standard ensemble method for KXHIGH EV pipeline. Keep static fallback for KBOS (rolling Ridge underperforms by -$7.64). See `reports/research/rolling_ridge_ev_backtest/comparison_report.md`.
-
-### Rolling Ensemble Retraining with HRRR (New Direction)
-**[COMPLETED 2026-07-08]** Tested continuous rolling Ridge retraining (30/60/90/120d windows) with 5-model HRRR-enhanced ensemble across all 13 KXHIGH cities. **HYPOTHESIS STRONGLY CONFIRMED — 12/13 cities improve.** Mean ΔMAE: +0.422°F (120d window). Only KMIA is neutral (-0.006°F). The prior v83 finding (rolling Ridge worse than static) is REVERSED because HRRR's skill varies 2-3x more than global models (drift std 1.97 vs GFS 0.86). Estimated EV pipeline PnL improvement: +$227 (+140%). **Recommendation**: Deploy 120-day rolling Ridge as new standard ensemble method. See `reports/research/rolling_ensemble_retraining/analysis_report.md`.
-
-### Regime-Aware Weighted Ensemble (New Direction)
-**[COMPLETED 2026-07-08]** Tested whether regime-conditioned ensemble weighting (spread, season, temperature anomaly, model disagreement, and k-means clustering) improves MAE over static Ridge across 13 cities. **HYPOTHESIS REJECTED** — best method (Disagreement Regime) wins only 5/13 cities (38%), far below the 8/13 threshold. Improvement even for winning cities is marginal (+0.04-0.18°F vs Section C advantage of 0.4-0.8°F). Static Ridge already captures regime information implicitly. **Recommendation**: Do not pursue regime-aware ensemble further. See `reports/research/regime_aware_weighted_ensemble/analysis_report.md`.
-**[COMPLETED 2026-07-08]** Tested cross-market joint diurnal range hypothesis using hourly ensemble forecasts (GFS+ICON) for both daily max and min temperatures across 3 cities with KXLOWT T-24h data. **BREAKTHROUGH discovery: Hourly ensemble min-temp Section C gate PASSES for ALL 3 KXLOWT cities** (KMDW: 1.42F vs 2.53F market, KSFO: 0.72F vs 1.98F, KLAX: 1.84F vs 2.41F). Prior 0/3 failure was an artifact of using max-temp-trained Ridge for min-temp. **Cross-market diurnal range strategy REJECTED** — range delta is dominated by ensemble bias, not market mispricing. Chicago KXHIGH +$14.23 from existing EV signal, not range filter. Hourly ensemble data (20 stations, 912 days) is a new reusable asset. See `strategies/diurnal_range_arbitrage/analysis_report.md`.
-
-### Online CDF Recalibration: Spread-Conditional Sigma + Rolling Bias Correction (New Direction)
-**[COMPLETED 2026-07-07]** Tested two-layer post-hoc recalibration (spread-conditional sigma + rolling bias correction) on the CDF-based EV pipeline. **PARTIALLY CONFIRMED — +$14.84 (+9.1%) improvement.** Rolling bias correction (60-day window) is the primary driver: it corrects persistent city-specific ensemble biases (0.3-1.2°F) that accumulated after the static Ridge was trained on 2024-2025 data. Spread-conditional sigma adds no value (R² < 0.07 for 10/13 cities). **Recommendation**: Deploy rolling bias correction as a 10-line code change in the EV pipeline. Do NOT deploy spread-conditional sigma. See `reports/research/online_cdf_recalibration/analysis_report.md`.
-**[COMPLETED 2026-07-07]** Tested whether ensemble model spread predicts the market's temperature error (delta_mu = actual_temp - market_mu_k) across 12 KXHIGH cities (1,974 events). **PARTIALLY CONFIRMED (correlation) — REJECTED (trading edge).** The spread→|delta_mu| correlation is real (pooled r=0.21, KPHL r=0.46, KBOS r=0.37) and directional bias on high-spread days is confirmed for 4 cities. But a directional-bias trading strategy fails at execution costs: -$3.14 maker PnL (p=0.670). This is the second failed delta_mu prediction approach (Tier C physical features also failed). **Recommendation**: Do not continue this specific approach. Consider spread as a regime filter for the EV pipeline instead. See `strategies/ensemble_disagreement_delta_mu/analysis_report.md`.
-
-### Directional Bias Backtest (Prior Strategy Refinement)
-**[COMPLETED 2026-07-07]** Backtested the v95 directional bias findings across 4 cities (KBOS, KNYC, KLAX, KHOU) with actual bracket prices, fills, and fees. **Hypothesis PARTIALLY REJECTED with one actionable signal.** Coastal LONG (KBOS/KNYC/KLAX buy YES) is NOT tradeable — execution costs consume the edge. **KHOU SHORT (sell YES on high-spread days) is CONFIRMED**: 21 trades, +$3.89 maker (p=0.008 perm), 90.5% WR. The asymmetry is structural: selling YES captures bid-side premium; buying YES must cross the spread. **Recommendation**: Deploy KHOU short-YES as conditional overlay on high-spread days (model_spread ≥ 6.3°F); do NOT trade the coastal LONG direction. See `strategies/model_spread_sigma_mispricing/directional_backtest/`.
-
-### Multi-City Model Spread / Sigma Mispricing (New Direction)
-
-### LAX KXLOWT EV Pipeline Backtest (New Direction)
-**[COMPLETED 2026-07-08]** Tested the full EV pipeline on LAX KXLOWT (min temp) using T-24h prices (v93) and two ensemble configurations. **GFS+HRRR direct mean**: 212 trades, +$20.24 maker ($0.0955/trade), 14.2% WR, permutation p=0.0500 (borderline). Section C gate passes (-0.016°F). **4-model Ridge**: 228 trades, +$28.08 maker, p=0.0035, but Section C gate FAILS (MAE=3.344°F). The edge comes from structural SELL bias, not prediction skill. **Recommendation**: LAX LOWT does NOT add a strong new signal. LOWT remains a conditional overlay only. KXHIGH max-temp (13 cities, +$162.33 maker) remains the primary EV pipeline focus. See `reports/research/lax_lowt_ev_pipeline_backtest/`.
-
-### LAX KXLOWT T-24h Data Collection (New Direction)
-**[COMPLETED 2026-07-07]** Collected T-24h candlestick prices for 73 LAX KXLOWT events (438 rows, Dec 2025–Mar 2026). All 4 falsification checks passed: 100% midpoint coverage, 0 degenerate events, avg 0.08h from target. **GFS+HRRR direct mean PASSES the Section C gate** (-0.016F advantage). LAX now has T-24h data ready for EV pipeline integration. See `reports/research/lax_lowt_t24h_data_collection/`.
-
-### HRRR Integration for MIN Temperature (New Direction)
-**[COMPLETED 2026-07-08]** Added HRRR (3km CONUS) daily min temperature forecasts to the LOWT ensemble for 3 cities (KLAX, KMDW, KSFO). HRRR improves 2/3 cities (KLAX +10.1%, KSFO +9.3%) but degrades Chicago (-4.6%). Section C gate closes for **KSFO** (3-model FAIL → 4-model PASS, -0.035°F advantage). KMDW passes on 3-model alone (different OOS methodology vs v91). LAX has no T-24h market data. KSFO EV pipeline with HRRR: +$18.53 maker, 61.9% WR. **Recommendation**: deploy KSFO LOWT as conditional overlay; collect LAX T-24h data as priority. See `reports/research/hrrr_lowt_min_temp_integration/`.
-
-### KXLOWT EV Pipeline Backtest (New Direction)
-**[COMPLETED 2026-07-08]** Tested the EV pipeline on KXLOWT (min temperature) markets for Chicago (66 events) and San Francisco (60 events) using 3-model Ridge (GFS/ICON/GEM). **PARTIALLY CONFIRMED with critical caveat**: Pipeline is profitable (+$36.60 maker, 81% WR) BUT Section C gate fails for both cities (ensemble MAE > market MAE). Edge comes from bracket selection not absolute probability accuracy. Permutation test fails (p=0.996) — PnL driven by structural SELL bias more than predictive skill. **Recommendation**: Do not deploy standalone; requires HRRR integration for min temp first. See `reports/research/lowt_ev_pipeline_backtest/`.
-
-### KXHIGH Historical Adverse Selection Analysis (New Direction)
-**[COMPLETED 2026-07-08]** Tested KXHIGH maker limit order fills for adverse selection across ALL 13 gate-passing cities (179K simulated order attempts). **HYPOTHESIS STRONGLY CONFIRMED** — only 7.5% of fills show adverse midpoint movement. Net PnL: +$0.0419/trade, 92.7% positive rate. All 5 falsification criteria passed. Adverse selection concern blocking Phase 1 of market making resolved. See `reports/research/kxhigh_adverse_selection_historical/`.
-
-### HRRR Ensemble Integration (New Direction)
-**[COMPLETED 2026-07-08]** Added HRRR (3km CONUS) daily max temperature forecasts to the 4-model global ensemble. HRRR improves the ensemble for ALL 13/13 cities by an average of 0.74°F. ALL 3 previously "structurally hard" cities pass — 13/13 total. See `reports/research/hrrr_ensemble_integration/`.
-
-### 13-City HRRR-Enhanced EV Pipeline Backtest (Prior Strategy Refinement)
-**[COMPLETED 2026-07-08]** Re-ran the EV pipeline with HRRR-enhanced ensemble across ALL 13 cities. **HYPOTHESIS STRONGLY CONFIRMED** — 49% PnL increase: +$162.33 maker (vs +108.85). ALL 13/13 cities profitable. See `reports/research/ev_pipeline_backtest_hrrr13/`.
-
-### CDF Calibration Quality for Bracket-Level EV Estimation (New Direction)
-**[COMPLETED 2026-07-08]** Tested N(mu, sigma) CDF calibration across 12 cities. HYPOTHESIS FALSIFIED for absolute probability (BSS -0.211) BUT EV pipeline NOT invalidated — EV ranking robust to sigma ±50%. Edge from bracket selection.
-
-### Mu_k Estimation Method Comparison (New Direction)
-**[COMPLETED 2026-07-08]** Compared 5 methods across 1,624 events and 10 cities. Probability-weighted mean wins (1.6% MAE reduction). CDF/Gaussian fail. Recommendation: switch default to pw_mean.
+(The remainder of the prior completed research list is unchanged — see prior NEXT_ACTIONS.md for v138 through earliest cycles.)
 
 ## Ready Research Arcs
 
-### 1. LAX KXLOWT T-24h Data Collection
+### 1. Probability Calibration for Unified EV Pipeline
+**Question**: Can Platt scaling or isotonic regression on non-core city p_hit values eliminate the 30.4% calibration loss and bring the random-outcomes placebo to passing?
+**Status**: Calibration gap identified in v141. ~$76.55 calibration loss on 1,431 trades. Non-core overconfidence is the primary driver.
+**Approach**: Train Platt scaler (logistic regression on logit p_hit) or isotonic regressor on rolling Ridge residual window. Apply to non-core Gaussian CDF p_hit values before bracket selection.
+**Estimated impact**: +$50-120 PnL improvement, passing random-outcomes placebo.
+
+### 2. LAX KXLOWT T-24h Data Collection
 **[COMPLETED 2026-07-07]** — See `reports/research/lax_lowt_t24h_data_collection/`. 73 events collected, GFS+HRRR direct mean passes Section C gate. Data is ready for EV pipeline integration.
 
-### 2. Market Making — Phase 2 Live Tiny Deployment
+### 3. Market Making — Phase 2 Live Tiny Deployment
 **Question**: Can the validated KXHIGH maker strategy (no adverse selection risk) be deployed as a live tiny market maker?
 **Status**: Phase 1 complete (adverse selection resolved). Phase 2 (live tiny) requires:
 - Building the live trading script with hard limits
@@ -240,7 +101,7 @@ Workers must not create successor Kanban tasks.
 
 ### 5. LIVE Paper Trading Deployment
 **Question**: Should the validated KXHIGH EV pipeline be deployed as a paper trading strategy?
-**Status**: The KXHIGH EV pipeline is validated across 13 cities (+$162.33 maker, +$99.69 taker, all falsification checks passed). A paper trading implementation would demonstrate live feasibility. Requires user authorization.
+**Status**: Pipeline at $174.87 with 13/13 cities profitable. Calibration issue needs fixing first (see #1). Requires user authorization after calibration fix.
 
 ### 6. Phase 3: Model-Level Bias Features → Market Misprediction (Model Error Decomposition)
 **Question**: Do individual model bias features (which model is most wrong, bias direction, regime cell) predict the market's delta_mu beyond what the ensemble mean error already explains?
@@ -252,20 +113,17 @@ Workers must not create successor Kanban tasks.
 ## Do Not Revisit List
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
-- **Information-void market making for KXHIGH (v134)** — HYPOTHESIS CONFIRMED (4/5 criteria) but effect is small. Voids reduce adverse selection by ~1pp but also reduce fill rates by ~4pp. The true signal is the diurnal PnL pattern: late-night (00Z-05Z) = $+0.06/trade, overnight void (06Z-15Z) = $+0.03/trade, afternoon peak (16Z-23Z) = $+0.05/trade. Use as maker pre-filter, not standalone strategy. Does NOT solve intraday EV extension gap. See `reports/research/information_void_market_making/analysis_report.md`.
-- **Intraday fresh HRRR forecast substitution for KXHIGH EV pipeline (v131)** — HYPOTHESIS NOT CONFIRMED. Fresh HRRR differs from stale by 3.49°F mean |delta| but ensemble averaging dilutes this to ~0.87°F ensemble mean shift. Bracket selection changes for only 1.0% of events (7/684). Do NOT deploy. Do NOT pursue H1 further. H2 (METAR) is next. See `reports/research/intraday_freshness_validation/analysis_report.md`.
-- **Neural network (MLP) temperature prediction from ensemble means (v130)** — HYPOTHESIS FALSIFIED. Cross-city MLP (pooled 13 cities, ~1560 rows/window) achieves 2.4025°F MAE vs Ridge 1.9066°F (+26.0%). 0/13 cities improve. Fifth consecutive failure of non-baseline approach to improve rolling Ridge. Do NOT deploy. Do NOT pursue neural networks for this task given current data volume. See `reports/research/nn_weather_prediction/analysis_report.md`.
-- **Regime-aware model exclusion for rolling Ridge ensemble (v129)** — HYPOTHESIS NOT CONFIRMED. C1 fails (0/13 cities ≥0.03°F improvement). The fourth consecutive regime-conditional approach to fail (after v115 output weighting, v116 augmented features, v128 input correction). Regime-conditional exclusion degenerates to permanent (static) exclusion for most cities — at 2.5°F threshold, KATL models excluded on ~100% of days, KLAX ECMWF on 92.1%. Exclusion accuracy near-random (46-57%). Do NOT deploy. Do NOT pursue any further regime-conditional approaches for rolling Ridge temperature prediction — this research direction is exhausted. See `reports/research/regime_model_exclusion/analysis_report.md`.
-- **Regime-conditional per-model input correction for rolling Ridge ensemble (v128)** — HYPOTHESIS NOT CONFIRMED. C1 fails (0/13 cities ≥0.05°F). Despite confirming large regime-dependent model biases (e.g., GEM +3.82°F clear-sky KATL), the correction fails because the 120d rolling Ridge already captures regime information through weight adaptation. Per-model regime bias CSV (965 rows) is a reusable research asset. Do NOT deploy. Do NOT pursue regime-conditional input correction as a research direction. See `reports/research/regime_conditional_model_bias_correction/`.
-- **Sigma-based KXHIGH market making (v127)** — HYPOTHESIS PARTIALLY CONFIRMED but narrow. Sigma-spread correlation is city-dependent (only DEN and LAX show usable signals). Sigma does NOT solve the 100bps barrier — inside-spread viability is sigma-independent. Deployable as LAX/DEN condition only. LOWT remains the primary MM venue. Do NOT pursue as a global KXHIGH solution. See `reports/research/ensemble_confidence_market_making/analysis_report.md`.
-- **Static ECDF (all-history) for EV pipeline** — v126 HYPOTHESIS CONFIRMED: Rolling ECDF (60-120d) beats static ECDF by +$45.50 (+32.4%). Deploy rolling ECDF instead. Static ECDF still valid as fallback. See `reports/research/rolling_ecdf_ev_pipeline/`.
-- **Quantile mapping / distributional post-processing for rolling Ridge ensemble** — v118 HYPOTHESIS FALSIFIED. Rolling Ridge (120d) already captures all distributional structure. QM degrades MAE by -0.07°F (0/13 cities). See `reports/research/quantile_mapping_calibration/`.
-- **ECDF is NOT post-processing. ECDF changes the probability model, not the temperature prediction.** It is the first successful non-input change (v119, CONFIRMED). See `reports/research/ecdf_cdf_ev_comparison/`.
-- **Rolling bias correction for rolling Ridge ensemble** — Redundant. The v103 finding (+$14.84) was specific to the static ensemble. With 120d rolling Ridge, bias correction adds -0.002°F MAE. Skip it.
-- **KXLOWT EV pipeline standalone deployment** — NOT recommended without HRRR min-temp integration first. Permutation test fails.
-- **KMDW LOWT standalone** — 48% WR, near-random. Do not deploy standalone.
-- **KSFO LOWT with HRRR** is the only LOWT configuration with verified Section C gate passing. Recommended for conditional overlay deployment.
-- **LAX LOWT T-24h data gap** — NOW RESOLVED. LAX joins KSFO as LOWT cities with T-24h data and verified Section C gate pass (GFS+HRRR direct mean). LAX has the most LOWT events and 3 of 4 monthly periods show ensemble advantage.
-- **LAX LOWT EV pipeline standalone** — Do NOT deploy. Permutation test borderline (p=0.0500), 14.2% WR, edge from structural SELL bias not prediction skill. LAX LOWT does not add a strong new signal to the LOWT pipeline.
-- **Delta_mu prediction with linear models on static features** — Rejected. Two prior attempts (Tier C physical, model-spread) showed 0% improvement. Temporal features + tree-based models (XGBoost) found real but weak signal for KLAX (R²=+0.505).
-- **Delta_mu prediction with standalone signal families** — Three independent attempts (error persistence v103, hourly gap v107, model bias Phase 3) all failed standalone. HOWEVER, **multi-signal fusion (v111) passes all 4 falsification criteria** — $+99 pooled PnL. Delta_mu prediction is revived as a fused overlay. See `reports/research/multi_signal_delta_mu_fusion/`.
+
+- **Unified EV pipeline probability calibration** — The single biggest remaining improvement. Do NOT attempt p_hit threshold filters again (tested in v141, made things worse). Use Platt scaling / isotonic regression instead.
+- **Delta_mu fusion overlay for unified pipeline (v136)** — HYPOTHESIS NOT CONFIRMED. Overlay destroys -$26.94 (-22.7%). Do NOT deploy. Do NOT revisit.
+- **Volume tiebreaker overlay for unified pipeline (v137)** — HYPOTHESIS NOT CONFIRMED. Overlay destroys -$25.00 (-21.1%). Do NOT deploy. Do NOT revisit.
+- **Information-void market making for KXHIGH (v134)** — HYPOTHESIS CONFIRMED but small effect. Use as maker pre-filter, not standalone strategy. Does NOT solve intraday EV extension gap.
+- **Intraday fresh HRRR forecast substitution for KXHIGH EV pipeline (v131)** — HYPOTHESIS NOT CONFIRMED. Bracket selection changes for only 1.0% of events. Do NOT deploy.
+- **Neural network (MLP) temperature prediction from ensemble means (v130)** — HYPOTHESIS FALSIFIED. 0/13 cities improve. Do NOT pursue NN for this task.
+- **Regime-aware model exclusion for rolling Ridge ensemble (v129)** — HYPOTHESIS NOT CONFIRMED. Fourth consecutive regime-conditional approach to fail. Direction exhausted.
+- **Regime-conditional per-model input correction for rolling Ridge ensemble (v128)** — HYPOTHESIS NOT CONFIRMED. Rolling Ridge already captures regime info through weight adaptation.
+- **Sigma-based KXHIGH market making (v127)** — PARTIALLY CONFIRMED but narrow. Only DEN/LAX usable. Does NOT solve 100bps barrier.
+- **Static ECDF (all-history) for EV pipeline** — SUPERSEDED by rolling ECDF (v126, +$45.50).
+- **Quantile mapping / distributional post-processing for rolling Ridge (v118)** — FALSIFIED. Rolling Ridge already captures all distributional structure.
+- **KXLOWT EV pipeline standalone deployment** — NOT recommended without HRRR min-temp integration first.
+- **KXRAIN monthly EV pipeline** — Market roughly efficient, data-limited. Do NOT pursue. CLI vs ICAO resolved as positive artifact.

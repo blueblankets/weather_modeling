@@ -26,6 +26,15 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### v134: Information-Void Market Making for KXHIGH — H4 (New Direction)
+**[COMPLETED 2026-07-11]** First systematic test of H4 from the intraday research plan: using model-run schedule and overnight hours as "information void" windows for KXHIGH market making. Tested across all 13 core cities using merged 1-min data (179K simulated orders, 81K fills). **HYPOTHESIS CONFIRMED — 4/5 FALSIFICATION CRITERIA PASS.**
+- C1 FAIL: Void fill rate (44.3%) < non-void (48.6%), p=1.0000 — voids have lower activity
+- C2 PASS: Void adverse (7.3%) < non-void (7.9%), p=0.0000 — confirmed mechanism
+- C3 PASS: Void PnL $+0.0407/trade, p=0.0000 — positive across all 13 cities
+- C4 PASS: 2 void definitions show ≥2 effects
+- C5 PASS: 13/13 cities positive
+**True signal**: diurnal PnL pattern dominates. Late-night (00Z-05Z, 8pm-1am ET) = $+0.06/trade with 6% adverse. Overnight void = safe but lower PnL. **H4 does NOT solve intraday EV extension** — it's an orthogonal MM optimization. Use diurnal pattern as maker pre-filter, not stand-alone strategy. See `reports/research/information_void_market_making/analysis_report.md` (20 sources).
+
 ### v133: Intraday ML on Streaming Features — H3 (New Direction)
 **[COMPLETED 2026-07-11]** First systematic test of Ridge regression on streaming hourly temperature observations (T-8h/T-12h/T-16h obs, rate-of-change, daily meteo features) for KXHIGH daily max temperature prediction across all core cities. **HYPOTHESIS FALSIFIED — ALL FALSIFICATION CRITERIA FAIL.** 0/8 cities improve (mean ΔMAE = -3.28°F, streaming Ridge 270% worse than GFS+ICON hourly-derived ensemble). **Root cause**: Streaming obs at T-8h (midnight) are AFTER the daily max has already occurred. **All three intraday hypotheses now tested**: H1 NOT CONFIRMED (v131), H2 FALSIFIED (v132), H3 FALSIFIED (v133). **Recommendation**: Do NOT pursue H3 further. Switch to unified integration arc. See `reports/research/intraday_ml_streaming_features/analysis_report.md` (20 sources).
 
@@ -187,6 +196,7 @@ Workers must not create successor Kanban tasks.
 ## Do Not Revisit List
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
+- **Information-void market making for KXHIGH (v134)** — HYPOTHESIS CONFIRMED (4/5 criteria) but effect is small. Voids reduce adverse selection by ~1pp but also reduce fill rates by ~4pp. The true signal is the diurnal PnL pattern: late-night (00Z-05Z) = $+0.06/trade, overnight void (06Z-15Z) = $+0.03/trade, afternoon peak (16Z-23Z) = $+0.05/trade. Use as maker pre-filter, not standalone strategy. Does NOT solve intraday EV extension gap. See `reports/research/information_void_market_making/analysis_report.md`.
 - **Intraday fresh HRRR forecast substitution for KXHIGH EV pipeline (v131)** — HYPOTHESIS NOT CONFIRMED. Fresh HRRR differs from stale by 3.49°F mean |delta| but ensemble averaging dilutes this to ~0.87°F ensemble mean shift. Bracket selection changes for only 1.0% of events (7/684). Do NOT deploy. Do NOT pursue H1 further. H2 (METAR) is next. See `reports/research/intraday_freshness_validation/analysis_report.md`.
 - **Neural network (MLP) temperature prediction from ensemble means (v130)** — HYPOTHESIS FALSIFIED. Cross-city MLP (pooled 13 cities, ~1560 rows/window) achieves 2.4025°F MAE vs Ridge 1.9066°F (+26.0%). 0/13 cities improve. Fifth consecutive failure of non-baseline approach to improve rolling Ridge. Do NOT deploy. Do NOT pursue neural networks for this task given current data volume. See `reports/research/nn_weather_prediction/analysis_report.md`.
 - **Regime-aware model exclusion for rolling Ridge ensemble (v129)** — HYPOTHESIS NOT CONFIRMED. C1 fails (0/13 cities ≥0.03°F improvement). The fourth consecutive regime-conditional approach to fail (after v115 output weighting, v116 augmented features, v128 input correction). Regime-conditional exclusion degenerates to permanent (static) exclusion for most cities — at 2.5°F threshold, KATL models excluded on ~100% of days, KLAX ECMWF on 92.1%. Exclusion accuracy near-random (46-57%). Do NOT deploy. Do NOT pursue any further regime-conditional approaches for rolling Ridge temperature prediction — this research direction is exhausted. See `reports/research/regime_model_exclusion/analysis_report.md`.

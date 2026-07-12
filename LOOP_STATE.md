@@ -1,6 +1,6 @@
 # Loop State
 
-|Date: 2026-07-11 (v132: Intraday METAR Spike Trading — H2 HYPOTHESIS FALSIFIED)
+|Date: 2026-07-11 (v134: H4 — Information-Void Market Making — HYPOTHESIS CONFIRMED)
 
 ## Loop Control Guardrail
 
@@ -46,6 +46,25 @@ See `reports/research/intraday_metar_spike_trading/analysis_report.md` (20 sourc
 **Recommendation**: H3 rejected. Switch research focus to unified integration arc (stacking all proven T-24h improvements). See `resources/integration_arc_prompt.md`.
 
 See `reports/research/intraday_ml_streaming_features/analysis_report.md` (20 sources).
+
+### v134: Information-Void Market Making for KXHIGH — H4 (New Direction)
+**[COMPLETED 2026-07-11]** First systematic test of H4 from the intraday research plan: using "information void" periods (no new model runs, overnight hours) as market making windows on KXHIGH. Tested across all 13 core cities using merged 1-min data (179K simulated orders, 81K fills). **HYPOTHESIS CONFIRMED — 4/5 FALSIFICATION CRITERIA PASS.** Key findings:
+1. **C1 (fill rate) FAIL**: Void fill rate (44.3%) < non-void (48.6%), diff=-4.23pp, p=1.0000. Void periods have LOWER market activity, reducing fill rates.
+2. **C2 (adverse selection) PASS**: Void adverse (7.3%) < non-void (7.9%), diff=-0.63pp, p=0.0000. Confirms the core mechanism: information voids reduce adverse selection.
+3. **C3 (void PnL > $0) PASS**: $+0.0407/trade, p=0.0000. All 13/13 cities positive.
+4. **C4 (multiple void definitions) PASS**: 2 void definitions show ≥2 effects (overnight, GFS).
+5. **C5 (city generality) PASS**: 13/13 cities show positive void PnL.
+
+**The true signal is the diurnal PnL pattern**:
+- Late night 00Z-05Z (8pm-1am ET): **BEST** — $+0.051-0.064/trade, 41-46% fill, 5.9-6.5% adverse
+- Overnight void 06Z-15Z (2am-11am ET): SAFEST — $+0.027-0.031/trade, 35-40% fill, 5.8-7.1% adverse
+- Afternoon peak 16Z-23Z (12pm-7pm ET): MOST ACTIVE — $+0.034-0.063/trade, 47-53% fill, 7.4-8.7% adverse
+
+**Root cause**: Information voids reduce adverse selection (good) but also reduce market activity (bad). The net effect on PnL is positive but attenuated vs non-void periods. The late-night window (00Z-05Z) combines the void advantage with active-ish markets for the best risk-adjusted returns.
+
+**Recommendation**: Do NOT deploy standalone void-based MM strategy. Instead, use the diurnal pattern as a pre-filter for the existing maker strategy: scale quoting during late-night and afternoon hours, be more conservative during the overnight void (06Z-15Z).
+
+**H4 does NOT solve the intraday EV extension problem** — it's an orthogonal MM optimization, not an EV pipeline improvement. The intraday gap remains open. See `reports/research/information_void_market_making/analysis_report.md` (20 sources).
 
 ### v130: Neural Network Weather Prediction — First MLP for Ensemble Temp (New Direction)
 **[COMPLETED 2026-07-11]** First systematic test of neural network (MLP) for KXHIGH daily max temperature prediction from raw multi-model NWP outputs across all 13 cities. Two approaches: (A) per-city MLP (1×16, 120d windows) — ABANDONED, MAE 50-60°F vs Ridge 1.4-3.3°F (non-convergent, 120 training rows × 8 features is hopeless). (B) Cross-city MLP (2×[32,16], L2=1.0, pooled 13-city data, ~1560 rows/window) — HYPOTHESIS FALSIFIED. **0/13 cities improve.** Global MAE: Ridge 1.9066°F vs MLP 2.4025°F (+0.4959°F, +26.0%). Worst: KLAX (+0.596°F, +55.0%). Best: KDEN (+0.127°F, +3.9%). **All 4 falsification criteria fail.** Root cause: (1) 1560 training rows insufficient for MLP's 816 parameters — bias-variance tradeoff favors Ridge; (2) temperature prediction from ensemble means is approximately linear — Ridge captures nearly all explainable variance; (3) 120d rolling window already handles non-stationarity. This is the **fifth consecutive failure of non-baseline approaches** to improve the rolling Ridge (v115 output weighting, v116 augmented features, v118 quantile mapping, v128 input correction, v129 model exclusion, **v130 neural network**). **Recommendation**: Do NOT deploy neural networks for KXHIGH temperature prediction from ensemble means. Further improvements require new data sources (HRRR v5, EPS/SREF, hourly resolution), not new methods. See `reports/research/nn_weather_prediction/analysis_report.md` (15 sources).

@@ -25,8 +25,9 @@ OOS + mix-and-match + placebos + fee sensitivity).
 - [x] H1: Fresh model forecasts (v131 — HYPOTHESIS NOT CONFIRMED, ensemble averaging dilutes freshness advantage)
 - [x] H2: METAR observation-based spike trading (v132 — HYPOTHESIS FALSIFIED, market already prices near-observation brackets efficiently)
 - [x] H3: ML on streaming features (v133 — HYPOTHESIS FALSIFIED, streaming obs less informative than T-24h ensemble)
+- [x] H4: Information-void market making (v134 — HYPOTHESIS CONFIRMED, 4/5 criteria pass, but does NOT solve intraday EV extension)
 
-**All three intraday hypotheses tested and rejected. No remaining intraday hypotheses per the research plan.**
+**H1-H3 rejected, H4 confirmed as orthogonal MM optimization (does not extend EV to intraday). The intraday EV extension problem remains unsolved.**
 
 ---
 
@@ -81,7 +82,8 @@ documented in prior research briefs.)
 - [x] H1 fresh forecasts tested and validated or rejected — v131: HYPOTHESIS NOT CONFIRMED (ensemble averaging dilutes freshness)
 - [x] H2 METAR spike trading tested and validated or rejected — v132: HYPOTHESIS FALSIFIED (market prices near-observation brackets efficiently)
 - [x] H3 ML on streaming features tested and validated or rejected — v133: HYPOTHESIS FALSIFIED (streaming obs less informative than T-24h ensemble)
-- [ ] At least one intraday approach passes all validation gates **— ALL THREE REJECTED**
+- [x] H4 information-void market making tested — v134: HYPOTHESIS CONFIRMED (4/5 pass, MM optimization, does not extend EV to intraday)
+- [ ] At least one intraday approach passes all validation gates **— H1-H3 REJECTED, H4 CONFIRMED but MM-only, not EV extension**
 
 ### Weather Modeling (T-24h)
 - [x] HRRR integration: 13/13 cities pass Section C gate

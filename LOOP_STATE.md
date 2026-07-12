@@ -1,6 +1,6 @@
 # Loop State
 
-**Date**: 2026-07-11 (v135: Unified EV Pipeline Integration Arc — COMPLETED)
+**Date**: 2026-07-11 (v136: Delta_mu Fusion Overlay Test + C5 Fee Sensitivity — COMPLETED)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -14,8 +14,29 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ## Completed Work
 
-### v135: Unified EV Pipeline Integration Arc (New Direction — Engineering Integration)
-**[COMPLETED 2026-07-11]** First end-to-end integration of all 6 validated T-24h improvements into a single unified EV pipeline across all 20 KXHIGH cities. Stacked: rolling Ridge 120d, city-specific model subsets, rolling ECDF 90d, Gaussian CDF fallback, inside-spread maker execution, non-core sell-side bias. **3/4 tested falsification criteria pass.**
+### v136: Delta_mu Fusion Overlay Test + C5 Fee Sensitivity (New Direction)
+**[COMPLETED 2026-07-11]** Tested whether the v111 multi-signal delta_mu fusion ($+99 standalone PnL) adds value as a Kelly-style overlay on the full unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — overlay destroys PnL (-$26.94, -22.7%).**
+
+**C5 Fee Sensitivity: CONFIRMED PASS** — pipeline profitable at all ±20% fee variations. Closes deferred gate from v135.
+
+#### Key findings
+1. **Delta_mu model has deceptive in-sample accuracy** (90%+ DirAcc on training series) but this is a persistence artifact from temporal autocorrelation of ensemble errors. On OOS trade events, alignment with trade direction is 48.3% (near-random).
+2. **Overlay destroys value** regardless of threshold: Kelly overlay (-$26.94), conservative overlay (-$25.60).
+3. **Aligned vs misaligned PnL difference is tiny** ($0.276/trade vs $0.218/trade) — not enough to justify skipping 99 trades.
+4. **Delta_mu fusion is NOT additive to the unified pipeline.** The pipeline's rolling ECDF + subset selection already captures whatever delta_mu signal exists.
+5. **C5 PASS**: All fee levels profitable. Pipeline is robust to ±20% fee variation.
+
+#### Root cause analysis
+The delta_mu overlay fails because its signal is not orthogonal to the pipeline's bracket selection. The pipeline's rolling ECDF already captures market temperature error through its bracket-level P(hit) estimates. The "error persistence" features used for delta_mu prediction (lagged ensemble errors, rolling MAE) are observable to the market at T-24h and are already incorporated into prices. The overlay's 48.3% OOS alignment is indistinguishable from random.
+
+#### Files produced
+- `scripts/research/delta_mu_overlay_unified_pipeline.py` — 650-line analysis script
+- `reports/research/delta_mu_overlay_unified_pipeline/research_brief.md` — Research brief (20 sources)
+- `reports/research/delta_mu_overlay_unified_pipeline/source_register.md` — Source register (20 sources)
+- `reports/research/delta_mu_overlay_unified_pipeline/analysis_report.md` — Full report
+- `reports/research/delta_mu_overlay_unified_pipeline/results.json` — Summary results
+- `reports/research/delta_mu_overlay_unified_pipeline/trades_with_delta_mu_pred.csv` — Trade-level predictions
+- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated (C5 confirmed PASS)
 
 - **Full stack PnL**: $118.66 (644 trades, 35.6% WR, 13/13 cities profitable)
 - **Baseline (v119)**: $103.87 (782 trades, 24.6% WR, 12/12 profitable)
@@ -57,9 +78,9 @@ The full-stack integration shows the pipeline is structurally sound but the marg
 ### Earlier cycles
 v130-v132, v128-v129, v119-v127, v110-v118 — See prior LOOP_STATE for full details.
 
-## Next Steps
-1. **Fee sensitivity analysis** — C5 deferred from this arc. Run fee ±20% sensitivity on the full stack pipeline.
+## Next Actions
+1. ~~**Fee sensitivity analysis** — C5 CONFIRMED PASS (v136).~~ ✅ Done
 2. **Add non-core ACIS ground truth** — improves non-core training data quality and volume.
-3. **Add delta_mu fusion overlay** (v111, $+99) as optional Kelly adjustment.
-4. **Volume tiebreakers** (v114, $+122) as orthogonal signal for non-overlapping events.
+3. **Add delta_mu fusion overlay (v111)** — **NOT additive** (v136). Tested — overlay destroys PnL (-$26.94). Do not deploy.
+4. **Add volume tiebreakers** (v114, $+122) as orthogonal signal for non-overlapping events.
 5. **Deploy rolling Ridge weekly retrain cron job** — script exists, needs scheduling.

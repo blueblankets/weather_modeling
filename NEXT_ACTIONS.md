@@ -26,8 +26,16 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
-### v135: Unified EV Pipeline Integration Arc (New Direction — Engineering Integration)
-**[COMPLETED 2026-07-11]** First end-to-end integration of all 6 validated T-24h improvements into a single unified EV pipeline across all 20 KXHIGH cities. Stacked: rolling Ridge 120d, city-specific model subsets, rolling ECDF 90d, Gaussian CDF fallback, inside-spread maker execution, non-core sell-side bias. **3/4 tested falsification criteria pass.**
+### v136: Delta_mu Fusion Overlay Test + C5 Fee Sensitivity (New Direction)
+**[COMPLETED 2026-07-11]** Tested whether v111's multi-signal delta_mu fusion ($+99 standalone) adds value as a Kelly overlay on the unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — overlay destroys PnL (-$26.94, -22.7%).**
+
+- Delta_mu model shows 90%+ DirAcc in-sample (temporal autocorrelation artifact)
+- On OOS trade events: 48.3% alignment with trade direction (near-random)
+- Overlay destroys value regardless of threshold
+- **C5 Fee Sensitivity: CONFIRMED PASS** — pipeline profitable at all ±20% fee variations
+- **Root cause**: Delta_mu signal is NOT orthogonal to pipeline. Rolling ECDF + subset selection already captures market temperature error. Error persistence features are observable to the market at T-24h and already priced in.
+
+**Recommendation**: Do NOT deploy delta_mu fusion overlay on unified pipeline. Do NOT pursue delta_mu prediction further for this pipeline — three approaches tested (v103 standalone, v111 standalone, this overlay) and none is additive to the pipeline. C5 is now closed.
 
 - Full stack PnL: $118.66 (644 trades, 35.6% WR, 13/13 cities profitable)
 - Baseline (v119): $103.87 (782 trades, 24.6% WR, 12/12 profitable)

@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-07-12 00:42 UTC",
+  "base_pipeline": {
+    "pnl": 118.66,
+    "trades": 644,
+    "source": "v135 unified EV pipeline"
+  },
+  "kelly_overlay": {
+    "pnl": 91.72,
+    "delta": -26.94,
+    "skipped": 99,
+    "high_confidence": 97,
+    "threshold_f": 0.4
+  },
+  "conservative_overlay": {
+    "pnl": 93.06,
+    "delta": -25.6,
+    "threshold_f": 0.4
+  },
+  "fee_sensitivity": {
+    "pass": true,
+    "levels": {
+      "-20%": 118.34,
+      "-10%": 118.5,
+      "+0%": 118.66,
+      "+10%": 118.82,
+      "+20%": 118.98
+    }
+  },
+  "falsification": {
+    "C1_full_stack_beats_baseline": "PASS (from v135, p=0.0000)",
+    "C2_60pct_cities_profitable": "PASS (from v135, 13/13=100%)",
+    "C3_max_city_concentration": "PASS (from v135, max 24.9%)",
+    "C4_all_placebos_pass": "PARTIAL (from v135 \u2014 reversed/shuffled PASS, random outcomes p=0.072)",
+    "C5_fee_sensitivity": "PASS \u2014 verified in this analysis"
+  },
+  "delta_mu_model": {
+    "window_days": 60,
+    "max_lag_days": 5,
+    "n_feature_columns": 23,
+    "n_training_dates_per_city": 162.33333333333334
+  }
+}

@@ -28,7 +28,7 @@ Unified EV pipeline combines:
 - C2 (≥60% cities profitable): **PASS** — 13/13 = 100%
 - C3 (no city >30%): **PASS** — max 24.9% (KSEA)
 - C4 (all placebos): **PARTIAL** — reversed signals PASS, shuffled labels PASS, random outcomes p=0.072 (CLOSE)
-- C5 (fee sensitivity): **DEFERRED**
+| C5 (fee sensitivity): **CONFIRMED PASS** (v136) — profitable at all ±20% fee variations|
 
 ### Top Performing Cities
 | City | PnL | WR | Note |

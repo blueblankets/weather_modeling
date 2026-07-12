@@ -1,0 +1,112 @@
+{
+  "pipeline_results": {
+    "T-24h": {
+      "label": "T-24h",
+      "n_trades": 1086,
+      "total_pnl": 3.6,
+      "mean_pnl": 0.0033,
+      "win_rate": 0.1169,
+      "n_cities": 6,
+      "n_profitable_cities": "3",
+      "pct_profitable_cities": 50.0,
+      "max_concentration_pct": 153.9
+    },
+    "T-12h": {
+      "label": "T-12h",
+      "n_trades": 1086,
+      "total_pnl": 0.29,
+      "mean_pnl": 0.0003,
+      "win_rate": 0.1105,
+      "n_cities": 6,
+      "n_profitable_cities": "2",
+      "pct_profitable_cities": 33.3,
+      "max_concentration_pct": 1256.9
+    },
+    "T-9h": {
+      "label": "T-9h",
+      "n_trades": 1086,
+      "total_pnl": -7.91,
+      "mean_pnl": -0.0073,
+      "win_rate": 0.105,
+      "n_cities": 6,
+      "n_profitable_cities": "1",
+      "pct_profitable_cities": 16.7,
+      "max_concentration_pct": 36.0
+    },
+    "T-6h": {
+      "label": "T-6h",
+      "n_trades": 1086,
+      "total_pnl": -7.68,
+      "mean_pnl": -0.0071,
+      "win_rate": 0.1031,
+      "n_cities": 6,
+      "n_profitable_cities": "1",
+      "pct_profitable_cities": 16.7,
+      "max_concentration_pct": 47.9
+    },
+    "T-3h": {
+      "label": "T-3h",
+      "n_trades": 1086,
+      "total_pnl": -5.34,
+      "mean_pnl": -0.0049,
+      "win_rate": 0.105,
+      "n_cities": 6,
+      "n_profitable_cities": "0",
+      "pct_profitable_cities": 0.0,
+      "max_concentration_pct": 31.4
+    }
+  },
+  "city_pnl": {
+    "CHI": {
+      "T-24h": -5.350000000000001,
+      "T-12h": -2.890000000000001,
+      "T-9h": -2.7650000000000006,
+      "T-6h": -3.675000000000001,
+      "T-3h": -0.4750000000000011
+    },
+    "NY": {
+      "T-24h": 2.8650000000000007,
+      "T-12h": -0.395,
+      "T-9h": -2.8500000000000005,
+      "T-6h": -0.3650000000000006,
+      "T-3h": -0.655000000000001
+    },
+    "LAX": {
+      "T-24h": -0.8950000000000009,
+      "T-12h": -1.0050000000000003,
+      "T-9h": -2.4250000000000007,
+      "T-6h": -1.635000000000001,
+      "T-3h": -1.675000000000001
+    },
+    "MIA": {
+      "T-24h": -0.515,
+      "T-12h": -0.9150000000000003,
+      "T-9h": -1.6050000000000006,
+      "T-6h": -1.3950000000000011,
+      "T-3h": -0.5900000000000013
+    },
+    "DEN": {
+      "T-24h": 5.539999999999998,
+      "T-12h": 1.8499999999999999,
+      "T-9h": -0.8100000000000003,
+      "T-6h": -1.0850000000000009,
+      "T-3h": -1.330000000000001
+    },
+    "PHIL": {
+      "T-24h": 1.954999999999999,
+      "T-12h": 3.6449999999999996,
+      "T-9h": 2.5449999999999995,
+      "T-6h": 0.479999999999999,
+      "T-3h": -0.615000000000001
+    }
+  },
+  "placebo_reversed_pnl": -0.29,
+  "placebo_shuffled_p_value": 1.0,
+  "paired_comparison": {
+    "common_events": 1086,
+    "t24_pnl": 3.6,
+    "t12_pnl": 0.29,
+    "delta": -3.31,
+    "pct_events_12h_better": 58.7
+  }
+}

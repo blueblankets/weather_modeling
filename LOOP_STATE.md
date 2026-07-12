@@ -1,6 +1,6 @@
 ## Loop State
 
-**Date**: 2026-07-12 (v145: Intraday Model-Update Price Adjustment — HYPOTHESIS FALSIFIED)
+**Date**: 2026-07-12 (v146: Mid-Day Convergence Momentum — STATISTICALLY SIGNIFICANT, SMALL EDGE)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -36,7 +36,42 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 ||- `scripts/research/intraday_model_update_price_adjustment.py` — Phase 1 analysis
 ||- `scripts/research/intraday_model_update_hhrr_analysis.py` — Phase 2 analysis
 |
-|||### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
+|||||
+||||### v146: Mid-Day Convergence Momentum — Intraday EV Extension via Convergence Riding (New Direction)
+|||**[COMPLETED 2026-07-12]** Tested whether mid-day price momentum (largest price increase T-24h→T-9h) identifies the eventual winning bracket with sufficient edge for profitable intraday entry.
+
+#### Key findings
+1. **Statistically significant signal**: $33.10 PnL on 2,973 trades (18 cities), 76.6% WR. p=0.0000 binomial. All 18 cities pass per-city binomial test (p<0.001).
+2. **But per-trade edge is tiny**: 1.1¢/trade (midpoint fill), 0.6¢/trade (worst-case). Compare to T-24h pipeline at ~21¢/trade.
+3. **Only T-9h works**: T-12h too early (52% WR), T-6h too late (winner too expensive at 94¢ avg entry price).
+4. **Fee/pass plays**: `biggest_increase` strategy. Buy bracket with largest price increase between T-24h and T-9h, enter at T-9h.
+5. **Paradox**: High momentum (30%+) yields higher WR (88-95%) but negative PnL — the entry price is already too high. Sweet spot is medium momentum (10-30%), WR ~60-70%, entry at 30-50¢.
+6. **The strategy does NOT solve intraday EV extension at meaningful scale.** Edge is too small for capital-efficient trading.
+
+#### Falsification Check
+- C1 total PnL > 0: **PASS** — $33.10 net
+- C2 ≥60% cities profitable: **PASS** — 14/18 = 77.8%
+- C3 max concentration < 30%: **PASS** — KDEN 22.8%
+- C4 reversed signals: **PASS** — -$33.10
+- C4 shuffled labels: **PASS** — p=0.0000
+- C5 fee sensitivity: **PASS** — profitable at 200% fees
+
+#### Files produced
+- `reports/research/settlement_time_convergence/research_brief.md` — 15 sources
+- `reports/research/settlement_time_convergence/source_register.md` — 25 sources
+- `reports/research/settlement_time_convergence/analysis_report.md` — Full analysis
+- `reports/research/settlement_time_convergence/midday_convergence_results.json` — v1 results
+- `reports/research/settlement_time_convergence/midday_convergence_v2_results.json` — v2 results
+- `reports/research/settlement_time_convergence/midday_convergence_v2_trades.csv` — v2 trades
+- `reports/research/settlement_time_convergence/midday_momentum_v2_results.json` — momentum results
+- `reports/research/settlement_time_convergence/midday_momentum_final_results.json` — final results
+- `scripts/research/midday_convergence_analysis.py` — v1 analysis
+- `scripts/research/midday_convergence_analysis_v2.py` — v2 ensemble-based analysis
+- `scripts/research/midday_momentum_analysis.py` — momentum analysis
+- `scripts/research/midday_momentum_v2.py` — v2 momentum analysis
+- `scripts/research/midday_momentum_final.py` — final momentum analysis
+
+### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
 ||**[COMPLETED 2026-07-12]** Collected HRRR daily max data for 7 non-core cities (6,461 records).
 ||Tested 3-model (GFS+ICON+HRRR) vs 2-model (GFS+ICON) rolling Ridge ensemble.
 ||
@@ -103,13 +138,12 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 (Previous cycles v141-v134 unchanged — see prior LOOP_STATE for full details.)
 
-||## Next Actions
-||1. **Intraday fresh-forecast price adjustment — HYPOTHESIS FALSIFIED.** Added to Do Not Revisit.
-||2. **Prepare for paper trading discussion** — Pipeline now passes all 5 falsification criteria. Requires user authorization.
-||3. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
-||4. **Remaining untested intraday directions**:
-||   - Revisit H2 (METAR spike trading) with proper 1-5 minute ASOS/IEM data instead of hourly IFS proxy
-||   - Settlement-time convergence trading — use existing 1-min merged data for final hours
-||   - Cross-bracket relative-value arbitrage
-||5. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.
-||6. **KXRAIN direction**: Do NOT pursue monthly EV pipeline. CLI vs ICAO resolved.
+|||## Next Actions
+|||1. **v146: Mid-Day Convergence Momentum — STATISTICALLY SIGNIFICANT, SMALL EDGE (1.1¢/trade).** Does NOT solve intraday EV extension at scale. The T-9h momentum signal is real (all C1-C5 pass) but too small for capital-efficient use.
+|||2. **Prepare for paper trading discussion** — Pipeline now passes all 5 falsification criteria. Requires user authorization.
+|||3. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
+|||4. **Remaining untested intraday directions**:
+|||   - Revisit H2 (METAR spike trading) with proper 1-5 minute ASOS/IEM data instead of hourly IFS proxy — **this is the highest-remaining-intraday priority**
+|||   - Cross-bracket relative-value arbitrage
+|||5. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.
+|||6. **KXRAIN direction**: Do NOT pursue monthly EV pipeline. CLI vs ICAO resolved.

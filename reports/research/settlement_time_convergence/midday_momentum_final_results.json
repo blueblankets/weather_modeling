@@ -1,0 +1,171 @@
+{
+  "method_comparison": [
+    {
+      "method": "momentum",
+      "desc": "Buy YES on biggest price increase T-24h\u2192T-9h",
+      "n": 2973,
+      "pnl": 33.1,
+      "wr": 0.7662,
+      "cities": "14/18"
+    },
+    {
+      "method": "momentum_short",
+      "desc": "Buy NO on biggest price decrease T-24h\u2192T-9h",
+      "n": 2973,
+      "pnl": -17.33,
+      "wr": 0.9465,
+      "cities": "7/18"
+    },
+    {
+      "method": "momentum_no",
+      "desc": "Buy NO on biggest price increase T-24h\u2192T-9h (contrarian)",
+      "n": 2973,
+      "pnl": -91.84,
+      "wr": 0.224,
+      "cities": "2/18"
+    },
+    {
+      "method": "market",
+      "desc": "Buy YES on highest-priced bracket at T-9h",
+      "n": 2973,
+      "pnl": 44.01,
+      "wr": 0.7857,
+      "cities": "13/18"
+    }
+  ],
+  "momentum_t9h_city_stats": [
+    {
+      "city": "AUS",
+      "n": 183,
+      "pnl": 2.48,
+      "wr": 0.7322,
+      "accuracy": 0.7322
+    },
+    {
+      "city": "CHI",
+      "n": 183,
+      "pnl": 2.5,
+      "wr": 0.8251,
+      "accuracy": 0.8251
+    },
+    {
+      "city": "DEN",
+      "n": 183,
+      "pnl": 7.54,
+      "wr": 0.8251,
+      "accuracy": 0.8251
+    },
+    {
+      "city": "MIA",
+      "n": 183,
+      "pnl": 4.2,
+      "wr": 0.9508,
+      "accuracy": 0.9508
+    },
+    {
+      "city": "NY",
+      "n": 183,
+      "pnl": 1.74,
+      "wr": 0.8142,
+      "accuracy": 0.8142
+    },
+    {
+      "city": "PHIL",
+      "n": 183,
+      "pnl": 0.18,
+      "wr": 0.7814,
+      "accuracy": 0.7814
+    },
+    {
+      "city": "TATL",
+      "n": 150,
+      "pnl": 7.86,
+      "wr": 0.7467,
+      "accuracy": 0.7467
+    },
+    {
+      "city": "TBOS",
+      "n": 149,
+      "pnl": -0.39,
+      "wr": 0.7852,
+      "accuracy": 0.7852
+    },
+    {
+      "city": "TDAL",
+      "n": 142,
+      "pnl": 3.3,
+      "wr": 0.7465,
+      "accuracy": 0.7465
+    },
+    {
+      "city": "TDC",
+      "n": 168,
+      "pnl": -11.19,
+      "wr": 0.6667,
+      "accuracy": 0.6667
+    },
+    {
+      "city": "THOU",
+      "n": 142,
+      "pnl": -1.51,
+      "wr": 0.7746,
+      "accuracy": 0.7746
+    },
+    {
+      "city": "TLV",
+      "n": 171,
+      "pnl": 1.3,
+      "wr": 0.731,
+      "accuracy": 0.731
+    },
+    {
+      "city": "TMIN",
+      "n": 150,
+      "pnl": 0.54,
+      "wr": 0.7133,
+      "accuracy": 0.7133
+    },
+    {
+      "city": "TNOLA",
+      "n": 171,
+      "pnl": 6.92,
+      "wr": 0.7836,
+      "accuracy": 0.7836
+    },
+    {
+      "city": "TOKC",
+      "n": 143,
+      "pnl": 4.82,
+      "wr": 0.6993,
+      "accuracy": 0.6993
+    },
+    {
+      "city": "TPHX",
+      "n": 149,
+      "pnl": -3.26,
+      "wr": 0.651,
+      "accuracy": 0.651
+    },
+    {
+      "city": "TSEA",
+      "n": 170,
+      "pnl": 4.93,
+      "wr": 0.7471,
+      "accuracy": 0.7471
+    },
+    {
+      "city": "TSFO",
+      "n": 170,
+      "pnl": 1.15,
+      "wr": 0.7588,
+      "accuracy": 0.7588
+    }
+  ],
+  "statistical_tests": {
+    "reversed_signals_pnl": -33.1,
+    "binomial_p_value": 3.5891396265466364e-195
+  },
+  "gross_pnl": 47.97,
+  "net_pnl_midpoint": 33.1,
+  "total_fees": 14.87
+}

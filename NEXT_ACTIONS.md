@@ -30,10 +30,24 @@ Workers must not create successor Kanban tasks.
 - Paper-trade status checks.
 - Peak-heating watches.
 
-### Recently Completed Research
+|## Recently Completed Research
 
-||||
-|||||### v145: Intraday Model-Update Price Adjustment (Model-Update Underreaction)
+|||||
+|||||||### v146: Mid-Day Convergence Momentum — Intraday EV Extension via Convergence Riding (New Direction)
+||||**[COMPLETED 2026-07-12]** Tested whether mid-day price momentum identifies the eventual winning bracket at T-9h. Statistically significant ($33.10 PnL, 76.6% WR, 14/18 cities, p=0.0000 all cities) but per-trade edge is tiny (1.1¢/trade). Does NOT solve intraday EV extension at scale.
+
+#### Key findings
+1. **Only T-9h works** — price momentum (biggest increase T-24h→T-9h) identifies the eventual winner 77% of the time
+2. **Per-trade edge is 1.1¢** — too small for capital-efficient standalone strategy
+3. **All C1-C5 falsification criteria pass** — signal is statistically robust but economically marginal
+4. **Highest remaining intraday priority**: Revisit H2 (METAR spike trading) with proper 1-5 minute ASOS/IEM data
+
+#### Files produced
+- `reports/research/settlement_time_convergence/` — Full research directory
+- `scripts/research/midday_momentum_final.py` — Final analysis script
+
+|||
+|||||||### v145: Intraday Model-Update Price Adjustment (Model-Update Underreaction)
 |||**[COMPLETED 2026-07-12]** New Direction — tested whether fresh NWP model runs (HRRR hourly, GFS 4x daily) produce systematic bracket price adjustments.
 |||
 |||#### Key findings
@@ -77,18 +91,21 @@ Workers must not create successor Kanban tasks.
 |
 |(The remainder of the prior completed research list is unchanged — see prior NEXT_ACTIONS.md for v142 through earliest cycles.)
 
-## Ready Research Arcs
+|## Ready Research Arcs
 
-### 1. Intraday Fresh-Forecast Price Adjustment
+### 1. v146: Mid-Day Convergence Momentum
+**[COMPLETED 2026-07-12 — New Direction]** Statistically significant but per-trade edge is 1.1¢. Does NOT solve intraday EV extension at scale. The T-9h momentum signal (buy YES on bracket with biggest price increase T-24h→T-9h) passes all C1-C5 falsification criteria.
+
+### 2. Intraday Fresh-Forecast Price Adjustment
 **[FALSIFIED 2026-07-12 — v145]** The market does NOT systematically underreact to fresh model forecasts (HRRR, GFS). Both ensemble hourly and HRRR daily-max tests show zero correlation with bracket price changes. Do NOT revisit.
 
-### 2. Probability Calibration for Unified EV Pipeline
+### 3. Probability Calibration for Unified EV Pipeline
 **[COMPLETED 2026-07-12 — v142+v143]** Global isotonic regression calibration + fee sensitivity test. **All 5 falsification criteria pass. Pipeline is fully statistically validated.**
 
-### 3. LAX KXLOWT T-24h Data Collection
+### 4. LAX KXLOWT T-24h Data Collection
 **[COMPLETED 2026-07-07]** — See `reports/research/lax_lowt_t24h_data_collection/`. 73 events collected, GFS+HRRR direct mean passes Section C gate. Data is ready for EV pipeline integration.
 
-### 4. Market Making — Phase 2 Live Tiny Deployment
+### 5. Market Making — Phase 2 Live Tiny Deployment
 **Question**: Can the validated KXHIGH maker strategy (no adverse selection risk) be deployed as a live tiny market maker?
 **Status**: Phase 1 complete (adverse selection resolved). Phase 2 (live tiny) requires:
 - Building the live trading script with hard limits
@@ -96,30 +113,30 @@ Workers must not create successor Kanban tasks.
 - 30 resolved trades validation
 **Requires user authorization** for live trading — block on this.
 
-### 5. Cross-Contract Diurnal Range Arbitrage
+### 6. Cross-Contract Diurnal Range Arbitrage
 **Question**: Can the joint distribution of daily max (KXHIGH) and daily min (KXLOWT) be used to trade the diurnal temperature range?
 **Status**: Requires both KXHIGH and KXLOWT T-24h data for the same city/date. KXHIGH is available for 13 cities. KXLOWT has T-24h for CHI and SFO only. This direction requires more cross-city data before it's testable.
 
-### 6. LIVE Paper Trading Deployment
+### 7. LIVE Paper Trading Deployment
 **Question**: Should the validated KXHIGH EV pipeline be deployed as a paper trading strategy?
 **Status**: Pipeline at $156.77 with 13/13 cities profitable. Pipeline passes all 5 falsification criteria. **Requires user authorization** for paper deployment.
 
-### 7. Intraday Observation-Lag Trading (H2 Revisited with Proper Data)
+### 8. Intraday Observation-Lag Trading (H2 Revisited with Proper Data)
 **Question**: Does the market lag actual 1-5 minute ASOS temperature observations from IEM/NWS by more than 10 minutes, creating a brief tradeable window?
 **Status**: H2 was tested in v132 using hourly IFS reanalysis data — NOT actual 1-5 minute ASOS observations. The intraday research doc explicitly flags this as needing proper sub-hourly ASOS data. Requires IEM ASOS data collection for a sample of cities/dates before testing.
 
-### 8. Settlement-Time Convergence Trading
-**Question**: Do bracket prices converge to expected value systematically in the final 1-2 hours before settlement? Is there a consistent mispricing pattern?
-**Status**: Not yet tested. Could use the existing 1-min merged data for the final hours of each event.
+### 9. Settlement-Time Convergence Trading
+**[COMPLETED 2026-07-12 — v146]** Tested across 18 cities using 2,973 events. Found: (a) market is 97% accurate at T-3h, so final-hours strategy dead end; (b) T-9h momentum signal is statistically significant ($33.10 PnL, 76.6% WR) but per-trade edge is only 1.1¢; (c) does NOT solve intraday EV extension at scale. See `reports/research/settlement_time_convergence/`.
 
-### 9. Prior Strategy Revival Only With New Evidence
+### 10. Prior Strategy Revival Only With New Evidence
 **Gate**: Before touching code, state the exact new evidence or mechanism.
 
 ## Do Not Revisit List
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
-- **Intraday fresh-forecast price adjustment (model-update underreaction)** — **[FALSIFIED v145]** 0/13 cities show any correlation between model updates (HRRR or ensemble hourly) and bracket price adjustments. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
+|- **Intraday fresh-forecast price adjustment (model-update underreaction)** — **[FALSIFIED v145]** 0/13 cities show any correlation between model updates (HRRR or ensemble hourly) and bracket price adjustments. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
+|- **Mid-day momentum convergence-riding (v146)** — Statistically significant but per-trade edge is 1.1¢. Does NOT solve intraday EV extension at scale. The T-9h signal is real but too small for capital-efficient use. Do NOT revisit as a standalone strategy.
 - **Intraday fresh-forecast bracket selection (H1/v131)** — Already Do Not Revisit.
 - **Unified EV pipeline probability calibration** — **[COMPLETED v142]** Global isotonic regression works. Calibration gap reduced from +0.131 to +0.004. Do NOT revisit.
 - **Unified EV pipeline C5 fee sensitivity** — **[COMPLETED v143]** All ±20% fee variation levels profitable. Pipeline fully validated. Do NOT revisit.

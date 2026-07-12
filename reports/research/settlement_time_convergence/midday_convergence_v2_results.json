@@ -1,0 +1,43 @@
+{
+  "pipeline_results": {
+    "T-24h": {
+      "n_trades": 2930,
+      "total_pnl": -20.2,
+      "win_rate": 0.1109,
+      "profitable_cities": "5/18"
+    },
+    "T-12h": {
+      "n_trades": 2930,
+      "total_pnl": 2.13,
+      "win_rate": 0.1075,
+      "profitable_cities": "9/18"
+    },
+    "T-9h": {
+      "n_trades": 2930,
+      "total_pnl": -5.4,
+      "win_rate": 0.1048,
+      "profitable_cities": "9/18"
+    },
+    "T-6h": {
+      "n_trades": 2930,
+      "total_pnl": -22.69,
+      "win_rate": 0.1024,
+      "profitable_cities": "2/18"
+    },
+    "T-3h": {
+      "n_trades": 2930,
+      "total_pnl": -24.35,
+      "win_rate": 0.102,
+      "profitable_cities": "0/18"
+    }
+  },
+  "paired_comparison": {
+    "common_events": 2930,
+    "t24_pnl": -20.2,
+    "t12_pnl": 2.13,
+    "delta": 22.33,
+    "pct_12h_better": 66.0
+  },
+  "placebo_reversed_pnl": -2.13,
+  "placebo_shuffled_p_value": 1.0
+}

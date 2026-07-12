@@ -1,0 +1,142 @@
+{
+  "KAUS": {
+    "2model": {
+      "gfs_w": 0.6936,
+      "icon_w": 0.3164,
+      "intercept": 0.4
+    },
+    "3model": {
+      "gfs_w": 0.229,
+      "icon_w": 0.0969,
+      "hrrr_w": 0.6956,
+      "intercept": -0.6975
+    },
+    "train_n": 731,
+    "test_n": 181,
+    "mae_2model": 0.809,
+    "mae_3model": 0.7922,
+    "delta": 0.0168,
+    "delta_pct": 2.07,
+    "improved": true
+  },
+  "KDFW": {
+    "2model": {
+      "gfs_w": 0.6549,
+      "icon_w": 0.3179,
+      "intercept": 2.567
+    },
+    "3model": {
+      "gfs_w": 0.1607,
+      "icon_w": 0.1725,
+      "hrrr_w": 0.6412,
+      "intercept": 2.4974
+    },
+    "train_n": 731,
+    "test_n": 181,
+    "mae_2model": 0.9541,
+    "mae_3model": 0.9751,
+    "delta": -0.021,
+    "delta_pct": -2.2,
+    "improved": false
+  },
+  "KLAS": {
+    "2model": {
+      "gfs_w": 0.5004,
+      "icon_w": 0.5229,
+      "intercept": -0.809
+    },
+    "3model": {
+      "gfs_w": 0.2009,
+      "icon_w": 0.2852,
+      "hrrr_w": 0.5391,
+      "intercept": -1.3166
+    },
+    "train_n": 731,
+    "test_n": 181,
+    "mae_2model": 0.59,
+    "mae_3model": 0.5256,
+    "delta": 0.0644,
+    "delta_pct": 10.92,
+    "improved": true
+  },
+  "KMSP": {
+    "2model": {
+      "gfs_w": 0.4477,
+      "icon_w": 0.5564,
+      "intercept": 0.717
+    },
+    "3model": {
+      "gfs_w": -0.0043,
+      "icon_w": 0.289,
+      "hrrr_w": 0.7279,
+      "intercept": 0.0672
+    },
+    "train_n": 731,
+    "test_n": 181,
+    "mae_2model": 0.9944,
+    "mae_3model": 0.972,
+    "delta": 0.0223,
+    "delta_pct": 2.25,
+    "improved": true
+  },
+  "KMSY": {
+    "2model": {
+      "gfs_w": 0.4074,
+      "icon_w": 0.6054,
+      "intercept": 0.3111
+    },
+    "3model": {
+      "gfs_w": 0.053,
+      "icon_w": 0.3176,
+      "hrrr_w": 0.6479,
+      "intercept": -0.0259
+    },
+    "train_n": 731,
+    "test_n": 181,
+    "mae_2model": 1.3164,
+    "mae_3model": 1.331,
+    "delta": -0.0146,
+    "delta_pct": -1.11,
+    "improved": false
+  },
+  "KOKC": {
+    "2model": {
+      "gfs_w": 0.6118,
+      "icon_w": 0.3819,
+      "intercept": 1.0469
+    },
+    "3model": {
+      "gfs_w": 0.205,
+      "icon_w": 0.0824,
+      "hrrr_w": 0.7205,
+      "intercept": -0.1067
+    },
+    "train_n": 731,
+    "test_n": 181,
+    "mae_2model": 0.9184,
+    "mae_3model": 0.8707,
+    "delta": 0.0476,
+    "delta_pct": 5.19,
+    "improved": true
+  },
+  "KSAT": {
+    "2model": {
+      "gfs_w": 0.5816,
+      "icon_w": 0.4247,
+      "intercept": 0.3156
+    },
+    "3model": {
+      "gfs_w": 0.1658,
+      "icon_w": 0.1868,
+      "hrrr_w": 0.6603,
+      "intercept": -0.349
+    },
+    "train_n": 731,
+    "test_n": 181,
+    "mae_2model": 1.0236,
+    "mae_3model": 0.8958,
+    "delta": 0.1277,
+    "delta_pct": 12.48,
+    "improved": true
+  }
+}

@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-07-12 02:48 UTC",
+  "timestamp": "2026-07-12 03:19 UTC",
   "baseline": {
     "pnl": 106.61,
     "trades": 790,
     "win_rate": 0.2481
   },
   "full_stack": {
-    "pnl": 156.77,
-    "trades": 747,
-    "win_rate": 0.3788
+    "pnl": 146.96,
+    "trades": 714,
+    "win_rate": 0.3782
   },
   "permutation_test": {
     "p_value": 0.0,
@@ -18,29 +18,29 @@
   },
   "placebo_tests": {
     "random_outcomes": {
-      "actual_pnl": 156.77,
-      "mean_null_pnl": 111.76,
-      "std_null_pnl": 11.42,
+      "actual_pnl": 146.96,
+      "mean_null_pnl": 105.19,
+      "std_null_pnl": 11.51,
       "p_value": 0.0,
       "passes": true
     },
     "reversed_signals": {
-      "actual_pnl": 156.77,
-      "reversed_pnl": -337.77,
+      "actual_pnl": 146.96,
+      "reversed_pnl": -320.96,
       "passes": true
     },
     "shuffled_labels": {
-      "actual_pnl": 156.77,
-      "mean_null_pnl": 156.77,
+      "actual_pnl": 146.96,
+      "mean_null_pnl": 146.96,
       "std_null_pnl": 0.0,
-      "p_value": 0.0,
+      "p_value": 0.001,
       "passes": true
     },
     "shifted_dates": {
-      "actual_pnl": 156.77,
-      "mean_null_pnl": 156.77,
+      "actual_pnl": 146.96,
+      "mean_null_pnl": 146.96,
       "std_null_pnl": 0.0,
-      "p_value": 0.0,
+      "p_value": 0.001,
       "passes": true
     },
     "all_placebos_pass": true
@@ -58,7 +58,7 @@
     },
     "C3_max_city_concentration": {
       "pass": "True",
-      "max_city_pct": 19.2
+      "max_city_pct": 20.5
     },
     "C4_all_placebos_pass": {
       "pass": true
@@ -70,19 +70,19 @@
     "all_pass": true
   },
   "per_city_p_values": {
-    "KAUS": 0.329,
-    "KDFW": 0.467,
+    "KAUS": 0.682,
+    "KDFW": 0.461,
     "KHOU": 0.997,
-    "KLAS": 0.931,
-    "KLAX": 0.977,
-    "KMIA": 0.101,
-    "KMSP": 0.751,
-    "KMSY": 0.946,
-    "KOKC": 0.184,
-    "KPHX": 0.952,
-    "KSAT": 0.182,
-    "KSEA": 0.045,
-    "KSFO": 0.239
+    "KLAS": 0.286,
+    "KLAX": 0.973,
+    "KMIA": 0.106,
+    "KMSP": 0.436,
+    "KMSY": 0.937,
+    "KOKC": 0.285,
+    "KPHX": 0.964,
+    "KSAT": 0.735,
+    "KSEA": 0.046,
+    "KSFO": 0.237
   },
   "n_cities_significant_p05": 1,
   "n_cities_significant_bonferroni": 0,

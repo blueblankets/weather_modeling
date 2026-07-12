@@ -1,6 +1,6 @@
 # Fee Sensitivity Report — Calibrated Pipeline (v142)
 
-**Analysis date**: 2026-07-12 02:58 UTC
+**Analysis date**: 2026-07-12 03:00 UTC
 **Source trades**: 747 trades from calibrated unified EV pipeline (v142)
 **Strategy PnL at baseline**: $156.78
 

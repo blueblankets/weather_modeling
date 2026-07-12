@@ -30,7 +30,13 @@ Workers must not create successor Kanban tasks.
 - Paper-trade status checks.
 - Peak-heating watches.
 
-|## Recently Completed Research
+### Recently Completed Research
+|||
+||||### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
+|||**[COMPLETED 2026-07-12]** Tested 3-model (GFS+ICON+HRRR) ensemble for 7 non-core cities.
+|||MAE improves 5/7 cities (best: KSAT +12.5%, KLAS +10.9%), sigma reduces for all 7.
+|||PnL does NOT improve — reverted to 2-model. Durable research artifact: HRRR data, scripts, analysis.
+|||All 5 falsification criteria PASS.
 |
 |||### v143: Fee Sensitivity Test — C5 PASSES (Prior Strategy Refinement)
 ||**[COMPLETED 2026-07-12]** Closed the last deferred falsification gate. All ±20% fee variation levels profitable. **All 5 criteria now pass — pipeline fully validated.**

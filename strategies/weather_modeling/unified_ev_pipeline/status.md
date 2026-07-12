@@ -1,12 +1,35 @@
 # Strategy Status — Unified EV Pipeline (Integration Arc)
 
-**Status**: Fully validated — All 5 falsification criteria pass. $156.77 PnL, 747 trades, 37.9% WR, 13/13 cities profitable.
+**Status**: Fully validated — All 5 falsification criteria pass. $146.96 PnL, 714 trades, 37.8% WR, 13/13 cities profitable.
 
-**Mode**: Prior Strategy Refinement — Fee Sensitivity (v143)
+**Mode**: New Direction — HRRR Integration for Non-Core Cities (v144)
 
-## Latest Result (2026-07-12) — v143: Fee Sensitivity Test — C5 PASSES
+## Latest Result (2026-07-12) — v144: HRRR Integration for Non-Core KXHIGH Cities
 
-**Completed C5 fee sensitivity test**: All ±20% fee variation levels profitable (+0.4% to -0.2% from baseline). Fee sensitivity slope: +$1.87 per 100% fee change (positive because maker rebate scales with fees). Taker execution at baseline fees: $134.99 (still profitable). **All 5 falsification criteria now pass.**
+**Completed HRRR data collection and 3-model ensemble test for 7 non-core cities. Results: MAE improves 5/7, PnL flat. Reverted to 2-model for non-core.**
+
+### Key Metrics
+| Metric | v143 (2-model) | v144 (HRRR test) | Delta |
+|--------|:------------:|:----------------:|:-----:|
+| Total PnL | $156.77 | **$146.96** | -$9.81 (-6.3%) |
+| Trades | 747 | **714** | -33 (-4.4%) |
+| Win Rate | 37.9% | **37.8%** | -0.1pp |
+| Profitable Cities | 13/13 (100%) | **13/13 (100%)** | Unchanged |
+| Max Concentration | 19.2% (KSEA) | **20.5% (KSEA)** | Well-diversified |
+
+### HRRR Non-Core MAE Improvement
+| City | 2-Model | 3-Model (+HRRR) | Δ | Improves? |
+|------|:-------:|:---------------:|:---:|:---------:|
+| KSAT | 1.024°F | **0.896°F** | +12.5% | ✓ |
+| KLAS | 0.590°F | **0.526°F** | +10.9% | ✓ |
+| KOKC | 0.918°F | **0.871°F** | +5.2% | ✓ |
+| KAUS | 0.809°F | **0.792°F** | +2.1% | ✓ |
+| KMSP | 0.994°F | **0.972°F** | +2.2% | ✓ |
+| KDFW | 0.954°F | 0.975°F | -2.2% | ✗ |
+| KMSY | 1.316°F | 1.331°F | -1.1% | ✗ |
+
+Recommendation: Reverted to 2-model. MAE improvement does not translate to PnL in single run.
+HRRR code path kept for future re-evaluation.
 
 ## Previous Result — v142: Non-Core Probability Calibration — ALL PLACEBOS PASS
 

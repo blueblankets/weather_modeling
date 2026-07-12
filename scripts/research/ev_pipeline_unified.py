@@ -46,6 +46,7 @@ ECMWF_DIR = ROOT / "data" / "external" / "ecmwf_archive"
 ACIS_DIR = ROOT / "data" / "external"
 MARKET_DATA = ROOT / "data" / "processed" / "kalshi_allcities_t24h_2026_with_ground_truth.csv"
 HRRR_PATH = ROOT / "reports" / "research" / "hrrr_ensemble_integration" / "hrrr_data_raw.csv"
+HRRR_NONCORE_PATH = ROOT / "reports" / "research" / "hrrr_noncore_integration" / "hrrr_data_raw.csv"
 SIGMA_PATH = ROOT / "strategies" / "weather_modeling" / "section_c_sigma_estimates.json"
 OUT_DIR = ROOT / "reports" / "research" / "unified_ev_pipeline"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -107,6 +108,8 @@ CITY_SUBSETS = {
 
 # Non-core cities use 2-model GFS+ICON hourly ensemble
 NON_CORE_MODELS = ["gfs", "icon"]
+# v144: HRRR integration explored — 5/7 MAE improves but PnL flat.
+# HRRR config kept for reference: NON_CORE_MODELS_3, HRRR_IMPROVED_NONCORE, HRRR_DEGRADED_NONCORE
 
 # Cities where ECDF is used (core except KORD), others get Gaussian
 ECDF_CITIES = set(CORE_CITIES) - {"KORD"}
@@ -176,7 +179,7 @@ def load_core_data():
 
 
 def load_noncore_hourly_data():
-    """Load hourly ensemble data for 7 non-core cities."""
+    """Load hourly ensemble data for 7 non-core cities, plus HRRR if available."""
     print("Loading non-core hourly data...")
     hourly = {}
     for city_name, icao in NON_CORE_MAP.items():
@@ -189,6 +192,18 @@ def load_noncore_hourly_data():
         df = df.sort_values(["date", "hour"])
         hourly[icao] = df
         print(f"  {icao} ({city_name}): {len(df)} rows, {df['date'].nunique()} days")
+
+    # Load non-core HRRR data for 3-model cities
+    hrrr_path = HRRR_NONCORE_PATH
+    if hrrr_path.exists():
+        hrrr = pd.read_csv(hrrr_path)
+        hrrr["date"] = pd.to_datetime(hrrr["date"])
+        hrrr["date_str"] = hrrr["date"].dt.strftime("%Y-%m-%d")
+        hourly["_hrrr"] = hrrr
+        print(f"  Non-core HRRR loaded: {len(hrrr)} rows")
+    else:
+        print(f"  WARNING: Non-core HRRR data not found at {hrrr_path}")
+
     return hourly
 
 
@@ -197,15 +212,25 @@ def compute_noncore_daily_features(hourly_data, market_df):
 
     Ground truth (actual_f) comes from ACIS when available, falling back to
     market actual_temp for dates not yet covered by ACIS.
+    HRRR data (if available) is merged for 3-model cities.
     """
     daily = {}
+    hrrr_data = hourly_data.get("_hrrr")
     for icao, df_h in hourly_data.items():
+        if icao == "_hrrr":
+            continue
         d = df_h.groupby("date").agg(
             gfs_daily_max=("temp_gfs_seamless_f", "max"),
             icon_daily_max=("temp_icon_global_f", "max"),
         ).reset_index()
         d["station"] = icao
         d["date"] = d["date"].astype(str)
+
+        # Merge HRRR if available (for 3-model cities)
+        if hrrr_data is not None:
+            city_hrrr = hrrr_data[hrrr_data["station"] == icao][["date_str", "temp_f"]].copy()
+            city_hrrr.columns = ["date", "hrrr_daily_max"]
+            d = d.merge(city_hrrr, on="date", how="left")
 
         # Load ACIS ground truth for non-core cities (now available)
         acis_path = ACIS_DIR / f"acis_{icao}_daily.csv"
@@ -362,7 +387,7 @@ def compute_rolling_ridge_noncore(daily_data, noncore_cities, window=120):
             continue
         df = df.sort_values("date").reset_index(drop=True)
 
-        feat_avail = df[model_features].notna().all(axis=1)
+        feat_avail = df[model_features].notna().all(axis=1) if all(c in df.columns for c in model_features) else pd.Series(False, index=df.index)
         target_avail = df["actual_f"].notna()
         valid = feat_avail & target_avail
 

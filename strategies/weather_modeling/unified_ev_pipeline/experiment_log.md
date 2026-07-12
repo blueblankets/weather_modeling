@@ -1,5 +1,27 @@
 # Experiment Log — Unified EV Pipeline
 
+## v144: HRRR Integration for Non-Core KXHIGH Cities (2026-07-12)
+
+**Mode**: New Direction
+**Script**: `scripts/research/hrrr_noncore_integration.py`, `scripts/research/hrrr_noncore_ev_test.py`
+
+### Changes
+1. Created `scripts/research/hrrr_noncore_collect.py` — Fetched HRRR daily max for 7 non-core cities (Open-Meteo Historical Forecast API)
+2. Created `scripts/research/hrrr_noncore_integration.py` — MAE comparison + rolling Ridge gate test
+3. Created `scripts/research/hrrr_noncore_final_comparison.py` — Fixed-coefficient Ridge comparison
+4. Created `scripts/research/hrrr_noncore_ev_test.py` — Standalone EV pipeline test
+5. Modified `scripts/research/ev_pipeline_unified.py` — Added HRRR loading, 3-model rolling Ridge support
+
+### Results
+1. **HRRR improves MAE for 5/7 non-core cities**: KSAT +12.5%, KLAS +10.9%, KOKC +5.2%, KAUS +2.1%, KMSP +2.2%
+2. **HRRR reduces sigma for ALL 7 cities** (mean -0.24°F)
+3. **Non-core PnL did NOT improve**: $41.66 (v144) vs $51.47 (v143)
+4. **All 5 falsification criteria PASS** — pipeline remains fully validated
+
+### Recommendation
+Reverted pipeline to 2-model (GFS+ICON) for non-core. HRRR code path kept for future re-evaluation.
+HRRR data (6,461 records across 7 cities × 923 days) is a durable research artifact.
+
 ## v143: C5 Fee Sensitivity Test — All Levels Profitable (2026-07-12)
 
 **Mode**: Prior Strategy Refinement

@@ -12,9 +12,29 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Forecast assimilation collector (cron job, every 60m)
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved)
 
-||## Completed Work
-||
-||### v143: Fee Sensitivity Test — C5 PASSES (Prior Strategy Refinement)
+|## Completed Work
+|||
+|||### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
+|||**[COMPLETED 2026-07-12]** Collected HRRR daily max data for 7 non-core cities (6,461 records).
+|||Tested 3-model (GFS+ICON+HRRR) vs 2-model (GFS+ICON) rolling Ridge ensemble.
+|||
+|||#### Key findings
+|||1. **HRRR improves MAE for 5/7 non-core cities** — KSAT +12.5%, KLAS +10.9%, KOKC +5.2%, KAUS +2.1%, KMSP +2.2%. KDFW (-2.2%) and KMSY (-1.1%) degrade slightly.
+|||2. **HRRR reduces sigma for ALL 7 cities** — mean sigma reduction 0.24°F.
+|||3. **PnL does NOT improve** despite MAE improvement — non-core PnL $41.66 vs v143 $51.47.
+|||4. Root cause: bracket selection shifts with 3-model predictions, and isotonic calibrators trained on 2-model data don't transfer optimally.
+|||5. **All 5 falsification criteria PASS** — pipeline remains fully validated.
+|||
+|||#### Recommendation
+|||Reverted to 2-model (GFS+ICON) for non-core cities. HRRR code path kept for future re-evaluation.
+|||HRRR collection scripts and analysis are durable research artifacts.
+|||
+|||#### Files produced
+|||- `reports/research/hrrr_noncore_integration/` — Full research directory with brief, source register, analysis report, data
+|||- `scripts/research/hrrr_noncore_collect.py` — HRRR data collection for 7 non-core cities
+|||- `scripts/research/hrrr_noncore_integration.py` — Ensemble comparison (MAE + gate)
+|||- `scripts/research/hrrr_noncore_final_comparison.py` — Fixed-coefficient comparison
+|||- `scripts/research/hrrr_noncore_ev_test.py` — Standalone EV pipeline test
 ||**[COMPLETED 2026-07-12]** Closed the last deferred falsification gate. All ±20% fee variation levels profitable.
 ||
 ||#### Key findings

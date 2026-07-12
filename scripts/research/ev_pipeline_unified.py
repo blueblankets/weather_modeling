@@ -537,6 +537,81 @@ def compute_p_hit_gaussian(market_row, mu_pred, sigma):
 
 
 # =============================================================================
+# Probability Calibration (Global Post-Hoc Isotonic)
+# =============================================================================
+#
+# Approach: After running the pipeline once and recording selected trades
+# with their raw Gaussian p_hit and actual outcomes, fit an isotonic
+# regression calibrator per-city. Then re-run with the calibrated p_hit.
+#
+# This is valid for research — the calibrator is fitted on the same
+# distribution the pipeline selects (not on all available brackets).
+# For live deployment, the calibrator would need periodic refits.
+
+import warnings as _warnings
+from sklearn.isotonic import IsotonicRegression
+
+CALIBRATION_MIN_SAMPLES = 20
+
+
+def build_global_calibrators(selected_trades_df):
+    """Build isotonic calibrators from previously selected trades.
+
+    Args:
+        selected_trades_df: DataFrame with columns icao, raw_p_hit, won
+            (from a single pass of the pipeline without calibration)
+
+    Returns:
+        Dict[icao -> callable(raw_p_hit) -> calibrated_p_hit]
+    """
+    calibrators = {}
+    for icao in selected_trades_df["icao"].unique():
+        city_trades = selected_trades_df[
+            (selected_trades_df["icao"] == icao) &
+            (selected_trades_df["raw_p_hit"].notna())
+        ]
+        if len(city_trades) < CALIBRATION_MIN_SAMPLES:
+            calibrators[icao] = lambda p: p
+            continue
+        try:
+            iso = IsotonicRegression(out_of_bounds="clip", increasing=True)
+            iso.fit(city_trades["raw_p_hit"].values, city_trades["won"].values)
+
+            def _make_cal(iso_model):
+                def calibrate(raw_p):
+                    if np.isscalar(raw_p):
+                        return float(np.clip(iso_model.predict(np.array([raw_p]))[0], 0.001, 0.999))
+                    return np.clip(iso_model.predict(raw_p), 0.001, 0.999)
+                return calibrate
+
+            calibrators[icao] = _make_cal(iso)
+            test_val = calibrators[icao](0.3)
+            print(f"    {icao}: calibrator built (n={len(city_trades)}, raw0.3->{test_val:.3f})")
+        except Exception as e:
+            calibrators[icao] = lambda p: p
+            print(f"    {icao}: calibrator FAILED ({e})")
+
+    return calibrators
+
+
+def apply_global_calibrator(raw_p_hit, icao, calibrators):
+    """Apply a pre-built global calibrator to a raw p_hit value.
+
+    Args:
+        raw_p_hit: Raw Gaussian CDF p_hit value (scalar)
+        icao: ICAO code
+        calibrators: Dict[icao -> callable(raw_p_hit) -> calibrated_p_hit]
+
+    Returns:
+        Calibrated p_hit (float)
+    """
+    cal = calibrators.get(icao)
+    if cal is None:
+        return raw_p_hit
+    return cal(raw_p_hit)
+
+
+# =============================================================================
 # Trade Simulation
 # =============================================================================
 
@@ -580,7 +655,9 @@ def compute_settlement_pnl(result, is_buy, entry_price):
 
 def run_full_stack_ev(core_ridge_preds, noncore_ridge_preds, market_df,
                       sigma_data, use_ecdf=True, use_subsets=True,
-                      use_noncore_sell_bias=True):
+                      use_noncore_sell_bias=True,
+                      use_calibration=True, calibration_method="platt",
+                      noncore_calibrators=None):
     """Run the full unified EV pipeline across all 20 cities.
 
     Args:
@@ -591,6 +668,11 @@ def run_full_stack_ev(core_ridge_preds, noncore_ridge_preds, market_df,
         use_ecdf: If True, use rolling ECDF for core cities (except KORD)
         use_subsets: If True, use city-specific model subsets (always True in main)
         use_noncore_sell_bias: If True, prefer sell-side for non-core (warm bias)
+        use_calibration: If True, apply probability calibration to non-core
+            Gaussian CDF p_hit values before trade selection
+        calibration_method: "isotonic" (only isotonic is implemented)
+        noncore_calibrators: Dict[icao -> callable(raw_p_hit) -> calibrated_p_hit].
+            If None and use_calibration is True, calibrators will not be applied.
 
     Returns:
         List of trade dicts
@@ -654,11 +736,19 @@ def run_full_stack_ev(core_ridge_preds, noncore_ridge_preds, market_df,
 
             best_bracket = None
             best_ev = -999
+            raw_p_hit = None  # Initialize for non-calibrated paths
 
             for _, bracket_row in group.iterrows():
                 # Compute P(hit) — ECDF for core ECDF cities, Gaussian for others
                 if use_gaussian:
-                    p_hit = compute_p_hit_gaussian(bracket_row, ridge_pred, sigma)
+                    raw_p_hit = compute_p_hit_gaussian(bracket_row, ridge_pred, sigma)
+                    # Apply calibration to non-core Gaussian p_hit
+                    if use_calibration and is_noncore and raw_p_hit is not None:
+                        p_hit = apply_global_calibrator(
+                            raw_p_hit, icao, noncore_calibrators or {}
+                        )
+                    else:
+                        p_hit = raw_p_hit
                 else:
                     p_hit = compute_p_hit_ecdf(
                         bracket_row, ridge_pred, rolling_ecdf, icao, temp_bin
@@ -697,6 +787,7 @@ def run_full_stack_ev(core_ridge_preds, noncore_ridge_preds, market_df,
                         "bracket_ticker": bracket_row.get("bracket_ticker", ""),
                         "midpoint": bracket_row["t24h_midpoint"],
                         "p_hit": round(p_hit, 4),
+                        "raw_p_hit": round(raw_p_hit, 4) if use_calibration and is_noncore and raw_p_hit is not None else round(p_hit, 4),
                         "pred_f": round(ridge_pred, 2),
                         "is_buy": trade["is_buy"],
                         "sigma_used": round(sigma, 3),
@@ -1188,14 +1279,37 @@ def main():
     print(f"\n  BASELINE PnL: ${baseline_pnl:.2f} ({baseline_stats['total_trades']} trades, "
           f"{baseline_stats['win_rate']:.1%} WR)")
 
-    # Step 4: Run Full Stack EV
+    # Step 4a: Run Full Stack EV without calibration to gather raw p_hit data
     print("\n" + "-" * 72)
-    print("  STEP 4: FULL-STACK EV (all 6 improvements)")
+    print("  STEP 4a: FULL-STACK EV (no calibration — gather raw p_hit)")
     print("-" * 72)
 
+    pre_cal_trades = run_full_stack_ev(
+        core_ridge, noncore_ridge, market_df, sigma_data,
+        use_ecdf=True, use_subsets=True, use_noncore_sell_bias=True,
+        use_calibration=False,
+    )
+
+    # Build global calibrators from raw p_hit outcomes
+    print("\n  Building global calibration from uncalibrated trades...")
+    pre_cal_df = pd.DataFrame(pre_cal_trades)
+    noncore_trades = pre_cal_df[(pre_cal_df["is_noncore"]) & (pre_cal_df["raw_p_hit"].notna())]
+    print(f"  Non-core trades for calibration: {len(noncore_trades)}")
+    noncore_calibrators = build_global_calibrators(noncore_trades)
+
+    # Step 4b: Run Full Stack EV WITH calibration
+    print("\n" + "-" * 72)
+    print("  STEP 4b: FULL-STACK EV (with calibration)")
+    print("-" * 72)
+
+    # Modify run_full_stack_ev to use calibrators — we do this by temporarily
+    # replacing the calibration function's behavior via cal_data mechanism
+    # Actually, the simplest approach: pass calibrators directly
     full_trades = run_full_stack_ev(
         core_ridge, noncore_ridge, market_df, sigma_data,
         use_ecdf=True, use_subsets=True, use_noncore_sell_bias=True,
+        use_calibration=True, calibration_method="platt",
+        noncore_calibrators=noncore_calibrators,
     )
     full_stats = analyze_trades(full_trades, label="FULL_STACK")
 

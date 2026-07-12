@@ -1,29 +1,29 @@
 {
   "random_outcomes": {
-    "actual_pnl": 174.87,
-    "mean_null_pnl": 251.68,
-    "std_null_pnl": 15.57,
-    "p_value": 1.0,
-    "passes": false
+    "actual_pnl": 156.77,
+    "mean_null_pnl": 111.76,
+    "std_null_pnl": 11.42,
+    "p_value": 0.0,
+    "passes": true
   },
   "reversed_signals": {
-    "actual_pnl": 174.87,
-    "reversed_pnl": -865.87,
+    "actual_pnl": 156.77,
+    "reversed_pnl": -337.77,
     "passes": true
   },
   "shuffled_labels": {
-    "actual_pnl": 174.87,
-    "mean_null_pnl": 174.87,
+    "actual_pnl": 156.77,
+    "mean_null_pnl": 156.77,
     "std_null_pnl": 0.0,
     "p_value": 0.0,
     "passes": true
   },
   "shifted_dates": {
-    "actual_pnl": 174.87,
-    "mean_null_pnl": 174.87,
+    "actual_pnl": 156.77,
+    "mean_null_pnl": 156.77,
     "std_null_pnl": 0.0,
     "p_value": 0.0,
     "passes": true
   },
-  "all_placebos_pass": false
+  "all_placebos_pass": true
 }

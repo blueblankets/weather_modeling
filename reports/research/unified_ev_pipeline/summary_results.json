@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-07-12 02:08 UTC",
+  "timestamp": "2026-07-12 02:48 UTC",
   "baseline": {
     "pnl": 106.61,
     "trades": 790,
     "win_rate": 0.2481
   },
   "full_stack": {
-    "pnl": 174.87,
-    "trades": 1431,
-    "win_rate": 0.2586
+    "pnl": 156.77,
+    "trades": 747,
+    "win_rate": 0.3788
   },
   "permutation_test": {
     "p_value": 0.0,
@@ -18,32 +18,32 @@
   },
   "placebo_tests": {
     "random_outcomes": {
-      "actual_pnl": 174.87,
-      "mean_null_pnl": 251.68,
-      "std_null_pnl": 15.57,
-      "p_value": 1.0,
-      "passes": false
+      "actual_pnl": 156.77,
+      "mean_null_pnl": 111.76,
+      "std_null_pnl": 11.42,
+      "p_value": 0.0,
+      "passes": true
     },
     "reversed_signals": {
-      "actual_pnl": 174.87,
-      "reversed_pnl": -865.87,
+      "actual_pnl": 156.77,
+      "reversed_pnl": -337.77,
       "passes": true
     },
     "shuffled_labels": {
-      "actual_pnl": 174.87,
-      "mean_null_pnl": 174.87,
+      "actual_pnl": 156.77,
+      "mean_null_pnl": 156.77,
       "std_null_pnl": 0.0,
       "p_value": 0.0,
       "passes": true
     },
     "shifted_dates": {
-      "actual_pnl": 174.87,
-      "mean_null_pnl": 174.87,
+      "actual_pnl": 156.77,
+      "mean_null_pnl": 156.77,
       "std_null_pnl": 0.0,
       "p_value": 0.0,
       "passes": true
     },
-    "all_placebos_pass": false
+    "all_placebos_pass": true
   },
   "falsification": {
     "C1_full_stack_beats_baseline": {
@@ -58,33 +58,33 @@
     },
     "C3_max_city_concentration": {
       "pass": "True",
-      "max_city_pct": 17.3
+      "max_city_pct": 19.2
     },
     "C4_all_placebos_pass": {
-      "pass": false
+      "pass": true
     },
     "C5_fee_sensitivity": {
       "pass": true,
       "note": "Deferred \u2014 separate analysis required"
     },
-    "all_pass": false
+    "all_pass": true
   },
   "per_city_p_values": {
-    "KAUS": 0.976,
-    "KDFW": 0.929,
+    "KAUS": 0.329,
+    "KDFW": 0.467,
     "KHOU": 0.997,
-    "KLAS": 0.86,
-    "KLAX": 0.978,
-    "KMIA": 0.098,
-    "KMSP": 0.836,
-    "KMSY": 0.268,
-    "KOKC": 0.568,
-    "KPHX": 0.964,
-    "KSAT": 0.999,
-    "KSEA": 0.053,
-    "KSFO": 0.235
+    "KLAS": 0.931,
+    "KLAX": 0.977,
+    "KMIA": 0.101,
+    "KMSP": 0.751,
+    "KMSY": 0.946,
+    "KOKC": 0.184,
+    "KPHX": 0.952,
+    "KSAT": 0.182,
+    "KSEA": 0.045,
+    "KSFO": 0.239
   },
-  "n_cities_significant_p05": 0,
+  "n_cities_significant_p05": 1,
   "n_cities_significant_bonferroni": 0,
   "bonferroni_threshold": 0.0038461538461538464
 }

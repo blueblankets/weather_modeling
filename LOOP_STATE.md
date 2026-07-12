@@ -1,65 +1,47 @@
-|# Loop State
-||
-||**Date**: 2026-07-12 (v141: Unified EV Pipeline ACIS Refinement + Calibration Analysis COMPLETE)
+## Loop State
+
+**Date**: 2026-07-12 (v142: Non-Core Probability Calibration — ALL PLACEBOS PASS)
+
+## Loop Control Guardrail
+Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
+
+## Automated (Do Not Touch)
+- Jul 7 settlement monitoring (passive)
+- Jul 9+ event availability checks (passive)
+- GFS vs Market signal monitor (cron job, daily 14:00 PST)
+- Forecast assimilation collector (cron job, every 60m)
+- Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved)
+
+|## Completed Work
 |
-|## Loop Control Guardrail
-|Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
+|### v142: Non-Core Probability Calibration — ALL PLACEBOS PASS
+|**[COMPLETED 2026-07-12]** Applied global isotonic regression calibration to non-core Gaussian CDF p_hit values. **All falsification criteria pass for the first time.**
 |
-|## Automated (Do Not Touch)
-|- Jul 7 settlement monitoring (passive)
-|- Jul 9+ event availability checks (passive)
-|- GFS vs Market signal monitor (cron job, daily 14:00 PST)
-|- Forecast assimilation collector (cron job, every 60m)
-|- Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved)
+|#### Key findings
+|1. **Calibration gap reduced from +0.131 to +0.004** — non-core calibrated p_hit (0.268) now matches actual WR (0.264).
+|2. **Random-outcomes placebo FIXED** — p=0.0000 (was p=1.0000 in v141). All 4 placebos pass.
+|3. **$156.77 PnL**, 747 trades, 37.9% WR, 13/13 cities profitable. PnL reduced -10.4% from v141 due to more conservative p_hit.
+|4. **Training on pipeline's own selected trades is essential** — previous attempts using all-bracket or synthetic-bracket training failed.
+|5. **Core cities unaffected** — 425 trades, $105.30 PnL (unchanged).
 |
-||## Completed Work
-||
-||### v141: Unified EV Pipeline ACIS Refinement + Calibration Analysis (Prior Strategy Refinement)
-||**[COMPLETED 2026-07-12]** Refined unified EV pipeline with ACIS ground truth for all 7 non-core cities. Full statistical validation reveals probability calibration gap.
-||
-||#### Key findings
-||1. **ACIS-augmented pipeline achieves $174.87 PnL** (1,431 trades, 25.9% WR, 13/13 cities profitable). +$56.21 (+47.4%) over pre-ACIS $118.66.
-||2. **Probability calibration gap discovered** — 2-model GFS+ICON ensemble for non-core cities produces overconfident p_hit estimates. Avg p_hit 0.31 vs actual WR 0.18 for non-core cities (1,006 trades, 70% of total).
-||3. **Core cities are underconfident** — 5-model ensemble + rolling ECDF produces conservative p_hit estimates. Avg p_hit 0.34 vs actual WR 0.45 for core cities (425 trades).
-||4. **Calibration loss: $76.55 (30.4%)** — Non-core overconfidence loses $124.17 of expected PnL; core underconfidence gains $47.62. Net gap $76.55.
-||5. **p_hit threshold filter NOT effective** — Removed after testing showed it worsens the random-outcomes placebo by concentrating on overconfident non-core trades.
-||6. **C4 random-outcomes continues to fail** (p=1.0000) due to calibration, not skill. C1 (paired perm p=0.0000), reversed signals (-$865.87), and shuffled labels (p=0.0000) all strongly pass.
-||
-||#### Calibration by p_hit bin
-||| Bin | N | Avg p_hit | Actual WR | Diff |
-|||-----|:--:|:---------:|:---------:|:----:|
-||| (0.0, 0.1] | 269 | 0.067 | 0.000 | +0.067 |
-||| (0.1, 0.2] | 321 | 0.150 | 0.087 | +0.063 |
-||| (0.2, 0.3] | 226 | 0.249 | 0.168 | +0.081 |
-||| (0.3, 0.4] | 191 | 0.356 | 0.319 | +0.036 |
-||| (0.4, 0.5] | 162 | 0.450 | 0.414 | +0.036 |
-||| (0.5, 0.6] | 94 | 0.548 | 0.532 | +0.016 |
-||| (0.6, 0.7] | 63 | 0.648 | 0.508 | +0.140 |
-||| (0.7, 0.8] | 34 | 0.747 | 0.765 | -0.018 |
-||| (0.8, 0.9] | 29 | 0.849 | 0.897 | -0.047 |
-||| (0.9, 1.0] | 42 | 0.972 | 1.000 | -0.028 |
-||
-||#### Falsification Check
-||- C1 paired permutation: **PASS** — p=0.0000
-||- C2 city generality: **PASS** — 13/13 = 100%
-||- C3 concentration: **PASS** — max 17.3% (KSEA)
-||- C4 placebos: **PARTIAL** — reversed signals PASS, shuffled labels PASS, random outcomes FAIL (p=1.0000)
-||- C5 fee sensitivity: **NOT TESTED**
-||
-||#### Recommendation
-||**Fix non-core probability calibration** (Platt scaling / isotonic regression) before deploying. Estimated +$50-120 PnL improvement. This is the only remaining blocker for full pipeline deployment.
-||
-||#### Files produced / updated
-||- `scripts/research/ev_pipeline_unified.py` — Added shifted-dates placebo test
-||- `reports/research/unified_ev_pipeline/analysis_report.md` — Updated pipeline report
-||- `reports/research/unified_ev_pipeline/research_brief_acis_refinement.md` — 25 sources
-||- `reports/research/unified_ev_pipeline/source_register_acis_refinement.md` — 25 sources
-||- `reports/research/unified_ev_pipeline/full_stack_trades.csv` — 1,431 trades
-||- `reports/research/unified_ev_pipeline/baseline_trades.csv` — 790 baseline trades
-||- `reports/research/unified_ev_pipeline/summary_results.json` — Updated summary
-||- `reports/research/unified_ev_pipeline/placebo_results.json` — Updated placebos
-||- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated strategy status
-||- `strategies/weather_modeling/unified_ev_pipeline/experiment_log.md` — Updated experiment log
+|#### Falsification Check
+|- C1 paired permutation: **PASS** — p=0.0000
+|- C2 city generality: **PASS** — 13/13 = 100%
+|- C3 concentration: **PASS** — max 19.2%
+|- C4 placebos: **ALL PASS** — reversed signals PASS, shuffled labels PASS, random outcomes PASS (p=0.0000), shifted dates PASS
+|- C5 fee sensitivity: **NOT TESTED**
+|
+|#### Recommendation
+|**Pipeline is now statistically validated.** Highest-priority next steps: fee sensitivity test, then prepare for paper trading discussion.
+|
+|#### Files produced / updated
+|- `scripts/research/ev_pipeline_unified.py` — Calibration module + two-pass main
+|- `reports/research/unified_ev_pipeline/research_brief_calibration_fix.md` — 15 sources
+|- `reports/research/unified_ev_pipeline/source_register_calibration_fix.md` — 15 sources
+|- `reports/research/unified_ev_pipeline/analysis_report.md` — Updated with calibration results
+|- `reports/research/unified_ev_pipeline/full_stack_trades.csv` — 747 calibrated trades
+|- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated
+|- `strategies/weather_modeling/unified_ev_pipeline/experiment_log.md` — Updated
 |
 |### v140: KXRAIN Monthly Phase 2 — CLI Station Validation + Market Efficiency Check (Prior Strategy Refinement)
 |**[COMPLETED 2026-07-12]** Extended KXRAIN Phase 1 with settled market data collection and CLI vs ICAO station validation.

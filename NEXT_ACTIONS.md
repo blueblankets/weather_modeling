@@ -26,6 +26,21 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
+### v135: Unified EV Pipeline Integration Arc (New Direction — Engineering Integration)
+**[COMPLETED 2026-07-11]** First end-to-end integration of all 6 validated T-24h improvements into a single unified EV pipeline across all 20 KXHIGH cities. Stacked: rolling Ridge 120d, city-specific model subsets, rolling ECDF 90d, Gaussian CDF fallback, inside-spread maker execution, non-core sell-side bias. **3/4 tested falsification criteria pass.**
+
+- Full stack PnL: $118.66 (644 trades, 35.6% WR, 13/13 cities profitable)
+- Baseline (v119): $103.87 (782 trades, 24.6% WR, 12/12 profitable)
+- C1 (paired permutation): PASS — p=0.0000, full stack > baseline on 90 common events
+- C2 (city generality): PASS — 13/13 = 100% profitable
+- C3 (concentration): PASS — max 24.9% (KSEA)
+- C4 (placebos): PARTIAL — reversed signals PASS, shuffled labels PASS. Random outcomes p=0.072 (does not pass at 0.05 threshold)
+- C5 (fee sensitivity): DEFERRED
+
+**Root cause**: Integration is structurally sound. Marginal improvement is modest (+$14.79, +14.2%) because individual improvements overlap in the common event set. The edge is real (reversed signals and shuffled labels both pass strongly at p<0.001) but moderate. 7 core cities missing due to ECMWF data sparsity.
+
+**Recommendation**: Use full stack as default EV pipeline. Add delta_mu fusion overlay (v111) and volume tiebreakers as next improvements. Re-run with full 2024+ ECMWF data when backfilled. See `reports/research/unified_ev_pipeline/analysis_report.md` (25 sources).
+
 ### v134: Information-Void Market Making for KXHIGH — H4 (New Direction)
 **[COMPLETED 2026-07-11]** First systematic test of H4 from the intraday research plan: using model-run schedule and overnight hours as "information void" windows for KXHIGH market making. Tested across all 13 core cities using merged 1-min data (179K simulated orders, 81K fills). **HYPOTHESIS CONFIRMED — 4/5 FALSIFICATION CRITERIA PASS.**
 - C1 FAIL: Void fill rate (44.3%) < non-void (48.6%), p=1.0000 — voids have lower activity

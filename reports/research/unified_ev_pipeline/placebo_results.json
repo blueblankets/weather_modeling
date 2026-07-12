@@ -1,0 +1,22 @@
+{
+  "random_outcomes": {
+    "actual_pnl": 118.66,
+    "mean_null_pnl": 103.01,
+    "std_null_pnl": 10.99,
+    "p_value": 0.072,
+    "passes": false
+  },
+  "reversed_signals": {
+    "actual_pnl": 118.66,
+    "reversed_pnl": -304.66,
+    "passes": true
+  },
+  "shuffled_labels": {
+    "actual_pnl": 118.66,
+    "mean_null_pnl": 118.66,
+    "std_null_pnl": 0.0,
+    "p_value": 0.0,
+    "passes": true
+  },
+  "all_placebos_pass": false
+}

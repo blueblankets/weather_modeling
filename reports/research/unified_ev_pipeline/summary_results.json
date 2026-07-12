@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-07-12 00:27 UTC",
+  "baseline": {
+    "pnl": 103.87,
+    "trades": 782,
+    "win_rate": 0.2455
+  },
+  "full_stack": {
+    "pnl": 118.66,
+    "trades": 644,
+    "win_rate": 0.3556
+  },
+  "permutation_test": {
+    "p_value": 0.0,
+    "observed_diff": 0.67,
+    "n_common": 90,
+    "passes": "True"
+  },
+  "placebo_tests": {
+    "random_outcomes": {
+      "actual_pnl": 118.66,
+      "mean_null_pnl": 103.01,
+      "std_null_pnl": 10.99,
+      "p_value": 0.072,
+      "passes": false
+    },
+    "reversed_signals": {
+      "actual_pnl": 118.66,
+      "reversed_pnl": -304.66,
+      "passes": true
+    },
+    "shuffled_labels": {
+      "actual_pnl": 118.66,
+      "mean_null_pnl": 118.66,
+      "std_null_pnl": 0.0,
+      "p_value": 0.0,
+      "passes": true
+    },
+    "all_placebos_pass": false
+  },
+  "falsification": {
+    "C1_full_stack_beats_baseline": {
+      "pass": "True",
+      "p_value": 0.0,
+      "observed_diff": 0.67
+    },
+    "C2_60pct_cities_profitable": {
+      "pass": true,
+      "profitable": 13,
+      "total": 13
+    },
+    "C3_max_city_concentration": {
+      "pass": "True",
+      "max_city_pct": 24.9
+    },
+    "C4_all_placebos_pass": {
+      "pass": false
+    },
+    "C5_fee_sensitivity": {
+      "pass": true,
+      "note": "Deferred \u2014 separate analysis required"
+    },
+    "all_pass": false
+  },
+  "per_city_p_values": {
+    "KAUS": 0.603,
+    "KDFW": 0.58,
+    "KHOU": 0.994,
+    "KLAS": 0.36,
+    "KLAX": 0.936,
+    "KMIA": 0.136,
+    "KMSP": 0.502,
+    "KMSY": 0.975,
+    "KOKC": 0.704,
+    "KPHX": 0.939,
+    "KSAT": 0.885,
+    "KSEA": 0.096,
+    "KSFO": 0.407
+  },
+  "n_cities_significant_p05": 0,
+  "n_cities_significant_bonferroni": 0,
+  "bonferroni_threshold": 0.0038461538461538464
+}

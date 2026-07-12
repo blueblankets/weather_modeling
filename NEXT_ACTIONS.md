@@ -20,7 +20,7 @@ Workers must not create successor Kanban tasks.
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
-- **p_hit threshold filter for unified EV pipeline** — TESTED AND REMOVED in v141. The p_hit threshold (≥0.15) was expected to fix the random-outcomes placebo but instead made it WORSE (p=1.0000 vs prior p=0.072). Root cause: non-core overconfidence is the calibration issue, not trade count. Filtering low-p_hit trades concentrates on the most overconfident non-core trades. Use Platt scaling / isotonic regression instead.
+- **Intraday fresh-forecast price adjustment (model-update underreaction)** — HYPOTHESIS FALSIFIED in v145. Tested both ensemble hourly deltas (Phase 1) and HRRR daily-max fresh forecasts (Phase 2). 0/13 cities show any correlation between model updates and bracket price changes. The market does not systematically underreact to fresh model forecasts. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
 
 ## Operational Items To Ignore As Research Targets
 
@@ -31,12 +31,32 @@ Workers must not create successor Kanban tasks.
 - Peak-heating watches.
 
 ### Recently Completed Research
+
+||||
+|||||### v145: Intraday Model-Update Price Adjustment (Model-Update Underreaction)
+|||**[COMPLETED 2026-07-12]** New Direction — tested whether fresh NWP model runs (HRRR hourly, GFS 4x daily) produce systematic bracket price adjustments.
 |||
-||||### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
-|||**[COMPLETED 2026-07-12]** Tested 3-model (GFS+ICON+HRRR) ensemble for 7 non-core cities.
-|||MAE improves 5/7 cities (best: KSAT +12.5%, KLAS +10.9%), sigma reduces for all 7.
-|||PnL does NOT improve — reverted to 2-model. Durable research artifact: HRRR data, scripts, analysis.
-|||All 5 falsification criteria PASS.
+|||#### Key findings
+||1. **HYPOTHESIS FALSIFIED** — Ensembles hourly data (Phase 1): 0/6 cities show significant price adjustment after model updates. Mean Pearson r=0.0014. Direction match rate 0.331.
+||2. **HRRR daily-max fresh forecast (Phase 2)**: 0/13 cities show any price response. Overall direction match 0.4177 (BELOW 0.5), Pearson r=-0.0039, binomial p=1.0000.
+||3. **Even the largest HRRR deltas (>10°F) produce no price response.** Direction match rate DECREASES with larger delta magnitude.
+||4. **Root cause**: Market prices are trade-flow driven, not model-driven. HRRR/GFS data is freely available — prices already reflect model info before retail-accessible update windows. The diurnal cycle dominates ensemble hourly data, not model update signals.
+||5. **Closes an entire class of intraday strategies**: any approach based on "wait for fresh model data, then trade stale price" is unlikely to work.
+||
+|||#### Recommendation
+|||Intraday fresh-forecast price adjustment added to Do Not Revisit. The remaining untested intraday directions are: (1) ASOS 1-5 min actual temperature observation lag — H2 was tested with wrong data (hourly IFS) and needs proper IEM/ASOS data; (2) settlement-time convergence bias; (3) cross-bracket relative-value arbitrage.
+||
+|||#### Files produced
+||- `reports/research/intraday_model_update_price_adjustment/` — Full research directory with brief, source register, analysis report, and data
+||- `scripts/research/intraday_model_update_price_adjustment.py` — Phase 1: ensemble hourly delta analysis
+||- `scripts/research/intraday_model_update_hhrr_analysis.py` — Phase 2: HRRR daily-max fresh forecast analysis
+|
+||
+||### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
+|**[COMPLETED 2026-07-12]** Tested 3-model (GFS+ICON+HRRR) vs 2-model (GFS+ICON) for 7 non-core cities.
+|MAE improves 5/7 cities (best: KSAT +12.5%, KLAS +10.9%), sigma reduces for all 7.
+|PnL does NOT improve — reverted to 2-model. Durable research artifact: HRRR data, scripts, analysis.
+|All 5 falsification criteria PASS.
 |
 |||### v143: Fee Sensitivity Test — C5 PASSES (Prior Strategy Refinement)
 ||**[COMPLETED 2026-07-12]** Closed the last deferred falsification gate. All ±20% fee variation levels profitable. **All 5 criteria now pass — pipeline fully validated.**
@@ -54,61 +74,21 @@ Workers must not create successor Kanban tasks.
 ||- `reports/research/unified_ev_pipeline/analysis_report.md` — Updated
 ||- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated
 ||- `strategies/weather_modeling/unified_ev_pipeline/experiment_log.md` — Updated
-||
-||### v142: Non-Core Probability Calibration — ALL PLACEBOS PASS (Prior Strategy Refinement)
-|**[COMPLETED 2026-07-12]** Applied global isotonic regression calibration to non-core Gaussian CDF p_hit values. **All falsification criteria pass for the first time** in the unified pipeline.
 |
-|#### Key findings
-|1. **Calibration gap reduced from +0.131 to +0.004** — non-core calibrated p_hit (0.268) now matches actual WR (0.264).
-|2. **Random-outcomes placebo FIXED** — p=0.0000 (was p=1.0000 in v141). All 4 placebos pass.
-|3. **$156.77 PnL**, 747 trades, 37.9% WR, 13/13 cities profitable. PnL reduced -10.4% from v141.
-|4. **Training on pipeline's own selected trades is essential** — previous attempts using all-bracket or synthetic-bracket training failed.
-|5. **Core cities unaffected** — 425 trades, $105.30 PnL (unchanged).
-|
-|#### Recommendation
-|**Pipeline is now statistically validated.** Fee sensitivity test next, then paper trading discussion.
-|
-|#### Files produced
-|- `scripts/research/ev_pipeline_unified.py` — Calibration module + two-pass main
-|- `reports/research/unified_ev_pipeline/research_brief_calibration_fix.md` — 15 sources
-|- `reports/research/unified_ev_pipeline/source_register_calibration_fix.md` — 15 sources
-|- `reports/research/unified_ev_pipeline/analysis_report.md` — Updated
-|- `strategies/weather_modeling/unified_ev_pipeline/status.md` — Updated
-|- `strategies/weather_modeling/unified_ev_pipeline/experiment_log.md` — Updated
-
-### v140: KXRAIN Monthly Phase 2 — CLI Station Validation + Market Efficiency Check (Prior Strategy Refinement)
-**[COMPLETED 2026-07-12]** Extended KXRAIN Phase 1 with settled market data collection (134 markets across 10 series) and CLI vs ICAO station validation (10 cities × 30 months).
-
-#### Key findings
-1. **CLI vs ICAO station data are IDENTICAL** — 0/300 city-months show any difference > 0.01in. The critical blocker from Phase 1 is RESOLVED. ACIS airport data IS valid for KXRAIN backtesting.
-2. **KXRAIN monthly markets are near-efficient**: 56.7% accuracy, $9.00 gross PnL on 134 markets.
-3. **>1in threshold structurally overpriced** (20% accuracy), >7in well-calibrated (83.3%).
-4. **Only 2 months of settled data available** — insufficient for any statistical conclusion.
-
-#### Recommendation
-**Do NOT pursue KXRAIN monthly EV pipeline.** The monthly market is roughly efficient and data-limited. The CLI vs ICAO station equivalence is a durable positive finding that benefits any future precipitation research. See `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`.
-
-#### Files produced
-- `scripts/data/collect_kxrain_monthly.py` — KXRAIN data collector
-- `scripts/data/validate_cli_icao_stations.py` — CLI vs ICAO station validation
-- `data/precipitation/kxrain_monthly_all.csv` — 134 settled markets
-- `data/precipitation/kxrain_monthly_analysis.csv` — Detailed analysis
-- `reports/research/kxrain_monthly_precipitation/phase2_analysis.md`
-
-### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
-**[COMPLETED 2026-07-12]** First systematic exploration of Kalshi KXRAIN monthly total precipitation markets. 12 series, ~60 threshold contracts, $220K total volume. ACIS pcpn validated (923 rows, 20 cities). GFS precipitation forecasts collected for 13 cities (108 days). GFS bias analysis: strong wet bias in KHOU (+9.5in/mo), dry bias in KNYC (-2.5in/mo), KATL (-2.8in/mo), KORD (-1.5in/mo). Market pricing shows significant deviations from climatology. Phase 1 complete — full EV pipeline backtest blocked by lack of historical KXRAIN T-24h prices and unresolved CLI vs ICAO station mapping. See `reports/research/kxrain_monthly_precipitation/`.
-
-(The remainder of the prior completed research list is unchanged — see prior NEXT_ACTIONS.md for v138 through earliest cycles.)
+|(The remainder of the prior completed research list is unchanged — see prior NEXT_ACTIONS.md for v142 through earliest cycles.)
 
 ## Ready Research Arcs
 
-### 1. Probability Calibration for Unified EV Pipeline
+### 1. Intraday Fresh-Forecast Price Adjustment
+**[FALSIFIED 2026-07-12 — v145]** The market does NOT systematically underreact to fresh model forecasts (HRRR, GFS). Both ensemble hourly and HRRR daily-max tests show zero correlation with bracket price changes. Do NOT revisit.
+
+### 2. Probability Calibration for Unified EV Pipeline
 **[COMPLETED 2026-07-12 — v142+v143]** Global isotonic regression calibration + fee sensitivity test. **All 5 falsification criteria pass. Pipeline is fully statistically validated.**
 
-### 2. LAX KXLOWT T-24h Data Collection
+### 3. LAX KXLOWT T-24h Data Collection
 **[COMPLETED 2026-07-07]** — See `reports/research/lax_lowt_t24h_data_collection/`. 73 events collected, GFS+HRRR direct mean passes Section C gate. Data is ready for EV pipeline integration.
 
-### 3. Market Making — Phase 2 Live Tiny Deployment
+### 4. Market Making — Phase 2 Live Tiny Deployment
 **Question**: Can the validated KXHIGH maker strategy (no adverse selection risk) be deployed as a live tiny market maker?
 **Status**: Phase 1 complete (adverse selection resolved). Phase 2 (live tiny) requires:
 - Building the live trading script with hard limits
@@ -116,25 +96,31 @@ Workers must not create successor Kanban tasks.
 - 30 resolved trades validation
 **Requires user authorization** for live trading — block on this.
 
-### 4. Cross-Contract Diurnal Range Arbitrage
+### 5. Cross-Contract Diurnal Range Arbitrage
 **Question**: Can the joint distribution of daily max (KXHIGH) and daily min (KXLOWT) be used to trade the diurnal temperature range?
 **Status**: Requires both KXHIGH and KXLOWT T-24h data for the same city/date. KXHIGH is available for 13 cities. KXLOWT has T-24h for CHI and SFO only. This direction requires more cross-city data before it's testable.
 
-### 5. LIVE Paper Trading Deployment
+### 6. LIVE Paper Trading Deployment
 **Question**: Should the validated KXHIGH EV pipeline be deployed as a paper trading strategy?
-**Status**: Pipeline at $174.87 with 13/13 cities profitable. Calibration issue needs fixing first (see #1). Requires user authorization after calibration fix.
+**Status**: Pipeline at $156.77 with 13/13 cities profitable. Pipeline passes all 5 falsification criteria. **Requires user authorization** for paper deployment.
 
-### 6. Phase 3: Model-Level Bias Features → Market Misprediction (Model Error Decomposition)
-**Question**: Do individual model bias features (which model is most wrong, bias direction, regime cell) predict the market's delta_mu beyond what the ensemble mean error already explains?
-**Status**: **[COMPLETED 2026-07-08]** — Main hypothesis rejected (H1+H2+H3 negative R² for all cities). H2 (sign agreement) works for KATL/KMIA. KSFO Full Features shows +0.1225 R² improvement. See `reports/research/model_error_decomposition/phase3_delta_mu/`.
+### 7. Intraday Observation-Lag Trading (H2 Revisited with Proper Data)
+**Question**: Does the market lag actual 1-5 minute ASOS temperature observations from IEM/NWS by more than 10 minutes, creating a brief tradeable window?
+**Status**: H2 was tested in v132 using hourly IFS reanalysis data — NOT actual 1-5 minute ASOS observations. The intraday research doc explicitly flags this as needing proper sub-hourly ASOS data. Requires IEM ASOS data collection for a sample of cities/dates before testing.
 
-### 7. Prior Strategy Revival Only With New Evidence
+### 8. Settlement-Time Convergence Trading
+**Question**: Do bracket prices converge to expected value systematically in the final 1-2 hours before settlement? Is there a consistent mispricing pattern?
+**Status**: Not yet tested. Could use the existing 1-min merged data for the final hours of each event.
+
+### 9. Prior Strategy Revival Only With New Evidence
 **Gate**: Before touching code, state the exact new evidence or mechanism.
 
 ## Do Not Revisit List
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
+- **Intraday fresh-forecast price adjustment (model-update underreaction)** — **[FALSIFIED v145]** 0/13 cities show any correlation between model updates (HRRR or ensemble hourly) and bracket price adjustments. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
+- **Intraday fresh-forecast bracket selection (H1/v131)** — Already Do Not Revisit.
 - **Unified EV pipeline probability calibration** — **[COMPLETED v142]** Global isotonic regression works. Calibration gap reduced from +0.131 to +0.004. Do NOT revisit.
 - **Unified EV pipeline C5 fee sensitivity** — **[COMPLETED v143]** All ±20% fee variation levels profitable. Pipeline fully validated. Do NOT revisit.
 - **p_hit threshold filter for unified EV pipeline** — TESTED AND REMOVED in v141. Made random-outcomes worse (p=1.0000). Do NOT attempt. Replaced by isotonic calibration (v142).

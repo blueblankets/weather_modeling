@@ -1,5 +1,31 @@
 # Experiment Log — Unified EV Pipeline
 
+## v145: Intraday Model-Update Price Adjustment — FALSIFIED (2026-07-12)
+
+**Mode**: New Direction
+**Script**: `scripts/research/intraday_model_update_price_adjustment.py`, `scripts/research/intraday_model_update_hhrr_analysis.py`
+
+### Changes
+1. Created `scripts/research/intraday_model_update_price_adjustment.py` — Phase 1: ensemble hourly delta analysis using 1-min merged data (GFS/ICON seamless deltas vs bracket midpoint forward deltas, GFS update-hour event studies)
+2. Created `scripts/research/intraday_model_update_hhrr_analysis.py` — Phase 2: HRRR daily-max fresh forecast analysis using backfill data (12,454 aligned events across 13 core cities, Apr 2 - May 29 2026)
+3. Created `reports/research/intraday_model_update_price_adjustment/` — Research brief (20 sources), source register (20 sources), analysis report, CSV outputs
+
+### Results
+1. **Phase 1: Ensemble hourly deltas** — Mean Pearson r=0.0014. 0/6 cities show significant price adjustment after GFS update hours. Direction match rate 0.331 (prices move AGAINST model delta).
+2. **Phase 2: HRRR daily-max fresh forecasts** — 0/13 cities show any price response. Overall direction match rate 0.4177 (below 0.5 = anti-correlated). Pearson r=-0.0039 (p=0.664). Pooled binomial: 5139/12302 matches, p=1.0000.
+3. **Even largest HRRR deltas (>10°F) produce zero price response.** Direction match rate DECREASES with larger delta magnitude (from 0.448 for 0-1°F to 0.391 for >10°F).
+4. **All 5 falsification criteria FAIL** — hypothesis ROBUSTLY FALSIFIED.
+
+### Root Cause
+- Market prices are trade-flow driven, not model-driven
+- HRRR/GFS/NBM data are freely available — no informational advantage to be had from reading the same data everyone has
+- Ensemble hourly data tracks the diurnal temperature cycle, not model update signals
+- Bracket prices are discrete — a 3°F model shift may not cross any bracket threshold's probability boundary
+- The T-24h ensemble already captures all information in GFS/ICON; HRRR deviations are correctly ignored as overconfident short-range noise
+
+### Recommendation
+Intraday fresh-forecast price adjustment added to Do Not Revisit. This closes an entire class of intraday strategies.
+
 ## v144: HRRR Integration for Non-Core KXHIGH Cities (2026-07-12)
 
 **Mode**: New Direction

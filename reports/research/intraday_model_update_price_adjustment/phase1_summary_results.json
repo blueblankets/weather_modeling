@@ -1,0 +1,73 @@
+{
+  "cities_tested": [
+    "KLAX",
+    "KMIA",
+    "KNYC",
+    "KDEN",
+    "KPHL",
+    "KORD"
+  ],
+  "n_cities": 6,
+  "per_city": {
+    "KLAX": {
+      "correlation_r": 0.0022108802926190667,
+      "correlation_p": 0.7760236709975518,
+      "correlation_n": 16562,
+      "event_study_pre_vs_post_p": 0.046398836753089825,
+      "block_test_pre_vs_post_p": 0.043629063980202186,
+      "block_test_post_nonzero_p": 0.4296313560179461,
+      "block_test_n": 3256,
+      "direction_match": 0.3544382371198014
+    },
+    "KMIA": {
+      "correlation_r": 0.0016934370431371253,
+      "correlation_p": 0.8329313209032874,
+      "correlation_n": 15519,
+      "event_study_pre_vs_post_p": 0.7869841825393871,
+      "block_test_pre_vs_post_p": 0.7928314113646994,
+      "block_test_post_nonzero_p": 0.7974963897671372,
+      "block_test_n": 3252,
+      "direction_match": 0.3198632266086416
+    },
+    "KNYC": {
+      "correlation_r": -0.004818631282200151,
+      "correlation_p": 0.5395365803653996,
+      "correlation_n": 16213,
+      "event_study_pre_vs_post_p": 0.0745071765919159,
+      "block_test_pre_vs_post_p": 0.07466367067601126,
+      "block_test_post_nonzero_p": 0.6741243903871439,
+      "block_test_n": 3254,
+      "direction_match": 0.32008692952499224
+    },
+    "KDEN": {
+      "correlation_r": 0.002603956565427509,
+      "correlation_p": 0.7254152010619525,
+      "correlation_n": 18196,
+      "event_study_pre_vs_post_p": 0.056923742170547915,
+      "block_test_pre_vs_post_p": 0.057133631809805185,
+      "block_test_post_nonzero_p": 0.9586005225608037,
+      "block_test_n": 3237,
+      "direction_match": 0.33270852858481725
+    },
+    "KPHL": {
+      "correlation_r": 0.003360766973949206,
+      "correlation_p": 0.6731948000173233,
+      "correlation_n": 15752,
+      "event_study_pre_vs_post_p": 0.04279735047081545,
+      "block_test_pre_vs_post_p": 0.05086356696156224,
+      "block_test_post_nonzero_p": 0.9805330636315186,
+      "block_test_n": 3170,
+      "direction_match": 0.3194134523430029
+    },
+    "KORD": {
+      "correlation_r": 0.0035264719080037484,
+      "correlation_p": 0.6524690769774548,
+      "correlation_n": 16310,
+      "event_study_pre_vs_post_p": 0.3412883849827755,
+      "block_test_pre_vs_post_p": 0.34669904212715663,
+      "block_test_post_nonzero_p": 0.7435117965187426,
+      "block_test_n": 3263,
+      "direction_match": 0.34138037759207673
+    }
+  }
+}

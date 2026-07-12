@@ -23,11 +23,12 @@ OOS + mix-and-match + placebos + fee sensitivity).
 
 ### Status
 - [x] H1: Fresh model forecasts (v131 — HYPOTHESIS NOT CONFIRMED, ensemble averaging dilutes freshness advantage)
-- [x] H2: METAR observation-based spike trading (v132 — HYPOTHESIS FALSIFIED, market already prices near-observation brackets efficiently)
+- [x] H2: METAR observation-based spike trading (v132 — HYPOTHESIS FALSIFIED, but tested with hourly IFS data NOT actual 1-5 min ASOS)
 - [x] H3: ML on streaming features (v133 — HYPOTHESIS FALSIFIED, streaming obs less informative than T-24h ensemble)
 - [x] H4: Information-void market making (v134 — HYPOTHESIS CONFIRMED, 4/5 criteria pass, but does NOT solve intraday EV extension)
+- [x] H5: Intraday model-update price adjustment (v145 — HYPOTHESIS FALSIFIED, 0/13 cities show any price response to fresh HRRR or ensemble hourly deltas)
 
-**H1-H3 rejected, H4 confirmed as orthogonal MM optimization (does not extend EV to intraday). The intraday EV extension problem remains unsolved.**
+**H1, H3, H5 rejected. H2 tested with wrong data (needs proper ASOS). H4 confirmed as orthogonal MM optimization. The intraday EV extension problem remains unsolved.**
 
 ---
 
@@ -80,10 +81,11 @@ documented in prior research briefs.)
 
 ### Intraday Trading
 - [x] H1 fresh forecasts tested and validated or rejected — v131: HYPOTHESIS NOT CONFIRMED (ensemble averaging dilutes freshness)
-- [x] H2 METAR spike trading tested and validated or rejected — v132: HYPOTHESIS FALSIFIED (market prices near-observation brackets efficiently)
+- [x] H2 METAR spike trading tested and validated or rejected — v132: HYPOTHESIS FALSIFIED (but used hourly IFS, not 1-5 min ASOS — needs re-test)
 - [x] H3 ML on streaming features tested and validated or rejected — v133: HYPOTHESIS FALSIFIED (streaming obs less informative than T-24h ensemble)
 - [x] H4 information-void market making tested — v134: HYPOTHESIS CONFIRMED (4/5 pass, MM optimization, does not extend EV to intraday)
-- [ ] At least one intraday approach passes all validation gates **— H1-H3 REJECTED, H4 CONFIRMED but MM-only, not EV extension**
+- [x] H5 model-update price adjustment tested — v145: HYPOTHESIS FALSIFIED (0/13 cities respond to fresh HRRR or hourly ensemble deltas)
+- [ ] At least one intraday approach passes all validation gates **— H1-H3 REJECTED (H2 needs proper data), H4 MM-only, H5 FALSIFIED**
 
 ### Weather Modeling (T-24h)
 - [x] HRRR integration: 13/13 cities pass Section C gate

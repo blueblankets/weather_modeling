@@ -1,0 +1,150 @@
+{
+  "cities_tested": [
+    "KATL",
+    "KBOS",
+    "KDCA",
+    "KDEN",
+    "KHOU",
+    "KLAX",
+    "KMIA",
+    "KNYC",
+    "KORD",
+    "KPHL",
+    "KPHX",
+    "KSEA",
+    "KSFO"
+  ],
+  "n_cities": 13,
+  "per_city": {
+    "KATL": {
+      "n_events": 992,
+      "direction_match_rate": 0.41062308478038817,
+      "p_binom": 0.9999999914890532,
+      "match_significant": "no",
+      "pearson_r": -0.01033421853412858,
+      "pearson_p": 0.7467386835129569,
+      "regression_coef": -0.00026113599183080245,
+      "regression_r2": 0.00010679607271135705
+    },
+    "KBOS": {
+      "n_events": 1174,
+      "direction_match_rate": 0.40154772141014616,
+      "p_binom": 0.9999999999933861,
+      "match_significant": "no",
+      "pearson_r": -0.0023219434495227414,
+      "pearson_p": 0.9369533250335556,
+      "regression_coef": -5.023298224010802e-05,
+      "regression_r2": 5.391421382783257e-06
+    },
+    "KDCA": {
+      "n_events": 1009,
+      "direction_match_rate": 0.41140529531568226,
+      "p_binom": 0.999999989217085,
+      "match_significant": "no",
+      "pearson_r": -0.005251361542890682,
+      "pearson_p": 0.8694534020109903,
+      "regression_coef": -0.00011766748832185974,
+      "regression_r2": 2.757679805420743e-05
+    },
+    "KDEN": {
+      "n_events": 846,
+      "direction_match_rate": 0.45323741007194246,
+      "p_binom": 0.9969029366504663,
+      "match_significant": "no",
+      "pearson_r": 0.006451796244117609,
+      "pearson_p": 0.8524100345578842,
+      "regression_coef": 0.0001184475709305054,
+      "regression_r2": 4.162567477550283e-05
+    },
+    "KHOU": {
+      "n_events": 899,
+      "direction_match_rate": 0.40660592255125283,
+      "p_binom": 0.9999999882844257,
+      "match_significant": "no",
+      "pearson_r": 0.005995332669310712,
+      "pearson_p": 0.8591968751946211,
+      "regression_coef": 0.0001580543858099224,
+      "regression_r2": 3.594401381590284e-05
+    },
+    "KLAX": {
+      "n_events": 956,
+      "direction_match_rate": 0.44339622641509435,
+      "p_binom": 0.9997942159736644,
+      "match_significant": "no",
+      "pearson_r": -0.003805690611035472,
+      "pearson_p": 0.906549214260647,
+      "regression_coef": -0.00010134517815222736,
+      "regression_r2": 1.4483281027266592e-05
+    },
+    "KMIA": {
+      "n_events": 917,
+      "direction_match_rate": 0.36443468715697036,
+      "p_binom": 0.9999999999999999,
+      "match_significant": "no",
+      "pearson_r": -0.006013363543867825,
+      "pearson_p": 0.8561694272050581,
+      "regression_coef": -0.00020137988390353577,
+      "regression_r2": 3.616054111066358e-05
+    },
+    "KNYC": {
+      "n_events": 1100,
+      "direction_match_rate": 0.39526411657559196,
+      "p_binom": 0.999999999998691,
+      "match_significant": "no",
+      "pearson_r": -0.0014140980177107657,
+      "pearson_p": 0.9626691855839811,
+      "regression_coef": -2.9160306728253435e-05,
+      "regression_r2": 1.999673203689767e-06
+    },
+    "KORD": {
+      "n_events": 1179,
+      "direction_match_rate": 0.4190800681431005,
+      "p_binom": 0.9999999884107823,
+      "match_significant": "no",
+      "pearson_r": -0.012248734667426039,
+      "pearson_p": 0.6750294738382591,
+      "regression_coef": -0.0002485792608485825,
+      "regression_r2": 0.00015003150095305173
+    },
+    "KPHL": {
+      "n_events": 1021,
+      "direction_match_rate": 0.385,
+      "p_binom": 0.9999999999998911,
+      "match_significant": "no",
+      "pearson_r": -0.006121795532836665,
+      "pearson_p": 0.8466865467798776,
+      "regression_coef": -0.00014287444663309642,
+      "regression_r2": 3.7476380545742316e-05
+    },
+    "KPHX": {
+      "n_events": 614,
+      "direction_match_rate": 0.45757071547420963,
+      "p_binom": 0.9830876686141355,
+      "match_significant": "no",
+      "pearson_r": 0.0005666516304397942,
+      "pearson_p": 0.9889395070745448,
+      "regression_coef": 2.780015949574542e-05,
+      "regression_r2": 3.21094070221406e-07
+    },
+    "KSEA": {
+      "n_events": 869,
+      "direction_match_rate": 0.4511627906976744,
+      "p_binom": 0.9981375282390089,
+      "match_significant": "no",
+      "pearson_r": 0.001422737114685886,
+      "pearson_p": 0.9667680044326739,
+      "regression_coef": 2.9136769166749874e-05,
+      "regression_r2": 2.0241808973420206e-06
+    },
+    "KSFO": {
+      "n_events": 878,
+      "direction_match_rate": 0.4631336405529954,
+      "p_binom": 0.9863452196734562,
+      "match_significant": "no",
+      "pearson_r": -0.013971606296322924,
+      "pearson_p": 0.6810313907766629,
+      "regression_coef": -0.00047839338699733535,
+      "regression_r2": 0.00019520578249954124
+    }
+  }
+}

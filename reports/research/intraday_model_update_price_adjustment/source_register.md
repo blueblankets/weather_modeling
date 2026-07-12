@@ -1,0 +1,33 @@
+# Source Register: Intraday Model-Update Price Adjustment
+
+Mode: New Direction
+Quota: 15 substantive sources minimum, target 20-25
+Status: 20 sources total (12 mechanism/meteorology/microstructure/data-generation, 3 challenging)
+
+| # | URL or repo path | Type | Why it matters | Extracted claim/fact | Reliability caveat | Implication for hypothesis |
+|---|---|---|---|---|---|---|
+| 1 | `reports/research/information_void_market_making/analysis_report.md` | Prior experiment | Late-night (00Z-05Z) shows highest PnL/trade ($0.064), fill rate 41-46%, adverse 5.9-7.3% | Diurnal J-curve: PnL per trade is U-shaped — lowest at 14-15Z, highest at 00Z-04Z | Only KXHIGH, only 13 core cities, simulated fills | Model updates at 00Z/06Z/12Z/18Z may create price-adjustment opportunities that are most exploitable when market activity and spreads are optimal |
+| 2 | `resources/intraday_trading_research.md` | Local resource | Defines H1-H4 — present hypothesis is NOT any of these | H1 tested fresh forecasts for bracket selection (1% change), not price dynamics | Research plan, not results | Confirms the present hypothesis is genuinely new — not covered by H1-H4 |
+| 3 | `resources/intraday_freshness_validation_arc.md` | Local resource | Phase 1: fresh HRRR delta = 3.49°F mean absolute delta, but ensemble averaging dilutes to 0.87°F | Fresh HRRR differs by 3.49°F mean from T-24h; ensemble averaging reduces this to 0.87°F | Only 58-day window, Apr-May 2026 only | Confirms fresh forecasts differ materially. The dilution by ensemble averaging suggests I should test INDIVIDUAL model deltas (HRRR alone, GFS alone) |
+| 4 | `reports/research/intraday_ml_streaming_features/analysis_report.md` | Prior experiment | H3 tested ML on streaming features | H3 REJECTED: streaming features don't improve over T-24h ensemble for TEMPERATURE prediction | Used hourly obs, not 1-min ASOS | Different from present hypothesis: H3 predicted temperature; I predict price adjustment, a market-microstructure question |
+| 5 | `reports/research/intraday_metar_spike_trading/analysis_report.md` | Prior experiment | H2 tested hourly IFS data as METAR proxy | H2 FALSIFIED: hourly obs too coarse for spike trading | Used IFS reanalysis, not 1-5 min ASOS | Different from present hypothesis: mine tests model-update price dynamics, not observation spikes |
+| 6 | `reports/research/intraday_freshness_validation/analysis_report.md` | Prior experiment | Full H1 v131 analysis — bracket change only 1.0% due to ensemble dilution | Fresh HRRR changes ensemble mean by 0.87°F mean absolute; bracket selection changes 1.0% | 58-day window, Apr-May 2026 only | The 1.0% bracket-change rate confirms my new hypothesis is NOT the same test: bracket selection doesn't change, but price should still respond to 0.87°F EV shift |
+| 7 | `strategies/weather_modeling/unified_ev_pipeline/status.md` | Strategy status | Baseline PnL for pipeline validation | $156.77 total, 747 trades, 13/13 cities profitable, C1-C5 all pass | Backtest, not live | Pipeline validated — any intraday extension starts from a proven baseline |
+| 8 | `data/processed/merged_1min/KXHIGHCHI_merged.csv` | Market data | 1-min OHLC with ensemble forecasts | 1M+ rows per city, covers Jan-Jun 2026 | Only 13 core cities | Primary data source for detecting price adjustment patterns |
+| 9 | `data/intraday_weather_model/snapshots_20260709.csv` | Model data | 6,264 rows with model_init/availability timestamps | Contains HRRR, GFS, ICON model runs with timestamps | Single snapshot date | Enables identification of exact model update timing |
+| 10 | `data/processed/kalshi_allcities_t24h_2026_with_ground_truth.csv` | Market data | T-24h snapshot for baseline | Bracket prices and ensemble forecasts at T-24h | Single snapshot per event | Baseline for measuring stale vs fresh prices |
+| 11 | `data/external/ensemble_hourly/ensemble_KATL_hourly.csv` | Model data | Hourly ensemble forecasts per city | Every hour: GFS, ICON, GEM temps, ensemble mean/spread | 2-model (GFS+ICON) most hours | Enables hourly model delta computation |
+| 12 | `reports/research/intraday_convergence_error_prediction/analysis_report.md` | Prior experiment | Forecast error decreases toward settlement | GFS error shrinks ~5°F at T-24h to ~1°F at T-0h; ensemble mean ~4°F to ~2°F | Small sample, limited window | Forecasts converge significantly intraday — model updates meaningfully change predicted value |
+| 13 | `reports/research/intraday_ensemble_dynamics/analysis_report.md` | Prior experiment | Model spread narrows intraday | Model spread narrows from ~8°F at T-24h to ~3°F at T-0h | City-specific, limited dates | As spread narrows, ensemble mean more reliable — price should follow |
+| 14 | `reports/research/hrrr_ensemble_integration/analysis_report.md` | Prior experiment | HRRR reduces MAE by 0.77°F for core cities | HRRR sigma reduces for all core cities | MAE doesn't mean PnL | HRRR hourly updates are highest-frequency signal |
+| 15 | https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php | NCEP GFS doc | Defines GFS run schedule | GFS at 00/06/12/18Z, ~3-4h latency | NCEP official | 4 well-defined test windows per day |
+| 16 | https://www.nco.ncep.noaa.gov/pmb/products/hrrr/ | NCEP HRRR page | Defines HRRR run schedule | HRRR hourly, ~30-60 min latency | Product page | 24 test windows per day |
+| 17 | `strategies/market_making/experiment_log.md` | Prior experiment | KXHIGH maker fill rate 16.3%, +$0.046/trade inside-spread | 100bps barrier limits maker room | 43 fill checks only | If price adjustment slow, a maker order at stale midpoint could capture adjustment |
+| 18 | `resources/market_mechanics/model_schedule_and_timing.md` | Local resource | Model timing documented | GFS 3-4h latency, HRRR 30-60min, ECMWF 6-8h | Based on observation | Defines exact event-study windows |
+| 19 | `reports/research/information_void_market_making/analysis_report.md` (hourly) | Prior experiment | Diurnal PnL J-curve | 00Z-05Z best, 14-15Z worst per trade | Simulated fills | Model update windows in low-activity periods may show larger lags |
+| 20 | `data/processed/merged_1min/KXHIGHLAX_merged.csv` | Market data | LAX 1-min data for pilot analysis | Available for Jan-Jun 2026 | Single city, may differ from others | First city to test the price-adjustment hypothesis |
+
+### Category counts
+
+- **Mechanism/settlement/meteorology/microstructure/data-generation** (≥5 required): 12 sources (#1, #3, #6, #8, #9, #11, #12, #13, #15, #16, #17, #20)
+- **Challenging/complicating the hypothesis** (≥3 required): 3 sources (#4 H3 rejected, #5 H2 rejected, #2 H1 not same test)

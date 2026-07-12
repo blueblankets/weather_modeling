@@ -29,6 +29,14 @@ STATIONS = {
     "KSEA": {"sid": "KSEA icao", "city": "seattle", "name": "Seattle Airport"},
     "KBOS": {"sid": "KBOS icao", "city": "boston", "name": "Boston Airport"},
     "KPHL": {"sid": "KPHL icao", "city": "philadelphia", "name": "Philly Airport"},
+    # Non-core KXHIGH cities
+    "KAUS": {"sid": "KAUS icao", "city": "austin", "name": "Austin-Bergstrom Intl"},
+    "KDFW": {"sid": "KDFW icao", "city": "dallas", "name": "DFW Airport"},
+    "KLAS": {"sid": "KLAS icao", "city": "las_vegas", "name": "Harry Reid Intl (McCarran)"},
+    "KMSP": {"sid": "KMSP icao", "city": "minneapolis", "name": "Minneapolis-St Paul"},
+    "KMSY": {"sid": "KMSY icao", "city": "new_orleans", "name": "Louis Armstrong Intl"},
+    "KOKC": {"sid": "KOKC icao", "city": "oklahoma_city", "name": "Will Rogers World"},
+    "KSAT": {"sid": "KSAT icao", "city": "san_antonio", "name": "San Antonio Intl"},
 }
 
 

@@ -194,8 +194,8 @@ def load_noncore_hourly_data():
 def compute_noncore_daily_features(hourly_data, market_df):
     """Compute hourly-derived daily max from GFS+ICON for non-core cities.
 
-    Ground truth (actual_f) comes from the market data, not ACIS (no ACIS
-    files exist for non-core cities).
+    Ground truth (actual_f) comes from ACIS when available, falling back to
+    market actual_temp for dates not yet covered by ACIS.
     """
     daily = {}
     for icao, df_h in hourly_data.items():
@@ -206,19 +206,26 @@ def compute_noncore_daily_features(hourly_data, market_df):
         d["station"] = icao
         d["date"] = d["date"].astype(str)
 
-        # Merge actual temps from market data (the only source of ground truth
-        # for non-core cities)
-        city_name = NON_CORE_ICAO_TO_NAME.get(icao, icao)
-        mkt_temps = market_df[market_df["city"] == city_name][
-            ["event_date", "actual_temp"]
-        ].drop_duplicates(subset=["event_date"]).copy()
-        mkt_temps["date"] = mkt_temps["event_date"].astype(str)
-        mkt_temps = mkt_temps.rename(columns={"actual_temp": "actual_f"})
-
-        d = d.merge(mkt_temps[["date", "actual_f"]], on="date", how="left")
+        # Load ACIS ground truth for non-core cities (now available)
+        acis_path = ACIS_DIR / f"acis_{icao}_daily.csv"
+        if acis_path.exists():
+            acis = pd.read_csv(acis_path)
+            acis["date"] = acis["date"].astype(str)
+            acis = acis[["date", "maxt"]].rename(columns={"maxt": "actual_f"})
+            d = d.merge(acis, on="date", how="left")
+        else:
+            # Fallback: merge actual temps from market data
+            city_name = NON_CORE_ICAO_TO_NAME.get(icao, icao)
+            mkt_temps = market_df[market_df["city"] == city_name][
+                ["event_date", "actual_temp"]
+            ].drop_duplicates(subset=["event_date"]).copy()
+            mkt_temps["date"] = mkt_temps["event_date"].astype(str)
+            mkt_temps = mkt_temps.rename(columns={"actual_temp": "actual_f"})
+            d = d.merge(mkt_temps[["date", "actual_f"]], on="date", how="left")
 
         daily[icao] = d
-        print(f"  {icao}: {len(d)} daily rows ({d['actual_f'].notna().sum()} with actual temp)")
+        n_acis = d['actual_f'].notna().sum()
+        print(f"  {icao}: {len(d)} daily rows ({n_acis} with actual temp)")
     return daily
 
 

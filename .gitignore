@@ -39,3 +39,7 @@ Thumbs.db
 # Hermes temp files
 .hermes-tmp*/
 
+# Large data directories — not suitable for git
+data/intraday_weather_model_backfill/
+data/market_making/mm_sim_huge/
+data/market_candles/

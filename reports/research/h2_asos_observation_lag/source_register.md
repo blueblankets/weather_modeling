@@ -1,0 +1,43 @@
+# Source Register: H2 Revisited — ASOS 1-Minute Observation Lag
+
+## Quota
+- **Prior Strategy Refinement**: 8+ substantive sources minimum
+- **Mechanism/settlement/meteorology/microstructure/data-generation**: ≥5
+- **Challenging/complicating sources**: ≥3
+
+---
+
+| # | URL or repo path | Type | Why it matters | Extracted claim/fact | Reliability caveat | Implication for hypothesis |
+|---|---|---|---|---|---|---|
+| 1 | https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?help | API Doc | 1-minute ASOS data source for all 13 stations | ASOS 1-minute data available from NCEI archive for 917 US stations via IEM's API; supports station, vars, sts/ets, sample parameters | ~24h availability delay means data is not real-time; only backward-looking research | Primary ASOS data collection: station IDs are 3-letter ICAO codes (LAX, ORD, JFK, etc.), not K-prefixed. Use sample=1min for full resolution |
+| 2 | `data/processed/merged_1min/KXHIGHLAX_merged.csv` | Repo Data | 1-minute Kalshi candles with bid/ask/midpoint, trade volume, ensemble forecasts | ~1M rows per city; columns include candle_ts_utc, floor_strike, cap_strike, yes_bid_open, yes_ask_open, midpoint, trade_volume | Candle data is a snapshot summary, not order-book level; fill simulation is inferred | Primary Kalshi price data at minute-level resolution, directly comparable to ASOS 1-min data |
+| 3 | `reports/research/intraday_metar_spike_trading/analysis_report.md` | Repo Report | v132: H2 falsified with hourly IFS reanalysis as observation proxy | Key finding: "0/13 cities show delta > 5pp between empirical hit rate and market-implied probability." Market prices near-observation brackets efficiently at T-24h. | Used hourly IFS reanalysis (smooth, assimilated) — NOT raw 1-minute ASOS data. Key caveat from report: "Without intraday price data, we can only test the meteorological signal." | This test directly addresses the v132 gap: using actual 1-minute ASOS data AND 1-minute Kalshi candle data to test the microstructure (lag) question |
+| 4 | https://madis.ncep.noaa.gov/madis_OMO.shtml | Data Source | MADIS One-Minute ASOS — operational source for real-time 1-minute data | MADIS ingests ASOS 1-minute obs from NWS and distributes in near-real-time. Temp, dewpoint, wind, pressure, precipitation at 1-min resolution for ~900 US stations | MADIS requires agreement for full access; some stations have gaps | Establishes that 1-minute ASOS data is a real-time operational product, making the strategy live-deployable via a different data channel |
+| 5 | https://www.weather.gov/asos/ | NWS Doc | ASOS system specification and performance | ASOS temperature sensor: ±0.5°F accuracy, 1-minute sampling, 99.9% data availability; automated quality control flags suspect obs | System-wide specification; individual station calibration varies | Sensor accuracy (±0.5°F) is well below KXHIGH bracket spacing (1-2°F), so the observation signal is not noise-limited |
+| 6 | `reports/research/unified_ev_pipeline/analysis_report.md` | Repo Report | Full T-24h pipeline validation (v142-v143) | Pipeline passes all 5 falsification criteria: C1 paired perm p=0.0000, C2 13/13 cities, C3 max 19.2%, C4 all placebos pass, C5 all fee levels profitable. $156.77 PnL baseline. | T-24h only, no intraday component | The T-24h edge is robust and validated. Intraday extension remains the unsolved problem — this H2 retest is the highest-priority remaining approach |
+| 7 | https://doi.org/10.1175/JTECH-D-25-0124.1 | Academic Paper | ASOS vs COOP air temperature comparison (Aina & Brotzge, 2026, J. Atmos. Oceanic Tech.) | ASOS temperatures show diurnal bias of 0.2-0.8°F vs COOP reference; RMSE ~1.5°F depending on station maintenance | Single study, limited geography, pre-publication | ASOS minutely data has statistically significant biases at the sub-bracket level, which may add noise to the observation signal |
+| 8 | `reports/research/intraday_model_update_price_adjustment/analysis_report.md` | Repo Report | v145: model-update price adjustment falsified (New Direction) | 0/13 cities show any price response to fresh NWP model data (HRRR daily-max deltas >10°F produce zero price adjustment). Direction match rate 0.4177 (below 0.5). | Covers all 13 core cities, two independent phases (ensemble hourly + HRRR daily-max) | The market appears structurally non-reactive to new weather information. If it ignores 10°F model deltas, 1-2°F ASOS spikes may also produce no reaction |
+| 9 | https://github.com/akrherz/iem/blob/main/scripts/ingestors/asos_1minute/parse_ncei_asos1minute.py | Repo Code | IEM's ASOS 1-minute ingestion and parsing pipeline | IEM downloads NCEI's one-minute ASOS files (GZIP) and parses fixed-width fields; temperature stored in degrees F, missing values as -99 | Open-source code; transparency on data processing | The 1-minute data ingestion pipeline is well-documented; missing values and quality flags are preserved |
+| 10 | https://www.weather.gov/media/ajk/brochures/DiurnalTemperature.pdf | NWS Training | Diurnal temperature cycle training | Daily max occurs 2-4h after solar noon (14-16 local time in summer). Heating rates of 5-10°F/h possible in morning under clear skies. Coastal areas (LAX, SFO) heat more slowly (2-4°F/h). | Training material, not rigorous study | Morning heating window (14-18 UTC for East Coast, 17-21 UTC for West Coast) provides the strongest dT/dt signals for the observation-lag test |
+| 11 | `reports/research/settlement_time_convergence/analysis_report.md` | Repo Report | v146: mid-day convergence momentum (New Direction) | Market is 97% accurate at T-3h; T-9h momentum signal passes all C1-C5 criteria but per-trade edge is only 1.1¢ | 18 cities tested, 2,973 trades | The late-day convergence means observation signals are most valuable in the morning (12-18 UTC) when uncertainty is highest and dT/dt is strongest |
+| 12 | `resources/intraday_trading_research.md` | Repo Doc | Three-hypothesis intraday trading plan (H1/H2/H3) | H2 definition: "METAR observations — ASOS temp updates every 1-5 min. If actual temp at boundary, probability spikes before market prices it in." | Internal plan; not an external source | Defines the H2 hypothesis being retested; explicitly notes "v132 tested with wrong data (hourly IFS) and needs proper IEM/ASOS data before being abandoned" |
+
+### Challenging Sources
+
+| # | URL or repo path | Type | Extracted challenge | Why it complicates the hypothesis |
+|---|---|---|---|---|
+| C1 | `reports/research/intraday_model_update_price_adjustment/analysis_report.md` | Repo Report | v145: 0/13 cities show ANY price response to fresh HRRR daily-max forecasts with deltas >10°F. The market does not react to model updates. | If the market ignores 10°F forecast deltas, why would it react to 1-2°F actual observation spikes? The v145 finding suggests the KXHIGH market may be structurally price-inelastic to new weather information |
+| C2 | `reports/research/intraday_metar_spike_trading/analysis_report.md` | Repo Report | v132: market-implied probability (21.2%) ≈ empirical hit rate (19.7%) for near-observation brackets. The T-24h market already prices near-observation brackets correctly. | The mean |delta| of 3.0pp between market-implied and empirical probability shows the T-24h market is efficient for observation-conditional brackets. Even with 1-minute data, the intraday re-pricing may already be efficient |
+| C3 | Market microstructure constraint | Data limitation | The 1-minute merged candle data reflects snapshots; we don't have order book depth or actual trade-level fills. | Even if a price lag exists at the snapshot level, the bid/ask spread (100bps minimum on KXHIGH) + thin liquidity may prevent exploiting the edge at any meaningful size. A 1¢ edge on a 2¢ spread is not tradeable. |
+| C4 | https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?help | API Doc | The 1-minute ASOS data has a ~24-hour delay from the NCEI archive — NOT available in real-time. | This analysis is necessarily backward-looking. A live trading version would require a real-time data source (MADIS direct feed, SynopticLabs, or subscribing to NWS datastream). The research question (does a lag exist) is separable from the deployment question (can we get real-time data), but the deployment path is nontrivial. |
+
+### By Category
+
+| Category | Count | IDs |
+|---|---|---|
+| Total substantive | 12 | 1-12 |
+| Mechanism/meteorology/microstructure/data-generation | 7 | 1, 4, 5, 7, 9, 10, 12 |
+| Challenging/complicating | 4 | C1, C2, C3, C4 |
+| Repo artifacts | 6 | 2, 3, 6, 8, 11, 12 |
+| API/documentation | 4 | 1, 4, 5, 9 |
+| Academic/training | 2 | 7, 10 |

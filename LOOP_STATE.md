@@ -1,6 +1,6 @@
 ## Loop State
 
-**Date**: 2026-07-12 (v146: Mid-Day Convergence Momentum — STATISTICALLY SIGNIFICANT, SMALL EDGE)
+**Date**: 2026-07-12 (vH2-ASOS: H2 Revisited with 1-Minute ASOS — HYPOTHESIS FALSIFIED)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -12,33 +12,31 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Forecast assimilation collector (cron job, every 60m)
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved)
 
-||### Completed Work
-||||
-|||||### v145: Intraday Model-Update Price Adjustment (Model-Update Underreaction)
-||||**[COMPLETED 2026-07-12]** Tested whether fresh NWP model runs (HRRR hourly daily-max, GFS/ICON ensemble hourly) produce systematic bracket price adjustments.
-|||
-|||#### Key findings
-||1. **Phase 1 (ensemble hourly deltas)** — Mean Pearson r=0.0014. 0/6 cities show correlation. Mean direction match 0.331 (below 0.5 = anti-correlated).
-||2. **Phase 2 (HRRR daily-max fresh forecasts)** — 0/13 cities show price response. Overall direction match 0.4177. HRRR deltas >10°F produce zero price adjustment.
-||3. **The hypothesis is robustly FALSIFIED across all 13 core cities in both tests.**
-||4. **Root cause**: Market prices are driven by trade flow, not model revaluation. HRRR/GFS/NBM data are freely available — no informational advantage. Ensemble hourly data tracks the diurnal cycle, not model updates. Brackets are discrete — a 3°F model shift may not change the probability of crossing any threshold.
-||5. This closes an entire class of intraday strategies: "wait for fresh model data, then trade stale price."
-||
-|||#### Files produced
-||- `reports/research/intraday_model_update_price_adjustment/research_brief.md` — 20 sources
-||- `reports/research/intraday_model_update_price_adjustment/source_register.md` — 20 sources
-||- `reports/research/intraday_model_update_price_adjustment/analysis_report.md` — Full analysis
-||- `reports/research/intraday_model_update_price_adjustment/phase1_event_study_results.csv`
-||- `reports/research/intraday_model_update_price_adjustment/phase1_block_test_results.csv`
-||- `reports/research/intraday_model_update_price_adjustment/phase1_summary_results.json`
-||- `reports/research/intraday_model_update_price_adjustment/phase2_hhrr_aligned_events.csv`
-||- `reports/research/intraday_model_update_price_adjustment/phase2_summary_results.json`
-||- `scripts/research/intraday_model_update_price_adjustment.py` — Phase 1 analysis
-||- `scripts/research/intraday_model_update_hhrr_analysis.py` — Phase 2 analysis
-|
+|||### Completed Work
 |||||
-||||### v146: Mid-Day Convergence Momentum — Intraday EV Extension via Convergence Riding (New Direction)
-|||**[COMPLETED 2026-07-12]** Tested whether mid-day price momentum (largest price increase T-24h→T-9h) identifies the eventual winning bracket with sufficient edge for profitable intraday entry.
+||||||### H2 Revisited: ASOS 1-Minute Observation Lag (Prior Strategy Refinement)
+||||**[COMPLETED 2026-07-12]** Tested whether the KXHIGH market lags actual 1-minute ASOS temperature observations from IEM, creating a brief tradeable window. Used proper data: IEM ASOS 1-minute archive and Kalshi 1-minute merged candles.
+
+#### Key findings
+1. **Phase 1 (Cross-correlation)** — All 13 cities show |r| < 0.01 at ALL lags from -30 to +30 minutes. Max peak |r| = 0.0088 (DCA). **F1 FAILS.**
+2. **Phase 2 (Spike-event convergence)** — Mean price adjustment 15 min after ASOS warming spikes is -0.019 to +0.007 cents. None economically meaningful. **F2 FAILS.**
+3. **Phase 3 (Trading rule)** — -$262.80 on 8,532 trades across 13 cities (Jan-Mar sample). All 13 cities negative. **F3, F4, F5 all FAIL.**
+4. **The H2 hypothesis is now robustly FALSIFIED with proper data.** Both v132 (hourly IFS) and this test (1-min ASOS) agree: KXHIGH prices do NOT react to temperature observations.
+
+#### Files produced
+- `reports/research/h2_asos_observation_lag/research_brief.md` — 12 sources
+- `reports/research/h2_asos_observation_lag/source_register.md` — 12 sources + 4 challenging
+- `reports/research/h2_asos_observation_lag/analysis_report.md` — Full analysis
+- `reports/research/h2_asos_observation_lag/phase1_cross_correlation.csv`
+- `reports/research/h2_asos_observation_lag/phase2_spike_events.csv`
+- `reports/research/h2_asos_observation_lag/phase2_spike_adjustments.csv`
+- `reports/research/h2_asos_observation_lag/phase3_trading_rule.csv`
+- `reports/research/h2_asos_observation_lag/phase3_trades.csv`
+- `reports/research/h2_asos_observation_lag/asos_1min_data/` — Raw ASOS data for all 13 cities
+- `scripts/research/h2_asos_observation_lag.py` — Full analysis script (4-phase pipeline)
+
+### v146: Mid-Day Momentum Convergence-Riding — STATISTICALLY SIGNIFICANT, SMALL EDGE (New Direction)
+**[COMPLETED 2026-07-12]** Tested whether mid-day price momentum identifies winning bracket at T-9h. $33.10 PnL on 2,973 trades, 76.6% WR, 18 cities. All C1-C5 pass. Per-trade edge only 1.1¢.
 
 #### Key findings
 1. **Statistically significant signal**: $33.10 PnL on 2,973 trades (18 cities), 76.6% WR. p=0.0000 binomial. All 18 cities pass per-city binomial test (p<0.001).
@@ -138,12 +136,12 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 (Previous cycles v141-v134 unchanged — see prior LOOP_STATE for full details.)
 
-|||## Next Actions
-|||1. **v146: Mid-Day Convergence Momentum — STATISTICALLY SIGNIFICANT, SMALL EDGE (1.1¢/trade).** Does NOT solve intraday EV extension at scale. The T-9h momentum signal is real (all C1-C5 pass) but too small for capital-efficient use.
-|||2. **Prepare for paper trading discussion** — Pipeline now passes all 5 falsification criteria. Requires user authorization.
-|||3. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
-|||4. **Remaining untested intraday directions**:
-|||   - Revisit H2 (METAR spike trading) with proper 1-5 minute ASOS/IEM data instead of hourly IFS proxy — **this is the highest-remaining-intraday priority**
-|||   - Cross-bracket relative-value arbitrage
-|||5. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.
-|||6. **KXRAIN direction**: Do NOT pursue monthly EV pipeline. CLI vs ICAO resolved.
+||## Next Actions
+||1. **H2 ASOS Observation Lag — FALSIFIED (2026-07-12).** Tested with proper 1-minute ASOS data and 1-minute Kalshi candles across all 13 core cities. Cross-correlation r < 0.01 at all lags. -$262.80 on 8,532 trades. Do NOT revisit H2.
+||2. **Prepare for paper trading discussion** — Pipeline now passes all 5 falsification criteria. Requires user authorization.
+||3. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
+||4. **Remaining untested intraday directions**:
+||   - Cross-bracket relative-value arbitrage — the last untested microstructure approach
+||   - Revisit H2 on non-core cities (less efficient markets may behave differently)
+||5. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.
+||6. **KXRAIN direction**: Do NOT pursue monthly EV pipeline. CLI vs ICAO resolved.

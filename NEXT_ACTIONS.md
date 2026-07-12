@@ -33,8 +33,21 @@ Workers must not create successor Kanban tasks.
 |## Recently Completed Research
 
 |||||
-|||||||### v146: Mid-Day Convergence Momentum — Intraday EV Extension via Convergence Riding (New Direction)
-||||**[COMPLETED 2026-07-12]** Tested whether mid-day price momentum identifies the eventual winning bracket at T-9h. Statistically significant ($33.10 PnL, 76.6% WR, 14/18 cities, p=0.0000 all cities) but per-trade edge is tiny (1.1¢/trade). Does NOT solve intraday EV extension at scale.
+|||||||||### H2 Revisited: ASOS 1-Minute Observation Lag (Prior Strategy Refinement)
+|||||**[COMPLETED 2026-07-12]** Tested whether KXHIGH market lags actual 1-minute ASOS temperature observations. Used proper data (IEM ASOS 1-min archive + Kalshi 1-min merged candles) across all 13 core cities.
+
+#### Key findings
+1. **Phase 1 (Cross-correlation)**: All |r| < 0.01 at all lags for all 13 cities. Essentially zero correlation between ASOS dT and bracket price changes.
+2. **Phase 2 (Spike events)**: Mean price adjustment after ASOS warming spikes: -0.019 to +0.007 cents. Not economically meaningful.
+3. **Phase 3 (Trading rule)**: -$262.80 on 8,532 trades. All 13 cities negative. **HYPOTHESIS FALSIFIED.**
+4. **H2 is now tested with proper data and FALSIFIED.** The v132 result stands: the market does not underreact to temperature observations.
+
+#### Files produced
+- `reports/research/h2_asos_observation_lag/` — Full research directory
+- `scripts/research/h2_asos_observation_lag.py` — 4-phase analysis pipeline
+- `reports/research/h2_asos_observation_lag/asos_1min_data/` — Raw ASOS 1-min data for 13 cities
+
+### v146: Mid-Day Convergence Momentum — Intraday EV Extension via Convergence Riding (New Direction)
 
 #### Key findings
 1. **Only T-9h works** — price momentum (biggest increase T-24h→T-9h) identifies the eventual winner 77% of the time
@@ -121,9 +134,8 @@ Workers must not create successor Kanban tasks.
 **Question**: Should the validated KXHIGH EV pipeline be deployed as a paper trading strategy?
 **Status**: Pipeline at $156.77 with 13/13 cities profitable. Pipeline passes all 5 falsification criteria. **Requires user authorization** for paper deployment.
 
-### 8. Intraday Observation-Lag Trading (H2 Revisited with Proper Data)
-**Question**: Does the market lag actual 1-5 minute ASOS temperature observations from IEM/NWS by more than 10 minutes, creating a brief tradeable window?
-**Status**: H2 was tested in v132 using hourly IFS reanalysis data — NOT actual 1-5 minute ASOS observations. The intraday research doc explicitly flags this as needing proper sub-hourly ASOS data. Requires IEM ASOS data collection for a sample of cities/dates before testing.
+### 8. Intraday Observation-Lag Trading (H2 Revisited with Proper 1-min Data)
+**[FALSIFIED 2026-07-12 — H2 Revisited]** The KXHIGH market does NOT lag 1-minute ASOS temperature observations. Cross-correlation r<0.01 at all lags. -$262.80 on 8,532 trades across 13 cities. Do NOT revisit H2 for core KXHIGH cities.
 
 ### 9. Settlement-Time Convergence Trading
 **[COMPLETED 2026-07-12 — v146]** Tested across 18 cities using 2,973 events. Found: (a) market is 97% accurate at T-3h, so final-hours strategy dead end; (b) T-9h momentum signal is statistically significant ($33.10 PnL, 76.6% WR) but per-trade edge is only 1.1¢; (c) does NOT solve intraday EV extension at scale. See `reports/research/settlement_time_convergence/`.
@@ -135,6 +147,7 @@ Workers must not create successor Kanban tasks.
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
+|- **H2 Revisited: ASOS 1-minute observation lag — **[FALSIFIED 2026-07-12]** Cross-correlation r<0.01 at all lags across all 13 cities. -$262.80 on 8,532 trades. Neither v132 (hourly IFS) nor this retest (1-min ASOS) find any evidence. Do NOT revisit H2 for core KXHIGH cities.
 |- **Intraday fresh-forecast price adjustment (model-update underreaction)** — **[FALSIFIED v145]** 0/13 cities show any correlation between model updates (HRRR or ensemble hourly) and bracket price adjustments. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
 |- **Mid-day momentum convergence-riding (v146)** — Statistically significant but per-trade edge is 1.1¢. Does NOT solve intraday EV extension at scale. The T-9h signal is real but too small for capital-efficient use. Do NOT revisit as a standalone strategy.
 - **Intraday fresh-forecast bracket selection (H1/v131)** — Already Do Not Revisit.

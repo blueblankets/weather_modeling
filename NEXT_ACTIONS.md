@@ -26,7 +26,10 @@ Workers must not create successor Kanban tasks.
 
 ## Recently Completed Research
 
-### v137: Volume Tiebreaker Overlay on Unified EV Pipeline (New Direction)
+### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
+**[COMPLETED 2026-07-12]** First systematic exploration of Kalshi KXRAIN monthly total precipitation markets. 12 series, ~60 threshold contracts, $220K total volume. ACIS pcpn validated (923 rows, 20 cities). GFS precipitation forecasts collected for 13 cities (108 days). GFS bias analysis: strong wet bias in KHOU (+9.5in/mo), dry bias in KNYC (-2.5in/mo), KATL (-2.8in/mo), KORD (-1.5in/mo). Market pricing shows significant deviations from climatology. Phase 1 complete — full EV pipeline backtest blocked by lack of historical KXRAIN T-24h prices and unresolved CLI vs ICAO station mapping. See `reports/research/kxrain_monthly_precipitation/`.
+
+### v138: Non-Core ACIS Ground Truth Collection (New Direction)
 **[COMPLETED 2026-07-12]** Tested whether buy_highest_vol ($+96.99 standalone) adds value as a disagreement-add overlay on the unified EV pipeline (v135, $118.66). **HYPOTHESIS NOT CONFIRMED — 2/5 criteria pass. Overlay destroys PnL (-$25.00, -21.1%).**
 
 - Overlap rate 26.8% (signals orthogonal) but **disagreement PnL is NEGATIVE** (-$0.08/trade) — reverses prior fusion finding (+$0.12/trade)

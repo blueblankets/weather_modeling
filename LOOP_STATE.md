@@ -1,6 +1,6 @@
 # Loop State
 
-**Date**: 2026-07-12 (v138: Non-Core ACIS Ground Truth Collection — CONFIRMED)
+**Date**: 2026-07-12 (v139: KXRAIN Monthly Precipitation Markets — Phase 1 Exploratory COMPLETE)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -13,6 +13,26 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved)
 
 ## Completed Work
+
+### v139: KXRAIN Monthly Precipitation Markets — Phase 1 (New Direction)
+**[COMPLETED 2026-07-12]** First systematic exploration of Kalshi KXRAIN monthly total precipitation markets. Phase 1: market structure analysis, ACIS pcpn data validation (923 rows, 20 cities, ~100% coverage), GFS precipitation forecast collection (13 cities, 108 days each), GFS bias analysis (wet bias KHOU +9.5in/mo, dry bias KNYC -2.5in/mo, KORD -1.5in/mo), and climatological comparison with market pricing. **NEXT: KXRAIN T-24h price collection needed before full EV pipeline backtest.** See `reports/research/kxrain_monthly_precipitation/`.
+
+#### Key findings
+1. **KXRAIN market structure** — 12 series, ~60 threshold contracts, $220K total volume (LAX $55K, SEA $46K, SF $26K = 58%).
+2. **Settlement: first Daily Climate Report** — trace=0.00", missing=0.00". Unlike KXHIGH which uses final LCD, KXRAIN uses the first complete report.
+3. **GFS precipitation skill** — 67-81% rain event recall, but city-dependent biases (convective wet bias, midwest/northeast dry bias).
+4. **Critical risk: CLI vs ICAO station mismatch** — KXRAIN uses CLI climate stations (CLIMDW, CLILAX) not airport ICAO codes (KORD, KLAX). ACIS airport data may not match settlement source.
+
+#### Files produced
+- `reports/research/kxrain_monthly_precipitation/research_brief.md` — 15 sources
+- `reports/research/kxrain_monthly_precipitation/source_register.md` — 15 source register
+- `reports/research/kxrain_monthly_precipitation/analysis_report.md` — Full exploratory analysis
+- `reports/research/kxrain_monthly_precipitation/research_plan.md` — Next-phase plan
+- `strategies/kxrain_monthly_precipitation/status.md` — Strategy status
+- `strategies/kxrain_monthly_precipitation/experiment_log.md` — Experiment log
+- `scripts/data/collect_gfs_precip.py` — GFS precipitation collection script
+- `scripts/research/kxrain_market_analysis.py` — Market analysis script
+- `data/external/gfs_precip_forecasts/gfs_precip_*.csv` — 13 GFS forecast files
 
 ### v138: Non-Core ACIS Ground Truth Collection (New Direction)
 **[COMPLETED 2026-07-12]** Collected ACIS daily max temperature data for all 7 non-core KXHIGH cities (KAUS, KDFW, KLAS, KMSP, KMSY, KOKC, KSAT) — 923 rows each (2024-01-01 to 2026-07-11) vs previous 140-181 market `actual_temp` rows. ACIS-augmented unified EV pipeline achieves **$174.87 total PnL** (+$56.21, +47.4% over prior $118.66), 13/13 cities profitable.

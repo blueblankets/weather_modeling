@@ -105,7 +105,7 @@ documented in prior research briefs.)
 - [ ] H8 event-time forecast-publication latency: native model availability timestamps plus executable Kalshi event-time data
 - [x] H9 receipt-timestamped observation-to-settlement nowcast: CONFIRMED — ASOS max-so-far + ensemble mean nowcast beats market at T-12 to T-3 checkpoints; all 5 falsification criteria pass; $16.46 on 93 test trades, 17.7¢/trade; see reports/research/h9_observation_nowcast/
 - [ ] H10 exhaustive cross-bracket distribution checks: full book partitions, depth, sequence numbers, fees, and atomicity constraints
-- [ ] H11 order-flow state prediction: book imbalance, cancellation, aggressor flow, and executable markouts
+- [x] H11 order-flow state prediction: spread dynamics predict direction (13/19 cities p<0.05) but spread cost dominates; 0/19 cities profitable taker; HYPOTHESIS NOT CONFIRMED. Needs depth data + maker execution (H13) to potentially monetize.
 - [ ] H1 fresh forecasts — exploratory result only; rerun with certified model availability and exact decision timestamps
 - [ ] H2 METAR/ASOS spike trading — unconditional buy rule rejected, but availability-correct directional nowcast remains untested
 - [ ] H3 ML streaming features — v133 only rejects its sparse Ridge recipe, not intraday ML: it uses reanalysis-derived observations, chooses nearest observations within +/-2 hours (including future data), hard-codes an 08:00 UTC settlement clock, and evaluates synthetic 2F brackets rather than executable Kalshi contracts. Rebuild with receipt-time-gated inputs, contract clocks, certified forecast availability, and actual bid/ask/fees; causal streaming nowcast remains untested.

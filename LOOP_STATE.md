@@ -1,6 +1,6 @@
 ## Loop State
 
-**Date**: 2026-07-13 (H9: Observation-to-Settlement Nowcast — HYPOTHESIS CONFIRMED)
+**Date**: 2026-07-12 (H11: Order-Flow State Prediction — HYPOTHESIS NOT CONFIRMED)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -14,6 +14,23 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 
 ### Completed Work
 
+### H11: Order-Flow State Prediction — HYPOTHESIS NOT CONFIRMED (New Direction)
+**[COMPLETED 2026-07-12]** Tested whether microstructure features (spread dynamics, bid-ask imbalance, volume anomalies) from 1-minute KXHIGH bracket candles predict 5-minute price direction. Spread compression IS statistically predictive (13/19 cities show compression→positive return, 9/19 significant at p<0.05; 18/19 show expansion→negative return relative to baseline). But the signal is consumed by the spread: 0/19 cities positive PnL, -$14,195.78 total across 299,543 trades.
+
+#### Key findings
+1. **Spread dynamics predict direction** — compression signals positive 5-min return (mean +1.69% vs +1.29% baseline). Expansion signals below-baseline returns. Statistically validated across 9-12/19 cities.
+2. **BUT spread cost dominates** — 0/19 cities profitable. Per-trade loss -$0.0474. Typical KXHIGH spread (2-3¢) is 5-7× larger than the directional advantage (~$0.002 per trade).
+3. **Bid-ask imbalance is uninformative** — KXHIGH prices drift upward during the day, making "bid rises more than ask" nearly universal. Zero sell signals generated.
+4. **Volume features are degenerate** — 70-90% of 1-minute candles have zero trade volume. Volume anomaly features are uninformative in thin KXHIGH markets.
+5. **Root cause**: Microstructure signal exists (directional prediction works) but is too weak to overcome the spread in KXHIGH. Would require maker execution to capture.
+
+#### Files produced
+- `reports/research/h11_order_flow_state_prediction/research_brief.md` — 18 sources
+- `reports/research/h11_order_flow_state_prediction/source_register.md` — 18 sources
+- `reports/research/h11_order_flow_state_prediction/analysis_report.md` — Full analysis
+- `reports/research/h11_order_flow_state_prediction/h11_results_summary.json` — Full results JSON
+- `scripts/research/h11_order_flow_state_prediction.py` — Analysis script
+
 ### H9: Observation-to-Settlement Nowcast — HYPOTHESIS CONFIRMED (New Direction)
 **[COMPLETED 2026-07-13]** Tested whether a nowcast combining ASOS 1-minute observations (max-so-far) + ensemble mean forecast beats the market-implied bracket probability at intraday checkpoints (T-12h to T-3h). All 5 falsification criteria PASS. $16.46 PnL on 93 trades (Apr-Jun 2026 test set), 9/11 cities positive, per-trade edge 17.7¢. The first intraday hypothesis to pass all 5 falsification criteria for KXHIGH.
 
@@ -26,12 +43,7 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 6. **Natural overlay to T-24h pipeline**: Can be added as an intraday secondary entry without new data infrastructure.
 
 #### Files produced
-- `reports/research/h9_observation_nowcast/research_brief.md` — 17 sources
-- `reports/research/h9_observation_nowcast/source_register.md` — 17 sources
-- `reports/research/h9_observation_nowcast/analysis_report.md` — Full analysis
-- `reports/research/h9_observation_nowcast/h9_trades.csv` — 93 trade records
-- `reports/research/h9_observation_nowcast/h9_nowcast_dataset.csv` — 27,393 nowcast evaluation records
-- `reports/research/h9_observation_nowcast/h9_results_summary.json` — Full results JSON
+- `reports/research/h9_observation_nowcast/` — Full research directory
 - `scripts/research/h9_observation_nowcast.py` — Main analysis script
 
 ### H6: Marginal EV Persistence — HYPOTHESIS CONFIRMED (New Direction)
@@ -54,64 +66,26 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 5. No new forecast or observation data is needed — just the contemporaneous market price
 
 #### Files produced
-- `reports/research/marginal_ev_persistence/research_brief.md` — 23 sources
-- `reports/research/marginal_ev_persistence/source_register.md` — 23 sources
-- `reports/research/marginal_ev_persistence/analysis_report.md` — Full analysis
-- `reports/research/marginal_ev_persistence/deep_diagnostic.md` — Maker/taker, decay, city analysis
-- `reports/research/marginal_ev_persistence/pnl_impact_estimates.md` — Dollar PnL impact
-- `reports/research/marginal_ev_persistence/checkpoint_ev.csv` — 4002 checkpoint-priced rows
-- `reports/research/marginal_ev_persistence/summary_results.json` — Summary stats JSON
-- `reports/research/marginal_ev_persistence/deep_diagnostic_results.json` — Deep diagnostic JSON
-- `reports/research/marginal_ev_persistence/pnl_estimates.json` — PnL estimates JSON
-- `scripts/research/marginal_ev_persistence.py` — Main analysis script
-- `scripts/research/marginal_ev_persistence_deep.py` — Deep diagnostic script
-- `scripts/research/marginal_ev_pnl_estimate.py` — PnL impact script
+- `reports/research/marginal_ev_persistence/` — Full research directory
+- `scripts/research/marginal_ev_persistence.py` — Main analysis
+- `scripts/research/marginal_ev_persistence_deep.py` — Deep diagnostic
+- `scripts/research/marginal_ev_pnl_estimate.py` — PnL impact
 
 ### v146: Mid-Day Momentum Convergence-Riding — STATISTICALLY SIGNIFICANT, SMALL EDGE (New Direction)
 **[COMPLETED 2026-07-12]** Tested whether mid-day price momentum identifies winning bracket at T-9h. $33.10 PnL on 2,973 trades, 76.6% WR, 18 cities. All C1-C5 pass. Per-trade edge only 1.1¢.
 
-#### Key findings
-1. **Statistically significant signal**: $33.10 PnL on 2,973 trades (18 cities), 76.6% WR. p=0.0000 binomial. All 18 cities pass per-city binomial test (p<0.001).
-2. **But per-trade edge is tiny**: 1.1¢/trade (midpoint fill), 0.6¢/trade (worst-case). Compare to T-24h pipeline at ~21¢/trade.
-3. **Only T-9h works**: T-12h too early (52% WR), T-6h too late (winner too expensive at 94¢ avg entry price).
-4. **Fee/pass plays**: `biggest_increase` strategy. Buy bracket with largest price increase between T-24h and T-9h, enter at T-9h.
-5. **Paradox**: High momentum (30%+) yields higher WR (88-95%) but negative PnL — the entry price is already too high. Sweet spot is medium momentum (10-30%), WR ~60-70%, entry at 30-50¢.
-6. **The strategy does NOT solve intraday EV extension at meaningful scale.** Edge is too small for capital-efficient trading.
-
-#### Falsification Check
-- C1 total PnL > 0: **PASS** — $33.10 net
-- C2 ≥60% cities profitable: **PASS** — 14/18 = 77.8%
-- C3 max concentration < 30%: **PASS** — KDEN 22.8%
-- C4 reversed signals: **PASS** — -$33.10
-- C4 shuffled labels: **PASS** — p=0.0000
-- C5 fee sensitivity: **PASS** — profitable at 200% fees
-
-#### Files produced
-- `reports/research/settlement_time_convergence/research_brief.md` — 15 sources
-- `reports/research/settlement_time_convergence/source_register.md` — 25 sources
-- `reports/research/settlement_time_convergence/analysis_report.md` — Full analysis
-- `reports/research/settlement_time_convergence/midday_convergence_results.json` — v1 results
-- `reports/research/settlement_time_convergence/midday_convergence_v2_results.json` — v2 results
-- `reports/research/settlement_time_convergence/midday_convergence_v2_trades.csv` — v2 trades
-- `reports/research/settlement_time_convergence/midday_momentum_v2_results.json` — momentum results
-- `reports/research/settlement_time_convergence/midday_momentum_final_results.json` — final results
-- `scripts/research/midday_convergence_analysis.py` — v1 analysis
-- `scripts/research/midday_convergence_analysis_v2.py` — v2 ensemble-based analysis
-- `scripts/research/midday_momentum_analysis.py` — momentum analysis
-- `scripts/research/midday_momentum_v2.py` — v2 momentum analysis
-- `scripts/research/midday_momentum_final.py` — final momentum analysis
-
-### v145: Intraday Model-Update Price Adjustment — FALSIFIED (2026-07-12)
-...
-(Other completed work unchanged from 2026-07-12 — see prior LOOP_STATE for full details)
+### v145: Intraday Model-Update Price Adjustment — FALSIFIED (New Direction)
+**[COMPLETED 2026-07-12]** Tested whether fresh NWP model runs (HRRR hourly, GFS 4x daily) produce systematic bracket price adjustments. 0/13 cities show any correlation.
 
 ## Next Actions
-1. **H9: Observation-to-Settlement Nowcast — CONFIRMED (2026-07-13).** First intraday hypothesis to pass all 5 falsification criteria. $16.46 on 93 test trades, 17.7¢ per trade. Natural overlay to T-24h pipeline. Next step: integrate as intraday secondary entry.
-2. **H6: Marginal EV Persistence — CONFIRMED (2026-07-13).** All 4 accessible checkpoints show positive marginal EV. Adding a second unit at best checkpoint doubles pipeline PnL. Next operational step: implement T-18h add policy in the pipeline.
-3. **H2 ASOS Observation Lag — FALSIFIED (2026-07-12).** Do NOT revisit H2 for core KXHIGH cities.
-4. **Prepare for paper trading discussion** — Pipeline now passes all 5 falsification criteria. Two intraday enhancements confirmed (H6 + H9). Requires user authorization.
-5. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
+1. **H9: Observation-to-Settlement Nowcast — CONFIRMED.** First intraday hypothesis to pass all 5 falsification criteria. Natural overlay to T-24h pipeline.
+2. **H6: Marginal EV Persistence — CONFIRMED.** All 4 accessible checkpoints show positive marginal EV. T-18h add policy.
+3. **H11: Order-Flow State Prediction — FALSIFIED (2026-07-12).** Spread dynamics predict direction but signal is consumed by spread. Do NOT revisit with 1-min OHLC data. Would require depth data + maker execution (H13) to potentially monetize.
+4. **H2 ASOS Observation Lag — FALSIFIED.** Do NOT revisit.
+5. **Prepare for paper trading discussion** — Pipeline fully validated (all 5 criteria). Two intraday enhancements (H6+H9). Requires user authorization for deployment.
 6. **Remaining untested intraday directions:**
-   - H7 (real-fill execution gate), H8 (forecast-publication latency), H10 (cross-bracket distribution), H11 (order-flow state)
-   - H9 can be combined with H6 (marginal EV persistence) to create a comprehensive intraday entry policy
+   - H7 (real-fill execution gate)
+   - H8 (forecast-publication latency with certified timestamps)
+   - H10 (cross-bracket distribution checks with full book partitions)
+   - H13 (fair-value-gated passive execution — microstructure monetization)
 7. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.

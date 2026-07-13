@@ -21,6 +21,7 @@ Workers must not create successor Kanban tasks.
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
 - **Intraday fresh-forecast price adjustment (model-update underreaction)** — HYPOTHESIS FALSIFIED in v145. Tested both ensemble hourly deltas (Phase 1) and HRRR daily-max fresh forecasts (Phase 2). 0/13 cities show any correlation between model updates and bracket price changes. The market does not systematically underreact to fresh model forecasts. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
+- **H11: Order-Flow State Prediction** — HYPOTHESIS FALSIFIED (2026-07-12). Spread dynamics DO predict 5-min direction (13/19 cities compression→positive return, 9/19 p<0.05; 18/19 expansion→negative return). But spread cost (2-3¢) is 5-7× larger than the directional signal (~$0.002/trade). 0/19 cities profitable taker. Do NOT revisit with 1-min OHLC data alone. Would require depth data + maker execution (H13) to potentially monetize.
 
 ## Operational Items To Ignore As Research Targets
 
@@ -31,6 +32,21 @@ Workers must not create successor Kanban tasks.
 - Peak-heating watches.
 
 ### Recently Completed Research
+
+### H11: Order-Flow State Prediction — NOT CONFIRMED (2026-07-12 — New Direction)
+
+**[COMPLETED 2026-07-12]** Tested whether microstructure features from 1-minute KXHIGH bracket candles predict 5-minute price direction. Spread compression IS statistically predictive (13/19 cities show compression→positive return, 9/19 significant at p<0.05). 18/19 cities show expansion→below-baseline returns. But the signal is consumed by the spread: 0/19 cities profitable, -$14,195.78 total, -$0.0474/trade. KXHIGH spreads (2-3¢) are 5-7× larger than the directional signal (~$0.002/trade).
+
+#### Key findings
+1. **Spread dynamics DO predict direction** — compression→mean +1.69% 5-min return vs +1.29% baseline (statistically significant across 9/19 cities).
+2. **BUT spread cost dominates** — 0/19 cities profitable taker. Per-trade loss -$0.0474.
+3. **Bid-ask imbalance uninformative** — KXHIGH prices drift upward during the day, making "bid rises more than ask" nearly universal.
+4. **Volume features degenerate** — 70-90% of 1-minute candles have zero trade volume in KXHIGH.
+5. **Do NOT revisit with 1-min OHLC data alone.** Would require L2 depth data + maker execution (H13).
+
+#### Files produced
+- `reports/research/h11_order_flow_state_prediction/` — research_brief (18 sources), source_register (18 sources), analysis_report, h11_results_summary.json
+- `scripts/research/h11_order_flow_state_prediction.py` — v2 statistical test script
 
 ### H9: Observation-to-Settlement Nowcast — CONFIRMED (2026-07-13 — New Direction)
 

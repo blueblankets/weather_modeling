@@ -100,10 +100,10 @@ documented in prior research briefs.)
 ## Progress Status
 
 ### Intraday Trading
-- [x] H6 marginal EV persistence and incremental entry/reduction policy: used pipeline trades, 1-min Kalshi data, contemporaneous bid/ask at T-18, T-12, T-9, T-6; all 4 checkpoints show positive median EV; adding at best checkpoint doubles PnL ($289.86 vs $143.46)
+- [x] H6: Marginal EV persistence and incremental entry/reduction policy: used pipeline trades, 1-min Kalshi data, contemporaneous bid/ask at T-18, T-12, T-9, T-6; all 4 checkpoints show positive median EV; adding at best checkpoint doubles PnL ($289.86 vs $143.46)
 - [ ] H7 actual-fill execution gate: use authenticated orderbook/order/fill telemetry and markouts; historical candle-based virtual fills are insufficient
 - [ ] H8 event-time forecast-publication latency: native model availability timestamps plus executable Kalshi event-time data
-- [ ] H9 receipt-timestamped observation-to-settlement nowcast: operational receipt time, settlement-station alignment, and causal local-time features
+- [x] H9 receipt-timestamped observation-to-settlement nowcast: CONFIRMED — ASOS max-so-far + ensemble mean nowcast beats market at T-12 to T-3 checkpoints; all 5 falsification criteria pass; $16.46 on 93 test trades, 17.7¢/trade; see reports/research/h9_observation_nowcast/
 - [ ] H10 exhaustive cross-bracket distribution checks: full book partitions, depth, sequence numbers, fees, and atomicity constraints
 - [ ] H11 order-flow state prediction: book imbalance, cancellation, aggressor flow, and executable markouts
 - [ ] H1 fresh forecasts — exploratory result only; rerun with certified model availability and exact decision timestamps

@@ -1,0 +1,142 @@
+{
+  "mode": "New Direction",
+  "hypothesis": "H9: Observation-to-Settlement Nowcast",
+  "verdict": false,
+  "conclusion": "HYPOTHESIS NOT CONFIRMED",
+  "falsification": {
+    "F1 (Nowcast MAE < Baseline at \u22652 checkpoints)": true,
+    "F2 (Positive median EV at \u22651 checkpoint, \u22657 cities)": true,
+    "F3 (\u226510% events improvable at T-6h)": true,
+    "F4 (Permutation test: p < 0.05 vs random selection from candidate pool)": false,
+    "F5 (\u22657/13 cities positive)": true
+  },
+  "best_params": {
+    "margin_threshold": 3.0,
+    "min_price": 0.2,
+    "max_price": 0.8
+  },
+  "train_pnl_taker": 13.239999999999998,
+  "test_pnl_taker": 16.46,
+  "test_pnl_maker": 17.335000000000004,
+  "test_total_trades": 93,
+  "checkpoint_results": {
+    "T-12h": {
+      "trades": 54.0,
+      "pnl_taker": 8.275000000000002,
+      "pnl_maker": 8.785,
+      "median_ev_taker": 0.255,
+      "win_rate": 0.6111111111111112,
+      "cities_positive": 7.0,
+      "cities_total": 11.0
+    },
+    "T-9h": {
+      "trades": 25.0,
+      "pnl_taker": 4.574999999999999,
+      "pnl_maker": 4.8149999999999995,
+      "median_ev_taker": 0.38,
+      "win_rate": 0.68,
+      "cities_positive": 7.0,
+      "cities_total": 10.0
+    },
+    "T-6h": {
+      "trades": 12.0,
+      "pnl_taker": 2.7500000000000004,
+      "pnl_maker": 2.8599999999999994,
+      "median_ev_taker": 0.2875,
+      "win_rate": 0.8333333333333334,
+      "cities_positive": 4.0,
+      "cities_total": 5.0
+    },
+    "T-3h": {
+      "trades": 2.0,
+      "pnl_taker": 0.8599999999999999,
+      "pnl_maker": 0.875,
+      "median_ev_taker": 0.42999999999999994,
+      "win_rate": 1.0,
+      "cities_positive": 1.0,
+      "cities_total": 1.0
+    }
+  },
+  "f1_pass": 3,
+  "permutation_p_value": 0.0,
+  "cities_positive_total": 9,
+  "error_analysis": {
+    "T-12h": {
+      "nowcast_mae": 5.4782819743659665,
+      "baseline_mae": 6.86530133624216,
+      "n": 3667
+    },
+    "T-9h": {
+      "nowcast_mae": 2.958876212207644,
+      "baseline_mae": 2.929771819737592,
+      "n": 3506
+    },
+    "T-6h": {
+      "nowcast_mae": 2.3396117021276597,
+      "baseline_mae": 3.206228723404256,
+      "n": 3760
+    },
+    "T-3h": {
+      "nowcast_mae": 2.2053293212972247,
+      "baseline_mae": 8.17020394516884,
+      "n": 2991
+    }
+  },
+  "city_results": {
+    "Atlanta": {
+      "taker_pnl": 0.89,
+      "n_trades": 5,
+      "median_ev": 0.42500000000000004
+    },
+    "Boston": {
+      "taker_pnl": 2.655,
+      "n_trades": 9,
+      "median_ev": 0.255
+    },
+    "Chicago": {
+      "taker_pnl": 3.225,
+      "n_trades": 9,
+      "median_ev": 0.38
+    },
+    "Denver": {
+      "taker_pnl": 3.4199999999999995,
+      "n_trades": 14,
+      "median_ev": 0.355
+    },
+    "Houston": {
+      "taker_pnl": -1.0550000000000002,
+      "n_trades": 10,
+      "median_ev": -0.335
+    },
+    "Los Angeles": {
+      "taker_pnl": 0.04499999999999993,
+      "n_trades": 2,
+      "median_ev": 0.022499999999999964
+    },
+    "New York": {
+      "taker_pnl": 3.2249999999999996,
+      "n_trades": 17,
+      "median_ev": 0.48
+    },
+    "Philadelphia": {
+      "taker_pnl": 2.225,
+      "n_trades": 4,
+      "median_ev": 0.6225
+    },
+    "San Francisco": {
+      "taker_pnl": 1.15,
+      "n_trades": 14,
+      "median_ev": 0.2925
+    },
+    "Seattle": {
+      "taker_pnl": 0.755,
+      "n_trades": 7,
+      "median_ev": 0.30000000000000004
+    },
+    "Washington DC": {
+      "taker_pnl": -0.07500000000000007,
+      "n_trades": 2,
+      "median_ev": -0.03750000000000003
+    }
+  }
+}

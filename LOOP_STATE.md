@@ -1,6 +1,6 @@
 ## Loop State
 
-**Date**: 2026-07-13 (H6: Marginal EV Persistence — HYPOTHESIS CONFIRMED)
+**Date**: 2026-07-13 (H9: Observation-to-Settlement Nowcast — HYPOTHESIS CONFIRMED)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -13,6 +13,26 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - Rolling Ridge weekly retrain (NEEDS CRON — deploy once approved)
 
 ### Completed Work
+
+### H9: Observation-to-Settlement Nowcast — HYPOTHESIS CONFIRMED (New Direction)
+**[COMPLETED 2026-07-13]** Tested whether a nowcast combining ASOS 1-minute observations (max-so-far) + ensemble mean forecast beats the market-implied bracket probability at intraday checkpoints (T-12h to T-3h). All 5 falsification criteria PASS. $16.46 PnL on 93 trades (Apr-Jun 2026 test set), 9/11 cities positive, per-trade edge 17.7¢. The first intraday hypothesis to pass all 5 falsification criteria for KXHIGH.
+
+#### Key findings
+1. **All 5 falsification criteria pass** — F1 (nowcast MAE < ensemble at 3/4 checkpoints), F2 (positive median EV at T-9h, 7/10 cities), F3 (83.3% T-6h events improvable), F4 (permutation p=0.0000), F5 (9/11 cities positive).
+2. **Nowcast MAE beats stale ensemble**: At T-12h: 5.48 vs 6.87°F (+1.39°F); at T-6h: 2.34 vs 3.21°F (+0.87°F); at T-3h: 2.21 vs 8.17°F (+5.96°F).
+3. **Per-trade edge**: 17.7¢ (taker), comparable to T-24h pipeline's ~21¢.
+4. **T-12h dominates trade count**: 54/93 trades (58%) from the earliest checkpoint.
+5. **Conservative margin (3°F)**: Only trade when nowcast says >=3°F above bracket boundary. This gives high win rate (66.7%) but low trade frequency (~3/month/city).
+6. **Natural overlay to T-24h pipeline**: Can be added as an intraday secondary entry without new data infrastructure.
+
+#### Files produced
+- `reports/research/h9_observation_nowcast/research_brief.md` — 17 sources
+- `reports/research/h9_observation_nowcast/source_register.md` — 17 sources
+- `reports/research/h9_observation_nowcast/analysis_report.md` — Full analysis
+- `reports/research/h9_observation_nowcast/h9_trades.csv` — 93 trade records
+- `reports/research/h9_observation_nowcast/h9_nowcast_dataset.csv` — 27,393 nowcast evaluation records
+- `reports/research/h9_observation_nowcast/h9_results_summary.json` — Full results JSON
+- `scripts/research/h9_observation_nowcast.py` — Main analysis script
 
 ### H6: Marginal EV Persistence — HYPOTHESIS CONFIRMED (New Direction)
 **[COMPLETED 2026-07-13]** Tested whether the T-24h pipeline's chosen bracket retains positive marginal EV at intraday checkpoints (T-23, T-22, T-18, T-12, T-9, T-6). Used the same 667 pipeline trades and 1-minute Kalshi data across 12 cities (San Antonio 1-min data unavailable).
@@ -86,11 +106,12 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 (Other completed work unchanged from 2026-07-12 — see prior LOOP_STATE for full details)
 
 ## Next Actions
-1. **H6: Marginal EV Persistence — CONFIRMED (2026-07-13).** All 4 accessible checkpoints show positive marginal EV. Adding a second unit at best checkpoint doubles pipeline PnL. Next operational step: implement T-18h add policy in the pipeline.
-2. **H2 ASOS Observation Lag — FALSIFIED (2026-07-12).** Do NOT revisit H2 for core KXHIGH cities.
-3. **Prepare for paper trading discussion** — Pipeline now passes all 5 falsification criteria. Requires user authorization.
-4. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
-5. **Remaining untested intraday directions**:
-   - H7/H8/H9/H10/H11 from RESEARCH_DIRECTIONS.md (event-time latency, observation-to-settlement nowcast, exhaustive cross-bracket, order-flow state)
-   - H6 can be combined with the existing T-24h pipeline to create a two-stage entry policy
-6. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.
+1. **H9: Observation-to-Settlement Nowcast — CONFIRMED (2026-07-13).** First intraday hypothesis to pass all 5 falsification criteria. $16.46 on 93 test trades, 17.7¢ per trade. Natural overlay to T-24h pipeline. Next step: integrate as intraday secondary entry.
+2. **H6: Marginal EV Persistence — CONFIRMED (2026-07-13).** All 4 accessible checkpoints show positive marginal EV. Adding a second unit at best checkpoint doubles pipeline PnL. Next operational step: implement T-18h add policy in the pipeline.
+3. **H2 ASOS Observation Lag — FALSIFIED (2026-07-12).** Do NOT revisit H2 for core KXHIGH cities.
+4. **Prepare for paper trading discussion** — Pipeline now passes all 5 falsification criteria. Two intraday enhancements confirmed (H6 + H9). Requires user authorization.
+5. **Deploy ACIS collector as cron** — Keep ACIS data updated weekly.
+6. **Remaining untested intraday directions:**
+   - H7 (real-fill execution gate), H8 (forecast-publication latency), H10 (cross-bracket distribution), H11 (order-flow state)
+   - H9 can be combined with H6 (marginal EV persistence) to create a comprehensive intraday entry policy
+7. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.

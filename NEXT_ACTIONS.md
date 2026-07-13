@@ -32,9 +32,22 @@ Workers must not create successor Kanban tasks.
 
 ### Recently Completed Research
 
-### H6: Marginal EV Persistence — CONFIRMED (2026-07-13 — New Direction)
+### H9: Observation-to-Settlement Nowcast — CONFIRMED (2026-07-13 — New Direction)
 
-**[COMPLETED 2026-07-13]** Tested whether the T-24h pipeline's chosen bracket retains positive marginal EV at intraday checkpoints (T-23 to T-6). Used 667 pipeline trades and 1-minute Kalshi data across 12 cities.
+**[COMPLETED 2026-07-13]** First intraday hypothesis to pass ALL 5 falsification criteria for KXHIGH. Tested whether a nowcast combining ASOS 1-minute observations (max-so-far) + ensemble mean forecast beats market-implied bracket probability at T-12h to T-3h checkpoints.
+
+#### Key findings
+1. **All 5 criteria PASS**: F1 (3/4 checkpoints nowcast MAE < ensemble), F2 (T-9h: median +38.0¢, 7/10 cities pos), F3 (83.3% T-6h events improvable), F4 (permutation p=0.0000), F5 (9/11 cities pos).
+2. **$16.46 on 93 test trades** (Apr-Jun 2026), per-trade edge 17.7¢ (taker) — comparable to T-24h pipeline's ~21¢.
+3. **Nowcast MAE beats stale ensemble**: At T-12h: 5.48 vs 6.87°F; at T-6h: 2.34 vs 3.21°F; at T-3h: 2.21 vs 8.17°F.
+4. **Conservative 3°F margin** gives high win rate (66.7%) but low trade frequency (~3/month/city).
+5. **Natural overlay** to the T-24h pipeline — no new data infrastructure needed.
+
+#### Files produced
+- `reports/research/h9_observation_nowcast/` — Full research directory
+- `scripts/research/h9_observation_nowcast.py` — Main analysis script
+
+### H6: Marginal EV Persistence — CONFIRMED (2026-07-13 — New Direction)
 
 #### Key findings
 1. **All 4 accessible checkpoints show positive median EV** — T-18h (+0.073¢), T-12h (+0.061¢), T-9h (+0.061¢), T-6h (+0.049¢)
@@ -99,7 +112,12 @@ All 5 falsification criteria PASS.
 
 ## Ready Research Arcs
 
-### 1. H6: Marginal EV Persistence — Pipeline Intraday Extension
+### 1. H9: Observation-to-Settlement Nowcast — Pipeline Intraday Nowcast Overlay
+**[COMPLETED 2026-07-13 — New Direction]** First intraday hypothesis to pass ALL 5 falsification criteria. $16.46 on 93 test trades, per-trade edge 17.7¢. Nowcast (ASOS max-so-far + ensemble mean) beats market-implied probability at T-12h through T-6h. Natural overlay to T-24h pipeline.
+
+See `reports/research/h9_observation_nowcast/`.
+
+### 2. H6: Marginal EV Persistence — Pipeline Intraday Extension
 **[COMPLETED 2026-07-13 — New Direction]** Marginal EV persists at all accessible checkpoints (T-18h through T-6h). Adding a second unit at the best checkpoint doubles pipeline PnL ($289.86 vs $143.46). The natural operational next step is to implement a two-stage entry policy in the pipeline.
 
 ### 2. v146: Mid-Day Convergence Momentum

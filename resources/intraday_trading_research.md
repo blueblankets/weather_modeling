@@ -2,9 +2,15 @@
 
 ## Core Question
 
-We can make positive EV trades at T-24h on all 20 cities. But the
-backtest uses one price snapshot per day. How do we remain profitable
-when trading intraday — entering and exiting at different times,
+We can make positive EV trades at T-24h on all 20 cities. How do we
+extend that edge to intraday?
+
+**IMPORTANT**: Read `reports/research/intraday_research_forensic_review/analysis_report.md`
+before designing any intraday experiment. Prior intraday studies (H1-H5)
+were rejected methodology-wise — do not build on their flawed timing or
+data assumptions. The forensic review specifies the required corrections
+(certified model availability timestamps, receipt-timestamped ASOS,
+executable bid/ask, event-time clocks, exhaustive cross-bracket checks).
 reacting to new information?
 
 ## Three Hypotheses to Test (Separately, With Validation)

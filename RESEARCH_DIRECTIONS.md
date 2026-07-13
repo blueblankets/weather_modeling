@@ -22,13 +22,33 @@ on streaming data), and validation requirements (walk-forward + full
 OOS + mix-and-match + placebos + fee sensitivity).
 
 ### Status
+
+### Forensic Update (2026-07-12)
+
+The intraday corpus was reviewed for availability timing and executable
+pricing. Do not use its historical intraday PnL claims for deployment. The
+strict ask-to-bid T-8-to-T-1 maximum-drift test is a valid negative for that
+specific signal. H1, H2, H3, and H5 are not broad rejections of intraday
+alpha: their existing tests use approximate or non-causal data timing,
+non-clock row shifts, midpoint exits, or fixed-spread assumptions. See
+`reports/research/intraday_research_forensic_review/analysis_report.md`.
+
+### Next Required Hypotheses
+
+- [ ] H6: Marginal EV persistence and incremental T-24 execution. A profitable entry at T-24 does not prove that the same contract remains positive EV at T-23, T-22, or 30 minutes later. Reprice at fixed intervals using only weather data certified available at that timestamp and the contemporaneous executable Kalshi bid/ask. Evaluate separately: hold the original unit, add one new unit, and reduce or exit one unit. Include fees, no-fill treatment, and event-level OOS validation. The result must be an explicit add, hold, reduce, or exit policy.
+- [ ] H7: Real-fill execution gate for any surviving intraday policy. Historical candles cannot prove passive-order fills or queue position. Require authenticated Kalshi orderbook/order/fill telemetry, realized PnL after the account's exact fee schedule, signed 5-minute and 30-minute markouts, and a holdout-positive rule before deploying capital.
+- [ ] H8: Event-time forecast-publication latency. Re-run H1/H5 using native HRRR/GFS publication timestamps, not hourly-row shifts or assumed update hours, and executable book snapshots/trades at 0-1, 1-5, and 5-15 minute horizons.
+- [ ] H9: Receipt-timestamped observation-to-settlement nowcast. Use operational ASOS/MADIS receipt time, station-matched settlement data, max-to-date, local solar time, and fresh HRRR. Price the full conditional distribution; upper and lower bracket boundaries require opposite directions.
+- [ ] H10: Exhaustive cross-bracket distribution checks. Collect complete event books with depth and sequence numbers; test locked/near-locked baskets and ensemble-versus-market probability residuals after actual fees.
+- [ ] H11: Order-flow state prediction. Use Kalshi orderbook deltas/trades to test depth imbalance, cancellation, aggressor flow, and cross-bracket liquidity migration against executable short-horizon markouts.
+
 - [x] H1: Fresh model forecasts (v131 — HYPOTHESIS NOT CONFIRMED, ensemble averaging dilutes freshness advantage)
 - [x] H2: METAR observation-based spike trading (v132 — HYPOTHESIS FALSIFIED, but tested with hourly IFS data NOT actual 1-5 min ASOS)
-- [x] H3: ML on streaming features (v133 — HYPOTHESIS FALSIFIED, streaming obs less informative than T-24h ensemble)
+- [x] H3: ML on streaming features (v133 — invalid for a trading conclusion: reanalysis inputs, possible future observations, approximate clocks, and non-executable synthetic brackets)
 - [x] H4: Information-void market making (v134 — HYPOTHESIS CONFIRMED, 4/5 criteria pass, but does NOT solve intraday EV extension)
 - [x] H5: Intraday model-update price adjustment (v145 — HYPOTHESIS FALSIFIED, 0/13 cities show any price response to fresh HRRR or ensemble hourly deltas)
 
-**H1, H3, H5 rejected. H2 tested with wrong data (needs proper ASOS). H4 confirmed as orthogonal MM optimization. The intraday EV extension problem remains unsolved.**
+**The strict maximum-drift taker strategy is rejected. H1/H2/H3/H5 must be treated as inconclusive until rerun under the forensic rules above. H4 is orthogonal MM optimization. The intraday EV extension problem remains open.**
 
 ---
 
@@ -80,12 +100,18 @@ documented in prior research briefs.)
 ## Progress Status
 
 ### Intraday Trading
-- [x] H1 fresh forecasts tested and validated or rejected — v131: HYPOTHESIS NOT CONFIRMED (ensemble averaging dilutes freshness)
-- [x] H2 METAR spike trading tested and validated or rejected — v132: HYPOTHESIS FALSIFIED (but used hourly IFS, not 1-5 min ASOS — needs re-test)
-- [x] H3 ML on streaming features tested and validated or rejected — v133: HYPOTHESIS FALSIFIED (streaming obs less informative than T-24h ensemble)
+- [x] H6 marginal EV persistence and incremental entry/reduction policy: used pipeline trades, 1-min Kalshi data, contemporaneous bid/ask at T-18, T-12, T-9, T-6; all 4 checkpoints show positive median EV; adding at best checkpoint doubles PnL ($289.86 vs $143.46)
+- [ ] H7 actual-fill execution gate: use authenticated orderbook/order/fill telemetry and markouts; historical candle-based virtual fills are insufficient
+- [ ] H8 event-time forecast-publication latency: native model availability timestamps plus executable Kalshi event-time data
+- [ ] H9 receipt-timestamped observation-to-settlement nowcast: operational receipt time, settlement-station alignment, and causal local-time features
+- [ ] H10 exhaustive cross-bracket distribution checks: full book partitions, depth, sequence numbers, fees, and atomicity constraints
+- [ ] H11 order-flow state prediction: book imbalance, cancellation, aggressor flow, and executable markouts
+- [ ] H1 fresh forecasts — exploratory result only; rerun with certified model availability and exact decision timestamps
+- [ ] H2 METAR/ASOS spike trading — unconditional buy rule rejected, but availability-correct directional nowcast remains untested
+- [ ] H3 ML streaming features — v133 only rejects its sparse Ridge recipe, not intraday ML: it uses reanalysis-derived observations, chooses nearest observations within +/-2 hours (including future data), hard-codes an 08:00 UTC settlement clock, and evaluates synthetic 2F brackets rather than executable Kalshi contracts. Rebuild with receipt-time-gated inputs, contract clocks, certified forecast availability, and actual bid/ask/fees; causal streaming nowcast remains untested.
 - [x] H4 information-void market making tested — v134: HYPOTHESIS CONFIRMED (4/5 pass, MM optimization, does not extend EV to intraday)
-- [x] H5 model-update price adjustment tested — v145: HYPOTHESIS FALSIFIED (0/13 cities respond to fresh HRRR or hourly ensemble deltas)
-- [ ] At least one intraday approach passes all validation gates **— H1-H3 REJECTED (H2 needs proper data), H4 MM-only, H5 FALSIFIED**
+- [ ] H5 model-update price adjustment — exploratory result only; prior code shifts rows rather than hours and lacks native publication timestamps
+- [ ] At least one intraday approach passes all validation gates — only the strict maximum-drift taker rule is rejected; see forensic review
 
 ### Weather Modeling (T-24h)
 - [x] HRRR integration: 13/13 cities pass Section C gate

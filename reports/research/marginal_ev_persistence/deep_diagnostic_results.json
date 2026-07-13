@@ -1,0 +1,332 @@
+{
+  "maker_vs_taker": {
+    "T-12h": {
+      "count": 646,
+      "maker_median_ev": 0.08250000000000002,
+      "taker_median_ev": 0.0614,
+      "maker_mean_ev": 0.11984148606811144,
+      "taker_mean_ev": 0.09798699690402475,
+      "maker_positive_pct": 0.8188854489164087,
+      "taker_positive_pct": 0.7569659442724458,
+      "maker_stdev": 0.15794201344219813,
+      "taker_stdev": 0.15800734273202394,
+      "maker_vs_taker_diff": 0.021100000000000015
+    },
+    "T-18h": {
+      "count": 308,
+      "maker_median_ev": 0.0925,
+      "taker_median_ev": 0.07324999999999995,
+      "maker_mean_ev": 0.1514366883116883,
+      "taker_mean_ev": 0.13040097402597398,
+      "maker_positive_pct": 0.974025974025974,
+      "taker_positive_pct": 0.8701298701298701,
+      "maker_stdev": 0.16004240687431448,
+      "taker_stdev": 0.1604400340065979,
+      "maker_vs_taker_diff": 0.019250000000000045
+    },
+    "T-6h": {
+      "count": 636,
+      "maker_median_ev": 0.0744,
+      "taker_median_ev": 0.04944999999999995,
+      "maker_mean_ev": 0.07377405660377358,
+      "taker_mean_ev": 0.04711053459119495,
+      "maker_positive_pct": 0.690251572327044,
+      "taker_positive_pct": 0.6383647798742138,
+      "maker_stdev": 0.2174036616032778,
+      "taker_stdev": 0.21938815010818222,
+      "maker_vs_taker_diff": 0.02495000000000004
+    },
+    "T-9h": {
+      "count": 636,
+      "maker_median_ev": 0.0773,
+      "taker_median_ev": 0.061299999999999896,
+      "maker_mean_ev": 0.11046855345911949,
+      "taker_mean_ev": 0.09007861635220124,
+      "maker_positive_pct": 0.7814465408805031,
+      "taker_positive_pct": 0.7232704402515723,
+      "maker_stdev": 0.17542088153290566,
+      "taker_stdev": 0.1758698399724125,
+      "maker_vs_taker_diff": 0.016000000000000097
+    }
+  },
+  "city_stats": {
+    "Los Angeles": {
+      "unique_trades": 71,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.0759,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.1046999999999999,
+      "best_checkpoint_median_ev_delta": -0.02879999999999991
+    },
+    "Miami": {
+      "unique_trades": 74,
+      "best_checkpoint": "T-18h",
+      "best_median_ev": 0.0853499999999999,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.09984999999999994,
+      "best_checkpoint_median_ev_delta": -0.01450000000000004
+    },
+    "Austin": {
+      "unique_trades": 33,
+      "best_checkpoint": "T-9h",
+      "best_median_ev": 0.041999999999999996,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.0443999999999999,
+      "best_checkpoint_median_ev_delta": -0.002399999999999902
+    },
+    "Seattle": {
+      "unique_trades": 95,
+      "best_checkpoint": "T-6h",
+      "best_median_ev": 0.1144999999999999,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.1767,
+      "best_checkpoint_median_ev_delta": -0.0622000000000001
+    },
+    "San Francisco": {
+      "unique_trades": 74,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.0483,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.0873,
+      "best_checkpoint_median_ev_delta": -0.039
+    },
+    "New Orleans": {
+      "unique_trades": 50,
+      "best_checkpoint": "T-18h",
+      "best_median_ev": 0.1198,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.16515,
+      "best_checkpoint_median_ev_delta": -0.04534999999999999
+    },
+    "Las Vegas": {
+      "unique_trades": 30,
+      "best_checkpoint": "T-6h",
+      "best_median_ev": 0.0162,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.02,
+      "best_checkpoint_median_ev_delta": -0.0038000000000000013
+    },
+    "Phoenix": {
+      "unique_trades": 68,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.057,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.099,
+      "best_checkpoint_median_ev_delta": -0.042
+    },
+    "Minneapolis": {
+      "unique_trades": 43,
+      "best_checkpoint": "T-6h",
+      "best_median_ev": 0.0745,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.0783,
+      "best_checkpoint_median_ev_delta": -0.003799999999999998
+    },
+    "Houston": {
+      "unique_trades": 41,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.0457,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.0658,
+      "best_checkpoint_median_ev_delta": -0.0201
+    },
+    "Dallas": {
+      "unique_trades": 38,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.0995,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.1133,
+      "best_checkpoint_median_ev_delta": -0.013799999999999993
+    },
+    "Oklahoma City": {
+      "unique_trades": 47,
+      "best_checkpoint": "T-18h",
+      "best_median_ev": 0.0808999999999999,
+      "any_add_signal": true,
+      "any_exit_signal": true,
+      "t24h_median_ev": 0.1095999999999999,
+      "best_checkpoint_median_ev_delta": -0.028700000000000003
+    }
+  },
+  "direction_stats": {
+    "buy_yes": {
+      "count": 2226,
+      "unique_trades": 664,
+      "t24h_median_ev": 0.0989,
+      "checkpoint_median_evs": {
+        "T-12h": 0.0614,
+        "T-18h": 0.07324999999999995,
+        "T-6h": 0.04944999999999995,
+        "T-9h": 0.061299999999999896
+      }
+    }
+  },
+  "decay_fit": {
+    "slope_ev_per_hour": 0.0018152380952380976,
+    "intercept": 0.04092857142857136,
+    "r_squared": 0.9161913168480406,
+    "p_value": 0.04282116778104593,
+    "n_points": 4
+  },
+  "actionable": {
+    "ev_gt_1c": {
+      "T-12h": {
+        "count": 646,
+        "above_threshold": 455,
+        "pct_above": 0.7043343653250774,
+        "above_threshold_maker": 281
+      },
+      "T-18h": {
+        "count": 308,
+        "above_threshold": 248,
+        "pct_above": 0.8051948051948052,
+        "above_threshold_maker": 34
+      },
+      "T-6h": {
+        "count": 636,
+        "above_threshold": 386,
+        "pct_above": 0.6069182389937107,
+        "above_threshold_maker": 321
+      },
+      "T-9h": {
+        "count": 636,
+        "above_threshold": 431,
+        "pct_above": 0.6776729559748428,
+        "above_threshold_maker": 311
+      }
+    },
+    "ev_gt_2c": {
+      "T-12h": {
+        "count": 646,
+        "above_threshold": 423,
+        "pct_above": 0.6547987616099071,
+        "above_threshold_maker": 242
+      },
+      "T-18h": {
+        "count": 308,
+        "above_threshold": 232,
+        "pct_above": 0.7532467532467533,
+        "above_threshold_maker": 29
+      },
+      "T-6h": {
+        "count": 636,
+        "above_threshold": 358,
+        "pct_above": 0.5628930817610063,
+        "above_threshold_maker": 300
+      },
+      "T-9h": {
+        "count": 636,
+        "above_threshold": 400,
+        "pct_above": 0.6289308176100629,
+        "above_threshold_maker": 284
+      }
+    },
+    "ev_gt_5c": {
+      "T-12h": {
+        "count": 646,
+        "above_threshold": 347,
+        "pct_above": 0.5371517027863777,
+        "above_threshold_maker": 151
+      },
+      "T-18h": {
+        "count": 308,
+        "above_threshold": 182,
+        "pct_above": 0.5909090909090909,
+        "above_threshold_maker": 10
+      },
+      "T-6h": {
+        "count": 636,
+        "above_threshold": 317,
+        "pct_above": 0.49842767295597484,
+        "above_threshold_maker": 246
+      },
+      "T-9h": {
+        "count": 636,
+        "above_threshold": 338,
+        "pct_above": 0.5314465408805031,
+        "above_threshold_maker": 210
+      }
+    },
+    "ev_gt_10c": {
+      "T-12h": {
+        "count": 646,
+        "above_threshold": 253,
+        "pct_above": 0.39164086687306504,
+        "above_threshold_maker": 66
+      },
+      "T-18h": {
+        "count": 308,
+        "above_threshold": 135,
+        "pct_above": 0.4383116883116883,
+        "above_threshold_maker": 2
+      },
+      "T-6h": {
+        "count": 636,
+        "above_threshold": 225,
+        "pct_above": 0.35377358490566035,
+        "above_threshold_maker": 180
+      },
+      "T-9h": {
+        "count": 636,
+        "above_threshold": 241,
+        "pct_above": 0.3789308176100629,
+        "above_threshold_maker": 117
+      }
+    }
+  },
+  "improvement_pairs": {
+    "T-12h_to_T-18h": {
+      "n_common": 295,
+      "improved": 162,
+      "worsened": 102,
+      "improved_pct": 0.5491525423728814,
+      "median_delta": 0.010000000000000009
+    },
+    "T-12h_to_T-6h": {
+      "n_common": 622,
+      "improved": 241,
+      "worsened": 342,
+      "improved_pct": 0.387459807073955,
+      "median_delta": -0.01999999999999999
+    },
+    "T-12h_to_T-9h": {
+      "n_common": 621,
+      "improved": 276,
+      "worsened": 277,
+      "improved_pct": 0.4444444444444444,
+      "median_delta": 0.0
+    },
+    "T-18h_to_T-6h": {
+      "n_common": 291,
+      "improved": 108,
+      "worsened": 170,
+      "improved_pct": 0.3711340206185567,
+      "median_delta": -0.03
+    },
+    "T-18h_to_T-9h": {
+      "n_common": 294,
+      "improved": 117,
+      "worsened": 155,
+      "improved_pct": 0.3979591836734694,
+      "median_delta": -0.010000000000000009
+    },
+    "T-6h_to_T-9h": {
+      "n_common": 621,
+      "improved": 338,
+      "worsened": 234,
+      "improved_pct": 0.5442834138486312,
+      "median_delta": 0.019999999999999893
+    }
+  }
+}

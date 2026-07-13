@@ -1,0 +1,246 @@
+{
+  "total_trades_analyzed": 667,
+  "total_checkpoint_rows": 4002,
+  "rows_with_price": 2226,
+  "pct_with_price": 0.5562218890554723,
+  "t24h_reference_pnl": 857.9838,
+  "per_checkpoint": {
+    "T-6h": {
+      "count": 636,
+      "has_data": true,
+      "median_ev_taker_buy": 0.049449999999999994,
+      "mean_ev_taker_buy": 0.04711053459119497,
+      "std_ev_taker_buy": 0.21956082872610694,
+      "positive_ev_count": 406,
+      "positive_ev_pct": 0.6383647798742138,
+      "median_ev_delta_vs_t24h": -0.06379999999999998,
+      "add_signals": 139,
+      "exit_signals": 291,
+      "hold_signals": 345,
+      "median_time_gap_minutes": 0.0,
+      "median_bid": 0.18,
+      "median_ask": 0.23,
+      "delta_mean": -0.10320440251572328,
+      "delta_std": 0.1902794042076722,
+      "t_stat": -13.678390522642987,
+      "p_value": 1.628849457701623e-37
+    },
+    "T-9h": {
+      "count": 636,
+      "has_data": true,
+      "median_ev_taker_buy": 0.061299999999999986,
+      "mean_ev_taker_buy": 0.09007861635220125,
+      "std_ev_taker_buy": 0.1760082656844945,
+      "positive_ev_count": 460,
+      "positive_ev_pct": 0.7232704402515723,
+      "median_ev_delta_vs_t24h": -0.04220000000000003,
+      "add_signals": 125,
+      "exit_signals": 302,
+      "hold_signals": 334,
+      "median_time_gap_minutes": 0.0,
+      "median_bid": 0.18,
+      "median_ask": 0.21,
+      "delta_mean": -0.06146257861635221,
+      "delta_std": 0.11346995376952604,
+      "t_stat": -13.660243996840789,
+      "p_value": 1.9749465673161857e-37
+    },
+    "T-12h": {
+      "count": 646,
+      "has_data": true,
+      "median_ev_taker_buy": 0.0614,
+      "mean_ev_taker_buy": 0.09798699690402476,
+      "std_ev_taker_buy": 0.15812978160567148,
+      "positive_ev_count": 489,
+      "positive_ev_pct": 0.7569659442724458,
+      "median_ev_delta_vs_t24h": -0.03380000000000005,
+      "add_signals": 98,
+      "exit_signals": 314,
+      "hold_signals": 332,
+      "median_time_gap_minutes": 0.0,
+      "median_bid": 0.17,
+      "median_ask": 0.2,
+      "delta_mean": -0.051026625386996906,
+      "delta_std": 0.07881511209559271,
+      "t_stat": -16.455216813546826,
+      "p_value": 4.637155375110826e-51
+    },
+    "T-18h": {
+      "count": 308,
+      "has_data": true,
+      "median_ev_taker_buy": 0.07324999999999998,
+      "mean_ev_taker_buy": 0.13040097402597403,
+      "std_ev_taker_buy": 0.16070112455198607,
+      "positive_ev_count": 268,
+      "positive_ev_pct": 0.8701298701298701,
+      "median_ev_delta_vs_t24h": -0.022199999999999998,
+      "add_signals": 11,
+      "exit_signals": 258,
+      "hold_signals": 50,
+      "median_time_gap_minutes": 0.0,
+      "median_bid": 0.11,
+      "median_ask": 0.14,
+      "delta_mean": -0.02822954545454546,
+      "delta_std": 0.03679754546482295,
+      "t_stat": -13.463574969841833,
+      "p_value": 8.660734841903619e-33
+    },
+    "T-22h": {
+      "count": 0,
+      "has_data": false
+    },
+    "T-23h": {
+      "count": 0,
+      "has_data": false
+    }
+  },
+  "per_city": {
+    "Los Angeles": {
+      "trades": 35,
+      "unique_trades": 71,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.07590000000000002,
+      "any_positive_ev": true
+    },
+    "Miami": {
+      "trades": 49,
+      "unique_trades": 74,
+      "best_checkpoint": "T-18h",
+      "best_median_ev": 0.08534999999999998,
+      "any_positive_ev": true
+    },
+    "Austin": {
+      "trades": 21,
+      "unique_trades": 33,
+      "best_checkpoint": "T-9h",
+      "best_median_ev": 0.041999999999999996,
+      "any_positive_ev": true
+    },
+    "Seattle": {
+      "trades": 47,
+      "unique_trades": 95,
+      "best_checkpoint": "T-9h",
+      "best_median_ev": 0.11449999999999999,
+      "any_positive_ev": true
+    },
+    "San Francisco": {
+      "trades": 36,
+      "unique_trades": 74,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.04830000000000002,
+      "any_positive_ev": true
+    },
+    "New Orleans": {
+      "trades": 29,
+      "unique_trades": 50,
+      "best_checkpoint": "T-18h",
+      "best_median_ev": 0.11980000000000002,
+      "any_positive_ev": true
+    },
+    "Las Vegas": {
+      "trades": 12,
+      "unique_trades": 30,
+      "best_checkpoint": "T-6h",
+      "best_median_ev": 0.0162,
+      "any_positive_ev": true
+    },
+    "Phoenix": {
+      "trades": 33,
+      "unique_trades": 68,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.057,
+      "any_positive_ev": true
+    },
+    "Minneapolis": {
+      "trades": 25,
+      "unique_trades": 43,
+      "best_checkpoint": "T-6h",
+      "best_median_ev": 0.0745,
+      "any_positive_ev": true
+    },
+    "Houston": {
+      "trades": 27,
+      "unique_trades": 41,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.045700000000000005,
+      "any_positive_ev": true
+    },
+    "Dallas": {
+      "trades": 23,
+      "unique_trades": 38,
+      "best_checkpoint": "T-12h",
+      "best_median_ev": 0.0995,
+      "any_positive_ev": true
+    },
+    "Oklahoma City": {
+      "trades": 28,
+      "unique_trades": 47,
+      "best_checkpoint": "T-18h",
+      "best_median_ev": 0.08089999999999999,
+      "any_positive_ev": true
+    }
+  },
+  "fee_sensitivity_at_best_cp": {
+    "fee_80pct": {
+      "fee_mult": 0.8,
+      "fee_amount": 0.0044,
+      "median_ev": 0.07435,
+      "mean_ev": 0.13150097402597402,
+      "positive_pct": 0.8701298701298701
+    },
+    "fee_90pct": {
+      "fee_mult": 0.9,
+      "fee_amount": 0.0049499999999999995,
+      "median_ev": 0.07379999999999998,
+      "mean_ev": 0.130950974025974,
+      "positive_pct": 0.8701298701298701
+    },
+    "fee_100pct": {
+      "fee_mult": 1.0,
+      "fee_amount": 0.0055,
+      "median_ev": 0.07324999999999998,
+      "mean_ev": 0.13040097402597403,
+      "positive_pct": 0.8701298701298701
+    },
+    "fee_110pct": {
+      "fee_mult": 1.1,
+      "fee_amount": 0.00605,
+      "median_ev": 0.07269999999999999,
+      "mean_ev": 0.12985097402597404,
+      "positive_pct": 0.8701298701298701
+    },
+    "fee_120pct": {
+      "fee_mult": 1.2,
+      "fee_amount": 0.006599999999999999,
+      "median_ev": 0.07214999999999999,
+      "mean_ev": 0.129300974025974,
+      "positive_pct": 0.8603896103896104
+    }
+  },
+  "placebo_reversed": {
+    "T-6h": {
+      "count": 636,
+      "median_rev_ev": -0.049449999999999994,
+      "mean_rev_ev": -0.04711053459119497,
+      "positive_rev_pct": 0.36163522012578614
+    },
+    "T-9h": {
+      "count": 636,
+      "median_rev_ev": -0.061299999999999986,
+      "mean_rev_ev": -0.09007861635220125,
+      "positive_rev_pct": 0.27672955974842767
+    },
+    "T-12h": {
+      "count": 646,
+      "median_rev_ev": -0.0614,
+      "mean_rev_ev": -0.09798699690402476,
+      "positive_rev_pct": 0.24303405572755418
+    },
+    "T-18h": {
+      "count": 308,
+      "median_rev_ev": -0.07324999999999998,
+      "mean_rev_ev": -0.13040097402597403,
+      "positive_rev_pct": 0.12987012987012986
+    }
+  }
+}

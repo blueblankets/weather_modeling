@@ -1,0 +1,21 @@
+{
+  "complete_book_minutes": 0,
+  "edge_buffer": 0.02,
+  "fee_rate": 0.007,
+  "limitation": "One-minute top-of-book data cannot prove simultaneous multi-leg fill capacity; any live opportunity requires depth checks and atomic/batched execution controls.",
+  "opportunities_after_fee_and_buffer": 0,
+  "result": "no_historical_executable_basket_arbitrage_found",
+  "series": [
+    "KXHIGHLAX",
+    "KXHIGHNY",
+    "KXHIGHTATL",
+    "KXHIGHMIA",
+    "KXHIGHTPHX",
+    "KXHIGHTSFO",
+    "KXHIGHTHOU",
+    "KXHIGHTSEA",
+    "KXHIGHTDC",
+    "KXHIGHTBOS"
+  ],
+  "verified_mutually_exclusive_partitions": 0
+}

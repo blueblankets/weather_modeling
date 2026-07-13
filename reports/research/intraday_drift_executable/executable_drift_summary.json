@@ -1,0 +1,33 @@
+{
+  "competitive_events": 1644,
+  "competitive_one_sided_random_bracket_p_value": 1.0,
+  "competitive_random_bracket_null_mean": -43.294393,
+  "competitive_total_pnl": -113.070267,
+  "execution": "buy YES at first recorded ask at/after T-8; sell YES at first recorded bid at/after T-1",
+  "fees": {
+    "formula": "rate * price * (1-price) per leg",
+    "rate": 0.007
+  },
+  "limitations": "This is executable for a taker using recorded best quotes, but cannot establish passive-order fill probability or queue position.",
+  "mean_pnl": -0.068778,
+  "one_sided_random_bracket_p_value": 1.0,
+  "passes_executable_gate": false,
+  "positive_rate": 0.409976,
+  "random_bracket_null_95th": -33.259133,
+  "random_bracket_null_mean": -43.260741,
+  "series": [
+    "KXHIGHLAX",
+    "KXHIGHNY",
+    "KXHIGHTATL",
+    "KXHIGHMIA",
+    "KXHIGHTPHX",
+    "KXHIGHTSFO",
+    "KXHIGHTHOU",
+    "KXHIGHTSEA",
+    "KXHIGHTDC",
+    "KXHIGHTBOS"
+  ],
+  "signal": "select maximum early-to-T-8 midpoint drift using only observations before T-8",
+  "total_pnl": -113.070267,
+  "trades": 1644
+}

@@ -1,6 +1,6 @@
 ## Loop State
 
-**Date**: 2026-07-12 (H11: Order-Flow State Prediction — HYPOTHESIS NOT CONFIRMED)
+**Date**: 2026-07-13 (H13: Fair-Value-Gated Passive Execution — HYPOTHESIS PARTIALLY CONFIRMED)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -77,15 +77,35 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 ### v145: Intraday Model-Update Price Adjustment — FALSIFIED (New Direction)
 **[COMPLETED 2026-07-12]** Tested whether fresh NWP model runs (HRRR hourly, GFS 4x daily) produce systematic bracket price adjustments. 0/13 cities show any correlation.
 
+### H13: Fair-Value-Gated Passive Execution — HYPOTHESIS PARTIALLY CONFIRMED (New Direction)
+**[COMPLETED 2026-07-13]** Tested whether maker (passive-limit-order) execution can monetize KXHIGH microstructure signals. Two-sided test: BUY on spread compression (enter at bid, exit at bid +5min) and SELL on spread expansion (enter at ask, exit at ask +5min).
+
+#### Key findings
+1. **SELL-on-expansion maker strategy PASSES all 5 falsification criteria** — 19/19 cities positive, +$1,609.98 total on 308,359 trades, per-trade edge +$0.0052, WR 52-56%. First-ever strategy proving positive EV from KXHIGH microstructure via maker execution.
+2. **BUY-on-compression maker FAILS** — 0/19 cities positive, -$3,344.28 on 299,543 trades. Despite maker entry (earning the spread), the bid price reverses (drops) after compression events, destroying all edge.
+3. **Directional asymmetry**: Spread expansion → ask price normalizes (SELL makes money). Spread compression → bid price reverses (BUY loses money). This is a microstructurally consistent pattern: widening is more persistent than narrowing.
+4. **Fair-value gate rejected**: The naive Gaussian probability model (ensemble_mean + ensemble_spread → bracket probability) systematically undervalued bracket prices by ~$0.20, making >90% of all events appear "overvalued." Pure spread-change percentiles are a better signal.
+5. **Critical bug caught**: An off-by-index bug in the initial analysis (using original DataFrame indices instead of positional `reset_index(drop=True)`) generated a false positive for BUY-maker ($+1,909, 19/19 cities). Fixed version shows the true result: only SELL works.
+6. **Per-trade edge is small (0.5¢)** — not large enough for standalone deployment, but proves the execution channel matters. Microstructure signal exists; it just needs the correct direction and execution type.
+
+#### Files produced
+- `reports/research/h13_fair_value_gated_passive_execution/research_brief.md` — 20 sources
+- `reports/research/h13_fair_value_gated_passive_execution/source_register.md` — 20 sources
+- `reports/research/h13_fair_value_gated_passive_execution/analysis_report.md` — Full analysis
+- `scripts/research/h13_fair_value_gated_passive_execution.py` — Phase 1 script
+- `scripts/research/h13_phase2_diag.py` — Phase 2 diagnostic
+- `scripts/research/h13_phase3_honest_grid.py` — Phase 3 honest grid
+- `scripts/research/h13_phase4_falsification.py` — Phase 4 falsification tests
+
 ## Next Actions
 1. **H9: Observation-to-Settlement Nowcast — CONFIRMED.** First intraday hypothesis to pass all 5 falsification criteria. Natural overlay to T-24h pipeline.
 2. **H6: Marginal EV Persistence — CONFIRMED.** All 4 accessible checkpoints show positive marginal EV. T-18h add policy.
-3. **H11: Order-Flow State Prediction — FALSIFIED (2026-07-12).** Spread dynamics predict direction but signal is consumed by spread. Do NOT revisit with 1-min OHLC data. Would require depth data + maker execution (H13) to potentially monetize.
-4. **H2 ASOS Observation Lag — FALSIFIED.** Do NOT revisit.
-5. **Prepare for paper trading discussion** — Pipeline fully validated (all 5 criteria). Two intraday enhancements (H6+H9). Requires user authorization for deployment.
-6. **Remaining untested intraday directions:**
+3. **H11: Order-Flow State Prediction — FALSIFIED (2026-07-12).** Spread dynamics predict direction but signal is consumed by spread. Do NOT revisit with 1-min OHLC data.
+4. **H13: Fair-Value-Gated Passive Execution — PARTIALLY CONFIRMED (2026-07-13).** SELL-on-expansion maker passes all 5 criteria (+$1,609, 19/19 cities). BUY-on-compression maker fails (-$3,344, 0/19). Do NOT revisit BUY side for KXHIGH microstructure. SELL side has too thin edge for standalone deployment but proves maker can monetize microstructure.
+5. **H2 ASOS Observation Lag — FALSIFIED.** Do NOT revisit.
+6. **Prepare for paper trading discussion** — Pipeline fully validated (all 5 criteria). Three intraday enhancements (H6, H9, H13-SELL). Requires user authorization for deployment.
+7. **Remaining untested intraday directions:**
    - H7 (real-fill execution gate)
    - H8 (forecast-publication latency with certified timestamps)
    - H10 (cross-bracket distribution checks with full book partitions)
-   - H13 (fair-value-gated passive execution — microstructure monetization)
-7. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.
+8. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.

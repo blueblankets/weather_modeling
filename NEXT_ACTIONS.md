@@ -21,7 +21,9 @@ Workers must not create successor Kanban tasks.
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
 - **Intraday fresh-forecast price adjustment (model-update underreaction)** — HYPOTHESIS FALSIFIED in v145. Tested both ensemble hourly deltas (Phase 1) and HRRR daily-max fresh forecasts (Phase 2). 0/13 cities show any correlation between model updates and bracket price changes. The market does not systematically underreact to fresh model forecasts. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
-- **H11: Order-Flow State Prediction** — HYPOTHESIS FALSIFIED (2026-07-12). Spread dynamics DO predict 5-min direction (13/19 cities compression→positive return, 9/19 p<0.05; 18/19 expansion→negative return). But spread cost (2-3¢) is 5-7× larger than the directional signal (~$0.002/trade). 0/19 cities profitable taker. Do NOT revisit with 1-min OHLC data alone. Would require depth data + maker execution (H13) to potentially monetize.
+|- **H11: Order-Flow State Prediction** — HYPOTHESIS FALSIFIED (2026-07-12). Spread dynamics DO predict 5-min direction (13/19 cities compression→positive return, 9/19 p<0.05; 18/19 expansion→negative return). But spread cost (2-3¢) is 5-7× larger than the directional signal (~$0.002/trade). 0/19 cities profitable taker. Do NOT revisit with 1-min OHLC data alone.
+|- **H13 BUY-on-compression maker** — FALSIFIED (2026-07-13). BUY maker at bid on spread compression: 0/19 cities positive, -$3,344.28 on 299,543 trades. Bid price reverses after compression even with maker entry. Do NOT revisit BUY direction for KXHIGH microstructure.
+|- **H13 SELL-on-expansion maker** — PARTIALLY CONFIRMED (2026-07-13). SELL maker at ask on spread expansion: 19/19 cities positive, +$1,609.98, +$0.0052/trade, all 5 falsification criteria pass. Per-trade edge is too thin for standalone deployment (0.5¢). Do NOT revisit as standalone research; record as durable artifact showing SSELL maker on expansion is the only microstructure direction with positive EV.
 
 ## Operational Items To Ignore As Research Targets
 
@@ -112,7 +114,7 @@ Intraday fresh-forecast price adjustment added to Do Not Revisit.
 - `scripts/research/intraday_model_update_price_adjustment.py` — Phase 1: ensemble hourly delta analysis
 - `scripts/research/intraday_model_update_hhrr_analysis.py` — Phase 2: HRRR daily-max fresh forecast analysis
 
-### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
+|### v144: HRRR Integration for Non-Core KXHIGH Cities (New Direction)
 **[COMPLETED 2026-07-12]** Tested 3-model (GFS+ICON+HRRR) vs 2-model (GFS+ICON) for 7 non-core cities.
 MAE improves 5/7 cities (best: KSAT +12.5%, KLAS +10.9%), sigma reduces for all 7.
 PnL does NOT improve — reverted to 2-model. Durable research artifact: HRRR data, scripts, analysis.
@@ -125,6 +127,26 @@ All 5 falsification criteria PASS.
 **[COMPLETED 2026-07-12]** Global isotonic regression calibration. All 4 placebos pass for the first time. $156.77 PnL, 747 trades, 37.9% WR, 13/13 cities profitable. Calibration gap reduced from +0.131 to +0.004.
 
 (Remaining earlier cycles unchanged — see prior NEXT_ACTIONS.md for details.)
+
+### H13: Fair-Value-Gated Passive Execution — PARTIALLY CONFIRMED (2026-07-13 — New Direction)
+
+**[COMPLETED 2026-07-13]** Tested maker execution on KXHIGH microstructure signals. Two-sided test with honest index handling.
+
+**SELL-on-expansion (maker at ask, exit at ask +5min): PASSES all 5 falsification criteria.**
+- 19/19 cities positive. +$1,609.98 on 308,359 trades. Per-trade edge +$0.0052. WR 52-56%.
+- Fee sensitivity: profitable at -20%, base, and +20% fee levels.
+- Placebo: real out-performs random-minute placebo (t=94.3, p=0.0000).
+
+**BUY-on-compression (maker at bid, exit at bid +5min): FAILS all criteria.**
+- 0/19 cities positive. -$3,344.28 on 299,543 trades. Bid price reverses after compression.
+
+**Key insight**: Spread expansion is more persistent than compression. Selling at the ask during expansion captures the spread normalization. This is the first KXHIGH microstructure strategy to show positive EV with any execution type.
+
+#### Files produced
+- `reports/research/h13_fair_value_gated_passive_execution/` — Full research directory (brief, source register, analysis report)
+- `scripts/research/h13_fair_value_gated_passive_execution.py` — Phase 1 analysis
+- `scripts/research/h13_phase3_honest_grid.py` — Phase 3 honest grid
+- `scripts/research/h13_phase4_falsification.py` — Phase 4 falsification tests
 
 ## Ready Research Arcs
 

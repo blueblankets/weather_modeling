@@ -1,6 +1,7 @@
 ## Loop State
 
 **Date**: 2026-07-13 (H13: Fair-Value-Gated Passive Execution — HYPOTHESIS PARTIALLY CONFIRMED)
+**Latest**: H8: Event-Time Forecast Publication Latency — HYPOTHESIS FALSIFIED (New Direction, 2026-07-13)
 
 ## Loop Control Guardrail
 Workers must not create successor Kanban tasks. This task completes a self-contained research arc without handoff.
@@ -77,7 +78,7 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 ### v145: Intraday Model-Update Price Adjustment — FALSIFIED (New Direction)
 **[COMPLETED 2026-07-12]** Tested whether fresh NWP model runs (HRRR hourly, GFS 4x daily) produce systematic bracket price adjustments. 0/13 cities show any correlation.
 
-### H13: Fair-Value-Gated Passive Execution — HYPOTHESIS PARTIALLY CONFIRMED (New Direction)
+|### H13: Fair-Value-Gated Passive Execution — HYPOTHESIS PARTIALLY CONFIRMED (New Direction)
 **[COMPLETED 2026-07-13]** Tested whether maker (passive-limit-order) execution can monetize KXHIGH microstructure signals. Two-sided test: BUY on spread compression (enter at bid, exit at bid +5min) and SELL on spread expansion (enter at ask, exit at ask +5min).
 
 #### Key findings
@@ -97,15 +98,33 @@ Workers must not create successor Kanban tasks. This task completes a self-conta
 - `scripts/research/h13_phase3_honest_grid.py` — Phase 3 honest grid
 - `scripts/research/h13_phase4_falsification.py` — Phase 4 falsification tests
 
+### H8: Event-Time Forecast Publication Latency — HYPOTHESIS FALSIFIED (New Direction)
+**[COMPLETED 2026-07-13]** Tested whether HRRR hourly publication events (with certified availability timestamps) produce systematic KXHIGH bracket price adjustments. This is a REDESIGN of v145 fixing two critical defects: (1) clock-time alignment instead of group.shift(1) row shifts, (2) certified model_availability_time_utc instead of heuristic update hours.
+
+#### Key findings
+1. **All criteria fail across all 12 valid cities** — 0/12 cities pass any criterion (C1-C4). Total simulated PnL -$157.92.
+2. **C1 (mean delta ≠ 0)**: 0/12 cities show positive mean price move. 4 cities show a statistically significant NEGATIVE move — prices move against the forecast direction.
+3. **C2 (correlation HRRR delta vs price delta)**: 0/12 cities. Mean r = -0.000 to -0.015 (essentially zero).
+4. **C3 (direction match >52%)**: 0/12 cities. Match rate 44-49% (BELOW random 50%).
+5. **C4 (positive PnL)**: 0/12 cities. All negative: -$157.92 total. Permutation p > 0.99 for all.
+6. **Root cause**: HRRR daily_max delta between consecutive runs averages only 0.076°F — too small to shift bracket probabilities meaningfully. The market does not react to HRRR hourly updates because they contain incrementally converged information, not fresh signal.
+
+#### Files produced
+- `reports/research/h8_event_time_forecast_publication_latency/research_brief.md` — 15 sources
+- `reports/research/h8_event_time_forecast_publication_latency/source_register.md` — 15 sources
+- `reports/research/h8_event_time_forecast_publication_latency/analysis_report.md` — Full analysis
+- `reports/research/h8_event_time_forecast_publication_latency/h8_results_summary.json` — Results JSON
+- `scripts/research/h8_forecast_publication_latency.py` — Multi-city analysis script
+
 ## Next Actions
 1. **H9: Observation-to-Settlement Nowcast — CONFIRMED.** First intraday hypothesis to pass all 5 falsification criteria. Natural overlay to T-24h pipeline.
 2. **H6: Marginal EV Persistence — CONFIRMED.** All 4 accessible checkpoints show positive marginal EV. T-18h add policy.
 3. **H11: Order-Flow State Prediction — FALSIFIED (2026-07-12).** Spread dynamics predict direction but signal is consumed by spread. Do NOT revisit with 1-min OHLC data.
 4. **H13: Fair-Value-Gated Passive Execution — PARTIALLY CONFIRMED (2026-07-13).** SELL-on-expansion maker passes all 5 criteria (+$1,609, 19/19 cities). BUY-on-compression maker fails (-$3,344, 0/19). Do NOT revisit BUY side for KXHIGH microstructure. SELL side has too thin edge for standalone deployment but proves maker can monetize microstructure.
 5. **H2 ASOS Observation Lag — FALSIFIED.** Do NOT revisit.
-6. **Prepare for paper trading discussion** — Pipeline fully validated (all 5 criteria). Three intraday enhancements (H6, H9, H13-SELL). Requires user authorization for deployment.
-7. **Remaining untested intraday directions:**
+6. **H8: Event-Time Forecast Publication Latency — FALSIFIED (2026-07-13).** HRRR publications do NOT produce systematic KXHIGH bracket price adjustments at 15-min resolution. Tested with corrected clock-time alignment and certified availability timestamps. Closes the forecast-publication-latency direction (H1/H5/H8 family). Do NOT revisit.
+7. **Prepare for paper trading discussion** — Pipeline fully validated (all 5 criteria). Three intraday enhancements (H6, H9, H13-SELL). Requires user authorization for deployment.
+8. **Remaining untested intraday directions:**
    - H7 (real-fill execution gate)
-   - H8 (forecast-publication latency with certified timestamps)
    - H10 (cross-bracket distribution checks with full book partitions)
-8. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.
+9. **Market making Phase 2 live tiny** — Deployment-ready, awaiting user auth.

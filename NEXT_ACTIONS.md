@@ -199,8 +199,9 @@ See `reports/research/h9_observation_nowcast/`.
 
 (Unchanged — see previous NEXT_ACTIONS.md for full list. Key additions:)
 
+|- **H8: Event-Time Forecast Publication Latency** — **[FALSIFIED 2026-07-13]** Tested HRRR publication events with correct clock-time alignment and certified availability timestamps across 12 core cities. All 4 falsification criteria fail. 0/12 cities show any correlation, direction match 44-49% (below random 50%), total PnL -$157.92. Closes the forecast-publication-latency direction (H1/H5/H8 family). Do NOT revisit.
 - **H2 Revisited: ASOS 1-minute observation lag — **[FALSIFIED 2026-07-12]** Cross-correlation r<0.01 at all lags across all 13 cities. -$262.80 on 8,532 trades. Neither v132 (hourly IFS) nor this retest (1-min ASOS) find any evidence. Do NOT revisit H2 for core KXHIGH cities.
-- **Intraday fresh-forecast price adjustment (model-update underreaction)** — **[FALSIFIED v145]** 0/13 cities show any correlation between model updates (HRRR or ensemble hourly) and bracket price adjustments. Direction match rate 0.4177 (below 0.5). Do NOT revisit.
+- **Intraday fresh-forecast price adjustment (model-update underreaction)** — **[FALSIFIED v145/ H8]** 0/13 cities show any correlation between model updates (HRRR or ensemble hourly) and bracket price adjustments. H8 confirmed with correct clock-time alignment and certified timestamps: 0/12 cities pass any criterion.
 - **Mid-day momentum convergence-riding (v146)** — Statistically significant but per-trade edge is 1.1¢. Does NOT solve intraday EV extension at scale. The T-9h signal is real but too small for capital-efficient use. Do NOT revisit as a standalone strategy.
 - **Intraday fresh-forecast bracket selection (H1/v131)** — Already Do Not Revisit.
 - **Unified EV pipeline probability calibration** — **[COMPLETED v142]** Global isotonic regression works. Calibration gap reduced from +0.131 to +0.004. Do NOT revisit.

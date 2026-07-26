@@ -1,0 +1,24 @@
+{
+  "name": "locked_t24_native_hrrr_gfs_v1",
+  "scope": "KXHIGH core cities excluding KORD",
+  "stations": ["KATL", "KBOS", "KDCA", "KDEN", "KHOU", "KLAX", "KMIA", "KNYC", "KPHL", "KPHX", "KSEA", "KSFO"],
+  "models": ["hrrr_conus", "gfs_025"],
+  "decision_offset_hours": 24,
+  "ridge_window_events": 120,
+  "ridge_alpha": 1.0,
+  "residual_window_events": 90,
+  "residual_mode": "pooled",
+  "minimum_expected_ev": 0.01,
+  "execution": {
+    "side": "taker",
+    "fee_per_contract": 0.0055,
+    "marketable_price": "yes_ask_or_no_bid"
+  },
+  "market": {
+    "contract_type": "between",
+    "settlement_temperature_increment_f": 1.0,
+    "maximum_trades_per_station_event": 1
+  },
+  "availability_rule": "The daily extrema availability timestamp is the latest NOAA S3 Last-Modified value among every forecast hour used for that local target day, and must be less than or equal to the Kalshi candle timestamp.",
+  "selection_note": "This is a new, timestamp-certified two-model policy. It is not numerically identical to the legacy five-model city-subset policy, whose non-NOAA inputs lack certified historical availability."
+}

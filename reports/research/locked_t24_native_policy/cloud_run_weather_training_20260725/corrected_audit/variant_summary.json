@@ -1,0 +1,68 @@
+{
+  "legacy_continuous": {
+    "n_trades": 724,
+    "n_dates": 61,
+    "pnl": -17.97199999999999,
+    "mean": -0.02482320441988949,
+    "win_rate": 0.5621546961325967,
+    "ci": [
+      -40.94707499999999,
+      6.2628124999999795
+    ],
+    "p_one_sided": 0.9271536423178841,
+    "mean_expected_ev": 0.27577532228360957,
+    "yes_trades": 7.0,
+    "no_trades": 717.0
+  },
+  "continuity_corrected": {
+    "n_trades": 722,
+    "n_dates": 61,
+    "pnl": 9.179000000000004,
+    "mean": 0.012713296398891972,
+    "win_rate": 0.5277008310249307,
+    "ci": [
+      -12.988562499999995,
+      31.790187499999984
+    ],
+    "p_one_sided": 0.2153392330383481,
+    "mean_expected_ev": 0.1710697137580794,
+    "yes_trades": 170.0,
+    "no_trades": 552.0
+  },
+  "rounded_error": {
+    "n_trades": 721,
+    "n_dates": 61,
+    "pnl": 2.0145000000000035,
+    "mean": 0.0027940360610263573,
+    "win_rate": 0.521497919556172,
+    "ci": [
+      -22.965374999999998,
+      27.079024999999998
+    ],
+    "p_one_sided": 0.44002799860006997,
+    "mean_expected_ev": 0.1768270149483742,
+    "yes_trades": 165.0,
+    "no_trades": 556.0
+  },
+  "settlement_audit": {
+    "rows": 10213,
+    "mismatches": 4,
+    "events": 2557
+  },
+  "leakage_audit": {
+    "hrrr_conus": {
+      "availability_after_decision": 0,
+      "run_after_decision": 0,
+      "max_availability_lead_seconds": -7839.0
+    },
+    "gfs_025": {
+      "availability_after_decision": 0,
+      "run_after_decision": 0,
+      "max_availability_lead_seconds": -26.0
+    },
+    "candles": {
+      "after_decision": 0,
+      "older_than_one_hour": 0
+    }
+  }
+}

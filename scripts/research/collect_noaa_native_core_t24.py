@@ -68,16 +68,47 @@ def daily_runs(model_key: str, start: datetime, end: datetime, decision_hour: in
     return runs
 
 
-def paths_for(station: str) -> tuple[Path, Path]:
+def station_catalog(path: Path | None) -> dict[str, dict[str, Any]]:
+    if path is None:
+        return {
+            station: {**details, "timezone": TIMEZONES[station]}
+            for station, details in CORE_CITIES.items()
+        }
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    raw = payload.get("stations", payload)
+    required = {"lat", "lon", "name", "timezone"}
+    catalog: dict[str, dict[str, Any]] = {}
+    for station, details in raw.items():
+        missing = required - set(details)
+        if missing:
+            raise ValueError(
+                f"station {station} missing configuration keys {sorted(missing)}"
+            )
+        catalog[station] = {
+            "lat": float(details["lat"]),
+            "lon": float(details["lon"]),
+            "name": str(details["name"]),
+            "timezone": str(details["timezone"]),
+        }
+    if not catalog:
+        raise ValueError("station configuration is empty")
+    return catalog
+
+
+def paths_for(station: str, out_dir: Path) -> tuple[Path, Path]:
     token = station.lower()
     return (
-        OUT_DIR / f"snapshots_{token}.csv",
-        OUT_DIR / f"summary_{token}.csv",
+        out_dir / f"snapshots_{token}.csv",
+        out_dir / f"summary_{token}.csv",
     )
 
 
-def rewrite_city_rows(rows: list[dict[str, Any]], station: str) -> None:
-    city = CORE_CITIES[station]
+def rewrite_city_rows(
+    rows: list[dict[str, Any]],
+    station: str,
+    catalog: dict[str, dict[str, Any]],
+) -> None:
+    city = catalog[station]
     for row in rows:
         row["snapshot_id"] = f"noaa_native_{station}_{row['model_key']}_{row['run_time_utc'].replace(':', '').replace('-', '')}"
         row["station"] = station
@@ -86,13 +117,20 @@ def rewrite_city_rows(rows: list[dict[str, Any]], station: str) -> None:
         row["longitude"] = city["lon"]
 
 
-def collect_job(station: str, model_key: str, run_time: datetime, forecast_hours: int, workers: int) -> tuple[list[dict[str, Any]], str]:
+def collect_job(
+    station: str,
+    model_key: str,
+    run_time: datetime,
+    forecast_hours: int,
+    workers: int,
+    catalog: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], str]:
     # The established native collector's decoder uses these module globals for
     # grid-point selection and local-day extrema.  Set them once per job.
-    native.KORD = CORE_CITIES[station]
-    native.KORD_TIMEZONE = ZoneInfo(TIMEZONES[station])
+    native.KORD = catalog[station]
+    native.KORD_TIMEZONE = ZoneInfo(catalog[station]["timezone"])
     rows, errors = native.build_run_rows(model_key, run_time, forecast_hours, workers)
-    rewrite_city_rows(rows, station)
+    rewrite_city_rows(rows, station, catalog)
     return rows, errors
 
 
@@ -100,33 +138,39 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--start", default="2025-06-01T00:00")
     parser.add_argument("--end", default="2026-06-30T00:00")
-    parser.add_argument("--stations", default=",".join(CORE_CITIES))
+    parser.add_argument("--stations", default="")
+    parser.add_argument("--station-config", type=Path)
     parser.add_argument("--models", default="hrrr_conus,gfs_025")
     parser.add_argument("--decision-hour-utc", type=int, default=8)
     parser.add_argument("--forecast-hours", type=int, default=48)
     parser.add_argument("--workers", type=int, default=24)
     parser.add_argument("--delay", type=float, default=0.02)
-    parser.add_argument("--progress-file", default=str(OUT_DIR / "progress.json"))
+    parser.add_argument("--output-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--progress-file", type=Path)
     args = parser.parse_args()
 
     if not 0 <= args.decision_hour_utc <= 23:
         raise ValueError("decision hour must be between 0 and 23")
     if not 1 <= args.forecast_hours <= 49:
         raise ValueError("forecast hours must be between 1 and 49")
-    stations = [value.strip() for value in args.stations.split(",") if value.strip()]
+    catalog = station_catalog(args.station_config)
+    stations = [
+        value.strip() for value in args.stations.split(",") if value.strip()
+    ] or list(catalog)
     models = [value.strip() for value in args.models.split(",") if value.strip()]
-    unknown_stations = sorted(set(stations) - set(CORE_CITIES))
+    unknown_stations = sorted(set(stations) - set(catalog))
     unknown_models = sorted(set(models) - set(native.MODEL_SPECS))
     if unknown_stations or unknown_models:
         raise ValueError(f"unknown stations={unknown_stations}, models={unknown_models}")
 
     start, end = parse(args.start), parse(args.end)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    progress_path = Path(args.progress_file)
+    out_dir = args.output_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    progress_path = args.progress_file or out_dir / "progress.json"
     all_jobs: list[tuple[str, str, datetime]] = []
     skipped_complete = 0
     for station in stations:
-        snapshot_path, _ = paths_for(station)
+        snapshot_path, _ = paths_for(station, out_dir)
         completed = native.complete_runs(snapshot_path, args.forecast_hours)
         for model_key in models:
             for run_time in daily_runs(model_key, start, end, args.decision_hour_utc):
@@ -159,15 +203,26 @@ def main() -> int:
         "last_model_key": "",
         "last_run_time_utc": "",
         "estimated_remaining_seconds": None,
-        "output_directory": str(OUT_DIR.relative_to(ROOT)),
+        "output_directory": (
+            str(out_dir.relative_to(ROOT))
+            if out_dir.is_relative_to(ROOT)
+            else str(out_dir)
+        ),
     }
     write_progress(progress_path, progress)
     started = time.monotonic()
 
     for position, (station, model_key, run_time) in enumerate(all_jobs, start=1):
-        snapshot_path, summary_path = paths_for(station)
+        snapshot_path, summary_path = paths_for(station, out_dir)
         expected = native.available_forecast_hours(model_key, run_time, args.forecast_hours)
-        rows, errors = collect_job(station, model_key, run_time, args.forecast_hours, args.workers)
+        rows, errors = collect_job(
+            station,
+            model_key,
+            run_time,
+            args.forecast_hours,
+            args.workers,
+            catalog,
+        )
         append_csv(snapshot_path, native.OUTPUT_COLUMNS, rows)
         status = "ok" if len(rows) == expected else "error"
         append_csv(summary_path, native.SUMMARY_COLUMNS, [{

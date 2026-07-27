@@ -48,6 +48,7 @@ QUOTE_COLUMNS = [
     "series_ticker",
     "event_ticker",
     "market_ticker",
+    "bracket_ticker",
     "market_status",
     "strike_type",
     "floor_strike",
@@ -55,10 +56,14 @@ QUOTE_COLUMNS = [
     "close_time",
     "decision_ts",
     "decision_time_utc",
+    "decision_time",
+    "signal_time",
     "execution_ts",
     "execution_time_utc",
+    "execution_time",
     "settlement_ts",
     "expiration_value",
+    "actual_temp",
     "result",
     "rules_primary",
     "rules_secondary",
@@ -672,24 +677,44 @@ def market_record(
 
 def materialize_quotes(canonical: list[dict[str, Any]]) -> pd.DataFrame:
     rows: list[dict[str, Any]] = []
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for record in canonical:
-        if record.get("status") != "ok":
+        grouped.setdefault(
+            (str(record.get("station") or ""), str(record.get("event_date") or "")),
+            [],
+        ).append(record)
+    for _, records in sorted(grouped.items()):
+        between = [
+            record
+            for record in records
+            if record.get("strike_type") == "between"
+        ]
+        # Market-distribution features and bracket selection require the whole
+        # between-bracket ladder. A partially quoted ladder is a coverage
+        # exclusion, never an invitation to trade the surviving rows.
+        if not between or any(record.get("status") != "ok" for record in between):
             continue
-        row = {column: record.get(column) for column in QUOTE_COLUMNS}
-        row["signal_end_period_ts"] = (
-            record.get("signal_candle") or {}
-        ).get("end_period_ts")
-        row["execution_end_period_ts"] = (
-            record.get("execution_candle") or {}
-        ).get("end_period_ts")
-        row["signal_yes_mid"] = (
-            float(record["signal_yes_bid"]) + float(record["signal_yes_ask"])
-        ) / 2.0
-        row["execution_yes_mid"] = (
-            float(record["execution_yes_bid"])
-            + float(record["execution_yes_ask"])
-        ) / 2.0
-        rows.append(row)
+        for record in between:
+            row = {column: record.get(column) for column in QUOTE_COLUMNS}
+            row["bracket_ticker"] = record.get("market_ticker")
+            row["decision_time"] = record.get("decision_time_utc")
+            row["signal_time"] = record.get("decision_time_utc")
+            row["execution_time"] = record.get("execution_time_utc")
+            row["actual_temp"] = record.get("expiration_value")
+            row["signal_end_period_ts"] = (
+                record.get("signal_candle") or {}
+            ).get("end_period_ts")
+            row["execution_end_period_ts"] = (
+                record.get("execution_candle") or {}
+            ).get("end_period_ts")
+            row["signal_yes_mid"] = (
+                float(record["signal_yes_bid"]) + float(record["signal_yes_ask"])
+            ) / 2.0
+            row["execution_yes_mid"] = (
+                float(record["execution_yes_bid"])
+                + float(record["execution_yes_ask"])
+            ) / 2.0
+            rows.append(row)
     frame = pd.DataFrame(rows, columns=QUOTE_COLUMNS)
     if not frame.empty:
         frame = frame.sort_values(
@@ -867,7 +892,14 @@ def main() -> int:
         for record in previous
         if record.get("policy_canonical_sha256") == policy_hash
         and record.get("collector_normalized_sha256") == collector_hash
-        and record.get("status") == "ok"
+        and (
+            record.get("status") == "ok"
+            or (
+                record.get("status")
+                in {"no_exact_candle_pair", "incomplete_exact_bbo"}
+                and not record.get("request_errors")
+            )
+        )
     }
 
     session = requests.Session()
@@ -981,7 +1013,9 @@ def main() -> int:
     enumeration_complete = not endpoint_errors
     station_dates_complete = bool(
         len(coverage)
-        and coverage["status"].eq("complete").all()
+        and coverage["status"]
+        .isin({"complete", "exact_quotes_incomplete"})
+        .all()
     )
     dataset_complete = bool(enumeration_complete and station_dates_complete)
     manifest = {
@@ -1002,12 +1036,14 @@ def main() -> int:
         "endpoint_errors": endpoint_errors,
         "policy_path": str(policy_path),
         "policy_file_sha256": policy_file_hash,
+        "policy_normalized_sha256": normalized_file_sha256(policy_path),
         "policy_canonical_sha256": policy_hash,
         "collector_path": str(collector_path),
         "collector_normalized_sha256": collector_hash,
         "raw_evidence_sha256": file_sha256(raw_path),
         "canonical_evidence_sha256": file_sha256(canonical_path),
         "quotes_csv_sha256": file_sha256(quotes_path),
+        "quote_sha256": file_sha256(quotes_path),
         "coverage_csv_sha256": file_sha256(coverage_path),
         "source": "Kalshi public Trade API v2",
         "base_url": BASE_URL,

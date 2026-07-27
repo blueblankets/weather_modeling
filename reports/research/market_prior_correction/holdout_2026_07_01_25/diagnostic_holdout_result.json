@@ -1,0 +1,45 @@
+{
+  "alpha": 0.05,
+  "available_prediction_events": 300,
+  "date_block_bootstrap_95pct_total_pnl": [
+    -3.869999999999999,
+    8.980000000000002
+  ],
+  "event_dates_traded": 21,
+  "events_with_exact_quotes": 263,
+  "feature_events": 263,
+  "holdout_end": "2026-07-25",
+  "holdout_start": "2026-07-01",
+  "input_hashes_sha256": {
+    "C:\\tmp\\market-prior-check\\holdout_predictions.csv": "65ea55891a7156b9a627cb3d5c44a4bfa2b7c6275a87ff199c07fafa6faaa9e1",
+    "C:\\tmp\\market-prior-check\\holdout_quotes.csv": "2db290259e9fdf704fd0b756a547553eeeb82701d0b641b0dc9a07bfa9380d09"
+  },
+  "leakage_gates": {
+    "all_passed": true,
+    "coverage_duplicate_keys": 0,
+    "coverage_quote_count_mismatches": 0,
+    "coverage_quote_key_mismatches": 0,
+    "duplicate_prediction_rows": 0,
+    "duplicate_quote_rows": 0,
+    "execution_timestamp_mismatches": 0,
+    "forecast_availability_violations": 0,
+    "missing_exact_quote_events": 0,
+    "missing_expected_coverage_keys": 0,
+    "missing_expected_prediction_keys": 0,
+    "missing_prediction_events": 0,
+    "missing_prediction_stations": 0,
+    "missing_quote_stations": 0,
+    "outcome_available_at_or_before_own_decision": 0,
+    "rows_outside_locked_window": 0,
+    "signal_timestamp_mismatches": 0,
+    "unexpected_coverage_keys": 0,
+    "unexpected_prediction_keys": 0
+  },
+  "mean_pnl_per_trade": 0.05937499999999999,
+  "one_sided_date_block_sign_flip_p": 0.20214879785120216,
+  "one_sided_three_day_moving_block_p": 0.185021814978185,
+  "policy": "market_prior_weather_correction_v1",
+  "total_net_pnl": 2.8499999999999996,
+  "trades": 48,
+  "verified": false
+}

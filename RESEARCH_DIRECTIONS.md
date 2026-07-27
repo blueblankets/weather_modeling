@@ -7,8 +7,10 @@ should be loaded at the start of any future work cycle.
 
 ## 1. Intraday Trading Research (ACTIVE)
 
-**Core question**: We profit at T-24h on all 20 cities, validated
-across 130+ research cycles. How do we extend that edge to intraday?
+**Core question**: Historical approximation-based research suggests a T-24h
+weather edge. Can it be reproduced with timestamp-native forecasts,
+contractual decision times, exact executable quotes, and untouched data, then
+extended intraday?
 
 **Do not abandon this direction if an individual approach fails.**
 One failure means "this specific approach didn't work, here's why,
@@ -33,6 +35,25 @@ alpha: their existing tests use approximate or non-causal data timing,
 non-clock row shifts, midpoint exits, or fixed-spread assumptions. See
 `reports/research/intraday_research_forensic_review/analysis_report.md`.
 
+### Forensic Update (2026-07-27)
+
+Do not describe either T-24 or H9 as verified. The first native geographic
+replication was stopped because its `08Z` pseudo-decision selected `05Z` HRRR
+runs with only 19 forecast hours, while the feature builder requires 24. It
+also anchored T-24 to API `close_time`, which was 61-120 minutes later than
+contractual Last Trading Time in checked contracts. See
+`reports/research/geographic_rich_native_transfer_v1/FORENSIC_AUDIT.md`.
+
+H9's saved trade PnL is shuffled across rows by an in-place NumPy permutation;
+it executes at `min(midpoint, ask)`, double-counts duplicate rows, uses
+UTC-day rather than settlement-local-day observations, uses wrong Chicago and
+Houston stations, and depends on Open-Meteo best-match forecasts without model
+run lineage. Corrected arithmetic leaves the mixed signal at +$13.97 with
+7-day block p=0.0198, but the observation-only replacement is +$8.32 with
+p=0.1330. H9 is therefore a lead requiring a NOAA-native geographic rerun,
+not a confirmed strategy. See
+`reports/research/h9_observation_nowcast/corrected_forensic_audit/`.
+
 ### Next Required Hypotheses
 
 - [ ] H6: Marginal EV persistence and incremental T-24 execution. A profitable entry at T-24 does not prove that the same contract remains positive EV at T-23, T-22, or 30 minutes later. Reprice at fixed intervals using only weather data certified available at that timestamp and the contemporaneous executable Kalshi bid/ask. Evaluate separately: hold the original unit, add one new unit, and reduce or exit one unit. Include fees, no-fill treatment, and event-level OOS validation. The result must be an explicit add, hold, reduce, or exit policy.
@@ -54,14 +75,17 @@ non-clock row shifts, midpoint exits, or fixed-spread assumptions. See
 
 ## 2. Weather Modeling
 
-The ensemble beats the market's MAE in all 20 cities (13 core + 7
-non-core) after HRRR integration and city-specific model subsets.
+Legacy research reports that the ensemble beats market MAE across many cities,
+but those claims largely use approximation data and are not deployment-grade
+until the corrected native replication passes.
 
-### Current validated PnL (T-24h only)
-- 13 core KXHIGH cities: ~$186 (rolling ECDF)
-- 7 non-core KXHIGH cities: ~$200-309
-- Combined: ~$400-550 estimated
-- Worst city (KHOU): still positive due to sell-side bias
+### Current verified PnL (T-24h only)
+
+- **$0/day verified.** Historical positive estimates are research hypotheses,
+  not certified returns.
+- The July sealed native test failed its label-lineage gate and its diagnostic
+  policy was not significant.
+- Geographic v1 was non-runnable; a corrected Last-Trading-Time v2 is required.
 
 ### Next steps
 - **Unified integration arc**: Stack all proven improvements (city
@@ -85,10 +109,10 @@ See `strategies/market_making/` for full details.
 
 ## Priority Order
 
-1. **Intraday trading** — extend the validated T-24h EV pipeline
-   to intraday timeframe. Active research direction.
-2. **Unified integration** — stack all proven T-24h improvements
-   into one backtest. Depends on #1 completing first.
+1. **Intraday trading** — build a causally valid observation/forecast update
+   policy while T-24 replication is rerun in parallel.
+2. **Unified integration** — integrate only components that survive native,
+   executable validation.
 3. **Market making (LOWT)** — deployment-ready, awaiting auth.
 
 ## Where to Find Relevant Data
@@ -100,10 +124,17 @@ documented in prior research briefs.)
 ## Progress Status
 
 ### Intraday Trading
-- [x] H6: Marginal EV persistence and incremental entry/reduction policy: used pipeline trades, 1-min Kalshi data, contemporaneous bid/ask at T-18, T-12, T-9, T-6; all 4 checkpoints show positive median EV; adding at best checkpoint doubles PnL ($289.86 vs $143.46)
+- [ ] H6 marginal EV persistence: prior work reused post-selected pipeline
+  trades, confused repeated snapshots with independent opportunities, and did
+  not establish a causal incremental add/hold/reduce policy. Rerun only after a
+  T-24 policy is valid.
 - [ ] H7 actual-fill execution gate: use authenticated orderbook/order/fill telemetry and markouts; historical candle-based virtual fills are insufficient
 - [ ] H8 event-time forecast-publication latency: native model availability timestamps plus executable Kalshi event-time data
-- [x] H9 receipt-timestamped observation-to-settlement nowcast: CONFIRMED — ASOS max-so-far + ensemble mean nowcast beats market at T-12 to T-3 checkpoints; all 5 falsification criteria pass; $16.46 on 93 test trades, 17.7¢/trade; see reports/research/h9_observation_nowcast/
+- [ ] H9 observation-to-settlement nowcast: legacy result invalid. Corrected
+  mixed signal remains promising but depends on uncertified forecast lineage;
+  observation-only p=0.1330. Replace with NOAA-native forecasts, correct
+  stations/local day, delayed observations, later exact asks, and untouched
+  geography.
 - [ ] H10 exhaustive cross-bracket distribution checks: full book partitions, depth, sequence numbers, fees, and atomicity constraints
 |- [x] H11 order-flow state prediction: spread dynamics predict direction (13/19 cities p<0.05) but spread cost dominates; 0/19 cities profitable taker; HYPOTHESIS NOT CONFIRMED.
 |- [x] H13 fair-value-gated passive execution (maker microstructure): SELL-on-expansion PASSES all 5 criteria (+$1,609, 19/19 cities, +$0.0052/trade). BUY-on-compression FAILS (-$3,344, 0/19 cities). HYPOTHESIS PARTIALLY CONFIRMED. SELL maker on expansion is the only KXHIGH microstructure direction with positive EV. Per-trade edge too thin for standalone deployment.
@@ -115,12 +146,13 @@ documented in prior research briefs.)
 - [ ] At least one intraday approach passes all validation gates — only the strict maximum-drift taker rule is rejected; see forensic review
 
 ### Weather Modeling (T-24h)
-- [x] HRRR integration: 13/13 cities pass Section C gate
-- [x] City-specific model subsets: 10/13 improve
-- [x] Rolling Ridge (120d): +$83 vs static
-- [x] Rolling ECDF: +$45.50 vs static ECDF
-- [x] 7 non-core cities: +$200-309 PnL
-- [ ] Unified integration: stack all improvements, validate
+- [ ] HRRR/GFS native integration: rerun with complete extended HRRR cycles and
+  contractual decision timestamps.
+- [ ] City-specific model subsets, rolling Ridge, and rolling ECDF: historical
+  development findings only; do not count their PnL as verified.
+- [ ] NBM correlated meta-model feature: timestamp-native weather-only screen
+  pre-registered in `reports/research/nbm_native_feature/RESEARCH_DESIGN.md`.
+- [ ] Unified integration: only after an untouched native validation passes.
 
 ### Market Making
 - [x] Adverse selection resolved (179K simulated fills)

@@ -1,0 +1,24 @@
+{
+  "start": "2026-01-01",
+  "end": "2026-06-30",
+  "rows": 4474,
+  "events_with_exact_signal_and_execution": 1504,
+  "eligible_weather_prediction_events": 2140,
+  "event_coverage": 0.702803738317757,
+  "stations": [
+    "KATL",
+    "KBOS",
+    "KDCA",
+    "KDEN",
+    "KHOU",
+    "KLAX",
+    "KMIA",
+    "KNYC",
+    "KPHL",
+    "KPHX",
+    "KSEA",
+    "KSFO"
+  ],
+  "signal_rule": "one-minute candle ending exactly at the weather decision time",
+  "execution_rule": "closing bid/ask in the candle ending exactly one minute later"
+}

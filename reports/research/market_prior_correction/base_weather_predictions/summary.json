@@ -1,0 +1,20 @@
+{
+  "asof_feature_events": 3593,
+  "bootstrap_95pct_total_pnl": [
+    -23.303550000000005,
+    32.760412499999966
+  ],
+  "evaluation_end": "2026-06-30",
+  "evaluation_start": "2026-01-01",
+  "feature_dropped_events": 1147,
+  "invalid_candle_rows": 8084,
+  "mean_pnl_per_trade": 0.0045764087870105085,
+  "n_event_dates": 91,
+  "n_trades": 1047,
+  "one_sided_event_date_sign_flip_p": 0.375831208439578,
+  "policy": "locked_t24_native_hrrr_gfs_v1",
+  "predicted_events": 2141,
+  "total_pnl": 4.791500000000003,
+  "valid_candle_rows": 10353,
+  "warmup_start": "2025-06-01"
+}

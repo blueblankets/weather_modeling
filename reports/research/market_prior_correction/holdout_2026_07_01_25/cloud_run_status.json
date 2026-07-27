@@ -1,0 +1,13 @@
+{
+  "attempt_id": "20260727T005344Z-noaa-native-collector-1",
+  "finished_at_utc": "2026-07-27T01:52:31.630518+00:00",
+  "statuses": {
+    "acis": 0,
+    "evaluation": 99,
+    "hourly_market": 0,
+    "lineage": 2,
+    "noaa": 0,
+    "quote": 0,
+    "weather": 0
+  }
+}

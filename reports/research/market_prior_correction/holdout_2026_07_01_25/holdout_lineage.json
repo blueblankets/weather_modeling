@@ -1,0 +1,15 @@
+{
+  "coverage_sha256": "a7573db8757283c190c661bc63f06ba1b181cab328e12f09a8fbe0fd790f402f",
+  "expected_prediction_rows": 300,
+  "generated_at_utc": "2026-07-27T01:52:31Z",
+  "kalshi_acis_actual_mismatches": 5,
+  "market_api_enumeration_complete": true,
+  "market_manifest_sha256": "1f926e31c1486159cf6be7daaa1cde66b55718d0e000ad48306e495ee97e4613",
+  "native_provenance_rows": 14400,
+  "native_timestamp_violations": 1,
+  "prediction_rows": 300,
+  "prediction_sha256": "65ea55891a7156b9a627cb3d5c44a4bfa2b7c6275a87ff199c07fafa6faaa9e1",
+  "quote_evidence_sha256": "4c1a1abc486f334c4a5974841a22a298af889b8c4f76545e125dc5db78d08eee",
+  "quote_sha256": "2db290259e9fdf704fd0b756a547553eeeb82701d0b641b0dc9a07bfa9380d09",
+  "violation_report_sha256": "0d8b32f5dd09df3605d85c3fe3efe329655e6e198b6ae621af4e6a5ff0f5dba2"
+}

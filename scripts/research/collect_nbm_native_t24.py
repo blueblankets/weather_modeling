@@ -155,6 +155,20 @@ def _metadata_from_response(
     )
 
 
+def _require_same_identity(
+    expected: ObjectMetadata,
+    observed: ObjectMetadata,
+    *,
+    url: str,
+) -> None:
+    if (
+        expected.last_modified != observed.last_modified
+        or expected.etag != observed.etag
+        or expected.content_length != observed.content_length
+    ):
+        raise SourceIdentityError(f"source identity changed during collection: {url}")
+
+
 def select_deterministic_tmp2m(index_text: str, grib_size: int) -> IndexRecord:
     """Select exactly one deterministic TMP:2m record and derive its byte range."""
     if grib_size < 1:
@@ -442,6 +456,26 @@ def collect_slice(
         metadata=grib_metadata,
     )
     payload_sha256 = hashlib.sha256(range_response.content).hexdigest()
+    idx_recheck = session.head(idx_url, timeout=timeout_seconds)
+    idx_recheck_at = now_fn().astimezone(timezone.utc)
+    _require_status(idx_recheck, 200, url=idx_url, method="HEAD recheck")
+    idx_recheck_metadata = _metadata_from_response(
+        idx_recheck,
+        url=idx_url,
+        accessed_at=idx_recheck_at,
+        require_length=True,
+    )
+    grib_recheck = session.head(grib_url, timeout=timeout_seconds)
+    grib_recheck_at = now_fn().astimezone(timezone.utc)
+    _require_status(grib_recheck, 200, url=grib_url, method="HEAD recheck")
+    grib_recheck_metadata = _metadata_from_response(
+        grib_recheck,
+        url=grib_url,
+        accessed_at=grib_recheck_at,
+        require_length=True,
+    )
+    _require_same_identity(idx_metadata, idx_recheck_metadata, url=idx_url)
+    _require_same_identity(grib_metadata, grib_recheck_metadata, url=grib_url)
     station_samples = decoder(range_response.content, stations)
     if set(station_samples) != set(stations):
         raise NBMCollectionError("decoder did not return exactly the configured stations")
@@ -473,8 +507,13 @@ def collect_slice(
                 "noaa_idx_last_modified_utc": iso_utc(idx_metadata.last_modified),
                 "noaa_grib_etag": grib_metadata.etag,
                 "noaa_idx_etag": idx_metadata.etag,
+                "noaa_grib_head_status": 200,
+                "noaa_idx_head_status": 200,
+                "noaa_idx_http_status": 200,
+                "noaa_grib_http_status": 206,
                 "noaa_grib_content_length": grib_metadata.content_length,
                 "noaa_idx_content_length": idx_metadata.content_length,
+                "noaa_range_content_length": len(range_response.content),
                 "noaa_byte_range": record.byte_range,
                 "noaa_content_range": range_response.headers.get(
                     "Content-Range"
@@ -489,6 +528,12 @@ def collect_slice(
                 "idx_get_accessed_at_utc": iso_utc(idx_accessed_at),
                 "grib_head_accessed_at_utc": iso_utc(grib_metadata.accessed_at),
                 "grib_range_accessed_at_utc": iso_utc(range_accessed_at),
+                "idx_recheck_accessed_at_utc": iso_utc(
+                    idx_recheck_metadata.accessed_at
+                ),
+                "grib_recheck_accessed_at_utc": iso_utc(
+                    grib_recheck_metadata.accessed_at
+                ),
                 "request_access_time_utc": iso_utc(range_accessed_at),
                 "status": "ok",
             }
@@ -504,7 +549,11 @@ def row_key(row: Mapping[str, Any]) -> tuple[str, str, int]:
     )
 
 
-def load_completed_keys(path: Path) -> set[tuple[str, str, int]]:
+def load_completed_keys(
+    path: Path,
+    *,
+    required_lineage: Mapping[str, str] | None = None,
+) -> set[tuple[str, str, int]]:
     completed: set[tuple[str, str, int]] = set()
     if not path.exists():
         return completed
@@ -523,6 +572,12 @@ def load_completed_keys(path: Path) -> set[tuple[str, str, int]]:
                 raise NBMCollectionError(
                     f"non-ok resume row at {path}:{line_number}"
                 )
+            for field, expected in (required_lineage or {}).items():
+                if row.get(field) != expected:
+                    raise NBMCollectionError(
+                        f"resume lineage mismatch for {field} at "
+                        f"{path}:{line_number}"
+                    )
             if key in completed:
                 raise NBMCollectionError(
                     f"duplicate resume key {key!r} at {path}:{line_number}"
@@ -555,6 +610,17 @@ def append_new_rows(
         os.fsync(handle.fileno())
     completed.update(key for key, _row in pending)
     return len(pending)
+
+
+def append_error(path: Path, record: Mapping[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(
+            json.dumps(dict(record), sort_keys=True, separators=(",", ":"))
+            + "\n"
+        )
+        handle.flush()
+        os.fsync(handle.fileno())
 
 
 def _validated_stations(raw: Any) -> dict[str, dict[str, float]]:
@@ -614,6 +680,8 @@ def run_collection(
     ] = decode_tmp2m_stations,
     now_fn: Callable[[], datetime] = _now_utc,
     timeout_seconds: float = 90.0,
+    error_path: Path | None = None,
+    continue_on_error: bool = True,
 ) -> dict[str, int]:
     stations = _validated_stations(config.get("stations"))
     jobs = _expanded_jobs(config.get("jobs"))
@@ -621,10 +689,23 @@ def run_collection(
     if margin < timedelta(0):
         raise ValueError("latency_margin_minutes must be non-negative")
 
-    completed = load_completed_keys(output_path)
+    required_lineage = {
+        field: str(config[source])
+        for field, source in (
+            ("collection_config_sha256", "_collection_config_sha256"),
+            ("collector_sha256", "_collector_sha256"),
+            ("experiment_config_sha256", "_experiment_config_sha256"),
+        )
+        if config.get(source)
+    }
+    completed = load_completed_keys(
+        output_path,
+        required_lineage=required_lineage,
+    )
     expected_station_keys = set(stations)
     skipped_jobs = 0
     fetched_jobs = 0
+    failed_jobs = 0
     appended_rows = 0
     for cycle, forecast_hour, decision in jobs:
         cycle_text = iso_utc(cycle)
@@ -636,23 +717,65 @@ def run_collection(
         if existing_stations == expected_station_keys:
             skipped_jobs += 1
             continue
-        rows = collect_slice(
-            cycle=cycle,
-            forecast_hour=forecast_hour,
-            decision_time=decision,
-            stations=stations,
-            latency_margin=margin,
-            session=session,
-            decoder=decoder,
-            now_fn=now_fn,
-            timeout_seconds=timeout_seconds,
-        )
-        fetched_jobs += 1
-        appended_rows += append_new_rows(output_path, rows, completed)
+        try:
+            rows = collect_slice(
+                cycle=cycle,
+                forecast_hour=forecast_hour,
+                decision_time=decision,
+                stations=stations,
+                latency_margin=margin,
+                session=session,
+                decoder=decoder,
+                now_fn=now_fn,
+                timeout_seconds=timeout_seconds,
+            )
+            for row in rows:
+                if config.get("_collection_config_sha256"):
+                    row["collection_config_sha256"] = str(
+                        config["_collection_config_sha256"]
+                    )
+                if config.get("_collector_sha256"):
+                    row["collector_sha256"] = str(
+                        config["_collector_sha256"]
+                    )
+                if config.get("_experiment_config_sha256"):
+                    row["experiment_config_sha256"] = str(
+                        config["_experiment_config_sha256"]
+                    )
+            fetched_jobs += 1
+            appended_rows += append_new_rows(output_path, rows, completed)
+        except Exception as exc:
+            failed_jobs += 1
+            if error_path is not None:
+                append_error(
+                    error_path,
+                    {
+                        "record_type": "collection_error",
+                        "cycle_utc": iso_utc(cycle),
+                        "forecast_hour": forecast_hour,
+                        "decision_time_utc": iso_utc(decision),
+                        "stations": sorted(stations),
+                        "error_type": type(exc).__name__,
+                        "error": repr(exc),
+                        "failed_at_utc": iso_utc(
+                            now_fn().astimezone(timezone.utc)
+                        ),
+                        "collection_config_sha256": config.get(
+                            "_collection_config_sha256"
+                        ),
+                        "collector_sha256": config.get("_collector_sha256"),
+                        "experiment_config_sha256": config.get(
+                            "_experiment_config_sha256"
+                        ),
+                    },
+                )
+            if not continue_on_error:
+                raise
 
     return {
         "jobs_configured": len(jobs),
         "jobs_fetched": fetched_jobs,
+        "jobs_failed": failed_jobs,
         "jobs_skipped_complete": skipped_jobs,
         "rows_appended": appended_rows,
         "rows_complete": len(completed),
@@ -663,21 +786,39 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--errors", type=Path)
+    parser.add_argument("--experiment-config-sha256", required=True)
     parser.add_argument("--timeout-seconds", type=float, default=90.0)
+    parser.add_argument("--fail-fast", action="store_true")
     args = parser.parse_args()
     if args.timeout_seconds <= 0:
         raise ValueError("timeout-seconds must be positive")
+    if not re.fullmatch(r"[0-9a-f]{64}", args.experiment_config_sha256):
+        raise ValueError("experiment-config-sha256 must be a lowercase SHA-256")
 
-    config = json.loads(args.config.read_text(encoding="utf-8"))
+    config_bytes = args.config.read_bytes()
+    config = json.loads(config_bytes)
+    config["_collection_config_sha256"] = hashlib.sha256(
+        config_bytes
+    ).hexdigest()
+    config["_collector_sha256"] = hashlib.sha256(
+        Path(__file__).read_bytes()
+    ).hexdigest()
+    config["_experiment_config_sha256"] = args.experiment_config_sha256
+    error_path = args.errors or args.output.with_suffix(
+        f"{args.output.suffix}.errors.jsonl"
+    )
     with requests.Session() as session:
         summary = run_collection(
             config,
             args.output,
             session=session,
             timeout_seconds=args.timeout_seconds,
+            error_path=error_path,
+            continue_on_error=not args.fail_fast,
         )
     print(json.dumps(summary, indent=2, sort_keys=True))
-    return 0
+    return 0 if summary["jobs_failed"] == 0 else 2
 
 
 if __name__ == "__main__":

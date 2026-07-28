@@ -1,4 +1,5 @@
 {
+  "alpha": 0.05,
   "availability_and_integrity_gates": {
     "causal_gate": "run_day_available_at + 15 minutes <= decision_time_utc",
     "exact_content_range_required": true,
@@ -33,6 +34,16 @@
       "Content-Length"
     ],
     "run_day_available_at": "max availability across every required projection"
+  },
+  "baseline_weights": {
+    "gfs_025": 0.5,
+    "hrrr_conus": 0.5,
+    "nbm_core_v4": 0.0
+  },
+  "candidate_weights": {
+    "gfs_025": 0.375,
+    "hrrr_conus": 0.375,
+    "nbm_core_v4": 0.25
   },
   "comparator_jobs": [
     {
@@ -45413,6 +45424,7 @@
     "complete_date_rule": "all three stations have NOAA LCD target plus causally valid HRRR, GFS, and NBM values",
     "failed_requests_and_exclusions_must_be_preserved": true,
     "minimum_complete_dates": 114,
+    "minimum_complete_rows": 342,
     "minimum_complete_station_dates": 342,
     "scheduled_dates": 120,
     "scheduled_station_dates": 360
@@ -45465,16 +45477,31 @@
     "spatial_selection": "nearest frozen model grid point",
     "unit_conversion": "fahrenheit = (kelvin - 273.15) * 9 / 5 + 32"
   },
+  "gates": {
+    "maximum_station_degradation_f": 0.1,
+    "minimum_absolute_improvement_f": 0.1,
+    "minimum_improved_stations": 2,
+    "minimum_relative_improvement_pct": 2.0
+  },
   "generated_by": "scripts/research/generate_nbm_native_feature_panel.py",
   "immutable_input_hashes_sha256": {
     "reports/research/nbm_native_feature/RESEARCH_DESIGN.md": "0d4913b31fceee6e56fe3db2d3a91a256a196f59c478730f21d37afde77cda83",
-    "scripts/research/collect_nbm_native_t24.py": "9e3b4c193e8fd1acac4110ea4fe9e193cbea6d7ad732a45e5b340bfe0a7db03c"
+    "scripts/research/collect_nbm_native_t24.py": "d56d2bdd13a818e77ccd454fb3280dc9d62afd79e3a8328d7a26200fc40fb11e",
+    "scripts/research/collect_ncei_lcd_daily_max.py": "960ae3fbbc8adddc06a16abbca5df4e7df871bce69a29385664080fc43ffb199",
+    "scripts/research/collect_noaa_native_feature_comparators.py": "ce7b9bfa2e4730ed934225a1aea5b3a797f31b88f3a7c1126d347d14a9c400d5",
+    "scripts/research/evaluate_nbm_native_feature.py": "f8d3e3810158c7f28f1a6e27b6961ae3ec0165a31fd94aba97d59ef7b527bec0",
+    "scripts/research/gcp_nbm_native_feature_v1_startup.sh": "fa58383a03980b0e6f870625de4e81d4cd2a021a946fa2987d37e596aa3f74c6",
+    "scripts/research/generate_nbm_native_feature_panel.py": "87a31efbf7c5ca051aecaf3a7da6c100d9078b596685dd854f68ae7206781e01",
+    "scripts/research/recheck_nbm_feature_sources.py": "0c2642ad4bfe1074c1556d10ed6b3eb972797d45acc6368b976f12e01f41f900"
   },
   "inference": {
     "alternative": "mean paired improvement is positive",
     "analysis_looks": 1,
+    "block_length_dates": 7,
     "block_length_scheduled_dates": 7,
     "bootstrap": "centered circular moving-block bootstrap",
+    "bootstrap_draws": 100000,
+    "bootstrap_seed": 20260726,
     "confidence_bound": "one-sided 95% uncentered percentile lower bound",
     "draws": 100000,
     "optional_stopping_permitted": false,
@@ -45493,6 +45520,7 @@
     "seed": 20260726,
     "unit": "complete scheduled target date with fixed three-station composition"
   },
+  "latency_margin_minutes": 15,
   "name": "nbm_native_feature_v1",
   "nbm_collector_configs": {
     "KATL": {
@@ -94541,6 +94569,7 @@
     "target_month_end": "2024-01",
     "target_month_start": "2023-02"
   },
+  "policy_count": 1,
   "schema_version": 1,
   "source_and_version_gates": {
     "gfs_025": {
@@ -94573,18 +94602,21 @@
   "stations": {
     "KATL": {
       "lat": 33.6407,
+      "lcd_station_id": "USW00013874",
       "lon": -84.4277,
       "name": "Atlanta Hartsfield-Jackson",
       "timezone": "America/New_York"
     },
     "KDEN": {
       "lat": 39.8561,
+      "lcd_station_id": "USW00003017",
       "lon": -104.6737,
       "name": "Denver International",
       "timezone": "America/Denver"
     },
     "KLAX": {
       "lat": 33.9425,
+      "lcd_station_id": "USW00023174",
       "lon": -118.4081,
       "name": "Los Angeles International",
       "timezone": "America/Los_Angeles"

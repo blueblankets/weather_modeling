@@ -19,6 +19,15 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / "configs" / "nbm_native_feature_v1.json"
 DESIGN_PATH = ROOT / "reports" / "research" / "nbm_native_feature" / "RESEARCH_DESIGN.md"
 NBM_COLLECTOR_PATH = ROOT / "scripts" / "research" / "collect_nbm_native_t24.py"
+IMPLEMENTATION_PATHS = (
+    ROOT / "scripts" / "research" / "generate_nbm_native_feature_panel.py",
+    NBM_COLLECTOR_PATH,
+    ROOT / "scripts" / "research" / "collect_noaa_native_feature_comparators.py",
+    ROOT / "scripts" / "research" / "collect_ncei_lcd_daily_max.py",
+    ROOT / "scripts" / "research" / "evaluate_nbm_native_feature.py",
+    ROOT / "scripts" / "research" / "recheck_nbm_feature_sources.py",
+    ROOT / "scripts" / "research" / "gcp_nbm_native_feature_v1_startup.sh",
+)
 
 UTC = timezone.utc
 TARGET_DAYS = (2, 5, 8, 11, 14, 17, 20, 23, 26, 28)
@@ -32,18 +41,21 @@ STATIONS: dict[str, dict[str, Any]] = {
         "timezone": "America/New_York",
         "lat": 33.6407,
         "lon": -84.4277,
+        "lcd_station_id": "USW00013874",
     },
     "KDEN": {
         "name": "Denver International",
         "timezone": "America/Denver",
         "lat": 39.8561,
         "lon": -104.6737,
+        "lcd_station_id": "USW00003017",
     },
     "KLAX": {
         "name": "Los Angeles International",
         "timezone": "America/Los_Angeles",
         "lat": 33.9425,
         "lon": -118.4081,
+        "lcd_station_id": "USW00023174",
     },
 }
 
@@ -166,7 +178,6 @@ def model_job(
 
 def build_config(root: Path = ROOT) -> dict[str, Any]:
     design_path = root / DESIGN_PATH.relative_to(ROOT)
-    collector_path = root / NBM_COLLECTOR_PATH.relative_to(ROOT)
     dates = target_dates()
     panel: list[dict[str, Any]] = []
     nbm_jobs: list[dict[str, Any]] = []
@@ -223,11 +234,27 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
         "name": "nbm_native_feature_v1",
         "schema_version": 1,
         "status": "pre_registered_weather_only_feature_screen",
+        "policy_count": 1,
+        "baseline_weights": {
+            "hrrr_conus": 0.5,
+            "gfs_025": 0.5,
+            "nbm_core_v4": 0.0,
+        },
+        "candidate_weights": {
+            "hrrr_conus": 0.375,
+            "gfs_025": 0.375,
+            "nbm_core_v4": 0.25,
+        },
+        "latency_margin_minutes": 15,
+        "alpha": 0.05,
         "generated_by": "scripts/research/generate_nbm_native_feature_panel.py",
         "design_source": "reports/research/nbm_native_feature/RESEARCH_DESIGN.md",
         "immutable_input_hashes_sha256": {
             str(design_path.relative_to(root)).replace("\\", "/"): sha256_file(design_path),
-            str(collector_path.relative_to(root)).replace("\\", "/"): sha256_file(collector_path),
+            **{
+                str(path.relative_to(root)).replace("\\", "/"): sha256_file(path)
+                for path in IMPLEMENTATION_PATHS
+            },
         },
         "data_access_boundary": {
             "generator_allowed_inputs": [
@@ -374,6 +401,7 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
             "minimum_complete_dates": 114,
             "scheduled_dates": 120,
             "minimum_complete_station_dates": 342,
+            "minimum_complete_rows": 342,
             "scheduled_station_dates": 360,
             "common_missing_mask_required": True,
             "failed_requests_and_exclusions_must_be_preserved": True,
@@ -384,8 +412,11 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
             "alternative": "mean paired improvement is positive",
             "bootstrap": "centered circular moving-block bootstrap",
             "block_length_scheduled_dates": 7,
+            "block_length_dates": 7,
             "draws": 100000,
+            "bootstrap_draws": 100000,
             "seed": 20260726,
+            "bootstrap_seed": 20260726,
             "p_value_formula": (
                 "(1 + count(centered_bootstrap_mean >= observed_mean)) / 100001"
             ),
@@ -402,6 +433,12 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
                 "minimum_improving_stations": 2,
                 "maximum_station_degradation_f": 0.10,
             },
+        },
+        "gates": {
+            "minimum_absolute_improvement_f": 0.10,
+            "minimum_relative_improvement_pct": 2.0,
+            "minimum_improved_stations": 2,
+            "maximum_station_degradation_f": 0.10,
         },
         "panel": panel,
         "nbm_jobs": nbm_jobs,

@@ -227,12 +227,19 @@ def test_collect_slice_preserves_lineage_and_decodes_once_for_all_stations() -> 
     )
     assert row["causal_available_at_utc"] == "2024-05-01T02:27:00Z"
     assert row["request_access_time_utc"] == "2026-07-26T12:00:00Z"
-    range_call = session.calls[-1]
+    range_call = next(
+        call
+        for call in session.calls
+        if call[0] == "GET" and not call[1].endswith(".idx")
+    )
     assert range_call[0] == "GET"
     assert range_call[2]["headers"] == {
         "Range": "bytes=10-19",
         "If-Match": '"grib-etag"',
     }
+    assert row["idx_recheck_accessed_at_utc"] == "2026-07-26T12:00:00Z"
+    assert row["grib_recheck_accessed_at_utc"] == "2026-07-26T12:00:00Z"
+    assert [call[0] for call in session.calls].count("HEAD") == 4
 
 
 def test_range_download_requires_206_before_decode() -> None:
@@ -334,6 +341,7 @@ def test_run_collection_resumes_and_deduplicates(tmp_path: Path) -> None:
     assert first == {
         "jobs_configured": 1,
         "jobs_fetched": 1,
+        "jobs_failed": 0,
         "jobs_skipped_complete": 0,
         "rows_appended": 2,
         "rows_complete": 2,
@@ -341,6 +349,7 @@ def test_run_collection_resumes_and_deduplicates(tmp_path: Path) -> None:
     assert second == {
         "jobs_configured": 1,
         "jobs_fetched": 0,
+        "jobs_failed": 0,
         "jobs_skipped_complete": 1,
         "rows_appended": 0,
         "rows_complete": 2,
@@ -349,6 +358,44 @@ def test_run_collection_resumes_and_deduplicates(tmp_path: Path) -> None:
     rows = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
     assert len(rows) == 2
     assert len({nbm.row_key(row) for row in rows}) == 2
+
+
+def test_run_collection_preserves_failures_and_returns_incomplete_summary(
+    tmp_path: Path,
+) -> None:
+    output = tmp_path / "nbm.jsonl"
+    errors = tmp_path / "nbm.errors.jsonl"
+    config = {
+        "latency_margin_minutes": 15,
+        "stations": {"KATL": {"lat": 33.6407, "lon": -84.4277}},
+        "jobs": [
+            {
+                "cycle_utc": "2024-05-01T01:00:00Z",
+                "forecast_hours": [24],
+                "decision_time_utc": "2024-05-01T03:00:00Z",
+            }
+        ],
+        "_collection_config_sha256": "a" * 64,
+        "_collector_sha256": "b" * 64,
+    }
+
+    summary = nbm.run_collection(
+        config,
+        output,
+        session=Session(range_status=500),
+        decoder=fake_decoder,
+        now_fn=fixed_now,
+        error_path=errors,
+    )
+
+    assert summary["jobs_failed"] == 1
+    assert summary["jobs_fetched"] == 0
+    assert summary["rows_appended"] == 0
+    record = json.loads(errors.read_text(encoding="utf-8"))
+    assert record["record_type"] == "collection_error"
+    assert record["error_type"] == "NBMCollectionError"
+    assert record["collection_config_sha256"] == "a" * 64
+    assert record["collector_sha256"] == "b" * 64
 
 
 def test_config_rejects_conflicting_decision_times_for_same_slice() -> None:

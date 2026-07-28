@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable
 
 import requests
 
@@ -154,17 +154,6 @@ def request_payload(station: Station, surface: Surface) -> dict[str, Any]:
     }
 
 
-def _flatten_strings(value: Any) -> Iterable[str]:
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, list):
-        for item in value:
-            yield from _flatten_strings(item)
-    elif isinstance(value, dict):
-        for item in value.values():
-            yield from _flatten_strings(item)
-
-
 def _canonical_number(value: Any) -> str | None:
     if isinstance(value, bool) or value is None:
         return None
@@ -184,11 +173,26 @@ def _validate_meta(meta: Any, station: Station) -> dict[str, Any]:
     if not isinstance(meta, dict):
         raise CollectionError("ACIS response meta is not an object")
 
-    expected_sid = f"{station.code} icao".casefold()
-    identities = {item.strip().casefold() for item in _flatten_strings(meta)}
+    raw_sids = meta.get("sids")
+    if not isinstance(raw_sids, list) or not raw_sids:
+        raise CollectionError("ACIS response meta has no station identifiers")
+    identities: set[tuple[str, str]] = set()
+    normalized_sids: list[str] = []
+    for item in raw_sids:
+        if not isinstance(item, str):
+            raise CollectionError("ACIS response station identifier is not text")
+        parts = item.strip().rsplit(maxsplit=1)
+        if len(parts) != 2 or not parts[1].isdigit():
+            raise CollectionError(
+                f"ACIS response station identifier is malformed: {item!r}"
+            )
+        identities.add((parts[0].casefold(), parts[1]))
+        normalized_sids.append(f"{parts[0]} {parts[1]}")
+    expected_sid = (station.code.casefold(), "5")
     if expected_sid not in identities:
         raise CollectionError(
-            f"ACIS station substitution: {expected_sid!r} absent from response meta"
+            "ACIS station substitution: exact ICAO identifier "
+            f"{station.code!r} type 5 absent from response meta"
         )
 
     name = meta.get("name")
@@ -222,7 +226,7 @@ def _validate_meta(meta: Any, station: Station) -> dict[str, Any]:
 
     return {
         "name": name.strip(),
-        "sids": sorted(identities),
+        "sids": sorted(normalized_sids, key=str.casefold),
         "latitude": latitude,
         "longitude": longitude,
         "catalog_name": station.catalog_name,

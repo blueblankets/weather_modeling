@@ -2,9 +2,13 @@
 
 ## Status
 
-V2 is an implementation-only hostile-audit repair of V1. No holdout market
-data, settlement outcomes, or NOAA holdout trajectories were opened while
-writing or testing these files, and this runner has not been deployed.
+V2 began as an implementation-only hostile-audit repair of V1. The first
+deployment failed before evaluation because ACIS represents an ICAO identifier
+as `STATION 5` in response metadata rather than echoing the request spelling
+`STATION icao`. The parser was repaired using that metadata schema only, the
+old policy/checkpoint namespace was discarded, and this document and policy
+were relocked before the replacement collection. No result, PnL, model score,
+or settlement value from that failed run was used to alter the strategy.
 
 This remains a **geographic replication after prior exposure**, not pristine
 independent confirmation. Earlier repository research examined the cities and
@@ -12,11 +16,11 @@ dates. A nominal `p < 0.05` from V2 must be described within that limitation.
 
 - Policy: `configs/geographic_rich_native_transfer_v2.json`
 - Raw policy SHA-256:
-  `2a8e6455dd4fbd932240e4c12798d8090fe457c7219bd4a6344e7cb750cc32a2`
+  `f6e03cb2438922b4b2b7b8f41044603e285dd612cbf8274c498b556e757a1b53`
 - Canonical policy SHA-256:
-  `b5cdd77ae6a1c81edae381007799f036f88851f5957b4e4a73296587e5d70397`
+  `6cd7b6aba1a2da9f8161c132cc8c891a14d43d5531f052714a55e2cf87089f6c`
 - Normalized policy SHA-256:
-  `2a8e6455dd4fbd932240e4c12798d8090fe457c7219bd4a6344e7cb750cc32a2`
+  `f6e03cb2438922b4b2b7b8f41044603e285dd612cbf8274c498b556e757a1b53`
 - Fixed replication window: 2026-04-01 through 2026-06-30
 - NOAA weather-training window: 2025-09-01 through 2026-06-30
 - Policy count: 1
@@ -31,7 +35,7 @@ dates. A nominal `p < 0.05` from V2 must be described within that limitation.
 - NOAA decoder dependency:
   `848c07e18608ce1549ea5c16285e59bf3583c547cda1fcf8c1debbe971ee13c1`
 - ACIS collector:
-  `c346dd1429ca8355269c92a671c62e2d7cbe5a80e9f32984ac89de613bfbef16`
+  `08b3c0392dd27b4499f8bed1fe8c97dedf961846876147631a302fb7dfe6dd0c`
 - NOAA source rechecker:
   `2fd42d27e776cc4b1fbe7df4b3d8db846ea322485d29fbcee3004984de38c73c`
 - Evaluator:

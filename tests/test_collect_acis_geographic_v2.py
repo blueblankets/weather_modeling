@@ -81,7 +81,7 @@ def response_bytes(
     body = {
         "meta": {
             "name": name or f"{station.code} fixture airport",
-            "sids": [meta_sid or f"{station.code} icao", "USW00000000 6"],
+            "sids": [meta_sid or f"{station.code} 5", "USW00000000 6"],
             "ll": ll or [station.longitude, station.latitude],
         },
         "data": [[day, value] for day, value in zip(dates, values, strict=True)],
@@ -143,9 +143,18 @@ def test_request_body_is_exact_canonical_stndata_payload():
 def test_parse_rejects_station_substitution():
     locked = surface()
     station = locked.stations[0]
-    raw = response_bytes(station, meta_sid="KBAD icao")
+    raw = response_bytes(station, meta_sid="KBAD 5")
 
     with pytest.raises(acis.CollectionError, match="station substitution"):
+        acis.parse_response(raw, station, locked.dates)
+
+
+def test_parse_rejects_matching_code_with_non_icao_identifier_type():
+    locked = surface()
+    station = locked.stations[0]
+    raw = response_bytes(station, meta_sid=f"{station.code} 3")
+
+    with pytest.raises(acis.CollectionError, match="type 5 absent"):
         acis.parse_response(raw, station, locked.dates)
 
 

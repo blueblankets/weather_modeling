@@ -120,7 +120,7 @@
   "implementation_hashes_normalized_sha256": {
     "scripts/research/collect_geographic_holdout_quotes_v2.py": "0362344eeb73d303001a79db97d04c47670f38146cc0f5095d066ddf39b0b088",
     "scripts/research/collect_noaa_native_geographic_v2.py": "c66598738d968ea2661bfb95772863056f836bf295c7bc3d7bdf4f4ccc36b2bd",
-    "scripts/research/collect_acis_geographic_v2.py": "c346dd1429ca8355269c92a671c62e2d7cbe5a80e9f32984ac89de613bfbef16",
+    "scripts/research/collect_acis_geographic_v2.py": "08b3c0392dd27b4499f8bed1fe8c97dedf961846876147631a302fb7dfe6dd0c",
     "scripts/research/recheck_geographic_v2_noaa_sources.py": "2fd42d27e776cc4b1fbe7df4b3d8db846ea322485d29fbcee3004984de38c73c",
     "scripts/research/evaluate_geographic_rich_native_holdout_v2.py": "acaca88c9d9e5d2b1cb96aae1b50a5b5c29ba3f59c2ba6dc1ba104acba7aafde",
     "scripts/research/gcp_geographic_rich_native_v2_startup.sh": "ee9673ac0a4545eaf4db1d0a44cf8b9e80e3f8b6f8b90454037597ebbd3be18c"

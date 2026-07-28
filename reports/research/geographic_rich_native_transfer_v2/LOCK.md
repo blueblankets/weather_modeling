@@ -12,11 +12,11 @@ dates. A nominal `p < 0.05` from V2 must be described within that limitation.
 
 - Policy: `configs/geographic_rich_native_transfer_v2.json`
 - Raw policy SHA-256:
-  `74ff47762480952d059278e591af614c612697600b64febff4be9b00ad56c202`
+  `20feb2ae6e54526f25f6d5b3a5bc9dcc651f90adeaee0d46015d996b21ba54de`
 - Canonical policy SHA-256:
-  `0366b58d54ac8ea04fa5dca8a999fc6e051cc01209e274d87aefc0270019e925`
+  `550868f640ded0553d00f9d4a93176ccf61391bd0017e9073c6316c66b5b4351`
 - Normalized policy SHA-256:
-  `74ff47762480952d059278e591af614c612697600b64febff4be9b00ad56c202`
+  `20feb2ae6e54526f25f6d5b3a5bc9dcc651f90adeaee0d46015d996b21ba54de`
 - Fixed replication window: 2026-04-01 through 2026-06-30
 - NOAA weather-training window: 2025-09-01 through 2026-06-30
 - Policy count: 1
@@ -28,6 +28,8 @@ dates. A nominal `p < 0.05` from V2 must be described within that limitation.
   `0362344eeb73d303001a79db97d04c47670f38146cc0f5095d066ddf39b0b088`
 - NOAA collector:
   `c66598738d968ea2661bfb95772863056f836bf295c7bc3d7bdf4f4ccc36b2bd`
+- NOAA decoder dependency:
+  `848c07e18608ce1549ea5c16285e59bf3583c547cda1fcf8c1debbe971ee13c1`
 - ACIS collector:
   `c346dd1429ca8355269c92a671c62e2d7cbe5a80e9f32984ac89de613bfbef16`
 - NOAA source rechecker:

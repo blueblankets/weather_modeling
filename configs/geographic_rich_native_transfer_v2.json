@@ -114,6 +114,7 @@
     "scripts/research/rich_native_market_development.py": "f0b1cae99aefef3bd6b658930c7fa99ed4c68777988da1eeda04b2e3574762ff",
     "scripts/research/market_prior_weather_correction.py": "ca1b08a62793ccb40100d8b252270f7590994db8b988e04ae83f2e8a7cc42239",
     "scripts/research/collect_noaa_native_kord_intraday.py": "f41214799149a2b2b059460af369192501374336645683d44bbafad5d855bf19",
+    "scripts/research/intraday_weather_model_collector.py": "848c07e18608ce1549ea5c16285e59bf3583c547cda1fcf8c1debbe971ee13c1",
     "scripts/research/collect_geographic_holdout_quotes.py": "585b5b3ec0b21c72b68c7009ac9881bcc078fbe61d848c4d14d7cc13b28b4b7d"
   },
   "implementation_hashes_normalized_sha256": {

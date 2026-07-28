@@ -49,8 +49,13 @@ from pathlib import Path
 
 source = Path(os.environ["STATE_DIR"]).resolve()
 snapshot = Path(os.environ["snapshot"]).resolve()
-if source == snapshot or source not in snapshot.parents:
-    raise SystemExit("checkpoint snapshot must be a child of the work directory")
+work = Path(os.environ["WORK_DIR"]).resolve()
+if (
+    source == snapshot
+    or work not in source.parents
+    or work not in snapshot.parents
+):
+    raise SystemExit("checkpoint paths must be distinct children of the work directory")
 snapshot.mkdir(parents=True, exist_ok=True)
 
 for path in sorted(source.rglob("*")):

@@ -104,6 +104,9 @@ def test_checkpoint_is_config_scoped_resumable_and_runs_every_15_minutes() -> No
     assert 'not payload.endswith(b"\\n")' in checkpoint
     assert "before.st_mtime_ns" in checkpoint
     assert "after.st_mtime_ns" in checkpoint
+    assert "work not in source.parents" in checkpoint
+    assert "work not in snapshot.parents" in checkpoint
+    assert "source not in snapshot.parents" not in checkpoint
 
 
 def test_materialization_is_exact_and_deterministic() -> None:

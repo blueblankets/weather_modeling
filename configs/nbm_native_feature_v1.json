@@ -45491,7 +45491,7 @@
     "scripts/research/collect_ncei_lcd_daily_max.py": "960ae3fbbc8adddc06a16abbca5df4e7df871bce69a29385664080fc43ffb199",
     "scripts/research/collect_noaa_native_feature_comparators.py": "ce7b9bfa2e4730ed934225a1aea5b3a797f31b88f3a7c1126d347d14a9c400d5",
     "scripts/research/evaluate_nbm_native_feature.py": "4e31be1d43491ed2843cadeae8252373a0ef2d12ec702e673bccc42fbb44f55b",
-    "scripts/research/gcp_nbm_native_feature_v1_startup.sh": "fa58383a03980b0e6f870625de4e81d4cd2a021a946fa2987d37e596aa3f74c6",
+    "scripts/research/gcp_nbm_native_feature_v1_startup.sh": "b3260a51657dc74db57773346321b5257ced67da78419a1d589e15707f5c7b8e",
     "scripts/research/generate_nbm_native_feature_panel.py": "bed4eae6f219cafeb3a85d60b2441cc40073c79e044c3ca50a0129b68b44f4f6",
     "scripts/research/recheck_nbm_feature_sources.py": "0c2642ad4bfe1074c1556d10ed6b3eb972797d45acc6368b976f12e01f41f900"
   },

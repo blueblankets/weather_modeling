@@ -12,11 +12,11 @@ dates. A nominal `p < 0.05` from V2 must be described within that limitation.
 
 - Policy: `configs/geographic_rich_native_transfer_v2.json`
 - Raw policy SHA-256:
-  `20feb2ae6e54526f25f6d5b3a5bc9dcc651f90adeaee0d46015d996b21ba54de`
+  `2a8e6455dd4fbd932240e4c12798d8090fe457c7219bd4a6344e7cb750cc32a2`
 - Canonical policy SHA-256:
-  `550868f640ded0553d00f9d4a93176ccf61391bd0017e9073c6316c66b5b4351`
+  `b5cdd77ae6a1c81edae381007799f036f88851f5957b4e4a73296587e5d70397`
 - Normalized policy SHA-256:
-  `20feb2ae6e54526f25f6d5b3a5bc9dcc651f90adeaee0d46015d996b21ba54de`
+  `2a8e6455dd4fbd932240e4c12798d8090fe457c7219bd4a6344e7cb750cc32a2`
 - Fixed replication window: 2026-04-01 through 2026-06-30
 - NOAA weather-training window: 2025-09-01 through 2026-06-30
 - Policy count: 1
@@ -37,12 +37,14 @@ dates. A nominal `p < 0.05` from V2 must be described within that limitation.
 - Evaluator:
   `acaca88c9d9e5d2b1cb96aae1b50a5b5c29ba3f59c2ba6dc1ba104acba7aafde`
 - Cloud runner, normalized and current raw SHA-256:
-  `ba3d630b6e807226d32e9c1785c3f0d8215698ee0fe400e18cda72c9dca56cd7`
+  `ee9673ac0a4545eaf4db1d0a44cf8b9e80e3f8b6f8b90454037597ebbd3be18c`
 
 At deployment, the immutable bundle object generation, bundle SHA-256, and raw
-runner SHA-256 must be supplied as VM metadata. The runner checks all three
-before extraction and records them in the attempt status. Dependencies are
-installed at the exact versions frozen in the policy.
+metadata-startup runner SHA-256 must be supplied as VM metadata. The startup
+runner checks its own raw bytes; the bundled runner is checked by the normalized
+hash frozen in the policy so Git/Windows line-ending conversion cannot alter
+the semantic lock. Dependencies are installed at the exact versions frozen in
+the policy.
 
 ## Corrected Event Clock
 

@@ -111,9 +111,6 @@ from pathlib import Path
 
 work = Path(os.environ["WORK_DIR"])
 runner = work / "scripts/research/gcp_geographic_rich_native_v2_startup.sh"
-raw = hashlib.sha256(runner.read_bytes()).hexdigest()
-if raw != os.environ["RUNNER_SHA256"]:
-    raise SystemExit("bundled runner does not match startup runner pin")
 policy = json.loads(
     (work / "configs/geographic_rich_native_transfer_v2.json").read_text(
         encoding="utf-8"

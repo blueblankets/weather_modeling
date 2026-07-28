@@ -123,7 +123,7 @@
     "scripts/research/collect_acis_geographic_v2.py": "c346dd1429ca8355269c92a671c62e2d7cbe5a80e9f32984ac89de613bfbef16",
     "scripts/research/recheck_geographic_v2_noaa_sources.py": "2fd42d27e776cc4b1fbe7df4b3d8db846ea322485d29fbcee3004984de38c73c",
     "scripts/research/evaluate_geographic_rich_native_holdout_v2.py": "acaca88c9d9e5d2b1cb96aae1b50a5b5c29ba3f59c2ba6dc1ba104acba7aafde",
-    "scripts/research/gcp_geographic_rich_native_v2_startup.sh": "ba3d630b6e807226d32e9c1785c3f0d8215698ee0fe400e18cda72c9dca56cd7"
+    "scripts/research/gcp_geographic_rich_native_v2_startup.sh": "ee9673ac0a4545eaf4db1d0a44cf8b9e80e3f8b6f8b90454037597ebbd3be18c"
   },
   "dependency_versions": {
     "numpy": "2.2.6",

@@ -30,6 +30,9 @@ def test_checked_in_config_is_canonical_and_deterministic() -> None:
     built = panel_generator.build_config(ROOT)
     assert CONFIG_PATH.read_bytes() == panel_generator.canonical_json_bytes(built)
     assert panel_generator.build_config(ROOT) == built
+    assert built["status"] == "locked_pre_access"
+    assert panel_generator.PENDING_RELOCK_PATHS == set()
+    assert "pending" not in built["immutable_input_hashes_sha256"].values()
 
 
 def test_exact_stations_dates_and_360_station_dates() -> None:
@@ -177,6 +180,46 @@ def test_locked_sources_formulas_coverage_and_inference() -> None:
         "C = 0.375 * H + 0.375 * G + 0.25 * N"
     )
     assert config["fixed_formulas"]["candidate_count"] == 1
+    assert (
+        config["fixed_formulas"]["role"]
+        == "diagnostic_only_not_decisive"
+    )
+    ridge = config["rolling_ridge"]
+    assert ridge == {
+        "alpha": 1.0,
+        "alpha_tuning_permitted": False,
+        "baseline_features": [
+            "hrrr_daily_max_f",
+            "gfs_daily_max_f",
+        ],
+        "candidate_features": [
+            "hrrr_daily_max_f",
+            "gfs_daily_max_f",
+            "nbm_daily_max_f",
+        ],
+        "common_training_rows_required": True,
+        "expected_prediction_dates_if_complete": 80,
+        "fit_scope": "separate_per_station",
+        "intercept": True,
+        "minimum_history_observations": 40,
+        "minimum_outcome_availability_lag_hours": 24,
+        "minimum_prediction_dates": 74,
+        "minimum_prediction_rows": 222,
+        "outcome_availability_timestamp": (
+            "UTC(local midnight immediately after training target date)"
+        ),
+        "outcome_eligibility_gate": (
+            "outcome_available_at_utc + 24 hours <= "
+            "prediction decision_time_utc"
+        ),
+        "role": "decisive",
+        "standardization": "training_window_population_statistics",
+        "standardization_ddof": 0,
+        "target_date_gate": (
+            "training target_date < prediction target_date"
+        ),
+        "training_window_observations": 60,
+    }
     assert config["coverage_gates"]["minimum_complete_dates"] == 114
     assert config["coverage_gates"]["minimum_complete_station_dates"] == 342
     assert config["inference"]["block_length_scheduled_dates"] == 7
@@ -184,4 +227,8 @@ def test_locked_sources_formulas_coverage_and_inference() -> None:
     assert config["inference"]["seed"] == 20260726
     assert config["inference"]["analysis_looks"] == 1
     assert config["inference"]["optional_stopping_permitted"] is False
+    assert config["inference"]["primary_metric"] == (
+        "paired walk-forward mean absolute error improvement for "
+        "station-level rolling Ridge"
+    )
     assert config["data_access_boundary"]["market_files_required"] is False

@@ -70,7 +70,46 @@ def _policy() -> dict:
         "minimum_improved_stations": 2,
         "maximum_station_degradation_f": 0.10,
         "latency_margin_minutes": 15,
+        "rolling_ridge": {
+            "alpha": 1.0,
+            "alpha_tuning_permitted": False,
+            "baseline_features": [
+                "hrrr_daily_max_f",
+                "gfs_daily_max_f",
+            ],
+            "candidate_features": [
+                "hrrr_daily_max_f",
+                "gfs_daily_max_f",
+                "nbm_daily_max_f",
+            ],
+            "common_training_rows_required": True,
+            "expected_prediction_dates_if_complete": 80,
+            "fit_scope": "separate_per_station",
+            "intercept": True,
+            "minimum_history_observations": 40,
+            "minimum_outcome_availability_lag_hours": 24,
+            "minimum_prediction_dates": 74,
+            "minimum_prediction_rows": 222,
+            "outcome_availability_timestamp": (
+                "UTC(local midnight immediately after training target date)"
+            ),
+            "outcome_eligibility_gate": (
+                "outcome_available_at_utc + 24 hours <= "
+                "prediction decision_time_utc"
+            ),
+            "role": "decisive",
+            "standardization": "training_window_population_statistics",
+            "standardization_ddof": 0,
+            "target_date_gate": (
+                "training target_date < prediction target_date"
+            ),
+            "training_window_observations": 60,
+        },
         "design_sha256": "pending",
+        "fixed_formulas": {
+            "role": "diagnostic_only_not_decisive",
+            "coefficient_training_permitted": False,
+        },
         "implementation_hashes_sha256": {
             "scripts/research/evaluate_nbm_native_feature.py": "pending"
         },
@@ -146,10 +185,15 @@ def _forecast_row(
 def _all_inputs(policy: dict) -> tuple[list[dict], list[dict]]:
     forecasts = []
     targets = []
+    date_positions = {
+        target_date: index
+        for index, target_date in enumerate(evaluator.frozen_dates())
+    }
     for item in policy["scheduled_station_dates"]:
         station = item["station"]
         target_date = item["target_date"]
         target = 50.0 + (int(target_date[-2:]) % 7)
+        noise = 2.0 if date_positions[target_date] % 2 == 0 else -2.0
         targets.append(
             {
                 "station": station,
@@ -170,7 +214,7 @@ def _all_inputs(policy: dict) -> tuple[list[dict], list[dict]]:
             }
         )
         for model, model_spec in item["models"].items():
-            model_max = target if model == "nbm_core_v4" else target + 2.0
+            model_max = target if model == "nbm_core_v4" else target + noise
             for valid_time in model_spec["expected_valid_times_utc"]:
                 forecasts.append(
                     _forecast_row(
@@ -300,12 +344,11 @@ def test_checked_in_generated_policy_is_accepted_and_hashed() -> None:
         for station in evaluator.FROZEN_STATIONS
         for target_date in evaluator.frozen_dates()
     }
-    assert (
-        hashes["reports/research/nbm_native_feature/RESEARCH_DESIGN.md"]
-        == policy["immutable_input_hashes_sha256"][
-            "reports/research/nbm_native_feature/RESEARCH_DESIGN.md"
-        ]
-    )
+    for relative, expected in policy["immutable_input_hashes_sha256"].items():
+        if expected == "pending":
+            assert relative not in hashes
+        else:
+            assert hashes[relative] == expected
 
 
 def test_validate_source_certificate_rejects_late_data() -> None:
@@ -351,6 +394,246 @@ def test_market_fields_and_populated_hash_mismatch_fail_closed(
     policy_path.write_text(json.dumps(policy), encoding="utf-8")
     with pytest.raises(evaluator.EvaluationError, match="lock hash mismatch"):
         evaluator.verify_policy(policy, policy_path)
+
+
+def test_policy_rejects_unregistered_rolling_ridge_change(
+    tmp_path: Path,
+) -> None:
+    policy = _policy()
+    policy["rolling_ridge"]["alpha"] = 0.5
+    policy_path = tmp_path / "policy.json"
+    policy_path.write_text(json.dumps(policy), encoding="utf-8")
+    with pytest.raises(
+        evaluator.EvaluationError,
+        match="rolling-Ridge setting alpha",
+    ):
+        evaluator.verify_policy(policy, policy_path)
+
+
+def test_policy_rejects_weaker_outcome_availability_lag(
+    tmp_path: Path,
+) -> None:
+    policy = _policy()
+    policy["rolling_ridge"]["minimum_outcome_availability_lag_hours"] = 23
+    policy_path = tmp_path / "policy.json"
+    policy_path.write_text(json.dumps(policy), encoding="utf-8")
+    with pytest.raises(
+        evaluator.EvaluationError,
+        match="minimum_outcome_availability_lag_hours",
+    ):
+        evaluator.verify_policy(policy, policy_path)
+
+
+def test_target_day_end_uses_station_timezone_and_exact_24h_boundary() -> None:
+    atl_end = evaluator.target_day_end_utc(
+        "2023-11-05", "America/New_York"
+    )
+    den_end = evaluator.target_day_end_utc(
+        "2023-11-05", "America/Denver"
+    )
+    assert evaluator.iso_utc(atl_end) == "2023-11-06T05:00:00Z"
+    assert evaluator.iso_utc(den_end) == "2023-11-06T07:00:00Z"
+
+    prior_end = evaluator.target_day_end_utc(
+        "2023-02-26", "America/New_York"
+    )
+    prediction_decision = evaluator.parse_utc(
+        evaluator.expected_decision_time(
+            "2023-02-28", "America/New_York"
+        ),
+        field="prediction decision",
+    )
+    assert prediction_decision - prior_end == timedelta(hours=24)
+
+
+def test_standardized_ridge_uses_training_statistics_and_unpenalized_intercept() -> None:
+    features = evaluator.np.array([[10.0], [20.0], [30.0], [40.0]])
+    targets = evaluator.np.array([3.0, 5.0, 7.0, 9.0])
+    prediction, fit = evaluator.standardized_ridge_predict(
+        features,
+        targets,
+        evaluator.np.array([50.0]),
+        alpha=1.0,
+    )
+    assert fit["feature_means"] == pytest.approx([25.0])
+    assert fit["feature_scales"] == pytest.approx(
+        [features[:, 0].std(ddof=0)]
+    )
+    assert prediction > targets.mean()
+
+    constant_prediction, constant_fit = evaluator.standardized_ridge_predict(
+        evaluator.np.ones((4, 1)) * 7.0,
+        targets,
+        evaluator.np.array([999.0]),
+        alpha=1.0,
+    )
+    assert constant_fit["coefficients"] == pytest.approx([0.0])
+    assert constant_prediction == pytest.approx(targets.mean())
+
+
+def _paired_ridge_rows() -> pd.DataFrame:
+    rows = []
+    for date_index, target_date in enumerate(evaluator.frozen_dates()):
+        for station_index, station in enumerate(evaluator.FROZEN_STATIONS):
+            target = (
+                55.0
+                + 6.0 * evaluator.math.sin(date_index / 9.0)
+                + station_index
+            )
+            noise = 2.5 if date_index % 2 == 0 else -2.5
+            hrrr = target + noise
+            gfs = target + 0.8 * noise
+            nbm = target + 0.1 * noise
+            baseline = 0.5 * hrrr + 0.5 * gfs
+            candidate = 0.375 * hrrr + 0.375 * gfs + 0.25 * nbm
+            rows.append(
+                {
+                    "station": station,
+                    "target_date": target_date,
+                    "decision_time_utc": evaluator.expected_decision_time(
+                        target_date,
+                        evaluator.FROZEN_STATIONS[station]["timezone"],
+                    ),
+                    "target_daily_max_f": target,
+                    "hrrr_daily_max_f": hrrr,
+                    "gfs_daily_max_f": gfs,
+                    "nbm_daily_max_f": nbm,
+                    "baseline_f": baseline,
+                    "candidate_f": candidate,
+                    "baseline_error_f": baseline - target,
+                    "candidate_error_f": candidate - target,
+                    "paired_improvement_f": abs(baseline - target)
+                    - abs(candidate - target),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def test_walk_forward_ridge_is_strictly_causal_and_windowed() -> None:
+    paired = _paired_ridge_rows()
+    predictions, audit = evaluator.walk_forward_ridge(paired)
+    assert audit["prediction_dates"] == 80
+    assert audit["prediction_station_dates"] == 240
+    assert audit["warmup_station_dates"] == 120
+    assert audit["all_training_target_dates_strictly_earlier"] is True
+    assert audit["all_training_outcomes_meet_minimum_lag"] is True
+    assert audit["total_too_recent_prior_outcomes_excluded"] == 0
+    assert audit["minimum_observed_training_outcome_lag_hours"] == 24.0
+    assert predictions.groupby("target_date")["station"].nunique().eq(3).all()
+    assert predictions["ridge_train_rows"].min() == 40
+    assert predictions["ridge_train_rows"].max() == 60
+    assert (
+        predictions["ridge_max_training_target_date"]
+        < predictions["target_date"]
+    ).all()
+    first = predictions.sort_values(["target_date", "station"]).iloc[0]
+    assert first["target_date"] == evaluator.frozen_dates()[40]
+    assert first["ridge_train_start_date"] == evaluator.frozen_dates()[0]
+    assert first["ridge_train_end_date"] == evaluator.frozen_dates()[39]
+    last = predictions.sort_values(["target_date", "station"]).iloc[-1]
+    assert last["ridge_train_start_date"] == evaluator.frozen_dates()[59]
+    assert last["ridge_train_end_date"] == evaluator.frozen_dates()[118]
+    assert (
+        predictions["ridge_min_training_outcome_lag_hours"] >= 24.0
+    ).all()
+    assert predictions[
+        "ridge_latest_training_outcome_available_at_utc"
+    ].notna().all()
+    assert predictions[
+        "ridge_training_outcome_availability_json"
+    ].str.startswith("[").all()
+
+
+def test_too_recent_prior_target_is_excluded_by_timestamp_lag() -> None:
+    paired = _paired_ridge_rows()
+    station = "KATL"
+    recent_target_date = evaluator.frozen_dates()[40]
+    prediction_date = evaluator.frozen_dates()[41]
+    recent_outcome_available = evaluator.target_day_end_utc(
+        recent_target_date,
+        evaluator.FROZEN_STATIONS[station]["timezone"],
+    )
+    adversarial_decision = evaluator.iso_utc(
+        recent_outcome_available + timedelta(hours=23, minutes=59)
+    )
+    paired.loc[
+        paired["station"].eq(station)
+        & paired["target_date"].eq(prediction_date),
+        "decision_time_utc",
+    ] = adversarial_decision
+
+    predictions, audit = evaluator.walk_forward_ridge(paired)
+    row = predictions[
+        predictions["station"].eq(station)
+        & predictions["target_date"].eq(prediction_date)
+    ].iloc[0]
+    assert row["ridge_train_rows"] == 40
+    assert row["ridge_train_end_date"] == evaluator.frozen_dates()[39]
+    assert row["ridge_too_recent_prior_targets_excluded"] == 1
+    assert json.loads(
+        row["ridge_too_recent_prior_target_dates_json"]
+    ) == [recent_target_date]
+    assert row["ridge_min_training_outcome_lag_hours"] >= 24.0
+    assert audit["total_too_recent_prior_outcomes_excluded"] == 1
+
+
+def test_future_target_cannot_change_earlier_ridge_predictions() -> None:
+    paired = _paired_ridge_rows()
+    original, _ = evaluator.walk_forward_ridge(paired)
+    future_date = evaluator.frozen_dates()[70]
+    mutated = paired.copy()
+    mutated.loc[
+        mutated["target_date"].eq(future_date), "target_daily_max_f"
+    ] += 10_000.0
+    changed, _ = evaluator.walk_forward_ridge(mutated)
+    comparison_dates = original["target_date"] <= future_date
+    assert original.loc[
+        comparison_dates, "ridge_baseline_f"
+    ].to_numpy() == pytest.approx(
+        changed.loc[comparison_dates, "ridge_baseline_f"].to_numpy()
+    )
+    assert original.loc[
+        comparison_dates, "ridge_candidate_f"
+    ].to_numpy() == pytest.approx(
+        changed.loc[comparison_dates, "ridge_candidate_f"].to_numpy()
+    )
+
+
+def test_walk_forward_ridge_rejects_duplicate_eligibility_rows() -> None:
+    paired = _paired_ridge_rows()
+    duplicated = pd.concat([paired, paired.iloc[[0]]], ignore_index=True)
+    with pytest.raises(
+        evaluator.EvaluationError, match="duplicate station-date"
+    ):
+        evaluator.walk_forward_ridge(duplicated)
+
+
+def test_decisive_ridge_failure_cannot_be_rescued_by_fixed_screen() -> None:
+    paired = _paired_ridge_rows()
+    audit = {
+        "complete_dates": 120,
+        "complete_station_dates": 360,
+        "exclusion_reason_counts": {},
+    }
+    fixed = evaluator.score_fixed_screen(paired, audit)
+    predictions, ridge_audit = evaluator.walk_forward_ridge(paired)
+    predictions["ridge_candidate_f"] = predictions["ridge_baseline_f"] + 20.0
+    predictions["ridge_candidate_error_f"] = (
+        predictions["ridge_candidate_f"]
+        - predictions["target_daily_max_f"]
+    )
+    predictions["ridge_paired_improvement_f"] = (
+        predictions["ridge_baseline_error_f"].abs()
+        - predictions["ridge_candidate_error_f"].abs()
+    )
+    ridge = evaluator.score_rolling_ridge(
+        predictions,
+        audit,
+        ridge_audit,
+    )
+    assert fixed["passed"] is True
+    assert ridge["passed"] is False
+    assert ridge["gates"]["positive_delta_mae"] is False
 
 
 def test_complete_case_mask_excludes_all_stations_for_one_missing_hour() -> None:
@@ -400,16 +683,30 @@ def test_end_to_end_frozen_feature_pass_and_writes_all_outputs(
         output_dir=output_dir,
     )
     assert summary["passed"] is True
+    assert summary["decisive_screen"] == "causal_station_level_rolling_ridge"
     assert summary["audit"]["complete_dates"] == 120
     assert summary["audit"]["complete_station_dates"] == 360
-    assert summary["metrics"]["delta_mae_f"] == pytest.approx(0.5)
+    assert summary["audit"]["rolling_ridge"]["prediction_dates"] == 80
+    fixed = summary["diagnostic_fixed_screen"]
+    ridge = summary["decisive_rolling_ridge_screen"]
+    assert fixed["role"] == "diagnostic_only_not_decisive"
+    assert ridge["role"] == "decisive"
+    assert fixed["metrics"]["delta_mae_f"] == pytest.approx(0.5)
+    assert ridge["metrics"]["delta_mae_f"] > 0.1
     assert (
-        summary["metrics"]["bootstrap"]["one_sided_centered_p"]
+        fixed["metrics"]["bootstrap"]["one_sided_centered_p"]
         == pytest.approx(1 / 100_001)
     )
-    assert summary["gates"]["all_passed"] is True
+    assert fixed["gates"]["all_passed"] is True
+    assert ridge["gates"]["all_passed"] is True
     assert (output_dir / "summary.json").is_file()
     assert len(pd.read_csv(output_dir / "paired_rows.csv")) == 360
+    ridge_rows = pd.read_csv(output_dir / "rolling_ridge_rows.csv")
+    assert len(ridge_rows) == 240
+    assert (
+        ridge_rows["ridge_max_training_target_date"]
+        < ridge_rows["target_date"]
+    ).all()
     assert pd.read_csv(output_dir / "exclusions.csv").empty
     assert "not a trading result" in (
         output_dir / "analysis_report.md"

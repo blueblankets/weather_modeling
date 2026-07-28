@@ -45467,7 +45467,8 @@
     "candidate_expanded": "C = 0.375 * H + 0.375 * G + 0.25 * N",
     "coefficient_training_permitted": false,
     "date_improvement": "d_t = mean_station(abs(B - Y) - abs(C - Y))",
-    "primary_improvement": "delta_MAE = MAE(B, Y) - MAE(C, Y)"
+    "primary_improvement": "delta_MAE = MAE(B, Y) - MAE(C, Y)",
+    "role": "diagnostic_only_not_decisive"
   },
   "forecast_definition": {
     "daily_value": "maximum over exactly expected_valid_times_utc",
@@ -45485,13 +45486,13 @@
   },
   "generated_by": "scripts/research/generate_nbm_native_feature_panel.py",
   "immutable_input_hashes_sha256": {
-    "reports/research/nbm_native_feature/RESEARCH_DESIGN.md": "0d4913b31fceee6e56fe3db2d3a91a256a196f59c478730f21d37afde77cda83",
+    "reports/research/nbm_native_feature/RESEARCH_DESIGN.md": "01eb6b294205d95098331bcc4cd3c3f9d63f7310cfea77bfeac4fba580973af4",
     "scripts/research/collect_nbm_native_t24.py": "d56d2bdd13a818e77ccd454fb3280dc9d62afd79e3a8328d7a26200fc40fb11e",
     "scripts/research/collect_ncei_lcd_daily_max.py": "960ae3fbbc8adddc06a16abbca5df4e7df871bce69a29385664080fc43ffb199",
     "scripts/research/collect_noaa_native_feature_comparators.py": "ce7b9bfa2e4730ed934225a1aea5b3a797f31b88f3a7c1126d347d14a9c400d5",
-    "scripts/research/evaluate_nbm_native_feature.py": "f8d3e3810158c7f28f1a6e27b6961ae3ec0165a31fd94aba97d59ef7b527bec0",
+    "scripts/research/evaluate_nbm_native_feature.py": "4e31be1d43491ed2843cadeae8252373a0ef2d12ec702e673bccc42fbb44f55b",
     "scripts/research/gcp_nbm_native_feature_v1_startup.sh": "fa58383a03980b0e6f870625de4e81d4cd2a021a946fa2987d37e596aa3f74c6",
-    "scripts/research/generate_nbm_native_feature_panel.py": "87a31efbf7c5ca051aecaf3a7da6c100d9078b596685dd854f68ae7206781e01",
+    "scripts/research/generate_nbm_native_feature_panel.py": "bed4eae6f219cafeb3a85d60b2441cc40073c79e044c3ca50a0129b68b44f4f6",
     "scripts/research/recheck_nbm_feature_sources.py": "0c2642ad4bfe1074c1556d10ed6b3eb972797d45acc6368b976f12e01f41f900"
   },
   "inference": {
@@ -45503,6 +45504,7 @@
     "bootstrap_draws": 100000,
     "bootstrap_seed": 20260726,
     "confidence_bound": "one-sided 95% uncentered percentile lower bound",
+    "diagnostic_fixed_metric": "paired mean absolute error improvement for fixed 50/50 versus fixed 37.5/37.5/25",
     "draws": 100000,
     "optional_stopping_permitted": false,
     "p_value_formula": "(1 + count(centered_bootstrap_mean >= observed_mean)) / 100001",
@@ -45516,7 +45518,7 @@
       "minimum_relative_improvement": 0.02,
       "practical_gate_logic": "absolute OR relative"
     },
-    "primary_metric": "paired mean absolute error improvement",
+    "primary_metric": "paired walk-forward mean absolute error improvement for station-level rolling Ridge",
     "seed": 20260726,
     "unit": "complete scheduled target date with fixed three-station composition"
   },
@@ -94570,6 +94572,34 @@
     "target_month_start": "2023-02"
   },
   "policy_count": 1,
+  "rolling_ridge": {
+    "alpha": 1.0,
+    "alpha_tuning_permitted": false,
+    "baseline_features": [
+      "hrrr_daily_max_f",
+      "gfs_daily_max_f"
+    ],
+    "candidate_features": [
+      "hrrr_daily_max_f",
+      "gfs_daily_max_f",
+      "nbm_daily_max_f"
+    ],
+    "common_training_rows_required": true,
+    "expected_prediction_dates_if_complete": 80,
+    "fit_scope": "separate_per_station",
+    "intercept": true,
+    "minimum_history_observations": 40,
+    "minimum_outcome_availability_lag_hours": 24,
+    "minimum_prediction_dates": 74,
+    "minimum_prediction_rows": 222,
+    "outcome_availability_timestamp": "UTC(local midnight immediately after training target date)",
+    "outcome_eligibility_gate": "outcome_available_at_utc + 24 hours <= prediction decision_time_utc",
+    "role": "decisive",
+    "standardization": "training_window_population_statistics",
+    "standardization_ddof": 0,
+    "target_date_gate": "training target_date < prediction target_date",
+    "training_window_observations": 60
+  },
   "schema_version": 1,
   "source_and_version_gates": {
     "gfs_025": {
@@ -94622,5 +94652,5 @@
       "timezone": "America/Los_Angeles"
     }
   },
-  "status": "pre_registered_weather_only_feature_screen"
+  "status": "locked_pre_access"
 }

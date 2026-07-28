@@ -28,6 +28,7 @@ IMPLEMENTATION_PATHS = (
     ROOT / "scripts" / "research" / "recheck_nbm_feature_sources.py",
     ROOT / "scripts" / "research" / "gcp_nbm_native_feature_v1_startup.sh",
 )
+PENDING_RELOCK_PATHS: set[str] = set()
 
 UTC = timezone.utc
 TARGET_DAYS = (2, 5, 8, 11, 14, 17, 20, 23, 26, 28)
@@ -178,6 +179,22 @@ def model_job(
 
 def build_config(root: Path = ROOT) -> dict[str, Any]:
     design_path = root / DESIGN_PATH.relative_to(ROOT)
+    design_relative = str(design_path.relative_to(root)).replace("\\", "/")
+    immutable_hashes = {
+        design_relative: (
+            "pending"
+            if design_relative in PENDING_RELOCK_PATHS
+            else sha256_file(design_path)
+        )
+    }
+    for original_path in IMPLEMENTATION_PATHS:
+        relative = str(original_path.relative_to(ROOT)).replace("\\", "/")
+        path = root / original_path.relative_to(ROOT)
+        immutable_hashes[relative] = (
+            "pending"
+            if relative in PENDING_RELOCK_PATHS
+            else sha256_file(path)
+        )
     dates = target_dates()
     panel: list[dict[str, Any]] = []
     nbm_jobs: list[dict[str, Any]] = []
@@ -233,7 +250,7 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
     config: dict[str, Any] = {
         "name": "nbm_native_feature_v1",
         "schema_version": 1,
-        "status": "pre_registered_weather_only_feature_screen",
+        "status": "locked_pre_access",
         "policy_count": 1,
         "baseline_weights": {
             "hrrr_conus": 0.5,
@@ -249,13 +266,7 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
         "alpha": 0.05,
         "generated_by": "scripts/research/generate_nbm_native_feature_panel.py",
         "design_source": "reports/research/nbm_native_feature/RESEARCH_DESIGN.md",
-        "immutable_input_hashes_sha256": {
-            str(design_path.relative_to(root)).replace("\\", "/"): sha256_file(design_path),
-            **{
-                str(path.relative_to(root)).replace("\\", "/"): sha256_file(path)
-                for path in IMPLEMENTATION_PATHS
-            },
-        },
+        "immutable_input_hashes_sha256": immutable_hashes,
         "data_access_boundary": {
             "generator_allowed_inputs": [
                 "calendar and IANA timezone rules",
@@ -392,6 +403,7 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
             ),
             "candidate_count": 1,
             "coefficient_training_permitted": False,
+            "role": "diagnostic_only_not_decisive",
         },
         "coverage_gates": {
             "complete_date_rule": (
@@ -408,7 +420,14 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
         },
         "inference": {
             "unit": "complete scheduled target date with fixed three-station composition",
-            "primary_metric": "paired mean absolute error improvement",
+            "primary_metric": (
+                "paired walk-forward mean absolute error improvement for "
+                "station-level rolling Ridge"
+            ),
+            "diagnostic_fixed_metric": (
+                "paired mean absolute error improvement for fixed 50/50 versus "
+                "fixed 37.5/37.5/25"
+            ),
             "alternative": "mean paired improvement is positive",
             "bootstrap": "centered circular moving-block bootstrap",
             "block_length_scheduled_dates": 7,
@@ -439,6 +458,41 @@ def build_config(root: Path = ROOT) -> dict[str, Any]:
             "minimum_relative_improvement_pct": 2.0,
             "minimum_improved_stations": 2,
             "maximum_station_degradation_f": 0.10,
+        },
+        "rolling_ridge": {
+            "alpha": 1.0,
+            "alpha_tuning_permitted": False,
+            "baseline_features": [
+                "hrrr_daily_max_f",
+                "gfs_daily_max_f",
+            ],
+            "candidate_features": [
+                "hrrr_daily_max_f",
+                "gfs_daily_max_f",
+                "nbm_daily_max_f",
+            ],
+            "common_training_rows_required": True,
+            "expected_prediction_dates_if_complete": 80,
+            "fit_scope": "separate_per_station",
+            "intercept": True,
+            "minimum_history_observations": 40,
+            "minimum_outcome_availability_lag_hours": 24,
+            "minimum_prediction_dates": 74,
+            "minimum_prediction_rows": 222,
+            "outcome_availability_timestamp": (
+                "UTC(local midnight immediately after training target date)"
+            ),
+            "outcome_eligibility_gate": (
+                "outcome_available_at_utc + 24 hours <= "
+                "prediction decision_time_utc"
+            ),
+            "role": "decisive",
+            "standardization": "training_window_population_statistics",
+            "standardization_ddof": 0,
+            "target_date_gate": (
+                "training target_date < prediction target_date"
+            ),
+            "training_window_observations": 60,
         },
         "panel": panel,
         "nbm_jobs": nbm_jobs,

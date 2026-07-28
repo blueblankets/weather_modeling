@@ -2,14 +2,21 @@
 
 ## Status and scope
 
-**Design status:** frozen development design, written before decoding any NBM
-temperature value for the station-date panel defined below.
+**Design status:** locked pre-access. The original
+fixed-weight screen was frozen before decoding any NBM temperature value for
+the panel below. This amendment freezes the decisive rolling-Ridge comparison
+before that comparison is evaluated. The evaluator must not open collected
+panel values until the parent integration updates and verifies the policy hash
+pins.
 
-This experiment asks one narrow question:
+This experiment asks one decisive question:
 
-> Does one conservatively weighted, timestamp-native National Blend of Models
-> (NBM) temperature signal improve a native HRRR/GFS daily-maximum forecast on
-> a small weather-only development panel?
+> In a strictly causal station-level walk-forward model, does adding
+> timestamp-native NBM improve daily-maximum predictions over the same model
+> trained with timestamp-native HRRR and GFS alone?
+
+The original fixed 50/50 HRRR-GFS versus 37.5/37.5/25 HRRR-GFS-NBM comparison
+is retained as a diagnostic. It cannot determine the development pass.
 
 This is a feature screen, not a trading backtest and not evidence of market
 alpha. It must not read prices, order books, candles, Kalshi settlement values,
@@ -186,20 +193,24 @@ temperature from NOAA/NCEI Local Climatological Data (LCD), in degrees
 Fahrenheit. Persist the raw NOAA row, station identifier, target date,
 retrieval timestamp, and source URL.
 
-The target is evaluation-only. It is not an input to either forecast and no
-parameter is trained from this panel. Kalshi `expiration_value`,
-`settlement_value`, market labels, and ACIS values are prohibited as target
-substitutes. ACIS may be retained only as a separately labelled integrity
-cross-check and can never overwrite NOAA LCD.
+For a prediction on target date `D`, only exact-station NOAA LCD targets with
+`target_date < D` may enter that station's training window. The NOAA LCD target
+for `D` is withheld until both predictions for `D` have been generated and is
+then used only for scoring. Kalshi `expiration_value`, `settlement_value`,
+market labels, and ACIS values are prohibited as target substitutes. ACIS may
+be retained only as a separately labelled integrity cross-check and can never
+overwrite NOAA LCD.
 
 If NOAA LCD is missing or nonnumeric, that station-date is missing. No METAR
 reconstruction, neighboring station, Kalshi value, interpolation, or manual
 correction may replace it after the panel is opened.
 
-## Frozen forecasts and candidate count
+## Frozen model comparisons
 
-There is one baseline and exactly **one** NBM candidate. No coefficient is
-estimated.
+There is one baseline feature set and exactly **one** NBM-augmented candidate
+feature set. Both comparisons use the same complete station-date inputs.
+
+### Diagnostic fixed-weight screen
 
 For each valid station-date, let:
 
@@ -212,30 +223,81 @@ C = B + 0.25 * (N - B)
   = 0.375 * H + 0.375 * G + 0.25 * N
 ```
 
-`B` is the baseline. `C` is the sole candidate. The fixed 25% NBM weight
-recognizes that NBM is correlated with the inputs represented in `B`.
+`B` is the fixed diagnostic baseline and `C` is its sole diagnostic candidate.
+The fixed 25% NBM weight recognizes that NBM is correlated with the inputs
+represented in `B`. This screen is reported independently and cannot pass or
+fail the decisive experiment.
+
+### Decisive causal rolling-Ridge screen
+
+Fit separate models for each station and prediction target date. The baseline
+features are exactly `[H, G]`; the candidate features are exactly `[H, G, N]`.
+The target is NOAA LCD daily maximum.
+
+For each station and prediction date `D`:
+
+1. Start from complete station-date rows with `target_date < D`.
+2. For every possible training target, derive
+   `outcome_available_at_utc` as UTC(local midnight immediately after that
+   target date) using the station's frozen IANA timezone. Require
+
+   ```text
+   outcome_available_at_utc + 24 elapsed hours
+       <= prediction_decision_time_utc
+   ```
+
+   A row that passes the date comparison but fails this availability-lag gate
+   is excluded from training. The exact 24-hour boundary is eligible.
+3. Retain at most the most recent 60 eligible observations.
+4. Require at least 40 observations; otherwise `D` is training-only warm-up
+   and receives no prediction.
+5. Use the identical training target rows for baseline and candidate.
+6. Separately standardize each model's features using population mean and
+   population standard deviation (`ddof=0`) from its training window only.
+   A constant training feature is represented by standardized zero and gets a
+   zero coefficient.
+7. Fit Ridge with an unpenalized intercept and fixed `alpha = 1.0`. Alpha is
+   never tuned. No cross-validation, candidate search, or evaluation-period
+   selection is permitted.
+8. Generate both predictions for `D` before exposing its target to either
+   model.
+
+With all 120 dates complete, the first 40 dates per station are warm-up and
+the remaining 80 dates enter the decisive comparison. If source exclusions
+leave the minimum permitted 114 complete dates, at least 74 prediction dates
+and 222 station-date predictions must remain. The sparse frozen schedule makes
+every intended prior row at least 24 hours old; the closest intended rows land
+exactly on the inclusive boundary.
 
 The candidate count is one. Prohibited alternatives include:
 
 - other NBM weights;
 - NBM-only forecasts;
 - station-, month-, season-, or regime-specific weights;
-- Ridge, lasso, tree, neural-network, or stacking fits;
+- any feature set other than the frozen `[H, G]` and `[H, G, N]` sets;
+- any Ridge alpha other than 1.0 or any alpha tuning;
+- expanding windows, windows longer than 60 observations, pooled-station
+  fitting, lasso, tree, neural-network, or stacking fits;
+- using the prediction date or any later target in fitting, scaling, feature
+  selection, imputation, or model selection;
+- treating a lexicographically earlier target date as available without
+  deriving its local-day end and checking the 24-hour elapsed lag;
 - using NBM percentiles or ensemble standard deviation;
 - selecting between NBM cycles after seeing errors;
 - changing the baseline feature set after opening target values.
 
-Any such idea is a separate future experiment and cannot rescue this one.
+Any such idea is a separate future experiment and cannot rescue either screen.
 
 ## Metrics and inference
 
 ### Primary metric
 
-The primary estimand is paired MAE improvement over all valid
-station-dates:
+The decisive estimand is paired walk-forward MAE improvement over all eligible
+post-warm-up station-dates:
 
 ```text
-delta_MAE = MAE(B, Y) - MAE(C, Y)
+delta_MAE_Ridge =
+    MAE(Ridge[H,G], Y) - MAE(Ridge[H,G,N], Y)
 ```
 
 Positive values favor NBM. All station-dates have equal weight.
@@ -244,18 +306,22 @@ For inference, first compute one paired improvement per scheduled date:
 
 ```text
 d_t = mean over the three stations of
-      (abs(B - Y) - abs(C - Y))
+      (abs(Ridge[H,G] - Y) - abs(Ridge[H,G,N] - Y))
 ```
 
 A date enters inference only if all three stations have NOAA target, HRRR,
 GFS, and NBM values that pass every lineage gate. This preserves the fixed
 cross-city composition and prevents model-specific missingness from changing
-weights.
+weights. It must also be post-warm-up for all three station models.
+
+The fixed-weight screen computes the analogous `MAE(B,Y) - MAE(C,Y)` and
+date-level improvement on all source-complete dates. Its bootstrap is reported
+as a diagnostic only.
 
 ### Date-block bootstrap
 
 Use a centered circular moving-block bootstrap over the chronologically
-ordered valid dates:
+ordered eligible prediction dates:
 
 - block length: 7 scheduled dates;
 - draws: 100,000;
@@ -275,16 +341,26 @@ p = (1 + count(bootstrap_mean >= observed_mean)) / (100000 + 1)
 Also report the one-sided 95% percentile lower confidence bound for the mean
 using the uncentered block bootstrap. Blocks wrap at the end of the ordered
 date series. Seven scheduled dates span roughly three weeks and are more
-conservative than treating the season-stratified dates as independent.
+conservative than treating the season-stratified dates as independent. Run
+the same procedure separately for the diagnostic fixed screen, without using
+that result in the decisive pass.
 
 ### Secondary diagnostics
 
-Report, without additional hypothesis tests:
+Report separately for the decisive Ridge and fixed diagnostic screens, without
+additional hypothesis tests:
 
-- RMSE, median absolute error, and mean signed error for `B` and `C`;
+- RMSE, median absolute error, and mean signed error for each baseline and
+  candidate;
 - MAE and paired MAE improvement by station;
 - number of stations with positive improvement;
 - MAE by calendar month;
+- rolling training row count, start date, end date, maximum training target
+  date, common-training-row SHA-256, feature means, feature scales, and
+  coefficients for every prediction;
+- prediction decision timestamp, each training target's timezone-derived
+  outcome-availability timestamp and elapsed lag, minimum observed lag, and
+  every otherwise-prior target rejected as too recent;
 - Pearson correlation of `N - Y` with `H - Y`, `G - Y`, and `B - Y`;
 - correlation of the NBM correction `N - B` with the baseline error `B - Y`;
 - coverage and every exclusion reason by station and date.
@@ -294,23 +370,32 @@ subgroup-only claim.
 
 ## Pass, fail, and coverage gates
 
-The NBM feature passes development only if **all** conditions hold:
+The NBM feature passes development only if **all** decisive rolling-Ridge
+conditions hold:
 
 1. Every source, timestamp, version, object-integrity, target, and
    no-market-data gate passes.
 2. At least 114 of 120 complete dates (95%), therefore at least 342 paired
-   station-dates, enter inference.
-3. `delta_MAE > 0`.
-4. The practical improvement is either at least 0.10 F absolute or at least
+   source station-dates, are available before warm-up.
+3. At least 74 complete post-warm-up prediction dates and 222 paired
+   station-date predictions enter decisive inference.
+4. Every Ridge training target date is strictly earlier than its prediction
+   date; every target local day ended at least 24 elapsed hours before the
+   prediction decision; and baseline and candidate use identical eligible
+   rows.
+5. `delta_MAE_Ridge > 0`.
+6. The practical improvement is either at least 0.10 F absolute or at least
    2.0% relative to baseline MAE.
-5. The centered date-block bootstrap has one-sided `p < 0.05`.
-6. The one-sided 95% date-block lower confidence bound is greater than zero.
-7. At least two of three stations improve.
-8. No station is degraded by more than 0.10 F MAE.
+7. The centered date-block bootstrap has one-sided `p < 0.05`.
+8. The one-sided 95% date-block lower confidence bound is greater than zero.
+9. At least two of three stations improve.
+10. No station is degraded by more than 0.10 F MAE.
 
 Otherwise the experiment fails. A coverage failure is not a neutral or
 inconclusive result that permits looser dates; it is a failed execution that
 must be repeated from the same frozen schedule after fixing collection.
+The fixed-weight diagnostic can neither rescue a Ridge failure nor overturn a
+Ridge pass.
 
 There is one analysis look after the full panel is complete. Optional
 stopping, interim performance checks, and extending the sample until
@@ -336,13 +421,19 @@ The evaluator must fail closed unless its machine-readable audit proves:
 8. All source keys, headers, byte ranges, hashes, station coordinates, grid
    indices, run times, valid times, and unit conversions are preserved.
 9. HRRR, GFS, and NBM share the same target interval and missing-row mask.
-10. The target is NOAA LCD from the exact station and is used only for
-    scoring.
-11. The candidate formula, metrics, bootstrap settings, and gates match this
-    document exactly.
-12. Failed requests and exclusions remain in the manifest; collection never
+10. The target is NOAA LCD from the exact station. A target is used for model
+    training only after its date has passed and for its own date only after
+    both predictions are generated.
+11. Every Ridge output certifies a maximum training target date strictly
+    earlier than its prediction date, a timezone-derived target-day-end
+    timestamp and lag of at least 24 hours for every training outcome, 40-60
+    common training rows, training-only scaling statistics, fixed alpha, and
+    separate station fit.
+12. The fixed diagnostic formulas, decisive Ridge feature sets, metrics,
+    bootstrap settings, and distinct gates match this document exactly.
+13. Failed requests and exclusions remain in the manifest; collection never
     silently drops them.
-13. Results include all scheduled dates, including dates excluded before
+14. Results include all scheduled dates, including dates excluded before
     inference and their exact reasons.
 
 Prior Open-Meteo comparisons, legacy five-model ensemble claims, and prior
@@ -363,14 +454,19 @@ The next market test is a prospective temporal holdout:
 - current sealed-eight April-June panel: never reused or rescored;
 - policy count: one NBM augmentation plus its already-frozen no-NBM
   comparator;
-- NBM adjustment:
+- weather forecasts: station-specific causal rolling-Ridge predictions using
+  the exact baseline `[H,G]` and candidate `[H,G,N]` feature sets, 60-row
+  trailing window, 40-row minimum history, training-only standardization, and
+  `alpha=1.0` defined here;
+- prediction timing:
 
   ```text
-  adjusted_weather_mu =
-      locked_no_NBM_weather_mu + 0.25 * (N - B)
+  every training target date < market prediction target date
+  and training target local-day end + 24h <= market prediction decision
   ```
 
-  where `N` and `B` are constructed exactly as in this development design;
+  with both weather predictions materialized before reading that date's
+  market quote or outcome;
 - execution: exact Kalshi T-24 signal BBO and exact +60-second execution BBO,
   one between-bracket taker trade per station-date, with the locked fee and
   whole-cent balance accounting;

@@ -95,6 +95,18 @@ MIN_ABSOLUTE_IMPROVEMENT_F = 0.10
 MIN_RELATIVE_IMPROVEMENT_PCT = 2.0
 MIN_IMPROVED_STATIONS = 2
 MAX_STATION_DEGRADATION_F = 0.10
+RIDGE_ALPHA = 1.0
+RIDGE_TRAIN_WINDOW = 60
+RIDGE_MIN_HISTORY = 40
+RIDGE_MIN_OUTCOME_LAG = timedelta(hours=24)
+RIDGE_MIN_PREDICTION_DATES = MIN_COMPLETE_DATES - RIDGE_MIN_HISTORY
+RIDGE_MIN_PREDICTION_ROWS = RIDGE_MIN_PREDICTION_DATES * len(FROZEN_STATIONS)
+RIDGE_BASELINE_FEATURES = ("hrrr_daily_max_f", "gfs_daily_max_f")
+RIDGE_CANDIDATE_FEATURES = (
+    "hrrr_daily_max_f",
+    "gfs_daily_max_f",
+    "nbm_daily_max_f",
+)
 
 _HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 _RANGE_RE = re.compile(r"^(\d+)-(\d+)$")
@@ -168,6 +180,25 @@ def expected_decision_time(target_date: str, timezone_name: str) -> str:
         datetime.fromisoformat(target_date) + timedelta(days=1)
     ).replace(tzinfo=local_zone)
     return iso_utc(next_midnight.astimezone(timezone.utc) - timedelta(hours=24))
+
+
+def target_day_end_utc(target_date: str, timezone_name: str) -> datetime:
+    """Return the UTC instant when a station's target local day has ended."""
+
+    try:
+        local_date = date.fromisoformat(target_date)
+        zone = ZoneInfo(timezone_name)
+    except (TypeError, ValueError, KeyError) as exc:
+        raise EvaluationError(
+            f"cannot derive target outcome availability for "
+            f"{target_date!r}/{timezone_name!r}"
+        ) from exc
+    local_end = datetime.combine(
+        local_date + timedelta(days=1),
+        datetime.min.time(),
+        tzinfo=zone,
+    )
+    return local_end.astimezone(timezone.utc)
 
 
 def _weights(policy: Mapping[str, Any], name: str) -> Mapping[str, Any] | None:
@@ -306,6 +337,77 @@ def verify_policy(policy: Mapping[str, Any], policy_path: Path) -> tuple[list[di
         if actual is None or not math.isclose(float(actual), float(expected), abs_tol=1e-12):
             raise EvaluationError(
                 f"frozen setting {keys[0]} must be {expected!r}, got {actual!r}"
+            )
+
+    ridge = policy.get("rolling_ridge")
+    if not isinstance(ridge, Mapping):
+        raise EvaluationError("rolling_ridge must be an object")
+    ridge_exact = {
+        "fit_scope": "separate_per_station",
+        "outcome_availability_timestamp": (
+            "UTC(local midnight immediately after training target date)"
+        ),
+        "outcome_eligibility_gate": (
+            "outcome_available_at_utc + 24 hours <= prediction decision_time_utc"
+        ),
+        "role": "decisive",
+        "standardization": "training_window_population_statistics",
+        "target_date_gate": "training target_date < prediction target_date",
+    }
+    for key, expected in ridge_exact.items():
+        if ridge.get(key) != expected:
+            raise EvaluationError(
+                f"frozen rolling-Ridge setting {key} must be {expected!r}"
+            )
+    ridge_booleans = {
+        "intercept": True,
+        "alpha_tuning_permitted": False,
+        "common_training_rows_required": True,
+    }
+    for key, expected in ridge_booleans.items():
+        if ridge.get(key) is not expected:
+            raise EvaluationError(
+                f"frozen rolling-Ridge setting {key} must be {expected!r}"
+            )
+    ridge_numbers = {
+        "alpha": RIDGE_ALPHA,
+        "training_window_observations": RIDGE_TRAIN_WINDOW,
+        "minimum_history_observations": RIDGE_MIN_HISTORY,
+        "minimum_outcome_availability_lag_hours": (
+            RIDGE_MIN_OUTCOME_LAG.total_seconds() / 3600
+        ),
+        "standardization_ddof": 0,
+        "expected_prediction_dates_if_complete": (
+            len(frozen_dates()) - RIDGE_MIN_HISTORY
+        ),
+        "minimum_prediction_dates": RIDGE_MIN_PREDICTION_DATES,
+        "minimum_prediction_rows": RIDGE_MIN_PREDICTION_ROWS,
+    }
+    for key, expected in ridge_numbers.items():
+        actual = ridge.get(key)
+        if actual is None or not math.isclose(
+            float(actual), float(expected), abs_tol=1e-12
+        ):
+            raise EvaluationError(
+                f"frozen rolling-Ridge setting {key} must be {expected!r}, "
+                f"got {actual!r}"
+            )
+    for key, expected in (
+        ("baseline_features", RIDGE_BASELINE_FEATURES),
+        ("candidate_features", RIDGE_CANDIDATE_FEATURES),
+    ):
+        actual = ridge.get(key)
+        if not isinstance(actual, list) or tuple(actual) != expected:
+            raise EvaluationError(
+                f"frozen rolling-Ridge setting {key} must be {list(expected)!r}"
+            )
+    fixed_formulas = policy.get("fixed_formulas")
+    if isinstance(fixed_formulas, Mapping):
+        if fixed_formulas.get("role") != "diagnostic_only_not_decisive":
+            raise EvaluationError("fixed-formula screen must remain diagnostic")
+        if fixed_formulas.get("coefficient_training_permitted") is not False:
+            raise EvaluationError(
+                "fixed-formula diagnostic cannot estimate coefficients"
             )
 
     stations = policy.get("stations")
@@ -1183,7 +1285,9 @@ def _correlation(left: pd.Series, right: pd.Series) -> float | None:
     return value if math.isfinite(value) else None
 
 
-def score(paired: pd.DataFrame, audit: Mapping[str, Any]) -> dict[str, Any]:
+def score_fixed_screen(
+    paired: pd.DataFrame, audit: Mapping[str, Any]
+) -> dict[str, Any]:
     if paired.empty:
         metrics: dict[str, Any] = {
             "baseline": None,
@@ -1328,22 +1432,466 @@ def score(paired: pd.DataFrame, audit: Mapping[str, Any]) -> dict[str, Any]:
     return {"metrics": metrics, "gates": gates, "passed": gates["all_passed"]}
 
 
+def standardized_ridge_predict(
+    train_features: np.ndarray,
+    train_targets: np.ndarray,
+    prediction_features: np.ndarray,
+    *,
+    alpha: float = RIDGE_ALPHA,
+) -> tuple[float, dict[str, list[float]]]:
+    """Fit one standardized Ridge model and predict one held-out row.
+
+    Feature means and population standard deviations, the unpenalized
+    intercept, and all coefficients are estimated from ``train_features``
+    only. Constant training features are represented by zero standardized
+    values and therefore receive a zero coefficient.
+    """
+
+    features = np.asarray(train_features, dtype=float)
+    targets = np.asarray(train_targets, dtype=float)
+    prediction = np.asarray(prediction_features, dtype=float)
+    if features.ndim != 2 or targets.ndim != 1:
+        raise EvaluationError("Ridge training arrays have invalid dimensions")
+    if len(features) != len(targets) or len(features) == 0:
+        raise EvaluationError("Ridge training features and targets do not align")
+    if prediction.shape != (features.shape[1],):
+        raise EvaluationError("Ridge prediction row has the wrong feature count")
+    if not (
+        np.isfinite(features).all()
+        and np.isfinite(targets).all()
+        and np.isfinite(prediction).all()
+    ):
+        raise EvaluationError("Ridge inputs must be finite")
+    if alpha <= 0:
+        raise EvaluationError("Ridge alpha must be positive")
+
+    means = features.mean(axis=0)
+    raw_scales = features.std(axis=0, ddof=0)
+    constant = raw_scales <= np.finfo(float).eps
+    scales = np.where(constant, 1.0, raw_scales)
+    standardized = (features - means) / scales
+    centered_targets = targets - targets.mean()
+    gram = standardized.T @ standardized
+    coefficients = np.linalg.solve(
+        gram + alpha * np.eye(features.shape[1]),
+        standardized.T @ centered_targets,
+    )
+    coefficients[constant] = 0.0
+    prediction_standardized = (prediction - means) / scales
+    fitted = float(targets.mean() + prediction_standardized @ coefficients)
+    return fitted, {
+        "feature_means": means.astype(float).tolist(),
+        "feature_scales": scales.astype(float).tolist(),
+        "coefficients": coefficients.astype(float).tolist(),
+    }
+
+
+def walk_forward_ridge(
+    paired: pd.DataFrame,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Generate strictly causal, station-specific rolling-Ridge predictions."""
+
+    required = {
+        "decision_time_utc",
+        "station",
+        "target_date",
+        "target_daily_max_f",
+        *RIDGE_CANDIDATE_FEATURES,
+    }
+    missing = required - set(paired.columns)
+    if missing:
+        raise EvaluationError(
+            f"paired rows are missing rolling-Ridge fields: {sorted(missing)}"
+        )
+    if paired.duplicated(["station", "target_date"]).any():
+        raise EvaluationError("duplicate station-date entered rolling Ridge")
+
+    ordered = paired.sort_values(["station", "target_date"]).reset_index(drop=True)
+    predictions: list[dict[str, Any]] = []
+    warmup_rows = 0
+    total_too_recent_prior_outcomes = 0
+    for station in FROZEN_STATIONS:
+        station_rows = ordered[ordered["station"].eq(station)].copy()
+        timezone_name = str(FROZEN_STATIONS[station]["timezone"])
+        for _, prediction_row in station_rows.iterrows():
+            prediction_date = str(prediction_row["target_date"])
+            prediction_decision = parse_utc(
+                prediction_row["decision_time_utc"],
+                field="ridge prediction decision_time_utc",
+            )
+            prior_rows = station_rows[
+                station_rows["target_date"].astype(str) < prediction_date
+            ].copy()
+            outcome_availability = prior_rows["target_date"].astype(str).map(
+                lambda value: target_day_end_utc(value, timezone_name)
+            )
+            outcome_lags = outcome_availability.map(
+                lambda value: prediction_decision - value
+            )
+            eligible_mask = outcome_lags >= RIDGE_MIN_OUTCOME_LAG
+            too_recent_rows = prior_rows.loc[~eligible_mask]
+            too_recent_dates = too_recent_rows["target_date"].astype(str).tolist()
+            total_too_recent_prior_outcomes += len(too_recent_dates)
+            prior_rows["_outcome_available_at_utc"] = outcome_availability
+            prior_rows["_outcome_lag"] = outcome_lags
+            history = prior_rows.loc[eligible_mask].tail(RIDGE_TRAIN_WINDOW)
+            if len(history) < RIDGE_MIN_HISTORY:
+                warmup_rows += 1
+                continue
+
+            train_dates = history["target_date"].astype(str)
+            training_outcome_evidence = [
+                {
+                    "target_date": str(row["target_date"]),
+                    "outcome_available_at_utc": iso_utc(
+                        row["_outcome_available_at_utc"]
+                    ),
+                    "lag_hours": (
+                        row["_outcome_lag"].total_seconds() / 3600
+                    ),
+                }
+                for _, row in history.iterrows()
+            ]
+            minimum_outcome_lag_hours = min(
+                item["lag_hours"] for item in training_outcome_evidence
+            )
+            latest_outcome_available_at = max(
+                parse_utc(
+                    item["outcome_available_at_utc"],
+                    field="training outcome availability",
+                )
+                for item in training_outcome_evidence
+            )
+            if minimum_outcome_lag_hours < (
+                RIDGE_MIN_OUTCOME_LAG.total_seconds() / 3600
+            ):
+                raise EvaluationError(
+                    "rolling-Ridge training outcome violates minimum "
+                    "availability lag"
+                )
+            max_training_date = str(train_dates.max())
+            if max_training_date >= prediction_date:
+                raise EvaluationError(
+                    "rolling-Ridge training target date is not strictly earlier "
+                    "than prediction date"
+                )
+            train_targets = history["target_daily_max_f"].to_numpy(dtype=float)
+            baseline_prediction, baseline_fit = standardized_ridge_predict(
+                history[list(RIDGE_BASELINE_FEATURES)].to_numpy(dtype=float),
+                train_targets,
+                prediction_row[list(RIDGE_BASELINE_FEATURES)].to_numpy(dtype=float),
+            )
+            candidate_prediction, candidate_fit = standardized_ridge_predict(
+                history[list(RIDGE_CANDIDATE_FEATURES)].to_numpy(dtype=float),
+                train_targets,
+                prediction_row[list(RIDGE_CANDIDATE_FEATURES)].to_numpy(dtype=float),
+            )
+            actual = float(prediction_row["target_daily_max_f"])
+            training_row_ids = [
+                f"{station}/{target_date}"
+                for target_date in train_dates.tolist()
+            ]
+            training_rows_sha256 = hashlib.sha256(
+                json.dumps(
+                    training_row_ids,
+                    separators=(",", ":"),
+                ).encode("utf-8")
+            ).hexdigest()
+            output = prediction_row.to_dict()
+            output.update(
+                {
+                    "ridge_baseline_f": baseline_prediction,
+                    "ridge_candidate_f": candidate_prediction,
+                    "ridge_baseline_error_f": baseline_prediction - actual,
+                    "ridge_candidate_error_f": candidate_prediction - actual,
+                    "ridge_paired_improvement_f": abs(baseline_prediction - actual)
+                    - abs(candidate_prediction - actual),
+                    "ridge_train_rows": len(history),
+                    "ridge_train_start_date": str(train_dates.min()),
+                    "ridge_train_end_date": max_training_date,
+                    "ridge_max_training_target_date": max_training_date,
+                    "ridge_training_rows_sha256": training_rows_sha256,
+                    "ridge_prediction_decision_time_utc": iso_utc(
+                        prediction_decision
+                    ),
+                    "ridge_minimum_outcome_lag_hours_required": (
+                        RIDGE_MIN_OUTCOME_LAG.total_seconds() / 3600
+                    ),
+                    "ridge_min_training_outcome_lag_hours": (
+                        minimum_outcome_lag_hours
+                    ),
+                    "ridge_latest_training_outcome_available_at_utc": iso_utc(
+                        latest_outcome_available_at
+                    ),
+                    "ridge_too_recent_prior_targets_excluded": len(
+                        too_recent_dates
+                    ),
+                    "ridge_too_recent_prior_target_dates_json": json.dumps(
+                        too_recent_dates,
+                        separators=(",", ":"),
+                    ),
+                    "ridge_training_outcome_availability_json": json.dumps(
+                        training_outcome_evidence,
+                        sort_keys=True,
+                        separators=(",", ":"),
+                    ),
+                    "ridge_alpha": RIDGE_ALPHA,
+                    "ridge_baseline_fit_json": json.dumps(
+                        baseline_fit, sort_keys=True, separators=(",", ":")
+                    ),
+                    "ridge_candidate_fit_json": json.dumps(
+                        candidate_fit, sort_keys=True, separators=(",", ":")
+                    ),
+                }
+            )
+            predictions.append(output)
+
+    result = pd.DataFrame(predictions)
+    if not result.empty:
+        station_counts = result.groupby("target_date")["station"].nunique()
+        if not station_counts.eq(len(FROZEN_STATIONS)).all():
+            raise EvaluationError(
+                "rolling-Ridge prediction dates lost fixed station composition"
+            )
+        if not result["ridge_train_rows"].between(
+            RIDGE_MIN_HISTORY, RIDGE_TRAIN_WINDOW
+        ).all():
+            raise EvaluationError("rolling-Ridge training window is outside lock")
+        if not (
+            result["ridge_max_training_target_date"].astype(str)
+            < result["target_date"].astype(str)
+        ).all():
+            raise EvaluationError("rolling-Ridge output failed causal date audit")
+        if not (
+            result["ridge_min_training_outcome_lag_hours"]
+            >= RIDGE_MIN_OUTCOME_LAG.total_seconds() / 3600
+        ).all():
+            raise EvaluationError(
+                "rolling-Ridge output failed outcome-availability lag audit"
+            )
+
+    audit = {
+        "fit_scope": "separate_per_station",
+        "alpha": RIDGE_ALPHA,
+        "alpha_tuned": False,
+        "prediction_target_read_after_both_fits": True,
+        "standardized_from_training_window_only": True,
+        "training_window_observations": RIDGE_TRAIN_WINDOW,
+        "minimum_history_observations": RIDGE_MIN_HISTORY,
+        "minimum_outcome_availability_lag_hours": (
+            RIDGE_MIN_OUTCOME_LAG.total_seconds() / 3600
+        ),
+        "outcome_availability_derived_from_station_timezone": True,
+        "total_too_recent_prior_outcomes_excluded": (
+            total_too_recent_prior_outcomes
+        ),
+        "minimum_observed_training_outcome_lag_hours": (
+            float(result["ridge_min_training_outcome_lag_hours"].min())
+            if not result.empty
+            else None
+        ),
+        "warmup_station_dates": warmup_rows,
+        "prediction_station_dates": len(result),
+        "prediction_dates": (
+            int(result["target_date"].nunique()) if not result.empty else 0
+        ),
+        "common_baseline_candidate_rows": True,
+        "all_training_target_dates_strictly_earlier": (
+            bool(
+                (
+                    result["ridge_max_training_target_date"].astype(str)
+                    < result["target_date"].astype(str)
+                ).all()
+            )
+            if not result.empty
+            else False
+        ),
+        "all_training_outcomes_meet_minimum_lag": (
+            bool(
+                (
+                    result["ridge_min_training_outcome_lag_hours"]
+                    >= RIDGE_MIN_OUTCOME_LAG.total_seconds() / 3600
+                ).all()
+            )
+            if not result.empty
+            else False
+        ),
+    }
+    return result, audit
+
+
+def score_rolling_ridge(
+    predictions: pd.DataFrame,
+    audit: Mapping[str, Any],
+    ridge_audit: Mapping[str, Any],
+) -> dict[str, Any]:
+    if predictions.empty:
+        metrics: dict[str, Any] = {
+            "baseline": None,
+            "candidate": None,
+            "delta_mae_f": None,
+            "relative_mae_improvement_pct": None,
+            "bootstrap": None,
+            "by_station": {},
+            "by_month": {},
+        }
+        p_value = None
+        lower_bound = None
+        improved_stations = 0
+        max_degradation = math.inf
+    else:
+        actual = predictions["target_daily_max_f"].to_numpy(dtype=float)
+        baseline = predictions["ridge_baseline_f"].to_numpy(dtype=float)
+        candidate = predictions["ridge_candidate_f"].to_numpy(dtype=float)
+        baseline_metrics = _metrics(actual, baseline)
+        candidate_metrics = _metrics(actual, candidate)
+        delta = baseline_metrics["mae_f"] - candidate_metrics["mae_f"]
+        relative = (
+            100 * delta / baseline_metrics["mae_f"]
+            if baseline_metrics["mae_f"] > 0
+            else math.inf if delta > 0 else 0.0
+        )
+        date_improvement = predictions.groupby("target_date", sort=True)[
+            "ridge_paired_improvement_f"
+        ].mean()
+        p_value, lower_bound = circular_block_bootstrap(date_improvement.to_numpy())
+
+        station_results: dict[str, Any] = {}
+        station_degradations: list[float] = []
+        improved_stations = 0
+        for station in FROZEN_STATIONS:
+            station_rows = predictions[predictions["station"].eq(station)]
+            station_actual = station_rows["target_daily_max_f"].to_numpy(dtype=float)
+            station_baseline = _metrics(
+                station_actual,
+                station_rows["ridge_baseline_f"].to_numpy(dtype=float),
+            )
+            station_candidate = _metrics(
+                station_actual,
+                station_rows["ridge_candidate_f"].to_numpy(dtype=float),
+            )
+            station_delta = (
+                station_baseline["mae_f"] - station_candidate["mae_f"]
+            )
+            improved_stations += int(station_delta > 0)
+            station_degradations.append(-station_delta)
+            station_results[station] = {
+                "rows": len(station_rows),
+                "baseline_mae_f": station_baseline["mae_f"],
+                "candidate_mae_f": station_candidate["mae_f"],
+                "delta_mae_f": station_delta,
+            }
+        max_degradation = max(station_degradations)
+
+        month_results: dict[str, Any] = {}
+        monthly = predictions.assign(
+            calendar_month=predictions["target_date"].str[:7]
+        ).groupby("calendar_month", sort=True)
+        for month, frame in monthly:
+            month_actual = frame["target_daily_max_f"].to_numpy(dtype=float)
+            baseline_mae = _metrics(
+                month_actual, frame["ridge_baseline_f"].to_numpy(dtype=float)
+            )["mae_f"]
+            candidate_mae = _metrics(
+                month_actual, frame["ridge_candidate_f"].to_numpy(dtype=float)
+            )["mae_f"]
+            month_results[str(month)] = {
+                "rows": len(frame),
+                "baseline_mae_f": baseline_mae,
+                "candidate_mae_f": candidate_mae,
+                "delta_mae_f": baseline_mae - candidate_mae,
+            }
+
+        metrics = {
+            "baseline": baseline_metrics,
+            "candidate": candidate_metrics,
+            "delta_mae_f": delta,
+            "relative_mae_improvement_pct": relative,
+            "bootstrap": {
+                "draws": BOOTSTRAP_DRAWS,
+                "seed": BOOTSTRAP_SEED,
+                "block_length_dates": BLOCK_LENGTH,
+                "one_sided_centered_p": p_value,
+                "one_sided_95pct_lower_bound_f": lower_bound,
+            },
+            "by_station": station_results,
+            "by_month": month_results,
+        }
+
+    delta_value = metrics["delta_mae_f"]
+    relative_value = metrics["relative_mae_improvement_pct"]
+    benign_missing = re.compile(
+        r"^(?:missing_noaa_lcd_target|incomplete_date_mask|"
+        r"(?:hrrr_conus|gfs_025|nbm_core_v4):missing_valid_hour)$"
+    )
+    lineage_passed = all(
+        benign_missing.fullmatch(reason)
+        for reason in audit["exclusion_reason_counts"]
+    )
+    gates = {
+        "all_lineage_and_no_market_gates_passed": lineage_passed,
+        "minimum_114_complete_source_dates": (
+            audit["complete_dates"] >= MIN_COMPLETE_DATES
+        ),
+        "minimum_74_walk_forward_prediction_dates": (
+            ridge_audit["prediction_dates"] >= RIDGE_MIN_PREDICTION_DATES
+        ),
+        "minimum_222_walk_forward_station_dates": (
+            ridge_audit["prediction_station_dates"] >= RIDGE_MIN_PREDICTION_ROWS
+        ),
+        "common_baseline_candidate_rows": bool(
+            ridge_audit["common_baseline_candidate_rows"]
+        ),
+        "strictly_earlier_training_targets": bool(
+            ridge_audit["all_training_target_dates_strictly_earlier"]
+        ),
+        "minimum_24h_outcome_availability_lag": bool(
+            ridge_audit["all_training_outcomes_meet_minimum_lag"]
+        ),
+        "positive_delta_mae": delta_value is not None and delta_value > 0,
+        "practical_improvement": (
+            delta_value is not None
+            and relative_value is not None
+            and (
+                delta_value >= MIN_ABSOLUTE_IMPROVEMENT_F
+                or relative_value >= MIN_RELATIVE_IMPROVEMENT_PCT
+            )
+        ),
+        "bootstrap_p_below_0_05": p_value is not None and p_value < ALPHA,
+        "bootstrap_lower_bound_above_zero": (
+            lower_bound is not None and lower_bound > 0
+        ),
+        "at_least_two_stations_improve": (
+            improved_stations >= MIN_IMPROVED_STATIONS
+        ),
+        "no_station_degraded_over_0_10f": (
+            max_degradation <= MAX_STATION_DEGRADATION_F
+        ),
+    }
+    gates["all_passed"] = all(gates.values())
+    return {"metrics": metrics, "gates": gates, "passed": gates["all_passed"]}
+
+
 def write_outputs(
     output_dir: Path,
     *,
     policy: Mapping[str, Any],
     policy_path: Path,
     paired: pd.DataFrame,
+    ridge_predictions: pd.DataFrame,
     exclusions: pd.DataFrame,
     audit: Mapping[str, Any],
-    scored: Mapping[str, Any],
+    fixed_scored: Mapping[str, Any],
+    ridge_scored: Mapping[str, Any],
     input_hashes: Mapping[str, str],
     lock_hashes: Mapping[str, str],
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
     paired_path = output_dir / "paired_rows.csv"
+    ridge_path = output_dir / "rolling_ridge_rows.csv"
     exclusions_path = output_dir / "exclusions.csv"
     paired.to_csv(paired_path, index=False)
+    ridge_predictions.to_csv(ridge_path, index=False)
     if exclusions.empty:
         exclusions = pd.DataFrame(
             columns=["station", "target_date", "decision_time_utc", "reason"]
@@ -1353,16 +1901,33 @@ def write_outputs(
         "policy": policy["name"],
         "experiment_type": "weather_only_feature_development",
         "candidate_count": 1,
-        "formula": {
+        "decisive_screen": "causal_station_level_rolling_ridge",
+        "diagnostic_fixed_formula": {
             "baseline": "0.5*H + 0.5*G",
             "candidate": "0.375*H + 0.375*G + 0.25*N",
         },
+        "decisive_rolling_ridge_formula": {
+            "baseline_features": list(RIDGE_BASELINE_FEATURES),
+            "candidate_features": list(RIDGE_CANDIDATE_FEATURES),
+            "alpha": RIDGE_ALPHA,
+            "training_window_observations": RIDGE_TRAIN_WINDOW,
+            "minimum_history_observations": RIDGE_MIN_HISTORY,
+        },
         "audit": dict(audit),
-        **dict(scored),
+        "diagnostic_fixed_screen": {
+            "role": "diagnostic_only_not_decisive",
+            **dict(fixed_scored),
+        },
+        "decisive_rolling_ridge_screen": {
+            "role": "decisive",
+            **dict(ridge_scored),
+        },
+        "passed": bool(ridge_scored["passed"]),
         "input_hashes_sha256": dict(sorted(input_hashes.items())),
         "verified_lock_hashes_sha256": dict(sorted(lock_hashes.items())),
         "output_hashes_sha256": {
             "paired_rows.csv": file_sha256(paired_path),
+            "rolling_ridge_rows.csv": file_sha256(ridge_path),
             "exclusions.csv": file_sha256(exclusions_path),
         },
     }
@@ -1371,37 +1936,75 @@ def write_outputs(
         json.dumps(summary, indent=2, sort_keys=True, allow_nan=False),
         encoding="utf-8",
     )
-    metrics = summary["metrics"]
+    fixed_metrics = summary["diagnostic_fixed_screen"]["metrics"]
+    ridge_metrics = summary["decisive_rolling_ridge_screen"]["metrics"]
     report = [
         "# NBM Timestamp-Native Feature Evaluation",
         "",
-        f"- Development pass: **{summary['passed']}**",
+        f"- Decisive rolling-Ridge pass: **{summary['passed']}**",
         f"- Complete dates: {audit['complete_dates']} / {audit['scheduled_dates']}",
         (
-            f"- Delta MAE: {metrics['delta_mae_f']:.4f} F"
-            if metrics["delta_mae_f"] is not None
+            f"- Walk-forward prediction dates: "
+            f"{audit['rolling_ridge']['prediction_dates']}"
+        ),
+        "",
+        "## Decisive causal rolling-Ridge screen",
+        "",
+        (
+            f"- Delta MAE: {ridge_metrics['delta_mae_f']:.4f} F"
+            if ridge_metrics["delta_mae_f"] is not None
             else "- Delta MAE: unavailable"
         ),
         (
             f"- Relative MAE improvement: "
-            f"{metrics['relative_mae_improvement_pct']:.3f}%"
-            if metrics["relative_mae_improvement_pct"] is not None
+            f"{ridge_metrics['relative_mae_improvement_pct']:.3f}%"
+            if ridge_metrics["relative_mae_improvement_pct"] is not None
             else "- Relative MAE improvement: unavailable"
         ),
         (
             f"- Centered seven-date block p: "
-            f"{metrics['bootstrap']['one_sided_centered_p']:.6f}"
-            if metrics["bootstrap"] is not None
+            f"{ridge_metrics['bootstrap']['one_sided_centered_p']:.6f}"
+            if ridge_metrics["bootstrap"] is not None
+            else "- Centered seven-date block p: unavailable"
+        ),
+        "",
+        "## Diagnostic fixed-weight screen",
+        "",
+        (
+            f"- Diagnostic pass: "
+            f"{summary['diagnostic_fixed_screen']['passed']}"
+        ),
+        (
+            f"- Delta MAE: {fixed_metrics['delta_mae_f']:.4f} F"
+            if fixed_metrics["delta_mae_f"] is not None
+            else "- Delta MAE: unavailable"
+        ),
+        (
+            f"- Centered seven-date block p: "
+            f"{fixed_metrics['bootstrap']['one_sided_centered_p']:.6f}"
+            if fixed_metrics["bootstrap"] is not None
             else "- Centered seven-date block p: unavailable"
         ),
         "",
         "This is a weather-only feature screen. It is not a trading result.",
         "",
-        "## Gates",
+        "## Decisive rolling-Ridge gates",
         "",
     ]
     report.extend(
-        f"- {name}: {value}" for name, value in summary["gates"].items()
+        f"- {name}: {value}"
+        for name, value in summary["decisive_rolling_ridge_screen"]["gates"].items()
+    )
+    report.extend(
+        [
+            "",
+            "## Diagnostic fixed-weight gates",
+            "",
+        ]
+    )
+    report.extend(
+        f"- {name}: {value}"
+        for name, value in summary["diagnostic_fixed_screen"]["gates"].items()
     )
     report.extend(
         [
@@ -1447,15 +2050,24 @@ def evaluate(
     paired, exclusions, audit = assemble_rows(
         schedule, forecasts, targets, policy
     )
-    scored = score(paired, audit)
+    ridge_predictions, ridge_audit = walk_forward_ridge(paired)
+    audit["rolling_ridge"] = ridge_audit
+    fixed_scored = score_fixed_screen(paired, audit)
+    ridge_scored = score_rolling_ridge(
+        ridge_predictions,
+        audit,
+        ridge_audit,
+    )
     return write_outputs(
         output_dir,
         policy=policy,
         policy_path=policy_path,
         paired=paired,
+        ridge_predictions=ridge_predictions,
         exclusions=exclusions,
         audit=audit,
-        scored=scored,
+        fixed_scored=fixed_scored,
+        ridge_scored=ridge_scored,
         input_hashes={
             **forecast_hashes,
             **target_hashes,

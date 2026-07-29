@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "validation_id": "gefs_operational_collector_validation_v1",
+  "validated_at_utc": "2026-07-29T19:08:00Z",
+  "scope": {
+    "history_start_utc": "2018-01-01T00:00:00Z",
+    "history_end_utc": "2026-06-30T18:00:00Z",
+    "station_count": 20,
+    "expected_cycle_count": 12412,
+    "expected_projection_count": 5193856,
+    "retained_forecast_window_hours": [
+      0,
+      48
+    ]
+  },
+  "archive_generations": [
+    {
+      "generation": "legacy_flat",
+      "grid": "1.0 degree regular latitude-longitude",
+      "member_count": 21,
+      "native_lead_interval_hours": 6,
+      "start_utc": "2018-01-01T00:00:00Z",
+      "end_utc": "2018-07-26T18:00:00Z"
+    },
+    {
+      "generation": "legacy_folder",
+      "grid": "1.0 degree regular latitude-longitude",
+      "member_count": 21,
+      "native_lead_interval_hours": 6,
+      "start_utc": "2018-07-27T00:00:00Z",
+      "end_utc": "2020-09-23T06:00:00Z"
+    },
+    {
+      "generation": "gefs_v12",
+      "grid": "0.5 degree regular latitude-longitude",
+      "member_count": 31,
+      "native_lead_interval_hours": 3,
+      "start_utc": "2020-09-23T12:00:00Z",
+      "end_utc": "2026-06-30T18:00:00Z"
+    }
+  ],
+  "live_archive_smokes": [
+    {
+      "cycle_utc": "2018-01-01T00:00:00Z",
+      "generation": "legacy_flat",
+      "expected_projection_count": 189,
+      "successful_projection_count": 189,
+      "status": "pass"
+    },
+    {
+      "cycle_utc": "2025-01-01T00:00:00Z",
+      "generation": "gefs_v12",
+      "expected_projection_count": 527,
+      "successful_projection_count": 527,
+      "status": "pass"
+    }
+  ],
+  "decoder_equivalence": {
+    "cycle_utc": "2025-01-01T00:00:00Z",
+    "comparison": "ecCodes nearest-grid extraction versus cached grid index and direct indexed extraction",
+    "compared_temperature_value_count": 10540,
+    "station_sets_equal": true,
+    "grid_identities_equal": true,
+    "mean_absolute_difference_kelvin": 0.0,
+    "maximum_absolute_difference_kelvin": 0.0,
+    "status": "pass"
+  },
+  "automated_tests": {
+    "test_file": "tests/test_collect_gefs_operational_every_cycle_v1.py",
+    "passed": 16,
+    "failed": 0
+  },
+  "storage_projection": {
+    "legacy_compressed_bytes_per_cycle_sample": 56837,
+    "gefs_v12_compressed_bytes_per_cycle_sample": 175469,
+    "estimated_complete_package_gib": 1.59,
+    "raw_grib_retained": false
+  },
+  "causality_classification": {
+    "historical_publication_time_certified": false,
+    "allowed_use": "weather-only training, forecast comparison, and feature research under a separately locked availability policy",
+    "disallowed_use": "treating archive Last-Modified as proof that a forecast was public at an historical trade decision"
+  },
+  "status": "validated_for_cloud_collection"
+}

@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "grid_shape": [
+    1059,
+    1799
+  ],
+  "chunk_shape": [
+    150,
+    150
+  ],
+  "derivation": "Nearest HRRR grid point by latitude/longitude distance with longitude scaled by cosine(latitude), decoded from the source-certified NOAA-native TMP:2 m message.",
+  "reference_cycle_utc": "2025-01-01T00:00:00Z",
+  "reference_forecast_hour": 1,
+  "reference_grib_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20250101/conus/hrrr.t00z.wrfnatf01.grib2",
+  "reference_grib_range_sha256": "90a741c8c06c51196abb9385cb12b287bab6e88eb60f45316a1656692d0c07e0",
+  "stations": {
+    "KATL": {
+      "chunk_id": "2.8",
+      "grid_lat": 33.626719,
+      "grid_lon": -84.418107,
+      "grid_x": 1303,
+      "grid_y": 377,
+      "in_chunk_x": 103,
+      "in_chunk_y": 77,
+      "reference_temperature_f": 54.3407
+    },
+    "KAUS": {
+      "chunk_id": "1.5",
+      "grid_lat": 30.189162,
+      "grid_lon": -97.690732,
+      "grid_x": 893,
+      "grid_y": 220,
+      "in_chunk_x": 143,
+      "in_chunk_y": 70,
+      "reference_temperature_f": 56.3657
+    },
+    "KBOS": {
+      "chunk_id": "5.10",
+      "grid_lat": 42.357377,
+      "grid_lon": -71.026119,
+      "grid_x": 1616,
+      "grid_y": 776,
+      "in_chunk_x": 116,
+      "in_chunk_y": 26,
+      "reference_temperature_f": 39.8282
+    },
+    "KDCA": {
+      "chunk_id": "4.9",
+      "grid_lat": 38.864098,
+      "grid_lon": -77.03409,
+      "grid_x": 1485,
+      "grid_y": 608,
+      "in_chunk_x": 135,
+      "in_chunk_y": 8,
+      "reference_temperature_f": 49.1657
+    },
+    "KDEN": {
+      "chunk_id": "3.4",
+      "grid_lat": 39.846928,
+      "grid_lon": -104.679838,
+      "grid_x": 695,
+      "grid_y": 587,
+      "in_chunk_x": 95,
+      "in_chunk_y": 137,
+      "reference_temperature_f": 25.6532
+    },
+    "KDFW": {
+      "chunk_id": "2.6",
+      "grid_lat": 32.893453,
+      "grid_lon": -97.025847,
+      "grid_x": 914,
+      "grid_y": 321,
+      "in_chunk_x": 14,
+      "in_chunk_y": 21,
+      "reference_temperature_f": 49.9532
+    },
+    "KHOU": {
+      "chunk_id": "1.6",
+      "grid_lat": 29.631997,
+      "grid_lon": -95.265401,
+      "grid_x": 972,
+      "grid_y": 200,
+      "in_chunk_x": 72,
+      "in_chunk_y": 50,
+      "reference_temperature_f": 62.7782
+    },
+    "KLAS": {
+      "chunk_id": "3.2",
+      "grid_lat": 36.079958,
+      "grid_lon": -115.156995,
+      "grid_x": 373,
+      "grid_y": 490,
+      "in_chunk_x": 73,
+      "in_chunk_y": 40,
+      "reference_temperature_f": 51.6407
+    },
+    "KLAX": {
+      "chunk_id": "2.1",
+      "grid_lat": 33.945547,
+      "grid_lon": -118.401649,
+      "grid_x": 260,
+      "grid_y": 433,
+      "in_chunk_x": 110,
+      "in_chunk_y": 133,
+      "reference_temperature_f": 51.7532
+    },
+    "KMDW": {
+      "chunk_id": "4.7",
+      "grid_lat": 41.780904,
+      "grid_lon": -87.772189,
+      "grid_x": 1168,
+      "grid_y": 665,
+      "in_chunk_x": 118,
+      "in_chunk_y": 65,
+      "reference_temperature_f": 33.9782
+    },
+    "KMIA": {
+      "chunk_id": "0.9",
+      "grid_lat": 25.787551,
+      "grid_lon": -80.283967,
+      "grid_x": 1484,
+      "grid_y": 109,
+      "in_chunk_x": 134,
+      "in_chunk_y": 109,
+      "reference_temperature_f": 75.4907
+    },
+    "KMSP": {
+      "chunk_id": "5.6",
+      "grid_lat": 44.887915,
+      "grid_lon": -93.229642,
+      "grid_x": 1012,
+      "grid_y": 769,
+      "in_chunk_x": 112,
+      "in_chunk_y": 19,
+      "reference_temperature_f": 27.4532
+    },
+    "KMSY": {
+      "chunk_id": "1.7",
+      "grid_lat": 29.997934,
+      "grid_lon": -90.285677,
+      "grid_x": 1133,
+      "grid_y": 222,
+      "in_chunk_x": 83,
+      "in_chunk_y": 72,
+      "reference_temperature_f": 61.0907
+    },
+    "KNYC": {
+      "chunk_id": "4.10",
+      "grid_lat": 40.788448,
+      "grid_lon": -73.96537,
+      "grid_x": 1553,
+      "grid_y": 698,
+      "in_chunk_x": 53,
+      "in_chunk_y": 98,
+      "reference_temperature_f": 46.9157
+    },
+    "KOKC": {
+      "chunk_id": "2.5",
+      "grid_lat": 35.396153,
+      "grid_lon": -97.604874,
+      "grid_x": 896,
+      "grid_y": 414,
+      "in_chunk_x": 146,
+      "in_chunk_y": 114,
+      "reference_temperature_f": 42.4157
+    },
+    "KPHL": {
+      "chunk_id": "4.10",
+      "grid_lat": 39.86995,
+      "grid_lon": -75.256674,
+      "grid_x": 1526,
+      "grid_y": 656,
+      "in_chunk_x": 26,
+      "in_chunk_y": 56,
+      "reference_temperature_f": 50.8532
+    },
+    "KPHX": {
+      "chunk_id": "2.3",
+      "grid_lat": 33.444575,
+      "grid_lon": -112.027812,
+      "grid_x": 450,
+      "grid_y": 377,
+      "in_chunk_x": 0,
+      "in_chunk_y": 77,
+      "reference_temperature_f": 62.2157
+    },
+    "KSAT": {
+      "chunk_id": "1.5",
+      "grid_lat": 29.544316,
+      "grid_lon": -98.486043,
+      "grid_x": 867,
+      "grid_y": 196,
+      "in_chunk_x": 117,
+      "in_chunk_y": 46,
+      "reference_temperature_f": 59.7407
+    },
+    "KSEA": {
+      "chunk_id": "6.1",
+      "grid_lat": 47.460279,
+      "grid_lon": -122.309232,
+      "grid_x": 277,
+      "grid_y": 947,
+      "in_chunk_x": 127,
+      "in_chunk_y": 47,
+      "reference_temperature_f": 39.4907
+    },
+    "KSFO": {
+      "chunk_id": "3.1",
+      "grid_lat": 37.63346,
+      "grid_lon": -122.366736,
+      "grid_x": 178,
+      "grid_y": 595,
+      "in_chunk_x": 28,
+      "in_chunk_y": 145,
+      "reference_temperature_f": 53.6657
+    }
+  }
+}

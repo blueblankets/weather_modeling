@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "collection_id": "hrrr_zarr_every_cycle_v1",
+  "history_start_utc": "2018-07-12T13:00:00Z",
+  "history_end_utc": "2026-06-30T23:00:00Z",
+  "grid_map_source": "configs/hrrr_zarr_grid_map_v1.json",
+  "station_catalog_source": "configs/geographic_rich_native_transfer_v1.json",
+  "source": {
+    "archive": "University of Utah MesoWest HRRR-Zarr AWS Open Data archive",
+    "base_url": "https://hrrrzarr.s3.amazonaws.com",
+    "array_path_template": "sfc/{date}/{date}_{hour}z_fcst.zarr",
+    "variable_group_path": "2m_above_ground/TMP",
+    "data_array_path": "2m_above_ground/TMP",
+    "model_key": "hrrr_conus",
+    "variable": "TMP",
+    "level": "2m_above_ground",
+    "units": "K",
+    "forecast_hour_origin": 1,
+    "expected_grid_shape": [
+      1059,
+      1799
+    ],
+    "allowed_dtypes": [
+      "<f2",
+      "<f4"
+    ],
+    "allowed_forecast_lengths": [
+      18,
+      36,
+      48
+    ],
+    "timestamp_interpretation": "Archive object Last-Modified records Zarr conversion or archive upload, not guaranteed operational publication time.",
+    "availability_certification": "embedded_model_cycle_and_archive_object_identity_not_historical_publication_timestamp"
+  },
+  "network": {
+    "request_timeout_seconds": 120,
+    "request_attempts": 6,
+    "retry_backoff_seconds": 1.0,
+    "run_worker_count": 4,
+    "chunk_worker_count": 8
+  },
+  "quality_contract": {
+    "forbidden_missing_tokens": [
+      "N/A",
+      "NA",
+      "NULL",
+      "NONE",
+      "NOT AVAILABLE",
+      "-999",
+      "-9999"
+    ],
+    "permanent_terminal_statuses": [
+      "ok",
+      "source_not_listed"
+    ],
+    "allowed_terminal_statuses": [
+      "ok",
+      "source_not_listed",
+      "source_request_failed",
+      "source_identity_invalid",
+      "source_payload_invalid",
+      "decode_failed"
+    ],
+    "silent_imputation_allowed": false,
+    "station_substitution_allowed": false,
+    "raw_chunk_retention": false,
+    "raw_chunk_hash_retention": true
+  },
+  "cloud": {
+    "bucket": "kalshi-weather-research-noaa-native-20260712",
+    "root_prefix": "intraday-data-foundation-v1/hrrr-zarr-every-cycle-v1",
+    "checkpoint_interval_seconds": 900
+  }
+}

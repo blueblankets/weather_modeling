@@ -90,11 +90,12 @@ def test_checkpoint_is_config_scoped_resumable_and_runs_every_15_minutes() -> No
         in text
     )
     assert (
-        'gcloud storage rsync "gs://$BUCKET/$CHECKPOINT_PREFIX" "$STATE_DIR"'
+        'gcloud storage rsync --recursive \\\n'
+        '    "gs://$BUCKET/$CHECKPOINT_PREFIX" "$STATE_DIR"'
         in text
     )
     assert re.search(
-        r'gcloud storage rsync\s+\\\s+'
+        r'gcloud storage rsync --recursive\s+\\\s+'
         r'"\$snapshot" "gs://\$BUCKET/\$CHECKPOINT_PREFIX"',
         text,
     )

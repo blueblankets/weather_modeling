@@ -95,7 +95,7 @@ for path in sorted(source.rglob("*")):
         raise
 PY_CHECKPOINT
   if [ "$status" -eq 0 ]; then
-    gcloud storage rsync \
+    gcloud storage rsync --recursive \
       "$snapshot" "gs://$BUCKET/$CHECKPOINT_PREFIX" || status=$?
   fi
   rmdir "$lock_dir" 2>/dev/null || true
@@ -447,7 +447,8 @@ PY_MATERIALIZE
 
 FAILED_STAGE="checkpoint_restore"
 if gcloud storage ls "gs://$BUCKET/$CHECKPOINT_PREFIX/**" >/dev/null 2>&1; then
-  gcloud storage rsync "gs://$BUCKET/$CHECKPOINT_PREFIX" "$STATE_DIR"
+  gcloud storage rsync --recursive \
+    "gs://$BUCKET/$CHECKPOINT_PREFIX" "$STATE_DIR"
 fi
 
 (

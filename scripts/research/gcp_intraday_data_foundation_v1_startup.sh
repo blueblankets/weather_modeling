@@ -82,9 +82,9 @@ Path(os.environ["STATUS_PATH"]).write_text(
     encoding="ascii",
 )
 PY
-  gcloud storage rsync "$STATE_DIR" \
+  gcloud storage rsync --recursive "$STATE_DIR" \
     "gs://$BUCKET/$CHECKPOINT_PREFIX" || true
-  gcloud storage rsync "$STATE_DIR" \
+  gcloud storage rsync --recursive "$STATE_DIR" \
     "gs://$BUCKET/$ATTEMPT_PREFIX/data" || true
   gcloud storage cp "$STATUS_PATH" \
     "gs://$BUCKET/$ATTEMPT_PREFIX/run-status.json" || true
@@ -154,13 +154,14 @@ python3 -m venv "$VENV"
 "$VENV/bin/pip" install --disable-pip-version-check requests==2.34.2
 
 if gcloud storage ls "gs://$BUCKET/$CHECKPOINT_PREFIX/**" >/dev/null 2>&1; then
-  gcloud storage rsync "gs://$BUCKET/$CHECKPOINT_PREFIX" "$STATE_DIR"
+  gcloud storage rsync --recursive \
+    "gs://$BUCKET/$CHECKPOINT_PREFIX" "$STATE_DIR"
 fi
 
 checkpoint_loop() {
   while true; do
     sleep 900
-    gcloud storage rsync "$STATE_DIR" \
+    gcloud storage rsync --recursive "$STATE_DIR" \
       "gs://$BUCKET/$CHECKPOINT_PREFIX" || true
     gcloud storage cp /var/log/intraday-data-foundation-v1.log \
       "gs://$BUCKET/$CHECKPOINT_PREFIX/run.log" || true

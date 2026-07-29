@@ -95,6 +95,32 @@ def test_permanent_source_gap_is_resumable_but_transient_failure_is_not(
     )
 
 
+def test_static_mislabeled_payload_closes_coverage_without_becoming_data(
+    tmp_path: Path,
+):
+    terminal = tmp_path / "terminal.jsonl"
+    task = collector.SourceTask(
+        "page2",
+        "2021-11",
+        "KSEA",
+        "https://example.invalid/asos-1min-pg2-KSEA-202111.dat",
+        "asos-1min-pg2-KSEA-202111.dat",
+    )
+    invalid = collector.terminal_base(
+        config(),
+        task,
+        "station_payload_invalid",
+        "raw_payload_prefix_lacks_requested_month_identifier",
+    )
+    quality.append_jsonl(terminal, [invalid])
+    closed = collector.load_terminal(
+        terminal, {"ok", "source_not_listed", "station_payload_invalid"}
+    )
+    assert closed[("page2", "2021-11", "KSEA")] == (
+        "station_payload_invalid"
+    )
+
+
 def test_direct_source_task_has_exact_station_month_label():
     task = collector.source_task(
         "page1",
@@ -132,6 +158,7 @@ def test_runner_is_pinned_resumable_and_uploads_checkpoints():
         "shutdown -h now",
     ):
         assert token in runner
+    assert runner.count("gcloud storage rsync --recursive") == 4
 
 
 def test_config_uses_exact_current_settlement_station_catalog():

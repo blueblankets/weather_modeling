@@ -507,7 +507,8 @@ def main() -> int:
 
     terminal_statuses = set(
         config["ncei_asos"].get(
-            "permanent_terminal_statuses", ("ok", "source_not_listed")
+            "permanent_terminal_statuses",
+            ("ok", "source_not_listed", "station_payload_invalid"),
         )
     )
     terminal_before = load_terminal(terminal_path, terminal_statuses)
@@ -582,6 +583,11 @@ def main() -> int:
         for key, status in terminal_after.items()
         if status == "source_not_listed"
     }
+    invalid_source = {
+        key
+        for key, status in terminal_after.items()
+        if status == "station_payload_invalid"
+    }
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "collection_id": config["collection_id"],
@@ -594,6 +600,9 @@ def main() -> int:
         "available_station_product_month_records": len(expected & available),
         "source_not_listed_station_product_month_records": len(
             expected & unavailable
+        ),
+        "source_invalid_station_product_month_records": len(
+            expected & invalid_source
         ),
         "unresolved_station_product_month_records": len(
             expected - set(terminal_after)

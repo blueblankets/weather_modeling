@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "collection_id": "intraday_data_foundation_v1",
+  "history_start_month": "2018-01",
+  "history_end_month": "2026-06",
+  "station_catalog_source": "configs/geographic_rich_native_transfer_v1.json",
+  "stations": [
+    "KATL",
+    "KAUS",
+    "KBOS",
+    "KDCA",
+    "KDEN",
+    "KDFW",
+    "KHOU",
+    "KLAS",
+    "KLAX",
+    "KMDW",
+    "KMIA",
+    "KMSP",
+    "KMSY",
+    "KNYC",
+    "KOKC",
+    "KPHL",
+    "KPHX",
+    "KSAT",
+    "KSEA",
+    "KSFO"
+  ],
+  "ncei_asos": {
+    "products": [
+      {
+        "key": "page1",
+        "base_url": "https://www.ncei.noaa.gov/data/automated-surface-observing-system-one-minute-pg1/access",
+        "filename_prefix": "asos-1min-pg1"
+      },
+      {
+        "key": "page2",
+        "base_url": "https://www.ncei.noaa.gov/data/automated-surface-observing-system-one-minute-pg2/access",
+        "filename_prefix": "asos-1min-pg2"
+      },
+      {
+        "key": "five_minute",
+        "base_url": "https://www.ncei.noaa.gov/data/automated-surface-observing-system-five-minute/access",
+        "filename_prefix": "asos-5min"
+      }
+    ],
+    "minimum_raw_payload_bytes": 100,
+    "request_timeout_seconds": 180,
+    "request_attempts": 6,
+    "retry_backoff_seconds": 2.0,
+    "worker_count": 12
+  },
+  "quality_contract": {
+    "forbidden_missing_tokens": [
+      "N/A",
+      "NA",
+      "NULL",
+      "NONE",
+      "NOT AVAILABLE",
+      "-999",
+      "-9999"
+    ],
+    "allowed_terminal_statuses": [
+      "ok",
+      "source_not_listed",
+      "source_request_failed",
+      "source_identity_invalid",
+      "source_payload_invalid",
+      "station_payload_invalid"
+    ],
+    "required_source_identity_fields": [
+      "source_url",
+      "source_etag",
+      "source_last_modified_utc",
+      "source_content_length",
+      "source_payload_sha256"
+    ],
+    "raw_data_immutable": true,
+    "station_substitution_allowed": false,
+    "silent_imputation_allowed": false
+  },
+  "cloud": {
+    "bucket": "kalshi-weather-research-noaa-native-20260712",
+    "root_prefix": "intraday-data-foundation-v1",
+    "checkpoint_interval_seconds": 900
+  }
+}

@@ -1,4 +1,4 @@
-# Intraday Probability Panel V1 — Causal KLAX Five-Day Sample (Repair Generation 3)
+# Intraday Probability Panel V1 — Causal KLAX Five-Day Sample (Repair Generation 4)
 
 Status: **GO_FOR_BOUNDED_CAUSAL_PANEL_USE** (fail-closed handoff repaired)
 
@@ -15,11 +15,13 @@ no profitability analysis, and no full-history claim.**
 
 | # | Defect | Repair |
 |---|--------|--------|
-| 1 | Builder did not require/verify V5 PASS, did not bind source bytes to V5. | New fail-closed `verify_v5_acceptance` gate in the builder: loads the configured V5 validation result, determinism evidence and validator lock; FAILS unless V5 status==PASS, error_count==0, and the three table gzip SHA-256 values match the V5 determinism evidence exactly. Resolved `--source-dir` must equal the configured `accepted_source_dir`. |
+| 1 | Builder did not require/verify V5 PASS, did not bind source bytes to V5. | Fail-closed `verify_v5_acceptance` loads the configured V5 result, determinism evidence, and validator lock. It requires PASS/zero errors, exact accepted row and per-model cycle/gap inventory, matching table hashes, a valid validator/config/test lock, and the exact configured source directory. |
 | 2 | V5 accepts the V4-built tables; not a separate dataset. | The gate now binds the exact V4-integrity tables to V5. The manifest records `accepted_v5_evidence` (result/evidence/lock paths + hashes + PASS-status) and `source_manifest_bound`. |
 | 3 | Config claimed smallest valid_time >= decision; code used latest <= decision. | Config `current_hour_selection` now states the conservative implemented rule: **latest valid_time_utc <= decision_time_utc** from an already-assumed-available cycle, **no interpolation**. Remaining max uses future valid times strictly after decision **only from that already-issued cycle**. |
 | 4 | `label_available_by_decision` omitted. | Builder emits strict `label_available_by_decision = 1 iff label_available_at_utc <= decision_time_utc else 0`. All label/outcome fields (incl. `label_max_temp_f`) are metadata columns only, kept out of feature space. |
-| 5 | Lock did not bind builder, actual `--config`, panel hash, coverage hash, or bound sources; no source-mutation detection. | `validate_lock` now pins validator + actual `--config` + test + builder, and fails on a stale lock. `validate_manifest_and_coverage` verifies builder program hash, canonical config hash, panel CSV hash, coverage ledger hash + content, source-table hashes (mutation), resolved source-dir, and the bound V5 evidence. |
+| 5 | Lock did not bind builder, actual `--config`, panel hash, coverage hash, or bound sources; no source-mutation detection. | `validate_lock` pins validator + actual `--config` + test + builder by content hash. `validate_manifest_and_coverage` verifies builder program hash, canonical config hash, panel CSV hash, coverage ledger hash + content, source-table hashes (mutation), resolved source-dir, and the bound V5 evidence. Filesystem mtimes are deliberately not treated as integrity evidence. |
+| 9 | Validator checked remaining maxima but not selected cycles, HRRR/GFS current errors, or supplemental HRRR current values. | The independent validator now reconstructs selected cycles, latest-valid-at-or-before-decision temperatures, HRRR/GFS observation errors, and all four HRRR supplemental current values for every row. |
+| 10 | Duplicate-key test never called production code. | Removed the tuple-only test. The real integration smoke now mutates a built panel, refreshes its manifest hash, and proves the validator rejects the semantic duplicate. The same smoke adversarially changes label availability and a current-forecast feature. |
 | 6 | REPORT.md stale. | This rewritten report supersedes it with current counts/hashes/commands. |
 | 7 | Gradients July vs panel June. | Gradients remain explicitly unavailable with `gradient_unavailable_reason = gradient_timing_window_mismatch` on every row; no fabricated or expanded gradient values. |
 | 8 | Claimed full-directory determinism while manifests carry wall-clock. | Panel CSV and coverage ledger are **byte-identical** across consecutive builds; the manifest is NOT claimed byte-identical (its `created_at_utc` is wall-clock). |
@@ -63,10 +65,11 @@ All commands run from the repo root (`E:\Projects\kalshi_weather_agent_loops`).
 ```
 ./.venv/Scripts/python.exe -m pytest tests/test_intraday_probability_panel_causal_v1.py -q
 ```
-Result: **11 passed** in ~16 s (exit 0). Adversarial coverage: non-PASS V5,
+Result: **11 passed** in 20.59 s (exit 0). Adversarial coverage: non-PASS V5,
 one-byte source mutation, source-dir mismatch, wrong output hash, wrong builder
-hash, source mutation, valid-time violation, label-availability mismatch,
-duplicate uniqueness, plus a real five-day build + independent validator PASS.
+hash, source mutation, exact V5 inventory mismatch, valid-time violation,
+real duplicate-key and label-availability mutations, a current-forecast-value
+mutation, plus a real five-day build + independent validator PASS.
 
 ### 4.2 Ruff
 ```
@@ -131,12 +134,12 @@ training to enforce label-publication causality itself.
 
 | Artifact | SHA-256 |
 |---|---|
-| builder program | `487a3f2c09a655b274902ac1caacbf46d27b7b2b55fd7c1c3b2ab03955c72c65` |
-| validator program | `bfd154230c9f5a1c03f69829a33992d39e6c2237eaad2eb21e36f7d93532d876` |
-| validator config (raw) | `2de385d0045cdcfc6e1e8f1226f5b2a71d1ac536fef5b6fb613daf10795e573f` |
-| validator config (canonical) | `2b45f53eb416cb07c0a4b25401a56d14823f5c4001d12df086dc1035251ae812` |
-| focused test | `cbacaec958383d8dc65d73b7387523d7a6d07b55a6d4d49f634a543bc42800ea` |
-| validator lock (gen 3) | `2183bc0100fafb57f11db97658533a93a56d7358df1bab79b77b8c9410f7c543` |
+| builder program | `0d83b651dbcf059c5c31b682eb54d4c4fb8ad39bad50b49122a17e171d7b3f9a` |
+| validator program | `b9ad1a42e05bc84d3bae8d8a36723f5a2db8c5dee76c74c129a0837a024aa835` |
+| validator config (raw) | `d27ca3d8f253de398e7b7f8a04fd43d070fe8dff8cdb7b52da494b79985b341d` |
+| validator config (canonical) | `bbd5a8899eca22a3ce5ba9d8fdd06a7baef5615b8d6ecb6f14aef7802b927111` |
+| focused test | `7dd8d1b2f6f2d03b23afa0bef012a8805bff07f2cfb091671999fdcb085ca897` |
+| validator lock (gen 4) | `ad5e83b5cd3357d193f1601889ec23862509aefeb2a870e7aa174f6f1f6e4ba1` |
 | panel CSV (canonical) | `4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de` |
 | coverage ledger CSV | `d6a4d7d9d9856ec080e8062246473adc177c6da5610a30d03f8ad958ed8e2077` |
 
@@ -173,3 +176,5 @@ late-valid<=decision rule with `label_available_by_decision` enforced and every
 label/outcome field kept out of feature space, and the independent validator
 binds the builder/config/panel/coverage hashes plus the V5 evidence and
 detects source mutation. All 855 rows validated PASS (exit 0), lint clean.
+The independent validation performed 2,475 model-feature checks, including
+selected-cycle and current-value semantics.

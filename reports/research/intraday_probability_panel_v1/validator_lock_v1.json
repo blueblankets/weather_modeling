@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "panel_id": "intraday_probability_panel_v1",
-  "locked_at_utc": "2026-08-10T02:50:00Z",
-  "repair_generation": 3,
+  "locked_at_utc": "2026-08-10T03:54:33Z",
+  "repair_generation": 4,
   "validator_program": "scripts/research/validate_intraday_probability_panel_v1.py",
-  "validator_program_sha256": "bfd154230c9f5a1c03f69829a33992d39e6c2237eaad2eb21e36f7d93532d876",
+  "validator_program_sha256": "b9ad1a42e05bc84d3bae8d8a36723f5a2db8c5dee76c74c129a0837a024aa835",
   "validator_config": "configs/intraday_probability_panel_v1.json",
-  "validator_config_sha256": "2de385d0045cdcfc6e1e8f1226f5b2a71d1ac536fef5b6fb613daf10795e573f",
+  "validator_config_sha256": "d27ca3d8f253de398e7b7f8a04fd43d070fe8dff8cdb7b52da494b79985b341d",
   "validator_test": "tests/test_intraday_probability_panel_causal_v1.py",
-  "validator_test_sha256": "cbacaec958383d8dc65d73b7387523d7a6d07b55a6d4d49f634a543bc42800ea",
+  "validator_test_sha256": "7dd8d1b2f6f2d03b23afa0bef012a8805bff07f2cfb091671999fdcb085ca897",
   "builder_program": "scripts/research/build_intraday_probability_panel_causal_v1.py",
-  "builder_program_sha256": "487a3f2c09a655b274902ac1caacbf46d27b7b2b55fd7c1c3b2ab03955c72c65",
-  "note": "Repair generation 3. Locked after the fail-closed V5 source-acceptance gate, label_available_by_decision column, and validator lock/hash/source-mutation checks were implemented and before regenerating final validation evidence. Any change to validator/config/test/builder invalidates this lock."
+  "builder_program_sha256": "0d83b651dbcf059c5c31b682eb54d4c4fb8ad39bad50b49122a17e171d7b3f9a",
+  "note": "Repair generation 4. Locked after exact V5 inventory/lock verification and independent current-value, selected-cycle, supplemental-variable, duplicate-key, and label-availability checks were implemented. Any content change to validator/config/test/builder invalidates this lock."
 }

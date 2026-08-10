@@ -137,12 +137,24 @@ def verify_v5_acceptance(cfg: dict[str, Any], source_dir: Path, errors: list[str
         )
 
     # ---- exact bounded counts / inventory ----
-    if v5_result.get("forecast_rows_expected") != v5_result.get("forecast_rows_actual"):
-        errors.append(
-            "V5 forecast packet counts inconsistent: expected "
-            f"{v5_result.get('forecast_rows_expected')} actual "
-            f"{v5_result.get('forecast_rows_actual')}"
-        )
+    accepted_contract = inputs.get("accepted_v5_contract")
+    if not isinstance(accepted_contract, dict):
+        errors.append("config missing exact accepted_v5_contract")
+    else:
+        for key in (
+            "acceptance_scope",
+            "forecast_rows_expected",
+            "forecast_rows_actual",
+            "observation_rows",
+            "label_rows",
+        ):
+            if v5_result.get(key) != accepted_contract.get(key):
+                errors.append(
+                    f"V5 exact contract mismatch for {key}: result "
+                    f"{v5_result.get(key)!r} expected {accepted_contract.get(key)!r}"
+                )
+        if v5_result.get("source_inventory") != accepted_contract.get("source_inventory"):
+            errors.append("V5 exact contract mismatch for source_inventory")
 
     # ---- determinism evidence: hash the three table gzips ----
     v5_evidence_path = _resolve(v5_evidence_url) if v5_evidence_url else None
@@ -171,15 +183,33 @@ def verify_v5_acceptance(cfg: dict[str, Any], source_dir: Path, errors: list[str
                 f"!= accepted V5 evidence hash {expected}"
             )
 
-    # ---- V5 validator lock (must be present and valid JSON) ----
+    # ---- V5 validator lock and its pinned program/config/test bytes ----
     v5_lock_path = _resolve(v5_lock_url) if v5_lock_url else None
     if v5_lock_path is None or not v5_lock_path.is_file():
         errors.append(f"V5 validator lock missing: {v5_lock_path}")
         return
     try:
-        json.loads(v5_lock_path.read_text(encoding="utf-8"))
+        v5_lock = json.loads(v5_lock_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         errors.append(f"V5 validator lock unreadable: {exc}")
+        return
+    for path_key, hash_key in (
+        ("validator_program", "validator_program_sha256"),
+        ("validator_config", "validator_config_sha256"),
+        ("validator_test", "validator_test_sha256"),
+    ):
+        target_url = v5_lock.get(path_key)
+        expected_hash = v5_lock.get(hash_key)
+        if not target_url or not expected_hash:
+            errors.append(f"V5 validator lock missing {path_key}/{hash_key}")
+            continue
+        target_path = _resolve(target_url)
+        actual_hash = raw_file_sha256(target_path)
+        if actual_hash != expected_hash:
+            errors.append(
+                f"V5 validator lock mismatch for {path_key}: "
+                f"actual {actual_hash} expected {expected_hash}"
+            )
 
 
 # --------------------------------------------------------------------------
@@ -373,7 +403,7 @@ def remaining_max_and_current(
     """For one cycle, values for leads with valid time in the remaining event day.
 
     Returns (values_in_window, remaining_max, current_hour_est, meta).
-    ``current_hour_est`` is the forecast at the smallest valid time >= decision.
+    ``current_hour_est`` is the latest forecast valid at or before the decision.
     """
     series = model_forecast_values(index, model, cycle, variable, "")
     values = [

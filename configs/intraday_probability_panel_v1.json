@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "repair_generation": 3,
+  "repair_generation": 4,
   "panel_id": "intraday_probability_panel_v1",
   "state": "KLAX_5DAY_CAUSAL_SAMPLE_ONLY",
   "description": "Component 2 of the intraday probability pipeline: a real causal five-day KLAX panel (event local dates 2026-06-15..2026-06-19) materialized from the accepted V5 source-adapter outputs. No training, Kalshi work, PnL, or profitability analysis. Historical coverage is claimed only for this exact sample.",
@@ -143,7 +143,36 @@
     "accepted_validation_result": "reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json",
     "accepted_determinism_evidence": "reports/research/intraday_probability_source_adapter_v5/determinism_evidence_v5.json",
     "accepted_validator_lock": "reports/research/intraday_probability_source_adapter_v5/validator_lock_v5.json",
-    "source_acceptance_rule": "builder FAILS unless V5 validation result is present, status==PASS, error_count==0, and the three table gzip SHA-256 values match the accepted V5 determinism evidence exactly; resolved --source-dir must equal configured accepted_source_dir"
+    "accepted_v5_contract": {
+      "acceptance_scope": "bounded_gap_aware_source_adapter_only",
+      "forecast_rows_expected": 24500,
+      "forecast_rows_actual": 24500,
+      "observation_rows": 6233,
+      "label_rows": 5,
+      "source_inventory": {
+        "hrrr_v1": {
+          "expected_cycles": 120,
+          "available_cycles": 118,
+          "source_gaps": ["2026-06-17T23:00:00Z", "2026-06-19T23:00:00Z"]
+        },
+        "hrrr_supp_v1": {
+          "expected_cycles": 120,
+          "available_cycles": 118,
+          "source_gaps": ["2026-06-17T23:00:00Z", "2026-06-19T23:00:00Z"]
+        },
+        "gfs_v1": {
+          "expected_cycles": 20,
+          "available_cycles": 20,
+          "source_gaps": []
+        },
+        "gefs_v1": {
+          "expected_cycles": 20,
+          "available_cycles": 20,
+          "source_gaps": []
+        }
+      }
+    },
+    "source_acceptance_rule": "builder FAILS unless the V5 result is PASS with zero errors and exactly matches accepted_v5_contract; the three table gzip SHA-256 values must match the accepted V5 determinism evidence; the V5 validator/config/test lock hashes must match current bytes; resolved --source-dir must equal configured accepted_source_dir"
   },
   "output": {
     "panel_csv": "data/processed/intraday_probability_panel_v1/panel_KLAX_2026-06-15_2026-06-19.csv",

@@ -25,6 +25,7 @@ import csv
 import gzip
 import json
 import os
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -102,6 +103,16 @@ def _fake_cfg(tmp_path: Path, src: Path) -> Path:
     ev_path = tmp_path / "determinism_evidence_v5.json"
     ev_path.write_text(json.dumps(evidence), encoding="utf-8")
 
+    source_inventory = {
+        "hrrr_v1": {"expected_cycles": 1, "available_cycles": 1, "source_gaps": []},
+        "hrrr_supp_v1": {
+            "expected_cycles": 1,
+            "available_cycles": 1,
+            "source_gaps": [],
+        },
+        "gfs_v1": {"expected_cycles": 1, "available_cycles": 1, "source_gaps": []},
+        "gefs_v1": {"expected_cycles": 1, "available_cycles": 1, "source_gaps": []},
+    }
     result = {
         "schema_version": 5,
         "status": "PASS",
@@ -110,13 +121,20 @@ def _fake_cfg(tmp_path: Path, src: Path) -> Path:
         "forecast_rows_actual": 1,
         "observation_rows": 1,
         "label_rows": 1,
+        "source_inventory": source_inventory,
         "error_count": 0,
         "errors": [],
     }
     res_path = tmp_path / "validation_result_v5.json"
     res_path.write_text(json.dumps(result), encoding="utf-8")
+    lock_targets = {}
+    for key in ("validator_program", "validator_config", "validator_test"):
+        target = tmp_path / f"{key}.txt"
+        target.write_text(key, encoding="utf-8")
+        lock_targets[key] = str(target)
+        lock_targets[f"{key}_sha256"] = builder.raw_file_sha256(target)
     (tmp_path / "validator_lock_v5.json").write_text(
-        json.dumps({"schema_version": 5}), encoding="utf-8"
+        json.dumps({"schema_version": 5, **lock_targets}), encoding="utf-8"
     )
 
     cfg = json.loads(DFLT.read_text(encoding="utf-8"))
@@ -125,6 +143,17 @@ def _fake_cfg(tmp_path: Path, src: Path) -> Path:
         "accepted_validation_result": str(res_path),
         "accepted_determinism_evidence": str(ev_path),
         "accepted_validator_lock": str(tmp_path / "validator_lock_v5.json"),
+        "accepted_v5_contract": {
+            key: result[key]
+            for key in (
+                "acceptance_scope",
+                "forecast_rows_expected",
+                "forecast_rows_actual",
+                "observation_rows",
+                "label_rows",
+                "source_inventory",
+            )
+        },
     }
     cfg_path = tmp_path / "panel_v1.json"
     cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
@@ -182,6 +211,19 @@ def test_builder_accepts_matching_v5_evidence(tmp_path):
     assert not errors, errors
 
 
+def test_builder_rejects_wrong_exact_v5_inventory(tmp_path):
+    src = _fake_source_dir(tmp_path)
+    cfg_path = _fake_cfg(tmp_path, src)
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    result_path = tmp_path / "validation_result_v5.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    result["observation_rows"] = 2
+    result_path.write_text(json.dumps(result), encoding="utf-8")
+    errors: list[str] = []
+    builder.verify_v5_acceptance(cfg, src.resolve(), errors)
+    assert any("observation_rows" in error for error in errors), errors
+
+
 # --------------------------------------------------------------------------
 # Adversarial: causality contract
 # --------------------------------------------------------------------------
@@ -216,22 +258,6 @@ def test_label_available_by_decision_computed_strictly():
     # label available BEFORE the decision -> must be 1
     label2 = {"label_available_at_utc": "2026-06-15T11:00:00Z"}
     assert builder._label_available_by_decision(label2, dec) == 1
-
-
-def test_duplicate_panel_key_rejected():
-    """(station, event_date, decision_time_utc, threshold_f) keys must be unique.
-
-    Real check on the built five-day panel (see test_real_build...asserts), so
-    this module's integration test enforces the invariant; keep a tiny guard
-    that the builder's duplicate-detection branch is wired to reject second
-    insertions.
-    """
-    seen: set[tuple] = set()
-    key = ("KLAX", "2026-06-15", "2026-06-15T12:00:00Z", 70.0)
-    seen.add(key)
-    if key in seen:
-        second_insert_fires = True
-    assert second_insert_fires
 
 
 # --------------------------------------------------------------------------
@@ -355,6 +381,26 @@ def _run(args):
     return proc.returncode, proc.stdout, proc.stderr
 
 
+def _mutate_real_panel(source: Path, target: Path, mutate) -> None:
+    shutil.copytree(source, target)
+    cfg = json.loads(DFLT.read_text(encoding="utf-8"))
+    station = cfg["stations"][0]
+    dates = cfg["event_dates_local"]
+    panel = target / f"panel_{station}_{dates[0]}_{dates[-1]}.csv"
+    with open(panel, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+        fieldnames = list(rows[0])
+    mutate(rows)
+    with open(panel, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+    manifest_path = target / "panel_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["panel_csv_sha256"] = validator.file_sha256(panel)
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+
 def test_real_build_deterministic_and_validator_pass(tmp_path):
     build_script = str(ROOT / "scripts/research/build_intraday_probability_panel_causal_v1.py")
     validate_script = str(ROOT / "scripts/research/validate_intraday_probability_panel_v1.py")
@@ -413,3 +459,54 @@ def test_real_build_deterministic_and_validator_pass(tmp_path):
     assert '"status": "PASS"' in so3, so3
     assert '"row_count": 855' in so3, so3
     assert '"error_count": 0' in so3, so3
+
+    # A real duplicate with the manifest hash updated must fail on semantics,
+    # not merely because bytes changed.
+    duplicate_out = tmp_path / "duplicate"
+    _mutate_real_panel(out, duplicate_out, lambda mutated: mutated.append(dict(mutated[0])))
+    rc4, so4, se4 = _run(
+        [
+            validate_script,
+            "--config", str(DFLT),
+            "--accepted-dir", str(ACCEPTED_SOURCE),
+            "--output-dir", str(duplicate_out),
+        ]
+    )
+    assert rc4 != 0, f"duplicate panel unexpectedly passed\n{so4}\n{se4}"
+    assert "duplicate panel key" in so4, so4
+
+    # Label availability is metadata, but a wrong value would enable leakage
+    # in a downstream trainer. Prove the independent validator rejects it.
+    label_out = tmp_path / "label_availability"
+    _mutate_real_panel(
+        out, label_out, lambda mutated: mutated[0].__setitem__("label_available_by_decision", "1")
+    )
+    rc5, so5, se5 = _run(
+        [
+            validate_script,
+            "--config", str(DFLT),
+            "--accepted-dir", str(ACCEPTED_SOURCE),
+            "--output-dir", str(label_out),
+        ]
+    )
+    assert rc5 != 0, f"leaky label availability unexpectedly passed\n{so5}\n{se5}"
+    assert "label_available_by_decision mismatch" in so5, so5
+
+    # Change a current-forecast feature while preserving manifest integrity.
+    # This specifically proves the validator reconstructs the value itself.
+    forecast_out = tmp_path / "forecast_current"
+    def corrupt_current(mutated):
+        target = next(row for row in mutated if row["hrrr_obs_error_f"] not in ("", "NaN"))
+        target["hrrr_obs_error_f"] = str(float(target["hrrr_obs_error_f"]) + 10.0)
+
+    _mutate_real_panel(out, forecast_out, corrupt_current)
+    rc6, so6, se6 = _run(
+        [
+            validate_script,
+            "--config", str(DFLT),
+            "--accepted-dir", str(ACCEPTED_SOURCE),
+            "--output-dir", str(forecast_out),
+        ]
+    )
+    assert rc6 != 0, f"wrong current forecast unexpectedly passed\n{so6}\n{se6}"
+    assert "hrrr_obs_error_f mismatch" in so6, so6

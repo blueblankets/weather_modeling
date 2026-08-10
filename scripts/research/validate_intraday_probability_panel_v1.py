@@ -194,6 +194,41 @@ def reference_remaining_max(
     return max(in_window) if in_window else None
 
 
+def reference_current_value(
+    index: dict[str, Any],
+    model: str,
+    cycle: str,
+    variable: str,
+    member: str,
+    decision_dt: datetime,
+) -> float | None:
+    """Return the latest forecast value valid at or before the decision."""
+    series = index.get(model, {}).get(cycle, {}).get("values", {}).get((variable, member), [])
+    prior = [value for valid, value, _ in series if valid <= decision_dt]
+    return prior[-1] if prior else None
+
+
+def check_optional_float(
+    row: dict[str, str],
+    column: str,
+    expected: float | None,
+    context: str,
+    errors: list[str],
+    tolerance: float = 0.05,
+) -> None:
+    """Require a blank for missing values or a numerically matching value."""
+    actual = row.get(column, "")
+    if expected is None:
+        if actual not in ("", "NaN"):
+            errors.append(f"{column} invented value at {context}")
+        return
+    if actual in ("", "NaN"):
+        errors.append(f"{column} missing at {context}")
+        return
+    if abs(float(actual) - expected) > tolerance:
+        errors.append(f"{column} mismatch at {context}")
+
+
 def reference_gefs(
     index: dict[str, Any],
     cycle: str,
@@ -270,8 +305,8 @@ def validate_lock(cfg_path: Path, errors: list[str]) -> None:
 
     The lock must pin the validator program, the *actual* ``--config`` used
     (not a hardcoded path), the focused test, and the builder program. Any
-    mismatch fails closed. If the lock is older than the newest of the pinned
-    files (stale lock), fail.
+    mismatch fails closed. Content hashes, rather than filesystem mtimes, are
+    authoritative so a checkout or file copy cannot create a false stale lock.
     """
     lock_path = DEFAULT_LOCK
     if not lock_path.is_file():
@@ -301,22 +336,6 @@ def validate_lock(cfg_path: Path, errors: list[str]) -> None:
             continue
         if lock.get(key) != file_sha256(path):
             errors.append(f"lock mismatch: {key}")
-
-    # stale-lock check: lock must not predate any pinned program/config file
-    lock_paths = [p for _, p in targets.items() if p.exists()]
-    try:
-        last_pinned = max(p.stat().st_mtime for p in lock_paths)
-    except (OSError, ValueError):
-        last_pinned = 0.0
-    try:
-        lock_mtime = lock_path.stat().st_mtime
-    except OSError:
-        lock_mtime = 0.0
-    if lock_mtime < last_pinned:
-        errors.append(
-            "validator lock is stale: pinned program/config files are newer than the lock"
-        )
-
 
 def validate_manifest_and_coverage(
     output: Path, accepted: Path, cfg: dict[str, Any], errors: list[str]
@@ -572,6 +591,8 @@ def run_validation(cfg_path: Path, accepted: Path, output: Path) -> dict[str, An
             ("gfs", "is_missing_gfs", "gfs_remaining_max_f", "temperature_2m"),
             ("gefs", "is_missing_gefs", "gefs_mean_max_f", "temperature_2m"),
         ]:
+            selected_col = f"{model}_selected_cycle_utc"
+            context = f"{row['decision_time_utc']} th={threshold_f}"
             if model == "gefs":
                 avail, selected = latest_available_cycle_for_decision(
                     index,
@@ -591,7 +612,6 @@ def run_validation(cfg_path: Path, accepted: Path, output: Path) -> dict[str, An
                         if row["current_temp_f"] not in ("", "NaN")
                         else None,
                     )
-                    avail = ref_mean is not None
                 declared = row[flag_col]
                 if avail and declared != "0":
                     errors.append(f"GEFS marked missing but available at {row['decision_time_utc']}")
@@ -601,16 +621,31 @@ def run_validation(cfg_path: Path, accepted: Path, output: Path) -> dict[str, An
                     missing_gefs_rows += 0
                 else:
                     missing_gefs_rows += 1
+                expected_selected = selected if avail and selected is not None else ""
+                if row.get(selected_col, "") != expected_selected:
+                    errors.append(f"{selected_col} mismatch at {context}")
                 if avail:
-                    if abs(float(ref_mean) - float(row[rem_col])) > 0.05:
-                        errors.append(f"GEFS mean mismatch at {row['decision_time_utc']} th={threshold_f}")
-                    if abs(float(ref_raw) - float(row["gefs_raw_prob_ge_threshold"])) > 1e-6:
-                        errors.append(f"GEFS raw probability mismatch at {row['decision_time_utc']}")
-                    if abs(float(ref_weighted) - float(row["gefs_weighted_prob_ge_threshold"])) > 1e-6:
-                        errors.append(f"GEFS weighted probability mismatch at {row['decision_time_utc']}")
+                    check_optional_float(row, rem_col, ref_mean, context, errors)
+                    check_optional_float(
+                        row, "gefs_raw_prob_ge_threshold", ref_raw, context, errors, 1e-6
+                    )
+                    check_optional_float(
+                        row,
+                        "gefs_weighted_prob_ge_threshold",
+                        ref_weighted,
+                        context,
+                        errors,
+                        1e-6,
+                    )
                     forecast_value_checks += 1
             elif model == "hrrr_supp":
-                avail = bool(model_available_cycles(index, "hrrr_supp", decision_dt))
+                avail, selected_cycle = latest_available_cycle_for_decision(
+                    index,
+                    "hrrr_supp",
+                    decision_dt,
+                    day_end,
+                    max_stale["hrrr_supp_max_staleness_hours"],
+                )
                 declared = row[flag_col]
                 if avail and declared != "0":
                     errors.append(f"HRRRsupp marked missing but available at {row['decision_time_utc']}")
@@ -618,6 +653,28 @@ def run_validation(cfg_path: Path, accepted: Path, output: Path) -> dict[str, An
                     errors.append(f"HRRRsupp marked present but not available at {row['decision_time_utc']}")
                 if not avail:
                     missing_hrrr_supp_rows += 1
+                expected_selected = selected_cycle if avail and selected_cycle is not None else ""
+                if row.get(selected_col, "") != expected_selected:
+                    errors.append(f"{selected_col} mismatch at {context}")
+                for variable, column in (
+                    ("dewpoint_2m", "hrrr_supp_dewpoint_f"),
+                    ("u_wind_10m", "hrrr_supp_u_wind_ms"),
+                    ("v_wind_10m", "hrrr_supp_v_wind_ms"),
+                    ("total_cloud_cover", "hrrr_supp_cloud_pct"),
+                ):
+                    expected = (
+                        reference_current_value(
+                            index,
+                            "hrrr_supp",
+                            selected_cycle,
+                            variable,
+                            "",
+                            decision_dt,
+                        )
+                        if avail and selected_cycle is not None
+                        else None
+                    )
+                    check_optional_float(row, column, expected, context, errors)
             else:
                 avail, selected_cycle = latest_available_cycle_for_decision(
                     index, model, decision_dt, day_end,
@@ -635,13 +692,25 @@ def run_validation(cfg_path: Path, accepted: Path, output: Path) -> dict[str, An
                         missing_gfs_rows += 1
                     # verify gap source handling: fallback to older available cycle is OK, but a
                     # forecast from a gap cycle (17T23/19T23) must never be used.
+                expected_selected = selected_cycle if avail and selected_cycle is not None else ""
+                if row.get(selected_col, "") != expected_selected:
+                    errors.append(f"{selected_col} mismatch at {context}")
+                if not avail or selected_cycle is None:
                     continue
                 # verify remaining max recomputed
                 ref_rem = reference_remaining_max(index, model, selected_cycle, var_match, "", decision_dt, day_end)
-                if row[rem_col] in ("", "NaN"):
-                    errors.append(f"{model} rem_max missing despite availability at {row['decision_time_utc']}")
-                elif ref_rem is not None and abs(float(row[rem_col]) - ref_rem) > 0.05:
-                    errors.append(f"{model} rem_max mismatch at {row['decision_time_utc']}")
+                check_optional_float(row, rem_col, ref_rem, context, errors)
+                ref_current = reference_current_value(
+                    index, model, selected_cycle, var_match, "", decision_dt
+                )
+                ref_obs_error = (
+                    float(row["current_temp_f"]) - ref_current
+                    if row["current_temp_f"] not in ("", "NaN") and ref_current is not None
+                    else None
+                )
+                check_optional_float(
+                    row, f"{model}_obs_error_f", ref_obs_error, context, errors
+                )
                 forecast_value_checks += 1
 
         # ---- Gradient unavailability ----

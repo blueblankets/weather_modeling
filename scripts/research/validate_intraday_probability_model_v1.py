@@ -53,6 +53,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -1008,9 +1009,8 @@ def main() -> int:
     result_path = args.output_dir / "validation_result_v1.json"
     result_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = result_path.with_name(result_path.name + ".tmp")
-    tmp.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    import os
-
+    with open(tmp, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(result, indent=2) + "\n")
     os.replace(tmp, result_path)
     print(json.dumps(result, indent=2))
     return 0 if result["status"] == "PASS" else 1

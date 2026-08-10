@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "model_id": "intraday_probability_model_v1",
-  "created_at_utc": "2026-08-10T04:52:59Z",
+  "created_at_utc": "2026-08-10T04:56:01Z",
   "config_canonical_sha256": "341fa87a2318886730589ab2438f5c0e855c529996b2d85a5623d9cf3bb09377",
-  "program_raw_sha256": "d0cc3b94dd98dd63ab9f445747ded2cb6bd1dece6add18807394504bf79be8b7",
+  "program_raw_sha256": "d23ec1843f797a256434fc74e874d9575a79aaa9a65878ad20747f38c45fc196",
   "panel_csv_sha256": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
   "n_event_dates": 5,
   "event_dates": [
@@ -138,10 +138,10 @@
     "requires_historical_panel_acceptance": true
   },
   "sha256_bindings": {
-    "predictions_csv": "c6de6b540cc185cbc4ee8af044ec48ab7cd39ecac489fcf9aea4da053ac7d359",
-    "fold_manifests_json": "4385c06d1756cafe8aebb6231c68356e33dcacdc950090d41e19ea28886f01f6",
-    "metrics_json": "fc4963a4c5d5ab3c8f8e466f5cba08844299806863b7d0d4540bc38692ec4808",
-    "verdict_json": "6b4d40acb0aff2291491f1bfc5ae86623582098b58b71685573646f495e6f4ea"
+    "predictions_csv": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+    "fold_manifests_json": "01d93992044aa848c904f83391063a8dd2593d0782b8467589e9ebaa6cab7801",
+    "metrics_json": "cbb9017fb7442859e082f1a67733e5242227a25285259e4f32effb59577cecca",
+    "verdict_json": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479"
   },
   "scope_guardrails": {
     "current_scope_forces_no_go": true,

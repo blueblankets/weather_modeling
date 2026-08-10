@@ -317,8 +317,8 @@ the bound generation-4 lock belongs to the Component 2 panel):
 
 | Program / config | SHA-256 |
 |---|---|
-| trainer `train_intraday_probability_model_v1.py` | `d0cc3b94dd98dd63ab9f445747ded2cb6bd1dece6add18807394504bf79be8b7` |
-| validator `validate_intraday_probability_model_v1.py` | `aa6d564626267ff625ba6bb1b9adb019ef0901d49ba01111397f2d30dfbcd7d6` |
+| trainer `train_intraday_probability_model_v1.py` | `d23ec1843f797a256434fc74e874d9575a79aaa9a65878ad20747f38c45fc196` |
+| validator `validate_intraday_probability_model_v1.py` | `e4e23a1fc73c56c6f53225ea0bf4acac544015d04533acaa17c1490b3e0440a5` |
 | validator config `intraday_probability_model_v1.json` | `7a6f6a047619fbf563b533427d9efbd7ca929e52c0641fe376db924a1c2e6f29` |
 | validator test `test_intraday_probability_walkforward_v1.py` | `f423ba2dc308f83238f8b022e6f73c060df09f55e9302e6bec187eddb3c80af7` |
 
@@ -328,13 +328,13 @@ sibling artifacts in `model_manifest.json`):
 
 | Artifact | SHA-256 |
 |---|---|
-| `walk_forward_predictions.csv` | `c6de6b540cc185cbc4ee8af044ec48ab7cd39ecac489fcf9aea4da053ac7d359` |
-| `fold_manifests.json` | `4385c06d1756cafe8aebb6231c68356e33dcacdc950090d41e19ea28886f01f6` |
-| `metrics_by_event_date.json` | `fc4963a4c5d5ab3c8f8e466f5cba08844299806863b7d0d4540bc38692ec4808` |
-| `model_manifest.json` | `d9214602e49e9fcca8aaae520e3e25d91a89c0921e1e5db012708ea5d7af260c` |
-| `verdict.json` | `6b4d40acb0aff2291491f1bfc5ae86623582098b58b71685573646f495e6f4ea` |
-| `validator_lock_v1.json` | `dff8f0a32bf387b6b17f813d9c6af5d3f8cef3dc154805b44a0787c23b875a80` |
-| `validation_result_v1.json` | `d2a861640d16a6644a41d9d533e281e0196160a3148e9a7b519fc15ee0d4163a` |
+| `walk_forward_predictions.csv` | `bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635` |
+| `fold_manifests.json` | `01d93992044aa848c904f83391063a8dd2593d0782b8467589e9ebaa6cab7801` |
+| `metrics_by_event_date.json` | `cbb9017fb7442859e082f1a67733e5242227a25285259e4f32effb59577cecca` |
+| `model_manifest.json` | `7fda025f67856eadf0d065ca6bc49898b881758bc5013884dbfc9a63d4815367` |
+| `verdict.json` | `d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479` |
+| `validator_lock_v1.json` | `8de73a03c9fc09726429b3660dad34a7adabf4a3a0f8ba3569aeae569a8f9655` |
+| `validation_result_v1.json` | `e59df981a37b4401e59cccc55992eeaf41bb3c6b9d5bf180d2a8b6a1c04703a1` |
 
 Out-of-sample predictions CSV is **byte-identical** across repeated runs
 (determinism verified live with two clean-directory runs).

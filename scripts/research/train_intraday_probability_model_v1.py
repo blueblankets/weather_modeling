@@ -90,7 +90,8 @@ def object_sha256(value: Any) -> str:
 def atomic_write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
+    with open(tmp, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
     os.replace(tmp, path)
 
 
@@ -1098,6 +1099,11 @@ def writer_pred(
         w.writeheader()
         for r in rows:
             w.writerow(r)
+    # Force LF line endings for reproducible, checkout-stable CSV bytes
+    # (matches the repo's *.csv eol=lf normalization).
+    raw = path.read_bytes()
+    if b"\r\n" in raw:
+        path.write_bytes(raw.replace(b"\r\n", b"\n"))
 
 
 def main() -> int:

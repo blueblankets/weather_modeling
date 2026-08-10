@@ -139,7 +139,7 @@ payloads. Both are truthful.
 | Artifact | SHA-256 |
 |---|---|
 | candidate_table_canonical.csv | `a1a2441bcdf61bcd4f22b5428a85f40c68ef0dd3440539a0a3bbc57afc748f3a` |
-| candidate_table_fixture.csv | `418c60471e507db3460bcd236e6dae5679a5930b5620aff1af4ad2ac19b797cd` |
+| candidate_table_fixture.csv | `9c2e20542bf019c1be05d9dd8e9f2511456e64fae1d140d6e6668a5330ada08e` |
 | transfer_manifest_canonical.json | `9ea4f6982c81c42c350e870be31adbc92c390937cb6ff5d14b3e326c0d2695dd` |
 | transfer_manifest_fixture.json | `945814a16428f1646cf481ca9d95903aaa40af4185d8e81b8291af888c880cf7` |
 | live_smoke_manifest_v3.json | `415e8cf649269a95...` (see live_smoke/) |

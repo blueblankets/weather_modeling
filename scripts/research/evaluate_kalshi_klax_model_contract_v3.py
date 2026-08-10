@@ -388,7 +388,7 @@ def _candidate_base(
     partition_sum, uncovered_tail, source_availability_utc,
 ) -> dict[str, Any]:
     return {
-        "fold_id": int(core.numeric(pred.get("fold_id")) or -1),
+        "fold_id": (pred.get("fold_id") or ""),
         "station": pred.get("station"),
         "event_local_date": pred.get("event_local_date"),
         "decision_time_utc": pred.get("decision_time_utc"),
@@ -502,7 +502,7 @@ def materialize_rows(
 def _materialize_fail_closed(r: dict[str, Any]) -> dict[str, Any]:
     pred = r["pred"]
     return {
-        "fold_id": int(core.numeric(pred.get("fold_id")) or -1),
+        "fold_id": (pred.get("fold_id") or ""),
         "station": pred.get("station"),
         "event_local_date": pred.get("event_local_date"),
         "decision_time_utc": pred.get("decision_time_utc"),

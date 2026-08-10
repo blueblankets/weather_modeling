@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "panel_id": "intraday_probability_panel_v1",
+  "locked_at_utc": "2026-08-10T02:50:00Z",
+  "repair_generation": 3,
+  "validator_program": "scripts/research/validate_intraday_probability_panel_v1.py",
+  "validator_program_sha256": "bfd154230c9f5a1c03f69829a33992d39e6c2237eaad2eb21e36f7d93532d876",
+  "validator_config": "configs/intraday_probability_panel_v1.json",
+  "validator_config_sha256": "2de385d0045cdcfc6e1e8f1226f5b2a71d1ac536fef5b6fb613daf10795e573f",
+  "validator_test": "tests/test_intraday_probability_panel_causal_v1.py",
+  "validator_test_sha256": "cbacaec958383d8dc65d73b7387523d7a6d07b55a6d4d49f634a543bc42800ea",
+  "builder_program": "scripts/research/build_intraday_probability_panel_causal_v1.py",
+  "builder_program_sha256": "487a3f2c09a655b274902ac1caacbf46d27b7b2b55fd7c1c3b2ab03955c72c65",
+  "note": "Repair generation 3. Locked after the fail-closed V5 source-acceptance gate, label_available_by_decision column, and validator lock/hash/source-mutation checks were implemented and before regenerating final validation evidence. Any change to validator/config/test/builder invalidates this lock."
+}

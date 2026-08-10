@@ -140,6 +140,9 @@
     "no_push": false,
     "commit_branch": "codex/t24-native-audit",
     "push_remote": "origin",
+    "current_scope_forces_no_go": true,
+    "requires_historical_panel_acceptance": true,
+    "no_go_reason": "The five-day V1 sample (5 independent event dates, 2 held-out dates) is an end-to-end mechanics smoke only. A genuine statistical evaluation requires a much larger historical panel with label variance exposed across disjoint train/cal/test splits; that is out of scope for Component 3. `current_scope_forces_no_go` fail-closed: the pipeline MUST emit NO-GO_FOR_STATISTICAL_EVALUATION for any run of this V1 config regardless of the number of dates present, so a future date appended to this smoke cannot silently flip the verdict to GO.",
     "note": "no_commit/no_push corrected to false: Component 3 repair commits and pushes each milestone on codex/t24-native-audit per the accepting task. All market-work guardrails remain true."
   },
   "outputs": {

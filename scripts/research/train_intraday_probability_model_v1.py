@@ -698,9 +698,14 @@ def collect_event_metrics(
 # Pipeline
 # ---------------------------------------------------------------------------
 def run_pipeline(
-    cfg: dict[str, Any], panel: list[dict[str, Any]], out_dir: Path
+    cfg: dict[str, Any],
+    panel: list[dict[str, Any]],
+    out_dir: Path,
+    panel_path: Path | None = None,
 ) -> dict[str, Any]:
     errors: list[str] = []
+    if panel_path is None:
+        panel_path = Path(DEFAULT_PANEL)
 
     # 1) leakage gate
     features = run_leakage_gate(cfg, panel, errors)
@@ -814,13 +819,23 @@ def run_pipeline(
             X_tr, y_tr, threshold_fs, scale, l2, grad_steps, lr, seed
         )
 
-        # calibration fit on CALIBRATION only
-        S_ca_raw = predict_survival(X_ca, beta, bias, threshold_fs, scale)
+        # Bind the model's *stored* state: beta/bias are persisted in the fold
+        # manifest rounded to 6 dp. ALL downstream probabilities (calibration
+        # fit, test survival, brackets) are recomputed from this stored rounded
+        # state so the independent validator can bit-match the predictions by
+        # recomputing purely from the manifest (standardization + beta/bias).
+        stored_beta = [round(float(v), 6) for v in beta.tolist()]
+        stored_bias = round(float(bias), 6)
+        beta_r = np.array(stored_beta, dtype=float)
+        bias_r = float(stored_bias)
+
+        # calibration fit on CALIBRATION only, from the stored-model raw survival
+        S_ca_raw = predict_survival(X_ca, beta_r, bias_r, threshold_fs, scale)
         calibrator = IsotonicSurvivalCalibrator(fallback_is_identity=True)
         calibrator.fit(S_ca_raw, y_ca, threshold_fs)
 
-        # predict + calibrate on TEST only
-        S_te_raw = predict_survival(X_te, beta, bias, threshold_fs, scale)
+        # predict + calibrate on TEST only, from stored-model raw survival
+        S_te_raw = predict_survival(X_te, beta_r, bias_r, threshold_fs, scale)
         S_te = calibrator.transform(S_te_raw)
         brackets_te = survival_to_brackets(S_te, threshold_fs)
 
@@ -853,14 +868,24 @@ def run_pipeline(
                 "calibrator_fit_on": "calibration_only",
                 "predictions_on": "test_only",
                 "model": {
-                    "beta": [round(float(v), 6) for v in beta.tolist()],
-                    "bias": round(float(bias), 6),
+                    "beta": stored_beta,
+                    "bias": stored_bias,
                     "features": features,
                     "standardization": pp.to_dict(),
                 },
                 "calibration": {
                     "algorithm": cfg["calibration"]["algorithm"],
                     "did_fit": True,
+                    "fit_on": "calibration_only",
+                    "n_cal_samples": len(ca_records),
+                    "centers": [
+                        [round(float(c), 8) for c in centers_for_t]
+                        for centers_for_t in calibrator.centers
+                    ],
+                    "values": [
+                        [round(float(v), 8) for v in values_for_t]
+                        for values_for_t in calibrator.values
+                    ],
                     "fallback_to_identity_per_threshold": calibrator.fallback_used,
                     "any_fallback_to_identity": any(calibrator.fallback_used),
                 },
@@ -919,6 +944,13 @@ def run_pipeline(
     variance_present = varying_threshold_count > 0
     # honest gate: even though folds are causal, with constant labels the
     # test metrics are degenerate; we must NOT claim statistical validity.
+    guardrails = cfg.get("scope_guardrails", {})
+    # Fail-closed scope gate: this V1 config is a five-day mechanics smoke ONLY.
+    # `current_scope_forces_no_go` pins the verdict to NO-GO regardless of the
+    # number of dates present, so a future extra date can never silently flip
+    # this smoke to GO. A later historical-model config will define the real
+    # statistical gates with `current_scope_forces_no_go: false`.
+    scope_forces_no_go = bool(guardrails.get("current_scope_forces_no_go", False))
     gate_probe = {
         "n_unique_event_dates": len(unique_dates),
         "min_dates_required": min_dates,
@@ -926,31 +958,63 @@ def run_pipeline(
         "label_constant_per_threshold": label_constant,
         "label_variance_present": variance_present,
         "varying_threshold_count": varying_threshold_count,
+        "current_scope_forces_no_go": scope_forces_no_go,
+        "requires_historical_panel_acceptance": bool(
+            guardrails.get("requires_historical_panel_acceptance", False)
+        ),
     }
     meaningful_split = (len(unique_dates) >= min_dates) and variance_present
-    if not meaningful_split:
+    if scope_forces_no_go or not meaningful_split:
         verdict = gate["verdict_when_gate_fails"]
     else:
         verdict = gate["verdict_when_gate_passes"]
 
     # ------------------------------------------------------------------
-    # Write outputs
+    # Write outputs. Ordering matters: the model manifest must SHA-256-bind
+    # the four sibling artifacts (predictions CSV, fold manifests JSON,
+    # metrics JSON, verdict JSON), so they are all written first and then the
+    # manifest records their exact hashes ('where ordering permits').
     # ------------------------------------------------------------------
     flat_event_metrics: list[dict[str, Any]] = []
     for d in sorted(event_metrics):
         flat_event_metrics.extend(event_metrics[d])
 
+    predictions_csv = out_dir / cfg["outputs"]["predictions_csv"]
+    fold_manifests_path = out_dir / cfg["outputs"]["fold_manifest_json"]
+    metrics_path = out_dir / cfg["outputs"]["metrics_json"]
+    verdict_path = out_dir / cfg["outputs"]["verdict_json"]
+    manifest_path = out_dir / cfg["outputs"]["model_manifest_json"]
+
+    writer_pred(predictions_csv, prediction_rows, threshold_fs, cfg)
+    atomic_write_json(fold_manifests_path, fold_manifests)
+    atomic_write_json(metrics_path, flat_event_metrics)
+
+    # Verdict file: deterministic (no timestamp, no output-dir paths) so the
+    # manifest's binding of it is reproducible across otherwise-identical runs.
+    verdict_doc = {
+        "status": "OK",
+        "verdict": verdict,
+        "n_event_dates": len(unique_dates),
+        "n_folds": len(folds),
+        "total_test_decisions": len(prediction_rows),
+        "gate_probe": gate_probe,
+    }
+    atomic_write_json(verdict_path, verdict_doc)
+
+    n_panel_decisions = len(
+        {(r["station"], r["event_local_date"], r["decision_time_utc"]) for r in panel}
+    )
     manifest = {
         "schema_version": 1,
         "model_id": cfg["model_id"],
         "created_at_utc": utc_now(),
         "config_canonical_sha256": object_sha256(cfg),
         "program_raw_sha256": raw_file_sha256(Path(__file__).resolve()),
-        "panel_csv_sha256": raw_file_sha256(Path(DEFAULT_PANEL)),
+        "panel_csv_sha256": raw_file_sha256(panel_path),
         "n_event_dates": len(unique_dates),
         "event_dates": unique_dates,
         "n_thresholds": len(threshold_fs),
-        "n_decision_states": 285,
+        "n_decision_states": n_panel_decisions,
         "fold_date_counts": [
             {
                 "fold_id": f["fold_id"],
@@ -970,6 +1034,19 @@ def run_pipeline(
         "total_test_decisions": len(prediction_rows),
         "verdict": verdict,
         "gate_probe": gate_probe,
+        "sha256_bindings": {
+            "predictions_csv": raw_file_sha256(predictions_csv),
+            "fold_manifests_json": raw_file_sha256(fold_manifests_path),
+            "metrics_json": raw_file_sha256(metrics_path),
+            "verdict_json": raw_file_sha256(verdict_path),
+        },
+        "scope_guardrails": {
+            "current_scope_forces_no_go": scope_forces_no_go,
+            "requires_historical_panel_acceptance": bool(
+                guardrails.get("requires_historical_panel_acceptance", False)
+            ),
+            "no_go_reason": guardrails.get("no_go_reason", ""),
+        },
         "repeated_measure_warning": (
             "Effective sample sizes are severely limited: 5 independent event "
             "dates, 57 decision times per date, 285 decision states total. Each "
@@ -984,13 +1061,7 @@ def run_pipeline(
         "no_fees": True,
         "no_strategy": True,
     }
-
-    predictions_csv = out_dir / cfg["outputs"]["predictions_csv"]
-    writer_pred(predictions_csv, prediction_rows, threshold_fs, cfg)
-
-    atomic_write_json(out_dir / cfg["outputs"]["fold_manifest_json"], fold_manifests)
-    atomic_write_json(out_dir / cfg["outputs"]["metrics_json"], flat_event_metrics)
-    atomic_write_json(out_dir / cfg["outputs"]["model_manifest_json"], manifest)
+    atomic_write_json(manifest_path, manifest)
 
     return {
         "status": "OK",
@@ -999,12 +1070,6 @@ def run_pipeline(
         "n_folds": len(folds),
         "total_test_decisions": len(prediction_rows),
         "gate_probe": gate_probe,
-        "artifacts": {
-            "predictions_csv": str(predictions_csv),
-            "fold_manifests_json": str(out_dir / cfg["outputs"]["fold_manifest_json"]),
-            "metrics_json": str(out_dir / cfg["outputs"]["metrics_json"]),
-            "model_manifest_json": str(out_dir / cfg["outputs"]["model_manifest_json"]),
-        },
     }
 
 
@@ -1054,8 +1119,7 @@ def main() -> int:
     panel = load_panel(args.panel)
     out_dir = args.output_dir
     out_dir.mkdir(parents=True, exist_ok=True)
-    result = run_pipeline(cfg, panel, out_dir)
-    atomic_write_json(out_dir / cfg["outputs"]["verdict_json"], result)
+    result = run_pipeline(cfg, panel, out_dir, panel_path=args.panel)
     print(json.dumps(result, indent=2))
     if result.get("status") == "REFUSED":
         return 1

@@ -601,6 +601,88 @@ def write_manifest(path: Path, manifest: dict[str, Any]) -> None:
     path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def build_coverage_transfer_manifest(coverage_path: Path) -> dict[str, Any]:
+    """Requirement 7 (canonical mode): reference the real captured KLAX
+    coverage inventory that drives the fail-closed date mapping."""
+    raw_bytes = coverage_path.read_bytes()
+    return {
+        "schema_version": 1,
+        "component": "kalshi_klax_model_contract_evaluator_v3",
+        "transfer_source": "real_captured_api_payload_coverage_inventory",
+        "coverage_path": str(coverage_path),
+        "coverage_file_bytes": len(raw_bytes),
+        "coverage_file_sha256": core.file_sha256(coverage_path),
+        "note": ("This inventory enumerates, per KLAX/KXHIGHLAX event date, whether a valid "
+                 "captured market payload exists (status 'complete') or is invalid. The "
+                 "Component 3 held-out dates 2026-06-18/19 are recorded as "
+                 "contract_or_settlement_invalid, so the evaluator fails closed on mapping."),
+    }
+
+
+def build_fixture_transfer_manifest(fixture: dict[str, Any], fixture_path: Path) -> dict[str, Any]:
+    """Requirement 7: raw GCS/API transfer manifest for the captured fixture.
+
+    Lists each source unit (market-record enumeration pages and the per-market
+    candlestick tapes) with its exact source URI/request identity, retrieval
+    time, immutable payload hash, event body bytes, and the local file's
+    SHA-256/bytes.  No availability timestamp is ever invented: every timestamp
+    comes from the captured payload itself.
+    """
+    source_units: list[dict[str, Any]] = []
+    # Enumeration pages that produced the discovered market records.
+    for p in fixture.get("enumeration_pages", []):
+        if not isinstance(p, dict):
+            continue
+        payload = p.get("payload") or {}
+        source_units.append(
+            {
+                "kind": "market_enumeration_page",
+                "source_endpoint": str(p.get("endpoint") or ""),
+                "request_params": p.get("request_params") or {},
+                "retrieved_at_utc": str(p.get("retrieved_at_utc") or ""),
+                "response_payload_sha256": str(p.get("payload_sha256") or ""),
+                "markets_in_page": len(payload.get("markets", []) or []),
+                "page_number": p.get("page_number"),
+                "local_source_unit_chars": len(canon_json_bytes(payload)) if payload else 0,
+            }
+        )
+    # Per-market candlestick tapes.
+    for bc in fixture.get("bracket_candles", []):
+        co = bc.get("candle_outcome") or {}
+        candle_payload_sha256 = str(co.get("candle_payload_sha256") or "")
+        source_units.append(
+            {
+                "kind": "candlestick_tape",
+                "market_ticker": str(co.get("market_ticker") or ""),
+                "source_endpoint": str(co.get("candle_source_endpoint") or ""),
+                "request_params": co.get("request_params") or {},
+                "retrieved_at_utc": str(co.get("candle_retrieved_at_utc") or ""),
+                "response_payload_sha256": candle_payload_sha256,
+                "num_candles": len(co.get("candles", []) or []),
+            }
+        )
+    raw_bytes = fixture_path.read_bytes()
+    return {
+        "schema_version": 1,
+        "component": "kalshi_klax_model_contract_evaluator_v3",
+        "transfer_source": "real_captured_api_payload_fixture",
+        "fixture_path": str(fixture_path),
+        "fixture_file_bytes": len(raw_bytes),
+        "fixture_file_sha256": core.file_sha256(fixture_path),
+        "fixture_retrieved_at_utc": str(fixture.get("retrieved_at_utc") or ""),
+        "station": str(fixture.get("station") or ""),
+        "series_ticker": str(fixture.get("series_ticker") or ""),
+        "event_day": str(fixture.get("event_day") or ""),
+        "api_host": "api.elections.kalshi.com/trade-api/v2",
+        "no_availability_timestamp_invented": True,
+        "source_units": source_units,
+    }
+
+
+def canon_json_bytes(value: Any) -> bytes:
+    return core.canonical_json_bytes(value)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["canonical", "fixture"], default="canonical")
@@ -640,6 +722,7 @@ def main() -> int:
         rows = materialize_rows(raw, prediction_source_sha256=prediction_source_sha256,
                                 model_verdict_no_go_preserved=model_no_go)
         fixture_event_date = ""
+        transfer_manifest = build_coverage_transfer_manifest(Path(args.coverage))
     else:
         fixture = load_fixture(Path(args.fixture))
         fixture_event_date = str(fixture.get("event_day") or "")
@@ -652,6 +735,7 @@ def main() -> int:
         )
         rows = materialize_rows(raw, prediction_source_sha256=prediction_source_sha256,
                                 model_verdict_no_go_preserved=model_no_go)
+        transfer_manifest = build_fixture_transfer_manifest(fixture, Path(args.fixture))
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -694,9 +778,18 @@ def main() -> int:
     }
     manifest_path = output_dir / f"candidate_manifest_{args.mode}.json"
     write_manifest(manifest_path, manifest)
+    transfer_path = None
+    if transfer_manifest is not None:
+        transfer_path = output_dir / f"transfer_manifest_{args.mode}.json"
+        write_manifest(transfer_path, transfer_manifest)
+        manifest["transfer_manifest"] = transfer_path.name
+        manifest["transfer_manifest_sha256"] = core.file_sha256(transfer_path)
+        write_manifest(manifest_path, manifest)
     print(json.dumps({"mode": args.mode, "fixture_event_date": fixture_event_date,
                       "stats": summary, "candidates_csv": str(candidates_path),
-                      "candidates_csv_sha256": candidates_sha}, indent=2, sort_keys=True))
+                      "candidates_csv_sha256": candidates_sha,
+                      "transfer_manifest": str(transfer_path) if transfer_path else None},
+                     indent=2, sort_keys=True))
     return 0
 
 

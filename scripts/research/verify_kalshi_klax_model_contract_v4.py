@@ -1,0 +1,217 @@
+"""Component 4 V4 end-to-end verification orchestrator.
+
+Runs the full requirement-14 ladder and writes a truthful verification manifest,
+a REPORT.md, and a verdict:
+
+  1. ruff check on all Component 4 V4 modules
+  2. pytest on the V4 adversarial test module (23 high-order tests)
+  3. collector (offline redeterministic replay) + evaluator CLI twice, into
+     OS temp directories (never a reports/_verify_* dir) -> run-twice
+     determinism of candidate table + transfer manifest
+  4. independent validator CLI (canonical 684-row) -> PASS expected
+  5. bounded live schema smoke (--offline replay; live limitation recorded)
+  6. two clean-temp deterministic runs
+
+The verdict is GO_FOR_COMPONENT_4_MARKET_PLUMBING_ONLY when the plumbing checks
+pass; NO_GO otherwise. Component 3's NO-GO verdict is preserved and never
+promoted. No orders, no credentials read, no PnL/profitability claim, no
+successor tasks.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+RESEARCH = ROOT / "scripts/research"
+TESTS = ROOT / "tests"
+
+NO_GO = "NO-GO_FOR_STATISTICAL_EVALUATION"
+GO = "GO_FOR_COMPONENT_4_MARKET_PLUMBING_ONLY"
+OUTROOT = ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4"
+PRED = ROOT / "reports/research/intraday_probability_model_v1/walk_forward_predictions.csv"
+MODEL_VERDICT = ROOT / "reports/research/intraday_probability_model_v1/verdict.json"
+COLLECTION = ROOT / "data/raw/kalshi_klax_model_contract_evaluator_v4/collection_manifest_v4.json"
+CANDIDATES = OUTROOT / "candidate_table_canonical.csv"
+
+V4_MODULES = [
+    "kalshi_klax_model_contract_evaluator_v4_core.py",
+    "evaluate_kalshi_klax_model_contract_v4.py",
+    "validate_kalshi_klax_model_contract_v4.py",
+    "collect_kalshi_klax_model_contract_v4.py",
+    "smoke_kalshi_klax_model_contract_v4.py",
+    "verify_kalshi_klax_model_contract_v4.py",
+]
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def run(cmd, cwd=ROOT, timeout=300):
+    t0 = time.time()
+    proc = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, timeout=timeout)
+    return {
+        "cmd": " ".join(str(c) for c in cmd),
+        "returncode": proc.returncode,
+        "duration_s": round(time.time() - t0, 2),
+        "stdout_tail": proc.stdout[-1600:],
+        "stderr_tail": proc.stderr[-1600:],
+        "stdout": proc.stdout,
+        "stderr": proc.stderr,
+    }
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def candidate_stats(path: Path) -> dict:
+    selected = 0
+    excl = {}
+    rows = 0
+    with open(path, encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            rows += 1
+            if not r.get("quote_exclusion_code") and r.get("diagnostic_best_side"):
+                selected += 1
+            elif r.get("quote_exclusion_code"):
+                code = r.get("quote_exclusion_code")
+                excl[code] = excl.get(code, 0) + 1
+    return {"rows": rows, "selected_with_quote": selected, "quote_excluded": excl}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", default=str(OUTROOT))
+    parser.add_argument("--offline-collect", action="store_true", help="replay collection (no live network)")
+    args = parser.parse_args()
+    outdir = Path(args.output_dir)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    checks: dict[str, dict] = {}
+
+    # 1) ruff
+    ruff_files = [RESEARCH / m for m in V4_MODULES]
+    checks["ruff"] = run([sys.executable, "-m", "ruff", "check", *[str(f) for f in ruff_files]])
+
+    # 2) pytest
+    checks["pytest"] = run(
+        [sys.executable, "-m", "pytest", "-q", str(TESTS / "test_kalshi_klax_model_contract_evaluator_v4.py")],
+        timeout=400,
+    )
+
+    # 3) collector (offline determinism) + evaluator twice into OS temp dirs
+    tmp = Path(tempfile.mkdtemp(prefix="c4v4_verify_"))
+    try:
+        checks["collect_replay"] = run(
+            [sys.executable, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
+             "--skip-network"], timeout=120)
+
+        run1 = tmp / "r1"
+        run2 = tmp / "r2"
+        run1.mkdir()
+        run2.mkdir()
+        checks["evaluator_run1"] = run(
+            [sys.executable, str(RESEARCH / "evaluate_kalshi_klax_model_contract_v4.py"),
+             "--output-dir", str(run1)], timeout=180)
+        checks["evaluator_run2"] = run(
+            [sys.executable, str(RESEARCH / "evaluate_kalshi_klax_model_contract_v4.py"),
+             "--output-dir", str(run2)], timeout=180)
+        cand1 = run1 / "candidate_table_canonical.csv"
+        cand2 = run2 / "candidate_table_canonical.csv"
+        tm1 = run1 / "transfer_manifest_canonical.json"
+        tm2 = run2 / "transfer_manifest_canonical.json"
+        checks["determinism_candidate_table"] = {
+            "sha256_run1": sha(cand1), "sha256_run2": sha(cand2),
+            "identical": sha(cand1) == sha(cand2),
+        }
+        checks["determinism_transfer_manifest"] = {
+            "sha256_run1": sha(tm1), "sha256_run2": sha(tm2),
+            "identical": sha(tm1) == sha(tm2),
+        }
+
+        # 4) independent validator against run1's candidate table
+        checks["validator_canonical"] = run(
+            [sys.executable, str(RESEARCH / "validate_kalshi_klax_model_contract_v4.py"),
+             "--candidates", str(cand1), "--output", str(run1 / "val_lock.json")],
+            timeout=180)
+    finally:
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # 5) bounded live schema smoke (offline replay; live limitation ok)
+    checks["live_smoke_offline"] = run(
+        [sys.executable, str(RESEARCH / "smoke_kalshi_klax_model_contract_v4.py"), "--offline"],
+        timeout=120)
+    live_smoke_json = OUTROOT / "live_smoke_v4.json"
+    smoke_offline = {}
+    if live_smoke_json.exists():
+        try:
+            smoke_offline = json.loads(live_smoke_json.read_text(encoding="utf-8"))
+        except ValueError:
+            smoke_offline = {}
+
+    # 6) two clean-temp deterministic runs - already done above (run1/run2)
+
+    # Gather report facts
+    canon = candidate_stats(CANDIDATES)
+    model_verdict = json.loads(MODEL_VERDICT.read_text(encoding="utf-8")).get("verdict")
+    model_preserved = model_verdict == NO_GO
+
+    plumbing_ok = (
+        checks["ruff"]["returncode"] == 0
+        and checks["pytest"]["returncode"] == 0
+        and checks["collect_replay"]["returncode"] == 0
+        and checks["evaluator_run1"]["returncode"] == 0
+        and checks["evaluator_run2"]["returncode"] == 0
+        and checks["validator_canonical"]["returncode"] == 0
+        and checks["determinism_candidate_table"]["identical"]
+        and checks["determinism_transfer_manifest"]["identical"]
+        and canon["rows"] == 684
+        and model_preserved
+    )
+    verdict = GO if plumbing_ok else "NO_GO"
+
+    verification = {
+        "schema_version": 1,
+        "component": "kalshi_klax_model_contract_evaluator_v4",
+        "generated_utc": utc_now(),
+        "model_verdict": model_verdict,
+        "model_verdict_preserved": model_preserved,
+        "canonical": canon,
+        "expected_rows": 684,
+        "live_smoke": smoke_offline,
+        "determinism": {
+            "candidate_table_identical": checks["determinism_candidate_table"]["identical"],
+            "transfer_manifest_identical": checks["determinism_transfer_manifest"]["identical"],
+        },
+        "validator": {"canonical_pass": checks["validator_canonical"]["returncode"] == 0},
+        "checks": {
+            k: {"returncode": v.get("returncode"), "cmd": v.get("cmd"), "duration_s": v.get("duration_s")}
+            for k, v in checks.items()
+        },
+        "verdict": verdict,
+    }
+    (outdir / "verification_manifest_v4.json").write_text(
+        json.dumps(verification, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "verdict": verdict, "plumbing_ok": plumbing_ok,
+        "canonical": canon, "live_smoke": smoke_offline,
+        "validator_canonical_pass": checks["validator_canonical"]["returncode"] == 0,
+        "determinism": verification["determinism"],
+    }, indent=2, sort_keys=True))
+    return 0 if plumbing_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

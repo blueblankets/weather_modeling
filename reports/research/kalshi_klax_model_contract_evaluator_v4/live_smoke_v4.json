@@ -1,0 +1,9 @@
+{
+  "candles_parsed": 0,
+  "offline": true,
+  "offline_candle_chunks": 3,
+  "offline_candles": 238,
+  "offline_test_market": "KXHIGHLAX-26JUN18-T66",
+  "order_placed": false,
+  "schema_parses": 1
+}

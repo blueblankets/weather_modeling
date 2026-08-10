@@ -535,7 +535,10 @@ def main() -> int:
 
     config_sha = file_sha256(Path(args.config))
     evaluator_program_sha = file_sha256(Path(__file__))
-    generated_utc = utc_now()
+    # Use the collection's captured generated_utc so the transfer manifest is
+    # byte-identical across evaluator re-runs (deterministic content-signed
+    # outer hash; the collection timestamp is the stable data-capture time).
+    generated_utc = collection.get("generated_utc") or utc_now()
     tm_path = outdir / "transfer_manifest_canonical.json"
     write_transfer_manifest(raw_root, collection, pred_sha, program_hashes,
                             config_sha, evaluator_program_sha, tm_path, generated_utc)

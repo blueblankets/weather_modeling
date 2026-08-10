@@ -347,9 +347,21 @@ def _close(a: float, b: float, tol: float) -> bool:
 
 
 def _compare_fitted_calibration(
-    refit: dict[str, Any], stored: dict[str, Any], errors: list[str], fold_id: Any
+    refit: dict[str, Any],
+    stored: dict[str, Any],
+    errors: list[str],
+    fold_id: Any,
+    n_cal_samples: int,
 ) -> None:
     n_t = len(refit["fallback_used"])
+    # n_cal_samples must equal the number of calibration-fold decisions used
+    sto_n = stored.get("n_cal_samples")
+    if sto_n is None:
+        errors.append(f"fold {fold_id}: calibration missing n_cal_samples")
+    elif int(sto_n) != n_cal_samples:
+        errors.append(
+            f"fold {fold_id}: calibration n_cal_samples {sto_n} != derived {n_cal_samples}"
+        )
     if n_t != len(stored.get("fallback_to_identity_per_threshold", [])):
         errors.append(
             f"fold {fold_id}: calibration threshold count {n_t} != stored "
@@ -651,7 +663,7 @@ def run_validation(config_path: Path, panel_path: Path, out_dir: Path) -> dict[s
             dtype=float,
         )
         refit = refit_calibration(S_ca_raw, y_ca, threshold_fs)
-        _compare_fitted_calibration(refit, cal_state, errors, fid)
+        _compare_fitted_calibration(refit, cal_state, errors, fid, n_cal_samples=len(ca_records))
 
         # final test survival from validator's refit calibration
         S_te = apply_calibration(S_te_raw, refit)

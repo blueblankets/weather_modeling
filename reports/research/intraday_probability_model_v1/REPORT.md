@@ -21,7 +21,7 @@ because the accepted panel has only five independent event dates.
 
 ---
 
-## 1. Honest scope
+## 1. Honest scope (fail-closed)
 
 The accepted (generation-4) panel covers **5 event dates** (2026-06-15..19) with
 **285 decision times** × 3 materialized thresholds = 855 rows. Each of the five
@@ -31,10 +31,21 @@ samples. Effective independent sample size is the **5 event dates**.
 
 Observed daily-max proxy (`label_max_temp_f`) per date: 71, 70, 71, 70, 71. So
 at every threshold except 71 the label is constant across the whole sample;
-only `t71` shows variance (three dates ≥71, two <71). The honest gate therefore
-requires **at least 6 unique event dates AND label variance** for statistical
-evaluation; with 5 dates the truthful verdict is
-`NO-GO_FOR_STATISTICAL_EVALUATION`.
+only `t71` shows variance (three dates ≥71, two <71).
+
+**Scope gate (fail-closed).** The config sets
+`scope_guardrails.current_scope_forces_no_go = true` and
+`requires_historical_panel_acceptance = true`. This V1 config is a five-day
+**mechanics smoke only**: a genuine statistical evaluation would require a much
+larger historical panel with label variance exposed across disjoint
+train/cal/test splits, which is out of scope for Component 3. The pipeline and
+the independent validator therefore **force the verdict to
+`NO-GO_FOR_STATISTICAL_EVALUATION` for ANY run of this config, regardless of the
+number of dates present** — a future date appended to this smoke can never
+silently flip the verdict to GO. The trainer and validator both check the same
+`current_scope_forces_no_go`/`requires_historical_panel_acceptance` flags and
+refuse any GO verdict. (A later historical-model config with
+`current_scope_forces_no_go: false` will define the real statistical gates.)
 
 **Label publication constraint** (uncertified, acknowledged in the panel
 config): each date's label is assumed available two days after the event
@@ -61,12 +72,14 @@ SHA-256 to the config's `panel_contract`:
 | Panel validation result | `dc9b9116…78c21ef` | `status == PASS`, `error_count == 0`, `row_count == 855` |
 | Panel validator lock (generation 4) | `ad5e83b5…6e4ba1` | `repair_generation == 4`, validator_program/config hashes present |
 
-The same fail-closed gate is re-derived independently inside the validator
-(`validate_intraday_probability_model_v1.py`). Mismatch of any bound hash, a
-missing/non-PASS validation or manifest status, wrong row/decision/date counts,
-duplicate `(station, event_local_date, decision_time_utc, threshold_f)` keys, or
-any mutation of the bound evidence refuses the run (adversarial tests prove
-each).
+The `model_manifest.json` binds the **actual panel CSV passed to the run** (the
+trainer threads the CLI `--panel` path through `run_pipeline`; it never silently
+binds `DEFAULT_PANEL`). The same fail-closed gate is re-derived independently
+inside the validator (`validate_intraday_probability_model_v1.py`). Mismatch of
+any bound hash, a missing/non-PASS validation or manifest status, wrong
+row/decision/date counts, duplicate `(station, event_local_date,
+decision_time_utc, threshold_f)` keys, or any mutation of the bound evidence
+refuses the run (adversarial tests prove each).
 
 ---
 
@@ -98,7 +111,10 @@ fold overlapping or non-chronological is refused.
 * **Preprocessing** is fitted **inside each training fold only**: the
   standardization mean/std and median-imputation constants are computed from
   that fold's training rows and applied with the stored transform to the
-  calibration and test rows. No calibration/test statistic enters the fit.
+  calibration and test rows. No calibration/test statistic enters the fit. The
+  fold manifest stores the fitted per-feature mean/std/median **and** the fitted
+  model `beta`/`bias`, so the validator can recompute the transform and the raw
+  model probabilities independently.
 * **Features** (weather + observation only, from the config allowlist):
   `consensus_remaining_max_f`, `gefs_mean_max_f`, `max_temp_so_far_f`,
   `current_temp_f`, `near_max_count_1f`, `solar_elevation_deg`,
@@ -119,10 +135,13 @@ fold overlapping or non-chronological is refused.
   **bracket probabilities that sum exactly to one**. Deterministic (no
   minibatch shuffling; seed tracked in config). No flexible learner.
 * **Calibration** — an isotonic (PAV) calibrator is fitted **on the
-  calibration fold only** and applied **to the test fold only**. Because the
-  accepted sample's labels are nearly degenerate, the calibrator reports an
-  explicit **identity fallback** (documented per fold in the fold manifest) —
-  it does not invent a spurious recalibration.
+  calibration fold only** and applied **to the test fold only**. The fold
+  manifest stores the **full fitted calibration state** (per-threshold PAV
+  centers/values, the identity-fallback flag per threshold, and the number of
+  calibration samples) so the validator can re-fit it independently. Because
+  the accepted sample's labels are nearly degenerate, the calibrator reports an
+  explicit **identity fallback** for every threshold in this sample — it does
+  not invent a spurious recalibration.
 
 On the accepted sample the model honestly collapses toward the climatological
 optimum: it concentrates bracket mass in the `[70,75)°F` region consistent with
@@ -132,21 +151,58 @@ dependence.
 
 ---
 
-## 5. Output distribution invariant
+## 5. Output distribution invariant and independent recomputation
 
 Every one of the 114 held-out decision rows carries a valid distribution:
 
 * survival probabilities lie in `[0,1]` and are monotone non-increasing in
   threshold (0 violations);
 * the 72 bracket probabilities `{<40, [40,41), …, [109,110), ≥110}` sum to
-  **1.0** (validator reports `n_bracket_sum_broken=0`), each non-negative;
+  **1.0**, each non-negative;
+* `bracket_probs_sum` equals **both** 1.0 **and** the recomputed sum of the
+  bracket probability columns on every row (validator reports
+  `n_bracket_sum_violation = 0`);
 * metrics are computed **by held-out event date** (see §7).
+
+**Independent recomputation (not hash-bound).** The validator — which does
+**not import** the trainer — recomputes, from the accepted panel and the bound
+stored model state:
+
+* the **exact expected prediction key set** `(fold_id, station,
+  event_local_date, decision_time_utc)` derived from the panel and the
+  configured folds, and requires the predictions CSV keys to equal it exactly
+  (no duplicates, no omissions, no reassigned decisions, exact row count, exact
+  fold/date assignment);
+* every `y_ge_*` label from the accepted panel's `label_max_temp_f`;
+* the **train-only climatology** baseline per fold/threshold and the
+  **deterministic consensus** baseline from each test decision's
+  `consensus_remaining_max_f`;
+* the **preprocessing statistics** (median/mean/std) from the train-date rows
+  only, compared to the stored state;
+* the **raw model survival** from the panel's feature values plus the stored
+  `beta`/`bias`, then a **re-fit of calibration** from the calibration dates
+  only using a *local* PAV implementation, compared to the stored calibration
+  state (centers/values/fallback/n_cal_samples);
+* and finally the **test survival and bracket probabilities**, compared to every
+  `s_proba_ge_*` and `prob_bracket_*` value in the CSV.
+
+Result: `n_proba_reconstruct_mismatch = 0`, `n_y_ge_mismatch = 0`,
+`n_baseline_clim_mismatch = 0`, `n_baseline_cons_mismatch = 0`,
+`n_bracket_reconstruct_mismatch = 0`, `n_bracket_sum_violation = 0`,
+`prediction_keys_exact = true`.
+
+**Model-manifest SHA-256 bindings.** The model manifest carries exact SHA-256 of
+its four sibling artifacts — the predictions CSV, the fold manifests JSON, the
+metrics JSON, and the verdict JSON — because the trainer writes all four
+*before* the manifest (ordering permits). The validator verifies each binding
+against the live file bytes; a tampered artifact with a stale binding is
+rejected on the hash mismatch (adversarial test).
 
 ---
 
 ## 6. Exact commands (run from `E:\Projects\kalshi_weather_agent_loops`)
 
-Adversarial tests (14 passed):
+Adversarial + determinism tests (27 passed):
 
 ```
 .\.venv\Scripts\python.exe -m pytest tests/test_intraday_probability_walkforward_v1.py -q
@@ -179,8 +235,11 @@ Ruff (clean):
     tests/test_intraday_probability_walkforward_v1.py
 ```
 
-Deterministic rerun: predictions / fold manifests / metrics are byte-identical
-across two independent runs (`cmp -s` verified).
+Determinism: two independent runs from clean temp dirs produce **byte-identical**
+`walk_forward_predictions.csv`, `fold_manifests.json`,
+`metrics_by_event_date.json`, and `verdict.json`, and a `model_manifest.json`
+that is byte-identical after excluding the single wall-clock field
+`created_at_utc`.
 
 ---
 
@@ -189,7 +248,7 @@ across two independent runs (`cmp -s` verified).
 Reported for pipeline demonstration only — **not** statistical evidence.
 
 | test date | fold | decisions | Brier S(65) | ECE S(65) | Brier S(70) | ECE S(70) | Brier S(75) | ECE S(75) | bracket Brier |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2026-06-18 | 1 | 57 | 2e-06 | 1.5e-03 | 3.33e-02 | 1.82e-01 | 8.6e-04 | 2.93e-02 | 0.7737 |
 | 2026-06-19 | 2 | 57 | 6e-06 | 2.5e-03 | 7.39e-02 | 2.72e-01 | 3.1e-04 | 1.77e-02 | 0.7034 |
 
@@ -208,78 +267,126 @@ fit/computed on training and applied to test only, and are reported as
 
 ## 8. Tests and adversarial coverage
 
-`tests/test_intraday_probability_walkforward_v1.py` — **14 tests**:
+`tests/test_intraday_probability_walkforward_v1.py` — **27 tests**, split into
+synthetic trainer unit tests and **production-path** trainer-CLI + independent
+validator tests whose mutations refresh the relevant outer SHA-256 binding so
+the validator fails on the *semantic* violation, not on a hash mismatch.
 
+Synthetic unit tests:
 1. leakage gate forbids the label / forbidden features as inputs;
 2. walk-forward splits strictly causal, disjoint, expanding;
 3. monotone survival is monotone and brackets sum to one;
 4. PAV isotonic correctness on a known sequence;
 5. calibration identity fallback on degenerate labels;
-6. pipeline emits GO with label variance on ≥6 dates, and NO-GO when constant;
-7. panel gate refuses on a tampered pinned hash;
-8. panel gate fails closed on missing/non-PASS / mutated generation-4 evidence;
-9. **unavailable label** refuses the pipeline;
-10. **fold overlap / non-chronology** refuses the pipeline;
-11. **inconsistent repeated threshold rows** (differing feature value) fails;
-12. **invalid probability/bracket output** (bracket-sum != 1) fails the
-    independent validator;
-13. end-to-end determinism (byte-identical predictions on two runs);
-14. subprocess train+validate on the real panel (both exit 0, verdict NO-GO).
+6. pipeline emits GO with label variance on ≥6 dates (no scope gate), and NO-GO
+   when constant;
+7. scope gate `current_scope_forces_no_go=true` forces NO-GO even with ≥6 dates;
+8. panel gate refuses on a tampered pinned hash;
+9. panel gate fails closed on missing/non-PASS / mutated generation-4 evidence;
+10. **unavailable label** refuses the pipeline;
+11. **fold overlap / non-chronology** refuses the pipeline;
+12. **inconsistent repeated threshold rows** (differing feature value) fails.
 
-Result: **14 passed**. Fail-nonzero on adversarial tampering (a tampered
-bracket probability makes the independent validator exit 1 with
-`n_bracket_sum_broken ≥ 1`).
+Production-path adversarial + determinism tests (real trainer + real validator):
+13. real end-to-end smoke: trainer + independent validator PASS, verdict NO-GO;
+14. **duplicate prediction key** rejected;
+15. **missing prediction key** rejected;
+16. **swapped prediction key** rejected;
+17. **wrong `y_ge_*` label** rejected (`n_y_ge_mismatch ≥ 1`);
+18. **wrong train-only climatology** rejected (`n_baseline_clim_mismatch ≥ 1`);
+19. **wrong consensus baseline** rejected (`n_baseline_cons_mismatch ≥ 1`);
+20. **wrong preprocessor state** rejected (train mean mismatch);
+21. **wrong calibration state** rejected (PAV value / n_cal_samples mismatch);
+22. **wrong final probability** rejected (`n_proba_reconstruct_mismatch ≥ 1`);
+23. **valid-looking monotone distribution NOT produced by the bound model state**
+    rejected while remaining monotone (`n_monotone_broken == 0`,
+    `n_proba_reconstruct_mismatch ≥ 1`);
+24. **all-rows valid monotone substitution** rejected globally;
+25. **wrong `bracket_probs_sum`** rejected (`n_bracket_sum_violation ≥ 1`);
+26. **output-artifact SHA-256 hash mutation** rejected (binding mismatch);
+27. run-twice **determinism** proof (opaque artifacts byte-identical).
+
+Result: **27 passed**. Fail-nonzero on adversarial tampering.
 
 ---
 
 ## 9. Hashes
 
-Locked before final evidence (`validator_lock_v1.json`, repair generation 3;
+Locked before final evidence (`validator_lock_v1.json`, repair generation 4;
 the bound generation-4 lock belongs to the Component 2 panel):
 
 | Program / config | SHA-256 |
 |---|---|
-| trainer `train_intraday_probability_model_v1.py` | `4dcc41c597babf15b0e0fcff055de3ae050e5d1780686024c906fef7da2812bd` |
-| validator `validate_intraday_probability_model_v1.py` | `efa5e0a34b276b1494b383c0788688093238b74f39e80a71cc68919493de8f63` |
-| validator config `intraday_probability_model_v1.json` | `7982ef5d1e8ad7a47b88ac0d51b36abda5bd8e42c46cb6ed039e406e4b92f463` |
-| validator test `test_intraday_probability_walkforward_v1.py` | `2bdb8428a3948c917aac97b8bc0a7fdaf8c369202fc0002df65932848af64c8f` |
+| trainer `train_intraday_probability_model_v1.py` | `d0cc3b94dd98dd63ab9f445747ded2cb6bd1dece6add18807394504bf79be8b7` |
+| validator `validate_intraday_probability_model_v1.py` | `aa6d564626267ff625ba6bb1b9adb019ef0901d49ba01111397f2d30dfbcd7d6` |
+| validator config `intraday_probability_model_v1.json` | `7a6f6a047619fbf563b533427d9efbd7ca929e52c0641fe376db924a1c2e6f29` |
+| validator test `test_intraday_probability_walkforward_v1.py` | `f423ba2dc308f83238f8b022e6f73c060df09f55e9302e6bec187eddb3c80af7` |
 
-Generated artifacts (current bytes; the trainer embeds its own `program_raw_sha256`
-and `config_canonical_sha256` in `model_manifest.json`):
+Generated artifacts (current bytes; the trainer embeds its own
+`program_raw_sha256` and `config_canonical_sha256` and the SHA-256 of its four
+sibling artifacts in `model_manifest.json`):
 
 | Artifact | SHA-256 |
 |---|---|
-| `walk_forward_predictions.csv` | `766619405f505e836bf7a38dca5c4108c9a6228b4f1bd89a2a931d9baf930b4b` |
-| `fold_manifests.json` | `47c7717aac23c86a5f03750de0f9fa14ecb54d2564e2ababa1f814e51dbbc516` |
-| `metrics_by_event_date.json` | `8cc86c77815e3d3ce93fbc0356d6f2eb971e2f7dc8ce4fbfcc5d290a984be9cb` |
-| `model_manifest.json` | `dbf894a95684529e4348db1c32dd7ff6656303a871ed2a2a454999b02ca83161` |
-| `verdict.json` | `afb502bf2e8c4b5f130603131ae71296021531b3555ebf66a62bebb6d8e3d6e5` |
-| `validator_lock_v1.json` | `63cb20f2adde4ad3c169da6e45d9029487c4bdf8adaadfb8dca3f533363aac94` |
-| `validation_result_v1.json` | `e23d734e5378b88e986304a725f1076b62e9afe63ba88dc7976797979c88f111` |
+| `walk_forward_predictions.csv` | `c6de6b540cc185cbc4ee8af044ec48ab7cd39ecac489fcf9aea4da053ac7d359` |
+| `fold_manifests.json` | `4385c06d1756cafe8aebb6231c68356e33dcacdc950090d41e19ea28886f01f6` |
+| `metrics_by_event_date.json` | `fc4963a4c5d5ab3c8f8e466f5cba08844299806863b7d0d4540bc38692ec4808` |
+| `model_manifest.json` | `d9214602e49e9fcca8aaae520e3e25d91a89c0921e1e5db012708ea5d7af260c` |
+| `verdict.json` | `6b4d40acb0aff2291491f1bfc5ae86623582098b58b71685573646f495e6f4ea` |
+| `validator_lock_v1.json` | `dff8f0a32bf387b6b17f813d9c6af5d3f8cef3dc154805b44a0787c23b875a80` |
+| `validation_result_v1.json` | `d2a861640d16a6644a41d9d533e281e0196160a3148e9a7b519fc15ee0d4163a` |
 
 Out-of-sample predictions CSV is **byte-identical** across repeated runs
-(determinism verified live with `cmp -s`).
+(determinism verified live with two clean-directory runs).
 
 ---
 
 ## 10. Independent validator
 
 `scripts/research/validate_intraday_probability_model_v1.py` is
-standard-library-only and **does not import** the trainer. It independently
-re-derives and re-checks: the fail-closed generation-4 panel gate, split
-disjointness/causality/holdout-once/label-availability, deduplication and
-repeated-threshold-row consistency, leak-free features, survival monotonicity,
-bracket-sum-to-one, non-negative brackets, calibration/preprocessing separation,
-effective-sample-size reporting, the verdict gate, metrics by event date,
-program-hash presence, and lock integrity. Result:
+standard-library-only (plus numpy) and **does not import** the trainer. It
+independently re-derives and re-checks:
+
+* the fail-closed generation-4 panel gate;
+* the **exact prediction-key set** from the panel + configured folds;
+* split disjointness/causality/holdout-once/label-availability;
+* deduplication and repeated-threshold-row consistency;
+* leak-free features; survival monotonicity; bracket-sum-to-one;
+  `bracket_probs_sum` equal to both 1.0 and the recomputed bracket-column sum;
+  non-negative brackets;
+* **recomputed** `y_ge_*` labels, train-only climatology, and consensus baseline
+  (finding 2);
+* **recomputed** preprocessing statistics, raw survival, and a local-PAV
+  calibration re-fit (finding 3);
+* the model-manifest **SHA-256 bindings** of the four sibling artifacts
+  (finding 4);
+* effective-sample-size reporting, the verdict gate, and the fail-closed scope
+  gate (finding 6); metrics by event date; program-hash presence; and lock
+  integrity.
+
+Result:
 
 ```
 reports/research/intraday_probability_model_v1/validation_result_v1.json
 status: PASS   error_count: 0   lock_status: checked
 row_count: 114   unique_event_dates: 5   n_decision_states: 285
+prediction_keys_exact: true
+n_proba_reconstruct_mismatch: 0   n_y_ge_mismatch: 0
+n_baseline_clim_mismatch: 0       n_baseline_cons_mismatch: 0
+n_bracket_reconstruct_mismatch: 0 n_bracket_sum_violation: 0
 unique_held_out_dates: [2026-06-18, 2026-06-19]
-n_monotone_broken: 0   n_bracket_sum_broken: 0
 ```
+
+**Validation limitation (stated honestly).** The validator reconstructs the raw
+model probabilities from the *bound stored* `beta`/`bias` and independently
+re-fits the calibration; it does **not** re-run the trainer's gradient-descent
+optimizer, so it does not independently *prove* the coefficient fit. Its
+calibration/model-fit claim is therefore limited to: *"the emitted predictions
+are exactly those produced by the bound stored model state, and the
+preprocessing statistics and calibration fit are independently re-derived."* It
+does not claim to have independently re-derived the coefficients. The model-fit
+verification is thus **reconstruction-against-bound-state**, not
+**independent-optimizer-refit**.
 
 ---
 
@@ -293,6 +400,8 @@ n_monotone_broken: 0   n_bracket_sum_broken: 0
 - Source adapter / causal panel / Kalshi evaluator / gradient files untouched.
 - The five-day sample is treated **only** as an end-to-end smoke; no
   statistical or profitability claim is made.
+- `current_scope_forces_no_go: true` makes the NO-GO verdict **fail-closed**:
+  it cannot be silently flipped by appending dates.
 - `no_commit`/`no_push` guardrails are corrected to `false`: this repair commits
   and pushes each milestone on `codex/t24-native-audit` per the accepting task.
 
@@ -308,11 +417,16 @@ conditional probability model, and the honest verdict is not to claim one. The
 walk-forward probability pipeline is nevertheless **proven end-to-end**: it
 refuses unless the generation-4 panel gate passes; builds only the strictly
 causal, disjoint, label-available folds (2, holding out 06-18 and 06-19, with a
-third fold on 06-17 rejected for label leak); fits all preprocessing/model
-inside each training fold; calibrates only on the calibration fold; predicts a
-valid calibrated distribution (monotone, brackets summing to one) on each of the
-114 held-out decisions; collapses repeated threshold rows with an identity
-check; checks leakage, deduplication and determinism; fails nonzero on
-tampering; is covered by 14 adversarial/determinism tests and clean Ruff; and is
-pinned by a locked independent validator (PASS, 0 errors). **No statistical or
-profitability claim is attached to these numbers.**
+third fold on 06-17 rejected for label leak); binds the actual panel CSV; fits
+all preprocessing/model inside each training fold; calibrates only on the
+calibration fold; predicts a valid calibrated distribution (monotone, brackets
+summing to one, `bracket_probs_sum` consistent) on each of the 114 held-out
+decisions; stores deterministic model+calibration state in the fold manifests;
+collapses repeated threshold rows with an identity check; checks leakage,
+deduplication, exact prediction-key equality, and determinism; its four output
+artifacts are SHA-256-bound in the model manifest; the verdict is pinned
+fail-closed by the scope gate; it fails nonzero on tampering; is covered by 27
+adversarial/determinism tests and clean Ruff; and is validated by a locked
+independent validator that recomputes every label, baseline, preprocessing
+statistic, raw survival, and calibration fit (PASS, 0 errors). **No statistical
+or profitability claim is attached to these numbers.**

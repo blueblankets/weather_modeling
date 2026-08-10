@@ -82,12 +82,8 @@
       "t110": true
     },
     "label_variance_present": true,
-    "varying_threshold_count": 1
-  },
-  "artifacts": {
-    "predictions_csv": "reports\\research\\intraday_probability_model_v1\\walk_forward_predictions.csv",
-    "fold_manifests_json": "reports\\research\\intraday_probability_model_v1\\fold_manifests.json",
-    "metrics_json": "reports\\research\\intraday_probability_model_v1\\metrics_by_event_date.json",
-    "model_manifest_json": "reports\\research\\intraday_probability_model_v1\\model_manifest.json"
+    "varying_threshold_count": 1,
+    "current_scope_forces_no_go": true,
+    "requires_historical_panel_acceptance": true
   }
 }

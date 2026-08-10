@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "model_id": "intraday_probability_model_v1",
-  "locked_at_utc": "2026-08-10T05:00:00Z",
-  "repair_generation": 3,
+  "locked_at_utc": "2026-08-09T23:30:00Z",
+  "repair_generation": 4,
   "validator_program": "scripts/research/validate_intraday_probability_model_v1.py",
-  "validator_program_sha256": "efa5e0a34b276b1494b383c0788688093238b74f39e80a71cc68919493de8f63",
+  "validator_program_sha256": "aa6d564626267ff625ba6bb1b9adb019ef0901d49ba01111397f2d30dfbcd7d6",
   "validator_config": "configs/intraday_probability_model_v1.json",
-  "validator_config_sha256": "7982ef5d1e8ad7a47b88ac0d51b36abda5bd8e42c46cb6ed039e406e4b92f463",
+  "validator_config_sha256": "7a6f6a047619fbf563b533427d9efbd7ca929e52c0641fe376db924a1c2e6f29",
   "validator_test": "tests/test_intraday_probability_walkforward_v1.py",
-  "validator_test_sha256": "2bdb8428a3948c917aac97b8bc0a7fdaf8c369202fc0002df65932848af64c8f",
+  "validator_test_sha256": "f423ba2dc308f83238f8b022e6f73c060df09f55e9302e6bec187eddb3c80af7",
   "train_program": "scripts/research/train_intraday_probability_model_v1.py",
-  "train_program_sha256": "4dcc41c597babf15b0e0fcff055de3ae050e5d1780686024c906fef7da2812bd",
-  "note": "Repair generation 3. Bound directly to the accepted KLAX causal panel generation-4 evidence (panel CSV 4fc354b4..., manifest, validation_result, and generation-4 validator lock) configured in intraday_probability_model_v1.json. Two valid strictly-causal disjoint folds hold out 2026-06-18 and 2026-06-19; the 2026-06-17 third-fold variant is rejected because 2026-06-16's label is not published before 2026-06-17's earliest decision. Verdict is NO-GO_FOR_STATISTICAL_EVALUATION. Any content change to validator/config/test/train invalidates this lock."
+  "train_program_sha256": "d0cc3b94dd98dd63ab9f445747ded2cb6bd1dece6add18807394504bf79be8b7",
+  "note": "Repair generation 4. Bound directly to the accepted KLAX causal panel generation-4 evidence (panel CSV 4fc354b4..., manifest, validation_result, generation-4 validator lock) configured in intraday_probability_model_v1.json. Two strictly-causal disjoint folds hold out 2026-06-18 and 2026-06-19; the 2026-06-17 variant is rejected for label leak. The independent validator recomputes every label, baseline, preprocessing stat, raw survival, and calibration fit from the accepted panel and the bound stored model state (it does NOT re-run the trainer optimizer). Verdict is NO-GO_FOR_STATISTICAL_EVALUATION enforced fail-closed by current_scope_forces_no_go. Any content change to validator/config/test/train invalidates this lock."
 }

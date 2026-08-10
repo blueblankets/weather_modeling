@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "model_id": "intraday_probability_model_v1",
-  "created_at_utc": "2026-08-10T04:09:50Z",
-  "config_canonical_sha256": "9745c39f43ec45a357b2d938756cf79ff0ddcbd06146b989589d4cf76c6ff2e7",
-  "program_raw_sha256": "4dcc41c597babf15b0e0fcff055de3ae050e5d1780686024c906fef7da2812bd",
+  "created_at_utc": "2026-08-10T04:52:59Z",
+  "config_canonical_sha256": "341fa87a2318886730589ab2438f5c0e855c529996b2d85a5623d9cf3bb09377",
+  "program_raw_sha256": "d0cc3b94dd98dd63ab9f445747ded2cb6bd1dece6add18807394504bf79be8b7",
   "panel_csv_sha256": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
   "n_event_dates": 5,
   "event_dates": [
@@ -133,7 +133,20 @@
       "t110": true
     },
     "label_variance_present": true,
-    "varying_threshold_count": 1
+    "varying_threshold_count": 1,
+    "current_scope_forces_no_go": true,
+    "requires_historical_panel_acceptance": true
+  },
+  "sha256_bindings": {
+    "predictions_csv": "c6de6b540cc185cbc4ee8af044ec48ab7cd39ecac489fcf9aea4da053ac7d359",
+    "fold_manifests_json": "4385c06d1756cafe8aebb6231c68356e33dcacdc950090d41e19ea28886f01f6",
+    "metrics_json": "fc4963a4c5d5ab3c8f8e466f5cba08844299806863b7d0d4540bc38692ec4808",
+    "verdict_json": "6b4d40acb0aff2291491f1bfc5ae86623582098b58b71685573646f495e6f4ea"
+  },
+  "scope_guardrails": {
+    "current_scope_forces_no_go": true,
+    "requires_historical_panel_acceptance": true,
+    "no_go_reason": "The five-day V1 sample (5 independent event dates, 2 held-out dates) is an end-to-end mechanics smoke only. A genuine statistical evaluation requires a much larger historical panel with label variance exposed across disjoint train/cal/test splits; that is out of scope for Component 3. `current_scope_forces_no_go` fail-closed: the pipeline MUST emit NO-GO_FOR_STATISTICAL_EVALUATION for any run of this V1 config regardless of the number of dates present, so a future date appended to this smoke cannot silently flip the verdict to GO."
   },
   "repeated_measure_warning": "Effective sample sizes are severely limited: 5 independent event dates, 57 decision times per date, 285 decision states total. Each event date's 57 decision states are repeated measures sharing one daily-max outcome, so they are NOT independent samples. Folds hold out whole dates (1 date per fold), so only the test date count (2 unique held-out dates) is the true out-of-sample sample size. This smoke exercises pipeline mechanics only.",
   "no_pnl": true,

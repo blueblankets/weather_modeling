@@ -714,14 +714,17 @@ def test_validator_rejects_transfer_missing_cutoff_unit():
 # --------------------------------------------------------------------------- #
 
 
-def test_canonical_production_pass():
+def test_canonical_production_pass(tmp_path):
     """The unmutated production evaluator must exit 0 and the independent
-    validator must PASS (0 errors) on the canonical 684-row candidate table."""
-    eval_proc = _run_evaluator()
+    validator must PASS (0 errors) on the canonical 684-row candidate table.
+    Both write outputs/acceptance lock to OS temp, never canonical reports."""
+    out = tmp_path / "eval"
+    eval_proc = _run_evaluator("--output-dir", str(out))
     assert eval_proc.returncode == 0
-    val_proc = _run_validator("--candidates", str(CANDIDATES))
+    tmp_cand = out / "candidate_table_canonical.csv"
+    tmp_lock = tmp_path / "val_lock.json"
+    val_proc = _run_validator("--candidates", str(tmp_cand), "--output", str(tmp_lock))
     assert val_proc.returncode == 0
-    lock = json.loads(
-        (ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4/validator_acceptance_lock.json").read_text(encoding="utf-8"))
+    lock = json.loads(tmp_lock.read_text(encoding="utf-8"))
     assert lock["verdict"] == "PASS"
     assert lock["errors"] == []

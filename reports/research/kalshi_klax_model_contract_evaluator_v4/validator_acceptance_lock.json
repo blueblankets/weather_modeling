@@ -18,13 +18,13 @@
     "model_manifest_sha256": "7fda025f67856eadf0d065ca6bc49898b881758bc5013884dbfc9a63d4815367",
     "model_verdict_sha256": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479",
     "predictions_bytes_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
-    "test_module_sha256": "2835d2ef77957433919028a822d5f608ce6d0b70116686f0a33adaa7ae2ff55c",
+    "test_module_sha256": "a1d7a9ae7e7c74eecfa11f6d6a29e14d0703c3f72eb1812a7abc3c8fcd87f53f",
     "transfer_manifest_sha256": "74eccf1b9f4305157c8375a8e4658615adb163ae88e0181ab7d30c243dc26be7",
     "validator_program_sha256": "c1a622d73b19f249c3cf729b33567ccf4346213ce4f3e71644d22cd8207a7b76"
   },
   "component": "kalshi_klax_model_contract_evaluator_v4",
   "errors": [],
-  "generated_utc": "2026-08-10T07:42:10Z",
+  "generated_utc": "2026-08-10T07:56:56Z",
   "kind": "validator_acceptance_lock",
   "schema_version": 1,
   "verdict": "PASS"

@@ -236,7 +236,7 @@ lost their executable BBO late in the evening (bid/ask collapsed), and the T66
 | `candidate_table_canonical.csv` | `da2d0b40899cb34ee18d0618f07cc5dddad392b2a75260540ddb14cfd8c7b385` |
 | `transfer_manifest_canonical.json` | `74eccf1b9f4305157c8375a8e4658615adb163ae88e0181ab7d30c243dc26be7` |
 | `canonical_key_manifest.json` | `56e8eabf4a46a9b06f6b0881553c78834e5436b8019bc583f1edbe7faab1aa7a` |
-| `validator_acceptance_lock.json` | `917897b4cfa1f2a5fa70940e099b3cec35229334793f4c6d6bc1078f5939d687` |
+| `validator_acceptance_lock.json` | `c22fbfad391a41b8078028a909339847868fafe3ea4e345626ef0600c516ad07` |
 | `verification_manifest_v4.json` | `07b3a43255369ece647b2acb2e6ed65c4a25e507a1bb5f799f167da9bfeac9d8` |
 | `configs/...v4.json` | `2af9a5481233493f5a33e2cfd52effc130e01d65fbd4cd9a83cb26c197449245` |
 | `collection_manifest_v4.json` | `66f9f6c267518b6f7da0e3eb161f86315266fc42a6e9d8fbb8ff6f8fdc3c126f` |

@@ -1,0 +1,104 @@
+{
+  "canonical": {
+    "candidate_csv_sha256": "a1a2441bcdf61bcd4f22b5428a85f40c68ef0dd3440539a0a3bbc57afc748f3a",
+    "mapping_fail_closed": 114,
+    "predictions_rows": 114,
+    "selected_with_quote": 0,
+    "transfer_manifest_sha256": "9ea4f6982c81c42c350e870be31adbc92c390937cb6ff5d14b3e326c0d2695dd"
+  },
+  "checks": {
+    "determinism_canonical_candidate_table": {
+      "cmd": null,
+      "duration_s": null,
+      "returncode": null
+    },
+    "determinism_fixture_candidate_table": {
+      "cmd": null,
+      "duration_s": null,
+      "returncode": null
+    },
+    "determinism_fixture_transfer_manifest": {
+      "cmd": null,
+      "duration_s": null,
+      "returncode": null
+    },
+    "evaluator_canonical_run1": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v3.py --mode canonical --output-dir E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\_verify_canonical_r1",
+      "duration_s": 0.18,
+      "returncode": 0
+    },
+    "evaluator_canonical_run2": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v3.py --mode canonical --output-dir E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\_verify_canonical_r2",
+      "duration_s": 0.18,
+      "returncode": 0
+    },
+    "evaluator_fixture_run1": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v3.py --mode fixture --predictions E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\fixture_mode_input_contract.csv --output-dir E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\_verify_fixture_r1",
+      "duration_s": 0.32,
+      "returncode": 0
+    },
+    "evaluator_fixture_run2": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v3.py --mode fixture --predictions E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\fixture_mode_input_contract.csv --output-dir E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\_verify_fixture_r2",
+      "duration_s": 0.32,
+      "returncode": 0
+    },
+    "live_smoke": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\live_smoke_kalshi_klax_v3.py",
+      "duration_s": 0.78,
+      "returncode": 0
+    },
+    "pytest_component4": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe -m pytest -q E:\\Projects\\kalshi_weather_agent_loops\\tests\\test_kalshi_klax_model_contract_evaluator_v3.py",
+      "duration_s": 0.91,
+      "returncode": 0
+    },
+    "ruff": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe -m ruff check E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\kalshi_klax_model_contract_evaluator_v3_core.py E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v3.py E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\smoke_kalshi_klax_model_contract_v3.py E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\validate_kalshi_klax_model_contract_v3.py E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\live_smoke_kalshi_klax_v3.py",
+      "duration_s": 0.13,
+      "returncode": 0
+    },
+    "smoke_generate_fixture_input": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\smoke_kalshi_klax_model_contract_v3.py --output-dir E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3",
+      "duration_s": 0.19,
+      "returncode": 0
+    },
+    "validator_canonical": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\validate_kalshi_klax_model_contract_v3.py --mode canonical --predictions E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\intraday_probability_model_v1\\walk_forward_predictions.csv --candidates E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\_verify_canonical_r1\\candidate_table_canonical.csv",
+      "duration_s": 0.15,
+      "returncode": 0
+    },
+    "validator_fixture": {
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\validate_kalshi_klax_model_contract_v3.py --mode fixture --predictions E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\fixture_mode_input_contract.csv --fixture E:\\Projects\\kalshi_weather_agent_loops\\data\\market_candles\\geographic_holdout_v3\\smoke\\klax_2026-04-01.json --candidates E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\kalshi_klax_model_contract_evaluator_v3\\_verify_fixture_r1\\candidate_table_fixture.csv",
+      "duration_s": 0.24,
+      "returncode": 0
+    }
+  },
+  "component": "kalshi_klax_model_contract_evaluator_v3",
+  "determinism": {
+    "canonical_candidate_table_identical": true,
+    "fixture_candidate_table_identical": true,
+    "fixture_transfer_manifest_identical": true
+  },
+  "fixture": {
+    "candidate_csv_sha256": "418c60471e507db3460bcd236e6dae5679a5930b5620aff1af4ad2ac19b797cd",
+    "quote_excluded": {
+      "pre_decision_stale_candle": 6
+    },
+    "rows": 30,
+    "selected_with_quote": 24,
+    "transfer_manifest_sha256": "945814a16428f1646cf481ca9d95903aaa40af4185d8e81b8291af888c880cf7"
+  },
+  "generated_utc": "2026-08-10T05:39:07Z",
+  "live_smoke": {
+    "note": "order_placed=False; tape={'num_candles_returned': 256, 'num_complete_bbo': 256, 'ticker': 'KXHIGHLAX-26APR01-B67.5'}",
+    "outcome": "live_ok"
+  },
+  "model_verdict": "NO-GO_FOR_STATISTICAL_EVALUATION",
+  "model_verdict_preserved": true,
+  "schema_version": 1,
+  "validators": {
+    "canonical_pass": true,
+    "fixture_pass": true
+  },
+  "verdict": "GO_FOR_COMPONENT_4_MARKET_PLUMBING_ONLY"
+}

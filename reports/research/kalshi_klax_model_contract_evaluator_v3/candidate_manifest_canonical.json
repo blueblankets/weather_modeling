@@ -1,0 +1,42 @@
+{
+  "candidates_csv": "candidate_table_canonical.csv",
+  "candidates_csv_sha256": "a1a2441bcdf61bcd4f22b5428a85f40c68ef0dd3440539a0a3bbc57afc748f3a",
+  "component": "kalshi_klax_model_contract_evaluator_v3",
+  "fee_rate": 0.07,
+  "fixture_event_date": "",
+  "fixture_path": "",
+  "generated_utc": "2026-08-10T05:35:36Z",
+  "guardrails": {
+    "model_not_promoted": true,
+    "no_live_orders": true,
+    "no_pnl": true,
+    "no_profitability_claim": true
+  },
+  "implementer_hashes_normalized_sha256": {
+    "cli": "1befef4bc783e2e0ee02a256a339e4223c0779c00e63ac49a5d73935cff380ac",
+    "core": "b3be54d9b0561e954a69d626575cdbd89442423d102050d31067c5005fba91bd"
+  },
+  "max_delay_seconds": 1800,
+  "min_delay_seconds": 0,
+  "mode": "canonical",
+  "model_no_go_preserved_everywhere": true,
+  "model_verdict": "NO-GO_FOR_STATISTICAL_EVALUATION",
+  "policy_path": "E:\\Projects\\kalshi_weather_agent_loops\\configs\\kalshi_klax_model_contract_evaluator_v3.json",
+  "policy_sha256": "fc98590cc1d21caf080e47cb52a7c5b0d3c80dafd8f50f2f9e1fb312b654c127",
+  "prediction_source_sha256_bound": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+  "predictions_path": "E:\\Projects\\kalshi_weather_agent_loops\\reports\\research\\intraday_probability_model_v1\\walk_forward_predictions.csv",
+  "predictions_raw_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+  "schema_version": 1,
+  "stats": {
+    "exclusion_counts": {
+      "no_captured_market_for_date:contract_or_settlement_invalid": 114
+    },
+    "mapped_but_no_quote": 0,
+    "mapping_fail_closed": 114,
+    "model_no_go_promoted_count": 0,
+    "selected_with_quote": 0,
+    "total_rows": 114
+  },
+  "transfer_manifest": "transfer_manifest_canonical.json",
+  "transfer_manifest_sha256": "9ea4f6982c81c42c350e870be31adbc92c390937cb6ff5d14b3e326c0d2695dd"
+}

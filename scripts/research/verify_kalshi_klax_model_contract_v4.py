@@ -110,12 +110,29 @@ def main() -> int:
         timeout=400,
     )
 
-    # 3) collector (offline determinism) + evaluator twice into OS temp dirs
+    # 3) canonical OFFLINE replay from a COPIED TEMP raw tree (never against the
+    #    canonical raw root) + evaluator twice into OS temp dirs
     tmp = Path(tempfile.mkdtemp(prefix="c4v4_verify_"))
     try:
+        import shutil
+        tmp_raw = tmp / "raw"
+        shutil.copytree(ROOT / "data/raw" / "kalshi_klax_model_contract_evaluator_v4", tmp_raw)
+        # Temp config pointing raw_root at the copied temp raw tree.
+        tmp_cfg = tmp / "config.json"
+        cfg = json.loads((ROOT / "configs/kalshi_klax_model_contract_evaluator_v4.json").read_text(encoding="utf-8"))
+        cfg["data_directories"]["raw_root"] = str(tmp_raw)
+        tmp_cfg.write_text(json.dumps(cfg), encoding="utf-8")
+
+        # Offline replay against the temp raw tree (read-only preserve + fail closed).
         checks["collect_replay"] = run(
             [sys.executable, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
-             "--skip-network"], timeout=120)
+             "--skip-network", "--raw-root", str(tmp_raw)], timeout=120)
+        # The replay must preserve the live manifest byte-for-byte and report 39.
+        try:
+            replayed = json.loads((tmp_raw / "collection_manifest_v4.json").read_text(encoding="utf-8"))
+            checks["collect_replay_attempt_count"] = replayed.get("attempt_count")
+        except (ValueError, OSError) as exc:
+            checks["collect_replay_attempt_count"] = f"error:{exc}"
 
         run1 = tmp / "r1"
         run2 = tmp / "r2"
@@ -123,9 +140,11 @@ def main() -> int:
         run2.mkdir()
         checks["evaluator_run1"] = run(
             [sys.executable, str(RESEARCH / "evaluate_kalshi_klax_model_contract_v4.py"),
+             "--config", str(tmp_cfg), "--collection", str(tmp_raw / "collection_manifest_v4.json"),
              "--output-dir", str(run1)], timeout=180)
         checks["evaluator_run2"] = run(
             [sys.executable, str(RESEARCH / "evaluate_kalshi_klax_model_contract_v4.py"),
+             "--config", str(tmp_cfg), "--collection", str(tmp_raw / "collection_manifest_v4.json"),
              "--output-dir", str(run2)], timeout=180)
         cand1 = run1 / "candidate_table_canonical.csv"
         cand2 = run2 / "candidate_table_canonical.csv"
@@ -140,26 +159,38 @@ def main() -> int:
             "identical": sha(tm1) == sha(tm2),
         }
 
-        # 4) independent validator against run1's candidate table
+        # 4) independent validator against run1's candidate table + temp collection/
+        #    transfer (validates 39 attempts, provenance, C3 contract, fee evidence).
         checks["validator_canonical"] = run(
             [sys.executable, str(RESEARCH / "validate_kalshi_klax_model_contract_v4.py"),
-             "--candidates", str(cand1), "--output", str(run1 / "val_lock.json")],
+             "--config", str(tmp_cfg),
+             "--collection", str(tmp_raw / "collection_manifest_v4.json"),
+             "--candidates", str(cand1),
+             "--transfer-manifest", str(tm1),
+             "--output", str(run1 / "val_lock.json")],
             timeout=180)
     finally:
-        import shutil
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # 5) bounded live schema smoke (offline replay; live limitation ok)
-    checks["live_smoke_offline"] = run(
-        [sys.executable, str(RESEARCH / "smoke_kalshi_klax_model_contract_v4.py"), "--offline"],
-        timeout=120)
-    live_smoke_json = OUTROOT / "live_smoke_v4.json"
-    smoke_offline = {}
-    if live_smoke_json.exists():
-        try:
-            smoke_offline = json.loads(live_smoke_json.read_text(encoding="utf-8"))
-        except ValueError:
-            smoke_offline = {}
+    # 5) bounded live schema smoke (offline replay from a copied temp raw tree;
+    #    writes to OS temp, never canonical reports)
+    smoke_tmp_raw = Path(tempfile.mkdtemp(prefix="c4v4_verify_smoke_"))
+    try:
+        shutil.copytree(ROOT / "data/raw" / "kalshi_klax_model_contract_evaluator_v4", smoke_tmp_raw, dirs_exist_ok=True)
+        smoke_out = smoke_tmp_raw.parent / "live_smoke.json"
+        checks["live_smoke_offline"] = run(
+            [sys.executable, str(RESEARCH / "smoke_kalshi_klax_model_contract_v4.py"),
+             "--offline", "--raw-root", str(smoke_tmp_raw), "--output", str(smoke_out)],
+            timeout=120)
+    finally:
+        smoke_offline = {}
+        smoke_out = smoke_tmp_raw.parent / "live_smoke.json"
+        if smoke_out.exists():
+            try:
+                smoke_offline = json.loads(smoke_out.read_text(encoding="utf-8"))
+            except ValueError:
+                smoke_offline = {}
+        shutil.rmtree(smoke_tmp_raw, ignore_errors=True)
 
     # 6) two clean-temp deterministic runs - already done above (run1/run2)
 
@@ -167,11 +198,13 @@ def main() -> int:
     canon = candidate_stats(CANDIDATES)
     model_verdict = json.loads(MODEL_VERDICT.read_text(encoding="utf-8")).get("verdict")
     model_preserved = model_verdict == NO_GO
+    replay_count_ok = str(checks.get("collect_replay_attempt_count")) == "39"
 
     plumbing_ok = (
         checks["ruff"]["returncode"] == 0
         and checks["pytest"]["returncode"] == 0
         and checks["collect_replay"]["returncode"] == 0
+        and replay_count_ok
         and checks["evaluator_run1"]["returncode"] == 0
         and checks["evaluator_run2"]["returncode"] == 0
         and checks["validator_canonical"]["returncode"] == 0
@@ -196,9 +229,10 @@ def main() -> int:
             "transfer_manifest_identical": checks["determinism_transfer_manifest"]["identical"],
         },
         "validator": {"canonical_pass": checks["validator_canonical"]["returncode"] == 0},
+        "collect_replay_attempt_count": checks.get("collect_replay_attempt_count"),
         "checks": {
             k: {"returncode": v.get("returncode"), "cmd": v.get("cmd"), "duration_s": v.get("duration_s")}
-            for k, v in checks.items()
+            for k, v in checks.items() if isinstance(v, dict)
         },
         "verdict": verdict,
     }

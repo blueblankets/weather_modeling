@@ -297,17 +297,37 @@ def _collection_generated_utc(raw_root: Path) -> str:
 def verify_raw_payload_integrity(raw_root: Path, collection: dict[str, Any]) -> None:
     """Fail closed if any raw payload the evaluator will consume no longer
     matches the raw_sha256 recorded in the collection manifest (detects raw
-    payload mutation / drift)."""
+    payload mutation / drift), including the 39 retained live attempts."""
     bad: list[str] = []
+    # 1) every attempt's referenced raw file must match its recorded bytes/hash
+    attempts = collection.get("attempts") or []
+    if collection.get("attempt_count") != len(attempts):
+        bad.append(f"attempt_count {collection.get('attempt_count')} != len(attempts) {len(attempts)}")
+    if len(attempts) != 39:
+        bad.append(f"expected 39 live collection attempts, got {len(attempts)}")
+    for i, att in enumerate(attempts):
+        lp = att.get("local_path")
+        if not lp:
+            bad.append(f"attempt[{i}] missing local_path")
+            continue
+        p = _resolve_transfer_path(raw_root, lp)
+        if not p.exists():
+            bad.append(f"attempt raw missing {lp}")
+            continue
+        if len(p.read_bytes()) != att.get("response_bytes"):
+            bad.append(f"attempt bytes mismatch {lp}")
+        if att.get("raw_sha256") and file_sha256(p) != att["raw_sha256"]:
+            bad.append(f"attempt hash mismatch {lp}")
+    # 2) events summarization integrity
     for ev_date, ev in (collection.get("events") or {}).items():
-        ev_path = raw_root / ev["ticker"] / f"event_{ev['ticker']}.json"
+        ev_path = raw_root / ev.get("ticker", "") / f"event_{ev.get('ticker', '')}.json"
         if ev_path.exists() and ev.get("event_raw_sha256"):
             if file_sha256(ev_path) != ev["event_raw_sha256"]:
-                bad.append(f"event {ev['ticker']}")
+                bad.append(f"event {ev.get('ticker')}")
         for mk in ev.get("markets") or []:
             for ch in mk.get("candle_chunks") or []:
                 lp = ch.get("local_path")
-                p = (ROOT / lp) if lp and not Path(lp).is_absolute() else Path(lp)
+                p = _resolve_transfer_path(raw_root, lp)
                 if p.exists() and ch.get("raw_sha256") and file_sha256(p) != ch["raw_sha256"]:
                     bad.append(f"candle chunk {mk.get('market_ticker')} {ch.get('window_start_ts')}")
     if bad:
@@ -428,32 +448,57 @@ def write_candidate_table(rows: list[dict[str, Any]], path: Path) -> None:
 
 
 def write_transfer_manifest(
-    raw_root: Path, collection: dict[str, Any], predictions_source_sha256: str,
-    program_hashes: dict[str, str], config_sha: str, evaluator_program_sha: str,
-    output_path: Path, generated_utc: str,
+    raw_root: Path, collection: dict[str, Any], collection_path: Path,
+    predictions_source_sha256: str, program_hashes: dict[str, str], config_sha: str,
+    evaluator_program_sha: str, output_path: Path, generated_utc: str,
 ) -> None:
+    """Build the transfer manifest from the 39 live COLLECTION ATTEMPTS so every
+    raw unit carries full provenance: url, http_status, request_params,
+    retrieval_utc, response_bytes, raw_sha256, local_path, endpoint_side.
+
+    Expected unit set (cutoff + 2 events + 36 candle chunks = 39) mirrors the
+    live collection manifest exactly. The collection manifest hash is bound
+    into the transfer manifest so the lineage is content-addressed."""
+    attempts = collection.get("attempts") or []
+    if collection.get("attempt_count") != len(attempts) or len(attempts) != 39:
+        raise InputContractError(
+            f"transfer manifest requires 39 live collection attempts, got "
+            f"attempt_count={collection.get('attempt_count')} len={len(attempts)}"
+        )
+    # Required provenance keys every unit must carry.
+    required = ("url", "http_status", "request_params", "retrieval_utc",
+                "response_bytes", "raw_sha256", "local_path", "endpoint_side")
+    for i, att in enumerate(attempts):
+        missing = [f for f in required if f not in att]
+        if missing:
+            raise InputContractError(
+                f"collection attempt[{i}] missing provenance fields {missing}"
+            )
     units = []
-    # Build from collection attempts + raw files
-    for ev in (collection.get("events") or {}).values():
-        units.append({
-            "kind": "event",
-            "url": None,
-            "local_path": ev.get("event_local_path"),
-            "raw_sha256": ev.get("event_raw_sha256"),
-        })
-        for mk in ev.get("markets") or []:
-            for ch in mk.get("candle_chunks") or []:
-                units.append({
-                    "kind": "candles",
-                    "market_ticker": mk.get("market_ticker"),
-                    "local_path": ch.get("local_path"),
-                    "raw_sha256": ch.get("raw_sha256"),
-                    "window_start_ts": ch.get("window_start_ts"),
-                    "window_end_ts": ch.get("window_end_ts"),
-                })
-    for u in units:
-        p = ROOT / u["local_path"]
-        u["bytes"] = p.stat().st_size if p.exists() else None
+    for att in attempts:
+        kind = "cutoff" if att.get("kind") == "cutoff" else (
+            "event" if att.get("kind") == "event" else "candles")
+        unit = {
+            "kind": kind,
+            "url": att.get("url"),
+            "http_status": att.get("http_status"),
+            "request_params": att.get("request_params"),
+            "retrieval_utc": att.get("retrieval_utc"),
+            "local_path": att.get("local_path"),
+            "raw_sha256": att.get("raw_sha256"),
+            "endpoint_side": att.get("endpoint_side"),
+            "resolved_settlement_side": att.get("resolved_settlement_side"),
+        }
+        if kind == "candles":
+            unit["market_ticker"] = att.get("market_ticker")
+            unit["window_start_ts"] = att.get("window_start_ts")
+            unit["window_end_ts"] = att.get("window_end_ts")
+            unit["period_interval"] = att.get("period_interval")
+        u_path = _resolve_transfer_path(raw_root, att.get("local_path"))
+        unit["bytes"] = u_path.stat().st_size if u_path.exists() else None
+        units.append(unit)
+    if len(units) != 39:
+        raise InputContractError(f"transfer manifest unit_count {len(units)} != 39")
     manifest = {
         "schema_version": 1,
         "component": "kalshi_klax_model_contract_evaluator_v4",
@@ -463,10 +508,30 @@ def write_transfer_manifest(
         "program_hashes_bound": program_hashes,
         "config_sha256": config_sha,
         "evaluator_program_raw_sha256": evaluator_program_sha,
+        "collection_manifest_sha256": file_sha256(collection_path),
         "raw_units": units,
         "unit_count": len(units),
     }
     output_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def _resolve_transfer_path(raw_root: Path, local_path: str) -> Path:
+    """Resolve a manifest ROOT-relative local_path against the selected raw_root.
+
+    When raw_root is the canonical repo raw root, ``ROOT / local_path`` is
+    exact. When raw_root is a copied temp tree that mirrors the canonical
+    raw-root layout (``raw_root/<event>/...``), strip the canonical
+    ``data/raw/<component>/`` prefix and join under raw_root."""
+    p = Path(local_path)
+    if p.is_absolute():
+        return p
+    norm = local_path.replace("\\", "/")
+    for seg in ("data/raw/", "data\\raw\\"):
+        if norm.startswith(seg.replace("\\", "/")):
+            rel = norm[len(seg.replace("\\", "/")):]
+            first, _, rest = rel.partition("/")
+            return raw_root / (rest if rest else first)
+    return ROOT / local_path
 
 
 # --------------------------------------------------------------------------- #
@@ -540,8 +605,9 @@ def main() -> int:
     # outer hash; the collection timestamp is the stable data-capture time).
     generated_utc = collection.get("generated_utc") or utc_now()
     tm_path = outdir / "transfer_manifest_canonical.json"
-    write_transfer_manifest(raw_root, collection, pred_sha, program_hashes,
-                            config_sha, evaluator_program_sha, tm_path, generated_utc)
+    write_transfer_manifest(raw_root, collection, Path(args.collection), pred_sha,
+                            program_hashes, config_sha, evaluator_program_sha,
+                            tm_path, generated_utc)
 
     # Summary + row-key manifest (canonical key set)
     key_path = outdir / "canonical_key_manifest.json"

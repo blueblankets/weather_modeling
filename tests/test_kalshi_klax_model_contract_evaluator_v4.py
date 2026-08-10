@@ -206,19 +206,30 @@ def _sandbox_raw():
 
 def _run_evaluator_on_raw(tmp_raw, mutators):
     """Copy raw, apply raw-file mutators, refresh temp collection manifest hashes
-    to match (so byte-gate integrity is satisfied), then run evaluator with a
-    temp config + temp collection. Returns the subprocess result."""
+    (BOTH events AND attempts) to match (so byte-gate integrity is satisfied so the
+    SEMANTIC mutation gate is what rejects), then run evaluator with a temp config +
+    temp collection. Returns the subprocess result."""
     # refresh collection manifest local_paths + hashes to point at tmp_raw
     coll = json.loads((tmp_raw / "collection_manifest_v4.json").read_text(encoding="utf-8"))
+    # Refresh the 39 attempts' recorded raw bytes/hashes to the on-disk temp files
+    # so the evaluator's attempt-level integrity gate does not short-circuit a
+    # semantic mutation test (raw mutation is tested separately via the validator).
+    for att in coll.get("attempts", []):
+        lp = att.get("local_path")
+        if not lp:
+            continue
+        newp = _rel_raw_path(tmp_raw, lp)
+        if newp.exists():
+            att["response_bytes"] = newp.stat().st_size
+            att["raw_sha256"] = _file_sha(newp)
     for ev in coll.get("events", {}).values():
         ev_path = tmp_raw / ev["ticker"] / f"event_{ev['ticker']}.json"
         ev["event_raw_sha256"] = _file_sha(ev_path)
         for mk in ev.get("markets", []):
             for ch in mk.get("candle_chunks", []):
                 lp = ch["local_path"]
-                p = RAW_ROOT / lp
-                if p.exists():
-                    newp = tmp_raw / lp
+                newp = _rel_raw_path(tmp_raw, lp)
+                if newp.exists():
                     ch["raw_sha256"] = _file_sha(newp)
     (tmp_raw / "collection_manifest_v4.json").write_text(
         json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
@@ -231,6 +242,20 @@ def _run_evaluator_on_raw(tmp_raw, mutators):
         "--collection", str(tmp_raw / "collection_manifest_v4.json"))
     shutil.rmtree(tmp_raw, ignore_errors=True)
     return proc
+
+
+def _rel_raw_path(tmp_raw, lp):
+    """Resolve a ROOT-relative local_path against the temp raw root mirror."""
+    from pathlib import Path as _P
+    p = _P(lp)
+    if p.is_absolute():
+        return p
+    norm = lp.replace("\\", "/")
+    if norm.startswith("data/raw/"):
+        rel = norm[len("data/raw/"):]
+        first, _, rest = rel.partition("/")
+        return tmp_raw / (rest if rest else first)
+    return ROOT / lp
 
 
 def _mutate_jun18_event_payload(tmp_raw, fn):
@@ -502,6 +527,186 @@ def test_missing_candidate_key_detected():
     assert proc.returncode != 0
     out = _val_output(proc)
     assert "row count" in out or "missing row_key" in out or "candidate_rows" in out
+
+
+# --------------------------------------------------------------------------- #
+# Group E: provenance gates (39 live attempts, transfer integrity, C3 contract)
+# --------------------------------------------------------------------------- #
+
+
+def _sandbox_raw2():
+    """Copy the canonical raw tree into an OS temp dir; returns (tmp_raw, coll_path)."""
+    tmp_raw = Path(tempfile.mkdtemp(prefix="c4v4_rawgate_"))
+    shutil.copytree(RAW_ROOT, tmp_raw, dirs_exist_ok=True)
+    return tmp_raw, tmp_raw / "collection_manifest_v4.json"
+
+
+def _run_validator_on(tmp_raw, tmp_cand, tmp_tm, out_name="val_lock.json"):
+    """Run the independent validator against a temp raw tree + candidate/transfer."""
+    tmp_cfg = Path(tempfile.mkdtemp(prefix="c4v4_vcfg_")) / "config.json"
+    config = json.loads((ROOT / "configs/kalshi_klax_model_contract_evaluator_v4.json").read_text(encoding="utf-8"))
+    config["data_directories"]["raw_root"] = str(tmp_raw)
+    tmp_cfg.write_text(json.dumps(config), encoding="utf-8")
+    out = Path(tempfile.mkdtemp(prefix="c4v4_vout_")) / out_name
+    proc = _run_validator(
+        "--config", str(tmp_cfg),
+        "--collection", str(tmp_raw / "collection_manifest_v4.json"),
+        "--candidates", str(tmp_cand), "--transfer-manifest", str(tmp_tm),
+        "--output", str(out))
+    return proc
+
+
+def test_canonical_manifest_preserved_not_degraded():
+    """The canonical raw collection manifest must remain the LIVE 39-attempt
+    manifest (attempt_count=39, network_attempts_skipped=False) and a
+    `--skip-network` replay must preserve it byte-for-byte (never degrading it to
+    an empty-attempts offline manifest)."""
+    coll_bytes = COLLECTION_MANIFEST.read_bytes()
+    coll = json.loads(coll_bytes.decode("utf-8"))
+    assert coll.get("attempt_count") == 39, "canonical manifest must retain 39 live attempts"
+    assert coll.get("network_attempts_skipped") is False
+    assert len(coll.get("attempts") or []) == 39
+    # Replay against a temp copy: canonical manifest hash must be unchanged.
+    tmp_raw = Path(tempfile.mkdtemp(prefix="c4v4_manifest_"))
+    shutil.copytree(RAW_ROOT, tmp_raw, dirs_exist_ok=True)
+    before = COLLECTION_MANIFEST.read_bytes()
+    _run([PY, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
+          "--skip-network", "--raw-root", str(tmp_raw)])
+    after = COLLECTION_MANIFEST.read_bytes()
+    assert before == after
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_replay_skipped_network_manifest_fails_closed():
+    """A manifest claiming network_attempts_skipped (no live lineage) must be
+    rejected by the offline replay (fail closed, exit non-zero)."""
+    tmp_raw, collp = _sandbox_raw2()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    coll["attempt_count"] = 0
+    coll["attempts"] = []
+    coll["network_attempts_skipped"] = True
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    proc = _run([PY, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
+                 "--skip-network", "--raw-root", str(tmp_raw)])
+    assert proc.returncode != 0
+    assert "FAIL_CLOSED" in proc.stderr or "expected 39" in proc.stderr
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_replay_attempt_count_mutation_fails_closed():
+    """attempt_count != 39 must fail closed during offline replay."""
+    tmp_raw, collp = _sandbox_raw2()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    coll["attempts"] = coll["attempts"][:20]
+    coll["attempt_count"] = 20
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    proc = _run([PY, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
+                 "--skip-network", "--raw-root", str(tmp_raw)])
+    assert proc.returncode != 0
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_replay_missing_attempt_field_fails_closed():
+    """An attempt missing url/status/params/retrieval_utc/bytes/hash/path/side must
+    fail closed during offline replay."""
+    tmp_raw, collp = _sandbox_raw2()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    coll["attempts"][3].pop("url")
+    coll["attempts"][3].pop("endpoint_side")
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    proc = _run([PY, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
+                 "--skip-network", "--raw-root", str(tmp_raw)])
+    assert proc.returncode != 0
+    assert "missing fields" in proc.stderr
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_replay_mutated_raw_bytes_fails_closed():
+    """Referenced raw bytes that no longer match an attempt must fail closed."""
+    tmp_raw, collp = _sandbox_raw2()
+    with open(tmp_raw / "KXHIGHLAX-26JUN18" / "event_KXHIGHLAX-26JUN18.json", "ab") as f:
+        f.write(b"corrupt")
+    proc = _run([PY, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
+                 "--skip-network", "--raw-root", str(tmp_raw)])
+    assert proc.returncode != 0
+    assert "byte count mismatch" in proc.stderr or "SHA-256 mismatch" in proc.stderr
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def _canonical_candidate_and_transfer():
+    cand = CANDIDATES
+    tm = ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4/transfer_manifest_canonical.json"
+    return cand, tm
+
+
+def test_validator_rejects_collection_attempt_url_mutation():
+    """A collection attempt URL mutation must be rejected by the independent
+    validator even when the outer transfer hash is refreshed."""
+    tmp_raw, collp = _sandbox_raw2()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    coll["attempts"][1]["url"] = "https://evil.example.com/mutated"
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    cand, tm = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, cand, tm)
+    assert proc.returncode != 0
+    assert "url" in _val_output(proc).lower()
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_collection_attempt_missing_field():
+    tmp_raw, collp = _sandbox_raw2()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    coll["attempts"][0].pop("request_params")
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    cand, tm = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, cand, tm)
+    assert proc.returncode != 0
+    assert "missing provenance field" in _val_output(proc)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_mutated_raw_bytes():
+    """Mutated raw payload bytes (attempt hash no longer matches on-disk) must be
+    rejected by the validator's collection-provenance gate."""
+    tmp_raw, collp = _sandbox_raw2()
+    with open(tmp_raw / "KXHIGHLAX-26JUN18" / "event_KXHIGHLAX-26JUN18.json", "ab") as f:
+        f.write(b"x")
+    cand, tm = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, cand, tm)
+    assert proc.returncode != 0
+    assert "hash mismatch" in _val_output(proc) or "bytes mismatch" in _val_output(proc)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_transfer_url_mutation_with_outer_hash_refreshed():
+    """A changed transfer unit (URL/status mismatch vs its collection attempt) must
+    be rejected even when the transfer manifest's outer hash is refreshed."""
+    tmp_raw, collp = _sandbox_raw2()
+    cand, tm = _canonical_candidate_and_transfer()
+    tm_data = json.loads(tm.read_text(encoding="utf-8"))
+    tm_data["raw_units"][1]["url"] = "https://evil.example.com/mutated"
+    tm_data["collection_manifest_sha256"] = _file_sha(collp)  # refresh outer binding
+    tmp_tm = Path(tempfile.mkdtemp(prefix="c4v4_tm_")) / "transfer.json"
+    tmp_tm.write_text(json.dumps(tm_data), encoding="utf-8")
+    proc = _run_validator_on(tmp_raw, cand, tmp_tm)
+    assert proc.returncode != 0
+    assert "url" in _val_output(proc).lower()
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_transfer_missing_cutoff_unit():
+    """Removing the cutoff unit (unit_count 38) must be rejected."""
+    tmp_raw, collp = _sandbox_raw2()
+    cand, tm = _canonical_candidate_and_transfer()
+    tm_data = json.loads(tm.read_text(encoding="utf-8"))
+    tm_data["raw_units"] = tm_data["raw_units"][1:]
+    tm_data["unit_count"] = len(tm_data["raw_units"])
+    tmp_tm = Path(tempfile.mkdtemp(prefix="c4v4_tm_")) / "transfer.json"
+    tmp_tm.write_text(json.dumps(tm_data), encoding="utf-8")
+    proc = _run_validator_on(tmp_raw, cand, tmp_tm)
+    assert proc.returncode != 0
+    assert "unit_count" in _val_output(proc)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
 
 
 # --------------------------------------------------------------------------- #

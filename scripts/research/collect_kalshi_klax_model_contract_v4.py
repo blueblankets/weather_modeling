@@ -345,34 +345,50 @@ def main() -> int:
                 cutoff_ts = None
 
     events_result: dict[str, Any] = {}
-    for event_date, ticker in EVENT_DATE_TICKERS.items():
-        outdir = raw_root / ticker
-        outdir.mkdir(parents=True, exist_ok=True)
-        if args.skip_network:
-            # Reload cached manifest entries (offline redeterministic path).
-            ev_path = outdir / f"event_{ticker}.json"
+    offline_preserved_manifest_bytes: bytes | None = None
+    if args.skip_network:
+        # READ-ONLY offline replay: validate the EXISTING live manifest at the
+        # SELECTED raw root (never module-global RAW_ROOT) and rebuild the events
+        # structure from it. This preserves the live URL/status/params/retrieval
+        # lineage byte-for-byte and never substitutes an offline replay manifest.
+        try:
+            live_manifest = validate_live_manifest(raw_root)
+        except ValueError as exc:
+            print(f"OFFLINE_REPLAY_FAIL_CLOSED: {exc}", file=sys.stderr)
+            return 1
+        offline_preserved_manifest_bytes = (raw_root / "collection_manifest_v4.json").read_bytes()
+        # The canonical ROOT-relative local_paths come from the live manifest
+        # (NOT from the temp root, which may sit outside ROOT), so downstream
+        # evaluator path resolution stays stable and canonical.
+        live_events = live_manifest.get("events") or {}
+        for event_date, ticker in EVENT_DATE_TICKERS.items():
+            ev_path = raw_root / ticker / f"event_{ticker}.json"
             if ev_path.exists():
-                cached_markets = _cached_markets_from_manifest(ticker)
+                cached_markets = _cached_markets_from_manifest(ticker, raw_root)
+                live_ev = live_events.get(event_date) or {}
                 events_result[event_date] = {
                     "ticker": ticker,
                     "event_date": event_date,
                     "event_status": 200,
                     "event_raw_sha256": sha256_bytes(ev_path.read_bytes()),
-                    "event_local_path": str(ev_path.relative_to(ROOT)),
+                    "event_local_path": live_ev.get("event_local_path")
+                    or str(ev_path.relative_to(ROOT) if ROOT in ev_path.parents else ev_path),
                     "markets": cached_markets,
                     "num_markets": len(cached_markets),
-                    "cutoff_market_settled_ts": _fmt_ts(cutoff_ts),
+                    "cutoff_market_settled_ts": live_ev.get("cutoff_market_settled_ts") or _fmt_ts(cutoff_ts),
                 }
-            continue
-        events_result[event_date] = collect_event(
-            ticker, event_date, preds, cutoff_ts, outdir, attempts, args.max_bytes_per_chunk,
-            reuse_cached=args.skip_network,
-        )
+    else:
+        for event_date, ticker in EVENT_DATE_TICKERS.items():
+            outdir = raw_root / ticker
+            outdir.mkdir(parents=True, exist_ok=True)
+            events_result[event_date] = collect_event(
+                ticker, event_date, preds, cutoff_ts, outdir, attempts, args.max_bytes_per_chunk,
+                reuse_cached=False,
+            )
 
-    # Preserve the ORIGINAL capture time on offline replay so the collection
-    # manifest (and everything derived from its generated_utc, e.g. the
-    # candidate table archive_retrieved_at_utc) stays byte-identical across
-    # offline re-runs. Only live collection stamps a fresh capture time.
+    # Preserve the ORIGINAL capture time on offline replay so the candidate
+    # table archive_retrieved_at_utc stays byte-identical across offline runs.
+    # Only live collection stamps a fresh capture time.
     generated_utc = utc_now()
     prior_path = raw_root / "collection_manifest_v4.json"
     if args.skip_network and prior_path.exists():
@@ -393,21 +409,40 @@ def main() -> int:
         "attempt_count": len(attempts),
     }
     manifest_path = raw_root / "collection_manifest_v4.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote collection manifest: {manifest_path}")
+    if args.skip_network and offline_preserved_manifest_bytes is not None:
+        # READ-ONLY preserve: rewrite the exact validated live manifest bytes so
+        # offline replay NEVER degrades live lineage. The serialized ``manifest``
+        # built above mirrors the live manifest's events/attempts/fee authority,
+        # but the authoritative bytes are the preserved original.
+        manifest_path.write_bytes(offline_preserved_manifest_bytes)
+        print(f"Preserved live collection manifest (read-only replay): {manifest_path}")
+    else:
+        manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"Wrote collection manifest: {manifest_path}")
     summary = {
         key: {"event_status": v.get("event_status"), "num_markets": v.get("num_markets")}
         for key, v in events_result.items()
     }
-    print(json.dumps({"events": summary, "attempt_count": len(attempts)}, indent=2, sort_keys=True))
+    reported_attempt_count = len(attempts)
+    if args.skip_network and offline_preserved_manifest_bytes is not None:
+        try:
+            reported_attempt_count = json.loads(offline_preserved_manifest_bytes.decode("utf-8")).get("attempt_count") or reported_attempt_count
+        except ValueError:
+            pass
+    print(json.dumps({"events": summary, "attempt_count": reported_attempt_count, "preserved_byte_for_byte": bool(args.skip_network)}, indent=2, sort_keys=True))
     return 0
 
 
-def _cached_markets_from_manifest(event_ticker: str) -> list[dict[str, Any]]:
+
+def _cached_markets_from_manifest(event_ticker: str, raw_root: Path) -> list[dict[str, Any]]:
     """Replay the markets structure for ONE event from the existing manifest
     (offline redeterministic path). Returns only that event's 6 market entries,
-    each carrying its own candle_chunks referencing the already-captured files."""
-    mp = RAW_ROOT / "collection_manifest_v4.json"
+    each carrying its own candle_chunks referencing the already-captured files.
+
+    Reads at the SELECTED raw root (``raw_root``), never the module-global
+    ``RAW_ROOT``, so offline replay against a copied temp raw tree uses that
+    tree's manifest."""
+    mp = raw_root / "collection_manifest_v4.json"
     if not mp.exists():
         return []
     data = json.loads(mp.read_text(encoding="utf-8"))
@@ -417,18 +452,130 @@ def _cached_markets_from_manifest(event_ticker: str) -> list[dict[str, Any]]:
     return []
 
 
+LIVE_ATTEMPT_REQUIRED_FIELDS = (
+    "url", "http_status", "request_params", "retrieval_utc", "response_bytes",
+    "raw_sha256", "local_path", "endpoint_side",
+)
+
+
+def _resolve_raw_local_path(raw_root: Path, local_path: str) -> Path:
+    """Resolve a manifest ``local_path`` (ROOT-relative, e.g.
+    ``data/raw/kalshi_klax_model_contract_evaluator_v4/KXHIGHLAX-26JUN18/...``)
+    against a SELECTED raw root.
+
+    When ``raw_root`` is the canonical repo raw root, ``ROOT / local_path`` is
+    exact. When ``raw_root`` is a copied temp tree that mirrors the canonical
+    raw-root layout (``raw_root/<event>/...``), strip the canonical
+    ``data/raw/<component-name>/`` prefix and join under ``raw_root``. The
+    component directory name is the manifest's ``component`` value (e.g.
+    ``kalshi_klax_model_contract_evaluator_v4``), which the copied tree layout
+    retains regardless of the temp root's own directory name."""
+    if Path(local_path).is_absolute():
+        return Path(local_path)
+    norm = local_path.replace("\\", "/")
+    # The canonical raw payloads always live under data/raw/<component>/,
+    # and raw_root is (a copy of) <component>/ itself.
+    for seg in ("data/raw/", "data\\raw\\"):
+        seg_norm = seg.replace("\\", "/")
+        if norm.startswith(seg_norm):
+            rel = norm[len(seg_norm):]
+            # Drop the leading component-directory segment (e.g.
+            # kalshi_klax_model_contract_evaluator_v4/) so the remainder is
+            # resolved directly against the selected raw_root.
+            first, _, rest = rel.partition("/")
+            if rest:
+                return raw_root / rest
+            return raw_root / first
+    return ROOT / local_path
+
+
+def validate_live_manifest(raw_root: Path) -> dict[str, Any]:
+    """Fail-closed validation of an EXISTING live collection manifest.
+
+    Used on the --skip-network (offline redeterministic) path so that replay
+    NEVER replaces live lineage with a degraded offline manifest: it must
+    preserve the original live manifest byte-for-byte. Raises ValueError on any
+    violation:
+      * manifest file absent
+      * attempt_count != 39
+      * an attempt missing url/http_status/request_params/retrieval_utc/
+        response_bytes/raw_sha256/local_path/endpoint_side
+      * a referenced raw file's on-disk byte count or SHA-256 no longer matches
+        the recorded values
+    Returns the validated manifest dict."""
+    mp = raw_root / "collection_manifest_v4.json"
+    if not mp.exists():
+        raise ValueError(
+            f"offline replay fail-closed: collection manifest absent at {mp}"
+        )
+    data = json.loads(mp.read_text(encoding="utf-8"))
+    attempts = data.get("attempts") or []
+    if data.get("attempt_count") != len(attempts):
+        raise ValueError(
+            f"offline replay fail-closed: attempt_count {data.get('attempt_count')} "
+            f"!= len(attempts) {len(attempts)}"
+        )
+    if len(attempts) != 39:
+        raise ValueError(
+            f"offline replay fail-closed: expected 39 live collection attempts, "
+            f"got {len(attempts)}"
+        )
+    for i, att in enumerate(attempts):
+        missing = [f for f in LIVE_ATTEMPT_REQUIRED_FIELDS if f not in att]
+        if missing:
+            raise ValueError(
+                f"offline replay fail-closed: attempt[{i}] missing fields {missing}"
+            )
+        lp = att.get("local_path")
+        if not lp:
+            raise ValueError(f"offline replay fail-closed: attempt[{i}] empty local_path")
+        p = _resolve_raw_local_path(raw_root, lp)
+        if not p.exists():
+            raise ValueError(
+                f"offline replay fail-closed: referenced raw file missing {lp}"
+            )
+        b = p.read_bytes()
+        if len(b) != att.get("response_bytes"):
+            raise ValueError(
+                f"offline replay fail-closed: byte count mismatch for {lp}: "
+                f"manifest {att.get('response_bytes')} != on-disk {len(b)}"
+            )
+        if sha256_bytes(b) != att.get("raw_sha256"):
+            raise ValueError(
+                f"offline replay fail-closed: SHA-256 mismatch for {lp}"
+            )
+    if "network_attempts_skipped" in data and data.get("network_attempts_skipped"):
+        raise ValueError(
+            "offline replay fail-closed: manifest claims network_attempts_skipped "
+            "and carries no live lineage; refusing to preserve a non-live manifest"
+        )
+    return data
+
+
+
 FEESCHEDULE_AUTHORITY = {
-    "source_url": "https://kalshi.com/fee-schedule",
-    "effective_date_checked": "2026-08-10T06:40:00Z",
-    "captured_hash": "bca345e234489063f1505ff583fe968dcefd4d1d5c3039a0b6713aeda5ecda3a",
-    "captured_evidence_file": "reports/research/kalshi_klax_model_contract_evaluator_v4/fee_schedule_captured.txt",
+    "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "source_is_raw_evidence": True,
+    "captured_evidence_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/kalshi_fee_schedule_v4.pdf",
+    "captured_sha256": "815e2d5127d02d2fb90773d1a3844dc15a987696171eddc4e58de87b59c6124c",
+    "captured_bytes": 382507,
+    "document_title": "Fee Schedule for July 2026 - 7.7.26 Update",
+    "document_effective_date": "2026-07-07",
+    "retrieved_utc": "2026-08-10T07:12:09Z",
+    "fee_formula_rule": "fees = round up(M x 0.07 x C x P x (1-P)); P = contract price in dollars; M = multiplier (default 1 for most markets); 'round up' rounds up such that fee + positionCost is rounded to a centicent. KXHIGHLAX (Climate/Weather daily-high) is a 'Most markets' standard-fee product (multiplier 1).",
+    "fee_rounding_api_doc_url": "https://docs.kalshi.com/getting_started/fee_rounding",
+    "fee_rounding_api_doc_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/fee_rounding_doc_v4.html",
+    "fee_rounding_api_doc_sha256": "1687dd00caf1f55f34fdbb3bb21a9c5a86cf1e0af8a378abaee2e30cc7f15fab",
+    "effective_date_checked": "2026-08-10T07:12:09Z",
     "reconcile_note": (
-        "Official Kalshi fee-schedule (Most markets): taker fee multiplier 1, "
-        "fee range $0.07-$1.75 per 100 contracts, no upcoming changes. KXHIGHLAX "
-        "is not a non-standard series. Per-contract fee = 0.07*price*(1-price) "
-        "rounded UP to 4 decimals (centicent); cash entry cost = price + fee "
-        "rounded UP to 2 decimals (cent). This is the sole one-contract "
-        "cash-flow convention."
+        "Raw official Kalshi evidence (preserved as the official PDF + the official "
+        "API fee-rounding doc). trading fee = round_up(0.07 * price * (1 - price)) "
+        "per contract (multiplier 1, standard 'Most markets'); 'round up' makes "
+        "fee + positionCost a centicent. Candidate markets use "
+        "price_level_structure=linear_cent. One-contract cash debit on entry is the "
+        "executable price plus the trade-fee / rounding adjustment to a cent-aligned "
+        "balance: cash_entry_cost = ceil2(price + fee) where fee = ceil4(0.07*p*(1-p)). "
+        "This is the sole one-contract cash-flow convention."
     ),
 }
 

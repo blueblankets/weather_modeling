@@ -180,15 +180,22 @@
   "fee": {
     "rate": 0.07,
     "schedule_authority": {
-      "source_url": "https://kalshi.com/fee-schedule",
-      "effective_date_checked": "2026-08-10T06:40:00Z",
-      "captured_hash": "bca345e234489063f1505ff583fe968dcefd4d1d5c3039a0b6713aeda5ecda3a",
-      "captured_evidence_file": "reports/research/kalshi_klax_model_contract_evaluator_v4/fee_schedule_captured.txt",
-      "note": "Captured live from the official Kalshi fee-schedule page: 'Most markets' taker fee multiplier 1, fee range $0.07-$1.75 per 100 contracts, no upcoming changes. KXHIGHLAX is not among the non-standard fee series. The fee rule implemented here (0.07 * price * (1-price), fee rounded UP to 4 decimals (centicent); cash entry cost = price + fee rounded UP to 2 decimals (cent)) is the documented one-contract cash-flow convention and the independent validator recomputes it."
+      "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "source_is_raw_evidence": true,
+      "captured_evidence_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/kalshi_fee_schedule_v4.pdf",
+      "captured_sha256": "815e2d5127d02d2fb90773d1a3844dc15a987696171eddc4e58de87b59c6124c",
+      "captured_bytes": 382507,
+      "document_effective_date": "2026-07-07",
+      "document_title": "Fee Schedule for July 2026 - 7.7.26 Update",
+      "effective_date_checked": "2026-08-10T07:12:09Z",
+      "fee_rounding_api_doc_url": "https://docs.kalshi.com/getting_started/fee_rounding",
+      "fee_rounding_api_doc_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/fee_rounding_doc_v4.html",
+      "fee_rounding_api_doc_sha256": "1687dd00caf1f55f34fdbb3bb21a9c5a86cf1e0af8a378abaee2e30cc7f15fab",
+      "note": "Raw official Kalshi evidence (preserved as the official fee-schedule PDF plus the official API fee-rounding doc; NOT a hand-written paraphrase). fees = round up(M x 0.07 x C x P x (1-P)) with P = contract price in dollars, M = multiplier (default 1 for 'Most markets'), 'round up' rounds fee + positionCost to a centicent. KXHIGHLAX (Climate/Weather daily-high) is a standard 'Most markets' fee product (multiplier 1)."
     },
-    "one_contract_cash_flow_convention": "For one contract on one side: preserve executable_price (the selected ask for YES or 1-bid for NO), exchange fee (ceil to 4 decimals of 0.07*price*(1-price)), cent-rounded cash entry cost (ceil to 2 decimals of price+fee), and any rounding component (entry_cost - (price+fee)) separately. Net EV subtracts the actual cash entry cost (entry_cost), NOT executable_price + an unrounded/centicent fee.",
+    "one_contract_cash_flow_convention": "For one contract on one side: preserve executable_price (the selected ask for YES or 1-bid for NO), exchange fee (ceil to 4 decimals of 0.07*price*(1-price)), cent-rounded cash entry cost (ceil to 2 decimals of price+fee), and any rounding component (entry_cost - (price+fee)) separately. Net EV subtracts the actual cash entry cost (entry_cost), NOT executable_price + an unrounded/centicent fee. Candidate markets use price_level_structure=linear_cent; the one-contract cash debit on entry is the executable price plus the trade-fee / rounding adjustment to a cent-aligned balance.",
     "round_constants": "fee rounded UP to 4 decimals (centicent); entry cost rounded UP to 2 decimals (cent).",
-    "reconcile_note": "Kalshi's fixed-point representation prices contracts in cents and charges the trading fee in 'centicents' (4-decimal). The fee schedule's 'round up to the next cent' rule refers to the total cash entry cost in cents, so the conversion of (price + centicent fee) to a cent cash cost rounds UP. This is stated here explicitly as the only one-contract cash-flow convention used by Component 4 V4."
+    "reconcile_note": "Kalshi's official fee schedule and the official API fee-rounding documentation confirm: prices are contracts in cents (fixed-point), the trading fee is 0.07 * price * (1 - price) rounded UP to a centicent, and the user's balance is restored to its target precision (cent for non-direct members, $0.0001 for direct members). 'Round up to the next cent' applies to the total cash entry cost in cents. This reconciliation is stated here as the sole one-contract cash-flow convention used by Component 4 V4."
   },
   "trade_action": {
     "because_component_3_no_go": "NO_TRADE_MODEL_NO_GO",

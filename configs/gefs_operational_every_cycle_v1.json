@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "collection_id": "gefs_operational_every_cycle_v1",
+  "history_start_utc": "2018-01-01T00:00:00Z",
+  "history_end_utc": "2026-06-30T18:00:00Z",
+  "cycle_hours_utc": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "station_catalog_source": "configs/geographic_rich_native_transfer_v1.json",
+  "source": {
+    "archive": "NOAA operational GEFS AWS Open Data archive",
+    "base_url": "https://noaa-gefs-pds.s3.amazonaws.com",
+    "model_key": "gefs_operational",
+    "variable": "TMP",
+    "level": "2 m above ground",
+    "units": "K",
+    "timestamp_interpretation": "Archive Last-Modified identifies the currently served object, not a certified historical publication time.",
+    "availability_certification": "embedded_model_cycle_member_and_lead_plus_archive_object_identity_not_historical_publication_timestamp"
+  },
+  "generations": [
+    {
+      "generation": "legacy_flat",
+      "start_utc": "2018-01-01T00:00:00Z",
+      "end_utc": "2018-07-26T18:00:00Z",
+      "layout": "flat_pgrb2a_1p00",
+      "grid_resolution_degrees": 1.0,
+      "ensemble_perturbation_count": 20,
+      "forecast_hours": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ]
+    },
+    {
+      "generation": "legacy_folder",
+      "start_utc": "2018-07-27T00:00:00Z",
+      "end_utc": "2020-09-23T06:00:00Z",
+      "layout": "folder_pgrb2a_1p00",
+      "grid_resolution_degrees": 1.0,
+      "ensemble_perturbation_count": 20,
+      "forecast_hours": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        48
+      ]
+    },
+    {
+      "generation": "gefs_v12",
+      "start_utc": "2020-09-23T12:00:00Z",
+      "end_utc": "2026-06-30T18:00:00Z",
+      "layout": "atmos_pgrb2ap5_0p50",
+      "grid_resolution_degrees": 0.5,
+      "ensemble_perturbation_count": 30,
+      "forecast_hours": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48
+      ]
+    }
+  ],
+  "network": {
+    "request_timeout_seconds": 120,
+    "request_attempts": 6,
+    "retry_backoff_seconds": 1.0,
+    "cycle_worker_count": 2,
+    "slice_worker_count": 24
+  },
+  "quality_contract": {
+    "forbidden_missing_tokens": [
+      "N/A",
+      "NA",
+      "NULL",
+      "NONE",
+      "NOT AVAILABLE",
+      "-999",
+      "-9999"
+    ],
+    "permanent_terminal_statuses": [
+      "ok",
+      "source_not_listed"
+    ],
+    "allowed_terminal_statuses": [
+      "ok",
+      "source_not_listed",
+      "source_request_failed",
+      "source_identity_invalid",
+      "source_payload_invalid",
+      "index_selection_failed",
+      "decode_failed"
+    ],
+    "silent_imputation_allowed": false,
+    "station_substitution_allowed": false,
+    "raw_grib_retention": false,
+    "raw_grib_range_hash_retention": true,
+    "require_complete_member_lead_matrix": true
+  },
+  "cloud": {
+    "bucket": "kalshi-weather-research-noaa-native-20260712",
+    "root_prefix": "intraday-data-foundation-v1/gefs-operational-every-cycle-v1",
+    "checkpoint_interval_seconds": 900
+  }
+}

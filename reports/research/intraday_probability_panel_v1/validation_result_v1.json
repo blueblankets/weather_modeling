@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "panel_id": "intraday_probability_panel_v1",
+  "status": "PASS",
+  "lock_status": "checked",
+  "row_count": 855,
+  "expected_row_count": 855,
+  "error_count": 0,
+  "errors": [],
+  "counts": {
+    "missing_asos": 111,
+    "missing_hrrr": 0,
+    "missing_hrrr_supp": 0,
+    "missing_gfs": 42,
+    "missing_gefs": 48,
+    "gradient_integrated": 0,
+    "panel_rows": 855
+  },
+  "forecast_value_checks": 2475,
+  "source_gaps_preserved_and_unimputed": true
+}

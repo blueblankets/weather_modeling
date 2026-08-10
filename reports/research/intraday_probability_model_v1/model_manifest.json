@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "model_id": "intraday_probability_model_v1",
+  "created_at_utc": "2026-08-10T04:56:01Z",
+  "config_canonical_sha256": "341fa87a2318886730589ab2438f5c0e855c529996b2d85a5623d9cf3bb09377",
+  "program_raw_sha256": "d23ec1843f797a256434fc74e874d9575a79aaa9a65878ad20747f38c45fc196",
+  "panel_csv_sha256": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
+  "n_event_dates": 5,
+  "event_dates": [
+    "2026-06-15",
+    "2026-06-16",
+    "2026-06-17",
+    "2026-06-18",
+    "2026-06-19"
+  ],
+  "n_thresholds": 71,
+  "n_decision_states": 285,
+  "fold_date_counts": [
+    {
+      "fold_id": 1,
+      "train_dates": [
+        "2026-06-15"
+      ],
+      "cal_dates": [
+        "2026-06-16"
+      ],
+      "test_dates": [
+        "2026-06-18"
+      ],
+      "n_train_decisions": 57,
+      "n_cal_decisions": 57,
+      "n_test_decisions": 57
+    },
+    {
+      "fold_id": 2,
+      "train_dates": [
+        "2026-06-15",
+        "2026-06-16"
+      ],
+      "cal_dates": [
+        "2026-06-17"
+      ],
+      "test_dates": [
+        "2026-06-19"
+      ],
+      "n_train_decisions": 114,
+      "n_cal_decisions": 57,
+      "n_test_decisions": 57
+    }
+  ],
+  "unique_held_out_dates": [
+    "2026-06-18",
+    "2026-06-19"
+  ],
+  "folds": 2,
+  "total_test_decisions": 114,
+  "verdict": "NO-GO_FOR_STATISTICAL_EVALUATION",
+  "gate_probe": {
+    "n_unique_event_dates": 5,
+    "min_dates_required": 6,
+    "folds_all_strictly_causal": true,
+    "label_constant_per_threshold": {
+      "t40": true,
+      "t41": true,
+      "t42": true,
+      "t43": true,
+      "t44": true,
+      "t45": true,
+      "t46": true,
+      "t47": true,
+      "t48": true,
+      "t49": true,
+      "t50": true,
+      "t51": true,
+      "t52": true,
+      "t53": true,
+      "t54": true,
+      "t55": true,
+      "t56": true,
+      "t57": true,
+      "t58": true,
+      "t59": true,
+      "t60": true,
+      "t61": true,
+      "t62": true,
+      "t63": true,
+      "t64": true,
+      "t65": true,
+      "t66": true,
+      "t67": true,
+      "t68": true,
+      "t69": true,
+      "t70": true,
+      "t71": false,
+      "t72": true,
+      "t73": true,
+      "t74": true,
+      "t75": true,
+      "t76": true,
+      "t77": true,
+      "t78": true,
+      "t79": true,
+      "t80": true,
+      "t81": true,
+      "t82": true,
+      "t83": true,
+      "t84": true,
+      "t85": true,
+      "t86": true,
+      "t87": true,
+      "t88": true,
+      "t89": true,
+      "t90": true,
+      "t91": true,
+      "t92": true,
+      "t93": true,
+      "t94": true,
+      "t95": true,
+      "t96": true,
+      "t97": true,
+      "t98": true,
+      "t99": true,
+      "t100": true,
+      "t101": true,
+      "t102": true,
+      "t103": true,
+      "t104": true,
+      "t105": true,
+      "t106": true,
+      "t107": true,
+      "t108": true,
+      "t109": true,
+      "t110": true
+    },
+    "label_variance_present": true,
+    "varying_threshold_count": 1,
+    "current_scope_forces_no_go": true,
+    "requires_historical_panel_acceptance": true
+  },
+  "sha256_bindings": {
+    "predictions_csv": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+    "fold_manifests_json": "01d93992044aa848c904f83391063a8dd2593d0782b8467589e9ebaa6cab7801",
+    "metrics_json": "cbb9017fb7442859e082f1a67733e5242227a25285259e4f32effb59577cecca",
+    "verdict_json": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479"
+  },
+  "scope_guardrails": {
+    "current_scope_forces_no_go": true,
+    "requires_historical_panel_acceptance": true,
+    "no_go_reason": "The five-day V1 sample (5 independent event dates, 2 held-out dates) is an end-to-end mechanics smoke only. A genuine statistical evaluation requires a much larger historical panel with label variance exposed across disjoint train/cal/test splits; that is out of scope for Component 3. `current_scope_forces_no_go` fail-closed: the pipeline MUST emit NO-GO_FOR_STATISTICAL_EVALUATION for any run of this V1 config regardless of the number of dates present, so a future date appended to this smoke cannot silently flip the verdict to GO."
+  },
+  "repeated_measure_warning": "Effective sample sizes are severely limited: 5 independent event dates, 57 decision times per date, 285 decision states total. Each event date's 57 decision states are repeated measures sharing one daily-max outcome, so they are NOT independent samples. Folds hold out whole dates (1 date per fold), so only the test date count (2 unique held-out dates) is the true out-of-sample sample size. This smoke exercises pipeline mechanics only.",
+  "no_pnl": true,
+  "no_ev": true,
+  "no_fees": true,
+  "no_strategy": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "collection_id": "rap_ncei_inventory_v1",
+  "history_start_utc": "2018-01-01T00:00:00Z",
+  "history_end_utc": "2026-06-30T23:00:00Z",
+  "forecast_lead_policy": {
+    "standard_max_forecast_hour": 21,
+    "extended_cycle_hours_utc": [
+      3,
+      9,
+      15,
+      21
+    ],
+    "extended_max_forecast_hour_transitions": [
+      {
+        "effective_cycle_utc": "2018-07-11T12:00:00Z",
+        "max_forecast_hour": 39,
+        "source": "NWS Service Change Notice 18-58"
+      },
+      {
+        "effective_cycle_utc": "2020-12-02T12:00:00Z",
+        "max_forecast_hour": 51,
+        "source": "NWS Service Change Notice 20-46"
+      }
+    ]
+  },
+  "source": {
+    "aws": {
+      "bucket_base_url": "https://noaa-rap-pds.s3.amazonaws.com",
+      "first_day": "20210222",
+      "product": "awp130pgrb"
+    },
+    "thredds_roots": [
+      {
+        "name": "model-rap130-old",
+        "catalog_base_url": "https://www.ncei.noaa.gov/thredds/catalog/model-rap130-old",
+        "file_server_base_url": "https://www.ncei.noaa.gov/thredds/fileServer"
+      },
+      {
+        "name": "model-rap130",
+        "catalog_base_url": "https://www.ncei.noaa.gov/thredds/catalog/model-rap130",
+        "file_server_base_url": "https://www.ncei.noaa.gov/thredds/fileServer"
+      }
+    ],
+    "has_file_select_url": "https://www.ncei.noaa.gov/has/HAS.FileSelect",
+    "has_dataset_name": "RAP130",
+    "has_inventory_email": "test@example.com",
+    "has_inventory_only": true
+  },
+  "network": {
+    "request_attempts": 4,
+    "request_timeout_seconds": 120,
+    "retry_backoff_seconds": 1.0,
+    "day_catalog_workers": 8,
+    "aws_day_workers": 12
+  },
+  "quality_contract": {
+    "forbidden_missing_tokens": [
+      "N/A",
+      "NA",
+      "NONE",
+      "NULL",
+      "UNKNOWN"
+    ],
+    "online_cycle_complete_only_if_exact_lead_set": true,
+    "aws_cycle_complete_only_if_exact_index_lead_set": true,
+    "never_substitute_analysis_for_forecast": true,
+    "last_modified_is_not_publication_certification": true,
+    "has_inventory_requests_must_not_submit_orders": true
+  }
+}

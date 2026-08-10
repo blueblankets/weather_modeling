@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "panel_id": "intraday_probability_panel_v1",
+  "locked_at_utc": "2026-08-10T03:54:33Z",
+  "repair_generation": 4,
+  "validator_program": "scripts/research/validate_intraday_probability_panel_v1.py",
+  "validator_program_sha256": "b9ad1a42e05bc84d3bae8d8a36723f5a2db8c5dee76c74c129a0837a024aa835",
+  "validator_config": "configs/intraday_probability_panel_v1.json",
+  "validator_config_sha256": "d27ca3d8f253de398e7b7f8a04fd43d070fe8dff8cdb7b52da494b79985b341d",
+  "validator_test": "tests/test_intraday_probability_panel_causal_v1.py",
+  "validator_test_sha256": "7dd8d1b2f6f2d03b23afa0bef012a8805bff07f2cfb091671999fdcb085ca897",
+  "builder_program": "scripts/research/build_intraday_probability_panel_causal_v1.py",
+  "builder_program_sha256": "0d83b651dbcf059c5c31b682eb54d4c4fb8ad39bad50b49122a17e171d7b3f9a",
+  "note": "Repair generation 4. Locked after exact V5 inventory/lock verification and independent current-value, selected-cycle, supplemental-variable, duplicate-key, and label-availability checks were implemented. Any content change to validator/config/test/builder invalidates this lock."
+}

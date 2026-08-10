@@ -1,0 +1,100 @@
+from __future__ import annotations
+
+import gzip
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
+
+import collect_rap_aws_grid130_every_cycle_v1 as collector  # noqa: E402
+
+
+def load_config() -> dict:
+    return json.loads(
+        (
+            ROOT / "configs/rap_aws_grid130_every_cycle_v1.json"
+        ).read_text(encoding="utf-8")
+    )
+
+
+def load_stations() -> dict:
+    return json.loads(
+        (
+            ROOT / "configs/geographic_rich_native_transfer_v1.json"
+        ).read_text(encoding="utf-8")
+    )["stations"]
+
+
+def test_inventory_cycles_uses_only_audited_aws_routes(
+    tmp_path: Path,
+) -> None:
+    lineage = {"config": "a", "collector": "b"}
+    (tmp_path / "months").mkdir()
+    (tmp_path / "summary.json").write_text(
+        json.dumps({"status": "complete", "lineage": lineage}),
+        encoding="ascii",
+    )
+    month = {
+        "lineage": lineage,
+        "cycle_plan": [
+            {
+                "cycle_utc": "2024-01-01T01:00:00Z",
+                "acquisition_route": "has_tape_tar",
+            },
+            {
+                "cycle_utc": "2024-01-01T00:00:00Z",
+                "acquisition_route": "aws_text_index_range",
+            },
+        ],
+    }
+    payload = json.dumps(month, separators=(",", ":")).encode("ascii")
+    (tmp_path / "months" / "202401.json.gz").write_bytes(
+        gzip.compress(payload)
+    )
+    rows = collector.inventory_cycles(tmp_path)
+    assert [row["cycle_utc"] for row in rows] == [
+        "2024-01-01T00:00:00Z"
+    ]
+
+
+def test_source_urls_preserve_exact_inventory_object_key() -> None:
+    config = load_config()
+    index, grib = collector.source_urls(
+        config,
+        "rap.20240415/rap.t16z.awp130pgrbf01.grib2.idx",
+    )
+    assert index.endswith(
+        "/rap.20240415/rap.t16z.awp130pgrbf01.grib2.idx"
+    )
+    assert grib == index.removesuffix(".idx")
+
+
+def test_terminal_restore_uses_only_current_lineage(
+    tmp_path: Path,
+) -> None:
+    config = load_config()
+    stations = load_stations()
+    cycle = datetime(2024, 4, 15, 16, tzinfo=timezone.utc)
+    current = collector.terminal_base(
+        config, stations, cycle, "ok", ""
+    )
+    stale = {**current, "collector_sha256": "0" * 64}
+    path = tmp_path / "terminal.jsonl"
+    path.write_text(
+        json.dumps(stale) + "\n" + json.dumps(current) + "\n",
+        encoding="ascii",
+    )
+    restored = collector.load_terminal(path, config, stations)
+    assert list(restored) == ["2024-04-15T16:00:00Z"]
+
+
+def test_config_locks_decodable_grid130_product() -> None:
+    config = load_config()
+    stations = load_stations()
+    collector.validate_config(config, stations)
+    assert config["source"]["product"] == "awp130pgrb"
+    assert config["quality_contract"]["silent_imputation_allowed"] is False

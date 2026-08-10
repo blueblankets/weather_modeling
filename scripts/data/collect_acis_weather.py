@@ -37,6 +37,7 @@ STATIONS = {
     "KMSY": {"sid": "KMSY icao", "city": "new_orleans", "name": "Louis Armstrong Intl"},
     "KOKC": {"sid": "KOKC icao", "city": "oklahoma_city", "name": "Will Rogers World"},
     "KSAT": {"sid": "KSAT icao", "city": "san_antonio", "name": "San Antonio Intl"},
+    "KMDW": {"sid": "KMDW icao", "city": "chicago_midway", "name": "Chicago Midway"},
 }
 
 

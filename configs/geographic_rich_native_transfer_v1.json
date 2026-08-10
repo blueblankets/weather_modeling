@@ -1,0 +1,289 @@
+{
+  "name": "geographic_rich_native_transfer_v1",
+  "policy_count": 1,
+  "holdout_class": "researcher-sealed geographic out-of-sample replication",
+  "lock_note": "Prior repository work examined these cities, so this is a replication rather than a pristine prospective confirmation. This experiment has not opened the paired NOAA-native trajectory plus exact T-24/+60 quote panel for the eight holdout stations.",
+  "development_source": "Twelve core KXHIGH stations, April through June 2026",
+  "data_start": "2025-09-01",
+  "weather_first_prediction_month": "2026-01",
+  "market_feature_start": "2026-01-01",
+  "holdout_start": "2026-04-01",
+  "holdout_end": "2026-06-30",
+  "weather_model": "rich_ridge_100",
+  "weather_refit_schedule": "Fit once at the first decision of each calendar month using only outcomes whose recorded availability precedes that decision.",
+  "minimum_weather_train_events": 500,
+  "market_model": "ridge_010",
+  "market_model_alpha": 10.0,
+  "market_refit_schedule": "Fit once at the first holdout decision of each calendar month using only core-city events from prior months whose outcomes were available before that decision.",
+  "minimum_market_train_events": 150,
+  "residual_window": 90,
+  "minimum_residual_history": 10,
+  "residual_update_rule": "Residual features are frozen within each calendar month. Holdout-city temperatures from a prior month may update the weather model and residual distribution after settlement, but no holdout-city market outcome may enter the market-correction model.",
+  "minimum_expected_ev": 0.03,
+  "fee_rate": 0.07,
+  "fee_formula": "trade_fee=ceil_centicent(0.07*price*(1-price)); one_contract_non_direct_cost=ceil_cent(price+trade_fee)",
+  "execution_rule": "Use the exact Kalshi one-minute bid/ask candle ending 60 seconds after the exact T-24 decision; at most one between-bracket taker trade per station-date.",
+  "noaa_safety_margin_minutes": 15,
+  "models": [
+    "hrrr_conus",
+    "gfs_025"
+  ],
+  "core_market_training_stations": [
+    "KATL",
+    "KBOS",
+    "KDCA",
+    "KDEN",
+    "KHOU",
+    "KLAX",
+    "KMIA",
+    "KNYC",
+    "KPHL",
+    "KPHX",
+    "KSEA",
+    "KSFO"
+  ],
+  "holdout_stations": [
+    "KAUS",
+    "KMDW",
+    "KDFW",
+    "KLAS",
+    "KMSP",
+    "KMSY",
+    "KOKC",
+    "KSAT"
+  ],
+  "stations": {
+    "KATL": {
+      "series_ticker": "KXHIGHTATL",
+      "lat": 33.6407,
+      "lon": -84.4277,
+      "name": "Atlanta Hartsfield-Jackson",
+      "timezone": "America/New_York",
+      "role": "core_market_training",
+      "holdout_start": "2026-02-04",
+      "holdout_end": "2026-06-30"
+    },
+    "KBOS": {
+      "series_ticker": "KXHIGHTBOS",
+      "lat": 42.3656,
+      "lon": -71.0096,
+      "name": "Boston Logan",
+      "timezone": "America/New_York",
+      "role": "core_market_training",
+      "holdout_start": "2026-02-05",
+      "holdout_end": "2026-06-30"
+    },
+    "KDCA": {
+      "series_ticker": "KXHIGHTDC",
+      "lat": 38.8521,
+      "lon": -77.0377,
+      "name": "Washington Reagan National",
+      "timezone": "America/New_York",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-14",
+      "holdout_end": "2026-06-30"
+    },
+    "KDEN": {
+      "series_ticker": "KXHIGHDEN",
+      "lat": 39.8561,
+      "lon": -104.6737,
+      "name": "Denver International",
+      "timezone": "America/Denver",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KHOU": {
+      "series_ticker": "KXHIGHTHOU",
+      "lat": 29.6453,
+      "lon": -95.2789,
+      "name": "Houston Hobby",
+      "timezone": "America/Chicago",
+      "role": "core_market_training",
+      "holdout_start": "2026-02-11",
+      "holdout_end": "2026-06-30"
+    },
+    "KLAX": {
+      "series_ticker": "KXHIGHLAX",
+      "lat": 33.9425,
+      "lon": -118.4081,
+      "name": "Los Angeles International",
+      "timezone": "America/Los_Angeles",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KMIA": {
+      "series_ticker": "KXHIGHMIA",
+      "lat": 25.7932,
+      "lon": -80.2906,
+      "name": "Miami International",
+      "timezone": "America/New_York",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KNYC": {
+      "series_ticker": "KXHIGHNY",
+      "lat": 40.7789,
+      "lon": -73.9692,
+      "name": "New York Central Park",
+      "timezone": "America/New_York",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KPHL": {
+      "series_ticker": "KXHIGHPHIL",
+      "lat": 39.8719,
+      "lon": -75.2411,
+      "name": "Philadelphia International",
+      "timezone": "America/New_York",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KPHX": {
+      "series_ticker": "KXHIGHTPHX",
+      "lat": 33.4342,
+      "lon": -112.0116,
+      "name": "Phoenix Sky Harbor",
+      "timezone": "America/Phoenix",
+      "role": "core_market_training",
+      "holdout_start": "2026-02-04",
+      "holdout_end": "2026-06-30"
+    },
+    "KSEA": {
+      "series_ticker": "KXHIGHTSEA",
+      "lat": 47.4502,
+      "lon": -122.3088,
+      "name": "Seattle-Tacoma",
+      "timezone": "America/Los_Angeles",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-14",
+      "holdout_end": "2026-06-30"
+    },
+    "KSFO": {
+      "series_ticker": "KXHIGHTSFO",
+      "lat": 37.6213,
+      "lon": -122.379,
+      "name": "San Francisco International",
+      "timezone": "America/Los_Angeles",
+      "role": "core_market_training",
+      "holdout_start": "2026-01-14",
+      "holdout_end": "2026-06-30"
+    },
+    "KAUS": {
+      "series_ticker": "KXHIGHAUS",
+      "lat": 30.1831,
+      "lon": -97.68063,
+      "name": "Austin Bergstrom",
+      "timezone": "America/Chicago",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KMDW": {
+      "series_ticker": "KXHIGHCHI",
+      "lat": 41.78412,
+      "lon": -87.75515,
+      "name": "Chicago Midway",
+      "timezone": "America/Chicago",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KDFW": {
+      "series_ticker": "KXHIGHTDAL",
+      "lat": 32.89744,
+      "lon": -97.02195,
+      "name": "Dallas-Fort Worth",
+      "timezone": "America/Chicago",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KLAS": {
+      "series_ticker": "KXHIGHTLV",
+      "lat": 36.07188,
+      "lon": -115.16343,
+      "name": "Las Vegas Harry Reid",
+      "timezone": "America/Los_Angeles",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KMSP": {
+      "series_ticker": "KXHIGHTMIN",
+      "lat": 44.88523,
+      "lon": -93.23132,
+      "name": "Minneapolis-St Paul",
+      "timezone": "America/Chicago",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KMSY": {
+      "series_ticker": "KXHIGHTNOLA",
+      "lat": 29.99739,
+      "lon": -90.27773,
+      "name": "New Orleans Louis Armstrong",
+      "timezone": "America/Chicago",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KOKC": {
+      "series_ticker": "KXHIGHTOKC",
+      "lat": 35.3843,
+      "lon": -97.60033,
+      "name": "Oklahoma City Will Rogers",
+      "timezone": "America/Chicago",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    },
+    "KSAT": {
+      "series_ticker": "KXHIGHTSATX",
+      "lat": 29.54429,
+      "lon": -98.48394,
+      "name": "San Antonio International",
+      "timezone": "America/Chicago",
+      "role": "geographic_holdout",
+      "holdout_start": "2026-04-01",
+      "holdout_end": "2026-06-30"
+    }
+  },
+  "native_directories": [
+    "data/intraday_weather_model_backfill/noaa_native_core_t24",
+    "data/intraday_weather_model_backfill/locked_t24_native",
+    "data/intraday_weather_model_backfill/geographic_holdout_v1"
+  ],
+  "minimum_exact_quote_station_dates": 400,
+  "minimum_exact_quote_dates_per_station": 35,
+  "minimum_positive_holdout_stations": 5,
+  "maximum_station_pnl_share": 0.45,
+  "alpha": 0.05,
+  "inference_draws": 1000000,
+  "sign_flip_seed": 20260730,
+  "block_bootstrap_seed": 20260731,
+  "block_length_days": 7,
+  "primary_metric": "Total one-contract net taker PnL aggregated by event date, including zero-trade dates.",
+  "success_rule": "Net PnL must be positive; one-sided event-date sign-flip and centered seven-day circular moving-block p-values must both be below 0.05; every leakage and coverage gate must pass; at least five of eight stations and every leave-one-station-out portfolio must be profitable; no positive station may contribute more than 45% of total PnL.",
+  "no_optional_stopping": "April 1 through June 30 is one fixed geographic replication. Cities, dates, models, features, threshold, fees, and tests may not change after the paired holdout panel is opened.",
+  "source_hashes_normalized_sha256": {
+    "reports/research/rich_native_market_development_acis/selected_candidate_diagnostics.json": "3c9503df8f8c6d53f318adb4b308a359df9a42da5b2282857cb9b5c30caae195",
+    "reports/research/rich_native_market_development_acis/selected_candidate_trades.csv": "6efaaa69bc7f6f66061378ac3bc01e3d3ad9d90d9e0ec0ec539d80c3f4e4390c",
+    "reports/research/rich_native_market_development_acis/market_candidate_summary.csv": "5cd859c372ae2e451950e3623b436958436e2b6b72b85d92abc6cfbf09c6d905",
+    "scripts/research/rich_native_market_development.py": "f0b1cae99aefef3bd6b658930c7fa99ed4c68777988da1eeda04b2e3574762ff"
+  },
+  "implementation_hashes_normalized_sha256": {
+    "scripts/research/collect_geographic_holdout_quotes.py": "585b5b3ec0b21c72b68c7009ac9881bcc078fbe61d848c4d14d7cc13b28b4b7d",
+    "scripts/research/collect_noaa_native_core_t24.py": "da1919228618afa5bd7134419e80bece2a2e480110ebbda306c32dd585d0460e",
+    "scripts/research/evaluate_geographic_rich_native_holdout.py": "286553d30250bb72a2358536562a1d8b3d99db3d0db831de3f1901be79a14557",
+    "scripts/research/market_prior_weather_correction.py": "ca1b08a62793ccb40100d8b252270f7590994db8b988e04ae83f2e8a7cc42239",
+    "scripts/research/collect_noaa_native_kord_intraday.py": "f41214799149a2b2b059460af369192501374336645683d44bbafad5d855bf19",
+    "scripts/research/intraday_weather_model_collector.py": "848c07e18608ce1549ea5c16285e59bf3583c547cda1fcf8c1debbe971ee13c1",
+    "scripts/data/collect_acis_weather.py": "e12369d4d2c335d504552b834a860d31734d9b77ac9e840df3138b63878df717"
+  }
+}

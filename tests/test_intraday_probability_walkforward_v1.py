@@ -89,10 +89,8 @@ def _fresh_lock(out_dir: Path) -> None:
     _write_json(out_dir / "validator_lock_v1.json", lock)
 
 
-def _run_real(train_kwargs: dict | None = None, out_dir: Path | None = None) -> Path:
+def _run_real(out_dir: Path | None = None) -> Path:
     """Run the production trainer CLI into a clean output dir and lock it."""
-    import validate_intraday_probability_model_v1 as val
-
     out_dir = out_dir or Path(tempfile.mkdtemp(prefix="c3real_"))
     cmd = [
         PY, str(TRAIN), "--config", str(CFG_PATH),

@@ -586,7 +586,6 @@ def run_validation(config_path: Path, panel_path: Path, out_dir: Path) -> dict[s
     bracket_labels = cfg["brackets_f"]["labels"]
     bracket_cols = [f"prob_bracket_{b}" for b in bracket_labels]
     n_y_ge_mismatch = 0
-    n_proba_mismatch = 0
     n_bracket_mismatch = 0
     n_bracket_sum_violation = 0
     n_baseline_clim_mismatch = 0

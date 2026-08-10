@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "model_id": "intraday_probability_model_v1",
+  "description": "Component 3 of the intraday probability pipeline: a weather-only walk-forward probability model over the daily maximum temperature at KLAX, built ONLY from the accepted causal panel (intraday_probability_panel_v1) and its manifest. Predicts a proper per-decision-time distribution over daily max temperature, encoded as monotone survival probabilities S(t)=P(Tmax>=t) at thresholds {65,70,75} degF and equivalent temperature-bracket probabilities that sum to one. Explicit scope guardrail: the real five-day sample is an end-to-end smoke only and must NOT support statistical or profitability claims.",
+  "created_at_utc": "2026-08-04T06:00:00Z",
+  "stations": ["KLAX"],
+  "timezone": "America/Los_Angeles",
+  "event_dates_local": ["2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19"],
+  "thresholds_f": [
+    40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51,
+    52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+    64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+    76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87,
+    88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99,
+    100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
+  ],
+  "brackets_f": {
+    "labels": [
+      "lt40", "eq40", "eq41", "eq42", "eq43", "eq44", "eq45", "eq46",
+      "eq47", "eq48", "eq49", "eq50", "eq51", "eq52", "eq53", "eq54",
+      "eq55", "eq56", "eq57", "eq58", "eq59", "eq60", "eq61", "eq62",
+      "eq63", "eq64", "eq65", "eq66", "eq67", "eq68", "eq69", "eq70",
+      "eq71", "eq72", "eq73", "eq74", "eq75", "eq76", "eq77", "eq78",
+      "eq79", "eq80", "eq81", "eq82", "eq83", "eq84", "eq85", "eq86",
+      "eq87", "eq88", "eq89", "eq90", "eq91", "eq92", "eq93", "eq94",
+      "eq95", "eq96", "eq97", "eq98", "eq99", "eq100", "eq101", "eq102",
+      "eq103", "eq104", "eq105", "eq106", "eq107", "eq108", "eq109", "ge110"
+    ],
+    "edges_f": [
+      40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51,
+      52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+      64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+      76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87,
+      88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99,
+      100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
+    ],
+    "mapping_rule": "For integer settlement T: lt40; eqK = S(K)-S(K+1) for K=40..109; ge110 = S(110)."
+  },
+  "panel_contract": {
+    "panel_id": "intraday_probability_panel_v1",
+    "panel_csv": "data/processed/intraday_probability_panel_v1/panel_KLAX_2026-06-15_2026-06-19.csv",
+    "panel_manifest": "data/processed/intraday_probability_panel_v1/panel_manifest.json",
+    "panel_validator_lock": "reports/research/intraday_probability_panel_v1/validator_lock_v1.json",
+    "panel_validation_result": "reports/research/intraday_probability_panel_v1/validation_result_v1.json",
+    "accepted_panel_status": "PASS",
+    "accepted_panel_verdict": "GO_FOR_BOUNDED_CAUSAL_PANEL_USE",
+    "accepted_panel_csv_sha256": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
+    "accepted_panel_manifest_sha256": "eece5b4393449a5e4a1469a1321b3539be407ead79cb1168e8c47136f0efe42f",
+    "accepted_panel_validation_result_sha256": "dc9b9116ba2c1dd8f3e29eb1aa53c00d9bce27f1e12f6a7cd2cf80afa78c21ef",
+    "accepted_panel_generation_4_lock_sha256": "ad5e83b5cd3357d193f1601889ec23862509aefeb2a870e7aa174f6f1f6e4ba1",
+    "accepted_panel_lock_must_be_generation": 4,
+    "accepted_panel_expected_rows": 855,
+    "accepted_panel_expected_decisions": 285,
+    "accepted_panel_expected_event_dates": ["2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19"],
+    "refuse_if_not_pass": true
+  },
+  "leakage_gate": {
+    "feature_allowlist": [
+      "consensus_remaining_max_f",
+      "gefs_mean_max_f",
+      "max_temp_so_far_f",
+      "current_temp_f",
+      "near_max_count_1f",
+      "solar_elevation_deg",
+      "is_missing_asos",
+      "is_missing_gefs"
+    ],
+    "forbidden_suffixes": [
+      "_selected_cycle_utc",
+      "_obs_error_f",
+      "y_ge_threshold"
+    ],
+    "forbidden_exact": ["gradient_mean", "gradient_std", "gradient_materialized"],
+    "label_col": "y_ge_threshold",
+    "group_cols": ["station", "event_local_date", "decision_time_utc"],
+    "date_col": "event_local_date"
+  },
+  "preprocessing": {
+    "strategy": "fit_inside_each_training_fold",
+    "standardize": true,
+    "impute_numeric_with_train_median": true,
+    "add_missing_indicator": true,
+    "drop_feature_if_train_all_missing": true
+  },
+  "model": {
+    "family": "monotone_threshold_logistic_shared_location",
+    "survival": "S(t) = 1 / (1 + exp((t - m_i) / s))",
+    "location": "m_i = X_i_standardized * beta + b",
+    "scale_degf": 1.0,
+    "loss": "l2_penalized_negative_log_likelihood_over_all_labels",
+    "regularization_l2": 0.5,
+    "optimizer": "full_batch_gradient_descent",
+    "grad_steps": 2000,
+    "learning_rate": 0.5,
+    "random_seed": 2026,
+    "prefer_simple_regularized": true,
+    "note": "Full-batch GD on an analytic, convex objective; no minibatch shuffling, so the fit is deterministic for a fixed seed. The single shared location guarantees within-row monotonicity in threshold and hence bracket probabilities that sum exactly to one."
+  },
+  "calibration": {
+    "algorithm": "isotonic_regression_survival_pooled",
+    "fit_on": "calibration_fold_only",
+    "apply_to": "test_fold_only",
+    "fallback_when_degenerate_or_too_small": "identity",
+    "min_calibration_bins": 3
+  },
+  "walk_forward": {
+    "split_rule": "event_date_grouped_disjoint_expanding",
+    "groups": "event_local_date",
+    "train_cal_test_disjoint": true,
+    "calibration_must_be_later_than_train": true,
+    "test_must_be_later_than_calibration": true,
+    "label_availability_rule": "Every train and calibration date's label_available_at_utc must be <= the earliest decision_time_utc in its test fold.",
+    "folds": [
+      {"fold_id": 1, "train_dates": ["2026-06-15"], "cal_dates": ["2026-06-16"], "test_dates": ["2026-06-18"]},
+      {"fold_id": 2, "train_dates": ["2026-06-15", "2026-06-16"], "cal_dates": ["2026-06-17"], "test_dates": ["2026-06-19"]}
+    ],
+    "no_weaken_split_rules": true
+  },
+  "statistical_evaluation_gate": {
+    "min_unique_event_dates_for_statistical_evaluation": 6,
+    "require_label_variance_in_train_and_test_per_threshold": true,
+    "verdict_when_gate_fails": "NO-GO_FOR_STATISTICAL_EVALUATION",
+    "verdict_when_gate_passes": "GO_FOR_BOUNDED_STATISTICAL_EVALUATION",
+    "note": "With only 5 event dates and a label (y_ge_threshold) that is constant per threshold across all dates in this accepted sample, no disjoint train/cal/test split can expose label variance; therefore no meaningful statistical evaluation is possible on this sample, and the pipeline must emit the truthful NO-GO verdict while still proving the pipeline end-to-end on the strictly causal minimal folds above."
+  },
+  "explicit_baselines": {
+    "climatology": "train-fold empirical P(Tmax>=t) per threshold, applied to test",
+    "consensus_threshold": "deterministic 1.0 if consensus_remaining_max_f >= t else 0.0, applied to test"
+  },
+  "scope_guardrails": {
+    "no_pnl": true,
+    "no_ev": true,
+    "no_fees": true,
+    "no_quotes": true,
+    "no_strategy": true,
+    "no_kalshi_prices_read": true,
+    "no_kalshi_contracts_read": true,
+    "no_kalshi_outcomes_read": true,
+    "no_commit": false,
+    "no_push": false,
+    "commit_branch": "codex/t24-native-audit",
+    "push_remote": "origin",
+    "note": "no_commit/no_push corrected to false: Component 3 repair commits and pushes each milestone on codex/t24-native-audit per the accepting task. All market-work guardrails remain true."
+  },
+  "outputs": {
+    "dir": "reports/research/intraday_probability_model_v1",
+    "predictions_csv": "walk_forward_predictions.csv",
+    "fold_manifest_json": "fold_manifests.json",
+    "metrics_json": "metrics_by_event_date.json",
+    "model_manifest_json": "model_manifest.json",
+    "report_md": "REPORT.md",
+    "validator_lock_json": "validator_lock_v1.json",
+    "validation_result_json": "validation_result_v1.json",
+    "verdict_json": "verdict.json"
+  }
+}

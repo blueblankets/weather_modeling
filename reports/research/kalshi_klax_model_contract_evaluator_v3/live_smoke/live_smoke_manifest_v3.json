@@ -12,7 +12,7 @@
     "KALSHI_API_SECRET_DEMO_PATH": true,
     "KALSHI_API_SECRET_PATH": true
   },
-  "generated_utc": "2026-08-10T05:53:04Z",
+  "generated_utc": "2026-08-10T05:53:40Z",
   "live_smoke": true,
   "market_count_parsed": 5,
   "note": "Live read-only smoke against the actual Kalshi trade-api/v2 schema. No order placed; no credentials printed. Public market/candle GET endpoints require no auth, so no secret is sent over the wire.",
@@ -153,22 +153,22 @@
     {
       "bytes": 868,
       "kind": "series",
-      "retrieved_at_utc": "2026-08-10T05:53:04Z",
+      "retrieved_at_utc": "2026-08-10T05:53:39Z",
       "sha256": "3f3987f867c9cb2dc8a20cf50a1e645df67ea990958995957f38b7eec0b85b1e",
       "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX"
     },
     {
       "bytes": 11685,
       "kind": "markets_open",
-      "retrieved_at_utc": "2026-08-10T05:53:04Z",
-      "sha256": "fecd0828464c8b9adcf63cc80462396e06db84f6617adbbdb7630b6fd9c49dbb",
+      "retrieved_at_utc": "2026-08-10T05:53:39Z",
+      "sha256": "0ae316e42c78594a11c036b7cbb0e71aa2974d86444d7073ff6f83e716619a55",
       "url": "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXHIGHLAX&limit=5&status=open"
     },
     {
       "bytes": 81204,
       "kind": "candlesticks",
       "market": "KXHIGHLAX-26APR01-B67.5",
-      "retrieved_at_utc": "2026-08-10T05:53:04Z",
+      "retrieved_at_utc": "2026-08-10T05:53:40Z",
       "sha256": "039e7b8c685aa2ece07c46f7d7e7aac48902076840aa8240ec33600c4fbc36a7",
       "url": "https://api.elections.kalshi.com/trade-api/v2/historical/markets/KXHIGHLAX-26APR01-B67.5/candlesticks?start_ts=1775016000&end_ts=1775034000&period_interval=1"
     }

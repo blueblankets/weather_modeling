@@ -1,8 +1,8 @@
 {
   "component": "kalshi_klax_model_contract_evaluator_v4",
   "config_sha256": "b3a53e25c2fc3a7414f95931e58c9c074a457e8c81084baf8d52f48b8c4e0d9d",
-  "evaluator_program_raw_sha256": "3ceae7d1fd2bd4cc045dccd0bc6831c8ad470e4e10099c562dd32d2d91cea52f",
-  "generated_utc": "2026-08-10T06:16:20Z",
+  "evaluator_program_raw_sha256": "0198cac8dda34d2503f2323bce631626f87728b35c8613b445042774f0efd0f2",
+  "generated_utc": "2026-08-10T06:29:17Z",
   "kind": "transfer_manifest",
   "predictions_source_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
   "program_hashes_bound": {

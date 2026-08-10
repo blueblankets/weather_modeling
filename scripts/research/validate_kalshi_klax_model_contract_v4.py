@@ -599,7 +599,7 @@ def main() -> int:
     parser.add_argument("--collection", default=str(ROOT / "data/raw/kalshi_klax_model_contract_evaluator_v4/collection_manifest_v4.json"))
     parser.add_argument("--candidates", default=str(ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4/candidate_table_canonical.csv"))
     parser.add_argument("--transfer-manifest", default=str(ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4/transfer_manifest_canonical.json"))
-    parser.add_argument("--output", default=str(ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4/validator_acceptance_lock.json"))
+    parser.add_argument("--output", default="")  # defaults below to candidates-dir/... to avoid clobbering canonical during adversarial runs
     parser.add_argument("--evaluator-program", default=str(ROOT / "scripts/research/evaluate_kalshi_klax_model_contract_v4.py"))
     parser.add_argument("--test-module", default=str(ROOT / "tests/test_kalshi_klax_model_contract_evaluator_v4.py"))
     args = parser.parse_args()
@@ -623,12 +623,15 @@ def main() -> int:
     hashes = compute_hashes(args.predictions, args.model_manifest, args.model_verdict,
                             args.collection, args.candidates, args.transfer_manifest, raw_root)
     verdict = "PASS" if not errors else "FAIL"
-    lock = write_acceptance(args.output, args.config, args.test_module,
+    output_path = args.output or str(Path(args.candidates).parent / "validator_acceptance_lock.json")
+    lock = write_acceptance(output_path, args.config, args.test_module,
                             args.evaluator_program, args.collection, hashes, errors, verdict)
 
     print(json.dumps({
         "verdict": verdict, "errors": len(errors),
         "expected_rows": len(expected), "candidate_rows": len(rows),
+        "errors_detail": errors[0:20],
+        "acceptance_lock": output_path,
         "hashes": hashes,
         "validator_program_sha256": lock["bound_hashes"]["validator_program_sha256"],
     }, indent=2, sort_keys=True))

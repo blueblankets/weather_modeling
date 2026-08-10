@@ -257,6 +257,15 @@ def build_candidate_rows(
             counts.values(), tolerance=tolerance
         )
         uncovered = _uncovered_tail(counts, partition_sum, tolerance)
+        # Fail closed (requirement 4): the mapped ladder MUST partition the
+        # outcome space. A missing market, an extra/overlapping edge, or an
+        # inclusive/exclusive drift is a mapping failure, not a soft row.
+        if not partition_ok:
+            raise ValueError(
+                f"mapping fail-closed for {evdate}|{event_ticker}: mapped YES "
+                f"probs sum to {partition_sum:.9f} != 1 within {tolerance} "
+                f"(missing_market_in_ladder / non-exhaustive partition)"
+            )
         for ticker, (m, spec) in ladder.items():
             row = _build_row(
                 pred, spec, m, counts[ticker], partition_ok, partition_sum, uncovered,
@@ -283,6 +292,26 @@ def _collection_generated_utc(raw_root: Path) -> str:
         except ValueError:
             return ""
     return ""
+
+
+def verify_raw_payload_integrity(raw_root: Path, collection: dict[str, Any]) -> None:
+    """Fail closed if any raw payload the evaluator will consume no longer
+    matches the raw_sha256 recorded in the collection manifest (detects raw
+    payload mutation / drift)."""
+    bad: list[str] = []
+    for ev_date, ev in (collection.get("events") or {}).items():
+        ev_path = raw_root / ev["ticker"] / f"event_{ev['ticker']}.json"
+        if ev_path.exists() and ev.get("event_raw_sha256"):
+            if file_sha256(ev_path) != ev["event_raw_sha256"]:
+                bad.append(f"event {ev['ticker']}")
+        for mk in ev.get("markets") or []:
+            for ch in mk.get("candle_chunks") or []:
+                lp = ch.get("local_path")
+                p = (ROOT / lp) if lp and not Path(lp).is_absolute() else Path(lp)
+                if p.exists() and ch.get("raw_sha256") and file_sha256(p) != ch["raw_sha256"]:
+                    bad.append(f"candle chunk {mk.get('market_ticker')} {ch.get('window_start_ts')}")
+    if bad:
+        raise InputContractError(f"raw payload integrity violation (vs collection manifest): {sorted(bad)}")
 
 
 def _uncovered_tail(counts: dict[str, float], partition_sum: float, tolerance: float = 1e-4) -> str:
@@ -462,7 +491,15 @@ def main() -> int:
     manifest = _load_json(Path(args.model_manifest))
     verdict = load_verdict_json(Path(args.model_verdict))
     model_verdict = verdict.get("verdict") or manifest.get("verdict")
-    model_no_go_preserved = model_verdict == MODEL_NO_GO_VERDICT
+    # Defect-8 guard: Component 4 must NEVER promote Component 3. If the model
+    # verdict is not the exact NO-GO, fail closed rather than emit rows for a
+    # promoted model.
+    if model_verdict != MODEL_NO_GO_VERDICT:
+        raise InputContractError(
+            f"model verdict {model_verdict!r} is not NO-GO_FOR_STATISTICAL_EVALUATION; "
+            "Component 4 must not evaluate/promote a non-NO-GO model"
+        )
+    model_no_go_preserved = True
 
     # 1) predictions bytes gate
     pred_sha = check_predictions_bytes(Path(args.predictions), manifest)
@@ -481,6 +518,7 @@ def main() -> int:
     if not raw_root.is_absolute():
         raw_root = ROOT / raw_root
     collection = load_collection(Path(args.collection))
+    verify_raw_payload_integrity(raw_root, collection)
 
     rows = build_candidate_rows(
         preds, events, raw_root,

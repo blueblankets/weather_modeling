@@ -425,18 +425,31 @@ class BracketSpec:
 
 
 def bracket_spec(market: dict[str, Any]) -> BracketSpec:
-    """Build a normalized bracket spec from a real Kalshi market record."""
+    """Build a normalized bracket spec from a real Kalshi market record.
+
+    Fails closed if the required strike bounds for the strike_type are absent
+    or non-numeric (a between contract needs floor+cap, greater/floor/range
+    need floor, less/cap need cap). Never guesses a bracket from the ticker.
+    """
     ticker = str(market.get("ticker") or market.get("market_ticker") or "")
     event_ticker = str(market.get("event_ticker") or "")
     strike_type = str(market.get("strike_type") or "").lower()
     if strike_type not in {"between", "greater", "less", "floor", "cap", "range"}:
         raise ValueError(f"unsupported strike_type {strike_type!r} for {ticker!r}")
+    floor_strike = numeric(market.get("floor_strike"))
+    cap_strike = numeric(market.get("cap_strike"))
+    if strike_type == "between" and (floor_strike is None or cap_strike is None):
+        raise ValueError(f"between bracket {ticker!r} requires numeric floor_strike and cap_strike")
+    if strike_type in {"greater", "floor", "range"} and floor_strike is None:
+        raise ValueError(f"{strike_type} bracket {ticker!r} requires a numeric floor_strike")
+    if strike_type in {"less", "cap"} and cap_strike is None:
+        raise ValueError(f"{strike_type} bracket {ticker!r} requires a numeric cap_strike")
     return BracketSpec(
         ticker=ticker,
         event_ticker=event_ticker,
         strike_type=strike_type,
-        floor_strike=numeric(market.get("floor_strike")),
-        cap_strike=numeric(market.get("cap_strike")),
+        floor_strike=floor_strike,
+        cap_strike=cap_strike,
         title=str(market.get("title") or ""),
         yes_sub_title=str(market.get("yes_sub_title") or market.get("sub_title") or ""),
         no_sub_title=str(market.get("no_sub_title") or ""),

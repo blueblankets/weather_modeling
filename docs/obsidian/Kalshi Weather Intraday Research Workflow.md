@@ -35,15 +35,16 @@ Status is scoped. For example, the five-day source adapter is **accepted as a bo
 
 We do **not** yet have the full unified historical research table. We have a real, accepted five-day KLAX vertical slice that proves the adapter and causal panel can work. We also have large raw weather archives, but most have not yet been normalized into the same full-history canonical tables.
 
-The project is currently between **bounded end-to-end integration** and **full-history panel materialization**:
+The bounded end-to-end integration is complete. The project is now at **full-history table and causal-panel materialization**:
 
 1. Large raw archives exist for HRRR, HRRR supplemental variables, GFS, GEFS, RAP, ASOS/LCD, station metadata, and some marine context.
 2. A bounded KLAX source adapter passed for 2026-06-15 through 2026-06-19.
 3. The bounded KLAX causal panel and its reusable builder/validator handoff passed at commit `26239d6`. This accepts only the five-day integration slice, not a full training panel.
 4. Component 3 passed software, lineage, fold, calibration, and distribution-shape checks at commit `950db32`, but its verdict is explicitly **NO-GO_FOR_STATISTICAL_EVALUATION** because it has only five event dates and only two held-out dates.
 5. Component 4 is accepted for bounded market plumbing only. Its real June 18/19 Kalshi payloads, one-minute BBO candles, 39-unit transfer lineage, exact contract mapping, delayed quote selection, and fee arithmetic passed independent validation. It cannot establish alpha because Component 3 remains statistical NO-GO.
-6. Full corrected-window market recapture for historical T-24 and intraday evaluation remains incomplete and still needs independent validation.
-7. Verified executable T-24 PnL remains **$0/day until a corrected rerun passes**. Intraday alpha remains unproven.
+6. Component 5 passed two clean end-to-end runs and an independent validator. It binds Components 1-4 through eight production commands, exact data hashes, semantic volatile-field rules, and refreshed-hash mutation rejection.
+7. Full corrected-window market recapture for historical T-24 and intraday evaluation remains incomplete and still needs independent validation.
+8. Verified executable T-24 PnL remains **$0/day until a corrected rerun passes**. Intraday alpha remains unproven.
 
 ## Five-component implementation checkpoint
 
@@ -55,7 +56,7 @@ This is the current handoff ledger for the minimum bounded vertical slice. It su
 | 2. Causal panel builder | **ACCEPTED, bounded only** at `26239d6` | Accepted Component 1 tables plus locked decision schedule | `data/processed/intraday_probability_panel_v1/panel_KLAX_2026-06-15_2026-06-19.csv` and `reports/research/intraday_probability_panel_v1/validation_result_v1.json` | Integration proof only; no multi-year/multi-city sample; nearby gradients absent from these dates |
 | 3. Walk-forward probability model | **SOFTWARE ACCEPTED; STATISTICAL NO-GO** at `950db32` | Accepted five-day panel; weather-only allowlisted features | `reports/research/intraday_probability_model_v1/walk_forward_predictions.csv`, manifests, validation, and verdict | 114 predictions across two held-out dates cannot establish accuracy, calibration, alpha, or significance |
 | 4. Kalshi contract/quote evaluator | **ACCEPTED, BOUNDED MARKET PLUMBING ONLY** | Real June 18/19 KXHIGHLAX events/candles plus frozen Component 3 probabilities | 684 contract-decision rows, 670 executable quote selections, 14 explicit exclusions, fee/cash costs, exact lineage, and independent lock | Every row remains `NO_TRADE_MODEL_NO_GO`; this validates mechanics, not accuracy, alpha, PnL, or deployability |
-| 5. End-to-end integration | **READY, NOT STARTED** | Accepted bounded Components 1-4 | Reproducible command chain and manifest binding every input/program/output hash | Must preserve every component boundary and Component 3 NO-GO; full-history statistical evaluation remains later work |
+| 5. End-to-end integration | **ACCEPTED, BOUNDED MECHANICS ONLY** | Accepted bounded Components 1-4 | `reports/research/intraday_probability_end_to_end_v1/` plus the preserved 28-file run under `data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/` | Two clean runs passed; Component 3 remains statistical NO-GO and all 684 candidates remain NO-TRADE |
 
 ## End-to-end critical path
 
@@ -89,7 +90,7 @@ The split between `D` and `G` is mandatory. Weather history from 2018 onward can
 | 7. Weather probability model | BLOCKED / statistical NO-GO | Accepted causal panel | `P(Tmax >= t)` and exact integer-bracket probabilities | Event-date walk-forward; train/cal/test separation; calibration and monotonicity | Train only after a multi-year, multi-city panel exists |
 | 8. Frozen OOS prediction store | PLANNED | Held-out model outputs and fold manifests | Immutable probability rows keyed by event and decision time | Program/input/fold hashes; no market data in training | Generate predictions for every Kalshi-era eligible decision |
 | 9. Canonical Kalshi market tables | BOUNDED ACCEPTED | June 18/19 event payloads and one-minute candles | Contract ladder, BBO quote lineage, fee evidence, exact source manifests | Exact endpoint semantics, raw provenance bijection, per-chunk retrieval time, no future quote | Use the accepted contract when scaling corrected-window recapture |
-| 10. Independent strategy evaluator | BOUNDED PLUMBING ACCEPTED; historical rerun BLOCKED | Frozen probabilities plus canonical market tables | Candidates, exclusions, delay and fee diagnostics; no trade action while model is NO-GO | Exact bracket mapping, executable side, fees, causal quote timing, independent provenance rejection | Build Component 5, then rerun locked T-24 and intraday policies only on adequate OOS data |
+| 10. Independent strategy evaluator | BOUNDED END-TO-END MECHANICS ACCEPTED; historical rerun BLOCKED | Frozen probabilities plus canonical market tables | Candidates, exclusions, delay and fee diagnostics; no trade action while model is NO-GO | Exact bracket mapping, executable side, fees, causal quote timing, independent provenance rejection | Materialize adequate OOS history, retrain, then rerun locked T-24 and intraday policies |
 | 11. Statistical proof | PLANNED | OOS trades grouped by event date | PnL/day, confidence interval, block p-value, stress tests | Untouched holdout; event blocks; multiple-testing discipline | Reject or retain policy before prospective trial |
 | 12. Prospective execution | PLANNED | Live probabilities, L2 feed, order telemetry | Shadow decisions, queue/fill/adverse-selection records | Read-only first; explicit trading authorization; risk limits | Establish taker execution first; maker only from measured fills |
 | 13. Production trader | PLANNED | Accepted model, policy, market feed, risk state | Orders, fills, reconciliation, audit log | Kill switch, limits, stale-data rejection, monitoring | Deploy only after all prior gates pass |
@@ -386,7 +387,7 @@ x 6 real contracts
 684 rows forced to NO_TRADE_MODEL_NO_GO
 ```
 
-These counts now certify the bounded Component 4 market-plumbing contract, not a strategy. The final direct audit proved exact 39-attempt endpoint semantics, a one-to-one transfer manifest, byte-true raw evidence, true read-only replay, the selected candle chunk's retrieval timestamp, and deterministic clean-directory regeneration. It also independently rejected the two provenance mutations that had previously passed. Component 5 may now connect the bounded components, but every row remains `NO_TRADE_MODEL_NO_GO` and no diagnostic EV is a trading result.
+These counts certify the bounded Component 4 market-plumbing contract, not a strategy. The final direct audit proved exact 39-attempt endpoint semantics, a one-to-one transfer manifest, byte-true raw evidence, true read-only replay, the selected candle chunk's retrieval timestamp, and deterministic clean-directory regeneration. Component 5 subsequently connected all four bounded components in two clean runs and independently rejected coordinated refreshed-hash mutations. Every row remains `NO_TRADE_MODEL_NO_GO`, so no diagnostic EV is a trading result.
 
 ### Contract clock correction
 

@@ -12,11 +12,13 @@ The immediate critical path is the five-component bounded KLAX vertical slice. T
 | 2. Causal panel builder | Accepted bounded handoff | Commit `26239d6`; `reports/research/intraday_probability_panel_v1/validation_result_v1.json` | Later scale to multi-year/multi-city data and aligned gradients |
 | 3. Walk-forward probability model | Software/lineage accepted, **NO-GO_FOR_STATISTICAL_EVALUATION** | Commit `950db32`; `reports/research/intraday_probability_model_v1/verdict.json` | Do not infer alpha; retrain only on an adequate historical panel |
 | 4. Kalshi contract/quote evaluator | **Accepted for bounded market plumbing only** | Commits `c8f685b`, `0e69add`, and `e790777`; `reports/research/kalshi_klax_model_contract_evaluator_v4/verification_manifest_v4.json` | Preserve the Component 3 NO-GO; scale market capture only with the same provenance contract |
-| 5. End-to-end integration | Ready, not started | No accepted Component 5 artifact yet | Bind Components 1-4 into one reproducible bounded command chain and immutable manifest; make no profitability claim |
+| 5. End-to-end integration | **Accepted for bounded mechanics only** | `reports/research/intraday_probability_end_to_end_v1/{integration_manifest_v1.json,validation_result_v1.json,REPORT.md}` | Preserve as the integration contract while scaling the source tables and causal panel |
 
 Broad Component 4 delegated-failure count: **2**. The final worker was reclaimed at a coherent, pushed checkpoint and Codex completed the independent audit. Acceptance required exact 39-attempt endpoint semantics, a one-to-one transfer bijection, byte-true raw evidence, per-selected-chunk retrieval timestamps, two clean deterministic runs, and rejection of both previously passing provenance attacks.
 
 Current certified trading conclusion: **no statistically supported positive-EV intraday strategy and no verified executable dollars/day**. Component 4 is plumbing validation; Component 3's NO-GO forces every bounded candidate to `NO_TRADE_MODEL_NO_GO`.
+
+The five-component bounded vertical slice is complete. The immediate research priority is now full-history materialization: normalize the available multi-year weather/observation archives into Component 1 tables, build a multi-year and preferably multi-city Component 2 panel with authoritative settlement labels, then retrain Component 3 on enough independent event dates for a genuine out-of-sample statistical gate. Do not spend another cycle repairing the five-day slice unless a reproducible regression appears.
 
 ## Exploration Policy
 

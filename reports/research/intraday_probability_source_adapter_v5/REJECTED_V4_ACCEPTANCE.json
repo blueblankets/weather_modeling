@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "rejected_acceptance": "intraday_probability_source_adapter_acceptance_v4",
+  "rejection_scope": "validator_and_completeness_policy_only",
+  "raw_payloads_rejected": false,
+  "normalized_payloads_rejected": false,
+  "reasons": [
+    "The locked V4 validator loaded but never used the raw HRRR supplemental payload map, so supplemental values were not compared to raw inputs.",
+    "The V4 validator collected lead lists but never enforced complete lead sets and did not require exact raw-to-normalized key-set equality; omitted rows could pass.",
+    "The V4 transfer validator required a nonexistent final GCS manifest and could not represent the locally collected AWS HRRR supplemental artifacts.",
+    "The V4 completeness policy treated two independently evidenced HRRR-Zarr HTTP-404 cycles as an undifferentiated failure instead of explicit source gaps."
+  ],
+  "superseding_acceptance": "intraday_probability_source_adapter_acceptance_v5",
+  "superseding_validator": "scripts/research/validate_intraday_probability_source_adapter_v5.py"
+}

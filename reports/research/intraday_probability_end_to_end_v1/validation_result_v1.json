@@ -1,0 +1,19 @@
+{
+  "error_count": 0,
+  "errors": [],
+  "integration_id": "intraday_probability_end_to_end_v1",
+  "model_verdict": "NO-GO_FOR_STATISTICAL_EVALUATION",
+  "observed_counts": {
+    "candidate_rows": 684,
+    "model_test_predictions": 114,
+    "panel_rows": 855,
+    "quote_exclusions": 14,
+    "selected_quotes": 670,
+    "source_forecast_rows": 24500,
+    "source_label_rows": 5,
+    "source_observation_rows": 6233
+  },
+  "schema_version": 1,
+  "status": "PASS",
+  "verdict": "GO_FOR_BOUNDED_END_TO_END_MECHANICS_ONLY"
+}

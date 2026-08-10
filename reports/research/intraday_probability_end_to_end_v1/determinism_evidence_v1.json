@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "integration_id": "intraday_probability_end_to_end_v1",
+  "clean_runs": 2,
+  "both_independent_validations_passed": true,
+  "all_deterministic_artifacts_byte_identical": true,
+  "volatile_fields_excluded_only": {
+    "source_manifest.json": ["created_at_utc"],
+    "panel_manifest.json": ["created_at_utc", "panel_csv", "coverage_ledger_csv"],
+    "model_manifest.json": ["created_at_utc"],
+    "validator_acceptance_lock.json": ["generated_utc", "model_manifest_sha256"]
+  },
+  "byte_identical_sha256": {
+    "forecast_records.csv.gz": "44358013d595789640cc02cd5e5359182f77c139cf40c071478f3aee2b7ad951",
+    "observation_records.csv.gz": "1fd69d17b831afa5edabd84ebb47a2e9f67771f83248dc7e4cdf3aecd34b1b9d",
+    "daily_labels.csv.gz": "87b6140ad9e02e02edd0114255faa5c79e14dabaf48b1762f90f69558674111a",
+    "panel_KLAX_2026-06-15_2026-06-19.csv": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
+    "coverage_ledger_KLAX_2026-06-15_2026-06-19.csv": "d6a4d7d9d9856ec080e8062246473adc177c6da5610a30d03f8ad958ed8e2077",
+    "walk_forward_predictions.csv": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+    "fold_manifests.json": "01d93992044aa848c904f83391063a8dd2593d0782b8467589e9ebaa6cab7801",
+    "metrics_by_event_date.json": "cbb9017fb7442859e082f1a67733e5242227a25285259e4f32effb59577cecca",
+    "model_verdict.json": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479",
+    "candidate_table_canonical.csv": "9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3",
+    "transfer_manifest_canonical.json": "bc55fdd71be5bef70e3046bed656e0dacd3bdf303e5afa80c9e2f2ff86dfad19"
+  },
+  "conclusion": "PASS_FOR_BOUNDED_REPRODUCIBLE_MECHANICS_ONLY",
+  "statistical_conclusion": "NO-GO_FOR_STATISTICAL_EVALUATION",
+  "trading_conclusion": "NO_TRADING_CONCLUSION"
+}

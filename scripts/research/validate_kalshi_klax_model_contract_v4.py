@@ -765,11 +765,12 @@ def _object_sha256(value: Any) -> str:
     return _sha256(payload)
 
 
-def validate_fee_evidence(fee_authority: dict, raw_root: Path) -> list[str]:
+def validate_fee_evidence(fee_authority: dict, raw_root: Path, collection: dict | None = None) -> list[str]:
     """Independently verify the raw official fee evidence files exist with the
-    recorded bytes/hashes, the candidate markets are linear_cent, and the
-    enforceable one-contract cash-debit convention is fee = ceil4(0.07*p*(1-p)),
-    cash_entry_cost = ceil2(price + fee) (cent-aligned balance)."""
+    recorded bytes/hashes, the candidate markets are price_level_structure=linear_cent
+    in the captured payloads, and the enforceable one-contract cash-debit convention
+    is fee = ceil4(0.07*p*(1-p)), cash_entry_cost = ceil2(price + fee)
+    (cent-aligned balance)."""
     errors: list[str] = []
     if not fee_authority or not isinstance(fee_authority, dict):
         return ["collection manifest missing fee_schedule_authority"]
@@ -791,6 +792,30 @@ def validate_fee_evidence(fee_authority: dict, raw_root: Path) -> list[str]:
             errors.append(f"fee-rounding API doc hash mismatch for {doc}")
     if str(fee_authority.get("source_url") or "").startswith("https://kalshi.com") is False:
         errors.append("fee evidence source_url is not an official kalshi.com URL")
+    # Candidate markets must carry price_level_structure=linear_cent in the
+    # captured payloads (the one-cent contract price level the fee convention uses).
+    if collection and isinstance(collection, dict):
+        seen_markets = 0
+        for ev in (collection.get("events") or {}).values():
+            ticker = ev.get("ticker")
+            if not ticker:
+                continue
+            ep = _resolve_v4_path(raw_root, f"data/raw/{raw_root.name}/{ticker}/event_{ticker}.json")
+            if not ep.exists():
+                ep = raw_root / ticker / f"event_{ticker}.json"
+            try:
+                payload = _load_json(ep)
+            except (ValueError, OSError):
+                continue
+            for m in payload.get("markets") or []:
+                seen_markets += 1
+                if str(m.get("price_level_structure") or "") != "linear_cent":
+                    errors.append(
+                        f"candidate market {m.get('ticker')} price_level_structure "
+                        f"{m.get('price_level_structure')!r} != linear_cent"
+                    )
+        if seen_markets == 0:
+            errors.append("no captured markets found to verify price_level_structure=linear_cent")
     return errors
 
 
@@ -941,7 +966,7 @@ def main() -> int:
     errors += validate_transfer_manifest(collection, transfer, raw_root)
     errors += validate_c3_input_contract(
         args.predictions, args.model_manifest, args.model_verdict, args.config)
-    errors += validate_fee_evidence(collection.get("fee_schedule_authority") or {}, raw_root)
+    errors += validate_fee_evidence(collection.get("fee_schedule_authority") or {}, raw_root, collection)
 
     hashes = compute_hashes(args.predictions, args.model_manifest, args.model_verdict,
                             args.collection, args.candidates, args.transfer_manifest, raw_root)

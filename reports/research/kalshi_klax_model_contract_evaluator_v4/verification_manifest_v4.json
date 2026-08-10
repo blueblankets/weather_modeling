@@ -24,13 +24,13 @@
       "returncode": null
     },
     "evaluator_run1": {
-      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v4.py --output-dir C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_tir5ou4c\\r1",
-      "duration_s": 2.28,
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v4.py --output-dir C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_zs7o22op\\r1",
+      "duration_s": 2.24,
       "returncode": 0
     },
     "evaluator_run2": {
-      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v4.py --output-dir C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_tir5ou4c\\r2",
-      "duration_s": 2.06,
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\evaluate_kalshi_klax_model_contract_v4.py --output-dir C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_zs7o22op\\r2",
+      "duration_s": 2.09,
       "returncode": 0
     },
     "live_smoke_offline": {
@@ -40,7 +40,7 @@
     },
     "pytest": {
       "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe -m pytest -q E:\\Projects\\kalshi_weather_agent_loops\\tests\\test_kalshi_klax_model_contract_evaluator_v4.py",
-      "duration_s": 49.31,
+      "duration_s": 49.03,
       "returncode": 0
     },
     "ruff": {
@@ -49,8 +49,8 @@
       "returncode": 0
     },
     "validator_canonical": {
-      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\validate_kalshi_klax_model_contract_v4.py --candidates C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_tir5ou4c\\r1\\candidate_table_canonical.csv --output C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_tir5ou4c\\r1\\val_lock.json",
-      "duration_s": 5.27,
+      "cmd": "E:\\Projects\\kalshi_weather_agent_loops\\.venv\\Scripts\\python.exe E:\\Projects\\kalshi_weather_agent_loops\\scripts\\research\\validate_kalshi_klax_model_contract_v4.py --candidates C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_zs7o22op\\r1\\candidate_table_canonical.csv --output C:\\Users\\Marcus\\AppData\\Local\\Temp\\c4v4_verify_zs7o22op\\r1\\val_lock.json",
+      "duration_s": 5.17,
       "returncode": 0
     }
   },
@@ -60,13 +60,13 @@
     "transfer_manifest_identical": true
   },
   "expected_rows": 684,
-  "generated_utc": "2026-08-10T06:34:02Z",
+  "generated_utc": "2026-08-10T06:42:38Z",
   "live_smoke": {
     "candles_parsed": 0,
     "offline": true,
     "offline_candle_chunks": 3,
-    "offline_candles": 238,
-    "offline_test_market": "KXHIGHLAX-26JUN18-T66",
+    "offline_candles": 386,
+    "offline_test_market": "KXHIGHLAX-26JUN18-B66.5",
     "order_placed": false,
     "schema_parses": 1
   },

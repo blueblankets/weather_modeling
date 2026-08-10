@@ -1,8 +1,8 @@
 {
   "component": "kalshi_klax_model_contract_evaluator_v4",
-  "config_sha256": "b3a53e25c2fc3a7414f95931e58c9c074a457e8c81084baf8d52f48b8c4e0d9d",
+  "config_sha256": "fc144e00c57f4669c49ca0df8bf61109564042a7785f1530e427cfed097027de",
   "evaluator_program_raw_sha256": "efcc4e1f2da57665a322e1f1456b2524e18e0a8df31249b4d79b3a3fa8472780",
-  "generated_utc": "2026-08-10T06:12:48Z",
+  "generated_utc": "2026-08-10T06:42:28Z",
   "kind": "transfer_manifest",
   "predictions_source_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
   "program_hashes_bound": {
@@ -16,33 +16,6 @@
       "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\event_KXHIGHLAX-26JUN18.json",
       "raw_sha256": "370b3e108986b06fab0133719c714208bf9d3c838ab60f166a911514d1954009",
       "url": null
-    },
-    {
-      "bytes": 36616,
-      "kind": "candles",
-      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781784000_1781805600.json",
-      "market_ticker": "KXHIGHLAX-26JUN18-T66",
-      "raw_sha256": "0949024d848dfa564917a19d10df7a5723747140d2ab06c0bef96fe081e2ed16",
-      "window_end_ts": 1781805600,
-      "window_start_ts": 1781784000
-    },
-    {
-      "bytes": 40556,
-      "kind": "candles",
-      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781805600_1781827200.json",
-      "market_ticker": "KXHIGHLAX-26JUN18-T66",
-      "raw_sha256": "efdf5cbf028b82b245a32bfcbc3459a6760272fed77f72d5d4ac8accf1eafa63",
-      "window_end_ts": 1781827200,
-      "window_start_ts": 1781805600
-    },
-    {
-      "bytes": 2489,
-      "kind": "candles",
-      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781827200_1781836200.json",
-      "market_ticker": "KXHIGHLAX-26JUN18-T66",
-      "raw_sha256": "8bb27097669771e4166a7478580d09c2eb3dc0a01fb5dc4df9aecca25557ee57",
-      "window_end_ts": 1781836200,
-      "window_start_ts": 1781827200
     },
     {
       "bytes": 95042,
@@ -153,6 +126,33 @@
       "window_start_ts": 1781827200
     },
     {
+      "bytes": 36616,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781784000_1781805600.json",
+      "market_ticker": "KXHIGHLAX-26JUN18-T66",
+      "raw_sha256": "0949024d848dfa564917a19d10df7a5723747140d2ab06c0bef96fe081e2ed16",
+      "window_end_ts": 1781805600,
+      "window_start_ts": 1781784000
+    },
+    {
+      "bytes": 40556,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781805600_1781827200.json",
+      "market_ticker": "KXHIGHLAX-26JUN18-T66",
+      "raw_sha256": "efdf5cbf028b82b245a32bfcbc3459a6760272fed77f72d5d4ac8accf1eafa63",
+      "window_end_ts": 1781827200,
+      "window_start_ts": 1781805600
+    },
+    {
+      "bytes": 2489,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781827200_1781836200.json",
+      "market_ticker": "KXHIGHLAX-26JUN18-T66",
+      "raw_sha256": "8bb27097669771e4166a7478580d09c2eb3dc0a01fb5dc4df9aecca25557ee57",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781827200
+    },
+    {
       "bytes": 96687,
       "kind": "candles",
       "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T73_chunk_1781784000_1781805600.json",
@@ -185,33 +185,6 @@
       "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\event_KXHIGHLAX-26JUN19.json",
       "raw_sha256": "b04f265e1fdbe69afcfc442cf68c3d6bc8bcd2ab08c806c1713c5fef3caa93b3",
       "url": null
-    },
-    {
-      "bytes": 17296,
-      "kind": "candles",
-      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781870400_1781892000.json",
-      "market_ticker": "KXHIGHLAX-26JUN19-T66",
-      "raw_sha256": "64e14c6710c1af59e521711f7e4ad39d62cd89f38e00a195e327c53ec6b1363c",
-      "window_end_ts": 1781892000,
-      "window_start_ts": 1781870400
-    },
-    {
-      "bytes": 28250,
-      "kind": "candles",
-      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781892000_1781913600.json",
-      "market_ticker": "KXHIGHLAX-26JUN19-T66",
-      "raw_sha256": "0404a6358f14e8166069eafb409f212cbeccd6974bb6ae4b8659aad4989d608a",
-      "window_end_ts": 1781913600,
-      "window_start_ts": 1781892000
-    },
-    {
-      "bytes": 2037,
-      "kind": "candles",
-      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781913600_1781922600.json",
-      "market_ticker": "KXHIGHLAX-26JUN19-T66",
-      "raw_sha256": "823c92b8717888712623d7a9e0c5570d1a4e485330f7b111b2243a859bb74bb0",
-      "window_end_ts": 1781922600,
-      "window_start_ts": 1781913600
     },
     {
       "bytes": 82603,
@@ -318,6 +291,33 @@
       "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B72.5_chunk_1781913600_1781922600.json",
       "market_ticker": "KXHIGHLAX-26JUN19-B72.5",
       "raw_sha256": "db7f16d64e23cbeef749590bf3bdc668d7c164893721c76468ba7d0275449d50",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781913600
+    },
+    {
+      "bytes": 17296,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781870400_1781892000.json",
+      "market_ticker": "KXHIGHLAX-26JUN19-T66",
+      "raw_sha256": "64e14c6710c1af59e521711f7e4ad39d62cd89f38e00a195e327c53ec6b1363c",
+      "window_end_ts": 1781892000,
+      "window_start_ts": 1781870400
+    },
+    {
+      "bytes": 28250,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781892000_1781913600.json",
+      "market_ticker": "KXHIGHLAX-26JUN19-T66",
+      "raw_sha256": "0404a6358f14e8166069eafb409f212cbeccd6974bb6ae4b8659aad4989d608a",
+      "window_end_ts": 1781913600,
+      "window_start_ts": 1781892000
+    },
+    {
+      "bytes": 2037,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781913600_1781922600.json",
+      "market_ticker": "KXHIGHLAX-26JUN19-T66",
+      "raw_sha256": "823c92b8717888712623d7a9e0c5570d1a4e485330f7b111b2243a859bb74bb0",
       "window_end_ts": 1781922600,
       "window_start_ts": 1781913600
     },

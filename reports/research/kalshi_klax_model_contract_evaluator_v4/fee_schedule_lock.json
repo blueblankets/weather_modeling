@@ -1,0 +1,20 @@
+{
+  "captured_evidence_file": "fee_schedule_captured.txt",
+  "captured_text_sha256": "bca345e234489063f1505ff583fe968dcefd4d1d5c3039a0b6713aeda5ecda3a",
+  "component": "kalshi_klax_model_contract_evaluator_v4",
+  "convention": "exchange_fee = ceil_centicent(0.07 * price * (1 - price)); cash_entry_cost = ceil_cent(price + exchange_fee); rounding_component = cash_entry_cost - (price + exchange_fee); net_ev = gross_ev - cash_entry_cost",
+  "effective_date_checked_utc": "2026-08-10T06:40:00Z",
+  "kind": "fee_schedule_lock",
+  "reconcile_note": "Kalshi prices contracts in cents (fixed-point) and converts the trading fee rounded UP to 4 decimals (centicent); the total cash entry cost (price + fee) is rounded UP to 2 decimals (cent). This 'round up' refers to the cent cash cost and is the sole one-contract cash-flow convention used by Component 4 V4. The independent validator recomputes it identically.",
+  "schema_version": 1,
+  "source_url": "https://kalshi.com/fee-schedule",
+  "standard_fees_captured": {
+    "additional_fees": "-",
+    "fee_multiplier": 1,
+    "fee_range_100_contracts": "$0.07 - $1.75",
+    "fee_type": "taker fees",
+    "note": "KXHIGHLAX (Climate and Weather daily-high series) is NOT listed among the non-standard fee series (gas, tennis, BTC, etc.), so it is subject to the standard 'Most markets' taker fee: multiplier 1, fee range $0.07-$1.75 per 100 contracts. This is consistent with a per-contract trading fee of 0.07 * price * (1-price) dollars, which at integer-cent prices occupies [$0.0000, $0.0175] per contract (x100 = $0.07-$1.75).",
+    "series": "Most markets"
+  },
+  "upcoming_changes": "No upcoming fee changes scheduled."
+}

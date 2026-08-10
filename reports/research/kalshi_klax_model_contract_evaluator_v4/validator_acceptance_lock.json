@@ -1,22 +1,22 @@
 {
   "artifact_hashes": {
-    "candidate_table_sha256": "da2d0b40899cb34ee18d0618f07cc5dddad392b2a75260540ddb14cfd8c7b385",
-    "collection_manifest_sha256": "f0f0efda0f8a653376d0b069a6ebadad590ade4fdb9a174efa578b1cd6291711",
+    "candidate_table_sha256": "824bb5800ea4d81da751e9b19971e2d5987dc8468fd4712a5d397e64f98dd10e",
+    "collection_manifest_sha256": "9e5787af543eaeba30a1095a1daa3a3c4a76d66b3dbaf4ed47d8a59625708363",
     "model_manifest_sha256": "7fda025f67856eadf0d065ca6bc49898b881758bc5013884dbfc9a63d4815367",
     "model_verdict_sha256": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479",
     "predictions_bytes_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
-    "transfer_manifest_sha256": "647beea3230f9edaab72b4012e2616c23e03b16669cb8599175b57327a5be2cb"
+    "transfer_manifest_sha256": "710afca9f53f8c06cbc989bebafd913b8773b1902c63d0144089eb75b494b73a"
   },
   "bound_hashes": {
-    "collection_manifest_sha256": "f0f0efda0f8a653376d0b069a6ebadad590ade4fdb9a174efa578b1cd6291711",
-    "config_sha256": "b3a53e25c2fc3a7414f95931e58c9c074a457e8c81084baf8d52f48b8c4e0d9d",
-    "evaluator_program_sha256": "0198cac8dda34d2503f2323bce631626f87728b35c8613b445042774f0efd0f2",
+    "collection_manifest_sha256": "9e5787af543eaeba30a1095a1daa3a3c4a76d66b3dbaf4ed47d8a59625708363",
+    "config_sha256": "fc144e00c57f4669c49ca0df8bf61109564042a7785f1530e427cfed097027de",
+    "evaluator_program_sha256": "efcc4e1f2da57665a322e1f1456b2524e18e0a8df31249b4d79b3a3fa8472780",
     "test_module_sha256": "ab530b6b04542b8926f89681c6ac522c6c78b221a42d30bbdcacc07690b11d46",
     "validator_program_sha256": "3b858dc196262c206280505c03d4159670aeb095dd3f37988f736ac7dc5bb597"
   },
   "component": "kalshi_klax_model_contract_evaluator_v4",
   "errors": [],
-  "generated_utc": "2026-08-10T06:29:32Z",
+  "generated_utc": "2026-08-10T06:54:16Z",
   "kind": "validator_acceptance_lock",
   "schema_version": 1,
   "verdict": "PASS"

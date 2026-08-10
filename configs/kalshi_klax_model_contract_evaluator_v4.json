@@ -180,10 +180,11 @@
   "fee": {
     "rate": 0.07,
     "schedule_authority": {
-      "source_url": "https://kalshi.com/terms-and-conditions",
-      "effective_date": "2026-08-09",
-      "captured_hash": "PENDING_COLLECTION_AT_RUNTIME",
-      "note": "The authority URL/effective-date/hash are captured and recorded by the V4 collector at run time into fee_schedule_lock.json from the official Kalshi fee-schedule page. The fee rule implemented here (0.07 * price * (1-price), fee rounded UP to 4 decimals (centicent); cash entry cost = price + fee rounded UP to 2 decimals (cent)) is the same convention already locked in kalshi_klax_evaluator_v2_corrected and is the documented one-contract cash-flow convention. The validator independently recomputes it."
+      "source_url": "https://kalshi.com/fee-schedule",
+      "effective_date_checked": "2026-08-10T06:40:00Z",
+      "captured_hash": "bca345e234489063f1505ff583fe968dcefd4d1d5c3039a0b6713aeda5ecda3a",
+      "captured_evidence_file": "reports/research/kalshi_klax_model_contract_evaluator_v4/fee_schedule_captured.txt",
+      "note": "Captured live from the official Kalshi fee-schedule page: 'Most markets' taker fee multiplier 1, fee range $0.07-$1.75 per 100 contracts, no upcoming changes. KXHIGHLAX is not among the non-standard fee series. The fee rule implemented here (0.07 * price * (1-price), fee rounded UP to 4 decimals (centicent); cash entry cost = price + fee rounded UP to 2 decimals (cent)) is the documented one-contract cash-flow convention and the independent validator recomputes it."
     },
     "one_contract_cash_flow_convention": "For one contract on one side: preserve executable_price (the selected ask for YES or 1-bid for NO), exchange fee (ceil to 4 decimals of 0.07*price*(1-price)), cent-rounded cash entry cost (ceil to 2 decimals of price+fee), and any rounding component (entry_cost - (price+fee)) separately. Net EV subtracts the actual cash entry cost (entry_cost), NOT executable_price + an unrounded/centicent fee.",
     "round_constants": "fee rounded UP to 4 decimals (centicent); entry cost rounded UP to 2 decimals (cent).",

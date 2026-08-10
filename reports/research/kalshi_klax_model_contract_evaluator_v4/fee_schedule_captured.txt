@@ -1,0 +1,13 @@
+Kalshi Fee Schedule - https://kalshi.com/fee-schedule (captured 2026-08-10T06:40:00Z)
+
+Fee schedule
+Predictions | Perpetuals
+Upcoming fee changes: No upcoming fee changes scheduled.
+
+Standard fees
+Series | Additional fees | Fee multiplier | Fee range (100 contracts)
+Most markets | - | 1 | $0.07 - $1.75 (taker fees)
+
+Non-standard fees (additional fees or different multipliers): KXAAAGASM, KXAOMENSINGLES, KXATPMATCH, KXBALLONDOR, KXBTCMAX125, ... (gas, tennis, BTC, etc.) - KXHIGHLAX is NOT listed.
+
+Interpretation: standard taker fee = 0.07 * price * (1 - price) per contract; 100 contracts => $0.07-$1.75.

@@ -352,13 +352,15 @@ def main() -> int:
             # Reload cached manifest entries (offline redeterministic path).
             ev_path = outdir / f"event_{ticker}.json"
             if ev_path.exists():
+                cached_markets = _cached_markets_from_manifest(ticker)
                 events_result[event_date] = {
                     "ticker": ticker,
                     "event_date": event_date,
                     "event_status": 200,
                     "event_raw_sha256": sha256_bytes(ev_path.read_bytes()),
                     "event_local_path": str(ev_path.relative_to(ROOT)),
-                    "markets": _cached_markets_from_manifest(),
+                    "markets": cached_markets,
+                    "num_markets": len(cached_markets),
                     "cutoff_market_settled_ts": _fmt_ts(cutoff_ts),
                 }
             continue
@@ -389,27 +391,32 @@ def main() -> int:
     return 0
 
 
-def _cached_markets_from_manifest() -> list[dict[str, Any]]:
-    """Best-effort: re-read the collection manifest's market entries offline."""
+def _cached_markets_from_manifest(event_ticker: str) -> list[dict[str, Any]]:
+    """Replay the markets structure for ONE event from the existing manifest
+    (offline redeterministic path). Returns only that event's 6 market entries,
+    each carrying its own candle_chunks referencing the already-captured files."""
     mp = RAW_ROOT / "collection_manifest_v4.json"
     if not mp.exists():
         return []
     data = json.loads(mp.read_text(encoding="utf-8"))
-    out: list[dict[str, Any]] = []
     for ev in (data.get("events") or {}).values():
-        out.extend(ev.get("markets") or [])
-    return out
+        if ev.get("ticker") == event_ticker:
+            return ev.get("markets") or []
+    return []
 
 
 FEESCHEDULE_AUTHORITY = {
-    "source_url": "https://kalshi.com/terms-and-conditions",
-    "effective_date": "2026-08-09",
-    "captured_hash": "PENDING_COLLECTION_AT_RUNTIME",
+    "source_url": "https://kalshi.com/fee-schedule",
+    "effective_date_checked": "2026-08-10T06:40:00Z",
+    "captured_hash": "bca345e234489063f1505ff583fe968dcefd4d1d5c3039a0b6713aeda5ecda3a",
+    "captured_evidence_file": "reports/research/kalshi_klax_model_contract_evaluator_v4/fee_schedule_captured.txt",
     "reconcile_note": (
-        "Kalshi fee schedule: 0.07 * price * (1 - price); fee rounded UP to 4 "
-        "decimals (centicent); total cash entry cost (price + fee) rounded UP to "
-        "2 decimals (cent). This is the sole one-contract cash-flow convention. "
-        "The collector records the captured authority hash at runtime."
+        "Official Kalshi fee-schedule (Most markets): taker fee multiplier 1, "
+        "fee range $0.07-$1.75 per 100 contracts, no upcoming changes. KXHIGHLAX "
+        "is not a non-standard series. Per-contract fee = 0.07*price*(1-price) "
+        "rounded UP to 4 decimals (centicent); cash entry cost = price + fee "
+        "rounded UP to 2 decimals (cent). This is the sole one-contract "
+        "cash-flow convention."
     ),
 }
 

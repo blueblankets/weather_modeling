@@ -16,7 +16,7 @@
   },
   "component": "kalshi_klax_model_contract_evaluator_v4",
   "errors": [],
-  "generated_utc": "2026-08-10T06:54:16Z",
+  "generated_utc": "2026-08-10T06:57:27Z",
   "kind": "validator_acceptance_lock",
   "schema_version": 1,
   "verdict": "PASS"

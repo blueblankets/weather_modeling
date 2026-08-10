@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "repair_generation": 3,
+  "panel_id": "intraday_probability_panel_v1",
+  "state": "KLAX_5DAY_CAUSAL_SAMPLE_ONLY",
+  "description": "Component 2 of the intraday probability pipeline: a real causal five-day KLAX panel (event local dates 2026-06-15..2026-06-19) materialized from the accepted V5 source-adapter outputs. No training, Kalshi work, PnL, or profitability analysis. Historical coverage is claimed only for this exact sample.",
+  "created_at_utc": "2026-08-04T04:30:00Z",
+  "stations": ["KLAX"],
+  "timezone": "America/Los_Angeles",
+  "event_dates_local": [
+    "2026-06-15",
+    "2026-06-16",
+    "2026-06-17",
+    "2026-06-18",
+    "2026-06-19"
+  ],
+  "observation_window": {
+    "start_inclusive_utc": "2026-06-15T07:00:00Z",
+    "end_exclusive_utc": "2026-06-20T07:00:00Z"
+  },
+  "decision_grid": {
+    "decision_times_local": [
+      "05:00", "05:15", "05:30", "05:45", "06:00", "06:15", "06:30", "06:45",
+      "07:00", "07:15", "07:30", "07:45", "08:00", "08:15", "08:30", "08:45",
+      "09:00", "09:15", "09:30", "09:45", "10:00", "10:15", "10:30", "10:45",
+      "11:00", "11:15", "11:30", "11:45", "12:00", "12:15", "12:30", "12:45",
+      "13:00", "13:15", "13:30", "13:45", "14:00", "14:15", "14:30", "14:45",
+      "15:00", "15:15", "15:30", "15:45", "16:00", "16:15", "16:30", "16:45",
+      "17:00", "17:15", "17:30", "17:45", "18:00", "18:15", "18:30", "18:45",
+      "19:00"
+    ],
+    "last_local_decision": "19:00",
+    "require_explicit_timezone": true
+  },
+  "threshold_settings": {
+    "threshold_offsets_around_climatology_f": [-10, -5, -3, -2, -1, 0, 1, 2, 3, 5, 10],
+    "fixed_integer_thresholds_f": [
+    40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51,
+    52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+    64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
+    76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87,
+    88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99,
+    100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110
+    ]
+  },
+  "materialized_thresholds_f": [65, 70, 75],
+  "publication_delays_minutes": {
+    "asos_observation_delay_minutes": 15,
+    "hrrr_publication_delay_minutes": 45,
+    "hrrr_supp_publication_delay_minutes": 45,
+    "gfs_publication_delay_minutes": 210,
+    "gefs_publication_delay_minutes": 240
+  },
+  "asos_observation_cadence_minutes": 1,
+  "asos_max_temp_so_far_window_policy": {
+    "scope": "full_published_same_local_event_day",
+    "note": "max_temp_so_far_f is computed over ALL observations of the current event local day that are published by the decision time (obs_time + asos_delay <= decision AND obs_time <= decision). The ASOS max-staleness cap constrains only near-term features (current_temp_f, slopes, asos_age_mins), never the same-day running max: an earlier same-day high must not be forgotten."
+  },
+  "gef_weights_policy": {
+    "weight_basis": "member_forecast_valid_at_observation_time",
+    "note": "GEFS member weights are computed from the squared error between each member's temperature forecast interpolated to the current observation time and the current observation value. The member's future remaining daily maximum must NOT be used to weight the member."
+  },
+  "source_publication_delay_policy": {
+    "basis": "accepted_source_adapter_assumed_delay",
+    "availability_model": "assumed_available_at_utc = cycle_utc + publication_delay_minutes",
+    "availability_certified": false,
+    "note": "Forecast publication delays are explicit assumptions taken verbatim from the accepted source adapter rows, never certified. No forecast is used before its assumed availability."
+  },
+  "observation_availability_policy": {
+    "basis": "uncertified_historical_archive",
+    "causal_availability_certified": false,
+    "asos_availability_model": "observation_time_utc + asos_observation_delay_minutes",
+    "note": "Historical ASOS archive access is uncertified; availability is an assumption, acknowledged but never certified. The staleness cap applies to current-temperature features only. Same-day max-so-far history never expires once observed and assumed available."
+  },
+  "max_staleness_hours": {
+    "asos_max_staleness_hours": 3.0,
+    "hrrr_max_staleness_hours": 6.0,
+    "hrrr_supp_max_staleness_hours": 6.0,
+    "gfs_max_staleness_hours": 12.0,
+    "gefs_max_staleness_hours": 12.0
+  },
+  "source_gaps_utc": {
+    "hrrr_v1": ["2026-06-17T23:00:00Z", "2026-06-19T23:00:00Z"],
+    "hrrr_supp_v1": ["2026-06-17T23:00:00Z", "2026-06-19T23:00:00Z"],
+    "gfs_v1": [],
+    "gefs_v1": []
+  },
+  "gap_policy": "preserve_never_impute",
+  "model_feature_contract": {
+    "remaining_max_window": "valid_time_utc strictly within event local date window AND after decision_time_utc",
+    "current_hour_selection": "latest valid_time_utc <= decision_time_utc from the selected cycle, from an already-assumed-available cycle; no interpolation",
+    "selected_cycle_policy": "most recent cycle with assumed_available_at_utc <= decision_time_utc, subject to model-specific max staleness cap",
+    "remaining_max_uses_only_already_issued_cycle": true,
+    "note": "Current-value comparison uses the conservative implemented rule: the latest forecast valid time at or before the decision from the already-available (already-assumed-issued) cycle. No interpolation is performed. The remaining-max feature may use future valid times strictly after the decision but only from that same already-issued cycle.",
+    "grid_identity_required": true,
+    "grid_identity_enforcement": "exact_expected_sha256",
+    "grid_identity_basis": {
+      "hrrr": "hrrr_grid_map",
+      "hrrr_supp": "hrrr_grid_map",
+      "gfs": "gfs_config_station_catalog",
+      "gefs": "gefs_config_station_catalog"
+    },
+    "expected_grid_identity_sha256": {
+      "hrrr": "778b0358539f8107f255b7be0e6239255fa4b66cc9443b1ac722762db541676c",
+      "hrrr_supp": "778b0358539f8107f255b7be0e6239255fa4b66cc9443b1ac722762db541676c",
+      "gfs": "cec4e6a208f845556a80b8b764642da659429622695dd9ab307d79b301f6a019",
+      "gefs": "9f723fa46cdadf6fca24ddf2200ebde2355f291acd40b635a648c5998ed2cae3"
+    }
+  },
+  "nearby_gradient_contract": {
+    "source_report": "reports/research/nearby_station_gradients_v1/IMPLEMENTATION_REPORT.md",
+    "source_processed_dir": "data/processed/nearby_station_gradients_v1",
+    "join_keys": ["settlement_station", "decision_time_utc"],
+    "integration_rule": "integrate only when gradient settlement_station == panel station AND gradient decision_time_utc == panel decision_time_utc exactly; otherwise materialize gradient_unavailable_reason",
+    "current_sample": {
+      "gradient_event_dates_seen": ["2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-18"],
+      "panel_event_dates": ["2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19"],
+      "expected_gradient_unavailable_reason": "gradient_timing_window_mismatch"
+    }
+  },
+  "labelling": {
+    "label_source": "applied_daily_label_proxy",
+    "settlement_source": "acis_rcc_noaa",
+    "authoritative_for_kalshi": false,
+    "proxy_reason": "acis_rcc_proxy_unverified_against_nws_cli",
+    "carry_metadata_columns": [
+      "label_settlement_max_temp_f",
+      "label_available_at_utc",
+      "label_available_by_decision",
+      "label_authoritative_for_kalshi",
+      "label_proxy_reason",
+      "label_settlement_source"
+    ],
+    "label_availability_basis": "label_available_at_utc <= decision_time_utc (uncertified publication assumption, never certified)",
+    "note": "ACIS is a non-authoritative proxy label, carried from the accepted daily_labels table; it does not certify settlement. Exact label_available_at_utc and proxy metadata are retained in every panel row so downstream training can enforce label publication causality."
+  },
+  "inputs": {
+    "accepted_source_dir": "data/processed/intraday_probability_source_adapter_v4/integration_smoke",
+    "forecast_records_path": "data/processed/intraday_probability_source_adapter_v4/integration_smoke/forecast_records.csv.gz",
+    "observation_records_path": "data/processed/intraday_probability_source_adapter_v4/integration_smoke/observation_records.csv.gz",
+    "daily_labels_path": "data/processed/intraday_probability_source_adapter_v4/integration_smoke/daily_labels.csv.gz",
+    "source_manifest_path": "data/processed/intraday_probability_source_adapter_v4/integration_smoke/source_manifest.json",
+    "accepted_validation_result": "reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json",
+    "accepted_determinism_evidence": "reports/research/intraday_probability_source_adapter_v5/determinism_evidence_v5.json",
+    "accepted_validator_lock": "reports/research/intraday_probability_source_adapter_v5/validator_lock_v5.json",
+    "source_acceptance_rule": "builder FAILS unless V5 validation result is present, status==PASS, error_count==0, and the three table gzip SHA-256 values match the accepted V5 determinism evidence exactly; resolved --source-dir must equal configured accepted_source_dir"
+  },
+  "output": {
+    "panel_csv": "data/processed/intraday_probability_panel_v1/panel_KLAX_2026-06-15_2026-06-19.csv",
+    "coverage_ledger_csv": "data/processed/intraday_probability_panel_v1/coverage_ledger_KLAX_2026-06-15_2026-06-19.csv",
+    "manifest": "data/processed/intraday_probability_panel_v1/panel_manifest.json"
+  },
+  "scoping": {
+    "no_training": true,
+    "no_kalshi_work": true,
+    "no_pnl": true,
+    "no_profitability_analysis": true,
+    "claim_only_this_sample": true
+  }
+}

@@ -136,7 +136,7 @@ training to enforce label-publication causality itself.
 | validator config (raw) | `2de385d0045cdcfc6e1e8f1226f5b2a71d1ac536fef5b6fb613daf10795e573f` |
 | validator config (canonical) | `2b45f53eb416cb07c0a4b25401a56d14823f5c4001d12df086dc1035251ae812` |
 | focused test | `cbacaec958383d8dc65d73b7387523d7a6d07b55a6d4d49f634a543bc42800ea` |
-| validator lock (gen 3) | `16eb8d1c4a96b38f892db85ca719b17695dd08c7124ecba0ea61e87e7a9bcec1` |
+| validator lock (gen 3) | `2183bc0100fafb57f11db97658533a93a56d7358df1bab79b77b8c9410f7c543` |
 | panel CSV (canonical) | `4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de` |
 | coverage ledger CSV | `d6a4d7d9d9856ec080e8062246473adc177c6da5610a30d03f8ad958ed8e2077` |
 

@@ -55,6 +55,7 @@ MODEL_MANIFEST = ROOT / "reports/research/intraday_probability_model_v1/model_ma
 MODEL_VERDICT = ROOT / "reports/research/intraday_probability_model_v1/verdict.json"
 CANDIDATES = ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4/candidate_table_canonical.csv"
 COLLECTION_MANIFEST = RAW_ROOT / "collection_manifest_v4.json"
+TM_PATH = ROOT / "reports/research/kalshi_klax_model_contract_evaluator_v4/transfer_manifest_canonical.json"
 
 
 def _sha(data: bytes) -> str:
@@ -706,6 +707,226 @@ def test_validator_rejects_transfer_missing_cutoff_unit():
     proc = _run_validator_on(tmp_raw, cand, tmp_tm)
     assert proc.returncode != 0
     assert "unit_count" in _val_output(proc)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+# --------------------------------------------------------------------------- #
+# Group F: exact provenance semantics (Component 4 V4 repair attempt 3)
+# --------------------------------------------------------------------------- #
+
+
+def _sandbox_raw3():
+    """Copy the canonical raw tree into an OS temp dir; returns (tmp_raw, collp)."""
+    tmp_raw = Path(tempfile.mkdtemp(prefix="c4v4_f_"))
+    shutil.copytree(RAW_ROOT, tmp_raw, dirs_exist_ok=True)
+    return tmp_raw, tmp_raw / "collection_manifest_v4.json"
+
+
+def _transfer_to_temp(tm_data):
+    """Write a transfer manifest dict to a fresh OS temp path (never canonical)."""
+    out = Path(tempfile.mkdtemp(prefix="c4v4_tm_")) / "transfer.json"
+    out.write_text(json.dumps(tm_data, indent=2, sort_keys=True), encoding="utf-8")
+    return out
+
+
+def test_validator_rejects_coordinated_collection_transfer_false_lineage():
+    """Failure A (Codex audit): mutate collection attempt[1] URL + request_params
+    + retrieval_utc, make the SAME changes in its transfer unit, and refresh
+    transfer.collection_manifest_sha256. The independent validator must reject
+    the false lineage via exact endpoint semantics (not a hash-only catch)."""
+    tmp_raw, collp = _sandbox_raw3()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    att1 = coll["attempts"][1]
+    att1["url"] = "https://evil.example.com/trade-api/v2/events/KXHIGHLAX-26JUN18"
+    att1["request_params"] = {"evil": "1"}
+    att1["retrieval_utc"] = "2026-08-10T06:12:41Z"
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+
+    # identical coordinated changes in the transfer unit, refreshed outer hash
+    tm_data = json.loads(TM_PATH.read_text(encoding="utf-8"))
+    lp_norm = att1["local_path"].replace("\\", "/")
+    unit = next(u for u in tm_data["raw_units"] if u["local_path"].replace("\\", "/") == lp_norm)
+    unit["url"] = att1["url"]
+    unit["request_params"] = att1["request_params"]
+    unit["retrieval_utc"] = att1["retrieval_utc"]
+    tm_data["collection_manifest_sha256"] = _file_sha(collp)  # refresh outer binding
+    tmp_tm = _transfer_to_temp(tm_data)
+
+    cand, _ = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, cand, tmp_tm)
+    assert proc.returncode != 0
+    out = _val_output(proc).lower()
+    # must be a SEMANTIC rejection of the false endpoint lineage
+    assert "url" in out or "host" in out or "request_params" in out or "endpoint" in out
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_duplicate_one_transfer_unit():
+    """Failure B (Codex audit): duplicate transfer raw_units[37] into [38], omit
+    the genuine final unit while keeping unit_count=39. Must be rejected by exact
+    key-set equality (missing the final chunk + duplicate chunk)."""
+    tmp_raw, collp = _sandbox_raw3()
+    cand, tm = _canonical_candidate_and_transfer()
+    tm_data = json.loads(tm.read_text(encoding="utf-8"))
+    uu = tm_data["raw_units"]
+    uu[38] = json.loads(json.dumps(uu[37]))  # duplicate unit 37 into 38
+    tm_data["raw_units"] = uu
+    tm_data["unit_count"] = 39  # keep count
+    tmp_tm = _transfer_to_temp(tm_data)
+    proc = _run_validator_on(tmp_raw, cand, tmp_tm)
+    assert proc.returncode != 0
+    out = _val_output(proc)
+    assert "duplicates" in out or "omitted" in out or "missing" in out or "bijection" in out
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_transfer_bytes_field_mutation():
+    """Mutating a transfer unit's `bytes` field (not the raw file) must be
+    rejected (bytes != collection attempts response_bytes / on-disk)."""
+    tmp_raw, collp = _sandbox_raw3()
+    cand, tm = _canonical_candidate_and_transfer()
+    tm_data = json.loads(tm.read_text(encoding="utf-8"))
+    tm_data["raw_units"][0]["bytes"] = tm_data["raw_units"][0]["bytes"] + 1
+    tmp_tm = _transfer_to_temp(tm_data)
+    proc = _run_validator_on(tmp_raw, cand, tmp_tm)
+    assert proc.returncode != 0
+    assert "bytes" in _val_output(proc).lower()
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_transfer_kind_swap():
+    """Swapping a candle transfer unit to kind='event' must be rejected by exact
+    key-set equality (the unit no longer matches any collection attempt key and
+    the genuine candle attempt is omitted)."""
+    tmp_raw, collp = _sandbox_raw3()
+    cand, tm = _canonical_candidate_and_transfer()
+    tm_data = json.loads(tm.read_text(encoding="utf-8"))
+    # pick a candle unit (index 2 is the first candle chunk)
+    tm_data["raw_units"][2]["kind"] = "event"
+    tmp_tm = _transfer_to_temp(tm_data)
+    proc = _run_validator_on(tmp_raw, cand, tmp_tm)
+    assert proc.returncode != 0
+    out = _val_output(proc)
+    assert "matching collection attempt key" in out or "omitted" in out
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_request_params_inconsistent_with_url():
+    """A collection attempt whose request_params disagree with the URL query
+    string must be rejected by independent endpoint semantics."""
+    tmp_raw, collp = _sandbox_raw3()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    att = next(a for a in coll["attempts"] if a.get("kind") == "candles")
+    att["request_params"] = json.loads(json.dumps(att["request_params"]))
+    att["request_params"]["start_ts"] = att["request_params"]["start_ts"] - 60
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    cand, tm = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, cand, tm)
+    assert proc.returncode != 0
+    out = _val_output(proc)
+    assert "request_params" in out or "query" in out or "window" in out
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_non200_status_coordinated():
+    """A non-200 HTTP status in a collection attempt must be rejected even when
+    the transfer/candidate outer hashes are not touched (coordinated
+    summarization mismatch)."""
+    tmp_raw, collp = _sandbox_raw3()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    coll["attempts"][0]["http_status"] = 404
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    cand, tm = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, cand, tm)
+    assert proc.returncode != 0
+    assert "200" in _val_output(proc)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_malformed_and_future_retrieval_utc():
+    """A malformed or future (after generated_utc) retrieval_utc in a collection
+    attempt must be rejected."""
+    tmp_raw, collp = _sandbox_raw3()
+    coll = json.loads(collp.read_text(encoding="utf-8"))
+    coll["attempts"][0]["retrieval_utc"] = "not-a-timestamp"
+    collp.write_text(json.dumps(coll, indent=2, sort_keys=True), encoding="utf-8")
+    cand, tm = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, cand, tm)
+    assert proc.returncode != 0
+    assert "retrieval_utc" in _val_output(proc)
+
+    # future retrieval (after generated_utc)
+    tmp_raw2, collp2 = _sandbox_raw3()
+    coll2 = json.loads(collp2.read_text(encoding="utf-8"))
+    coll2["attempts"][1]["retrieval_utc"] = "2026-08-11T00:00:00Z"
+    collp2.write_text(json.dumps(coll2, indent=2, sort_keys=True), encoding="utf-8")
+    proc2 = _run_validator_on(tmp_raw2, cand, tm)
+    assert proc2.returncode != 0
+    assert "after collection generated_utc" in _val_output(proc2)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+    shutil.rmtree(tmp_raw2, ignore_errors=True)
+
+
+def test_validator_rejects_generated_utc_mismatch():
+    """A transfer manifest whose generated_utc differs from the collection
+    generated_utc must be rejected."""
+    tmp_raw, collp = _sandbox_raw3()
+    cand, tm = _canonical_candidate_and_transfer()
+    tm_data = json.loads(tm.read_text(encoding="utf-8"))
+    tm_data["generated_utc"] = "2026-08-10T99:99:99Z"
+    tmp_tm = _transfer_to_temp(tm_data)
+    proc = _run_validator_on(tmp_raw, cand, tmp_tm)
+    assert proc.returncode != 0
+    assert "generated_utc" in _val_output(proc)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+
+
+def test_validator_rejects_selected_archive_retrieval_mutation():
+    """Reverting a selected row's archive_retrieved_at_utc to the collection
+    generated_utc (the pre-repair behavior) must be rejected by the independent
+    recompute of the exact source-chunk retrieval time."""
+    tmp_raw, collp = _sandbox_raw3()
+    # fresh candidate produced by the production evaluator (correct lineage)
+    out = Path(tempfile.mkdtemp(prefix="c4v4_ar_"))
+    _run_evaluator("--output-dir", str(out))
+    cand = out / "candidate_table_canonical.csv"
+    rows = list(csv.DictReader(cand.open(encoding="utf-8", newline="")))
+    sel = next(r for r in rows if not r.get("quote_exclusion_code") and r.get("diagnostic_best_side"))
+    assert sel["archive_retrieved_at_utc"] != ""
+    # revert to the collection generated_utc value read from the temp manifest
+    coll_meta = json.loads(collp.read_text(encoding="utf-8"))
+    sel["archive_retrieved_at_utc"] = coll_meta["generated_utc"]
+    newcand = Path(tempfile.mkdtemp(prefix="c4v4_arc_")) / "candidate.csv"
+    with newcand.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    _, tm = _canonical_candidate_and_transfer()
+    proc = _run_validator_on(tmp_raw, newcand, tm)
+    assert proc.returncode != 0
+    assert "archive_retrieved_at_utc" in _val_output(proc)
+    shutil.rmtree(tmp_raw, ignore_errors=True)
+    shutil.rmtree(out, ignore_errors=True)
+
+
+def test_replay_skip_network_truly_read_only_mtime_hash():
+    """A --skip-network replay against a copied temp raw tree must leave the
+    collection manifest's SHA-256 AND LastWriteTimeUtc unchanged (no write at
+    all), and still exit 0 with the 39-attempt lineage reported."""
+    tmp_raw = Path(tempfile.mkdtemp(prefix="c4v4_readonly_"))
+    shutil.copytree(RAW_ROOT, tmp_raw, dirs_exist_ok=True)
+    mp = tmp_raw / "collection_manifest_v4.json"
+    before_hash = _file_sha(mp)
+    before_mtime = mp.stat().st_mtime_ns
+    proc = _run([PY, str(RESEARCH / "collect_kalshi_klax_model_contract_v4.py"),
+                 "--skip-network", "--raw-root", str(tmp_raw)])
+    assert proc.returncode == 0
+    after_hash = _file_sha(mp)
+    after_mtime = mp.stat().st_mtime_ns
+    assert before_hash == after_hash
+    assert before_mtime == after_mtime
+    assert "manifest_untouched" in proc.stdout
+    assert '"attempt_count": 39' in proc.stdout
     shutil.rmtree(tmp_raw, ignore_errors=True)
 
 

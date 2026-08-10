@@ -2,6 +2,22 @@
 
 This file is the research queue for autonomous workers. It exists to prevent the loop from drifting into operational monitoring.
 
+## Current Implementation Checkpoint - 2026-08-10
+
+The immediate critical path is the five-component bounded KLAX vertical slice. This section supersedes older confirmation and profitability language below; the older sections remain research history, not authorization to trade or evidence of current acceptance.
+
+| Component | Current status | Authoritative artifact / commit | Next action |
+|---|---|---|---|
+| 1. Canonical source adapter | Accepted for KLAX 2026-06-15 through 2026-06-19 only | `reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json` and V4 processed integration sample | Scale only after the downstream contracts are accepted |
+| 2. Causal panel builder | Accepted bounded handoff | Commit `26239d6`; `reports/research/intraday_probability_panel_v1/validation_result_v1.json` | Later scale to multi-year/multi-city data and aligned gradients |
+| 3. Walk-forward probability model | Software/lineage accepted, **NO-GO_FOR_STATISTICAL_EVALUATION** | Commit `950db32`; `reports/research/intraday_probability_model_v1/verdict.json` | Do not infer alpha; retrain only on an adequate historical panel |
+| 4. Kalshi contract/quote evaluator | **Accepted for bounded market plumbing only** | Commits `c8f685b`, `0e69add`, and `e790777`; `reports/research/kalshi_klax_model_contract_evaluator_v4/verification_manifest_v4.json` | Preserve the Component 3 NO-GO; scale market capture only with the same provenance contract |
+| 5. End-to-end integration | Ready, not started | No accepted Component 5 artifact yet | Bind Components 1-4 into one reproducible bounded command chain and immutable manifest; make no profitability claim |
+
+Broad Component 4 delegated-failure count: **2**. The final worker was reclaimed at a coherent, pushed checkpoint and Codex completed the independent audit. Acceptance required exact 39-attempt endpoint semantics, a one-to-one transfer bijection, byte-true raw evidence, per-selected-chunk retrieval timestamps, two clean deterministic runs, and rejection of both previously passing provenance attacks.
+
+Current certified trading conclusion: **no statistically supported positive-EV intraday strategy and no verified executable dollars/day**. Component 4 is plumbing validation; Component 3's NO-GO forces every bounded candidate to `NO_TRADE_MODEL_NO_GO`.
+
 ## Exploration Policy
 
 Default mode is **New Direction**. A worker should prefer a new research direction unless `LOOP_STATE.md`, `NEXT_ACTIONS.md`, or a strategy log identifies a specific new evidence trigger for refining an existing strategy.
@@ -13,6 +29,18 @@ At least two of every three supervisor-created research arcs should be new-direc
 Before writing code, running a backtest, or refreshing live EV, the worker must produce a short research brief in the relevant strategy/report/resource path.
 
 ## Non-Negotiable Loop Rule
+
+Before locking or scaling any external-data pipeline, pass the live integration
+gate in `resources/live_integration_smoke_policy.md`. Do not treat synthetic unit
+tests as an external contract test. Require a recorded-real-payload fixture, a
+bounded live read-only end-to-end smoke, nonzero eligible output, explicit
+rejection counts, checkpoint/upload/restore verification, and a
+production-shaped canary. If a required upstream gate fails, stop dependent
+expensive collection immediately.
+
+Keep unit tests limited to high-value deterministic invariants and regressions
+that could materially corrupt data or results. Do not spend a research cycle
+maximizing test count when live contract evidence is missing.
 
 Workers must not create successor Kanban tasks.
 

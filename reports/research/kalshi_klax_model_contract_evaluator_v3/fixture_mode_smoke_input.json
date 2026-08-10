@@ -18,7 +18,7 @@
   "fixture": "E:\\Projects\\kalshi_weather_agent_loops\\data\\market_candles\\geographic_holdout_v3\\smoke\\klax_2026-04-01.json",
   "fixture_event_date": "2026-04-01",
   "fixture_first_market": "KXHIGHLAX-26APR01-B65.5",
-  "generated_utc": "2026-08-10T05:39:05Z",
+  "generated_utc": "2026-08-10T05:41:13Z",
   "input_csv": "fixture_mode_input_contract.csv",
   "input_csv_sha256": "e93616b32354f27c89e1d41e82dda4e82bff19816b9633cc4bd1a834a1346875",
   "tape_window_ts": [

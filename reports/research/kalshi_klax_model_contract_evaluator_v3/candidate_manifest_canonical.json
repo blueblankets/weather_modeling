@@ -5,7 +5,7 @@
   "fee_rate": 0.07,
   "fixture_event_date": "",
   "fixture_path": "",
-  "generated_utc": "2026-08-10T05:35:36Z",
+  "generated_utc": "2026-08-10T05:40:53Z",
   "guardrails": {
     "model_not_promoted": true,
     "no_live_orders": true,
@@ -13,7 +13,7 @@
     "no_profitability_claim": true
   },
   "implementer_hashes_normalized_sha256": {
-    "cli": "1befef4bc783e2e0ee02a256a339e4223c0779c00e63ac49a5d73935cff380ac",
+    "cli": "c834bc76aadd616fe4a4dc297a1a42f33819cd8dde6140d9e2beac3100be48fd",
     "core": "b3be54d9b0561e954a69d626575cdbd89442423d102050d31067c5005fba91bd"
   },
   "max_delay_seconds": 1800,

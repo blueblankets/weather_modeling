@@ -177,6 +177,85 @@ def load_candle_tape(raw_root: Path, event_ticker: str, market_ticker: str) -> l
     return candles
 
 
+def load_candle_sources(
+    raw_root: Path, event_ticker: str, market_ticker: str, collection: dict[str, Any]
+) -> list[tuple[str, dict[str, Any]]]:
+    """Load a market's candles tagged with the retrieval_utc of the exact raw
+    chunk that supplied each candle (archive-retrieval lineage).
+
+    Returns a list of ``(retrieval_utc, candle)`` pairs, where ``retrieval_utc``
+    is the 39-attempt collection-record retrieval time for the chunk that owns
+    the candle. The chunk ownership is resolved from the collection manifest's
+    ``events[date].markets[market_ticker].candle_chunks[].local_path`` matched
+    against the underlying attempt list (which carries the authoritative
+    ``retrieval_utc``). Boundary candles that occur in more than one chunk are
+    kept once per owning chunk so the downstream deterministic rule (prefer the
+    EARLIEST successful retrieval of identical content) can be applied.
+    """
+    sources: list[tuple[str, dict[str, Any]]] = []
+    attempts_by_path = {}
+    for att in (collection.get("attempts") or []):
+        lp = (att.get("local_path") or "").replace("\\", "/")
+        attempts_by_path[lp] = att
+    for ev in (collection.get("events") or {}).values():
+        if str(ev.get("ticker") or "") != event_ticker:
+            continue
+        for mk in ev.get("markets") or []:
+            if str(mk.get("market_ticker") or "") != market_ticker:
+                continue
+            for ch in mk.get("candle_chunks") or []:
+                lp = (ch.get("local_path") or "").replace("\\", "/")
+                att = attempts_by_path.get(lp)
+                if att is None:
+                    continue
+                retrieval = att.get("retrieval_utc")
+                p = _resolve_transfer_path(raw_root, lp)
+                if not p.exists():
+                    continue
+                for candle in (json.loads(p.read_bytes()).get("candlesticks") or []):
+                    sources.append((retrieval, candle))
+    return sources
+
+
+def resolve_archive_retrieval(
+    sources: list[tuple[str, dict[str, Any]]],
+    selected_ts: int,
+    bid: float,
+    ask: float,
+) -> str:
+    """Deterministic archive retrieval time for a SELECTED quote.
+
+    Returns the retrieval_utc of the exact raw chunk that supplied the selected
+    BBO. When an identical boundary candle is present in more than one chunk
+    (equal end_period_ts AND equal bid/ask), the rule is: prefer the EARLIEST
+    successful retrieval of identical content (this is the documented,
+    deterministic tie-break). Returns the retrieval_utc as an ISO UTC string, or
+    ``""`` when no source chunk can be matched (should not happen for a selected
+    quote).
+    """
+    best: str | None = None
+    for retrieval, candle in sources:
+        try:
+            end = int(candle["end_period_ts"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        bbo = core.candle_bbo(candle)
+        if bbo is None:
+            continue
+        cbid, cask = bbo
+        if end == selected_ts and _feq(cbid, bid) and _feq(cask, ask):
+            if best is None or (retrieval or "") < best:
+                best = retrieval or ""
+    return best or ""
+
+
+def _feq(a: float, b: float, tol: float = 1e-12) -> bool:
+    try:
+        return abs(float(a) - float(b)) <= tol
+    except (TypeError, ValueError):
+        return str(a) == str(b)
+
+
 def load_event_object(raw_root: Path, event_ticker: str) -> dict[str, Any]:
     path = raw_root / event_ticker / f"event_{event_ticker}.json"
     data = json.loads(path.read_bytes())
@@ -210,9 +289,9 @@ def build_candidate_rows(
     model_verdict_no_go_preserved: bool,
     program_hashes: dict[str, str],
     tolerance: float,
+    collection: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
-    archive_retrieved_at = _collection_generated_utc(raw_root)
     seen_keys: set[str] = set()
     for pred in preds:
         evdate = pred["event_local_date"]
@@ -270,7 +349,7 @@ def build_candidate_rows(
             row = _build_row(
                 pred, spec, m, counts[ticker], partition_ok, partition_sum, uncovered,
                 decision_ts, raw_root, event_ticker, predictions_source_sha256,
-                model_verdict_no_go_preserved, archive_retrieved_at,
+                model_verdict_no_go_preserved, collection,
             )
             if row["row_key"] in seen_keys:
                 raise InputContractError(f"duplicate output key {row['row_key']}")
@@ -282,16 +361,6 @@ def build_candidate_rows(
         exc = Counter(r.get("quote_exclusion_code") or "mapped" for r in rows)
         raise ValueError(f"expected {EXPECTED_ROWS} rows, got {len(rows)}; by-state: {dict(exc)}")
     return rows
-
-
-def _collection_generated_utc(raw_root: Path) -> str:
-    mp = raw_root / "collection_manifest_v4.json"
-    if mp.exists():
-        try:
-            return json.loads(mp.read_text(encoding="utf-8")).get("generated_utc") or ""
-        except ValueError:
-            return ""
-    return ""
 
 
 def verify_raw_payload_integrity(raw_root: Path, collection: dict[str, Any]) -> None:
@@ -345,13 +414,25 @@ def _uncovered_tail(counts: dict[str, float], partition_sum: float, tolerance: f
 def _build_row(
     pred, spec, m, p_yes, partition_ok, partition_sum, uncovered, decision_ts,
     raw_root, event_ticker, predictions_source_sha256, model_verdict_no_go_preserved,
-    archive_retrieved_at,
+    collection,
 ) -> dict[str, Any]:
     ticker = spec.ticker
     key = _row_key(pred, ticker)
     tape = load_candle_tape(raw_root, event_ticker, ticker)
     out = core.select_executable_quote(tape, decision_ts, MIN_DELAY, MAX_DELAY)
     settlement_avail = core.settlement_lineage_available(m)
+    # Per-row archive retrieval lineage (req 5): for a SELECTED quote,
+    # archive_retrieved_at_utc is the retrieval_utc of the exact raw chunk that
+    # supplied the selected BBO. If an identical boundary candle appears in more
+    # than one chunk, we deterministically prefer the earliest successful
+    # retrieval. For EXCLUDED rows (no selected quote), archive_retrieved_at_utc
+    # is blank unless a source chunk can be explicitly referenced (not applicable
+    # for quote exclusions, which are about window/coverage, so blank).
+    archive_retrieved_at = ""
+    if out.quote is not None:
+        sources = load_candle_sources(raw_root, event_ticker, ticker, collection or {})
+        archive_retrieved_at = resolve_archive_retrieval(
+            sources, out.quote.selected_quote_ts, out.quote.yes_bid, out.quote.yes_ask)
     base = {
         "row_key": key,
         "fold_id": pred["fold_id"],
@@ -490,7 +571,7 @@ def write_transfer_manifest(
             "resolved_settlement_side": att.get("resolved_settlement_side"),
         }
         if kind == "candles":
-            unit["market_ticker"] = att.get("market_ticker")
+            unit["market_ticker"] = _market_ticker_from_url(att.get("url"))
             unit["window_start_ts"] = att.get("window_start_ts")
             unit["window_end_ts"] = att.get("window_end_ts")
             unit["period_interval"] = att.get("period_interval")
@@ -513,6 +594,20 @@ def write_transfer_manifest(
         "unit_count": len(units),
     }
     output_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def _market_ticker_from_url(url: str) -> str:
+    """Extract the market ticker from a series candlestick URL of the form
+    https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/{ticker}/candlesticks?..."""
+    prefix = "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/"
+    suffix = "/candlesticks"
+    head, _, _ = (url or "").partition("?")
+    if not head.startswith(prefix):
+        return ""
+    tail = head[len(prefix):]
+    if not tail.endswith(suffix):
+        return ""
+    return tail[:-len(suffix)]
 
 
 def _resolve_transfer_path(raw_root: Path, local_path: str) -> Path:
@@ -591,6 +686,7 @@ def main() -> int:
         model_verdict_no_go_preserved=model_no_go_preserved,
         program_hashes=program_hashes,
         tolerance=args.tolerance,
+        collection=collection,
     )
 
     outdir = Path(args.output_dir)

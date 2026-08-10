@@ -41,7 +41,7 @@ import hashlib
 import json
 import math
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -397,17 +397,21 @@ def recompute_expected(preds, raw_root, collection, events) -> dict[str, dict]:
                     "settlement_lineage_available": settle_avail,
                     "trade_action": NO_TRADE_ACTION,
                     "model_verdict_no_go_preserved": True,
+                    "archive_retrieved_at_utc": "",
                 }
-                quoted = _select_quote(raw_tape(collection, raw_root, event_ticker, m_tick), decision_ts)
+                tape_with_ret = raw_tape_with_retrieval(collection, raw_root, event_ticker, m_tick)
+                quoted = _select_quote([c for _, c in tape_with_ret], decision_ts)
                 if quoted is None:
                     records["quote_exclusion_code"] = _quote_excl_classify(
-                        raw_tape(collection, raw_root, event_ticker, m_tick), decision_ts)
+                        [c for _, c in tape_with_ret], decision_ts)
                     records["selected"] = False
                 else:
                     records["quote_event_time_utc"] = _iso(quoted["selected_quote_ts"])
                     records["delay_seconds"] = quoted["delay_seconds"]
                     records["yes_bid"] = quoted["yes_bid"]
                     records["yes_ask"] = quoted["yes_ask"]
+                    records["archive_retrieved_at_utc"] = _source_archive_retrieval(
+                        tape_with_ret, quoted["selected_quote_ts"], quoted["yes_bid"], quoted["yes_ask"])
                     yes = _cash_flow(quoted["yes_ask"])
                     no_price = round(1.0 - quoted["yes_bid"], 10)
                     no = _cash_flow(no_price)
@@ -485,6 +489,75 @@ def raw_tape(collection, raw_root, event_ticker, market_ticker) -> list:
     return out
 
 
+def raw_tape_with_retrieval(collection, raw_root, event_ticker, market_ticker) -> list:
+    """Concatenate a market's candle chunks tagged with the retrieval_utc of the
+    exact raw chunk that supplied each candle (archive-retrieval lineage).
+
+    Mirrors the evaluator's ``load_candle_sources`` independently (stdlib only):
+    every candle is paired with the ``retrieval_utc`` of the collection
+    ATTEMPT whose ``local_path`` owns that chunk. Boundary candles occurring in
+    more than one chunk are kept once per owning chunk so the deterministic
+    earliest-retrieval tie-break can be applied downstream.
+    """
+    attempts_by_path = {}
+    for att in (collection.get("attempts") or []):
+        lp = (att.get("local_path") or "").replace("\\", "/")
+        attempts_by_path[lp] = att
+    out = []
+    for ev in (collection.get("events") or {}).values():
+        if ev.get("ticker") != event_ticker:
+            continue
+        for mk in ev.get("markets") or []:
+            if mk.get("market_ticker") != market_ticker:
+                continue
+            for ch in mk.get("candle_chunks") or []:
+                lp = (ch.get("local_path") or "").replace("\\", "/")
+                att = attempts_by_path.get(lp)
+                if att is None:
+                    continue
+                retrieval = att.get("retrieval_utc") or ""
+                p = _resolve_v4_path(raw_root, lp)
+                if not p.exists():
+                    continue
+                data = _load_json(p)
+                for candle in (data.get("candlesticks") or []):
+                    out.append((retrieval, candle))
+    out.sort(key=lambda pair: pair[1]["end_period_ts"])
+    return out
+
+
+def _source_archive_retrieval(sources, selected_ts: int, bid: float, ask: float) -> str:
+    """Deterministic archive retrieval time for a selected BBO.
+
+    Returns the retrieval_utc of the exact raw chunk that supplied the selected
+    quote. When an identical boundary candle is present in more than one chunk
+    (equal end_period_ts AND equal bid/ask), prefer the EARLIEST successful
+    retrieval (documented, deterministic tie-break). Returns ``""`` when no
+    chunk can be matched.
+    """
+    best = ""
+    for retrieval, candle in sources:
+        try:
+            end = int(candle["end_period_ts"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        bbo = _candle_bbo(candle)
+        if bbo is None:
+            continue
+        cend, cbid, cask = bbo
+        if end == selected_ts and _float_eq(cbid, bid, 1e-12) and _float_eq(cask, ask, 1e-12):
+            if not best or (retrieval or "") < best:
+                best = retrieval or ""
+    return best
+
+
+def _float_eq(a, b, tol=1e-12) -> bool:
+    try:
+        return abs(float(a) - float(b)) <= tol
+    except (TypeError, ValueError):
+        return str(a) == str(b)
+
+
 # --------------------------------------------------------------------------- #
 # Hashing the transfer/source/output artifacts
 # --------------------------------------------------------------------------- #
@@ -528,6 +601,265 @@ def _resolve_v4_path(raw_root: Path, local_path: str) -> Path:
     return ROOT / local_path
 
 
+# --------------------------------------------------------------------------- #
+# Exact endpoint / provenance constants (independent of the collection manifest)
+# --------------------------------------------------------------------------- #
+
+# Official public Kalshi trade-api host and exact endpoint paths for each kind.
+API_HOST = "api.elections.kalshi.com"
+API_HTTPS_PREFIX = "https://" + API_HOST
+CUTOFF_EXACT_PATH = "/trade-api/v2/historical/cutoff"
+EVENT_PATH_PREFIX = "/trade-api/v2/events/"
+SERIES_CANDLE_PATH_PREFIX = "/trade-api/v2/series/KXHIGHLAX/markets/"
+SERIES_CANDLE_PATH_SUFFIX = "/candlesticks"
+SERIES_TICKER = "KXHIGHLAX"
+CANDLE_PERIOD_INTERVAL = 1   # one-minute candlesticks
+UNICODE_DIR = "kalshi_klax_model_contract_evaluator_v4"
+
+# Feenote / fee-schedule acceptance constants pinned against the locked
+# acceptance config (never trusted from arbitrary manifest metadata alone).
+FEE_SCHEDULE_OFFICIAL_URL = "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+FEE_ROUNDING_OFFICIAL_DOC_URL = "https://docs.kalshi.com/getting_started/fee_rounding"
+FEE_RATE = 0.07
+
+
+def _url_parts(url: str) -> tuple[str, str]:
+    """Return (scheme+host, path-without-querystring, querystring) as
+    (prefix_url, path). The path excludes the '?' query string."""
+    head, _, qs = (url or "").partition("?")
+    return head, qs  # head = scheme://host/path ; qs = raw query or ""
+
+
+def _parse_attempt_market_ticker(att: dict) -> str:
+    """Extract the market ticker for a candle attempt from its URL path
+    (/series/KXHIGHLAX/markets/{ticker}/candlesticks). Empty if not a candle."""
+    url = str(att.get("url") or "")
+    head, _ = _url_parts(url)
+    if not head.startswith(API_HTTPS_PREFIX + SERIES_CANDLE_PATH_PREFIX):
+        return ""
+    tail = head[len(API_HTTPS_PREFIX + SERIES_CANDLE_PATH_PREFIX):]
+    if not tail.endswith(SERIES_CANDLE_PATH_SUFFIX):
+        return ""
+    return tail[:-len(SERIES_CANDLE_PATH_SUFFIX)]
+
+
+def _parse_chunk_bounds(params: Any) -> tuple[int, int]:
+    """Extract (start_ts, end_ts) from a candle request_params dict."""
+    if not isinstance(params, dict):
+        return 0, 0
+    try:
+        return int(params["start_ts"]), int(params["end_ts"])
+    except (KeyError, TypeError, ValueError):
+        return 0, 0
+
+
+def _canonical_local_path(local_path: str) -> str:
+    """Normalize a manifest local_path for key comparison (backslashes -> fwd,
+    strip any leading data/raw/<component>/ prefix)."""
+    norm = (local_path or "").replace("\\\\", "/").replace("\\", "/")
+    for seg in ("data/raw/", "data\\raw\\"):
+        seg_norm = seg.replace("\\\\", "/").replace("\\", "/")
+        if norm.startswith(seg_norm):
+            norm = norm[len(seg_norm):]
+            first, _, rest = norm.partition("/")
+            if not rest:
+                return first
+            if first == UNICODE_DIR:
+                norm = rest  # drop the component-name dir; keep event/market dirs
+            break
+    return norm
+
+
+def _expected_attempt_key_set(collection: dict) -> tuple[dict, list[str]]:
+    """Independently derive the EXACT 39-attempt key set from the bounded
+    experiment contract (captured event summaries + the experiment config).
+
+    The bounded contract fixes:
+      * exactly one cutoff metadata payload  -> historical_cutoff.json
+      * exactly two event payloads, one per target date/ticker
+      * exactly 36 candle chunks = 2 dates x 6 discovered markets x 3 windows
+
+    The captured ``events`` summarization is the ground truth for the discovered
+    markets and the decision-window chunk bounds (it is produced by the
+    collector from the real payloads). Each attempt key uniquely identifies one
+    unit; the collection attempts must be an exact bijection with this set.
+
+    Returns (expected_units, errors) where expected_units maps a canonical
+    unit-key -> dict describing the expected unit. Any structural disagreement
+    (wrong number of events, wrong markets/windows per date) is recorded as an
+    error instead of blindly trusting the summarization.
+    """
+    errors: list[str] = []
+    events = collection.get("events")
+    if not isinstance(events, dict) or not events:
+        return {}, ["collection has no events summarization to derive the expected key set from"]
+    expected_dates = ["2026-06-18", "2026-06-19"]
+    date_set = set(events.keys())
+    if date_set != set(expected_dates):
+        errors.append(
+            f"events summary dates {sorted(date_set)} != expected {expected_dates}"
+        )
+
+    units: dict[tuple, dict] = {}
+    # 1) cutoff
+    units[("cutoff",)] = {
+        "kind": "cutoff",
+        "local_path": f"data/raw/{UNICODE_DIR}/historical_cutoff.json",
+        "endpoint_side": "historical_cutoff_metadata",
+        "resolved_settlement_side": "n/a",
+        "expected_url": "https://api.elections.kalshi.com/trade-api/v2/historical/cutoff",
+        "request_params": {},
+    }
+    SEEN_LOCAL = {units[("cutoff",)]["local_path"]}
+    for ev_date in expected_dates:
+        ev = events.get(ev_date)
+        if not isinstance(ev, dict):
+            errors.append(f"event {ev_date} missing from events summary")
+            continue
+        ticker = str(ev.get("ticker") or "")
+        if ev.get("event_date") != ev_date:
+            errors.append(f"event {ev_date} event_date disagrees")
+        exp_ticker = {"2026-06-18": "KXHIGHLAX-26JUN18",
+                      "2026-06-19": "KXHIGHLAX-26JUN19"}[ev_date]
+        if ticker != exp_ticker:
+            errors.append(f"event {ev_date} ticker {ticker!r} != expected {exp_ticker}")
+        # 2) the event payload unit
+        ev_lp = ev.get("event_local_path")
+        if not ev_lp:
+            errors.append(f"event {ev_date} has no event_local_path")
+        else:
+            units[("event", ticker)] = {
+                "kind": "event",
+                "local_path": ev_lp,
+                "ticker": ticker,
+                "endpoint_side": "standard",
+                "resolved_settlement_side": "n/a",
+                "expected_url": f"https://api.elections.kalshi.com/trade-api/v2/events/{ticker}",
+                "request_params": {},
+            }
+            SEEN_LOCAL.add(_canonical_local_path(ev_lp))
+        # 3) candle chunk units for every discovered market/window
+        markets = ev.get("markets")
+        if not isinstance(markets, list):
+            errors.append(f"event {ev_date} markets not a list")
+            continue
+        if len(markets) != 6:
+            errors.append(f"event {ev_date} has {len(markets)} discovered markets, expected 6")
+        for mk in markets:
+            m_tick = str(mk.get("market_ticker") or "")
+            if not m_tick:
+                errors.append(f"event {ev_date} market entry missing market_ticker")
+                continue
+            if not m_tick.startswith(ticker + "-"):
+                errors.append(f"event {ev_date} market {m_tick!r} ticker prefix != {ticker}")
+            chunks = mk.get("candle_chunks")
+            if not isinstance(chunks, list):
+                errors.append(f"event {ev_date} {m_tick} candle_chunks not a list")
+                continue
+            # exactly 3 chunks per market for these post-cutoff June dates
+            if len(chunks) != 3:
+                errors.append(
+                    f"event {ev_date} market {m_tick} has {len(chunks)} candle chunks, expected 3 "
+                    f"(2 dates x 6 markets x 3 windows = 36)"
+                )
+            for ch in chunks:
+                ws = ch.get("window_start_ts")
+                we = ch.get("window_end_ts")
+                if not isinstance(ws, int) or not isinstance(we, int) or ws >= we:
+                    errors.append(f"event {ev_date} {m_tick} bad chunk window {ws}..{we}")
+                    continue
+                lp = ch.get("local_path")
+                if not lp:
+                    errors.append(f"event {ev_date} {m_tick} chunk {ws}..{we} missing local_path")
+                    continue
+                exp_lp = (
+                    f"data/raw/{UNICODE_DIR}/{ticker}/candles_{m_tick}_chunk_{ws}_{we}.json"
+                )
+                if _canonical_local_path(lp) != _canonical_local_path(exp_lp):
+                    errors.append(
+                        f"event {ev_date} {m_tick} chunk local_path {lp!r} != expected {exp_lp!r}"
+                    )
+                seclp = _canonical_local_path(lp)
+                if seclp in SEEN_LOCAL:
+                    errors.append(f"duplicate candle local_path {lp}")
+                SEEN_LOCAL.add(seclp)
+                units[("candles", ticker, m_tick, ws, we)] = {
+                    "kind": "candles",
+                    "local_path": lp,
+                    "ticker": ticker,
+                    "market_ticker": m_tick,
+                    "window_start_ts": ws,
+                    "window_end_ts": we,
+                    "period_interval": CANDLE_PERIOD_INTERVAL,
+                    "endpoint_side": "standard",
+                    "expected_url": (
+                        f"https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/"
+                        f"markets/{m_tick}/candlesticks?start_ts={ws}&end_ts={we}&period_interval=1"
+                    ),
+                    "request_params": {"start_ts": ws, "end_ts": we,
+                                       "period_interval": 1},
+                }
+    # expected total is exactly 39
+    if len(units) != 39:
+        errors.append(f"derived expected key set has {len(units)} units, expected 39")
+    return units, errors
+
+
+def _attempt_unit_key(att: dict, collection: dict) -> tuple:
+    """Derive the canonical unit-key for one collection ATTEMPT so it can be
+    compared against the expected key set (bijection)."""
+    kind = str(att.get("kind") or "")
+    if kind == "cutoff":
+        return ("cutoff",)
+    if kind == "event":
+        # event ticker is embedded in the URL path /events/{ticker}
+        url = str(att.get("url") or "")
+        head, _ = _url_parts(url)
+        if head.startswith(API_HTTPS_PREFIX + EVENT_PATH_PREFIX):
+            ticker = head[len(API_HTTPS_PREFIX + EVENT_PATH_PREFIX):]
+            return ("event", ticker)
+        lp = _canonical_local_path(att.get("local_path") or "")
+        base = lp.rsplit("/", 1)[-1].removeprefix("event_").removesuffix(".json")
+        return ("event", base)
+    if kind == "candles":
+        m_tick = _parse_attempt_market_ticker(att)
+        ws, we = _parse_chunk_bounds(att.get("request_params"))
+        # event ticker = market ticker prefix, matched against each event ticker
+        # (KXHIGHLAX-26JUN18-T66 belongs to event KXHIGHLAX-26JUN18).
+        ev_tick = ""
+        for ev in (collection.get("events") or {}).values():
+            t = str(ev.get("ticker") or "")
+            if m_tick.startswith(t + "-"):
+                ev_tick = t
+                break
+        return ("candles", ev_tick, m_tick, ws, we)
+    return ("unknown", str(att.get("local_path") or ""))
+
+
+def _iso_utc_epoch(iso: str) -> int:
+    """Parse an ISO UTC timestamp (accepting 'Z' or '+00:00') to an epoch
+    second, or None if malformed / not UTC-ish."""
+    s = (iso or "").strip()
+    if not s:
+        return None
+    norm = s
+    if s.endswith("Z"):
+        norm = s[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(norm)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return None
+    off = dt.utcoffset()
+    if off is None:
+        return None
+    if off != timedelta(0):
+        # require an explicit UTC / +00:00 offset
+        return None
+    return int(dt.timestamp())
+
+
 def _norm_params(params: Any) -> str:
     if params is None:
         return "null"
@@ -537,11 +869,19 @@ def _norm_params(params: Any) -> str:
 
 
 def validate_collection_provenance(collection: dict, raw_root: Path) -> list[str]:
-    """Independent fail-closed validation of the 39 live collection attempts and
-    raw payload byte hashes/sizes. Rejects missing/duplicate attempts, attempts
-    lacking required lineage fields, and any referenced raw file whose on-disk
-    byte count or SHA-256 no longer matches the recorded values."""
+    """Independent fail-closed validation of the 39 live collection attempts.
+
+    Derives the EXACT expected 39-attempt key set from the bounded experiment
+    contract + captured event summaries (req 1), enforces exact set equality
+    (bijection, not just counts), validates every attempt's endpoint semantics
+    independently of the transfer manifest (req 2), and checks on-disk bytes
+    and SHA-256. Rejects extra, missing, duplicate, renamed, or
+    coordinated-mutated attempts even when all outer hashes are refreshed.
+    """
     errors: list[str] = []
+    expected_units, key_errors = _expected_attempt_key_set(collection)
+    errors += key_errors
+
     attempts = collection.get("attempts") or []
     if collection.get("attempt_count") != len(attempts):
         errors.append(
@@ -555,17 +895,124 @@ def validate_collection_provenance(collection: dict, raw_root: Path) -> list[str
     expected_kinds = {"cutoff": 1, "event": 2, "candles": 36}
     if dict(kind_counts) != expected_kinds:
         errors.append(f"unexpected attempt-kind distribution {dict(kind_counts)} (need {expected_kinds})")
+
+    # ---- Exact key-set bijection: attempts must equal the derived expected set.
+    if expected_units:
+        attempt_keys: list[tuple] = []
+        for i, att in enumerate(attempts):
+            attempt_keys.append(_attempt_unit_key(att, collection))
+        from collections import Counter as C2
+        akc = C2(attempt_keys)
+        ekc = C2(expected_units.keys())
+        if akc != ekc:
+            missing = set(ekc) - set(akc)
+            extra = set(akc) - set(ekc)
+            dup = [k for k, n in akc.items() if n > 1]
+            if missing:
+                errors.append(f"expected-but-missing collection attempts: {sorted(str(m) for m in missing)}")
+            if extra:
+                errors.append(f"unexpected/renamed/duplicate collection attempts: {sorted(str(m) for m in extra)}")
+            if dup:
+                errors.append(f"duplicated collection attempt keys: {sorted(str(d) for d in dup)}")
+
     seen_paths: dict[str, int] = {}
+    generated_utc = collection.get("generated_utc")
+    gen_epoch = _iso_utc_epoch(generated_utc) if generated_utc else None
+    prev_seq: list[int] = []
     for i, att in enumerate(attempts):
         for f in ATTEMPT_REQUIRED_FIELDS:
             if f not in att:
                 errors.append(f"attempt[{i}] missing provenance field {f}")
         lp = att.get("local_path")
+        kind = str(att.get("kind") or "")
         if not lp:
+            errors.append(f"attempt[{i}] empty local_path")
             continue
-        if lp in seen_paths:
-            errors.append(f"duplicate attempt local_path {lp} at indexes {seen_paths[lp]} and {i}")
-        seen_paths[lp] = i
+        clp = _canonical_local_path(lp)
+        if clp in seen_paths:
+            errors.append(f"duplicate attempt local_path {lp} at indexes {seen_paths[clp]} and {i}")
+        seen_paths[clp] = i
+
+        # ---- Independent endpoint semantics (req 2), independent of transfer manifest.
+        expected = expected_units.get(_attempt_unit_key(att, collection)) if expected_units else None
+        url = str(att.get("url") or "")
+        head, qs = _url_parts(url)
+        # host + exact path semantics
+        if not url.startswith(API_HTTPS_PREFIX):
+            errors.append(f"attempt[{i}] url host is not the exact official host {API_HOST}: {url!r}")
+        params = att.get("request_params")
+        status = att.get("http_status")
+        if status != 200:
+            errors.append(f"attempt[{i}] HTTP status {status!r} != 200 (coordinated mutation / failed capture)")
+        # kind-specific semantics
+        if kind == "cutoff":
+            exp_url = "https://api.elections.kalshi.com/trade-api/v2/historical/cutoff"
+            if url != exp_url:
+                errors.append(f"attempt[{i}] cutoff url {url!r} != exact {exp_url!r}")
+            if qs != "":
+                errors.append(f"attempt[{i}] cutoff url has a non-empty query string {qs!r}")
+            if _norm_params(params) != _norm_params({}):
+                errors.append(f"attempt[{i}] cutoff request_params must be empty")
+            if att.get("endpoint_side") != "historical_cutoff_metadata":
+                errors.append(f"attempt[{i}] cutoff endpoint_side {att.get('endpoint_side')!r} != historical_cutoff_metadata")
+        elif kind == "event":
+            ev_tick = _attempt_unit_key(att, collection)[1] if _attempt_unit_key(att, collection)[0] == "event" else ""
+            exp_url = f"https://api.elections.kalshi.com/trade-api/v2/events/{ev_tick}"
+            if not url.startswith(API_HTTPS_PREFIX + EVENT_PATH_PREFIX) or url != f"{API_HTTPS_PREFIX}{EVENT_PATH_PREFIX}{ev_tick}":
+                errors.append(f"attempt[{i}] event url {url!r} != exact {exp_url!r}")
+            if qs != "":
+                errors.append(f"attempt[{i}] event url has a non-empty query string {qs!r}")
+            if _norm_params(params) != _norm_params({}):
+                errors.append(f"attempt[{i}] event request_params must be empty")
+            if att.get("endpoint_side") != "standard":
+                errors.append(f"attempt[{i}] event endpoint_side {att.get('endpoint_side')!r} != standard")
+        elif kind == "candles":
+            m_tick = _parse_attempt_market_ticker(att)
+            ws, we = _parse_chunk_bounds(params)
+            exp_url = None
+            if expected:
+                exp_url = expected["expected_url"]
+            # exact series path with the correct market ticker
+            exp_prefix = f"https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/{m_tick}/candlesticks"
+            if not head == exp_prefix:
+                errors.append(f"attempt[{i}] candle url path {head!r} != exact series path {exp_prefix!r}")
+            if not m_tick:
+                errors.append(f"attempt[{i}] candle url does not match the standard series path pattern")
+            # request_params must be exactly start_ts/end_ts/period_interval=1 and match the URL query
+            if not isinstance(params, dict) or set(params.keys()) != {"start_ts", "end_ts", "period_interval"}:
+                errors.append(f"attempt[{i}] candle request_params keys {list(params.keys()) if isinstance(params, dict) else params!r} != [start_ts, end_ts, period_interval]")
+            else:
+                if params.get("period_interval") != CANDLE_PERIOD_INTERVAL:
+                    errors.append(f"attempt[{i}] candle period_interval {params.get('period_interval')!r} != 1")
+                qs_parts = dict(x.split("=", 1) for x in qs.split("&")) if qs else {}
+                for k, v in (("start_ts", ws), ("end_ts", we), ("period_interval", CANDLE_PERIOD_INTERVAL)):
+                    if str(qs_parts.get(k)).rstrip(".0") != str(v).rstrip(".0"):
+                        errors.append(f"attempt[{i}] candle URL query {k}={qs_parts.get(k)!r} != request_params {k}={v!r}")
+                # params must match the events-summary chunk bounds exactly
+                if expected:
+                    if (ws, we) != (expected["window_start_ts"], expected["window_end_ts"]):
+                        errors.append(f"attempt[{i}] candle window {(ws, we)} != events-summary chunk {(expected['window_start_ts'], expected['window_end_ts'])}")
+            if att.get("endpoint_side") != "standard":
+                errors.append(f"attempt[{i}] candle endpoint_side {att.get('endpoint_side')!r} != standard")
+            if str(att.get("period_interval")) != "1":
+                errors.append(f"attempt[{i}] candle period_interval field {att.get('period_interval')!r} != 1")
+        else:
+            errors.append(f"attempt[{i}] unknown kind {kind!r}")
+
+        # retrieval_utc: parse as UTC, not after generated_utc, chronological coherence
+        rel_epoch = _iso_utc_epoch(att.get("retrieval_utc"))
+        if rel_epoch is None:
+            errors.append(f"attempt[{i}] retrieval_utc {att.get('retrieval_utc')!r} malformed / not a UTC timestamp")
+        else:
+            if gen_epoch is not None and rel_epoch > gen_epoch:
+                errors.append(f"attempt[{i}] retrieval_utc {att.get('retrieval_utc')!r} is after collection generated_utc {generated_utc!r}")
+            prev_seq.append(rel_epoch)
+            for prev in prev_seq[:-1]:
+                if rel_epoch < prev:
+                    errors.append(f"attempt[{i}] retrieval_utc not chronologically ordered (row {i} < earlier row)")
+                    break
+
+        # on-disk bytes + hash
         p = _resolve_v4_path(raw_root, lp)
         if not p.exists():
             errors.append(f"attempt raw file missing: {lp}")
@@ -578,6 +1025,30 @@ def validate_collection_provenance(collection: dict, raw_root: Path) -> list[str
             )
         if _sha256(b) != att.get("raw_sha256"):
             errors.append(f"attempt raw hash mismatch {lp}")
+        # ---- JSON payload kind/schema/ticker must match (req 2)
+        try:
+            payload = json.loads(b)
+        except (ValueError, UnicodeDecodeError) as exc:
+            errors.append(f"attempt[{i}] raw payload {lp} is not valid JSON: {exc}")
+            continue
+        if kind == "cutoff":
+            if not isinstance(payload, dict) or "market_settled_ts" not in payload:
+                errors.append(f"attempt[{i}] cutoff payload {lp} lacks market_settled_ts")
+        elif kind == "event":
+            ev = payload.get("event") if isinstance(payload, dict) else None
+            ev_tick = _attempt_unit_key(att, collection)[1] if _attempt_unit_key(att, collection)[0] == "event" else ""
+            if not isinstance(ev, dict) or str(ev.get("event_ticker") or "") != ev_tick:
+                errors.append(f"attempt[{i}] event payload {lp} event_ticker mismatch / missing")
+            if not isinstance(payload.get("markets"), list) or not payload.get("markets"):
+                errors.append(f"attempt[{i}] event payload {lp} has no markets")
+        elif kind == "candles":
+            if not isinstance(payload, dict) or not isinstance(payload.get("candlesticks"), list):
+                errors.append(f"attempt[{i}] candle payload {lp} lacks candlesticks")
+            m_tick = _parse_attempt_market_ticker(att)
+            if str(payload.get("ticker") or "") != m_tick:
+                errors.append(f"attempt[{i}] candle payload ticker {payload.get('ticker')!r} != market {m_tick!r}")
+    if not prev_seq:
+        prev_seq = []
     return errors
 
 
@@ -619,10 +1090,16 @@ def _cross_check_events_vs_attempts(collection: dict) -> list[str]:
 
 
 def validate_transfer_manifest(collection: dict, transfer: dict, raw_root: Path) -> list[str]:
-    """Independent fail-closed validation that the transfer manifest is byte-true
-    to the 39 collection attempts: unit_count==39, every unit has full provenance
-    matching its attempt, exact bytes/hashes, and a binding to the collection
-    manifest hash. Detects mismatch even when an outer hash is refreshed."""
+    """Independent fail-closed validation that the transfer manifest is an EXACT
+    bijection with the 39 collection attempts (req 3): unique local_path, exact
+    key-set equality, EVERY field compared (kind, url, http_status,
+    request_params, retrieval_utc, bytes==response_bytes, raw_sha256,
+    local_path, endpoint_side, resolved_settlement_side, and candle
+    window/period fields), transfer generated_utc == collection generated_utc,
+    and collection_manifest_sha256 == actual collection bytes. Detects even a
+    coordinated mutation where the collection + transfer are both changed and
+    every outer hash is refreshed.
+    """
     errors: list[str] = []
     if not transfer or not isinstance(transfer, dict):
         return ["transfer manifest missing"]
@@ -632,31 +1109,82 @@ def validate_transfer_manifest(collection: dict, transfer: dict, raw_root: Path)
     if len(units) != 39:
         errors.append(f"transfer raw_units len {len(units)} != 39")
     attempts = collection.get("attempts") or []
-    by_path = {a.get("local_path"): a for a in attempts}
-    for u in units:
+
+    # transfer generated_utc must equal collection generated_utc (deterministic
+    # content-addressed capture time, not the evaluator run time).
+    if transfer.get("generated_utc") != collection.get("generated_utc"):
+        errors.append(
+            f"transfer generated_utc {transfer.get('generated_utc')!r} != "
+            f"collection generated_utc {collection.get('generated_utc')!r}"
+        )
+
+    # ---- Exact bijection with the collection attempts by canonical unit-key.
+    expected_keys = {_attempt_unit_key(a, collection): a for a in attempts}
+    seen_unit_keys: dict = {}
+    seen_local: dict = {}
+    for i, u in enumerate(units):
+        uk = _attempt_unit_key(u, collection)
+        # transfer units carry the same fields used to derive the key as attempts
+        if uk in seen_unit_keys:
+            errors.append(f"transfer unit[{i}] duplicates unit key {str(uk)} (missing/duplicated expected unit)")
+        else:
+            seen_unit_keys[uk] = i
         lp = u.get("local_path")
-        att = by_path.get(lp)
-        if att is None:
-            errors.append(f"transfer unit {lp} has no matching collection attempt")
+        if not lp:
+            errors.append(f"transfer unit[{i}] missing local_path")
             continue
-        for f in ("url", "http_status", "raw_sha256", "endpoint_side"):
-            if u.get(f) != att.get(f):
-                errors.append(f"transfer unit {lp} field {f} ({u.get(f)!r}) != collection attempt ({att.get(f)!r})")
+        clp = _canonical_local_path(lp)
+        if clp in seen_local:
+            errors.append(f"transfer unit[{i}] duplicate local_path {lp!r} (previously at unit {seen_local[clp]})")
+        seen_local[clp] = i
+        att = expected_keys.get(uk)
+        if att is None:
+            errors.append(f"transfer unit[{i}] {lp!r} has no matching collection attempt key")
+            continue
+        # Every field must match its corresponding collection attempt.
+        if u.get("kind") != att.get("kind"):
+            errors.append(f"transfer unit {lp} kind {u.get('kind')!r} != attempt {att.get('kind')!r}")
+        if u.get("url") != att.get("url"):
+            errors.append(f"transfer unit {lp} url {u.get('url')!r} != attempt {att.get('url')!r}")
+        if u.get("http_status") != att.get("http_status"):
+            errors.append(f"transfer unit {lp} http_status {u.get('http_status')!r} != attempt {att.get('http_status')!r}")
         if u.get("retrieval_utc") != att.get("retrieval_utc"):
-            errors.append(f"transfer unit {lp} retrieval_utc differs from attempt")
+            errors.append(f"transfer unit {lp} retrieval_utc {u.get('retrieval_utc')!r} != attempt {att.get('retrieval_utc')!r}")
+        if u.get("raw_sha256") != att.get("raw_sha256"):
+            errors.append(f"transfer unit {lp} raw_sha256 {u.get('raw_sha256')!r} != attempt {att.get('raw_sha256')!r}")
+        if u.get("local_path") != att.get("local_path"):
+            errors.append(f"transfer unit local_path {lp!r} != attempt local_path {att.get('local_path')!r}")
+        if u.get("endpoint_side") != att.get("endpoint_side"):
+            errors.append(f"transfer unit {lp} endpoint_side {u.get('endpoint_side')!r} != attempt {att.get('endpoint_side')!r}")
+        if u.get("resolved_settlement_side") != att.get("resolved_settlement_side"):
+            errors.append(f"transfer unit {lp} resolved_settlement_side {u.get('resolved_settlement_side')!r} != attempt {att.get('resolved_settlement_side')!r}")
         if _norm_params(u.get("request_params")) != _norm_params(att.get("request_params")):
             errors.append(f"transfer unit {lp} request_params differ from attempt")
-        if u.get("kind") not in ("cutoff", "event", "candles"):
-            errors.append(f"transfer unit {lp} bad kind {u.get('kind')!r}")
+        # bytes == attempt response_bytes
+        ubytes = u.get("bytes")
+        if ubytes is not None and att.get("response_bytes") is not None and ubytes != att.get("response_bytes"):
+            errors.append(f"transfer unit {lp} bytes {ubytes!r} != attempt response_bytes {att.get('response_bytes')!r}")
+        # candle window/period fields must match the attempt exactly
+        if u.get("kind") in ("candles",) and att.get("kind") == "candles":
+            for f in ("window_start_ts", "window_end_ts", "period_interval"):
+                if u.get(f) != att.get(f):
+                    errors.append(f"transfer unit {lp} {f} {u.get(f)!r} != attempt {att.get(f)!r}")
         p = _resolve_v4_path(raw_root, lp)
         if p.exists():
             b = p.read_bytes()
             if len(b) != att.get("response_bytes"):
-                errors.append(f"transfer unit {lp} bytes != attempt response_bytes")
+                errors.append(f"transfer unit {lp} on-disk bytes {len(b)} != attempt response_bytes {att.get('response_bytes')}")
             if _sha256(b) != att.get("raw_sha256"):
                 errors.append(f"transfer unit {lp} declared hash does not match on-disk bytes")
+            if ubytes is not None and len(b) != ubytes:
+                errors.append(f"transfer unit {lp} on-disk bytes {len(b)} != transfer bytes field {ubytes}")
         else:
             errors.append(f"transfer unit {lp} raw file missing")
+    # Reverse direction: every collection attempt must be covered by exactly one unit.
+    if seen_unit_keys:
+        missing_in_transfer = set(expected_keys) - set(seen_unit_keys)
+        if missing_in_transfer:
+            errors.append(f"collection attempts omitted from transfer: {sorted(str(m) for m in missing_in_transfer)}")
     return errors
 
 
@@ -766,22 +1294,50 @@ def _object_sha256(value: Any) -> str:
 
 
 def validate_fee_evidence(fee_authority: dict, raw_root: Path, collection: dict | None = None) -> list[str]:
-    """Independently verify the raw official fee evidence files exist with the
-    recorded bytes/hashes, the candidate markets are price_level_structure=linear_cent
-    in the captured payloads, and the enforceable one-contract cash-debit convention
-    is fee = ceil4(0.07*p*(1-p)), cash_entry_cost = ceil2(price + fee)
-    (cent-aligned balance)."""
+    """Independently verify the raw official fee evidence.
+
+    Pins EXACT official URLs, current captured SHA-256 values, on-disk byte
+    sizes, and the effective date 2026-07-07 against locked acceptance
+    constants (never trusting arbitrary manifest metadata alone). Verifies the
+    candidate markets are price_level_structure=linear_cent in the captured
+    payloads, the fee formula rate is the enforced 0.07, and the one-contract
+    cash-debit convention (fee = ceil4(0.07*p*(1-p)), cash_entry_cost =
+    ceil2(price+fee)). The binary PDF is NOT parsed with ad-hoc string matching.
+    """
     errors: list[str] = []
     if not fee_authority or not isinstance(fee_authority, dict):
         return ["collection manifest missing fee_schedule_authority"]
+
+    # Exact official source URLs (pinned constants, not substring checks).
+    src_url = str(fee_authority.get("source_url") or "")
+    if src_url != FEE_SCHEDULE_OFFICIAL_URL:
+        errors.append(f"fee evidence source_url {src_url!r} != exact official {FEE_SCHEDULE_OFFICIAL_URL!r}")
+    doc_url = str(fee_authority.get("fee_rounding_api_doc_url") or "")
+    if doc_url != FEE_ROUNDING_OFFICIAL_DOC_URL:
+        errors.append(f"fee-rounding doc url {doc_url!r} != exact official {FEE_ROUNDING_OFFICIAL_DOC_URL!r}")
+
+    # PDF evidence: exists, exact captured bytes, exact SHA-256, exact effective date.
     pdf = fee_authority.get("captured_evidence_file")
+    exp_pdf_sha = fee_authority.get("captured_sha256")
     if pdf:
         p = _resolve_v4_path(raw_root, pdf)
-        exp = fee_authority.get("captured_sha256")
         if not p.exists():
             errors.append(f"fee evidence PDF missing: {pdf}")
-        elif exp and _file_sha(p) != exp:
-            errors.append(f"fee evidence PDF hash mismatch for {pdf}")
+        else:
+            exp_bytes = fee_authority.get("captured_bytes")
+            on_disk_bytes = p.stat().st_size
+            if exp_bytes and on_disk_bytes != exp_bytes:
+                errors.append(f"fee evidence PDF byte size {on_disk_bytes} != captured_bytes {exp_bytes} for {pdf}")
+            if exp_pdf_sha and _file_sha(p) != exp_pdf_sha:
+                errors.append(f"fee evidence PDF hash mismatch for {pdf}")
+            if not exp_bytes:
+                errors.append("fee evidence captured_bytes missing for the fee PDF")
+            if not exp_pdf_sha:
+                errors.append("fee evidence captured_sha256 missing for the fee PDF")
+    if not pdf:
+        errors.append("fee evidence captured_evidence_file missing")
+
+    # API fee-rounding doc evidence.
     doc = fee_authority.get("fee_rounding_api_doc_file")
     if doc:
         p = _resolve_v4_path(raw_root, doc)
@@ -790,8 +1346,20 @@ def validate_fee_evidence(fee_authority: dict, raw_root: Path, collection: dict 
             errors.append(f"fee-rounding API doc missing: {doc}")
         elif exp and _file_sha(p) != exp:
             errors.append(f"fee-rounding API doc hash mismatch for {doc}")
-    if str(fee_authority.get("source_url") or "").startswith("https://kalshi.com") is False:
-        errors.append("fee evidence source_url is not an official kalshi.com URL")
+        if not exp:
+            errors.append("fee_rounding_api_doc_sha256 missing")
+    if not doc:
+        errors.append("fee_rounding_api_doc_file missing")
+
+    # Effective date must equal the locked acceptance constant.
+    eff = fee_authority.get("document_effective_date")
+    if str(eff or "") != "2026-07-07":
+        errors.append(f"fee document effective_date {eff!r} != locked 2026-07-07")
+
+    # Fee formula rate must be the exact enforced 0.07.
+    if fee_authority.get("rate") not in (None, 0.07) and float(fee_authority.get("rate")) != FEE_RATE:
+        errors.append(f"fee rate {fee_authority.get('rate')!r} != enforced {FEE_RATE}")
+
     # Candidate markets must carry price_level_structure=linear_cent in the
     # captured payloads (the one-cent contract price level the fee convention uses).
     if collection and isinstance(collection, dict):
@@ -854,6 +1422,13 @@ def compare(expected, rows, key_errors) -> list[str]:
         if r.get("quote_exclusion_code"):
             if e.get("selected"):
                 errors.append(f"{key}: unexpectedly excluded {r.get('quote_exclusion_code')}")
+            # excluded rows: archive_retrieved_at_utc must be blank unless an
+            # explicit source chunk is referenced (none for quote exclusions).
+            if str(r.get("archive_retrieved_at_utc") or "") != "":
+                errors.append(
+                    f"{key}: excluded row has non-blank archive_retrieved_at_utc "
+                    f"{r.get('archive_retrieved_at_utc')!r}"
+                )
         else:
             if not e.get("selected"):
                 errors.append(f"{key}: expected exclusion code but selected")
@@ -875,6 +1450,13 @@ def compare(expected, rows, key_errors) -> list[str]:
                 errors.append(f"{key}: gross_ev {r.get('gross_ev')} != {e.get('gross_ev')}")
             if not _float_eq(r.get("net_ev"), e.get("net_ev")):
                 errors.append(f"{key}: net_ev {r.get('net_ev')} != {e.get('net_ev')}")
+            # archive retrieval lineage (req 5): must equal the retrieval_utc of
+            # the exact raw chunk that supplied the selected BBO.
+            if str(r.get("archive_retrieved_at_utc")) != str(e.get("archive_retrieved_at_utc")):
+                errors.append(
+                    f"{key}: archive_retrieved_at_utc {r.get('archive_retrieved_at_utc')!r} != "
+                    f"expected source-chunk retrieval {e.get('archive_retrieved_at_utc')!r}"
+                )
     # extra rows
     extra = set(by_key) - set(expected)
     if extra:

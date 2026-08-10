@@ -397,6 +397,26 @@ def main() -> int:
         except (ValueError, OSError):
             pass
 
+    manifest_path = raw_root / "collection_manifest_v4.json"
+    if args.skip_network:
+        # TRULY READ-ONLY replay: after validate_live_manifest() above has
+        # already fail-closed on the existing manifest's structure/bytes/hashes,
+        # do NOT call write_bytes/write_text on the manifest at all. Neither the
+        # SHA-256 nor the LastWriteTimeUtc of the existing manifest is touched.
+        # The replay reads the existing manifest and prints only. Missing/bad
+        # manifests remain fail-closed (nonzero) because validate_live_manifest
+        # raises before this point.
+        replayed = json.loads(offline_preserved_manifest_bytes.decode("utf-8"))
+        summary = {
+            key: {"event_status": v.get("event_status"), "num_markets": v.get("num_markets")}
+            for key, v in replayed.get("events", {}).items()
+        }
+        reported_attempt_count = replayed.get("attempt_count")
+        print(f"Read-only offline replay (manifest not modified): {manifest_path}", file=sys.stderr)
+        print(json.dumps({"events": summary, "attempt_count": reported_attempt_count,
+                          "preserved_byte_for_byte": True, "manifest_untouched": True},
+                         indent=2, sort_keys=True))
+        return 0
     manifest = {
         "schema_version": 1,
         "component": "kalshi_klax_model_contract_evaluator_v4",
@@ -408,28 +428,14 @@ def main() -> int:
         "attempts": attempts,
         "attempt_count": len(attempts),
     }
-    manifest_path = raw_root / "collection_manifest_v4.json"
-    if args.skip_network and offline_preserved_manifest_bytes is not None:
-        # READ-ONLY preserve: rewrite the exact validated live manifest bytes so
-        # offline replay NEVER degrades live lineage. The serialized ``manifest``
-        # built above mirrors the live manifest's events/attempts/fee authority,
-        # but the authoritative bytes are the preserved original.
-        manifest_path.write_bytes(offline_preserved_manifest_bytes)
-        print(f"Preserved live collection manifest (read-only replay): {manifest_path}")
-    else:
-        manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        print(f"Wrote collection manifest: {manifest_path}")
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"Wrote collection manifest: {manifest_path}")
     summary = {
         key: {"event_status": v.get("event_status"), "num_markets": v.get("num_markets")}
         for key, v in events_result.items()
     }
-    reported_attempt_count = len(attempts)
-    if args.skip_network and offline_preserved_manifest_bytes is not None:
-        try:
-            reported_attempt_count = json.loads(offline_preserved_manifest_bytes.decode("utf-8")).get("attempt_count") or reported_attempt_count
-        except ValueError:
-            pass
-    print(json.dumps({"events": summary, "attempt_count": reported_attempt_count, "preserved_byte_for_byte": bool(args.skip_network)}, indent=2, sort_keys=True))
+    print(json.dumps({"events": summary, "attempt_count": len(attempts),
+                      "preserved_byte_for_byte": False}, indent=2, sort_keys=True))
     return 0
 
 

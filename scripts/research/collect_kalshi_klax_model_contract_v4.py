@@ -369,10 +369,22 @@ def main() -> int:
             reuse_cached=args.skip_network,
         )
 
+    # Preserve the ORIGINAL capture time on offline replay so the collection
+    # manifest (and everything derived from its generated_utc, e.g. the
+    # candidate table archive_retrieved_at_utc) stays byte-identical across
+    # offline re-runs. Only live collection stamps a fresh capture time.
+    generated_utc = utc_now()
+    prior_path = raw_root / "collection_manifest_v4.json"
+    if args.skip_network and prior_path.exists():
+        try:
+            generated_utc = json.loads(prior_path.read_text(encoding="utf-8")).get("generated_utc") or generated_utc
+        except (ValueError, OSError):
+            pass
+
     manifest = {
         "schema_version": 1,
         "component": "kalshi_klax_model_contract_evaluator_v4",
-        "generated_utc": utc_now(),
+        "generated_utc": generated_utc,
         "generated_by": "collect_kalshi_klax_model_contract_v4.py",
         "network_attempts_skipped": args.skip_network,
         "fee_schedule_authority": FEESCHEDULE_AUTHORITY,

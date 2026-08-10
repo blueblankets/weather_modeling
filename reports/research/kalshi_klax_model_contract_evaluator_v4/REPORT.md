@@ -216,7 +216,7 @@ lost their executable BBO late in the evening (bid/ask collapsed), and the T66
     program/config hash bindings vs actual files);
   - the fee-evidence file hashes and the one-contract fee math.
   **PASS with 0 errors** against the canonical 684-row table.
-- **33 adversarial/high-order pytest tests** run the production evaluator and
+- **43 focused adversarial/high-order pytest tests** run the production evaluator and
   independent validator and assert semantic rejection (not hash-only) for every
   required mutation, including all provenance/transfer gates.
 - **Canonical manifest preservation test:** the canonical 39-attempt raw
@@ -233,11 +233,11 @@ lost their executable BBO late in the evening (bid/ask collapsed), and the T66
 
 | Artifact | SHA-256 |
 |---|---|
-| `candidate_table_canonical.csv` | `da2d0b40899cb34ee18d0618f07cc5dddad392b2a75260540ddb14cfd8c7b385` |
-| `transfer_manifest_canonical.json` | `74eccf1b9f4305157c8375a8e4658615adb163ae88e0181ab7d30c243dc26be7` |
+| `candidate_table_canonical.csv` | `9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3` |
+| `transfer_manifest_canonical.json` | `bc55fdd71be5bef70e3046bed656e0dacd3bdf303e5afa80c9e2f2ff86dfad19` |
 | `canonical_key_manifest.json` | `56e8eabf4a46a9b06f6b0881553c78834e5436b8019bc583f1edbe7faab1aa7a` |
-| `validator_acceptance_lock.json` | `256ec273d5b26069dcc190bfc6ea3464ecc9cd756ea13329d9d5b76303e23cef` |
-| `verification_manifest_v4.json` | `1b9f2993ffa107d202cb52668bd7f2185b5fc715c5f524ee52d387f7fe185ef2` |
+| `validator_acceptance_lock.json` | `ccb0deec593264cc60fdcf68168dc2c22dfe23d1db628ddbcdff81af1415de85` |
+| `verification_manifest_v4.json` | `f8760dcb501776e2e43e758c93ca69c7a9ffca07e60dabfb5983186df8c4ad3f` |
 | `configs/...v4.json` | `2af9a5481233493f5a33e2cfd52effc130e01d65fbd4cd9a83cb26c197449245` |
 | `collection_manifest_v4.json` | `66f9f6c267518b6f7da0e3eb161f86315266fc42a6e9d8fbb8ff6f8fdc3c126f` |
 | official fee PDF | `815e2d5127d02d2fb90773d1a3844dc15a987696171eddc4e58de87b59c6124c` |

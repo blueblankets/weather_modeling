@@ -45,9 +45,8 @@ import io
 import json
 import math
 import os
-import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -929,11 +928,18 @@ def build_all(config_path, raw_root, output, stations, start_local_date,
             rel = str(ap.resolve().relative_to(raw_root.resolve())).replace(
                 "\\", "/"
             )
+            try:
+                root_rel = str(ap.resolve().relative_to(ROOT.resolve()))
+            except ValueError:
+                # Artifact lives outside the repo ROOT (e.g. a temp fixture
+                # dir in tests). Fall back to the raw-root-relative path.
+                root_rel = rel
+            root_rel = root_rel.replace("\\", "/")
             sha = raw_file_sha256(ap)
             size = ap.stat().st_size
             input_artifacts.append(
-                {"key": key, "path": str(ap), "rel": rel, "size": size,
-                 "sha": sha}
+                {"key": key, "path": str(ap), "rel": rel, "root_rel": root_rel,
+                 "size": size, "sha": sha}
             )
     input_artifacts.sort(key=lambda a: a["path"])
 
@@ -1020,9 +1026,6 @@ def build_all(config_path, raw_root, output, stations, start_local_date,
     processed_inputs = 0
     processed_bytes = 0
 
-    family_order = list(config["source_roots"].keys())
-    order = {k: i for i, k in enumerate(family_order)}
-
     try:
         for inp in input_artifacts:
             key = inp["key"]
@@ -1080,26 +1083,26 @@ def build_all(config_path, raw_root, output, stations, start_local_date,
                 if payload_kind == "hrrr_temp":
                     for station in stations:
                         rows = build_hrrr_temp_rows(
-                            data, cfg_src, station, rel, inp["sha"], None)
+                            data, cfg_src, station, inp["root_rel"], inp["sha"], None)
                         emit_rows(rows, station, recorder, counts,
                                   seen_keys, dup_bucket)
                 elif payload_kind == "hrrr_supp":
                     for station in stations:
                         rows = build_hrrr_supp_rows(
-                            data, cfg_src, station, rel, inp["sha"], None)
+                            data, cfg_src, station, inp["root_rel"], inp["sha"], None)
                         emit_rows(rows, station, recorder, counts,
                                   seen_keys, dup_bucket)
                 elif payload_kind == "gfs":
                     for station in stations:
                         rows = build_gfs_rows(
-                            data, cfg_src, station, rel, inp["sha"], None)
+                            data, cfg_src, station, inp["root_rel"], inp["sha"], None)
                         emit_rows(rows, station, recorder, counts,
                                   seen_keys, dup_bucket)
                 elif payload_kind == "gefs":
                     gefs_stats = collect_gefs_stats()
                     for station in stations:
                         rows = build_gefs_rows(
-                            data, cfg_src, station, rel, inp["sha"],
+                            data, cfg_src, station, inp["root_rel"], inp["sha"],
                             gefs_stats)
                         emit_rows(rows, station, recorder, counts,
                                   seen_keys, dup_bucket)

@@ -1,0 +1,236 @@
+{
+  "schema_version": 6,
+  "config_name": "intraday_probability_forecast_adapter_v6",
+  "created_at_utc": "2026-08-15T00:00:00Z",
+  "description": "Scalable canonical FORECAST source adapter. Streams raw model payloads into deterministic, bounded gzip CSV shards keyed by (model, member, station, cycle_utc, forecast_hour, valid_time_utc, variable, source_grid_identity_sha256, grid_x, grid_y). Memory stays bounded as date range grows.",
+  "target_timezone": "America/Los_Angeles",
+  "canonical_table": "forecast_records",
+  "forecast_key": [
+    "model",
+    "member",
+    "station",
+    "cycle_utc",
+    "forecast_hour",
+    "valid_time_utc",
+    "variable",
+    "source_grid_identity_sha256",
+    "grid_x",
+    "grid_y"
+  ],
+  "date_bounds": {
+    "start_local_date": "2026-06-15",
+    "end_local_date": "2026-06-19"
+  },
+  "expected_cycle_windows": {
+    "hrrr_temp_v1": {
+      "cadence_hours": 1,
+      "start_inclusive_utc": "2026-06-15T07:00:00Z",
+      "end_inclusive_utc": "2026-06-20T06:00:00Z",
+      "expected_cycles": 120
+    },
+    "hrrr_supp_v1": {
+      "cadence_hours": 1,
+      "start_inclusive_utc": "2026-06-15T07:00:00Z",
+      "end_inclusive_utc": "2026-06-20T06:00:00Z",
+      "expected_cycles": 120
+    },
+    "gfs_gdex_v1": {
+      "cadence_hours": 6,
+      "start_inclusive_utc": "2026-06-15T12:00:00Z",
+      "end_inclusive_utc": "2026-06-20T06:00:00Z",
+      "expected_cycles": 20
+    },
+    "gefs_operational_v1": {
+      "cadence_hours": 6,
+      "start_inclusive_utc": "2026-06-15T12:00:00Z",
+      "end_inclusive_utc": "2026-06-20T06:00:00Z",
+      "expected_cycles": 20
+    },
+    "rap_grid130_v1": {
+      "cadence_hours": 1,
+      "start_inclusive_utc": "2026-06-15T07:00:00Z",
+      "end_inclusive_utc": "2026-06-20T06:00:00Z",
+      "expected_cycles": 120,
+      "optional": true
+    }
+  },
+  "source_roots": {
+    "hrrr_temp_v1": {
+      "name": "HRRR temperature V1",
+      "required": true,
+      "collection_id": "hrrr-zarr-every-cycle-v1",
+      "raw_collection_id": "hrrr_zarr_every_cycle_v1",
+      "model_key": "hrrr",
+      "raw_model_key": "hrrr_conus",
+      "root_relative": "hrrr_v1",
+      "payload_kind": "hrrr_temp",
+      "publication_delay_minutes": 45,
+      "grid_identity_basis": "hrrr_grid_map",
+      "canonical_model": "hrrr",
+      "variable_mapping": {
+        "temperature_2m_f": {
+          "canonical_variable": "temperature_2m",
+          "unit": "degF",
+          "round_digits": 2,
+          "range_degF": [-40.0, 140.0]
+        }
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "Current archives are cycle-known but not historical receipt-certified. Delay is a configured assumption, not a certified publication timestamp."
+      }
+    },
+    "hrrr_supp_v1": {
+      "name": "HRRR supplemental V1",
+      "required": true,
+      "collection_id": "hrrr_zarr_supplemental_variables_v1",
+      "raw_collection_id": "hrrr_zarr_supplemental_variables_v1",
+      "model_key": "hrrr_supp",
+      "raw_model_key": "hrrr_conus",
+      "root_relative": "hrrr_supp_v1",
+      "payload_kind": "hrrr_supp",
+      "publication_delay_minutes": 45,
+      "grid_identity_basis": "hrrr_grid_map",
+      "canonical_model": "hrrr_supp",
+      "forbidden_variables": [
+        "temperature_2m",
+        "temperature_2m_kelvin",
+        "temperature_2m_f",
+        "TMP",
+        "tmp_2m"
+      ],
+      "variable_mapping": {
+        "dewpoint_2m_f": {
+          "canonical_variable": "dewpoint_2m",
+          "unit": "degF",
+          "round_digits": 4,
+          "range_degF": [-80.0, 120.0]
+        },
+        "u_wind_10m_ms": {
+          "canonical_variable": "u_wind_10m",
+          "unit": "m_s-1",
+          "round_digits": 4,
+          "range_ms": [-100.0, 100.0]
+        },
+        "v_wind_10m_ms": {
+          "canonical_variable": "v_wind_10m",
+          "unit": "m_s-1",
+          "round_digits": 4,
+          "range_ms": [-100.0, 100.0]
+        },
+        "total_cloud_cover_pct": {
+          "canonical_variable": "total_cloud_cover",
+          "unit": "percent",
+          "round_digits": 2,
+          "range_pct": [0.0, 100.0]
+        }
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "Current archives are cycle-known but not historical receipt-certified. Delay is a configured assumption, not a certified publication timestamp."
+      }
+    },
+    "gfs_gdex_v1": {
+      "name": "GFS GDEX V1",
+      "required": true,
+      "collection_id": "gfs_gdex_every_cycle_v1",
+      "raw_collection_id": "gfs_gdex_every_cycle_v1",
+      "model_key": "gfs",
+      "raw_model_key": "gfs_025",
+      "root_relative": "gfs_v1",
+      "payload_kind": "gfs",
+      "publication_delay_minutes": 210,
+      "grid_identity_basis": "gfs_config_station_catalog",
+      "canonical_model": "gfs",
+      "grid_x_from": "grid_lon_index_in_subset",
+      "grid_y_from": "grid_lat_index_in_subset",
+      "variable_mapping": {
+        "temperature_2m_f": {
+          "canonical_variable": "temperature_2m",
+          "unit": "degF",
+          "round_digits": 2,
+          "range_degF": [-40.0, 140.0]
+        }
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "Current archives are cycle-known but not historical receipt-certified. Delay is a configured assumption, not a certified publication timestamp."
+      }
+    },
+    "gefs_operational_v1": {
+      "name": "GEFS operational V1",
+      "required": true,
+      "collection_id": "gefs_operational_every_cycle_v1",
+      "raw_collection_id": "gefs_operational_every_cycle_v1",
+      "model_key": "gefs",
+      "raw_model_key": "gefs_operational",
+      "root_relative": "gefs_v1",
+      "payload_kind": "gefs",
+      "publication_delay_minutes": 240,
+      "grid_identity_basis": "gefs_config_station_catalog",
+      "canonical_model": "gefs",
+      "grid_x_from": "grid_index",
+      "grid_y_from": "__none__",
+      "member_array_field": "temperature_2m_f_by_member",
+      "variable_mapping": {
+        "_members": {
+          "canonical_variable": "temperature_2m",
+          "unit": "degF",
+          "round_digits": 2,
+          "range_degF": [-40.0, 140.0]
+        }
+      },
+      "member_era_policy": {
+        "description": "Preserve actual member identity and per-cycle member set. Never require a fixed 31-member count across all eras. Older 21-member and newer 31-member eras remain explicit in coverage. Do not normalize member count silently.",
+        "normalization_required": false,
+        "known_era_marks": {
+          "21_member_era": ["gefs_v11", "gefs_v12"],
+          "31_member_era": ["gefs_v12"]
+        },
+        "fail_on_silent_era_normalization": true
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "Current archives are cycle-known but not historical receipt-certified. Delay is a configured assumption, not a certified publication timestamp."
+      }
+    },
+    "rap_grid130_v1": {
+      "name": "RAP Grid-130 V1",
+      "required": false,
+      "collection_id": "rap_aws_grid130_every_cycle_v1",
+      "model_key": "rap",
+      "raw_model_key": "rap",
+      "root_relative": "rap_grid130_v1",
+      "payload_kind": "rap",
+      "publication_delay_minutes": 60,
+      "grid_identity_basis": "rap_grid130_config_station_catalog",
+      "canonical_model": "rap",
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "Missing optional RAP must be explicit, never silently filled. Optional sources absent from raw root are reported as not_supplied."
+      },
+      "note": "OPTIONAL. If root is absent, the adapter records an explicit accepted_source_gap/not_supplied entry and never imputes forecasts."
+    }
+  },
+  "fail_closed_rules": {
+    "duplicate_canonical_key": "reject artifact with explicit reason",
+    "mismatched_forecast_hour_valid_time_length": "fail closed",
+    "valid_time_arithmetic_mismatch": "fail closed",
+    "corrupt_gzip_or_json": "reject artifact with explicit reason",
+    "wrong_collection_or_model_or_lineage": "fail closed",
+    "nonfinite_or_out_of_range_value": "fail closed",
+    "temperature_in_supplemental_payload": "fail closed",
+    "silent_gefs_member_count_normalization_across_eras": "fail closed"
+  },
+  "gzip": {
+    "mtime": 0,
+    "compresslevel": 6,
+    "deterministic": true
+  },
+  "shard_partition": ["model", "station", "year_month"]
+}

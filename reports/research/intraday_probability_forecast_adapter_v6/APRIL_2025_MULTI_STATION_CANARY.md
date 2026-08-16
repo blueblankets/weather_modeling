@@ -91,18 +91,56 @@ manifest or validator. The runner now uploads the source `shards` directory to
 on future attempts. Existing redundant derived objects were not deleted during
 this audit.
 
-The original build, validator, atomicity, manifests, and hashes above are backed
-by raw GCS artifacts. The later no-op resume, two-build determinism check, and
-sampled FD/RSS probe were run against the retained VM disk, but their raw stdout
-was not uploaded; only this report and the committed reproducible probe preserve
-those follow-up results. Therefore those three follow-up claims are useful
-operational evidence, but not independently durable cloud evidence yet.
+The follow-up audit is now durable under
+`gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/v6-april2025-canary/attempts/followup-audit/`.
+The machine-readable audit is
+`followup_audit.json` (SHA-256
+`9d50d7287e0684e614c1dc3677f11b29d00396d85ce995595be56e0194938463`), and its
+evidence manifest is `evidence-sha256.json` (SHA-256
+`8de4fcc18b2bdf1721c4d3091e7128bb6d5c4855172907cc93c40378fcd4b662`). The
+manifest covers 23 raw-text/JSON objects; `readback_verification.json` (SHA-256
+`10d5b7ce9999b8d435e094c0c40e464748e78297da5e575a24b6c37d9bc511ef`)
+records `all_match=true` after downloading every object and the manifest.
+
+The durable no-op resume returned `rc=0` with
+`artifacts_processed=0`, `shards_rewritten=0`, `bytes_read_payload=0`, and
+`bytes_verification=40,634,810`; `CURRENT` remained
+`gen_d4ef103b9d_2025-04-01_2025-04-30_20260816T220857Z` before and after every
+follow-up command. Its raw stdout is `resume.stdout` (SHA-256
+`dca41651978b2ae52d79c02f77626bac414ca091f49c82e1ef11055b304c3533`), with
+`resume_summary.json` (SHA-256
+`bfa507969bedfec597e6a3235d06ee2e4523be6a742fe974346d0152870423e8`).
+
+The independent validator command was
+`--run-resume --run-determinism`; it returned `rc=0`, `status=PASS`, and zero
+errors. Its raw stdout is `validator.stdout` (SHA-256
+`31afd83452e8a04f29dd2a688de1391a4c298a0338910e01a08846c6f333ef5a`), with
+`validator_summary.json` (SHA-256
+`fd4eb74e78efd609b38ecad2e9137e98a1277f9978a3dad7de03981b0ebeeb2b`). Two
+additional clean April rebuilds independently retained their manifest hash
+maps; all 32 canonical shard hashes were equal. Their coverage-manifest
+SHA-256 values were `78dcecb9f47b81d4ecb1d9b82ca780a71096e6478ff3e08db10427ce3d4c4f82`
+and `47876a8bdf19a9396a36dfe99d123cd521ca17ec520902ea69e4e105bea6742b`.
+The complete pair of 32-shard maps is in `determinism_summary.json` (SHA-256
+`21db8c38531b12a73a32df34a2dbe49fa1025bb4da19b2cfac0aeb73e3886f4e`).
+
+The fresh derived resource probe used
+`fd_measure_output_followup_audit` and did not reuse `fd_measure_output` or
+mutate accepted output. It returned `rc=0` with sampled peak open FDs `22`,
+sampled peak builder RSS `261,364 KiB`, output bytes `7,908,213`, and
+workdir bytes consumed `8,314,880`. Its raw stdout is `resource_probe.stdout`
+(SHA-256 `bafe6fe6b957325edd92777d5a91498da83bbf5a631b7615b5d24ded04b1dad8`),
+and `resource_summary.json` has SHA-256
+`a8f702fadbb682f6d711b15a0dff3f58c16b259c9d8b1eb18de15ba2ba21ef69`.
+
+**Audit verdict: GO.** All three previously non-durable follow-up checks are
+uploaded and hash-verified. The checked-in binding index is
+`V6_APRIL_2025_FOLLOWUP_EVIDENCE_INDEX.json`.
 
 ## Remaining limits
 
 - This GO does not authorize a full-history build. That requires a separately
-  approved launch after review of this canary and durable capture of the
-  follow-up resume/determinism/resource outputs.
+  approved launch after review of this canary.
 - Availability timestamps remain configured delay assumptions, not historical
   receipt certification.
 - RAP remains explicitly unsupported and fail-closed.

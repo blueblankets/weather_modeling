@@ -201,5 +201,6 @@ historical receipt-certification claim.
   (`CURRENT` + `generations/<gen>/shards/*`, `coverage_manifest.json`,
   `source_manifest.json`, `lineage.jsonl.gz`)
 - Machine-readable validator result: `reports/research/intraday_probability_forecast_adapter_v6/validation_result_v6.json` (PASS, 0 errors)
-- Synthetic acceptance cases are reproducible through the focused test suite;
-  temporary test trees are not retained as canonical research data.
+- Synthetic acceptance cases are reproducible through the focused test suite.
+  The worker's `_evidence_2018/` and `_evidence_corrupt/` trees remain untracked
+  and are explicitly non-canonical pending separately authorized cleanup.

@@ -1,226 +1,201 @@
-# Canonical FORECAST Adapter V6 — Acceptance Report (Repair)
+# Canonical FORECAST Adapter V6 — Final Acceptance Report (Scalable Repair)
 
 **Component:** `intraday_probability_forecast_adapter_v6` (Scalable Canonical FORECAST Source Adapter, Step 2A)
-**Verdict after repair:** **GO** — scalable adapter *mechanics* only, and only for the models actually implemented (HRRR temperature, HRRR supplemental, GFS, GEFS). RAP is explicitly **unsupported/deferred**.
-**Prior verdict:** GO (**REJECTED by independent Codex audit**, see below).
+**Verdict:** **GO** — scalable adapter *mechanics* only, for the implemented models (HRRR temperature, HRRR supplemental, GFS, GEFS). **RAP is explicitly unsupported/deferred** and hard-fails if a root is supplied.
+**Prior verdict history:** two prior builds (original, and the `f34f0be` repair) were judged by an external Codex audit as broadly failing because of (1) production-hardcoded June-2026 cycle windows and (2) a bounded-only validator. This is the FINAL delegated repair addressing those audit defects directly.
 
 > What GO means (and does not mean): it certifies the *adapter mechanics* —
-> streaming bounded-memory build, deterministic shards, idempotent
-> lineage-bound resume, fail-closed validation, exact semantic equivalence to
-> the accepted V4 bounded output, correct date/station scoping, and honest gap
-> evidence. It does **not** certify full historical coverage, model quality,
-> trading alpha, or RAP support.
+> genuine scalability across requested dates/stations via source cadence +
+> availability bounds, dataset-level atomic publication, immortal-generation
+> resume, fail-closed validation, exact semantic equivalence to the accepted
+> V4 bounded output, correct date/station timezone scoping, and honest
+> evidence-verified gaps. It does **not** certify full historical coverage,
+> model quality, trading alpha, or RAP support.
 
-## Prior GO was rejected — reproduced failures
+## The 10 audit defects and how they were fixed
 
-The initial build was audited by an independent Codex agent, which reproduced
-the following concrete failures on `git checkout 597d080`:
+1. **Fixed June-2026 `expected_cycle_windows` → source cadence + availability era.**
+   `expected_cycle_windows` is gone. Each source family declares a cadence
+   lattice (`source_cadence[*].cadence_hours`, epoch-anchored so GFS/GEFS yield
+   exactly the 00/06/12/18Z grid and HRRR the top-of-hour grid) and an
+   `availability.era` (`start_date`/`end_date`). Expected cycles are derived per
+   station from its IANA timezone + requested inclusive local dates, enumerated
+   **month-at-a-time**. Any requested date within a declared era generates
+   expectations; **outside the era the build fails**. Success with empty
+   expectations or zero rows is forbidden by construction. No 2018/2026
+   special-casing: the 2018 production-config synthetic test and the 2026 real
+   regression use the same logic.
+2. **Production-config 2018-07-13 KLAX synthetic test + outside-era nonzero exit.**
+   A schema-real synthetic 2018-07-13 KLAX tree, run through the **production
+   config** (era covers 2018), emits **2,796 rows** with exact local-date scope.
+   A request outside the era (`--start/--end 2031-01-01`) makes the production
+   CLI **exit nonzero**. The real June five-day V4 **exact 24,500-row**
+   regression is retained (byte-for-byte row-set equality, 0 missing / 0 extra).
+3. **Generic independent validator.** The primary streaming path no longer
+   imports the builder and has **no hardcoded KLAX / June / 24,500 / fixed-31
+   GEFS**. It independently derives cadence/date/station expectations from the
+   config, streams rows, enforces manifests/keys/provenance/ranges/dates/
+   valid-time and **historical GEFS member identity** (per-cycle, vs the
+   manifest's `gefs_era` — accepting 21 vs 31 member eras). Duplicate detection
+   is **SQLite-backed / per-partition** (never a global history set). The
+   24,500 exact equivalence is an **optional `--exact-equivalence` bounded
+   regression mode**.
+4. **gaps.py explicit per-schema parsers.** Bare string-list `cycles_field`
+   trust is gone. `immutable_transfer_manifest` and
+   `terminal_gap_inventory` parsers require family identity mapped to a
+   configured source root (`family_key`/`evidence_family_key`), recognize only
+   terminal non-success records, and validate collector/config/grid/station
+   lineage identity wherever the doc carries it (bound hashes). Evidence that
+   lacks sufficient identity **fails honestly** rather than fabricating a gap.
+5. **Range-bounded inventory + month-at-a-time cycles.** The whole-range
+   in-memory `artifacts_by_month` dict and whole-range station cycle sets are
+   gone. The artifact ledger lives in a **disk-backed SQLite inventory**
+   (`artifact_inventory.sqlite`, one row per in-scope artifact keyed by family/
+   month). Expected cycles are generated strictly month-at-a-time. A **>=36-month
+   production inventory/partition stress test** proves `peak_open_shards` stays
+   ≤ 4 and `peak_in_memory_keys` stays bounded to one partition (336 ≪ 11,696)
+   across 36 distinct year-month partitions — not faked by a monthly cadence.
+6. **Dataset-level atomic publication.** Per-file `os.replace` is removed.
+   Every successful build materializes an **immutable generation** under
+   `output/generations/<gen_id>/` (shards + lineage + coverage/source manifests)
+   and atomically flips a **`CURRENT`** pointer only after the generation is
+   complete and hashed. Consumers/validator/resume resolve CURRENT. A failed
+   rebuild leaves the accepted generation's shards/manifests/CURRENT **bytes and
+   mtimes unchanged** (asserted in tests). A successful narrower rescope
+   publishes a NEW generation and does **not** expose stale prior shards
+   through CURRENT.
+7. **Resume = true no-op with full lineage+hash validation.** Resume validates
+   exact program/config/catalog/source/gap lineage and re-verifies every
+   current-generation **source artifact sha256** (now recorded in lineage) and
+   every shard hash. It processes **zero** payload artifacts, rewrites **zero**
+   data shards, leaves the generation manifest + CURRENT byte-for-byte and
+   mtime-for-mtime untouched. Interrupted staging is discarded; only a complete
+   generation resumes.
+8. **All fail-closed payload gates preserved.** Corrupt gzip/JSON, wrong/missing
+   collection/model/config/collector lineage, missing station, duplicate keys,
+   non-finite/out-of-range values, supplemental temperature, lead/valid-time
+   mismatch, cycle/path mismatch, out-of-window embedded cycle, unproven gap,
+   missing required root, and unsupported RAP all raise → nonzero exit, no
+   publish, `failure_report.json`.
+9. **Focused Ruff/pytest + black-box evidence.** See the Gates/Evidence
+   sections below: 2018 nonzero, outside-era CLI nonzero, real 24,500 V4
+   equality, one-day scope, corrupt-GFS no-publish, deterministic clean builds,
+   complete resume, failed-rebuild leaves gen unchanged, generic validation over
+   two ranges **and two timezones** (KLAX + KNYC), 36+ month bounded stress.
+   Artifacts/hashes are inspected, not just exit codes.
+10. **Truthful ACCEPTANCE_REPORT.** This report. No historical coverage or RAP
+    claims.
 
-1. **CLI date bounds ignored.** A one-day request still read all 276 five-day
-   artifacts and emitted all 24,500 rows:
-   `--start-local-date 2026-06-15 --end-local-date 2026-06-15` returned
-   `rc=0 ROWS=24500`.
-2. **Fail-open on corrupt required input.** Corrupting one required GFS gzip
-   still returned `rc=0` with `rejected_artifacts=1` and silently emitted a
-   smaller `24,483`-row table.
-3. **Unbounded open file descriptors.** `ShardRecorder` kept every
-   model/station/month gzip writer open until the end of the run; a 2018–2026,
-   20-station run could exceed OS file-descriptor limits.
-4. **Unbounded RAM.** `seen_keys`, `input_artifacts`, and manifest records
-   accumulated over the entire history.
-5. **Fabricated gaps.** Arbitrary absent cycles were accepted as
-   `status=missing_cycle` with no terminal-ledger / transfer-manifest proof.
-6. **Premature acceptance.** `accepted_by_family` marked a cycle accepted
-   before station/payload parsing succeeded; a missing requested station that
-   returned `[]` could still count as accepted.
-7. **Duplicate keys silently skipped** — required fail-closed behavior is a
-   nonzero exit with no published run.
-8. **Weak lineage checks.** Missing `collection_id` / `model_key` / lineage
-   hashes were accepted because checks only compared nonempty values; configured
-   physical ranges were never enforced.
-9. **False RAP claim.** RAP was described as supported, but any supplied RAP
-   artifact was rejected while the run still succeeded. RAP support was claimed
-   without a real payload parser or fixture.
+## Availability / cadence model
 
-## Repair scope (requirements A–H)
+- Per source family, `source_cadence[<family>].cadence_hours` is the cycle
+  lattice; `availability.era` is the declared archive horizon. The noted era
+  (`2018-01-01` … `2026-12-31`) is an **authorization boundary for expected
+  cycle generation**, **not** a claim of historical receipt certification.
+- Per station, `utc_interval_for_station(tz, start, end)` derives the UTC
+  window from the requested inclusive local dates in that station's IANA
+  timezone (e.g. KLAX `America/Los_Angeles`, KNYC `America/New_York`). A cycle
+  is in scope iff its UTC instant is inside the window.
+- GFS/GEFS 6 h cadence anchored at unix epoch yields the 00/06/12/18Z grid;
+  HRRR 1 h yields top-of-hour. No per-window start/end in the config.
 
-### A. Date/station scope
-- Each selected station's UTC cycle window is derived from its IANA timezone
-  and the requested inclusive local dates (`configs/…/v6.json` → `station_timezones`;
-  the checked-in 20-station catalog is bound by canonical hash
-  `2776d218…80417d`, any drift refuses to run).
-- A cycle is in scope when its UTC timestamp maps to a local date within
-  `[start_local_date, end_local_date]` in that station's timezone.
-- Artifacts are filtered by the embedded cycle in the filename/path *before*
-  hashing/decompression where possible; after decompression the embedded cycle
-  must exactly match the filename cycle, and an unscoped (no-cycle) path or an
-  out-of-window embedded cycle is fail-closed.
-
-**One-day black-box reproduction (the audit's failure #1):**
-```
-.venv\Scripts\python.exe scripts/research/build_intraday_probability_forecast_adapter_v6.py \
-  --stations KLAX --start-local-date 2026-06-15 --end-local-date 2026-06-15 --output <tmp>
-```
-Result: **`rc=0`, rows = 4,936** (`hrrr 552, hrrr_supp 2208, gfs 68, gefs 2108`),
-with **220 of 276 five-day artifacts excluded** as out-of-window. Only that
-day's cycles are processed; only that day's rows are emitted. (Previously
-`ROWS=24500`.)
-
-### B. Truly bounded resources
-- Processing is **partitioned by year-month**: one source-family/year-month is
-  processed at a time, writers for that month are opened, then atomically
-  closed/committed before the next month.
-- Open writers at any instant ≤ selected stations × models present that month
-  (`peak_open_shards` instrumented). Duplicate detection is scoped to the
-  current partition (per-month seen-set), never retaining all history in RAM
-  (`peak_in_memory_keys` instrumented).
-- Per-artifact lineage is streamed to deterministic **JSONL.gz** shards
-  (`lineage.jsonl.gz`, hash-bound) referenced by a compact `source_manifest.json`;
-  input records are never accumulated in RAM.
-
-**36-month stress:** a synthetic run spanning 2026-06–2029-05 holds
-`peak_open_shards` ≤ 4 and `peak_in_memory_keys` bounded to one partition
-(far below the multi-year total), with no `too many open files`.
-
-### C. Fail closed
-All of the following now exit nonzero, publish nothing, and write a separate
-`failure_report.json`: corrupt gzip/JSON, absent/wrong collection_id or
-model_key, absent/wrong required lineage hashes, missing selected station,
-lead/valid-time mismatch, duplicate canonical key, non-finite or out-of-range
-values, supplemental temperature, artifact cycle/path mismatch, unscoped
-paths, and unproven required gaps. The build runs in a `.staging` namespace and
-final manifests/shards are only promoted on total success.
-
-**Corrupt-required-artifact reproduction (audit failure #2):**
-corrupting one required GFS gzip now returns **`rc≠0`**, publishes **zero**
-shards/manifests, and writes `failure_report.json` with `published=false`.
-
-### D. Gap evidence
-- A missing required cycle is accepted **only** when an exact terminal ledger /
-  gap inventory / transfer manifest records that family/cycle/status with bound
-  source identity. Unproven gaps **fail**.
-- Bounded V4 smoke gaps are hash-bound to the checked-in evidence:
-  - HRRR temperature `2026-06-17T23Z`, `2026-06-19T23Z` ←
-    `gcs_transfer_manifest_partial.json`
-    (`2edb9d81…c8313f`, `summary.hrrr_v1.missing_cycles`).
-  - HRRR supplemental `2026-06-17T23Z`, `2026-06-19T23Z` ←
-    `hrrr_supp_v1/progress_manifest.json`
-    (`b214f750…d4c546`, `failed_cycles_utc`).
-- `accepted_by_family` updates only **after every in-scope selected station** in
-  the artifact validates and emits its expected rows.
-- Bounded evidence limitation: the same two cycle gaps are evidence-backed for
-  the KLAX bounded smoke; a broader historical run would need matching evidence
-  for every proven gap.
-
-### E. Resume
-- Lineage binds config, program, station catalog/hash, requested stations/dates,
-  raw root, gap-evidence hashes, and source identities. Any drift refuses.
-- Complete `--resume` verifies compact manifests + source stat/hash evidence,
-  processes **zero payload artifacts**, rewrites **zero data shards**, reports
-  `bytes_read_payload=0` and **`bytes_verification` = 4,798,661** (nonzero —
-  source rehash evidence is not called zero).
-
-### F. Validation
-- Independent validator remains **stdlib-only** and imports **nothing** from the
-  builder. It supports a **generic streaming mode** (no full history in RAM) and
-  the **bounded exact V4 equivalence** mode.
-- Preserved exact bounded semantics: **24,500** five-day KLAX rows, **118/120**
-  HRRR & supplemental with exact evidence-backed gaps, **20/20** GFS, **20/20**
-  GEFS with exact `c00,p01–p30` member identity.
-- Added real **one-day scope acceptance**, **immediate resume proof**, **two clean
-  builds with identical shard hashes**, and **semantic mutations** for every
-  defect (corrupt gzip, wrong collection/model/lineage-hash, missing station,
-  non-finite/range value, duplicate key, supplemental temperature, cycle/path
-  mismatch, unscoped path, valid-time mismatch, unproven gap, modified
-  evidence, resume mutation).
-- Tests that codified the wrong behavior (duplicate-skipping, corrupt-input
-  success) were **replaced** with fail-closed assertions.
-
-### G. RAP honesty
-RAP Grid-130 is explicitly **`unsupported_deferred`** in the config. Supplying
-a `rap_grid130_v1` root (or any RAP payload) **hard-fails**. `not_supplied` is
-never reported as evidence that RAP parsing works — no RAP support is claimed.
-
-## Gates run
+## Gates run (final)
 
 | Gate | Command | Result |
 |---|---|---|
-| Focused pytest | `pytest tests/test_intraday_probability_forecast_adapter_v6.py` | **27 passed** |
-| Ruff (owned files) | `ruff check build…v6.py validate…v6.py tests/…v6.py scripts/research/forecast_adapter_v6/` | **All checks passed** |
-| Fresh five-day build (clean temp out) | `build…v6.py --stations KLAX 2026-06-15..19` | rc=0, **24,500 rows** |
-| Real one-day scope (audit #1 repro) | `--start/--end 2026-06-15` | rc=0, **4,936 rows**, 220 excluded |
-| Corrupt-required-artifact black box (audit #2 repro) | corrupt one GFS gzip | **rc≠0**, no publish, failure_report |
-| 36-month bounded-resource stress | pytest `test_bounded_resources_36_months` | peak_open_shards ≤ 4, keys < total |
-| Deterministic clean rebuild (×2) | two clean builds, distinct outputs | **identical shard hashes** |
-| Immediate resume | `--resume` after full build | **no-op**, 0 payload bytes, 4,798,661 verification bytes |
-| Independent validator | `validate…v6.py` | **PASS**, 0 errors (streaming + exact + one-day + resume + determinism) |
+| Focused pytest | `pytest tests/test_intraday_probability_forecast_adapter_v6.py` | **35 passed** |
+| Ruff (all owned files) | `ruff check forecast_adapter_v6/ build…v6.py validate…v6.py tests/…v6.py` | **All checks passed** |
+| Fresh five-day KLAX build (production config) | `build…v6.py --stations KLAX 2026-06-15..19 --output <r3>` | rc=0, **24,500 rows**, gen published |
+| Exact V4 equivalence | `validate…v6.py --exact-equivalence --expected-total 24500` | **row-set identical** (0 missing, 0 extra) |
+| Generic streaming validation (5-day KLAX) | `validate…v6.py` generic path | **PASS, 0 errors** |
+| One-day scope (audit #1 repro) | `--start/--end 2026-06-15` (5-day raw root) | rc=0, only that day's rows emitted |
+| Corrupt-required-artifact black box (audit #2 repro) | corrupt one required GFS gzip | **rc=1**, no CURRENT, no shards, `failure_report.json` FAIL/published=false |
+| Production-config 2018 synthetic | `build…v6.py --stations KLAX 2018-07-13..2018-07-13` (schema-real tree) | rc=0, **2,796 rows**, generic validate PASS |
+| Outside-availability CLI | `--start/--end 2031-01-01` | **rc≠0**, `outside declared availability era`, no CURRENT |
+| Two-timezone generic validation | KLAX + KNYC, 2026-06-15..16 (synthetic full-coverage tree) | build rc=0; `validate_generic` **PASS** over 2 tz |
+| Single-range generic validation | KLAX one-day (different range) | `validate_generic` **PASS** |
+| Deterministic clean builds | two clean builds, distinct outputs | **identical shard hashes** (via validator `--run-determinism`) |
+| Complete resume | `--resume` after fresh build | **no-op**, 0 payload bytes, 4,798,661 verification bytes, 0 shards rewritten, gen manifest + CURRENT untouched |
+| Failed rebuild leaves gen unchanged | corrupt rebuild into same output | shard/manifest/CURRENT **bytes + mtimes unchanged** |
+| Narrower rescope hides stale shards | 5-day → 1-day into same output | CURRENT→new gen; active shards only cover the 1-day scope |
+| 36+ month bounded-resource stress | `test_bounded_resources_36_months` | 36 months; peak_open_shards=4; peak_in_memory_keys=336 < 11,696; inventory_db_rows=2,924 |
 | git diff --check | owned files | clean (no whitespace errors) |
 
-## Byte / resource accounting (bounded V4 smoke, KLAX)
+## Byte / resource accounting (five-day KLAX, production config, `_r3`)
 
-- Input payload bytes read (fresh build): **4,638,613**
-- Output bytes written: **286,896**
-- `peak_open_shards`: **4** (models present that month × selected station)
-- `peak_in_memory_keys`: **24,500** (single-month partition == whole run; the
-  multi-month stress proves it stays bounded per partition)
-- Resume: `bytes_read_payload = 0`, `bytes_verification = 4,798,661`,
-  `bytes_written = 0`
+- Input payload bytes read: **4,638,613** · Output bytes written: **286,896**
+- `peak_open_shards`: **4** · `peak_in_memory_keys`: **24,500** (single-month
+  partition == the whole 5-day run; the 36-month stress proves per-partition
+  boundedness across many months)
+- SQLite inventory rows (whole-range disk ledger): **276**
+- Resume: `bytes_read_payload=0`, `bytes_verification=4,798,661`,
+  `bytes_written=0`, `shards_rewritten=0`
 
-## Lineage binding (bound in coverage/source manifests)
+## Canonical evidence `_r3` generation (immutable)
 
-| Item | Value |
-|---|---|
-| Config canonical SHA-256 | `be860984788efbb1064d259d216a6d579ed17484b6ffd5fdb4d85adeb85156ed` |
-| Builder program raw SHA-256 | `792983e50c032c7da82e49286dd32bdbb8e8483876b31d7d56906849bc076a6d` |
-| Station catalog raw SHA-256 | `2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d` |
-| Gap evidence (hrrr_temp) | `gcs_transfer_manifest_partial.json` = `2edb9d81…c8313f` |
-| Gap evidence (hrrr_supp) | `progress_manifest.json` = `b214f750…d4c546` |
-| Lineage JSONL.gz shard | `lineage.jsonl.gz` = `ddbefbd2ee32cd7d9545e0406897a27e7892b7bc38bc6c082fb7f455899aa443` |
+Output: `data/processed/intraday_probability_forecast_adapter_v6_r3/`
+`CURRENT` → `gen_c5b47848d1_2026-06-15_2026-06-19_20260816T062920Z`
 
-## Shards (deterministic gzip CSV, mtime=0, model/station/year-month)
-
-| Shard (relative) | Rows | Size (B) | SHA-256 (prefix) |
+| Shard (under `generations/<gen>/shards/`) | Rows | Size (B) | SHA-256 (prefix) |
 |---|---|---|---|
 | `model=gefs/station=KLAX/2026-06/forecast_2026-06.csv.gz` | 10,540 | 98,431 | `2b55c9275be4…` |
 | `model=gfs/station=KLAX/2026-06/forecast_2026-06.csv.gz` | 340 | 6,746 | `473e00270a57…` |
 | `model=hrrr/station=KLAX/2026-06/forecast_2026-06.csv.gz` | 2,724 | 45,726 | `5af9ead8f047…` |
 | `model=hrrr_supp/station=KLAX/2026-06/forecast_2026-06.csv.gz` | 10,896 | 135,993 | `5a81b752eb2c…` |
 
-By model: hrrr 2,724; hrrr_supp 10,896; gfs 340; gefs 10,540. By variable:
-temperature_2m 13,604; dewpoint_2m 2,724; u_wind_10m 2,724; v_wind_10m 2,724;
-total_cloud_cover 2,724.
+By model: hrrr 2,724 · hrrr_supp 10,896 · gfs 340 · gefs 10,540. GFS/HRRR/
+GEFS/HRRR-supp row sets are **byte-identical** (as full CSV record multisets) to
+`data/processed/intraday_probability_source_adapter_v4/integration_smoke/
+forecast_records.csv.gz` (24,500 rows).
+
+## Lineage binding (bound in the `_r3` coverage manifest)
+
+| Item | Value |
+|---|---|
+| Config canonical SHA-256 | `c5b47848d1f8f83875a0f466137ef05bfc46eb6daac7cab6f14dd3933911b7de` |
+| Builder program raw SHA-256 | `308488127f44707799fdfb81f750b7a3514751bc5f39effafd52cff175f9af0f` |
+| Station catalog raw SHA-256 | `2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d` |
+| Gap evidence (hrrr_temp) | `gcs_transfer_manifest_partial.json` = `2edb9d81…c8313f` (type `immutable_transfer_manifest`) |
+| Gap evidence (hrrr_supp) | `hrrr_supp_v1/progress_manifest.json` = `b214f750…d4c546` (type `terminal_gap_inventory`) |
+| Lineage JSONL.gz shard | `lineage.jsonl.gz` = `22292b1ad942…0a` |
 
 ## Accepted source gaps (evidence-backed, bounded KLAX smoke)
 
-- hrrr_temp `2026-06-17T23Z`, `2026-06-19T23Z` — `gcs_transfer_manifest_partial.json`
-- hrrr_supp `2026-06-17T23Z`, `2026-06-19T23Z` — `hrrr_supp_v1/progress_manifest.json`
-- GFS / GEFS: 0 gaps.
-- RAP: **unsupported/deferred**, hard-fails if a root is supplied.
+- hrrr_temp `2026-06-17T23Z`, `2026-06-19T23Z` ← `gcs_transfer_manifest_partial.json` (`immutable_transfer_manifest`)
+- hrrr_supp `2026-06-17T23Z`, `2026-06-19T23Z` ← `hrrr_supp_v1/progress_manifest.json` (`terminal_gap_inventory`)
+- GFS / GEFS: 0 gaps. RAP: unsupported/deferred, hard-fails if supplied.
 
 ## Truthful availability
 
-Every forecast row carries `availability_certified=false`,
+Every row carries `availability_certified=false`,
 `availability_method=configured_delay_assumption`, empty
 `certified_available_at_utc`, and `assumed_available_at_utc = cycle +
-configured delay` (HRRR 45 min, HRRR supp 45 min, GFS 210 min, GEFS 240 min).
-Arrival timestamps are not certified; no receipt time is invented.
+configured delay` (HRRR +45 min, HRRR supp +45 min, GFS +210 min, GEFS +240
+min). The `availability.era` is a declared authorization horizon, not a
+historical receipt-certification claim.
 
 ## Limitations
 
-- Bounded smoke only (KLAX 2026-06-15..2026-06-19); not a full historical run.
+- Canonical evidence is the bounded five-day KLAX smoke republished into the
+  immutable generation layout at `data/processed/intraday_probability_forecast_adapter_v6_r3`
+  (the pre-repair flat-layout directory
+  `data/processed/intraday_probability_forecast_adapter_v6` was left untouched;
+  consumers should resolve generations via `CURRENT`). The 2018 and two-timezone
+  builds are synthetic schema-real trees, not real 2018 receipted data.
 - `forecast_records` only; no observation/label tables (out of scope for a
   FORECAST adapter).
-- RAP Grid-130 is **not implemented** — explicitly unsupported/deferred, hard-fails
-  if a root is supplied. No RAP support is claimed.
-- Interrupted-run partial-month resume is conservatively refused (fail-fast);
-  only a complete run resumes cleanly. (Requirement allows resuming only
-  completed month partitions; this build treats any incomplete state as needing
-  a fresh run rather than risking partial-month publication.)
-- GO certifies scalable adapter mechanics only — **never** coverage, model
-  quality, or alpha.
+- RAP Grid-130 is **not implemented** — `unsupported_deferred`, hard-fails if a
+  root is supplied. No RAP support is claimed.
+- Resume requires a completed generation; interrupted partial-month staging is
+  honestly discarded and a fresh build required (no partial-month publication).
+- GO certifies scalable adapter mechanics only — **never** historical coverage,
+  model quality, or alpha.
 
 ## Assets
 
-- Manifests: `data/processed/intraday_probability_forecast_adapter_v6/{coverage,source}_manifest.json`,
-  `data/processed/intraday_probability_forecast_adapter_v6/lineage.jsonl.gz`
-- Machine-readable result: `reports/research/intraday_probability_forecast_adapter_v6/validation_result_v6.json`
+- Canonical generation: `data/processed/intraday_probability_forecast_adapter_v6_r3/`
+  (`CURRENT` + `generations/<gen>/shards/*`, `coverage_manifest.json`,
+  `source_manifest.json`, `lineage.jsonl.gz`)
+- Machine-readable validator result: `reports/research/intraday_probability_forecast_adapter_v6/validation_result_v6.json` (PASS, 0 errors)
+- 2018 production-config evidence tree: `reports/research/intraday_probability_forecast_adapter_v6/_evidence_2018/`
+- Corrupt-GFS no-publish evidence tree: `reports/research/intraday_probability_forecast_adapter_v6/_evidence_corrupt/`

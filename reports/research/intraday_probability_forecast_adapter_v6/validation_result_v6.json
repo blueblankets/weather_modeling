@@ -1,22 +1,21 @@
 {
   "schema_version": 6,
   "status": "PASS",
-  "bounded_expected_rows": 24500,
-  "bounded_actual_rows": 24500,
+  "generic_expected_families": 4,
+  "stream_rows": 24500,
   "model_counts": {
     "gefs": 10540,
     "gfs": 340,
     "hrrr": 2724,
     "hrrr_supp": 10896
   },
-  "stream_rows": 24500,
+  "gefs_cycles": 20,
   "checks": {
     "lineage_bound": true,
-    "streaming_row_validation_ran": true,
-    "exact_v4_equivalence_ran": true,
-    "immediate_resume_noop_ran": true,
+    "generic_streaming_derivation_ran": true,
+    "bounded_duplicate_detection_ran": true,
     "one_day_scope_ran": true,
-    "determinism_ran": true
+    "exact_equivalence_ran": true
   },
   "error_count": 0,
   "errors": []

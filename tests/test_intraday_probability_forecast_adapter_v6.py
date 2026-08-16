@@ -28,6 +28,7 @@ import io
 import json
 import shutil
 import sys
+import csv
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -42,6 +43,13 @@ from forecast_adapter_v6.schema import raw_file_sha256  # noqa: E402
 from forecast_adapter_v6.publish import generation_shard_root  # noqa: E402
 
 REAL_CATALOG = "configs/intraday_data_foundation_v1_stations.txt"
+PROD_CONFIG = ROOT / "configs/intraday_probability_forecast_adapter_v6.json"
+REAL_RAW_ROOT = (
+    ROOT / "data/raw/intraday_probability_source_adapter_v4/integration_smoke")
+EVIDENCE_FILES = [
+    "gcs_transfer_manifest_partial.json",
+    "hrrr_supp_v1/progress_manifest.json",
+]
 
 
 def active_shard(out, rel):
@@ -572,6 +580,77 @@ def test_outside_availability_fails(tmp_path):
     with pytest.raises(V6BuildError):
         _ba(str(cfg_path), str(raw), str(out), ["KLAX"],
             "2018-07-13", "2018-07-13", False, False)
+
+
+def _copy_prod_evidence(raw):
+    """Copy the bound production gap-evidence files into a synthetic raw root
+    so the production config's GapEvidenceSet can load them (they only declare
+    June-2026 gaps, inert for non-June requests)."""
+    for rel in EVIDENCE_FILES:
+        src = REAL_RAW_ROOT / rel
+        dst = raw / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(src, dst)
+
+
+def test_production_config_2018_kxax_nonzero(tmp_path):
+    """Defect #2: the PRODUCTION config, run black-box on a schema-real
+    synthetic 2018-07-13 KLAX raw tree inside the declared availability era,
+    must emit nonzero rows (not fail-closed as 'empty expected').
+
+    This proves the adapter is genuinely scalable to requested dates/stations
+    beyond the June 2026 fixtures, using the same cadence/availability logic
+    with no 2018/2026 special-casing."""
+    import subprocess as _sp
+    raw = tmp_path / "raw2018"
+    raw.mkdir()
+    _copy_prod_evidence(raw)
+    make_raw_tree(raw, "2018-07-13", "2018-07-13", stations=("KLAX",))
+    out = tmp_path / "out2018"
+
+    cmd = [sys.executable, str(ROOT / "scripts/research"
+                               / "build_intraday_probability_forecast_adapter_v6.py"),
+           "--config", str(PROD_CONFIG), "--raw-root", str(raw),
+           "--output", str(out), "--stations", "KLAX",
+           "--start-local-date", "2018-07-13", "--end-local-date", "2018-07-13"]
+    proc = _sp.run(cmd, capture_output=True, text=True, timeout=600)
+    assert proc.returncode == 0, f"2018 prod-config build failed: {proc.stderr}"
+    from forecast_adapter_v6.publish import read_current_manifest
+    cov = read_current_manifest(out)
+    assert cov is not None, "no CURRENT generation published"
+    assert cov["counts"]["total_rows"] > 0
+    assert len(cov["shards"]) > 0
+    assert cov["start_local_date"] == "2018-07-13"
+    assert cov["end_local_date"] == "2018-07-13"
+    # every emitted row falls on the requested local date
+    from forecast_adapter_v6.stations import local_date_of_cycle
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/Los_Angeles")
+    for rel in cov["shards"]:
+        full = active_shard(out, rel)
+        with gzip.open(full, "rt", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                assert local_date_of_cycle(r["cycle_utc"], tz) == "2018-07-13"
+
+
+def test_outside_availability_cli_nonzero_exit(tmp_path):
+    """Defect #2: requesting a date outside the declared availability era makes
+    the PRODUCTION CLI exit nonzero (fail-closed), not rc=0."""
+    import subprocess as _sp
+    raw = tmp_path / "raw_ea"
+    raw.mkdir()
+    _copy_prod_evidence(raw)
+    out = tmp_path / "out_ea"
+    cmd = [sys.executable, str(ROOT / "scripts/research"
+                               / "build_intraday_probability_forecast_adapter_v6.py"),
+           "--config", str(PROD_CONFIG), "--raw-root", str(raw),
+           "--output", str(out), "--stations", "KLAX",
+           "--start-local-date", "2031-01-01", "--end-local-date", "2031-01-01"]
+    proc = _sp.run(cmd, capture_output=True, text=True, timeout=600)
+    assert proc.returncode != 0, "outside-era request must exit nonzero"
+    assert "outside declared availability era" in (proc.stderr or "")
+    # no published run
+    assert not (out / "CURRENT").is_file()
 
 
 # ---------------------------------------------------------------------------

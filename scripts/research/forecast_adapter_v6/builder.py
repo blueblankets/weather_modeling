@@ -601,11 +601,6 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
         end_local_date, inventory, lineage_writer)
 
     # process one month at a time
-    family_union_iv = {}
-    for family in config["source_roots"]:
-        iv = station_intervals(config, family, stations, stations_tz,
-                               start_local_date, end_local_date)
-        family_union_iv[family] = iv
     months = inventory.months()
     fam_order = {k: i for i, k in enumerate(config["source_roots"])}
     inv_rows = inventory.total_rows()

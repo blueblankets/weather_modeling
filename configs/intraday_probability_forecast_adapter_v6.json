@@ -270,7 +270,12 @@
       "availability": {
         "certified": false,
         "method": "configured_delay_assumption",
-        "certification_note": "RAP Grid-130 reader is NOT implemented. No claim of RAP support is made."
+        "certification_note": "RAP Grid-130 reader is NOT implemented. No claim of RAP support is made.",
+        "era": {
+          "start_date": "2018-01-01",
+          "end_date": "2026-12-31",
+          "note": "RAP is unsupported/deferred; this era is declared for completeness and is never used to generate expectations (RAP never processes)."
+        }
       },
       "support": {
         "status": "unsupported_deferred",

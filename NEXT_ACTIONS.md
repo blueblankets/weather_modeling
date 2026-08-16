@@ -2,13 +2,13 @@
 
 This file is the research queue for autonomous workers. It exists to prevent the loop from drifting into operational monitoring.
 
-## Current Implementation Checkpoint - 2026-08-10
+## Current Implementation Checkpoint - 2026-08-16
 
 The immediate critical path is the five-component bounded KLAX vertical slice. This section supersedes older confirmation and profitability language below; the older sections remain research history, not authorization to trade or evidence of current acceptance.
 
 | Component | Current status | Authoritative artifact / commit | Next action |
 |---|---|---|---|
-| 1. Canonical source adapter | Accepted for KLAX 2026-06-15 through 2026-06-19 only | `reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json` and V4 processed integration sample | Scale only after the downstream contracts are accepted |
+| 1. Canonical source adapter | Bounded data accepted; scalable forecast mechanics accepted | V4/V5 bounded artifacts; commit `ef7fc3f`; `reports/research/intraday_probability_forecast_adapter_v6/{ACCEPTANCE_REPORT.md,validation_result_v6.json}` | Stage a real one-month multi-station V6 canary from the archived HRRR/HRRR-supp/GFS/GEFS artifacts; audit it, then materialize full available forecast history. Observation and authoritative-label scaling remain separate work. |
 | 2. Causal panel builder | Accepted bounded handoff | Commit `26239d6`; `reports/research/intraday_probability_panel_v1/validation_result_v1.json` | Later scale to multi-year/multi-city data and aligned gradients |
 | 3. Walk-forward probability model | Software/lineage accepted, **NO-GO_FOR_STATISTICAL_EVALUATION** | Commit `950db32`; `reports/research/intraday_probability_model_v1/verdict.json` | Do not infer alpha; retrain only on an adequate historical panel |
 | 4. Kalshi contract/quote evaluator | **Accepted for bounded market plumbing only** | Commits `c8f685b`, `0e69add`, and `e790777`; `reports/research/kalshi_klax_model_contract_evaluator_v4/verification_manifest_v4.json` | Preserve the Component 3 NO-GO; scale market capture only with the same provenance contract |
@@ -16,9 +16,11 @@ The immediate critical path is the five-component bounded KLAX vertical slice. T
 
 Broad Component 4 delegated-failure count: **2**. The final worker was reclaimed at a coherent, pushed checkpoint and Codex completed the independent audit. Acceptance required exact 39-attempt endpoint semantics, a one-to-one transfer bijection, byte-true raw evidence, per-selected-chunk retrieval timestamps, two clean deterministic runs, and rejection of both previously passing provenance attacks.
 
+Forecast adapter V6 delegated-failure count: **3**. Codex therefore completed the repair directly. The accepted gate independently rehashes raw source artifacts, reconstructs exact expected cycles and evidence-backed gaps, rejects coordinated omission/provenance attacks even after manifest hashes are refreshed, uses disk-backed validation state, matches the accepted 24,500-row V4 sample exactly, and passes a 36-month builder+validator stress run. This is a scaling-mechanics GO only; no multi-year canonical forecast table has yet been published.
+
 Current certified trading conclusion: **no statistically supported positive-EV intraday strategy and no verified executable dollars/day**. Component 4 is plumbing validation; Component 3's NO-GO forces every bounded candidate to `NO_TRADE_MODEL_NO_GO`.
 
-The five-component bounded vertical slice is complete. The immediate research priority is now full-history materialization: normalize the available multi-year weather/observation archives into Component 1 tables, build a multi-year and preferably multi-city Component 2 panel with authoritative settlement labels, then retrain Component 3 on enough independent event dates for a genuine out-of-sample statistical gate. Do not spend another cycle repairing the five-day slice unless a reproducible regression appears.
+The five-component bounded vertical slice is complete. The immediate research priority is now full-history materialization. First run and audit a real one-month, multi-station V6 forecast canary, then materialize the available multi-year HRRR/HRRR-supp/GFS/GEFS history. In parallel, normalize observations and build authoritative settlement labels. Only then build a multi-year, preferably multi-city Component 2 panel and retrain Component 3 on enough independent event dates for a genuine out-of-sample statistical gate. Do not spend another cycle repairing the five-day slice unless a reproducible regression appears.
 
 ## Exploration Policy
 

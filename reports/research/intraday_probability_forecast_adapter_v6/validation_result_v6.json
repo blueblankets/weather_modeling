@@ -14,7 +14,7 @@
     "lineage_bound": true,
     "generic_streaming_derivation_ran": true,
     "bounded_duplicate_detection_ran": true,
-    "one_day_scope_ran": true,
+    "expected_cycle_completeness_ran": true,
     "exact_equivalence_ran": true
   },
   "error_count": 0,

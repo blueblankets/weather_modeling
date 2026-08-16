@@ -2,7 +2,7 @@
 
 **Component:** `intraday_probability_forecast_adapter_v6` (Scalable Canonical FORECAST Source Adapter, Step 2A)
 **Verdict:** **GO** — scalable adapter *mechanics* only, for the implemented models (HRRR temperature, HRRR supplemental, GFS, GEFS). **RAP is explicitly unsupported/deferred** and hard-fails if a root is supplied.
-**Prior verdict history:** two prior builds (original, and the `f34f0be` repair) were judged by an external Codex audit as broadly failing because of (1) production-hardcoded June-2026 cycle windows and (2) a bounded-only validator. This is the FINAL delegated repair addressing those audit defects directly.
+**Prior verdict history:** three delegated implementations failed independent audit. The third still accepted a coordinated omission of a required cycle and coordinated fabricated source provenance after manifests were rehashed. Commit `ef7fc3f` is the direct Codex repair after the required escalation threshold.
 
 > What GO means (and does not mean): it certifies the *adapter mechanics* —
 > genuine scalability across requested dates/stations via source cadence +
@@ -33,20 +33,22 @@
    regression is retained (byte-for-byte row-set equality, 0 missing / 0 extra).
 3. **Generic independent validator.** The primary streaming path no longer
    imports the builder and has **no hardcoded KLAX / June / 24,500 / fixed-31
-   GEFS**. It independently derives cadence/date/station expectations from the
-   config, streams rows, enforces manifests/keys/provenance/ranges/dates/
-   valid-time and **historical GEFS member identity** (per-cycle, vs the
-   manifest's `gefs_era` — accepting 21 vs 31 member eras). Duplicate detection
-   is **SQLite-backed / per-partition** (never a global history set). The
+   GEFS**. It independently derives cadence/date/station expectations, rehashes
+   every accepted raw source artifact, and enforces exact cycle completeness,
+   source identity, manifests, keys, ranges, dates, valid time, and historical
+   GEFS member identity. Expected/observed cycle accounting, duplicate keys,
+   source row counts, and GEFS membership are **SQLite-backed** instead of
+   global history sets. The
    24,500 exact equivalence is an **optional `--exact-equivalence` bounded
    regression mode**.
 4. **gaps.py explicit per-schema parsers.** Bare string-list `cycles_field`
    trust is gone. `immutable_transfer_manifest` and
-   `terminal_gap_inventory` parsers require family identity mapped to a
-   configured source root (`family_key`/`evidence_family_key`), recognize only
-   terminal non-success records, and validate collector/config/grid/station
-   lineage identity wherever the doc carries it (bound hashes). Evidence that
-   lacks sufficient identity **fails honestly** rather than fabricating a gap.
+   `terminal_gap_inventory` parsers reconstruct the expected cadence inventory,
+   require exact found/missing partitioning and summary counts, bind station,
+   checkpoint URI/generation, and exact collector/config/grid/catalog lineage,
+   and recognize only fully accounted terminal non-success records. Evidence
+   that lacks sufficient identity **fails honestly** rather than fabricating a
+   gap.
 5. **Range-bounded inventory + month-at-a-time cycles.** The whole-range
    in-memory `artifacts_by_month` dict and whole-range station cycle sets are
    gone. The artifact ledger lives in a **disk-backed SQLite inventory**
@@ -103,7 +105,7 @@
 
 | Gate | Command | Result |
 |---|---|---|
-| Focused pytest | `pytest tests/test_intraday_probability_forecast_adapter_v6.py` | **35 passed** |
+| Focused pytest | `pytest tests/test_intraday_probability_forecast_adapter_v6.py` | **37 passed** |
 | Ruff (all owned files) | `ruff check forecast_adapter_v6/ build…v6.py validate…v6.py tests/…v6.py` | **All checks passed** |
 | Fresh five-day KLAX build (production config) | `build…v6.py --stations KLAX 2026-06-15..19 --output <r3>` | rc=0, **24,500 rows**, gen published |
 | Exact V4 equivalence | `validate…v6.py --exact-equivalence --expected-total 24500` | **row-set identical** (0 missing, 0 extra) |
@@ -118,7 +120,9 @@
 | Complete resume | `--resume` after fresh build | **no-op**, 0 payload bytes, 4,798,661 verification bytes, 0 shards rewritten, gen manifest + CURRENT untouched |
 | Failed rebuild leaves gen unchanged | corrupt rebuild into same output | shard/manifest/CURRENT **bytes + mtimes unchanged** |
 | Narrower rescope hides stale shards | 5-day → 1-day into same output | CURRENT→new gen; active shards only cover the 1-day scope |
-| 36+ month bounded-resource stress | `test_bounded_resources_36_months` | 36 months; peak_open_shards=4; peak_in_memory_keys=336 < 11,696; inventory_db_rows=2,924 |
+| 36+ month bounded-resource stress | `test_bounded_resources_36_months` | 36 months; builder and independent validator PASS; peak_open_shards=4; peak_in_memory_keys=336 < 11,696; inventory_db_rows=2,924 |
+| Coordinated omitted-cycle mutation | remove one complete cycle and refresh shard/coverage/source-manifest hashes and counts | **validator FAIL** on independently derived completeness |
+| Coordinated fake-provenance mutation | change a row source-config hash and refresh shard/coverage/source-manifest hashes and counts | **validator FAIL** against rehashed raw source lineage |
 | git diff --check | owned files | clean (no whitespace errors) |
 
 ## Byte / resource accounting (five-day KLAX, production config, `_r3`)
@@ -134,7 +138,7 @@
 ## Canonical evidence `_r3` generation (immutable)
 
 Output: `data/processed/intraday_probability_forecast_adapter_v6_r3/`
-`CURRENT` → `gen_c5b47848d1_2026-06-15_2026-06-19_20260816T062920Z`
+`CURRENT` → `gen_767e1bd6a5_2026-06-15_2026-06-19_20260816T070354Z`
 
 | Shard (under `generations/<gen>/shards/`) | Rows | Size (B) | SHA-256 (prefix) |
 |---|---|---|---|
@@ -152,7 +156,7 @@ forecast_records.csv.gz` (24,500 rows).
 
 | Item | Value |
 |---|---|
-| Config canonical SHA-256 | `c5b47848d1f8f83875a0f466137ef05bfc46eb6daac7cab6f14dd3933911b7de` |
+| Config canonical SHA-256 | `767e1bd6a5fafdb85174801b1bc7ee4783d5f43b955b047d747a5d1ea6a44a1e` |
 | Builder program raw SHA-256 | `308488127f44707799fdfb81f750b7a3514751bc5f39effafd52cff175f9af0f` |
 | Station catalog raw SHA-256 | `2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d` |
 | Gap evidence (hrrr_temp) | `gcs_transfer_manifest_partial.json` = `2edb9d81…c8313f` (type `immutable_transfer_manifest`) |
@@ -197,5 +201,5 @@ historical receipt-certification claim.
   (`CURRENT` + `generations/<gen>/shards/*`, `coverage_manifest.json`,
   `source_manifest.json`, `lineage.jsonl.gz`)
 - Machine-readable validator result: `reports/research/intraday_probability_forecast_adapter_v6/validation_result_v6.json` (PASS, 0 errors)
-- 2018 production-config evidence tree: `reports/research/intraday_probability_forecast_adapter_v6/_evidence_2018/`
-- Corrupt-GFS no-publish evidence tree: `reports/research/intraday_probability_forecast_adapter_v6/_evidence_corrupt/`
+- Synthetic acceptance cases are reproducible through the focused test suite;
+  temporary test trees are not retained as canonical research data.

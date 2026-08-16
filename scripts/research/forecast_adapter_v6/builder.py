@@ -20,7 +20,6 @@ staging tree, never publishes, and writes a separate failure_report.
 """
 
 import json
-import os
 import shutil
 import time
 from pathlib import Path
@@ -344,6 +343,7 @@ class MonthProcessor:
             self.lineage_writer.write(_lineage(
                 key, rel, str(ap), size, n, embedded, "skipped_no_in_scope_station",
                 "", month=self.month,
+                sha256=artifact_sha,
                 stations_count=len(parsed.get("stations", []))))
             return
 
@@ -386,7 +386,8 @@ class MonthProcessor:
         self.lineage_writer.write(_lineage(
             key, rel, str(ap), size, n, embedded, "accepted", "",
             month=self.month, stations_emitted=sorted(emitted_stations),
-            stations_in_artifact=len(parsed.get("stations", []))))
+            stations_in_artifact=len(parsed.get("stations", [])),
+            sha256=artifact_sha))
 
     def _record_gefs(self, cycle_str, gefs_stats):
         gs = gefs_stats["gefs"]
@@ -432,13 +433,15 @@ def _fresh_gefs_stats():
 
 
 def _lineage(key, rel, path, size, bytes_read, cycle, status, reason,
-             month=None, stations_emitted=None, stations_in_artifact=None):
+             month=None, stations_emitted=None, stations_in_artifact=None,
+             sha256=None):
     return {
         "family": key, "rel": rel, "path": path, "size_bytes": size,
         "bytes_read": bytes_read, "cycle_utc": cycle, "status": status,
         "reason": reason, "month": month,
         "stations_emitted": stations_emitted,
         "stations_in_artifact": stations_in_artifact,
+        "sha256": sha256,
     }
 
 
@@ -758,8 +761,13 @@ def _complete_resume(config, cfg_p, raw_root, out_root, staging, stations,
         for rec in _iter_lineage(lp):
             src = Path(rec["path"])
             if src.is_file():
-                _, n = raw_file_sha256_count(src)
+                sha, n = raw_file_sha256_count(src)
                 verification_bytes += n
+                if rec.get("sha256") and sha != rec.get("sha256"):
+                    raise V6BuildError(
+                        f"Refusing to resume: source artifact hash changed "
+                        f"for {rec.get('rel')} ({rec.get('path')}): current "
+                        f"{sha} != recorded {rec.get('sha256')}")
     for p in gap_evidence.evidence_hashes:
         ep = raw_root / p
         if ep.is_file():
@@ -790,24 +798,15 @@ def _complete_resume(config, cfg_p, raw_root, out_root, staging, stations,
                    "shards_rewritten": 0, "noop": True},
         "generation": gen_id,
     }
-    # write fresh coverage inside the generation (resume confirm) and flip
-    # CURRENT to the SAME generation (idempotent, no payload/shards touched).
-    gen_cm = gen / "coverage_manifest.json"
-    gen_cm.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
-    _flip_current(out_root, gen_id)
+    # Resume is a TRUE no-op: the generation's coverage_manifest.json, CURRENT
+    # pointer, and all shards are left byte-for-byte and mtime-for-mtime
+    # untouched. The verification report is returned (and printed by the CLI)
+    # without persisting any rewrite into the immutable generation.
     shutil.rmtree(staging, ignore_errors=True)
     if verbose:
         print("RESUME: no-op complete. Zero payloads processed; zero shards "
-              "rewritten.")
+              "rewritten; generation manifest/pointer untouched.")
     return out
-
-
-def _flip_current(out_root, gen_id):
-    from .publish import CURRENT_FILENAME
-    cur = out_root / CURRENT_FILENAME
-    tmp = cur.with_name(CURRENT_FILENAME + ".tmp")
-    tmp.write_text(gen_id + "\n", encoding="utf-8")
-    os.replace(str(tmp), str(cur))
 
 
 def _iter_lineage(path):

@@ -1210,7 +1210,15 @@ def test_gap_evidence_hash_mismatch_fails(fixture, tmp_path):
 def test_resume_noop(fixture):
     cov = _run(fixture)
     out = fixture["out"]
-    shard_before = {rel: raw_file_sha256(active_shard(out, rel))
+    cur = out / "CURRENT"
+    cur_before = cur.read_bytes()
+    cur_mtime = cur.stat().st_mtime
+    gen = resolve_current(out)
+    cm = gen / "coverage_manifest.json"
+    cm_before = cm.read_bytes()
+    cm_mtime = cm.stat().st_mtime
+    shard_before = {rel: (raw_file_sha256(active_shard(out, rel)),
+                          active_shard(out, rel).stat().st_mtime)
                     for rel in cov["shards"]}
     rc = _run(fixture, resume=True, out=out)
     assert rc["resume"]["noop"] is True
@@ -1218,8 +1226,15 @@ def test_resume_noop(fixture):
     assert rc["resume"]["shards_rewritten"] == 0
     assert rc["bytes_read_payload"] == 0
     assert rc["bytes_verification"] > 0  # source rehash evidence is NONZERO
-    for rel, sha in shard_before.items():
-        assert raw_file_sha256(active_shard(out, rel)) == sha
+    # TRUE no-op: shards + manifest + pointer bytes/mtimes unchanged
+    for rel, (sha, m) in shard_before.items():
+        ap = active_shard(out, rel)
+        assert raw_file_sha256(ap) == sha
+        assert ap.stat().st_mtime == m
+    assert cur.read_bytes() == cur_before
+    assert cur.stat().st_mtime == cur_mtime
+    assert cm.read_bytes() == cm_before
+    assert cm.stat().st_mtime == cm_mtime
 
 
 def test_resume_refuses_on_config_change(fixture):
@@ -1237,6 +1252,43 @@ def test_resume_refuses_on_shard_mutation(fixture):
     sh = active_shard(out, rel)
     sh.write_bytes(sh.read_bytes() + b"X")
     _expect_fail(lambda: _run(fixture, resume=True), "shard hash changed")
+
+
+def test_resume_refuses_on_source_artifact_mutation(fixture):
+    """Defect #7: resume validates the current generation's SOURCE+HASH
+    lineage; a changed source artifact (not just a shard) must refuse."""
+    _run(fixture)
+    out = fixture["out"]
+    # mutate one accepted source artifact bytes (append garbage)
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
+    p.write_bytes(p.read_bytes() + b"X")
+    with pytest.raises(V6BuildError):
+        _run(fixture, resume=True, out=out)
+
+
+def test_resume_refuses_on_evidence_mutation(fixture, tmp_path):
+    """Defect #7: resume re-reads bound gap evidence; a drifted evidence hash
+    must refuse to resume (evidence lineage is part of the fingerprinted
+    lineage)."""
+    _run(fixture)
+    # write a bound evidence file AFTER the build, then mutate it
+    ev_file = tmp_path / "evidence.json"
+    ev = {"schema_version": 1, "failed_cycles_utc": [],
+          "exact_lineage_hashes": {
+              "collector_sha256": "d" * 64, "config_canonical_sha256": "a" * 64,
+              "grid_map_canonical_sha256": "b" * 64,
+              "selected_station_catalog_canonical_sha256": "c" * 64}}
+    ev_file.write_text(json.dumps(ev), encoding="utf-8")
+    import hashlib
+    ev_sha = hashlib.sha256(ev_file.read_bytes()).hexdigest()
+    cfg = json.loads(fixture["cfg_path"].read_text(encoding="utf-8"))
+    cfg["gap_evidence"] = {
+        "hrrr_temp_v1": {
+            "path": ev_file.name, "type": "terminal_gap_inventory",
+            "expected_sha256": ev_sha, "family_key": "hrrr_temp_v1"}}
+    shutil.copy(ev_file, fixture["raw"] / ev_file.name)
+    fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
+    _expect_fail(lambda: _run(fixture, resume=True), "lineage fingerprint")
 
 
 # ---------------------------------------------------------------------------

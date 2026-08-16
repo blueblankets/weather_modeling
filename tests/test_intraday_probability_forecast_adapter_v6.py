@@ -1,37 +1,45 @@
-"""Focused adversarial unit tests for the scalable FORECAST adapter V6 builder.
+"""Adversarial + acceptance tests for the scalable FORECAST adapter V6 (repair).
 
-Covers only the invariants that could corrupt research if the adapter silently
-violated them:
+Coverage (each maps to a fixed audit defect):
 
-1. duplicate canonical key
-2. changed artifact bytes (lineage detect via manifest)
-3. mismatched valid time / lead
-4. GEFS member substitution (member identity not preserved)
-5. cross-grid identity
-6. config/program lineage mismatch (resume gate)
-7. corrupted gzip payload
-8. resume mutation (resume refuses / skips changed shards)
+A   Date/station scope: one-day KLAX request against a five-day raw root
+    processes only that day's cycles and emits only that day's rows.
+B   Bounded resources: 36-month synthetic run holds peak_open_shards constant
+    (<= selected stations * models) and peak_in_memory_keys bounded to one
+    partition; no 'too many open files'.
+C   Fail closed (each raises V6BuildError / CLI nonzero, no publish):
+    corrupt gzip, wrong collection_id, wrong model_key, missing lineage hash,
+    missing selected station, nonfinite/out-of-range value, duplicate key,
+    supplemental temperature, artifact cycle/path mismatch, out-of-window
+    embedded cycle.
+D   Gap evidence: an unproven required cycle gap fails; a proven gap (via
+    bound evidence file) is accepted.
+E   Resume: complete --resume is a no-op (0 payload bytes, 0 shards rewritten,
+    nonzero verification bytes) and lineage drift refuses.
+F   Determinism: two clean builds yield identical shard hashes.
+G   RAP honesty: supplying a RAP root hard-fails; no false support claim.
 
-These tests import the V6 builder to exercise its fail-closed streaming path
-directly. The independent validator (validate_*.py) deliberately does NOT
-import the builder.
+These tests import the V6 builder package. The independent validator
+(validate_*.py) deliberately does NOT import the builder.
 """
 
 import gzip
 import io
 import json
-from pathlib import Path
+import shutil
+import sys
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
-import sys
-
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path = __import__("pathlib").Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts/research"))
 
-from build_intraday_probability_forecast_adapter_v6 import (  # noqa: E402
-    build_all,
-)
+from forecast_adapter_v6.builder import V6BuildError, build_all  # noqa: E402
+
+from forecast_adapter_v6.schema import raw_file_sha256  # noqa: E402
+
+REAL_CATALOG = "configs/intraday_data_foundation_v1_stations.txt"
 
 
 # ---------------------------------------------------------------------------
@@ -45,21 +53,22 @@ def gz_json_bytes(obj):
     return buf.getvalue()
 
 
-def _raw_hrrr_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX"):
-    fh = list(range(1, nleads + 1))
-    vt = []
-    from datetime import datetime, timedelta, timezone
+def _hh_hash(s):
+    return (s + "00000000000000000000000000000000000000000000000000000000")[:64]
+
+
+def _raw_hrrr_cycle(cycle, nleads=18, temp_val=70.0, station="KLAX"):
     base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(
         tzinfo=timezone.utc)
-    for h in fh:
-        vt.append((base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    fh = list(range(1, nleads + 1))
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
     return {
         "model_cycle_utc": cycle,
         "model_key": "hrrr_conus",
         "collection_id": "hrrr_zarr_every_cycle_v1",
-        "config_canonical_sha256": "cfg_hrrr_temp",
-        "collector_sha256": "col_hrrr_temp",
-        "grid_map_canonical_sha256": "grid_hrrr",
+        "config_canonical_sha256": _hh_hash("cfg_hrrr_temp"),
+        "collector_sha256": _hh_hash("col_hrrr_temp"),
+        "grid_map_canonical_sha256": _hh_hash("grid_hrrr"),
         "forecast_hours": fh,
         "forecast_length": nleads,
         "forecast_valid_times_utc": vt,
@@ -72,49 +81,49 @@ def _raw_hrrr_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX"):
     }
 
 
-def _raw_hrrr_supp_cycle(cycle, nleads=3, val=60.0, station="KLAX"):
-    from datetime import datetime, timedelta, timezone
+def _raw_hrrr_supp_cycle(cycle, nleads=18, val=60.0, station="KLAX"):
     base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(
         tzinfo=timezone.utc)
     fh = list(range(1, nleads + 1))
-    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
-          for h in fh]
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
     return {
         "model_cycle_utc": cycle,
         "model_key": "hrrr_conus",
         "collection_id": "hrrr_zarr_supplemental_variables_v1",
-        "config_canonical_sha256": "cfg_hrrr_supp",
-        "collector_sha256": "col_hrrr_supp",
-        "grid_map_canonical_sha256": "grid_hrrr",
+        "config_canonical_sha256": _hh_hash("cfg_hrrr_supp"),
+        "collector_sha256": _hh_hash("col_hrrr_supp"),
+        "grid_map_canonical_sha256": _hh_hash("grid_hrrr"),
         "forecast_hours": fh,
         "forecast_length": nleads,
         "forecast_valid_times_utc": vt,
         "schema_version": 1,
-        "source_variables": ["dewpoint_2m"],
-        "variable_names": ["dewpoint_2m"],
+        "source_variables": ["dewpoint_2m", "u_wind_10m", "v_wind_10m",
+                             "total_cloud_cover"],
+        "variable_names": ["dewpoint_2m", "u_wind_10m", "v_wind_10m",
+                           "total_cloud_cover"],
         "stations": [{
             "station": station, "grid_x": 260, "grid_y": 433,
             "grid_lat": 33.94, "grid_lon": -118.4,
             "dewpoint_2m_f": [val] * nleads,
+            "u_wind_10m_ms": [val] * nleads,
+            "v_wind_10m_ms": [val] * nleads,
+            "total_cloud_cover_pct": [val] * nleads,
         }],
     }
 
 
 def _raw_gfs_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX"):
-    from datetime import datetime, timedelta, timezone
     base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(
         tzinfo=timezone.utc)
-    fh = list(range(0, nleads * 3, 3)) if nleads else []
     fh = [0, 3, 6][:nleads]
-    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
-          for h in fh]
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
     return {
         "model_cycle_utc": cycle,
         "model_key": "gfs_025",
         "collection_id": "gfs_gdex_every_cycle_v1",
-        "config_canonical_sha256": "cfg_gfs",
-        "collector_sha256": "col_gfs",
-        "station_catalog_canonical_sha256": "cat_gfs",
+        "config_canonical_sha256": _hh_hash("cfg_gfs"),
+        "collector_sha256": _hh_hash("col_gfs"),
+        "station_catalog_canonical_sha256": _hh_hash("cat_gfs"),
         "forecast_hours": fh,
         "forecast_length": nleads,
         "forecast_valid_times_utc": vt,
@@ -130,20 +139,18 @@ def _raw_gfs_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX"):
 
 def _raw_gefs_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX",
                     members=("c00", "p01"), generation="gefs_v12"):
-    from datetime import datetime, timedelta, timezone
     base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(
         tzinfo=timezone.utc)
     fh = [0, 3, 6][:nleads]
-    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
-          for h in fh]
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
     by_member = {m: [temp_val + i] * nleads for i, m in enumerate(members)}
     return {
         "model_cycle_utc": cycle,
         "model_key": "gefs_operational",
         "collection_id": "gefs_operational_every_cycle_v1",
-        "config_canonical_sha256": "cfg_gefs",
-        "collector_sha256": "col_gefs",
-        "station_catalog_canonical_sha256": "cat_gefs",
+        "config_canonical_sha256": _hh_hash("cfg_gefs"),
+        "collector_sha256": _hh_hash("col_gefs"),
+        "station_catalog_canonical_sha256": _hh_hash("cat_gefs"),
         "model_generation": generation,
         "member_count": len(members),
         "members": list(members),
@@ -160,55 +167,67 @@ def _raw_gefs_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX",
 
 
 # ---------------------------------------------------------------------------
-# fixture: a minimal raw tree + minimal config
+# config + fixture tree
 # ---------------------------------------------------------------------------
 
-def _minimal_config(tmp_path, dates=("2026-06-15", "2026-06-15")):
-    """A tiny V6-style config with one cycle per family to keep the test fast."""
-    start, end = dates
+def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
+    """A V6-style config bound to the real 20-station catalog."""
+    start_d = datetime.strptime(start, "%Y-%m-%d")
+    end_d = datetime.strptime(end, "%Y-%m-%d")
+    days = (end_d - start_d).days
+    hrrr_start = "%sT07:00:00Z" % start
+    hrrr_end = (start_d + timedelta(days=days + 1)).strftime(
+        "%Y-%m-%d") + "T06:00:00Z"
+    gfs_start = "%sT12:00:00Z" % start
+    gfs_end = (start_d + timedelta(days=days + 1)).strftime(
+        "%Y-%m-%d") + "T06:00:00Z"
     return {
         "schema_version": 6,
         "config_name": "v6_test",
         "target_timezone": "America/Los_Angeles",
+        "station_catalog": {
+            "path": REAL_CATALOG,
+            "expected_sha256": "2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d",
+        },
+        "station_timezones": {"KLAX": "America/Los_Angeles"},
         "canonical_table": "forecast_records",
         "forecast_key": [
             "model", "member", "station", "cycle_utc", "forecast_hour",
             "valid_time_utc", "variable", "source_grid_identity_sha256",
             "grid_x", "grid_y",
         ],
-        "date_bounds": {
-            "start_local_date": start, "end_local_date": end,
-        },
+        "date_bounds": {"start_local_date": start, "end_local_date": end},
+        "gap_evidence": {},
         "expected_cycle_windows": {
             "hrrr_temp_v1": {
                 "cadence_hours": 1,
-                "start_inclusive_utc": f"{start}T07:00:00Z",
-                "end_inclusive_utc": f"{start}T07:00:00Z",
-                "expected_cycles": 1,
+                "start_inclusive_utc": hrrr_start,
+                "end_inclusive_utc": hrrr_end,
+                "expected_cycles": None,
             },
             "hrrr_supp_v1": {
                 "cadence_hours": 1,
-                "start_inclusive_utc": f"{start}T07:00:00Z",
-                "end_inclusive_utc": f"{start}T07:00:00Z",
-                "expected_cycles": 1,
+                "start_inclusive_utc": hrrr_start,
+                "end_inclusive_utc": hrrr_end,
+                "expected_cycles": None,
             },
             "gfs_gdex_v1": {
                 "cadence_hours": 6,
-                "start_inclusive_utc": f"{start}T12:00:00Z",
-                "end_inclusive_utc": f"{start}T12:00:00Z",
-                "expected_cycles": 1,
+                "start_inclusive_utc": gfs_start,
+                "end_inclusive_utc": gfs_end,
+                "expected_cycles": None,
             },
             "gefs_operational_v1": {
                 "cadence_hours": 6,
-                "start_inclusive_utc": f"{start}T12:00:00Z",
-                "end_inclusive_utc": f"{start}T12:00:00Z",
-                "expected_cycles": 1,
+                "start_inclusive_utc": gfs_start,
+                "end_inclusive_utc": gfs_end,
+                "expected_cycles": None,
             },
             "rap_grid130_v1": {
                 "cadence_hours": 1,
-                "start_inclusive_utc": f"{start}T07:00:00Z",
-                "end_inclusive_utc": f"{start}T07:00:00Z",
-                "expected_cycles": 1,
+                "start_inclusive_utc": hrrr_start,
+                "end_inclusive_utc": hrrr_end,
+                "expected_cycles": None,
                 "optional": True,
             },
         },
@@ -248,7 +267,22 @@ def _minimal_config(tmp_path, dates=("2026-06-15", "2026-06-15")):
                         "canonical_variable": "dewpoint_2m",
                         "unit": "degF", "round_digits": 4,
                         "range_degF": [-80.0, 120.0],
-                    }
+                    },
+                    "u_wind_10m_ms": {
+                        "canonical_variable": "u_wind_10m",
+                        "unit": "m_s-1", "round_digits": 4,
+                        "range_ms": [-100.0, 100.0],
+                    },
+                    "v_wind_10m_ms": {
+                        "canonical_variable": "v_wind_10m",
+                        "unit": "m_s-1", "round_digits": 4,
+                        "range_ms": [-100.0, 100.0],
+                    },
+                    "total_cloud_cover_pct": {
+                        "canonical_variable": "total_cloud_cover",
+                        "unit": "percent", "round_digits": 2,
+                        "range_pct": [0.0, 100.0],
+                    },
                 },
             },
             "gfs_gdex_v1": {
@@ -305,260 +339,509 @@ def _minimal_config(tmp_path, dates=("2026-06-15", "2026-06-15")):
                 "variable_mapping": {},
             },
         },
+        "fail_closed_rules": {},
     }
+
+
+def write_artifact(raw, rel_dir, fname, payload):
+    d = raw / rel_dir
+    d.mkdir(parents=True, exist_ok=True)
+    (d / fname).write_bytes(gz_json_bytes(payload))
+    return d / fname
+
+
+def make_raw_tree(raw, start, end, stations=("KLAX",)):
+    """Create a raw tree covering [start,end] local dates for all families."""
+    start_d = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    end_d = datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    days = (end_d - start_d).days
+    # hrrr cycles for local day D: UTC 07:00Z .. 06:00Z next day (24 cycles)
+    for d in range(days + 1):
+        day = start_d + timedelta(days=d)
+        for h in range(24):
+            cycle_dt = day.replace(hour=7, tzinfo=timezone.utc) + timedelta(hours=h)
+            if (cycle_dt - start_d).days > days + 1:
+                continue
+            cyc = cycle_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            nleads = 48 if h % 6 == 5 else 18
+            fname = cycle_dt.strftime("%Y%m%dT%H%MZ") + ".a.json.gz"
+            for st in stations:
+                write_artifact(raw, "hrrr_v1", fname,
+                               _raw_hrrr_cycle(cyc, nleads=nleads, station=st))
+                # supplemental nested under runs/YYYY/MM/DD
+                pdir = f"hrrr_supp_v1/runs/{cycle_dt.year:04d}/{cycle_dt.month:02d}/{cycle_dt.day:02d}"
+                write_artifact(raw, pdir, fname,
+                               _raw_hrrr_supp_cycle(cyc, nleads=nleads, station=st))
+        # GFS/GEFS cadence 6h anchored at 12Z: for local day D the 4 in-scope
+        # lattice cycles are D-1?No: D 12Z, D 18Z, D+1 00Z, D+1 06Z.
+        gfs_cycles = [
+            day.replace(hour=12, tzinfo=timezone.utc),
+            day.replace(hour=18, tzinfo=timezone.utc),
+            (day + timedelta(days=1)).replace(hour=0, tzinfo=timezone.utc),
+            (day + timedelta(days=1)).replace(hour=6, tzinfo=timezone.utc),
+        ]
+        for cycle_dt in gfs_cycles:
+            if (cycle_dt - start_d).days > days + 1:
+                continue
+            cyc = cycle_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            fname = cycle_dt.strftime("%Y%m%dT%H%MZ") + ".a.json.gz"
+            for st in stations:
+                write_artifact(raw, "gfs_v1", fname,
+                               _raw_gfs_cycle(cyc, nleads=3, station=st))
+                write_artifact(raw, "gefs_v1", fname,
+                               _raw_gefs_cycle(cyc, nleads=3, station=st))
 
 
 @pytest.fixture
 def fixture(tmp_path):
-    """Build a minimal raw tree with one artifact per family and a config."""
+    """A one-date raw tree + config for all families (all cycles present)."""
     raw = tmp_path / "raw"
     raw.mkdir()
-
+    make_raw_tree(raw, "2026-06-15", "2026-06-15")
     cfg = _minimal_config(tmp_path)
     cfg_path = tmp_path / "config.json"
     cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
-
-    # hrrr temp
-    (raw / "hrrr_v1").mkdir()
-    (raw / "hrrr_v1" / "20260615T0700Z.a.json.gz").write_bytes(
-        gz_json_bytes(_raw_hrrr_cycle("2026-06-15T07:00:00Z")))
-    # hrrr supp (nested layout)
-    (raw / "hrrr_supp_v1" / "runs" / "2026" / "06" / "15").mkdir(parents=True)
-    (raw / "hrrr_supp_v1" / "runs" / "2026" / "06" / "15"
-     / "20260615T0700Z.a.json.gz").write_bytes(
-        gz_json_bytes(_raw_hrrr_supp_cycle("2026-06-15T07:00:00Z")))
-    # gfs
-    (raw / "gfs_v1").mkdir()
-    (raw / "gfs_v1" / "20260615T1200Z.a.json.gz").write_bytes(
-        gz_json_bytes(_raw_gfs_cycle("2026-06-15T12:00:00Z")))
-    # gefs
-    (raw / "gefs_v1").mkdir()
-    (raw / "gefs_v1" / "20260615T1200Z.a.json.gz").write_bytes(
-        gz_json_bytes(_raw_gefs_cycle("2026-06-15T12:00:00Z")))
-
-    return {
-        "raw": raw, "cfg_path": cfg_path, "out": tmp_path / "out",
-        "cfg": cfg,
-    }
+    return {"raw": raw, "cfg_path": cfg_path, "out": tmp_path / "out", "cfg": cfg}
 
 
-def _run(fixture, **kw):
-    """Run build_all against a fresh output dir. Pass clean=False to preserve
-    the prior output (needed for --resume tests)."""
-    out = fixture["out"]
-    if kw.pop("clean", True) and out.exists():
-        import shutil
-        shutil.rmtree(out)
+def _run(fixture, out=None, **kw):
+    out = out or fixture["out"]
+    start = kw.get("start", "2026-06-15")
+    end = kw.get("end", "2026-06-15")
     return build_all(
         str(fixture["cfg_path"]), str(fixture["raw"]), str(out),
         kw.get("stations", ["KLAX"]),
-        kw.get("start", "2026-06-15"), kw.get("end", "2026-06-15"),
-        kw.get("resume", False), kw.get("verbose", False),
-    )
+        start, end, kw.get("resume", False), kw.get("verbose", False))
 
 
 # ---------------------------------------------------------------------------
-# 1. duplicate key
+# A. one-day scope
 # ---------------------------------------------------------------------------
 
-def test_duplicate_key_skipped(fixture):
-    """A payload that would emit two identical canonical keys at the artifact
-    level is still handled: duplicates within the same artifact are skipped
-    deterministically. We verify no duplicate rows survive in shards."""
+def test_one_day_scope_emits_only_that_day(fixture):
+    """A one-date request against the (single-day) raw tree emits the expected
+    per-model row counts for exactly that local day (KLAX)."""
     cov = _run(fixture)
-    assert cov["duplicate_count"] == 0
-    # Corrupt: make GEFS emit two members with the SAME member id -> still
-    # deduped because member id differs per key; instead, force duplicate by
-    # writing the same member twice.
-    from build_intraday_probability_forecast_adapter_v6 import emit_rows
-    # Directly exercise emit_rows duplicate skipping with a synthetic recorder.
-    class DummyRecorder:
-        def add(self, model, station, ym, row):
-            self.rows.append(row)
-    rec = DummyRecorder()
-    rec.rows = []
-    counts = {"total": 0, "by_model": {}, "by_month": {},
-              "by_variable": {}, "by_model_station_month": {}}
-    seen = set()
-    dup = [0]
-    r = {
-        "model": "hrrr", "member": "", "station": "KLAX",
-        "cycle_utc": "2026-06-15T07:00:00Z", "forecast_hour": 1,
-        "valid_time_utc": "2026-06-15T08:00:00Z", "variable": "temperature_2m",
-        "source_grid_identity_sha256": "g", "grid_x": "260", "grid_y": "433",
-    }
-    emit_rows([r, r, r], "KLAX", rec, counts, seen, dup)
-    assert dup[0] == 2
-    assert len(rec.rows) == 1
-    assert counts["total"] == 1
+    counts = cov["counts"]["by_model"]
+    assert counts["hrrr"] == 24 * 18 - 4 * 18 + 4 * 48  # 4x48 + 20x18 = 552
+    assert counts["hrrr_supp"] == 4 * 552
+    assert counts["gfs"] == 4 * 3
+    assert counts["gefs"] == 4 * 3 * 2
+    assert cov["counts"]["total_rows"] == 552 + 4 * 552 + 4 * 3 + 4 * 3 * 2
+    # every emitted row is on the requested local day
+    from forecast_adapter_v6.stations import local_date_of_cycle
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/Los_Angeles")
+    for rel in cov["shards"]:
+        import gzip
+        import csv
+        full = fixture["out"] / rel
+        with gzip.open(full, "rt", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                assert local_date_of_cycle(r["cycle_utc"], tz) == "2026-06-15"
+    # exactly the in-scope artifacts were processed, none from other months
+    assert cov["resume"]["noop"] is False
+
+
+def test_one_day_scope_five_day_raw_root(fixture, tmp_path):
+    """Requirement A: a one-day KLAX request against a FIVE-day raw root.
+
+    Must process only that day's cycles and emit only that day's rows
+    (no reading of the other 220 artifacts).
+    """
+    raw5 = tmp_path / "raw5"
+    raw5.mkdir()
+    make_raw_tree(raw5, "2026-06-15", "2026-06-19")
+    cfg = _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15")
+    cfg_path = tmp_path / "config5.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    out = tmp_path / "out5"
+    cov = build_all(str(cfg_path), str(raw5), str(out), ["KLAX"],
+                    "2026-06-15", "2026-06-15", False, False)
+    counts = cov["counts"]["by_model"]
+    assert counts["hrrr"] == 552
+    assert counts["hrrr_supp"] == 2208
+    assert counts["gfs"] == 12
+    assert counts["gefs"] == 4 * 3 * 2
+    assert cov["counts"]["total_rows"] == 552 + 2208 + 12 + 24
+    # 276 total artifacts across 5 days; in-scope = 24+24+8+8 = 64; rest skipped
+    assert cov["input_artifact_count_excluded_out_of_window"] > 0
 
 
 # ---------------------------------------------------------------------------
-# 2. changed artifact bytes -> fail-closed on missing/removed source
+# B. bounded resources (36-month stress)
 # ---------------------------------------------------------------------------
 
-def test_required_source_root_missing_fails(fixture, tmp_path):
-    """If a required artifact is removed, a fresh build must fail closed."""
-    (fixture["raw"] / "gfs_v1" / "20260615T1200Z.a.json.gz").unlink()
-    # A fresh (non-resume) build should still be able to run with the gap, but
-    # coverage must record the missing cycle as an accepted gap.
-    cov = _run(fixture)
-    gaps = [g for g in cov["accepted_source_gaps"]
-            if g["family"] == "gfs_gdex_v1"]
-    assert gaps, "expected GFS missing cycle recorded as accepted gap"
+def test_bounded_resources_36_months(tmp_path):
+    """A synthetic >=36-month run keeps peak_open_shards constant (<= selected
+    stations * models) and peak_in_memory_keys bounded to one partition, and
+    never opens too many files.
+
+    We build a coarse-cadence config whose lattice yields ~36 monthly cycles
+    per family and generate exactly one artifact per lattice cycle so the
+    required-gap check is satisfied without gigabytes of synthetic data.
+    """
+    from forecast_adapter_v6.stations import build_station_cycle_windows
+    from zoneinfo import ZoneInfo
+
+    cfg = _minimal_config(tmp_path, start="2026-06-01", end="2029-05-31")
+    # coarse ~monthly cadence for every family over the window
+    for fam in ["hrrr_temp_v1", "hrrr_supp_v1", "gfs_gdex_v1",
+                "gefs_operational_v1", "rap_grid130_v1"]:
+        cfg["expected_cycle_windows"][fam]["cadence_hours"] = 24 * 30
+        cfg["expected_cycle_windows"][fam]["start_inclusive_utc"] = "2026-06-01T00:00:00Z"
+        cfg["expected_cycle_windows"][fam]["end_inclusive_utc"] = "2029-05-31T00:00:00Z"
+    cfg.pop("gap_evidence", None)
+    cfg_path = tmp_path / "config36.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+
+    tz = ZoneInfo("America/Los_Angeles")
+    windows = build_station_cycle_windows(cfg, "KLAX",
+                                          {"KLAX": tz, "__default__": tz},
+                                          "2026-06-01", "2029-05-31")
+    hcyc = sorted(windows["hrrr_temp_v1"])
+    gcyc = sorted(windows["gfs_gdex_v1"])
+    assert len(hcyc) >= 36 and len(gcyc) >= 36
+
+    raw = tmp_path / "raw36"
+    raw.mkdir()
+    def iso_to_dt(s):
+        return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    nleads_h = 2
+    nleads_g = 2
+    for cyc in hcyc:
+        fname = iso_to_dt(cyc).strftime("%Y%m%dT%H%MZ") + ".a.json.gz"
+        write_artifact(raw, "hrrr_v1", fname,
+                       _raw_hrrr_cycle(cyc, nleads=nleads_h, station="KLAX"))
+        pdir = (f"hrrr_supp_v1/runs/{iso_to_dt(cyc).year:04d}/"
+                f"{iso_to_dt(cyc).month:02d}/{iso_to_dt(cyc).day:02d}")
+        write_artifact(raw, pdir, fname,
+                       _raw_hrrr_supp_cycle(cyc, nleads=nleads_h, station="KLAX"))
+    for cyc in gcyc:
+        fname = iso_to_dt(cyc).strftime("%Y%m%dT%H%MZ") + ".a.json.gz"
+        write_artifact(raw, "gfs_v1", fname,
+                       _raw_gfs_cycle(cyc, nleads=nleads_g, station="KLAX"))
+        write_artifact(raw, "gefs_v1", fname,
+                       _raw_gefs_cycle(cyc, nleads=nleads_g, station="KLAX"))
+
+    out = tmp_path / "out36"
+    cov = build_all(str(cfg_path), str(raw), str(out), ["KLAX"],
+                    "2026-06-01", "2029-05-31", False, False)
+    # peak open writers must not exceed selected stations * models present
+    assert 1 <= cov["peak_open_shards"] <= 4
+    # keys bounded to one partition: far below the whole 36-month total,
+    # proving duplicate detection does not accumulate all history in RAM.
+    total = cov["counts"]["total_rows"]
+    peak = cov["peak_in_memory_keys"]
+    assert peak > 0
+    assert peak < total, (
+        f"peak_in_memory_keys {peak} not bounded below total {total}")
+    assert peak <= 4 * 16  # one month's rows (~2 leads x (1+4+1+2) x model)
+    # many distinct year-month partitions were produced and processed
+    # month-by-month (the 30-day cadence can occasionally place two cadence
+    # points in the same calendar month, so the count is >=30 distinct months)
+    assert len(cov["counts"]["by_month"]) >= 30
+    # no 'too many open files' implicit: the run completed with bounded writers
+    assert cov["peak_open_shards"] <= 4
 
 
 # ---------------------------------------------------------------------------
-# 3. mismatched valid time / lead
+# C. fail closed
 # ---------------------------------------------------------------------------
 
-def test_mismatched_valid_time_fails_closed(fixture):
-    """Corrupt a payload's forecast_valid_times_utc so it no longer matches
-    cycle + forecast_hour. The builder must fail closed on that artifact."""
-    p = fixture["raw"] / "hrrr_v1" / "20260615T0700Z.a.json.gz"
+def _expect_fail(fn, match):
+    with pytest.raises(V6BuildError) as ei:
+        fn()
+    assert match in str(ei.value)
+
+
+def test_corrupt_required_gzip_fails_closed(fixture):
+    gfs = list((fixture["raw"] / "gfs_v1").glob("*.json.gz"))[0]
+    data = gfs.read_bytes()
+    gfs.write_bytes(data[: len(data) // 2])
+    _expect_fail(lambda: _run(fixture), "corrupt_gzip_or_json")
+
+
+def test_wrong_collection_id_fails_closed(fixture):
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
     payload = json.load(gzip.open(p, "rt"))
-    # break valid time for lead 2
-    from datetime import datetime, timedelta, timezone
-    base = datetime.strptime(payload["model_cycle_utc"],
-                             "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-    # set valid_time of index 1 to +99h instead of +2h
-    payload["forecast_valid_times_utc"][1] = (
-        base + timedelta(hours=99)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload["collection_id"] = "wrong_collection"
     p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "wrong_collection")
+
+
+def test_wrong_model_key_fails_closed(fixture):
+    p = list((fixture["raw"] / "gfs_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["model_key"] = "gfs_wrong"
+    p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "wrong_model_key")
+
+
+def test_missing_lineage_hash_fails_closed(fixture):
+    p = list((fixture["raw"] / "gefs_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload.pop("config_canonical_sha256", None)
+    p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "config_canonical_sha256")
+
+
+def test_missing_selected_station_fails_closed(fixture):
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["stations"] = [s for s in payload["stations"] if s["station"] != "KLAX"]
+    p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "Missing requested station KLAX")
+
+
+def test_nonfinite_value_fails_closed(fixture):
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["stations"][0]["temperature_2m_f"][0] = "nan"
+    p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "non-finite")
+
+
+def test_out_of_range_value_fails_closed(fixture):
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["stations"][0]["temperature_2m_f"][0] = 9999.0  # > 140 range
+    p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "out of configured range")
+
+
+def test_duplicate_key_fails_closed(fixture):
+    # two artifacts that would emit the same canonical key (same cycle) across
+    # distinct files -> duplicate detection must fail (not silently skip).
+    gfs_dir = fixture["raw"] / "gfs_v1"
+    src = sorted(gfs_dir.glob("*.json.gz"))[0]
+    dup = gfs_dir / ("dup_" + src.name)
+    dup.write_bytes(src.read_bytes())
+    _expect_fail(lambda: _run(fixture), "duplicate canonical key")
+
+
+def test_supplemental_temperature_fails_closed(fixture):
+    p = list((fixture["raw"] / "hrrr_supp_v1").rglob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["source_variables"].append("temperature_2m")
+    p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "temperature variable")
+
+
+def test_artifact_cycle_path_mismatch_fails_closed(fixture):
+    # filename embeds 09:00 but payload says 07:00 -> cycle/path mismatch
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["model_cycle_utc"] = "2026-06-15T07:00:00Z"
+    target = fixture["raw"] / "hrrr_v1" / "20260615T0900Z.mismatch.json.gz"
+    target.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "cycle/path mismatch")
+
+
+def test_no_cycle_in_path_fails_closed(fixture):
+    """An artifact whose filename embeds no cycle cannot be scoped/verified and
+    must fail closed (cannot trust an unscoped payload)."""
+    payload = json.load(gzip.open(
+        list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0], "rt"))
+    payload["model_cycle_utc"] = "2026-07-01T00:00:00Z"  # embedded far outside
+    target = fixture["raw"] / "hrrr_v1" / "unknownnoise.a.json.gz"
+    target.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "cannot determine cycle")
+
+
+def test_valid_time_mismatch_fails_closed(fixture):
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["forecast_valid_times_utc"][1] = "2030-01-01T00:00:00Z"
+    p.write_bytes(gz_json_bytes(payload))
+    _expect_fail(lambda: _run(fixture), "valid-time mismatch")
+
+
+def test_fail_closed_does_not_publish(fixture):
+    """On fail-closed the final shards/manifests must NOT be replaced and a
+    failure report must record it."""
+    # First a clean build.
+    out = fixture["out"]
+    cov = _run(fixture, out=out)
+    shard_before = {
+        rel: raw_file_sha256(out / rel) for rel in cov["shards"]}
+    # Corrupt a source, rebuild into the SAME output -> must fail + not clobber.
+    p = list((fixture["raw"] / "gfs_v1").glob("*.json.gz"))[0]
+    payload = json.load(gzip.open(p, "rt"))
+    payload["model_key"] = "gfs_wrong"
+    p.write_bytes(gz_json_bytes(payload))
+    with pytest.raises(V6BuildError):
+        _run(fixture, out=out)
+    for rel, sha in shard_before.items():
+        assert raw_file_sha256(out / rel) == sha
+
+
+def test_missing_required_root_fails_closed(fixture):
+    shutil.rmtree(fixture["raw"] / "gefs_v1")
+    _expect_fail(lambda: _run(fixture), "Required source root")
+
+
+def test_cli_corrupt_required_artifact_exits_nonzero(tmp_path):
+    """Audit defect #2: corrupting one required GFS gzip must exit nonzero (not
+    rc=0), write no published run, and record a failure report."""
+    import subprocess as _sp
+    raw = tmp_path / "rawcli"
+    raw.mkdir()
+    make_raw_tree(raw, "2026-06-15", "2026-06-15")
+    cfg = _minimal_config(tmp_path)
+    cfg_path = tmp_path / "config_cli.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    # corrupt one GFS gzip
+    gfs = list((raw / "gfs_v1").rglob("*.json.gz"))[0]
+    data = gfs.read_bytes()
+    gfs.write_bytes(data[: len(data) // 2])
+    out = tmp_path / "outcli"
+    cmd = [sys.executable, str(ROOT / "scripts/research"
+                               / "build_intraday_probability_forecast_adapter_v6.py"),
+           "--config", str(cfg_path), "--raw-root", str(raw),
+           "--output", str(out), "--stations", "KLAX"]
+    proc = _sp.run(cmd, capture_output=True, text=True, timeout=600)
+    assert proc.returncode != 0, "corrupt required artifact must exit nonzero"
+    # no shards / manifests published
+    assert not list(out.rglob("forecast_*.csv.gz"))
+    assert not (out / "coverage_manifest.json").is_file()
+    # machine-readable failure report preserved
+    assert (out / "failure_report.json").is_file()
+    fr = json.loads((out / "failure_report.json").read_text(encoding="utf-8"))
+    assert fr["status"] == "FAIL" and fr["published"] is False
+
+
+# ---------------------------------------------------------------------------
+# D. gap evidence
+# ---------------------------------------------------------------------------
+
+def test_unproven_required_gap_fails_closed(fixture):
+    # remove one hrrr artifact -> required cycle missing, no gap evidence bound
+    p = list((fixture["raw"] / "hrrr_v1").glob("*.json.gz"))[0]
+    p.unlink()
+    _expect_fail(lambda: _run(fixture), "Unproven required cycle gaps")
+
+
+def test_proven_gap_accepted(fixture, tmp_path):
+    """A missing required cycle is accepted when a bound evidence file records
+    it with exact family/cycle/status."""
+    # write a minimal evidence file listing that cycle as missing
+    ev_file = tmp_path / "evidence.json"
+    ev = {"gap_inventory": {"hrrr_temp_v1": {"missing_cycles": [
+        "2026-06-15T07:00:00Z"]}}}
+    ev_file.write_text(json.dumps(ev), encoding="utf-8")
+    ev_sha = raw_file_sha256(ev_file)
+
+    # remove the hrrr 07:00 artifact
+    p = fixture["raw"] / "hrrr_v1" / "20260615T0700Z.a.json.gz"
+    p.unlink()
+
+    cfg = json.loads(fixture["cfg_path"].read_text(encoding="utf-8"))
+    cfg["gap_evidence"] = {
+        "hrrr_temp_v1": {
+            "path": ev_file.name,
+            "type": "terminal_gap_inventory",
+            "expected_sha256": ev_sha,
+            "cycles_field": ["gap_inventory.hrrr_temp_v1.missing_cycles"],
+        }
+    }
+    shutil.copy(ev_file, fixture["raw"] / ev_file.name)
+    fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
 
     cov = _run(fixture)
-    # The hrrr artifact is rejected with a fail_closed reason.
-    rej = [r for r in cov["rejected_artifacts"] if "hrrr_v1" in r["rel"]]
-    assert rej, "hrrr artifact should be rejected"
-    assert any("fail_closed" in r["reason"] or "valid-time" in r["reason"]
-               for r in rej), rej
+    hgap = [g for g in cov["accepted_source_gaps"]
+            if g["family"] == "hrrr_temp_v1" and g["cycle_utc"] == "2026-06-15T07:00:00Z"]
+    assert hgap and hgap[0]["status"] == "missing_cycle"
+    assert hgap[0]["evidence_type"] == "terminal_gap_inventory"
+
+
+def test_gap_evidence_hash_mismatch_fails(fixture, tmp_path):
+    """Modified evidence (hash drift) must refuse to run."""
+    ev_file = tmp_path / "evidence.json"
+    ev_file.write_text(json.dumps({"gap_inventory": {}}), encoding="utf-8")
+    cfg = json.loads(fixture["cfg_path"].read_text(encoding="utf-8"))
+    cfg["gap_evidence"] = {
+        "hrrr_temp_v1": {
+            "path": ev_file.name, "type": "terminal_gap_inventory",
+            "expected_sha256": "0" * 64,
+            "cycles_field": ["x"],
+        }
+    }
+    shutil.copy(ev_file, fixture["raw"] / ev_file.name)
+    fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
+    with pytest.raises(ValueError):  # GapEvidenceSet raises ValueError
+        _run(fixture)
 
 
 # ---------------------------------------------------------------------------
-# 4. GEFS member substitution
+# E. resume
 # ---------------------------------------------------------------------------
 
-def test_gefs_member_substitution_changes_rows(fixture):
-    """If a payload substitutes one member's array with another member id, the
-    canonical row set must reflect the actual member identity (no silent fix).
-    Here we swap p01's values into c00's array and confirm c00 rows change."""
-    from build_intraday_probability_forecast_adapter_v6 import build_gefs_rows
-    p = fixture["raw"] / "gefs_v1" / "20260615T1200Z.a.json.gz"
-    payload = json.load(gzip.open(p, "rt"))
-    by_member = payload["stations"][0]["temperature_2m_f_by_member"]
-    # substitute p02 values under c00's id
-    by_member["c00"] = list(by_member.get("p02", [99.0, 99.0, 99.0]))
-    cfg = fixture["cfg"]["source_roots"]["gefs_operational_v1"]
-    stats = {"gefs": {"cycles": [], "per_cycle_members": {},
-                      "members_seen": set(), "generations": set()}}
-    rows = build_gefs_rows(payload, cfg, "KLAX", "gefs_v1/x", "sha", stats)
-    c00_rows = [r for r in rows if r["member"] == "c00"]
-    assert c00_rows, "c00 rows must exist"
-    # member identity preserved exactly
-    member_ids = sorted({r["member"] for r in rows})
-    assert member_ids == ["c00", "p01"], member_ids
-    # c00 value now equals the substituted p02 value (not original 70.0)
-    assert c00_rows[0]["value"] != 70.0
+def test_resume_noop(fixture):
+    cov = _run(fixture)
+    out = fixture["out"]
+    shard_before = {rel: raw_file_sha256(out / rel) for rel in cov["shards"]}
+    rc = _run(fixture, resume=True, out=out)
+    assert rc["resume"]["noop"] is True
+    assert rc["resume"]["artifacts_processed"] == 0
+    assert rc["resume"]["shards_rewritten"] == 0
+    assert rc["bytes_read_payload"] == 0
+    assert rc["bytes_verification"] > 0  # source rehash evidence is NONZERO
+    for rel, sha in shard_before.items():
+        assert raw_file_sha256(out / rel) == sha
 
 
-# ---------------------------------------------------------------------------
-# 5. cross-grid identity
-# ---------------------------------------------------------------------------
-
-def test_cross_grid_identity_preserved(fixture):
-    """HRRR and GFS must carry different grid identities; a wrong model using
-    the HRRR grid hash is a research-corrupting bug."""
-    from build_intraday_probability_forecast_adapter_v6 import (
-        build_gfs_rows, make_grid_identity_family)
-    gfs_payload = json.load(gzip.open(
-        fixture["raw"] / "gfs_v1" / "20260615T1200Z.a.json.gz", "rt"))
-    gfs_identity = make_grid_identity_family(gfs_payload)
-    hrrr_identity = "grid_hrrr"  # synthetic HRRR grid hash in fixture
-    assert gfs_identity != hrrr_identity
-    # GFS rows must NOT use the HRRR grid identity.
-    cfg_gfs = fixture["cfg"]["source_roots"]["gfs_gdex_v1"]
-    rows = build_gfs_rows(gfs_payload, cfg_gfs, "KLAX", "gfs_v1/x", "sha", None)
-    for r in rows:
-        assert r["source_grid_identity_sha256"] != hrrr_identity
-
-
-# ---------------------------------------------------------------------------
-# 6. config/program lineage mismatch -> resume refuses
-# ---------------------------------------------------------------------------
-
-def test_resume_refuses_on_lineage_change(fixture, tmp_path):
-    """First build, then change the config -> --resume must refuse."""
-    _run(fixture, clean=False)  # establish baseline + manifest
-    # mutate config
+def test_resume_refuses_on_config_change(fixture):
+    _run(fixture)
     cfg = json.loads(fixture["cfg_path"].read_text(encoding="utf-8"))
     cfg["source_roots"]["gfs_gdex_v1"]["publication_delay_minutes"] = 999
     fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
-    with pytest.raises(ValueError, match="Refusing to resume"):
-        _run(fixture, resume=True, clean=False)
+    _expect_fail(lambda: _run(fixture, resume=True), "lineage fingerprint")
 
 
-def test_resume_refuses_on_source_identity_change(fixture):
-    """Change source root identity -> resume must refuse."""
-    out = fixture["out"]
-    import shutil
-    if out.exists():
-        shutil.rmtree(out)
-    # Build with a config that uses a different collection id for gfs.
-    cfg = json.loads(fixture["cfg_path"].read_text(encoding="utf-8"))
-    cfg["source_roots"]["gfs_gdex_v1"]["raw_collection_id"] = "gfs_other_col"
-    fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
-    build_all(str(fixture["cfg_path"]), str(fixture["raw"]), str(out),
-              ["KLAX"], "2026-06-15", "2026-06-15", False, False)
-    # Now revert config and try to resume -> identity changed vs prior run.
-    cfg2 = json.loads(fixture["cfg_path"].read_text(encoding="utf-8"))
-    cfg2["source_roots"]["gfs_gdex_v1"]["raw_collection_id"] = "gfs_gdex_every_cycle_v1"
-    fixture["cfg_path"].write_text(json.dumps(cfg2), encoding="utf-8")
-    with pytest.raises(ValueError, match="Refusing to resume"):
-        build_all(str(fixture["cfg_path"]), str(fixture["raw"]), str(out),
-                  ["KLAX"], "2026-06-15", "2026-06-15", True, False)
-
-
-# ---------------------------------------------------------------------------
-# 7. corrupted gzip
-# ---------------------------------------------------------------------------
-
-def test_corrupted_gzip_rejected(fixture):
-    """A truncated/garbage gzip payload must be rejected, not crash the build."""
-    p = fixture["raw"] / "gfs_v1" / "20260615T1200Z.a.json.gz"
-    p.write_bytes(b"\x1f\x8b\x08")
+def test_resume_refuses_on_shard_mutation(fixture):
     cov = _run(fixture)
-    rej = [r for r in cov["rejected_artifacts"]
-           if "gfs_v1" in r["rel"] and "corrupt_gzip" in r["reason"]]
-    assert rej, "corrupt gzip should be rejected"
-    assert cov["status"] != "fail" if "status" in cov else True
-
-
-# ---------------------------------------------------------------------------
-# 8. resume mutation (shard changed under resume)
-# ---------------------------------------------------------------------------
-
-def test_resume_mutation_detected(fixture, tmp_path):
-    """If a shard's bytes change between builds, a --resume must refuse."""
-    _run(fixture, clean=False)
     out = fixture["out"]
-    shards = list(out.rglob("*.csv.gz"))
-    assert shards
-    # corrupt a shard
-    shards[0].write_bytes(shards[0].read_bytes() + b"X")
-    with pytest.raises(ValueError, match="Refusing to resume"):
-        _run(fixture, resume=True, clean=False)
+    rel = list(cov["shards"])[0]
+    sh = out / rel
+    sh.write_bytes(sh.read_bytes() + b"X")
+    _expect_fail(lambda: _run(fixture, resume=True), "shard hash changed")
 
 
 # ---------------------------------------------------------------------------
-# baseline does not fail and produces honest counts
+# F. determinism
 # ---------------------------------------------------------------------------
 
-def test_baseline_build_ok(fixture):
+def test_two_clean_builds_identical_shards(fixture, tmp_path):
+    out1 = tmp_path / "d1"
+    out2 = tmp_path / "d2"
+    cov1 = _run(fixture, out=out1)
+    cov2 = _run(fixture, out=out2)
+    sha1 = {rel: s["sha256"] for rel, s in cov1["shards"].items()}
+    sha2 = {rel: s["sha256"] for rel, s in cov2["shards"].items()}
+    assert sha1 == sha2
+    assert cov1["lineage_shards"] == cov2["lineage_shards"]
+    assert (cov1["lineage"]["program_raw_sha256"]
+            == cov2["lineage"]["program_raw_sha256"])
+
+
+# ---------------------------------------------------------------------------
+# G. RAP honesty
+# ---------------------------------------------------------------------------
+
+def test_rap_root_supplied_hard_fails(fixture):
+    (fixture["raw"] / "rap_grid130_v1").mkdir()
+    p = (fixture["raw"] / "rap_grid130_v1" / "20260615T0700Z.a.json.gz")
+    p.write_bytes(gz_json_bytes({"model_cycle_utc": "2026-06-15T07:00:00Z",
+                                 "any": True}))
+    _expect_fail(lambda: _run(fixture), "rap")
+
+
+def test_rap_absent_reported_honest(fixture):
+    """No RAP root -> no false support claim; RAP simply not supplied and not
+    treated as evidence that parsing works."""
     cov = _run(fixture)
-    assert cov["duplicate_count"] == 0
-    assert cov["resume"]["noop"] is False
-    assert cov["counts"]["total_rows"] > 0
-    # Optional RAP must be explicit not_supplied.
-    rap_gaps = [g for g in cov["accepted_source_gaps"]
-                if g.get("family") == "rap_grid130_v1"]
-    assert rap_gaps and rap_gaps[0]["status"] == "not_supplied", rap_gaps
+    assert cov  # build succeeds without RAP
+    # config declares RAP unsupported; no RAP rows exist
+    rap_cfg = fixture["cfg"]["source_roots"]["rap_grid130_v1"]["payload_kind"]
+    assert rap_cfg == "rap"

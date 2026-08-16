@@ -4,6 +4,47 @@
   "created_at_utc": "2026-08-15T00:00:00Z",
   "description": "Scalable canonical FORECAST source adapter. Streams raw model payloads into deterministic, bounded gzip CSV shards keyed by (model, member, station, cycle_utc, forecast_hour, valid_time_utc, variable, source_grid_identity_sha256, grid_x, grid_y). Memory stays bounded as date range grows.",
   "target_timezone": "America/Los_Angeles",
+  "station_catalog": {
+    "path": "configs/intraday_data_foundation_v1_stations.txt",
+    "expected_sha256": "2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d",
+    "note": "Checked-in 20-station catalog. Canonical raw-file sha256 is bound in lineage; any drift refuses to run."
+  },
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDCA": "America/New_York",
+    "KDEN": "America/Denver",
+    "KDFW": "America/Chicago",
+    "KHOU": "America/Chicago",
+    "KLAS": "America/Los_Angeles",
+    "KLAX": "America/Los_Angeles",
+    "KMDW": "America/Chicago",
+    "KMIA": "America/New_York",
+    "KMSP": "America/Chicago",
+    "KMSY": "America/Chicago",
+    "KNYC": "America/New_York",
+    "KOKC": "America/Chicago",
+    "KPHL": "America/New_York",
+    "KPHX": "America/Phoenix",
+    "KSAT": "America/Chicago",
+    "KSEA": "America/Los_Angeles",
+    "KSFO": "America/Los_Angeles"
+  },
+  "gap_evidence": {
+    "hrrr_temp_v1": {
+      "path": "gcs_transfer_manifest_partial.json",
+      "type": "immutable_transfer_manifest",
+      "expected_sha256": "2edb9d810ffc392e92f121a284b18fa85b6e811011a83da82c672230f0c8313f",
+      "cycles_field": ["summary.hrrr_v1.missing_cycles"]
+    },
+    "hrrr_supp_v1": {
+      "path": "hrrr_supp_v1/progress_manifest.json",
+      "type": "terminal_gap_inventory",
+      "expected_sha256": "b214f750ba4e774d070e2ec6358848b62d5f28a3250f16254e90d6f752d4c546",
+      "cycles_field": ["failed_cycles_utc"]
+    }
+  },
   "canonical_table": "forecast_records",
   "forecast_key": [
     "model",
@@ -212,20 +253,27 @@
       "availability": {
         "certified": false,
         "method": "configured_delay_assumption",
-        "certification_note": "Missing optional RAP must be explicit, never silently filled. Optional sources absent from raw root are reported as not_supplied."
+        "certification_note": "RAP Grid-130 reader is NOT implemented. No claim of RAP support is made."
       },
-      "note": "OPTIONAL. If root is absent, the adapter records an explicit accepted_source_gap/not_supplied entry and never imputes forecasts."
+      "support": {
+        "status": "unsupported_deferred",
+        "note": "No accepted Grid-130 payload parser or focused fixture exists in the V6 namespace. RAP is explicitly unsupported/deferred. If a rap_grid130_v1 root (or any payload) is supplied, the build MUST hard-fail; not_supplied is only ever reported when the root is absent."
+      }
     }
   },
   "fail_closed_rules": {
-    "duplicate_canonical_key": "reject artifact with explicit reason",
+    "duplicate_canonical_key": "fail closed (nonzero exit, no publish)",
     "mismatched_forecast_hour_valid_time_length": "fail closed",
     "valid_time_arithmetic_mismatch": "fail closed",
-    "corrupt_gzip_or_json": "reject artifact with explicit reason",
+    "corrupt_gzip_or_json": "fail closed for required family (nonzero exit, no publish)",
     "wrong_collection_or_model_or_lineage": "fail closed",
     "nonfinite_or_out_of_range_value": "fail closed",
     "temperature_in_supplemental_payload": "fail closed",
-    "silent_gefs_member_count_normalization_across_eras": "fail closed"
+    "silent_gefs_member_count_normalization_across_eras": "fail closed",
+    "missing_selected_station_in_payload": "fail closed",
+    "out_of_window_embedded_cycle": "fail closed",
+    "unproven_required_cycle_gap": "fail closed",
+    "unsupported_rap_root_supplied": "fail closed"
   },
   "gzip": {
     "mtime": 0,

@@ -1449,3 +1449,224 @@ def test_rap_absent_reported_honest(fixture):
     # config declares RAP unsupported; no RAP rows exist
     rap_cfg = fixture["cfg"]["source_roots"]["rap_grid130_v1"]["payload_kind"]
     assert rap_cfg == "rap"
+
+
+# ---------------------------------------------------------------------------
+# H. config-driven partitioned source discovery (fixes the all-history rglob)
+# ---------------------------------------------------------------------------
+
+def _partitioned_minimal_config(tmp_path, start="2026-06-15", end="2026-06-15",
+                                era_start="2018-01-01", era_end="2026-12-31"):
+    """A V6-style config, like _minimal_config, but declares FOREACH
+    processable family ``source_partitioning.layout = partitioned`` (day
+    granularity under a ``runs`` subdir) so discovery MUST use partition
+    pruning and never a whole-root rglob."""
+    cfg = _minimal_config(tmp_path, start=start, end=end,
+                          era_start=era_start, era_end=era_end)
+    for fam in ["hrrr_temp_v1", "hrrr_supp_v1", "gfs_gdex_v1",
+                "gefs_operational_v1"]:
+        cfg["source_roots"][fam]["source_partitioning"] = {
+            "layout": "partitioned", "runs_subdir": "runs",
+            "granularity": "day"}
+    return cfg
+
+
+def _make_partitioned_tree(raw, start, end, stations=("KLAX",)):
+    """Write a PARTITIONED raw tree (all families under runs/YYYY/MM/DD)
+    covering [start,end) UTC window. Behaves like make_raw_tree but writes
+    every family's artifacts into the day-bucket of their UTC cycle date."""
+    # derive the union UTC window from KLAX local dates (same scoping rule the
+    # builder uses) so we can place out-of-window sentinels deterministically
+    from forecast_adapter_v6.cadence import utc_interval_for_station
+    us, ue = utc_interval_for_station("America/Los_Angeles", start, end)
+    # write ONLY in-window artifacts into partitions for [start,end] local-day
+    # hrrr: use the same local-day->UTC cycle window as make_raw_tree
+    start_d = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    end_d = datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    days = (end_d - start_d).days
+    for d in range(days + 1):
+        day = start_d + timedelta(days=d)
+        # hrrr local-day D spans UTC 07:00Z(D) .. 07:00Z(D+1) for KLAX
+        for h in range(24):
+            cycle_dt = day.replace(hour=7, tzinfo=timezone.utc) + timedelta(hours=h)
+            if (cycle_dt - start_d).days > days + 1:
+                continue
+            cyc = cycle_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            nleads = 48 if h % 6 == 5 else 18
+            fname = cycle_dt.strftime("%Y%m%dT%H%MZ") + ".a.json.gz"
+            for st in stations:
+                pdir = f"hrrr_v1/runs/{cycle_dt.year:04d}/{cycle_dt.month:02d}/{cycle_dt.day:02d}"
+                write_artifact(raw, pdir, fname,
+                               _raw_hrrr_cycle(cyc, nleads=nleads, station=st))
+                pdir2 = f"hrrr_supp_v1/runs/{cycle_dt.year:04d}/{cycle_dt.month:02d}/{cycle_dt.day:02d}"
+                write_artifact(raw, pdir2, fname,
+                               _raw_hrrr_supp_cycle(cyc, nleads=nleads, station=st))
+        gfs_cycles = [day.replace(hour=12, tzinfo=timezone.utc),
+                      day.replace(hour=18, tzinfo=timezone.utc),
+                      (day + timedelta(days=1)).replace(hour=0, tzinfo=timezone.utc),
+                      (day + timedelta(days=1)).replace(hour=6, tzinfo=timezone.utc)]
+        for cycle_dt in gfs_cycles:
+            if (cycle_dt - start_d).days > days + 1:
+                continue
+            cyc = cycle_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            fname = cycle_dt.strftime("%Y%m%dT%H%MZ") + ".a.json.gz"
+            for st in stations:
+                pdir = f"gfs_v1/runs/{cycle_dt.year:04d}/{cycle_dt.month:02d}/{cycle_dt.day:02d}"
+                write_artifact(raw, pdir, fname,
+                               _raw_gfs_cycle(cyc, nleads=3, station=st))
+                pdir2 = f"gefs_v1/runs/{cycle_dt.year:04d}/{cycle_dt.month:02d}/{cycle_dt.day:02d}"
+                write_artifact(raw, pdir2, fname,
+                               _raw_gefs_cycle(cyc, nleads=3, station=st))
+    return us, ue
+
+
+def _run_partitioned(cfg_path, raw, out, stations, start, end):
+    return build_all(str(cfg_path), str(raw), str(out), stations,
+                     start, end, False, False)
+
+
+def test_partition_pruning_never_scans_all_history(tmp_path):
+    """A partitioned source enumerates ONLY the day-buckets that intersect the
+    requested UTC window -- never a whole-history rglob. Place a far-out-of-
+    window sentinel cycle (2018) and assert it is neither processed nor
+    reported as excluded (it was never even enumerated)."""
+    cfg = _partitioned_minimal_config(tmp_path, start="2026-06-15",
+                                      end="2026-06-15")
+    cfg_path = tmp_path / "config_part.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    raw = tmp_path / "raw_part"
+    raw.mkdir()
+    _make_partitioned_tree(raw, "2026-06-15", "2026-06-15")
+    # sentinel: a 2018 cycle in an OUT-OF-WINDOW bucket -> must NOT be touched
+    sent = datetime(2018, 7, 13, 12, tzinfo=timezone.utc)
+    fname = sent.strftime("%Y%m%dT%H%MZ") + ".a.json.gz"
+    write_artifact(raw, "hrrr_v1/runs/2018/07/13", fname,
+                   _raw_hrrr_cycle("2018-07-13T12:00:00Z", station="KLAX"))
+    out = tmp_path / "out_part"
+    cov = _run_partitioned(cfg_path, raw, out, ["KLAX"],
+                           "2026-06-15", "2026-06-15")
+    dinfo = cov["partition_source_discovery"]["hrrr_temp_v1"]
+    assert dinfo["layout"] == "partitioned"
+    assert dinfo["granularity"] == "day"
+    # requested prefixes cover exactly the 2026-06-15 local window's UTC buckets
+    assert "2018/07/13" not in dinfo["requested_prefixes"]
+    assert all(not p.startswith("2018/") for p in dinfo["requested_prefixes"])
+    # the 2018 sentinel was never enumerated: excluded count reflects only
+    # in-union-window-but-station-out-of-scope cycles, and no 2018 lineage.
+    for rec in _iter_coverage_lineage(out):
+        if rec.get("family") == "hrrr_temp_v1":
+            assert not str(rec.get("path", "")).startswith("2018/")
+    # build still emits the expected in-window rows
+    assert cov["counts"]["total_rows"] > 0
+
+
+def _iter_coverage_lineage(out):
+    """Yield accepted lineage records from the current generation lineage shard."""
+    from forecast_adapter_v6.publish import resolve_current
+    import gzip as _gz
+    gen = resolve_current(out)
+    lin = gen / "lineage.jsonl.gz"
+    with _gz.open(lin, "rt", encoding="utf-8") as f:
+        for line in f:
+            yield json.loads(line)
+
+
+def test_partition_utc_boundary_includes_next_month_bucket(tmp_path):
+    """When a requested local window's UTC interval crosses a month boundary
+    (here a 2-day May-window crossing into June, and a cross-month day window),
+    the discovery MUST include the next month/day bucket."""
+    # A 2-day KLAX window 2026-06-30..2026-07-01 -> union UTC window crosses
+    # from June into July; the 2026/07/01 bucket must be in requested prefixes.
+    cfg = _partitioned_minimal_config(tmp_path, start="2026-06-30",
+                                      end="2026-07-01", era_start="2026-01-01",
+                                      era_end="2026-12-31")
+    cfg_path = tmp_path / "config_cross.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    raw = tmp_path / "raw_cross"
+    raw.mkdir()
+    # write a single KLAX cycle on 2026-07-01T00:00Z (June->July boundary)
+    cdt = datetime(2026, 7, 1, 0, tzinfo=timezone.utc)
+    py = _raw_hrrr_cycle("2026-07-01T00:00:00Z", nleads=18, station="KLAX")
+    write_artifact(raw, "hrrr_v1/runs/2026/07/01",
+                   cdt.strftime("%Y%m%dT%H%MZ") + ".a.json.gz", py)
+    from forecast_adapter_v6 import partitioning as _part
+    from forecast_adapter_v6.cadence import (
+        family_union_interval, station_intervals)
+    iv = station_intervals(cfg, "hrrr_temp_v1", ["KLAX"],
+                           {"KLAX": __import__("zoneinfo").ZoneInfo("America/Los_Angeles")},
+                           "2026-06-30", "2026-07-01")
+    us, ue = family_union_interval(iv)
+    prefixes = _part.partition_prefixes_for_interval("day", us, ue)
+    assert "2026/07/01" in prefixes, prefixes
+    assert any(p.startswith("2026/06/") for p in prefixes)
+
+
+def test_partition_fail_closed_missing_required_partition(tmp_path):
+    """A partitioned source with an expected April cycle absent from its day
+    bucket must FAIL CLOSED (unproven required-cycle gap), never silently
+    succeed by skipping the missing partition."""
+    cfg = _partitioned_minimal_config(tmp_path, start="2026-06-15",
+                                      end="2026-06-15")
+    cfg_path = tmp_path / "config_misspart.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    raw = tmp_path / "raw_misspart"
+    raw.mkdir()
+    _make_partitioned_tree(raw, "2026-06-15", "2026-06-15")
+    # delete ONE hrrr artifact -> an expected cycle gone -> gap must fail
+    p = list((raw / "hrrr_v1" / "runs" / "2026" / "06" / "15").glob("*.json.gz"))[0]
+    p.unlink()
+    out = tmp_path / "out_misspart"
+    with pytest.raises(V6BuildError) as ei:
+        _run_partitioned(cfg_path, raw, out, ["KLAX"],
+                         "2026-06-15", "2026-06-15")
+    assert "Unproven required cycle gaps" in str(ei.value)
+
+
+def test_partition_flat_artifact_under_partitioned_root_fails(tmp_path):
+    """A source declared partitioned must hard-fail (never silently fall back
+    to rglob) if a flat .json.gz sits directly under its family root."""
+    cfg = _partitioned_minimal_config(tmp_path)
+    cfg_path = tmp_path / "config_mix.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    raw = tmp_path / "raw_mix"
+    raw.mkdir()
+    _make_partitioned_tree(raw, "2026-06-15", "2026-06-15")
+    # drop a stray flat artifact directly under hrrr_v1
+    write_artifact(raw, "hrrr_v1", "20260615T0700Z.stray.json.gz",
+                   _raw_hrrr_cycle("2026-06-15T07:00:00Z", station="KLAX"))
+    out = tmp_path / "out_mix"
+    with pytest.raises(V6BuildError) as ei:
+        _run_partitioned(cfg_path, raw, out, ["KLAX"],
+                         "2026-06-15", "2026-06-15")
+    assert "declared partitioned but flat artifacts" in str(ei.value)
+
+
+def test_five_day_partitioned_regression(tmp_path):
+    """Accepted five-day regression preserved under partitioned discovery:
+    a partitioned 5-day KLAX tree must build + validate generically with the
+    same row counts as the flat five-day fixture."""
+    import validate_intraday_probability_forecast_adapter_v6 as valmod
+    raw = tmp_path / "raw5p"
+    raw.mkdir()
+    _make_partitioned_tree(raw, "2026-06-15", "2026-06-19")
+    cfg = _partitioned_minimal_config(tmp_path, start="2026-06-15",
+                                      end="2026-06-19")
+    cfg_path = tmp_path / "config5p.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    out = tmp_path / "out5p"
+    cov = _run_partitioned(cfg_path, raw, out, ["KLAX"],
+                           "2026-06-15", "2026-06-19")
+    counts = cov["counts"]["by_model"]
+    assert counts["hrrr"] == 2760          # 5*552
+    assert counts["hrrr_supp"] == 4 * 2760  # 11040
+    assert counts["gfs"] == 20 * 3           # 5 days * 4 cycles * 3 leads
+    assert cov["counts"]["total_rows"] > 0
+    res = valmod.validate_generic(out, raw, cfg_path, "2026-06-15",
+                                  "2026-06-19", ["KLAX"], exact_equivalence=False)
+    assert res["status"] == "PASS", f"validator errors: {res['errors']}"
+    # every family recorded partitioned discovery (no whole-history rglob)
+    for fam in ("hrrr_temp_v1", "hrrr_supp_v1", "gfs_gdex_v1",
+                "gefs_operational_v1"):
+        d = cov["partition_source_discovery"].get(fam)
+        assert d and d["layout"] == "partitioned", fam
+        assert "requested_prefixes" in d

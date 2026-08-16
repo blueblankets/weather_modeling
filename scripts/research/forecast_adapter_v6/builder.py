@@ -33,6 +33,12 @@ from .cadence import (
 from .gaps import GapEvidenceSet
 from .inventory import ArtifactInventory
 from .lineage import LineageShardWriter
+from .partitioning import (
+    PartitionConfigError,
+    is_partitioned,
+    partition_prefixes_for_interval,
+    runs_subdir,
+)
 from .payload import (
     build_gefs_rows,
     build_gfs_rows,
@@ -139,6 +145,59 @@ def _repo_relative(ap, raw_rel):
         return raw_rel
 
 
+def _scan_family_artifacts(config, key, cfg_src, root_dir, union_s, union_e,
+                           partition_stats, raw_root):
+    """Yield (ap, raw_rel) artifact paths for one family.
+
+    For a partitioned source, only the YYYY/MM/DD (or YYYY/MM) directories
+    intersecting [union_s, union_e) are enumerated (bounded scan, never a
+    whole-root rglob). A flat source keeps the legacy whole-root rglob.
+    Returns an iterable; never falls back to whole-root rglob for a
+    partitioned source.
+    """
+    refined = is_partitioned(cfg_src)
+    if refined:
+        gran = (cfg_src.get("source_partitioning") or {}).get("granularity", "day")
+        prefixes = partition_prefixes_for_interval(gran, union_s, union_e)
+        partition_stats[key] = {
+            "layout": "partitioned",
+            "granularity": gran,
+            "runs_subdir": runs_subdir(cfg_src),
+            "requested_prefixes": prefixes,
+        }
+        sub = runs_subdir(cfg_src)
+        # Hard-fail if flat artifacts sit directly under the family root: a
+        # partitioned declaration would silently skip them otherwise (never mix
+        # layouts / never silently fall back to whole-root rglob).
+        dangling = [p.name for p in root_dir.iterdir()
+                    if p.is_file() and p.name.endswith(".json.gz")]
+        if dangling:
+            raise PartitionConfigError(
+                f"source declared partitioned but flat artifacts found directly "
+                f"under {root_dir}: {sorted(dangling)[:5]}; refuse to guess layout")
+        for prefix in prefixes:
+            d = root_dir / sub
+            for comp in prefix.split("/"):
+                d = d / comp
+            if not d.is_dir():
+                # absent bucket -> nothing to enumerate here (required-cycle
+                # completeness is enforced by the fail-closed gap check).
+                continue
+            for ap in sorted(d.glob("*.json.gz")):
+                if not ap.is_file():
+                    continue
+                raw_rel = str(ap.resolve().relative_to(
+                    raw_root.resolve())).replace("\\", "/")
+                yield ap, raw_rel
+        return
+    # flat / legacy: preserve exact prior behavior (rglob from the family root)
+    partition_stats[key] = {"layout": "flat"}
+    for ap in sorted(p for p in root_dir.rglob("*.json.gz") if p.is_file()):
+        raw_rel = str(ap.resolve().relative_to(
+            raw_root.resolve())).replace("\\", "/")
+        yield ap, raw_rel
+
+
 def build_inventory(config, raw_root, stations, stations_tz,
                     start_local_date, end_local_date, inventory, lineage_writer):
     """Scan the raw root, classifying artifacts, filling the SQLite inventory.
@@ -150,6 +209,7 @@ def build_inventory(config, raw_root, stations, stations_tz,
     excluded_out_of_window = 0
     required_root_absent = []
     required_families = {}
+    partition_stats = {}
 
     # fail-closed RAP check
     for key, cfg_src in config["source_roots"].items():
@@ -186,31 +246,36 @@ def build_inventory(config, raw_root, stations, stations_tz,
             continue
         intervals = intervals_by_family[key]
         union_s, union_e = family_union_interval(intervals)
-        for ap in sorted(p for p in root_dir.rglob("*.json.gz") if p.is_file()):
-            raw_rel = str(ap.resolve().relative_to(
-                raw_root.resolve())).replace("\\", "/")
-            repo_rel = _repo_relative(ap, raw_rel)
-            cycle = cycle_from_filename(ap)
-            if cycle is None:
-                raise V6BuildError(
-                    f"cannot determine cycle from artifact path: {key} {raw_rel}")
-            if not (union_s is not None and cycle_in_window(cycle, union_s, union_e)
-                    and any(us <= parse_ts(cycle) < ue for _, us, ue in intervals)):
-                # out-of-window (not in scope for any station this request)
-                excluded_out_of_window += 1
-                lineage_writer.write(_lineage(
-                    key, raw_rel, str(ap), ap.stat().st_size, 0, cycle,
-                    "skipped_out_of_window",
-                    "artifact cycle outside requested date window"))
-                continue
-            month = cycle[:7]
-            inventory.add(key, month, raw_rel, repo_rel, ap, cycle)
-            # lineage record streams; the inventory row is the path ledger.
+        try:
+            artifacts = _scan_family_artifacts(
+                config, key, cfg_src, root_dir, union_s, union_e,
+                partition_stats, raw_root)
+            for ap, raw_rel in artifacts:
+                repo_rel = _repo_relative(ap, raw_rel)
+                cycle = cycle_from_filename(ap)
+                if cycle is None:
+                    raise V6BuildError(
+                        f"cannot determine cycle from artifact path: {key} {raw_rel}")
+                if not (union_s is not None and cycle_in_window(cycle, union_s, union_e)
+                        and any(us <= parse_ts(cycle) < ue for _, us, ue in intervals)):
+                    # out-of-window (not in scope for any station this request)
+                    excluded_out_of_window += 1
+                    lineage_writer.write(_lineage(
+                        key, raw_rel, str(ap), ap.stat().st_size, 0, cycle,
+                        "skipped_out_of_window",
+                        "artifact cycle outside requested date window"))
+                    continue
+                month = cycle[:7]
+                inventory.add(key, month, raw_rel, repo_rel, ap, cycle)
+                # lineage record streams; the inventory row is the path ledger.
+        except PartitionConfigError as e:
+            raise V6BuildError(str(e))
     if required_root_absent:
         raise V6BuildError(
             f"Required source root(s) missing: {sorted(required_root_absent)}")
     inventory.commit()
-    return excluded_out_of_window, required_root_absent, required_families
+    return excluded_out_of_window, required_root_absent, required_families, \
+        partition_stats
 
 
 def parse_ts(s):
@@ -599,7 +664,7 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
     # build disk-backed inventory
     inv_path = staging / "artifact_inventory.sqlite"
     inventory = ArtifactInventory(inv_path).open()
-    excluded_out_of_window, _, _ = build_inventory(
+    excluded_out_of_window, _, _, partition_stats = build_inventory(
         config, raw_root, stations, stations_tz, start_local_date,
         end_local_date, inventory, lineage_writer)
 
@@ -698,6 +763,7 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
         "runtime_seconds": round(time.perf_counter() - start_wall, 3),
         "resume": {"was_resume": False, "noop": False},
         "inventory_db_rows": inv_rows,
+        "partition_source_discovery": partition_stats,
     }
     source_manifest = {
         "schema_version": SCHEMA_VERSION,

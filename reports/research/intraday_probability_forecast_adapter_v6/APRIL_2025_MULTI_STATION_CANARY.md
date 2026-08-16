@@ -83,10 +83,26 @@ The VM was stopped after the upload; it was briefly started later only with a
 no-op startup hook to inspect retained evidence and run the bounded independent
 resume/determinism/resource checks. It is not deleted.
 
+The initial recursive upload also left a redundant nested mirror under
+`generation/shards/shards/`. The canonical object set is the 32 objects under
+`generation/shards/model=...`; the nested mirror is not referenced by any
+manifest or validator. The runner now uploads the source `shards` directory to
+`generation/`, which preserves exactly one `generation/shards/model=...` tree
+on future attempts. Existing redundant derived objects were not deleted during
+this audit.
+
+The original build, validator, atomicity, manifests, and hashes above are backed
+by raw GCS artifacts. The later no-op resume, two-build determinism check, and
+sampled FD/RSS probe were run against the retained VM disk, but their raw stdout
+was not uploaded; only this report and the committed reproducible probe preserve
+those follow-up results. Therefore those three follow-up claims are useful
+operational evidence, but not independently durable cloud evidence yet.
+
 ## Remaining limits
 
 - This GO does not authorize a full-history build. That requires a separately
-  approved launch after review of this canary.
+  approved launch after review of this canary and durable capture of the
+  follow-up resume/determinism/resource outputs.
 - Availability timestamps remain configured delay assumptions, not historical
   receipt certification.
 - RAP remains explicitly unsupported and fail-closed.

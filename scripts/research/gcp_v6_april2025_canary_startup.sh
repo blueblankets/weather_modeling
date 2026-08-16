@@ -141,7 +141,7 @@ PY
       fi
       if [ -d "$GEN/shards" ]; then
         gcloud storage cp --recursive "$GEN/shards" \
-          "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/generation/shards" || true
+          "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/generation/" || true
       fi
     fi
     if [ -f "$WORK_DIR/failed_atomicity_probe.json" ]; then

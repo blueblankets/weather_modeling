@@ -38,13 +38,22 @@
       "expected_sha256": "2edb9d810ffc392e92f121a284b18fa85b6e811011a83da82c672230f0c8313f",
       "family_key": "hrrr_temp_v1",
       "evidence_family_key": "hrrr_v1",
+      "expected_target_station": "KLAX",
+      "expected_gcs_generation": "immutable_checkpoint",
+      "expected_gcs_uri_prefix": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-every-cycle-v1/checkpoints/be3897fb5554cab1f31b0c8e35abc31fe2ef076eb9b7aa0626d08d149746bcc7-34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f/hrrr_zarr/runs/",
       "note": "The GCS transfer manifest keys its per-family summary by the raw root_relative name (hrrr_v1). We bind it to the config source family hrrr_temp_v1."
     },
     "hrrr_supp_v1": {
       "path": "hrrr_supp_v1/progress_manifest.json",
       "type": "terminal_gap_inventory",
       "expected_sha256": "b214f750ba4e774d070e2ec6358848b62d5f28a3250f16254e90d6f752d4c546",
-      "family_key": "hrrr_supp_v1"
+      "family_key": "hrrr_supp_v1",
+      "expected_lineage_hashes": {
+        "config_canonical_sha256": "7644baf74a1c9106844e71493d03c51574d6899ff16f678699a3d981a5c1527b",
+        "grid_map_canonical_sha256": "778b0358539f8107f255b7be0e6239255fa4b66cc9443b1ac722762db541676c",
+        "selected_station_catalog_canonical_sha256": "a8e2f177110f8e551e5052428e934e743e50dd39d546ba68bdb2fbda95167d87",
+        "collector_sha256": "97944a73e837868c171dccb11888fe9154bbc60eeb39b2472694f26977827832"
+      }
     }
   },
   "canonical_table": "forecast_records",

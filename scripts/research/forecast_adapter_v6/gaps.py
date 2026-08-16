@@ -27,6 +27,8 @@ fabricate a gap: the cycle stays unproven and the build aborts.
 
 import hashlib
 import json
+import re
+from datetime import timedelta
 
 from .cadence import parse_iso_utc_strict
 
@@ -55,6 +57,7 @@ class GapEvidenceSet:
     """A set of accepted proven gap records keyed by (family, cycle_utc)."""
 
     def __init__(self, config, raw_root):
+        self._full_config = config
         self._config = (config.get("gap_evidence") or {})
         source_roots = (config.get("source_roots") or {})
         self._source_roots = source_roots
@@ -85,7 +88,8 @@ class GapEvidenceSet:
                 raise GapProvenError(
                     f"unsupported gap_evidence type {source_type!r} for "
                     f"family {fam}; no explicit parser exists")
-            accepted = parser(config=self._config, source_roots=self._source_roots,
+            accepted = parser(config=self._full_config,
+                              source_roots=self._source_roots,
                               obj=obj, fam=fam, entry=entry, path_rel=path_rel,
                               sha=sha, raw_root=self._root)
             self._accepted[fam] = {}
@@ -136,6 +140,11 @@ def _parse_immutable_transfer_manifest(config, source_roots, obj, fam, entry,
             f"not match any configured source root. Failing honestly rather "
             f"than fabricating a gap.")
     ev_fam = entry.get("evidence_family_key") or fk
+    expected_station = entry.get("expected_target_station")
+    if not expected_station or obj.get("target_station") != expected_station:
+        raise GapProvenError(
+            f"immutable_transfer_manifest {path_rel}: target_station "
+            f"{obj.get('target_station')!r} != bound {expected_station!r}")
     summary = obj.get("summary", {})
     fam_summary = summary.get(ev_fam)
     if not isinstance(fam_summary, dict):
@@ -150,13 +159,83 @@ def _parse_immutable_transfer_manifest(config, source_roots, obj, fam, entry,
     win = obj.get("observation_window", {}) or {}
     ws = win.get("start_inclusive_utc")
     we = win.get("end_exclusive_utc")
-    out = set()
-    for c in missing:
-        c = str(c)
-        # terminal non-success status: listed in missing_cycles with valid ts
-        if _inside_window(c, ws, we):
-            out.add(c)
-    return out
+    if not ws or not we:
+        raise GapProvenError(
+            f"immutable_transfer_manifest {path_rel}: observation window "
+            "must bind start_inclusive_utc and end_exclusive_utc")
+    start = parse_iso_utc_strict(ws)
+    end = parse_iso_utc_strict(we)
+    cadence = ((config.get("source_cadence") or {}).get(fk) or {}).get(
+        "cadence_hours")
+    if not isinstance(cadence, int) or cadence <= 0:
+        raise GapProvenError(
+            f"immutable_transfer_manifest {path_rel}: missing positive cadence "
+            f"for {fk}")
+    expected_cycles = set()
+    cycle = start
+    while cycle < end:
+        expected_cycles.add(cycle.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        cycle += timedelta(hours=cadence)
+
+    missing_set = {str(c) for c in missing}
+    if len(missing_set) != len(missing) or not missing_set <= expected_cycles:
+        raise GapProvenError(
+            f"immutable_transfer_manifest {path_rel}: missing_cycles are "
+            "duplicated or outside the bound cadence window")
+
+    prefix = entry.get("expected_gcs_uri_prefix")
+    generation = entry.get("expected_gcs_generation")
+    if not prefix or not generation:
+        raise GapProvenError(
+            f"immutable_transfer_manifest {path_rel}: URI prefix and GCS "
+            "generation must be explicitly bound")
+    found_cycles = set()
+    for record in obj.get("records", []):
+        if record.get("source_family_key") != ev_fam:
+            continue
+        cycle_text = str(record.get("model_cycle") or "")
+        if cycle_text in found_cycles or cycle_text not in expected_cycles:
+            raise GapProvenError(
+                f"immutable_transfer_manifest {path_rel}: duplicate or "
+                f"out-of-window record cycle {cycle_text!r}")
+        if record.get("station") != expected_station:
+            raise GapProvenError(
+                f"immutable_transfer_manifest {path_rel}: record station "
+                f"mismatch for {cycle_text}")
+        if record.get("gcs_generation") != generation:
+            raise GapProvenError(
+                f"immutable_transfer_manifest {path_rel}: record generation "
+                f"mismatch for {cycle_text}")
+        uri = str(record.get("exact_gs_uri") or "")
+        if not uri.startswith(prefix):
+            raise GapProvenError(
+                f"immutable_transfer_manifest {path_rel}: record URI is not "
+                f"under the bound checkpoint for {cycle_text}")
+        digest = str(record.get("local_compressed_sha256") or "")
+        if not _is_sha256(digest):
+            raise GapProvenError(
+                f"immutable_transfer_manifest {path_rel}: invalid object hash "
+                f"for {cycle_text}")
+        gcs_size = record.get("gcs_size_bytes")
+        local_size = record.get("local_size_bytes")
+        if not isinstance(gcs_size, int) or gcs_size <= 0 or gcs_size != local_size:
+            raise GapProvenError(
+                f"immutable_transfer_manifest {path_rel}: object size mismatch "
+                f"for {cycle_text}")
+        found_cycles.add(cycle_text)
+
+    if found_cycles & missing_set or found_cycles | missing_set != expected_cycles:
+        raise GapProvenError(
+            f"immutable_transfer_manifest {path_rel}: records + missing cycles "
+            "do not exactly partition the expected cadence window")
+    expected_count = len(expected_cycles)
+    if (fam_summary.get("expected_cycles") != expected_count or
+            fam_summary.get("found_objects_count") != len(found_cycles) or
+            fam_summary.get("missing_cycles_count") != len(missing_set)):
+        raise GapProvenError(
+            f"immutable_transfer_manifest {path_rel}: summary counts do not "
+            "match independently reconstructed inventory")
+    return missing_set
 
 
 def _parse_terminal_gap_inventory(config, source_roots, obj, fam, entry,
@@ -171,26 +250,66 @@ def _parse_terminal_gap_inventory(config, source_roots, obj, fam, entry,
             f"terminal_gap_inventory {path_rel}: family_key {fk!r} does not "
             f"match any configured source root. Failing honestly.")
     lineage = obj.get("exact_lineage_hashes", {}) or {}
-    for key in ("collector_sha256", "config_canonical_sha256",
-                "grid_map_canonical_sha256",
-                "selected_station_catalog_canonical_sha256"):
-        if not lineage.get(key):
+    expected_lineage = entry.get("expected_lineage_hashes") or {}
+    required_lineage = ("collector_sha256", "config_canonical_sha256",
+                        "grid_map_canonical_sha256",
+                        "selected_station_catalog_canonical_sha256")
+    for key in required_lineage:
+        expected_value = expected_lineage.get(key)
+        if not _is_sha256(str(expected_value or "")):
             raise GapProvenError(
-                f"terminal_gap_inventory {path_rel}: missing lineage identity "
-                f"field {key}; cannot prove a gap using un-identifiable "
-                f"evidence. Failing honestly.")
+                f"terminal_gap_inventory {path_rel}: config does not bind "
+                f"expected lineage field {key}")
+        if lineage.get(key) != expected_value:
+            raise GapProvenError(
+                f"terminal_gap_inventory {path_rel}: lineage {key} does not "
+                "match the configured immutable identity")
     failed = obj.get("failed_cycles_utc", [])
     if not isinstance(failed, list):
         raise GapProvenError(
             f"terminal_gap_inventory {path_rel}: failed_cycles_utc not a list")
+    expected_cycles = [str(c) for c in obj.get("expected_cycles_utc", [])]
+    if len(set(expected_cycles)) != len(expected_cycles):
+        raise GapProvenError(
+            f"terminal_gap_inventory {path_rel}: duplicate expected cycles")
+    expected_count = obj.get("expected_cycles")
+    if expected_count != len(expected_cycles):
+        raise GapProvenError(
+            f"terminal_gap_inventory {path_rel}: expected cycle count mismatch")
+    failed_set = {str(c) for c in failed}
+    if len(failed_set) != len(failed) or not failed_set <= set(expected_cycles):
+        raise GapProvenError(
+            f"terminal_gap_inventory {path_rel}: failed cycles are duplicated "
+            "or absent from expected_cycles_utc")
+    for count_field, list_field in (
+            ("failed_cycles", "failed_cycles_utc"),
+            ("pending_cycles", "pending_cycles_utc")):
+        if obj.get(count_field) != len(obj.get(list_field, [])):
+            raise GapProvenError(
+                f"terminal_gap_inventory {path_rel}: {count_field} does not "
+                f"match {list_field}")
+    if (obj.get("ok_cycles", 0) + obj.get("failed_cycles", 0) +
+            obj.get("pending_cycles", 0) != expected_count):
+        raise GapProvenError(
+            f"terminal_gap_inventory {path_rel}: terminal status counts do "
+            "not partition expected cycles")
+    grouped = obj.get("failure_reasons_grouped_by_status") or {}
+    grouped_total = sum(v for v in grouped.values() if isinstance(v, int))
+    if failed_set and grouped_total < len(failed_set):
+        raise GapProvenError(
+            f"terminal_gap_inventory {path_rel}: no complete recognized "
+            "non-success status accounting")
     req_s = obj.get("requested_start_utc")
     req_e = obj.get("requested_end_utc")
     out = set()
-    for c in failed:
-        c = str(c)
+    for c in failed_set:
         # recognized terminal non-success status: listed in failed_cycles_utc
         if _inside_window(c, req_s, req_e):
             out.add(c)
+    if out != failed_set:
+        raise GapProvenError(
+            f"terminal_gap_inventory {path_rel}: failed cycle outside requested "
+            "window")
     return out
 
 
@@ -214,3 +333,7 @@ def _inside_window(cycle, ws, we):
         return True
     except ValueError:
         return False
+
+
+def _is_sha256(value):
+    return bool(re.fullmatch(r"[0-9a-f]{64}", value))

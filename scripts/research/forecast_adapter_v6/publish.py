@@ -119,7 +119,7 @@ def new_generation_dirs(output, config_hash, start_local_date, end_local_date):
     if gen.exists():
         # same-scope rebuild within the same second: force uniqueness
         gen_id = gen_id_for(config_hash, start_local_date, end_local_date,
-                            datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ.ffff"))
+                            datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ.%f"))
         gen = out / GENERATIONS_DIR / gen_id
     return gen_id, gen
 

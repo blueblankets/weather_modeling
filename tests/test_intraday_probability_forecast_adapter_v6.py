@@ -24,6 +24,7 @@ These tests import the V6 builder package. The independent validator
 """
 
 import gzip
+import hashlib
 import io
 import json
 import shutil
@@ -59,6 +60,18 @@ def active_shard(out, rel):
     return root / rel
 
 
+def rewrite_csv_gzip(path, rows, fieldnames):
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as gz:
+        text = io.TextIOWrapper(gz, encoding="utf-8", newline="")
+        writer = csv.DictWriter(text, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+        text.flush()
+        text.detach()
+    path.write_bytes(buf.getvalue())
+
+
 # ---------------------------------------------------------------------------
 # synthetic payload builders (match the raw collector schema)
 # ---------------------------------------------------------------------------
@@ -71,7 +84,7 @@ def gz_json_bytes(obj):
 
 
 def _hh_hash(s):
-    return (s + "00000000000000000000000000000000000000000000000000000000")[:64]
+    return hashlib.sha256(s.encode("ascii")).hexdigest()
 
 
 def _raw_hrrr_cycle(cycle, nleads=18, temp_val=70.0, station="KLAX"):
@@ -606,6 +619,7 @@ def test_bounded_resources_36_months(tmp_path):
     from forecast_adapter_v6.cadence import (
         iter_range_cycles, utc_interval_for_station,
     )
+    import validate_intraday_probability_forecast_adapter_v6 as valmod
 
     # declare the era wide enough to authorize 2026-06 .. 2029-05
     cfg = _minimal_config(tmp_path, start="2026-06-01", end="2029-05-31",
@@ -673,6 +687,10 @@ def test_bounded_resources_36_months(tmp_path):
     assert len(cov["counts"]["by_month"]) >= 36, cov["counts"]["by_month"]
     # no 'too many open files' implicit: the run completed with bounded writers
     assert cov["peak_open_shards"] <= 4
+    validation = valmod.validate_generic(
+        out, raw, cfg_path, "2026-06-01", "2029-05-31", ["KLAX"])
+    assert validation["status"] == "PASS", validation["errors"]
+    assert validation["checks"]["expected_cycle_completeness_ran"] is True
 
 
 def test_outside_availability_fails(tmp_path):
@@ -888,6 +906,83 @@ def test_generic_validation_one_station_range(tmp_path):
         out, raw, cfg_path, "2026-06-15", "2026-06-15", stations,
         exact_equivalence=False)
     assert res["status"] == "PASS", f"validator errors: {res['errors']}"
+
+
+def test_generic_validator_rejects_coordinated_cycle_omission(fixture):
+    """A producer cannot omit a complete model cycle and refresh all output
+    manifest hashes/counts to make the generic validator accept it."""
+    import validate_intraday_probability_forecast_adapter_v6 as valmod
+
+    out = fixture["out"]
+    cov = _run(fixture, out=out)
+    gen = resolve_current(out)
+    rel = next(r for r in cov["shards"] if r.startswith("model=hrrr/"))
+    shard = gen / "shards" / rel
+    with gzip.open(shard, "rt", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        fieldnames = reader.fieldnames
+        rows = list(reader)
+    omitted_cycle = rows[0]["cycle_utc"]
+    retained = [row for row in rows if row["cycle_utc"] != omitted_cycle]
+    removed = len(rows) - len(retained)
+    assert removed > 0
+    rewrite_csv_gzip(shard, retained, fieldnames)
+
+    cov_path = gen / "coverage_manifest.json"
+    cov = json.loads(cov_path.read_text(encoding="utf-8"))
+    cov["shards"][rel]["sha256"] = raw_file_sha256(shard)
+    cov["shards"][rel]["size_bytes"] = shard.stat().st_size
+    cov["shards"][rel]["rows"] -= removed
+    cov["counts"]["total_rows"] -= removed
+    cov["counts"]["by_model"]["hrrr"] -= removed
+    cov_path.write_text(json.dumps(cov, indent=2) + "\n", encoding="utf-8")
+    source_path = gen / "source_manifest.json"
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    source["output_shards"][rel] = {
+        "size_bytes": shard.stat().st_size, "rows": len(retained)}
+    source_path.write_text(json.dumps(source, indent=2) + "\n", encoding="utf-8")
+
+    result = valmod.validate_generic(
+        out, fixture["raw"], fixture["cfg_path"], "2026-06-15",
+        "2026-06-15", ["KLAX"])
+    assert result["status"] == "FAIL"
+    assert any("incomplete expected-cycle coverage" in error or
+               "row completeness mismatch" in error
+               for error in result["errors"])
+
+
+def test_generic_validator_rejects_refreshed_fake_provenance(fixture):
+    """Nonempty hashes are insufficient: row provenance must match the
+    independently rehashed source artifact and accepted lineage record."""
+    import validate_intraday_probability_forecast_adapter_v6 as valmod
+
+    out = fixture["out"]
+    cov = _run(fixture, out=out)
+    gen = resolve_current(out)
+    rel = next(iter(cov["shards"]))
+    shard = gen / "shards" / rel
+    with gzip.open(shard, "rt", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        fieldnames = reader.fieldnames
+        rows = list(reader)
+    rows[0]["source_config_canonical_sha256"] = "f" * 64
+    rewrite_csv_gzip(shard, rows, fieldnames)
+    cov_path = gen / "coverage_manifest.json"
+    cov = json.loads(cov_path.read_text(encoding="utf-8"))
+    cov["shards"][rel]["sha256"] = raw_file_sha256(shard)
+    cov["shards"][rel]["size_bytes"] = shard.stat().st_size
+    cov_path.write_text(json.dumps(cov, indent=2) + "\n", encoding="utf-8")
+    source_path = gen / "source_manifest.json"
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    source["output_shards"][rel]["size_bytes"] = shard.stat().st_size
+    source_path.write_text(json.dumps(source, indent=2) + "\n", encoding="utf-8")
+
+    result = valmod.validate_generic(
+        out, fixture["raw"], fixture["cfg_path"], "2026-06-15",
+        "2026-06-15", ["KLAX"])
+    assert result["status"] == "FAIL"
+    assert any("source_config_canonical_sha256 mismatch" in error
+               for error in result["errors"])
 
 
 # ---------------------------------------------------------------------------
@@ -1131,6 +1226,17 @@ def test_proven_gap_accepted(fixture, tmp_path):
     lineage identity), mapped to the config family via family_key."""
     # write a real terminal_gap_inventory evidence doc
     ev_file = tmp_path / "evidence.json"
+    cycles = [
+        (datetime(2026, 6, 15, 7, tzinfo=timezone.utc) + timedelta(hours=i))
+        .strftime("%Y-%m-%dT%H:%M:%SZ")
+        for i in range(24)
+    ]
+    lineage_hashes = {
+        "config_canonical_sha256": "a" * 64,
+        "grid_map_canonical_sha256": "b" * 64,
+        "selected_station_catalog_canonical_sha256": "c" * 64,
+        "collector_sha256": "d" * 64,
+    }
     ev = {
         "schema_version": 1,
         "requested_start_utc": "2026-06-15T07:00:00Z",
@@ -1138,13 +1244,12 @@ def test_proven_gap_accepted(fixture, tmp_path):
         "expected_cycles": 24,
         "ok_cycles": 23,
         "failed_cycles": 1,
+        "pending_cycles": 0,
+        "expected_cycles_utc": cycles,
         "failed_cycles_utc": ["2026-06-15T07:00:00Z"],
-        "exact_lineage_hashes": {
-            "config_canonical_sha256": "a" * 64,
-            "grid_map_canonical_sha256": "b" * 64,
-            "selected_station_catalog_canonical_sha256": "c" * 64,
-            "collector_sha256": "d" * 64,
-        },
+        "pending_cycles_utc": [],
+        "failure_reasons_grouped_by_status": {"source_not_listed": 1},
+        "exact_lineage_hashes": lineage_hashes,
     }
     ev_file.write_text(json.dumps(ev), encoding="utf-8")
     ev_sha = raw_file_sha256(ev_file)
@@ -1160,6 +1265,7 @@ def test_proven_gap_accepted(fixture, tmp_path):
             "type": "terminal_gap_inventory",
             "expected_sha256": ev_sha,
             "family_key": "hrrr_temp_v1",
+            "expected_lineage_hashes": lineage_hashes,
         }
     }
     shutil.copy(ev_file, fixture["raw"] / ev_file.name)
@@ -1170,6 +1276,13 @@ def test_proven_gap_accepted(fixture, tmp_path):
             if g["family"] == "hrrr_temp_v1" and g["cycle_utc"] == "2026-06-15T07:00:00Z"]
     assert hgap and hgap[0]["status"] == "missing_cycle"
     assert hgap[0]["evidence_type"] == "terminal_gap_inventory"
+
+    cfg["gap_evidence"]["hrrr_temp_v1"]["expected_lineage_hashes"][
+        "collector_sha256"] = "e" * 64
+    fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
+    with pytest.raises(Exception) as exc:
+        _run(fixture)
+    assert "lineage collector_sha256" in str(exc.value)
 
 
 def test_gap_evidence_hash_mismatch_fails(fixture, tmp_path):
@@ -1194,6 +1307,7 @@ def test_gap_evidence_hash_mismatch_fails(fixture, tmp_path):
             "path": ev_file.name, "type": "terminal_gap_inventory",
             "expected_sha256": "0" * 64,
             "family_key": "hrrr_temp_v1",
+            "expected_lineage_hashes": ev["exact_lineage_hashes"],
         }
     }
     shutil.copy(ev_file, fixture["raw"] / ev_file.name)
@@ -1273,7 +1387,13 @@ def test_resume_refuses_on_evidence_mutation(fixture, tmp_path):
     _run(fixture)
     # write a bound evidence file AFTER the build, then mutate it
     ev_file = tmp_path / "evidence.json"
-    ev = {"schema_version": 1, "failed_cycles_utc": [],
+    ev = {"schema_version": 1,
+          "requested_start_utc": "2026-06-15T07:00:00Z",
+          "requested_end_utc": "2026-06-15T07:00:00Z",
+          "expected_cycles": 0, "ok_cycles": 0, "failed_cycles": 0,
+          "pending_cycles": 0, "expected_cycles_utc": [],
+          "failed_cycles_utc": [], "pending_cycles_utc": [],
+          "failure_reasons_grouped_by_status": {},
           "exact_lineage_hashes": {
               "collector_sha256": "d" * 64, "config_canonical_sha256": "a" * 64,
               "grid_map_canonical_sha256": "b" * 64,
@@ -1285,7 +1405,8 @@ def test_resume_refuses_on_evidence_mutation(fixture, tmp_path):
     cfg["gap_evidence"] = {
         "hrrr_temp_v1": {
             "path": ev_file.name, "type": "terminal_gap_inventory",
-            "expected_sha256": ev_sha, "family_key": "hrrr_temp_v1"}}
+            "expected_sha256": ev_sha, "family_key": "hrrr_temp_v1",
+            "expected_lineage_hashes": ev["exact_lineage_hashes"]}}
     shutil.copy(ev_file, fixture["raw"] / ev_file.name)
     fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
     _expect_fail(lambda: _run(fixture, resume=True), "lineage fingerprint")

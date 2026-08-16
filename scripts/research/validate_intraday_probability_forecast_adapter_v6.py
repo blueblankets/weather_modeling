@@ -590,23 +590,28 @@ def _validate_resume(gen, cov, output, raw_root, cfg_path, errors,
         errors.append(f"resume subprocess failed rc={proc.returncode}: "
                       f"{(proc.stderr or '')[-1500:]}")
         return
-    gen2, cov2, _ = _resolve_gen(output)
-    if cov2 is None:
-        errors.append("post-resume coverage missing")
+    # Resume now returns its verification report on stdout and does NOT persist
+    # any rewrite into the immutable generation, so we read the report from the
+    # subprocess output.
+    report = None
+    try:
+        report = json.loads(proc.stdout)
+    except Exception as e:
+        errors.append(f"resume subprocess stdout unparseable: {e}")
         return
-    rc = cov2.get("resume", {})
+    rc = report.get("resume", {})
     if rc.get("noop") is not True:
         errors.append(f"resume not no-op: {rc}")
     if rc.get("artifacts_processed", -1) != 0:
         errors.append(f"resume processed {rc.get('artifacts_processed')}")
     if rc.get("shards_rewritten", -1) != 0:
         errors.append(f"resume rewrote {rc.get('shards_rewritten')} shards")
-    if cov2.get("bytes_read_payload", -1) != 0:
+    if report.get("bytes_read_payload", -1) != 0:
         errors.append("resume payload bytes != 0")
-    if cov2.get("bytes_verification", 0) <= 0:
+    if report.get("bytes_verification", 0) <= 0:
         errors.append("resume verification(rehash) bytes must be nonzero")
     for rel, (h, m) in pre.items():
-        p = gen2 / "shards" / rel
+        p = gen / "shards" / rel
         if not p.is_file():
             errors.append(f"resume lost shard {rel}")
             continue

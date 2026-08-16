@@ -1,124 +1,23 @@
 {
   "schema_version": 6,
-  "component": "intraday_probability_forecast_adapter_v6",
-  "acceptance_scope": "scalable_canonical_forecast_adapter_only",
   "status": "PASS",
-  "go_no_go": "GO",
-  "go_means": "Scalable adapter mechanics only: streaming bounded-memory build, deterministic shards, idempotent resume, manifest-bound lineage, fail-closed validation, and exact semantic equivalence to the accepted V4 bounded output. NOT a statement about full historical coverage, model quality, or trading alpha.",
-  "builder": {
-    "script": "scripts/research/build_intraday_probability_forecast_adapter_v6.py",
-    "program_raw_sha256": "d09f9ec9b6bc4d96ae9076090d6fe418b2529568c61230eced4b992d6f032226"
-  },
-  "config": {
-    "path": "configs/intraday_probability_forecast_adapter_v6.json",
-    "config_canonical_sha256": "8de646e5653aa41256fa9c477f7fd8f18523529d0ee766ec4e0ebfa4b9874a42"
-  },
-  "command_fresh_build": ".venv\\Scripts\\python.exe scripts/research/build_intraday_probability_forecast_adapter_v6.py",
-  "command_resume": ".venv\\Scripts\\python.exe scripts/research/build_intraday_probability_forecast_adapter_v6.py --resume",
-  "command_validator": ".venv\\Scripts\\python.exe scripts/research/validate_intraday_probability_forecast_adapter_v6.py",
-  "command_tests": ".venv\\Scripts\\python.exe -m pytest tests/test_intraday_probability_forecast_adapter_v6.py -v",
-  "command_ruff": ".venv\\Scripts\\python.exe -m ruff check scripts/research/build_intraday_probability_forecast_adapter_v6.py scripts/research/validate_intraday_probability_forecast_adapter_v6.py tests/test_intraday_probability_forecast_adapter_v6.py",
-  "bounded_reference": {
-    "raw_root": "data/raw/intraday_probability_source_adapter_v4/integration_smoke",
-    "accepted_canonical": "data/processed/intraday_probability_source_adapter_v4/integration_smoke/forecast_records.csv.gz",
-    "accepted_validator": "reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json"
-  },
-  "row_counts": {
-    "expected_total": 24500,
-    "actual_total": 24500,
-    "hrrr_temperature": 2724,
-    "hrrr_supplemental": 10896,
+  "bounded_expected_rows": 24500,
+  "bounded_actual_rows": 24500,
+  "model_counts": {
+    "gefs": 10540,
     "gfs": 340,
-    "gefs": 10540
+    "hrrr": 2724,
+    "hrrr_supp": 10896
   },
-  "by_variable": {
-    "temperature_2m": 13604,
-    "dewpoint_2m": 2724,
-    "u_wind_10m": 2724,
-    "v_wind_10m": 2724,
-    "total_cloud_cover": 2724
+  "stream_rows": 24500,
+  "checks": {
+    "lineage_bound": true,
+    "streaming_row_validation_ran": true,
+    "exact_v4_equivalence_ran": true,
+    "immediate_resume_noop_ran": true,
+    "one_day_scope_ran": true,
+    "determinism_ran": true
   },
-  "gefs_members_in_era": 31,
-  "gefs_member_identity_preserved": true,
-  "shards": {
-    "count": 4,
-    "partition_scheme": "model/station/year-month",
-    "deterministic_gzip_mtime": 0,
-    "files": {
-      "model=gefs/station=KLAX/2026-06/forecast_2026-06.csv.gz": {
-        "rows": 10540, "size_bytes": 98431,
-        "sha256": "2b55c9275be4d75575d9ad336a2c8c2babdd85a4e46c6ccca6a0917d4cbab999"
-      },
-      "model=gfs/station=KLAX/2026-06/forecast_2026-06.csv.gz": {
-        "rows": 340, "size_bytes": 6746,
-        "sha256": "473e00270a5757165fbb5503d5a4830e9deb7ff9f57fc609e17b774fe48ae765"
-      },
-      "model=hrrr/station=KLAX/2026-06/forecast_2026-06.csv.gz": {
-        "rows": 2724, "size_bytes": 45726,
-        "sha256": "5af9ead8f04761057541484fe14e4c1735cb584d50b5d347e9e5adfb1d74cb26"
-      },
-      "model=hrrr_supp/station=KLAX/2026-06/forecast_2026-06.csv.gz": {
-        "rows": 10896, "size_bytes": 135993,
-        "sha256": "5a81b752eb2c4dd7502d89ea7418bbef833316982e3919856f6f1152cc311e8b"
-      }
-    }
-  },
-  "bytes": {
-    "input_read_fresh_build": 4638613,
-    "output_written_fresh_build": 286896
-  },
-  "runtime_seconds": {
-    "fresh_build": 1.934
-  },
-  "coverage": {
-    "hrrr_temp": {"expected_cycles": 120, "accepted_gaps": [
-      "2026-06-17T23:00:00Z", "2026-06-19T23:00:00Z"]},
-    "hrrr_supp": {"expected_cycles": 120, "accepted_gaps": [
-      "2026-06-17T23:00:00Z", "2026-06-19T23:00:00Z"]},
-    "gfs": {"expected_cycles": 20, "accepted_gaps": []},
-    "gefs": {"expected_cycles": 20, "accepted_gaps": []},
-    "rap_grid130": {"status": "not_supplied", "explicit": true, "imputed": false}
-  },
-  "equivalence_result": {
-    "row_set_equal_to_accepted_v4": true,
-    "column_sets_equal": true,
-    "mismatched_fields": 0,
-    "duplicate_canonical_keys": 0,
-    "missing_in_accepted": 0,
-    "missing_in_v6": 0
-  },
-  "resume_result": {
-    "noop": true,
-    "artifacts_processed": 0,
-    "shards_rewritten": 0,
-    "input_bytes_read": 0,
-    "output_bytes_written": 0,
-    "shard_hashes_preserved": true,
-    "shard_mtimes_preserved": true
-  },
-  "validation": {
-    "status": "PASS",
-    "error_count": 0,
-    "errors": []
-  },
-  "tests": {
-    "pytest": {"collected": 10, "passed": 10, "failed": 0},
-    "expected_invariants_covered": [
-      "duplicate_key",
-      "changed_artifact_bytes",
-      "mismatched_valid_time_lead",
-      "gefs_member_substitution",
-      "cross_grid_identity",
-      "config_program_lineage_mismatch",
-      "corrupted_gzip",
-      "resume_mutation"
-    ]
-  },
-  "limitations": [
-    "Bounded smoke only: KLAX, 2026-06-15..2026-06-19. Not a full historical run.",
-    "Current archives are cycle-known but NOT historical-receipt-certified; availability_certified=false throughout and configured delay assumptions are kept separate from certified timestamps.",
-    "ACIS/ASOS label/observation tables are out of scope for this FORECAST adapter (V4 full adapter also produced observation_records and daily_labels; V6 owns forecast_records only).",
-    "Optional RAP Grid-130 is explicit not_supplied here; its payload_kind is recorded as not implemented in the V6 bounded scope and would require a dedicated reader.",
-    "GO means scalable adapter mechanics only, not full historical coverage, model quality, or trading alpha."
-  ]
+  "error_count": 0,
+  "errors": []
 }

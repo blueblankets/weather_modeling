@@ -40,7 +40,8 @@ from forecast_adapter_v6.builder import V6BuildError, build_all  # noqa: E402
 
 from forecast_adapter_v6.schema import raw_file_sha256  # noqa: E402
 
-from forecast_adapter_v6.publish import generation_shard_root  # noqa: E402
+from forecast_adapter_v6.publish import (  # noqa: E402
+    generation_shard_root, resolve_current)
 
 REAL_CATALOG = "configs/intraday_data_foundation_v1_stations.txt"
 PROD_CONFIG = ROOT / "configs/intraday_probability_forecast_adapter_v6.json"
@@ -179,6 +180,116 @@ def _raw_gefs_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX",
             "grid_lon": -118.5,
             "temperature_2m_f_by_member": by_member,
         }],
+    }
+
+
+def _stations_field(station_locs):
+    """Build the `stations` list for a payload carrying multiple stations.
+
+    station_locs: list of (station, grid_x, grid_y, grid_lat, grid_lon).
+    """
+    out = []
+    for st, gx, gy, glat, glon in station_locs:
+        out.append({"station": st, "grid_x": gx, "grid_y": gy,
+                    "grid_lat": glat, "grid_lon": glon})
+    return out
+
+
+def _raw_hrrr_multi(cycle, nleads=18, station_locs=(("KLAX", 260, 433, 33.94, -118.4),
+                                                    ("KNYC", 500, 700, 40.7, -74.0))):
+    base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    fh = list(range(1, nleads + 1))
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
+    stations = []
+    for st, gx, gy, glat, glon in station_locs:
+        stations.append({"station": st, "grid_x": gx, "grid_y": gy,
+                         "grid_lat": glat, "grid_lon": glon,
+                         "temperature_2m_f": [70.0] * nleads})
+    return {
+        "model_cycle_utc": cycle, "model_key": "hrrr_conus",
+        "collection_id": "hrrr_zarr_every_cycle_v1",
+        "config_canonical_sha256": _hh_hash("cfg_hrrr_temp"),
+        "collector_sha256": _hh_hash("col_hrrr_temp"),
+        "grid_map_canonical_sha256": _hh_hash("grid_hrrr"),
+        "forecast_hours": fh, "forecast_length": nleads,
+        "forecast_valid_times_utc": vt, "schema_version": 1, "stations": stations,
+    }
+
+
+def _raw_hrrr_supp_multi(cycle, nleads=18,
+                         station_locs=(("KLAX", 260, 433, 33.94, -118.4),
+                                       ("KNYC", 500, 700, 40.7, -74.0))):
+    base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    fh = list(range(1, nleads + 1))
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
+    stations = []
+    for st, gx, gy, glat, glon in station_locs:
+        stations.append({"station": st, "grid_x": gx, "grid_y": gy,
+                         "grid_lat": glat, "grid_lon": glon,
+                         "dewpoint_2m_f": [60.0] * nleads,
+                         "u_wind_10m_ms": [60.0] * nleads,
+                         "v_wind_10m_ms": [60.0] * nleads,
+                         "total_cloud_cover_pct": [60.0] * nleads})
+    return {
+        "model_cycle_utc": cycle, "model_key": "hrrr_conus",
+        "collection_id": "hrrr_zarr_supplemental_variables_v1",
+        "config_canonical_sha256": _hh_hash("cfg_hrrr_supp"),
+        "collector_sha256": _hh_hash("col_hrrr_supp"),
+        "grid_map_canonical_sha256": _hh_hash("grid_hrrr"),
+        "forecast_hours": fh, "forecast_length": nleads,
+        "forecast_valid_times_utc": vt, "schema_version": 1,
+        "source_variables": ["dewpoint_2m", "u_wind_10m", "v_wind_10m",
+                             "total_cloud_cover"],
+        "variable_names": ["dewpoint_2m", "u_wind_10m", "v_wind_10m",
+                           "total_cloud_cover"],
+        "stations": stations,
+    }
+
+
+def _raw_gfs_multi(cycle, nleads=3,
+                   station_locs=(("KLAX", 16, 55, 34.0, -118.5),
+                                 ("KNYC", 60, 22, 40.7, -74.0))):
+    base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    fh = [0, 3, 6][:nleads]
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
+    stations = []
+    for st, gx, gy, glat, glon in station_locs:
+        stations.append({"station": st, "grid_lon_index_in_subset": gx,
+                         "grid_lat_index_in_subset": gy, "grid_lat": glat,
+                         "grid_lon": glon, "temperature_2m_f": [70.0] * nleads})
+    return {
+        "model_cycle_utc": cycle, "model_key": "gfs_025",
+        "collection_id": "gfs_gdex_every_cycle_v1",
+        "config_canonical_sha256": _hh_hash("cfg_gfs"),
+        "collector_sha256": _hh_hash("col_gfs"),
+        "station_catalog_canonical_sha256": _hh_hash("cat_gfs"),
+        "forecast_hours": fh, "forecast_length": nleads,
+        "forecast_valid_times_utc": vt, "schema_version": 1, "stations": stations,
+    }
+
+
+def _raw_gefs_multi(cycle, nleads=3, generation="gefs_v12",
+                    station_locs=(("KLAX", 81123, 34.0, -118.5),
+                                  ("KNYC", 90234, 40.7, -74.0)),
+                    members=("c00", "p01")):
+    base = datetime.strptime(cycle, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    fh = [0, 3, 6][:nleads]
+    vt = [(base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ") for h in fh]
+    by_member = {m: [70.0 + i] * nleads for i, m in enumerate(members)}
+    stations = []
+    for st, gidx, glat, glon in station_locs:
+        stations.append({"station": st, "grid_index": gidx, "grid_lat": glat,
+                         "grid_lon": glon,
+                         "temperature_2m_f_by_member": dict(by_member)})
+    return {
+        "model_cycle_utc": cycle, "model_key": "gefs_operational",
+        "collection_id": "gefs_operational_every_cycle_v1",
+        "config_canonical_sha256": _hh_hash("cfg_gefs"),
+        "collector_sha256": _hh_hash("col_gefs"),
+        "station_catalog_canonical_sha256": _hh_hash("cat_gefs"),
+        "model_generation": generation, "member_count": len(members),
+        "members": list(members), "forecast_hours": fh, "forecast_length": nleads,
+        "forecast_valid_times_utc": vt, "schema_version": 1, "stations": stations,
     }
 
 
@@ -653,6 +764,132 @@ def test_outside_availability_cli_nonzero_exit(tmp_path):
     assert not (out / "CURRENT").is_file()
 
 
+def _write_multi_tree(raw, stations, start, end, nleads_h=4, nleads_g=2,
+                      gefs_members=("c00", "p01")):
+    """Write a multi-station raw tree (both stations in every payload) for the
+    requested inclusive local dates, for all four processable families.
+
+    The tree covers the REQUESTED UTC UNION across all stations' timezones, so
+    every in-scope cycle for every selected station exists (otherwise the
+    required-gap check fails closed)."""
+    from forecast_adapter_v6.cadence import utc_interval_for_station
+    tz_by = {"KLAX": "America/Los_Angeles", "KNYC": "America/New_York"}
+    intervals = []
+    for s in stations:
+        tzname = tz_by.get(s, "America/Los_Angeles")
+        us, ue = utc_interval_for_station(tzname, start, end)
+        intervals.append((us, ue))
+    union_start = min(us for us, _ in intervals)
+    union_end = max(ue for _, ue in intervals)
+
+    locs = tuple((s, (260 if s == "KLAX" else 500),
+                  (433 if s == "KLAX" else 700),
+                  (33.94 if s == "KLAX" else 40.7),
+                  (-118.4 if s == "KLAX" else -74.0)) for s in stations)
+    gfs_locs = tuple((s, (16 if s == "KLAX" else 60),
+                      (55 if s == "KLAX" else 22),
+                      (34.0 if s == "KLAX" else 40.7),
+                      (-118.5 if s == "KLAX" else -74.0)) for s in stations)
+    gefs_locs = tuple((s, (81123 if s == "KLAX" else 90234),
+                       (34.0 if s == "KLAX" else 40.7),
+                       (-118.5 if s == "KLAX" else -74.0)) for s in stations)
+    # hourly cycles across the union window
+    cyc_dt = union_start
+    while cyc_dt < union_end:
+        cyc = cyc_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        h = cyc_dt.hour
+        nleads = nleads_h if h % 6 != 5 else 48
+        fname = cyc_dt.strftime("%Y%m%dT%H%MZ") + ".m.json.gz"
+        write_artifact(raw, "hrrr_v1", fname,
+                       _raw_hrrr_multi(cyc, nleads=nleads, station_locs=locs))
+        pdir = (f"hrrr_supp_v1/runs/{cyc_dt.year:04d}/{cyc_dt.month:02d}/"
+                f"{cyc_dt.day:02d}")
+        write_artifact(raw, pdir, fname,
+                       _raw_hrrr_supp_multi(cyc, nleads=nleads, station_locs=locs))
+        cyc_dt = cyc_dt + timedelta(hours=1)
+    # 6-hourly GFS/GEFS on the epoch grid across the union window
+    gfs_dt = union_start
+    import datetime as _dt
+    # snap to the 00/06/12/18 grid
+    grid = _dt.datetime(gfs_dt.year, gfs_dt.month, gfs_dt.day,
+                        ((gfs_dt.hour // 6) * 6), tzinfo=timezone.utc)
+    while grid < union_end:
+        cyc = grid.strftime("%Y-%m-%dT%H:%M:%SZ")
+        fname = grid.strftime("%Y%m%dT%H%MZ") + ".m.json.gz"
+        write_artifact(raw, "gfs_v1", fname,
+                       _raw_gfs_multi(cyc, nleads=nleads_g, station_locs=gfs_locs))
+        write_artifact(raw, "gefs_v1", fname,
+                       _raw_gefs_multi(cyc, nleads=nleads_g,
+                                       station_locs=gefs_locs,
+                                       members=gefs_members))
+        grid = grid + timedelta(hours=6)
+
+
+def test_generic_validation_two_timezones_two_ranges(tmp_path):
+    """Defect #9: the independent GENERIC validator passes over two stations in
+    two timezones (KLAX America/Los_Angeles, KNYC America/New_York) across a
+    two-day range, deriving expectations itself (no KLAX/June hardcoding)."""
+    from forecast_adapter_v6.publish import read_current_manifest
+    import validate_intraday_probability_forecast_adapter_v6 as valmod
+
+    stations = ["KLAX", "KNYC"]
+    raw = tmp_path / "raw2tz"
+    raw.mkdir()
+    _write_multi_tree(raw, stations, "2026-06-15", "2026-06-16")
+    cfg = _minimal_config(tmp_path, start="2026-06-15", end="2026-06-16")
+    cfg["station_timezones"] = {"KLAX": "America/Los_Angeles",
+                                "KNYC": "America/New_York"}
+    cfg_path = tmp_path / "config2tz.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    out = tmp_path / "out2tz"
+
+    # black-box builder
+    import subprocess as _sp
+    cmd = [sys.executable, str(ROOT / "scripts/research"
+                               / "build_intraday_probability_forecast_adapter_v6.py"),
+           "--config", str(cfg_path), "--raw-root", str(raw),
+           "--output", str(out), "--stations", "KLAX,KNYC",
+           "--start-local-date", "2026-06-15", "--end-local-date", "2026-06-16"]
+    proc = _sp.run(cmd, capture_output=True, text=True, timeout=900)
+    assert proc.returncode == 0, f"2-tz build failed: {proc.stderr}"
+    cov = read_current_manifest(out)
+    assert cov["counts"]["total_rows"] > 0
+
+    # run the INDEPENDENT generic validator (stdlib-only) on it
+    res = valmod.validate_generic(
+        out, raw, cfg_path, "2026-06-15", "2026-06-16", stations,
+        exact_equivalence=False)
+    assert res["status"] == "PASS", f"validator errors: {res['errors']}"
+    assert res["generic_expected_families"] == 4
+    assert res["stream_rows"] > 0
+
+
+def test_generic_validation_one_station_range(tmp_path):
+    """Defect #9: the generic validator passes on a single-day KLAX range too
+    (a different range than the 5-day canonical), proving range-genericity."""
+    import validate_intraday_probability_forecast_adapter_v6 as valmod
+    stations = ["KLAX"]
+    raw = tmp_path / "raw1d"
+    raw.mkdir()
+    _write_multi_tree(raw, stations, "2026-06-15", "2026-06-15")
+    cfg = _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15")
+    cfg_path = tmp_path / "config1d.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    out = tmp_path / "out1d"
+    import subprocess as _sp
+    cmd = [sys.executable, str(ROOT / "scripts/research"
+                               / "build_intraday_probability_forecast_adapter_v6.py"),
+           "--config", str(cfg_path), "--raw-root", str(raw),
+           "--output", str(out), "--stations", "KLAX",
+           "--start-local-date", "2026-06-15", "--end-local-date", "2026-06-15"]
+    proc = _sp.run(cmd, capture_output=True, text=True, timeout=900)
+    assert proc.returncode == 0, f"1-day build failed: {proc.stderr}"
+    res = valmod.validate_generic(
+        out, raw, cfg_path, "2026-06-15", "2026-06-15", stations,
+        exact_equivalence=False)
+    assert res["status"] == "PASS", f"validator errors: {res['errors']}"
+
+
 # ---------------------------------------------------------------------------
 # C. fail closed
 # ---------------------------------------------------------------------------
@@ -766,22 +1003,80 @@ def test_valid_time_mismatch_fails_closed(fixture):
 
 
 def test_fail_closed_does_not_publish(fixture):
-    """On fail-closed the final shards/manifests must NOT be replaced and a
-    failure report must record it."""
+    """Defect #6: on fail-closed the accepted generation's shard/manifest/
+    pointer bytes and mtimes must be byte-for-byte unchanged, and a failure
+    report must record it."""
     # First a clean build.
     out = fixture["out"]
     cov = _run(fixture, out=out)
+    gen = resolve_current(out)
+    assert gen is not None
+    gen_id = gen.name
+    cur_path = out / "CURRENT"
+    cur_before = cur_path.read_bytes()
+    cur_mtime = cur_path.stat().st_mtime
+    cm_path = gen / "coverage_manifest.json"
+    cm_before = cm_path.read_bytes()
+    cm_mtime = cm_path.stat().st_mtime
     shard_before = {
-        rel: raw_file_sha256(active_shard(out, rel)) for rel in cov["shards"]}
-    # Corrupt a source, rebuild into the SAME output -> must fail + not clobber.
+        rel: (raw_file_sha256(active_shard(out, rel)),
+              active_shard(out, rel).stat().st_mtime)
+        for rel in cov["shards"]}
+    # Corrupt a source, rebuild into the SAME output -> must fail + not clobber
+    # the accepted generation (bytes AND mtimes unchanged).
     p = list((fixture["raw"] / "gfs_v1").glob("*.json.gz"))[0]
     payload = json.load(gzip.open(p, "rt"))
     payload["model_key"] = "gfs_wrong"
     p.write_bytes(gz_json_bytes(payload))
     with pytest.raises(V6BuildError):
         _run(fixture, out=out)
-    for rel, sha in shard_before.items():
-        assert raw_file_sha256(active_shard(out, rel)) == sha
+    for rel, (sha, m) in shard_before.items():
+        ap = active_shard(out, rel)
+        assert raw_file_sha256(ap) == sha
+        assert ap.stat().st_mtime == m
+    # CURRENT pointer + manifest bytes/mtimes untouched, still points at the
+    # accepted generation
+    assert cur_path.read_bytes() == cur_before
+    assert cur_path.stat().st_mtime == cur_mtime
+    assert cm_path.read_bytes() == cm_before
+    assert cm_path.stat().st_mtime == cm_mtime
+    assert resolve_current(out).name == gen_id
+
+
+def test_successful_narrower_rescope_not_expose_stale(fixture, tmp_path):
+    """Defect #6: a successful narrower rescope publishes a NEW generation and
+    flips CURRENT to it; the stale priors from the wider generation are NOT
+    exposed through CURRENT (shards of the active gen only cover the narrower
+    scope)."""
+    raw = tmp_path / "rawn5"
+    raw.mkdir()
+    make_raw_tree(raw, "2026-06-15", "2026-06-19")  # 5-day raw root
+    cfg = _minimal_config(tmp_path, start="2026-06-15", end="2026-06-19")
+    cfg_path = tmp_path / "config5.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    out = tmp_path / "out5"
+    # build the full 5-day scope
+    cov5 = build_all(str(cfg_path), str(raw), str(out), ["KLAX"],
+                     "2026-06-15", "2026-06-19", False, False)
+    gen5 = resolve_current(out).name
+    assert cov5["start_local_date"] == "2026-06-15"
+    assert cov5["end_local_date"] == "2026-06-19"
+    # now a narrower 1-day rescope into the same output
+    cov1 = build_all(str(cfg_path), str(raw), str(out), ["KLAX"],
+                     "2026-06-15", "2026-06-15", False, False)
+    gen1 = resolve_current(out).name
+    assert gen1 != gen5, "narrower rescope must publish a NEW generation"
+    assert cov1["start_local_date"] == "2026-06-15"
+    assert cov1["end_local_date"] == "2026-06-15"
+    # active generation shards must NOT contain stale 06-16..06-19 rows
+    from zoneinfo import ZoneInfo
+    from forecast_adapter_v6.stations import local_date_of_cycle
+    tz = ZoneInfo("America/Los_Angeles")
+    for rel in cov1["shards"]:
+        full = active_shard(out, rel)
+        with gzip.open(full, "rt", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                assert local_date_of_cycle(r["cycle_utc"], tz) == "2026-06-15"
 
 
 def test_missing_required_root_fails_closed(fixture):

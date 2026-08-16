@@ -3,12 +3,20 @@
 Processes one year-month partition at a time. At any moment at most the
 selected stations' current-month writers are open (bounded by |models present
 this month| x |selected stations|), independent of total month count. Duplicate
-detection is scoped to the current partition. Per-artifact lineage streams to
-deterministic JSONL.gz shards so the input ledger never accumulates in RAM.
+detection is scoped to the current partition. The artifact ledger lives in a
+disk-backed SQLite inventory (not a whole-range in-memory dict), and expected
+cycles are generated month-at-a-time from source cadence + availability bounds.
+Per-artifact lineage streams to deterministic JSONL.gz shards so the input
+ledger never accumulates in RAM.
 
-Fail-closed: any corrupt/mismatched/duplicate/unproven-gap error raises
-V6BuildError, which the CLI turns into a nonzero exit, removes the staging
-tree, never publishes final manifests, and writes a separate failure_report.
+Publication is dataset-level atomic: a fully-built immutable generation is
+materialized under ``output/generations/<gen_id>/`` and the ``CURRENT`` pointer
+is flipped only after the generation is complete and hashed. A failed build
+never touches the current generation.
+
+Fail-closed: any corrupt/mismatched/duplicate/unproven-gap/outside-availability
+error raises V6BuildError, which the CLI turns into a nonzero exit, removes the
+staging tree, never publishes, and writes a separate failure_report.
 """
 
 import json
@@ -17,7 +25,14 @@ import shutil
 import time
 from pathlib import Path
 
+from .cadence import (
+    family_union_interval,
+    iter_range_cycles,
+    station_intervals,
+    stations_for_cycle,
+)
 from .gaps import GapEvidenceSet
+from .inventory import ArtifactInventory
 from .lineage import LineageShardWriter
 from .payload import (
     build_gefs_rows,
@@ -26,15 +41,19 @@ from .payload import (
     build_hrrr_temp_rows,
     canonical_key,
 )
+from .publish import (
+    new_generation_dirs,
+    publish_generation,
+    read_current_manifest,
+    resolve_current,
+)
 from .schema import (
     object_sha256,
     raw_file_sha256,
     raw_file_sha256_count,
-    write_json_atomic,
 )
 from .shards import MonthRecorder
 from .stations import (
-    build_station_cycle_windows,
     cycle_from_filename,
     load_station_catalog,
     station_timezone_map,
@@ -79,6 +98,7 @@ def build_lineage(config, cfg_path, stations, catalog_abs, catalog_hash,
         "raw_root": str(raw_root),
         "gap_evidence_sha256s": dict(sorted(gap_hashes.items())),
         "source_identity_canonical_sha256": object_sha256(src_identity),
+        "source_cadence": config.get("source_cadence", {}),
     }
 
 
@@ -92,6 +112,7 @@ def source_identity(config):
             "canonical_model": cfg["canonical_model"],
             "required": cfg.get("required", False),
             "payload_kind": cfg["payload_kind"],
+            "availability": cfg.get("availability", {}),
         }
     return out
 
@@ -104,79 +125,131 @@ def resolve_catalog_path(config, cfg_path):
     p = Path(raw)
     if p.is_absolute() and p.is_file():
         return p
-    # relative to repo root (config lives in configs/, root is 2 up)
-    cand = program_root() / raw
-    return cand
+    return program_root() / raw
 
 
 # ---------------------------------------------------------------------------
-# artifact iteration (streamed, no full input list in RAM)
+# artifact scanning -> disk-backed SQLite inventory (no whole-range RAM)
 # ---------------------------------------------------------------------------
-
-class ArtifactScan:
-    """Iterate artifacts per family in sorted path order.
-
-    Derives each artifact's embedded cycle from its filename where possible and
-    computes whether it is in scope (cycle in the family/station union window).
-    Yields (family_key, cfg_src, artifact Path|None, rel|None, cycle|None,
-    in_scope). For missing roots, yields with artifact None.
-    """
-
-    def __init__(self, config, raw_root, stations, stations_tz,
-                 start_local_date, end_local_date):
-        self.config = config
-        self.raw_root = raw_root
-        self.stations = stations
-        self.stations_tz = stations_tz
-        self.start = start_local_date
-        self.end = end_local_date
-        self.station_in_scope = {}
-        for st in stations:
-            self.station_in_scope[st] = build_station_cycle_windows(
-                config, st, stations_tz, start_local_date, end_local_date)
-        self.union_in_scope = {}
-        for fam in config.get("expected_cycle_windows", {}):
-            cycs = set()
-            for st in stations:
-                cycs |= self.station_in_scope[st].get(fam, set())
-            self.union_in_scope[fam] = cycs
-
-    def in_scope_stations_for(self, family, cycle):
-        out = []
-        for st in self.stations:
-            if cycle and cycle in self.station_in_scope[st].get(family, set()):
-                out.append(st)
-        return out
-
-    def iterartifacts(self):
-        for key, cfg in self.config["source_roots"].items():
-            root_dir = self.raw_root / cfg["root_relative"]
-            if not root_dir.is_dir():
-                yield key, cfg, None, None, None, None, False
-                continue
-            for ap in sorted(p for p in root_dir.rglob("*.json.gz")
-                             if p.is_file()):
-                raw_rel = str(ap.resolve().relative_to(
-                    self.raw_root.resolve())).replace("\\", "/")
-                repo_rel = _repo_relative(ap, raw_rel)
-                cycle = cycle_from_filename(ap)
-                in_scope = False
-                if cycle is not None:
-                    in_scope = cycle in self.union_in_scope.get(key, set())
-                yield key, cfg, ap, raw_rel, repo_rel, cycle, in_scope
-
 
 def _repo_relative(ap, raw_rel):
-    """Repo-root-relative path (used for the stored source_artifact_path col).
-
-    Falls back to raw-root-relative when the artifact lives outside the repo
-    (e.g. temp fixtures), matching the accepted V4 row semantics.
-    """
     root = program_root()
     try:
         return str(ap.resolve().relative_to(root.resolve())).replace("\\", "/")
     except ValueError:
         return raw_rel
+
+
+def build_inventory(config, raw_root, stations, stations_tz,
+                    start_local_date, end_local_date, inventory, lineage_writer):
+    """Scan the raw root, classifying artifacts, filling the SQLite inventory.
+
+    Also validates availability for every required family (fail-closed on
+    outside-era requests) and hard-fails on any RAP root supplied.
+    Returns (excluded_out_of_window, required_root_absent, required_families).
+    """
+    excluded_out_of_window = 0
+    required_root_absent = []
+    required_families = {}
+
+    # fail-closed RAP check
+    for key, cfg_src in config["source_roots"].items():
+        if cfg_src["payload_kind"] == "rap":
+            root_dir = raw_root / cfg_src["root_relative"]
+            if root_dir.exists():
+                raise V6BuildError(
+                    f"RAP root supplied at {root_dir} but RAP Grid-130 reader "
+                    f"is unsupported/deferred in V6; refusing to run.")
+
+    # Precompute per-family station UTC intervals (validates availability era)
+    # for PROCESSABLE families only (payload_kind has a builder). RAP is
+    # unsupported/deferred and excluded here (its root existence is a hard fail
+    # above); it therefore never contributes expected cycles or gap checks.
+    intervals_by_family = {}
+    for key, cfg_src in config["source_roots"].items():
+        if cfg_src["payload_kind"] not in PAYLOAD_BUILDERS:
+            continue
+        try:
+            iv = station_intervals(config, key, stations, stations_tz,
+                                   start_local_date, end_local_date)
+        except ValueError as e:
+            raise V6BuildError(f"availability check failed for {key}: {e}")
+        intervals_by_family[key] = iv
+        required_families[key] = cfg_src.get("required", False)
+
+    for key, cfg_src in config["source_roots"].items():
+        if cfg_src["payload_kind"] not in PAYLOAD_BUILDERS:
+            continue
+        root_dir = raw_root / cfg_src["root_relative"]
+        if not root_dir.is_dir():
+            if cfg_src.get("required", False):
+                required_root_absent.append(cfg_src["root_relative"])
+            continue
+        intervals = intervals_by_family[key]
+        union_s, union_e = family_union_interval(intervals)
+        for ap in sorted(p for p in root_dir.rglob("*.json.gz") if p.is_file()):
+            raw_rel = str(ap.resolve().relative_to(
+                raw_root.resolve())).replace("\\", "/")
+            repo_rel = _repo_relative(ap, raw_rel)
+            cycle = cycle_from_filename(ap)
+            if cycle is None:
+                raise V6BuildError(
+                    f"cannot determine cycle from artifact path: {key} {raw_rel}")
+            if not (union_s is not None and cycle_in_window(cycle, union_s, union_e)
+                    and any(us <= parse_ts(cycle) < ue for _, us, ue in intervals)):
+                # out-of-window (not in scope for any station this request)
+                excluded_out_of_window += 1
+                lineage_writer.write(_lineage(
+                    key, raw_rel, str(ap), ap.stat().st_size, 0, cycle,
+                    "skipped_out_of_window",
+                    "artifact cycle outside requested date window"))
+                continue
+            month = cycle[:7]
+            inventory.add(key, month, raw_rel, repo_rel, ap, cycle)
+            # lineage record streams; the inventory row is the path ledger.
+    if required_root_absent:
+        raise V6BuildError(
+            f"Required source root(s) missing: {sorted(required_root_absent)}")
+    inventory.commit()
+    return excluded_out_of_window, required_root_absent, required_families
+
+
+def parse_ts(s):
+    from .cadence import parse_iso_utc_strict
+    return parse_iso_utc_strict(s)
+
+
+def cycle_in_window(cycle, us, ue):
+    dt = parse_ts(cycle)
+    return us <= dt < ue
+
+
+# ---------------------------------------------------------------------------
+# month-at-a-time in-scope cycle derivation
+# ---------------------------------------------------------------------------
+
+def month_scope_sets(config, stations, stations_tz, start_local_date,
+                     end_local_date, month):
+    """Return ({family: set(cycles in month, union across stations)},
+    {family: {station: set(cycles)}}) for ONE month, bounded to that month.
+
+    Does not materialize whole-range station cycle sets.
+    """
+    union_scope = {}
+    station_scope = {}
+    from .stations import iter_station_month_in_scope
+    for family in config["source_roots"]:
+        if config["source_roots"][family]["payload_kind"] not in PAYLOAD_BUILDERS:
+            continue
+        union_scope[family] = set()
+        station_scope[family] = {}
+        for st in stations:
+            s = set(iter_station_month_in_scope(
+                config, family, st, stations_tz, start_local_date,
+                end_local_date, month))
+            station_scope[family][st] = s
+            union_scope[family] |= s
+    return union_scope, station_scope
 
 
 # ---------------------------------------------------------------------------
@@ -187,10 +260,12 @@ class MonthProcessor:
     """Processes all in-scope artifacts of one year-month into one recorder,
     with partition-scoped duplicate detection and lineage streaming."""
 
-    def __init__(self, month, scan, gap_evidence, lineage_writer, staging_dir,
-                 counts, accepted_by_family, gefs_era):
+    def __init__(self, month, union_scope, station_scope, gap_evidence,
+                 lineage_writer, staging_dir, counts, accepted_by_family,
+                 gefs_era):
         self.month = month
-        self.scan = scan
+        self.union_scope = union_scope
+        self.station_scope = station_scope
         self.gap_evidence = gap_evidence
         self.lineage_writer = lineage_writer
         self.staging_dir = staging_dir
@@ -198,37 +273,29 @@ class MonthProcessor:
         self.accepted_by_family = accepted_by_family
         self.gefs_era = gefs_era
         self.recorder = MonthRecorder(str(staging_dir), month)
-        # partition-scoped duplicate detection for THIS month only
         self.seen_keys = set()
         self.duplicate_count = 0
 
-    def handle_artifact(self, key, cfg_src, ap, rel, repo_rel, cycle, in_scope):
+    def handle_artifact(self, key, cfg_src, ap, rel, repo_rel, cycle):
         payload_kind = cfg_src["payload_kind"]
         builder = PAYLOAD_BUILDERS.get(payload_kind)
         if builder is None:
-            # unsupported payload_kind (e.g. rap) should already have hard-failed
             raise V6BuildError(
                 f"unsupported payload_kind {payload_kind!r} in family {key}")
 
         if ap is None:
-            # missing root handled by caller (gap accounting / required check)
             return
 
         size = ap.stat().st_size
 
-        if not in_scope:
-            # Out-of-window artifact (filename gives a cycle outside the
-            # requested local-date window). Skip before hashing/decompression.
+        union = self.union_scope.get(key, set())
+        if not (cycle and cycle in union):
+            # Out-of-window for this month -> skip (already excluded during scan,
+            # but guard for safety).
             self.lineage_writer.write(_lineage(
-                key, rel, str(ap), size, "", cycle, "skipped_out_of_window",
+                key, rel, str(ap), size, 0, cycle, "skipped_out_of_window",
                 "artifact cycle outside requested date window", month=self.month))
             return
-
-        if cycle is None:
-            # Cannot determine cycle from filename -> must read payload to
-            # verify embedded cycle. If embedded cycle is out-of-window we
-            # fail closed (see below).
-            pass
 
         payload_bytes, n = _read_bytes(ap)
         artifact_sha = raw_file_sha256(ap)
@@ -249,8 +316,8 @@ class MonthProcessor:
             raise V6BuildError(
                 f"artifact cycle/path mismatch {key}: {rel}: filename cycle "
                 f"{cycle} != embedded {embedded}")
-        # embedded cycle must equal the filename cycle exactly; enforce scope.
-        expected_col = cfg_src.get("raw_collection_id") or cfg_src["collection_id"]
+        expected_col = (cfg_src.get("raw_collection_id")
+                        or cfg_src["collection_id"])
         actual_col = parsed.get("collection_id", "")
         if actual_col != expected_col:
             raise V6BuildError(
@@ -263,28 +330,29 @@ class MonthProcessor:
                 f"wrong_model_key for required family {key}: {rel}: got "
                 f"{actual_key!r} expected {expected_key!r}")
 
-        # In-scope requires the embedded cycle to be in the union window;
-        # out-of-window embedded cycle is fail-closed.
-        if embedded not in self.scan.union_in_scope.get(key, set()):
+        # embedded cycle must be in the month's union scope (fail-closed)
+        if embedded not in union:
             raise V6BuildError(
                 f"out_of_window_embedded_cycle for {key}: {rel}: embedded "
                 f"cycle {embedded} outside requested date window")
 
-        in_scope_stations = self.scan.in_scope_stations_for(key, embedded)
+        in_scope_stations = []
+        for st in self.station_scope.get(key, {}):
+            if embedded in self.station_scope[key][st]:
+                in_scope_stations.append(st)
         if not in_scope_stations:
-            # Not in scope for any selected station -> skip (already filtered)
             self.lineage_writer.write(_lineage(
                 key, rel, str(ap), size, n, embedded, "skipped_no_in_scope_station",
-                "", month=self.month, stations_count=len(parsed.get("stations", []))))
+                "", month=self.month,
+                stations_count=len(parsed.get("stations", []))))
             return
 
-        builder = PAYLOAD_BUILDERS[payload_kind]
         emitted_stations = []
-        for station in self.scan.stations:
-            if station not in in_scope_stations:
-                continue
+        for station in in_scope_stations:
+            gefs_stats = None
+            if payload_kind == "gefs":
+                gefs_stats = _fresh_gefs_stats()
             try:
-                gefs_stats = _fresh_gefs_stats() if payload_kind == "gefs" else None
                 rows = builder(parsed, cfg_src, station, repo_rel, artifact_sha,
                                gefs_stats)
             except ValueError as e:
@@ -312,12 +380,9 @@ class MonthProcessor:
                     f"{key} {rel}")
             emitted_stations.append(station)
 
-        # accepted_by_family updates only after EVERY in-scope station emitted.
         self.accepted_by_family.setdefault(key, {})
         self.accepted_by_family[key].setdefault(embedded, set()).update(
             emitted_stations)
-
-        # per-artifact lineage record
         self.lineage_writer.write(_lineage(
             key, rel, str(ap), size, n, embedded, "accepted", "",
             month=self.month, stations_emitted=sorted(emitted_stations),
@@ -391,25 +456,38 @@ def _parse_payload(payload_bytes):
 
 
 # ---------------------------------------------------------------------------
-# gap accounting + fail-closed required-gap check
+# gap accounting + fail-closed required-gap check (streaming per family)
 # ---------------------------------------------------------------------------
 
-def check_gaps(config, scan, accepted_by_family, gap_evidence):
+def check_gaps(config, stations, stations_tz, start_local_date, end_local_date,
+               accepted_by_family, gap_evidence):
     """Verify every required in-scope family/cycle is either emitted or proven
     by gap evidence. Unknown gaps must fail.
 
-    Returns (accepted_gaps, missing_unproven).
-    """
+    Expected cycles are iterated per family (streaming, not a whole-range set),
+    using the cadence + per-station UTC intervals. Returns
+    (accepted_gaps, missing_unproven)."""
     accepted_gaps = []
     missing_unproven = []
-    for key, win in config.get("expected_cycle_windows", {}).items():
-        cfg_src = config["source_roots"][key]
-        for cycle in sorted(scan.union_in_scope.get(key, set())):
+    for key, cfg_src in config["source_roots"].items():
+        if not cfg_src.get("required", False):
+            continue
+        if cfg_src["payload_kind"] not in PAYLOAD_BUILDERS:
+            continue
+        cadence = config.get("source_cadence", {}).get(key, {})
+        cad = int(cadence.get("cadence_hours"))
+        intervals = station_intervals(config, key, stations, stations_tz,
+                                      start_local_date, end_local_date)
+        union_s, union_e = family_union_interval(intervals)
+        if union_s is None:
+            continue
+        for cycle in iter_range_cycles(cad, union_s, union_e):
+            req_stations = stations_for_cycle(cycle, intervals)
+            if not req_stations:
+                continue
             emitted = accepted_by_family.get(key, {}).get(cycle, set())
-            in_scope_stations = set(scan.in_scope_stations_for(key, cycle))
-            if emitted == in_scope_stations and in_scope_stations:
-                continue  # fully accepted
-            # missing cycle for required family -> needs exact evidence
+            if emitted == set(req_stations):
+                continue
             ev = gap_evidence.accept_if_proven(key, cycle)
             if ev:
                 accepted_gaps.append({
@@ -419,11 +497,11 @@ def check_gaps(config, scan, accepted_by_family, gap_evidence):
                     "evidence_type": ev["source_type"],
                 })
                 continue
-            if cfg_src.get("required", False):
-                missing_unproven.append({
-                    "family": key, "cycle_utc": cycle,
-                    "reason": "required cycle missing and not proven by any "
-                              "termledger/gap-inventory/transfer manifest"})
+            missing_unproven.append({
+                "family": key, "cycle_utc": cycle,
+                "reason": "required cycle missing and not proven by any "
+                          "immutable transfer manifest or terminal gap "
+                          "inventory"})
     return accepted_gaps, missing_unproven
 
 
@@ -443,15 +521,12 @@ def build_all(config_path, raw_root, output, stations, start_local_date,
     out_root.mkdir(parents=True, exist_ok=True)
     start_wall = time.perf_counter()
 
-    # station catalog binding
     catalog_abs = resolve_catalog_path(config, cfg_p)
     catalog_stations, catalog_hash = load_station_catalog(catalog_abs)
     stations = [s.strip().upper() for s in stations if s.strip()]
     validate_station_selection(stations, catalog_stations)
-
     stations_tz = station_timezone_map(config)
 
-    # gap evidence (bound hashes)
     gap_evidence = GapEvidenceSet(config, raw_root).load_all()
 
     src_identity = source_identity(config)
@@ -460,39 +535,39 @@ def build_all(config_path, raw_root, output, stations, start_local_date,
                              end_local_date, gap_evidence.evidence_hashes,
                              src_identity)
 
-    coverage_path = out_root / "coverage_manifest.json"
-    prior_coverage = None
-    if coverage_path.is_file():
-        try:
-            prior_coverage = json.loads(coverage_path.read_text(encoding="utf-8"))
-        except Exception as e:
-            raise V6BuildError(f"coverage_manifest.json unparseable: {e}")
+    prior = read_current_manifest(out_root)
 
-    if resume and prior_coverage is None:
+    if resume and prior is None:
         raise V6BuildError(
-            "--resume requested but no prior coverage_manifest.json exists at "
+            "--resume requested but no CURRENT generation exists at "
             "the output path; refusing to resume into an unverified state.")
 
-    if resume and prior_coverage is not None:
-        if prior_coverage.get("lineage", {}) != lineage0:
+    if resume and prior is not None:
+        if prior.get("lineage", {}) != lineage0:
             raise V6BuildError(
                 "Refusing to resume: lineage fingerprint differs from the "
                 "prior run (config/program/station/date/source-root/evidence).")
-        if prior_coverage.get("source_identity", {}) != src_identity:
+        if prior.get("source_identity", {}) != src_identity:
             raise V6BuildError("Refusing to resume: source root identity differs.")
 
-    # staging namespace (never mutate final shards until success)
+    # staging namespace (never mutate final generation until success)
     staging = out_root / ".staging"
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True, exist_ok=True)
 
     try:
+        if resume and prior is not None:
+            return _complete_resume(config, cfg_p, raw_root, out_root,
+                                    staging, stations, stations_tz,
+                                    start_local_date, end_local_date,
+                                    verbose, start_wall, prior,
+                                    gap_evidence, src_identity, lineage0,
+                                    catalog_hash)
         return _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root,
                           out_root, staging, stations, stations_tz,
-                          start_local_date, end_local_date, resume,
-                          verbose, start_wall, prior_coverage,
-                          gap_evidence, src_identity, lineage0)
+                          start_local_date, end_local_date, verbose,
+                          start_wall, gap_evidence, src_identity, lineage0)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)
         raise
@@ -500,27 +575,8 @@ def build_all(config_path, raw_root, output, stations, start_local_date,
 
 def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
                staging, stations, stations_tz, start_local_date,
-               end_local_date, resume, verbose, start_wall, prior_coverage,
-               gap_evidence, src_identity, lineage0):
-    if prior_coverage is not None and resume:
-        return _complete_resume(config, cfg_p, raw_root, out_root, staging,
-                                stations, start_local_date, end_local_date,
-                                verbose, start_wall, prior_coverage,
-                                gap_evidence, src_identity, lineage0)
-
-    scan = ArtifactScan(config, raw_root, stations, stations_tz,
-                        start_local_date, end_local_date)
-
-    # hard-fail on any RAP root supplied (RAP unsupported/deferred)
-    for key, cfg_src in config["source_roots"].items():
-        if cfg_src["payload_kind"] == "rap":
-            root_dir = raw_root / cfg_src["root_relative"]
-            if root_dir.exists():
-                raise V6BuildError(
-                    f"RAP root supplied at {root_dir} but RAP Grid-130 reader "
-                    f"is unsupported/deferred in V6; refusing to run.")
-
-    # group in-scope artifacts by month so we process one month at a time.
+               end_local_date, verbose, start_wall, gap_evidence,
+               src_identity, lineage0):
     counts = {
         "total": 0, "by_model": {}, "by_month": {},
         "by_variable": {}, "by_model_station_month": {}, "by_member_era": {},
@@ -532,73 +588,59 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
     processed_payloads = 0
     payload_bytes = 0
     verification_bytes = 0
-    excluded_out_of_window = 0
     total_duplicates = 0
 
     lineage_filename = "lineage.jsonl.gz"
     lineage_writer = LineageShardWriter(str(staging), lineage_filename)
 
-    # Build month -> artifacts map AMONG IN-SCOPE, plus track required roots.
-    from collections import defaultdict
-    artifacts_by_month = defaultdict(list)
-    required_root_absent = []
-    for key, cfg_src, ap, rel, repo_rel, cycle, in_scope in scan.iterartifacts():
-        if ap is None:
-            if cfg_src.get("required", False):
-                required_root_absent.append(cfg_src["root_relative"])
-            continue
-        if cycle is None:
-            # No cycle can be derived from the path -> cannot scope, cannot
-            # verify path/cycle match. Fail closed rather than guess.
-            raise V6BuildError(
-                f"cannot determine cycle from artifact path: {key} {rel}")
-        if not in_scope:
-            excluded_out_of_window += 1
-            lineage_writer.write(_lineage(
-                key, rel, str(ap), ap.stat().st_size, 0, cycle,
-                "skipped_out_of_window",
-                "artifact cycle outside requested date window"))
-            continue
-        month = cycle[:7]
-        artifacts_by_month[month].append((key, rel, repo_rel, ap))
+    # build disk-backed inventory
+    inv_path = staging / "artifact_inventory.sqlite"
+    inventory = ArtifactInventory(inv_path).open()
+    excluded_out_of_window, _, _ = build_inventory(
+        config, raw_root, stations, stations_tz, start_local_date,
+        end_local_date, inventory, lineage_writer)
 
-    if required_root_absent:
-        raise V6BuildError(
-            f"Required source root(s) missing: {sorted(required_root_absent)}")
+    # process one month at a time
+    family_union_iv = {}
+    for family in config["source_roots"]:
+        iv = station_intervals(config, family, stations, stations_tz,
+                               start_local_date, end_local_date)
+        family_union_iv[family] = iv
+    months = inventory.months()
+    fam_order = {k: i for i, k in enumerate(config["source_roots"])}
+    inv_rows = inventory.total_rows()
 
-    # process months in ascending order
-    for month in sorted(artifacts_by_month):
-        proc = MonthProcessor(month, scan, gap_evidence, lineage_writer,
-                              staging, counts, accepted_by_family, gefs_era)
-        artifacts = artifacts_by_month[month]
-        # sort within month by family order then path (deterministic)
-        fam_order = {k: i for i, k in enumerate(config["source_roots"])}
-        artifacts.sort(key=lambda t: (fam_order[t[0]], t[3]))
-        for key, rel, repo_rel, ap in artifacts:
+    for month in months:
+        union_scope, station_scope = month_scope_sets(
+            config, stations, stations_tz, start_local_date, end_local_date,
+            month)
+        proc = MonthProcessor(month, union_scope, station_scope, gap_evidence,
+                              lineage_writer, staging, counts,
+                              accepted_by_family, gefs_era)
+        artifacts = list(inventory.artifacts_for_month(month))
+        artifacts.sort(key=lambda t: (fam_order[t[0]], t[2]))
+        for key, rel, repo_rel, ap, cycle in artifacts:
             cfg_src = config["source_roots"][key]
-            # compute in_scope for this specific artifact
-            cycle = cycle_from_filename(ap)
-            in_scope = cycle in scan.union_in_scope.get(key, set())
-            proc.handle_artifact(key, cfg_src, ap, rel, repo_rel, cycle, in_scope)
+            proc.handle_artifact(key, cfg_src, ap, rel, repo_rel, cycle)
             processed_payloads += 1
             payload_bytes += ap.stat().st_size
         proc.commit()
-        verification_bytes += 0
         total_duplicates += proc.duplicate_count
-        # promiscuated counts of written shards are tracked via recorder result
         peak_open_shards = max(peak_open_shards, proc.peak_open_shards)
         peak_keys = max(peak_keys, proc.peak_in_memory_keys)
+    inventory.close()
 
-    # finish lineage shard
     lineage_rel, lineage_sha, lineage_size = lineage_writer.finish()
 
     # ---- gap check (fail-closed) -----------------------------------
     accepted_gaps, missing_unproven = check_gaps(
-        config, scan, accepted_by_family, gap_evidence)
+        config, stations, stations_tz, start_local_date, end_local_date,
+        accepted_by_family, gap_evidence)
     if missing_unproven:
         raise V6BuildError(
             "Unproven required cycle gaps fail closed: "
-            + "; ".join(f"{g['family']} {g['cycle_utc']}" for g in missing_unproven[:20]))
+            + "; ".join(f"{g['family']} {g['cycle_utc']}"
+                        for g in missing_unproven[:20]))
 
     # ---- assemble shard manifest from staging ----------------------
     shards_out = {}
@@ -624,19 +666,6 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
     for s in shards_out.values():
         by_model_out[s["model"]] = by_model_out.get(s["model"], 0) + s["rows"]
         by_month_out[s["year_month"]] = by_month_out.get(s["year_month"], 0) + s["rows"]
-
-    # ---- promote staging -> final, then write manifests -------------
-    for rel in shards_out:
-        src = staging / rel
-        dst = out_root / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        os.replace(src, dst)
-    # promote the lineage shard too (it verifies cleanly on resume)
-    lsrc = staging / lineage_rel
-    ldst = out_root / lineage_rel
-    if lsrc.is_file():
-        ldst.parent.mkdir(parents=True, exist_ok=True)
-        os.replace(lsrc, ldst)
 
     coverage_manifest = {
         "schema_version": SCHEMA_VERSION,
@@ -670,9 +699,8 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
         "peak_in_memory_keys": peak_keys,
         "runtime_seconds": round(time.perf_counter() - start_wall, 3),
         "resume": {"was_resume": False, "noop": False},
+        "inventory_db_rows": inv_rows,
     }
-    write_json_atomic(out_root / "coverage_manifest.json", coverage_manifest)
-
     source_manifest = {
         "schema_version": SCHEMA_VERSION,
         "canonical_table": CANONICAL_TABLE,
@@ -688,35 +716,44 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
             for rel, s in shards_out.items()
         },
     }
-    write_json_atomic(out_root / "source_manifest.json", source_manifest)
 
+    # ---- atomic generation publication -----------------------------
+    config_hash = lineage0["config_canonical_sha256"]
+    gen_id, _ = new_generation_dirs(out_root, config_hash, start_local_date,
+                                    end_local_date)
+    gen = publish_generation(
+        out_root, gen_id, shards_out, coverage_manifest, source_manifest,
+        lineage_rel, staging)
     shutil.rmtree(staging, ignore_errors=True)
 
     if verbose:
-        print(f"Wrote {len(shards_out)} shards, {total_rows} rows across "
-              f"{sorted(by_model_out)} models to {out_root}")
+        print(f"Published gen {gen_id}: {len(shards_out)} shards, "
+              f"{total_rows} rows across {sorted(by_model_out)} models to {gen}")
+    coverage_manifest["generation"] = gen_id
     return coverage_manifest
 
 
 def _complete_resume(config, cfg_p, raw_root, out_root, staging, stations,
-                     start_local_date, end_local_date, verbose, start_wall,
-                     prior_coverage, gap_evidence, src_identity, lineage0):
+                     stations_tz, start_local_date, end_local_date, verbose,
+                     start_wall, prior, gap_evidence, src_identity, lineage0,
+                     catalog_hash):
     """Complete --resume: verify compact manifests + source stat/hash evidence,
-    process zero payload artifacts, rewrite zero shards.
-
-    verification_bytes = bytes rehashed from source files; payload_bytes = 0.
-    """
+    process zero payload artifacts, rewrite zero shards."""
     verification_bytes = 0
-    shards = prior_coverage.get("shards", {})
+    gen = resolve_current(out_root)
+    if gen is None:
+        raise V6BuildError("Resume: no CURRENT generation to verify.")
+    gen_id = gen.name
+    shards = prior.get("shards", {})
+    gen_shards = gen / "shards"
     for rel, info in shards.items():
-        full = out_root / rel
+        full = gen_shards / rel
         if not full.is_file():
             raise V6BuildError(f"Refusing to resume: recorded shard missing {rel}")
         if raw_file_sha256(full) != info.get("sha256"):
             raise V6BuildError(f"Refusing to resume: shard hash changed for {rel}")
-    # verify each lineage record's source exists with the bound sha (rehash).
-    for lsh in prior_coverage.get("lineage_shards", []):
-        lp = out_root / lsh["rel"]
+    for lsh in prior.get("lineage_shards", []):
+        lp = gen / lsh["rel"]
         if not lp.is_file():
             raise V6BuildError(
                 f"Refusing to resume: lineage shard missing {lsh['rel']}")
@@ -728,7 +765,6 @@ def _complete_resume(config, cfg_p, raw_root, out_root, staging, stations,
             if src.is_file():
                 _, n = raw_file_sha256_count(src)
                 verification_bytes += n
-    # re-read gap evidence (bound) as verification
     for p in gap_evidence.evidence_hashes:
         ep = raw_root / p
         if ep.is_file():
@@ -743,27 +779,40 @@ def _complete_resume(config, cfg_p, raw_root, out_root, staging, stations,
         "start_local_date": start_local_date,
         "end_local_date": end_local_date,
         "stations": sorted(stations),
-        "lineage_shards": prior_coverage.get("lineage_shards", []),
-        "shards": prior_coverage.get("shards", {}),
-        "counts": prior_coverage.get("counts", {}),
-        "accepted_source_gaps": prior_coverage.get("accepted_source_gaps", []),
+        "lineage_shards": prior.get("lineage_shards", []),
+        "shards": prior.get("shards", {}),
+        "counts": prior.get("counts", {}),
+        "accepted_source_gaps": prior.get("accepted_source_gaps", []),
         "rejected_artifacts": [],
         "duplicate_count": 0,
         "bytes_read_payload": 0,
         "bytes_verification": verification_bytes,
         "bytes_written": 0,
-        "peak_open_shards": prior_coverage.get("peak_open_shards", 0),
-        "peak_in_memory_keys": prior_coverage.get("peak_in_memory_keys", 0),
+        "peak_open_shards": prior.get("peak_open_shards", 0),
+        "peak_in_memory_keys": prior.get("peak_in_memory_keys", 0),
         "runtime_seconds": round(time.perf_counter() - start_wall, 3),
         "resume": {"was_resume": True, "artifacts_processed": 0,
                    "shards_rewritten": 0, "noop": True},
+        "generation": gen_id,
     }
-    write_json_atomic(out_root / "coverage_manifest.json", out)
+    # write fresh coverage inside the generation (resume confirm) and flip
+    # CURRENT to the SAME generation (idempotent, no payload/shards touched).
+    gen_cm = gen / "coverage_manifest.json"
+    gen_cm.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    _flip_current(out_root, gen_id)
     shutil.rmtree(staging, ignore_errors=True)
     if verbose:
         print("RESUME: no-op complete. Zero payloads processed; zero shards "
               "rewritten.")
     return out
+
+
+def _flip_current(out_root, gen_id):
+    from .publish import CURRENT_FILENAME
+    cur = out_root / CURRENT_FILENAME
+    tmp = cur.with_name(CURRENT_FILENAME + ".tmp")
+    tmp.write_text(gen_id + "\n", encoding="utf-8")
+    os.replace(str(tmp), str(cur))
 
 
 def _iter_lineage(path):

@@ -5,23 +5,20 @@ requested inclusive local dates. A cycle is IN SCOPE for a station when the
 cycle's UTC timestamp converts to a local date (in that station's timezone)
 that falls within the inclusive requested local-date range.
 
-The model cadence lattice is taken from the config's `expected_cycle_windows`
-(start_inclusive_utc / end_inclusive_utc / cadence_hours), which are already
-anchored to each model's real cycle grid. We keep only lattice cycles whose
-local date (per station timezone) is inside the requested range.
+The model cadence lattice comes from the config's ``source_cadence``
+(cadence_hours + epoch-anchored grid phase) and availability era, enumerated
+per station-timezone over the requested date range MONTH BY MONTH. There is no
+whole-range in-memory cycle set: callers iterate one month at a time.
 
 The checked-in 20-station catalog is bound by its canonical raw sha256 so the
 lineage cannot drift silently.
 """
 
 import hashlib
-import re
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
-from zoneinfo import ZoneInfo
-
-from .schema import parse_iso_utc_strict
+from .cadence import (
+    iter_station_month_cycles,
+)
 
 DEFAULT_STATION_CATALOG = "configs/intraday_data_foundation_v1_stations.txt"
 
@@ -29,7 +26,7 @@ DEFAULT_STATION_CATALOG = "configs/intraday_data_foundation_v1_stations.txt"
 CATALOG_EXPECTED_SHA256 = "2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d"
 
 
-def load_station_catalog(catalog_path: Path):
+def load_station_catalog(catalog_path):
     """Load and validate the checked-in 20-station catalog.
 
     Returns (sorted_stations, raw_sha256). Binds the canonical hash.
@@ -57,13 +54,12 @@ def validate_station_selection(stations, catalog):
     """Every selected station must be present in the bound catalog."""
     bad = [s for s in stations if s not in catalog]
     if bad:
-        raise ValueError(
-            f"Selected stations not in the bound catalog: {sorted(bad)}"
-        )
+        raise ValueError(f"Selected stations not in the bound catalog: {sorted(bad)}")
 
 
 def station_timezone_map(config):
     """Build station -> ZoneInfo from config, falling back to target_timezone."""
+    from zoneinfo import ZoneInfo
     target = config.get("target_timezone", "America/Los_Angeles")
     explicit = config.get("station_timezones", {}) or {}
     out = {"__default__": ZoneInfo(target)}
@@ -72,12 +68,46 @@ def station_timezone_map(config):
     return out
 
 
-_CYCLE_RE = re.compile(
-    r"(20\d{2})(\d{2})(\d{2})T(\d{2})(\d{2})Z"
-)
+def iter_station_month_in_scope(config, family, station, stations_tz,
+                                start_local_date, end_local_date, month):
+    """Yield in-scope expected cycles for one station+family for one month.
+
+    Month-at-a-time: only the given month's cycles are generated. Raises if a
+    requested date falls outside the family's declared availability era
+    (fail-closed: outside availability must fail).
+    """
+    tz_name = _tz_name_for(config, station, stations_tz)
+    return iter_station_month_cycles(config, family, tz_name,
+                                     start_local_date, end_local_date, month)
 
 
-def cycle_from_filename(path: Path):
+def station_month_cycle_set(config, family, station, stations_tz,
+                            start_local_date, end_local_date, month):
+    """Return the (bounded, single-month) in-scope cycle set for one station."""
+    return set(iter_station_month_in_scope(
+        config, family, station, stations_tz, start_local_date,
+        end_local_date, month))
+
+
+def _tz_name_for(config, station, stations_tz):
+    tz = stations_tz.get(station) or stations_tz.get("__default__")
+    if tz is not None:
+        return tz.key
+    from zoneinfo import ZoneInfo
+    return ZoneInfo(config.get("target_timezone", "America/Los_Angeles")).key
+
+
+# ---------------------------------------------------------------------------
+# filename cycle extraction (kept here; used by the builder + tests)
+# ---------------------------------------------------------------------------
+
+import re  # noqa: E402
+from datetime import datetime, timezone  # noqa: E402
+
+_CYCLE_RE = re.compile(r"(20\d{2})(\d{2})(\d{2})T(\d{2})(\d{2})Z")
+
+
+def cycle_from_filename(path):
     """Extract a UTC cycle timestamp from a filename/path if it embeds one.
 
     Looks for the pattern YYYYMMDDTHHMMZ anywhere in the name. Fails closed on
@@ -103,42 +133,8 @@ def cycle_from_filename(path: Path):
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def local_date_of_cycle(cycle_utc: str, tz: ZoneInfo) -> str:
+def local_date_of_cycle(cycle_utc, tz):
+    """Convert a UTC cycle to the local date string in the given timezone."""
+    from .cadence import parse_iso_utc_strict
     dt = parse_iso_utc_strict(cycle_utc)
     return dt.astimezone(tz).strftime("%Y-%m-%d")
-
-
-def parse_local_date(s):
-    return datetime.strptime(s, "%Y-%m-%d").date()
-
-
-def build_station_cycle_windows(config, station, stations_tz,
-                                start_local_date, end_local_date):
-    """Return {family_key: set_of in-scope cycle strings} for one station.
-
-    Uses the model cadence lattice from config and the station's timezone to
-    select only cycles whose local date falls within the inclusive requested
-    local-date range [start_local_date, end_local_date].
-    """
-    start_d = parse_local_date(start_local_date)
-    end_d = parse_local_date(end_local_date)
-    if end_d < start_d:
-        raise ValueError("--end-local-date before --start-local-date")
-    tz = stations_tz.get(station) or stations_tz.get("__default__")
-    if tz is None:
-        tz = ZoneInfo(config.get("target_timezone", "America/Los_Angeles"))
-
-    out = {}
-    for key, win in config.get("expected_cycle_windows", {}).items():
-        start = parse_iso_utc_strict(win["start_inclusive_utc"])
-        end = parse_iso_utc_strict(win["end_inclusive_utc"])
-        cadence = int(win["cadence_hours"])
-        selected = set()
-        c = start
-        while c <= end:
-            cyc = c.strftime("%Y-%m-%dT%H:%M:%SZ")
-            if start_d <= parse_local_date(local_date_of_cycle(cyc, tz)) <= end_d:
-                selected.add(cyc)
-            c += timedelta(hours=cadence)
-        out[key] = selected
-    return out

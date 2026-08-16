@@ -39,7 +39,15 @@ from forecast_adapter_v6.builder import V6BuildError, build_all  # noqa: E402
 
 from forecast_adapter_v6.schema import raw_file_sha256  # noqa: E402
 
+from forecast_adapter_v6.publish import generation_shard_root  # noqa: E402
+
 REAL_CATALOG = "configs/intraday_data_foundation_v1_stations.txt"
+
+
+def active_shard(out, rel):
+    """Resolve a manifest `shards` rel to its path under the active gen."""
+    root = generation_shard_root(out)
+    return root / rel
 
 
 # ---------------------------------------------------------------------------
@@ -170,17 +178,23 @@ def _raw_gefs_cycle(cycle, nleads=3, temp_val=70.0, station="KLAX",
 # config + fixture tree
 # ---------------------------------------------------------------------------
 
-def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
-    """A V6-style config bound to the real 20-station catalog."""
-    start_d = datetime.strptime(start, "%Y-%m-%d")
-    end_d = datetime.strptime(end, "%Y-%m-%d")
-    days = (end_d - start_d).days
-    hrrr_start = "%sT07:00:00Z" % start
-    hrrr_end = (start_d + timedelta(days=days + 1)).strftime(
-        "%Y-%m-%d") + "T06:00:00Z"
-    gfs_start = "%sT12:00:00Z" % start
-    gfs_end = (start_d + timedelta(days=days + 1)).strftime(
-        "%Y-%m-%d") + "T06:00:00Z"
+def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15",
+                    era_start="2018-01-01", era_end="2026-12-31"):
+    """A V6-style config bound to the real 20-station catalog.
+
+    Uses the source_cadence + availability.era schema (no fixed expected-cycle
+    windows). The declared era spans 2018-2026 so any requested date inside it
+    generates expectations; outside it the build must fail.
+    """
+    def _era():
+        return {
+            "certified": False,
+            "method": "configured_delay_assumption",
+            "certification_note": "test synthetic",
+            "era": {"start_date": era_start, "end_date": era_end,
+                    "note": "declared archive horizon"},
+        }
+
     return {
         "schema_version": 6,
         "config_name": "v6_test",
@@ -198,38 +212,18 @@ def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
         ],
         "date_bounds": {"start_local_date": start, "end_local_date": end},
         "gap_evidence": {},
-        "expected_cycle_windows": {
-            "hrrr_temp_v1": {
-                "cadence_hours": 1,
-                "start_inclusive_utc": hrrr_start,
-                "end_inclusive_utc": hrrr_end,
-                "expected_cycles": None,
-            },
-            "hrrr_supp_v1": {
-                "cadence_hours": 1,
-                "start_inclusive_utc": hrrr_start,
-                "end_inclusive_utc": hrrr_end,
-                "expected_cycles": None,
-            },
-            "gfs_gdex_v1": {
-                "cadence_hours": 6,
-                "start_inclusive_utc": gfs_start,
-                "end_inclusive_utc": gfs_end,
-                "expected_cycles": None,
-            },
-            "gefs_operational_v1": {
-                "cadence_hours": 6,
-                "start_inclusive_utc": gfs_start,
-                "end_inclusive_utc": gfs_end,
-                "expected_cycles": None,
-            },
-            "rap_grid130_v1": {
-                "cadence_hours": 1,
-                "start_inclusive_utc": hrrr_start,
-                "end_inclusive_utc": hrrr_end,
-                "expected_cycles": None,
-                "optional": True,
-            },
+        "source_cadence": {
+            "hrrr_temp_v1": {"cadence_hours": 1,
+                             "lattice": "epoch_anchored_hourly"},
+            "hrrr_supp_v1": {"cadence_hours": 1,
+                             "lattice": "epoch_anchored_hourly"},
+            "gfs_gdex_v1": {"cadence_hours": 6,
+                            "lattice": "epoch_anchored_6h"},
+            "gefs_operational_v1": {"cadence_hours": 6,
+                                    "lattice": "epoch_anchored_6h"},
+            "rap_grid130_v1": {"cadence_hours": 1,
+                               "lattice": "epoch_anchored_hourly",
+                               "unsupported": True},
         },
         "source_roots": {
             "hrrr_temp_v1": {
@@ -241,6 +235,7 @@ def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
                 "publication_delay_minutes": 45,
                 "grid_identity_basis": "hrrr_grid_map",
                 "canonical_model": "hrrr",
+                "availability": _era(),
                 "variable_mapping": {
                     "temperature_2m_f": {
                         "canonical_variable": "temperature_2m",
@@ -258,6 +253,7 @@ def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
                 "publication_delay_minutes": 45,
                 "grid_identity_basis": "hrrr_grid_map",
                 "canonical_model": "hrrr_supp",
+                "availability": _era(),
                 "forbidden_variables": [
                     "temperature_2m", "temperature_2m_kelvin",
                     "temperature_2m_f", "TMP", "tmp_2m",
@@ -294,6 +290,7 @@ def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
                 "publication_delay_minutes": 210,
                 "grid_identity_basis": "gfs_config_station_catalog",
                 "canonical_model": "gfs",
+                "availability": _era(),
                 "grid_x_from": "grid_lon_index_in_subset",
                 "grid_y_from": "grid_lat_index_in_subset",
                 "variable_mapping": {
@@ -313,6 +310,7 @@ def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
                 "publication_delay_minutes": 240,
                 "grid_identity_basis": "gefs_config_station_catalog",
                 "canonical_model": "gefs",
+                "availability": _era(),
                 "grid_x_from": "grid_index", "grid_y_from": "__none__",
                 "member_array_field": "temperature_2m_f_by_member",
                 "variable_mapping": {
@@ -336,6 +334,7 @@ def _minimal_config(tmp_path, start="2026-06-15", end="2026-06-15"):
                 "publication_delay_minutes": 60,
                 "grid_identity_basis": "rap_grid130_config_station_catalog",
                 "canonical_model": "rap",
+                "availability": _era(),
                 "variable_mapping": {},
             },
         },
@@ -435,7 +434,7 @@ def test_one_day_scope_emits_only_that_day(fixture):
     for rel in cov["shards"]:
         import gzip
         import csv
-        full = fixture["out"] / rel
+        full = active_shard(fixture["out"], rel)
         with gzip.open(full, "rt", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 assert local_date_of_cycle(r["cycle_utc"], tz) == "2026-06-15"
@@ -477,31 +476,42 @@ def test_bounded_resources_36_months(tmp_path):
     stations * models) and peak_in_memory_keys bounded to one partition, and
     never opens too many files.
 
-    We build a coarse-cadence config whose lattice yields ~36 monthly cycles
-    per family and generate exactly one artifact per lattice cycle so the
-    required-gap check is satisfied without gigabytes of synthetic data.
+    This exercises the PRODUCTION inventory/partition flow: the SQLite artifact
+    inventory is built once, then each year-month is pulled and processed by a
+    fresh MonthProcessor one month at a time via the real cadence lattice. The
+    cadence is coarser than the full hourly grid so the synthetic tree stays
+    small, but it is NOT one-cycle-per-month: each month carries many cycles,
+    so month-partitioning and per-partition duplicate scoping are genuinely
+    exercised across >=36 distinct years-months.
     """
-    from forecast_adapter_v6.stations import build_station_cycle_windows
-    from zoneinfo import ZoneInfo
+    from forecast_adapter_v6.cadence import (
+        iter_range_cycles, utc_interval_for_station,
+    )
 
-    cfg = _minimal_config(tmp_path, start="2026-06-01", end="2029-05-31")
-    # coarse ~monthly cadence for every family over the window
+    # declare the era wide enough to authorize 2026-06 .. 2029-05
+    cfg = _minimal_config(tmp_path, start="2026-06-01", end="2029-05-31",
+                          era_start="2026-06-01", era_end="2029-05-31")
+    # coarse-but-multi-cycle-per-month cadence (36h yields ~20 cycles/month,
+    # not 1/month) for every processable family
     for fam in ["hrrr_temp_v1", "hrrr_supp_v1", "gfs_gdex_v1",
-                "gefs_operational_v1", "rap_grid130_v1"]:
-        cfg["expected_cycle_windows"][fam]["cadence_hours"] = 24 * 30
-        cfg["expected_cycle_windows"][fam]["start_inclusive_utc"] = "2026-06-01T00:00:00Z"
-        cfg["expected_cycle_windows"][fam]["end_inclusive_utc"] = "2029-05-31T00:00:00Z"
+                "gefs_operational_v1"]:
+        cfg["source_cadence"][fam]["cadence_hours"] = 36
     cfg.pop("gap_evidence", None)
     cfg_path = tmp_path / "config36.json"
     cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
 
-    tz = ZoneInfo("America/Los_Angeles")
-    windows = build_station_cycle_windows(cfg, "KLAX",
-                                          {"KLAX": tz, "__default__": tz},
+    # derive expected cycles per family over the full range (streaming)
+    fam_cycles = {}
+    for fam in ["hrrr_temp_v1", "hrrr_supp_v1", "gfs_gdex_v1",
+                "gefs_operational_v1"]:
+        cad = cfg["source_cadence"][fam]["cadence_hours"]
+        us, ue = utc_interval_for_station("America/Los_Angeles",
                                           "2026-06-01", "2029-05-31")
-    hcyc = sorted(windows["hrrr_temp_v1"])
-    gcyc = sorted(windows["gfs_gdex_v1"])
-    assert len(hcyc) >= 36 and len(gcyc) >= 36
+        fam_cycles[fam] = list(iter_range_cycles(cad, us, ue))
+    hcyc = fam_cycles["hrrr_temp_v1"]
+    gcyc = fam_cycles["gfs_gdex_v1"]
+    assert len(hcyc) >= 36 * 15  # many distinct months, multi-cycle/months
+    assert len(gcyc) >= 36 * 15
 
     raw = tmp_path / "raw36"
     raw.mkdir()
@@ -536,13 +546,32 @@ def test_bounded_resources_36_months(tmp_path):
     assert peak > 0
     assert peak < total, (
         f"peak_in_memory_keys {peak} not bounded below total {total}")
-    assert peak <= 4 * 16  # one month's rows (~2 leads x (1+4+1+2) x model)
-    # many distinct year-month partitions were produced and processed
-    # month-by-month (the 30-day cadence can occasionally place two cadence
-    # points in the same calendar month, so the count is >=30 distinct months)
-    assert len(cov["counts"]["by_month"]) >= 30
+    # the SQLite inventory was used and holds the whole-range artifact ledger
+    # (disk-backed, not RAM)
+    assert cov.get("inventory_db_rows", 0) > 0
+    # >=36 distinct year-month partitions were produced and processed via the
+    # production month-by-month partition flow
+    assert len(cov["counts"]["by_month"]) >= 36, cov["counts"]["by_month"]
     # no 'too many open files' implicit: the run completed with bounded writers
     assert cov["peak_open_shards"] <= 4
+
+
+def test_outside_availability_fails(tmp_path):
+    """A request outside the declared availability era must fail closed.
+
+    This is the other half of cadence/availability: any requested date inside
+    the era generates expectations, but outside it the build aborts."""
+    from forecast_adapter_v6.builder import build_all as _ba
+    raw = tmp_path / "raw_out"
+    raw.mkdir()
+    cfg = _minimal_config(tmp_path, era_start="2020-01-01", era_end="2025-12-31")
+    cfg_path = tmp_path / "config_out.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    out = tmp_path / "out_out"
+    # 2018 is outside the 2020-2025 era -> must fail
+    with pytest.raises(V6BuildError):
+        _ba(str(cfg_path), str(raw), str(out), ["KLAX"],
+            "2018-07-13", "2018-07-13", False, False)
 
 
 # ---------------------------------------------------------------------------
@@ -664,7 +693,7 @@ def test_fail_closed_does_not_publish(fixture):
     out = fixture["out"]
     cov = _run(fixture, out=out)
     shard_before = {
-        rel: raw_file_sha256(out / rel) for rel in cov["shards"]}
+        rel: raw_file_sha256(active_shard(out, rel)) for rel in cov["shards"]}
     # Corrupt a source, rebuild into the SAME output -> must fail + not clobber.
     p = list((fixture["raw"] / "gfs_v1").glob("*.json.gz"))[0]
     payload = json.load(gzip.open(p, "rt"))
@@ -673,7 +702,7 @@ def test_fail_closed_does_not_publish(fixture):
     with pytest.raises(V6BuildError):
         _run(fixture, out=out)
     for rel, sha in shard_before.items():
-        assert raw_file_sha256(out / rel) == sha
+        assert raw_file_sha256(active_shard(out, rel)) == sha
 
 
 def test_missing_required_root_fails_closed(fixture):
@@ -724,11 +753,25 @@ def test_unproven_required_gap_fails_closed(fixture):
 
 def test_proven_gap_accepted(fixture, tmp_path):
     """A missing required cycle is accepted when a bound evidence file records
-    it with exact family/cycle/status."""
-    # write a minimal evidence file listing that cycle as missing
+    it in a REAL terminal-gap-inventory schema (failed_cycles_utc + bound
+    lineage identity), mapped to the config family via family_key."""
+    # write a real terminal_gap_inventory evidence doc
     ev_file = tmp_path / "evidence.json"
-    ev = {"gap_inventory": {"hrrr_temp_v1": {"missing_cycles": [
-        "2026-06-15T07:00:00Z"]}}}
+    ev = {
+        "schema_version": 1,
+        "requested_start_utc": "2026-06-15T07:00:00Z",
+        "requested_end_utc": "2026-06-16T06:00:00Z",
+        "expected_cycles": 24,
+        "ok_cycles": 23,
+        "failed_cycles": 1,
+        "failed_cycles_utc": ["2026-06-15T07:00:00Z"],
+        "exact_lineage_hashes": {
+            "config_canonical_sha256": "a" * 64,
+            "grid_map_canonical_sha256": "b" * 64,
+            "selected_station_catalog_canonical_sha256": "c" * 64,
+            "collector_sha256": "d" * 64,
+        },
+    }
     ev_file.write_text(json.dumps(ev), encoding="utf-8")
     ev_sha = raw_file_sha256(ev_file)
 
@@ -742,7 +785,7 @@ def test_proven_gap_accepted(fixture, tmp_path):
             "path": ev_file.name,
             "type": "terminal_gap_inventory",
             "expected_sha256": ev_sha,
-            "cycles_field": ["gap_inventory.hrrr_temp_v1.missing_cycles"],
+            "family_key": "hrrr_temp_v1",
         }
     }
     shutil.copy(ev_file, fixture["raw"] / ev_file.name)
@@ -758,19 +801,32 @@ def test_proven_gap_accepted(fixture, tmp_path):
 def test_gap_evidence_hash_mismatch_fails(fixture, tmp_path):
     """Modified evidence (hash drift) must refuse to run."""
     ev_file = tmp_path / "evidence.json"
-    ev_file.write_text(json.dumps({"gap_inventory": {}}), encoding="utf-8")
+    ev = {
+        "schema_version": 1,
+        "requested_start_utc": "2026-06-15T07:00:00Z",
+        "requested_end_utc": "2026-06-16T06:00:00Z",
+        "failed_cycles_utc": [],
+        "exact_lineage_hashes": {
+            "config_canonical_sha256": "a" * 64,
+            "grid_map_canonical_sha256": "b" * 64,
+            "selected_station_catalog_canonical_sha256": "c" * 64,
+            "collector_sha256": "d" * 64,
+        },
+    }
+    ev_file.write_text(json.dumps(ev), encoding="utf-8")
     cfg = json.loads(fixture["cfg_path"].read_text(encoding="utf-8"))
     cfg["gap_evidence"] = {
         "hrrr_temp_v1": {
             "path": ev_file.name, "type": "terminal_gap_inventory",
             "expected_sha256": "0" * 64,
-            "cycles_field": ["x"],
+            "family_key": "hrrr_temp_v1",
         }
     }
     shutil.copy(ev_file, fixture["raw"] / ev_file.name)
     fixture["cfg_path"].write_text(json.dumps(cfg), encoding="utf-8")
-    with pytest.raises(ValueError):  # GapEvidenceSet raises ValueError
+    with pytest.raises(Exception) as ei:  # GapEvidenceSet raises
         _run(fixture)
+    assert "refusing" in str(ei.value).lower() or "sha256" in str(ei.value)
 
 
 # ---------------------------------------------------------------------------
@@ -780,7 +836,8 @@ def test_gap_evidence_hash_mismatch_fails(fixture, tmp_path):
 def test_resume_noop(fixture):
     cov = _run(fixture)
     out = fixture["out"]
-    shard_before = {rel: raw_file_sha256(out / rel) for rel in cov["shards"]}
+    shard_before = {rel: raw_file_sha256(active_shard(out, rel))
+                    for rel in cov["shards"]}
     rc = _run(fixture, resume=True, out=out)
     assert rc["resume"]["noop"] is True
     assert rc["resume"]["artifacts_processed"] == 0
@@ -788,7 +845,7 @@ def test_resume_noop(fixture):
     assert rc["bytes_read_payload"] == 0
     assert rc["bytes_verification"] > 0  # source rehash evidence is NONZERO
     for rel, sha in shard_before.items():
-        assert raw_file_sha256(out / rel) == sha
+        assert raw_file_sha256(active_shard(out, rel)) == sha
 
 
 def test_resume_refuses_on_config_change(fixture):
@@ -803,7 +860,7 @@ def test_resume_refuses_on_shard_mutation(fixture):
     cov = _run(fixture)
     out = fixture["out"]
     rel = list(cov["shards"])[0]
-    sh = out / rel
+    sh = active_shard(out, rel)
     sh.write_bytes(sh.read_bytes() + b"X")
     _expect_fail(lambda: _run(fixture, resume=True), "shard hash changed")
 

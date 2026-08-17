@@ -15,17 +15,32 @@ $validator = Join-Path $root 'scripts/research/validate_intraday_probability_for
 $zipValidator = Join-Path $root 'scripts/research/validate_v6_full_history_launch_bundle.py'
 $gcloud = 'E:\Projects\google-cloud-sdk\bin\gcloud.cmd'
 
+function Get-Sha256([string]$Path) {
+    $stream = [System.IO.File]::OpenRead((Resolve-Path $Path))
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        try { return ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace('-', '').ToLower() }
+        finally { $sha.Dispose() }
+    }
+    finally { $stream.Dispose() }
+}
+
 & $python $validator --config $config --manifest $LaunchManifest --evidence-dir $EvidenceDir
 if ($LASTEXITCODE -ne 0) { throw 'Independent launch-package validator failed.' }
-& $python $zipValidator --bundle $Bundle
+$zipValidationJson = (& $python $zipValidator --bundle $Bundle | Out-String)
 if ($LASTEXITCODE -ne 0) { throw 'Independent ZIP validator failed.' }
+$zipValidation = $zipValidationJson | ConvertFrom-Json
+$externalManifestHash = Get-Sha256 $LaunchManifest
+if ($zipValidation.launch_manifest_sha256 -ne $externalManifestHash) {
+    throw 'External launch manifest is not byte-identical to the manifest reviewed inside the bundle.'
+}
 
 $manifest = Get-Content $LaunchManifest -Raw | ConvertFrom-Json
 if ($manifest.launch_readiness -ne 'GO') { throw 'NO-GO manifest cannot create a VM.' }
 if ($manifest.verdicts.execution_authorization -ne 'GO') { throw 'Separate execution authorization is required.' }
 if (-not $ExecutionAuthorizationArtifact) { throw 'Missing execution authorization artifact.' }
-$authHash = (Get-FileHash -Algorithm SHA256 $ExecutionAuthorizationArtifact).Hash.ToLower()
-$bundleHash = (Get-FileHash -Algorithm SHA256 $Bundle).Hash.ToLower()
+$authHash = Get-Sha256 $ExecutionAuthorizationArtifact
+$bundleHash = Get-Sha256 $Bundle
 $cfg = Get-Content $config -Raw | ConvertFrom-Json
 if ($cfg.execution_contract.execution_authorization_artifact.expected_sha256 -ne $authHash) {
     throw 'Execution authorization artifact hash mismatch.'
@@ -60,9 +75,9 @@ $existing = & $gcloud storage ls "gs://$bucket/$prefix/" 2>$null
 if ($LASTEXITCODE -eq 0 -and $existing) { throw 'Output prefix collision: an existing launch namespace may not be reused.' }
 
 $runner = Join-Path $root 'scripts/research/gcp_v6_full_history_startup.sh'
-$runnerHash = (Get-FileHash -Algorithm SHA256 $runner).Hash.ToLower()
-$configHash = (Get-FileHash -Algorithm SHA256 $config).Hash.ToLower()
-$catalogHash = (Get-FileHash -Algorithm SHA256 (Join-Path $root 'configs/intraday_data_foundation_v1_stations.txt')).Hash.ToLower()
+$runnerHash = Get-Sha256 $runner
+$configHash = Get-Sha256 $config
+$catalogHash = Get-Sha256 (Join-Path $root 'configs/intraday_data_foundation_v1_stations.txt')
 
 $image = [string]$cfg.runtime_contract.vm_image.reviewed_immutable_self_link
 if (-not $image -or $image -match '/family/' -or $image -match 'latest') {

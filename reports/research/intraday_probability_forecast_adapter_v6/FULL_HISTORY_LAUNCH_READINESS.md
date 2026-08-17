@@ -59,12 +59,12 @@ Two clean preflight runs produced byte-identical launch manifests:
 - `reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_preflight_20260816_b/launch_manifest.json`
 
 Launch manifest SHA-256:
-`de31999b6d8b6c6617c0e3bf7784c893497d7e645f3b550692482c7267e58ad9`
+`aff1af9bec24a41643230a33b958a54eba052af4e2f214e8a24f25aad2cccdc3`
 
 Independent validator result: PASS, with overall `launch_readiness: NO-GO`.
 
 The raw-free review bundle validated with SHA-256:
-`c1a4a354a1736b7fb0eb872e8ecb46b3dd744a318efe5b3a8c86193a87ad5c15`
+`fabe3de6b120c348ade4d32bfd5cd112cbc0f76ea1d0ec372cb82c0005e75185`
 
 ## Source Blockers
 
@@ -112,8 +112,10 @@ The package now has:
 
 The scale estimate remains 287,176,480 rows, 3.83 GB retained output, and
 140,911.5 seconds (about 39.1 hours) on the April-canary reference VM. The
-correct shard estimate is a measured range of 7,680 to 7,760, not a false exact
-count: valid times can cross one additional UTC month at a local-month boundary.
+correct conservative shard estimate is 7,680 to 15,360, not a false exact
+count: each local-month job can emit a second UTC-month partition for every
+station/model at its boundary. The April canary exhibited that upper-bound
+behavior for its month.
 
 ## Verification
 
@@ -127,7 +129,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command '$tokens=$null; $errors=$
 git diff --check -- configs\intraday_probability_forecast_adapter_v6_full_history_launch.json scripts\research\capture_v6_full_history_gcs_evidence.py scripts\research\preflight_intraday_probability_forecast_adapter_v6_full_history.py scripts\research\validate_intraday_probability_forecast_adapter_v6_full_history_launch.py scripts\research\run_v6_full_history_months.py scripts\research\build_v6_full_history_launch_bundle.py scripts\research\validate_v6_full_history_launch_bundle.py scripts\research\gcp_v6_full_history_startup.sh scripts\research\launch_v6_full_history_vm.ps1 tests\test_intraday_probability_forecast_adapter_v6_full_history_launch.py
 ```
 
-Focused tests: 8 passed. Ruff: passed. PowerShell parse: passed. Bash syntax:
+Focused full-history and V6 tests: 51 passed. Ruff: passed. PowerShell parse: passed. Bash syntax:
 passed using Git Bash. Diff check: passed with line-ending warnings only.
 
 Accepted canonical V6 and April-canary artifacts were checked by scoped diff

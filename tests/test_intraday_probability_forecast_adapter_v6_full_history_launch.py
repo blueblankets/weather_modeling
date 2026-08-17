@@ -391,3 +391,27 @@ def test_bundle_zip_validator_rejects_extra_file_and_launcher_rejects_unauthoriz
     )
     assert ps.returncode != 0
     assert "NO-GO" in ps.stderr or "NO-GO" in ps.stdout
+
+
+def test_launcher_rejects_external_manifest_not_identical_to_bundle(tmp_path):
+    evidence = make_evidence(tmp_path, read_json(CONFIG))
+    launch = valid_launch_manifest(tmp_path, evidence)
+    bundle = tmp_path / "bundle.zip"
+    proc = subprocess.run(
+        [sys.executable, str(BUNDLE), "--launch-manifest", str(launch), "--evidence-dir", str(evidence), "--output", str(bundle)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+
+    alternate = tmp_path / "same-semantics-different-bytes.json"
+    alternate.write_text(launch.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    ps = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f"& '{PS_HELPER}' -LaunchManifest '{alternate}' -EvidenceDir '{evidence}' -Bundle '{bundle}'"],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert ps.returncode != 0
+    assert "not byte-identical" in ps.stderr or "not byte-identical" in ps.stdout

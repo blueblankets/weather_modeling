@@ -514,6 +514,8 @@ def build_manifest(config_path, evidence_dir):
     days = (datetime.fromisoformat(requested_end) - datetime.fromisoformat(requested_start)).days + 1
     canary = config["preflight_contract"]["estimated_from_canary"]
     scale = (len(stations) * days) / canary["canary_station_days"]
+    requested_months = month_count(requested_start, requested_end)
+    base_shards = len(stations) * 4 * requested_months
     estimates = {
         "method": "linear_from_audited_april_2025_canary",
         "station_days": len(stations) * days,
@@ -523,9 +525,9 @@ def build_manifest(config_path, evidence_dir):
         "estimated_peak_rss_kib": canary["canary_peak_rss_kib"],
         "estimated_peak_open_fds": canary["canary_peak_open_fds"],
         "estimated_shards_range": {
-            "lower_bound": len(stations) * 4 * month_count(requested_start, requested_end),
-            "upper_bound": len(stations) * 4 * (month_count(requested_start, requested_end) + 1),
-            "reason": "April canary emitted a second UTC-month shard at a boundary; exact full-history shard count requires materialization",
+            "lower_bound": base_shards,
+            "upper_bound": base_shards * 2,
+            "reason": "Each local-month job emits one shard per station/model and can emit one additional UTC-month shard per station/model at its boundary; exact full-history count requires materialization",
         },
     }
     package_blockers = []

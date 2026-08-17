@@ -11,7 +11,7 @@ from pathlib import Path
 PACKAGE_LOCK_PATH = "configs/intraday_probability_forecast_adapter_v6_full_history_package_lock.json"
 # Filled from a reviewed, committed package lock.  This validator is the code
 # trust root and intentionally does not trust a bundle-authored manifest.
-REVIEWED_PACKAGE_LOCK_SHA256 = "7e2b125a81a34317a1c3d57b618e24990e236a13d69dbeebb609c19096db6124"
+REVIEWED_PACKAGE_LOCK_SHA256 = "3a26312cfec34cd055b4c4c53ead3b85a55fcbbd2978a3befd914c12480a174e"
 
 
 def sha_bytes(data):
@@ -24,6 +24,7 @@ def read_json_bytes(data):
 
 def validate_zip(path):
     errors = []
+    launch_manifest_sha256 = None
     try:
         with zipfile.ZipFile(path, "r") as zf:
             names = sorted(name for name in zf.namelist() if not name.endswith("/"))
@@ -33,7 +34,8 @@ def validate_zip(path):
                 return {"status": "FAIL", "errors": ["missing launch_manifest.json"]}
             bundle = read_json_bytes(zf.read("bundle_manifest.json"))
             launch_bytes = zf.read("launch_manifest.json")
-            if bundle.get("launch_manifest_sha256") != sha_bytes(launch_bytes):
+            launch_manifest_sha256 = sha_bytes(launch_bytes)
+            if bundle.get("launch_manifest_sha256") != launch_manifest_sha256:
                 errors.append("launch manifest SHA mismatch")
             files = bundle.get("files") or {}
             if bundle.get("reviewed_package_lock_sha256") != REVIEWED_PACKAGE_LOCK_SHA256:
@@ -80,7 +82,11 @@ def validate_zip(path):
                     errors.append(f"nondeterministic ZIP timestamp: {name}")
     except Exception as exc:
         return {"status": "FAIL", "errors": [str(exc)]}
-    return {"status": "PASS" if not errors else "FAIL", "errors": errors}
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "errors": errors,
+        "launch_manifest_sha256": launch_manifest_sha256,
+    }
 
 
 def main(argv=None):

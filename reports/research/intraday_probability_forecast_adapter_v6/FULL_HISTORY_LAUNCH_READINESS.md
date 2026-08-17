@@ -10,7 +10,8 @@ alpha claim, PnL claim, or live trading claim is made.
 
 | Gate | Verdict | Reason |
 |---|---|---|
-| Package engineering | GO | Evidence capture, preflight, independent validator, month runner, bundle validator, startup, and launch helper now fail closed around the reviewed package boundaries. |
+| Evidence/source engineering | GO | The committed reviewed eight-object lock binds exact unversioned and versioned URIs, generations, sizes, content hashes, metadata hashes, and update times. A local transfer-manifest rewrite cannot change that trust root. |
+| Package/resume/upload engineering | GO | The runner uses semantic terminal reconciliation, immutable semantic lineage, strict remote read/list errors, exact object-set verification, versioned checkpoint states, and compare-and-swap CURRENT publication. |
 | Source-data readiness | NO-GO | The live checkpoint evidence proves stale/incomplete terminal ledgers and unresolved required cycles across all four required source families. |
 | IAM/runtime readiness | NO-GO | The config requires a dedicated least-privilege service account, but no verified service account identity is supplied. A read-only `gcsfuse` mount does not prevent broad API writes by itself. |
 | Execution authorization | NO-GO | The separate execution-authorization artifact remains absent by design. A GO data manifest alone is not sufficient to create a VM. |
@@ -35,6 +36,10 @@ local evidence rather than committed as large Git history.
 Transfer manifest SHA-256:
 `476f20cdf1ef4b0c4ebf4a4c01db81eff2a11eaa5fa0a6e094224e7594208cdc`
 
+Reviewed evidence lock SHA-256 (committed, small, and independently pinned in
+the validator):
+`fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e`
+
 | Family | Role | GCS generation | Bytes | SHA-256 prefix |
 |---|---|---:|---:|---|
 | GEFS operational | progress | 1785440434592313 | 730 | `9cf8da5023f0` |
@@ -54,12 +59,12 @@ Two clean preflight runs produced byte-identical launch manifests:
 - `reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_preflight_20260816_b/launch_manifest.json`
 
 Launch manifest SHA-256:
-`7a109d8f04362eb09ffb360e1e0a8834f146da02dfd3304e570de2eb0dca1eb8`
+`de31999b6d8b6c6617c0e3bf7784c893497d7e645f3b550692482c7267e58ad9`
 
 Independent validator result: PASS, with overall `launch_readiness: NO-GO`.
 
 The raw-free review bundle validated with SHA-256:
-`5e3ef58fb0b2c646ebbc8a7c6e128342356e3bbc73cf2c56f4591048d544b5a9`
+`c1a4a354a1736b7fb0eb872e8ecb46b3dd744a318efe5b3a8c86193a87ad5c15`
 
 ## Source Blockers
 
@@ -69,17 +74,26 @@ The union UTC window is 2018-07-13T04:00:00Z through
 
 | Family | Window cycles | OK cycles | Blocked cycle evidence |
 |---|---:|---:|---:|
-| GEFS operational | 11,637 | 11,619 | 22 |
-| GFS GDEX | 11,637 | 11,600 | 77 |
-| HRRR supplemental | 69,819 | 69,052 | 1,540 |
-| HRRR temperature | 69,819 | 69,053 | 1,355 |
+| GEFS operational | 11,637 | 11,619 | 18 |
+| GFS GDEX | 11,637 | 11,600 | 37 |
+| HRRR supplemental | 69,819 | 69,052 | 767 |
+| HRRR temperature | 69,819 | 69,053 | 766 |
 
 Evidence details:
 
-- GEFS: progress terminal count is stale (`12,411` vs terminal rows `12,414`), progress status counts are stale, progress missing-cycle partition is stale, one pending cycle is in-window, and 18 in-window terminal rows are non-OK (`source_not_listed` or `index_selection_failed`).
-- GFS: progress terminal count is stale (`12,371` vs terminal rows `13,916`), progress status counts are stale, progress missing-cycle partition is stale, 37 in-window cycles are pending, and 37 in-window terminal rows are non-OK (`decode_failed`, `source_identity_invalid`, or `source_request_failed`).
-- HRRR supplemental: the terminal ledger contains 4 duplicate JSONL rows, progress terminal count is stale (`69,084` vs terminal rows `75,254`), progress missing-cycle partition is stale, 767 in-window cycles are failed, and 767 in-window terminal rows are non-OK (`source_identity_invalid`, `source_not_listed`, or `source_payload_invalid`).
-- HRRR temperature: progress terminal count is stale (`69,265` vs terminal rows `71,023`), progress status counts are stale, progress missing-cycle partition is stale, 586 in-window cycles are pending, and 766 in-window terminal rows are non-OK (`source_identity_invalid`, `source_not_listed`, or `source_payload_invalid`).
+- GEFS: 18 unique final non-OK cycles. Separately, the progress terminal count,
+  final-status summary, and missing-cycle partition do not reconcile.
+- GFS: 37 unique final non-OK cycles. Separately, the progress final-status
+  summary and missing-cycle partition do not reconcile.
+- HRRR supplemental: 767 unique final non-OK cycles. The raw ledger also has
+  four duplicate JSONL rows and a stale progress missing-cycle partition.
+- HRRR temperature: 766 unique final non-OK cycles. Separately, its progress
+  terminal count, final-status summary, and missing-cycle partition do not
+  reconcile.
+
+These evidence-quality failures are launch blockers, but they are not added to
+the unique blocked-cycle totals above. A cycle shown in a historical failed
+list and as a final non-OK terminal row is counted once.
 
 No source gap is accepted by inference. The frozen contract currently allows no
 terminal gap statuses.
@@ -88,13 +102,18 @@ terminal gap statuses.
 
 The package now has:
 
-- A bounded GCS evidence capture CLI that fetches only exact pinned progress and terminal objects and records generation, size, retrieval UTC, SHA-256, and metadata sidecars.
+- A bounded GCS evidence capture CLI that fetches only exact pinned progress and terminal objects and records generation, size, retrieval UTC, SHA-256, and metadata sidecars. Its optional reviewed-lock mode re-describes and re-reads the eight immutable objects without touching forecast payloads.
 - A preflight that consumes only the verified transfer manifest, streams terminal JSONL, derives last status by cycle, and separates engineering validity from source-data NO-GO blockers.
 - A stdlib-only independent validator that imports none of the preflight, runner, or V6 builder modules.
-- A month runner that clamps first/interior/last month dates, restores remote checkpoints before work, verifies uploaded manifests/lineage/shards by readback before deletion, and publishes versioned checkpoints plus a current pointer.
-- A raw-free deterministic bundle builder and independent ZIP validator.
+- A month runner that clamps first/interior/last month dates, restores remote checkpoints by immutable semantic lineage rather than ephemeral paths, fails on remote read/list errors, verifies every uploaded object before deletion, and publishes versioned checkpoints plus compare-and-swap CURRENT pointers.
+- A raw-free deterministic bundle builder and independent ZIP validator bound to a committed reviewed package lock. Coordinated replacement of bundle code and its self-authored manifest is rejected.
 - A startup script that checks runtime commands/imports, validates the ZIP, verifies the package, mounts raw input read-only, and refuses execution unless both launch readiness and separate execution authorization are GO.
-- A PowerShell helper that requires a verified service account and separate authorization artifact before VM creation, pins the VM image identity, sets boot disk size, and preserves stop-not-delete semantics.
+- A PowerShell helper that requires a verified service account, complete authorization bindings, and a separately reviewed immutable image selfLink before VM creation. Image families and self-equality image checks are rejected.
+
+The scale estimate remains 287,176,480 rows, 3.83 GB retained output, and
+140,911.5 seconds (about 39.1 hours) on the April-canary reference VM. The
+correct shard estimate is a measured range of 7,680 to 7,760, not a false exact
+count: valid times can cross one additional UTC month at a local-month boundary.
 
 ## Verification
 
@@ -108,7 +127,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command '$tokens=$null; $errors=$
 git diff --check -- configs\intraday_probability_forecast_adapter_v6_full_history_launch.json scripts\research\capture_v6_full_history_gcs_evidence.py scripts\research\preflight_intraday_probability_forecast_adapter_v6_full_history.py scripts\research\validate_intraday_probability_forecast_adapter_v6_full_history_launch.py scripts\research\run_v6_full_history_months.py scripts\research\build_v6_full_history_launch_bundle.py scripts\research\validate_v6_full_history_launch_bundle.py scripts\research\gcp_v6_full_history_startup.sh scripts\research\launch_v6_full_history_vm.ps1 tests\test_intraday_probability_forecast_adapter_v6_full_history_launch.py
 ```
 
-Focused tests: 7 passed. Ruff: passed. PowerShell parse: passed. Bash syntax:
+Focused tests: 8 passed. Ruff: passed. PowerShell parse: passed. Bash syntax:
 passed using Git Bash. Diff check: passed with line-ending warnings only.
 
 Accepted canonical V6 and April-canary artifacts were checked by scoped diff

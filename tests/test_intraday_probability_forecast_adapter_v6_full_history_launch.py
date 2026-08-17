@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -151,6 +152,16 @@ def make_evidence(tmp_path, cfg, *, non_ok=False, pending=False, stale=False):
     }
     manifest["manifest_sha256"] = sha_bytes(canon({k: v for k, v in manifest.items() if k != "manifest_sha256"}))
     write_json(evidence / "transfer_manifest.json", manifest)
+    fields = ("family", "role", "object_uri", "generation", "versioned_gs_uri", "size_bytes", "content_sha256", "metadata_sha256", "gcs_update_time")
+    lock = {
+        "schema_version": 1,
+        "lock_id": "pytest-fixture-lock",
+        "source_transfer_manifest_sha256": manifest["manifest_sha256"],
+        "objects": [{key: entry.get(key) for key in fields} for entry in sorted(entries, key=lambda item: (item["family"], item["role"]))],
+    }
+    lock_path = tmp_path / "fixture_evidence_lock.json"
+    write_json(lock_path, lock)
+    os.environ["V6_TEST_EVIDENCE_LOCK"] = str(lock_path)
     return evidence
 
 
@@ -183,6 +194,7 @@ def valid_launch_manifest(tmp_path, evidence):
         "canonical_v6_config_sha256": sha_file(ROOT / "configs/intraday_probability_forecast_adapter_v6.json"),
         "station_catalog_sha256": sha_file(ROOT / "configs/intraday_data_foundation_v1_stations.txt"),
         "evidence_transfer_manifest_sha256": read_json(evidence / "transfer_manifest.json")["manifest_sha256"],
+        "reviewed_evidence_lock_sha256": sha_file(os.environ["V6_TEST_EVIDENCE_LOCK"]),
         "stations": read_json(CONFIG)["station_catalog"]["stations"],
         "availability": {
             "local_start_date": "2018-07-13",
@@ -289,6 +301,38 @@ def test_validator_rejects_coordinated_content_manifest_edit_with_stale_sidecar(
     )
     assert proc.returncode == 1
     assert "metadata size mismatch" in proc.stdout or "metadata sidecar" in proc.stdout
+
+
+def test_validator_rejects_coordinated_generation_sidecar_and_transfer_attack(tmp_path):
+    """A locally self-consistent attack cannot rewrite the reviewed lock."""
+    evidence = make_evidence(tmp_path, read_json(CONFIG))
+    launch = valid_launch_manifest(tmp_path, evidence)
+    transfer_path = evidence / "transfer_manifest.json"
+    transfer = read_json(transfer_path)
+    entry = next(item for item in transfer["entries"] if item["family"] == "gfs_gdex_v1" and item["role"] == "progress")
+    mutated_generation = "9999999999999"
+    entry["generation"] = mutated_generation
+    entry["versioned_gs_uri"] = f"{entry['object_uri']}#{mutated_generation}"
+    metadata_path = evidence / entry["metadata_relative_path"]
+    metadata = read_json(metadata_path)
+    metadata["generation"] = mutated_generation
+    metadata["storage_url"] = entry["versioned_gs_uri"]
+    write_json(metadata_path, metadata)
+    entry["metadata_sha256"] = sha_file(metadata_path)
+    transfer["manifest_sha256"] = sha_bytes(canon({key: value for key, value in transfer.items() if key != "manifest_sha256"}))
+    write_json(transfer_path, transfer)
+    manifest = read_json(launch)
+    manifest["evidence_transfer_manifest_sha256"] = transfer["manifest_sha256"]
+    manifest["manifest_sha256"] = sha_bytes(canon({key: value for key, value in manifest.items() if key != "manifest_sha256"}))
+    write_json(launch, manifest)
+    proc = subprocess.run(
+        [sys.executable, str(VALIDATOR), "--manifest", str(launch), "--evidence-dir", str(evidence)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert proc.returncode == 1
+    assert "externally reviewed evidence lock" in proc.stdout
 
 
 def test_runner_month_bounds_are_clamped_black_box(tmp_path):

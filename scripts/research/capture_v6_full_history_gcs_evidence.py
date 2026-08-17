@@ -74,8 +74,14 @@ def ensure_metadata_object(uri):
         raise CaptureError(f"forecast payload object is forbidden: {uri}")
 
 
-def capture(config_path, output_dir, gcloud):
+def capture(config_path, output_dir, gcloud, verify_reviewed_lock=False):
     config = load_json(config_path)
+    reviewed_lock = None
+    lock_path = config.get("evidence_contract", {}).get("reviewed_lock_path")
+    if verify_reviewed_lock and lock_path:
+        candidate = ROOT / lock_path
+        if candidate.is_file():
+            reviewed_lock = {(item.get("family"), item.get("role")): item for item in load_json(candidate).get("objects", [])}
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     entries = []
@@ -88,6 +94,14 @@ def capture(config_path, output_dir, gcloud):
         storage_url = described.get("storage_url") or f"{uri}#{generation}"
         if not generation or "#" not in storage_url or not storage_url.endswith(f"#{generation}"):
             raise CaptureError(f"{family}/{role}: object metadata is not generation-versioned")
+        if reviewed_lock is not None:
+            locked = reviewed_lock.get((family, role))
+            observed = {
+                "object_uri": uri, "generation": generation, "versioned_gs_uri": storage_url,
+                "size_bytes": size, "gcs_update_time": described.get("update_time"),
+            }
+            if not locked or any(observed[key] != locked.get(key) for key in observed):
+                raise CaptureError(f"{family}/{role}: live GCS object drifted from reviewed evidence lock")
         payload = run_bytes([gcloud, "storage", "cat", storage_url])
         if len(payload) != size:
             raise CaptureError(f"{family}/{role}: downloaded size {len(payload)} != metadata size {size}")
@@ -101,7 +115,7 @@ def capture(config_path, output_dir, gcloud):
         full_path.write_bytes(payload)
         metadata_bytes = canonical(described)
         metadata_path.write_bytes(metadata_bytes)
-        entries.append({
+        entry = {
             "family": family,
             "role": role,
             "object_uri": uri,
@@ -116,7 +130,13 @@ def capture(config_path, output_dir, gcloud):
             "metadata_relative_path": str(metadata_rel).replace("\\", "/"),
             "metadata_sha256": sha256_bytes(metadata_bytes),
             "metadata_storage_url": storage_url,
-        })
+        }
+        if reviewed_lock is not None:
+            locked = reviewed_lock[(family, role)]
+            fields = ("object_uri", "generation", "versioned_gs_uri", "size_bytes", "content_sha256", "metadata_sha256", "gcs_update_time")
+            if any(entry.get(field) != locked.get(field) for field in fields):
+                raise CaptureError(f"{family}/{role}: captured bytes differ from reviewed evidence lock")
+        entries.append(entry)
     manifest = {
         "schema_version": 1,
         "capture_id": "v6_full_history_metadata_evidence_v1",
@@ -140,9 +160,10 @@ def main(argv=None):
     parser.add_argument("--config", default=str(DEFAULT_CONFIG))
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--gcloud", default="gcloud")
+    parser.add_argument("--verify-reviewed-lock", action="store_true", help="fail when live objects differ from the committed reviewed lock")
     args = parser.parse_args(argv)
     try:
-        manifest = capture(Path(args.config), Path(args.output_dir), args.gcloud)
+        manifest = capture(Path(args.config), Path(args.output_dir), args.gcloud, args.verify_reviewed_lock)
     except (CaptureError, OSError, json.JSONDecodeError) as exc:
         print(f"FAIL-CLOSED: {exc}", file=sys.stderr)
         return 1

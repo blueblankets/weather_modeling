@@ -25,6 +25,7 @@ if ($manifest.launch_readiness -ne 'GO') { throw 'NO-GO manifest cannot create a
 if ($manifest.verdicts.execution_authorization -ne 'GO') { throw 'Separate execution authorization is required.' }
 if (-not $ExecutionAuthorizationArtifact) { throw 'Missing execution authorization artifact.' }
 $authHash = (Get-FileHash -Algorithm SHA256 $ExecutionAuthorizationArtifact).Hash.ToLower()
+$bundleHash = (Get-FileHash -Algorithm SHA256 $Bundle).Hash.ToLower()
 $cfg = Get-Content $config -Raw | ConvertFrom-Json
 if ($cfg.execution_contract.execution_authorization_artifact.expected_sha256 -ne $authHash) {
     throw 'Execution authorization artifact hash mismatch.'
@@ -33,6 +34,24 @@ if (-not $ServiceAccountEmail) { throw 'Dedicated least-privilege service accoun
 if ($cfg.iam_contract.service_account_email -ne $ServiceAccountEmail -or -not $cfg.iam_contract.verified) {
     throw 'IAM service account has not been independently verified in the launch config.'
 }
+$authorization = Get-Content $ExecutionAuthorizationArtifact -Raw | ConvertFrom-Json
+$requiredAuthorizationFields = @('launch_manifest_sha256','bundle_sha256','evidence_lock_sha256','output_prefix','service_account_email','image_self_link','expires_at_utc','approval_identity')
+foreach ($field in $requiredAuthorizationFields) {
+    if (-not $authorization.PSObject.Properties.Name.Contains($field) -or -not $authorization.$field) {
+        throw "Execution authorization artifact lacks required binding: $field"
+    }
+}
+if ($authorization.launch_manifest_sha256 -ne $manifest.manifest_sha256 -or
+    $authorization.bundle_sha256 -ne $bundleHash -or
+    $authorization.evidence_lock_sha256 -ne $manifest.reviewed_evidence_lock_sha256 -or
+    $authorization.output_prefix -ne $cfg.gcs.output_prefix -or
+    $authorization.service_account_email -ne $ServiceAccountEmail -or
+    $authorization.image_self_link -ne $cfg.runtime_contract.vm_image.reviewed_immutable_self_link) {
+    throw 'Execution authorization artifact bindings do not match the reviewed launch inputs.'
+}
+if ([DateTimeOffset]::Parse($authorization.expires_at_utc) -le [DateTimeOffset]::UtcNow) {
+    throw 'Execution authorization artifact is expired.'
+}
 if (-not $Execute) { throw 'Dry run only. Re-run with -Execute after explicit approval.' }
 
 $bucket = $cfg.gcs.bucket
@@ -40,16 +59,16 @@ $prefix = $cfg.gcs.output_prefix.TrimEnd('/')
 $existing = & $gcloud storage ls "gs://$bucket/$prefix/" 2>$null
 if ($LASTEXITCODE -eq 0 -and $existing) { throw 'Output prefix collision: an existing launch namespace may not be reused.' }
 
-$bundleHash = (Get-FileHash -Algorithm SHA256 $Bundle).Hash.ToLower()
 $runner = Join-Path $root 'scripts/research/gcp_v6_full_history_startup.sh'
 $runnerHash = (Get-FileHash -Algorithm SHA256 $runner).Hash.ToLower()
 $configHash = (Get-FileHash -Algorithm SHA256 $config).Hash.ToLower()
 $catalogHash = (Get-FileHash -Algorithm SHA256 (Join-Path $root 'configs/intraday_data_foundation_v1_stations.txt')).Hash.ToLower()
 
-$imageProject = $cfg.runtime_contract.vm_image.project
-$imageFamily = $cfg.runtime_contract.vm_image.family
-$image = (& $gcloud compute images describe-from-family $imageFamily --project $imageProject --format='value(selfLink)').Trim()
-if (-not $image) { throw 'Could not resolve pinned VM image identity.' }
+$image = [string]$cfg.runtime_contract.vm_image.reviewed_immutable_self_link
+if (-not $image -or $image -match '/family/' -or $image -match 'latest') {
+    throw 'A separately reviewed immutable VM image selfLink is required; image families are forbidden.'
+}
+if ($cfg.runtime_contract.vm_image.family) { throw 'Mutable VM image families are forbidden.' }
 $object = "$($cfg.gcs.bundle_prefix)/$bundleHash.zip"
 & $gcloud storage cp $Bundle "gs://$bucket/$object"
 if ($LASTEXITCODE -ne 0) { throw 'Bundle upload failed.' }

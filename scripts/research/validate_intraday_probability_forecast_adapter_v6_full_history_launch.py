@@ -3,12 +3,17 @@
 import argparse
 import hashlib
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 UTC = timezone.utc
+
+# An intentionally source-pinned reviewed tuple set.  Updating a local
+# transfer manifest, metadata sidecar, and its hashes cannot update this.
+REVIEWED_EVIDENCE_LOCK_SHA256 = "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
 
 EXPECTED_ROOTS = {
     "hrrr_temp_v1": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-every-cycle-v1/checkpoints/be3897fb5554cab1f31b0c8e35abc31fe2ef076eb9b7aa0626d08d149746bcc7-34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f/hrrr_zarr",
@@ -55,6 +60,17 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def reviewed_lock(config):
+    fixture = os.environ.get("V6_TEST_EVIDENCE_LOCK")
+    if fixture:
+        if not os.environ.get("PYTEST_CURRENT_TEST"):
+            raise ValueError("test evidence lock override is unavailable outside pytest")
+        value = read_json(fixture)
+        return value, sha_bytes(canon(value)), True
+    value = read_json(ROOT / config["evidence_contract"]["reviewed_lock_path"])
+    return value, REVIEWED_EVIDENCE_LOCK_SHA256, False
+
+
 def parse_utc(value):
     text = str(value)
     if text.endswith("Z"):
@@ -66,6 +82,19 @@ def parse_utc(value):
 
 
 def validate_transfer(config, evidence_dir, manifest, errors):
+    contract = config.get("evidence_contract") or {}
+    try:
+        lock, expected_lock_sha, test_override = reviewed_lock(config)
+        if sha_bytes(canon(lock)) != expected_lock_sha:
+            errors.append("reviewed evidence lock hash mismatch")
+        if not test_override and contract.get("reviewed_lock_sha256") != REVIEWED_EVIDENCE_LOCK_SHA256:
+            errors.append("launch config reviewed evidence lock mismatch")
+        lock_by_key = {(entry.get("family"), entry.get("role")): entry for entry in lock.get("objects", [])}
+        if len(lock_by_key) != 8:
+            errors.append("reviewed evidence lock has wrong object count")
+    except Exception as exc:
+        errors.append(f"reviewed evidence lock unreadable: {exc}")
+        return
     path = Path(evidence_dir) / config["evidence_contract"]["transfer_manifest_name"]
     try:
         transfer = read_json(path)
@@ -97,6 +126,10 @@ def validate_transfer(config, evidence_dir, manifest, errors):
         if key not in expected_keys or entry.get("object_uri") != expected_object:
             errors.append(f"unexpected transfer entry or URI drift: {key}")
             continue
+        locked = lock_by_key.get(key)
+        lock_fields = ("object_uri", "generation", "versioned_gs_uri", "size_bytes", "content_sha256", "metadata_sha256", "gcs_update_time")
+        if not locked or any(entry.get(field) != locked.get(field) for field in lock_fields):
+            errors.append(f"{key}: transfer differs from externally reviewed evidence lock")
         generation = str(entry.get("generation") or "")
         if not generation or entry.get("versioned_gs_uri") != f"{expected_object}#{generation}":
             errors.append(f"{key}: missing versioned immutable GCS URI")
@@ -140,6 +173,8 @@ def validate_transfer(config, evidence_dir, manifest, errors):
     extras = sorted(actual_files - allowed_files)
     if extras:
         errors.append(f"unknown extra evidence files: {extras[:5]}")
+    if set(lock_by_key) != expected_keys:
+        errors.append("reviewed evidence lock key set mismatch")
 
 
 def validate(config_path, manifest_path, evidence_dir=None, bundle_manifest_path=None):
@@ -184,6 +219,9 @@ def validate(config_path, manifest_path, evidence_dir=None, bundle_manifest_path
         errors.append("preflight program hash mismatch")
     if manifest.get("execution_started") is not False or manifest.get("payload_reads") != 0:
         errors.append("manifest claims payload/full-history execution")
+    _, expected_lock_sha, _ = reviewed_lock(config)
+    if manifest.get("reviewed_evidence_lock_sha256") != expected_lock_sha:
+        errors.append("launch manifest reviewed evidence lock mismatch")
     if manifest.get("stations") != EXPECTED_STATIONS:
         errors.append("manifest station identities mismatch")
     if manifest.get("availability", {}).get("local_start_date") != "2018-07-13":

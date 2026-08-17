@@ -8,6 +8,12 @@ import zipfile
 from pathlib import Path
 
 
+PACKAGE_LOCK_PATH = "configs/intraday_probability_forecast_adapter_v6_full_history_package_lock.json"
+# Filled from a reviewed, committed package lock.  This validator is the code
+# trust root and intentionally does not trust a bundle-authored manifest.
+REVIEWED_PACKAGE_LOCK_SHA256 = "7e2b125a81a34317a1c3d57b618e24990e236a13d69dbeebb609c19096db6124"
+
+
 def sha_bytes(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -30,6 +36,22 @@ def validate_zip(path):
             if bundle.get("launch_manifest_sha256") != sha_bytes(launch_bytes):
                 errors.append("launch manifest SHA mismatch")
             files = bundle.get("files") or {}
+            if bundle.get("reviewed_package_lock_sha256") != REVIEWED_PACKAGE_LOCK_SHA256:
+                errors.append("bundle reviewed package lock hash mismatch")
+            if PACKAGE_LOCK_PATH not in files:
+                errors.append("bundle missing reviewed package lock")
+                return {"status": "FAIL", "errors": errors}
+            lock_bytes = zf.read(PACKAGE_LOCK_PATH)
+            if sha_bytes(lock_bytes) != REVIEWED_PACKAGE_LOCK_SHA256:
+                errors.append("reviewed package lock content hash mismatch")
+            lock = read_json_bytes(lock_bytes)
+            locked_files = lock.get("files") or {}
+            protected_names = sorted(
+                name for name in files
+                if name not in (PACKAGE_LOCK_PATH, "scripts/research/validate_v6_full_history_launch_bundle.py")
+            )
+            if sorted(locked_files) != protected_names:
+                errors.append("reviewed package lock path set mismatch")
             expected_names = sorted(list(files) + ["bundle_manifest.json", "launch_manifest.json"])
             if names != expected_names:
                 errors.append(f"ZIP file set mismatch: expected {len(expected_names)} got {len(names)}")
@@ -48,6 +70,10 @@ def validate_zip(path):
                     errors.append(f"packaged file SHA mismatch: {rel}")
                 if len(payload) != int(rec.get("size_bytes", -1)):
                     errors.append(f"packaged file size mismatch: {rel}")
+                if rel not in (PACKAGE_LOCK_PATH, "scripts/research/validate_v6_full_history_launch_bundle.py"):
+                    locked = locked_files.get(rel) or {}
+                    if locked.get("sha256") != sha_bytes(payload) or int(locked.get("size_bytes", -1)) != len(payload):
+                        errors.append(f"reviewed package lock mismatch: {rel}")
             for name in names:
                 info = zf.getinfo(name)
                 if info.date_time != (1980, 1, 1, 0, 0, 0):

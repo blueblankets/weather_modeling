@@ -80,7 +80,9 @@
     "require_gcs_generation": true,
     "require_metadata_sidecar": true,
     "forbid_forecast_payload_objects": true,
-    "max_objects": 8
+    "max_objects": 8,
+    "reviewed_lock_path": "configs/intraday_probability_forecast_adapter_v6_full_history_evidence_lock.json",
+    "reviewed_lock_sha256": "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
   },
   "preflight_contract": {
     "requires_metadata_only": true,
@@ -114,8 +116,9 @@
   "runtime_contract": {
     "vm_image": {
       "project": "debian-cloud",
-      "family": "debian-12",
-      "required_identity": "pinned_at_launch_by_describe",
+      "family": null,
+      "reviewed_immutable_self_link": null,
+      "required_identity": "separately_reviewed_immutable_image_self_link_required",
       "allow_latest_without_recorded_identity": false
     },
     "machine_type": "e2-standard-4",

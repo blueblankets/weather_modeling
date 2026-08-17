@@ -11,12 +11,16 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+PACKAGE_LOCK = "configs/intraday_probability_forecast_adapter_v6_full_history_package_lock.json"
+ZIP_VALIDATOR = "scripts/research/validate_v6_full_history_launch_bundle.py"
 
 
 def package_files():
     files = [
         "configs/intraday_probability_forecast_adapter_v6.json",
         "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json",
+        "configs/intraday_probability_forecast_adapter_v6_full_history_evidence_lock.json",
+        PACKAGE_LOCK,
         "configs/intraday_data_foundation_v1_stations.txt",
         "scripts/research/build_intraday_probability_forecast_adapter_v6.py",
         "scripts/research/validate_intraday_probability_forecast_adapter_v6.py",
@@ -33,6 +37,23 @@ def package_files():
         for path in sorted((ROOT / "scripts/research/forecast_adapter_v6").glob("*.py"))
     )
     return sorted(files)
+
+
+def verify_reviewed_package_lock(files):
+    lock_path = ROOT / PACKAGE_LOCK
+    lock = read_json(lock_path)
+    expected = lock.get("files") or {}
+    # The independent ZIP validator is the trust root that verifies this lock,
+    # so it cannot be self-hashed inside the lock it interprets.
+    protected = [name for name in files if name not in (PACKAGE_LOCK, ZIP_VALIDATOR)]
+    if sorted(expected) != protected:
+        raise SystemExit("reviewed package lock file set mismatch")
+    for rel in protected:
+        path = ROOT / rel
+        rec = expected[rel]
+        if rec.get("sha256") != sha_file(path) or int(rec.get("size_bytes", -1)) != path.stat().st_size:
+            raise SystemExit(f"reviewed package lock mismatch: {rel}")
+    return sha_file(lock_path)
 
 
 def sha_file(path):
@@ -85,8 +106,10 @@ def main(argv=None):
         verdicts = manifest.get("verdicts") or {}
         if manifest.get("launch_readiness") != "GO" or verdicts.get("execution_authorization") != "GO":
             raise SystemExit("launchable bundle requires GO data readiness and separate execution authorization")
+    names = package_files()
+    package_lock_sha256 = verify_reviewed_package_lock(names)
     files = {}
-    for rel in package_files():
+    for rel in names:
         path = ROOT / rel
         if not path.is_file():
             raise SystemExit(f"missing package file: {rel}")
@@ -102,6 +125,7 @@ def main(argv=None):
         "launch_config_sha256": files["configs/intraday_probability_forecast_adapter_v6_full_history_launch.json"]["sha256"],
         "runner_sha256": files["scripts/research/gcp_v6_full_history_startup.sh"]["sha256"],
         "validator_status": validation["status"],
+        "reviewed_package_lock_sha256": package_lock_sha256,
         "files": files,
     }
     with tempfile.TemporaryDirectory() as tmp:

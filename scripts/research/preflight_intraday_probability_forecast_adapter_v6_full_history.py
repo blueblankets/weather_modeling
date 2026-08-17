@@ -8,6 +8,7 @@ never opened here.
 import argparse
 import hashlib
 import json
+import os
 import sys
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -17,6 +18,10 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json"
 UTC = timezone.utc
+
+# This is deliberately a source-code trust root.  A transfer manifest can
+# describe its own edits; it cannot make a reviewed GCS generation acceptable.
+REVIEWED_EVIDENCE_LOCK_SHA256 = "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
 
 
 class PreflightError(ValueError):
@@ -37,6 +42,19 @@ def sha256_file(path):
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def reviewed_lock(config):
+    """Return the reviewed lock; fixture substitution is pytest-only."""
+    fixture = os.environ.get("V6_TEST_EVIDENCE_LOCK")
+    if fixture:
+        if not os.environ.get("PYTEST_CURRENT_TEST"):
+            raise PreflightError("test evidence lock override is unavailable outside pytest")
+        path = Path(fixture)
+        value = load_json(path)
+        return path, value, sha256_bytes(canonical(value))
+    path = ROOT / config["evidence_contract"]["reviewed_lock_path"]
+    return path, load_json(path), REVIEWED_EVIDENCE_LOCK_SHA256
 
 
 def load_json(path):
@@ -124,6 +142,15 @@ def expected_transfer_entries(config):
 
 
 def verify_transfer_manifest(config, evidence_dir):
+    contract = config["evidence_contract"]
+    lock_path, lock, expected_lock_sha = reviewed_lock(config)
+    if sha256_bytes(canonical(lock)) != expected_lock_sha:
+        raise PreflightError("reviewed evidence lock hash drift")
+    if expected_lock_sha == REVIEWED_EVIDENCE_LOCK_SHA256 and (sha256_file(lock_path) != contract["reviewed_lock_sha256"] or contract["reviewed_lock_sha256"] != REVIEWED_EVIDENCE_LOCK_SHA256):
+        raise PreflightError("reviewed evidence lock file/config drift")
+    lock_by_key = {(item.get("family"), item.get("role")): item for item in lock.get("objects", [])}
+    if len(lock_by_key) != 8:
+        raise PreflightError("reviewed evidence lock must contain exactly eight unique objects")
     manifest_name = config["evidence_contract"]["transfer_manifest_name"]
     manifest_path = evidence_dir / manifest_name
     transfer = load_json(manifest_path)
@@ -148,6 +175,10 @@ def verify_transfer_manifest(config, evidence_dir):
             raise PreflightError(f"unknown transfer entry: {key}")
         if entry.get("object_uri") != expected[key]:
             raise PreflightError(f"{key}: object URI drift")
+        locked = lock_by_key.get(key)
+        required_lock_fields = ("object_uri", "generation", "versioned_gs_uri", "size_bytes", "content_sha256", "metadata_sha256", "gcs_update_time")
+        if not locked or any(entry.get(field) != locked.get(field) for field in required_lock_fields):
+            raise PreflightError(f"{key}: transfer evidence differs from reviewed external lock")
         generation = str(entry.get("generation") or "")
         versioned = entry.get("versioned_gs_uri")
         if not generation or versioned != f"{expected[key]}#{generation}":
@@ -186,7 +217,9 @@ def verify_transfer_manifest(config, evidence_dir):
     extras = sorted(actual_files - allowed_files)
     if extras:
         raise PreflightError(f"unknown extra evidence files: {extras[:5]}")
-    return transfer, by_key
+    if set(lock_by_key) != set(expected):
+        raise PreflightError("reviewed evidence lock key set drift")
+    return transfer, by_key, lock, expected_lock_sha
 
 
 def progress_expected_count(progress):
@@ -227,7 +260,7 @@ def artifact_identity(record):
 
 def parse_terminal(path):
     last_by_cycle = {}
-    status_counts = Counter()
+    raw_status_counts = Counter()
     duplicate_lines = 0
     seen_line_hashes = set()
     malformed_rows = []
@@ -254,7 +287,7 @@ def parse_terminal(path):
             if status == "ok" and not identity:
                 malformed_rows.append({"line": line_no, "error": "ok row lacks artifact identity"})
                 continue
-            status_counts[status] += 1
+            raw_status_counts[status] += 1
             last_by_cycle[cycle] = {
                 "cycle_utc": cycle,
                 "status": status,
@@ -265,10 +298,11 @@ def parse_terminal(path):
     if malformed_rows:
         raise PreflightError(f"terminal ledger contains malformed rows: {malformed_rows[:3]}")
     return {
-        "row_count": sum(status_counts.values()),
-        "status_counts": dict(sorted(status_counts.items())),
+        "row_count": sum(raw_status_counts.values()),
+        "raw_status_counts": dict(sorted(raw_status_counts.items())),
         "last_by_cycle": last_by_cycle,
         "unique_cycle_count": len(last_by_cycle),
+        "final_status_counts": dict(sorted(Counter(row["status"] for row in last_by_cycle.values()).items())),
         "duplicate_jsonl_rows": duplicate_lines,
     }
 
@@ -298,16 +332,20 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
             "count": terminal["duplicate_jsonl_rows"],
             "detail": "terminal ledger contains duplicate JSONL rows; last-status derivation remains deterministic but launch is blocked",
         })
-    if progress_terminal_count(progress) != terminal["row_count"]:
+    final_ok_count = sum(1 for row in terminal["last_by_cycle"].values() if row["status"] == "ok")
+    terminal_count = progress_terminal_count(progress)
+    # Different collectors report either terminal cycles or final OK cycles.
+    compatible_counts = {terminal["unique_cycle_count"], final_ok_count}
+    if terminal_count not in compatible_counts:
         evidence_blockers.append({
             "type": "stale_progress_terminal_count",
             "count": 1,
-            "detail": f"progress terminal {progress_terminal_count(progress)} != terminal rows {terminal['row_count']}",
+            "detail": f"progress terminal {terminal_count} is neither final unique {terminal['unique_cycle_count']} nor final OK {final_ok_count}",
         })
     progress_counts = progress.get("terminal_status_counts")
     if isinstance(progress_counts, dict) and {
         str(k): int(v) for k, v in progress_counts.items()
-    } != terminal["status_counts"]:
+    } != terminal["final_status_counts"]:
         evidence_blockers.append({
             "type": "stale_progress_status_counts",
             "count": 1,
@@ -320,7 +358,11 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
     if len(progress_failed) != len(progress.get("failed_cycles_utc", [])):
         raise PreflightError(f"{family}: duplicate failed cycle in progress summary")
     missing_full = set(expected_full) - set(terminal["last_by_cycle"])
-    if missing_full != progress_pending | progress_failed:
+    # A failed-list item may be terminal non-OK.  Only missing cycles belong in
+    # the progress missing partition; keeping these sets separate prevents
+    # retry rows from being double-counted as market-data blockers.
+    progress_missing = progress_pending | progress_failed
+    if missing_full != progress_missing:
         evidence_blockers.append({
             "type": "stale_progress_missing_partition",
             "count": 1,
@@ -345,19 +387,24 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
         cycle: row for cycle, row in last_in_window.items()
         if row["status"] in allowed_gap_statuses
     }
-    unproved_missing = sorted((expected_window_set - set(last_in_window)) - set(allowed_gaps))
+    unproved_missing = sorted(expected_window_set - set(last_in_window))
+    final_non_ok_cycles = set(non_ok)
+    # Unique cycle categories are intentionally mutually exclusive.
+    blocked_cycles = set(unproved_missing) | final_non_ok_cycles
     blockers = list(evidence_blockers)
-    if pending_in_window:
+    pending_without_terminal = pending_in_window & set(unproved_missing)
+    if pending_without_terminal:
         blockers.append({
             "type": "pending_cycles",
-            "count": len(pending_in_window),
-            "sample": sorted(pending_in_window)[:10],
+            "count": len(pending_without_terminal),
+            "sample": sorted(pending_without_terminal)[:10],
         })
-    if failed_in_window:
+    failed_without_terminal = failed_in_window & set(unproved_missing)
+    if failed_without_terminal:
         blockers.append({
             "type": "failed_cycles",
-            "count": len(failed_in_window),
-            "sample": sorted(failed_in_window)[:10],
+            "count": len(failed_without_terminal),
+            "sample": sorted(failed_without_terminal)[:10],
         })
     if non_ok:
         by_status = Counter(row["status"] for row in non_ok.values())
@@ -396,11 +443,13 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
         "full_source_terminal_rows": terminal["row_count"],
         "full_source_unique_terminal_cycles": terminal["unique_cycle_count"],
         "full_source_duplicate_terminal_rows": terminal["duplicate_jsonl_rows"],
-        "full_source_status_counts": terminal["status_counts"],
+        "full_source_raw_status_counts": terminal["raw_status_counts"],
+        "full_source_final_status_counts": terminal["final_status_counts"],
         "window_expected_cycles": len(expected_window),
         "window_ok_cycles": sum(1 for row in last_in_window.values() if row["status"] == "ok"),
         "window_allowed_gap_cycles": len(allowed_gaps),
-        "window_blocked_cycle_count": sum(item["count"] for item in blockers),
+        "window_blocked_cycle_count": len(blocked_cycles),
+        "window_blocked_cycles": sorted(blocked_cycles),
         "blockers": blockers,
         "months": dict(sorted(months.items())),
         "status": "GO" if not blockers else "NO-GO",
@@ -431,7 +480,7 @@ def build_manifest(config_path, evidence_dir):
         raise PreflightError("IAM verification cannot be claimed by this preparation-only task")
     if config.get("unsupported_families", {}).get("rap_grid130_v1") is None:
         raise PreflightError("RAP prohibition missing")
-    transfer, transfer_entries = verify_transfer_manifest(config, Path(evidence_dir))
+    transfer, transfer_entries, evidence_lock, evidence_lock_sha = verify_transfer_manifest(config, Path(evidence_dir))
     canonical_path = ROOT / config["canonical_v6_config"]["path"]
     catalog_path = ROOT / config["station_catalog"]["path"]
     if sha256_file(canonical_path) != config["canonical_v6_config"]["expected_sha256"]:
@@ -473,7 +522,11 @@ def build_manifest(config_path, evidence_dir):
         "estimated_runtime_seconds_single_e2_standard_4": round(canary["canary_runtime_seconds"] * scale, 1),
         "estimated_peak_rss_kib": canary["canary_peak_rss_kib"],
         "estimated_peak_open_fds": canary["canary_peak_open_fds"],
-        "estimated_shards": len(stations) * 4 * month_count(requested_start, requested_end),
+        "estimated_shards_range": {
+            "lower_bound": len(stations) * 4 * month_count(requested_start, requested_end),
+            "upper_bound": len(stations) * 4 * (month_count(requested_start, requested_end) + 1),
+            "reason": "April canary emitted a second UTC-month shard at a boundary; exact full-history shard count requires materialization",
+        },
     }
     package_blockers = []
     iam = config.get("iam_contract", {})
@@ -501,6 +554,8 @@ def build_manifest(config_path, evidence_dir):
         "canonical_v6_config_sha256": sha256_file(canonical_path),
         "station_catalog_sha256": sha256_file(catalog_path),
         "evidence_transfer_manifest_sha256": transfer["manifest_sha256"],
+        "reviewed_evidence_lock_sha256": evidence_lock_sha,
+        "reviewed_evidence_lock_id": evidence_lock["lock_id"],
         "evidence_capture_program_sha256": transfer.get("capture_program_sha256"),
         "evidence_object_count": transfer["object_count"],
         "stations": stations,

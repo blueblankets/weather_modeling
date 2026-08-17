@@ -79,4 +79,5 @@ python3 "$WORK/package/scripts/research/run_v6_full_history_months.py" \
   --output-prefix "gs://$BUCKET/$OUTPUT_PREFIX" \
   --work-root "$WORK/months" \
   --resume \
+  --bundle-sha256 "$BUNDLE_SHA256" \
   --max-transient-retries 3

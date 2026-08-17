@@ -1,136 +1,349 @@
-"""Black-box gates for the unlaunched V6 full-history package."""
-
 import hashlib
 import json
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json"
 PREFLIGHT = ROOT / "scripts/research/preflight_intraday_probability_forecast_adapter_v6_full_history.py"
 VALIDATOR = ROOT / "scripts/research/validate_intraday_probability_forecast_adapter_v6_full_history_launch.py"
-CONFIG = ROOT / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json"
+RUNNER = ROOT / "scripts/research/run_v6_full_history_months.py"
+BUNDLE = ROOT / "scripts/research/build_v6_full_history_launch_bundle.py"
+ZIP_VALIDATOR = ROOT / "scripts/research/validate_v6_full_history_launch_bundle.py"
+PS_HELPER = ROOT / "scripts/research/launch_v6_full_history_vm.ps1"
 
 
-def _write_json(path, value):
-    path.write_text(json.dumps(value, sort_keys=True), encoding="utf-8")
+def canon(value):
+    return (json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode("ascii")
 
 
-def _evidence(tmp_path, bare_gap=False, duplicate=False):
-    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+def sha_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha_file(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(canon(value))
+
+
+def parse_utc(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def fmt(value):
+    return value.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def cycles(start, end, cadence, inclusive=True):
+    cur = parse_utc(start)
+    last = parse_utc(end)
+    step = timedelta(hours=cadence)
+    out = []
+    while cur < last or (inclusive and cur == last):
+        out.append(fmt(cur))
+        cur += step
+    return out
+
+
+def small_config(tmp_path):
+    cfg = read_json(CONFIG)
+    for family, spec in cfg["source_families"].items():
+        if spec["cadence_hours"] == 1:
+            spec["history_start_utc"] = "2026-06-15T00:00:00Z"
+            spec["history_end_utc"] = "2026-06-16T18:00:00Z"
+        else:
+            spec["history_start_utc"] = "2026-06-15T00:00:00Z"
+            spec["history_end_utc"] = "2026-06-16T18:00:00Z"
+    path = tmp_path / "launch_config.json"
+    write_json(path, cfg)
+    return path, cfg
+
+
+def make_evidence(tmp_path, cfg, *, non_ok=False, pending=False, stale=False):
     evidence = tmp_path / "evidence"
     evidence.mkdir()
-    for family, item in cfg["source_families"].items():
-        common = {
-            "history_start_utc": item["history_start_utc"],
-            "history_end_utc": item["history_end_utc"],
-            "pending_cycles_utc": [], "failed_cycles_utc": [],
-            "terminal_status_counts": {"ok": 1},
+    entries = []
+    for family, spec in sorted(cfg["source_families"].items()):
+        full_cycles = cycles(spec["history_start_utc"], spec["history_end_utc"], int(spec["cadence_hours"]))
+        terminal_cycles = list(full_cycles)
+        pending_cycles = []
+        failed_cycles = []
+        status_by_cycle = {cycle: "ok" for cycle in terminal_cycles}
+        if non_ok and family == "hrrr_temp_v1":
+            status_by_cycle["2026-06-15T12:00:00Z"] = "source_not_listed"
+        if pending and family == "gfs_gdex_v1":
+            pending_cycles = [terminal_cycles.pop()]
+            status_by_cycle.pop(pending_cycles[0])
+        terminal = b"".join(
+            canon({
+                "model_cycle_utc": cycle,
+                "status": status,
+                "run_record_sha256": "a" * 64,
+                "stored_object": f"runs/{cycle}.json.gz",
+            })
+            for cycle, status in sorted(status_by_cycle.items())
+        )
+        progress_counts = {}
+        for status in status_by_cycle.values():
+            progress_counts[status] = progress_counts.get(status, 0) + 1
+        if stale and family == "hrrr_supp_v1":
+            progress_counts["ok"] += 1
+        progress = {
+            "history_start_utc": spec["history_start_utc"],
+            "history_end_utc": spec["history_end_utc"],
+            "expected_run_count": len(full_cycles),
+            "terminal_run_count": len(status_by_cycle) + (1 if stale and family == "hrrr_supp_v1" else 0),
+            "pending_cycles_utc": pending_cycles,
+            "failed_cycles_utc": failed_cycles,
+            "terminal_status_counts": progress_counts,
         }
-        if family == "hrrr_supp_v1":
-            common.update({"requested_start_utc": item["history_start_utc"], "requested_end_utc": item["history_end_utc"], "expected_cycles": 1, "ok_cycles": 1})
-        elif family == "hrrr_temp_v1":
-            common.update({"expected_run_count": 1, "terminal_run_count": 1})
-        else:
-            common.update({"expected_cycle_count": 1, "terminal_cycle_count": 1})
-        if bare_gap:
-            if family == "hrrr_supp_v1":
-                common["expected_cycles"] = 2
-            elif family == "hrrr_temp_v1":
-                common["expected_run_count"] = 2
-            else:
-                common["expected_cycle_count"] = 2
-        if duplicate:
-            common["pending_cycles_utc"] = [item["history_start_utc"], item["history_start_utc"]]
-        _write_json(evidence / f"{family}.progress.json", common)
+        for role, payload, file_name, object_name in (
+            ("progress", canon(progress), "progress.json", spec["progress_object"]),
+            ("terminal", terminal, "terminal_records.jsonl", spec["terminal_object"]),
+        ):
+            rel = Path(family) / file_name
+            meta_rel = Path(family) / f"{file_name}.gcs_metadata.json"
+            object_uri = f"{spec['checkpoint_root'].rstrip('/')}/{object_name}"
+            versioned = f"{object_uri}#12345{len(entries)}"
+            metadata = {
+                "storage_url": versioned,
+                "generation": versioned.rsplit("#", 1)[1],
+                "size": len(payload),
+                "update_time": "2026-08-16T00:00:00+0000",
+            }
+            (evidence / rel).parent.mkdir(parents=True, exist_ok=True)
+            (evidence / rel).write_bytes(payload)
+            (evidence / meta_rel).write_bytes(canon(metadata))
+            entries.append({
+                "family": family,
+                "role": role,
+                "object_uri": object_uri,
+                "versioned_gs_uri": versioned,
+                "generation": metadata["generation"],
+                "size_bytes": len(payload),
+                "content_sha256": sha_bytes(payload),
+                "metadata_sha256": sha_bytes(canon(metadata)),
+                "relative_path": str(rel).replace("\\", "/"),
+                "metadata_relative_path": str(meta_rel).replace("\\", "/"),
+                "retrieved_at_utc": "2026-08-16T00:00:00Z",
+            })
+    manifest = {
+        "schema_version": 1,
+        "capture_id": "v6_full_history_metadata_evidence_v1",
+        "config_sha256": sha_file(CONFIG if cfg == read_json(CONFIG) else tmp_path / "launch_config.json")
+        if (tmp_path / "launch_config.json").exists() else "0" * 64,
+        "capture_program_sha256": "b" * 64,
+        "retrieval_started_utc": "2026-08-16T00:00:00Z",
+        "retrieval_completed_utc": "2026-08-16T00:01:00Z",
+        "object_count": len(entries),
+        "entries": entries,
+        "payload_object_reads": 0,
+    }
+    manifest["manifest_sha256"] = sha_bytes(canon({k: v for k, v in manifest.items() if k != "manifest_sha256"}))
+    write_json(evidence / "transfer_manifest.json", manifest)
     return evidence
 
 
-def _run(tmp_path, config=CONFIG, evidence=None):
-    out = tmp_path / "launch.json"
-    result = subprocess.run([sys.executable, str(PREFLIGHT), "--config", str(config), "--evidence-dir", str(evidence), "--output", str(out)], text=True, capture_output=True)
-    return result, out
+def run_preflight(tmp_path, cfg_path, evidence):
+    out = tmp_path / "launch_manifest.json"
+    proc = subprocess.run(
+        [sys.executable, str(PREFLIGHT), "--config", str(cfg_path), "--evidence-dir", str(evidence), "--output", str(out)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    return proc, out
 
 
-def test_preflight_is_deterministic_metadata_only(tmp_path):
-    evidence = _evidence(tmp_path)
-    first, out1 = _run(tmp_path, evidence=evidence)
-    second_out = tmp_path / "launch-second.json"
-    second = subprocess.run([sys.executable, str(PREFLIGHT), "--evidence-dir", str(evidence), "--output", str(second_out)], text=True, capture_output=True)
-    assert first.returncode == second.returncode == 0
-    assert out1.read_bytes() == second_out.read_bytes()
-    assert json.loads(out1.read_text())["payload_reads"] == 0
+def valid_launch_manifest(tmp_path, evidence):
+    manifest = {
+        "schema_version": 2,
+        "package_id": "intraday_probability_forecast_adapter_v6_full_history_launch",
+        "verdicts": {
+            "package_engineering": "GO",
+            "source_data_readiness": "NO-GO",
+            "iam_runtime_readiness": "NO-GO",
+            "execution_authorization": "NO-GO",
+        },
+        "launch_readiness": "NO-GO",
+        "execution_started": False,
+        "payload_reads": 0,
+        "config_sha256": sha_file(CONFIG),
+        "preflight_program_sha256": sha_file(PREFLIGHT),
+        "canonical_v6_config_sha256": sha_file(ROOT / "configs/intraday_probability_forecast_adapter_v6.json"),
+        "station_catalog_sha256": sha_file(ROOT / "configs/intraday_data_foundation_v1_stations.txt"),
+        "evidence_transfer_manifest_sha256": read_json(evidence / "transfer_manifest.json")["manifest_sha256"],
+        "stations": read_json(CONFIG)["station_catalog"]["stations"],
+        "availability": {
+            "local_start_date": "2018-07-13",
+            "local_end_date": "2026-06-29",
+            "union_utc_start": "2018-07-13T04:00:00Z",
+            "union_utc_end": "2026-06-30T07:00:00Z",
+        },
+        "source_families": {},
+        "source_data_blockers": [{"type": "pending_cycles", "family": "hrrr_temp_v1"}],
+        "iam_runtime_blockers": ["dedicated least-privilege service account is not supplied"],
+        "execution_authorization_blockers": ["separate pinned execution authorization artifact is not supplied"],
+        "unresolved_blockers": [{"type": "readiness_blocker"}],
+    }
+    cfg = read_json(CONFIG)
+    transfer = read_json(evidence / "transfer_manifest.json")
+    by_key = {(e["family"], e["role"]): e for e in transfer["entries"]}
+    for family, spec in cfg["source_families"].items():
+        manifest["source_families"][family] = {
+            "checkpoint_root": spec["checkpoint_root"],
+            "cadence_hours": spec["cadence_hours"],
+            "progress_evidence": {
+                "object_uri": by_key[(family, "progress")]["object_uri"],
+                "versioned_gs_uri": by_key[(family, "progress")]["versioned_gs_uri"],
+                "generation": by_key[(family, "progress")]["generation"],
+            },
+            "terminal_evidence": {
+                "object_uri": by_key[(family, "terminal")]["object_uri"],
+                "versioned_gs_uri": by_key[(family, "terminal")]["versioned_gs_uri"],
+                "generation": by_key[(family, "terminal")]["generation"],
+            },
+            "window_expected_cycles": 1,
+            "window_ok_cycles": 0,
+            "blockers": [{"type": "pending_cycles", "count": 1}],
+        }
+    manifest["manifest_sha256"] = sha_bytes(canon(manifest))
+    path = tmp_path / "valid_launch_manifest.json"
+    write_json(path, manifest)
+    return path
 
 
-@pytest.mark.parametrize("mutation", ["omitted_month", "final_boundary", "stale_program"])
-def test_validator_rejects_refreshed_hash_semantic_manifest_mutations(tmp_path, mutation):
-    evidence = _evidence(tmp_path)
-    result, manifest_path = _run(tmp_path, evidence=evidence)
-    assert result.returncode == 0
-    manifest = json.loads(manifest_path.read_text())
-    if mutation == "omitted_month":
-        del manifest["source_families"]["hrrr_temp_v1"]["months"]["2020-05"]
-    elif mutation == "final_boundary":
-        manifest["availability"]["union_utc_end"] = "2026-06-30T00:00:00Z"
-    else:
-        manifest["preflight_program_sha256"] = "f" * 64
-    manifest.pop("manifest_sha256")
-    manifest["manifest_sha256"] = hashlib.sha256(
-        (json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode("ascii")
-    ).hexdigest()
-    bad = tmp_path / f"{mutation}.manifest.json"
-    _write_json(bad, manifest)
-    rejected = subprocess.run([sys.executable, str(VALIDATOR), "--manifest", str(bad)], text=True, capture_output=True)
+def test_preflight_requires_transfer_manifest_not_local_progress_files(tmp_path):
+    cfg_path, _ = small_config(tmp_path)
+    evidence = tmp_path / "old_style"
+    evidence.mkdir()
+    (evidence / "hrrr_temp_v1.progress.json").write_text("{}", encoding="utf-8")
+    proc, _ = run_preflight(tmp_path, cfg_path, evidence)
+    assert proc.returncode == 1
+    assert "transfer" in proc.stderr
+
+
+def test_preflight_uses_terminal_ledger_and_reports_no_go_for_non_ok(tmp_path):
+    cfg_path, cfg = small_config(tmp_path)
+    evidence = make_evidence(tmp_path, cfg, non_ok=True)
+    proc, out = run_preflight(tmp_path, cfg_path, evidence)
+    assert proc.returncode == 0, proc.stderr
+    manifest = read_json(out)
+    assert manifest["verdicts"]["source_data_readiness"] == "NO-GO"
+    assert any(b["type"] == "terminal_non_ok_statuses" for b in manifest["source_data_blockers"])
+    assert manifest["payload_reads"] == 0
+
+
+def test_preflight_rejects_stale_progress_vs_terminal(tmp_path):
+    cfg_path, cfg = small_config(tmp_path)
+    evidence = make_evidence(tmp_path, cfg, stale=True)
+    proc, out = run_preflight(tmp_path, cfg_path, evidence)
+    assert proc.returncode == 0, proc.stderr
+    manifest = read_json(out)
+    assert any(b["type"] == "stale_progress_terminal_count" for b in manifest["source_data_blockers"])
+
+
+def test_preflight_rejects_duplicate_omit_extra_and_unversioned_transfer(tmp_path):
+    cfg_path, cfg = small_config(tmp_path)
+    evidence = make_evidence(tmp_path, cfg)
+    transfer_path = evidence / "transfer_manifest.json"
+    transfer = read_json(transfer_path)
+    transfer["entries"].append(dict(transfer["entries"][0]))
+    transfer["manifest_sha256"] = sha_bytes(canon({k: v for k, v in transfer.items() if k != "manifest_sha256"}))
+    write_json(transfer_path, transfer)
+    proc, _ = run_preflight(tmp_path, cfg_path, evidence)
+    assert proc.returncode == 1
+    assert "transfer manifest" in proc.stderr
+
+
+def test_validator_rejects_coordinated_content_manifest_edit_with_stale_sidecar(tmp_path):
+    evidence = make_evidence(tmp_path, read_json(CONFIG))
+    launch = valid_launch_manifest(tmp_path, evidence)
+    entry = read_json(evidence / "transfer_manifest.json")["entries"][0]
+    content = evidence / entry["relative_path"]
+    content.write_bytes(b'{"mutated": true}\n')
+    transfer = read_json(evidence / "transfer_manifest.json")
+    transfer["entries"][0]["size_bytes"] = content.stat().st_size
+    transfer["entries"][0]["content_sha256"] = sha_file(content)
+    transfer["manifest_sha256"] = sha_bytes(canon({k: v for k, v in transfer.items() if k != "manifest_sha256"}))
+    write_json(evidence / "transfer_manifest.json", transfer)
+    manifest = read_json(launch)
+    manifest["evidence_transfer_manifest_sha256"] = transfer["manifest_sha256"]
+    manifest["manifest_sha256"] = sha_bytes(canon({k: v for k, v in manifest.items() if k != "manifest_sha256"}))
+    write_json(launch, manifest)
+    proc = subprocess.run(
+        [sys.executable, str(VALIDATOR), "--manifest", str(launch), "--evidence-dir", str(evidence)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert proc.returncode == 1
+    assert "metadata size mismatch" in proc.stdout or "metadata sidecar" in proc.stdout
+
+
+def test_runner_month_bounds_are_clamped_black_box(tmp_path):
+    package = tmp_path / "package"
+    (package / "configs").mkdir(parents=True)
+    launch = {
+        "launch_readiness": "GO",
+        "manifest_sha256": "m",
+        "verdicts": {"execution_authorization": "GO"},
+        "stations": ["KLAX"],
+        "availability": {"local_start_date": "2018-07-13", "local_end_date": "2026-06-29"},
+    }
+    write_json(package / "launch_manifest.json", launch)
+    write_json(package / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json", read_json(CONFIG))
+    plan = tmp_path / "plan.json"
+    proc = subprocess.run(
+        [sys.executable, str(RUNNER), "--package-root", str(package), "--raw-root", str(tmp_path), "--output-prefix", "gs://bucket/derived", "--work-root", str(tmp_path / "work"), "--dry-run-plan", str(plan)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+    months = read_json(plan)["months"]
+    assert months[0]["month"] == "2018-07"
+    assert months[0]["start_local_date"] == "2018-07-13"
+    assert months[1]["start_local_date"] == "2018-08-01"
+    assert months[-1]["month"] == "2026-06"
+    assert months[-1]["end_local_date"] == "2026-06-29"
+
+
+def test_bundle_zip_validator_rejects_extra_file_and_launcher_rejects_unauthorized(tmp_path):
+    evidence = make_evidence(tmp_path, read_json(CONFIG))
+    launch = valid_launch_manifest(tmp_path, evidence)
+    bundle = tmp_path / "bundle.zip"
+    proc = subprocess.run(
+        [sys.executable, str(BUNDLE), "--launch-manifest", str(launch), "--evidence-dir", str(evidence), "--output", str(bundle)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert subprocess.run([sys.executable, str(ZIP_VALIDATOR), "--bundle", str(bundle)], check=False).returncode == 0
+    import zipfile
+
+    bad = tmp_path / "bad.zip"
+    bad.write_bytes(bundle.read_bytes())
+    with zipfile.ZipFile(bad, "a") as archive:
+        archive.writestr("data/raw/payload.json.gz", b"bad")
+    rejected = subprocess.run([sys.executable, str(ZIP_VALIDATOR), "--bundle", str(bad)], check=False)
     assert rejected.returncode == 1
-
-
-@pytest.mark.parametrize("mutation", ["wrong_root", "wrong_station", "wrong_delay", "rap"])
-def test_independent_validator_rejects_external_contract_mutations(tmp_path, mutation):
-    evidence = _evidence(tmp_path)
-    ok, manifest = _run(tmp_path, evidence=evidence)
-    assert ok.returncode == 0
-    cfg = json.loads(CONFIG.read_text())
-    if mutation == "wrong_root":
-        cfg["source_families"]["gfs_gdex_v1"]["checkpoint_root"] += "-bad"
-    if mutation == "wrong_station":
-        cfg["station_catalog"]["stations"] = cfg["station_catalog"]["stations"][1:]
-    if mutation == "wrong_delay":
-        cfg["source_families"]["hrrr_temp_v1"]["publication_delay_minutes"] = 44
-    if mutation == "rap":
-        cfg["unsupported_families"] = {}
-    bad = tmp_path / f"{mutation}.json"
-    _write_json(bad, cfg)
-    result = subprocess.run([sys.executable, str(VALIDATOR), "--config", str(bad), "--manifest", str(manifest)], text=True, capture_output=True)
-    assert result.returncode == 1
-
-
-@pytest.mark.parametrize("mode", ["bare", "duplicate"])
-def test_preflight_rejects_unproved_or_duplicate_checkpoint_gaps(tmp_path, mode):
-    result, _ = _run(tmp_path, evidence=_evidence(tmp_path, bare_gap=mode == "bare", duplicate=mode == "duplicate"))
-    assert result.returncode == 1
-
-
-def test_runner_refuses_writable_mount_raw_copy_and_output_collision_contracts():
-    runner = (ROOT / "scripts/research/gcp_v6_full_history_startup.sh").read_text(encoding="utf-8")
-    orchestrator = (ROOT / "scripts/research/run_v6_full_history_months.py").read_text(encoding="utf-8")
-    assert "gcsfuse -o ro" in runner and "mount | grep" in runner
-    assert "gcloud storage cp --recursive" not in runner
-    assert "NO-GO preflight manifest may not be executed" in orchestrator
-    assert "coverage_manifest_sha256" in orchestrator
-    assert "shutil.rmtree(out)" in orchestrator
-    helper = (ROOT / "scripts/research/launch_v6_full_history_vm.ps1").read_text(encoding="utf-8")
-    assert "-not $Execute" in helper
-    assert "Output prefix collision" in helper
-    assert "NO-GO manifest cannot create a VM" in helper
-
-
-def test_bundle_manifest_detects_stale_runner_hash(tmp_path):
-    evidence = _evidence(tmp_path)
-    ok, manifest = _run(tmp_path, evidence=evidence)
-    assert ok.returncode == 0
-    bad_bundle = tmp_path / "bundle.json"
-    _write_json(bad_bundle, {"contains_raw_payloads": False, "launch_config_sha256": hashlib.sha256(CONFIG.read_bytes()).hexdigest(), "runner_sha256": "0" * 64})
-    result = subprocess.run([sys.executable, str(VALIDATOR), "--manifest", str(manifest), "--bundle-manifest", str(bad_bundle)], text=True, capture_output=True)
-    assert result.returncode == 1
+    ps = subprocess.run(
+        ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", f"& '{PS_HELPER}' -LaunchManifest '{launch}' -EvidenceDir '{evidence}' -Bundle '{bundle}'"],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert ps.returncode != 0
+    assert "NO-GO" in ps.stderr or "NO-GO" in ps.stdout

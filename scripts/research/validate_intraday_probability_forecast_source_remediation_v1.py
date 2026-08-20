@@ -313,7 +313,13 @@ def validate(config_path, output_root):
         if read_json(root / "summary.json") != expected_summary:
             errors.append("summary.json differs from independent reconstruction")
         manifest = read_json(root / "build_manifest.json")
-        actual_files = {path.name for path in root.iterdir() if path.is_file() and path.name != "build_manifest.json"}
+        # REPORT.md is the human audit record colocated with the generated
+        # artifacts; it is intentionally outside the machine manifest.
+        actual_files = {
+            path.name
+            for path in root.iterdir()
+            if path.is_file() and path.name not in {"build_manifest.json", "REPORT.md"}
+        }
         manifest_files = set(manifest.get("files", {}))
         if actual_files != manifest_files:
             errors.append("build manifest file set mismatch")

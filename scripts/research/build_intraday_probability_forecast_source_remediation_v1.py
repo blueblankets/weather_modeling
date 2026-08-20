@@ -12,6 +12,7 @@ import json
 import shutil
 import sys
 import tempfile
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -211,10 +212,21 @@ def source_url(family, row):
             return candidate, "GET", {"Range": "bytes=0-65535"}
         return None, None, None
     if family == "gfs_gdex_v1":
-        marker = reason.find("https://")
-        candidate = reason[marker:] if marker >= 0 else ""
-        if candidate.startswith("https://"):
-            return candidate, "HEAD", {}
+        # Probe the archive file-server object, never NCSS without its query.
+        # The terminal reason is the only safe source for the selected lead.
+        match = re.search(
+            r"gfs\.0p25\.(\d{10})\.f(\d{3})\.grib2(?:\b|$)", reason
+        )
+        if match:
+            cycle_token, lead = match.groups()
+            cycle_path = f"{cycle_token[:4]}/{cycle_token[:8]}"
+            filename = f"gfs.0p25.{cycle_token}.f{lead}.grib2"
+            return (
+                "https://thredds.rda.ucar.edu/thredds/fileServer/"
+                f"files/g/d084001/{cycle_path}/{filename}",
+                "HEAD",
+                {},
+            )
         return None, None, None
     root = f"https://hrrrzarr.s3.amazonaws.com/sfc/{cycle:%Y%m%d}/{cycle:%Y%m%d}_{cycle:%H}z_fcst.zarr/.zmetadata"
     return root, "GET", {"Range": "bytes=0-262143"}

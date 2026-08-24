@@ -387,6 +387,17 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-08-24 — Canonical evidence restoration audit
+
+- Status: **BLOCKED — exact evidence map complete; canonical contracts remain incomplete**
+- Commit: `c005d8f` (`data: map canonical evidence restoration state`)
+- Scope: read-only audit of the shared 13.69 GB mirror against the source adapter, panel, end-to-end, v6 full-history launch/evidence-lock, and geographic holdout/walk-forward contracts
+- Changed: added `reports/research/intraday_probability_evidence_restoration/evidence_map_v1.json` and the fail-closed, dry-run, hash-verified atomic materializer `scripts/research/materialize_canonical_evidence.py`; no evidence bytes were copied locally
+- Verification: six of eight v6 content objects are exact locked bytes in the mirror (HRRR temperature, GFS, and GEFS progress/terminal objects: 14,168 + 89,890,268 + 1,620 + 11,452,826 + 730 + 11,711,053 bytes). The HRRR supplemental pair, all eight metadata sidecars, and `transfer_manifest.json` are absent. The integration smoke outputs/source manifest, ACIS KLAX daily-max CSV, bounded end-to-end run, geographic-holdout-v3 coverage, and causal-panel handoffs are absent. The materializer dry-run correctly fails closed on the incomplete map; `git diff --check` passes.
+- Acceptance results: full-history/end-to-end suites remain blocked by missing canonical evidence; walk-forward remains blocked at the panel gate. The Anaconda run reported 17 failures and 19 setup errors (the setup errors were Windows temp-directory permission failures); 8 focused tests passed. The bundled workspace Python has no pytest module.
+- Remaining gaps: retrieve the exact missing objects and sidecars through read-only cloud access, then rerun the materializer and acceptance checks. Do not substitute the available v2 geographic holdout, canary source manifest, NCEI LCD manifest, or unrelated causal panels.
+- Next action: push this checkpoint, then separately record the handoff and re-audit after the missing cloud objects are available.
+
 ### 2026-08-23 — HRRR supplemental and RAP V2 programs recovered exactly
 
 - Status: **PASS for exact code recovery; NO-GO for source completion**

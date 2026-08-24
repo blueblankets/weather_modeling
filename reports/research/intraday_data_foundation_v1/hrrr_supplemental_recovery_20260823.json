@@ -13,8 +13,8 @@
       "path": "scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py",
       "cloud_archive_raw_sha256": "97944a73e837868c171dccb11888fe9154bbc60eeb39b2472694f26977827832",
       "cloud_archive_size_bytes": 42359,
-      "git_lf_content_sha256": "cf689c06bb838f4bd7f9708855b175d354523501b2cb81df3b78820222f1713f",
-      "git_lf_content_size_bytes": 41214,
+      "git_lf_content_sha256": "ef7efba3c9233649c2b02f46e9a01c646a6249f5c59f39d399cd92d65e5634a3",
+      "git_lf_content_size_bytes": 41213,
       "checkout_eol": "crlf",
       "reason_for_checkout_eol": "Historical run records lock collector_sha256 to the cloud archive raw bytes."
     },
@@ -22,10 +22,11 @@
       "path": "configs/hrrr_zarr_supplemental_variables_v1.json",
       "cloud_archive_raw_sha256": "3cdc02c21e954f16e54bdf67da230708fede8f6fe771c049bceb8a274d4b4a2d",
       "cloud_archive_size_bytes": 4855,
-      "git_lf_content_sha256": "91963d1c963d97cb986535b16fe644ec0d9235e6a20e781f3773627089cdf0ae",
-      "git_lf_content_size_bytes": 4684,
+      "git_lf_content_sha256": "f11d6e5a402f43013887546114163febb9aed8b8643cbd8a888e4e166ca2a15d",
+      "git_lf_content_size_bytes": 4683,
       "canonical_json_sha256": "7644baf74a1c9106844e71493d03c51574d6899ff16f678699a3d981a5c1527b",
-      "checkout_eol": "crlf"
+      "checkout_eol": "lf",
+      "note": "The historical raw config has no final newline; execution locks its canonical JSON hash, which is unchanged."
     }
   ],
   "locked_dependencies": {

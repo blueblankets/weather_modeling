@@ -171,4 +171,4 @@
     "root_prefix": "intraday-data-foundation-v1/hrrr-zarr-supplemental-variables-v1",
     "checkpoint_interval_seconds": 900
   }
-} 
+}

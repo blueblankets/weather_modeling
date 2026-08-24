@@ -59,8 +59,11 @@ Suggested commit prefixes:
 - Branch: `main`
 - Remote: `origin` -> `blueblankets/kalshi_weather_agent_loops`
 - Baseline before this document: `b378f0a`
-- The committed repository ends at the bounded Component 3 intraday probability
-  model work. Later cloud work was not fully committed from the other machine.
+- Adapter v6, full-history launch engineering, source-remediation tooling, the
+  bounded market evaluator, and end-to-end integration history are now
+  recovered in Git at merge commit `8ceb763`.
+- The bulk cloud evidence itself is intentionally untracked. Several canonical
+  evidence paths expected by acceptance tests are still absent locally.
 
 ### Local cloud-data mirror
 
@@ -74,17 +77,19 @@ Suggested commit prefixes:
 
 ### Last confirmed project position
 
-The project stopped between source collection and full-history model training:
+The project remains between source collection and full-history model training:
 
-1. A scalable intraday forecast source adapter v6 passed an April 2025,
-   four-station canary with 592,320 rows and zero validation errors.
-2. The canary did not become a committed full-history adapter build.
-3. Source-gap recovery was then attempted in cloud jobs through 2026-08-20.
-4. Several recovery and supplemental-collector programs exist only in cloud
-   artifacts or the lost working copy and must be reconstructed or recovered.
-5. The committed causal panel and probability model remain a five-day KLAX
-   smoke test. They prove pipeline mechanics, not statistical performance or
-   profitability.
+1. The scalable intraday forecast adapter v6 implementation and its independent
+   validator are recovered and pass focused synthetic/adversarial tests.
+2. The April 2025 four-station canary reports 592,320 rows and zero validation
+   errors, but no committed full-history adapter build exists.
+3. Source-remediation and full-history launch tooling are recovered. The launch
+   remains explicitly `NO-GO` until source, IAM/runtime, and authorization gates
+   pass against restored canonical evidence.
+4. The HRRR supplemental collector/config and RAP runner/inventory are still
+   missing from Git and must be recovered or reconstructed.
+5. The causal panel and probability model remain a five-day KLAX smoke test.
+   They prove pipeline mechanics, not statistical performance or profitability.
 
 ### Latest known source coverage
 
@@ -139,8 +144,8 @@ Status: **IN PROGRESS — highest priority**
   `kalshi-weather-research`.
 - [x] Download the canonical non-script cloud data mirror.
 - [ ] Recover or reconstruct the HRRR supplemental collector and config.
-- [ ] Recover or reconstruct the adapter-v6 builder and validator.
-- [ ] Recover or reconstruct forecast-source retry/remediation tooling.
+- [x] Recover or reconstruct the adapter-v6 builder and validator.
+- [x] Recover or reconstruct forecast-source retry/remediation tooling.
 - [ ] Recover or reconstruct the RAP runner and inventory summary.
 - [ ] Compare recovered files with cloud program hashes and manifests.
 - [ ] Add adversarial tests before accepting reconstructed programs.
@@ -169,7 +174,7 @@ and explicit reason codes for every terminal absence.
 Status: **CANARY PASS; full history not built**
 
 - [x] Prove the scalable adapter on the April 2025 four-station canary.
-- [ ] Freeze the recovered v6 implementation and validator in Git.
+- [x] Freeze the recovered v6 implementation and validator in Git.
 - [ ] Build all configured stations and dates using partitioned/resumable output.
 - [ ] Preserve issue, valid, assumed/observed availability, ingest, and revision
   timestamps separately.
@@ -351,12 +356,16 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Recover the missing HRRR supplemental, adapter-v6, retry/remediation, and RAP
-   code from cloud artifacts or reconstruct it from manifests and hashes.
-2. Commit and push each recovered component with focused tests.
+1. Recover the missing HRRR supplemental collector/config and RAP runner/
+   inventory code from cloud artifacts or reconstruct it from manifests and
+   hashes.
+2. Restore or explicitly remap the canonical transfer manifests, bounded
+   adapter output, ACIS label source, causal panel, and end-to-end run evidence
+   required by the acceptance tests.
 3. Reconcile every source collection against the latest cloud coverage.
 4. Close retryable source gaps and publish final bronze coverage ledgers.
-5. Run and validate the full-history v6 adapter build.
+5. Run and validate the full-history v6 adapter build only after every launch
+   readiness layer is `GO`.
 6. Scale the causal intraday panel from five KLAX days to multi-year,
    multi-station data.
 7. Freeze and evaluate the compact threshold-survival baseline.
@@ -379,6 +388,28 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-08-23 — Adapter-v6 and remediation history recovered
+
+- Status: **PASS for code recovery; BLOCKED for canonical evidence acceptance**
+- Commits: `8ceb763` (recovery merge) and `97ddc28` (Windows-stable
+  byte-locked HTML evidence)
+- Scope: adapter v6, source adapter v5, source remediation v1, deterministic
+  full-history packaging/launch safety gates, and recovered bounded integration
+  history
+- Changed: merged the 60-commit recovery history, normalized byte-sensitive
+  line endings, refreshed reviewed package locks, and made the PowerShell launch
+  helper resolve an explicit or environment-provided Python runtime
+- Verification: 61 focused tests pass (40 adapter-v6, 9 launch, 5 source-adapter
+  v5, 5 remediation, and 2 end-to-end fail-closed checks); recovered Python
+  programs compile; 74 additional historical checks pass
+- Remaining gaps: 18 broader historical checks and the excluded canonical
+  acceptance checks require absent local evidence rather than code changes,
+  including the cloud transfer manifest, bounded source-adapter output and ACIS
+  label source, canonical causal-panel/end-to-end run, and geographic coverage
+  table; HRRR-supplemental and RAP implementation files are also still missing
+- Next action: recover HRRR-supplemental and RAP tooling, then restore and hash-
+  reconcile the canonical evidence paths before any full-history launch
 
 ### 2026-08-23 — Repository and cloud-data recovery checkpoint
 

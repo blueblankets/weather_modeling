@@ -1,3 +1,4 @@
+numcodecs==0.13.1
 numpy
 pandas
 pyyaml
@@ -7,3 +8,8 @@ scikit-learn
 [dev]
 pytest
 ruff
+
+[grib]
+cfgrib
+eccodes
+xarray

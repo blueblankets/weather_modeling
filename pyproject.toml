@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Iterative quantitative research workspace for Kalshi weather markets."
 requires-python = ">=3.10"
 dependencies = [
+  "numcodecs==0.13.1",
   "numpy",
   "pandas",
   "pyyaml",

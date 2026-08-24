@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -17,11 +18,43 @@ import collect_hrrr_zarr_supplemental_variables_v1 as collector  # noqa: E402
 
 
 CONFIG_PATH = ROOT / "configs" / "hrrr_zarr_supplemental_variables_v1.json"
+COLLECTOR_PATH = (
+    ROOT
+    / "scripts"
+    / "research"
+    / "collect_hrrr_zarr_supplemental_variables_v1.py"
+)
 UTC = timezone.utc
 
 
 def config() -> dict:
     return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def test_recovered_program_and_inputs_match_cloud_attempt_locks() -> None:
+    cfg = config()
+    grid_map = json.loads(
+        (ROOT / cfg["grid_map_source"]).read_text(encoding="utf-8")
+    )
+    station_catalog = json.loads(
+        (ROOT / cfg["station_catalog_source"]).read_text(encoding="utf-8")
+    )
+    selected_catalog = collector.selected_station_catalog_object(
+        station_catalog, sorted(grid_map["stations"])
+    )
+
+    assert hashlib.sha256(COLLECTOR_PATH.read_bytes()).hexdigest() == (
+        "97944a73e837868c171dccb11888fe9154bbc60eeb39b2472694f26977827832"
+    )
+    assert collector.quality.object_sha256(cfg) == (
+        "7644baf74a1c9106844e71493d03c51574d6899ff16f678699a3d981a5c1527b"
+    )
+    assert collector.quality.object_sha256(grid_map) == (
+        "778b0358539f8107f255b7be0e6239255fa4b66cc9443b1ac722762db541676c"
+    )
+    assert collector.quality.object_sha256(selected_catalog) == (
+        "0cae249ed57a088d0843c55af2f6da4dcb21ba06caad117bc30385a22735e4f9"
+    )
 
 
 def zarray(shape: list[int], dtype: str = "<f4") -> dict:

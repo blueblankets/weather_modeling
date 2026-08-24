@@ -3,6 +3,7 @@ Name: kalshi-weather-agent-loops
 Version: 0.1.0
 Summary: Iterative quantitative research workspace for Kalshi weather markets.
 Requires-Python: >=3.10
+Requires-Dist: numcodecs==0.13.1
 Requires-Dist: numpy
 Requires-Dist: pandas
 Requires-Dist: pyyaml
@@ -11,3 +12,7 @@ Requires-Dist: scikit-learn
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"
 Requires-Dist: ruff; extra == "dev"
+Provides-Extra: grib
+Requires-Dist: cfgrib; extra == "grib"
+Requires-Dist: eccodes; extra == "grib"
+Requires-Dist: xarray; extra == "grib"

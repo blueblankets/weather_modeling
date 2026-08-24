@@ -56,7 +56,7 @@ Suggested commit prefixes:
 
 ### Repository
 
-- Branch: `main`
+- Branch: `codex/weather-adapter-v6-recovery`
 - Remote: `origin` -> `blueblankets/kalshi_weather_agent_loops`
 - Baseline before this document: `b378f0a`
 - The committed repository ends at the bounded Component 3 intraday probability
@@ -361,6 +361,35 @@ Work in this order unless new evidence changes the dependency chain:
    multi-station data.
 7. Freeze and evaluate the compact threshold-survival baseline.
 8. Add the high-value feature groups in Stage 5 one at a time.
+
+### 2026-08-23 - Adapter-v6/source-remediation history recovery
+
+- Status: **BLOCKED - implementation files recovered; acceptance verification is NO-GO without local evidence**
+- Commit: merge `72b181a28e34eba874c51338aa19a8d2b235a623` from
+  `origin/codex/t24-native-audit`; workflow update follows in a separate commit
+- Scope: current main `32da658` merged non-fast-forward with recovery history
+  from merge-base `97c51d0`; divergence was `4` commits on current main versus
+  `60` on the recovery branch
+- Changed: recovered intraday source adapter v5 configs/scripts/tests/reports;
+  forecast adapter v6 modular package, configs/scripts/tests/reports;
+  full-history preflight, launch bundle, validator, startup, and runner tools;
+  and forecast-source remediation configs, builder, validator, tests, and
+  evidence reports
+- Verification: `git diff --check` passed; Python compilation passed for 47
+  recovered Python files; focused pytest command using Anaconda Python with
+  `--basetemp .pytest-tmp` ran 76 tests with **20 passed and 56 failed**.
+  Failures are caused by absent uncommitted ACIS/raw/full-history evidence and a
+  station-catalog hash mismatch; no implementation fix was made. The initial
+  run without `--basetemp` additionally encountered the inaccessible default
+  pytest temp root and reported 5 passed, 4 failed, and 67 errors.
+- Remaining gaps: adapter-v6 and source-remediation acceptance remain
+  unchecked until the required local evidence is restored and the focused
+  tests pass; HRRR supplemental collector/config and RAP runner/inventory are
+  not recovered; bulk cloud data remains local evidence and is not added by
+  this worker
+- Next action: restore the required local evidence from the separately managed
+  evidence mirror, then rerun the exact focused test set before checking off
+  adapter-v6 or source-remediation recovery
 
 ## Update Template
 

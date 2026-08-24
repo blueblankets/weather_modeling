@@ -86,8 +86,9 @@ The project remains between source collection and full-history model training:
 3. Source-remediation and full-history launch tooling are recovered. The launch
    remains explicitly `NO-GO` until source, IAM/runtime, and authorization gates
    pass against restored canonical evidence.
-4. The HRRR supplemental collector/config and RAP runner/inventory are still
-   missing from Git and must be recovered or reconstructed.
+4. The exact HRRR supplemental collector/config and RAP V2 runner/inventory
+   toolchain are recovered from their immutable cloud bundles and hash-linked
+   to the mirrored attempts. Source coverage is still incomplete.
 5. The causal panel and probability model remain a five-day KLAX smoke test.
    They prove pipeline mechanics, not statistical performance or profitability.
 
@@ -102,8 +103,8 @@ These counts are recovery checkpoints, not final acceptance claims:
 | GEFS | 12,411 / 12,412 terminal | 1 pending |
 | GFS | 12,371 / 12,412 terminal | 41 pending |
 | HRRR temperature | 69,265 / 69,851 terminal | 586 pending |
-| HRRR supplemental | 69,084 / 69,851 unique `ok` | 767 remaining; collector/config missing from Git |
-| RAP | 45,964 / 45,967 terminal | 3 pending; runner/inventory tooling missing from Git |
+| HRRR supplemental | 69,084 / 69,851 unique `ok` | 767 remaining; exact collector/config recovered |
+| RAP | 45,964 / 45,967 terminal | 3 pending; exact V2 runner/inventory recovered |
 | Geographic v2 | 48,480 jobs | 5 failed; final evaluation/source recheck unfinished |
 | NBM | 19,394 sources rechecked | Evaluation failed after recheck |
 
@@ -137,19 +138,19 @@ lineage, or model leakage.
 
 ### Stage 0 — Recover the missing implementation
 
-Status: **IN PROGRESS — highest priority**
+Status: **COMPLETE — listed implementation recovery is hash verified**
 
 - [x] Clone and align the GitHub repository.
 - [x] Install and authenticate `gcloud`; select
   `kalshi-weather-research`.
 - [x] Download the canonical non-script cloud data mirror.
-- [ ] Recover or reconstruct the HRRR supplemental collector and config.
+- [x] Recover the exact HRRR supplemental collector and config.
 - [x] Recover or reconstruct the adapter-v6 builder and validator.
 - [x] Recover or reconstruct forecast-source retry/remediation tooling.
-- [ ] Recover or reconstruct the RAP runner and inventory summary.
-- [ ] Compare recovered files with cloud program hashes and manifests.
-- [ ] Add adversarial tests before accepting reconstructed programs.
-- [ ] Commit and push each recovered component separately.
+- [x] Recover the exact RAP V2 runner and inventory summary.
+- [x] Compare recovered files with cloud program hashes and manifests.
+- [x] Add focused adversarial tests for recovered program contracts.
+- [x] Commit and push each recovered component separately.
 
 Exit gate: every program needed to interpret or resume the latest cloud state is
 versioned, tested, and reproducibly linked to its cloud evidence.
@@ -356,20 +357,17 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Recover the missing HRRR supplemental collector/config and RAP runner/
-   inventory code from cloud artifacts or reconstruct it from manifests and
-   hashes.
-2. Restore or explicitly remap the canonical transfer manifests, bounded
+1. Restore or explicitly remap the canonical transfer manifests, bounded
    adapter output, ACIS label source, causal panel, and end-to-end run evidence
    required by the acceptance tests.
-3. Reconcile every source collection against the latest cloud coverage.
-4. Close retryable source gaps and publish final bronze coverage ledgers.
-5. Run and validate the full-history v6 adapter build only after every launch
+2. Reconcile every source collection against the latest cloud coverage.
+3. Close retryable source gaps and publish final bronze coverage ledgers.
+4. Run and validate the full-history v6 adapter build only after every launch
    readiness layer is `GO`.
-6. Scale the causal intraday panel from five KLAX days to multi-year,
+5. Scale the causal intraday panel from five KLAX days to multi-year,
    multi-station data.
-7. Freeze and evaluate the compact threshold-survival baseline.
-8. Add the high-value feature groups in Stage 5 one at a time.
+6. Freeze and evaluate the compact threshold-survival baseline.
+7. Add the high-value feature groups in Stage 5 one at a time.
 
 ## Update Template
 
@@ -388,6 +386,30 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-08-23 — HRRR supplemental and RAP V2 programs recovered exactly
+
+- Status: **PASS for exact code recovery; NO-GO for source completion**
+- Commits: `a370d40` (HRRR supplemental), `82bbcf1` (RAP V2), and
+  `24cd603` (fresh-checkout HRRR cloud byte lock)
+- Scope: the missing HRRR supplemental collector/config and the RAP online
+  Grid-130 V2 collector, config, inventory summary, artifact-resume guard, and
+  immutable startup runner
+- Changed: recovered source bytes from the GCS bundles referenced by mirrored
+  attempt metadata, recorded object generations and raw/canonical hashes, and
+  added focused multivariable, inventory-mutation, artifact-integrity, and
+  startup-lock tests
+- Verification: the HRRR collector raw cloud hash is `97944a73e837...` and its
+  config canonical hash is `7644baf74a1c...`; the RAP runner, inventory summary,
+  config, and collector exactly match `df66ffae140f...`, `7f0a37e3a606...`,
+  `97fbf69548b9...`, and `a461931b07c8...`; 11 focused HRRR tests and 34 focused
+  RAP/inventory/index tests pass; recovered Python programs compile
+- Remaining gaps: HRRR supplemental has 69,084 / 69,851 unique `ok` cycles
+  with 767 unresolved; RAP has 45,964 / 45,967 `ok` cycles with three pending;
+  the absent canonical adapter/label/panel/end-to-end evidence still blocks the
+  full-history launch
+- Next action: restore or explicitly remap the canonical acceptance evidence,
+  then reconcile source ledgers before any full-history launch
 
 ### 2026-08-23 — Adapter-v6 and remediation history recovered
 

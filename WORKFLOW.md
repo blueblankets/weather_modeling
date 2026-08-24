@@ -390,20 +390,24 @@ Add a dated entry below whenever a meaningful step changes state.
 ### 2026-08-23 — HRRR supplemental and RAP V2 programs recovered exactly
 
 - Status: **PASS for exact code recovery; NO-GO for source completion**
-- Commits: `a370d40` (HRRR supplemental), `82bbcf1` (RAP V2), and
-  `24cd603` (fresh-checkout HRRR cloud byte lock)
+- Commits: `a370d40` (HRRR supplemental), `82bbcf1` (RAP V2),
+  `24cd603` (fresh-checkout HRRR cloud byte lock), and `58c1d05`
+  (independent audit repair)
 - Scope: the missing HRRR supplemental collector/config and the RAP online
   Grid-130 V2 collector, config, inventory summary, artifact-resume guard, and
   immutable startup runner
 - Changed: recovered source bytes from the GCS bundles referenced by mirrored
   attempt metadata, recorded object generations and raw/canonical hashes, and
   added focused multivariable, inventory-mutation, artifact-integrity, and
-  startup-lock tests
+  startup-lock tests; the independent audit added the missing locked
+  `numcodecs==0.13.1` runtime dependency and a direct HRRR program/config/grid/
+  station-catalog hash regression
 - Verification: the HRRR collector raw cloud hash is `97944a73e837...` and its
   config canonical hash is `7644baf74a1c...`; the RAP runner, inventory summary,
   config, and collector exactly match `df66ffae140f...`, `7f0a37e3a606...`,
-  `97fbf69548b9...`, and `a461931b07c8...`; 11 focused HRRR tests and 34 focused
-  RAP/inventory/index tests pass; recovered Python programs compile
+  `97fbf69548b9...`, and `a461931b07c8...`; 12 focused HRRR tests, 31 focused
+  RAP/inventory/index tests, and 3 adjacent native/Zarr audit tests pass; the
+  project lock resolves and recovered Python programs compile
 - Remaining gaps: HRRR supplemental has 69,084 / 69,851 unique `ok` cycles
   with 767 unresolved; RAP has 45,964 / 45,967 `ok` cycles with three pending;
   the absent canonical adapter/label/panel/end-to-end evidence still blocks the

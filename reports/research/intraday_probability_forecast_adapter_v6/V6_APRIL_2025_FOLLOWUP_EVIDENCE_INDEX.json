@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "audit_verdict": "GO",
+  "attempt_id": "20260816T220332Z-v6-april2025-canary-1",
+  "evidence_prefix": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/v6-april2025-canary/attempts/followup-audit/",
+  "current_generation": "gen_d4ef103b9d_2025-04-01_2025-04-30_20260816T220857Z",
+  "manifest": {
+    "object": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/v6-april2025-canary/attempts/followup-audit/evidence-sha256.json",
+    "sha256": "8de4fcc18b2bdf1721c4d3091e7128bb6d5c4855172907cc93c40378fcd4b662",
+    "object_count": 23
+  },
+  "readback_verification": {
+    "object": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/v6-april2025-canary/attempts/followup-audit/readback_verification.json",
+    "sha256": "10d5b7ce9999b8d435e094c0c40e464748e78297da5e575a24b6c37d9bc511ef",
+    "all_match": true
+  },
+  "objects": {
+    "commands.json": "f278539dc69ae0847a411fef9b352ca85b7601bb1a93bd2111dfc5974be5e36d",
+    "current_after_resource.txt": "c8b427887dbea9703fc04c3595390071a854d758685574442a343f32d401a472",
+    "current_after_resume.txt": "c8b427887dbea9703fc04c3595390071a854d758685574442a343f32d401a472",
+    "current_after_validator.txt": "c8b427887dbea9703fc04c3595390071a854d758685574442a343f32d401a472",
+    "current_before.txt": "c8b427887dbea9703fc04c3595390071a854d758685574442a343f32d401a472",
+    "determinism_build_1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "determinism_build_1.stdout": "3fa471dff6ebacc6982d9ba3dcc16f580aa6ff277a8fab461c958f9c300b12b6",
+    "determinism_build_2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "determinism_build_2.stdout": "63877a450d2310b124b4a61bc7126488081de4c24e247b2bfc763e60d7e9db17",
+    "determinism_summary.json": "21db8c38531b12a73a32df34a2dbe49fa1025bb4da19b2cfac0aeb73e3886f4e",
+    "followup_audit.json": "9d50d7287e0684e614c1dc3677f11b29d00396d85ce995595be56e0194938463",
+    "mount.txt": "aff110733307c676cc7bf969d28725c7abbc937cd1acf41cc2630a0c206f1f43",
+    "resource_build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resource_build.stdout": "535627ba7150d5d19ed01e1faa3fee62773233c58f0ceb553a05e59dbb078062",
+    "resource_probe.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resource_probe.stdout": "bafe6fe6b957325edd92777d5a91498da83bbf5a631b7615b5d24ded04b1dad8",
+    "resource_summary.json": "a8f702fadbb682f6d711b15a0dff3f58c16b259c9d8b1eb18de15ba2ba21ef69",
+    "resume.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resume.stdout": "dca41651978b2ae52d79c02f77626bac414ca091f49c82e1ef11055b304c3533",
+    "resume_summary.json": "bfa507969bedfec597e6a3235d06ee2e4523be6a742fe974346d0152870423e8",
+    "validator.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "validator.stdout": "31afd83452e8a04f29dd2a688de1391a4c298a0338910e01a08846c6f333ef5a",
+    "validator_summary.json": "fd4eb74e78efd609b38ecad2e9137e98a1277f9978a3dad7de03981b0ebeeb2b"
+  }
+}

@@ -1,4 +1,4 @@
-﻿* text=auto
+* text=auto
 
 *.py text eol=lf
 *.md text eol=lf
@@ -6,4 +6,8 @@
 *.yml text eol=lf
 *.toml text eol=lf
 *.json text eol=lf
+*.txt text eol=lf
+*.ps1 text eol=lf
+*.sh text eol=lf
+reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json text eol=crlf
 *.csv text eol=lf

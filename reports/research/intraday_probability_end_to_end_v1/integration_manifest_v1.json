@@ -1,0 +1,186 @@
+{
+  "commands": [
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/01_source_build.json",
+      "returncode": 0,
+      "stage": "01_source_build",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0d679d51a3c246e00cf9207ed423bfce0fbfc15f079f13d6330284b2e250ad88"
+    },
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/02_source_validate.json",
+      "returncode": 0,
+      "stage": "02_source_validate",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "fb0404165d158726c671b322f93eb9fe9ebdf643785e2cf3ab2c5d7b7d5078ed"
+    },
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/03_panel_build.json",
+      "returncode": 0,
+      "stage": "03_panel_build",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "639b12748b85bb0c91c00cde97a32bddaa4f38dcee09e8914c6345f388275b18"
+    },
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/04_panel_validate.json",
+      "returncode": 0,
+      "stage": "04_panel_validate",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "457b9a5e19d3e04edd3d13f45a5aa92dd2285d3b974bc1af4b69c431a93f19e3"
+    },
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/05_model_train.json",
+      "returncode": 0,
+      "stage": "05_model_train",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479"
+    },
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/06_model_validate.json",
+      "returncode": 0,
+      "stage": "06_model_validate",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e59df981a37b4401e59cccc55992eeaf41bb3c6b9d5bf180d2a8b6a1c04703a1"
+    },
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/07_market_evaluate.json",
+      "returncode": 0,
+      "stage": "07_market_evaluate",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "18eb310b98fefb419b8d7359c3bdbaaf3ea32614524075bcd68bb6a238702674"
+    },
+    {
+      "log": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1/command_logs/08_market_validate.json",
+      "returncode": 0,
+      "stage": "08_market_validate",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1a260b072544df3c8c35c9448ec761ff0109f7d6fa26e6d5044d9c1416e10d39"
+    }
+  ],
+  "component_status": {
+    "causal_panel": "PASS",
+    "market_evaluator": "PASS",
+    "probability_model_software": "PASS",
+    "probability_model_statistics": "NO-GO_FOR_STATISTICAL_EVALUATION",
+    "source_adapter": "PASS"
+  },
+  "config_path": "configs/intraday_probability_end_to_end_v1.json",
+  "config_sha256": "59b6fb779501ab40c12a20f4fa35e10edc159b265b72f331626bca509046d93b",
+  "guardrails": {
+    "all_candidate_rows_no_trade": true,
+    "component_3_no_go_preserved": true,
+    "no_live_orders": true,
+    "no_pnl_computation": true,
+    "no_profitability_claim": true
+  },
+  "handoffs": {
+    "market_to_integration": {
+      "candidate_sha256": "9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3",
+      "mode": "independently_validated_no_trade_candidate_table",
+      "passed": true,
+      "transfer_manifest_sha256": "bc55fdd71be5bef70e3046bed656e0dacd3bdf303e5afa80c9e2f2ff86dfad19"
+    },
+    "model_to_market": {
+      "mode": "exact_predictions_and_verdict_manifest_bindings",
+      "model_manifest_sha256": "1a7b714bf2e319d9a3c3c2e733e2113961b122815e58243ed7cb30696bab4eb4",
+      "passed": true,
+      "predictions_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+      "verdict_sha256": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479"
+    },
+    "panel_to_model": {
+      "canonical_panel_manifest_semantic_sha256": "e619473c72a4c14ee1afd7120b85bb1a695392740743750ef73de152e12af690",
+      "ignored_volatile_fields": [
+        "created_at_utc",
+        "panel_csv",
+        "coverage_ledger_csv"
+      ],
+      "mode": "staged_panel_bytes_match_model_pinned_panel",
+      "panel_manifest_semantic_sha256": "e619473c72a4c14ee1afd7120b85bb1a695392740743750ef73de152e12af690",
+      "panel_sha256": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
+      "passed": true
+    },
+    "source_to_panel": {
+      "canonical_source_manifest_semantic_sha256": "c28cf0d38e4f265f7270298b997f539b579026c748299bcd9d0061060687877e",
+      "hashes": {
+        "daily_labels.csv.gz": "87b6140ad9e02e02edd0114255faa5c79e14dabaf48b1762f90f69558674111a",
+        "forecast_records.csv.gz": "44358013d595789640cc02cd5e5359182f77c139cf40c071478f3aee2b7ad951",
+        "observation_records.csv.gz": "1fd69d17b831afa5edabd84ebb47a2e9f67771f83248dc7e4cdf3aecd34b1b9d"
+      },
+      "ignored_volatile_fields": [
+        "created_at_utc"
+      ],
+      "mode": "byte_identical_equivalence_to_path_locked_accepted_input",
+      "passed": true,
+      "source_manifest_semantic_sha256": "c28cf0d38e4f265f7270298b997f539b579026c748299bcd9d0061060687877e"
+    }
+  },
+  "integration_id": "intraday_probability_end_to_end_v1",
+  "model_verdict": "NO-GO_FOR_STATISTICAL_EVALUATION",
+  "observed_counts": {
+    "candidate_rows": 684,
+    "model_test_predictions": 114,
+    "panel_rows": 855,
+    "quote_exclusions": 14,
+    "selected_quotes": 670,
+    "source_forecast_rows": 24500,
+    "source_label_rows": 5,
+    "source_observation_rows": 6233
+  },
+  "output_files": {
+    "component_1": {
+      "daily_labels.csv.gz": "87b6140ad9e02e02edd0114255faa5c79e14dabaf48b1762f90f69558674111a",
+      "forecast_records.csv.gz": "44358013d595789640cc02cd5e5359182f77c139cf40c071478f3aee2b7ad951",
+      "observation_records.csv.gz": "1fd69d17b831afa5edabd84ebb47a2e9f67771f83248dc7e4cdf3aecd34b1b9d",
+      "source_manifest.json": "a80dc344c77dfc21492a246b5380f000b0c5014430e40f9e107ecf5c2aee8bf2",
+      "validation_result_v5.json": "8d65d55409632a5d236ada6903de57e6f10dfbe5b6a351fbc4d8a5825c07aa26"
+    },
+    "component_2": {
+      "coverage_ledger_KLAX_2026-06-15_2026-06-19.csv": "d6a4d7d9d9856ec080e8062246473adc177c6da5610a30d03f8ad958ed8e2077",
+      "panel_KLAX_2026-06-15_2026-06-19.csv": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
+      "panel_manifest.json": "62c52c629f29207fd43617c24407c24168f2c12495056c445e37fadcec37c7e9",
+      "validation_result_v1.json": "dc9b9116ba2c1dd8f3e29eb1aa53c00d9bce27f1e12f6a7cd2cf80afa78c21ef"
+    },
+    "component_3": {
+      "fold_manifests.json": "01d93992044aa848c904f83391063a8dd2593d0782b8467589e9ebaa6cab7801",
+      "metrics_by_event_date.json": "cbb9017fb7442859e082f1a67733e5242227a25285259e4f32effb59577cecca",
+      "model_manifest.json": "1a7b714bf2e319d9a3c3c2e733e2113961b122815e58243ed7cb30696bab4eb4",
+      "validation_result_v1.json": "e59df981a37b4401e59cccc55992eeaf41bb3c6b9d5bf180d2a8b6a1c04703a1",
+      "validator_lock_v1.json": "941ae945649384de5cb987a108a4054163a3753f68f4fc5b0ba1a2fea7fd5483",
+      "verdict.json": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479",
+      "walk_forward_predictions.csv": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635"
+    },
+    "component_4": {
+      "candidate_table_canonical.csv": "9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3",
+      "canonical_key_manifest.json": "56e8eabf4a46a9b06f6b0881553c78834e5436b8019bc583f1edbe7faab1aa7a",
+      "transfer_manifest_canonical.json": "bc55fdd71be5bef70e3046bed656e0dacd3bdf303e5afa80c9e2f2ff86dfad19",
+      "validator_acceptance_lock.json": "202a1eab451c181dd0cf3d242813f7391634bbf38d6abc6af999bea454df6006"
+    }
+  },
+  "pinned_program_and_contract_hashes": {
+    "causal_panel.builder": "0d83b651dbcf059c5c31b682eb54d4c4fb8ad39bad50b49122a17e171d7b3f9a",
+    "causal_panel.config": "d27ca3d8f253de398e7b7f8a04fd43d070fe8dff8cdb7b52da494b79985b341d",
+    "causal_panel.validator": "b9ad1a42e05bc84d3bae8d8a36723f5a2db8c5dee76c74c129a0837a024aa835",
+    "causal_panel.validator_lock": "ad5e83b5cd3357d193f1601889ec23862509aefeb2a870e7aa174f6f1f6e4ba1",
+    "market_evaluator.collection": "66f9f6c267518b6f7da0e3eb161f86315266fc42a6e9d8fbb8ff6f8fdc3c126f",
+    "market_evaluator.config": "2af9a5481233493f5a33e2cfd52effc130e01d65fbd4cd9a83cb26c197449245",
+    "market_evaluator.evaluator": "46624b1ee9ea06f67318bff57964a751bc2fc37e08c393f58e34e19f3a98d7b4",
+    "market_evaluator.validator": "151417971694bf9f3024561877a8394a05648b93b52ab308c999c8ae26f8013d",
+    "probability_model.config": "7a6f6a047619fbf563b533427d9efbd7ca929e52c0641fe376db924a1c2e6f29",
+    "probability_model.trainer": "d23ec1843f797a256434fc74e874d9575a79aaa9a65878ad20747f38c45fc196",
+    "probability_model.validator": "05959faf742dcfef9c5c10635844d3516d0b00ed8b7679713e439454df81b01c",
+    "probability_model.validator_lock": "941ae945649384de5cb987a108a4054163a3753f68f4fc5b0ba1a2fea7fd5483",
+    "source_adapter.acceptance_config": "f9b5dbfe7e5f3538865e8ddab7f678d43f2257603b240774ebeded6b030c9344",
+    "source_adapter.builder": "b58d740538f3b6f4c9fbb5e49b6cc280eddc51900b65fd372ed09e7cf416b456",
+    "source_adapter.builder_config": "d00edc13720807807a9e806927ff9934f94474be0403a8ecf7d92a72bcc71d7d",
+    "source_adapter.validator": "ceecd86341a4a558d9469babd0ab54b5839c0033b6a3954ebbaae2fdd0e86234",
+    "source_adapter.validator_lock": "6d88d2b05f860887a161a8cb1feaae33c97e1077201a98a4ec71a58bfebbb26b"
+  },
+  "run_dir": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1",
+  "runner_path": "scripts/research/run_intraday_probability_end_to_end_v1.py",
+  "runner_sha256": "b6d9c9d2df6d9d54dd2f95b3d8740c130080dbeeb701121ea732178a8e721e8a",
+  "schema_version": 1,
+  "scope": "KLAX_2026-06-15_through_2026-06-19_bounded_mechanics_only",
+  "trade_action": "NO_TRADE_MODEL_NO_GO",
+  "trading_conclusion": "NO_TRADING_CONCLUSION_MODEL_STATISTICAL_NO_GO",
+  "verdict": "GO_FOR_BOUNDED_END_TO_END_MECHANICS_ONLY"
+}

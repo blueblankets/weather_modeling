@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "integration_id": "intraday_probability_end_to_end_v1",
+  "scope": "KLAX_2026-06-15_through_2026-06-19_bounded_mechanics_only",
+  "verdict": "GO_FOR_BOUNDED_END_TO_END_MECHANICS_ONLY",
+  "forbidden_claims": [
+    "alpha",
+    "profitability",
+    "positive_ev",
+    "pnl",
+    "deployable_strategy"
+  ],
+  "expected": {
+    "source_forecast_rows": 24500,
+    "source_observation_rows": 6233,
+    "source_label_rows": 5,
+    "panel_rows": 855,
+    "model_test_predictions": 114,
+    "candidate_rows": 684,
+    "selected_quotes": 670,
+    "quote_exclusions": 14,
+    "trade_action": "NO_TRADE_MODEL_NO_GO",
+    "model_verdict": "NO-GO_FOR_STATISTICAL_EVALUATION"
+  },
+  "components": {
+    "source_adapter": {
+      "builder": "scripts/research/build_intraday_probability_source_adapter_v4.py",
+      "builder_sha256": "b58d740538f3b6f4c9fbb5e49b6cc280eddc51900b65fd372ed09e7cf416b456",
+      "validator": "scripts/research/validate_intraday_probability_source_adapter_v5.py",
+      "validator_sha256": "ceecd86341a4a558d9469babd0ab54b5839c0033b6a3954ebbaae2fdd0e86234",
+      "builder_config": "configs/intraday_probability_source_adapter_v4.json",
+      "builder_config_sha256": "d00edc13720807807a9e806927ff9934f94474be0403a8ecf7d92a72bcc71d7d",
+      "acceptance_config": "configs/intraday_probability_source_adapter_acceptance_v5.json",
+      "acceptance_config_sha256": "f9b5dbfe7e5f3538865e8ddab7f678d43f2257603b240774ebeded6b030c9344",
+      "validator_lock": "reports/research/intraday_probability_source_adapter_v5/validator_lock_v5.json",
+      "validator_lock_sha256": "6d88d2b05f860887a161a8cb1feaae33c97e1077201a98a4ec71a58bfebbb26b",
+      "raw_dir": "data/raw/intraday_probability_source_adapter_v4/integration_smoke",
+      "canonical_output_dir": "data/processed/intraday_probability_source_adapter_v4/integration_smoke",
+      "canonical_outputs": {
+        "forecast_records.csv.gz": "44358013d595789640cc02cd5e5359182f77c139cf40c071478f3aee2b7ad951",
+        "observation_records.csv.gz": "1fd69d17b831afa5edabd84ebb47a2e9f67771f83248dc7e4cdf3aecd34b1b9d",
+        "daily_labels.csv.gz": "87b6140ad9e02e02edd0114255faa5c79e14dabaf48b1762f90f69558674111a"
+      },
+      "canonical_source_manifest": "data/processed/intraday_probability_source_adapter_v4/integration_smoke/source_manifest.json",
+      "canonical_source_manifest_sha256": "82873b8c34441036707fbb859f202e0faf8e3f556bde309396522015a8cab0eb",
+      "source_manifest_volatile_fields": ["created_at_utc"]
+    },
+    "causal_panel": {
+      "builder": "scripts/research/build_intraday_probability_panel_causal_v1.py",
+      "builder_sha256": "0d83b651dbcf059c5c31b682eb54d4c4fb8ad39bad50b49122a17e171d7b3f9a",
+      "validator": "scripts/research/validate_intraday_probability_panel_v1.py",
+      "validator_sha256": "b9ad1a42e05bc84d3bae8d8a36723f5a2db8c5dee76c74c129a0837a024aa835",
+      "config": "configs/intraday_probability_panel_v1.json",
+      "config_sha256": "d27ca3d8f253de398e7b7f8a04fd43d070fe8dff8cdb7b52da494b79985b341d",
+      "validator_lock": "reports/research/intraday_probability_panel_v1/validator_lock_v1.json",
+      "validator_lock_sha256": "ad5e83b5cd3357d193f1601889ec23862509aefeb2a870e7aa174f6f1f6e4ba1",
+      "canonical_validation": "reports/research/intraday_probability_panel_v1/validation_result_v1.json",
+      "canonical_validation_sha256": "dc9b9116ba2c1dd8f3e29eb1aa53c00d9bce27f1e12f6a7cd2cf80afa78c21ef",
+      "canonical_outputs": {
+        "panel_KLAX_2026-06-15_2026-06-19.csv": "4fc354b4b5d7914dd6ba257cc8804ec1fcc2e5ca88f5035f892bc0e0af7b74de",
+        "coverage_ledger_KLAX_2026-06-15_2026-06-19.csv": "d6a4d7d9d9856ec080e8062246473adc177c6da5610a30d03f8ad958ed8e2077"
+      },
+      "canonical_panel_manifest": "data/processed/intraday_probability_panel_v1/panel_manifest.json",
+      "canonical_panel_manifest_sha256": "eece5b4393449a5e4a1469a1321b3539be407ead79cb1168e8c47136f0efe42f",
+      "panel_manifest_volatile_fields": [
+        "created_at_utc",
+        "panel_csv",
+        "coverage_ledger_csv"
+      ]
+    },
+    "probability_model": {
+      "trainer": "scripts/research/train_intraday_probability_model_v1.py",
+      "trainer_sha256": "d23ec1843f797a256434fc74e874d9575a79aaa9a65878ad20747f38c45fc196",
+      "validator": "scripts/research/validate_intraday_probability_model_v1.py",
+      "validator_sha256": "05959faf742dcfef9c5c10635844d3516d0b00ed8b7679713e439454df81b01c",
+      "config": "configs/intraday_probability_model_v1.json",
+      "config_sha256": "7a6f6a047619fbf563b533427d9efbd7ca929e52c0641fe376db924a1c2e6f29",
+      "validator_lock": "reports/research/intraday_probability_model_v1/validator_lock_v1.json",
+      "validator_lock_sha256": "941ae945649384de5cb987a108a4054163a3753f68f4fc5b0ba1a2fea7fd5483",
+      "canonical_predictions_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+      "canonical_verdict_sha256": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479"
+    },
+    "market_evaluator": {
+      "evaluator": "scripts/research/evaluate_kalshi_klax_model_contract_v4.py",
+      "evaluator_sha256": "46624b1ee9ea06f67318bff57964a751bc2fc37e08c393f58e34e19f3a98d7b4",
+      "validator": "scripts/research/validate_kalshi_klax_model_contract_v4.py",
+      "validator_sha256": "151417971694bf9f3024561877a8394a05648b93b52ab308c999c8ae26f8013d",
+      "config": "configs/kalshi_klax_model_contract_evaluator_v4.json",
+      "config_sha256": "2af9a5481233493f5a33e2cfd52effc130e01d65fbd4cd9a83cb26c197449245",
+      "collection": "data/raw/kalshi_klax_model_contract_evaluator_v4/collection_manifest_v4.json",
+      "collection_sha256": "66f9f6c267518b6f7da0e3eb161f86315266fc42a6e9d8fbb8ff6f8fdc3c126f",
+      "canonical_candidate_sha256": "9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3",
+      "canonical_transfer_sha256": "bc55fdd71be5bef70e3046bed656e0dacd3bdf303e5afa80c9e2f2ff86dfad19"
+    }
+  }
+}

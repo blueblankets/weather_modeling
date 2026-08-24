@@ -90,6 +90,14 @@ def raw_file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def object_sha256(value: Any) -> str:
+    payload = (
+        json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        + "\n"
+    ).encode("ascii")
+    return hashlib.sha256(payload).hexdigest()
+
+
 def load_json(path: Path):
     if not path.is_file():
         return {}
@@ -355,6 +363,29 @@ def _compare_fitted_calibration(
     n_cal_samples: int,
 ) -> None:
     n_t = len(refit["fallback_used"])
+    stored_centers = stored.get("centers")
+    stored_values = stored.get("values")
+    stored_fallbacks = stored.get("fallback_to_identity_per_threshold")
+    if not isinstance(stored_centers, list) or len(stored_centers) != n_t:
+        errors.append(
+            f"fold {fold_id}: calibration centers threshold count mismatch"
+        )
+        return
+    if not isinstance(stored_values, list) or len(stored_values) != n_t:
+        errors.append(
+            f"fold {fold_id}: calibration values threshold count mismatch"
+        )
+        return
+    if not isinstance(stored_fallbacks, list) or len(stored_fallbacks) != n_t:
+        errors.append(
+            f"fold {fold_id}: calibration fallback threshold count mismatch"
+        )
+        return
+    expected_any_fallback = any(refit["fallback_used"])
+    if stored.get("any_fallback_to_identity") is not expected_any_fallback:
+        errors.append(
+            f"fold {fold_id}: calibration any_fallback_to_identity mismatch"
+        )
     # n_cal_samples must equal the number of calibration-fold decisions used
     sto_n = stored.get("n_cal_samples")
     if sto_n is None:
@@ -363,26 +394,26 @@ def _compare_fitted_calibration(
         errors.append(
             f"fold {fold_id}: calibration n_cal_samples {sto_n} != derived {n_cal_samples}"
         )
-    if n_t != len(stored.get("fallback_to_identity_per_threshold", [])):
-        errors.append(
-            f"fold {fold_id}: calibration threshold count {n_t} != stored "
-            f"{len(stored.get('fallback_to_identity_per_threshold', []))}"
-        )
-        return
     for t in range(n_t):
         ref_fb = refit["fallback_used"][t]
-        sto_fb = bool(stored["fallback_to_identity_per_threshold"][t])
+        sto_fb = bool(stored_fallbacks[t])
         if ref_fb != sto_fb:
             errors.append(
                 f"fold {fold_id} threshold {t}: validator fallback={ref_fb} "
                 f"!= stored fallback={sto_fb}"
             )
-        # stored centers/values are rounded to 8 dp; compare with tolerance
-        if not sto_fb:
+        # Identity fallback has no fitted PAV payload. Reject hidden state even
+        # though it is not used to construct predictions.
+        if ref_fb:
+            if stored_centers[t] or stored_values[t]:
+                errors.append(
+                    f"fold {fold_id} threshold {t}: identity fallback has non-empty PAV state"
+                )
+        elif not sto_fb:
             ref_c = refit["centers"][t]
             ref_v = refit["values"][t]
-            sto_c = stored.get("centers", [[]] * n_t)[t]
-            sto_v = stored.get("values", [[]] * n_t)[t]
+            sto_c = stored_centers[t]
+            sto_v = stored_values[t]
             if len(ref_c) != len(sto_c) or len(ref_v) != len(sto_v):
                 errors.append(
                     f"fold {fold_id} threshold {t}: PAV segment count mismatch "
@@ -851,6 +882,17 @@ def run_validation(config_path: Path, panel_path: Path, out_dir: Path) -> dict[s
         errors.append(f"{n_monotone_broken} rows with non-monotone survival")
 
     # ---- 8. Model-manifest SHA-256 bindings (finding 4) ----
+    expected_manifest_lineage = {
+        "config_canonical_sha256": object_sha256(cfg),
+        "program_raw_sha256": raw_file_sha256(
+            SCRIPTS / "train_intraday_probability_model_v1.py"
+        ),
+        "panel_csv_sha256": actual,
+    }
+    for key, expected in expected_manifest_lineage.items():
+        if manifest.get(key) != expected:
+            errors.append(f"model manifest lineage mismatch for {key}")
+
     bind = manifest.get("sha256_bindings", {}) or {}
     bind_targets = {
         "predictions_csv": cfg["outputs"]["predictions_csv"],

@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "name": "kalshi_klax_model_contract_evaluator_v4",
+  "component": "intraday_probability_component_4_kalshi_contract_and_quote_evaluator",
+  "label": "Component 4 V4: independently testable Kalshi KLAX daily-high contract/quote evaluator that collects and preserves the real KXHIGHLAX June 18/19 event and one-minute candlestick payloads, consumes the Component 3 model distribution through an explicit input contract, maps real Kalshi contracts from captured payload fields with cross-validated event/date/station and exact inclusive/exclusive bracket semantics, selects causal delayed executable quotes (quote_event_time != archive_retrieved_time), prices taker YES/NO with a pinned, independently recomputed one-contract fee/cash-cost/EV convention, and emits a canonical 684-key candidate table with mapping/quote lineage and fail-closed exclusion codes.",
+  "station": "KLAX",
+  "series_ticker": "KXHIGHLAX",
+  "contract_type": "daily_high_max_temperature",
+  "baseline_commit": "55587a1",
+  "previous_namespaces_rejected": {
+    "kalshi_klax_evaluator_v1": "Rejected via acceptance card t_964646ff: derived the contractual Last Trading Time as 23:59 America/Los_Angeles; every captured KXHIGHLAX market early_close_condition states the Last Trading Time is 11:59 PM ET.",
+    "kalshi_klax_evaluator_v2_corrected": "Semantically sound clock/bracket/fee/quote-reselection core, but it consumes no model probability distribution, has no explicit model-input contract, emits no EV/mapping-lineage columns, has no transfer manifest, and its validator imports evaluator functions.",
+    "kalshi_klax_model_contract_evaluator_v3": "REJECTED by Codex audit (commits 02fdcb4..55587a1). V3 claimed the real Component 3 held-out dates (2026-06-18/19) have no valid captured market payload and its canonical run failed closed 114/114 with no_captured_market_for_date. That conclusion is false: the public GET /trade-api/v2/events/KXHIGHLAX-26JUN18 and KXHIGHLAX-26JUN19 both return 6 finalized markets, and the standard series candlestick endpoint returns 574 one-minute candles for KXHIGHLAX-26JUN18-B68.5. V3 also used a synthetic April diagnostic distribution as its only positive path, did not collect/preserve the real June bytes, used the wrong current-vs-historical endpoint, conflated quote event time with archive retrieval time, and did not enforce the complete prediction input contract (bracket sum / duplicate-key / finite-probability gates). V4 builds a clean namespace and does not retain V3's false conclusion."
+  },
+  "clock": {
+    "contractual_ltt_text": "23:59:00",
+    "contractual_ltt_timezone": "America/New_York",
+    "contractual_ltt_rule": "Kalshi last trading time is the Early Close Condition quoted in every captured market record: 'The Last Trading Time will be 11:59 PM ET on <event date>' = 23:59:00 in America/New_York on the event date.",
+    "signal_offset_seconds": -86400,
+    "decision_time_source": "decision_time_utc column in walk_forward_predictions.csv (Component 3 output)"
+  },
+  "input_contract": {
+    "source": "reports/research/intraday_probability_model_v1/walk_forward_predictions.csv",
+    "source_manifest": "reports/research/intraday_probability_model_v1/model_manifest.json",
+    "source_verdict": "reports/research/intraday_probability_model_v1/verdict.json",
+    "bytes_mode": "predictions csv bytes must equal model_manifest.sha256_bindings.predictions_csv",
+    "hash_bindings_required": [
+      "predictions_csv",
+      "verdict_json"
+    ],
+    "program_hashes_bound": [
+      "config_canonical_sha256",
+      "program_raw_sha256"
+    ],
+    "required_scalar_columns": [
+      "fold_id", "station", "event_local_date", "decision_time_utc"
+    ],
+    "required_bracket_columns": [
+      "prob_bracket_lt40", "prob_bracket_ge110"
+    ],
+    "required_bracket_eq_columns_prefix": "prob_bracket_eq",
+    "required_bracket_eq_range": [40, 109],
+    "bracket_probs_sum_column": "bracket_probs_sum",
+    "distribution_support": {
+      "integer_settlement": true,
+      "lower_integer": 40,
+      "upper_integer": 109,
+      "tail_below_label": "prob_bracket_lt40",
+      "tail_above_label": "prob_bracket_ge110",
+      "partition_rule": "P(T<=39) + sum_{k=40..109} P(T=k) + P(T>=110) == 1",
+      "verification_tolerance": 1e-4,
+      "verification_tolerance_authority": "Component 3's own validator (validate_intraday_probability_model_v1.py) defines SUM_ABS_TOL = 1e-4 and PASSes the real CSV with 0 bracket-sum violations; V4 pins the same tolerance so the model's rounding artifact (independent pmf sum ~ 0.999996 after 6-decimal per-bracket rounding, with bracket_probs_sum == 1.0) is honored exactly as the model's own validator does. A mutation that shifts mass beyond 1e-4 (e.g. replacing a probability with 0.05) is rejected in both evaluator and independent validator.",
+      "probability_range_inclusive": [0.0, 1.0],
+      "must_be_finite": true
+    },
+    "duplicate_decision_key_rule": "duplicate (event_local_date, station, decision_time_utc) keys in the predictions CSV are a fail-closed error before any mapping work begins."
+  },
+  "data_directories": {
+    "raw_root": "data/raw/kalshi_klax_model_contract_evaluator_v4",
+    "output_root": "reports/research/kalshi_klax_model_contract_evaluator_v4",
+    "verification_temp": "OS temp directory (never a reports/_verify_* directory)"
+  },
+  "collection": {
+    "target_event_dates": ["2026-06-18", "2026-06-19"],
+    "event_tickers": ["KXHIGHLAX-26JUN18", "KXHIGHLAX-26JUN19"],
+    "candlestick_period_interval": 1,
+    "event_endpoint_template": "https://api.elections.kalshi.com/trade-api/v2/events/{event_ticker}",
+    "series_market_candlestick_endpoint_template": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/{market_ticker}/candlesticks",
+    "historical_market_candlestick_endpoint_template": "https://api.elections.kalshi.com/trade-api/v2/historical/series/KXHIGHLAX/markets/{market_ticker}/candlesticks",
+    "cutoff_endpoint": "https://api.elections.kalshi.com/trade-api/v2/historical/cutoff",
+    "resolver_rule": "Fail-closed resolver: fetch /historical/cutoff once; read market_settled_ts as the current/historical cutoff. For a target market, resolve its settlement side from the captured event's market settlement_ts: if settlement_ts < cutoff -> the market is on the historical side -> attempt the historical candlestick endpoint; if settlement_ts >= cutoff -> the market is on the standard/current side -> attempt the standard series candlestick endpoint. Enforce the decision window [decision_min - 0s, decision_max + 1800s]. If the chosen endpoint returns a non-2xx status, record the exact attempt (URL, params, HTTP status, retrieval UTC, response bytes, raw SHA-256, local path) and fail closed rather than silently retrying the wrong side.",
+    "candlestick_time_range": {
+      "start_ts_source": "min decision_time_utc across the date's prediction rows minus 0s",
+      "end_ts_source": "max decision_time_utc across the date's prediction rows plus 1800s",
+      "note": "Verified: KXHIGHLAX-26JUN18-B68.5 with start_ts=1781784000, end_ts=1781836200, period_interval=1 returns 574 one-minute candles on the standard endpoint."
+    },
+    "retrieval_time_field": "archive_retrieved_at_utc",
+    "per_attempt_record_fields": [
+      "url", "http_status", "request_params", "retrieval_utc", "response_bytes",
+      "raw_sha256", "local_path", "endpoint_side", "resolved_settlement_side"
+    ]
+  },
+  "market_mapping": {
+    "discovery_rule": "Discover real Kalshi KLAX daily-high markets only from captured API payload market records. Never infer settlement brackets from ticker text alone.",
+    "required_market_fields": [
+      "ticker", "event_ticker", "strike_type", "status",
+      "title", "yes_sub_title", "no_sub_title", "rules_primary", "rules_secondary",
+      "early_close_condition", "close_time", "result", "expiration_value",
+      "settlement_ts"
+    ],
+    "bracket_field_sources": {
+      "strike_type": "market.strike_type",
+      "floor": "market.floor_strike",
+      "cap": "market.cap_strike"
+    },
+    "bracket_consistency_evidence": [
+      "title", "yes_sub_title", "no_sub_title", "rules_primary"
+    ],
+    "event_date_cross_validation_sources": [
+      "event_object.event_ticker",
+      "event_object.title",
+      "event_object.sub_title",
+      "event_object.settlement_sources",
+      "market.event_ticker",
+      "market.early_close_condition",
+      "market.title",
+      "market.rules_primary",
+      "market.rules_secondary",
+      "settlement_description_text (NWS Climatological Report for LAX)"
+    ],
+    "date_mapping_rule": "The event date is cross-validated from the event object event_ticker suffix, event title/sub_title date, market event_ticker, early_close_condition 'on <Month> <D>, <YYYY>' text, and the title/rules date, plus the KLAX/LAX settlement description (NWS Climatological Report for Los Angeles Airport). Ticker parsing alone is insufficient. On disagreement, fail closed with mapping event/date mismatch.",
+    "station_mapping_rule": "Series ticker KXHIGHLAX => KLAX daily high; settlement source NWS Climatological Report for Los Angeles Airport (LAX). The event/market must be KLAX; any other station or an ambiguous/empty settlement description fails closed.",
+    "inclusive_exclusive_semantics": {
+      "between_floor_cap": "YES iff floor <= T <= cap",
+      "less_cap": "YES iff T < cap  (integer T <= cap-1)",
+      "greater_floor": "YES iff T > floor  (integer T >= floor+1)",
+      "floor": "YES iff T > floor",
+      "cap": "YES iff T < cap",
+      "range": "YES iff T >= floor"
+    },
+    "bracket_consistency_rule": "Brackets must come from strike_type/floor_strike/cap_strike and must be consistent with title/yes_sub_title/no_sub_title/rules_primary. On disagreement, fail closed with no_bracket_edge / bracket_text_mismatch."
+  },
+  "mapping_status": {
+    "rule": "Separate mapping status from settlement lineage. Open/active contracts must be map-able for live operation; finalized/settled are valid historical states. Do not require terminal status merely to map a contract.",
+    "map_statuses_required": ["open", "active", "finalized", "settled"],
+    "settlement_lineage_available": "bool, true only when the market carries a terminal result/expiration_value (settled/finalized); recorded per row but not required to map."
+  },
+  "quote_selection": {
+    "window_min_delay_seconds": 0,
+    "window_max_delay_seconds": 1800,
+    "selection_rule": "For every decision time, select the first complete, conflict-free BBO with event time in [decision, decision+1800] inclusive. Quote event time is the candle end_period_ts (quote_event_time_utc). The archive retrieval time is archive_retrieved_at_utc and is NOT the source-availability timestamp and is NOT required to precede the historical decision. Never use price.close or midpoint as an executable ask.",
+    "field_semantics": {
+      "bid": "yes_bid.close_dollars (a marketable YES seller receives at most the current YES bid)",
+      "ask": "yes_ask.close_dollars (a marketable YES buyer pays the current YES ask)",
+      "last_trade": "price.previous / last trade; NOT treated as an executable quote by this policy",
+      "midpoint": "mean of bid/ask; diagnostic only, NOT executable",
+      "candle_close": "the price series (price.close) is NOT treated as an executable ask; the executable ask is yes_ask.close only."
+    },
+    "no_quote_in_window_exclusion": "no_executable_quote_in_window",
+    "pre_decision_exclusion": "pre_decision_stale_candle",
+    "post_window_exclusion": "post_window_candle",
+    "conflicting_duplicate_exclusion": "conflicting_duplicate_candle",
+    "incomplete_bbo_exclusion": "incomplete_bbq",
+    "missing_tape_exclusion": "missing_quote_source"
+  },
+  "exclusions": {
+    "mapping": {
+      "no_valid_captured_market": "fail-closed when no real captured market payload mapping exists for the (station, event_local_date, bracket) triple",
+      "ambiguous_station_or_event": "fail-closed when station/event mapping is ambiguous or inconsistent",
+      "no_bracket_edge": "fail-closed when a contract's bracket bounds cannot be resolved exactly from captured fields",
+      "bracket_text_mismatch": "fail-closed when captured bracket fields disagree with title/sub_title/rules text",
+      "date_mismatch": "fail-closed when the cross-validated event date disagrees with the prediction row event_local_date",
+      "duplicate_market": "fail-closed when more than one market maps to the same exclusive bracket/edge",
+      "missing_market_in_ladder": "fail-closed when the represented outcome space is not partitioned by the listed markets (gap or non-exhaustive ladder)"
+    },
+    "input_contract": {
+      "predictions_bytes_mismatch": "predictions csv bytes != model_manifest.sha256_bindings.predictions_csv",
+      "distribution_sum_violation": "independent bracket mass does not sum to 1 within the pinned tolerance",
+      "nonfinite_probability": "a bracket probability is NaN/Inf",
+      "probability_out_of_range": "a bracket probability outside [0,1]",
+      "missing_bracket_column": "a required bracket column is absent",
+      "duplicate_decision_key": "duplicate (event_local_date, station, decision_time_utc) key",
+      "bracket_sum_column_mismatch": "bracket_probs_sum column disagrees with the independent bracket mass sum beyond the pinned tolerance"
+    },
+    "quote": {
+      "no_executable_quote_in_window": "no complete BBO in [decision, decision+1800]",
+      "pre_decision_stale_candle": "candidate candle timestamp strictly before the decision",
+      "post_window_candle": "candidate candle timestamp strictly after decision+1800",
+      "conflicting_duplicate_candle": "conflicting candle rows at the same end_period_ts",
+      "incomplete_bbq": "candle lacks numeric YES bid+ask with 0<=bid<=ask<=1",
+      "missing_quote_source": "no captured candle tape available for the market at the decision time"
+    }
+  },
+  "side_conversion": {
+    "yes_pay": "marketable YES entry = yes_ask.close; NO entry = (1 - yes_bid.close)",
+    "taker_vs_maker": "Taker execution uses the executable ask (YES) or (1 - executable bid) (NO). Maker diagnostics are reported separately and never assumed to fill.",
+    "no_maker_assumption": true,
+    "no_live_orders": true
+  },
+  "fee": {
+    "rate": 0.07,
+    "schedule_authority": {
+      "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+      "source_is_raw_evidence": true,
+      "captured_evidence_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/kalshi_fee_schedule_v4.pdf",
+      "captured_sha256": "815e2d5127d02d2fb90773d1a3844dc15a987696171eddc4e58de87b59c6124c",
+      "captured_bytes": 382507,
+      "document_effective_date": "2026-07-07",
+      "document_title": "Fee Schedule for July 2026 - 7.7.26 Update",
+      "effective_date_checked": "2026-08-10T07:12:09Z",
+      "fee_rounding_api_doc_url": "https://docs.kalshi.com/getting_started/fee_rounding",
+      "fee_rounding_api_doc_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/fee_rounding_doc_v4.html",
+      "fee_rounding_api_doc_sha256": "1687dd00caf1f55f34fdbb3bb21a9c5a86cf1e0af8a378abaee2e30cc7f15fab",
+      "note": "Raw official Kalshi evidence (preserved as the official fee-schedule PDF plus the official API fee-rounding doc; NOT a hand-written paraphrase). fees = round up(M x 0.07 x C x P x (1-P)) with P = contract price in dollars, M = multiplier (default 1 for 'Most markets'), 'round up' rounds fee + positionCost to a centicent. KXHIGHLAX (Climate/Weather daily-high) is a standard 'Most markets' fee product (multiplier 1)."
+    },
+    "one_contract_cash_flow_convention": "For one contract on one side: preserve executable_price (the selected ask for YES or 1-bid for NO), exchange fee (ceil to 4 decimals of 0.07*price*(1-price)), cent-rounded cash entry cost (ceil to 2 decimals of price+fee), and any rounding component (entry_cost - (price+fee)) separately. Net EV subtracts the actual cash entry cost (entry_cost), NOT executable_price + an unrounded/centicent fee. Candidate markets use price_level_structure=linear_cent; the one-contract cash debit on entry is the executable price plus the trade-fee / rounding adjustment to a cent-aligned balance.",
+    "round_constants": "fee rounded UP to 4 decimals (centicent); entry cost rounded UP to 2 decimals (cent).",
+    "reconcile_note": "Kalshi's official fee schedule and the official API fee-rounding documentation confirm: prices are contracts in cents (fixed-point), the trading fee is 0.07 * price * (1 - price) rounded UP to a centicent, and the user's balance is restored to its target precision (cent for non-direct members, $0.0001 for direct members). 'Round up to the next cent' applies to the total cash entry cost in cents. This reconciliation is stated here as the sole one-contract cash-flow convention used by Component 4 V4."
+  },
+  "trade_action": {
+    "because_component_3_no_go": "NO_TRADE_MODEL_NO_GO",
+    "every_row_rule": "Every candidate row carries trade_action=NO_TRADE_MODEL_NO_GO (or an explicit exclusion code). Diagnostics diagnostic_best_side and diagnostic_net_ev may be emitted, but never a trading recommendation, fill assumption, or maker-fee exemption.",
+    "forbidden_action_values": ["BUY", "SELL", "LONG", "SHORT"]
+  },
+  "candidate_table": {
+    "expected_key_count": 684,
+    "key_rule": "114 prediction rows x 6 contracts per date (2 dates x 57 decision times x 6 contracts) = 684 canonical keys, subject only to explicit quote exclusions.",
+    "must_fields": [
+      "row_key", "fold_id", "station", "event_local_date", "decision_time_utc",
+      "trade_action", "model_verdict_no_go_preserved", "prediction_source_sha256",
+      "event_ticker", "market_ticker", "strike_type", "floor_strike", "cap_strike",
+      "contract_title", "contract_sub_title", "contract_rules_primary_sha256",
+      "market_status", "settlement_lineage_available",
+      "mapping_code", "mapping_exclusion_code",
+      "contract_yes_condition", "model_yes_probability",
+      "partition_sum_represented", "partition_uncovered_tail",
+      "quote_event_time_utc", "delay_seconds", "archive_retrieved_at_utc",
+      "quote_exclusion_code", "yes_bid", "yes_ask", "yes_mid",
+      "diagnostic_best_side", "executable_price", "exchange_fee",
+      "cash_entry_cost", "rounding_component", "gross_ev", "net_ev",
+      "maker_side", "maker_passive_price", "maker_note"
+    ],
+    "forbidden_fields": ["pnl", "settlement_sample_fit", "profitability", "recommended_side", "net_payout"]
+  },
+  "verdict": {
+    "ok_statuses": ["GO_FOR_COMPONENT_4_MARKET_PLUMBING_ONLY"],
+    "fail_statuses": ["NO_GO"],
+    "verdict_rule": "The component proves market plumbing only and must NEVER promote the Component 3 model to GO. Every candidate row carries model_verdict_no_go_preserved=true and trade_action=NO_TRADE_MODEL_NO_GO. Any row that drops or alters the model NO-GO verdict or emits a trading action is a fail-closed error."
+  },
+  "guardrails": {
+    "no_live_orders": true,
+    "no_pnl": true,
+    "no_profitability_claim": true,
+    "no_credentials_printed": true,
+    "no_cloud_backfill": true,
+    "no_successor_tasks": true,
+    "model_must_not_be_promoted": true,
+    "no_fill_or_maker_fee_assumption": true
+  }
+}

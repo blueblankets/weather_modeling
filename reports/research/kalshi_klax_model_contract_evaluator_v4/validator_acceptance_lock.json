@@ -1,0 +1,31 @@
+{
+  "artifact_hashes": {
+    "candidate_table_sha256": "9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3",
+    "collection_manifest_sha256": "66f9f6c267518b6f7da0e3eb161f86315266fc42a6e9d8fbb8ff6f8fdc3c126f",
+    "model_manifest_sha256": "7fda025f67856eadf0d065ca6bc49898b881758bc5013884dbfc9a63d4815367",
+    "model_verdict_sha256": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479",
+    "predictions_bytes_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+    "transfer_manifest_sha256": "bc55fdd71be5bef70e3046bed656e0dacd3bdf303e5afa80c9e2f2ff86dfad19"
+  },
+  "bound_hashes": {
+    "candidate_table_sha256": "9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3",
+    "collection_manifest_sha256": "66f9f6c267518b6f7da0e3eb161f86315266fc42a6e9d8fbb8ff6f8fdc3c126f",
+    "collector_program_sha256": "86a08e0328deabf914a0f3fa1ca2c646f1056a7cb673e83d18dbeb3b2d2322c0",
+    "config_sha256": "2af9a5481233493f5a33e2cfd52effc130e01d65fbd4cd9a83cb26c197449245",
+    "evaluator_program_sha256": "46624b1ee9ea06f67318bff57964a751bc2fc37e08c393f58e34e19f3a98d7b4",
+    "fee_rounding_doc_sha256": "1687dd00caf1f55f34fdbb3bb21a9c5a86cf1e0af8a378abaee2e30cc7f15fab",
+    "fee_schedule_pdf_sha256": "815e2d5127d02d2fb90773d1a3844dc15a987696171eddc4e58de87b59c6124c",
+    "model_manifest_sha256": "7fda025f67856eadf0d065ca6bc49898b881758bc5013884dbfc9a63d4815367",
+    "model_verdict_sha256": "d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479",
+    "predictions_bytes_sha256": "bf446fd2d357ffc5b1375d6a24ef2d9cb01f29c2a38d83c52d0ba45e7923f635",
+    "test_module_sha256": "6dd351bcc9e9186650a12009d52a076d9534a3d40dfaa7b580c344eb96073efe",
+    "transfer_manifest_sha256": "bc55fdd71be5bef70e3046bed656e0dacd3bdf303e5afa80c9e2f2ff86dfad19",
+    "validator_program_sha256": "151417971694bf9f3024561877a8394a05648b93b52ab308c999c8ae26f8013d"
+  },
+  "component": "kalshi_klax_model_contract_evaluator_v4",
+  "errors": [],
+  "generated_utc": "2026-08-10T09:05:16Z",
+  "kind": "validator_acceptance_lock",
+  "schema_version": 1,
+  "verdict": "PASS"
+}

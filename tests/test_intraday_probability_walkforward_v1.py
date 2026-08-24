@@ -616,6 +616,21 @@ def test_reject_wrong_calibration_state():
     ), res["errors"]
 
 
+def test_reject_hidden_pav_state_on_identity_fallback():
+    out = _run_real()
+    fm_path = out / "fold_manifests.json"
+    fm = json.loads(fm_path.read_text(encoding="utf-8"))
+    cal = fm[0]["calibration"]
+    fallback_idx = cal["fallback_to_identity_per_threshold"].index(True)
+    cal["centers"][fallback_idx] = [0.1, 0.9]
+    cal["values"][fallback_idx] = [0.2, 0.8]
+    _write_json(fm_path, fm)
+    _refresh_binding(out, "fold_manifests_json", "fold_manifests.json")
+    res = _run_validator(out)
+    assert res["status"] == "FAIL", res
+    assert any("non-empty PAV state" in e for e in res["errors"]), res["errors"]
+
+
 def test_reject_wrong_final_probability():
     out = _run_real()
     pred = out / "walk_forward_predictions.csv"
@@ -695,6 +710,20 @@ def test_reject_output_artifact_hash_mutation():
     res = _run_validator(out)
     assert res["status"] == "FAIL", res
     assert any("sha256 binding mismatch" in e for e in res["errors"]), res["errors"]
+
+
+def test_reject_model_manifest_lineage_mutation():
+    out = _run_real()
+    manifest_path = out / "model_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["config_canonical_sha256"] = "0" * 64
+    _write_json(manifest_path, manifest)
+    res = _run_validator(out)
+    assert res["status"] == "FAIL", res
+    assert any(
+        "lineage mismatch for config_canonical_sha256" in e
+        for e in res["errors"]
+    ), res["errors"]
 
 
 # --- determinism (excluding wall-clock fields) ---

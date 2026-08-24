@@ -1,0 +1,39 @@
+{
+  "schema_version": 5,
+  "status": "PASS",
+  "acceptance_scope": "bounded_gap_aware_source_adapter_only",
+  "forecast_rows_expected": 24500,
+  "forecast_rows_actual": 24500,
+  "observation_rows": 6233,
+  "label_rows": 5,
+  "source_inventory": {
+    "hrrr_v1": {
+      "expected_cycles": 120,
+      "available_cycles": 118,
+      "source_gaps": [
+        "2026-06-17T23:00:00Z",
+        "2026-06-19T23:00:00Z"
+      ]
+    },
+    "hrrr_supp_v1": {
+      "expected_cycles": 120,
+      "available_cycles": 118,
+      "source_gaps": [
+        "2026-06-17T23:00:00Z",
+        "2026-06-19T23:00:00Z"
+      ]
+    },
+    "gfs_v1": {
+      "expected_cycles": 20,
+      "available_cycles": 20,
+      "source_gaps": []
+    },
+    "gefs_v1": {
+      "expected_cycles": 20,
+      "available_cycles": 20,
+      "source_gaps": []
+    }
+  },
+  "error_count": 0,
+  "errors": []
+}

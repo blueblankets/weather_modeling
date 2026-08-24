@@ -2,6 +2,28 @@
 
 This file is the research queue for autonomous workers. It exists to prevent the loop from drifting into operational monitoring.
 
+## Current Implementation Checkpoint - 2026-08-16
+
+The immediate critical path is the five-component bounded KLAX vertical slice. This section supersedes older confirmation and profitability language below; the older sections remain research history, not authorization to trade or evidence of current acceptance.
+
+| Component | Current status | Authoritative artifact / commit | Next action |
+|---|---|---|---|
+| 1. Canonical source adapter | Bounded data, scalable forecast mechanics, April 2025 cloud canary, and full-history launch engineering accepted; **launch remains NO-GO** | V4/V5 bounded artifacts; V6 commits `ef7fc3f`, `fb4b8e4`, `fc937cf`, `1f86803`, `fde4e7a`; `reports/research/intraday_probability_forecast_adapter_v6/FULL_HISTORY_LAUNCH_READINESS.md` | Reconcile the locked source blockers (18 GEFS, 37 GFS, 767 HRRR-supplemental, 766 HRRR-temperature final non-OK cycles). Then pin and independently review a least-privilege service account, immutable VM image, and separate execution authorization. Do not launch before all layers are GO. Observation and authoritative-label scaling remain separate work. |
+| 2. Causal panel builder | Accepted bounded handoff | Commit `26239d6`; `reports/research/intraday_probability_panel_v1/validation_result_v1.json` | Later scale to multi-year/multi-city data and aligned gradients |
+| 3. Walk-forward probability model | Software/lineage accepted, **NO-GO_FOR_STATISTICAL_EVALUATION** | Commit `950db32`; `reports/research/intraday_probability_model_v1/verdict.json` | Do not infer alpha; retrain only on an adequate historical panel |
+| 4. Kalshi contract/quote evaluator | **Accepted for bounded market plumbing only** | Commits `c8f685b`, `0e69add`, and `e790777`; `reports/research/kalshi_klax_model_contract_evaluator_v4/verification_manifest_v4.json` | Preserve the Component 3 NO-GO; scale market capture only with the same provenance contract |
+| 5. End-to-end integration | **Accepted for bounded mechanics only** | `reports/research/intraday_probability_end_to_end_v1/{integration_manifest_v1.json,validation_result_v1.json,REPORT.md}` | Preserve as the integration contract while scaling the source tables and causal panel |
+
+Broad Component 4 delegated-failure count: **2**. The final worker was reclaimed at a coherent, pushed checkpoint and Codex completed the independent audit. Acceptance required exact 39-attempt endpoint semantics, a one-to-one transfer bijection, byte-true raw evidence, per-selected-chunk retrieval timestamps, two clean deterministic runs, and rejection of both previously passing provenance attacks.
+
+Forecast adapter V6 delegated-failure count: **3**. Codex therefore completed the repair directly. The accepted gate independently rehashes raw source artifacts, reconstructs exact expected cycles and evidence-backed gaps, rejects coordinated omission/provenance attacks even after manifest hashes are refreshed, uses disk-backed validation state, matches the accepted 24,500-row V4 sample exactly, and passes a 36-month builder+validator stress run. This is a scaling-mechanics GO only; no multi-year canonical forecast table has yet been published.
+
+The real April 2025 four-station cloud canary is also independently accepted. It read immutable GCS roots through a read-only mount, produced 592,320 rows in 32 deterministic shards, preserved the same `CURRENT` generation during resume, rewrote zero shards, read zero payload bytes on resume, and passed the independent validator. Durable follow-up evidence is indexed by `reports/research/intraday_probability_forecast_adapter_v6/V6_APRIL_2025_FOLLOWUP_EVIDENCE_INDEX.json` at commit `fc937cf`; the VM is terminated and its restored startup-script SHA metadata matches the deployed bytes. This certifies the bounded scaling path, not full-history coverage or model quality.
+
+Current certified trading conclusion: **no statistically supported positive-EV intraday strategy and no verified executable dollars/day**. Component 4 is plumbing validation; Component 3's NO-GO forces every bounded candidate to `NO_TRADE_MODEL_NO_GO`.
+
+The five-component bounded vertical slice, the real one-month four-station forecast canary, and the full-history launch engineering audit are complete. The launch package is deterministic, raw-free, resumable, atomic, externally locked to eight exact GCS evidence objects, and independently validated, but overall launch readiness is **NO-GO**. Resolve the exact source-cycle blockers and independently pin IAM/runtime/authorization before creating a VM. In parallel, normalize observations and build authoritative settlement labels. Only then build a multi-year, preferably multi-city Component 2 panel and retrain Component 3 on enough independent event dates for a genuine out-of-sample statistical gate. Do not revisit the five-day slice, April canary, or launch mechanics unless a reproducible regression appears.
+
 ## Exploration Policy
 
 Default mode is **New Direction**. A worker should prefer a new research direction unless `LOOP_STATE.md`, `NEXT_ACTIONS.md`, or a strategy log identifies a specific new evidence trigger for refining an existing strategy.
@@ -13,6 +35,18 @@ At least two of every three supervisor-created research arcs should be new-direc
 Before writing code, running a backtest, or refreshing live EV, the worker must produce a short research brief in the relevant strategy/report/resource path.
 
 ## Non-Negotiable Loop Rule
+
+Before locking or scaling any external-data pipeline, pass the live integration
+gate in `resources/live_integration_smoke_policy.md`. Do not treat synthetic unit
+tests as an external contract test. Require a recorded-real-payload fixture, a
+bounded live read-only end-to-end smoke, nonzero eligible output, explicit
+rejection counts, checkpoint/upload/restore verification, and a
+production-shaped canary. If a required upstream gate fails, stop dependent
+expensive collection immediately.
+
+Keep unit tests limited to high-value deterministic invariants and regressions
+that could materially corrupt data or results. Do not spend a research cycle
+maximizing test count when live contract evidence is missing.
 
 Workers must not create successor Kanban tasks.
 

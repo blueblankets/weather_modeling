@@ -1,0 +1,162 @@
+{
+  "api_host": "api.elections.kalshi.com/trade-api/v2",
+  "component": "kalshi_klax_model_contract_evaluator_v3",
+  "event_day": "2026-04-01",
+  "fixture_file_bytes": 8343607,
+  "fixture_file_sha256": "039df977e3b78447114466c3935a743fb7407a6351ffe5b56b2db1199b45d0ba",
+  "fixture_path": "E:\\Projects\\kalshi_weather_agent_loops\\data\\market_candles\\geographic_holdout_v3\\smoke\\klax_2026-04-01.json",
+  "fixture_retrieved_at_utc": "2026-08-01T01:11:04Z",
+  "no_availability_timestamp_invented": true,
+  "schema_version": 1,
+  "series_ticker": "KXHIGHLAX",
+  "source_units": [
+    {
+      "kind": "market_enumeration_page",
+      "local_source_unit_chars": 2393041,
+      "markets_in_page": 1000,
+      "page_number": 1,
+      "request_params": {
+        "limit": 1000,
+        "series_ticker": "KXHIGHLAX"
+      },
+      "response_payload_sha256": "575add916a818234c701fe66e1db2928cf1ed2fb2504c95ddd9b905308d35a8d",
+      "retrieved_at_utc": "2026-08-01T01:11:01Z",
+      "source_endpoint": "/historical/markets"
+    },
+    {
+      "kind": "market_enumeration_page",
+      "local_source_unit_chars": 2384330,
+      "markets_in_page": 1000,
+      "page_number": 2,
+      "request_params": {
+        "cursor": "CgwI2qP6yQYQ4OGg4QESF0tYSElHSExBWC0yNURFQzE1LUI2OS41",
+        "limit": 1000,
+        "series_ticker": "KXHIGHLAX"
+      },
+      "response_payload_sha256": "2284cb9c815ae319eded8d5bf4c81ddcd33143b4999f7c444b092f42d8a3f048",
+      "retrieved_at_utc": "2026-08-01T01:11:01Z",
+      "source_endpoint": "/historical/markets"
+    },
+    {
+      "kind": "market_enumeration_page",
+      "local_source_unit_chars": 2303106,
+      "markets_in_page": 1000,
+      "page_number": 3,
+      "request_params": {
+        "cursor": "CgsI2LKJwwYQyN60JxIXS1hISUdITEFYLTI1SlVMMDEtQjc1LjU",
+        "limit": 1000,
+        "series_ticker": "KXHIGHLAX"
+      },
+      "response_payload_sha256": "db52007e30fbf5216bf88fe9450b0a30dfa458730905ef9b590b5b82d7c7d8b2",
+      "retrieved_at_utc": "2026-08-01T01:11:01Z",
+      "source_endpoint": "/historical/markets"
+    },
+    {
+      "kind": "market_enumeration_page",
+      "local_source_unit_chars": 140458,
+      "markets_in_page": 66,
+      "page_number": 4,
+      "request_params": {
+        "cursor": "CgwI1ZyevAYQ4KnPnQISF0tYSElHSExBWC0yNUpBTjE2LUI2Mi41",
+        "limit": 1000,
+        "series_ticker": "KXHIGHLAX"
+      },
+      "response_payload_sha256": "eed1bc5fd6c0d663da21a9ec3228d77b6d68cea5615eadfcc35a7419e35efd4e",
+      "retrieved_at_utc": "2026-08-01T01:11:01Z",
+      "source_endpoint": "/historical/markets"
+    },
+    {
+      "kind": "market_enumeration_page",
+      "local_source_unit_chars": 1016881,
+      "markets_in_page": 420,
+      "page_number": 1,
+      "request_params": {
+        "limit": 1000,
+        "series_ticker": "KXHIGHLAX"
+      },
+      "response_payload_sha256": "74043834e324abe8d9db82f13b67f97b14bcc92209669ad02d205bb2f084cdc9",
+      "retrieved_at_utc": "2026-08-01T01:11:02Z",
+      "source_endpoint": "/markets"
+    },
+    {
+      "kind": "candlestick_tape",
+      "market_ticker": "KXHIGHLAX-26APR01-B65.5",
+      "num_candles": 34,
+      "request_params": {
+        "end_ts": 1775028900,
+        "period_interval": 1,
+        "start_ts": 1775026620
+      },
+      "response_payload_sha256": "2c78cb54ca7d1b962877165bedaf79bbfd3c2bc30b4034e01993a4d59c280871",
+      "retrieved_at_utc": "2026-08-01T01:11:03Z",
+      "source_endpoint": "/historical/markets/KXHIGHLAX-26APR01-B65.5/candlesticks"
+    },
+    {
+      "kind": "candlestick_tape",
+      "market_ticker": "KXHIGHLAX-26APR01-B67.5",
+      "num_candles": 36,
+      "request_params": {
+        "end_ts": 1775028900,
+        "period_interval": 1,
+        "start_ts": 1775026620
+      },
+      "response_payload_sha256": "30a759265a89f0ffe2021dfdc62f9d43f061d5bbef55d0dacc9522a90583dd59",
+      "retrieved_at_utc": "2026-08-01T01:11:03Z",
+      "source_endpoint": "/historical/markets/KXHIGHLAX-26APR01-B67.5/candlesticks"
+    },
+    {
+      "kind": "candlestick_tape",
+      "market_ticker": "KXHIGHLAX-26APR01-B69.5",
+      "num_candles": 37,
+      "request_params": {
+        "end_ts": 1775028900,
+        "period_interval": 1,
+        "start_ts": 1775026620
+      },
+      "response_payload_sha256": "630b01a91aa92ec22210508f2b2a334501a33add13a2158ebc2ceb8c4ae6f0d8",
+      "retrieved_at_utc": "2026-08-01T01:11:03Z",
+      "source_endpoint": "/historical/markets/KXHIGHLAX-26APR01-B69.5/candlesticks"
+    },
+    {
+      "kind": "candlestick_tape",
+      "market_ticker": "KXHIGHLAX-26APR01-B71.5",
+      "num_candles": 39,
+      "request_params": {
+        "end_ts": 1775028900,
+        "period_interval": 1,
+        "start_ts": 1775026620
+      },
+      "response_payload_sha256": "ae9ea42ff684e697b93b21f9a68b0a2766e432ca82e4117dc6faa59f8afd115a",
+      "retrieved_at_utc": "2026-08-01T01:11:03Z",
+      "source_endpoint": "/historical/markets/KXHIGHLAX-26APR01-B71.5/candlesticks"
+    },
+    {
+      "kind": "candlestick_tape",
+      "market_ticker": "KXHIGHLAX-26APR01-T65",
+      "num_candles": 39,
+      "request_params": {
+        "end_ts": 1775028900,
+        "period_interval": 1,
+        "start_ts": 1775026620
+      },
+      "response_payload_sha256": "469b1e0df843bfa6a05677b0c7ec532910e00e802d85e14a08df82502fdc3cc5",
+      "retrieved_at_utc": "2026-08-01T01:11:03Z",
+      "source_endpoint": "/historical/markets/KXHIGHLAX-26APR01-T65/candlesticks"
+    },
+    {
+      "kind": "candlestick_tape",
+      "market_ticker": "KXHIGHLAX-26APR01-T72",
+      "num_candles": 39,
+      "request_params": {
+        "end_ts": 1775028900,
+        "period_interval": 1,
+        "start_ts": 1775026620
+      },
+      "response_payload_sha256": "0f56a5e2c92e4eec87defad58ea4a4d5247815183a65c3deb76869ede0034bfe",
+      "retrieved_at_utc": "2026-08-01T01:11:03Z",
+      "source_endpoint": "/historical/markets/KXHIGHLAX-26APR01-T72/candlesticks"
+    }
+  ],
+  "station": "KLAX",
+  "transfer_source": "real_captured_api_payload_fixture"
+}

@@ -1,0 +1,299 @@
+"""Independent stdlib-only validator for V6 full-history launch readiness."""
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+UTC = timezone.utc
+
+# An intentionally source-pinned reviewed tuple set.  Updating a local
+# transfer manifest, metadata sidecar, and its hashes cannot update this.
+REVIEWED_EVIDENCE_LOCK_SHA256 = "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
+
+EXPECTED_ROOTS = {
+    "hrrr_temp_v1": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-every-cycle-v1/checkpoints/be3897fb5554cab1f31b0c8e35abc31fe2ef076eb9b7aa0626d08d149746bcc7-34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f/hrrr_zarr",
+    "hrrr_supp_v1": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-supplemental-variables-v1-97944a73/checkpoints/97944a73-7644baf7-0cae249e",
+    "gfs_gdex_v1": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/gfs-gdex-every-cycle-v1/checkpoints/da3a7bf6d851393939412e1a90b16bc33fa466c1d451b9789bf0b48218d81eb9-3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c/gfs_gdex",
+    "gefs_operational_v1": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/gefs-operational-every-cycle-v1/checkpoints/09d1976437f3f64e59b6f3f25c4385bbab00ee930d2294bcf8f4ae7dd0f40de0-3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c/gefs_operational",
+}
+EXPECTED_OBJECTS = {
+    "hrrr_temp_v1": {"progress": "progress.json", "terminal": "terminal_records.jsonl"},
+    "hrrr_supp_v1": {"progress": "progress_manifest.json", "terminal": "terminal_records.jsonl"},
+    "gfs_gdex_v1": {"progress": "progress.json", "terminal": "terminal_records.jsonl"},
+    "gefs_operational_v1": {"progress": "progress.json", "terminal": "terminal_records.jsonl"},
+}
+EXPECTED_STATIONS = [
+    "KATL", "KAUS", "KBOS", "KDCA", "KDEN", "KDFW", "KHOU", "KLAS",
+    "KLAX", "KMDW", "KMIA", "KMSP", "KMSY", "KNYC", "KOKC", "KPHL",
+    "KPHX", "KSAT", "KSEA", "KSFO",
+]
+EXPECTED_DELAYS = {
+    "hrrr_temp_v1": 45,
+    "hrrr_supp_v1": 45,
+    "gfs_gdex_v1": 210,
+    "gefs_operational_v1": 240,
+}
+
+
+def canon(value):
+    return (json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode("ascii")
+
+
+def sha_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha_file(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def reviewed_lock(config):
+    fixture = os.environ.get("V6_TEST_EVIDENCE_LOCK")
+    if fixture:
+        if not os.environ.get("PYTEST_CURRENT_TEST"):
+            raise ValueError("test evidence lock override is unavailable outside pytest")
+        value = read_json(fixture)
+        return value, sha_bytes(canon(value)), True
+    value = read_json(ROOT / config["evidence_contract"]["reviewed_lock_path"])
+    return value, REVIEWED_EVIDENCE_LOCK_SHA256, False
+
+
+def parse_utc(value):
+    text = str(value)
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    parsed = datetime.fromisoformat(text).astimezone(UTC)
+    if parsed.utcoffset() != timedelta(0):
+        raise ValueError(f"not UTC: {value}")
+    return parsed
+
+
+def validate_transfer(config, evidence_dir, manifest, errors):
+    contract = config.get("evidence_contract") or {}
+    try:
+        lock, expected_lock_sha, test_override = reviewed_lock(config)
+        if sha_bytes(canon(lock)) != expected_lock_sha:
+            errors.append("reviewed evidence lock hash mismatch")
+        if not test_override and contract.get("reviewed_lock_sha256") != REVIEWED_EVIDENCE_LOCK_SHA256:
+            errors.append("launch config reviewed evidence lock mismatch")
+        lock_by_key = {(entry.get("family"), entry.get("role")): entry for entry in lock.get("objects", [])}
+        if len(lock_by_key) != 8:
+            errors.append("reviewed evidence lock has wrong object count")
+    except Exception as exc:
+        errors.append(f"reviewed evidence lock unreadable: {exc}")
+        return
+    path = Path(evidence_dir) / config["evidence_contract"]["transfer_manifest_name"]
+    try:
+        transfer = read_json(path)
+    except Exception as exc:
+        errors.append(f"transfer manifest unreadable: {exc}")
+        return
+    claimed = transfer.get("manifest_sha256")
+    body = dict(transfer)
+    body.pop("manifest_sha256", None)
+    if claimed != sha_bytes(canon(body)):
+        errors.append("transfer manifest canonical hash mismatch")
+    if manifest.get("evidence_transfer_manifest_sha256") != claimed:
+        errors.append("launch manifest is not bound to this transfer manifest")
+    entries = transfer.get("entries")
+    if not isinstance(entries, list):
+        errors.append("transfer entries missing")
+        return
+    expected_keys = {(family, role) for family in EXPECTED_ROOTS for role in ("progress", "terminal")}
+    seen = set()
+    allowed_files = {config["evidence_contract"]["transfer_manifest_name"]}
+    for entry in entries:
+        key = (entry.get("family"), entry.get("role"))
+        if key in seen:
+            errors.append(f"duplicate transfer entry: {key}")
+            continue
+        seen.add(key)
+        family, role = key
+        expected_object = EXPECTED_ROOTS.get(family, "") + "/" + EXPECTED_OBJECTS.get(family, {}).get(role, "")
+        if key not in expected_keys or entry.get("object_uri") != expected_object:
+            errors.append(f"unexpected transfer entry or URI drift: {key}")
+            continue
+        locked = lock_by_key.get(key)
+        lock_fields = ("object_uri", "generation", "versioned_gs_uri", "size_bytes", "content_sha256", "metadata_sha256", "gcs_update_time")
+        if not locked or any(entry.get(field) != locked.get(field) for field in lock_fields):
+            errors.append(f"{key}: transfer differs from externally reviewed evidence lock")
+        generation = str(entry.get("generation") or "")
+        if not generation or entry.get("versioned_gs_uri") != f"{expected_object}#{generation}":
+            errors.append(f"{key}: missing versioned immutable GCS URI")
+        if "/runs/" in expected_object or expected_object.endswith(".json.gz"):
+            errors.append(f"{key}: payload object forbidden")
+        rel = Path(str(entry.get("relative_path", "")))
+        meta = Path(str(entry.get("metadata_relative_path", "")))
+        if rel.is_absolute() or meta.is_absolute() or ".." in rel.parts or ".." in meta.parts:
+            errors.append(f"{key}: unsafe evidence relative path")
+            continue
+        content_path = Path(evidence_dir) / rel
+        metadata_path = Path(evidence_dir) / meta
+        if not content_path.is_file() or not metadata_path.is_file():
+            errors.append(f"{key}: missing evidence file or metadata sidecar")
+            continue
+        allowed_files.add(str(rel).replace("\\", "/"))
+        allowed_files.add(str(meta).replace("\\", "/"))
+        try:
+            if content_path.stat().st_size != int(entry.get("size_bytes", -1)):
+                errors.append(f"{key}: size mismatch")
+            if sha_file(content_path) != entry.get("content_sha256"):
+                errors.append(f"{key}: content SHA mismatch")
+            if sha_file(metadata_path) != entry.get("metadata_sha256"):
+                errors.append(f"{key}: metadata sidecar SHA mismatch")
+            metadata = read_json(metadata_path)
+            if metadata.get("storage_url") != entry.get("versioned_gs_uri"):
+                errors.append(f"{key}: metadata storage_url mismatch")
+            if str(metadata.get("generation") or "") != generation:
+                errors.append(f"{key}: metadata generation mismatch")
+            if int(metadata.get("size", -1)) != int(entry.get("size_bytes", -1)):
+                errors.append(f"{key}: metadata size mismatch")
+        except Exception as exc:
+            errors.append(f"{key}: evidence validation exception: {exc}")
+    if seen != expected_keys:
+        errors.append(f"transfer entry set mismatch: missing={sorted(expected_keys - seen)} extra={sorted(seen - expected_keys)}")
+    actual_files = {
+        str(p.relative_to(evidence_dir)).replace("\\", "/")
+        for p in Path(evidence_dir).rglob("*")
+        if p.is_file()
+    }
+    extras = sorted(actual_files - allowed_files)
+    if extras:
+        errors.append(f"unknown extra evidence files: {extras[:5]}")
+    if set(lock_by_key) != expected_keys:
+        errors.append("reviewed evidence lock key set mismatch")
+
+
+def validate(config_path, manifest_path, evidence_dir=None, bundle_manifest_path=None):
+    errors = []
+    try:
+        config = read_json(config_path)
+        manifest = read_json(manifest_path)
+    except Exception as exc:
+        return {"status": "FAIL", "errors": [str(exc)]}
+    if config.get("execution_contract", {}).get("full_history_execution_authorized"):
+        errors.append("launch config improperly authorizes execution")
+    auth = config.get("execution_contract", {}).get("execution_authorization_artifact", {})
+    if auth.get("status") != "not_supplied":
+        errors.append("execution authorization is not separated from readiness")
+    iam = config.get("iam_contract", {})
+    if iam.get("service_account_required") is not True or iam.get("verified") is True:
+        errors.append("IAM contract must require, but not claim, least-privilege verification")
+    if config.get("unsupported_families", {}).get("rap_grid130_v1") is None:
+        errors.append("RAP prohibition missing")
+    for family, root in EXPECTED_ROOTS.items():
+        spec = (config.get("source_families") or {}).get(family) or {}
+        if spec.get("checkpoint_root") != root:
+            errors.append(f"external checkpoint root mismatch: {family}")
+        if spec.get("progress_object") != EXPECTED_OBJECTS[family]["progress"]:
+            errors.append(f"progress object mismatch: {family}")
+        if spec.get("terminal_object") != EXPECTED_OBJECTS[family]["terminal"]:
+            errors.append(f"terminal object mismatch: {family}")
+        if spec.get("publication_delay_minutes") != EXPECTED_DELAYS[family]:
+            errors.append(f"publication delay mismatch: {family}")
+        if spec.get("allowed_terminal_gap_statuses") != []:
+            errors.append(f"unfrozen terminal gap exclusions: {family}")
+    if config.get("station_catalog", {}).get("stations") != EXPECTED_STATIONS:
+        errors.append("station identity mismatch")
+    claimed_hash = manifest.get("manifest_sha256")
+    recalculated = dict(manifest)
+    recalculated.pop("manifest_sha256", None)
+    if claimed_hash != sha_bytes(canon(recalculated)):
+        errors.append("launch manifest canonical hash mismatch")
+    if manifest.get("config_sha256") != sha_file(config_path):
+        errors.append("launch manifest config hash mismatch")
+    if manifest.get("preflight_program_sha256") != sha_file(ROOT / "scripts/research/preflight_intraday_probability_forecast_adapter_v6_full_history.py"):
+        errors.append("preflight program hash mismatch")
+    if manifest.get("execution_started") is not False or manifest.get("payload_reads") != 0:
+        errors.append("manifest claims payload/full-history execution")
+    _, expected_lock_sha, _ = reviewed_lock(config)
+    if manifest.get("reviewed_evidence_lock_sha256") != expected_lock_sha:
+        errors.append("launch manifest reviewed evidence lock mismatch")
+    if manifest.get("stations") != EXPECTED_STATIONS:
+        errors.append("manifest station identities mismatch")
+    if manifest.get("availability", {}).get("local_start_date") != "2018-07-13":
+        errors.append("first local date is not clamped to 2018-07-13")
+    if manifest.get("availability", {}).get("local_end_date") != "2026-06-29":
+        errors.append("last local date is not clamped to 2026-06-29")
+    if manifest.get("availability", {}).get("union_utc_end") != "2026-06-30T07:00:00Z":
+        errors.append("missing final UTC boundary through Pacific local day")
+    verdicts = manifest.get("verdicts") or {}
+    if verdicts.get("execution_authorization") != "NO-GO":
+        errors.append("execution authorization verdict must remain NO-GO")
+    if manifest.get("launch_readiness") != "NO-GO":
+        errors.append("overall launch readiness must remain NO-GO without separate authorization")
+    if not manifest.get("execution_authorization_blockers"):
+        errors.append("missing execution authorization blocker")
+    if evidence_dir:
+        validate_transfer(config, Path(evidence_dir), manifest, errors)
+    else:
+        errors.append("evidence-dir is required for launch-package validation")
+    for family, item in (manifest.get("source_families") or {}).items():
+        if family not in EXPECTED_ROOTS:
+            errors.append(f"unknown manifest source family: {family}")
+            continue
+        if item.get("checkpoint_root") != EXPECTED_ROOTS[family]:
+            errors.append(f"manifest source root mismatch: {family}")
+        for role in ("progress_evidence", "terminal_evidence"):
+            ev = item.get(role) or {}
+            if ev.get("object_uri") != EXPECTED_ROOTS[family] + "/" + EXPECTED_OBJECTS[family]["progress" if role == "progress_evidence" else "terminal"]:
+                errors.append(f"{family}: {role} URI mismatch")
+            if "#" not in str(ev.get("versioned_gs_uri", "")) or not ev.get("generation"):
+                errors.append(f"{family}: {role} lacks immutable generation")
+        if item.get("window_expected_cycles", 0) < item.get("window_ok_cycles", 0):
+            errors.append(f"{family}: impossible cycle counts")
+    if bundle_manifest_path:
+        try:
+            bundle = read_json(bundle_manifest_path)
+            files = bundle.get("files") or {}
+            if bundle.get("contains_raw_payloads") is not False:
+                errors.append("bundle must not contain raw payloads")
+            if bundle.get("launch_manifest_sha256") != sha_file(manifest_path):
+                errors.append("bundle launch manifest hash mismatch")
+            for rel, rec in files.items():
+                if rel.endswith(".json.gz") or "/runs/" in rel or rel.startswith("data/"):
+                    errors.append(f"bundle contains raw/data payload path: {rel}")
+                p = ROOT / rel
+                if p.is_file():
+                    if rec.get("sha256") != sha_file(p):
+                        errors.append(f"bundle file hash mismatch: {rel}")
+                    if int(rec.get("size_bytes", -1)) != p.stat().st_size:
+                        errors.append(f"bundle file size mismatch: {rel}")
+        except Exception as exc:
+            errors.append(f"bundle manifest unreadable: {exc}")
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "errors": errors,
+        "launch_readiness": manifest.get("launch_readiness"),
+        "verdicts": manifest.get("verdicts"),
+        "manifest_sha256": claimed_hash,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default=str(ROOT / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json"))
+    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--evidence-dir", required=True)
+    parser.add_argument("--bundle-manifest")
+    args = parser.parse_args(argv)
+    result = validate(args.config, args.manifest, args.evidence_dir, args.bundle_manifest)
+    print(json.dumps(result, sort_keys=True))
+    return 0 if result["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

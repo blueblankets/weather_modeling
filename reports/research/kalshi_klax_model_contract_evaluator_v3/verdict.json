@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "component": "kalshi_klax_model_contract_evaluator_v3",
+  "component_role": "intraday_probability_component_4_kalshi_contract_and_quote_evaluator",
+  "verdict": "GO_FOR_COMPONENT_4_MARKET_PLUMBING_ONLY",
+  "status": "OK",
+  "model_verdict": "NO-GO_FOR_STATISTICAL_EVALUATION",
+  "model_no_go_preserved_everywhere": true,
+  "scope_guardrail": "This component proves Kalshi market plumbing only. It does NOT promote the Component 3 model to a statistical or trading GO. No alpha, profitability, or statistical significance is claimed.",
+  "canonical": {
+    "predictions_rows": 114,
+    "mapping_fail_closed": 114,
+    "selected_with_quote": 0,
+    "fail_closed_reason": "no_captured_market_for_date:contract_or_settlement_invalid (captured KLAX coverage marks 2026-06-18/19 invalid)"
+  },
+  "fixture": {
+    "rows": 30,
+    "selected_with_quote": 24,
+    "quote_excluded": {"pre_decision_stale_candle": 6}
+  },
+  "independent_validator": {
+    "canonical": "PASS",
+    "fixture": "PASS"
+  },
+  "determinism": {
+    "canonical_candidate_table_identical": true,
+    "fixture_candidate_table_identical": true,
+    "fixture_transfer_manifest_identical": true
+  },
+  "live_integration_smoke": {
+    "outcome": "live_ok",
+    "order_placed": false,
+    "notes": "Bounded read-only GETs against real Kalshi trade-api/v2. 5 open KLAX markets parsed (all 14 required fields present, parse_issue=null); 256/256 live one-minute candles parsed as complete BBO. Credentials recorded as presence booleans only; none printed."
+  },
+  "adversarial_tests": "20 passed (reject wrong date/event, ticker-only bracket, boundary errors, duplicate/missing market, pre-decision quote, quote after +30m, close/midpoint-as-ask, YES/NO inversion, fee mutation, hash refresh with corruption, duplicate key, source hash mismatch, NO-GO promotion)",
+  "pnl_claim": "none",
+  "profitability_claim": "none",
+  "no_live_orders": true
+}

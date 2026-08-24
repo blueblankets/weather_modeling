@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "package_id": "intraday_probability_forecast_source_remediation_v1",
+  "evidence_root": "reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816",
+  "transfer_manifest_name": "transfer_manifest.json",
+  "evidence_lock_path": "configs/intraday_probability_forecast_adapter_v6_full_history_evidence_lock.json",
+  "evidence_lock_canonical_sha256": "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e",
+  "output_root": "reports/research/intraday_probability_forecast_adapter_v6/source_remediation_v1",
+  "shared_v6_start_utc": "2018-07-12T13:00:00Z",
+  "families": {
+    "gefs_operational_v1": {
+      "terminal_relative_path": "gefs_operational_v1/terminal_records.jsonl",
+      "cadence_hours": 6,
+      "start_utc": "2018-07-13T06:00:00Z",
+      "end_utc": "2026-06-30T06:00:00Z",
+      "expected_cycles": 11637,
+      "expected_final_non_ok": 18,
+      "known_statuses": ["ok", "source_not_listed", "source_request_failed", "source_identity_invalid", "source_payload_invalid", "index_selection_failed", "decode_failed"],
+      "required_lineage_fields": ["collection_id", "collector_sha256", "config_canonical_sha256", "station_catalog_canonical_sha256", "model_key"],
+      "probe_kind": "gefs_index"
+    },
+    "gfs_gdex_v1": {
+      "terminal_relative_path": "gfs_gdex_v1/terminal_records.jsonl",
+      "cadence_hours": 6,
+      "start_utc": "2018-07-13T06:00:00Z",
+      "end_utc": "2026-06-30T06:00:00Z",
+      "expected_cycles": 11637,
+      "expected_final_non_ok": 37,
+      "known_statuses": ["ok", "source_not_listed", "source_request_failed", "source_identity_invalid", "source_payload_invalid", "decode_failed"],
+      "required_lineage_fields": ["collection_id", "collector_sha256", "config_canonical_sha256", "station_catalog_canonical_sha256", "model_key"],
+      "probe_kind": "gfs_head"
+    },
+    "hrrr_supp_v1": {
+      "terminal_relative_path": "hrrr_supp_v1/terminal_records.jsonl",
+      "cadence_hours": 1,
+      "start_utc": "2018-07-13T05:00:00Z",
+      "end_utc": "2026-06-30T07:00:00Z",
+      "expected_cycles": 69819,
+      "expected_final_non_ok": 767,
+      "known_statuses": ["ok", "source_not_listed", "source_request_failed", "source_identity_invalid", "source_payload_invalid", "decode_failed"],
+      "required_lineage_fields": ["collection_id", "collector_sha256", "config_canonical_sha256", "grid_map_canonical_sha256", "selected_station_catalog_canonical_sha256", "model_key"],
+      "probe_kind": "hrrr_zarr_metadata"
+    },
+    "hrrr_temp_v1": {
+      "terminal_relative_path": "hrrr_temp_v1/terminal_records.jsonl",
+      "cadence_hours": 1,
+      "start_utc": "2018-07-13T05:00:00Z",
+      "end_utc": "2026-06-30T07:00:00Z",
+      "expected_cycles": 69819,
+      "expected_final_non_ok": 766,
+      "known_statuses": ["ok", "source_not_listed", "source_request_failed", "source_identity_invalid", "source_payload_invalid", "decode_failed"],
+      "required_lineage_fields": ["collection_id", "collector_sha256", "config_canonical_sha256", "grid_map_canonical_sha256", "model_key"],
+      "probe_kind": "hrrr_zarr_metadata"
+    }
+  },
+  "live_probe": {
+    "default_probe_limit": 0,
+    "maximum_probe_limit": 8,
+    "maximum_total_bytes": 10485760,
+    "maximum_bytes_per_probe": 262144,
+    "allowed_methods": ["HEAD", "GET"],
+    "forbid_payload_extensions": [".grib2", ".json.gz"],
+    "note": "Probe only index, object metadata, or Zarr .zmetadata. It never requests an entire forecast payload."
+  },
+  "retry_classification": {
+    "retry_candidate_statuses": ["source_request_failed", "decode_failed", "index_selection_failed"],
+    "unresolved_pending_live_probe_statuses": ["source_not_listed", "source_payload_invalid", "source_identity_invalid"],
+    "permanent_gap_requires_independent_source_evidence": true
+  }
+}

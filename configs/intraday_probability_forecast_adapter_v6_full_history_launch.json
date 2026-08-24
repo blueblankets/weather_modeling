@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "package_id": "intraday_probability_forecast_adapter_v6_full_history_launch",
+  "description": "Preparation-only immutable launch contract for V6 full-history forecast materialization. This file never authorizes an execution by itself.",
+  "canonical_v6_config": {
+    "path": "configs/intraday_probability_forecast_adapter_v6.json",
+    "expected_sha256": "b417db32ba7410a52540234b3b1b9d1cf3d67f537433b7b140daf03b579b58a4"
+  },
+  "station_catalog": {
+    "path": "configs/intraday_data_foundation_v1_stations.txt",
+    "expected_sha256": "2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d",
+    "stations": ["KATL", "KAUS", "KBOS", "KDCA", "KDEN", "KDFW", "KHOU", "KLAS", "KLAX", "KMDW", "KMIA", "KMSP", "KMSY", "KNYC", "KOKC", "KPHL", "KPHX", "KSAT", "KSEA", "KSFO"]
+  },
+  "gcs": {
+    "bucket": "kalshi-weather-research-noaa-native-20260712",
+    "raw_mount_only_dir": "intraday-data-foundation-v1",
+    "output_prefix": "intraday-data-foundation-v1/v6-full-history-forecast-v1",
+    "bundle_prefix": "intraday-data-foundation-v1/v6-full-history-forecast-v1/bundles",
+    "forbid_raw_copy": true,
+    "mount_mode": "read_only_gcsfuse",
+    "derived_prefix_is_distinct_from_checkpoint_prefixes": true
+  },
+  "source_families": {
+    "hrrr_temp_v1": {
+      "canonical_family": "hrrr_temp_v1",
+      "cadence_hours": 1,
+      "checkpoint_root": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-every-cycle-v1/checkpoints/be3897fb5554cab1f31b0c8e35abc31fe2ef076eb9b7aa0626d08d149746bcc7-34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f/hrrr_zarr",
+      "progress_object": "progress.json",
+      "terminal_object": "terminal_records.jsonl",
+      "history_start_utc": "2018-07-12T13:00:00Z",
+      "history_end_utc": "2026-06-30T23:00:00Z",
+      "publication_delay_minutes": 45,
+      "allowed_terminal_gap_statuses": [],
+      "required": true
+    },
+    "hrrr_supp_v1": {
+      "canonical_family": "hrrr_supp_v1",
+      "cadence_hours": 1,
+      "checkpoint_root": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-supplemental-variables-v1-97944a73/checkpoints/97944a73-7644baf7-0cae249e",
+      "progress_object": "progress_manifest.json",
+      "terminal_object": "terminal_records.jsonl",
+      "history_start_utc": "2018-07-12T13:00:00Z",
+      "history_end_utc": "2026-06-30T23:00:00Z",
+      "publication_delay_minutes": 45,
+      "allowed_terminal_gap_statuses": [],
+      "required": true
+    },
+    "gfs_gdex_v1": {
+      "canonical_family": "gfs_gdex_v1",
+      "cadence_hours": 6,
+      "checkpoint_root": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/gfs-gdex-every-cycle-v1/checkpoints/da3a7bf6d851393939412e1a90b16bc33fa466c1d451b9789bf0b48218d81eb9-3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c/gfs_gdex",
+      "progress_object": "progress.json",
+      "terminal_object": "terminal_records.jsonl",
+      "history_start_utc": "2018-01-01T00:00:00Z",
+      "history_end_utc": "2026-06-30T18:00:00Z",
+      "publication_delay_minutes": 210,
+      "allowed_terminal_gap_statuses": [],
+      "required": true
+    },
+    "gefs_operational_v1": {
+      "canonical_family": "gefs_operational_v1",
+      "cadence_hours": 6,
+      "checkpoint_root": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/gefs-operational-every-cycle-v1/checkpoints/09d1976437f3f64e59b6f3f25c4385bbab00ee930d2294bcf8f4ae7dd0f40de0-3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c/gefs_operational",
+      "progress_object": "progress.json",
+      "terminal_object": "terminal_records.jsonl",
+      "history_start_utc": "2018-01-01T00:00:00Z",
+      "history_end_utc": "2026-06-30T18:00:00Z",
+      "publication_delay_minutes": 240,
+      "allowed_terminal_gap_statuses": [],
+      "required": true
+    }
+  },
+  "unsupported_families": {"rap_grid130_v1": "unsupported_deferred; its inclusion is a hard error"},
+  "evidence_contract": {
+    "schema_version": 1,
+    "capture_program": "scripts/research/capture_v6_full_history_gcs_evidence.py",
+    "transfer_manifest_name": "transfer_manifest.json",
+    "required_object_roles": ["progress", "terminal"],
+    "require_versioned_gcs_uri": true,
+    "require_gcs_generation": true,
+    "require_metadata_sidecar": true,
+    "forbid_forecast_payload_objects": true,
+    "max_objects": 8,
+    "reviewed_lock_path": "configs/intraday_probability_forecast_adapter_v6_full_history_evidence_lock.json",
+    "reviewed_lock_sha256": "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
+  },
+  "preflight_contract": {
+    "requires_metadata_only": true,
+    "reject_unproved_gaps": true,
+    "reject_writable_or_local_source": true,
+    "reject_source_root_drift": true,
+    "require_utc_boundary_evidence": ["2018-07-13T00:00:00Z", "2026-06-30T00:00:00Z"],
+    "availability_mode": "all_station_timezone_intersection",
+    "estimated_from_canary": {
+      "canary_rows": 592320,
+      "canary_station_days": 120,
+      "canary_runtime_seconds": 290.639,
+      "canary_output_bytes": 7908213,
+      "canary_peak_rss_kib": 261364,
+      "canary_peak_open_fds": 22
+    }
+  },
+  "execution_contract": {
+    "month_atomic": true,
+    "retry_transient_attempts": 3,
+    "delete_only_verified_uploaded_working_outputs": true,
+    "stop_vm_after_terminal_state": true,
+    "full_history_execution_authorized": false,
+    "execution_authorization_artifact": {
+      "required": true,
+      "path": null,
+      "expected_sha256": null,
+      "status": "not_supplied"
+    }
+  },
+  "runtime_contract": {
+    "vm_image": {
+      "project": "debian-cloud",
+      "family": null,
+      "reviewed_immutable_self_link": null,
+      "required_identity": "separately_reviewed_immutable_image_self_link_required",
+      "allow_latest_without_recorded_identity": false
+    },
+    "machine_type": "e2-standard-4",
+    "boot_disk_size_gb": 80,
+    "delete_boot_disk_on_failure": false,
+    "required_commands": ["gcloud", "gcsfuse", "unzip", "python3"],
+    "required_python": {
+      "minimum_version": "3.11",
+      "imports": ["zoneinfo", "gzip", "json", "sqlite3"]
+    },
+    "dependency_install_policy": "fail_closed_no_unpinned_install"
+  },
+  "iam_contract": {
+    "service_account_required": true,
+    "service_account_email": null,
+    "required_permissions": {
+      "raw_prefix": ["storage.objects.get", "storage.objects.list"],
+      "derived_output_prefix": ["storage.objects.create", "storage.objects.get", "storage.objects.list"],
+      "forbidden_raw_permissions": ["storage.objects.create", "storage.objects.delete", "storage.objects.update"]
+    },
+    "verified": false,
+    "note": "A read-only gcsfuse mount prevents writes through the mount path only. It does not prevent API writes with a broad bucket credential; launch readiness remains NO-GO until a dedicated least-privilege service account is supplied and independently verified."
+  }
+}

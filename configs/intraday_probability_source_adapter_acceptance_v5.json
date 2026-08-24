@@ -1,0 +1,90 @@
+{
+  "schema_version": 5,
+  "acceptance_id": "intraday_probability_source_adapter_acceptance_v5",
+  "target_station": "KLAX",
+  "timezone": "America/Los_Angeles",
+  "event_dates": [
+    "2026-06-15",
+    "2026-06-16",
+    "2026-06-17",
+    "2026-06-18",
+    "2026-06-19"
+  ],
+  "observation_window": {
+    "start_inclusive_utc": "2026-06-15T07:00:00Z",
+    "end_exclusive_utc": "2026-06-20T07:00:00Z"
+  },
+  "source_families": {
+    "hrrr_v1": {
+      "model": "hrrr",
+      "subdir": "hrrr_v1",
+      "start_utc": "2026-06-15T07:00:00Z",
+      "end_utc": "2026-06-20T06:00:00Z",
+      "cadence_hours": 1,
+      "allowed_source_gaps_utc": [
+        "2026-06-17T23:00:00Z",
+        "2026-06-19T23:00:00Z"
+      ],
+      "publication_delay_minutes": 45,
+      "variables": {"temperature_2m_f": ["temperature_2m", "degF", 2]}
+    },
+    "hrrr_supp_v1": {
+      "model": "hrrr_supp",
+      "subdir": "hrrr_supp_v1",
+      "start_utc": "2026-06-15T07:00:00Z",
+      "end_utc": "2026-06-20T06:00:00Z",
+      "cadence_hours": 1,
+      "allowed_source_gaps_utc": [
+        "2026-06-17T23:00:00Z",
+        "2026-06-19T23:00:00Z"
+      ],
+      "publication_delay_minutes": 45,
+      "variables": {
+        "dewpoint_2m_f": ["dewpoint_2m", "degF", 4],
+        "u_wind_10m_ms": ["u_wind_10m", "m_s-1", 4],
+        "v_wind_10m_ms": ["v_wind_10m", "m_s-1", 4],
+        "total_cloud_cover_pct": ["total_cloud_cover", "percent", 4]
+      },
+      "gap_evidence": "data/raw/intraday_probability_source_adapter_v4/integration_smoke/hrrr_supp_v1/terminal_records.jsonl"
+    },
+    "gfs_v1": {
+      "model": "gfs",
+      "subdir": "gfs_v1",
+      "start_utc": "2026-06-15T12:00:00Z",
+      "end_utc": "2026-06-20T06:00:00Z",
+      "cadence_hours": 6,
+      "allowed_source_gaps_utc": [],
+      "publication_delay_minutes": 210,
+      "variables": {"temperature_2m_f": ["temperature_2m", "degF", 2]}
+    },
+    "gefs_v1": {
+      "model": "gefs",
+      "subdir": "gefs_v1",
+      "start_utc": "2026-06-15T12:00:00Z",
+      "end_utc": "2026-06-20T06:00:00Z",
+      "cadence_hours": 6,
+      "allowed_source_gaps_utc": [],
+      "publication_delay_minutes": 240,
+      "variables": {"temperature_2m_f_by_member": ["temperature_2m", "degF", 2]},
+      "expected_members": [
+        "c00", "p01", "p02", "p03", "p04", "p05", "p06", "p07",
+        "p08", "p09", "p10", "p11", "p12", "p13", "p14", "p15",
+        "p16", "p17", "p18", "p19", "p20", "p21", "p22", "p23",
+        "p24", "p25", "p26", "p27", "p28", "p29", "p30"
+      ]
+    }
+  },
+  "physical_ranges": {
+    "temperature_2m": [-40.0, 140.0],
+    "dewpoint_2m": [-80.0, 120.0],
+    "u_wind_10m": [-100.0, 100.0],
+    "v_wind_10m": [-100.0, 100.0],
+    "total_cloud_cover": [0.0, 100.0]
+  },
+  "partial_transfer_manifest": "data/raw/intraday_probability_source_adapter_v4/integration_smoke/gcs_transfer_manifest_partial.json",
+  "asos_source": "reports/research/h2_asos_observation_lag/asos_1min_data/KLAX_asos_1min.csv",
+  "acis_source": "data/external/acis_geographic_v2/stations/acis_KLAX_daily_max.csv",
+  "builder": "scripts/research/build_intraday_probability_source_adapter_v4.py",
+  "source_manifest_name": "source_manifest.json",
+  "forbidden_tokens": ["open-meteo", "historical forecast api", "stitched forecast"]
+}

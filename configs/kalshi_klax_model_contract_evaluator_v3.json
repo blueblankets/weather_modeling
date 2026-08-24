@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "name": "kalshi_klax_model_contract_evaluator_v3",
+  "component": "intraday_probability_component_4_kalshi_contract_and_quote_evaluator",
+  "label": "Component 4: independently testable Kalshi KLAX daily-high contract/quote evaluator that consumes model distributions through an explicit input contract, maps real Kalshi contracts from captured payload fields, converts the one-degree daily-max distribution to per-contract YES probabilities with exact inclusive/exclusive bounds, selects causal delayed executable quotes in a decision+30min window, prices taker YES/NO sides with a pinned fee schedule, and emits a canonical candidate table with mapping/quote lineage and fail-closed exclusion codes.",
+  "station": "KLAX",
+  "series_ticker": "KXHIGHLAX",
+  "contract_type": "daily_high_max_temperature",
+  "previous_namespaces_rejected": {
+    "kalshi_klax_evaluator_v1": "Rejected via acceptance card t_964646ff: V1 (and the captured geographic_holdout_v3 execution fields it consumed) derived the contractual Last Trading Time as 23:59 America/Los_Angeles, but every captured KXHIGHLAX market early_close_condition states the Last Trading Time is 11:59 PM ET. V1 does not consume a model distribution and does not emit a canonical candidate table with EV diagnostics or a transfer manifest.",
+    "kalshi_klax_evaluator_v2_corrected": "Semantically sound clock/bracket/fee/quote-reselection core, but it does not satisfy Component 4 scope: (1) it consumes no model probability distribution (no per-contract YES conversion, no partition verification), (2) it has no explicit model-input contract preserving fold_id/decision_time_utc/prediction source hash/NO-GO verdict, (3) its candidate output lacks model-probability, EV, mapping-lineage and fail-closed-code columns required by requirement 6, (4) it has no transfer manifest with source bytes/hashes, and (5) its validator imports evaluator functions instead of independently recomputing. Component 4 therefore builds a clearly named V3 namespace that carries the sound V2 semantics forward while adding the required model-distribution scope; V2 remains untouched."
+  },
+  "clock": {
+    "contractual_ltt_text": "23:59:00",
+    "contractual_ltt_timezone": "America/New_York",
+    "contractual_ltt_rule": "Kalshi last trading time is the Early Close Condition quoted in every captured market record: 'The Last Trading Time will be 11:59 PM ET on <event date>' = 23:59:00 in America/New_York on the event date. Never derive the clock from API close_time (forensically confirmed in V2 to differ by +3h/+4h across the DST boundary).",
+    "signal_offset_seconds": -86400
+  },
+  "input_contract": {
+    "source": "reports/research/intraday_probability_model_v1/walk_forward_predictions.csv",
+    "source_manifest": "reports/research/intraday_probability_model_v1/model_manifest.json",
+    "source_verdict": "reports/research/intraday_probability_model_v1/verdict.json",
+    "required_columns": [
+      "fold_id", "station", "event_local_date", "decision_time_utc",
+      "prob_bracket_lt40", "prob_bracket_eq40", "prob_bracket_eq41", "prob_bracket_eq42",
+      "prob_bracket_eq43", "prob_bracket_eq44", "prob_bracket_eq45", "prob_bracket_eq46",
+      "prob_bracket_eq47", "prob_bracket_eq48", "prob_bracket_eq49", "prob_bracket_eq50",
+      "prob_bracket_eq51", "prob_bracket_eq52", "prob_bracket_eq53", "prob_bracket_eq54",
+      "prob_bracket_eq55", "prob_bracket_eq56", "prob_bracket_eq57", "prob_bracket_eq58",
+      "prob_bracket_eq59", "prob_bracket_eq60", "prob_bracket_eq61", "prob_bracket_eq62",
+      "prob_bracket_eq63", "prob_bracket_eq64", "prob_bracket_eq65", "prob_bracket_eq66",
+      "prob_bracket_eq67", "prob_bracket_eq68", "prob_bracket_eq69", "prob_bracket_eq70",
+      "prob_bracket_eq71", "prob_bracket_eq72", "prob_bracket_eq73", "prob_bracket_eq74",
+      "prob_bracket_eq75", "prob_bracket_eq76", "prob_bracket_eq77", "prob_bracket_eq78",
+      "prob_bracket_eq79", "prob_bracket_eq80", "prob_bracket_eq81", "prob_bracket_eq82",
+      "prob_bracket_eq83", "prob_bracket_eq84", "prob_bracket_eq85", "prob_bracket_eq86",
+      "prob_bracket_eq87", "prob_bracket_eq88", "prob_bracket_eq89", "prob_bracket_eq90",
+      "prob_bracket_eq91", "prob_bracket_eq92", "prob_bracket_eq93", "prob_bracket_eq94",
+      "prob_bracket_eq95", "prob_bracket_eq96", "prob_bracket_eq97", "prob_bracket_eq98",
+      "prob_bracket_eq99", "prob_bracket_eq100", "prob_bracket_eq101", "prob_bracket_eq102",
+      "prob_bracket_eq103", "prob_bracket_eq104", "prob_bracket_eq105", "prob_bracket_eq106",
+      "prob_bracket_eq107", "prob_bracket_eq108", "prob_bracket_eq109", "prob_bracket_ge110"
+    ],
+    "distribution_support": {
+      "integer_settlement": true,
+      "description": "Model encodes a proper distribution over the integer daily maximum temperature T: prob_bracket_lt40 = P(T <= 39), prob_bracket_eqK = P(T = K) for K in 40..109, prob_bracket_ge110 = P(T >= 110). bracket_probs_sum column must equal 1.0 within tolerance.",
+      "lower_integer": 40,
+      "upper_integer": 109,
+      "tail_below_label": "prob_bracket_lt40",
+      "tail_above_label": "prob_bracket_ge110",
+      "partition_rule": "The full outcome space is partitioned by {T<=39} U {T=40..109} U {T>=110}; the model's bracket probabilities always sum to 1."
+    }
+  },
+  "market_mapping": {
+    "discovery_rule": "Discover real Kalshi KLAX daily-high markets only from captured API payload market records. Never infer settlement brackets from ticker text alone. Bind event_ticker, market ticker, title/subtitle, floor_strike/cap_strike (or range), status, close_time, settlement source/rules (rules_primary/rules_secondary), and early_close_condition/schedule metadata. Accept real finalized status where appropriate; do not require only the literal string settled. Fail closed on ambiguous city/station/date/bracket mappings.",
+    "required_market_fields": [
+      "ticker", "event_ticker", "strike_type", "floor_strike", "cap_strike",
+      "status", "result", "expiration_value", "title", "yes_sub_title",
+      "rules_primary", "rules_secondary", "early_close_condition", "close_time"
+    ],
+    "accepted_terminal_statuses": ["finalized", "settled"],
+    "inclusive_exclusive_semantics": {
+      "between_floor_cap": "YES iff floor <= T <= cap",
+      "less_cap": "YES iff T < cap  (integer T <= cap-1)",
+      "greater_floor": "YES iff T > floor  (integer T >= floor+1)",
+      "rule_text_evidence": "Captured rules_primary: 'is between 65-66°' (inclusive), 'is less than 65°' / '64° or below' for T65 (T < 65), 'is greater than 72°' / '73° or above' for T72 (T > 72)."
+    }
+  },
+  "quote_selection": {
+    "window_min_delay_seconds": 0,
+    "window_max_delay_seconds": 1800,
+    "selection_rule": "For every requested decision time (requested_decision_time_utc), select the first valid executable quote/candle timestamp at or after the decision and no later than decision+1800s (decision + one 30-minute window). Never use a pre-decision stale candle. A valid executable candle requires a complete BBO: numeric YES bid and YES ask with 0 <= bid <= ask <= 1. Conflicting duplicate rows at the same end_period_ts invalidate that timestamp. Record requested_decision_time_utc, selected_quote_time_utc, delay_seconds, source availability timestamp, and exclusion reason. If no executable quote exists in-window, exclude the row.",
+    "field_semantics": {
+      "bid": "yes_bid close (a marketable YES seller receives at most the current YES bid)",
+      "ask": "yes_ask close (a marketable YES buyer pays the current YES ask)",
+      "last_trade": "price.previous / last trade; NOT treated as an executable quote by this policy",
+      "midpoint": "mean of bid/ask; diagnostic only, NOT executable",
+      "candle_close": "candle close of the price series is NOT treated as an executable ask unless the captured schema and policy explicitly justify it; the executable ask is yes_ask.close only."
+    },
+    "no_quote_in_window_exclusion": "no_executable_quote_in_window",
+    "pre_decision_exclusion": "pre_decision_stale_candle",
+    "source_availability_timestamp_field": "candle_retrieved_at_utc"
+  },
+  "exclusions": {
+    "mapping": {
+      "no_valid_captured_market": "fail-closed when no real captured market payload mapping exists for the (station, event_local_date, bracket) triple",
+      "ambiguous_station_or_event": "fail-closed when station/event mapping is ambiguous or inconsistent",
+      "no_bracket_edge": "fail-closed when a contract's bracket bounds cannot be resolved exactly from captured fields",
+      "duplicate_market": "fail-closed when more than one market maps to the same exclusive bracket/edge",
+      "missing_market_in_ladder": "fail-closed when the represented outcome space is not partitioned by the listed markets (gap or non-exhaustive ladder)"
+    },
+    "quote": {
+      "no_executable_quote_in_window": "no complete BBO in [decision, decision+1800]",
+      "pre_decision_stale_candle": "candidate candle timestamp strictly before the decision",
+      "post_window_candle": "candidate candle timestamp strictly after decision+1800",
+      "conflicting_duplicate_candle": "conflicting candle rows at the same end_period_ts",
+      "incomplete_bbq": "candle lacks a numeric YES bid+ask with 0<=bid<=ask<=1",
+      "missing_quote_source": "no captured candle tape available for the market at the decision time"
+    },
+    "market_status": {
+      "not_terminal_for_mapping_lineage": "mapping lineage marks a market whose captured status is not finalized/settled so the settlement line of evidence is not over-stated"
+    }
+  },
+  "side_conversion": {
+    "yes_pay": "marketable YES entry cost = yes_ask + fee; NO entry cost = (1 - yes_bid) + fee",
+    "taker_vs_maker": "Taker execution uses the executable ask (YES) or (1 - executable bid) (NO). Maker diagnostics (placing a passive order at your own price) are reported separately and never assumed to fill.",
+    "no_maker_assumption": true,
+    "no_live_orders": true
+  },
+  "fee": {
+    "rate": 0.07,
+    "schedule_authority": "Pinned in this file for reproducibility (Component 4 scope); fee = ceil_centicent(0.07 * price * (1 - price)); entry_cost = ceil_cent(price + trade_fee). Matching the fee arithmetic previously locked in kalshi_klax_evaluator_v2_corrected.",
+    "formula": "trade_fee=ceil_centicent(0.07*price*(1-price)); entry_cost=ceil_cent(price+trade_fee)",
+    "round_constants": "fee rounded UP to 4 decimals (centicent); entry cost rounded UP to 2 decimals (cent)."
+  },
+  "candidate_table": {
+    "must_fields": [
+      "row_key",
+      "fold_id", "station", "event_local_date", "decision_time_utc",
+      "model_verdict_no_go_preserved", "prediction_source_sha256",
+      "event_ticker", "market_ticker", "strike_type", "floor_strike", "cap_strike",
+      "contract_title", "contract_sub_title", "contract_rules_primary_sha256",
+      "mapping_code", "mapping_exclusion_code",
+      "contract_yes_condition", "model_yes_probability",
+      "partition_sum_represented", "partition_uncovered_tail",
+      "selected_quote_time_utc", "delay_seconds", "source_availability_utc", "quote_exclusion_code",
+      "yes_bid", "yes_ask", "yes_mid",
+      "recommended_side", "executable_price", "trade_fee", "gross_ev", "net_ev",
+      "maker_side", "maker_passive_price", "maker_note"
+    ],
+    "forbidden_fields": ["pnl", "settlement_sample_fit", "profitability"]
+  },
+  "verdict": {
+    "ok_statuses": ["GO_FOR_COMPONENT_4_MARKET_PLUMBING_ONLY"],
+    "fail_statuses": ["NO_GO"],
+    "verdict_rule": "The component proves market plumbing only. It must NEVER promote the Component 3 model to GO; it must preserve and echo the Component 3 model NO-GO_FOR_STATISTICAL_EVALUATION verdict on every candidate row (model_verdict_no_go_preserved). Any candidate row that would drop or alter the model NO-GO verdict is a fail-closed error."
+  },
+  "guardrails": {
+    "no_live_orders": true,
+    "no_pnl": true,
+    "no_profitability_claim": true,
+    "no_credentials_printed": true,
+    "no_cloud_backfill": true,
+    "no_successor_tasks": true,
+    "model_must_not_be_promoted": true
+  }
+}

@@ -267,7 +267,7 @@ fit/computed on training and applied to test only, and are reported as
 
 ## 8. Tests and adversarial coverage
 
-`tests/test_intraday_probability_walkforward_v1.py` — **27 tests**, split into
+`tests/test_intraday_probability_walkforward_v1.py` — **29 tests**, split into
 synthetic trainer unit tests and **production-path** trainer-CLI + independent
 validator tests whose mutations refresh the relevant outer SHA-256 binding so
 the validator fails on the *semantic* violation, not on a hash mismatch.
@@ -297,30 +297,32 @@ Production-path adversarial + determinism tests (real trainer + real validator):
 19. **wrong consensus baseline** rejected (`n_baseline_cons_mismatch ≥ 1`);
 20. **wrong preprocessor state** rejected (train mean mismatch);
 21. **wrong calibration state** rejected (PAV value / n_cal_samples mismatch);
-22. **wrong final probability** rejected (`n_proba_reconstruct_mismatch ≥ 1`);
-23. **valid-looking monotone distribution NOT produced by the bound model state**
+22. **hidden PAV state on an identity-fallback threshold** rejected;
+23. **wrong final probability** rejected (`n_proba_reconstruct_mismatch ≥ 1`);
+24. **valid-looking monotone distribution NOT produced by the bound model state**
     rejected while remaining monotone (`n_monotone_broken == 0`,
     `n_proba_reconstruct_mismatch ≥ 1`);
-24. **all-rows valid monotone substitution** rejected globally;
-25. **wrong `bracket_probs_sum`** rejected (`n_bracket_sum_violation ≥ 1`);
-26. **output-artifact SHA-256 hash mutation** rejected (binding mismatch);
-27. run-twice **determinism** proof (opaque artifacts byte-identical).
+25. **all-rows valid monotone substitution** rejected globally;
+26. **wrong `bracket_probs_sum`** rejected (`n_bracket_sum_violation ≥ 1`);
+27. **output-artifact SHA-256 hash mutation** rejected (binding mismatch);
+28. **model-manifest lineage mutation** rejected;
+29. run-twice **determinism** proof (opaque artifacts byte-identical).
 
-Result: **27 passed**. Fail-nonzero on adversarial tampering.
+Result: **29 passed**. Fail-nonzero on adversarial tampering.
 
 ---
 
 ## 9. Hashes
 
-Locked before final evidence (`validator_lock_v1.json`, repair generation 4;
+Locked before final evidence (`validator_lock_v1.json`, repair generation 5;
 the bound generation-4 lock belongs to the Component 2 panel):
 
 | Program / config | SHA-256 |
 |---|---|
 | trainer `train_intraday_probability_model_v1.py` | `d23ec1843f797a256434fc74e874d9575a79aaa9a65878ad20747f38c45fc196` |
-| validator `validate_intraday_probability_model_v1.py` | `e4e23a1fc73c56c6f53225ea0bf4acac544015d04533acaa17c1490b3e0440a5` |
+| validator `validate_intraday_probability_model_v1.py` | `05959faf742dcfef9c5c10635844d3516d0b00ed8b7679713e439454df81b01c` |
 | validator config `intraday_probability_model_v1.json` | `7a6f6a047619fbf563b533427d9efbd7ca929e52c0641fe376db924a1c2e6f29` |
-| validator test `test_intraday_probability_walkforward_v1.py` | `f423ba2dc308f83238f8b022e6f73c060df09f55e9302e6bec187eddb3c80af7` |
+| validator test `test_intraday_probability_walkforward_v1.py` | `4026c8b194c4bfaff24a5cc7b4256df62709488d856533e58f10e715907f62cf` |
 
 Generated artifacts (current bytes; the trainer embeds its own
 `program_raw_sha256` and `config_canonical_sha256` and the SHA-256 of its four
@@ -333,7 +335,7 @@ sibling artifacts in `model_manifest.json`):
 | `metrics_by_event_date.json` | `cbb9017fb7442859e082f1a67733e5242227a25285259e4f32effb59577cecca` |
 | `model_manifest.json` | `7fda025f67856eadf0d065ca6bc49898b881758bc5013884dbfc9a63d4815367` |
 | `verdict.json` | `d1a8a23e4efae80a9c848ac3ee8f841cb35a89c932e11e8b3854439d9b941479` |
-| `validator_lock_v1.json` | `8de73a03c9fc09726429b3660dad34a7adabf4a3a0f8ba3569aeae569a8f9655` |
+| `validator_lock_v1.json` | `941ae945649384de5cb987a108a4054163a3753f68f4fc5b0ba1a2fea7fd5483` |
 | `validation_result_v1.json` | `e59df981a37b4401e59cccc55992eeaf41bb3c6b9d5bf180d2a8b6a1c04703a1` |
 
 Out-of-sample predictions CSV is **byte-identical** across repeated runs
@@ -360,6 +362,8 @@ independently re-derives and re-checks:
   calibration re-fit (finding 3);
 * the model-manifest **SHA-256 bindings** of the four sibling artifacts
   (finding 4);
+* model-manifest config, trainer, and actual-panel lineage hashes, plus empty
+  calibration state whenever identity fallback is declared;
 * effective-sample-size reporting, the verdict gate, and the fail-closed scope
   gate (finding 6); metrics by event date; program-hash presence; and lock
   integrity.
@@ -425,7 +429,7 @@ decisions; stores deterministic model+calibration state in the fold manifests;
 collapses repeated threshold rows with an identity check; checks leakage,
 deduplication, exact prediction-key equality, and determinism; its four output
 artifacts are SHA-256-bound in the model manifest; the verdict is pinned
-fail-closed by the scope gate; it fails nonzero on tampering; is covered by 27
+fail-closed by the scope gate; it fails nonzero on tampering; is covered by 29
 adversarial/determinism tests and clean Ruff; and is validated by a locked
 independent validator that recomputes every label, baseline, preprocessing
 statistic, raw survival, and calibration fit (PASS, 0 errors). **No statistical

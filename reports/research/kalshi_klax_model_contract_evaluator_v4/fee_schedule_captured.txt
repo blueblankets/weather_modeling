@@ -1,0 +1,29 @@
+Kalshi Fee Schedule — Derived Summary (NOT the raw capture)
+==============================================================
+This text is a HUMAN-READABLE DERIVED SUMMARY of the official Kalshi fee-schedule
+PDF. It is NOT raw source evidence. The authoritative raw evidence is the official
+PDF preserved byte-for-byte at:
+
+  data/raw/kalshi_klax_model_contract_evaluator_v4/kalshi_fee_schedule_v4.pdf
+  source: https://kalshi.com/docs/kalshi-fee-schedule.pdf
+  bytes:  382507
+  sha256: 815e2d5127d02d2fb90773d1a3844dc15a987696171eddc4e58de87b59c6124c
+  title:  "Fee Schedule for July 2026 - 7.7.26 Update"
+  effective date: 2026-07-07
+
+The official PDF states the general trading fee formula:
+  fees = round up(M x 0.07 x C x P x (1-P))
+where P = the price of a contract in dollars (50 cents is 0.5), C = number of
+contracts, M = multiplier (default 1 unless otherwise indicated), and 'round up'
+rounds up such that fee + positionCost is rounded to a centicent.
+
+The official API fee-rounding documentation
+  https://docs.kalshi.com/getting_started/fee_rounding
+(preserved at data/raw/kalshi_klax_model_contract_evaluator_v4/fee_rounding_doc_v4.html)
+confirms the exchange rounds the trade fee up to the nearest $0.0001 (centicent)
+and restores the user's balance to its target precision (cent for non-direct
+members, $0.0001 for direct members).
+
+KXHIGHLAX (Climate/Weather daily-high) is a standard 'Most markets' fee product
+(multiplier 1). This summary must never be treated as the capture itself; the
+PDF (or its byte hash) is the raw authority that the validator checks.

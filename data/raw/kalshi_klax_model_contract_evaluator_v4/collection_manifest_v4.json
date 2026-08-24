@@ -1,0 +1,1182 @@
+{
+  "attempt_count": 39,
+  "attempts": [
+    {
+      "endpoint_side": "historical_cutoff_metadata",
+      "http_status": 200,
+      "kind": "cutoff",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\historical_cutoff.json",
+      "raw_sha256": "a2bbe630b268e8f1e4faca4b1e31086727eb64c40819165ea0f20d1d556450ac",
+      "request_params": {},
+      "resolved_settlement_side": "n/a",
+      "response_bytes": 188,
+      "retrieval_utc": "2026-08-10T06:12:39Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/historical/cutoff"
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "event",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\event_KXHIGHLAX-26JUN18.json",
+      "raw_sha256": "370b3e108986b06fab0133719c714208bf9d3c838ab60f166a911514d1954009",
+      "request_params": {},
+      "resolved_settlement_side": "n/a",
+      "response_bytes": 14932,
+      "retrieval_utc": "2026-08-10T06:12:39Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/events/KXHIGHLAX-26JUN18"
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781784000_1781805600.json",
+      "period_interval": 1,
+      "raw_sha256": "0949024d848dfa564917a19d10df7a5723747140d2ab06c0bef96fe081e2ed16",
+      "request_params": {
+        "end_ts": 1781805600,
+        "period_interval": 1,
+        "start_ts": 1781784000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 36616,
+      "retrieval_utc": "2026-08-10T06:12:39Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-T66/candlesticks?start_ts=1781784000&end_ts=1781805600&period_interval=1",
+      "window_end_ts": 1781805600,
+      "window_start_ts": 1781784000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781805600_1781827200.json",
+      "period_interval": 1,
+      "raw_sha256": "efdf5cbf028b82b245a32bfcbc3459a6760272fed77f72d5d4ac8accf1eafa63",
+      "request_params": {
+        "end_ts": 1781827200,
+        "period_interval": 1,
+        "start_ts": 1781805600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 40556,
+      "retrieval_utc": "2026-08-10T06:12:40Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-T66/candlesticks?start_ts=1781805600&end_ts=1781827200&period_interval=1",
+      "window_end_ts": 1781827200,
+      "window_start_ts": 1781805600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781827200_1781836200.json",
+      "period_interval": 1,
+      "raw_sha256": "8bb27097669771e4166a7478580d09c2eb3dc0a01fb5dc4df9aecca25557ee57",
+      "request_params": {
+        "end_ts": 1781836200,
+        "period_interval": 1,
+        "start_ts": 1781827200
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 2489,
+      "retrieval_utc": "2026-08-10T06:12:40Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-T66/candlesticks?start_ts=1781827200&end_ts=1781836200&period_interval=1",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781827200
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B66.5_chunk_1781784000_1781805600.json",
+      "period_interval": 1,
+      "raw_sha256": "bd2cb6ce2fbfa3b30b9c1c14e927ce17fd954d2a35bd5315f54884a229b4b1df",
+      "request_params": {
+        "end_ts": 1781805600,
+        "period_interval": 1,
+        "start_ts": 1781784000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 95042,
+      "retrieval_utc": "2026-08-10T06:12:40Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B66.5/candlesticks?start_ts=1781784000&end_ts=1781805600&period_interval=1",
+      "window_end_ts": 1781805600,
+      "window_start_ts": 1781784000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B66.5_chunk_1781805600_1781827200.json",
+      "period_interval": 1,
+      "raw_sha256": "094f829953310551001dfeeaa8b06b1fa5f6b3ef374d285b0b7ebcc1bf1a0751",
+      "request_params": {
+        "end_ts": 1781827200,
+        "period_interval": 1,
+        "start_ts": 1781805600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 48706,
+      "retrieval_utc": "2026-08-10T06:12:40Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B66.5/candlesticks?start_ts=1781805600&end_ts=1781827200&period_interval=1",
+      "window_end_ts": 1781827200,
+      "window_start_ts": 1781805600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B66.5_chunk_1781827200_1781836200.json",
+      "period_interval": 1,
+      "raw_sha256": "2b4d78d2e0f189e4f74fd5e841e021016ea788e4eb377cd1c4f49e1ca07245e1",
+      "request_params": {
+        "end_ts": 1781836200,
+        "period_interval": 1,
+        "start_ts": 1781827200
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 2198,
+      "retrieval_utc": "2026-08-10T06:12:40Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B66.5/candlesticks?start_ts=1781827200&end_ts=1781836200&period_interval=1",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781827200
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B68.5_chunk_1781784000_1781805600.json",
+      "period_interval": 1,
+      "raw_sha256": "61bbf8a8399e880bdc6895ea11ffc7c954444303f61c3ab48435a588fbec7911",
+      "request_params": {
+        "end_ts": 1781805600,
+        "period_interval": 1,
+        "start_ts": 1781784000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 136704,
+      "retrieval_utc": "2026-08-10T06:12:40Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B68.5/candlesticks?start_ts=1781784000&end_ts=1781805600&period_interval=1",
+      "window_end_ts": 1781805600,
+      "window_start_ts": 1781784000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B68.5_chunk_1781805600_1781827200.json",
+      "period_interval": 1,
+      "raw_sha256": "0c154bda4661e6dfeddbbb90f66b1bea1be645007652e572e5a38103ea6b5fce",
+      "request_params": {
+        "end_ts": 1781827200,
+        "period_interval": 1,
+        "start_ts": 1781805600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 98403,
+      "retrieval_utc": "2026-08-10T06:12:41Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B68.5/candlesticks?start_ts=1781805600&end_ts=1781827200&period_interval=1",
+      "window_end_ts": 1781827200,
+      "window_start_ts": 1781805600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B68.5_chunk_1781827200_1781836200.json",
+      "period_interval": 1,
+      "raw_sha256": "3fd6a829d23ca0e501e3410b1b70249f644b16e00ac6431669dbd184ca449a90",
+      "request_params": {
+        "end_ts": 1781836200,
+        "period_interval": 1,
+        "start_ts": 1781827200
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 4434,
+      "retrieval_utc": "2026-08-10T06:12:41Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B68.5/candlesticks?start_ts=1781827200&end_ts=1781836200&period_interval=1",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781827200
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B70.5_chunk_1781784000_1781805600.json",
+      "period_interval": 1,
+      "raw_sha256": "10b040ead0fb83c4f824d2d4f3a781f3eeef689cb06877601ac2797194c261f5",
+      "request_params": {
+        "end_ts": 1781805600,
+        "period_interval": 1,
+        "start_ts": 1781784000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 141948,
+      "retrieval_utc": "2026-08-10T06:12:41Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B70.5/candlesticks?start_ts=1781784000&end_ts=1781805600&period_interval=1",
+      "window_end_ts": 1781805600,
+      "window_start_ts": 1781784000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B70.5_chunk_1781805600_1781827200.json",
+      "period_interval": 1,
+      "raw_sha256": "314308505d064b53a815a3039146325646fd237d157a05622291bd2f7ccb22e0",
+      "request_params": {
+        "end_ts": 1781827200,
+        "period_interval": 1,
+        "start_ts": 1781805600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 142937,
+      "retrieval_utc": "2026-08-10T06:12:41Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B70.5/candlesticks?start_ts=1781805600&end_ts=1781827200&period_interval=1",
+      "window_end_ts": 1781827200,
+      "window_start_ts": 1781805600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B70.5_chunk_1781827200_1781836200.json",
+      "period_interval": 1,
+      "raw_sha256": "549734238f94d2e029dd4bac1a45db9f7ea56c6e81e8714d134c120eef45f183",
+      "request_params": {
+        "end_ts": 1781836200,
+        "period_interval": 1,
+        "start_ts": 1781827200
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 28702,
+      "retrieval_utc": "2026-08-10T06:12:42Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B70.5/candlesticks?start_ts=1781827200&end_ts=1781836200&period_interval=1",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781827200
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B72.5_chunk_1781784000_1781805600.json",
+      "period_interval": 1,
+      "raw_sha256": "964841357f35750e58f2aa290ee3692a3a0160295a369f564acf2f1a1d73cbb5",
+      "request_params": {
+        "end_ts": 1781805600,
+        "period_interval": 1,
+        "start_ts": 1781784000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 132684,
+      "retrieval_utc": "2026-08-10T06:12:42Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B72.5/candlesticks?start_ts=1781784000&end_ts=1781805600&period_interval=1",
+      "window_end_ts": 1781805600,
+      "window_start_ts": 1781784000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B72.5_chunk_1781805600_1781827200.json",
+      "period_interval": 1,
+      "raw_sha256": "89a4a67132e9ca7d941ef24e02f0c12f46eab2ae8323a3b1136db135c1387a38",
+      "request_params": {
+        "end_ts": 1781827200,
+        "period_interval": 1,
+        "start_ts": 1781805600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 136865,
+      "retrieval_utc": "2026-08-10T06:12:42Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B72.5/candlesticks?start_ts=1781805600&end_ts=1781827200&period_interval=1",
+      "window_end_ts": 1781827200,
+      "window_start_ts": 1781805600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B72.5_chunk_1781827200_1781836200.json",
+      "period_interval": 1,
+      "raw_sha256": "472f1eb6632307a0e5ec9221b908f7f21770fb3ac1d5999837e07501b4b3f9aa",
+      "request_params": {
+        "end_ts": 1781836200,
+        "period_interval": 1,
+        "start_ts": 1781827200
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 6915,
+      "retrieval_utc": "2026-08-10T06:12:42Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-B72.5/candlesticks?start_ts=1781827200&end_ts=1781836200&period_interval=1",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781827200
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T73_chunk_1781784000_1781805600.json",
+      "period_interval": 1,
+      "raw_sha256": "b7339b89879ba579177d2c8b4acfb70daab0bdb5374285a39c0e9623b59fb2a6",
+      "request_params": {
+        "end_ts": 1781805600,
+        "period_interval": 1,
+        "start_ts": 1781784000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 96687,
+      "retrieval_utc": "2026-08-10T06:12:42Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-T73/candlesticks?start_ts=1781784000&end_ts=1781805600&period_interval=1",
+      "window_end_ts": 1781805600,
+      "window_start_ts": 1781784000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T73_chunk_1781805600_1781827200.json",
+      "period_interval": 1,
+      "raw_sha256": "db693abc249794db058f22dc764e56779bf7b7b24ec8ca4194116466e32890e3",
+      "request_params": {
+        "end_ts": 1781827200,
+        "period_interval": 1,
+        "start_ts": 1781805600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 73450,
+      "retrieval_utc": "2026-08-10T06:12:42Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-T73/candlesticks?start_ts=1781805600&end_ts=1781827200&period_interval=1",
+      "window_end_ts": 1781827200,
+      "window_start_ts": 1781805600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T73_chunk_1781827200_1781836200.json",
+      "period_interval": 1,
+      "raw_sha256": "95a3f3edf14ae26191d539cc2790455647782846b7e2cb98d2437929dafec586",
+      "request_params": {
+        "end_ts": 1781836200,
+        "period_interval": 1,
+        "start_ts": 1781827200
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 8053,
+      "retrieval_utc": "2026-08-10T06:12:43Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN18-T73/candlesticks?start_ts=1781827200&end_ts=1781836200&period_interval=1",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781827200
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "event",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\event_KXHIGHLAX-26JUN19.json",
+      "raw_sha256": "b04f265e1fdbe69afcfc442cf68c3d6bc8bcd2ab08c806c1713c5fef3caa93b3",
+      "request_params": {},
+      "resolved_settlement_side": "n/a",
+      "response_bytes": 14927,
+      "retrieval_utc": "2026-08-10T06:12:43Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/events/KXHIGHLAX-26JUN19"
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781870400_1781892000.json",
+      "period_interval": 1,
+      "raw_sha256": "64e14c6710c1af59e521711f7e4ad39d62cd89f38e00a195e327c53ec6b1363c",
+      "request_params": {
+        "end_ts": 1781892000,
+        "period_interval": 1,
+        "start_ts": 1781870400
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 17296,
+      "retrieval_utc": "2026-08-10T06:12:43Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-T66/candlesticks?start_ts=1781870400&end_ts=1781892000&period_interval=1",
+      "window_end_ts": 1781892000,
+      "window_start_ts": 1781870400
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781892000_1781913600.json",
+      "period_interval": 1,
+      "raw_sha256": "0404a6358f14e8166069eafb409f212cbeccd6974bb6ae4b8659aad4989d608a",
+      "request_params": {
+        "end_ts": 1781913600,
+        "period_interval": 1,
+        "start_ts": 1781892000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 28250,
+      "retrieval_utc": "2026-08-10T06:12:43Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-T66/candlesticks?start_ts=1781892000&end_ts=1781913600&period_interval=1",
+      "window_end_ts": 1781913600,
+      "window_start_ts": 1781892000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781913600_1781922600.json",
+      "period_interval": 1,
+      "raw_sha256": "823c92b8717888712623d7a9e0c5570d1a4e485330f7b111b2243a859bb74bb0",
+      "request_params": {
+        "end_ts": 1781922600,
+        "period_interval": 1,
+        "start_ts": 1781913600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 2037,
+      "retrieval_utc": "2026-08-10T06:12:43Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-T66/candlesticks?start_ts=1781913600&end_ts=1781922600&period_interval=1",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781913600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B66.5_chunk_1781870400_1781892000.json",
+      "period_interval": 1,
+      "raw_sha256": "ed4078b5416fc32e8a2d068a3aaa46c8ba8f4f94bceb03fd775abd49bda957f8",
+      "request_params": {
+        "end_ts": 1781892000,
+        "period_interval": 1,
+        "start_ts": 1781870400
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 82603,
+      "retrieval_utc": "2026-08-10T06:12:43Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B66.5/candlesticks?start_ts=1781870400&end_ts=1781892000&period_interval=1",
+      "window_end_ts": 1781892000,
+      "window_start_ts": 1781870400
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B66.5_chunk_1781892000_1781913600.json",
+      "period_interval": 1,
+      "raw_sha256": "1f12f3afd5a8e467df29ef97e264e561f11dc9ed79c45600acf1cfe73705ff7c",
+      "request_params": {
+        "end_ts": 1781913600,
+        "period_interval": 1,
+        "start_ts": 1781892000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 35246,
+      "retrieval_utc": "2026-08-10T06:12:45Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B66.5/candlesticks?start_ts=1781892000&end_ts=1781913600&period_interval=1",
+      "window_end_ts": 1781913600,
+      "window_start_ts": 1781892000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B66.5_chunk_1781913600_1781922600.json",
+      "period_interval": 1,
+      "raw_sha256": "a26277213c345971d460b540bf37b2bb0f3998d25ae26b9b18a828483a5464a7",
+      "request_params": {
+        "end_ts": 1781922600,
+        "period_interval": 1,
+        "start_ts": 1781913600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 3769,
+      "retrieval_utc": "2026-08-10T06:12:46Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B66.5/candlesticks?start_ts=1781913600&end_ts=1781922600&period_interval=1",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781913600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B68.5_chunk_1781870400_1781892000.json",
+      "period_interval": 1,
+      "raw_sha256": "d537ce98eda9217a8498f1ac6ba496fad122967efbd9bcbac24bd01344426a78",
+      "request_params": {
+        "end_ts": 1781892000,
+        "period_interval": 1,
+        "start_ts": 1781870400
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 137165,
+      "retrieval_utc": "2026-08-10T06:12:46Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B68.5/candlesticks?start_ts=1781870400&end_ts=1781892000&period_interval=1",
+      "window_end_ts": 1781892000,
+      "window_start_ts": 1781870400
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B68.5_chunk_1781892000_1781913600.json",
+      "period_interval": 1,
+      "raw_sha256": "596ffaaed8039f1f89b01abd7f0c288d0b66b0e34183f3fc3debcd7c00c2daca",
+      "request_params": {
+        "end_ts": 1781913600,
+        "period_interval": 1,
+        "start_ts": 1781892000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 63596,
+      "retrieval_utc": "2026-08-10T06:12:46Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B68.5/candlesticks?start_ts=1781892000&end_ts=1781913600&period_interval=1",
+      "window_end_ts": 1781913600,
+      "window_start_ts": 1781892000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B68.5_chunk_1781913600_1781922600.json",
+      "period_interval": 1,
+      "raw_sha256": "cc8f4918d8da8210007d2e3f4fbdd42a98a7452aa72a38a7f7e0c6cdf53be980",
+      "request_params": {
+        "end_ts": 1781922600,
+        "period_interval": 1,
+        "start_ts": 1781913600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 5583,
+      "retrieval_utc": "2026-08-10T06:12:46Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B68.5/candlesticks?start_ts=1781913600&end_ts=1781922600&period_interval=1",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781913600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B70.5_chunk_1781870400_1781892000.json",
+      "period_interval": 1,
+      "raw_sha256": "2de8030c3ec442c9485eaccf8d7929505e9f8426493bbb67db0a566b7b6a6c34",
+      "request_params": {
+        "end_ts": 1781892000,
+        "period_interval": 1,
+        "start_ts": 1781870400
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 138050,
+      "retrieval_utc": "2026-08-10T06:12:46Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B70.5/candlesticks?start_ts=1781870400&end_ts=1781892000&period_interval=1",
+      "window_end_ts": 1781892000,
+      "window_start_ts": 1781870400
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B70.5_chunk_1781892000_1781913600.json",
+      "period_interval": 1,
+      "raw_sha256": "35fc851691575cd21ad4f102f11543bbf64adb42d49a27daae5a84551b6786c5",
+      "request_params": {
+        "end_ts": 1781913600,
+        "period_interval": 1,
+        "start_ts": 1781892000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 140600,
+      "retrieval_utc": "2026-08-10T06:12:46Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B70.5/candlesticks?start_ts=1781892000&end_ts=1781913600&period_interval=1",
+      "window_end_ts": 1781913600,
+      "window_start_ts": 1781892000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B70.5_chunk_1781913600_1781922600.json",
+      "period_interval": 1,
+      "raw_sha256": "87306b4e2e91fc93e38847a470ca81931b1430459298fa44c69cf6d69440eb1a",
+      "request_params": {
+        "end_ts": 1781922600,
+        "period_interval": 1,
+        "start_ts": 1781913600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 13700,
+      "retrieval_utc": "2026-08-10T06:12:47Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B70.5/candlesticks?start_ts=1781913600&end_ts=1781922600&period_interval=1",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781913600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B72.5_chunk_1781870400_1781892000.json",
+      "period_interval": 1,
+      "raw_sha256": "bc91c753419a809078b76d4c5ee5eb6f981904d59373ff86cb9c65aa54230e91",
+      "request_params": {
+        "end_ts": 1781892000,
+        "period_interval": 1,
+        "start_ts": 1781870400
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 115314,
+      "retrieval_utc": "2026-08-10T06:12:47Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B72.5/candlesticks?start_ts=1781870400&end_ts=1781892000&period_interval=1",
+      "window_end_ts": 1781892000,
+      "window_start_ts": 1781870400
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B72.5_chunk_1781892000_1781913600.json",
+      "period_interval": 1,
+      "raw_sha256": "b2d21d3fa21be5d398ec2f255b36babd35570c8866fc484f31425bdfe460fd5a",
+      "request_params": {
+        "end_ts": 1781913600,
+        "period_interval": 1,
+        "start_ts": 1781892000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 144747,
+      "retrieval_utc": "2026-08-10T06:12:47Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B72.5/candlesticks?start_ts=1781892000&end_ts=1781913600&period_interval=1",
+      "window_end_ts": 1781913600,
+      "window_start_ts": 1781892000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B72.5_chunk_1781913600_1781922600.json",
+      "period_interval": 1,
+      "raw_sha256": "db7f16d64e23cbeef749590bf3bdc668d7c164893721c76468ba7d0275449d50",
+      "request_params": {
+        "end_ts": 1781922600,
+        "period_interval": 1,
+        "start_ts": 1781913600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 11474,
+      "retrieval_utc": "2026-08-10T06:12:47Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-B72.5/candlesticks?start_ts=1781913600&end_ts=1781922600&period_interval=1",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781913600
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T73_chunk_1781870400_1781892000.json",
+      "period_interval": 1,
+      "raw_sha256": "2ad582c97b9f06a5dcf724e8225ca86fc5c686371322fe195d4dd99e70f99bc7",
+      "request_params": {
+        "end_ts": 1781892000,
+        "period_interval": 1,
+        "start_ts": 1781870400
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 108397,
+      "retrieval_utc": "2026-08-10T06:12:47Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-T73/candlesticks?start_ts=1781870400&end_ts=1781892000&period_interval=1",
+      "window_end_ts": 1781892000,
+      "window_start_ts": 1781870400
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T73_chunk_1781892000_1781913600.json",
+      "period_interval": 1,
+      "raw_sha256": "f6eeffbfd95406a9fe9f42a9ce30f2a6978544fbbc808502b6f010e2c2538392",
+      "request_params": {
+        "end_ts": 1781913600,
+        "period_interval": 1,
+        "start_ts": 1781892000
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 93350,
+      "retrieval_utc": "2026-08-10T06:12:47Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-T73/candlesticks?start_ts=1781892000&end_ts=1781913600&period_interval=1",
+      "window_end_ts": 1781913600,
+      "window_start_ts": 1781892000
+    },
+    {
+      "endpoint_side": "standard",
+      "http_status": 200,
+      "kind": "candles",
+      "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T73_chunk_1781913600_1781922600.json",
+      "period_interval": 1,
+      "raw_sha256": "b2ddf49d95a731f26738c92e2965f4e6ca3fee910ce44ed71bf8b75cf059c86a",
+      "request_params": {
+        "end_ts": 1781922600,
+        "period_interval": 1,
+        "start_ts": 1781913600
+      },
+      "resolved_settlement_side": "standard",
+      "response_bytes": 8184,
+      "retrieval_utc": "2026-08-10T06:12:48Z",
+      "url": "https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHLAX/markets/KXHIGHLAX-26JUN19-T73/candlesticks?start_ts=1781913600&end_ts=1781922600&period_interval=1",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781913600
+    }
+  ],
+  "component": "kalshi_klax_model_contract_evaluator_v4",
+  "events": {
+    "2026-06-18": {
+      "cutoff_market_settled_ts": "2026-06-10T00:00:00Z",
+      "event_date": "2026-06-18",
+      "event_local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\event_KXHIGHLAX-26JUN18.json",
+      "event_raw_sha256": "370b3e108986b06fab0133719c714208bf9d3c838ab60f166a911514d1954009",
+      "event_status": 200,
+      "markets": [
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781784000_1781805600.json",
+              "raw_sha256": "0949024d848dfa564917a19d10df7a5723747140d2ab06c0bef96fe081e2ed16",
+              "response_bytes": 36616,
+              "window_end_ts": 1781805600,
+              "window_start_ts": 1781784000
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781805600_1781827200.json",
+              "raw_sha256": "efdf5cbf028b82b245a32bfcbc3459a6760272fed77f72d5d4ac8accf1eafa63",
+              "response_bytes": 40556,
+              "window_end_ts": 1781827200,
+              "window_start_ts": 1781805600
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T66_chunk_1781827200_1781836200.json",
+              "raw_sha256": "8bb27097669771e4166a7478580d09c2eb3dc0a01fb5dc4df9aecca25557ee57",
+              "response_bytes": 2489,
+              "window_end_ts": 1781836200,
+              "window_start_ts": 1781827200
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN18-T66",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-19T11:31:48.552393Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B66.5_chunk_1781784000_1781805600.json",
+              "raw_sha256": "bd2cb6ce2fbfa3b30b9c1c14e927ce17fd954d2a35bd5315f54884a229b4b1df",
+              "response_bytes": 95042,
+              "window_end_ts": 1781805600,
+              "window_start_ts": 1781784000
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B66.5_chunk_1781805600_1781827200.json",
+              "raw_sha256": "094f829953310551001dfeeaa8b06b1fa5f6b3ef374d285b0b7ebcc1bf1a0751",
+              "response_bytes": 48706,
+              "window_end_ts": 1781827200,
+              "window_start_ts": 1781805600
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B66.5_chunk_1781827200_1781836200.json",
+              "raw_sha256": "2b4d78d2e0f189e4f74fd5e841e021016ea788e4eb377cd1c4f49e1ca07245e1",
+              "response_bytes": 2198,
+              "window_end_ts": 1781836200,
+              "window_start_ts": 1781827200
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN18-B66.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-19T11:31:48.552393Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B68.5_chunk_1781784000_1781805600.json",
+              "raw_sha256": "61bbf8a8399e880bdc6895ea11ffc7c954444303f61c3ab48435a588fbec7911",
+              "response_bytes": 136704,
+              "window_end_ts": 1781805600,
+              "window_start_ts": 1781784000
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B68.5_chunk_1781805600_1781827200.json",
+              "raw_sha256": "0c154bda4661e6dfeddbbb90f66b1bea1be645007652e572e5a38103ea6b5fce",
+              "response_bytes": 98403,
+              "window_end_ts": 1781827200,
+              "window_start_ts": 1781805600
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B68.5_chunk_1781827200_1781836200.json",
+              "raw_sha256": "3fd6a829d23ca0e501e3410b1b70249f644b16e00ac6431669dbd184ca449a90",
+              "response_bytes": 4434,
+              "window_end_ts": 1781836200,
+              "window_start_ts": 1781827200
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN18-B68.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-19T11:31:48.552393Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B70.5_chunk_1781784000_1781805600.json",
+              "raw_sha256": "10b040ead0fb83c4f824d2d4f3a781f3eeef689cb06877601ac2797194c261f5",
+              "response_bytes": 141948,
+              "window_end_ts": 1781805600,
+              "window_start_ts": 1781784000
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B70.5_chunk_1781805600_1781827200.json",
+              "raw_sha256": "314308505d064b53a815a3039146325646fd237d157a05622291bd2f7ccb22e0",
+              "response_bytes": 142937,
+              "window_end_ts": 1781827200,
+              "window_start_ts": 1781805600
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B70.5_chunk_1781827200_1781836200.json",
+              "raw_sha256": "549734238f94d2e029dd4bac1a45db9f7ea56c6e81e8714d134c120eef45f183",
+              "response_bytes": 28702,
+              "window_end_ts": 1781836200,
+              "window_start_ts": 1781827200
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN18-B70.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-19T11:31:48.552393Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B72.5_chunk_1781784000_1781805600.json",
+              "raw_sha256": "964841357f35750e58f2aa290ee3692a3a0160295a369f564acf2f1a1d73cbb5",
+              "response_bytes": 132684,
+              "window_end_ts": 1781805600,
+              "window_start_ts": 1781784000
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B72.5_chunk_1781805600_1781827200.json",
+              "raw_sha256": "89a4a67132e9ca7d941ef24e02f0c12f46eab2ae8323a3b1136db135c1387a38",
+              "response_bytes": 136865,
+              "window_end_ts": 1781827200,
+              "window_start_ts": 1781805600
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-B72.5_chunk_1781827200_1781836200.json",
+              "raw_sha256": "472f1eb6632307a0e5ec9221b908f7f21770fb3ac1d5999837e07501b4b3f9aa",
+              "response_bytes": 6915,
+              "window_end_ts": 1781836200,
+              "window_start_ts": 1781827200
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN18-B72.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-19T11:31:48.552393Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T73_chunk_1781784000_1781805600.json",
+              "raw_sha256": "b7339b89879ba579177d2c8b4acfb70daab0bdb5374285a39c0e9623b59fb2a6",
+              "response_bytes": 96687,
+              "window_end_ts": 1781805600,
+              "window_start_ts": 1781784000
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T73_chunk_1781805600_1781827200.json",
+              "raw_sha256": "db693abc249794db058f22dc764e56779bf7b7b24ec8ca4194116466e32890e3",
+              "response_bytes": 73450,
+              "window_end_ts": 1781827200,
+              "window_start_ts": 1781805600
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN18\\candles_KXHIGHLAX-26JUN18-T73_chunk_1781827200_1781836200.json",
+              "raw_sha256": "95a3f3edf14ae26191d539cc2790455647782846b7e2cb98d2437929dafec586",
+              "response_bytes": 8053,
+              "window_end_ts": 1781836200,
+              "window_start_ts": 1781827200
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN18-T73",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-19T11:31:48.552393Z"
+        }
+      ],
+      "num_markets": 6,
+      "ticker": "KXHIGHLAX-26JUN18",
+      "window_end_ts": 1781836200,
+      "window_start_ts": 1781784000
+    },
+    "2026-06-19": {
+      "cutoff_market_settled_ts": "2026-06-10T00:00:00Z",
+      "event_date": "2026-06-19",
+      "event_local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\event_KXHIGHLAX-26JUN19.json",
+      "event_raw_sha256": "b04f265e1fdbe69afcfc442cf68c3d6bc8bcd2ab08c806c1713c5fef3caa93b3",
+      "event_status": 200,
+      "markets": [
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781870400_1781892000.json",
+              "raw_sha256": "64e14c6710c1af59e521711f7e4ad39d62cd89f38e00a195e327c53ec6b1363c",
+              "response_bytes": 17296,
+              "window_end_ts": 1781892000,
+              "window_start_ts": 1781870400
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781892000_1781913600.json",
+              "raw_sha256": "0404a6358f14e8166069eafb409f212cbeccd6974bb6ae4b8659aad4989d608a",
+              "response_bytes": 28250,
+              "window_end_ts": 1781913600,
+              "window_start_ts": 1781892000
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T66_chunk_1781913600_1781922600.json",
+              "raw_sha256": "823c92b8717888712623d7a9e0c5570d1a4e485330f7b111b2243a859bb74bb0",
+              "response_bytes": 2037,
+              "window_end_ts": 1781922600,
+              "window_start_ts": 1781913600
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN19-T66",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-20T11:32:08.567929Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B66.5_chunk_1781870400_1781892000.json",
+              "raw_sha256": "ed4078b5416fc32e8a2d068a3aaa46c8ba8f4f94bceb03fd775abd49bda957f8",
+              "response_bytes": 82603,
+              "window_end_ts": 1781892000,
+              "window_start_ts": 1781870400
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B66.5_chunk_1781892000_1781913600.json",
+              "raw_sha256": "1f12f3afd5a8e467df29ef97e264e561f11dc9ed79c45600acf1cfe73705ff7c",
+              "response_bytes": 35246,
+              "window_end_ts": 1781913600,
+              "window_start_ts": 1781892000
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B66.5_chunk_1781913600_1781922600.json",
+              "raw_sha256": "a26277213c345971d460b540bf37b2bb0f3998d25ae26b9b18a828483a5464a7",
+              "response_bytes": 3769,
+              "window_end_ts": 1781922600,
+              "window_start_ts": 1781913600
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN19-B66.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-20T11:32:08.567929Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B68.5_chunk_1781870400_1781892000.json",
+              "raw_sha256": "d537ce98eda9217a8498f1ac6ba496fad122967efbd9bcbac24bd01344426a78",
+              "response_bytes": 137165,
+              "window_end_ts": 1781892000,
+              "window_start_ts": 1781870400
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B68.5_chunk_1781892000_1781913600.json",
+              "raw_sha256": "596ffaaed8039f1f89b01abd7f0c288d0b66b0e34183f3fc3debcd7c00c2daca",
+              "response_bytes": 63596,
+              "window_end_ts": 1781913600,
+              "window_start_ts": 1781892000
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B68.5_chunk_1781913600_1781922600.json",
+              "raw_sha256": "cc8f4918d8da8210007d2e3f4fbdd42a98a7452aa72a38a7f7e0c6cdf53be980",
+              "response_bytes": 5583,
+              "window_end_ts": 1781922600,
+              "window_start_ts": 1781913600
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN19-B68.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-20T11:32:08.567929Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B70.5_chunk_1781870400_1781892000.json",
+              "raw_sha256": "2de8030c3ec442c9485eaccf8d7929505e9f8426493bbb67db0a566b7b6a6c34",
+              "response_bytes": 138050,
+              "window_end_ts": 1781892000,
+              "window_start_ts": 1781870400
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B70.5_chunk_1781892000_1781913600.json",
+              "raw_sha256": "35fc851691575cd21ad4f102f11543bbf64adb42d49a27daae5a84551b6786c5",
+              "response_bytes": 140600,
+              "window_end_ts": 1781913600,
+              "window_start_ts": 1781892000
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B70.5_chunk_1781913600_1781922600.json",
+              "raw_sha256": "87306b4e2e91fc93e38847a470ca81931b1430459298fa44c69cf6d69440eb1a",
+              "response_bytes": 13700,
+              "window_end_ts": 1781922600,
+              "window_start_ts": 1781913600
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN19-B70.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-20T11:32:08.567929Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B72.5_chunk_1781870400_1781892000.json",
+              "raw_sha256": "bc91c753419a809078b76d4c5ee5eb6f981904d59373ff86cb9c65aa54230e91",
+              "response_bytes": 115314,
+              "window_end_ts": 1781892000,
+              "window_start_ts": 1781870400
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B72.5_chunk_1781892000_1781913600.json",
+              "raw_sha256": "b2d21d3fa21be5d398ec2f255b36babd35570c8866fc484f31425bdfe460fd5a",
+              "response_bytes": 144747,
+              "window_end_ts": 1781913600,
+              "window_start_ts": 1781892000
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-B72.5_chunk_1781913600_1781922600.json",
+              "raw_sha256": "db7f16d64e23cbeef749590bf3bdc668d7c164893721c76468ba7d0275449d50",
+              "response_bytes": 11474,
+              "window_end_ts": 1781922600,
+              "window_start_ts": 1781913600
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN19-B72.5",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-20T11:32:08.567929Z"
+        },
+        {
+          "candle_chunks": [
+            {
+              "fetch_order": 0,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T73_chunk_1781870400_1781892000.json",
+              "raw_sha256": "2ad582c97b9f06a5dcf724e8225ca86fc5c686371322fe195d4dd99e70f99bc7",
+              "response_bytes": 108397,
+              "window_end_ts": 1781892000,
+              "window_start_ts": 1781870400
+            },
+            {
+              "fetch_order": 1,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T73_chunk_1781892000_1781913600.json",
+              "raw_sha256": "f6eeffbfd95406a9fe9f42a9ce30f2a6978544fbbc808502b6f010e2c2538392",
+              "response_bytes": 93350,
+              "window_end_ts": 1781913600,
+              "window_start_ts": 1781892000
+            },
+            {
+              "fetch_order": 2,
+              "http_status": 200,
+              "local_path": "data\\raw\\kalshi_klax_model_contract_evaluator_v4\\KXHIGHLAX-26JUN19\\candles_KXHIGHLAX-26JUN19-T73_chunk_1781913600_1781922600.json",
+              "raw_sha256": "b2ddf49d95a731f26738c92e2965f4e6ca3fee910ce44ed71bf8b75cf059c86a",
+              "response_bytes": 8184,
+              "window_end_ts": 1781922600,
+              "window_start_ts": 1781913600
+            }
+          ],
+          "market_ticker": "KXHIGHLAX-26JUN19-T73",
+          "resolved_settlement_side": "standard",
+          "settlement_ts": "2026-06-20T11:32:08.567929Z"
+        }
+      ],
+      "num_markets": 6,
+      "ticker": "KXHIGHLAX-26JUN19",
+      "window_end_ts": 1781922600,
+      "window_start_ts": 1781870400
+    }
+  },
+  "fee_schedule_authority": {
+    "captured_bytes": 382507,
+    "captured_evidence_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/kalshi_fee_schedule_v4.pdf",
+    "captured_sha256": "815e2d5127d02d2fb90773d1a3844dc15a987696171eddc4e58de87b59c6124c",
+    "document_effective_date": "2026-07-07",
+    "document_title": "Fee Schedule for July 2026 - 7.7.26 Update",
+    "effective_date_checked": "2026-08-10T07:12:09Z",
+    "fee_formula_rule": "fees = round up(M x 0.07 x C x P x (1-P)); P = contract price in dollars; M = multiplier (default 1 for most markets); 'round up' rounds up such that fee + positionCost is rounded to a centicent. KXHIGHLAX (Climate/Weather daily-high) is a 'Most markets' standard-fee product (multiplier 1).",
+    "fee_rounding_api_doc_file": "data/raw/kalshi_klax_model_contract_evaluator_v4/fee_rounding_doc_v4.html",
+    "fee_rounding_api_doc_sha256": "1687dd00caf1f55f34fdbb3bb21a9c5a86cf1e0af8a378abaee2e30cc7f15fab",
+    "fee_rounding_api_doc_url": "https://docs.kalshi.com/getting_started/fee_rounding",
+    "reconcile_note": "Raw official Kalshi evidence (preserved as the official PDF + the official API fee-rounding doc). trading fee = round_up(0.07 * price * (1 - price)) per contract (multiplier 1, standard 'Most markets'); 'round up' makes fee + positionCost a centicent. Candidate markets use price_level_structure=linear_cent. One-contract cash debit on entry is the executable price plus the trade-fee / rounding adjustment to a cent-aligned balance: cash_entry_cost = ceil2(price + fee) where fee = ceil4(0.07*p*(1-p)). This is the sole one-contract cash-flow convention.",
+    "retrieved_utc": "2026-08-10T07:12:09Z",
+    "source_is_raw_evidence": true,
+    "source_url": "https://kalshi.com/docs/kalshi-fee-schedule.pdf"
+  },
+  "generated_by": "collect_kalshi_klax_model_contract_v4.py",
+  "generated_utc": "2026-08-10T06:12:48Z",
+  "network_attempts_skipped": false,
+  "schema_version": 1
+}

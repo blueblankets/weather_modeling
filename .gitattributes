@@ -6,4 +6,5 @@
 *.yml text eol=lf
 *.toml text eol=lf
 *.json text eol=lf
+reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json text eol=crlf
 *.csv text eol=lf

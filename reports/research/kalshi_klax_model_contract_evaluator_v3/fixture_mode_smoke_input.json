@@ -1,0 +1,32 @@
+{
+  "decision_grid_ts": [
+    1775026200,
+    1775026560,
+    1775026740,
+    1775028320,
+    1775030220
+  ],
+  "decision_grid_utc": [
+    "2026-04-01T06:50:00+00:00",
+    "2026-04-01T06:56:00+00:00",
+    "2026-04-01T06:59:00+00:00",
+    "2026-04-01T07:25:20+00:00",
+    "2026-04-01T07:57:00+00:00"
+  ],
+  "distribution_note": "synthetic_diagnostic_distribution_NOT_component3_model_output",
+  "distribution_peak_f": 68,
+  "fixture": "E:\\Projects\\kalshi_weather_agent_loops\\data\\market_candles\\geographic_holdout_v3\\smoke\\klax_2026-04-01.json",
+  "fixture_event_date": "2026-04-01",
+  "fixture_first_market": "KXHIGHLAX-26APR01-B65.5",
+  "generated_utc": "2026-08-10T05:53:38Z",
+  "input_csv": "fixture_mode_input_contract.csv",
+  "input_csv_sha256": "e93616b32354f27c89e1d41e82dda4e82bff19816b9633cc4bd1a834a1346875",
+  "tape_window_ts": [
+    1775026620,
+    1775028900
+  ],
+  "tape_window_utc": [
+    "2026-04-01T06:57:00+00:00",
+    "2026-04-01T07:35:00+00:00"
+  ]
+}

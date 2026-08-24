@@ -1,0 +1,9 @@
+{
+  "component": "kalshi_klax_model_contract_evaluator_v3",
+  "coverage_file_bytes": 364589,
+  "coverage_file_sha256": "357be2a458df2df8b766278f45c52dfeeca7611ffdb3f6df7e1ba2b0849e1796",
+  "coverage_path": "E:\\Projects\\kalshi_weather_agent_loops\\data\\market_candles\\geographic_holdout_v3\\geographic_holdout_v3_coverage.csv",
+  "note": "This inventory enumerates, per KLAX/KXHIGHLAX event date, whether a valid captured market payload exists (status 'complete') or is invalid. The Component 3 held-out dates 2026-06-18/19 are recorded as contract_or_settlement_invalid, so the evaluator fails closed on mapping.",
+  "schema_version": 1,
+  "transfer_source": "real_captured_api_payload_coverage_inventory"
+}

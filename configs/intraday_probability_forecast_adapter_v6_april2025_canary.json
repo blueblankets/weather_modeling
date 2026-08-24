@@ -1,0 +1,283 @@
+{
+  "schema_version": 6,
+  "config_name": "intraday_probability_forecast_adapter_v6_april2025_canary",
+  "created_at_utc": "2026-08-16T00:00:00Z",
+  "description": "READ-ONLY cloud canary for canonical FORECAST adapter V6 against a gcsfuse-mounted bucket. Uses exact immutable checkpoint roots and config-driven PARTITIONED source discovery (only runs/YYYY/MM/DD buckets intersecting the requested per-station UTC window are scanned; never a whole-history rglob). NO gap evidence is bound: every expected April 2025 cycle must be present in the source payloads or the build fails closed. Does not weaken or repurpose the canonical V6 config or its five-day evidence; it is a separate config created for the April 2025 KLAX,KNYC,KATL,KDEN canary.",
+  "target_timezone": "America/Los_Angeles",
+  "station_catalog": {
+    "path": "configs/intraday_data_foundation_v1_stations.txt",
+    "expected_sha256": "2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d",
+    "note": "Checked-in 20-station catalog. Canonical raw-file sha256 is bound in lineage; any drift refuses to run."
+  },
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDCA": "America/New_York",
+    "KDEN": "America/Denver",
+    "KDFW": "America/Chicago",
+    "KHOU": "America/Chicago",
+    "KLAS": "America/Los_Angeles",
+    "KLAX": "America/Los_Angeles",
+    "KMDW": "America/Chicago",
+    "KMIA": "America/New_York",
+    "KMSP": "America/Chicago",
+    "KMSY": "America/Chicago",
+    "KNYC": "America/New_York",
+    "KOKC": "America/Chicago",
+    "KPHL": "America/New_York",
+    "KPHX": "America/Phoenix",
+    "KSAT": "America/Chicago",
+    "KSEA": "America/Los_Angeles",
+    "KSFO": "America/Los_Angeles"
+  },
+  "gap_evidence": {},
+  "canonical_table": "forecast_records",
+  "forecast_key": [
+    "model",
+    "member",
+    "station",
+    "cycle_utc",
+    "forecast_hour",
+    "valid_time_utc",
+    "variable",
+    "source_grid_identity_sha256",
+    "grid_x",
+    "grid_y"
+  ],
+  "date_bounds": {
+    "start_local_date": "2025-04-01",
+    "end_local_date": "2025-04-30"
+  },
+  "source_cadence": {
+    "hrrr_temp_v1": {
+      "cadence_hours": 1,
+      "lattice": "epoch_anchored_hourly",
+      "note": "HRRR hourly. Cycle grid = every top-of-hour UTC. In-scope cycles per station derived from IANA timezone + requested local dates. Leads read from payload."
+    },
+    "hrrr_supp_v1": {
+      "cadence_hours": 1,
+      "lattice": "epoch_anchored_hourly",
+      "note": "HRRR supplemental hourly."
+    },
+    "gfs_gdex_v1": {
+      "cadence_hours": 6,
+      "lattice": "epoch_anchored_6h",
+      "note": "GFS/GDEX 00/06/12/18Z. The unix-epoch-anchored 6h grid yields exactly these four issuance times."
+    },
+    "gefs_operational_v1": {
+      "cadence_hours": 6,
+      "lattice": "epoch_anchored_6h",
+      "note": "GEFS 00/06/12/18Z."
+    }
+  },
+  "source_roots": {
+    "hrrr_temp_v1": {
+      "name": "HRRR temperature V1",
+      "required": true,
+      "collection_id": "hrrr-zarr-every-cycle-v1",
+      "raw_collection_id": "hrrr_zarr_every_cycle_v1",
+      "model_key": "hrrr",
+      "raw_model_key": "hrrr_conus",
+      "root_relative": "hrrr-zarr-every-cycle-v1/checkpoints/be3897fb5554cab1f31b0c8e35abc31fe2ef076eb9b7aa0626d08d149746bcc7-34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f/hrrr_zarr",
+      "payload_kind": "hrrr_temp",
+      "publication_delay_minutes": 45,
+      "grid_identity_basis": "hrrr_grid_map",
+      "canonical_model": "hrrr",
+      "source_partitioning": {
+        "layout": "partitioned",
+        "runs_subdir": "runs",
+        "granularity": "day",
+        "note": "Artifacts under <root>/runs/YYYY/MM/DD/<cycle>.<hash>.json.gz (exact immutable checkpoint root). Only day-buckets intersecting the requested per-station UTC window are enumerated; a whole-history rglob is NEVER used for this source."
+      },
+      "variable_mapping": {
+        "temperature_2m_f": {
+          "canonical_variable": "temperature_2m",
+          "unit": "degF",
+          "round_digits": 2,
+          "range_degF": [-40.0, 140.0]
+        }
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "April 2025 archive is cycle-known; delay is a configured assumption, not a certified publication timestamp.",
+        "era": {
+          "start_date": "2018-01-01",
+          "end_date": "2026-12-31",
+          "note": "Declared archive horizon (authorization boundary for expected-cycle generation); NOT a historical receipt-certification claim."
+        }
+      }
+    },
+    "hrrr_supp_v1": {
+      "name": "HRRR supplemental V1",
+      "required": true,
+      "collection_id": "hrrr_zarr_supplemental_variables_v1",
+      "raw_collection_id": "hrrr_zarr_supplemental_variables_v1",
+      "model_key": "hrrr_supp",
+      "raw_model_key": "hrrr_conus",
+      "root_relative": "hrrr-zarr-supplemental-variables-v1-97944a73/checkpoints/97944a73-7644baf7-0cae249e",
+      "payload_kind": "hrrr_supp",
+      "publication_delay_minutes": 45,
+      "grid_identity_basis": "hrrr_grid_map",
+      "canonical_model": "hrrr_supp",
+      "source_partitioning": {
+        "layout": "partitioned",
+        "runs_subdir": "runs",
+        "granularity": "day",
+        "note": "Artifacts under <root>/runs/YYYY/MM/DD/<cycle>.<hash>.json.gz (exact immutable checkpoint root). Only day-buckets intersecting the requested per-station UTC window are enumerated; a whole-history rglob is NEVER used for this source."
+      },
+      "forbidden_variables": [
+        "temperature_2m",
+        "temperature_2m_kelvin",
+        "temperature_2m_f",
+        "TMP",
+        "tmp_2m"
+      ],
+      "variable_mapping": {
+        "dewpoint_2m_f": {
+          "canonical_variable": "dewpoint_2m",
+          "unit": "degF",
+          "round_digits": 4,
+          "range_degF": [-80.0, 120.0]
+        },
+        "u_wind_10m_ms": {
+          "canonical_variable": "u_wind_10m",
+          "unit": "m_s-1",
+          "round_digits": 4,
+          "range_ms": [-100.0, 100.0]
+        },
+        "v_wind_10m_ms": {
+          "canonical_variable": "v_wind_10m",
+          "unit": "m_s-1",
+          "round_digits": 4,
+          "range_ms": [-100.0, 100.0]
+        },
+        "total_cloud_cover_pct": {
+          "canonical_variable": "total_cloud_cover",
+          "unit": "percent",
+          "round_digits": 2,
+          "range_pct": [0.0, 100.0]
+        }
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "April 2025 archive is cycle-known; delay is a configured assumption, not a certified publication timestamp.",
+        "era": {
+          "start_date": "2018-01-01",
+          "end_date": "2026-12-31",
+          "note": "Declared archive horizon (authorization boundary for expected-cycle generation); NOT a historical receipt-certification claim."
+        }
+      }
+    },
+    "gfs_gdex_v1": {
+      "name": "GFS GDEX V1",
+      "required": true,
+      "collection_id": "gfs_gdex_every_cycle_v1",
+      "raw_collection_id": "gfs_gdex_every_cycle_v1",
+      "model_key": "gfs",
+      "raw_model_key": "gfs_025",
+      "root_relative": "gfs-gdex-every-cycle-v1/checkpoints/da3a7bf6d851393939412e1a90b16bc33fa466c1d451b9789bf0b48218d81eb9-3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c/gfs_gdex",
+      "payload_kind": "gfs",
+      "publication_delay_minutes": 210,
+      "grid_identity_basis": "gfs_config_station_catalog",
+      "canonical_model": "gfs",
+      "source_partitioning": {
+        "layout": "partitioned",
+        "runs_subdir": "runs",
+        "granularity": "day",
+        "note": "Artifacts under <root>/runs/YYYY/MM/DD/<cycle>.<hash>.json.gz (exact immutable checkpoint root). Only day-buckets intersecting the requested per-station UTC window are enumerated; a whole-history rglob is NEVER used for this source."
+      },
+      "grid_x_from": "grid_lon_index_in_subset",
+      "grid_y_from": "grid_lat_index_in_subset",
+      "variable_mapping": {
+        "temperature_2m_f": {
+          "canonical_variable": "temperature_2m",
+          "unit": "degF",
+          "round_digits": 2,
+          "range_degF": [-40.0, 140.0]
+        }
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "April 2025 archive is cycle-known; delay is a configured assumption, not a certified publication timestamp.",
+        "era": {
+          "start_date": "2018-01-01",
+          "end_date": "2026-12-31",
+          "note": "Declared archive horizon (authorization boundary for expected-cycle generation); NOT a historical receipt-certification claim."
+        }
+      }
+    },
+    "gefs_operational_v1": {
+      "name": "GEFS operational V1",
+      "required": true,
+      "collection_id": "gefs_operational_every_cycle_v1",
+      "raw_collection_id": "gefs_operational_every_cycle_v1",
+      "model_key": "gefs",
+      "raw_model_key": "gefs_operational",
+      "root_relative": "gefs-operational-every-cycle-v1/checkpoints/09d1976437f3f64e59b6f3f25c4385bbab00ee930d2294bcf8f4ae7dd0f40de0-3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c/gefs_operational",
+      "payload_kind": "gefs",
+      "publication_delay_minutes": 240,
+      "grid_identity_basis": "gefs_config_station_catalog",
+      "canonical_model": "gefs",
+      "source_partitioning": {
+        "layout": "partitioned",
+        "runs_subdir": "runs",
+        "granularity": "day",
+        "note": "Artifacts under <root>/runs/YYYY/MM/DD/<cycle>.<hash>.json.gz (exact immutable checkpoint root). Only day-buckets intersecting the requested per-station UTC window are enumerated; a whole-history rglob is NEVER used for this source."
+      },
+      "grid_x_from": "grid_index",
+      "grid_y_from": "__none__",
+      "member_array_field": "temperature_2m_f_by_member",
+      "variable_mapping": {
+        "_members": {
+          "canonical_variable": "temperature_2m",
+          "unit": "degF",
+          "round_digits": 2,
+          "range_degF": [-40.0, 140.0]
+        }
+      },
+      "member_era_policy": {
+        "description": "Preserve actual member identity and per-cycle member set. Never require a fixed 31-member count across all eras. April 2025 is a 31-member (gefs_v12) era. Do not normalize member count silently.",
+        "normalization_required": false,
+        "known_era_marks": {
+          "21_member_era": ["gefs_v11", "gefs_v12"],
+          "31_member_era": ["gefs_v12"]
+        },
+        "fail_on_silent_era_normalization": true
+      },
+      "availability": {
+        "certified": false,
+        "method": "configured_delay_assumption",
+        "certification_note": "April 2025 archive is cycle-known; delay is a configured assumption, not a certified publication timestamp.",
+        "era": {
+          "start_date": "2018-01-01",
+          "end_date": "2026-12-31",
+          "note": "Declared archive horizon (authorization boundary for expected-cycle generation); NOT a historical receipt-certification claim."
+        }
+      }
+    }
+  },
+  "fail_closed_rules": {
+    "duplicate_canonical_key": "fail closed (nonzero exit, no publish)",
+    "mismatched_forecast_hour_valid_time_length": "fail closed",
+    "valid_time_arithmetic_mismatch": "fail closed",
+    "corrupt_gzip_or_json": "fail closed for required family (nonzero exit, no publish)",
+    "wrong_collection_or_model_or_lineage": "fail closed",
+    "nonfinite_or_out_of_range_value": "fail closed",
+    "temperature_in_supplemental_payload": "fail closed",
+    "silent_gefs_member_count_normalization_across_eras": "fail closed",
+    "missing_selected_station_in_payload": "fail closed",
+    "out_of_window_embedded_cycle": "fail closed",
+    "unproven_required_cycle_gap": "fail closed",
+    "unsupported_rap_root_supplied": "fail closed"
+  },
+  "gzip": {
+    "mtime": 0,
+    "compresslevel": 6,
+    "deterministic": true
+  },
+  "shard_partition": ["model", "station", "year_month"]
+}

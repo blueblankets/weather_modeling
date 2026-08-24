@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "command": ".\\.venv\\Scripts\\python.exe scripts\\research\\build_intraday_probability_source_adapter_v4.py",
+  "consecutive_builds": 2,
+  "byte_identical": true,
+  "output_sha256": {
+    "forecast_records.csv.gz": "44358013d595789640cc02cd5e5359182f77c139cf40c071478f3aee2b7ad951",
+    "observation_records.csv.gz": "1fd69d17b831afa5edabd84ebb47a2e9f67771f83248dc7e4cdf3aecd34b1b9d",
+    "daily_labels.csv.gz": "87b6140ad9e02e02edd0114255faa5c79e14dabaf48b1762f90f69558674111a"
+  }
+}

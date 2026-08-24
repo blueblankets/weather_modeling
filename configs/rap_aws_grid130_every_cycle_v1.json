@@ -48,6 +48,7 @@
     "station_substitution_allowed": false,
     "raw_grib_retention": false,
     "raw_grib_range_hash_retention": true,
-    "require_complete_lead_matrix": true
+    "require_complete_lead_matrix": true,
+    "max_compressed_run_bytes": 1048576
   }
 }

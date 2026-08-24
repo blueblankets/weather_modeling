@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collect_gefs_operational_every_cycle_v1 as network  # noqa: E402
 import collect_noaa_native_feature_comparators as decoder  # noqa: E402
 import intraday_data_quality as quality  # noqa: E402
+import noaa_backfill_resume as resume  # noqa: E402
 import rap_text_index  # noqa: E402
 
 
@@ -59,20 +60,51 @@ def read_gzip_json(path: Path) -> Any:
     return json.loads(gzip.decompress(path.read_bytes()).decode("ascii"))
 
 
-def inventory_cycles(inventory_dir: Path) -> list[dict[str, Any]]:
-    summary = quality.load_json(inventory_dir / "summary.json")
-    if summary["status"] not in {"complete", "complete_with_source_gaps"}:
-        raise ValueError("RAP route inventory is not terminal")
+def inventory_cycles(
+    inventory_dir: Path, inventory_summary: Path | None = None
+) -> list[dict[str, Any]]:
+    """Return the AWS-route cycle plans from the Grid-130 inventory.
+
+    Without ``inventory_summary`` this validates the historical single-lineage
+    ``summary.json``.  With a validated V2 inventory summary
+    (``RAP_INVENTORY_SUMMARY_V2.json``) it validates each month by its exact
+    stored file hash and producer, which correctly accommodates the two real
+    producers (original probe + tolerant completion) without conflating them.
+    """
     rows: list[dict[str, Any]] = []
-    for path in sorted((inventory_dir / "months").glob("*.json.gz")):
-        month = read_gzip_json(path)
-        if month["lineage"] != summary["lineage"]:
-            raise ValueError(f"RAP inventory lineage mismatch: {path}")
-        rows.extend(
-            row
-            for row in month["cycle_plan"]
-            if row["acquisition_route"] == "aws_text_index_range"
-        )
+    if inventory_summary is not None:
+        v2 = quality.load_json(inventory_summary)
+        v2_months = {rec["month"]: rec for rec in v2["months"]}
+        for path in sorted((inventory_dir / "months").glob("*.json.gz")):
+            month_name = path.name[:6]
+            rec = v2_months.get(month_name)
+            if rec is None:
+                raise ValueError(
+                    f"month {month_name} absent from V2 inventory summary"
+                )
+            if quality.bytes_sha256(path.read_bytes()) != rec["file_sha256"]:
+                raise ValueError(
+                    f"month {month_name} on-disk hash != V2 summary"
+                )
+            month = read_gzip_json(path)
+            rows.extend(
+                row
+                for row in month["cycle_plan"]
+                if row["acquisition_route"] == "aws_text_index_range"
+            )
+    else:
+        summary = quality.load_json(inventory_dir / "summary.json")
+        if summary["status"] not in {"complete", "complete_with_source_gaps"}:
+            raise ValueError("RAP route inventory is not terminal")
+        for path in sorted((inventory_dir / "months").glob("*.json.gz")):
+            month = read_gzip_json(path)
+            if month["lineage"] != summary["lineage"]:
+                raise ValueError(f"RAP inventory lineage mismatch: {path}")
+            rows.extend(
+                row
+                for row in month["cycle_plan"]
+                if row["acquisition_route"] == "aws_text_index_range"
+            )
     identities = [row["cycle_utc"] for row in rows]
     if len(identities) != len(set(identities)):
         raise ValueError("RAP inventory contains duplicate AWS cycles")
@@ -173,6 +205,11 @@ def collect_lead(
                 grib.payload, stations
             )
     except network.CollectionFailure as exc:
+        if exc.status == "source_not_listed":
+            raise CollectionFailure(
+                "source_request_failed",
+                f"inventory_listed_object_unavailable:{exc.reason}",
+            ) from exc
         raise CollectionFailure(exc.status, exc.reason) from exc
     except rap_text_index.TextIndexError as exc:
         raise CollectionFailure(
@@ -357,6 +394,13 @@ def collect_cycle(
         )
         serialized = quality.canonical_json_bytes(record)
         compressed = deterministic_gzip(serialized)
+        maximum_bytes = int(
+            config["quality_contract"]["max_compressed_run_bytes"]
+        )
+        if len(compressed) > maximum_bytes:
+            raise CollectionFailure(
+                "source_payload_invalid", "compressed_run_exceeds_storage_cap"
+            )
         digest = quality.bytes_sha256(serialized)
         relative = (
             Path("runs")
@@ -430,7 +474,10 @@ def load_terminal(
                 continue
             cycle = str(row.get("model_cycle_utc") or "")
             if row.get("status") in permanent:
-                values[cycle] = row
+                if resume.stored_artifact_matches(row, path.parent):
+                    values[cycle] = row
+                else:
+                    values.pop(cycle, None)
             else:
                 values.pop(cycle, None)
     return values
@@ -446,6 +493,7 @@ def parse_args() -> argparse.Namespace:
         "--inventory-dir", type=Path, default=DEFAULT_INVENTORY
     )
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--inventory-summary", type=Path)
     parser.add_argument("--cycle")
     parser.add_argument("--max-cycles", type=int)
     return parser.parse_args()
@@ -458,7 +506,10 @@ def main() -> int:
         args.station_catalog.resolve()
     )["stations"]
     validate_config(config, stations)
-    plans = inventory_cycles(args.inventory_dir.resolve())
+    plans = inventory_cycles(
+        args.inventory_dir.resolve(),
+        args.inventory_summary.resolve() if args.inventory_summary else None,
+    )
     if args.cycle:
         cycle = quality.iso_utc(parse_utc(args.cycle))
         plans = [row for row in plans if row["cycle_utc"] == cycle]

@@ -13,8 +13,10 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -232,9 +234,22 @@ def probe_source(
 
 def atomic_write_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary = path.with_name(
+        f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp"
+    )
     temporary.write_bytes(canonical(value))
-    temporary.replace(path)
+    try:
+        for attempt in range(8):
+            try:
+                temporary.replace(path)
+                return
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.125 * (attempt + 1))
+    finally:
+        if temporary.exists():
+            temporary.unlink()
 
 
 def append_jsonl(path: Path, value: Any, lock: threading.Lock) -> None:
@@ -524,7 +539,6 @@ def run(
                 }
                 append_jsonl(attempts_path, row, append_lock)
                 prior[(family, job["cycle_utc"])] = row
-                write_summary(output_root / "summary.json", jobs, prior)
 
     return write_summary(output_root / "summary.json", jobs, prior)
 

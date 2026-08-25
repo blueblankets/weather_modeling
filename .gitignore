@@ -27,6 +27,7 @@ logs/*
 # Reports may be committed selectively
 reports/backtest_runs/*
 !reports/backtest_runs/.gitkeep
+reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816/
 
 # Notebooks
 .ipynb_checkpoints/

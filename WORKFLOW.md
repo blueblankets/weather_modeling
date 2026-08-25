@@ -387,6 +387,47 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-08-24 — Canonical evidence recovery v2 (cloud audit + bounded restoration)
+
+- Status: **PARTIAL PASS; three trust-root decisions remain for the owner**
+- Commits: `19b4e7a` (verified cloud inventory + evidence-map corrections),
+  `97395ca` (smoke-evidence reconstruction tooling + materializer tests)
+- Scope: read-only GCS audit of `kalshi-weather-research-noaa-native-20260712`
+  (the only bucket across five accessible projects), independent re-verification
+  of the `c005d8f` evidence map, and bounded recovery of verifiable evidence
+- Changed: corrected `evidence_map_v1.json` verdicts/sizes/hashes; added
+  `CLOUD_SEARCH_LOG_V2.md` (reproducible absence claims);
+  `scripts/research/reconstruct_integration_smoke_extracts_v1.py`; focused
+  materializer behavior tests. No canonical publication occurred; all downloads
+  stayed in ignored staging (`data/raw/evidence_recovery_staging/`) plus the two
+  gitignored runtime destinations (`data/external/acis_geographic_v2/...`,
+  `data/raw/intraday_probability_source_adapter_v4/integration_smoke/`).
+- Verification: full suite now 416 passed / 32 failed (was 408/36). Recovered
+  and verified: HRRR-supp launch pair (106,550,079 bytes, lock-exact),
+  all 8 sidecars derived deterministically from live describe output
+  (7,802 bytes, every locked metadata hash reproduced),
+  acis_KLAX_daily_max.csv (5,775 bytes, `f19b9161…`), 276 smoke run slices
+  (filename-SHA + locked-ledger `run_record_sha256` verified). Rebuilt smoke
+  outputs match counts exactly and labels byte-exact. Environment repair only:
+  one LF-restored worktree file unblocked both NBM tests.
+- Remaining gaps (all require owner approval to rotate a byte-exact trust root;
+  regeneration cannot reproduce original timestamps):
+  1. `transfer_manifest.json` (`476f20cd…`, pinned by the reviewed lock) blocks
+     the 7 remediation tests and launch validation; smallest workflow is
+     rerunning `capture_v6_full_history_gcs_evidence.py --verify-reviewed-lock`
+     then refreshing the lock binding in one explicit commit.
+  2. Gap-evidence pair (`2edb9d81…` partial manifest, `b214f750…` supp progress)
+     blocks the 2 v6 production-config tests.
+  3. Accepted Component-1 forecast/observation bytes (`44358013…`/`1fd69d17…`)
+     block panel→model→evaluator→end-to-end acceptance (23 tests); inputs were
+     recovered ledger-exact, so rotation would re-pin onto stronger provenance.
+  4. Geographic-holdout-v3 coverage (`357be2a4…`, 364,589 bytes) is absent from
+     cloud and mirror; it feeds the evaluator-v3 test only (map attribution
+     corrected). Recollection requires an approved market-data capture run.
+- Next action: owner decides on trust-root rotation for items 1–3; then publish
+  staged launch evidence via the materializer and rerun the full-history
+  remediation + launch validators.
+
 ### 2026-08-24 — Canonical evidence restoration audit
 
 - Status: **BLOCKED — exact evidence map complete; canonical contracts remain incomplete**

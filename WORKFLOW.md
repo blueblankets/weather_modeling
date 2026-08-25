@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-08-23
+Last updated: 2026-08-25
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -60,10 +60,12 @@ Suggested commit prefixes:
 - Remote: `origin` -> `blueblankets/kalshi_weather_agent_loops`
 - Baseline before this document: `b378f0a`
 - Adapter v6, full-history launch engineering, source-remediation tooling, the
-  bounded market evaluator, and end-to-end integration history are now
-  recovered in Git at merge commit `8ceb763`.
-- The bulk cloud evidence itself is intentionally untracked. Several canonical
-  evidence paths expected by acceptance tests are still absent locally.
+  bounded market evaluator, and end-to-end integration history are recovered
+  in Git. The audited recovery branch is merged into `main` through `a32251e`.
+- The complete 17-file full-history evidence set is published locally at its
+  ignored canonical path and verifies against the unchanged reviewed lock. The
+  five-day KLAX raw sample is also repaired and ledger-bound. Bulk evidence
+  remains intentionally untracked.
 
 ### Local cloud-data mirror
 
@@ -83,14 +85,16 @@ The project remains between source collection and full-history model training:
    validator are recovered and pass focused synthetic/adversarial tests.
 2. The April 2025 four-station canary reports 592,320 rows and zero validation
    errors, but no committed full-history adapter build exists.
-3. Source-remediation and full-history launch tooling are recovered. The launch
-   remains explicitly `NO-GO` until source, IAM/runtime, and authorization gates
-   pass against restored canonical evidence.
+3. Source-remediation and full-history launch tooling are recovered. Structural
+   preflight passes against restored canonical evidence, while execution remains
+   explicitly `NO-GO` for 1,588 non-OK cycles plus IAM/authorization gates.
 4. The exact HRRR supplemental collector/config and RAP V2 runner/inventory
    toolchain are recovered from their immutable cloud bundles and hash-linked
    to the mirrored attempts. Source coverage is still incomplete.
-5. The causal panel and probability model remain a five-day KLAX smoke test.
-   They prove pipeline mechanics, not statistical performance or profitability.
+5. The four-family five-day KLAX raw smoke sample passes independent source
+   fidelity validation. Its old downstream forecast byte pin still represents
+   unavailable KLAX-only supplemental provenance, so the causal panel and model
+   remain a mechanics test rather than statistical or profitability evidence.
 
 ### Latest known source coverage
 
@@ -100,9 +104,9 @@ These counts are recovery checkpoints, not final acceptance claims:
 |---|---:|---|
 | NCEI ASOS | 5,852 / 6,120 `ok` | 267 not listed, 1 invalid; gaps must remain explicit |
 | Auxiliary observation bronze | 1,131 / 1,227 `ok` | 88 no-data, 8 not-listed |
-| GEFS | 12,411 / 12,412 terminal | 1 pending |
-| GFS | 12,371 / 12,412 terminal | 41 pending |
-| HRRR temperature | 69,265 / 69,851 terminal | 586 pending |
+| GEFS | Reviewed remediation ledger | 18 final non-OK cycles |
+| GFS | Reviewed remediation ledger | 37 final non-OK cycles |
+| HRRR temperature | Reviewed remediation ledger | 766 final non-OK cycles |
 | HRRR supplemental | 69,084 / 69,851 unique `ok` | 767 remaining; exact collector/config recovered |
 | RAP | 45,964 / 45,967 terminal | 3 pending; exact V2 runner/inventory recovered |
 | Geographic v2 | 48,480 jobs | 5 failed; final evaluation/source recheck unfinished |
@@ -386,6 +390,39 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-08-25 — Five-day KLAX smoke repair and byte-difference resolution
+
+- Status: **PASS for four-family raw identity; legacy forecast byte pin remains NO-GO**
+- Commits: `6f4491a` (manifest/provenance repair), plus the documentation commit
+  containing this entry
+- Scope: merged the audited recovery chain into `main`; repaired the bounded
+  KLAX raw manifest; restored locked HRRR-supp progress evidence; bound all 276
+  local run artifacts to generation-locked terminal-ledger identities; isolated
+  both rebuilt-output hash differences
+- Repaired inventory: HRRR temperature 118, HRRR supplemental 118, GFS 20,
+  GEFS 20. Manifest SHA-256 `a03934a0...`; supplemental progress SHA-256
+  `6d831b3d...`. Every record binds local compressed/plain hashes, ledger
+  generation/content hash, run-record hash, stored-object hash/path, and GCS URI.
+- Observation finding: old ASOS source was CRLF (`0c9554a5...`), current Git
+  source is LF (`53dc691b...`). Because the raw source hash is embedded in every
+  row, that identity alone explains the output difference; substituting the old
+  hash reproduces accepted `1fd69d17...` exactly.
+- Forecast finding: fresh family shards reproduce the old GEFS, GFS, and HRRR
+  temperature hashes exactly. Only HRRR supplemental differs. The legacy run
+  used a canonical KLAX-only station selection (`a8e2f177...`); the exact
+  recoverable reviewed cloud checkpoint uses all 20 stations (`0cae249e...`).
+  Its source artifact paths/hashes are genuinely different even though the KLAX
+  rows and counts pass independent fidelity validation.
+- Verification: 8 V5 tests, 42 V6 tests, and 9 full-history launch/package-lock
+  tests pass. Details:
+  `reports/research/intraday_probability_evidence_restoration/KLAX_SMOKE_REPAIR_V1.md`.
+- Remaining decision: do not silently rotate panel/model/end-to-end forecast
+  pins. A future re-pin must explicitly accept the stronger 20-station
+  supplemental provenance. Full-history collection remains NO-GO for the
+  separately documented 1,588 non-OK cycles and IAM/authorization blockers.
+- Next action: run the targeted source retries, or explicitly review and approve
+  a downstream bounded-sample re-pin as a new acceptance rather than recovery.
 
 ### 2026-08-25 — Independent audit of canonical evidence recovery v2
 

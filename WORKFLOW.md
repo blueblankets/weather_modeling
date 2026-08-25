@@ -387,6 +387,36 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-08-25 — Independent audit of canonical evidence recovery v2
+
+- Status: **PARTIAL PASS; full-history evidence restored, launch remains NO-GO**
+- Commits: `c480e02` (ignore canonical runtime evidence), `535da11`
+  (decouple immutable object identity from volatile capture receipt)
+- Scope: audited Ox commits `19b4e7a` through `bf3e44b`; independently queried
+  all eight versioned GCS objects, captured and hashed the complete evidence
+  set, published it to the ignored canonical evidence directory, ran preflight,
+  and regenerated the offline source-remediation reports
+- Verification: 17 canonical evidence files / 219,640,318 bytes; all eight
+  content and metadata hashes equal the unchanged reviewed lock; fresh receipt
+  hash `47d9e1b8...`; launch validator `PASS` with readiness `NO-GO`; remediation
+  validator `PASS` with 1,588 rows; 23 focused capture/launch/remediation tests
+  passed, plus 7 V5 source-adapter tests and 15 initial capture/materializer/
+  launch tests
+- Audit correction: the historical transfer receipt is not the object trust
+  root, so the evidence lock and launch package pins did not need wholesale
+  rotation. Exact versioned URI + generation + size + content/metadata hashes
+  remain the immutable identity. The remediation chain now pins the new receipt
+  while comparing every object against the unchanged lock.
+- Remaining gaps: source coverage is genuinely NO-GO (GEFS 18, GFS 37, HRRR
+  supplemental 767, HRRR temperature 766 final non-OK cycles); IAM and execution
+  authorization remain absent. The integration-smoke reconstruction is not yet
+  canonical because it omits HRRR-supp transfer rows, uses unversioned run URIs,
+  and produces forecast/observation bytes different from accepted pins.
+- Next action: strengthen the four-family integration-smoke provenance against
+  the locked terminal ledgers, explain the two byte mismatches, then perform
+  targeted source retries. Do not launch full history or re-pin downstream
+  artifacts yet. See `reports/research/intraday_probability_evidence_restoration/AUDIT_V2.md`.
+
 ### 2026-08-24 — Canonical evidence recovery v2 (cloud audit + bounded restoration)
 
 - Status: **PARTIAL PASS; three trust-root decisions remain for the owner**

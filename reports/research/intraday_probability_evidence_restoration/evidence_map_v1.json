@@ -20,18 +20,18 @@
     {"id": "full_history.hrrr_temp.terminal.metadata", "destination": "reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816/hrrr_temp_v1/terminal_records.metadata.json", "expected_size_bytes": 1028, "expected_sha256": "23e8c4c657ed40e42d3c2c550aee1c5aa6f1706b4fd16fa5bccabe981daaa947", "verdict": "DERIVATION_VERIFIED_AGAINST_LIVE_GCS", "next_retrieval": "Read-only retrieval of the versioned-object metadata sidecar.", "note": "gcloud storage objects describe of the locked versioned URI, serialized canonically, reproduces the locked metadata_sha256 exactly; staged under data/raw/evidence_recovery_staging/sidecars/."},
     {"id": "full_history.hrrr_supp.progress.metadata", "destination": "reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816/hrrr_supp_v1/progress_manifest.metadata.json", "expected_size_bytes": 833, "expected_sha256": "52830222603bf2e85ad66457fe0c27466ca7564e57844b452568b2044f29bb9b", "verdict": "DERIVATION_VERIFIED_AGAINST_LIVE_GCS", "next_retrieval": "Read-only retrieval of the versioned-object metadata sidecar.", "note": "gcloud storage objects describe of the locked versioned URI, serialized canonically, reproduces the locked metadata_sha256 exactly; staged under data/raw/evidence_recovery_staging/sidecars/."},
     {"id": "full_history.hrrr_supp.terminal.metadata", "destination": "reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816/hrrr_supp_v1/terminal_records.metadata.json", "expected_size_bytes": 843, "expected_sha256": "816ede96e0a40493afbaaec11089cc0aa1d3b2578e5c3da1685ae99c31d0123d", "verdict": "DERIVATION_VERIFIED_AGAINST_LIVE_GCS", "next_retrieval": "Read-only retrieval of the versioned-object metadata sidecar.", "note": "gcloud storage objects describe of the locked versioned URI, serialized canonically, reproduces the locked metadata_sha256 exactly; staged under data/raw/evidence_recovery_staging/sidecars/."},
-    {"id": "full_history.transfer_manifest", "destination": "reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816/transfer_manifest.json", "expected_size_bytes": 0, "expected_sha256": "", "verdict": "ABSENT_EVERYWHERE_DOCUMENTED", "next_retrieval": "Read-only retrieval of the authoritative transfer_manifest.json produced by capture_v6_full_history_gcs_evidence.py.", "locked_sha256": "476f20cdf1ef4b0c4ebf4a4c01db81eff2a11eaa5fa0a6e094224e7594208cdc", "note": "Zero bucket objects match **/*transfer_manifest*; regeneration cannot reproduce capture timestamps, so the lock binding (source_transfer_manifest_sha256) requires an explicit owner-approved trust-root rotation. See CLOUD_SEARCH_LOG_V2.md."},
+    {"id": "full_history.transfer_manifest", "destination": "reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816/transfer_manifest.json", "expected_size_bytes": 11772, "expected_sha256": "3379e2b68a2223feb7dc9015bb09e10daa027a2d037ada1e3cf8e2d9a112ce3b", "verdict": "REGENERATED_AND_PUBLISHED_LOCK_VERIFIED", "manifest_sha256": "47d9e1b889a2c88f382c724a5cd8ffe15fb8e50c622eecead2bf7739721d5525", "historical_receipt_sha256": "476f20cdf1ef4b0c4ebf4a4c01db81eff2a11eaa5fa0a6e094224e7594208cdc", "note": "The receipt was regenerated from all eight exact generation-pinned objects. The immutable object lock remains unchanged; volatile capture timestamps are not treated as object identity."},
     {"id": "integration_smoke.source_manifest", "destination": "data/processed/intraday_probability_source_adapter_v4/integration_smoke/source_manifest.json", "expected_size_bytes": 0, "expected_sha256": "82873b8c34441036707fbb859f202e0faf8e3f556bde309396522015a8cab0eb", "verdict": "REBUILT_SEMANTICALLY_EQUAL_BYTES_DIFFER", "next_retrieval": "Retrieve the exact bounded integration source manifest bound by configs/intraday_probability_end_to_end_v1.json.", "accepted_forecast_sha256": "44358013d595789640cc02cd5e5359182f77c139cf40c071478f3aee2b7ad951", "rebuilt_forecast_sha256": "438c5f3493f627971c7c500c18c5c0f2fa132b425989ae1586d2dd0c4c49f555", "accepted_observation_sha256": "1fd69d17b831afa5edabd84ebb47a2e9f67771f83248dc7e4cdf3aecd34b1b9d", "rebuilt_observation_sha256": "53aa1f1818d64c3f6a3032f8e168c53d4275bdb789ef7a8c24d1319ebb8aa7e3", "labels_note": "daily_labels.csv.gz reproduced byte-exact (87b6140a...).", "note": "Raw slices re-recovered from GCS runs/ (276 objects, embedded-SHA + ledger run_record_sha256 verified); row counts match exactly; forecast/observation bytes differ from the accepted Aug-10 pins whose input state exists nowhere today. Downstream panel/model/e2e pins stay blocked pending owner decision."},
     {"id": "acis.KLAX.daily_max", "destination": "data/external/acis_geographic_v2/stations/acis_KLAX_daily_max.csv", "expected_size_bytes": 5775, "expected_sha256": "f19b9161b80271bdc66d62c4ab66d68419183bbda28c0a75c8ffbce197013379", "verdict": "RECOVERED_FROM_CLOUD_VERIFIED", "next_retrieval": "Read-only retrieval of the ACIS geographic-v2 KLAX daily-max object and its manifest binding.", "source_gs_uri": "gs://kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/recovery/acis-20260728T232906Z-complete/stations/acis_KLAX_daily_max.csv", "corroborating_manifests": ["gs://kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260728T232906Z-geo-rich-native-v2-1/results/data/external/manifest.json", "gs://kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/external/manifest.json"], "note": "Published to data/external/acis_geographic_v2/stations/acis_KLAX_daily_max.csv; hash matches both attempt manifests."},
     {"id": "end_to_end.bounded_klax_final_v1", "destination": "data/processed/intraday_probability_end_to_end_v1/bounded_klax_final_v1", "expected_size_bytes": 0, "expected_sha256": "", "verdict": "BLOCKED_BY_COMPONENT_1_BYTE_PINS", "next_retrieval": "Retrieve the complete bounded run directory, including causal-panel/model/market handoffs and command logs, from its authoritative run manifest."},
     {"id": "geographic_holdout_v3.coverage", "destination": "data/market_candles/geographic_holdout_v3/geographic_holdout_v3_coverage.csv", "expected_size_bytes": 0, "expected_sha256": "", "verdict": "ABSENT_EVERYWHERE_DOCUMENTED", "next_retrieval": "Retrieve the geographic-holdout-v3 coverage object and causal-panel lineage required by tests/test_intraday_probability_walkforward_v1.py.", "pinned_contract": {"size_bytes": 364589, "sha256": "357be2a458df2df8b766278f45c52dfeeca7611ffdb3f6df7e1ba2b0849e1796"}, "consumers": ["scripts/research/evaluate_kalshi_klax_model_contract_v3.py", "scripts/research/validate_kalshi_klax_model_contract_v3.py"], "note": "Attribution correction: this artifact is consumed by the kalshi_klax_model_contract_evaluator_v3 chain, not by test_intraday_probability_walkforward_v1.py. Zero bucket objects match **/*holdout_v3*."}
   ],
   "summary": {
-    "found_exact_candidates": 6,
+    "found_exact_candidates": 8,
     "found_but_mismatch": 0,
     "absent_or_incomplete_contracts": 5,
-    "bytes_materialized_locally": 0,
-    "canonical_publication": "NOT_PUBLISHED_INCOMPLETE_CONTRACT",
+    "bytes_materialized_locally": 219640318,
+    "canonical_publication": "FULL_HISTORY_EVIDENCE_PUBLISHED_LOCK_EXACT",
     "recovery_audit_2026_08_24": {
       "verified_against_reviewed_lock": {
         "hrrr_supp_pair_bytes": 106550079,
@@ -43,10 +43,15 @@
         "acis_klax_daily_max_csv_bytes": 5775,
         "integration_smoke_run_objects": 276
       },
-      "blocked_on_trust_root_decision": [
-        "transfer_manifest.json (lock-pinned 476f20cd...)",
-        "gap-evidence pair (2edb9d81... / b214f750...)",
-        "accepted component-1 forecast/observation bytes (44358013... / 1fd69d17...)"
+      "resolved_after_audit": [
+        "transfer_manifest.json regenerated from exact locked generations without rotating object identity",
+        "source remediation outputs regenerated and independently validated against receipt 47d9e1b8..."
+      ],
+      "remaining_blockers": [
+        "1,588 final non-OK source cycles across the four source families",
+        "integration-smoke transfer provenance is incomplete for hrrr_supp_v1 and uses unversioned run URIs",
+        "accepted component-1 forecast/observation bytes still differ (44358013... / 1fd69d17...)",
+        "geographic-holdout-v3 coverage remains absent"
       ]
     }
   }

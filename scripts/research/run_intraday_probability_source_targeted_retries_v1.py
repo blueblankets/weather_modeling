@@ -291,7 +291,11 @@ def verify_collector_lineage(
             raise RetryError(f"{family} config drift at {job['cycle_utc']}")
 
 
-def load_family_runtime(family: str, jobs: list[dict[str, Any]]) -> dict[str, Any]:
+def load_family_runtime(
+    family: str,
+    jobs: list[dict[str, Any]],
+    hrrr_unconsolidated_fallback: bool = False,
+) -> dict[str, Any]:
     spec = FAMILY_SPECS[family]
     module = import_file(
         f"targeted_retry_{family}",
@@ -317,6 +321,13 @@ def load_family_runtime(family: str, jobs: list[dict[str, Any]]) -> dict[str, An
             for job in jobs
         ):
             raise RetryError(f"{family} grid-map drift")
+        if hrrr_unconsolidated_fallback:
+            runtime["fallback_module"] = import_file(
+                "targeted_retry_hrrr_unconsolidated_v2",
+                ROOT
+                / "scripts/research/"
+                "collect_hrrr_zarr_unconsolidated_retry_v2.py",
+            )
     else:
         current_catalog_hash = module.quality.object_sha256(station_catalog)
         if any(
@@ -346,12 +357,28 @@ def collect_job(
             cycle,
         )
     if family == "hrrr_temp_v1":
+        if runtime.get("fallback_module"):
+            return runtime["fallback_module"].collect_temp_cycle(
+                runtime["config"],
+                runtime["grid_map"],
+                runtime["station_catalog"],
+                family_output,
+                cycle,
+            )
         return module.collect_cycle(
             runtime["config"],
             runtime["grid_map"],
             runtime["station_catalog"],
             family_output,
             cycle,
+        )
+    if runtime.get("fallback_module"):
+        return runtime["fallback_module"].collect_supp_cycle(
+            cycle,
+            runtime["config"],
+            runtime["grid_map"],
+            runtime["station_catalog_doc"],
+            family_output,
         )
     terminal, relative, payload = module.collect_cycle(
         cycle,
@@ -418,12 +445,11 @@ def run(
     max_jobs: int = 0,
     probe_only: bool = False,
     validate_package: bool = True,
+    hrrr_unconsolidated_fallback: bool = False,
 ) -> dict[str, Any]:
     if validate_package:
         validate_reviewed_package(remediation_root)
     jobs = load_jobs(remediation_root, families)
-    if max_jobs:
-        jobs = jobs[:max_jobs]
     output_root.mkdir(parents=True, exist_ok=True)
     attempts_path = output_root / "retry_attempts.jsonl"
     append_lock = threading.Lock()
@@ -433,6 +459,19 @@ def run(
             identity: row
             for identity, row in prior.items()
             if row.get("outcome") != "source_available_collection_deferred"
+        }
+    if hrrr_unconsolidated_fallback:
+        if any(not family.startswith("hrrr_") for family in families):
+            raise RetryError("unconsolidated fallback is HRRR-only")
+        fallback_reasons = {
+            "zarr_metadata_lacks_required_arrays",
+            "zarr_metadata_lacks_dewpoint_2m_arrays",
+        }
+        prior = {
+            identity: row
+            for identity, row in prior.items()
+            if (row.get("collector_terminal") or {}).get("missing_reason")
+            not in fallback_reasons
         }
     job_by_identity = {
         (job["family"], job["cycle_utc"]): job for job in jobs
@@ -448,6 +487,8 @@ def run(
         for identity, job in job_by_identity.items()
         if identity not in prior
     }
+    if max_jobs:
+        specs = dict(list(sorted(specs.items()))[:max_jobs])
     unique_keys = {
         probe_key(spec) for spec in specs.values() if probe_key(spec) is not None
     }
@@ -503,7 +544,11 @@ def run(
         queued = collectable.get(family, [])
         if not queued:
             continue
-        runtime = load_family_runtime(family, [job for job, _ in queued])
+        runtime = load_family_runtime(
+            family,
+            [job for job, _ in queued],
+            hrrr_unconsolidated_fallback,
+        )
         with ThreadPoolExecutor(max_workers=max(1, collect_workers)) as executor:
             futures = {
                 executor.submit(
@@ -554,6 +599,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--collect-workers", type=int, default=4)
     parser.add_argument("--max-jobs", type=int, default=0)
     parser.add_argument("--probe-only", action="store_true")
+    parser.add_argument("--hrrr-unconsolidated-fallback", action="store_true")
     args = parser.parse_args(argv)
     try:
         summary = run(
@@ -564,6 +610,7 @@ def main(argv: list[str] | None = None) -> int:
             args.collect_workers,
             args.max_jobs,
             args.probe_only,
+            hrrr_unconsolidated_fallback=args.hrrr_unconsolidated_fallback,
         )
     except (RetryError, OSError, json.JSONDecodeError) as exc:
         print(f"FAIL-CLOSED: {exc}", file=sys.stderr)

@@ -81,7 +81,14 @@ def validate_terminal(
     if terminal.get("model_cycle_utc") != job["cycle_utc"]:
         raise AuditError("collector terminal cycle mismatch")
     for field, expected in job["lineage"].items():
-        if terminal.get(field) != expected:
+        observed = terminal.get(field)
+        if (
+            field == "collector_sha256"
+            and terminal.get("metadata_mode")
+            == "unconsolidated_direct_objects_v2"
+        ):
+            observed = terminal.get("base_collector_sha256")
+        if observed != expected:
             raise AuditError(f"collector terminal lineage drift: {field}")
     if outcome == "collector_ok" and terminal.get("status") != "ok":
         raise AuditError("collector_ok outcome lacks OK terminal")
@@ -185,7 +192,11 @@ def build(retry_root: Path, report_root: Path) -> dict[str, Any]:
 
     files = []
     for path in sorted(retry_root.rglob("*")):
-        if path.is_file() and not path.name.endswith(".tmp"):
+        if (
+            path.is_file()
+            and not path.name.endswith(".tmp")
+            and path.name != "publication_manifest.json"
+        ):
             files.append(
                 {
                     "relative_path": path.relative_to(retry_root).as_posix(),
@@ -215,9 +226,23 @@ def build(retry_root: Path, report_root: Path) -> dict[str, Any]:
     report_root.mkdir(parents=True, exist_ok=True)
     write_json(report_root / "recovered_cycles.json", recovered)
     write_json(report_root / "remaining_non_ok_cycles.json", remaining_rows)
+    receipt_path = report_root / "gcs_publication_receipt.json"
+    receipt = (
+        json.loads(receipt_path.read_text(encoding="utf-8"))
+        if receipt_path.is_file()
+        else None
+    )
+    publication_sha = runner.sha_file(retry_root / "publication_manifest.json")
+    if receipt and receipt.get("publication_manifest_sha256") != publication_sha:
+        raise AuditError("GCS publication receipt binds a different manifest")
     summary = {
         "schema_version": 1,
-        "verdict": "targeted_retry_execution_complete; recovered_outputs_require_immutable_cloud_publication_before_launch_use",
+        "verdict": (
+            "targeted_retry_execution_complete_and_generation_pinned; "
+            "canonical_checkpoint_integration_and_remaining_source_gaps_keep_launch_NO_GO"
+            if receipt
+            else "targeted_retry_execution_complete; recovered_outputs_require_immutable_cloud_publication_before_launch_use"
+        ),
         "reviewed_job_count": len(jobs),
         "recovered_cycle_count": len(recovered),
         "remaining_non_ok_count": len(remaining_rows),
@@ -234,9 +259,11 @@ def build(retry_root: Path, report_root: Path) -> dict[str, Any]:
         "publication_manifest_size_bytes": (
             retry_root / "publication_manifest.json"
         ).stat().st_size,
-        "publication_manifest_sha256": runner.sha_file(
-            retry_root / "publication_manifest.json"
+        "publication_manifest_sha256": publication_sha,
+        "gcs_publication_receipt_sha256": (
+            runner.sha_file(receipt_path) if receipt else None
         ),
+        "gcs_prefix": receipt.get("gcs_prefix") if receipt else None,
         "hrrr_shared_probe_count": len(
             {
                 cycle

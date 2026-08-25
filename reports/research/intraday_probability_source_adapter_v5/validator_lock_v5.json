@@ -3,9 +3,9 @@
   "acceptance_id": "intraday_probability_source_adapter_acceptance_v5",
   "locked_at_utc": "2026-08-04T04:00:00Z",
   "validator_program": "scripts/research/validate_intraday_probability_source_adapter_v5.py",
-  "validator_program_sha256": "ceecd86341a4a558d9469babd0ab54b5839c0033b6a3954ebbaae2fdd0e86234",
+  "validator_program_sha256": "30946e5f9e3c55bb5aee87807a24bf1dae0a8201b03af285f32d70c02e9444e8",
   "validator_config": "configs/intraday_probability_source_adapter_acceptance_v5.json",
-  "validator_config_sha256": "f9b5dbfe7e5f3538865e8ddab7f678d43f2257603b240774ebeded6b030c9344",
+  "validator_config_sha256": "b3a9526142470e58cb564b051d94e4d564f1874fd1c5222c4ed1627a26be8395",
   "validator_test": "tests/test_intraday_probability_source_adapter_v5.py",
-  "validator_test_sha256": "35c7c1cf33c28cf6caee0c5fe4b582838241f07647c4f8d20c45cb96438792da"
+  "validator_test_sha256": "a6e221ae4e979dd4c4390ce2d309c39f530d23120e528f334f6f8c00f478346b"
 }

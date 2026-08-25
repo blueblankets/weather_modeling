@@ -166,12 +166,67 @@ def validate_gap_evidence(
 def validate_partial_transfer_manifest(
     config: dict[str, Any], family_payloads: dict[str, dict], errors: list[str]
 ) -> None:
+    provenance = config.get("partial_transfer_provenance", {})
+    if provenance.get("identity_contract") != "locked_terminal_ledger_v1":
+        errors.append("partial transfer identity contract is not locked_terminal_ledger_v1")
+        return
+    lock_path = ROOT / provenance.get("evidence_lock", "")
+    try:
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"reviewed evidence lock unreadable: {exc}")
+        return
+    lock_sha = canonical_object_sha256(lock)
+    if lock_sha != provenance.get("evidence_lock_canonical_sha256"):
+        errors.append("reviewed evidence lock canonical SHA mismatch")
+        return
+    terminal_locks = {
+        row.get("family"): row
+        for row in lock.get("objects", [])
+        if row.get("role") == "terminal"
+    }
+    evidence_root = ROOT / provenance.get("evidence_root", "")
+    ledger_bindings: dict[str, tuple[dict[str, Any], dict[str, list[dict]]]] = {}
+    expected_families = set(config["source_families"])
+    family_bindings = provenance.get("family_bindings", {})
+    if set(family_bindings) != expected_families:
+        errors.append("partial transfer family bindings do not cover every source family")
+        return
+    for local_family, locked_family in family_bindings.items():
+        lock_row = terminal_locks.get(locked_family)
+        if lock_row is None:
+            errors.append(f"terminal ledger is absent from reviewed lock: {locked_family}")
+            continue
+        ledger_path = evidence_root / locked_family / "terminal_records.jsonl"
+        if not ledger_path.is_file() or file_sha256(ledger_path) != lock_row.get(
+            "content_sha256"
+        ):
+            errors.append(f"terminal ledger bytes do not match lock: {locked_family}")
+            continue
+        ledger_rows: dict[str, list[dict]] = {}
+        try:
+            with ledger_path.open(encoding="utf-8") as handle:
+                for line in handle:
+                    row = json.loads(line)
+                    cycle = row.get("model_cycle_utc", "")
+                    ledger_rows.setdefault(cycle, []).append(row)
+        except Exception as exc:
+            errors.append(f"terminal ledger unreadable: {locked_family}: {exc}")
+            continue
+        ledger_bindings[local_family] = (lock_row, ledger_rows)
+
     path = ROOT / config["partial_transfer_manifest"]
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:
         errors.append(f"partial transfer manifest unreadable: {exc}")
         return
+    if manifest.get("schema_version") != 4:
+        errors.append("partial transfer manifest schema is not version 4")
+    if manifest.get("identity_contract") != provenance.get("identity_contract"):
+        errors.append("partial transfer manifest identity contract mismatch")
+    if manifest.get("evidence_lock_canonical_sha256") != lock_sha:
+        errors.append("partial transfer manifest evidence-lock SHA mismatch")
     records = manifest.get("records", [])
     by_family: dict[str, dict[str, dict]] = {}
     for row in records:
@@ -185,12 +240,64 @@ def validate_partial_transfer_manifest(
         if not local.is_file():
             errors.append(f"transfer manifest local artifact missing: {rel}")
             continue
-        if file_sha256(local) != row.get("local_compressed_sha256"):
+        compressed_sha = file_sha256(local)
+        if compressed_sha != row.get("local_compressed_sha256"):
             errors.append(f"transfer manifest SHA mismatch: {rel}")
-        uri = str(row.get("exact_gs_uri", ""))
-        if not uri.startswith("gs://"):
-            errors.append(f"transfer record lacks exact GCS URI: {family} {cycle}")
-    for family in ("hrrr_v1", "gfs_v1", "gefs_v1"):
+        try:
+            plain_sha = hashlib.sha256(gzip.decompress(local.read_bytes())).hexdigest()
+        except Exception as exc:
+            errors.append(f"transfer artifact cannot be decompressed: {rel}: {exc}")
+            continue
+        if plain_sha != row.get("local_plain_sha256"):
+            errors.append(f"transfer manifest plain SHA mismatch: {rel}")
+        binding = ledger_bindings.get(family)
+        if binding is None:
+            errors.append(f"transfer record has no locked ledger binding: {family}")
+            continue
+        lock_row, ledger_rows = binding
+        matching_rows = [
+            candidate
+            for candidate in ledger_rows.get(cycle, [])
+            if candidate.get("status") == "ok"
+            and candidate.get("run_record_sha256") == plain_sha
+            and candidate.get("stored_object_sha256") == compressed_sha
+        ]
+        identities = {
+            (
+                candidate.get("run_record_sha256"),
+                candidate.get("stored_object_sha256"),
+                candidate.get("stored_object_path"),
+            )
+            for candidate in matching_rows
+        }
+        if len(identities) != 1:
+            errors.append(f"unique byte-matched terminal-ledger row absent: {family} {cycle}")
+            continue
+        ledger_row = matching_rows[0]
+        expected_stored_path = str(ledger_row.get("stored_object_path", ""))
+        runs_root = str(lock_row["object_uri"]).removesuffix("/terminal_records.jsonl")
+        expected_uri = f"{runs_root}/{expected_stored_path}"
+        identity_fields = {
+            "ledger_family": family_bindings[family],
+            "ledger_generation": lock_row.get("generation"),
+            "ledger_content_sha256": lock_row.get("content_sha256"),
+            "run_record_sha256": ledger_row.get("run_record_sha256"),
+            "stored_object_path": expected_stored_path,
+            "stored_object_sha256": ledger_row.get("stored_object_sha256"),
+            "exact_gs_uri": expected_uri,
+        }
+        for key, expected_value in identity_fields.items():
+            if row.get(key) != expected_value:
+                errors.append(f"transfer ledger identity mismatch: {family} {cycle} {key}")
+        if plain_sha != ledger_row.get("run_record_sha256"):
+            errors.append(f"local plain bytes differ from ledger: {family} {cycle}")
+        if compressed_sha != ledger_row.get("stored_object_sha256"):
+            errors.append(f"local compressed bytes differ from ledger: {family} {cycle}")
+        if Path(expected_stored_path).name != local.name:
+            errors.append(f"local filename differs from ledger object: {family} {cycle}")
+    if set(by_family) != expected_families:
+        errors.append("transfer manifest family set mismatch")
+    for family in sorted(expected_families):
         actual_cycles = set(family_payloads[family])
         manifest_cycles = set(by_family.get(family, {}))
         if actual_cycles != manifest_cycles:

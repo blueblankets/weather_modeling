@@ -4,7 +4,7 @@
   "description": "Preparation-only immutable launch contract for V6 full-history forecast materialization. This file never authorizes an execution by itself.",
   "canonical_v6_config": {
     "path": "configs/intraday_probability_forecast_adapter_v6.json",
-    "expected_sha256": "9e420ad284e6bce7be585e28197aac3d3206816bb75c90c84eb1a41d48e48388"
+    "expected_sha256": "95faa555818d9d7962b2a0d00cae7db49e407f167c1dae5964b78c382b1744e6"
   },
   "station_catalog": {
     "path": "configs/intraday_data_foundation_v1_stations.txt",

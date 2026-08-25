@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -116,3 +117,47 @@ def test_real_bounded_integration_passes_locked_validator():
     assert result["forecast_rows_actual"] == 24500
     assert result["observation_rows"] == 6233
     assert result["label_rows"] == 5
+
+    manifest = json.loads(
+        (v.DEFAULT_RAW / "gcs_transfer_manifest_partial.json").read_text(encoding="utf-8")
+    )
+    assert manifest["identity_contract"] == "locked_terminal_ledger_v1"
+    assert len(manifest["records"]) == 276
+    assert {
+        family: sum(
+            row["source_family_key"] == family for row in manifest["records"]
+        )
+        for family in result["source_inventory"]
+    } == {
+        "hrrr_v1": 118,
+        "hrrr_supp_v1": 118,
+        "gfs_v1": 20,
+        "gefs_v1": 20,
+    }
+
+
+def test_partial_manifest_rejects_identity_substitution(tmp_path):
+    config = json.loads(v.DEFAULT_ACCEPTANCE.read_text(encoding="utf-8"))
+    manifest = json.loads(
+        (v.DEFAULT_RAW / "gcs_transfer_manifest_partial.json").read_text(encoding="utf-8")
+    )
+    record = next(
+        row for row in manifest["records"] if row["source_family_key"] == "gefs_v1"
+    )
+    record["ledger_generation"] = "substituted-generation"
+    manifest["records"] = [record]
+    manifest_path = tmp_path / "tampered_partial_manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    config["partial_transfer_manifest"] = str(manifest_path)
+    config["source_families"] = {"gefs_v1": config["source_families"]["gefs_v1"]}
+    config["partial_transfer_provenance"]["family_bindings"] = {
+        "gefs_v1": "gefs_operational_v1"
+    }
+    errors = []
+    v.validate_partial_transfer_manifest(
+        config,
+        {"gefs_v1": {record["model_cycle"]: None}},
+        errors,
+    )
+    assert any("ledger_generation" in error for error in errors)

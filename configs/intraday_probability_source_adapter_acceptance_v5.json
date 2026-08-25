@@ -82,6 +82,18 @@
     "total_cloud_cover": [0.0, 100.0]
   },
   "partial_transfer_manifest": "data/raw/intraday_probability_source_adapter_v4/integration_smoke/gcs_transfer_manifest_partial.json",
+  "partial_transfer_provenance": {
+    "identity_contract": "locked_terminal_ledger_v1",
+    "evidence_lock": "configs/intraday_probability_forecast_adapter_v6_full_history_evidence_lock.json",
+    "evidence_lock_canonical_sha256": "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e",
+    "evidence_root": "reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816",
+    "family_bindings": {
+      "hrrr_v1": "hrrr_temp_v1",
+      "hrrr_supp_v1": "hrrr_supp_v1",
+      "gfs_v1": "gfs_gdex_v1",
+      "gefs_v1": "gefs_operational_v1"
+    }
+  },
   "asos_source": "reports/research/h2_asos_observation_lag/asos_1min_data/KLAX_asos_1min.csv",
   "acis_source": "data/external/acis_geographic_v2/stations/acis_KLAX_daily_max.csv",
   "builder": "scripts/research/build_intraday_probability_source_adapter_v4.py",

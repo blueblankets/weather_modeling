@@ -88,7 +88,18 @@ def capture(config_path, output_dir, gcloud, verify_reviewed_lock=False):
     retrieval_started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for family, role, uri in expected_objects(config):
         ensure_metadata_object(uri)
-        described = run_json([gcloud, "storage", "objects", "describe", uri, "--format=json"])
+        # Reviewed-lock mode pins retrieval to the lock's immutable generation:
+        # describe and download the exact versioned URI so a silently rotated
+        # current object can never substitute for reviewed evidence.
+        retrieve_uri = uri
+        if reviewed_lock is not None:
+            locked_precheck = reviewed_lock.get((family, role))
+            if not locked_precheck or locked_precheck.get("object_uri") != uri:
+                raise CaptureError(f"{family}/{role}: config URI is not the reviewed lock URI")
+            retrieve_uri = locked_precheck.get("versioned_gs_uri") or ""
+            if "#" not in retrieve_uri or not retrieve_uri.startswith(f"{uri}#"):
+                raise CaptureError(f"{family}/{role}: reviewed lock lacks a versioned GS URI")
+        described = run_json([gcloud, "storage", "objects", "describe", retrieve_uri, "--format=json"])
         generation = str(described.get("generation") or "")
         size = int(described.get("size", -1))
         storage_url = described.get("storage_url") or f"{uri}#{generation}"

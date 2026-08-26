@@ -86,8 +86,10 @@ The project remains between source collection and full-history model training:
 2. The April 2025 four-station canary reports 592,320 rows and zero validation
    errors, but no committed full-history adapter build exists.
 3. Source-remediation and full-history launch tooling are recovered. Structural
-   preflight passes against restored canonical evidence, while execution remains
-   explicitly `NO-GO` for 1,588 non-OK cycles plus IAM/authorization gates.
+   preflight passes against restored canonical evidence. Targeted retries
+   recovered 1,174 of the 1,588 non-OK family/cycle jobs; execution remains
+   `NO-GO` until the generation-pinned overlay is integrated into the canonical
+   checkpoint contract and the IAM/authorization gates are satisfied.
 4. The exact HRRR supplemental collector/config and RAP V2 runner/inventory
    toolchain are recovered from their immutable cloud bundles and hash-linked
    to the mirrored attempts. Source coverage is still incomplete.
@@ -104,10 +106,10 @@ These counts are recovery checkpoints, not final acceptance claims:
 |---|---:|---|
 | NCEI ASOS | 5,852 / 6,120 `ok` | 267 not listed, 1 invalid; gaps must remain explicit |
 | Auxiliary observation bronze | 1,131 / 1,227 `ok` | 88 no-data, 8 not-listed |
-| GEFS | Reviewed remediation ledger | 18 final non-OK cycles |
-| GFS | Reviewed remediation ledger | 37 final non-OK cycles |
-| HRRR temperature | Reviewed remediation ledger | 766 final non-OK cycles |
-| HRRR supplemental | 69,084 / 69,851 unique `ok` | 767 remaining; exact collector/config recovered |
+| GEFS | Targeted retry complete | 18 remain: 17 source 404, 1 index identity failure |
+| GFS | 22 targeted gaps recovered | 15 remain: 9 identity-invalid, 6 request failures |
+| HRRR temperature | 576 targeted gaps recovered | 190 remain: 180 absent, 10 identity-invalid |
+| HRRR supplemental | 576 targeted gaps recovered | 191 remain: 180 absent, 10 identity-invalid, 1 not-listed |
 | RAP | 45,964 / 45,967 terminal | 3 pending; exact V2 runner/inventory recovered |
 | Geographic v2 | 48,480 jobs | 5 failed; final evaluation/source recheck unfinished |
 | NBM | 19,394 sources rechecked | Evaluation failed after recheck |
@@ -390,6 +392,48 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-08-25 — Historical source retries and readiness rerun
+
+- Status: **1,174 / 1,588 family/cycle gaps recovered; launch remains NO-GO**
+- Commits: `07a5a6e` (targeted runner), `dd0beb9` (Windows-safe
+  checkpoints), `dd2f1ed` (independent audit/readiness), `cb51f72` (HRRR
+  unconsolidated-metadata recovery), plus the final receipt/report commit
+- Scope: executed the exact reviewed GEFS, GFS, HRRR-temperature, and
+  HRRR-supplemental retry manifests without scheduling prior successful cycles;
+  shared 766 HRRR probes; independently verified successful artifacts;
+  published generation-pinned retry evidence; reran canonical preflight
+- Result: GEFS recovered 0/18; GFS recovered 22/37; HRRR temperature recovered
+  576/766; HRRR supplemental recovered 576/767. The effective remaining
+  residue is 414 family/cycle jobs across 224 unique timestamps; the HRRR
+  residues overlap on 190 cycles.
+- HRRR correction: 577 paired failures were caused by empty consolidated
+  `.zmetadata` catalogs while exact direct Zarr arrays remained live. The V2
+  fallback binds 6 direct metadata objects for temperature and 12 for
+  supplemental variables, preserves V1 decoding/identity checks, and rejects
+  the embedded-cycle mismatch instead of substituting another run.
+- Immutable evidence: 1,177 objects / 17,349,810 bytes at
+  `gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/source-gap-retries-v1/20260825T220316Z-cb51f72`;
+  publication manifest `e8a0bb5d...`; internal generation-receipt hash
+  `ecac3360...`; retry-attempt ledger `68b4d14b...`.
+- Verification: all 1,588 attempts reconciled; every recovered artifact passed
+  compressed and decompressed hash checks; every published object matched local
+  size/MD5 before generation capture; 27 focused tests, Ruff, and
+  `git diff --check` pass.
+- Readiness: canonical package engineering remains `GO`; source, IAM runtime,
+  execution authorization, and overall launch remain `NO-GO`. The unmodified
+  canonical preflight still sees its original eight evidence objects and hence
+  reports 1,588 old non-OK rows; the audited overlay reduces the effective
+  residue to 414 but must be integrated into the checkpoint-root and evidence-
+  lock contract before it can change the canonical verdict.
+- Next action: integrate the generation-pinned overlay into the canonical
+  checkpoint resolver/evidence lock, then decide whether the 414 explicit
+  archive/identity gaps are accepted by a per-cycle policy or require a new
+  authoritative source. Do not use a broad status-level allowlist. Supply and
+  independently verify the least-privilege runtime identity and separate
+  execution authorization before launch.
+- Details:
+  `reports/research/intraday_probability_forecast_adapter_v6/source_gap_retry_v1/REPORT.md`.
 
 ### 2026-08-25 — Five-day KLAX smoke repair and byte-difference resolution
 

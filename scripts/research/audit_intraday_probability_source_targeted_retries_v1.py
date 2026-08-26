@@ -84,8 +84,7 @@ def validate_terminal(
         observed = terminal.get(field)
         if (
             field == "collector_sha256"
-            and terminal.get("metadata_mode")
-            == "unconsolidated_direct_objects_v2"
+            and terminal.get("base_collector_sha256")
         ):
             observed = terminal.get("base_collector_sha256")
         if observed != expected:

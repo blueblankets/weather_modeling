@@ -13,8 +13,24 @@
             "size_bytes": 7177
         },
         "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json": {
-            "sha256": "b16623034be5911db0940188edc18aebdd36232d3ae92e9882845766bd21d2d4",
-            "size_bytes": 7018
+            "sha256": "fc58b0c4515c81a1706a73dc98dff1c9e7f547336971a837ae1f9e6b8f39f01f",
+            "size_bytes": 9333
+        },
+        "configs/intraday_probability_forecast_adapter_v6_source_recovery_overlay_lock.json": {
+            "sha256": "4cd65efc2b6fd9ef410319c86cbcb28fd938419d6792710299a2eeb697010cd2",
+            "size_bytes": 934
+        },
+        "reports/research/intraday_probability_forecast_adapter_v6/source_gap_retry_v1/gcs_publication_receipt.json": {
+            "sha256": "b9ff71005ad39ea3946deeb97d31ef18b3f33cecdab5d8db0596a0059a17c8d8",
+            "size_bytes": 1080614
+        },
+        "reports/research/intraday_probability_forecast_adapter_v6/source_gap_retry_v1/recovered_cycles.json": {
+            "sha256": "e02a12359b4a866919babbb71b1de33e375da67d42720b2b286e1e1828435b2b",
+            "size_bytes": 452524
+        },
+        "reports/research/intraday_probability_forecast_adapter_v6/source_gap_retry_v1/remaining_non_ok_cycles.json": {
+            "sha256": "26eabfea8151b0cfa1a35f35e2c16c75cc9124ce5e7d08aea3e408c444f5c3b4",
+            "size_bytes": 131280
         },
         "scripts/research/build_intraday_probability_forecast_adapter_v6.py": {
             "sha256": "0b6032dbb1dedf73c1e8ec24ff7788df489e2906e32a06c7bea86e308951269b",
@@ -29,8 +45,8 @@
             "size_bytes": 148
         },
         "scripts/research/forecast_adapter_v6/builder.py": {
-            "sha256": "25594b37afd395570e9cca5ac64b812f1cfeccd9165f74f5612240ee207d6d88",
-            "size_bytes": 36130
+            "sha256": "4bdbdd2da1b8798702311268a3486cbcfbfa5ac17ae6eda61160ad9ca74b895d",
+            "size_bytes": 37951
         },
         "scripts/research/forecast_adapter_v6/cadence.py": {
             "sha256": "922fee8be46d9fae2c1684312132299bb88a845bb941d9aea0168c8d900e6855",
@@ -81,20 +97,20 @@
             "size_bytes": 6811
         },
         "scripts/research/preflight_intraday_probability_forecast_adapter_v6_full_history.py": {
-            "sha256": "9b49a3429f27070b01c3eae3740b1f16f453adb5a2f709600021a4a41c6800cd",
-            "size_bytes": 29227
+            "sha256": "ddae6e0736e5bbc7732d18bda613d17a6ddfeb23d57b0b71b8fddfdc9819611a",
+            "size_bytes": 41144
         },
         "scripts/research/run_v6_full_history_months.py": {
-            "sha256": "0b3f201a4f155e8155950ff9ee8bb9421ac6945f1fae9bc92c09084a555fefd7",
-            "size_bytes": 15556
+            "sha256": "bba12249689aa28f15928356668a8dc06a3c0ea6cc44aa94eefd5cc69d40fe61",
+            "size_bytes": 16372
         },
         "scripts/research/validate_intraday_probability_forecast_adapter_v6.py": {
-            "sha256": "1ba91c00f6e4605511d7b9e76df662791624d209efb91682560695f20c5037c2",
-            "size_bytes": 55695
+            "sha256": "7f4aff408cf59031fff4c8c59951e1d8c77cd1ec608bf8ba7403df56efb15b8a",
+            "size_bytes": 55823
         },
         "scripts/research/validate_intraday_probability_forecast_adapter_v6_full_history_launch.py": {
-            "sha256": "4cc8df82c13703f8650ef9301d8cf5d4994767531e5d7cd64dcc80d82db20a00",
-            "size_bytes": 15884
+            "sha256": "0aa6f17a13f0d36b856ac7d49cc5290ce7cc0f3cc32c8b92977bd7dcdba45103",
+            "size_bytes": 22401
         }
     },
     "lock_id": "v6_full_history_reviewed_package_lock_v1",

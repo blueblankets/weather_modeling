@@ -1560,6 +1560,45 @@ def test_partition_pruning_never_scans_all_history(tmp_path):
     assert cov["counts"]["total_rows"] > 0
 
 
+def test_partitioned_recovery_overlay_fills_one_missing_base_cycle(tmp_path):
+    """A cycle can come from the locked recovery root without copying it into
+    or mutating the canonical checkpoint root."""
+    cfg = _partitioned_minimal_config(
+        tmp_path, start="2026-06-15", end="2026-06-15"
+    )
+    cfg["source_roots"]["hrrr_temp_v1"]["overlay_root_relatives"] = [
+        "hrrr_temp_recovery_v1"
+    ]
+    raw = tmp_path / "raw_overlay"
+    raw.mkdir()
+    _make_partitioned_tree(raw, "2026-06-15", "2026-06-15")
+    base_artifact = next((raw / "hrrr_v1" / "runs").rglob("*.json.gz"))
+    relative_run = base_artifact.relative_to(raw / "hrrr_v1")
+    recovery_artifact = raw / "hrrr_temp_recovery_v1" / relative_run
+    recovery_artifact.parent.mkdir(parents=True)
+    base_artifact.replace(recovery_artifact)
+    cfg_path = tmp_path / "config_overlay.json"
+    cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+    cov = _run_partitioned(
+        cfg_path,
+        raw,
+        tmp_path / "out_overlay",
+        ["KLAX"],
+        "2026-06-15",
+        "2026-06-15",
+    )
+    discovery = cov["partition_source_discovery"]["hrrr_temp_v1"]
+    assert discovery["ordered_roots"] == [
+        "hrrr_v1",
+        "hrrr_temp_recovery_v1",
+    ]
+    assert set(discovery["roots"]) == {
+        "hrrr_v1",
+        "hrrr_temp_recovery_v1",
+    }
+    assert cov["counts"]["by_model"]["hrrr"] == 552
+
+
 def _iter_coverage_lineage(out):
     """Yield accepted lineage records from the current generation lineage shard."""
     from forecast_adapter_v6.publish import resolve_current

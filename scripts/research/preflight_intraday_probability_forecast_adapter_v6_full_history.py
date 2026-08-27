@@ -22,6 +22,7 @@ UTC = timezone.utc
 # This is deliberately a source-code trust root.  A transfer manifest can
 # describe its own edits; it cannot make a reviewed GCS generation acceptable.
 REVIEWED_EVIDENCE_LOCK_SHA256 = "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
+REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256 = "0c8b9979b9a65940d7700f9cc7b71df38420373e0a16258be399ec1f26c57d6a"
 
 
 class PreflightError(ValueError):
@@ -222,6 +223,160 @@ def verify_transfer_manifest(config, evidence_dir):
     return transfer, by_key, lock, expected_lock_sha
 
 
+def _locked_repo_json(path_value, expected_sha):
+    path = ROOT / str(path_value)
+    try:
+        path.resolve().relative_to(ROOT.resolve())
+    except ValueError as exc:
+        raise PreflightError(f"recovery evidence path escapes repository: {path}") from exc
+    if not path.is_file() or sha256_file(path) != expected_sha:
+        raise PreflightError(f"recovery evidence hash drift: {path_value}")
+    return load_json(path)
+
+
+def verify_source_recovery_overlay(config):
+    """Verify the generation-pinned targeted-retry overlay and its bijections."""
+    contract = config.get("source_recovery_overlay")
+    if contract is None:
+        return None
+    if not isinstance(contract, dict) or contract.get("schema_version") != 1:
+        raise PreflightError("source recovery overlay contract is malformed")
+    recovery_lock = load_json(ROOT / contract.get("reviewed_lock_path", ""))
+    recovery_lock_sha = sha256_bytes(canonical(recovery_lock))
+    if (
+        recovery_lock_sha != REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256
+        or contract.get("reviewed_lock_sha256")
+        != REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256
+    ):
+        raise PreflightError("reviewed recovery overlay lock hash drift")
+    for field in (
+        "gcs_prefix",
+        "receipt_file_sha256",
+        "receipt_canonical_sha256",
+        "recovered_cycles_sha256",
+        "remaining_non_ok_cycles_sha256",
+        "publication_manifest_sha256",
+        "retry_attempts_sha256",
+        "expected_object_count",
+        "expected_recovered_cycle_count",
+        "expected_remaining_non_ok_count",
+    ):
+        if contract.get(field) != recovery_lock.get(field):
+            raise PreflightError(f"recovery overlay differs from reviewed lock: {field}")
+    receipt = _locked_repo_json(
+        contract.get("receipt_path"), contract.get("receipt_file_sha256")
+    )
+    recovered = _locked_repo_json(
+        contract.get("recovered_cycles_path"),
+        contract.get("recovered_cycles_sha256"),
+    )
+    remaining = _locked_repo_json(
+        contract.get("remaining_non_ok_cycles_path"),
+        contract.get("remaining_non_ok_cycles_sha256"),
+    )
+    if not isinstance(recovered, list) or not isinstance(remaining, list):
+        raise PreflightError("recovery cycle inventories must be JSON arrays")
+    body = dict(receipt)
+    claimed_receipt_sha = body.pop("receipt_sha256", None)
+    if (
+        claimed_receipt_sha != sha256_bytes(canonical(body))
+        or claimed_receipt_sha != contract.get("receipt_canonical_sha256")
+    ):
+        raise PreflightError("recovery receipt canonical hash mismatch")
+    prefix = str(contract.get("gcs_prefix") or "").rstrip("/")
+    if (
+        receipt.get("package_id") != contract.get("package_id")
+        or receipt.get("gcs_prefix") != prefix
+        or receipt.get("publication_manifest_sha256")
+        != contract.get("publication_manifest_sha256")
+        or int(receipt.get("object_count", -1))
+        != int(contract.get("expected_object_count", -2))
+    ):
+        raise PreflightError("recovery receipt contract mismatch")
+    entries = receipt.get("entries")
+    if not isinstance(entries, list):
+        raise PreflightError("recovery receipt entries are missing")
+    receipt_by_path = {}
+    for entry in entries:
+        relative = str(entry.get("relative_path") or "")
+        rel_path = Path(relative)
+        generation = str(entry.get("generation") or "")
+        object_uri = f"{prefix}/{relative}"
+        if (
+            not relative
+            or rel_path.is_absolute()
+            or ".." in rel_path.parts
+            or relative in receipt_by_path
+            or not generation.isdigit()
+            or entry.get("object_uri") != object_uri
+            or entry.get("versioned_gs_uri") != f"{object_uri}#{generation}"
+            or len(str(entry.get("content_sha256") or "")) != 64
+            or int(entry.get("size_bytes", -1)) < 0
+        ):
+            raise PreflightError(f"malformed recovery receipt entry: {relative}")
+        receipt_by_path[relative] = entry
+
+    recovered_by_family = {family: {} for family in config["source_families"]}
+    remaining_by_family = {family: {} for family in config["source_families"]}
+    artifact_paths = set()
+    for row in recovered:
+        family, cycle = row.get("family"), row.get("cycle_utc")
+        if family not in recovered_by_family:
+            raise PreflightError(f"unknown recovered family: {family}")
+        cycle = iso(parse_utc(cycle))
+        if cycle in recovered_by_family[family]:
+            raise PreflightError(f"duplicate recovered cycle: {family} {cycle}")
+        relative = str(row.get("relative_path") or "")
+        entry = receipt_by_path.get(relative)
+        if (
+            not entry
+            or entry.get("content_sha256") != row.get("content_sha256")
+            or int(entry.get("size_bytes", -1)) != int(row.get("size_bytes", -2))
+            or not relative.startswith(f"{family}/runs/")
+        ):
+            raise PreflightError(f"recovered artifact is not receipt-exact: {family} {cycle}")
+        recovered_by_family[family][cycle] = {**row, "receipt": entry}
+        artifact_paths.add(relative)
+    for row in remaining:
+        family, cycle = row.get("family"), row.get("cycle_utc")
+        if family not in remaining_by_family:
+            raise PreflightError(f"unknown remaining family: {family}")
+        cycle = iso(parse_utc(cycle))
+        if cycle in remaining_by_family[family]:
+            raise PreflightError(f"duplicate remaining cycle: {family} {cycle}")
+        if cycle in recovered_by_family[family]:
+            raise PreflightError(f"cycle is both recovered and remaining: {family} {cycle}")
+        remaining_by_family[family][cycle] = row
+    auxiliary = {"publication_manifest.json", "retry_attempts.jsonl", "summary.json"}
+    if set(receipt_by_path) != artifact_paths | auxiliary:
+        raise PreflightError("recovery receipt/artifact object bijection failed")
+    if (
+        receipt_by_path["publication_manifest.json"]["content_sha256"]
+        != contract.get("publication_manifest_sha256")
+        or receipt_by_path["retry_attempts.jsonl"]["content_sha256"]
+        != contract.get("retry_attempts_sha256")
+    ):
+        raise PreflightError("recovery auxiliary object hash drift")
+    if len(recovered) != int(contract.get("expected_recovered_cycle_count", -1)):
+        raise PreflightError("recovered cycle count drift")
+    if len(remaining) != int(contract.get("expected_remaining_non_ok_count", -1)):
+        raise PreflightError("remaining cycle count drift")
+    for family, spec in config["source_families"].items():
+        if spec.get("recovery_checkpoint_root") != f"{prefix}/{family}":
+            raise PreflightError(f"{family}: recovery checkpoint root drift")
+    return {
+        "receipt_sha256": claimed_receipt_sha,
+        "reviewed_lock_sha256": recovery_lock_sha,
+        "receipt_file_sha256": contract["receipt_file_sha256"],
+        "gcs_prefix": prefix,
+        "object_count": len(entries),
+        "recovered_cycle_count": len(recovered),
+        "remaining_non_ok_count": len(remaining),
+        "recovered_by_family": recovered_by_family,
+        "remaining_by_family": remaining_by_family,
+    }
+
+
 def progress_expected_count(progress):
     for key in ("expected_run_count", "expected_cycle_count", "expected_cycles"):
         if key in progress:
@@ -307,11 +462,14 @@ def parse_terminal(path):
     }
 
 
-def reconcile_family(family, spec, transfer_entries, window_start, window_end):
+def reconcile_family(
+    family, spec, transfer_entries, window_start, window_end, recovery_overlay=None
+):
     progress_entry = transfer_entries[(family, "progress")]
     terminal_entry = transfer_entries[(family, "terminal")]
     progress = load_json(progress_entry["absolute_path"])
-    terminal = parse_terminal(terminal_entry["absolute_path"])
+    base_terminal = parse_terminal(terminal_entry["absolute_path"])
+    terminal = base_terminal
     declared_start = parse_utc(spec["history_start_utc"])
     declared_end = parse_utc(spec["history_end_utc"])
     observed_start = parse_utc(progress.get("history_start_utc", progress.get("requested_start_utc")))
@@ -319,38 +477,112 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
     if observed_start != declared_start or observed_end != declared_end:
         raise PreflightError(f"{family}: progress availability disagrees with launch config")
     expected_full = expected_cycles_closed(declared_start, declared_end, int(spec["cadence_hours"]))
+    expected_window = list(
+        expected_cycles(window_start, window_end, int(spec["cadence_hours"]))
+    )
     evidence_blockers = []
+    base_evidence_advisories = []
+    family_recovery = {}
+    family_remaining = {}
+    if recovery_overlay:
+        family_recovery = recovery_overlay["recovered_by_family"][family]
+        family_remaining = recovery_overlay["remaining_by_family"][family]
+        expected_full_set = set(expected_full)
+        expected_window_set = set(expected_window)
+        base_non_ok = {
+            cycle
+            for cycle, row in base_terminal["last_by_cycle"].items()
+            if cycle in expected_window_set and row["status"] != "ok"
+        }
+        overlay_partition = set(family_recovery) | set(family_remaining)
+        if base_non_ok != overlay_partition:
+            raise PreflightError(
+                f"{family}: recovery overlay does not exactly partition the "
+                f"base non-OK cycles (base={len(base_non_ok)} "
+                f"overlay={len(overlay_partition)})"
+            )
+        effective_last = {
+            cycle: row
+            for cycle, row in base_terminal["last_by_cycle"].items()
+            if cycle in expected_full_set
+        }
+        for cycle, recovered in family_recovery.items():
+            receipt = recovered["receipt"]
+            effective_last[cycle] = {
+                "cycle_utc": cycle,
+                "status": "ok",
+                "line": None,
+                "artifact_identity_sha256": sha256_bytes(
+                    canonical(
+                        {
+                            "versioned_gs_uri": receipt["versioned_gs_uri"],
+                            "content_sha256": receipt["content_sha256"],
+                            "run_record_sha256": recovered["run_record_sha256"],
+                        }
+                    )
+                ),
+                "missing_reason": "",
+            }
+        for cycle, remaining in family_remaining.items():
+            effective_last[cycle] = {
+                **effective_last[cycle],
+                "status": remaining.get("retry_terminal_status")
+                or remaining.get("prior_status")
+                or "retry_non_ok",
+                "missing_reason": remaining.get("retry_missing_reason") or "",
+            }
+        effective_counts = Counter(
+            row["status"] for row in effective_last.values()
+        )
+        terminal = {
+            "row_count": len(effective_last),
+            "raw_status_counts": dict(sorted(effective_counts.items())),
+            "last_by_cycle": effective_last,
+            "unique_cycle_count": len(effective_last),
+            "final_status_counts": dict(sorted(effective_counts.items())),
+            "duplicate_jsonl_rows": 0,
+        }
     if progress_expected_count(progress) != len(expected_full):
         evidence_blockers.append({
             "type": "stale_progress_expected_count",
             "count": 1,
             "detail": f"progress expected {progress_expected_count(progress)} != lattice {len(expected_full)}",
         })
-    if terminal["duplicate_jsonl_rows"]:
-        evidence_blockers.append({
+    if base_terminal["duplicate_jsonl_rows"]:
+        duplicate_finding = {
             "type": "duplicate_terminal_jsonl_rows",
-            "count": terminal["duplicate_jsonl_rows"],
-            "detail": "terminal ledger contains duplicate JSONL rows; last-status derivation remains deterministic but launch is blocked",
-        })
+            "count": base_terminal["duplicate_jsonl_rows"],
+            "detail": "base terminal ledger contains duplicate JSONL rows; the reviewed overlay reconciliation deterministically keeps the final row per cycle",
+        }
+        if recovery_overlay:
+            base_evidence_advisories.append(duplicate_finding)
+        else:
+            evidence_blockers.append(duplicate_finding)
     final_ok_count = sum(1 for row in terminal["last_by_cycle"].values() if row["status"] == "ok")
     terminal_count = progress_terminal_count(progress)
     # Different collectors report either terminal cycles or final OK cycles.
     compatible_counts = {terminal["unique_cycle_count"], final_ok_count}
     if terminal_count not in compatible_counts:
-        evidence_blockers.append({
+        stale_terminal = {
             "type": "stale_progress_terminal_count",
             "count": 1,
             "detail": f"progress terminal {terminal_count} is neither final unique {terminal['unique_cycle_count']} nor final OK {final_ok_count}",
-        })
+        }
+        (base_evidence_advisories if recovery_overlay else evidence_blockers).append(
+            stale_terminal
+        )
     progress_counts = progress.get("terminal_status_counts")
     if isinstance(progress_counts, dict) and {
         str(k): int(v) for k, v in progress_counts.items()
     } != terminal["final_status_counts"]:
-        evidence_blockers.append({
+        stale_status = {
             "type": "stale_progress_status_counts",
             "count": 1,
             "detail": "progress terminal_status_counts disagree with terminal ledger",
-        })
+        }
+        (base_evidence_advisories if recovery_overlay else evidence_blockers).append(
+            stale_status
+        )
     progress_pending = {iso(parse_utc(x)) for x in progress.get("pending_cycles_utc", [])}
     progress_failed = {iso(parse_utc(x)) for x in progress.get("failed_cycles_utc", [])}
     if len(progress_pending) != len(progress.get("pending_cycles_utc", [])):
@@ -363,14 +595,16 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
     # retry rows from being double-counted as market-data blockers.
     progress_missing = progress_pending | progress_failed
     if missing_full != progress_missing:
-        evidence_blockers.append({
+        stale_partition = {
             "type": "stale_progress_missing_partition",
             "count": 1,
             "detail": "missing terminal cycles are not exactly partitioned by progress pending/failed lists",
             "terminal_missing_count": len(missing_full),
             "progress_missing_count": len(progress_pending | progress_failed),
-        })
-    expected_window = list(expected_cycles(window_start, window_end, int(spec["cadence_hours"])))
+        }
+        (base_evidence_advisories if recovery_overlay else evidence_blockers).append(
+            stale_partition
+        )
     expected_window_set = set(expected_window)
     last_in_window = {
         cycle: row for cycle, row in terminal["last_by_cycle"].items()
@@ -434,6 +668,7 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
             months[month]["blocked_cycles"] += 1
     return {
         "checkpoint_root": spec["checkpoint_root"],
+        "recovery_checkpoint_root": spec.get("recovery_checkpoint_root"),
         "cadence_hours": spec["cadence_hours"],
         "publication_delay_minutes": spec["publication_delay_minutes"],
         "availability": {"start_utc": iso(observed_start), "end_utc": iso(observed_end)},
@@ -445,6 +680,18 @@ def reconcile_family(family, spec, transfer_entries, window_start, window_end):
         "full_source_duplicate_terminal_rows": terminal["duplicate_jsonl_rows"],
         "full_source_raw_status_counts": terminal["raw_status_counts"],
         "full_source_final_status_counts": terminal["final_status_counts"],
+        "base_terminal_rows": base_terminal["row_count"],
+        "base_unique_terminal_cycles": base_terminal["unique_cycle_count"],
+        "base_final_status_counts": base_terminal["final_status_counts"],
+        "base_evidence_advisories": base_evidence_advisories,
+        "recovery_overlay": {
+            "applied": bool(recovery_overlay),
+            "recovered_cycle_count": len(family_recovery),
+            "remaining_non_ok_count": len(family_remaining),
+            "receipt_sha256": (
+                recovery_overlay["receipt_sha256"] if recovery_overlay else None
+            ),
+        },
         "window_expected_cycles": len(expected_window),
         "window_ok_cycles": sum(1 for row in last_in_window.values() if row["status"] == "ok"),
         "window_allowed_gap_cycles": len(allowed_gaps),
@@ -481,6 +728,7 @@ def build_manifest(config_path, evidence_dir):
     if config.get("unsupported_families", {}).get("rap_grid130_v1") is None:
         raise PreflightError("RAP prohibition missing")
     transfer, transfer_entries, evidence_lock, evidence_lock_sha = verify_transfer_manifest(config, Path(evidence_dir))
+    recovery_overlay = verify_source_recovery_overlay(config)
     canonical_path = ROOT / config["canonical_v6_config"]["path"]
     catalog_path = ROOT / config["station_catalog"]["path"]
     if sha256_file(canonical_path) != config["canonical_v6_config"]["expected_sha256"]:
@@ -504,7 +752,14 @@ def build_manifest(config_path, evidence_dir):
     ends = [station_window(tzs[s], requested_start, requested_end)[1] for s in stations]
     window_start, window_end = min(starts), max(ends)
     sources = {
-        name: reconcile_family(name, spec, transfer_entries, window_start, window_end)
+        name: reconcile_family(
+            name,
+            spec,
+            transfer_entries,
+            window_start,
+            window_end,
+            recovery_overlay,
+        )
         for name, spec in sorted(config["source_families"].items())
     }
     source_blockers = []
@@ -560,6 +815,22 @@ def build_manifest(config_path, evidence_dir):
         "reviewed_evidence_lock_id": evidence_lock["lock_id"],
         "evidence_capture_program_sha256": transfer.get("capture_program_sha256"),
         "evidence_object_count": transfer["object_count"],
+        "source_recovery_overlay": (
+            {
+                key: recovery_overlay[key]
+                for key in (
+                "receipt_sha256",
+                "reviewed_lock_sha256",
+                "receipt_file_sha256",
+                    "gcs_prefix",
+                    "object_count",
+                    "recovered_cycle_count",
+                    "remaining_non_ok_count",
+                )
+            }
+            if recovery_overlay
+            else None
+        ),
         "stations": stations,
         "station_count": len(stations),
         "availability": {

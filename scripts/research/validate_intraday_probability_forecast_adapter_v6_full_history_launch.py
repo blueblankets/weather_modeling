@@ -14,6 +14,7 @@ UTC = timezone.utc
 # An intentionally source-pinned reviewed tuple set.  Updating a local
 # transfer manifest, metadata sidecar, and its hashes cannot update this.
 REVIEWED_EVIDENCE_LOCK_SHA256 = "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
+REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256 = "0c8b9979b9a65940d7700f9cc7b71df38420373e0a16258be399ec1f26c57d6a"
 
 EXPECTED_ROOTS = {
     "hrrr_temp_v1": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-every-cycle-v1/checkpoints/be3897fb5554cab1f31b0c8e35abc31fe2ef076eb9b7aa0626d08d149746bcc7-34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f/hrrr_zarr",
@@ -38,6 +39,11 @@ EXPECTED_DELAYS = {
     "gfs_gdex_v1": 210,
     "gefs_operational_v1": 240,
 }
+EXPECTED_RECOVERY_PREFIX = (
+    "gs://kalshi-weather-research-noaa-native-20260712/"
+    "intraday-data-foundation-v1/source-gap-retries-v1/"
+    "20260825T220316Z-cb51f72"
+)
 
 
 def canon(value):
@@ -177,6 +183,128 @@ def validate_transfer(config, evidence_dir, manifest, errors):
         errors.append("reviewed evidence lock key set mismatch")
 
 
+def validate_recovery_overlay(config, manifest, errors):
+    """Independently validate the exact-cycle recovery receipt and inventories."""
+    contract = config.get("source_recovery_overlay") or {}
+    try:
+        recovery_lock = read_json(ROOT / contract["reviewed_lock_path"])
+        receipt_path = ROOT / contract["receipt_path"]
+        recovered_path = ROOT / contract["recovered_cycles_path"]
+        remaining_path = ROOT / contract["remaining_non_ok_cycles_path"]
+        if sha_file(receipt_path) != contract.get("receipt_file_sha256"):
+            errors.append("recovery receipt file hash mismatch")
+        if sha_file(recovered_path) != contract.get("recovered_cycles_sha256"):
+            errors.append("recovered-cycle inventory hash mismatch")
+        if sha_file(remaining_path) != contract.get("remaining_non_ok_cycles_sha256"):
+            errors.append("remaining-cycle inventory hash mismatch")
+        receipt = read_json(receipt_path)
+        recovered = read_json(recovered_path)
+        remaining = read_json(remaining_path)
+    except Exception as exc:
+        errors.append(f"recovery overlay unreadable: {exc}")
+        return
+    recovery_lock_sha = sha_bytes(canon(recovery_lock))
+    if (
+        recovery_lock_sha != REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256
+        or contract.get("reviewed_lock_sha256")
+        != REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256
+    ):
+        errors.append("reviewed recovery overlay lock hash mismatch")
+    for field in (
+        "gcs_prefix",
+        "receipt_file_sha256",
+        "receipt_canonical_sha256",
+        "recovered_cycles_sha256",
+        "remaining_non_ok_cycles_sha256",
+        "publication_manifest_sha256",
+        "retry_attempts_sha256",
+        "expected_object_count",
+        "expected_recovered_cycle_count",
+        "expected_remaining_non_ok_count",
+    ):
+        if contract.get(field) != recovery_lock.get(field):
+            errors.append(f"recovery overlay reviewed-lock mismatch: {field}")
+    receipt_body = dict(receipt)
+    claimed = receipt_body.pop("receipt_sha256", None)
+    if claimed != sha_bytes(canon(receipt_body)) or claimed != contract.get(
+        "receipt_canonical_sha256"
+    ):
+        errors.append("recovery receipt canonical hash mismatch")
+    if (
+        contract.get("gcs_prefix") != EXPECTED_RECOVERY_PREFIX
+        or receipt.get("gcs_prefix") != EXPECTED_RECOVERY_PREFIX
+        or receipt.get("publication_manifest_sha256")
+        != contract.get("publication_manifest_sha256")
+    ):
+        errors.append("recovery prefix/publication identity mismatch")
+    entries = receipt.get("entries") or []
+    by_path = {}
+    for entry in entries:
+        relative = str(entry.get("relative_path") or "")
+        generation = str(entry.get("generation") or "")
+        expected_uri = f"{EXPECTED_RECOVERY_PREFIX}/{relative}"
+        if (
+            not relative
+            or relative in by_path
+            or not generation.isdigit()
+            or entry.get("object_uri") != expected_uri
+            or entry.get("versioned_gs_uri") != f"{expected_uri}#{generation}"
+        ):
+            errors.append(f"malformed recovery receipt entry: {relative}")
+        by_path[relative] = entry
+    artifact_paths = set()
+    recovered_ids = set()
+    remaining_ids = set()
+    for row in recovered:
+        identity = (row.get("family"), row.get("cycle_utc"))
+        relative = str(row.get("relative_path") or "")
+        entry = by_path.get(relative) or {}
+        if identity in recovered_ids:
+            errors.append(f"duplicate recovered identity: {identity}")
+        recovered_ids.add(identity)
+        artifact_paths.add(relative)
+        if (
+            identity[0] not in EXPECTED_ROOTS
+            or not relative.startswith(f"{identity[0]}/runs/")
+            or entry.get("content_sha256") != row.get("content_sha256")
+            or int(entry.get("size_bytes", -1)) != int(row.get("size_bytes", -2))
+        ):
+            errors.append(f"recovered artifact/receipt mismatch: {identity}")
+    for row in remaining:
+        identity = (row.get("family"), row.get("cycle_utc"))
+        if identity in remaining_ids or identity in recovered_ids:
+            errors.append(f"duplicate/overlapping remaining identity: {identity}")
+        remaining_ids.add(identity)
+    auxiliary = {"publication_manifest.json", "retry_attempts.jsonl", "summary.json"}
+    if set(by_path) != artifact_paths | auxiliary:
+        errors.append("recovery receipt object bijection mismatch")
+    if len(entries) != int(contract.get("expected_object_count", -1)):
+        errors.append("recovery receipt object count mismatch")
+    if len(recovered_ids) != int(contract.get("expected_recovered_cycle_count", -1)):
+        errors.append("recovered cycle count mismatch")
+    if len(remaining_ids) != int(contract.get("expected_remaining_non_ok_count", -1)):
+        errors.append("remaining cycle count mismatch")
+    if (by_path.get("publication_manifest.json") or {}).get(
+        "content_sha256"
+    ) != contract.get("publication_manifest_sha256"):
+        errors.append("recovery publication manifest hash mismatch")
+    if (by_path.get("retry_attempts.jsonl") or {}).get(
+        "content_sha256"
+    ) != contract.get("retry_attempts_sha256"):
+        errors.append("recovery attempts hash mismatch")
+    expected_manifest_overlay = {
+        "receipt_sha256": claimed,
+        "reviewed_lock_sha256": recovery_lock_sha,
+        "receipt_file_sha256": contract.get("receipt_file_sha256"),
+        "gcs_prefix": EXPECTED_RECOVERY_PREFIX,
+        "object_count": len(entries),
+        "recovered_cycle_count": len(recovered_ids),
+        "remaining_non_ok_count": len(remaining_ids),
+    }
+    if manifest.get("source_recovery_overlay") != expected_manifest_overlay:
+        errors.append("launch manifest recovery overlay mismatch")
+
+
 def validate(config_path, manifest_path, evidence_dir=None, bundle_manifest_path=None):
     errors = []
     try:
@@ -198,6 +326,8 @@ def validate(config_path, manifest_path, evidence_dir=None, bundle_manifest_path
         spec = (config.get("source_families") or {}).get(family) or {}
         if spec.get("checkpoint_root") != root:
             errors.append(f"external checkpoint root mismatch: {family}")
+        if spec.get("recovery_checkpoint_root") != f"{EXPECTED_RECOVERY_PREFIX}/{family}":
+            errors.append(f"recovery checkpoint root mismatch: {family}")
         if spec.get("progress_object") != EXPECTED_OBJECTS[family]["progress"]:
             errors.append(f"progress object mismatch: {family}")
         if spec.get("terminal_object") != EXPECTED_OBJECTS[family]["terminal"]:
@@ -241,12 +371,15 @@ def validate(config_path, manifest_path, evidence_dir=None, bundle_manifest_path
         validate_transfer(config, Path(evidence_dir), manifest, errors)
     else:
         errors.append("evidence-dir is required for launch-package validation")
+    validate_recovery_overlay(config, manifest, errors)
     for family, item in (manifest.get("source_families") or {}).items():
         if family not in EXPECTED_ROOTS:
             errors.append(f"unknown manifest source family: {family}")
             continue
         if item.get("checkpoint_root") != EXPECTED_ROOTS[family]:
             errors.append(f"manifest source root mismatch: {family}")
+        if item.get("recovery_checkpoint_root") != f"{EXPECTED_RECOVERY_PREFIX}/{family}":
+            errors.append(f"manifest recovery root mismatch: {family}")
         for role in ("progress_evidence", "terminal_evidence"):
             ev = item.get(role) or {}
             if ev.get("object_uri") != EXPECTED_ROOTS[family] + "/" + EXPECTED_OBJECTS[family]["progress" if role == "progress_evidence" else "terminal"]:

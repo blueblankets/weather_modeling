@@ -235,6 +235,22 @@ def build_runtime_config(package, config, canonical, raw_root, work):
             raise RunnerError(f"{family}: checkpoint URI not under raw mount root")
         relative = uri.split("/intraday-data-foundation-v1/", 1)[1]
         canonical["source_roots"][family]["root_relative"] = relative
+        overlay_uri = item.get("recovery_checkpoint_root")
+        overlay_relatives = []
+        if overlay_uri:
+            if "/intraday-data-foundation-v1/" not in overlay_uri:
+                raise RunnerError(f"{family}: recovery URI not under raw mount root")
+            overlay_relatives.append(
+                overlay_uri.split("/intraday-data-foundation-v1/", 1)[1]
+            )
+        canonical["source_roots"][family]["overlay_root_relatives"] = overlay_relatives
+        # Canonical and recovery checkpoint layouts both use runs/YYYY/MM/DD.
+        # Keep each monthly metadata scan bounded to the requested days.
+        canonical["source_roots"][family]["source_partitioning"] = {
+            "layout": "partitioned",
+            "runs_subdir": "runs",
+            "granularity": "day",
+        }
     derived = work / "v6_pinned_runtime_config.json"
     write_json(derived, canonical)
     return derived

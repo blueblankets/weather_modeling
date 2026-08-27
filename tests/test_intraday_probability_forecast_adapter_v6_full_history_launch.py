@@ -58,7 +58,9 @@ def cycles(start, end, cadence, inclusive=True):
 
 def small_config(tmp_path):
     cfg = read_json(CONFIG)
+    cfg.pop("source_recovery_overlay", None)
     for family, spec in cfg["source_families"].items():
+        spec.pop("recovery_checkpoint_root", None)
         if spec["cadence_hours"] == 1:
             spec["history_start_utc"] = "2026-06-15T00:00:00Z"
             spec["history_end_utc"] = "2026-06-16T18:00:00Z"
@@ -177,6 +179,8 @@ def run_preflight(tmp_path, cfg_path, evidence):
 
 
 def valid_launch_manifest(tmp_path, evidence):
+    production_config = read_json(CONFIG)
+    recovery_contract = production_config["source_recovery_overlay"]
     manifest = {
         "schema_version": 2,
         "package_id": "intraday_probability_forecast_adapter_v6_full_history_launch",
@@ -195,6 +199,15 @@ def valid_launch_manifest(tmp_path, evidence):
         "station_catalog_sha256": sha_file(ROOT / "configs/intraday_data_foundation_v1_stations.txt"),
         "evidence_transfer_manifest_sha256": read_json(evidence / "transfer_manifest.json")["manifest_sha256"],
         "reviewed_evidence_lock_sha256": sha_file(os.environ["V6_TEST_EVIDENCE_LOCK"]),
+        "source_recovery_overlay": {
+            "receipt_sha256": recovery_contract["receipt_canonical_sha256"],
+            "reviewed_lock_sha256": recovery_contract["reviewed_lock_sha256"],
+            "receipt_file_sha256": recovery_contract["receipt_file_sha256"],
+            "gcs_prefix": recovery_contract["gcs_prefix"],
+            "object_count": recovery_contract["expected_object_count"],
+            "recovered_cycle_count": recovery_contract["expected_recovered_cycle_count"],
+            "remaining_non_ok_count": recovery_contract["expected_remaining_non_ok_count"],
+        },
         "stations": read_json(CONFIG)["station_catalog"]["stations"],
         "availability": {
             "local_start_date": "2018-07-13",
@@ -214,6 +227,7 @@ def valid_launch_manifest(tmp_path, evidence):
     for family, spec in cfg["source_families"].items():
         manifest["source_families"][family] = {
             "checkpoint_root": spec["checkpoint_root"],
+            "recovery_checkpoint_root": spec["recovery_checkpoint_root"],
             "cadence_hours": spec["cadence_hours"],
             "progress_evidence": {
                 "object_uri": by_key[(family, "progress")]["object_uri"],

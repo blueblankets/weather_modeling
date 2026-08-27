@@ -112,6 +112,7 @@ def source_identity(config):
     for key, cfg in config["source_roots"].items():
         out[key] = {
             "root_relative": cfg["root_relative"],
+            "overlay_root_relatives": list(cfg.get("overlay_root_relatives", [])),
             "collection_id": cfg["collection_id"],
             "model_key": cfg["model_key"],
             "canonical_model": cfg["canonical_model"],
@@ -120,6 +121,29 @@ def source_identity(config):
             "availability": cfg.get("availability", {}),
         }
     return out
+
+
+def source_relative_roots(cfg_src):
+    """Return ordered base + recovery roots after strict path validation."""
+    values = [
+        cfg_src.get("root_relative"),
+        *cfg_src.get("overlay_root_relatives", []),
+    ]
+    roots = []
+    for value in values:
+        if not isinstance(value, str) or not value.strip():
+            raise V6BuildError("source root must be a non-empty relative path")
+        normalized = value.replace("\\", "/").strip("/")
+        if (
+            not normalized
+            or value.startswith(("/", "\\"))
+            or ".." in normalized.split("/")
+        ):
+            raise V6BuildError(f"unsafe source root: {value!r}")
+        if normalized in roots:
+            raise V6BuildError(f"duplicate source root: {normalized}")
+        roots.append(normalized)
+    return roots
 
 
 def resolve_catalog_path(config, cfg_path):
@@ -214,10 +238,10 @@ def build_inventory(config, raw_root, stations, stations_tz,
     # fail-closed RAP check
     for key, cfg_src in config["source_roots"].items():
         if cfg_src["payload_kind"] == "rap":
-            root_dir = raw_root / cfg_src["root_relative"]
-            if root_dir.exists():
+            root_dirs = [raw_root / rel for rel in source_relative_roots(cfg_src)]
+            if any(root_dir.exists() for root_dir in root_dirs):
                 raise V6BuildError(
-                    f"RAP root supplied at {root_dir} but RAP Grid-130 reader "
+                    f"RAP root supplied at {root_dirs} but RAP Grid-130 reader "
                     f"is unsupported/deferred in V6; refusing to run.")
 
     # Precompute per-family station UTC intervals (validates availability era)
@@ -239,37 +263,55 @@ def build_inventory(config, raw_root, stations, stations_tz,
     for key, cfg_src in config["source_roots"].items():
         if cfg_src["payload_kind"] not in PAYLOAD_BUILDERS:
             continue
-        root_dir = raw_root / cfg_src["root_relative"]
-        if not root_dir.is_dir():
+        relative_roots = source_relative_roots(cfg_src)
+        present_roots = [
+            (relative, raw_root / relative)
+            for relative in relative_roots
+            if (raw_root / relative).is_dir()
+        ]
+        if not present_roots:
             if cfg_src.get("required", False):
-                required_root_absent.append(cfg_src["root_relative"])
+                required_root_absent.append(" | ".join(relative_roots))
             continue
         intervals = intervals_by_family[key]
         union_s, union_e = family_union_interval(intervals)
+        root_stats = {}
         try:
-            artifacts = _scan_family_artifacts(
-                config, key, cfg_src, root_dir, union_s, union_e,
-                partition_stats, raw_root)
-            for ap, raw_rel in artifacts:
-                repo_rel = _repo_relative(ap, raw_rel)
-                cycle = cycle_from_filename(ap)
-                if cycle is None:
-                    raise V6BuildError(
-                        f"cannot determine cycle from artifact path: {key} {raw_rel}")
-                if not (union_s is not None and cycle_in_window(cycle, union_s, union_e)
-                        and any(us <= parse_ts(cycle) < ue for _, us, ue in intervals)):
-                    # out-of-window (not in scope for any station this request)
-                    excluded_out_of_window += 1
-                    lineage_writer.write(_lineage(
-                        key, raw_rel, str(ap), ap.stat().st_size, 0, cycle,
-                        "skipped_out_of_window",
-                        "artifact cycle outside requested date window"))
-                    continue
-                month = cycle[:7]
-                inventory.add(key, month, raw_rel, repo_rel, ap, cycle)
-                # lineage record streams; the inventory row is the path ledger.
+            for root_relative, root_dir in present_roots:
+                one_root_stats = {}
+                artifacts = _scan_family_artifacts(
+                    config, key, cfg_src, root_dir, union_s, union_e,
+                    one_root_stats, raw_root)
+                for ap, raw_rel in artifacts:
+                    repo_rel = _repo_relative(ap, raw_rel)
+                    cycle = cycle_from_filename(ap)
+                    if cycle is None:
+                        raise V6BuildError(
+                            f"cannot determine cycle from artifact path: {key} {raw_rel}")
+                    if not (union_s is not None and cycle_in_window(cycle, union_s, union_e)
+                            and any(us <= parse_ts(cycle) < ue for _, us, ue in intervals)):
+                        # out-of-window (not in scope for any station this request)
+                        excluded_out_of_window += 1
+                        lineage_writer.write(_lineage(
+                            key, raw_rel, str(ap), ap.stat().st_size, 0, cycle,
+                            "skipped_out_of_window",
+                            "artifact cycle outside requested date window"))
+                        continue
+                    month = cycle[:7]
+                    inventory.add(key, month, raw_rel, repo_rel, ap, cycle)
+                    # lineage record streams; the inventory row is the path ledger.
+                root_stats[root_relative] = one_root_stats.get(key, {})
         except PartitionConfigError as e:
             raise V6BuildError(str(e))
+        if len(relative_roots) == 1:
+            # Preserve the established coverage-manifest shape when no overlay
+            # is configured; overlay runs record each scanned root explicitly.
+            partition_stats[key] = root_stats.get(relative_roots[0], {})
+        else:
+            partition_stats[key] = {
+                "ordered_roots": relative_roots,
+                "roots": root_stats,
+            }
     if required_root_absent:
         raise V6BuildError(
             f"Required source root(s) missing: {sorted(required_root_absent)}")

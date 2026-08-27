@@ -423,6 +423,9 @@ def validate_lineage(output, cfg_path, errors):
                 "root_relative", "collection_id", "model_key",
                 "canonical_model", "required", "payload_kind", "availability")
         }
+        expected_identity[family]["overlay_root_relatives"] = list(
+            src.get("overlay_root_relatives", [])
+        )
     if cov.get("source_identity") != expected_identity:
         errors.append("source_identity does not equal configured identity")
     if object_sha256(expected_identity) != lin.get(

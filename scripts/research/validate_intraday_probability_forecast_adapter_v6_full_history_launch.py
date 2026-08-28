@@ -276,6 +276,81 @@ def validate_recovery_overlay(config, manifest, errors):
             errors.append(f"duplicate/overlapping remaining identity: {identity}")
         remaining_ids.add(identity)
     auxiliary = {"publication_manifest.json", "retry_attempts.jsonl", "summary.json"}
+    gap_contract = contract.get("terminal_gap_evidence") or {}
+    terminal_gap_ids = set()
+    if gap_contract:
+        try:
+            gap_path = ROOT / gap_contract["repo_path"]
+            gap_doc = read_json(gap_path)
+            gap_relative = gap_contract["receipt_relative_path"]
+            gap_entry = by_path.get(gap_relative) or {}
+            audit_program = ROOT / gap_contract["audit_program_path"]
+            if (
+                sha_file(gap_path) != gap_contract.get("expected_sha256")
+                or gap_entry.get("content_sha256")
+                != gap_contract.get("expected_sha256")
+                or gap_doc.get("schema_version") != 2
+                or gap_doc.get("package_id")
+                != "intraday_probability_terminal_source_gaps_v2"
+                or gap_doc.get("review_required_count") != 0
+                or gap_doc.get("review_required") not in ([], None)
+                or sha_file(audit_program)
+                != gap_doc.get("audit_program_sha256")
+            ):
+                errors.append("terminal gap evidence contract mismatch")
+            expected_lineages = (
+                gap_contract.get("expected_lineage_by_family") or {}
+            )
+            for row in gap_doc.get("cycles", []):
+                identity = (row.get("family"), row.get("cycle_utc"))
+                if (
+                    identity in terminal_gap_ids
+                    or identity not in remaining_ids
+                    or row.get("disposition")
+                    != "accepted_terminal_source_gap"
+                    or row.get("reviewed_lineage")
+                    != expected_lineages.get(identity[0])
+                ):
+                    errors.append(f"terminal gap identity mismatch: {identity}")
+                checks = row.get("source_checks") or {}
+                if str(identity[0]).startswith("hrrr_"):
+                    probe = checks.get("reviewed_zarr_probe") or {}
+                    missing = checks.get("exact_missing_native_objects")
+                    if (
+                        probe.get("available") is not False
+                        or probe.get("response_status") not in (404, 410)
+                        or not isinstance(missing, list)
+                        or len(missing) != 2
+                        or any(
+                            item.get("response_status") not in (404, 410)
+                            for item in missing
+                        )
+                    ):
+                        errors.append(f"terminal HRRR proof invalid: {identity}")
+                elif identity[0] == "gefs_operational_v1":
+                    exact = checks.get("noaa_aws_exact_index") or {}
+                    ncei = checks.get("noaa_ncei_exact_day_catalog") or {}
+                    if (
+                        ncei.get("response_status") != 200
+                        or ncei.get("key_count") != 0
+                        or exact.get("response_status")
+                        not in (200, 206, 404, 410)
+                    ):
+                        errors.append(f"terminal GEFS proof invalid: {identity}")
+                else:
+                    errors.append(f"terminal gap family unsupported: {identity}")
+                terminal_gap_ids.add(identity)
+            if terminal_gap_ids != remaining_ids:
+                errors.append("terminal gaps do not exactly cover remaining inventory")
+            claimed = gap_doc.get("accepted_counts_by_family") or {}
+            observed = {}
+            for family, _ in terminal_gap_ids:
+                observed[family] = observed.get(family, 0) + 1
+            if claimed != observed:
+                errors.append("terminal gap accepted counts mismatch")
+            auxiliary.add(gap_relative)
+        except Exception as exc:
+            errors.append(f"terminal gap evidence unreadable: {exc}")
     if set(by_path) != artifact_paths | auxiliary:
         errors.append("recovery receipt object bijection mismatch")
     if len(entries) != int(contract.get("expected_object_count", -1)):
@@ -300,6 +375,8 @@ def validate_recovery_overlay(config, manifest, errors):
         "object_count": len(entries),
         "recovered_cycle_count": len(recovered_ids),
         "remaining_non_ok_count": len(remaining_ids),
+        "terminal_gap_evidence_sha256": gap_contract.get("expected_sha256"),
+        "accepted_terminal_gap_count": len(terminal_gap_ids),
     }
     if manifest.get("source_recovery_overlay") != expected_manifest_overlay:
         errors.append("launch manifest recovery overlay mismatch")

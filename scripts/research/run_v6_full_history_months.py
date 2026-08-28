@@ -229,6 +229,44 @@ def build_runtime_config(package, config, canonical, raw_root, work):
         canonical = json.loads(json.dumps(canonical))
         canonical["source_roots"].pop("rap_grid130_v1")
     canonical["gap_evidence"] = {}
+    gap_contract = (
+        (config.get("source_recovery_overlay") or {}).get(
+            "terminal_gap_evidence"
+        )
+        or {}
+    )
+    if gap_contract:
+        relative = str(gap_contract.get("raw_root_relative_path") or "")
+        relative_path = Path(relative)
+        expected_sha = str(gap_contract.get("expected_sha256") or "")
+        lineages = gap_contract.get("expected_lineage_by_family") or {}
+        if (
+            not relative
+            or relative_path.is_absolute()
+            or ".." in relative_path.parts
+            or len(expected_sha) != 64
+            or not isinstance(lineages, dict)
+            or not lineages
+        ):
+            raise RunnerError("terminal gap evidence contract is malformed")
+        mounted_evidence = raw_root.joinpath(*relative.split("/"))
+        if (
+            not mounted_evidence.is_file()
+            or sha_file(mounted_evidence) != expected_sha
+        ):
+            raise RunnerError("terminal gap evidence is absent or hash-drifted")
+        for family, lineage in sorted(lineages.items()):
+            if family not in canonical.get("source_roots", {}) or not isinstance(
+                lineage, dict
+            ):
+                raise RunnerError("terminal gap evidence family is invalid")
+            canonical["gap_evidence"][family] = {
+                "path": relative,
+                "type": "source_retry_terminal_dispositions_v2",
+                "expected_sha256": expected_sha,
+                "family_key": family,
+                "expected_lineage": lineage,
+            }
     for family, item in config["source_families"].items():
         uri = item["checkpoint_root"]
         if "/intraday-data-foundation-v1/" not in uri:

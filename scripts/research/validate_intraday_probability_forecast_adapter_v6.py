@@ -280,6 +280,9 @@ def validate_gap_evidence_independent(config, raw_root, errors):
             elif evidence_type == "terminal_gap_inventory":
                 cycles = _validate_terminal_gap_doc(
                     family, entry, obj, errors)
+            elif evidence_type == "source_retry_terminal_dispositions_v2":
+                cycles = _validate_source_retry_gap_doc(
+                    family, entry, obj, errors)
             else:
                 errors.append(
                     f"unsupported independent gap evidence type {evidence_type}")
@@ -369,6 +372,74 @@ def _validate_terminal_gap_doc(family, entry, obj, errors):
     if failed and sum(v for v in grouped.values() if isinstance(v, int)) < len(failed):
         raise ValueError("terminal gaps lack non-success status accounting")
     return failed
+
+
+def _validate_source_retry_gap_doc(family, entry, obj, errors):
+    if (obj.get("schema_version") != 2 or
+            obj.get("package_id") !=
+            "intraday_probability_terminal_source_gaps_v2"):
+        raise ValueError("source retry gap schema/package mismatch")
+    if (obj.get("accepted_disposition") !=
+            "accepted_terminal_source_gap" or
+            obj.get("review_required_count") != 0 or
+            obj.get("review_required") not in ([], None)):
+        raise ValueError("source retry gap evidence has unresolved reviews")
+    expected_lineage = entry.get("expected_lineage") or {}
+    if not expected_lineage:
+        raise ValueError("source retry gap lineage is not bound")
+    seen = set()
+    accepted = set()
+    counts = {}
+    for row in obj.get("cycles", []):
+        identity = (row.get("family"), row.get("cycle_utc"))
+        if identity in seen:
+            raise ValueError("source retry gap duplicate identity")
+        seen.add(identity)
+        row_family, cycle = identity
+        counts[row_family] = counts.get(row_family, 0) + 1
+        if row.get("disposition") != "accepted_terminal_source_gap":
+            raise ValueError("source retry gap includes non-accepted row")
+        if any(not is_sha256(row.get(key)) for key in (
+                "retry_job_sha256", "reviewed_evidence_content_sha256",
+                "reviewed_terminal_row_sha256")):
+            raise ValueError("source retry gap identity hash invalid")
+        parse_iso_utc_strict(str(cycle))
+        if row_family != family:
+            continue
+        if row.get("reviewed_lineage") != expected_lineage:
+            raise ValueError("source retry gap lineage mismatch")
+        checks = row.get("source_checks") or {}
+        if family.startswith("hrrr_"):
+            probe = checks.get("reviewed_zarr_probe") or {}
+            terminal = checks.get("retry_terminal_binding") or {}
+            missing = checks.get("exact_missing_native_objects")
+            if (probe.get("available") is not False or
+                    probe.get("response_status") not in (404, 410) or
+                    terminal.get("status") == "ok" or
+                    terminal.get("source_recovery_method") not in {
+                        "noaa_hrrr_aws_indexed_grib_range_v3",
+                        "noaa_hrrr_aws_gcs_indexed_grib_range_v4",
+                    } or not isinstance(missing, list) or len(missing) != 2 or
+                    any(item.get("response_status") not in (404, 410)
+                        for item in missing)):
+                raise ValueError("source retry HRRR proof invalid")
+        elif family == "gefs_operational_v1":
+            exact = checks.get("noaa_aws_exact_index") or {}
+            ncei = checks.get("noaa_ncei_exact_day_catalog") or {}
+            if (ncei.get("response_status") != 200 or
+                    ncei.get("key_count") != 0 or
+                    exact.get("response_status") not in (200, 206, 404, 410)):
+                raise ValueError("source retry GEFS proof invalid")
+            if (exact.get("response_status") in (200, 206) and
+                    not checks.get("tmp_2m_index_lines")):
+                raise ValueError("source retry GEFS corrupt-index proof invalid")
+        else:
+            raise ValueError("source retry gap family unsupported")
+        accepted.add(str(cycle))
+    claimed = obj.get("accepted_counts_by_family") or {}
+    if claimed != counts or claimed.get(family) != len(accepted):
+        raise ValueError("source retry gap count mismatch")
+    return accepted
 
 
 # ---------------------------------------------------------------------------

@@ -207,6 +207,8 @@ def valid_launch_manifest(tmp_path, evidence):
             "object_count": recovery_contract["expected_object_count"],
             "recovered_cycle_count": recovery_contract["expected_recovered_cycle_count"],
             "remaining_non_ok_count": recovery_contract["expected_remaining_non_ok_count"],
+            "terminal_gap_evidence_sha256": None,
+            "accepted_terminal_gap_count": 0,
         },
         "stations": read_json(CONFIG)["station_catalog"]["stations"],
         "availability": {

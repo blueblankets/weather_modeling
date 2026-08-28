@@ -316,7 +316,109 @@ def _parse_terminal_gap_inventory(config, source_roots, obj, fam, entry,
 _PARSERS = {
     "immutable_transfer_manifest": _parse_immutable_transfer_manifest,
     "terminal_gap_inventory": _parse_terminal_gap_inventory,
+    "source_retry_terminal_dispositions_v2": (
+        lambda **kwargs: _parse_source_retry_terminal_dispositions_v2(**kwargs)
+    ),
 }
+
+
+def _parse_source_retry_terminal_dispositions_v2(
+        config, source_roots, obj, fam, entry, path_rel, sha, raw_root):
+    if (obj.get("schema_version") != 2 or
+            obj.get("package_id") !=
+            "intraday_probability_terminal_source_gaps_v2"):
+        raise GapProvenError(
+            f"source retry gap evidence {path_rel}: schema/package mismatch")
+    fk = _family_key_of(entry, fam)
+    if fk != fam or fk not in source_roots:
+        raise GapProvenError(
+            f"source retry gap evidence {path_rel}: family binding mismatch")
+    if (obj.get("accepted_disposition") !=
+            "accepted_terminal_source_gap" or
+            obj.get("review_required_count") != 0 or
+            obj.get("review_required") not in ([], None)):
+        raise GapProvenError(
+            f"source retry gap evidence {path_rel}: unresolved review rows")
+    expected_lineage = entry.get("expected_lineage") or {}
+    if not expected_lineage or any(
+            not value for value in expected_lineage.values()):
+        raise GapProvenError(
+            f"source retry gap evidence {path_rel}: lineage is not bound")
+    rows = obj.get("cycles")
+    if not isinstance(rows, list):
+        raise GapProvenError(
+            f"source retry gap evidence {path_rel}: cycles is not a list")
+    seen = set()
+    accepted = set()
+    counts = {}
+    for row in rows:
+        identity = (row.get("family"), row.get("cycle_utc"))
+        if identity in seen:
+            raise GapProvenError(
+                f"source retry gap evidence {path_rel}: duplicate {identity}")
+        seen.add(identity)
+        family, cycle = identity
+        counts[family] = counts.get(family, 0) + 1
+        if row.get("disposition") != "accepted_terminal_source_gap":
+            raise GapProvenError(
+                f"source retry gap evidence {path_rel}: non-accepted row")
+        for key in ("retry_job_sha256", "reviewed_evidence_content_sha256",
+                    "reviewed_terminal_row_sha256"):
+            if not _is_sha256(str(row.get(key) or "")):
+                raise GapProvenError(
+                    f"source retry gap evidence {path_rel}: invalid {key}")
+        generation = str(row.get("reviewed_evidence_generation") or "")
+        if not generation.isdigit():
+            raise GapProvenError(
+                f"source retry gap evidence {path_rel}: invalid generation")
+        try:
+            parse_iso_utc_strict(str(cycle))
+        except ValueError as exc:
+            raise GapProvenError(
+                f"source retry gap evidence {path_rel}: invalid cycle") from exc
+        if family != fam:
+            continue
+        if row.get("reviewed_lineage") != expected_lineage:
+            raise GapProvenError(
+                f"source retry gap evidence {path_rel}: lineage mismatch")
+        checks = row.get("source_checks") or {}
+        if family.startswith("hrrr_"):
+            probe = checks.get("reviewed_zarr_probe") or {}
+            terminal = checks.get("retry_terminal_binding") or {}
+            missing = checks.get("exact_missing_native_objects")
+            if (probe.get("available") is not False or
+                    probe.get("response_status") not in (404, 410) or
+                    terminal.get("status") == "ok" or
+                    terminal.get("source_recovery_method") not in {
+                        "noaa_hrrr_aws_indexed_grib_range_v3",
+                        "noaa_hrrr_aws_gcs_indexed_grib_range_v4",
+                    } or not isinstance(missing, list) or len(missing) != 2 or
+                    any(item.get("response_status") not in (404, 410)
+                        for item in missing)):
+                raise GapProvenError(
+                    f"source retry gap evidence {path_rel}: invalid HRRR proof")
+        elif family == "gefs_operational_v1":
+            exact = checks.get("noaa_aws_exact_index") or {}
+            ncei = checks.get("noaa_ncei_exact_day_catalog") or {}
+            if (ncei.get("response_status") != 200 or
+                    ncei.get("key_count") != 0 or
+                    exact.get("response_status") not in (200, 206, 404, 410)):
+                raise GapProvenError(
+                    f"source retry gap evidence {path_rel}: invalid GEFS proof")
+            if exact.get("response_status") in (200, 206) and not checks.get(
+                    "tmp_2m_index_lines"):
+                raise GapProvenError(
+                    f"source retry gap evidence {path_rel}: corrupt GEFS "
+                    "index proof lacks exact lines")
+        else:
+            raise GapProvenError(
+                f"source retry gap evidence {path_rel}: unsupported family")
+        accepted.add(str(cycle))
+    claimed = obj.get("accepted_counts_by_family") or {}
+    if claimed != counts or claimed.get(fam) != len(accepted):
+        raise GapProvenError(
+            f"source retry gap evidence {path_rel}: count mismatch")
+    return accepted
 
 
 def _inside_window(cycle, ws, we):

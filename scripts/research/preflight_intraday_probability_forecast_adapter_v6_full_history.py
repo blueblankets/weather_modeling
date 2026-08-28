@@ -347,7 +347,92 @@ def verify_source_recovery_overlay(config):
         if cycle in recovered_by_family[family]:
             raise PreflightError(f"cycle is both recovered and remaining: {family} {cycle}")
         remaining_by_family[family][cycle] = row
+    terminal_gap_by_family = {
+        family: {} for family in config["source_families"]
+    }
     auxiliary = {"publication_manifest.json", "retry_attempts.jsonl", "summary.json"}
+    gap_contract = contract.get("terminal_gap_evidence") or {}
+    if gap_contract:
+        gap_doc = _locked_repo_json(
+            gap_contract.get("repo_path"), gap_contract.get("expected_sha256")
+        )
+        gap_relative = str(gap_contract.get("receipt_relative_path") or "")
+        gap_entry = receipt_by_path.get(gap_relative)
+        audit_program = ROOT / str(gap_contract.get("audit_program_path") or "")
+        if (
+            gap_doc.get("schema_version") != 2
+            or gap_doc.get("package_id")
+            != "intraday_probability_terminal_source_gaps_v2"
+            or gap_doc.get("review_required_count") != 0
+            or gap_doc.get("review_required") not in ([], None)
+            or not gap_entry
+            or gap_entry.get("content_sha256")
+            != gap_contract.get("expected_sha256")
+            or not audit_program.is_file()
+            or sha256_file(audit_program)
+            != gap_doc.get("audit_program_sha256")
+        ):
+            raise PreflightError("terminal gap evidence contract mismatch")
+        expected_lineages = gap_contract.get("expected_lineage_by_family") or {}
+        for row in gap_doc.get("cycles", []):
+            family, cycle = row.get("family"), iso(parse_utc(row.get("cycle_utc")))
+            if (
+                family not in terminal_gap_by_family
+                or cycle in terminal_gap_by_family[family]
+                or row.get("disposition") != "accepted_terminal_source_gap"
+                or row.get("reviewed_lineage") != expected_lineages.get(family)
+            ):
+                raise PreflightError("terminal gap evidence row identity mismatch")
+            remaining_row = remaining_by_family[family].get(cycle)
+            if (
+                not remaining_row
+                or remaining_row.get("retry_job_sha256")
+                != row.get("retry_job_sha256")
+            ):
+                raise PreflightError("terminal gap is not exact to remaining inventory")
+            checks = row.get("source_checks") or {}
+            if family.startswith("hrrr_"):
+                probe = checks.get("reviewed_zarr_probe") or {}
+                missing = checks.get("exact_missing_native_objects")
+                if (
+                    probe.get("available") is not False
+                    or probe.get("response_status") not in (404, 410)
+                    or not isinstance(missing, list)
+                    or len(missing) != 2
+                    or any(
+                        item.get("response_status") not in (404, 410)
+                        for item in missing
+                    )
+                ):
+                    raise PreflightError("terminal HRRR gap proof is invalid")
+            elif family == "gefs_operational_v1":
+                exact = checks.get("noaa_aws_exact_index") or {}
+                ncei = checks.get("noaa_ncei_exact_day_catalog") or {}
+                if (
+                    ncei.get("response_status") != 200
+                    or ncei.get("key_count") != 0
+                    or exact.get("response_status") not in (200, 206, 404, 410)
+                ):
+                    raise PreflightError("terminal GEFS gap proof is invalid")
+            else:
+                raise PreflightError("terminal gap family is unsupported")
+            terminal_gap_by_family[family][cycle] = row
+        claimed_counts = gap_doc.get("accepted_counts_by_family") or {}
+        observed_counts = {
+            family: len(rows)
+            for family, rows in terminal_gap_by_family.items()
+            if rows
+        }
+        if claimed_counts != observed_counts:
+            raise PreflightError("terminal gap evidence count mismatch")
+        for family in remaining_by_family:
+            if set(terminal_gap_by_family[family]) != set(
+                remaining_by_family[family]
+            ):
+                raise PreflightError(
+                    f"{family}: terminal gaps do not exactly cover remaining cycles"
+                )
+        auxiliary.add(gap_relative)
     if set(receipt_by_path) != artifact_paths | auxiliary:
         raise PreflightError("recovery receipt/artifact object bijection failed")
     if (
@@ -372,8 +457,13 @@ def verify_source_recovery_overlay(config):
         "object_count": len(entries),
         "recovered_cycle_count": len(recovered),
         "remaining_non_ok_count": len(remaining),
+        "terminal_gap_evidence_sha256": gap_contract.get("expected_sha256"),
+        "accepted_terminal_gap_count": sum(
+            len(rows) for rows in terminal_gap_by_family.values()
+        ),
         "recovered_by_family": recovered_by_family,
         "remaining_by_family": remaining_by_family,
+        "terminal_gap_by_family": terminal_gap_by_family,
     }
 
 
@@ -484,9 +574,11 @@ def reconcile_family(
     base_evidence_advisories = []
     family_recovery = {}
     family_remaining = {}
+    family_terminal_gaps = {}
     if recovery_overlay:
         family_recovery = recovery_overlay["recovered_by_family"][family]
         family_remaining = recovery_overlay["remaining_by_family"][family]
+        family_terminal_gaps = recovery_overlay["terminal_gap_by_family"][family]
         expected_full_set = set(expected_full)
         expected_window_set = set(expected_window)
         base_non_ok = {
@@ -613,15 +705,21 @@ def reconcile_family(
     pending_in_window = progress_pending & expected_window_set
     failed_in_window = progress_failed & expected_window_set
     allowed_gap_statuses = set(spec.get("allowed_terminal_gap_statuses", []))
+    if allowed_gap_statuses:
+        raise PreflightError(
+            f"{family}: broad terminal gap status allowlists are prohibited"
+        )
+    exact_gap_cycles = set(family_terminal_gaps) & expected_window_set
     non_ok = {
         cycle: row for cycle, row in last_in_window.items()
-        if row["status"] != "ok" and row["status"] not in allowed_gap_statuses
+        if row["status"] != "ok" and cycle not in exact_gap_cycles
     }
     allowed_gaps = {
-        cycle: row for cycle, row in last_in_window.items()
-        if row["status"] in allowed_gap_statuses
+        cycle: family_terminal_gaps[cycle] for cycle in exact_gap_cycles
     }
-    unproved_missing = sorted(expected_window_set - set(last_in_window))
+    unproved_missing = sorted(
+        expected_window_set - set(last_in_window) - exact_gap_cycles
+    )
     final_non_ok_cycles = set(non_ok)
     # Unique cycle categories are intentionally mutually exclusive.
     blocked_cycles = set(unproved_missing) | final_non_ok_cycles
@@ -662,7 +760,7 @@ def reconcile_family(
         row = last_in_window.get(cycle)
         if row and row["status"] == "ok":
             months[month]["ok_cycles"] += 1
-        elif row and row["status"] in allowed_gap_statuses:
+        elif cycle in exact_gap_cycles:
             months[month]["allowed_gap_cycles"] += 1
         else:
             months[month]["blocked_cycles"] += 1
@@ -826,6 +924,8 @@ def build_manifest(config_path, evidence_dir):
                     "object_count",
                     "recovered_cycle_count",
                     "remaining_non_ok_count",
+                    "terminal_gap_evidence_sha256",
+                    "accepted_terminal_gap_count",
                 )
             }
             if recovery_overlay

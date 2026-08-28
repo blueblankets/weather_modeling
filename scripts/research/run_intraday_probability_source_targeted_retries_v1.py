@@ -512,7 +512,11 @@ def run(
         prior = {
             identity: row
             for identity, row in prior.items()
-            if (row.get("collector_terminal") or {}).get("missing_reason")
+            if not (
+                identity[0].startswith("hrrr_")
+                and row.get("outcome") == "source_still_unavailable"
+            )
+            and (row.get("collector_terminal") or {}).get("missing_reason")
             not in recoverable_reasons
             and not (
                 (row.get("collector_terminal") or {}).get(
@@ -580,7 +584,16 @@ def run(
         job = job_by_identity[identity]
         key = probe_key(spec)
         probe = probes.get(key)
-        if key is not None and not probe["available"]:
+        native_hrrr_fallback = (
+            hrrr_grib_fallback
+            and job["family"].startswith("hrrr_")
+            and not probe_only
+        )
+        if (
+            key is not None
+            and not probe["available"]
+            and not native_hrrr_fallback
+        ):
             outcome = (
                 "source_still_unavailable"
                 if probe["response_status"] in (404, 410)

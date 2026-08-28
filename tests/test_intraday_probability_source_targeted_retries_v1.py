@@ -167,3 +167,54 @@ def test_available_probe_collects_only_listed_job_and_resume_skips_it(
     assert collected == [(family, cycle)]
     assert first["successful_retry_count"] == 1
     assert second["successful_retry_count"] == 1
+
+
+def test_hrrr_grib_fallback_collects_when_reviewed_zarr_probe_is_404(
+    tmp_path, monkeypatch
+):
+    cycle = "2020-01-01T00:00:00Z"
+    family = "hrrr_temp_v1"
+    package = make_package(tmp_path, {family: [job(family, cycle)]})
+    monkeypatch.setattr(
+        runner,
+        "load_source_url_builder",
+        lambda: lambda family, row: (
+            "https://example.test/missing-zarr/.zmetadata",
+            "GET",
+            {"Range": "bytes=0-10"},
+        ),
+    )
+    monkeypatch.setattr(
+        runner,
+        "probe_source",
+        lambda key: {
+            "response_status": 404,
+            "available": False,
+            "bytes_read": 0,
+            "payload_sha256": "",
+        },
+    )
+    monkeypatch.setattr(runner, "load_family_runtime", lambda *args: {})
+    collected = []
+
+    def fake_collect(family, selected_job, runtime, output):
+        collected.append((family, selected_job["cycle_utc"]))
+        return {"status": "ok", "model_cycle_utc": selected_job["cycle_utc"]}
+
+    monkeypatch.setattr(runner, "collect_job", fake_collect)
+    output = tmp_path / "output"
+    summary = runner.run(
+        package,
+        output,
+        [family],
+        probe_workers=1,
+        collect_workers=1,
+        validate_package=False,
+        hrrr_grib_fallback=True,
+    )
+
+    assert collected == [(family, cycle)]
+    assert summary["successful_retry_count"] == 1
+    row = json.loads((output / "retry_attempts.jsonl").read_text())
+    assert row["outcome"] == "collector_ok"
+    assert row["probe"]["response_status"] == 404

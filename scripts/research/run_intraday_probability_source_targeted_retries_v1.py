@@ -295,6 +295,8 @@ def load_family_runtime(
     family: str,
     jobs: list[dict[str, Any]],
     hrrr_unconsolidated_fallback: bool = False,
+    gfs_aws_fallback: bool = False,
+    hrrr_grib_fallback: bool = False,
 ) -> dict[str, Any]:
     spec = FAMILY_SPECS[family]
     module = import_file(
@@ -328,6 +330,11 @@ def load_family_runtime(
                 / "scripts/research/"
                 "collect_hrrr_zarr_unconsolidated_retry_v2.py",
             )
+        if hrrr_grib_fallback:
+            runtime["fallback_module"] = import_file(
+                "targeted_retry_hrrr_grib_v3",
+                ROOT / "scripts/research/collect_hrrr_grib_range_retry_v3.py",
+            )
     else:
         current_catalog_hash = module.quality.object_sha256(station_catalog)
         if any(
@@ -336,6 +343,11 @@ def load_family_runtime(
             for job in jobs
         ):
             raise RetryError(f"{family} station-catalog drift")
+        if family == "gfs_gdex_v1" and gfs_aws_fallback:
+            runtime["fallback_module"] = import_file(
+                "targeted_retry_gfs_aws_v2",
+                ROOT / "scripts/research/collect_gfs_aws_range_retry_v2.py",
+            )
     return runtime
 
 
@@ -350,6 +362,13 @@ def collect_job(
     family_output = output_root / family
     family_output.mkdir(parents=True, exist_ok=True)
     if family in ("gefs_operational_v1", "gfs_gdex_v1"):
+        if family == "gfs_gdex_v1" and runtime.get("fallback_module"):
+            return runtime["fallback_module"].collect_cycle(
+                runtime["config"],
+                runtime["station_catalog"],
+                family_output,
+                cycle,
+            )
         return module.collect_cycle(
             runtime["config"],
             runtime["station_catalog"],
@@ -446,6 +465,8 @@ def run(
     probe_only: bool = False,
     validate_package: bool = True,
     hrrr_unconsolidated_fallback: bool = False,
+    gfs_aws_fallback: bool = False,
+    hrrr_grib_fallback: bool = False,
 ) -> dict[str, Any]:
     if validate_package:
         validate_reviewed_package(remediation_root)
@@ -472,6 +493,60 @@ def run(
             for identity, row in prior.items()
             if (row.get("collector_terminal") or {}).get("missing_reason")
             not in fallback_reasons
+        }
+    if hrrr_grib_fallback:
+        if any(not family.startswith("hrrr_") for family in families):
+            raise RetryError("HRRR GRIB fallback is HRRR-only")
+        if hrrr_unconsolidated_fallback:
+            raise RetryError("HRRR fallbacks must run separately")
+        recoverable_reasons = {
+            "embedded_model_cycle_mismatch",
+            "zarr_forecast_reference_time_mismatches_cycle",
+            "zarr_array_shape_or_chunks_mismatch",
+            "zarr_array_shape_or_chunks_mismatch:dewpoint_2m",
+        }
+        fallback_hash = sha_file(
+            ROOT / "scripts/research/collect_hrrr_grib_range_retry_v3.py"
+        )
+        prior = {
+            identity: row
+            for identity, row in prior.items()
+            if (row.get("collector_terminal") or {}).get("missing_reason")
+            not in recoverable_reasons
+            and not (
+                (row.get("collector_terminal") or {}).get(
+                    "source_recovery_method"
+                )
+                == "noaa_hrrr_aws_indexed_grib_range_v3"
+                and (row.get("collector_terminal") or {}).get(
+                    "fallback_collector_sha256"
+                )
+                != fallback_hash
+            )
+        }
+    if gfs_aws_fallback:
+        if families != ["gfs_gdex_v1"]:
+            raise RetryError("GFS AWS fallback must run for only gfs_gdex_v1")
+        fallback_hash = sha_file(
+            ROOT / "scripts/research/collect_gfs_aws_range_retry_v2.py"
+        )
+        prior = {
+            identity: row
+            for identity, row in prior.items()
+            if identity[0] != "gfs_gdex_v1"
+            or (
+                row.get("outcome") == "collector_ok"
+                and not (
+                    (row.get("collector_terminal") or {}).get(
+                        "source_recovery_method"
+                    )
+                    == "noaa_gfs_aws_indexed_grib_range_v2"
+                    and (row.get("collector_terminal") or {}).get(
+                        "fallback_collector_sha256"
+                    )
+                    != fallback_hash
+                )
+            )
         }
     job_by_identity = {
         (job["family"], job["cycle_utc"]): job for job in jobs
@@ -548,6 +623,8 @@ def run(
             family,
             [job for job, _ in queued],
             hrrr_unconsolidated_fallback,
+            gfs_aws_fallback,
+            hrrr_grib_fallback,
         )
         with ThreadPoolExecutor(max_workers=max(1, collect_workers)) as executor:
             futures = {
@@ -600,6 +677,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-jobs", type=int, default=0)
     parser.add_argument("--probe-only", action="store_true")
     parser.add_argument("--hrrr-unconsolidated-fallback", action="store_true")
+    parser.add_argument("--gfs-aws-fallback", action="store_true")
+    parser.add_argument("--hrrr-grib-fallback", action="store_true")
     args = parser.parse_args(argv)
     try:
         summary = run(
@@ -611,6 +690,8 @@ def main(argv: list[str] | None = None) -> int:
             args.max_jobs,
             args.probe_only,
             hrrr_unconsolidated_fallback=args.hrrr_unconsolidated_fallback,
+            gfs_aws_fallback=args.gfs_aws_fallback,
+            hrrr_grib_fallback=args.hrrr_grib_fallback,
         )
     except (RetryError, OSError, json.JSONDecodeError) as exc:
         print(f"FAIL-CLOSED: {exc}", file=sys.stderr)

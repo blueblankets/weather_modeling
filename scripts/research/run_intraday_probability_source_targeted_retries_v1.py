@@ -504,6 +504,7 @@ def run(
             "zarr_forecast_reference_time_mismatches_cycle",
             "zarr_array_shape_or_chunks_mismatch",
             "zarr_array_shape_or_chunks_mismatch:dewpoint_2m",
+            "zarr_run_source_returned_http_404",
         }
         fallback_hash = sha_file(
             ROOT / "scripts/research/collect_hrrr_grib_range_retry_v3.py"

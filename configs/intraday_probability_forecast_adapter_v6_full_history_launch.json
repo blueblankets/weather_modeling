@@ -96,7 +96,7 @@
     }
   },
   "source_recovery_overlay": {
-    "schema_version": 3,
+    "schema_version": 1,
     "package_id": "intraday_probability_source_gap_retries_v1",
     "reviewed_lock_path": "configs/intraday_probability_forecast_adapter_v6_source_recovery_overlay_lock.json",
     "reviewed_lock_sha256": "a35eeb517bb09eed19916894b281e7159423592c5bb2e29ff4956d58734fb3e7",

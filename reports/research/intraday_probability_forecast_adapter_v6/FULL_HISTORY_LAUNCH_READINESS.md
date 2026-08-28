@@ -1,6 +1,6 @@
 # V6 Full-History Launch Readiness
 
-Status date: 2026-08-16.
+Status date: 2026-08-28.
 
 This report covers only the V6 full-history launch-readiness package. No VM,
 full-history materialization, cloud IAM provisioning, forecast-quality claim,
@@ -12,10 +12,21 @@ alpha claim, PnL claim, or live trading claim is made.
 |---|---|---|
 | Evidence/source engineering | GO | The committed reviewed eight-object lock binds exact unversioned and versioned URIs, generations, sizes, content hashes, metadata hashes, and update times. A local transfer-manifest rewrite cannot change that trust root. |
 | Package/resume/upload engineering | GO | The runner uses semantic terminal reconciliation, immutable semantic lineage, strict remote read/list errors, exact object-set verification, versioned checkpoint states, and compare-and-swap CURRENT publication. |
-| Source-data readiness | NO-GO | The live checkpoint evidence proves stale/incomplete terminal ledgers and unresolved required cycles across all four required source families. |
+| Source-data readiness | GO | A generation-pinned recovery overlay supplies 1,522 recovered cycles, while exact-cycle evidence accounts for the remaining 66 terminal source gaps without a broad status allowlist. |
 | IAM/runtime readiness | NO-GO | The config requires a dedicated least-privilege service account, but no verified service account identity is supplied. A read-only `gcsfuse` mount does not prevent broad API writes by itself. |
 | Execution authorization | NO-GO | The separate execution-authorization artifact remains absent by design. A GO data manifest alone is not sufficient to create a VM. |
-| Overall launch | NO-GO | Source data, IAM/runtime, and execution authorization are not all GO. |
+| Overall launch | NO-GO | IAM/runtime and execution authorization are not GO. No execution was started. |
+
+The current preflight is `FULL_HISTORY_PREFLIGHT_20260828.json` (internal
+manifest SHA-256 `4773f8b2afd349aa26d38986c53dd974c48489ffad617d788304fd5255b2e664`).
+The independent validator returns `PASS`, with zero raw payload reads. Full
+recovery-overlay details are in `SOURCE_RECOVERY_OVERLAY_V3.md`.
+
+## Superseded 2026-08-16 baseline
+
+The evidence and blocker counts below record the original pre-recovery
+baseline. They remain useful audit history but are no longer the current source
+readiness verdict.
 
 ## Live Metadata Evidence
 

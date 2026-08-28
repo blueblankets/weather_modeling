@@ -15,8 +15,8 @@
             "size_bytes": 7177
         },
         "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json": {
-            "sha256": "b792b2f8d93751e795bcc1825ee44b0dc3bef4ec3af2b788a0290485a45e55f2",
-            "size_bytes": 12085
+            "sha256": "702ced8a59e8e1dbd2f7a7cd1b30f016fd08504f702a1490423ad69c623186c2",
+            "size_bytes": 12084
         },
         "configs/intraday_probability_forecast_adapter_v6_source_recovery_overlay_lock.json": {
             "sha256": "d5f20139ccfcc5e28a402cdcfb73fff62a6672ea889792f988ae8524b81ffc4d",

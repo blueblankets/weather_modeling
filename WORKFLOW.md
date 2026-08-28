@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-08-25
+Last updated: 2026-08-28
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -85,11 +85,12 @@ The project remains between source collection and full-history model training:
    validator are recovered and pass focused synthetic/adversarial tests.
 2. The April 2025 four-station canary reports 592,320 rows and zero validation
    errors, but no committed full-history adapter build exists.
-3. Source-remediation and full-history launch tooling are recovered. Structural
-   preflight passes against restored canonical evidence. Targeted retries
-   recovered 1,174 of the 1,588 non-OK family/cycle jobs; execution remains
-   `NO-GO` until the generation-pinned overlay is integrated into the canonical
-   checkpoint contract and the IAM/authorization gates are satisfied.
+3. Source-remediation and full-history launch tooling are recovered. Targeted
+   retries recovered 1,522 of the 1,588 non-OK family/cycle jobs. The remaining
+   66 exact cycles are individually bound to reviewed source-absence evidence.
+   The generation-pinned overlay is integrated and source-data readiness is
+   `GO`; overall execution remains `NO-GO` until the IAM and authorization
+   gates are satisfied.
 4. The exact HRRR supplemental collector/config and RAP V2 runner/inventory
    toolchain are recovered from their immutable cloud bundles and hash-linked
    to the mirrored attempts. Source coverage is still incomplete.
@@ -106,10 +107,10 @@ These counts are recovery checkpoints, not final acceptance claims:
 |---|---:|---|
 | NCEI ASOS | 5,852 / 6,120 `ok` | 267 not listed, 1 invalid; gaps must remain explicit |
 | Auxiliary observation bronze | 1,131 / 1,227 `ok` | 88 no-data, 8 not-listed |
-| GEFS | Targeted retry complete | 18 remain: 17 source 404, 1 index identity failure |
-| GFS | 22 targeted gaps recovered | 15 remain: 9 identity-invalid, 6 request failures |
-| HRRR temperature | 576 targeted gaps recovered | 190 remain: 180 absent, 10 identity-invalid |
-| HRRR supplemental | 576 targeted gaps recovered | 191 remain: 180 absent, 10 identity-invalid, 1 not-listed |
+| GEFS | 18 exact gaps reviewed | 17 source-absent and 1 wrong embedded identity; accepted only by per-cycle evidence |
+| GFS | All 37 targeted gaps recovered | 0 remaining |
+| HRRR temperature | 742 targeted gaps recovered | 24 exact native/Zarr absences, individually evidenced |
+| HRRR supplemental | 743 targeted gaps recovered | 24 exact native/Zarr absences, individually evidenced |
 | RAP | 45,964 / 45,967 terminal | 3 pending; exact V2 runner/inventory recovered |
 | Geographic v2 | 48,480 jobs | 5 failed; final evaluation/source recheck unfinished |
 | NBM | 19,394 sources rechecked | Evaluation failed after recheck |
@@ -167,7 +168,10 @@ Status: **IN PROGRESS IN CLOUD; local reconciliation required**
 
 - [ ] Classify every pending source key as `ok`, terminal source absence, or a
   retryable failure without silent imputation.
-- [ ] Finish GFS, GEFS, HRRR temperature, HRRR supplemental, and RAP recovery.
+- [x] Finish the required V6 GFS, GEFS, HRRR-temperature, and
+  HRRR-supplemental recovery or bind each terminal absence to exact-cycle
+  evidence.
+- [ ] Finish the separately deferred RAP recovery (3 pending cycles).
 - [ ] Complete geographic-v2 source-identity recheck and evaluation.
 - [ ] Repair and rerun the NBM evaluation without recollecting accepted bytes.
 - [ ] Reconcile NCEI ASOS source gaps and the single invalid payload.
@@ -363,17 +367,20 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Restore or explicitly remap the canonical transfer manifests, bounded
-   adapter output, ACIS label source, causal panel, and end-to-end run evidence
-   required by the acceptance tests.
-2. Reconcile every source collection against the latest cloud coverage.
-3. Close retryable source gaps and publish final bronze coverage ledgers.
-4. Run and validate the full-history v6 adapter build only after every launch
-   readiness layer is `GO`.
-5. Scale the causal intraday panel from five KLAX days to multi-year,
+1. Supply a dedicated least-privilege runtime service account and independently
+   verify its read/write boundary.
+2. Create and pin the separate execution-authorization artifact only when the
+   owner intends to launch the full-history build.
+3. Run the full-history v6 adapter only after all four readiness layers are
+   `GO`; the current source and package layers are already `GO`.
+4. Finish the three deferred RAP cycles and the remaining observation-source
+   coverage work without weakening exact identity checks.
+5. Restore or explicitly remap the remaining causal panel, model, evaluator,
+   and end-to-end acceptance evidence.
+6. Scale the causal intraday panel from five KLAX days to multi-year,
    multi-station data.
-6. Freeze and evaluate the compact threshold-survival baseline.
-7. Add the high-value feature groups in Stage 5 one at a time.
+7. Freeze and evaluate the compact threshold-survival baseline.
+8. Add the high-value feature groups in Stage 5 one at a time.
 
 ## Update Template
 
@@ -392,6 +399,38 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-08-28 — Canonical source recovery completed and readiness rerun
+
+- Status: **Source data GO; overall full-history launch remains NO-GO**
+- Commits: `cca11e2` (canonical generation-pinned overlay), plus the final
+  readiness/documentation commit containing this entry
+- Scope: retried all 1,588 reviewed GEFS, GFS, HRRR-temperature, and
+  HRRR-supplemental family/cycle gaps; recovered native files where available;
+  independently proved the exact terminal source absences; published a clean
+  immutable recovery overlay; reran full-history preflight
+- Result: 1,522 cycles recovered. GFS has zero residual gaps. The 66 residuals
+  are GEFS 18, HRRR temperature 24, and HRRR supplemental 24, each accepted
+  only through exact-cycle, exact-lineage evidence. No broad status allowlist
+  is permitted.
+- Publication: the runnable V3 prefix contains exactly 1,526 objects / 24,559,712
+  bytes (1,522 accepted artifacts plus four control files). Receipt canonical
+  SHA-256 is `735cf1bf...`; reviewed overlay-lock SHA-256 is `a35eeb51...`.
+  The earlier 1,541-object V2 upload is retained as superseded audit history
+  because it also contained 15 prior retry outputs; it is not referenced by the
+  launch configuration.
+- Verification: the regenerated preflight manifest is `4773f8b2...`; the
+  independent validator reports `PASS`, package engineering `GO`, source data
+  `GO`, IAM/runtime `NO-GO`, execution authorization `NO-GO`, overall
+  `NO-GO`, and zero raw payload reads.
+- Remaining gaps: supply and independently verify a least-privilege runtime
+  service account, then provide a separate pinned execution authorization if a
+  launch is intended. RAP's three pending cycles and non-V6 observation-source
+  work remain separate Stage-1 tasks.
+- Next action: complete IAM/runtime preparation. Do not start full-history
+  execution until all four readiness verdicts are `GO`.
+- Details:
+  `reports/research/intraday_probability_forecast_adapter_v6/SOURCE_RECOVERY_OVERLAY_V3.md`.
 
 ### 2026-08-25 — Historical source retries and readiness rerun
 

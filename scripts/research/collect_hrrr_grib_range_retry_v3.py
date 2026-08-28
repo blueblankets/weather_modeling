@@ -333,12 +333,19 @@ def _collect(
     station_catalog_doc: dict[str, Any],
     output_dir: Path,
     cycle: datetime,
+    *,
+    fallback_collector_path: Path | None = None,
+    recovery_method: str = "noaa_hrrr_aws_indexed_grib_range_v3",
+    forecast_hours_loader=None,
+    lead_collector=None,
 ) -> dict[str, Any]:
     base_module = temp_base if family == "hrrr_temp_v1" else supp_base
     config_hash = base_module.quality.object_sha256(config)
     grid_hash = base_module.quality.object_sha256(grid_map)
     base_hash = base_module.quality.file_sha256(Path(base_module.__file__).resolve())
-    fallback_hash = base_module.quality.file_sha256(Path(__file__).resolve())
+    fallback_hash = base_module.quality.file_sha256(
+        (fallback_collector_path or Path(__file__)).resolve()
+    )
     catalog = station_catalog_doc.get("stations", station_catalog_doc)
     selected_catalog_hash = None
     if family == "hrrr_supp_v1":
@@ -357,11 +364,12 @@ def _collect(
         ]
     )
     try:
-        hours = forecast_hours(config, cycle)
+        hours = (forecast_hours_loader or forecast_hours)(config, cycle)
+        selected_lead_collector = lead_collector or collect_lead
         with ThreadPoolExecutor(max_workers=min(4, len(hours))) as executor:
             leads = list(
                 executor.map(
-                    lambda hour: collect_lead(
+                    lambda hour: selected_lead_collector(
                         config, grid_map, cycle, hour, variables
                     ),
                     hours,
@@ -404,7 +412,7 @@ def _collect(
             "collector_sha256": base_hash,
             "base_collector_sha256": base_hash,
             "fallback_collector_sha256": fallback_hash,
-            "source_recovery_method": "noaa_hrrr_aws_indexed_grib_range_v3",
+            "source_recovery_method": recovery_method,
             "model_key": config["source"]["model_key"],
             "model_cycle_utc": temp_base.quality.iso_utc(cycle),
             "forecast_hours": hours,
@@ -462,7 +470,7 @@ def _collect(
             "collector_sha256": base_hash,
             "base_collector_sha256": base_hash,
             "fallback_collector_sha256": fallback_hash,
-            "source_recovery_method": "noaa_hrrr_aws_indexed_grib_range_v3",
+            "source_recovery_method": recovery_method,
             "model_key": config["source"]["model_key"],
             "model_cycle_utc": temp_base.quality.iso_utc(cycle),
             "recorded_at_utc": temp_base.quality.iso_utc(temp_base.quality.utc_now()),
@@ -493,7 +501,7 @@ def _collect(
             "collector_sha256": base_hash,
             "base_collector_sha256": base_hash,
             "fallback_collector_sha256": fallback_hash,
-            "source_recovery_method": "noaa_hrrr_aws_indexed_grib_range_v3",
+            "source_recovery_method": recovery_method,
             "model_key": config["source"]["model_key"],
             "model_cycle_utc": temp_base.quality.iso_utc(cycle),
             "recorded_at_utc": temp_base.quality.iso_utc(temp_base.quality.utc_now()),

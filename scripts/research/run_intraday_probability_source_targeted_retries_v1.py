@@ -297,6 +297,7 @@ def load_family_runtime(
     hrrr_unconsolidated_fallback: bool = False,
     gfs_aws_fallback: bool = False,
     hrrr_grib_fallback: bool = False,
+    hrrr_grib_mirror_fallback: bool = False,
 ) -> dict[str, Any]:
     spec = FAMILY_SPECS[family]
     module = import_file(
@@ -334,6 +335,11 @@ def load_family_runtime(
             runtime["fallback_module"] = import_file(
                 "targeted_retry_hrrr_grib_v3",
                 ROOT / "scripts/research/collect_hrrr_grib_range_retry_v3.py",
+            )
+        if hrrr_grib_mirror_fallback:
+            runtime["fallback_module"] = import_file(
+                "targeted_retry_hrrr_grib_mirror_v4",
+                ROOT / "scripts/research/collect_hrrr_grib_mirror_retry_v4.py",
             )
     else:
         current_catalog_hash = module.quality.object_sha256(station_catalog)
@@ -467,6 +473,7 @@ def run(
     hrrr_unconsolidated_fallback: bool = False,
     gfs_aws_fallback: bool = False,
     hrrr_grib_fallback: bool = False,
+    hrrr_grib_mirror_fallback: bool = False,
 ) -> dict[str, Any]:
     if validate_package:
         validate_reviewed_package(remediation_root)
@@ -537,6 +544,23 @@ def run(
                 != fallback_hash
             )
         }
+    if hrrr_grib_mirror_fallback:
+        if any(not family.startswith("hrrr_") for family in families):
+            raise RetryError("HRRR GRIB mirror fallback is HRRR-only")
+        if hrrr_unconsolidated_fallback or hrrr_grib_fallback:
+            raise RetryError("HRRR fallbacks must run separately")
+        mirror_reasons = {
+            "hrrr_grib_forecast_index_set_not_contiguous",
+        }
+        prior = {
+            identity: row
+            for identity, row in prior.items()
+            if (row.get("collector_terminal") or {}).get("missing_reason")
+            not in mirror_reasons
+            and not str(
+                (row.get("collector_terminal") or {}).get("missing_reason") or ""
+            ).startswith("grib_returned_http_404:")
+        }
     if gfs_aws_fallback:
         if families != ["gfs_gdex_v1"]:
             raise RetryError("GFS AWS fallback must run for only gfs_gdex_v1")
@@ -593,7 +617,7 @@ def run(
         key = probe_key(spec)
         probe = probes.get(key)
         native_hrrr_fallback = (
-            hrrr_grib_fallback
+            (hrrr_grib_fallback or hrrr_grib_mirror_fallback)
             and job["family"].startswith("hrrr_")
             and not probe_only
         )
@@ -647,6 +671,7 @@ def run(
             hrrr_unconsolidated_fallback,
             gfs_aws_fallback,
             hrrr_grib_fallback,
+            hrrr_grib_mirror_fallback,
         )
         with ThreadPoolExecutor(max_workers=max(1, collect_workers)) as executor:
             futures = {
@@ -701,6 +726,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--hrrr-unconsolidated-fallback", action="store_true")
     parser.add_argument("--gfs-aws-fallback", action="store_true")
     parser.add_argument("--hrrr-grib-fallback", action="store_true")
+    parser.add_argument("--hrrr-grib-mirror-fallback", action="store_true")
     args = parser.parse_args(argv)
     try:
         summary = run(
@@ -714,6 +740,7 @@ def main(argv: list[str] | None = None) -> int:
             hrrr_unconsolidated_fallback=args.hrrr_unconsolidated_fallback,
             gfs_aws_fallback=args.gfs_aws_fallback,
             hrrr_grib_fallback=args.hrrr_grib_fallback,
+            hrrr_grib_mirror_fallback=args.hrrr_grib_mirror_fallback,
         )
     except (RetryError, OSError, json.JSONDecodeError) as exc:
         print(f"FAIL-CLOSED: {exc}", file=sys.stderr)

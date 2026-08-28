@@ -523,6 +523,14 @@ def run(
                     "source_recovery_method"
                 )
                 == "noaa_hrrr_aws_indexed_grib_range_v3"
+                and (row.get("collector_terminal") or {}).get("status")
+                == "source_request_failed"
+            )
+            and not (
+                (row.get("collector_terminal") or {}).get(
+                    "source_recovery_method"
+                )
+                == "noaa_hrrr_aws_indexed_grib_range_v3"
                 and (row.get("collector_terminal") or {}).get(
                     "fallback_collector_sha256"
                 )

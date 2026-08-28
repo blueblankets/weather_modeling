@@ -14,7 +14,7 @@ UTC = timezone.utc
 # An intentionally source-pinned reviewed tuple set.  Updating a local
 # transfer manifest, metadata sidecar, and its hashes cannot update this.
 REVIEWED_EVIDENCE_LOCK_SHA256 = "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
-REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256 = "0c8b9979b9a65940d7700f9cc7b71df38420373e0a16258be399ec1f26c57d6a"
+REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256 = "a35eeb517bb09eed19916894b281e7159423592c5bb2e29ff4956d58734fb3e7"
 
 EXPECTED_ROOTS = {
     "hrrr_temp_v1": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/hrrr-zarr-every-cycle-v1/checkpoints/be3897fb5554cab1f31b0c8e35abc31fe2ef076eb9b7aa0626d08d149746bcc7-34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f/hrrr_zarr",
@@ -41,8 +41,8 @@ EXPECTED_DELAYS = {
 }
 EXPECTED_RECOVERY_PREFIX = (
     "gs://kalshi-weather-research-noaa-native-20260712/"
-    "intraday-data-foundation-v1/source-gap-retries-v1/"
-    "20260825T220316Z-cb51f72"
+    "intraday-data-foundation-v1/source-gap-retries-v3/"
+    "20260828T195254Z-3fd7765"
 )
 
 
@@ -216,6 +216,7 @@ def validate_recovery_overlay(config, manifest, errors):
         "receipt_canonical_sha256",
         "recovered_cycles_sha256",
         "remaining_non_ok_cycles_sha256",
+        "terminal_gap_evidence_sha256",
         "publication_manifest_sha256",
         "retry_attempts_sha256",
         "expected_object_count",
@@ -224,6 +225,12 @@ def validate_recovery_overlay(config, manifest, errors):
     ):
         if contract.get(field) != recovery_lock.get(field):
             errors.append(f"recovery overlay reviewed-lock mismatch: {field}")
+    if contract.get("terminal_gap_evidence") != recovery_lock.get(
+        "terminal_gap_evidence"
+    ):
+        errors.append(
+            "recovery overlay reviewed-lock mismatch: terminal_gap_evidence"
+        )
     receipt_body = dict(receipt)
     claimed = receipt_body.pop("receipt_sha256", None)
     if claimed != sha_bytes(canon(receipt_body)) or claimed != contract.get(
@@ -342,11 +349,11 @@ def validate_recovery_overlay(config, manifest, errors):
                 terminal_gap_ids.add(identity)
             if terminal_gap_ids != remaining_ids:
                 errors.append("terminal gaps do not exactly cover remaining inventory")
-            claimed = gap_doc.get("accepted_counts_by_family") or {}
+            claimed_counts = gap_doc.get("accepted_counts_by_family") or {}
             observed = {}
             for family, _ in terminal_gap_ids:
                 observed[family] = observed.get(family, 0) + 1
-            if claimed != observed:
+            if claimed_counts != observed:
                 errors.append("terminal gap accepted counts mismatch")
             auxiliary.add(gap_relative)
         except Exception as exc:

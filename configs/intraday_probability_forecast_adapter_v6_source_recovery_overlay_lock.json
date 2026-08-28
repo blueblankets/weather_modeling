@@ -1,14 +1,46 @@
 {
-  "schema_version": 1,
-  "lock_id": "v6_full_history_source_recovery_overlay_v1",
-  "gcs_prefix": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/source-gap-retries-v1/20260825T220316Z-cb51f72",
-  "receipt_file_sha256": "b9ff71005ad39ea3946deeb97d31ef18b3f33cecdab5d8db0596a0059a17c8d8",
-  "receipt_canonical_sha256": "ecac3360d717d8e0268b7feaef1e07c7c579b8ab89a74b0397cf766984c00c30",
-  "recovered_cycles_sha256": "e02a12359b4a866919babbb71b1de33e375da67d42720b2b286e1e1828435b2b",
-  "remaining_non_ok_cycles_sha256": "26eabfea8151b0cfa1a35f35e2c16c75cc9124ce5e7d08aea3e408c444f5c3b4",
-  "publication_manifest_sha256": "e8a0bb5dd4e26e141169ebdded4a20923be74e9c13782f2e034195014d5cbe1c",
-  "retry_attempts_sha256": "68b4d14b2a117bdd27b1e68ffe2962c39acf222cca58f329ec3f05f89f56e0b4",
-  "expected_object_count": 1177,
-  "expected_recovered_cycle_count": 1174,
-  "expected_remaining_non_ok_count": 414
+  "schema_version": 3,
+  "lock_id": "v6_full_history_source_recovery_overlay_v3",
+  "gcs_prefix": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/source-gap-retries-v3/20260828T195254Z-3fd7765",
+  "receipt_file_sha256": "7bce06a134957ef526150f85c8191c1b822bac2911cc96ca801610ccc0da4b1d",
+  "receipt_canonical_sha256": "735cf1bf22f1a96cc6f1b720e0fa2ceba682f1a0dde9649f8c11faaa960d02ab",
+  "recovered_cycles_sha256": "a7d3b405b5b9409101364ec19a068ae4f7a87f4e0a8ee5591eced00e9b1d88f4",
+  "remaining_non_ok_cycles_sha256": "497d3054432a3fad75b43e3e04229c306a27d2fa2c90c37ab0bf1a6df70750c6",
+  "terminal_gap_evidence_sha256": "559a369b133b5221a2d9769571f4262c1429af6826008f4be4ae293810c40fb0",
+  "publication_manifest_sha256": "7024a580bf2ba64d973a19cde3a925fcedd815ce05014ab7bc0d5cadc8e7d783",
+  "retry_attempts_sha256": "5e620d9f72654ee9c74f21f5a31fd2a478cf5e082967c7bc176ba7e97fa5d856",
+  "expected_object_count": 1526,
+  "expected_recovered_cycle_count": 1522,
+  "expected_remaining_non_ok_count": 66,
+  "terminal_gap_evidence": {
+    "repo_path": "reports/research/intraday_probability_forecast_adapter_v6/source_gap_retry_v3/terminal_source_gap_evidence.json",
+    "raw_root_relative_path": "source-gap-retries-v3/20260828T195254Z-3fd7765/terminal_source_gap_evidence.json",
+    "receipt_relative_path": "terminal_source_gap_evidence.json",
+    "expected_sha256": "559a369b133b5221a2d9769571f4262c1429af6826008f4be4ae293810c40fb0",
+    "audit_program_path": "scripts/research/audit_intraday_probability_terminal_source_gaps_v2.py",
+    "expected_lineage_by_family": {
+      "gefs_operational_v1": {
+        "collection_id": "gefs_operational_every_cycle_v1",
+        "collector_sha256": "f591cc2df43f161d9be05ec206b64ac458ab7d897d1d7bedd6fed242eefff002",
+        "config_canonical_sha256": "91d83fb4734f8b583f6dd6a5d0476df047ec21050fde7ffbdda6a99447df1c65",
+        "model_key": "gefs_operational",
+        "station_catalog_canonical_sha256": "0cae249ed57a088d0843c55af2f6da4dcb21ba06caad117bc30385a22735e4f9"
+      },
+      "hrrr_supp_v1": {
+        "collection_id": "hrrr_zarr_supplemental_variables_v1",
+        "collector_sha256": "97944a73e837868c171dccb11888fe9154bbc60eeb39b2472694f26977827832",
+        "config_canonical_sha256": "7644baf74a1c9106844e71493d03c51574d6899ff16f678699a3d981a5c1527b",
+        "grid_map_canonical_sha256": "778b0358539f8107f255b7be0e6239255fa4b66cc9443b1ac722762db541676c",
+        "model_key": "hrrr_conus",
+        "selected_station_catalog_canonical_sha256": "0cae249ed57a088d0843c55af2f6da4dcb21ba06caad117bc30385a22735e4f9"
+      },
+      "hrrr_temp_v1": {
+        "collection_id": "hrrr_zarr_every_cycle_v1",
+        "collector_sha256": "9d65a216ced78ae0565ed2e482050ebd2c78b1bba3ba23b299c7f203bbfb666d",
+        "config_canonical_sha256": "ba439efaf68ff7a71604837ab96ddc7d8734f6ce7fde13167d5f4112706816ac",
+        "grid_map_canonical_sha256": "778b0358539f8107f255b7be0e6239255fa4b66cc9443b1ac722762db541676c",
+        "model_key": "hrrr_conus"
+      }
+    }
+  }
 }

@@ -22,7 +22,7 @@ UTC = timezone.utc
 # This is deliberately a source-code trust root.  A transfer manifest can
 # describe its own edits; it cannot make a reviewed GCS generation acceptable.
 REVIEWED_EVIDENCE_LOCK_SHA256 = "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e"
-REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256 = "0c8b9979b9a65940d7700f9cc7b71df38420373e0a16258be399ec1f26c57d6a"
+REVIEWED_RECOVERY_OVERLAY_LOCK_SHA256 = "a35eeb517bb09eed19916894b281e7159423592c5bb2e29ff4956d58734fb3e7"
 
 
 class PreflightError(ValueError):
@@ -255,6 +255,7 @@ def verify_source_recovery_overlay(config):
         "receipt_canonical_sha256",
         "recovered_cycles_sha256",
         "remaining_non_ok_cycles_sha256",
+        "terminal_gap_evidence_sha256",
         "publication_manifest_sha256",
         "retry_attempts_sha256",
         "expected_object_count",
@@ -263,6 +264,12 @@ def verify_source_recovery_overlay(config):
     ):
         if contract.get(field) != recovery_lock.get(field):
             raise PreflightError(f"recovery overlay differs from reviewed lock: {field}")
+    if contract.get("terminal_gap_evidence") != recovery_lock.get(
+        "terminal_gap_evidence"
+    ):
+        raise PreflightError(
+            "recovery overlay differs from reviewed lock: terminal_gap_evidence"
+        )
     receipt = _locked_repo_json(
         contract.get("receipt_path"), contract.get("receipt_file_sha256")
     )

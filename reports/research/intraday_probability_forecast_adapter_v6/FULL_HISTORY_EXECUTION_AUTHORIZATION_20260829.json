@@ -6,7 +6,7 @@
   "approval_identity": "foodgao500@gmail.com",
   "approval_source": "Codex user message: approve full-history launch",
   "launch_manifest_sha256": "2e1eb04c68c80479f3007586b13be0239068f73ababa54c1501d91622ff01b23",
-  "bundle_sha256": "eba536aa83da26a82e8edfa76ebcd7282c922355cff6c3e638cf2b1b6ef531f7",
+  "bundle_sha256": "4bc80cb590aa29c62f5b66459dcd17062d575610a499c949aefa06c9d562c684",
   "evidence_lock_sha256": "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e",
   "output_prefix": "intraday-data-foundation-v1/v6-full-history-forecast-v1/runs/20260829T040324Z-77692de-approved",
   "service_account_email": "v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com",
@@ -20,5 +20,5 @@
     "lower": 30.25,
     "upper": 39.14
   },
-  "authorizing_git_commit": "c201ec7624ff3b8d6d725adf1ba348d467854cae"
+  "authorizing_git_commit": "094419967e5d17ba1dba998188a8b4b95193920d"
 }

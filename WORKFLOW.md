@@ -456,6 +456,11 @@ Add a dated entry below whenever a meaningful step changes state.
 - Verification: 16 focused launch/checkpoint tests pass, including first-run
   absence, deepest-compatible resume, incompatible-lineage isolation, and a
   create-only publication regression that forbids `CURRENT` mutation.
+- Relaunch binding: deterministic V6 bundle SHA-256 `4bc80cb590aa...` and
+  refreshed external authorization SHA-256 `757b1213146e...`, authorizing commit
+  `0944199`. Both independent validators pass, and the wrapper reached only its
+  deliberate `-Execute` gate. Authorization scope, output namespace, immutable
+  image, create-only runtime identity, expiry, and $10 ceiling are unchanged.
 - Next action: rotate the reviewed bundle and external authorization onto this
   checkpoint protocol, restore production startup metadata, and resume the
   approved run under the existing output namespace and budget ceiling.

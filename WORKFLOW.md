@@ -403,7 +403,7 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ### 2026-08-29 — HRRR retry-duplicate blocker repaired and cloud-verified
 
-- Status: **PASS; V5 PRODUCTION RUNNING AND RESUMABLE**
+- Status: **PASS; CHECKPOINT PROTOCOL REPAIRED; V6 RELAUNCH PENDING**
 - Commit: `ccd0553` (narrow semantic retry handling), plus the package-lock
   rotation containing this entry
 - Scope: investigated the first failed July 2018 full-history month against the
@@ -442,8 +442,23 @@ Add a dated entry below whenever a meaningful step changes state.
   `gen_348d4a2e82_2018-07-13_2018-07-31_20260829T220605Z`; its lineage matches
   the V5 bundle and authorization hashes exactly. The VM remains `RUNNING` and
   has started the 2018-08 partition.
-- Next action: monitor durable monthly checkpoints and investigate only if the
-  VM stops before the complete 2018-07-13 through 2026-06-29 history is present.
+- Checkpoint incident: August 2018 also completed, uploaded, and passed cloud
+  readback, including immutable checkpoint version `b2dbc2228823...`. The VM
+  then stopped because replacing mutable `checkpoint/CURRENT` requires object
+  delete permission, which the intentionally create-only runtime identity does
+  not have. No source or monthly output failed, and no permission was broadened.
+- Changed: checkpoint publication is now append-only and content-addressed.
+  Resume discovers every immutable checkpoint version, verifies each filename
+  against its raw SHA-256, filters on the exact authorized lineage, and selects
+  the unique deepest state. It fails closed on malformed names, content drift,
+  or competing states at the same depth. The obsolete mutable pointer is no
+  longer read or changed.
+- Verification: 16 focused launch/checkpoint tests pass, including first-run
+  absence, deepest-compatible resume, incompatible-lineage isolation, and a
+  create-only publication regression that forbids `CURRENT` mutation.
+- Next action: rotate the reviewed bundle and external authorization onto this
+  checkpoint protocol, restore production startup metadata, and resume the
+  approved run under the existing output namespace and budget ceiling.
 
 ### 2026-08-28 — Full-history launch approved; external gate repaired
 

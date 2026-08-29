@@ -57,7 +57,12 @@ def gcloud_result(gcloud, args):
 
 
 def is_not_found(proc):
-    text = (proc.stderr or proc.stdout).decode("utf-8", errors="replace").lower()
+    raw = proc.stderr or proc.stdout
+    text = (
+        raw.decode("utf-8", errors="replace")
+        if isinstance(raw, bytes)
+        else str(raw)
+    ).lower()
     return (
         "not found" in text
         or "404" in text
@@ -89,6 +94,8 @@ def remote_describe(gcloud, uri):
 def remote_list(gcloud, prefix):
     proc = subprocess.run([gcloud, "storage", "ls", "--recursive", prefix.rstrip("/") + "/**"], text=True, capture_output=True, check=False)
     if proc.returncode != 0:
+        if is_not_found(proc):
+            return []
         raise RunnerError((proc.stderr or proc.stdout).strip() or f"remote list failed: {prefix}")
     return sorted(line.strip() for line in proc.stdout.splitlines() if line.strip().startswith("gs://"))
 
@@ -158,40 +165,51 @@ def verify_object_set(gcloud, remote_prefix, object_set):
             raise RunnerError(f"remote generation drift: {rel}")
 
 
-def checkpoint_uris(output_prefix):
-    base = output_prefix.rstrip("/")
-    return base + "/checkpoint/CURRENT", base + "/checkpoint/versions"
+def checkpoint_versions_prefix(output_prefix):
+    return output_prefix.rstrip("/") + "/checkpoint/versions"
 
 
 def load_remote_checkpoint(gcloud, output_prefix, expected_lineage):
-    current_uri, _ = checkpoint_uris(output_prefix)
-    proc = gcloud_result(gcloud, ["storage", "cat", current_uri])
-    if proc.returncode:
-        if is_not_found(proc):
-            return None
-        raise RunnerError((proc.stderr or proc.stdout).decode("utf-8", errors="replace").strip() or "unable to read remote CURRENT")
-    try:
-        pointer = json.loads(proc.stdout.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise RunnerError(f"remote checkpoint CURRENT is malformed: {exc}") from exc
-    if not isinstance(pointer, dict):
-        raise RunnerError("remote checkpoint CURRENT is not an object")
-    if not pointer.get("checkpoint_sha256") or not pointer.get("checkpoint_uri"):
-        raise RunnerError("remote checkpoint pointer is malformed")
-    raw = gcloud_bytes(gcloud, ["storage", "cat", pointer["checkpoint_uri"]])
-    if hashlib.sha256(raw).hexdigest() != pointer["checkpoint_sha256"]:
-        raise RunnerError("remote checkpoint pointer hash mismatch")
-    try:
-        state = json.loads(raw.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise RunnerError(f"remote checkpoint state is malformed: {exc}") from exc
-    if state.get("lineage") != expected_lineage:
-        raise RunnerError("remote checkpoint lineage mismatch")
-    return state
+    versions = checkpoint_versions_prefix(output_prefix)
+    version_uris = remote_list(gcloud, versions)
+    candidates = []
+    for uri in version_uris:
+        filename = uri.rsplit("/", 1)[-1]
+        if not filename.endswith(".json"):
+            raise RunnerError(f"unexpected checkpoint-version object: {uri}")
+        expected_sha = filename[:-5]
+        if len(expected_sha) != 64 or any(
+            char not in "0123456789abcdef" for char in expected_sha
+        ):
+            raise RunnerError(f"malformed checkpoint-version name: {uri}")
+        raw = gcloud_bytes(gcloud, ["storage", "cat", uri])
+        if hashlib.sha256(raw).hexdigest() != expected_sha:
+            raise RunnerError(f"checkpoint-version hash mismatch: {uri}")
+        try:
+            state = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise RunnerError(f"checkpoint version is malformed: {uri}: {exc}") from exc
+        if not isinstance(state, dict) or not isinstance(state.get("months"), dict):
+            raise RunnerError(f"checkpoint version has invalid state shape: {uri}")
+        # A code/authorization rotation may intentionally share the approved
+        # output namespace. Never substitute its older lineage into this run.
+        if state.get("lineage") != expected_lineage:
+            continue
+        candidates.append((len(state["months"]), expected_sha, state))
+    if not candidates:
+        return None
+    depth = max(item[0] for item in candidates)
+    latest = [item for item in candidates if item[0] == depth]
+    if len(latest) != 1:
+        hashes = ",".join(sorted(item[1] for item in latest))
+        raise RunnerError(
+            f"ambiguous append-only checkpoints at depth {depth}: {hashes}"
+        )
+    return latest[0][2]
 
 
 def publish_checkpoint(gcloud, output_prefix, work, state):
-    current_uri, versions = checkpoint_uris(output_prefix)
+    versions = checkpoint_versions_prefix(output_prefix)
     state_bytes = canonical(state)
     state_sha = hashlib.sha256(state_bytes).hexdigest()
     state_path = work / "month_checkpoint.json"
@@ -201,25 +219,9 @@ def publish_checkpoint(gcloud, output_prefix, work, state):
     remote_digest, remote_size = remote_sha(gcloud, version_uri)
     if remote_digest != state_sha or remote_size != len(state_bytes):
         raise RunnerError("remote checkpoint version readback mismatch")
-    observed = gcloud_result(gcloud, ["storage", "objects", "describe", current_uri, "--format=json"])
-    if observed.returncode:
-        if not is_not_found(observed):
-            raise RunnerError((observed.stderr or observed.stdout).decode("utf-8", errors="replace").strip() or "unable to describe remote CURRENT")
-        current_generation = "0"
-    else:
-        try:
-            current_generation = str(json.loads(observed.stdout.decode("utf-8")).get("generation") or "")
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise RunnerError(f"remote CURRENT metadata is malformed: {exc}") from exc
-        if not current_generation:
-            raise RunnerError("remote CURRENT lacks a generation")
-    pointer = {"schema_version": 2, "checkpoint_uri": version_uri, "checkpoint_sha256": state_sha, "previous_current_generation": current_generation}
-    pointer_path = work / "checkpoint_CURRENT.json"
-    pointer_path.write_bytes(canonical(pointer))
-    run([gcloud, "storage", "cp", f"--if-generation-match={current_generation}", str(pointer_path), current_uri])
-    pointer_digest, pointer_size = remote_sha(gcloud, current_uri)
-    if pointer_digest != sha_file(pointer_path) or pointer_size != pointer_path.stat().st_size:
-        raise RunnerError("remote CURRENT readback mismatch")
+    # The runtime identity is intentionally create-only. The content-addressed
+    # version is therefore the durable checkpoint; resume discovers and verifies
+    # the deepest compatible version instead of overwriting a mutable pointer.
     return version_uri, state_sha
 
 

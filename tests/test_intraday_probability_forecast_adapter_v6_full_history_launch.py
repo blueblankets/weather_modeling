@@ -51,21 +51,75 @@ def test_first_run_accepts_live_gcloud_empty_checkpoint_wording(monkeypatch):
     spec = importlib.util.spec_from_file_location("v6_month_runner", RUNNER)
     runner = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runner)
-    absent = subprocess.CompletedProcess(
-        args=[],
-        returncode=1,
-        stdout=b"",
-        stderr=(
-            b"ERROR: (gcloud.storage.cat) The following URLs matched no "
-            b"objects or files:\n"
-            b"gs://bucket/approved-run/checkpoint/CURRENT\n"
-        ),
-    )
-    monkeypatch.setattr(runner, "gcloud_result", lambda *_: absent)
+    monkeypatch.setattr(runner, "remote_list", lambda *_: [])
 
     assert runner.load_remote_checkpoint(
         "gcloud", "gs://bucket/approved-run", {"lineage": "expected"}
     ) is None
+
+
+def _checkpoint_state(runner, lineage, months):
+    return {
+        "schema_version": 1,
+        "lineage": lineage,
+        "months": {month: {"generation": month} for month in months},
+    }
+
+
+def test_resume_selects_deepest_hash_verified_append_only_checkpoint(monkeypatch):
+    spec = importlib.util.spec_from_file_location("v6_month_runner_resume", RUNNER)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    lineage = {"bundle_sha256": "a" * 64, "authorization_sha256": "b" * 64}
+    states = [
+        _checkpoint_state(runner, lineage, ["2018-07"]),
+        _checkpoint_state(runner, lineage, ["2018-07", "2018-08"]),
+        _checkpoint_state(runner, {"bundle_sha256": "old"}, ["2018-07", "2018-08", "2018-09"]),
+    ]
+    payloads = [runner.canonical(state) for state in states]
+    uris = [
+        "gs://bucket/run/checkpoint/versions/"
+        + hashlib.sha256(payload).hexdigest()
+        + ".json"
+        for payload in payloads
+    ]
+    by_uri = dict(zip(uris, payloads))
+    monkeypatch.setattr(runner, "remote_list", lambda *_: uris)
+    monkeypatch.setattr(
+        runner, "gcloud_bytes", lambda _gcloud, args: by_uri[args[-1]]
+    )
+
+    restored = runner.load_remote_checkpoint("gcloud", "gs://bucket/run", lineage)
+    assert sorted(restored["months"]) == ["2018-07", "2018-08"]
+
+
+def test_checkpoint_publication_is_create_only_and_has_no_mutable_pointer(
+    tmp_path, monkeypatch
+):
+    spec = importlib.util.spec_from_file_location("v6_month_runner_publish", RUNNER)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    state = _checkpoint_state(runner, {"bundle_sha256": "a" * 64}, ["2018-07"])
+    expected = runner.canonical(state)
+    commands = []
+    monkeypatch.setattr(runner, "run", lambda command: commands.append(command))
+    monkeypatch.setattr(
+        runner,
+        "remote_sha",
+        lambda *_: (hashlib.sha256(expected).hexdigest(), len(expected)),
+    )
+
+    uri, digest = runner.publish_checkpoint(
+        "gcloud", "gs://bucket/approved-run", tmp_path, state
+    )
+
+    assert digest == hashlib.sha256(expected).hexdigest()
+    assert uri.endswith(f"/checkpoint/versions/{digest}.json")
+    assert commands == [[
+        "gcloud", "storage", "cp", "--if-generation-match=0",
+        str(tmp_path / "month_checkpoint.json"), uri,
+    ]]
+    assert "CURRENT" not in " ".join(commands[0])
 
 
 def parse_utc(value):

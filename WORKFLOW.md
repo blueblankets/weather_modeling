@@ -403,7 +403,7 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ### 2026-08-29 — HRRR retry-duplicate blocker repaired and cloud-verified
 
-- Status: **PASS; PRODUCTION BUNDLE REFRESH IN PROGRESS**
+- Status: **PASS; V4 PRODUCTION BUNDLE AUTHORIZED**
 - Commit: `ccd0553` (narrow semantic retry handling), plus the package-lock
   rotation containing this entry
 - Scope: investigated the first failed July 2018 full-history month against the
@@ -422,6 +422,11 @@ Add a dated entry below whenever a meaningful step changes state.
   cloud mount: zero conflicting duplicates, 10 safely recorded semantic retries,
   1,076 inventoried artifacts, and successful atomic generation publication in
   174.026 seconds. The diagnostic VM was stopped after the check.
+- Launch binding: deterministic V4 bundle SHA-256 `01be0cc3aaa9...`; refreshed
+  external authorization SHA-256 `c2b3a4c4a5b7...`; authorizing commit
+  `f256463`; authorization expires `2026-09-01T21:49:36Z`. The independent
+  launch validator and ZIP validator pass, and the wrapper dry run reached only
+  the deliberate `-Execute` gate.
 - Next action: rebuild and re-authorize the immutable launch bundle, recreate a
   clean VM, and confirm the first production checkpoint under the approved run
   prefix.

@@ -126,7 +126,25 @@ if hashlib.sha256(open(auth_path, "rb").read()).hexdigest() != auth_sha:
 PY
 
 gcsfuse -o ro --implicit-dirs --only-dir intraday-data-foundation-v1 "$BUCKET" "$MOUNT"
-mount | grep -F " $MOUNT " | grep -q '(ro,' || exit 93
+MOUNT_LINE="$(mount | grep -F " $MOUNT " || true)"
+if [[ "$MOUNT_LINE" != *'(ro,'* ]]; then
+  echo "raw-data mount is not reported read-only: $MOUNT_LINE" >&2
+  exit 93
+fi
+READONLY_PROBE="$MOUNT/v6-full-history-forecast-v1/_readonly_mount_probe_${AUTH_SHA256}.txt"
+if [[ -e "$READONLY_PROBE" ]]; then
+  echo "read-only mount probe path unexpectedly exists" >&2
+  exit 94
+fi
+set +e
+(printf 'must not be written\n' > "$READONLY_PROBE") 2>/dev/null
+READONLY_PROBE_RC=$?
+set -e
+if [[ "$READONLY_PROBE_RC" -eq 0 ]]; then
+  echo "raw-data mount unexpectedly accepted a write" >&2
+  exit 94
+fi
+echo "read-only raw-data mount verified"
 
 python3 "$WORK/package/scripts/research/run_v6_full_history_months.py" \
   --package-root "$WORK/package" \

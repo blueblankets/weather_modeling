@@ -14,6 +14,7 @@ RUNNER = ROOT / "scripts/research/run_v6_full_history_months.py"
 BUNDLE = ROOT / "scripts/research/build_v6_full_history_launch_bundle.py"
 ZIP_VALIDATOR = ROOT / "scripts/research/validate_v6_full_history_launch_bundle.py"
 PS_HELPER = ROOT / "scripts/research/launch_v6_full_history_vm.ps1"
+STARTUP = ROOT / "scripts/research/gcp_v6_full_history_startup.sh"
 
 
 def canon(value):
@@ -35,6 +36,14 @@ def read_json(path):
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(canon(value))
+
+
+def test_startup_readonly_mount_check_is_pipefail_safe_and_behavioral():
+    startup = STARTUP.read_text(encoding="utf-8")
+    assert 'MOUNT_LINE="$(mount | grep -F " $MOUNT " || true)"' in startup
+    assert 'mount | grep -F " $MOUNT " | grep -q' not in startup
+    assert "READONLY_PROBE=" in startup
+    assert "raw-data mount unexpectedly accepted a write" in startup
 
 
 def parse_utc(value):

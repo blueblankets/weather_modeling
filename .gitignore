@@ -10,6 +10,7 @@ __pycache__/
 .tmp/
 pytest_temp_*/
 test_tmp_*/
+.codex_tmp/
 
 # Hermes kanban worker temp directories
 .hermes-tmp.*/

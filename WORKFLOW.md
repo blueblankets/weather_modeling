@@ -435,6 +435,12 @@ Add a dated entry below whenever a meaningful step changes state.
   `matched no objects` absence from genuine collision-check failures; 13 tests
   still pass. The bundle and authorization were re-hashed and rebound before
   retry; no cloud launch state was reused.
+- Launch attempt 2: immutable inputs uploaded and the authorized VM was created,
+  but startup failed closed before any output object was published. A retained-
+  disk diagnostic proved the GCSFuse mount was genuinely read-only and rejected
+  an otherwise IAM-authorized write; the failure was the `pipefail`-unsafe
+  mount-table parsing pipeline. The replacement captures the mount line without
+  an early-exit pipeline and also performs the live negative write probe.
 - Next action: launch the authorized VM and confirm its first healthy month
   checkpoint.
 

@@ -99,8 +99,8 @@
             "size_bytes": 5521
         },
         "scripts/research/gcp_v6_full_history_startup.sh": {
-            "sha256": "476c2ac91d323cd50513d3261150186d3b9cd8a1c2d5986d1cb1f52a3aecc33e",
-            "size_bytes": 6116
+            "sha256": "f4d9927b8c80948f27cb66308673ee23e1a98000eaf3df74de25fb2702777a9e",
+            "size_bytes": 6689
         },
         "scripts/research/launch_v6_full_history_vm.ps1": {
             "sha256": "461e8316bc6f0bab935a6063c2df34a40e17a939158a500653f2e0a2aca40883",

@@ -420,9 +420,11 @@ Add a dated entry below whenever a meaningful step changes state.
   with create-only preconditions.
 - Verification: 13 focused launch/resume tests pass; shell, PowerShell, and
   Python syntax checks pass; independent launch validator and raw-free ZIP
-  validator pass; authorization-ready bundle SHA-256 is `18aa8c293c42...`.
+  validator pass. After the Windows empty-prefix fix in `c8f296d`, the rebuilt
+  authorization-ready bundle SHA-256 is `f145ef8f228e...`.
 - Authorization: `FULL_HISTORY_EXECUTION_AUTHORIZATION_20260829.json`, SHA-256
-  `49eba382bdf0...`, expires `2026-09-01T04:03:24Z`, binds the unique run prefix
+  `212356a02eaa...`, expires `2026-09-01T04:03:24Z`, binds commit `c8f296d`, the
+  corrected bundle, and the unique run prefix
   `runs/20260829T040324Z-77692de-approved`, VM
   `v6-full-history-forecast-v1-20260829t040324z`, and $10 ceiling. A complete
   dry-run reached only the deliberate `-Execute` stop after validating every
@@ -431,9 +433,10 @@ Add a dated entry below whenever a meaningful step changes state.
   because Windows PowerShell promoted the expected empty-prefix `gcloud` result
   to a terminating native error. The wrapper now distinguishes only the exact
   `matched no objects` absence from genuine collision-check failures; 13 tests
-  still pass. The bundle and authorization must be re-hashed before retry.
-- Next action: commit and push the authorization artifact, then launch and
-  confirm the first healthy month checkpoint.
+  still pass. The bundle and authorization were re-hashed and rebound before
+  retry; no cloud launch state was reused.
+- Next action: launch the authorized VM and confirm its first healthy month
+  checkpoint.
 
 ### 2026-08-28 — Restricted cloud runtime verified and pinned
 

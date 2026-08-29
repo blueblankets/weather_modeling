@@ -401,6 +401,31 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-08-29 — HRRR retry-duplicate blocker repaired and cloud-verified
+
+- Status: **PASS; PRODUCTION BUNDLE REFRESH IN PROGRESS**
+- Commit: `ccd0553` (narrow semantic retry handling), plus the package-lock
+  rotation containing this entry
+- Scope: investigated the first failed July 2018 full-history month against the
+  exact generation-locked, read-only GCS source roots
+- Finding: the locked HRRR-supplemental checkpoint contains repeated collector
+  attempts for the same cycle. The compared artifacts have identical station
+  payloads and source object identities; only top-level `recorded_at_utc` and
+  `source_lineage[].source_accessed_at_utc` differ by about one second.
+- Changed: the V6 builder now skips only byte-distinct HRRR-supplemental retries
+  whose complete parsed payload is identical after excluding those two volatile
+  timestamp fields. It records both artifact hashes, the accepted artifact, and
+  a semantic fingerprint in lineage. Exact byte copies, other families, changed
+  source identities, and changed weather values still fail closed.
+- Verification: 45 V6 adapter tests pass. A disposable VM then rebuilt the real
+  2018-07-13 through 2018-07-31 partition for all 20 stations from the read-only
+  cloud mount: zero conflicting duplicates, 10 safely recorded semantic retries,
+  1,076 inventoried artifacts, and successful atomic generation publication in
+  174.026 seconds. The diagnostic VM was stopped after the check.
+- Next action: rebuild and re-authorize the immutable launch bundle, recreate a
+  clean VM, and confirm the first production checkpoint under the approved run
+  prefix.
+
 ### 2026-08-28 — Full-history launch approved; external gate repaired
 
 - Status: **APPROVED; PRE-LAUNCH VALIDATION PASS; EXECUTION NOT YET STARTED**

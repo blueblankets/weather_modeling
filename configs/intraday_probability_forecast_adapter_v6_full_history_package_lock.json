@@ -55,8 +55,8 @@
             "size_bytes": 148
         },
         "scripts/research/forecast_adapter_v6/builder.py": {
-            "sha256": "4bdbdd2da1b8798702311268a3486cbcfbfa5ac17ae6eda61160ad9ca74b895d",
-            "size_bytes": 37951
+            "sha256": "50a4b494714f59d2ca0e2d37c18ca76228bbc03dfcc1fa6686b5e26d6cbb5b82",
+            "size_bytes": 41486
         },
         "scripts/research/forecast_adapter_v6/cadence.py": {
             "sha256": "922fee8be46d9fae2c1684312132299bb88a845bb941d9aea0168c8d900e6855",

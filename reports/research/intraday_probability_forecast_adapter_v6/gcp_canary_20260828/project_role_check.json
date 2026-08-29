@@ -1,0 +1,9 @@
+{
+    "schema_version":  1,
+    "project":  "kalshi-weather-research",
+    "member":  "serviceAccount:v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com",
+    "project_level_roles":  [
+
+                            ],
+    "verified_at_utc":  "2026-08-29T03:36:12.6045626Z"
+}

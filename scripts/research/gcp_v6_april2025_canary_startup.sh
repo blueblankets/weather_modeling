@@ -57,6 +57,7 @@ STATUS_PATH="$WORK_DIR/run-status.json"
 METRICS_PATH="$WORK_DIR/metrics.json"
 COMMANDS_PATH="$WORK_DIR/exact-commands.txt"
 ADMIN_LOG="/var/log/v6-april2025-canary.log"
+IAM_VERIFICATION="$WORK_DIR/iam-verification.json"
 
 # Version pinning for the V6 builder package (all files in the bundle are
 # verified below against the bundle SHA; the individual config/catalog are
@@ -74,7 +75,8 @@ finish() {
   export CANARY_START CANARY_END \
     process_status failed_command failed_line STATUS_PATH METRICS_PATH \
     COMMANDS_PATH WORK_DIR OUTPUT_DIR MOUNT_DIR ADMIN_LOG CANARY_CONFIG_SHA256 \
-    CANARY_CATALOG_SHA256 CANARY_RUNNER_SHA256 CANARY_BUCKET_PREFIX
+    CANARY_CATALOG_SHA256 CANARY_RUNNER_SHA256 CANARY_BUCKET_PREFIX \
+    IAM_VERIFICATION
   python3 - <<'PY'
 import json, os
 from datetime import datetime, timezone
@@ -116,16 +118,24 @@ PY
       "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/metrics.json" || true
     gcloud storage cp "$ADMIN_LOG" \
       "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/run.log" || true
+    if [ -f "$IAM_VERIFICATION" ]; then
+      gcloud storage cp "$IAM_VERIFICATION" \
+        "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/iam-verification.json" || true
+    fi
     # The authoritative report is written into the repo from the collected
     # run results (this VM just records evidence; upload a placeholder report).
     gcloud storage cp "$WORK_DIR/APRIL_2025_MULTI_STATION_CANARY.md" \
       "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/APRIL_2025_MULTI_STATION_CANARY.md" || true
     gcloud storage cp "$WORK_DIR/validation_result_april2025.json" \
       "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/validation_result_april2025.json" || true
-    gcloud storage cp "$COVERAGE_MANIFEST" \
-      "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/coverage_manifest.json" || true
-    gcloud storage cp "$OUTPUT_DIR/CURRENT" \
-      "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/current.txt" || true
+    if [ -n "${COVERAGE_MANIFEST:-}" ] && [ -f "$COVERAGE_MANIFEST" ]; then
+      gcloud storage cp "$COVERAGE_MANIFEST" \
+        "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/coverage_manifest.json" || true
+    fi
+    if [ -f "$OUTPUT_DIR/CURRENT" ]; then
+      gcloud storage cp "$OUTPUT_DIR/CURRENT" \
+        "gs://$BUCKET/$CANARY_OUTPUT_PREFIX/current.txt" || true
+    fi
     # Resolve the active generation and upload its manifests + lineage + shards
     # (small canonical canary output). Raw source archives are never copied.
     GEN_ID="$(cat "$OUTPUT_DIR/CURRENT" 2>/dev/null || true)"
@@ -241,6 +251,39 @@ for rel in \
   fi
 done
 echo "all four April-2025 checkpoint roots verified on the read-only mount"
+
+# Verify the runtime identity can create only inside the derived namespace.
+# The denied probe targets a unique, nonexistent object and can never mutate
+# source data. A surprising success is a hard failure before the build starts.
+printf 'v6 IAM probe %s\n' "$ATTEMPT_ID" > "$WORK_DIR/iam-probe.txt"
+DENIED_URI="gs://$BUCKET/intraday-data-foundation-v1/iam-denial-probes/$ATTEMPT_ID.txt"
+ALLOWED_URI="gs://$BUCKET/$CANARY_OUTPUT_PREFIX/iam-create-probe.txt"
+set +e
+gcloud storage cp "$WORK_DIR/iam-probe.txt" "$DENIED_URI" \
+  > "$WORK_DIR/iam-denied.stdout" 2>&1
+DENIED_RC=$?
+set -e
+if [ "$DENIED_RC" -eq 0 ]; then
+  echo "runtime identity unexpectedly wrote outside the derived namespace"
+  exit 96
+fi
+gcloud storage cp "$WORK_DIR/iam-probe.txt" "$ALLOWED_URI"
+python3 - "$DENIED_URI" "$ALLOWED_URI" "$DENIED_RC" "$IAM_VERIFICATION" <<'PY'
+import json
+import sys
+
+record = {
+    "schema_version": 1,
+    "forbidden_raw_write_uri": sys.argv[1],
+    "allowed_derived_write_uri": sys.argv[2],
+    "forbidden_raw_write_return_code": int(sys.argv[3]),
+    "forbidden_raw_write_denied": int(sys.argv[3]) != 0,
+    "allowed_derived_write_succeeded": True,
+}
+with open(sys.argv[4], "w", encoding="ascii") as handle:
+    json.dump(record, handle, indent=2, sort_keys=True)
+    handle.write("\n")
+PY
 
 CANARY_CFG="$WORK_DIR/configs/intraday_probability_forecast_adapter_v6_april2025_canary.json"
 python3 -m venv "$VENV"

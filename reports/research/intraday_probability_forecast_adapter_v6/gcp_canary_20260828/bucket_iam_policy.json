@@ -1,0 +1,60 @@
+{
+  "bindings": [
+    {
+      "members": [
+        "projectEditor:kalshi-weather-research",
+        "projectOwner:kalshi-weather-research"
+      ],
+      "role": "roles/storage.legacyBucketOwner"
+    },
+    {
+      "members": [
+        "projectViewer:kalshi-weather-research",
+        "serviceAccount:v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com"
+      ],
+      "role": "roles/storage.legacyBucketReader"
+    },
+    {
+      "members": [
+        "projectEditor:kalshi-weather-research",
+        "projectOwner:kalshi-weather-research"
+      ],
+      "role": "roles/storage.legacyObjectOwner"
+    },
+    {
+      "members": [
+        "projectViewer:kalshi-weather-research"
+      ],
+      "role": "roles/storage.legacyObjectReader"
+    },
+    {
+      "members": [
+        "serviceAccount:noaa-collector-vm@kalshi-weather-research.iam.gserviceaccount.com"
+      ],
+      "role": "roles/storage.objectAdmin"
+    },
+    {
+      "condition": {
+        "description": "Create new derived outputs only in the V6 namespace",
+        "expression": "resource.name.startsWith('projects/_/buckets/kalshi-weather-research-noaa-native-20260712/objects/intraday-data-foundation-v1/v6-full-history-forecast-v1/')",
+        "title": "v6_derived_create_only"
+      },
+      "members": [
+        "serviceAccount:v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com"
+      ],
+      "role": "roles/storage.objectCreator"
+    },
+    {
+      "condition": {
+        "description": "Read objects only under the immutable source namespace",
+        "expression": "resource.name.startsWith('projects/_/buckets/kalshi-weather-research-noaa-native-20260712/objects/intraday-data-foundation-v1/')",
+        "title": "v6_raw_read_only"
+      },
+      "members": [
+        "serviceAccount:v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com"
+      ],
+      "role": "roles/storage.objectViewer"
+    }
+  ],
+  "etag": "CAU="
+}

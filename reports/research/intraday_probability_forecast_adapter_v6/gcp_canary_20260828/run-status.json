@@ -1,0 +1,28 @@
+{
+  "attempt_id": "20260828T205128Z-v6-canary-iam-v3-20260828",
+  "bucket": "kalshi-weather-research-noaa-native-20260712",
+  "bucket_prefix": "intraday-data-foundation-v1",
+  "bundle": {
+    "generation": "1787949872949913",
+    "object": "intraday-data-foundation-v1/v6-full-history-forecast-v1/canaries/20260828T204431Z-iam-v3-portable/bundle/v6_april2025_canary_iam_v3_bundle_portable.zip",
+    "sha256": "28425e63d61cd54c8c2fcf1eb1dc5d44e7bf898c8a5a7565b9de8bdd46c6fa54"
+  },
+  "catalog_sha256": "2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d",
+  "config_sha256": "4a6206469a422bcf4d961d476f27526020893e2ad9c5b40c70a68b2f0f9a4531",
+  "end_local_date": "2025-04-30",
+  "failed_command": "\"${PROBE_CMD[@]}\" > \"$WORK_DIR/probe_stdout.txt\" 2>&1",
+  "failed_line": "375",
+  "finished_at_utc": "2026-08-28T20:57:30.117956+00:00",
+  "mounted_at": "/mnt/v6canary",
+  "outcome": "complete",
+  "process_status": 0,
+  "runner_sha256": "b1bbe6138d4920a65cebc0e95defc3110620587102825d9f286d309a600a53a6",
+  "schema_version": 1,
+  "start_local_date": "2025-04-01",
+  "stations": [
+    "KLAX",
+    "KNYC",
+    "KATL",
+    "KDEN"
+  ]
+}

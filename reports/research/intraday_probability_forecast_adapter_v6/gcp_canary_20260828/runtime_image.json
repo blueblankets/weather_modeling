@@ -1,0 +1,47 @@
+{
+  "architecture": "X86_64",
+  "archiveSizeBytes": "788823168",
+  "creationTimestamp": "2026-08-28T20:32:22.881-07:00",
+  "diskSizeGb": "20",
+  "enableConfidentialCompute": false,
+  "guestOsFeatures": [
+    {
+      "type": "UEFI_COMPATIBLE"
+    },
+    {
+      "type": "VIRTIO_SCSI_MULTIQUEUE"
+    },
+    {
+      "type": "GVNIC"
+    },
+    {
+      "type": "SEV_CAPABLE"
+    },
+    {
+      "type": "SEV_LIVE_MIGRATABLE_V2"
+    }
+  ],
+  "id": "6289146590519094313",
+  "kind": "compute#image",
+  "labelFingerprint": "SFOXUBl_e5o=",
+  "labels": {
+    "purpose": "v6-full-history",
+    "runtime-contract": "immutable-v1",
+    "validated-canary": "20260828"
+  },
+  "licenseCodes": [
+    "2147286739765738111"
+  ],
+  "licenses": [
+    "https://www.googleapis.com/compute/v1/projects/debian-cloud/global/licenses/debian-12-bookworm"
+  ],
+  "name": "v6-full-history-runtime-debian12-gcsfuse-20260828",
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/kalshi-weather-research/global/images/v6-full-history-runtime-debian12-gcsfuse-20260828",
+  "sourceDisk": "https://www.googleapis.com/compute/v1/projects/kalshi-weather-research/zones/us-central1-a/disks/v6-canary-iam-v3-20260828",
+  "sourceDiskId": "2738453210875055909",
+  "sourceType": "RAW",
+  "status": "READY",
+  "storageLocations": [
+    "us"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "atomic": true,
+  "launcher_rc": 1,
+  "note": "A build whose required HRRR root resolves to a nonexistent checkpoint path must exit nonzero and publish nothing (fail-closed atomicity).",
+  "probe_type": "failed_build_atomicity",
+  "published_generation": false,
+  "schema_version": 1
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 6,
+  "status": "PASS",
+  "generic_expected_families": 4,
+  "stream_rows": 592320,
+  "model_counts": {
+    "gefs": 252960,
+    "gfs": 8160,
+    "hrrr": 66240,
+    "hrrr_supp": 264960
+  },
+  "gefs_cycles": 121,
+  "checks": {
+    "lineage_bound": true,
+    "generic_streaming_derivation_ran": true,
+    "bounded_duplicate_detection_ran": true,
+    "expected_cycle_completeness_ran": true,
+    "exact_equivalence_ran": false
+  },
+  "error_count": 0,
+  "errors": []
+}

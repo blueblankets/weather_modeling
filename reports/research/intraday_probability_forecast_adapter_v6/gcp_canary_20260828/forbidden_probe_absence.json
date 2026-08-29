@@ -1,0 +1,7 @@
+{
+  "checked_at_utc": "2026-08-29T03:36:12Z",
+  "gcloud_result": "404 not found",
+  "object_exists": false,
+  "object_uri": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/iam-denial-probes/20260828T205128Z-v6-canary-iam-v3-20260828.txt",
+  "schema_version": 1
+}

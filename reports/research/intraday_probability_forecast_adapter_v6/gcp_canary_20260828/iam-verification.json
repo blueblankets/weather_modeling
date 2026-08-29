@@ -1,0 +1,8 @@
+{
+  "allowed_derived_write_succeeded": true,
+  "allowed_derived_write_uri": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/v6-full-history-forecast-v1/canaries/20260828T205031Z-iam-v3-final/output/iam-create-probe.txt",
+  "forbidden_raw_write_denied": true,
+  "forbidden_raw_write_return_code": 1,
+  "forbidden_raw_write_uri": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/iam-denial-probes/20260828T205128Z-v6-canary-iam-v3-20260828.txt",
+  "schema_version": 1
+}

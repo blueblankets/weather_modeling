@@ -378,9 +378,14 @@ def test_runner_month_bounds_are_clamped_black_box(tmp_path):
     package = tmp_path / "package"
     (package / "configs").mkdir(parents=True)
     launch = {
-        "launch_readiness": "GO",
+        "launch_readiness": "NO-GO",
         "manifest_sha256": "m",
-        "verdicts": {"execution_authorization": "GO"},
+        "verdicts": {
+            "package_engineering": "GO",
+            "source_data_readiness": "GO",
+            "iam_runtime_readiness": "GO",
+            "execution_authorization": "NO-GO",
+        },
         "stations": ["KLAX"],
         "availability": {"local_start_date": "2018-07-13", "local_end_date": "2026-06-29"},
     }
@@ -400,6 +405,53 @@ def test_runner_month_bounds_are_clamped_black_box(tmp_path):
     assert months[1]["start_local_date"] == "2018-08-01"
     assert months[-1]["month"] == "2026-06"
     assert months[-1]["end_local_date"] == "2026-06-29"
+
+
+def test_runner_requires_external_authorization_hash_before_execution(tmp_path):
+    package = tmp_path / "package"
+    (package / "configs").mkdir(parents=True)
+    launch = {
+        "launch_readiness": "NO-GO",
+        "manifest_sha256": "m",
+        "verdicts": {
+            "package_engineering": "GO",
+            "source_data_readiness": "GO",
+            "iam_runtime_readiness": "GO",
+            "execution_authorization": "NO-GO",
+        },
+        "stations": ["KLAX"],
+        "availability": {
+            "local_start_date": "2018-07-13",
+            "local_end_date": "2018-07-13",
+        },
+    }
+    write_json(package / "launch_manifest.json", launch)
+    write_json(
+        package
+        / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json",
+        read_json(CONFIG),
+    )
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(RUNNER),
+            "--package-root",
+            str(package),
+            "--raw-root",
+            str(tmp_path),
+            "--output-prefix",
+            "gs://bucket/derived",
+            "--work-root",
+            str(tmp_path / "work"),
+            "--bundle-sha256",
+            "0" * 64,
+        ],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert proc.returncode == 1
+    assert "external authorization SHA-256" in proc.stderr
 
 
 def test_bundle_zip_validator_rejects_extra_file_and_launcher_rejects_unauthorized(tmp_path):
@@ -430,7 +482,12 @@ def test_bundle_zip_validator_rejects_extra_file_and_launcher_rejects_unauthoriz
         env={**os.environ, "KALSHI_PYTHON": sys.executable},
     )
     assert ps.returncode != 0
-    assert "NO-GO" in ps.stderr or "NO-GO" in ps.stdout
+    assert (
+        "readiness" in ps.stderr.lower()
+        or "authorization" in ps.stderr.lower()
+        or "readiness" in ps.stdout.lower()
+        or "authorization" in ps.stdout.lower()
+    )
 
 
 def test_launcher_rejects_external_manifest_not_identical_to_bundle(tmp_path):

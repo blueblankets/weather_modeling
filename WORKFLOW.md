@@ -401,6 +401,30 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-08-28 — Full-history launch approved; external gate repaired
+
+- Status: **APPROVED; PRE-LAUNCH VALIDATION PASS; EXECUTION NOT YET STARTED**
+- Approval: owner message `approve full-history launch` in the active Codex task
+- Scope: audited the final authorization-to-launch path before VM creation
+- Correction: removed an impossible circular trust dependency in which the
+  authorization file had to bind the bundle hash while its own hash was also
+  required inside that bundle. The immutable readiness bundle now remains
+  `NO-GO` only for external authorization. A separate generation-pinned
+  authorization file binds the bundle, readiness manifest, evidence lock,
+  unique run prefix, service account, immutable image, VM shape, expiry, and
+  $10 budget ceiling; VM startup independently verifies all bindings before
+  reading source payloads.
+- Hardening: the monthly runner now requires the external authorization hash in
+  resumable lineage; the launcher resolves the installed `gcloud`, uses
+  `us-central1-a`, refuses output-prefix reuse, and uploads bundle and approval
+  with create-only preconditions.
+- Verification: 13 focused launch/resume tests pass; shell, PowerShell, and
+  Python syntax checks pass; independent launch validator and raw-free ZIP
+  validator pass; authorization-ready bundle SHA-256 is `18aa8c293c42...`.
+- Next action: commit and push this repaired gate, create and commit the exact
+  expiring authorization artifact, then launch and confirm the first healthy
+  month checkpoint.
+
 ### 2026-08-28 — Restricted cloud runtime verified and pinned
 
 - Status: **IAM/runtime GO; overall launch remains NO-GO for authorization**

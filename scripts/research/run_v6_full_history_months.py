@@ -304,14 +304,26 @@ def main(argv=None):
     parser.add_argument("--max-transient-retries", type=int, default=3)
     parser.add_argument("--gcloud", default="gcloud")
     parser.add_argument("--bundle-sha256")
+    parser.add_argument("--authorization-sha256")
     parser.add_argument("--dry-run-plan")
     args = parser.parse_args(argv)
     package = Path(args.package_root)
     launch = read_json(package / "launch_manifest.json")
-    if launch.get("launch_readiness") != "GO":
-        raise RunnerError("NO-GO preflight manifest may not be executed")
-    if launch.get("verdicts", {}).get("execution_authorization") != "GO":
-        raise RunnerError("separate execution authorization artifact is required")
+    verdicts = launch.get("verdicts", {})
+    if any(
+        verdicts.get(key) != "GO"
+        for key in (
+            "package_engineering",
+            "source_data_readiness",
+            "iam_runtime_readiness",
+        )
+    ):
+        raise RunnerError("readiness manifest has a non-authorization blocker")
+    if (
+        launch.get("launch_readiness") != "NO-GO"
+        or verdicts.get("execution_authorization") != "NO-GO"
+    ):
+        raise RunnerError("expected a readiness-only manifest and external authorization")
     config = read_json(package / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json")
     output_prefix = args.output_prefix.rstrip("/")
     for family, spec in config["source_families"].items():
@@ -341,6 +353,8 @@ def main(argv=None):
         return 0
     if not args.bundle_sha256 or len(args.bundle_sha256) != 64:
         raise RunnerError("immutable bundle SHA-256 is required for resumable execution")
+    if not args.authorization_sha256 or len(args.authorization_sha256) != 64:
+        raise RunnerError("immutable external authorization SHA-256 is required")
     canonical = read_json(package / "configs/intraday_probability_forecast_adapter_v6.json")
     work = Path(args.work_root)
     work.mkdir(parents=True, exist_ok=True)
@@ -348,6 +362,7 @@ def main(argv=None):
     lineage = {
         "schema_version": 1,
         "bundle_sha256": args.bundle_sha256,
+        "authorization_sha256": args.authorization_sha256,
         "launch_manifest_sha256": launch["manifest_sha256"],
         "runtime_config_sha256": sha_file(derived_config),
         "reviewed_evidence_lock_sha256": launch["reviewed_evidence_lock_sha256"],

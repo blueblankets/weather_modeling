@@ -35,6 +35,9 @@ BUCKET="$(metadata V6FH_BUCKET)"
 BUNDLE_OBJECT="$(metadata V6FH_BUNDLE_OBJECT)"
 BUNDLE_GENERATION="$(metadata V6FH_BUNDLE_GENERATION)"
 BUNDLE_SHA256="$(metadata V6FH_BUNDLE_SHA256)"
+AUTH_OBJECT="$(metadata V6FH_AUTH_OBJECT)"
+AUTH_GENERATION="$(metadata V6FH_AUTH_GENERATION)"
+AUTH_SHA256="$(metadata V6FH_AUTH_SHA256)"
 RUNNER_SHA256="$(metadata V6FH_RUNNER_SHA256)"
 LAUNCH_CONFIG_SHA256="$(metadata V6FH_LAUNCH_CONFIG_SHA256)"
 CATALOG_SHA256="$(metadata V6FH_CATALOG_SHA256)"
@@ -58,6 +61,8 @@ mkdir -p "$WORK" "$MOUNT"
 
 gcloud storage cp "gs://$BUCKET/$BUNDLE_OBJECT#$BUNDLE_GENERATION" "$WORK/bundle.zip"
 [[ "$(sha256sum "$WORK/bundle.zip" | awk '{print $1}')" == "$BUNDLE_SHA256" ]] || exit 91
+gcloud storage cp "gs://$BUCKET/$AUTH_OBJECT#$AUTH_GENERATION" "$WORK/authorization.json"
+[[ "$(sha256sum "$WORK/authorization.json" | awk '{print $1}')" == "$AUTH_SHA256" ]] || exit 96
 
 unzip -q "$WORK/bundle.zip" -d "$WORK/package"
 python3 "$WORK/package/scripts/research/validate_v6_full_history_launch_bundle.py" \
@@ -66,9 +71,59 @@ python3 "$WORK/package/scripts/research/validate_v6_full_history_launch_bundle.p
 [[ "$(sha256sum "$WORK/package/configs/intraday_probability_forecast_adapter_v6_full_history_launch.json" | awk '{print $1}')" == "$LAUNCH_CONFIG_SHA256" ]] || exit 92
 [[ "$(sha256sum "$WORK/package/configs/intraday_data_foundation_v1_stations.txt" | awk '{print $1}')" == "$CATALOG_SHA256" ]] || exit 95
 
-LAUNCH_READY="$(python3 -c "import json; print(json.load(open('$WORK/package/launch_manifest.json'))['launch_readiness'])")"
-AUTH_READY="$(python3 -c "import json; print(json.load(open('$WORK/package/launch_manifest.json'))['verdicts']['execution_authorization'])")"
-[[ "$LAUNCH_READY" == "GO" && "$AUTH_READY" == "GO" ]] || exit 94
+python3 - "$WORK/authorization.json" "$WORK/package/launch_manifest.json" \
+  "$WORK/package/configs/intraday_probability_forecast_adapter_v6_full_history_launch.json" \
+  "$BUNDLE_SHA256" "$AUTH_SHA256" "$OUTPUT_PREFIX" "$IMAGE_IDENTITY" <<'PY'
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+
+auth_path, manifest_path, config_path = sys.argv[1:4]
+bundle_sha, auth_sha, output_prefix, image_identity = sys.argv[4:8]
+auth = json.load(open(auth_path, encoding="utf-8"))
+manifest = json.load(open(manifest_path, encoding="utf-8"))
+config = json.load(open(config_path, encoding="utf-8"))
+verdicts = manifest.get("verdicts") or {}
+if any(verdicts.get(key) != "GO" for key in (
+    "package_engineering", "source_data_readiness", "iam_runtime_readiness"
+)):
+    raise SystemExit("readiness manifest has a non-authorization blocker")
+if manifest.get("launch_readiness") != "NO-GO" or verdicts.get("execution_authorization") != "NO-GO":
+    raise SystemExit("bundle does not contain the expected readiness-only manifest")
+required = {
+    "schema_version", "scope", "approved_at_utc", "expires_at_utc",
+    "approval_identity", "launch_manifest_sha256", "bundle_sha256",
+    "evidence_lock_sha256", "output_prefix", "service_account_email",
+    "image_self_link", "project", "zone", "vm_name", "machine_type",
+    "max_budget_usd",
+}
+if required - set(auth):
+    raise SystemExit("authorization artifact is incomplete")
+if auth.get("scope") != "v6_full_history_materialization":
+    raise SystemExit("authorization scope mismatch")
+if auth.get("launch_manifest_sha256") != manifest.get("manifest_sha256"):
+    raise SystemExit("authorization launch-manifest binding mismatch")
+if auth.get("bundle_sha256") != bundle_sha:
+    raise SystemExit("authorization bundle binding mismatch")
+if auth.get("evidence_lock_sha256") != manifest.get("reviewed_evidence_lock_sha256"):
+    raise SystemExit("authorization evidence-lock binding mismatch")
+if auth.get("output_prefix") != output_prefix:
+    raise SystemExit("authorization output-prefix binding mismatch")
+if auth.get("service_account_email") != config["iam_contract"]["service_account_email"]:
+    raise SystemExit("authorization service-account binding mismatch")
+if auth.get("image_self_link") != image_identity:
+    raise SystemExit("authorization image binding mismatch")
+if auth.get("machine_type") != config["runtime_contract"]["machine_type"]:
+    raise SystemExit("authorization machine-type binding mismatch")
+if not (0 < float(auth.get("max_budget_usd")) <= 10):
+    raise SystemExit("authorization budget ceiling mismatch")
+expires = datetime.fromisoformat(str(auth["expires_at_utc"]).replace("Z", "+00:00"))
+if expires <= datetime.now(timezone.utc):
+    raise SystemExit("authorization artifact expired")
+if hashlib.sha256(open(auth_path, "rb").read()).hexdigest() != auth_sha:
+    raise SystemExit("authorization file hash mismatch")
+PY
 
 gcsfuse -o ro --implicit-dirs --only-dir intraday-data-foundation-v1 "$BUCKET" "$MOUNT"
 mount | grep -F " $MOUNT " | grep -q '(ro,' || exit 93
@@ -80,4 +135,5 @@ python3 "$WORK/package/scripts/research/run_v6_full_history_months.py" \
   --work-root "$WORK/months" \
   --resume \
   --bundle-sha256 "$BUNDLE_SHA256" \
+  --authorization-sha256 "$AUTH_SHA256" \
   --max-transient-retries 3

@@ -89,8 +89,9 @@ The project remains between source collection and full-history model training:
    retries recovered 1,522 of the 1,588 non-OK family/cycle jobs. The remaining
    66 exact cycles are individually bound to reviewed source-absence evidence.
    The generation-pinned overlay is integrated and source-data readiness is
-   `GO`; overall execution remains `NO-GO` until the IAM and authorization
-   gates are satisfied.
+   `GO`. The dedicated restricted cloud identity and immutable runtime image
+   are also verified `GO`; overall execution remains `NO-GO` only until the
+   owner supplies the separate execution authorization.
 4. The exact HRRR supplemental collector/config and RAP V2 runner/inventory
    toolchain are recovered from their immutable cloud bundles and hash-linked
    to the mirrored attempts. Source coverage is still incomplete.
@@ -367,12 +368,12 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Supply a dedicated least-privilege runtime service account and independently
-   verify its read/write boundary.
-2. Create and pin the separate execution-authorization artifact only when the
+1. Create and pin the separate execution-authorization artifact only when the
    owner intends to launch the full-history build.
-3. Run the full-history v6 adapter only after all four readiness layers are
-   `GO`; the current source and package layers are already `GO`.
+2. Run the full-history v6 adapter only after all four readiness layers are
+   `GO`; package, source, and IAM/runtime are already `GO`.
+3. Monitor the month-atomic run, verify every uploaded generation, and stop at
+   the first fail-closed error rather than substituting an input.
 4. Finish the three deferred RAP cycles and the remaining observation-source
    coverage work without weakening exact identity checks.
 5. Restore or explicitly remap the remaining causal panel, model, evaluator,
@@ -399,6 +400,37 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-08-28 — Restricted cloud runtime verified and pinned
+
+- Status: **IAM/runtime GO; overall launch remains NO-GO for authorization**
+- Commits: `e6039c7` (live canary evidence), plus the launch-contract commit
+  containing this entry
+- Scope: provisioned a dedicated V6 service account; applied source-read and
+  derived-create-only bucket bindings; ran the April 2025 four-station canary
+  on an `e2-standard-4`; froze the exercised environment as an immutable image;
+  rotated the launch config, preflight, independent validator, and package lock
+- Verification: successful canary exit 0; 592,320 rows; four source families;
+  validator `PASS` with zero errors; 224.641-second build; 39,571,163 payload
+  bytes read; 7,633,287 bytes written; raw-area write denied and independently
+  confirmed absent; derived create succeeded; overwrite denied; failed-build
+  atomicity probe published no generation; service account has no project-level
+  roles; immutable image status `READY`; temporary canary VM and boot disk
+  deleted after evidence capture
+- Readiness: package engineering `GO`, source data `GO`, IAM/runtime `GO`,
+  execution authorization `NO-GO`, overall `NO-GO`; preflight internal manifest
+  SHA-256 `2e1eb04c...`; independent launch validator and raw-free bundle
+  validator both `PASS`; 57 focused V6/capture/launch/resume tests pass
+- Estimate: 30.25 hours from the new canary, 39.14 hours from the older
+  conservative benchmark; approximately $4.54-$5.87 for VM/disk/IP, with a
+  practical $6-$8 budget and $10 review threshold
+- Remaining gap: the separate, expiring execution-authorization artifact has
+  intentionally not been supplied. No full-history execution was started.
+- Next action: obtain the owner's explicit launch decision, then create the
+  artifact bound to the reviewed manifest, bundle, output prefix, service
+  account, image, expiry, and approval identity.
+- Details:
+  `reports/research/intraday_probability_forecast_adapter_v6/GCP_IAM_CANARY_20260828.md`.
 
 ### 2026-08-28 — Canonical source recovery completed and readiness rerun
 

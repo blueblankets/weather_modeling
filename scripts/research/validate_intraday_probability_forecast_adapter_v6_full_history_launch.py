@@ -44,6 +44,45 @@ EXPECTED_RECOVERY_PREFIX = (
     "intraday-data-foundation-v1/source-gap-retries-v3/"
     "20260828T195254Z-3fd7765"
 )
+EXPECTED_SERVICE_ACCOUNT = (
+    "v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com"
+)
+EXPECTED_RUNTIME_IMAGE = (
+    "https://www.googleapis.com/compute/v1/projects/kalshi-weather-research/"
+    "global/images/v6-full-history-runtime-debian12-gcsfuse-20260828"
+)
+EXPECTED_IAM_EVIDENCE = {
+    "canary_report": (
+        "reports/research/intraday_probability_forecast_adapter_v6/"
+        "GCP_IAM_CANARY_20260828.md",
+        "e5c5b73c2cf965a068bad5786767a405303eae2b9f496c0d60bbc270cd356672",
+    ),
+    "iam_verification": (
+        "reports/research/intraday_probability_forecast_adapter_v6/"
+        "gcp_canary_20260828/iam-verification.json",
+        "01a20f24abf8f8b463bb92617c10539c2e9a05b677821573427eac5c8ce97f29",
+    ),
+    "bucket_policy": (
+        "reports/research/intraday_probability_forecast_adapter_v6/"
+        "gcp_canary_20260828/bucket_iam_policy.json",
+        "3379861b2d6ec6b8d93470ddc194218f79466fefba6d773a5b4ae93abacb5f46",
+    ),
+    "project_role_check": (
+        "reports/research/intraday_probability_forecast_adapter_v6/"
+        "gcp_canary_20260828/project_role_check.json",
+        "f37d4c26c0445ae909dce6b52187e1b79d76b00ac1af178e75cfd7e4e1a618a1",
+    ),
+    "forbidden_probe_absence": (
+        "reports/research/intraday_probability_forecast_adapter_v6/"
+        "gcp_canary_20260828/forbidden_probe_absence.json",
+        "82eec2c1a2543531af2bb87afd999719f4da1fba2578a121457e3e3f99531835",
+    ),
+    "runtime_image": (
+        "reports/research/intraday_probability_forecast_adapter_v6/"
+        "gcp_canary_20260828/runtime_image.json",
+        "0596e3e6f60546cd1460bfe80067a75cbe7c76f9b3425245287f7ccebac08430",
+    ),
+}
 
 
 def canon(value):
@@ -85,6 +124,101 @@ def parse_utc(value):
     if parsed.utcoffset() != timedelta(0):
         raise ValueError(f"not UTC: {value}")
     return parsed
+
+
+def validate_runtime_iam(config, manifest, errors):
+    iam = config.get("iam_contract") or {}
+    verification = iam.get("verification") or {}
+    if (
+        iam.get("service_account_required") is not True
+        or iam.get("verified") is not True
+        or iam.get("service_account_email") != EXPECTED_SERVICE_ACCOUNT
+    ):
+        errors.append("independently reviewed IAM identity mismatch")
+
+    evidence = {}
+    for name, (expected_path, expected_hash) in EXPECTED_IAM_EVIDENCE.items():
+        if name == "runtime_image":
+            image = (config.get("runtime_contract") or {}).get("vm_image") or {}
+            path = image.get("evidence_path")
+            claimed_hash = image.get("evidence_sha256")
+        else:
+            path = verification.get(f"{name}_path")
+            claimed_hash = verification.get(f"{name}_sha256")
+        if path != expected_path or claimed_hash != expected_hash:
+            errors.append(f"reviewed {name} evidence identity mismatch")
+            continue
+        full = ROOT / expected_path
+        if not full.is_file() or sha_file(full) != expected_hash:
+            errors.append(f"reviewed {name} evidence bytes mismatch")
+            continue
+        if full.suffix == ".json":
+            try:
+                evidence[name] = read_json(full)
+            except Exception as exc:
+                errors.append(f"reviewed {name} evidence unreadable: {exc}")
+
+    image = (config.get("runtime_contract") or {}).get("vm_image") or {}
+    if (
+        image.get("reviewed_immutable_self_link") != EXPECTED_RUNTIME_IMAGE
+        or image.get("required_identity") != EXPECTED_RUNTIME_IMAGE
+        or image.get("family") is not None
+        or image.get("allow_latest_without_recorded_identity") is not False
+        or image.get("status") != "reviewed_ready"
+    ):
+        errors.append("reviewed immutable runtime image contract mismatch")
+    if evidence.get("runtime_image", {}).get("selfLink") != EXPECTED_RUNTIME_IMAGE:
+        errors.append("runtime image evidence selfLink mismatch")
+    if evidence.get("runtime_image", {}).get("status") != "READY":
+        errors.append("runtime image evidence is not READY")
+
+    member = f"serviceAccount:{EXPECTED_SERVICE_ACCOUNT}"
+    live = evidence.get("iam_verification") or {}
+    absence = evidence.get("forbidden_probe_absence") or {}
+    roles = evidence.get("project_role_check") or {}
+    if (
+        live.get("forbidden_raw_write_denied") is not True
+        or live.get("allowed_derived_write_succeeded") is not True
+        or absence.get("object_exists") is not False
+        or absence.get("object_uri") != live.get("forbidden_raw_write_uri")
+    ):
+        errors.append("live IAM probe evidence mismatch")
+    if roles.get("member") != member or roles.get("project_level_roles") != []:
+        errors.append("runtime identity has unexpected project-level roles")
+
+    bindings = (evidence.get("bucket_policy") or {}).get("bindings") or []
+    source_prefix = (
+        "projects/_/buckets/kalshi-weather-research-noaa-native-20260712/"
+        "objects/intraday-data-foundation-v1/"
+    )
+    derived_prefix = source_prefix + "v6-full-history-forecast-v1/"
+
+    def bound(role, expression=None):
+        for binding in bindings:
+            if binding.get("role") != role or member not in (binding.get("members") or []):
+                continue
+            if expression is None:
+                return True
+            if (binding.get("condition") or {}).get("expression") == expression:
+                return True
+        return False
+
+    if not bound("roles/storage.legacyBucketReader"):
+        errors.append("runtime identity lacks bucket list binding")
+    if not bound(
+        "roles/storage.objectViewer",
+        f"resource.name.startsWith('{source_prefix}')",
+    ):
+        errors.append("runtime identity lacks source viewer binding")
+    if not bound(
+        "roles/storage.objectCreator",
+        f"resource.name.startsWith('{derived_prefix}')",
+    ):
+        errors.append("runtime identity lacks derived creator binding")
+    if (manifest.get("verdicts") or {}).get("iam_runtime_readiness") != "GO":
+        errors.append("launch manifest IAM/runtime readiness is not GO")
+    if manifest.get("iam_runtime_blockers") != []:
+        errors.append("launch manifest retains IAM/runtime blockers")
 
 
 def validate_transfer(config, evidence_dir, manifest, errors):
@@ -401,9 +535,7 @@ def validate(config_path, manifest_path, evidence_dir=None, bundle_manifest_path
     auth = config.get("execution_contract", {}).get("execution_authorization_artifact", {})
     if auth.get("status") != "not_supplied":
         errors.append("execution authorization is not separated from readiness")
-    iam = config.get("iam_contract", {})
-    if iam.get("service_account_required") is not True or iam.get("verified") is True:
-        errors.append("IAM contract must require, but not claim, least-privilege verification")
+    validate_runtime_iam(config, manifest, errors)
     if config.get("unsupported_families", {}).get("rap_grid130_v1") is None:
         errors.append("RAP prohibition missing")
     for family, root in EXPECTED_ROOTS.items():

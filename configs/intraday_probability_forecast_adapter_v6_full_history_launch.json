@@ -178,9 +178,9 @@
     "estimated_from_canary": {
       "canary_rows": 592320,
       "canary_station_days": 120,
-      "canary_runtime_seconds": 290.639,
-      "canary_output_bytes": 7908213,
-      "canary_peak_rss_kib": 261364,
+      "canary_runtime_seconds": 224.641,
+      "canary_output_bytes": 7633287,
+      "canary_peak_rss_kib": 261892,
       "canary_peak_open_fds": 22
     }
   },
@@ -199,11 +199,14 @@
   },
   "runtime_contract": {
     "vm_image": {
-      "project": "debian-cloud",
+      "project": "kalshi-weather-research",
       "family": null,
-      "reviewed_immutable_self_link": null,
-      "required_identity": "separately_reviewed_immutable_image_self_link_required",
-      "allow_latest_without_recorded_identity": false
+      "reviewed_immutable_self_link": "https://www.googleapis.com/compute/v1/projects/kalshi-weather-research/global/images/v6-full-history-runtime-debian12-gcsfuse-20260828",
+      "required_identity": "https://www.googleapis.com/compute/v1/projects/kalshi-weather-research/global/images/v6-full-history-runtime-debian12-gcsfuse-20260828",
+      "allow_latest_without_recorded_identity": false,
+      "evidence_path": "reports/research/intraday_probability_forecast_adapter_v6/gcp_canary_20260828/runtime_image.json",
+      "evidence_sha256": "0596e3e6f60546cd1460bfe80067a75cbe7c76f9b3425245287f7ccebac08430",
+      "status": "reviewed_ready"
     },
     "machine_type": "e2-standard-4",
     "boot_disk_size_gb": 80,
@@ -227,7 +230,7 @@
   },
   "iam_contract": {
     "service_account_required": true,
-    "service_account_email": null,
+    "service_account_email": "v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com",
     "required_permissions": {
       "raw_prefix": [
         "storage.objects.get",
@@ -244,7 +247,20 @@
         "storage.objects.update"
       ]
     },
-    "verified": false,
-    "note": "A read-only gcsfuse mount prevents writes through the mount path only. It does not prevent API writes with a broad bucket credential; launch readiness remains NO-GO until a dedicated least-privilege service account is supplied and independently verified."
+    "verified": true,
+    "verification": {
+      "verified_at_utc": "2026-08-29T03:36:12Z",
+      "canary_report_path": "reports/research/intraday_probability_forecast_adapter_v6/GCP_IAM_CANARY_20260828.md",
+      "canary_report_sha256": "e5c5b73c2cf965a068bad5786767a405303eae2b9f496c0d60bbc270cd356672",
+      "iam_verification_path": "reports/research/intraday_probability_forecast_adapter_v6/gcp_canary_20260828/iam-verification.json",
+      "iam_verification_sha256": "01a20f24abf8f8b463bb92617c10539c2e9a05b677821573427eac5c8ce97f29",
+      "bucket_policy_path": "reports/research/intraday_probability_forecast_adapter_v6/gcp_canary_20260828/bucket_iam_policy.json",
+      "bucket_policy_sha256": "3379861b2d6ec6b8d93470ddc194218f79466fefba6d773a5b4ae93abacb5f46",
+      "project_role_check_path": "reports/research/intraday_probability_forecast_adapter_v6/gcp_canary_20260828/project_role_check.json",
+      "project_role_check_sha256": "f37d4c26c0445ae909dce6b52187e1b79d76b00ac1af178e75cfd7e4e1a618a1",
+      "forbidden_probe_absence_path": "reports/research/intraday_probability_forecast_adapter_v6/gcp_canary_20260828/forbidden_probe_absence.json",
+      "forbidden_probe_absence_sha256": "82eec2c1a2543531af2bb87afd999719f4da1fba2578a121457e3e3f99531835"
+    },
+    "note": "The dedicated runtime identity was independently verified by a live bounded canary. It can read/list the source namespace and create new objects only under the V6 derived namespace; raw create/update/delete and derived overwrite/delete are denied."
   }
 }

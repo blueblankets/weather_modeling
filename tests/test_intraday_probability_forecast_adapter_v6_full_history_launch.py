@@ -187,7 +187,7 @@ def valid_launch_manifest(tmp_path, evidence):
         "verdicts": {
             "package_engineering": "GO",
             "source_data_readiness": "NO-GO",
-            "iam_runtime_readiness": "NO-GO",
+            "iam_runtime_readiness": "GO",
             "execution_authorization": "NO-GO",
         },
         "launch_readiness": "NO-GO",
@@ -221,7 +221,7 @@ def valid_launch_manifest(tmp_path, evidence):
         },
         "source_families": {},
         "source_data_blockers": [{"type": "pending_cycles", "family": "hrrr_temp_v1"}],
-        "iam_runtime_blockers": ["dedicated least-privilege service account is not supplied"],
+        "iam_runtime_blockers": [],
         "execution_authorization_blockers": ["separate pinned execution authorization artifact is not supplied"],
         "unresolved_blockers": [{"type": "readiness_blocker"}],
     }
@@ -272,6 +272,27 @@ def test_preflight_uses_terminal_ledger_and_reports_no_go_for_non_ok(tmp_path):
     assert manifest["verdicts"]["source_data_readiness"] == "NO-GO"
     assert any(b["type"] == "terminal_non_ok_statuses" for b in manifest["source_data_blockers"])
     assert manifest["payload_reads"] == 0
+
+
+def test_preflight_reports_audited_iam_and_runtime_go(tmp_path):
+    cfg_path, cfg = small_config(tmp_path)
+    evidence = make_evidence(tmp_path, cfg)
+    proc, out = run_preflight(tmp_path, cfg_path, evidence)
+    assert proc.returncode == 0, proc.stderr
+    manifest = read_json(out)
+    assert manifest["verdicts"]["iam_runtime_readiness"] == "GO"
+    assert manifest["iam_runtime_blockers"] == []
+    assert manifest["verdicts"]["execution_authorization"] == "NO-GO"
+
+
+def test_preflight_rejects_tampered_iam_evidence_pin(tmp_path):
+    cfg_path, cfg = small_config(tmp_path)
+    cfg["iam_contract"]["verification"]["iam_verification_sha256"] = "0" * 64
+    write_json(cfg_path, cfg)
+    evidence = make_evidence(tmp_path, cfg)
+    proc, _ = run_preflight(tmp_path, cfg_path, evidence)
+    assert proc.returncode == 1
+    assert "verified evidence hash drift" in proc.stderr
 
 
 def test_preflight_rejects_stale_progress_vs_terminal(tmp_path):

@@ -822,14 +822,151 @@ def summarize_transfer_entry(entry):
     }
 
 
+def verified_repo_json(contract, path_key, sha_key):
+    rel = contract.get(path_key)
+    expected = contract.get(sha_key)
+    if not rel or not expected:
+        raise PreflightError(f"verified contract lacks {path_key}/{sha_key}")
+    path = ROOT / rel
+    if not path.is_file():
+        raise PreflightError(f"verified evidence is absent: {rel}")
+    actual = sha256_file(path)
+    if actual != expected:
+        raise PreflightError(
+            f"verified evidence hash drift: {rel}: expected {expected}, got {actual}"
+        )
+    return load_json(path)
+
+
+def verify_runtime_and_iam(config):
+    blockers = []
+    runtime = config.get("runtime_contract", {})
+    image = runtime.get("vm_image", {})
+    self_link = image.get("reviewed_immutable_self_link")
+    if (
+        not self_link
+        or image.get("family") is not None
+        or image.get("allow_latest_without_recorded_identity") is not False
+        or image.get("required_identity") != self_link
+        or "/global/images/" not in self_link
+        or "/family/" in self_link
+        or "latest" in self_link.lower()
+    ):
+        blockers.append("reviewed immutable runtime image is not supplied")
+    else:
+        image_evidence = verified_repo_json(
+            image, "evidence_path", "evidence_sha256"
+        )
+        if (
+            image.get("status") != "reviewed_ready"
+            or image_evidence.get("status") != "READY"
+            or image_evidence.get("selfLink") != self_link
+        ):
+            raise PreflightError("reviewed runtime image evidence mismatch")
+
+    iam = config.get("iam_contract", {})
+    email = iam.get("service_account_email")
+    if iam.get("service_account_required") and not email:
+        blockers.append("dedicated least-privilege service account is not supplied")
+    if not iam.get("verified"):
+        blockers.append("least-privilege IAM has not been independently verified")
+        return blockers
+    if not email:
+        raise PreflightError("IAM verification claimed without a service account")
+
+    verification = iam.get("verification") or {}
+    canary_report = verification.get("canary_report_path")
+    canary_hash = verification.get("canary_report_sha256")
+    if not canary_report or not canary_hash:
+        raise PreflightError("verified IAM contract lacks canary report identity")
+    canary_path = ROOT / canary_report
+    if not canary_path.is_file() or sha256_file(canary_path) != canary_hash:
+        raise PreflightError("verified IAM canary report hash drift")
+
+    live = verified_repo_json(
+        verification, "iam_verification_path", "iam_verification_sha256"
+    )
+    absence = verified_repo_json(
+        verification,
+        "forbidden_probe_absence_path",
+        "forbidden_probe_absence_sha256",
+    )
+    project_roles = verified_repo_json(
+        verification, "project_role_check_path", "project_role_check_sha256"
+    )
+    bucket_policy = verified_repo_json(
+        verification, "bucket_policy_path", "bucket_policy_sha256"
+    )
+
+    member = f"serviceAccount:{email}"
+    derived_prefix = (
+        f"gs://{config['gcs']['bucket']}/{config['gcs']['output_prefix']}/"
+    )
+    source_resource_prefix = (
+        f"projects/_/buckets/{config['gcs']['bucket']}/objects/"
+        f"{config['gcs']['raw_mount_only_dir']}/"
+    )
+    derived_resource_prefix = (
+        f"projects/_/buckets/{config['gcs']['bucket']}/objects/"
+        f"{config['gcs']['output_prefix']}/"
+    )
+    if (
+        live.get("forbidden_raw_write_denied") is not True
+        or live.get("allowed_derived_write_succeeded") is not True
+        or not str(live.get("allowed_derived_write_uri", "")).startswith(
+            derived_prefix
+        )
+        or absence.get("object_exists") is not False
+        or absence.get("object_uri") != live.get("forbidden_raw_write_uri")
+    ):
+        raise PreflightError("live IAM negative/positive probe evidence mismatch")
+    if (
+        project_roles.get("member") != member
+        or project_roles.get("project_level_roles") != []
+    ):
+        raise PreflightError("runtime identity has unexpected project-level roles")
+
+    bindings = bucket_policy.get("bindings") or []
+
+    def matching(role, expression=None):
+        found = []
+        for binding in bindings:
+            if binding.get("role") != role or member not in (binding.get("members") or []):
+                continue
+            condition = binding.get("condition") or {}
+            if expression is None or condition.get("expression") == expression:
+                found.append(binding)
+        return found
+
+    source_expr = f"resource.name.startsWith('{source_resource_prefix}')"
+    derived_expr = f"resource.name.startsWith('{derived_resource_prefix}')"
+    if not matching("roles/storage.legacyBucketReader"):
+        raise PreflightError("runtime identity lacks required bucket list binding")
+    if not matching("roles/storage.objectViewer", source_expr):
+        raise PreflightError("runtime identity lacks source-prefix viewer binding")
+    if not matching("roles/storage.objectCreator", derived_expr):
+        raise PreflightError("runtime identity lacks derived-prefix creator binding")
+    broad_roles = {
+        "roles/storage.admin",
+        "roles/storage.objectAdmin",
+        "roles/storage.objectUser",
+        "roles/storage.legacyObjectOwner",
+    }
+    if any(
+        binding.get("role") in broad_roles
+        and member in (binding.get("members") or [])
+        for binding in bindings
+    ):
+        raise PreflightError("runtime identity has a forbidden broad storage role")
+    return blockers
+
+
 def build_manifest(config_path, evidence_dir):
     config = load_json(config_path)
     if config.get("execution_contract", {}).get("full_history_execution_authorized"):
         raise PreflightError("launch config must not authorize full-history execution")
     if config.get("execution_contract", {}).get("execution_authorization_artifact", {}).get("status") != "not_supplied":
         raise PreflightError("execution authorization artifact must remain absent in readiness-only mode")
-    if config.get("iam_contract", {}).get("verified") is True:
-        raise PreflightError("IAM verification cannot be claimed by this preparation-only task")
     if config.get("unsupported_families", {}).get("rap_grid130_v1") is None:
         raise PreflightError("RAP prohibition missing")
     transfer, transfer_entries, evidence_lock, evidence_lock_sha = verify_transfer_manifest(config, Path(evidence_dir))
@@ -890,22 +1027,20 @@ def build_manifest(config_path, evidence_dir):
             "reason": "Each local-month job emits one shard per station/model and can emit one additional UTC-month shard per station/model at its boundary; exact full-history count requires materialization",
         },
     }
-    package_blockers = []
-    iam = config.get("iam_contract", {})
-    if iam.get("service_account_required") and not iam.get("service_account_email"):
-        package_blockers.append("dedicated least-privilege service account is not supplied")
-    if not iam.get("verified"):
-        package_blockers.append("least-privilege IAM has not been independently verified")
+    iam_runtime_blockers = verify_runtime_and_iam(config)
+    authorization_blockers = []
     auth = config.get("execution_contract", {}).get("execution_authorization_artifact", {})
     if auth.get("status") != "supplied_verified":
-        package_blockers.append("separate pinned execution authorization artifact is not supplied")
+        authorization_blockers.append(
+            "separate pinned execution authorization artifact is not supplied"
+        )
     manifest = {
         "schema_version": 2,
         "package_id": config["package_id"],
         "verdicts": {
             "package_engineering": "GO",
             "source_data_readiness": "GO" if not source_blockers else "NO-GO",
-            "iam_runtime_readiness": "GO" if not package_blockers[:2] else "NO-GO",
+            "iam_runtime_readiness": "GO" if not iam_runtime_blockers else "NO-GO",
             "execution_authorization": "NO-GO",
         },
         "launch_readiness": "NO-GO",
@@ -952,9 +1087,13 @@ def build_manifest(config_path, evidence_dir):
         "estimates": estimates,
         "output_namespace": config["gcs"]["output_prefix"],
         "source_data_blockers": source_blockers,
-        "iam_runtime_blockers": package_blockers[:2],
-        "execution_authorization_blockers": package_blockers[2:],
-        "unresolved_blockers": source_blockers + [{"type": "readiness_blocker", "reason": b} for b in package_blockers],
+        "iam_runtime_blockers": iam_runtime_blockers,
+        "execution_authorization_blockers": authorization_blockers,
+        "unresolved_blockers": source_blockers
+        + [
+            {"type": "readiness_blocker", "reason": blocker}
+            for blocker in iam_runtime_blockers + authorization_blockers
+        ],
     }
     body = dict(manifest)
     manifest["manifest_sha256"] = sha256_bytes(canonical(body))

@@ -403,7 +403,7 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ### 2026-08-29 — HRRR retry-duplicate blocker repaired and cloud-verified
 
-- Status: **PASS; V4 PRODUCTION BUNDLE AUTHORIZED**
+- Status: **PASS; V5 PRODUCTION RUNNING AND RESUMABLE**
 - Commit: `ccd0553` (narrow semantic retry handling), plus the package-lock
   rotation containing this entry
 - Scope: investigated the first failed July 2018 full-history month against the
@@ -434,9 +434,16 @@ Add a dated entry below whenever a meaningful step changes state.
   object was published. The classifier now accepts that exact live absence while
   retaining fail-closed behavior for every other cloud error. Fourteen launch
   tests and a read-only probe from the dedicated VM identity pass.
-- Next action: rebuild and re-authorize the immutable launch bundle, recreate a
-  clean VM, and confirm the first production checkpoint under the approved run
-  prefix.
+- Launch attempt 4: clean V5 VM launched with bundle generation
+  `1788040945734605` and authorization generation `1788040954669981`. The first
+  production partition (2018-07-13 through 2018-07-31) completed, published 163
+  generation-pinned objects, and passed full cloud readback. Atomic checkpoint
+  `CURRENT` now binds state SHA-256 `5bc75b00a25e...` and July generation
+  `gen_348d4a2e82_2018-07-13_2018-07-31_20260829T220605Z`; its lineage matches
+  the V5 bundle and authorization hashes exactly. The VM remains `RUNNING` and
+  has started the 2018-08 partition.
+- Next action: monitor durable monthly checkpoints and investigate only if the
+  VM stops before the complete 2018-07-13 through 2026-06-29 history is present.
 
 ### 2026-08-28 — Full-history launch approved; external gate repaired
 

@@ -58,7 +58,12 @@ def gcloud_result(gcloud, args):
 
 def is_not_found(proc):
     text = (proc.stderr or proc.stdout).decode("utf-8", errors="replace").lower()
-    return "not found" in text or "404" in text or "no urls matched" in text
+    return (
+        "not found" in text
+        or "404" in text
+        or "no urls matched" in text
+        or "matched no objects or files" in text
+    )
 
 
 def remote_sha(gcloud, uri):

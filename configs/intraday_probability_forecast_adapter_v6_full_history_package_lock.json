@@ -111,8 +111,8 @@
             "size_bytes": 51453
         },
         "scripts/research/run_v6_full_history_months.py": {
-            "sha256": "c1bdd609d5dda8924f086bb2ba5f833af0b939114750ef562d82fce7fbae91f7",
-            "size_bytes": 18472
+            "sha256": "d0ded44111539b163353528c1b55ef9eeaca4883de8b97ceb93086408ecece38",
+            "size_bytes": 18553
         },
         "scripts/research/validate_intraday_probability_forecast_adapter_v6.py": {
             "sha256": "f71906cbb95b23f22359ed38972c0b07f359cbdbbbc5c73ddf10398b4578e55f",

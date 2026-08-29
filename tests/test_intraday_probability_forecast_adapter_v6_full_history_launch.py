@@ -1,4 +1,5 @@
 import hashlib
+import importlib.util
 import json
 import os
 import subprocess
@@ -44,6 +45,27 @@ def test_startup_readonly_mount_check_is_pipefail_safe_and_behavioral():
     assert 'mount | grep -F " $MOUNT " | grep -q' not in startup
     assert "READONLY_PROBE=" in startup
     assert "raw-data mount unexpectedly accepted a write" in startup
+
+
+def test_first_run_accepts_live_gcloud_empty_checkpoint_wording(monkeypatch):
+    spec = importlib.util.spec_from_file_location("v6_month_runner", RUNNER)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    absent = subprocess.CompletedProcess(
+        args=[],
+        returncode=1,
+        stdout=b"",
+        stderr=(
+            b"ERROR: (gcloud.storage.cat) The following URLs matched no "
+            b"objects or files:\n"
+            b"gs://bucket/approved-run/checkpoint/CURRENT\n"
+        ),
+    )
+    monkeypatch.setattr(runner, "gcloud_result", lambda *_: absent)
+
+    assert runner.load_remote_checkpoint(
+        "gcloud", "gs://bucket/approved-run", {"lineage": "expected"}
+    ) is None
 
 
 def parse_utc(value):

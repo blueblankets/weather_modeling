@@ -427,6 +427,13 @@ Add a dated entry below whenever a meaningful step changes state.
   `f256463`; authorization expires `2026-09-01T21:49:36Z`. The independent
   launch validator and ZIP validator pass, and the wrapper dry run reached only
   the deliberate `-Execute` gate.
+- Launch attempt 3: the clean V4 VM passed bundle, authorization, image, and
+  read-only-mount verification, then stopped before building because the current
+  `gcloud storage cat` reports an absent first-run checkpoint as `matched no
+  objects or files`; the runner recognized only older not-found wording. No run
+  object was published. The classifier now accepts that exact live absence while
+  retaining fail-closed behavior for every other cloud error. Fourteen launch
+  tests and a read-only probe from the dedicated VM identity pass.
 - Next action: rebuild and re-authorize the immutable launch bundle, recreate a
   clean VM, and confirm the first production checkpoint under the approved run
   prefix.

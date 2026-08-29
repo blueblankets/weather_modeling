@@ -1060,6 +1060,50 @@ def test_duplicate_key_fails_closed(fixture):
     _expect_fail(lambda: _run(fixture), "duplicate canonical key")
 
 
+def _write_hrrr_supp_retry_duplicate(fixture, *, change_value=False):
+    src = sorted((fixture["raw"] / "hrrr_supp_v1").rglob("*.json.gz"))[0]
+    original = json.load(gzip.open(src, "rt"))
+    original["recorded_at_utc"] = "2026-06-15T08:00:00Z"
+    original["source_lineage"] = [{
+        "source_uri": "gs://example/hrrr/object.grib2#123",
+        "source_generation": "123",
+        "source_sha256": _hh_hash("source-object"),
+        "source_accessed_at_utc": "2026-06-15T08:00:00Z",
+    }]
+    src.write_bytes(gz_json_bytes(original))
+
+    retry = json.loads(json.dumps(original))
+    retry["recorded_at_utc"] = "2026-06-15T08:00:01Z"
+    retry["source_lineage"][0]["source_accessed_at_utc"] = (
+        "2026-06-15T08:00:01Z")
+    if change_value:
+        retry["stations"][0]["dewpoint_2m_f"][0] += 0.25
+    retry_path = src.with_name(src.name.replace(".a.json.gz", ".b.json.gz"))
+    retry_path.write_bytes(gz_json_bytes(retry))
+    return src, retry_path
+
+
+def test_hrrr_supp_semantic_retry_duplicate_is_lineage_bound_and_skipped(fixture):
+    src, retry = _write_hrrr_supp_retry_duplicate(fixture)
+    manifest = _run(fixture)
+
+    assert manifest["duplicate_count"] == 0
+    assert manifest["semantic_retry_duplicate_count"] == 1
+    skipped = [
+        rec for rec in _iter_coverage_lineage(fixture["out"])
+        if rec["status"] == "skipped_semantic_retry_duplicate"
+    ]
+    assert len(skipped) == 1
+    assert skipped[0]["sha256"] == raw_file_sha256(retry)
+    assert skipped[0]["accepted_artifact_sha256"] == raw_file_sha256(src)
+    assert skipped[0]["semantic_fingerprint_sha256"]
+
+
+def test_hrrr_supp_semantic_retry_with_changed_value_fails_closed(fixture):
+    _write_hrrr_supp_retry_duplicate(fixture, change_value=True)
+    _expect_fail(lambda: _run(fixture), "conflicting semantic retry duplicate")
+
+
 def test_supplemental_temperature_fails_closed(fixture):
     p = list((fixture["raw"] / "hrrr_supp_v1").rglob("*.json.gz"))[0]
     payload = json.load(gzip.open(p, "rt"))

@@ -381,6 +381,8 @@ class MonthProcessor:
         self.recorder = MonthRecorder(str(staging_dir), month)
         self.seen_keys = set()
         self.duplicate_count = 0
+        self.semantic_retry_duplicate_count = 0
+        self.accepted_semantic_cycles = {}
 
     def handle_artifact(self, key, cfg_src, ap, rel, repo_rel, cycle):
         payload_kind = cfg_src["payload_kind"]
@@ -454,6 +456,43 @@ class MonthProcessor:
                 stations_count=len(parsed.get("stations", []))))
             return
 
+        semantic_fingerprint = None
+        semantic_cycle_key = (key, embedded)
+        if payload_kind == "hrrr_supp":
+            semantic_fingerprint = _semantic_retry_fingerprint(parsed)
+            prior = self.accepted_semantic_cycles.get(semantic_cycle_key)
+            if prior is not None:
+                if artifact_sha == prior["artifact_sha256"]:
+                    self.duplicate_count += 1
+                    raise V6BuildError(
+                        f"duplicate canonical key for required family {key}: "
+                        f"{rel}: exact artifact bytes repeat accepted cycle "
+                        f"{embedded}")
+                if semantic_fingerprint != prior["semantic_fingerprint_sha256"]:
+                    self.duplicate_count += 1
+                    raise V6BuildError(
+                        f"conflicting semantic retry duplicate for required "
+                        f"family {key}: {rel}: cycle {embedded} differs from "
+                        f"accepted artifact {prior['rel']}")
+                self.semantic_retry_duplicate_count += 1
+                record = _lineage(
+                    key, rel, str(ap), size, n, embedded,
+                    "skipped_semantic_retry_duplicate",
+                    "same HRRR supplemental source payload as an accepted "
+                    "collector retry after excluding only recorded_at_utc and "
+                    "source_lineage[].source_accessed_at_utc",
+                    month=self.month,
+                    stations_emitted=[],
+                    stations_in_artifact=len(parsed.get("stations", [])),
+                    sha256=artifact_sha)
+                record.update({
+                    "semantic_fingerprint_sha256": semantic_fingerprint,
+                    "accepted_artifact_rel": prior["rel"],
+                    "accepted_artifact_sha256": prior["artifact_sha256"],
+                })
+                self.lineage_writer.write(record)
+                return
+
         emitted_stations = []
         for station in in_scope_stations:
             gefs_stats = None
@@ -490,6 +529,12 @@ class MonthProcessor:
         self.accepted_by_family.setdefault(key, {})
         self.accepted_by_family[key].setdefault(embedded, set()).update(
             emitted_stations)
+        if semantic_fingerprint is not None:
+            self.accepted_semantic_cycles[semantic_cycle_key] = {
+                "semantic_fingerprint_sha256": semantic_fingerprint,
+                "artifact_sha256": artifact_sha,
+                "rel": rel,
+            }
         self.lineage_writer.write(_lineage(
             key, rel, str(ap), size, n, embedded, "accepted", "",
             month=self.month, stations_emitted=sorted(emitted_stations),
@@ -563,6 +608,28 @@ def _parse_payload(payload_bytes):
     import io
     with gzip.open(io.BytesIO(payload_bytes), "rt", encoding="utf-8") as gz:
         return json.load(gz)
+
+
+def _semantic_retry_fingerprint(parsed):
+    """Hash HRRR supplemental source semantics, excluding retry timestamps only.
+
+    Collector retries can reproduce the exact station values and source object
+    identities while changing the top-level recording timestamp and each
+    source-access timestamp.  No other field is excluded: any changed value,
+    source URI/generation/hash, schema field, or station payload remains a hard
+    conflict.
+    """
+    normalized = dict(parsed)
+    normalized.pop("recorded_at_utc", None)
+    source_lineage = normalized.get("source_lineage")
+    if isinstance(source_lineage, list):
+        normalized["source_lineage"] = [
+            ({k: v for k, v in entry.items()
+              if k != "source_accessed_at_utc"}
+             if isinstance(entry, dict) else entry)
+            for entry in source_lineage
+        ]
+    return object_sha256(normalized)
 
 
 # ---------------------------------------------------------------------------
@@ -699,6 +766,7 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
     payload_bytes = 0
     verification_bytes = 0
     total_duplicates = 0
+    total_semantic_retry_duplicates = 0
 
     lineage_filename = "lineage.jsonl.gz"
     lineage_writer = LineageShardWriter(str(staging), lineage_filename)
@@ -731,6 +799,7 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
             payload_bytes += ap.stat().st_size
         proc.commit()
         total_duplicates += proc.duplicate_count
+        total_semantic_retry_duplicates += proc.semantic_retry_duplicate_count
         peak_open_shards = max(peak_open_shards, proc.peak_open_shards)
         peak_keys = max(peak_keys, proc.peak_in_memory_keys)
     inventory.close()
@@ -797,6 +866,7 @@ def _run_build(config, cfg_p, catalog_abs, catalog_hash, raw_root, out_root,
         "accepted_source_gaps": accepted_gaps,
         "rejected_artifacts": [],
         "duplicate_count": total_duplicates,
+        "semantic_retry_duplicate_count": total_semantic_retry_duplicates,
         "bytes_read_payload": payload_bytes,
         "bytes_verification": verification_bytes,
         "bytes_written": sum(s["size_bytes"] for s in shards_out.values()),
@@ -896,6 +966,8 @@ def _complete_resume(config, cfg_p, raw_root, out_root, staging, stations,
         "accepted_source_gaps": prior.get("accepted_source_gaps", []),
         "rejected_artifacts": [],
         "duplicate_count": 0,
+        "semantic_retry_duplicate_count": prior.get(
+            "semantic_retry_duplicate_count", 0),
         "bytes_read_payload": 0,
         "bytes_verification": verification_bytes,
         "bytes_written": 0,

@@ -427,6 +427,11 @@ Add a dated entry below whenever a meaningful step changes state.
   `v6-full-history-forecast-v1-20260829t040324z`, and $10 ceiling. A complete
   dry-run reached only the deliberate `-Execute` stop after validating every
   binding.
+- Launch attempt 1: stopped before bundle/authorization upload or VM creation
+  because Windows PowerShell promoted the expected empty-prefix `gcloud` result
+  to a terminating native error. The wrapper now distinguishes only the exact
+  `matched no objects` absence from genuine collision-check failures; 13 tests
+  still pass. The bundle and authorization must be re-hashed before retry.
 - Next action: commit and push the authorization artifact, then launch and
   confirm the first healthy month checkpoint.
 

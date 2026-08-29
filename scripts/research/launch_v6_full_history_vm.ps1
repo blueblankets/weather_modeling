@@ -130,8 +130,16 @@ if ([string]$authorization.zone -ne 'us-central1-a' -or
 if (-not $Execute) { throw 'Dry run only. Re-run with -Execute after explicit approval.' }
 
 $bucket = $cfg.gcs.bucket
-$existing = & $gcloud storage ls "gs://$bucket/$prefix/" 2>$null
-if ($LASTEXITCODE -eq 0 -and $existing) { throw 'Output prefix collision: an existing launch namespace may not be reused.' }
+$ErrorActionPreference = 'Continue'
+$existing = & $gcloud storage ls "gs://$bucket/$prefix/" 2>&1
+$listExit = $LASTEXITCODE
+$existingText = ($existing | Out-String)
+if ($listExit -eq 0 -and $existingText.Trim()) {
+    throw 'Output prefix collision: an existing launch namespace may not be reused.'
+}
+if ($listExit -ne 0 -and $existingText -notmatch 'matched no objects') {
+    throw "Output-prefix collision check failed closed: $existingText"
+}
 
 $runner = Join-Path $root 'scripts/research/gcp_v6_full_history_startup.sh'
 $runnerHash = Get-Sha256 $runner

@@ -103,8 +103,8 @@
             "size_bytes": 6116
         },
         "scripts/research/launch_v6_full_history_vm.ps1": {
-            "sha256": "2e2fc1978346f47df6f2711ff0cbe1edf6b3813a2367ba4b416bb6a6aef1a0e4",
-            "size_bytes": 9684
+            "sha256": "461e8316bc6f0bab935a6063c2df34a40e17a939158a500653f2e0a2aca40883",
+            "size_bytes": 9941
         },
         "scripts/research/preflight_intraday_probability_forecast_adapter_v6_full_history.py": {
             "sha256": "913866678a98226c77518bb23a4332eaf36cfd1eaa37820f05b7fcd73526f8d6",

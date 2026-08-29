@@ -421,9 +421,14 @@ Add a dated entry below whenever a meaningful step changes state.
 - Verification: 13 focused launch/resume tests pass; shell, PowerShell, and
   Python syntax checks pass; independent launch validator and raw-free ZIP
   validator pass; authorization-ready bundle SHA-256 is `18aa8c293c42...`.
-- Next action: commit and push this repaired gate, create and commit the exact
-  expiring authorization artifact, then launch and confirm the first healthy
-  month checkpoint.
+- Authorization: `FULL_HISTORY_EXECUTION_AUTHORIZATION_20260829.json`, SHA-256
+  `49eba382bdf0...`, expires `2026-09-01T04:03:24Z`, binds the unique run prefix
+  `runs/20260829T040324Z-77692de-approved`, VM
+  `v6-full-history-forecast-v1-20260829t040324z`, and $10 ceiling. A complete
+  dry-run reached only the deliberate `-Execute` stop after validating every
+  binding.
+- Next action: commit and push the authorization artifact, then launch and
+  confirm the first healthy month checkpoint.
 
 ### 2026-08-28 — Restricted cloud runtime verified and pinned
 

@@ -422,9 +422,9 @@ Add a dated entry below whenever a meaningful step changes state.
   cloud mount: zero conflicting duplicates, 10 safely recorded semantic retries,
   1,076 inventoried artifacts, and successful atomic generation publication in
   174.026 seconds. The diagnostic VM was stopped after the check.
-- Launch binding: deterministic V4 bundle SHA-256 `01be0cc3aaa9...`; refreshed
-  external authorization SHA-256 `c2b3a4c4a5b7...`; authorizing commit
-  `f256463`; authorization expires `2026-09-01T21:49:36Z`. The independent
+- Launch binding: deterministic V5 bundle SHA-256 `eba536aa83da...`; refreshed
+  external authorization SHA-256 `bf5d259202eb...`; authorizing commit
+  `c201ec7`; authorization expires `2026-09-01T22:00:30Z`. The independent
   launch validator and ZIP validator pass, and the wrapper dry run reached only
   the deliberate `-Execute` gate.
 - Launch attempt 3: the clean V4 VM passed bundle, authorization, image, and

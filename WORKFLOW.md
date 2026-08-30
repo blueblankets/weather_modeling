@@ -468,8 +468,13 @@ Add a dated entry below whenever a meaningful step changes state.
   the read-only source-mount write probe. The VM is `RUNNING`; the monitor now
   treats only hash-verified immutable checkpoint versions with this exact V6
   lineage as durable resume state and ignores the stale `CURRENT` pointer.
-- Next action: verify the first V6 immutable monthly checkpoint, then continue
-  monitoring through 2026-06 and investigate only if progress stops.
+- First V6 checkpoint: July 2018 published 163 generation-pinned objects under
+  generation `gen_348d4a2e82_2018-07-13_2018-07-31_20260830T025741Z` and
+  immutable state SHA-256 `4f6a22e086b9...`. Independent readback verified the
+  state bytes against its filename and the exact V6 bundle/authorization
+  lineage. The VM remains `RUNNING` and has advanced to August 2018.
+- Next action: continue monitoring immutable monthly checkpoints through
+  2026-06 and investigate only if progress stops.
 
 ### 2026-08-28 — Full-history launch approved; external gate repaired
 

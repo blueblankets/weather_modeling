@@ -461,9 +461,15 @@ Add a dated entry below whenever a meaningful step changes state.
   `0944199`. Both independent validators pass, and the wrapper reached only its
   deliberate `-Execute` gate. Authorization scope, output namespace, immutable
   image, create-only runtime identity, expiry, and $10 ceiling are unchanged.
-- Next action: rotate the reviewed bundle and external authorization onto this
-  checkpoint protocol, restore production startup metadata, and resume the
-  approved run under the existing output namespace and budget ceiling.
+- Launch attempt 5: uploaded the exact V6 bundle as generation
+  `1788058428921308` and authorization as generation `1788044602628454`, then
+  restored production startup metadata on the retained stopped VM. Startup
+  independently passed ZIP validation, authorization/hash/image bindings, and
+  the read-only source-mount write probe. The VM is `RUNNING`; the monitor now
+  treats only hash-verified immutable checkpoint versions with this exact V6
+  lineage as durable resume state and ignores the stale `CURRENT` pointer.
+- Next action: verify the first V6 immutable monthly checkpoint, then continue
+  monitoring through 2026-06 and investigate only if progress stops.
 
 ### 2026-08-28 — Full-history launch approved; external gate repaired
 

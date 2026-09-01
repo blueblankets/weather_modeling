@@ -498,6 +498,12 @@ Add a dated entry below whenever a meaningful step changes state.
   commit `df1578f`. Nineteen focused checkpoint/launch tests, lint, compile, ZIP
   validation, and the external-launch dry run pass; the dry run reached only
   the deliberate execution gate.
+- Relaunch: uploaded bundle generation `1788225193062148` and authorization
+  generation `1788225200580951`; generation-pinned cloud readback reproduced
+  both SHA-256 values exactly. Production startup passed ZIP, authorization,
+  image, and read-only-mount checks. The VM is `RUNNING` with the exact
+  predecessor checkpoint/bundle/authorization arguments and is reverifying all
+  60 inherited months before rebuilding the uncheckpointed 2023-07 partition.
 - Next action: continue monitoring immutable monthly checkpoints through
   2026-06 and investigate only if progress stops.
 

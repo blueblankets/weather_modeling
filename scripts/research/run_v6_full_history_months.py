@@ -9,9 +9,11 @@ then removes local derived output.
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -45,24 +47,60 @@ def run(command):
     subprocess.run(command, check=True)
 
 
-def gcloud_bytes(gcloud, args):
-    proc = subprocess.run([gcloud, *args], capture_output=True, check=False)
-    if proc.returncode != 0:
-        raise RunnerError((proc.stderr or proc.stdout).decode("utf-8", errors="replace").strip())
-    return proc.stdout
-
-
-def gcloud_result(gcloud, args):
-    return subprocess.run([gcloud, *args], capture_output=True, check=False)
-
-
-def is_not_found(proc):
-    raw = proc.stderr or proc.stdout
-    text = (
+def process_text(proc):
+    raw = proc.stderr or proc.stdout or b""
+    return (
         raw.decode("utf-8", errors="replace")
         if isinstance(raw, bytes)
         else str(raw)
-    ).lower()
+    )
+
+
+def is_transient_cloud_failure(proc):
+    text = process_text(proc).lower()
+    return bool(
+        re.search(r"\b(?:408|429|500|502|503|504)\b", text)
+        or any(
+            phrase in text
+            for phrase in (
+                "service unavailable",
+                "temporarily unavailable",
+                "connection reset",
+                "deadline exceeded",
+                "too many requests",
+                "rate limit exceeded",
+                "timed out",
+            )
+        )
+    )
+
+
+def gcloud_result(gcloud, args, *, text=False, max_attempts=3):
+    if max_attempts < 1:
+        raise RunnerError("max transient retries must be positive")
+    for attempt in range(max_attempts):
+        proc = subprocess.run(
+            [gcloud, *args], text=text, capture_output=True, check=False
+        )
+        if (
+            proc.returncode == 0
+            or not is_transient_cloud_failure(proc)
+            or attempt + 1 == max_attempts
+        ):
+            return proc
+        time.sleep(2**attempt)
+    raise AssertionError("unreachable cloud retry state")
+
+
+def gcloud_bytes(gcloud, args, *, max_attempts=3):
+    proc = gcloud_result(gcloud, args, max_attempts=max_attempts)
+    if proc.returncode != 0:
+        raise RunnerError(process_text(proc).strip())
+    return proc.stdout
+
+
+def is_not_found(proc):
+    text = process_text(proc).lower()
     return (
         "not found" in text
         or "404" in text
@@ -71,28 +109,51 @@ def is_not_found(proc):
     )
 
 
-def remote_sha(gcloud, uri):
-    proc = subprocess.Popen([gcloud, "storage", "cat", uri], stdout=subprocess.PIPE)
-    digest = hashlib.sha256()
-    size = 0
-    while True:
-        block = proc.stdout.read(1024 * 1024)
-        if not block:
-            break
-        size += len(block)
-        digest.update(block)
-    if proc.wait() != 0:
-        raise RunnerError(f"missing/corrupt remote object: {uri}")
-    return digest.hexdigest(), size
+def remote_sha(gcloud, uri, *, max_attempts=3):
+    for attempt in range(max_attempts):
+        proc = subprocess.Popen(
+            [gcloud, "storage", "cat", uri],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        digest = hashlib.sha256()
+        size = 0
+        while True:
+            block = proc.stdout.read(1024 * 1024)
+            if not block:
+                break
+            size += len(block)
+            digest.update(block)
+        stderr = proc.stderr.read()
+        returncode = proc.wait()
+        if returncode == 0:
+            return digest.hexdigest(), size
+        failure = subprocess.CompletedProcess(
+            proc.args, returncode, stdout=b"", stderr=stderr
+        )
+        if not is_transient_cloud_failure(failure) or attempt + 1 == max_attempts:
+            detail = process_text(failure).strip()
+            raise RunnerError(detail or f"missing/corrupt remote object: {uri}")
+        time.sleep(2**attempt)
+    raise AssertionError("unreachable remote hash retry state")
 
 
-def remote_describe(gcloud, uri):
-    data = gcloud_bytes(gcloud, ["storage", "objects", "describe", uri, "--format=json"])
+def remote_describe(gcloud, uri, *, max_attempts=3):
+    data = gcloud_bytes(
+        gcloud,
+        ["storage", "objects", "describe", uri, "--format=json"],
+        max_attempts=max_attempts,
+    )
     return json.loads(data.decode("utf-8"))
 
 
-def remote_list(gcloud, prefix):
-    proc = subprocess.run([gcloud, "storage", "ls", "--recursive", prefix.rstrip("/") + "/**"], text=True, capture_output=True, check=False)
+def remote_list(gcloud, prefix, *, max_attempts=3):
+    proc = gcloud_result(
+        gcloud,
+        ["storage", "ls", "--recursive", prefix.rstrip("/") + "/**"],
+        text=True,
+        max_attempts=max_attempts,
+    )
     if proc.returncode != 0:
         if is_not_found(proc):
             return []
@@ -100,9 +161,18 @@ def remote_list(gcloud, prefix):
     return sorted(line.strip() for line in proc.stdout.splitlines() if line.strip().startswith("gs://"))
 
 
-def upload(gcloud, local, uri):
-    run([gcloud, "storage", "cp", str(local), uri])
-    described = remote_describe(gcloud, uri)
+def cloud_write(gcloud, args):
+    # Writes are deliberately not retried: a timed-out create can have an
+    # uncertain outcome. Resume/readback decides what exists without issuing a
+    # second write that could create a replacement generation.
+    proc = subprocess.run([gcloud, *args], capture_output=True, check=False)
+    if proc.returncode != 0:
+        raise RunnerError(process_text(proc).strip() or "cloud write failed")
+
+
+def upload(gcloud, local, uri, *, max_attempts=3):
+    cloud_write(gcloud, ["storage", "cp", str(local), uri])
+    described = remote_describe(gcloud, uri, max_attempts=max_attempts)
     return {
         "uri": uri,
         "versioned_uri": described.get("storage_url") or f"{uri}#{described.get('generation')}",
@@ -151,16 +221,20 @@ def local_generation_objects(gen):
     return objects
 
 
-def verify_object_set(gcloud, remote_prefix, object_set):
+def verify_object_set(gcloud, remote_prefix, object_set, *, max_attempts=3):
     expected_uris = sorted(item["uri"] for item in object_set.values())
-    actual_uris = remote_list(gcloud, remote_prefix)
+    actual_uris = remote_list(gcloud, remote_prefix, max_attempts=max_attempts)
     if actual_uris != expected_uris:
         raise RunnerError(f"remote object set mismatch: expected {len(expected_uris)} got {len(actual_uris)}")
     for rel, expected in object_set.items():
-        actual_sha, actual_size = remote_sha(gcloud, expected["versioned_uri"])
+        actual_sha, actual_size = remote_sha(
+            gcloud, expected["versioned_uri"], max_attempts=max_attempts
+        )
         if actual_sha != expected["sha256"] or actual_size != expected["size_bytes"]:
             raise RunnerError(f"remote readback mismatch: {rel}")
-        described = remote_describe(gcloud, expected["versioned_uri"])
+        described = remote_describe(
+            gcloud, expected["versioned_uri"], max_attempts=max_attempts
+        )
         if str(described.get("generation") or "") != expected["generation"]:
             raise RunnerError(f"remote generation drift: {rel}")
 
@@ -169,9 +243,9 @@ def checkpoint_versions_prefix(output_prefix):
     return output_prefix.rstrip("/") + "/checkpoint/versions"
 
 
-def load_remote_checkpoint(gcloud, output_prefix, expected_lineage):
+def load_remote_checkpoint(gcloud, output_prefix, expected_lineage, *, max_attempts=3):
     versions = checkpoint_versions_prefix(output_prefix)
-    version_uris = remote_list(gcloud, versions)
+    version_uris = remote_list(gcloud, versions, max_attempts=max_attempts)
     candidates = []
     for uri in version_uris:
         filename = uri.rsplit("/", 1)[-1]
@@ -182,7 +256,9 @@ def load_remote_checkpoint(gcloud, output_prefix, expected_lineage):
             char not in "0123456789abcdef" for char in expected_sha
         ):
             raise RunnerError(f"malformed checkpoint-version name: {uri}")
-        raw = gcloud_bytes(gcloud, ["storage", "cat", uri])
+        raw = gcloud_bytes(
+            gcloud, ["storage", "cat", uri], max_attempts=max_attempts
+        )
         if hashlib.sha256(raw).hexdigest() != expected_sha:
             raise RunnerError(f"checkpoint-version hash mismatch: {uri}")
         try:
@@ -208,15 +284,20 @@ def load_remote_checkpoint(gcloud, output_prefix, expected_lineage):
     return latest[0][2]
 
 
-def publish_checkpoint(gcloud, output_prefix, work, state):
+def publish_checkpoint(gcloud, output_prefix, work, state, *, max_attempts=3):
     versions = checkpoint_versions_prefix(output_prefix)
     state_bytes = canonical(state)
     state_sha = hashlib.sha256(state_bytes).hexdigest()
     state_path = work / "month_checkpoint.json"
     state_path.write_bytes(state_bytes)
     version_uri = f"{versions}/{state_sha}.json"
-    run([gcloud, "storage", "cp", "--if-generation-match=0", str(state_path), version_uri])
-    remote_digest, remote_size = remote_sha(gcloud, version_uri)
+    cloud_write(
+        gcloud,
+        ["storage", "cp", "--if-generation-match=0", str(state_path), version_uri],
+    )
+    remote_digest, remote_size = remote_sha(
+        gcloud, version_uri, max_attempts=max_attempts
+    )
     if remote_digest != state_sha or remote_size != len(state_bytes):
         raise RunnerError("remote checkpoint version readback mismatch")
     # The runtime identity is intentionally create-only. The content-addressed
@@ -225,8 +306,13 @@ def publish_checkpoint(gcloud, output_prefix, work, state):
     return version_uri, state_sha
 
 
-def verify_remote_month(gcloud, entry):
-    verify_object_set(gcloud, entry["remote_prefix"], entry["objects"])
+def verify_remote_month(gcloud, entry, *, max_attempts=3):
+    verify_object_set(
+        gcloud,
+        entry["remote_prefix"],
+        entry["objects"],
+        max_attempts=max_attempts,
+    )
 
 
 def build_runtime_config(package, config, canonical, raw_root, work):
@@ -380,13 +466,22 @@ def main(argv=None):
     }
     state = {"schema_version": 1, "lineage": lineage, "months": {}}
     if args.resume:
-        restored = load_remote_checkpoint(args.gcloud, output_prefix, lineage)
+        restored = load_remote_checkpoint(
+            args.gcloud,
+            output_prefix,
+            lineage,
+            max_attempts=args.max_transient_retries,
+        )
         if restored is not None:
             state = restored
     for item in plan:
         month = item["month"]
         if month in state["months"]:
-            verify_remote_month(args.gcloud, state["months"][month])
+            verify_remote_month(
+                args.gcloud,
+                state["months"][month],
+                max_attempts=args.max_transient_retries,
+            )
             continue
         out = work / "outputs" / month
         command = [
@@ -415,8 +510,18 @@ def main(argv=None):
         remote_prefix = f"{output_prefix}/months/{month}/{generation}"
         object_set = {}
         for rel, path in local_objects.items():
-            object_set[rel] = upload(args.gcloud, path, f"{remote_prefix}/{rel}")
-        verify_object_set(args.gcloud, remote_prefix, object_set)
+            object_set[rel] = upload(
+                args.gcloud,
+                path,
+                f"{remote_prefix}/{rel}",
+                max_attempts=args.max_transient_retries,
+            )
+        verify_object_set(
+            args.gcloud,
+            remote_prefix,
+            object_set,
+            max_attempts=args.max_transient_retries,
+        )
         state["months"][month] = {
             "generation": generation,
             "remote_prefix": remote_prefix,
@@ -424,7 +529,13 @@ def main(argv=None):
             "start_local_date": item["start_local_date"],
             "end_local_date": item["end_local_date"],
         }
-        publish_checkpoint(args.gcloud, output_prefix, work, state)
+        publish_checkpoint(
+            args.gcloud,
+            output_prefix,
+            work,
+            state,
+            max_attempts=args.max_transient_retries,
+        )
         shutil.rmtree(out)
     print(json.dumps(state, sort_keys=True))
     return 0

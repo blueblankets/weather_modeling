@@ -7,6 +7,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs/intraday_probability_forecast_adapter_v6_full_history_launch.json"
 PREFLIGHT = ROOT / "scripts/research/preflight_intraday_probability_forecast_adapter_v6_full_history.py"
@@ -51,7 +53,7 @@ def test_first_run_accepts_live_gcloud_empty_checkpoint_wording(monkeypatch):
     spec = importlib.util.spec_from_file_location("v6_month_runner", RUNNER)
     runner = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(runner)
-    monkeypatch.setattr(runner, "remote_list", lambda *_: [])
+    monkeypatch.setattr(runner, "remote_list", lambda *_, **__: [])
 
     assert runner.load_remote_checkpoint(
         "gcloud", "gs://bucket/approved-run", {"lineage": "expected"}
@@ -84,9 +86,9 @@ def test_resume_selects_deepest_hash_verified_append_only_checkpoint(monkeypatch
         for payload in payloads
     ]
     by_uri = dict(zip(uris, payloads))
-    monkeypatch.setattr(runner, "remote_list", lambda *_: uris)
+    monkeypatch.setattr(runner, "remote_list", lambda *_, **__: uris)
     monkeypatch.setattr(
-        runner, "gcloud_bytes", lambda _gcloud, args: by_uri[args[-1]]
+        runner, "gcloud_bytes", lambda _gcloud, args, **__: by_uri[args[-1]]
     )
 
     restored = runner.load_remote_checkpoint("gcloud", "gs://bucket/run", lineage)
@@ -102,11 +104,13 @@ def test_checkpoint_publication_is_create_only_and_has_no_mutable_pointer(
     state = _checkpoint_state(runner, {"bundle_sha256": "a" * 64}, ["2018-07"])
     expected = runner.canonical(state)
     commands = []
-    monkeypatch.setattr(runner, "run", lambda command: commands.append(command))
+    monkeypatch.setattr(
+        runner, "cloud_write", lambda _gcloud, command: commands.append(command)
+    )
     monkeypatch.setattr(
         runner,
         "remote_sha",
-        lambda *_: (hashlib.sha256(expected).hexdigest(), len(expected)),
+        lambda *_, **__: (hashlib.sha256(expected).hexdigest(), len(expected)),
     )
 
     uri, digest = runner.publish_checkpoint(
@@ -116,10 +120,78 @@ def test_checkpoint_publication_is_create_only_and_has_no_mutable_pointer(
     assert digest == hashlib.sha256(expected).hexdigest()
     assert uri.endswith(f"/checkpoint/versions/{digest}.json")
     assert commands == [[
-        "gcloud", "storage", "cp", "--if-generation-match=0",
+        "storage", "cp", "--if-generation-match=0",
         str(tmp_path / "month_checkpoint.json"), uri,
     ]]
     assert "CURRENT" not in " ".join(commands[0])
+
+
+def test_upload_retries_exact_transient_503_describe_without_rewriting(
+    tmp_path, monkeypatch
+):
+    spec = importlib.util.spec_from_file_location("v6_month_runner_retry", RUNNER)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    local = tmp_path / "forecast.csv.gz"
+    local.write_bytes(b"verified-output")
+    uri = "gs://bucket/run/month/forecast.csv.gz"
+    writes = []
+    describes = [
+        subprocess.CompletedProcess(
+            [], 1, stdout=b"", stderr=b"HTTP Error 503: Service Unavailable"
+        ),
+        subprocess.CompletedProcess(
+            [],
+            0,
+            stdout=json.dumps(
+                {
+                    "storage_url": uri + "#123",
+                    "generation": "123",
+                    "size": local.stat().st_size,
+                }
+            ).encode("utf-8"),
+            stderr=b"",
+        ),
+    ]
+
+    monkeypatch.setattr(
+        runner, "cloud_write", lambda _gcloud, command: writes.append(command)
+    )
+    monkeypatch.setattr(runner.subprocess, "run", lambda *_args, **_kwargs: describes.pop(0))
+    sleeps = []
+    monkeypatch.setattr(runner.time, "sleep", sleeps.append)
+
+    record = runner.upload("gcloud", local, uri, max_attempts=3)
+
+    assert writes == [["storage", "cp", str(local), uri]]
+    assert sleeps == [1]
+    assert record["generation"] == "123"
+    assert record["versioned_uri"] == uri + "#123"
+    assert record["sha256"] == hashlib.sha256(b"verified-output").hexdigest()
+
+
+def test_cloud_read_does_not_retry_permission_failure(monkeypatch):
+    spec = importlib.util.spec_from_file_location("v6_month_runner_denied", RUNNER)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    denied = subprocess.CompletedProcess(
+        [], 1, stdout=b"", stderr=b"PermissionDenied: storage.objects.get"
+    )
+    calls = []
+    monkeypatch.setattr(
+        runner.subprocess,
+        "run",
+        lambda *_args, **_kwargs: calls.append(1) or denied,
+    )
+    monkeypatch.setattr(
+        runner.time,
+        "sleep",
+        lambda _delay: pytest.fail("permission failures must not be retried"),
+    )
+
+    with pytest.raises(runner.RunnerError, match="PermissionDenied"):
+        runner.gcloud_bytes("gcloud", ["storage", "cat", "gs://bucket/object"])
+    assert calls == [1]
 
 
 def parse_utc(value):

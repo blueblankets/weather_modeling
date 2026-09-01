@@ -473,6 +473,19 @@ Add a dated entry below whenever a meaningful step changes state.
   immutable state SHA-256 `4f6a22e086b9...`. Independent readback verified the
   state bytes against its filename and the exact V6 bundle/authorization
   lineage. The VM remains `RUNNING` and has advanced to August 2018.
+- Transient stop at 60 months: the unique immutable checkpoint through 2023-06
+  contains 60 contiguous months (62.5%) and has raw SHA-256
+  `081bfc5f9fd2...`; its exact V6 bundle/authorization lineage is intact. The
+  next 2023-07 build completed locally, but the process stopped during upload
+  verification when `gcloud storage objects describe` returned a single HTTP
+  503 Service Unavailable. Disk usage was only 4%; computation and source
+  validation did not fail. The uncheckpointed partial upload is excluded from
+  resume state and cannot substitute for a published month.
+- Changed: generation-pinned cloud reads, descriptions, listings, and hash
+  readbacks now retry only explicit transient HTTP/connection failures with a
+  bounded backoff. Permission, identity, content, generation, and object-set
+  failures remain immediate fail-closed errors. Cloud writes remain one-shot so
+  an uncertain create is never repeated into a replacement generation.
 - Next action: continue monitoring immutable monthly checkpoints through
   2026-06 and investigate only if progress stops.
 

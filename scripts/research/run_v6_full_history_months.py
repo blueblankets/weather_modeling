@@ -243,7 +243,14 @@ def checkpoint_versions_prefix(output_prefix):
     return output_prefix.rstrip("/") + "/checkpoint/versions"
 
 
-def load_remote_checkpoint(gcloud, output_prefix, expected_lineage, *, max_attempts=3):
+def load_remote_checkpoint(
+    gcloud,
+    output_prefix,
+    expected_lineage,
+    *,
+    max_attempts=3,
+    resume_from=None,
+):
     versions = checkpoint_versions_prefix(output_prefix)
     version_uris = remote_list(gcloud, versions, max_attempts=max_attempts)
     candidates = []
@@ -267,9 +274,20 @@ def load_remote_checkpoint(gcloud, output_prefix, expected_lineage, *, max_attem
             raise RunnerError(f"checkpoint version is malformed: {uri}: {exc}") from exc
         if not isinstance(state, dict) or not isinstance(state.get("months"), dict):
             raise RunnerError(f"checkpoint version has invalid state shape: {uri}")
+        state_lineage = state.get("lineage")
+        exact_current_lineage = state_lineage == expected_lineage
+        exact_predecessor = False
+        if resume_from and expected_sha == resume_from["checkpoint_sha256"]:
+            predecessor_lineage = dict(expected_lineage)
+            predecessor_lineage["bundle_sha256"] = resume_from["bundle_sha256"]
+            predecessor_lineage["authorization_sha256"] = resume_from[
+                "authorization_sha256"
+            ]
+            exact_predecessor = state_lineage == predecessor_lineage
         # A code/authorization rotation may intentionally share the approved
-        # output namespace. Never substitute its older lineage into this run.
-        if state.get("lineage") != expected_lineage:
+        # output namespace. Only one explicitly authorized predecessor state
+        # may cross the lineage boundary; all other older versions are ignored.
+        if not exact_current_lineage and not exact_predecessor:
             continue
         candidates.append((len(state["months"]), expected_sha, state))
     if not candidates:
@@ -398,6 +416,9 @@ def main(argv=None):
     parser.add_argument("--gcloud", default="gcloud")
     parser.add_argument("--bundle-sha256")
     parser.add_argument("--authorization-sha256")
+    parser.add_argument("--resume-from-checkpoint-sha256")
+    parser.add_argument("--resume-from-bundle-sha256")
+    parser.add_argument("--resume-from-authorization-sha256")
     parser.add_argument("--dry-run-plan")
     args = parser.parse_args(argv)
     package = Path(args.package_root)
@@ -448,6 +469,25 @@ def main(argv=None):
         raise RunnerError("immutable bundle SHA-256 is required for resumable execution")
     if not args.authorization_sha256 or len(args.authorization_sha256) != 64:
         raise RunnerError("immutable external authorization SHA-256 is required")
+    resume_values = (
+        args.resume_from_checkpoint_sha256,
+        args.resume_from_bundle_sha256,
+        args.resume_from_authorization_sha256,
+    )
+    if any(resume_values) and not all(
+        value
+        and len(value) == 64
+        and all(char in "0123456789abcdef" for char in value)
+        for value in resume_values
+    ):
+        raise RunnerError("resume predecessor bindings must be three lowercase SHA-256 values")
+    resume_from = None
+    if all(resume_values):
+        resume_from = {
+            "checkpoint_sha256": args.resume_from_checkpoint_sha256,
+            "bundle_sha256": args.resume_from_bundle_sha256,
+            "authorization_sha256": args.resume_from_authorization_sha256,
+        }
     canonical = read_json(package / "configs/intraday_probability_forecast_adapter_v6.json")
     work = Path(args.work_root)
     work.mkdir(parents=True, exist_ok=True)
@@ -471,9 +511,17 @@ def main(argv=None):
             output_prefix,
             lineage,
             max_attempts=args.max_transient_retries,
+            resume_from=resume_from,
         )
         if restored is not None:
             state = restored
+            if state["lineage"] != lineage:
+                state = {
+                    "schema_version": 1,
+                    "lineage": lineage,
+                    "months": state["months"],
+                    "resume_from": resume_from,
+                }
     for item in plan:
         month = item["month"]
         if month in state["months"]:

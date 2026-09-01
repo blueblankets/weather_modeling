@@ -99,8 +99,8 @@
             "size_bytes": 5521
         },
         "scripts/research/gcp_v6_full_history_startup.sh": {
-            "sha256": "f4d9927b8c80948f27cb66308673ee23e1a98000eaf3df74de25fb2702777a9e",
-            "size_bytes": 6689
+            "sha256": "41f53d7cd3f4610f579289c99c9ce59cf5c06493d30fbd0804e58f72fedac91a",
+            "size_bytes": 7854
         },
         "scripts/research/launch_v6_full_history_vm.ps1": {
             "sha256": "461e8316bc6f0bab935a6063c2df34a40e17a939158a500653f2e0a2aca40883",
@@ -111,8 +111,8 @@
             "size_bytes": 51453
         },
         "scripts/research/run_v6_full_history_months.py": {
-            "sha256": "f6bb3de48fa0318a228f0c6a0c44d42fb8c3c4a759928d2c24518358ee0e1c52",
-            "size_bytes": 21227
+            "sha256": "71e521d8e8e0ccd2a70e4038524bf2e5d521be43be1e43f09a2228548322f826",
+            "size_bytes": 23121
         },
         "scripts/research/validate_intraday_probability_forecast_adapter_v6.py": {
             "sha256": "f71906cbb95b23f22359ed38972c0b07f359cbdbbbc5c73ddf10398b4578e55f",

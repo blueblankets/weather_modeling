@@ -96,7 +96,7 @@ required = {
     "approval_identity", "launch_manifest_sha256", "bundle_sha256",
     "evidence_lock_sha256", "output_prefix", "service_account_email",
     "image_self_link", "project", "zone", "vm_name", "machine_type",
-    "max_budget_usd",
+    "max_budget_usd", "resume_from",
 }
 if required - set(auth):
     raise SystemExit("authorization artifact is incomplete")
@@ -118,12 +118,39 @@ if auth.get("machine_type") != config["runtime_contract"]["machine_type"]:
     raise SystemExit("authorization machine-type binding mismatch")
 if not (0 < float(auth.get("max_budget_usd")) <= 10):
     raise SystemExit("authorization budget ceiling mismatch")
+resume = auth.get("resume_from")
+resume_keys = {
+    "checkpoint_sha256", "bundle_sha256", "authorization_sha256"
+}
+if not isinstance(resume, dict) or set(resume) != resume_keys:
+    raise SystemExit("authorization predecessor binding is incomplete")
+if any(
+    not isinstance(resume[key], str)
+    or len(resume[key]) != 64
+    or any(char not in "0123456789abcdef" for char in resume[key])
+    for key in resume_keys
+):
+    raise SystemExit("authorization predecessor binding is malformed")
+if resume["bundle_sha256"] == bundle_sha or resume["authorization_sha256"] == auth_sha:
+    raise SystemExit("authorization predecessor must identify an older lineage")
 expires = datetime.fromisoformat(str(auth["expires_at_utc"]).replace("Z", "+00:00"))
 if expires <= datetime.now(timezone.utc):
     raise SystemExit("authorization artifact expired")
 if hashlib.sha256(open(auth_path, "rb").read()).hexdigest() != auth_sha:
     raise SystemExit("authorization file hash mismatch")
 PY
+
+mapfile -t RESUME_FROM < <(python3 - "$WORK/authorization.json" <<'PY'
+import json
+import sys
+
+resume = json.load(open(sys.argv[1], encoding="utf-8"))["resume_from"]
+print(resume["checkpoint_sha256"])
+print(resume["bundle_sha256"])
+print(resume["authorization_sha256"])
+PY
+)
+[[ "${#RESUME_FROM[@]}" -eq 3 ]] || exit 97
 
 gcsfuse -o ro --implicit-dirs --only-dir intraday-data-foundation-v1 "$BUCKET" "$MOUNT"
 MOUNT_LINE="$(mount | grep -F " $MOUNT " || true)"
@@ -154,4 +181,7 @@ python3 "$WORK/package/scripts/research/run_v6_full_history_months.py" \
   --resume \
   --bundle-sha256 "$BUNDLE_SHA256" \
   --authorization-sha256 "$AUTH_SHA256" \
+  --resume-from-checkpoint-sha256 "${RESUME_FROM[0]}" \
+  --resume-from-bundle-sha256 "${RESUME_FROM[1]}" \
+  --resume-from-authorization-sha256 "${RESUME_FROM[2]}" \
   --max-transient-retries 3

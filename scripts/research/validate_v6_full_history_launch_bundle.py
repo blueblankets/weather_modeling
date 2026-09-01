@@ -11,7 +11,7 @@ from pathlib import Path
 PACKAGE_LOCK_PATH = "configs/intraday_probability_forecast_adapter_v6_full_history_package_lock.json"
 # Filled from a reviewed, committed package lock.  This validator is the code
 # trust root and intentionally does not trust a bundle-authored manifest.
-REVIEWED_PACKAGE_LOCK_SHA256 = "2926ef72ec0dda0ac443437ce9f1a6f7c4a3e3034d691ff18987068f1b0cb996"
+REVIEWED_PACKAGE_LOCK_SHA256 = "570dc7db1ffb45dd2bb2eb159fa1045b399481550e5542133bcbee9ef0fb9a32"
 
 
 def sha_bytes(data):

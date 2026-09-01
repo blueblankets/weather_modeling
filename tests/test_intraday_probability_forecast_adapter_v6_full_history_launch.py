@@ -47,6 +47,10 @@ def test_startup_readonly_mount_check_is_pipefail_safe_and_behavioral():
     assert 'mount | grep -F " $MOUNT " | grep -q' not in startup
     assert "READONLY_PROBE=" in startup
     assert "raw-data mount unexpectedly accepted a write" in startup
+    assert '"max_budget_usd", "resume_from",' in startup
+    assert '--resume-from-checkpoint-sha256 "${RESUME_FROM[0]}"' in startup
+    assert '--resume-from-bundle-sha256 "${RESUME_FROM[1]}"' in startup
+    assert '--resume-from-authorization-sha256 "${RESUME_FROM[2]}"' in startup
 
 
 def test_first_run_accepts_live_gcloud_empty_checkpoint_wording(monkeypatch):
@@ -92,6 +96,51 @@ def test_resume_selects_deepest_hash_verified_append_only_checkpoint(monkeypatch
     )
 
     restored = runner.load_remote_checkpoint("gcloud", "gs://bucket/run", lineage)
+    assert sorted(restored["months"]) == ["2018-07", "2018-08"]
+
+
+def test_resume_rotation_accepts_only_exact_authorized_predecessor(monkeypatch):
+    spec = importlib.util.spec_from_file_location("v6_month_runner_rotation", RUNNER)
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    current = {
+        "bundle_sha256": "a" * 64,
+        "authorization_sha256": "b" * 64,
+        "output_prefix": "gs://bucket/run",
+    }
+    predecessor_lineage = {
+        **current,
+        "bundle_sha256": "c" * 64,
+        "authorization_sha256": "d" * 64,
+    }
+    allowed = _checkpoint_state(
+        runner, predecessor_lineage, ["2018-07", "2018-08"]
+    )
+    substitution = _checkpoint_state(
+        runner, predecessor_lineage, ["2018-07", "2018-08", "2018-09"]
+    )
+    payloads = [runner.canonical(allowed), runner.canonical(substitution)]
+    uris = [
+        "gs://bucket/run/checkpoint/versions/"
+        + hashlib.sha256(payload).hexdigest()
+        + ".json"
+        for payload in payloads
+    ]
+    by_uri = dict(zip(uris, payloads))
+    monkeypatch.setattr(runner, "remote_list", lambda *_, **__: uris)
+    monkeypatch.setattr(
+        runner, "gcloud_bytes", lambda _gcloud, args, **__: by_uri[args[-1]]
+    )
+    resume_from = {
+        "checkpoint_sha256": hashlib.sha256(payloads[0]).hexdigest(),
+        "bundle_sha256": "c" * 64,
+        "authorization_sha256": "d" * 64,
+    }
+
+    restored = runner.load_remote_checkpoint(
+        "gcloud", "gs://bucket/run", current, resume_from=resume_from
+    )
+
     assert sorted(restored["months"]) == ["2018-07", "2018-08"]
 
 

@@ -486,6 +486,13 @@ Add a dated entry below whenever a meaningful step changes state.
   bounded backoff. Permission, identity, content, generation, and object-set
   failures remain immediate fail-closed errors. Cloud writes remain one-shot so
   an uncertain create is never repeated into a replacement generation.
+- Resume rotation: the repaired bundle may inherit months only from checkpoint
+  `081bfc5f9fd2...` with predecessor bundle `4bc80cb590aa...` and authorization
+  `757b1213146e...`, all three bound in the new external authorization. The
+  loader requires the predecessor's entire remaining lineage to equal the new
+  lineage after substituting only those two authorized hashes; a different
+  checkpoint or older version is ignored. Object entries remain untouched and
+  are reverified before new months are built.
 - Next action: continue monitoring immutable monthly checkpoints through
   2026-06 and investigate only if progress stops.
 

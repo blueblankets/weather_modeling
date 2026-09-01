@@ -401,6 +401,35 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-09-01 — V6 full-history production run completed and independently verified
+
+- Status: **PASS; 96 / 96 MONTHS COMPLETE; COMPUTE CLEANUP PENDING**
+- Scope: completed the approved V6 production run from 2018-07 through
+  2026-06, resumed only from the exact authorized 60-month predecessor, and
+  independently audited the final append-only checkpoint plus every selected
+  cloud output generation.
+- Final state: unique deepest checkpoint SHA-256 `f705931e22c4...` contains 96
+  contiguous months and binds repaired bundle `c91994ef8a57...`, authorization
+  `02a1d3fddd8c...`, and predecessor checkpoint `081bfc5f9fd2...`. The final
+  checkpoint was published at `2026-09-01T18:09:31Z`.
+- Independent verification: all 98 append-only checkpoint documents matched
+  their filename SHA-256 and parsed successfully; 36 matched the repaired
+  lineage and exactly one was deepest at 96 months. Exact-generation readback
+  then hashed all 15,568 selected objects / 3,336,015,348 bytes; every object
+  matched its pinned generation, size, and SHA-256, and every selected monthly
+  generation had the exact expected object set.
+- Audit history: 333 live objects belong to superseded, unreferenced generation
+  folders from earlier interrupted attempts. They are not selected by the final
+  checkpoint and were excluded from production identity; no expected object is
+  missing or substituted.
+- Runtime: the production worker exited cleanly and the VM automatically
+  reached `TERMINATED` at `2026-09-01T18:11:54Z`. The retained boot disk remains
+  only until this verification record is committed and pushed.
+- Evidence:
+  `reports/research/intraday_probability_forecast_adapter_v6/FULL_HISTORY_COMPLETION_20260901.json`.
+- Next action: push this completion trust point, delete the terminated instance
+  and retained boot disk, record cleanup, and disable the monitor.
+
 ### 2026-08-29 — HRRR retry-duplicate blocker repaired and cloud-verified
 
 - Status: **PASS; CHECKPOINT PROTOCOL REPAIRED; V6 RELAUNCH PENDING**

@@ -1,0 +1,34 @@
+{
+  "authorization_sha256": "02a1d3fddd8c0f25a9846dc03a57f45b67235f7c1da64fc49eb649dbc8e2c5f4",
+  "bundle_sha256": "c91994ef8a5704291928568bf0612ddee33b141fe5e600421c30b8307bbc0ae7",
+  "checkpoint_audit": {
+    "compatible_checkpoint_count": 36,
+    "deepest_candidate_count": 1,
+    "parse_error_count": 0,
+    "raw_hash_mismatch_count": 0,
+    "total_checkpoint_count": 98
+  },
+  "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+  "cloud_object_audit": {
+    "exact_generation_sha256_exact": true,
+    "live_generation_and_size_exact": true,
+    "live_selected_object_set_exact": true,
+    "object_count": 15568,
+    "unreferenced_historical_object_count": 333,
+    "verified_bytes": 3336015348
+  },
+  "completed_at_utc": "2026-09-01T18:09:31Z",
+  "first_month": "2018-07",
+  "last_month": "2026-06",
+  "month_count": 96,
+  "output_prefix": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/v6-full-history-forecast-v1/runs/20260829T040324Z-77692de-approved",
+  "resume_from_checkpoint_sha256": "081bfc5f9fd2435a2b9b5b98bfae59ea8ecea8409e91612287789ded61e11329",
+  "schema_version": 1,
+  "verified_at_utc": "2026-09-01T20:21:46Z",
+  "verdict": "PASS",
+  "vm": {
+    "name": "v6-full-history-forecast-v1-20260829t040324z",
+    "status_after_completion": "TERMINATED",
+    "zone": "us-central1-a"
+  }
+}

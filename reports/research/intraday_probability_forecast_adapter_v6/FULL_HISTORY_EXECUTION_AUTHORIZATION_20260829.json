@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "scope": "v6_full_history_materialization",
-  "approved_at_utc": "2026-08-29T22:00:30Z",
-  "expires_at_utc": "2026-09-01T22:00:30Z",
+  "approved_at_utc": "2026-09-01T01:11:52Z",
+  "expires_at_utc": "2026-09-03T01:11:52Z",
   "approval_identity": "foodgao500@gmail.com",
-  "approval_source": "Codex user message: approve full-history launch",
+  "approval_source": "Codex user message: figure out the cause, validate partial results, fix, and resume",
   "launch_manifest_sha256": "2e1eb04c68c80479f3007586b13be0239068f73ababa54c1501d91622ff01b23",
-  "bundle_sha256": "4bc80cb590aa29c62f5b66459dcd17062d575610a499c949aefa06c9d562c684",
+  "bundle_sha256": "c91994ef8a5704291928568bf0612ddee33b141fe5e600421c30b8307bbc0ae7",
   "evidence_lock_sha256": "fe76358a24cbf58f24910613431872d02cbb6f8630f8df19e98dddaa02fec06e",
   "output_prefix": "intraday-data-foundation-v1/v6-full-history-forecast-v1/runs/20260829T040324Z-77692de-approved",
   "service_account_email": "v6-full-history-runtime@kalshi-weather-research.iam.gserviceaccount.com",
@@ -20,5 +20,10 @@
     "lower": 30.25,
     "upper": 39.14
   },
-  "authorizing_git_commit": "094419967e5d17ba1dba998188a8b4b95193920d"
+  "authorizing_git_commit": "df1578fd24a8198ab1ed1c2f8a861700c05832a8",
+  "resume_from": {
+    "checkpoint_sha256": "081bfc5f9fd2435a2b9b5b98bfae59ea8ecea8409e91612287789ded61e11329",
+    "bundle_sha256": "4bc80cb590aa29c62f5b66459dcd17062d575610a499c949aefa06c9d562c684",
+    "authorization_sha256": "757b1213146e28591c39a082bbce95cdbc03aee95e9d55092087c50776e880ec"
+  }
 }

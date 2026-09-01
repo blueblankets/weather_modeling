@@ -493,6 +493,11 @@ Add a dated entry below whenever a meaningful step changes state.
   lineage after substituting only those two authorized hashes; a different
   checkpoint or older version is ignored. Object entries remain untouched and
   are reverified before new months are built.
+- Relaunch binding: deterministic repaired bundle SHA-256 `c91994ef8a57...`,
+  refreshed external authorization SHA-256 `02a1d3fddd8c...`, and authorizing
+  commit `df1578f`. Nineteen focused checkpoint/launch tests, lint, compile, ZIP
+  validation, and the external-launch dry run pass; the dry run reached only
+  the deliberate execution gate.
 - Next action: continue monitoring immutable monthly checkpoints through
   2026-06 and investigate only if progress stops.
 

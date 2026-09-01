@@ -403,7 +403,7 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ### 2026-09-01 — V6 full-history production run completed and independently verified
 
-- Status: **PASS; 96 / 96 MONTHS COMPLETE; COMPUTE CLEANUP PENDING**
+- Status: **PASS; 96 / 96 MONTHS COMPLETE; COMPUTE CLEANUP COMPLETE**
 - Scope: completed the approved V6 production run from 2018-07 through
   2026-06, resumed only from the exact authorized 60-month predecessor, and
   independently audited the final append-only checkpoint plus every selected
@@ -423,12 +423,16 @@ Add a dated entry below whenever a meaningful step changes state.
   checkpoint and were excluded from production identity; no expected object is
   missing or substituted.
 - Runtime: the production worker exited cleanly and the VM automatically
-  reached `TERMINATED` at `2026-09-01T18:11:54Z`. The retained boot disk remains
-  only until this verification record is committed and pushed.
+  reached `TERMINATED` at `2026-09-01T18:11:54Z`. After the verification trust
+  point was pushed as commit `0fbde08`, the terminated instance and retained
+  80 GB boot disk were deleted and independently confirmed absent. The recurring
+  run monitor was also deleted.
 - Evidence:
   `reports/research/intraday_probability_forecast_adapter_v6/FULL_HISTORY_COMPLETION_20260901.json`.
-- Next action: push this completion trust point, delete the terminated instance
-  and retained boot disk, record cleanup, and disable the monitor.
+- Next action: consume the immutable full-history outputs in downstream panel,
+  model, and evaluation work. Do not regenerate this 96-month foundation for a
+  downstream-only feature change; create a derived layer bound to this final
+  checkpoint instead.
 
 ### 2026-08-29 — HRRR retry-duplicate blocker repaired and cloud-verified
 

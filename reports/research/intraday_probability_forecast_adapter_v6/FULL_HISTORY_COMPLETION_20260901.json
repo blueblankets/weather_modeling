@@ -18,6 +18,13 @@
     "verified_bytes": 3336015348
   },
   "completed_at_utc": "2026-09-01T18:09:31Z",
+  "compute_cleanup": {
+    "boot_disk_deleted": true,
+    "boot_disk_verified_absent": true,
+    "instance_deleted": true,
+    "instance_verified_absent": true,
+    "monitor_deleted": true
+  },
   "first_month": "2018-07",
   "last_month": "2026-06",
   "month_count": 96,
@@ -28,7 +35,7 @@
   "verdict": "PASS",
   "vm": {
     "name": "v6-full-history-forecast-v1-20260829t040324z",
-    "status_after_completion": "TERMINATED",
+    "status_after_completion": "DELETED",
     "zone": "us-central1-a"
   }
 }

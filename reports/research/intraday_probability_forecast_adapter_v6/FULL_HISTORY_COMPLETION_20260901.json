@@ -27,6 +27,16 @@
   },
   "first_month": "2018-07",
   "last_month": "2026-06",
+  "local_download": {
+    "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+    "completed_at_utc": "2026-09-01T20:35:00Z",
+    "data_bytes": 3336015348,
+    "data_file_count": 15568,
+    "exact_generation_download": true,
+    "relative_path": "data/processed/v6_full_history_20260829T040324Z",
+    "receipt_sha256": "a117342f624415c9e58f4f2413dc28efdb1054a224587c8e46c2c25972550636",
+    "verdict": "PASS"
+  },
   "month_count": 96,
   "output_prefix": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/v6-full-history-forecast-v1/runs/20260829T040324Z-77692de-approved",
   "resume_from_checkpoint_sha256": "081bfc5f9fd2435a2b9b5b98bfae59ea8ecea8409e91612287789ded61e11329",

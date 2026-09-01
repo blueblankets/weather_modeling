@@ -429,6 +429,12 @@ Add a dated entry below whenever a meaningful step changes state.
   run monitor was also deleted.
 - Evidence:
   `reports/research/intraday_probability_forecast_adapter_v6/FULL_HISTORY_COMPLETION_20260901.json`.
+- Local copy: downloaded the exact 96-month checkpoint selection to ignored
+  path `data/processed/v6_full_history_20260829T040324Z/`. All 15,568 data files
+  / 3,336,015,348 bytes were downloaded by pinned object generation and matched
+  their checkpoint SHA-256 during transfer. The independent local inventory
+  matches the receipt exactly; receipt SHA-256 is `a117342f6244...`, and the
+  bundled checkpoint reproduces final state SHA-256 `f705931e22c4...`.
 - Next action: consume the immutable full-history outputs in downstream panel,
   model, and evaluation work. Do not regenerate this 96-month foundation for a
   downstream-only feature change; create a derived layer bound to this final

@@ -247,10 +247,14 @@ Next work:
 - [x] Add an exact-station, ledger-bound NCEI LCD hourly fallback. It adds 3,329
   rows and recovers 5,076 of the remaining 5,110 decision states. The
   271,272-row output reproduces SHA-256 `a3f4a636465a...` across two builds.
-- [ ] Handle the remaining 34 missing fresh-observation decisions with a
+- [x] Handle the remaining 34 missing fresh-observation decisions with a
   declared complete-decision-group training policy; never interpolate them
   silently. LCD availability remains a conservative 60-minute assumption,
   not a receipt-timestamped certification.
+- [x] Materialize and independently validate a one-row-per-decision training
+  view. It retains 17,180 of 17,214 decisions across all 302 dates, excludes
+  the 34 missing-observation states as whole groups, and reproduces SHA-256
+  `47bc793df2b2...` across two builds.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
   preferred.
@@ -266,7 +270,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **PIPELINE MECHANICS PASS; STATISTICAL NO-GO ON FIVE DAYS**
+Status: **V2 TRAINING VIEW PASS; TEN-MONTH WALK-FORWARD BASELINE NOT YET RUN**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -275,6 +279,8 @@ Status: **PIPELINE MECHANICS PASS; STATISTICAL NO-GO ON FIVE DAYS**
 - [x] Implement event-date-grouped expanding walk-forward splits.
 - [x] Keep Kalshi prices out of model training.
 - [ ] Retrain on the full-history panel.
+- [ ] Fit the first V2 KLAX walk-forward baseline on the accepted 302-date
+  training view; report event-date-level uncertainty and feature missingness.
 - [ ] Evaluate proper scoring rules, calibration, threshold monotonicity, and
   station/month/regime stability.
 - [ ] Freeze the compact baseline before adding large feature families.
@@ -438,6 +444,27 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — KLAX V2 complete-group training view
+
+- Status: **PASS; ready for a bounded walk-forward baseline**
+- Scope: turn the accepted LCD-bound panel into one row per decision without
+  treating three threshold rows as independent observations
+- Result: retained 17,180 of 17,214 decision groups across all 302 dates;
+  excluded exactly 34 missing-observation groups; output is 540,148 bytes /
+  SHA-256 `47bc793df2b2...`
+- Features/targets: 23 weather/observation features and three recomputed
+  survival targets at 65/70/75 F; no market or execution fields
+- Verification: two real builds are byte-identical; independent reconstruction
+  accepted all rows; four focused tests include a refreshed-hash semantic
+  mutation that is still rejected
+- Caveat: slope features are missing on roughly 35-37% of rows and HRRR
+  supplemental state on 24.6%; preprocessing must be fit inside each training
+  fold and carry explicit missing indicators
+- Next action: define, fit, and independently validate the first 302-date V2
+  expanding walk-forward baseline; score by held-out event dates
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/TRAINING_VIEW_PILOT_V1.md`
 
 ### 2026-09-02 — KLAX exact-station LCD temperature fallback
 

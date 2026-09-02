@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "normalization_id": "intraday_daily_outcome_normalization_v2_pilot",
+  "station": "KLAX",
+  "timezone": "America/Los_Angeles",
+  "event_date_start": "2025-09-01",
+  "event_date_end": "2026-06-30",
+  "expected_date_count": 303,
+  "accepted_source_sha256": "f19b9161b80271bdc66d62c4ab66d68419183bbda28c0a75c8ffbce197013379",
+  "accepted_source_bytes": 5775,
+  "source_collection_id": "acis_geographic_v2_daily_max",
+  "settlement_source": "acis_rcc_noaa",
+  "authoritative_for_kalshi": false,
+  "proxy_reason": "acis_rcc_proxy_unverified_against_exact_nws_cli_settlement",
+  "publication_delay_hours_after_local_day_end": 24,
+  "identity_evidence": "reports/research/intraday_probability_evidence_restoration/evidence_map_v1.json"
+}

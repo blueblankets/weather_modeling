@@ -230,6 +230,9 @@ Next work:
   accounted for explicitly.
 - [ ] Expand the daily maximum-temperature outcome table beyond the currently
   materialized KLAX 2025-09 through 2026-06 overlap.
+- [x] Normalize and bind all 303 daily outcomes in the bounded KLAX overlap;
+  preserve them as non-authoritative ACIS research proxies with DST-aware
+  assumed availability.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
   preferred.
@@ -415,6 +418,27 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-01 — KLAX daily outcome normalization pilot
+
+- Status: **PASS FOR BOUNDED WEATHER-MODEL LABEL USE**
+- Scope: normalized all 303 KLAX event dates from 2025-09-01 through
+  2026-06-30 from the recovered ACIS geographic-v2 daily-maximum source.
+- Identity: exact 5,775-byte source SHA-256 `f19b9161b802...` matches the
+  recovery evidence map. The derived deterministic gzip is 2,489 bytes with
+  SHA-256 `337ec765036b...`.
+- Causality: label availability is modeled as 24 hours after local day end
+  using `America/Los_Angeles`; daylight-saving transitions are handled by the
+  IANA time zone rather than a fixed UTC offset.
+- Guardrail: every label remains `authoritative_for_kalshi=false` and carries
+  the ACIS-proxy reason. This is a weather-training label gate, not settlement
+  or PnL certification.
+- Verification: four focused tests and Ruff pass; two real-data builds are
+  byte-identical.
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/DAILY_OUTCOME_NORMALIZATION_PILOT_V1.{md,json}`.
+- Next action: build the bounded V2 decision-time panel by joining these labels
+  and normalized observations to the immutable V6 forecast shards.
 
 ### 2026-09-01 — KLAX recorded-byte observation normalization pilot
 

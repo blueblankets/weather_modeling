@@ -224,6 +224,10 @@ Next work:
   source-not-listed keys, one invalid payload, and zero unresolved keys.
 - [ ] Normalize the accepted observation bytes into a canonical point-in-time
   table with product and source identity retained.
+- [x] Prove recorded-byte Page-2 normalization on the bounded KLAX 2025-09
+  through 2026-06 overlap: 267,498 canonical temperature rows, deterministic
+  across two clean builds, with malformed/missing/conflicting source records
+  accounted for explicitly.
 - [ ] Expand the daily maximum-temperature outcome table beyond the currently
   materialized KLAX 2025-09 through 2026-06 overlap.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
@@ -411,6 +415,29 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-01 — KLAX recorded-byte observation normalization pilot
+
+- Status: **PASS FOR BOUNDED PANEL CONSTRUCTION**
+- Scope: normalized ten accepted KLAX NCEI Page-2 station-month objects from
+  2025-09 through 2026-06 under the official DSI-6406 fixed-width contract.
+- Output: 267,498 one-minute temperature rows in deterministic gzip bytes;
+  2,380,733 bytes, SHA-256 `2661f5197505...`.
+- Real-data findings: 426 missing temperatures remained missing; 443 identical
+  timestamp/value retries collapsed to one row; all values at four conflicting
+  timestamps were excluded; four impossible numeric values were excluded;
+  bracketed numeric source values remain marked rather than silently retyped.
+- Causality: original receipt time is not certified. Every row retains the
+  conservative 15-minute assumed observation delay and an uncertified
+  availability marker.
+- Verification: eight focused tests and Ruff pass; two clean rebuilds produced
+  the same gzip SHA-256. NOAA format documentation and its retrieved SHA-256
+  are bound in the config and manifest.
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_NORMALIZATION_PILOT_V1.{md,json}`.
+- Next action: normalize/bind the ten-month KLAX daily outcome table, then join
+  outcomes, observations, and immutable V6 forecasts into the first V2 causal
+  panel pilot.
 
 ### 2026-09-01 — Full-history observation coverage byte audit
 

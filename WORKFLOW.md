@@ -239,9 +239,14 @@ Next work:
 - [x] Build and independently validate the first real V2 causal panel: 51,642
   rows over 302 KLAX dates, 57 local decision times, and three thresholds;
   two complete builds reproduce SHA-256 `424f91579689...` exactly.
-- [ ] Add a locked Page-2 -> Page-1 -> five-minute observation fallback policy.
-  Page-2 alone leaves 5,227 of 17,214 pilot decision states without a fresh
-  observation, including 56 completely missing dates.
+- [x] Add a locked Page-2 -> five-minute temperature fallback policy. It adds
+  445 source-identified rows and recovers 117 decision states, reducing
+  missing fresh observations from 5,227 to 5,110.
+- [x] Exclude Page-1 from temperature fallback: the official DSI-6405 contract
+  contains visibility and wind, but no temperature element.
+- [ ] Resolve the remaining 5,110 missing fresh-observation decisions using
+  another recorded temperature source or a declared complete-group training
+  policy; never interpolate them silently.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
   preferred.
@@ -430,6 +435,28 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-09-01 — KLAX five-minute temperature fallback
+
+- Status: **PASS WITH LIMITED COVERAGE RECOVERY**
+- Format correction: official NCEI DSI-6405 Page-1 contains visibility and
+  wind but no temperature, so the valid priority is Page-2 -> five-minute.
+- Identity: all ten five-minute month objects match the terminal ledger at
+  stored-gzip and decompressed-payload levels.
+- Result: parsed 53,473 five-minute temperatures; 53,028 overlap Page-2 and
+  Page-2 remains primary. Added 445 absent timestamps for a combined 267,943
+  rows, 2,388,453 bytes, SHA-256 `44f984726f4d...`.
+- Coverage: missing fresh-observation decisions improve only from 5,227 to
+  5,110 (117 recovered out of 17,214). Large gaps are shared across the two
+  temperature products.
+- Guardrails: no averaging, interpolation, station substitution, or Page-1
+  temperature inference; 168 five-minute records without the required METAR
+  `T` group remain explicitly excluded.
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_TEMPERATURE_FALLBACK_PILOT_V1.{md,json}`.
+- Next action: rotate the bounded panel to this improved input, revalidate it,
+  and then decide between another recorded temperature source and a
+  complete-decision-group training policy for the remaining gaps.
+
 ### 2026-09-01 — KLAX causal Panel V2 pilot
 
 - Status: **PASS FOR BOUNDED PANEL MECHANICS; OBSERVATION FALLBACK REQUIRED**
@@ -449,9 +476,10 @@ Add a dated entry below whenever a meaningful step changes state.
 - Evidence:
   `reports/research/intraday_probability_full_history_panel_v2/PANEL_BUILD_PILOT_V1.md`,
   `PANEL_BUILD_PILOT_V1.json`, and `PANEL_VALIDATION_PILOT_V1.json`.
-- Next action: implement an identity-preserving Page-2 -> Page-1 -> five-minute
+- Next action: implement an identity-preserving Page-2 -> five-minute
   observation fallback, rebuild this same bounded panel, and quantify the
-  recovered decision coverage before prototype training.
+  recovered decision coverage before prototype training. Page-1 is reserved
+  for later wind/visibility features because it has no temperature element.
 
 ### 2026-09-01 — KLAX checkpoint-bound forecast source assembly
 

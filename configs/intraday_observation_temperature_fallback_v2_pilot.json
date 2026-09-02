@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "normalization_id": "intraday_observation_temperature_fallback_v2_pilot",
+  "station": "KLAX",
+  "history_start_month": "2025-09",
+  "history_end_month": "2026-06",
+  "local_standard_to_utc_offset_hours": 8,
+  "assumed_observation_delay_minutes": 15,
+  "accepted_terminal_ledger_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+  "primary_input": {
+    "product": "page2",
+    "path": "data/processed/intraday_probability_panel_v2_pilot/observation_records_KLAX_2025-09_2026-06.csv.gz",
+    "bytes": 2380733,
+    "sha256": "2661f5197505606ad6fa072648999f4193a429064002c993d5e7b5999611c081",
+    "manifest_path": "reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_NORMALIZATION_PILOT_V1.json",
+    "manifest_sha256": "560c7f83907fbb287ea14ec61ef8d8d57d28c7385232af7c01f4041cca7b1a37"
+  },
+  "fallback_source": {
+    "product": "five_minute",
+    "dataset": "NCEI DSI-6401 ASOS Surface 5-Minute",
+    "documentation_url": "https://www.ncei.noaa.gov/data/automated-surface-observing-system-five-minute/doc/asos-5min_documentation.pdf",
+    "documentation_sha256": "34abd8715a484e0f98be8983ad497b3e5dcf932b2b4756506fa12c8d6c3ac86e",
+    "temperature_element": "METAR T-group air temperature in tenths Celsius converted to degrees Fahrenheit",
+    "temperature_pattern": "(?:^| )T([01])(\\d{3})([01])(\\d{3})(?: |$)",
+    "missing_t_group_policy": "exclude_and_count",
+    "record_date_basis": "local_standard_time"
+  },
+  "selection_policy": {
+    "priority": ["page2", "five_minute"],
+    "rule": "retain the accepted Page-2 row at every timestamp; add a parsed five-minute row only when no Page-2 row exists at that timestamp",
+    "cross_source_averaging_allowed": false,
+    "interpolation_allowed": false,
+    "station_substitution_allowed": false,
+    "page1_temperature_fallback_allowed": false,
+    "page1_exclusion_reason": "DSI-6405 Page-1 contains visibility and wind fields but no temperature element"
+  },
+  "decision_coverage_audit": {
+    "timezone": "America/Los_Angeles",
+    "event_date_start": "2025-09-01",
+    "event_date_end": "2026-06-29",
+    "decision_start_local": "05:00",
+    "decision_end_local": "19:00",
+    "decision_interval_minutes": 15,
+    "max_observation_staleness_hours": 3.0
+  },
+  "quality_gate": {
+    "min_fallback_rows_added": 1,
+    "max_rejected_five_minute_fraction": 0.01
+  }
+}

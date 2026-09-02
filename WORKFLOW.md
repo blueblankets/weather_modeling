@@ -238,7 +238,7 @@ Next work:
   assumed availability.
 - [x] Build and independently validate the first real V2 causal panel: 51,642
   rows over 302 KLAX dates, 57 local decision times, and three thresholds;
-  the current fallback-bound generation reproduces SHA-256 `3ec16abd9983...`.
+  the LCD-bound generation reproduces SHA-256 `37cc50aba1ab...`.
 - [x] Add a locked Page-2 -> five-minute temperature fallback policy. It adds
   445 source-identified rows and recovers 117 decision states, reducing
   missing fresh observations from 5,227 to 5,110.
@@ -456,11 +456,28 @@ Add a dated entry below whenever a meaningful step changes state.
   substitution; the adjacent five-minute suite also passes
 - Limitation: LCD rows use a conservative 60-minute assumed delay and remain
   explicitly uncertified because the historical source lacks receipt times
-- Next action: bind the panel config to this generation, rebuild and validate
-  it twice, then construct a complete-decision-group training view that excludes
-  the 34 unresolved states without silently filling them
+- Follow-up: the panel rebound is complete in the next entry. Construct a
+  complete-decision-group training view that excludes the 34 unresolved states
+  without silently filling them.
 - Evidence:
   `reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_LCD_FALLBACK_PILOT_V1.md`
+
+### 2026-09-02 — KLAX panel rebound to LCD observation generation
+
+- Status: **PASS**
+- Scope: rotate only the observation input contract of the bounded causal panel
+  from Page-2/five-minute bytes to the verified LCD-backed generation
+- Result: 51,642 rows across 302 dates, 57 decision times, and three thresholds;
+  output is 1,600,768 bytes / SHA-256 `37cc50aba1ab...`
+- Coverage: ASOS missingness is 34 unique decision states on four dates; GEFS
+  remains missing for 16 and GFS for 14; both HRRR families remain complete
+- Verification: two full builds reproduced the exact compressed SHA-256 and the
+  independent validator reconstructed and accepted every row and source choice
+- Next action: materialize and validate a hash-bound training view with an
+  explicit complete-decision-group rule, followed by a date-grouped baseline
+  fit and honest walk-forward evaluation
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/PANEL_BUILD_PILOT_V1.md`
 
 ### 2026-09-01 — KLAX five-minute temperature fallback
 

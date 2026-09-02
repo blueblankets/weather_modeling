@@ -1,8 +1,8 @@
 # KLAX Causal Panel V2 Pilot
 
-Date: 2026-09-01
+Date: 2026-09-02
 
-Status: **PASS FOR BOUNDED PANEL MECHANICS; OBSERVATION FALLBACK REQUIRED BEFORE TRAINING CLAIMS**
+Status: **PASS FOR BOUNDED PANEL MECHANICS; COMPLETE-GROUP TRAINING VIEW REQUIRED**
 
 ## Result
 
@@ -14,8 +14,8 @@ recollecting or regenerating the expensive forecast history.
 - Decision times: 57 per date, every 15 minutes from 05:00 through 19:00 local
 - Thresholds: 65, 70, and 75 degrees F
 - Rows: 51,642
-- Output: 1,451,260 deterministic gzip bytes
-- SHA-256: `3ec16abd99830fd1df1110898c83385bff1501334d023e742855aed2e20b0c08`
+- Output: 1,600,768 deterministic gzip bytes
+- SHA-256: `37cc50aba1abfa6ce0f6ea8ca43f6dcb49ba8b7ca9a9fc17aaf3065a8fe95848`
 
 Two complete real builds produced the same compressed bytes.
 
@@ -40,21 +40,23 @@ catalogs. It confirmed:
 
 ## Explicit coverage caveat
 
-The identity-preserving Page-2 -> five-minute observation table leaves 5,110
-of 17,214 decision states without a fresh observation. Fifty-four dates have
-no eligible observation at any decision, 127 dates have partial gaps, and 121
-dates have no decision-time observation gap. These rows retain explicit
-missingness; no value was invented or borrowed from another station. The
-fallback recovered 117 decisions relative to Page-2 alone.
+The identity-preserving Page-2 -> five-minute -> exact-station LCD observation
+table leaves 34 of 17,214 decision states without a fresh observation. Those
+states occur on only four dates: 2025-09-01 (1), 2025-09-02 (28), 2026-02-24
+(4), and 2026-02-25 (1). They retain explicit missingness; no value was
+invented or borrowed from another station. The LCD layer recovered 5,076
+decisions relative to the Page-2/five-minute generation.
 
 GEFS is unavailable at 16 decision states and GFS at 14 under the declared
 availability/staleness policy. HRRR temperature and HRRR supplemental have no
 missing decision states in this bounded panel.
 
-This observation missingness is too large to ignore before statistical model
-claims. Page-1 cannot fill it because the official DSI-6405 contract has no
-temperature element. The next gate is another recorded temperature source or
-an explicit complete-decision-group training policy.
+LCD availability uses an explicit conservative 60-minute assumption because
+the historical files lack receipt timestamps; these rows remain marked as not
+causally certified. Page-1 cannot fill temperature gaps because the official
+DSI-6405 contract has no temperature element. The next gate is an explicit
+complete-decision-group training view, excluding the remaining 34 states rather
+than silently filling them.
 
 ## Claim boundary
 

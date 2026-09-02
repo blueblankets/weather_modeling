@@ -412,6 +412,30 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-09-01 — Full-history observation coverage byte audit
+
+- Status: **PASS; NORMALIZATION MAY PROCEED WITH EXPLICIT GAPS**
+- Scope: audited the immutable NCEI ASOS terminal ledger and accepted raw
+  objects for all 20 V6 stations, three observation products, and 96 months
+  from 2018-07 through 2026-06.
+- Contract: research brief committed as `e96cba1`; the new audit refuses
+  changed ledger bytes, changed object bytes or sizes, path traversal,
+  conflicting retry status, silent month fallback, and station substitution.
+- Verification: 5,760 expected keys are terminal. There are 5,532 accepted
+  objects and 228 explicit gaps (227 source-not-listed and one invalid KSEA
+  page-2 payload). Full SHA-256 readback passed for all 5,532 objects totaling
+  1,685,448,133 stored bytes. One append-only duplicate key has the same
+  terminal status and is reported rather than hidden. Four focused
+  adversarial tests and Ruff pass.
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_COVERAGE_AUDIT_V1.json`.
+- Remaining gap: no accepted daily-outcome table yet covers all 20 stations
+  over the V6 period. The currently materialized ACIS overlap is KLAX
+  2025-09-01 through 2026-06-30.
+- Next action: implement and independently test the canonical NCEI temperature
+  parser, then build the bounded KLAX observation/label pilot without changing
+  the completed V6 forecast bytes.
+
 ### 2026-09-01 — V6 full-history production run completed and independently verified
 
 - Status: **PASS; 96 / 96 MONTHS COMPLETE; COMPUTE CLEANUP COMPLETE**

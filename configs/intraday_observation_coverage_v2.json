@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "audit_id": "intraday_observation_coverage_v2",
+  "history_start_month": "2018-07",
+  "history_end_month": "2026-06",
+  "stations": [
+    "KATL", "KAUS", "KBOS", "KDCA", "KDEN", "KDFW", "KHOU",
+    "KLAS", "KLAX", "KMDW", "KMIA", "KMSP", "KMSY", "KNYC",
+    "KOKC", "KPHL", "KPHX", "KSAT", "KSEA", "KSFO"
+  ],
+  "products": ["five_minute", "page1", "page2"],
+  "accepted_terminal_ledger_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+  "allowed_terminal_statuses": [
+    "ok",
+    "source_not_listed",
+    "station_payload_invalid"
+  ],
+  "expected_unique_key_count": 5760,
+  "expected_status_counts": {
+    "five_minute": {
+      "ok": 1864,
+      "source_not_listed": 56
+    },
+    "page1": {
+      "ok": 1818,
+      "source_not_listed": 102
+    },
+    "page2": {
+      "ok": 1850,
+      "source_not_listed": 69,
+      "station_payload_invalid": 1
+    }
+  },
+  "identity_policy": {
+    "station_substitution_allowed": false,
+    "silent_month_fallback_allowed": false,
+    "conflicting_duplicate_status_allowed": false,
+    "accepted_duplicate_semantics": "same key and same terminal status; latest recorded row is descriptive only",
+    "verify_ok_object_size": true,
+    "verify_ok_object_sha256": true
+  }
+}

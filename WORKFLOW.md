@@ -290,6 +290,9 @@ Status: **V2 TRAINING VIEW PASS; TEN-MONTH WALK-FORWARD BASELINE NOT YET RUN**
   intervals are below zero. The 65 F interval crosses zero and remains
   non-definitive.
 - [ ] Freeze the compact baseline before adding large feature families.
+- [x] Run predeclared same-fold feature-family diagnostics. The 17-feature
+  no-slope/no-HRRR-supplemental variant nearly matches the full model (0.09069
+  versus 0.09035 Brier), but must be tested on untouched data before selection.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -450,6 +453,25 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — KLAX V2 feature-family ablation audit
+
+- Status: **PASS FOR DIAGNOSTICS; NO RETROACTIVE MODEL SELECTION**
+- Control: the 23-feature rerun exactly reproduces accepted Brier 0.090351
+- Main finding: removing the two high-missingness slopes and four HRRR
+  supplemental fields yields 0.090686; an 11-feature core yields 0.093310
+- Source contribution: forecast-only yields 0.099291 and observation-only
+  0.126742; both clear aggregate climatology, but observation-only fails fold 5
+- Interpretation: complex/high-missingness fields are not driving the accepted
+  gain; combined forecast and observation state is more useful than either
+  family alone
+- Guardrail: all variants reuse already inspected held-out dates, so the
+  17-feature candidate must be declared and evaluated on untouched stations or
+  later time before it can replace the baseline
+- Verification: exact input/trainer/model identities, exact full-control
+  reproduction, deterministic output across two runs, and three focused tests
+- Evidence:
+  `reports/research/intraday_probability_model_v2_pilot/ABLATION_AUDIT.md`
 
 ### 2026-09-02 — KLAX V2 post-fit stability audit
 

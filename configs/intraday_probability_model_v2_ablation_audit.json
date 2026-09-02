@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "audit_id": "intraday_probability_model_v2_ablation_audit_v1",
+  "baseline_config": {
+    "path": "configs/intraday_probability_model_v2_pilot.json",
+    "bytes": 3748,
+    "sha256": "7012ba2b91433497b995ad8745973585be9502f089beeed04963c6b1d3d25d47"
+  },
+  "baseline_trainer": {
+    "path": "scripts/research/train_intraday_probability_model_v2.py",
+    "sha256": "21e892c83b28b6c6e2614df66b75d825deecf2ea6ba6ce8c258e009fd7b274e1"
+  },
+  "accepted_baseline": {
+    "manifest_path": "reports/research/intraday_probability_model_v2_pilot/model_manifest.json",
+    "manifest_sha256": "92f24c2768b4578a8c8ee1663dd6d81ff0892628b3936b9a3bf61955bea7b047",
+    "validation_path": "reports/research/intraday_probability_model_v2_pilot/validation_result.json",
+    "validation_sha256": "80c45281fb21704d0225ae824b05f4d021e47e0b7ac13853553eec1c6e64a891",
+    "model_brier": 0.09035075589657263
+  },
+  "variants": [
+    {
+      "name": "full_23_control",
+      "features": [
+        "consensus_remaining_max_f", "hrrr_remaining_max_f", "gfs_remaining_max_f",
+        "gefs_mean_max_f", "gefs_std_max_f", "max_temp_so_far_f", "current_temp_f",
+        "mins_since_max_temp", "current_minus_max_f", "near_max_count_1f",
+        "near_max_duration_mins", "temp_slope_30m", "temp_slope_60m",
+        "hrrr_supp_dewpoint_f", "hrrr_supp_u_wind_ms", "hrrr_supp_v_wind_ms",
+        "hrrr_supp_cloud_pct", "model_disagreement_std_f", "solar_elevation_deg",
+        "is_missing_hrrr", "is_missing_hrrr_supp", "is_missing_gfs", "is_missing_gefs"
+      ]
+    },
+    {
+      "name": "compact_core_11",
+      "features": [
+        "consensus_remaining_max_f", "hrrr_remaining_max_f", "gfs_remaining_max_f",
+        "gefs_mean_max_f", "gefs_std_max_f", "max_temp_so_far_f", "current_temp_f",
+        "mins_since_max_temp", "solar_elevation_deg", "is_missing_gfs", "is_missing_gefs"
+      ]
+    },
+    {
+      "name": "forecast_only_15",
+      "features": [
+        "consensus_remaining_max_f", "hrrr_remaining_max_f", "gfs_remaining_max_f",
+        "gefs_mean_max_f", "gefs_std_max_f", "hrrr_supp_dewpoint_f",
+        "hrrr_supp_u_wind_ms", "hrrr_supp_v_wind_ms", "hrrr_supp_cloud_pct",
+        "model_disagreement_std_f", "solar_elevation_deg", "is_missing_hrrr",
+        "is_missing_hrrr_supp", "is_missing_gfs", "is_missing_gefs"
+      ]
+    },
+    {
+      "name": "observation_only_9",
+      "features": [
+        "max_temp_so_far_f", "current_temp_f", "mins_since_max_temp",
+        "current_minus_max_f", "near_max_count_1f", "near_max_duration_mins",
+        "temp_slope_30m", "temp_slope_60m", "solar_elevation_deg"
+      ]
+    },
+    {
+      "name": "no_slopes_or_supplemental_17",
+      "features": [
+        "consensus_remaining_max_f", "hrrr_remaining_max_f", "gfs_remaining_max_f",
+        "gefs_mean_max_f", "gefs_std_max_f", "max_temp_so_far_f", "current_temp_f",
+        "mins_since_max_temp", "current_minus_max_f", "near_max_count_1f",
+        "near_max_duration_mins", "model_disagreement_std_f", "solar_elevation_deg",
+        "is_missing_hrrr", "is_missing_hrrr_supp", "is_missing_gfs", "is_missing_gefs"
+      ]
+    }
+  ],
+  "bootstrap": {"resamples": 10000, "seed": 2026},
+  "output": "reports/research/intraday_probability_model_v2_pilot/ablation_audit.json",
+  "claim_scope": "same_holdout_post_fit_diagnostic_only_not_model_selection"
+}

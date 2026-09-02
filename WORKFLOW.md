@@ -238,7 +238,7 @@ Next work:
   assumed availability.
 - [x] Build and independently validate the first real V2 causal panel: 51,642
   rows over 302 KLAX dates, 57 local decision times, and three thresholds;
-  two complete builds reproduce SHA-256 `424f91579689...` exactly.
+  the current fallback-bound generation reproduces SHA-256 `3ec16abd9983...`.
 - [x] Add a locked Page-2 -> five-minute temperature fallback policy. It adds
   445 source-identified rows and recovers 117 decision states, reducing
   missing fresh observations from 5,227 to 5,110.
@@ -463,15 +463,16 @@ Add a dated entry below whenever a meaningful step changes state.
 - Scope: 302 dates from 2025-09-01 through the true common V6 boundary of
   2026-06-29, 57 local decision times per date, three thresholds, and 51,642
   rows.
-- Output: 1,444,930 deterministic gzip bytes, SHA-256 `424f91579689...`;
-  two complete real builds are byte-identical.
+- Output: current fallback-bound generation is 1,451,260 deterministic gzip
+  bytes, SHA-256 `3ec16abd9983...`; repeated real builds are byte-identical.
 - Independent validation: reconstructed the exact key surface and verified
   every selected forecast cycle/grid, observation time/source artifact,
   same-day maximum, threshold label, and availability relationship. All rows
   pass; no daily outcome is available by its decision.
-- Coverage finding: Page-2 alone leaves 5,227 of 17,214 decision states
-  without a fresh observation (56 fully missing dates, 127 partially missing,
-  119 complete). GEFS has 16 missing states and GFS 14; HRRR temperature and
+- Coverage finding: the Page-2 -> five-minute generation leaves 5,110 of
+  17,214 decision states without a fresh observation (54 fully missing dates,
+  127 partially missing, 121 complete). It recovers 117 states relative to
+  Page-2 alone. GEFS has 16 missing states and GFS 14; HRRR temperature and
   supplemental have zero.
 - Evidence:
   `reports/research/intraday_probability_full_history_panel_v2/PANEL_BUILD_PILOT_V1.md`,

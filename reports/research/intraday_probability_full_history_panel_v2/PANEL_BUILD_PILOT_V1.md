@@ -14,8 +14,8 @@ recollecting or regenerating the expensive forecast history.
 - Decision times: 57 per date, every 15 minutes from 05:00 through 19:00 local
 - Thresholds: 65, 70, and 75 degrees F
 - Rows: 51,642
-- Output: 1,444,930 deterministic gzip bytes
-- SHA-256: `424f915796893bd807ad14d01bb3b2c17bcc729a7d1827538b1c56de35b3b948`
+- Output: 1,451,260 deterministic gzip bytes
+- SHA-256: `3ec16abd99830fd1df1110898c83385bff1501334d023e742855aed2e20b0c08`
 
 Two complete real builds produced the same compressed bytes.
 
@@ -40,20 +40,21 @@ catalogs. It confirmed:
 
 ## Explicit coverage caveat
 
-The Page-2-only observation pilot leaves 5,227 of 17,214 decision states
-without a fresh observation. Fifty-six dates have no eligible Page-2
-observation at any decision, 127 dates have partial gaps, and 119 dates have
-no decision-time Page-2 gap. These rows retain explicit missingness; no value
-was invented or borrowed from another station.
+The identity-preserving Page-2 -> five-minute observation table leaves 5,110
+of 17,214 decision states without a fresh observation. Fifty-four dates have
+no eligible observation at any decision, 127 dates have partial gaps, and 121
+dates have no decision-time observation gap. These rows retain explicit
+missingness; no value was invented or borrowed from another station. The
+fallback recovered 117 decisions relative to Page-2 alone.
 
 GEFS is unavailable at 16 decision states and GFS at 14 under the declared
 availability/staleness policy. HRRR temperature and HRRR supplemental have no
 missing decision states in this bounded panel.
 
 This observation missingness is too large to ignore before statistical model
-claims. The next source-layer step is a locked product-selection policy that
-uses Page-1 and then five-minute NCEI records only where Page-2 is absent,
-while preserving product identity, cadence, and availability assumptions.
+claims. Page-1 cannot fill it because the official DSI-6405 contract has no
+temperature element. The next gate is another recorded temperature source or
+an explicit complete-decision-group training policy.
 
 ## Claim boundary
 

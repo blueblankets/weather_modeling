@@ -53,11 +53,11 @@
       "manifest_sha256": "698aa2d758891558ea224f7010a47db37fb18f3b5fab250b2ad7965f1df180d4"
     },
     "observations": {
-      "path": "data/processed/intraday_probability_panel_v2_pilot/observation_records_KLAX_2025-09_2026-06.csv.gz",
-      "bytes": 2380733,
-      "sha256": "2661f5197505606ad6fa072648999f4193a429064002c993d5e7b5999611c081",
-      "manifest_path": "reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_NORMALIZATION_PILOT_V1.json",
-      "manifest_sha256": "560c7f83907fbb287ea14ec61ef8d8d57d28c7385232af7c01f4041cca7b1a37"
+      "path": "data/processed/intraday_probability_panel_v2_pilot/observation_records_KLAX_2025-09_2026-06_fallback.csv.gz",
+      "bytes": 2388453,
+      "sha256": "44f984726f4d77e89a46f9ec538c936c07d3d2f075bceb80d2b5bbdc0aaaddaf",
+      "manifest_path": "reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_TEMPERATURE_FALLBACK_PILOT_V1.json",
+      "manifest_sha256": "18dd52cce06fedca443e09fb3661d7bad58518394dc9b89fcaff766c3a1f1ee7"
     },
     "labels": {
       "path": "data/processed/intraday_probability_panel_v2_pilot/daily_labels_KLAX_2025-09-01_2026-06-30.csv.gz",

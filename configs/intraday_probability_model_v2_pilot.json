@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "model_id": "intraday_probability_model_v2_klax_pilot",
+  "station": "KLAX",
+  "timezone": "America/Los_Angeles",
+  "training_view": {
+    "path": "data/processed/intraday_probability_panel_v2_pilot/training_view_KLAX_2025-09-01_2026-06-29.csv.gz",
+    "bytes": 540148,
+    "sha256": "47bc793df2b22c30514e3bf328cd523bba20035145d8b8ceb0fecc6084eb55e3",
+    "manifest_path": "reports/research/intraday_probability_full_history_panel_v2/TRAINING_VIEW_PILOT_V1.json",
+    "manifest_sha256": "299d5b5698bb00dadb9f5ac0da1a2e5470729318c2641568c6f953997e41d855",
+    "validation_path": "reports/research/intraday_probability_full_history_panel_v2/TRAINING_VIEW_VALIDATION_PILOT_V1.json",
+    "validation_sha256": "4347d188b774ecd4e9c810cdb92c61c59ff2934ce494e6853d7ece5eb521ba5e"
+  },
+  "shared_model_implementation": {
+    "path": "scripts/research/train_intraday_probability_model_v1.py",
+    "sha256": "d23ec1843f797a256434fc74e874d9575a79aaa9a65878ad20747f38c45fc196",
+    "imported_symbols": [
+      "predict_survival",
+      "IsotonicSurvivalCalibrator",
+      "survival_to_brackets"
+    ]
+  },
+  "thresholds_f": [65.0, 70.0, 75.0],
+  "feature_allowlist": [
+    "consensus_remaining_max_f",
+    "hrrr_remaining_max_f",
+    "gfs_remaining_max_f",
+    "gefs_mean_max_f",
+    "gefs_std_max_f",
+    "max_temp_so_far_f",
+    "current_temp_f",
+    "mins_since_max_temp",
+    "current_minus_max_f",
+    "near_max_count_1f",
+    "near_max_duration_mins",
+    "temp_slope_30m",
+    "temp_slope_60m",
+    "hrrr_supp_dewpoint_f",
+    "hrrr_supp_u_wind_ms",
+    "hrrr_supp_v_wind_ms",
+    "hrrr_supp_cloud_pct",
+    "model_disagreement_std_f",
+    "solar_elevation_deg",
+    "is_missing_hrrr",
+    "is_missing_hrrr_supp",
+    "is_missing_gfs",
+    "is_missing_gefs"
+  ],
+  "forbidden_feature_patterns": [
+    "label_",
+    "y_ge_",
+    "market",
+    "price",
+    "pnl",
+    "settlement"
+  ],
+  "preprocessing": {
+    "fit_on_training_fold_only": true,
+    "numeric_imputation": "training_fold_median",
+    "standardization": "training_fold_mean_and_population_std",
+    "add_missing_indicator_for_every_feature": true
+  },
+  "walk_forward": {
+    "split_unit": "complete_event_local_date",
+    "initial_train_dates": 120,
+    "calibration_dates": 30,
+    "label_embargo_dates": 2,
+    "test_dates_per_fold": 30,
+    "fold_count": 5,
+    "expanding_training_window": true,
+    "test_date_used_once": true,
+    "require_label_available_before_test": true
+  },
+  "model": {
+    "family": "monotone_threshold_logistic_shared_location",
+    "initial_bias_degf": 70.0,
+    "scale_degf": 4.0,
+    "regularization_l2": 0.1,
+    "grad_steps": 600,
+    "learning_rate": 0.05
+  },
+  "calibration": {
+    "algorithm": "per_threshold_isotonic_then_monotone_projection",
+    "fit_on_calibration_fold_only": true,
+    "fallback_when_degenerate": "identity"
+  },
+  "evaluation": {
+    "primary_metric": "mean_binary_brier_across_decisions_and_thresholds",
+    "baseline": "training_fold_threshold_climatology",
+    "secondary_baseline": "deterministic_consensus_remaining_max",
+    "uncertainty_unit": "held_out_event_local_date",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 2026,
+    "go_rule": "upper_95pct_date_block_ci_of_model_minus_climatology_brier_below_zero"
+  },
+  "outputs": {
+    "directory": "reports/research/intraday_probability_model_v2_pilot",
+    "predictions": "walk_forward_predictions.csv.gz",
+    "folds": "fold_manifests.json",
+    "metrics": "metrics.json",
+    "manifest": "model_manifest.json"
+  },
+  "scope_guardrails": {
+    "weather_only": true,
+    "no_market_data": true,
+    "no_pnl_or_strategy": true,
+    "label_is_non_authoritative_research_proxy": true,
+    "single_station_ten_month_pilot": true
+  }
+}

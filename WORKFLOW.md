@@ -279,8 +279,10 @@ Status: **V2 TRAINING VIEW PASS; TEN-MONTH WALK-FORWARD BASELINE NOT YET RUN**
 - [x] Implement event-date-grouped expanding walk-forward splits.
 - [x] Keep Kalshi prices out of model training.
 - [ ] Retrain on the full-history panel.
-- [ ] Fit the first V2 KLAX walk-forward baseline on the accepted 302-date
-  training view; report event-date-level uncertainty and feature missingness.
+- [x] Fit and independently validate the first V2 KLAX walk-forward baseline
+  on the accepted 302-date training view. Across 150 once-only held-out dates,
+  calibrated Brier is 0.0904 versus 0.1604 for training-fold climatology; the
+  date-block 95% interval for the difference is [-0.0898, -0.0512].
 - [ ] Evaluate proper scoring rules, calibration, threshold monotonicity, and
   station/month/regime stability.
 - [ ] Freeze the compact baseline before adding large feature families.
@@ -444,6 +446,33 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — First real KLAX V2 walk-forward model
+
+- Status: **GO FOR BOUNDED KLAX MODEL RESEARCH; NOT PRODUCTION OR PNL**
+- Scope: weather-only monotone survival probabilities at 65/70/75 F using the
+  accepted 302-date training view
+- Design: five expanding folds; 120-240 training dates, 30 later calibration
+  dates, two label-embargo dates, and 30 still-later test dates per fold; 150
+  test dates / 8,545 decisions are each held out once
+- Result: calibrated model Brier 0.090351, raw model 0.121720, training-fold
+  climatology 0.160435, and deterministic consensus 0.222430
+- Uncertainty: held-out-date mean model-minus-climatology difference -0.070081;
+  deterministic 10,000-resample date-block 95% interval [-0.089829, -0.051154]
+- Verification: 25,635 probabilities, every fold-local transform, raw model,
+  calibration state, baseline, bracket, daily metric, and the verdict were
+  independently reconstructed; two full training runs are byte-identical;
+  seven focused tests pass
+- Defect fixed before acceptance: the inherited 0 F latent-location start made
+  the first uncommitted optimizer run fail; V2 now uses a fixed 70 F intercept
+  start and retains the same convex objective
+- Claim limit: one station, ten months, three coarse thresholds, assumed LCD
+  availability, and non-authoritative ACIS outcome proxies; no market data or
+  profitability claim
+- Next action: audit per-threshold/time/season stability and compact feature
+  ablations, then expand stations/history before freezing a production model
+- Evidence:
+  `reports/research/intraday_probability_model_v2_pilot/REPORT.md`
 
 ### 2026-09-02 — KLAX V2 complete-group training view
 

@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-09-01
+Last updated: 2026-09-02
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -203,7 +203,7 @@ for full-history feature building.
 
 ### Stage 3 — Build the causal intraday feature panel
 
-Status: **TEN-MONTH KLAX PILOT PASS; observation fallback and scale-up required**
+Status: **TEN-MONTH KLAX PILOT PASS; 99.8% observation coverage, scale-up required**
 
 Existing prototype features include:
 
@@ -225,8 +225,8 @@ Next work:
 - [x] Audit the recovered NCEI ASOS bronze collection over the V6 window:
   5,760 unique station/product/month keys, with 5,532 `ok`, 227 explicit
   source-not-listed keys, one invalid payload, and zero unresolved keys.
-- [ ] Normalize the accepted observation bytes into a canonical point-in-time
-  table with product and source identity retained.
+- [x] Normalize the accepted observation bytes into a canonical point-in-time
+  table with product and source identity retained for the bounded KLAX pilot.
 - [x] Prove recorded-byte Page-2 normalization on the bounded KLAX 2025-09
   through 2026-06 overlap: 267,498 canonical temperature rows, deterministic
   across two clean builds, with malformed/missing/conflicting source records
@@ -244,9 +244,13 @@ Next work:
   missing fresh observations from 5,227 to 5,110.
 - [x] Exclude Page-1 from temperature fallback: the official DSI-6405 contract
   contains visibility and wind, but no temperature element.
-- [ ] Resolve the remaining 5,110 missing fresh-observation decisions using
-  another recorded temperature source or a declared complete-group training
-  policy; never interpolate them silently.
+- [x] Add an exact-station, ledger-bound NCEI LCD hourly fallback. It adds 3,329
+  rows and recovers 5,076 of the remaining 5,110 decision states. The
+  271,272-row output reproduces SHA-256 `a3f4a636465a...` across two builds.
+- [ ] Handle the remaining 34 missing fresh-observation decisions with a
+  declared complete-decision-group training policy; never interpolate them
+  silently. LCD availability remains a conservative 60-minute assumption,
+  not a receipt-timestamped certification.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
   preferred.
@@ -434,6 +438,29 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — KLAX exact-station LCD temperature fallback
+
+- Status: **PASS for bounded pilot coverage; receipt-time limitation remains**
+- Scope: recover missing causal observation states in the ten-month KLAX panel
+  without interpolation or station substitution
+- Changed: added a fail-closed LCD normalizer and config that verify the exact
+  auxiliary terminal ledger plus stored and decompressed identities for the
+  `USW00023174` 2025/2026 annual objects; Page-2 and five-minute observations
+  retain precedence at every overlapping timestamp
+- Result: 3,329 LCD rows added to the 267,943-row primary table; missing fresh
+  observation decisions fell from 5,110 to 34 out of 17,214; output is 271,272
+  rows / 2,485,362 bytes / SHA-256 `a3f4a636465a...`
+- Verification: output reproduced byte-for-byte across two real builds; three
+  focused tests cover determinism/precedence, changed source bytes, and station
+  substitution; the adjacent five-minute suite also passes
+- Limitation: LCD rows use a conservative 60-minute assumed delay and remain
+  explicitly uncertified because the historical source lacks receipt times
+- Next action: bind the panel config to this generation, rebuild and validate
+  it twice, then construct a complete-decision-group training view that excludes
+  the 34 unresolved states without silently filling them
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_LCD_FALLBACK_PILOT_V1.md`
 
 ### 2026-09-01 — KLAX five-minute temperature fallback
 

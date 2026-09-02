@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "normalization_id": "intraday_observation_lcd_fallback_v2_pilot",
+  "station": "KLAX",
+  "lcd_station_id": "USW00023174",
+  "target_years": [2025, 2026],
+  "accepted_auxiliary_ledger_sha256": "c522d1320a8d53863ad7ae3190d29c48b104b86b8cf7f9799a5231b34988f9d6",
+  "local_standard_to_utc_offset_hours": 8,
+  "assumed_lcd_delay_minutes": 60,
+  "accepted_report_types": ["FM-15", "FM-16"],
+  "primary_input": {
+    "path": "data/processed/intraday_probability_panel_v2_pilot/observation_records_KLAX_2025-09_2026-06_fallback.csv.gz",
+    "bytes": 2388453,
+    "sha256": "44f984726f4d77e89a46f9ec538c936c07d3d2f075bceb80d2b5bbdc0aaaddaf",
+    "manifest_path": "reports/research/intraday_probability_full_history_panel_v2/OBSERVATION_TEMPERATURE_FALLBACK_PILOT_V1.json",
+    "manifest_sha256": "18dd52cce06fedca443e09fb3661d7bad58518394dc9b89fcaff766c3a1f1ee7"
+  },
+  "selection_policy": {
+    "priority": ["page2", "five_minute", "lcd_hourly"],
+    "rule": "retain the existing Page-2/five-minute row at every timestamp; add an exact-station LCD FM-15 or FM-16 temperature only when the timestamp is absent",
+    "cross_source_averaging_allowed": false,
+    "interpolation_allowed": false,
+    "station_substitution_allowed": false,
+    "lcd_temperature_unit": "degrees Celsius converted to degrees Fahrenheit"
+  },
+  "decision_coverage_audit": {
+    "timezone": "America/Los_Angeles",
+    "event_date_start": "2025-09-01",
+    "event_date_end": "2026-06-29",
+    "decision_start_local": "05:00",
+    "decision_end_local": "19:00",
+    "decision_interval_minutes": 15,
+    "max_observation_staleness_hours": 3.0
+  },
+  "quality_gate": {
+    "min_recovered_decisions": 1000,
+    "max_rejected_lcd_fraction": 0.001
+  }
+}

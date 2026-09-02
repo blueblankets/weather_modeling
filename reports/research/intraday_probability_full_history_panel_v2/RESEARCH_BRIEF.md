@@ -92,10 +92,11 @@ invent or substitute station data.
 
 ## First bounded implementation
 
-Build a KLAX pilot over 2025-09-01 through 2026-06-30 because this is the
-largest currently materialized overlap of V6 forecasts, NCEI ASOS evidence,
-and daily outcomes. This pilot is a scaling and causality test, not the final
-full-history statistical evaluation.
+Build a KLAX pilot over 2025-09-01 through 2026-06-29. The outcome source
+continues through June 30, but the final V6 checkpoint's modeled local-date
+boundary is June 29; the panel must use the true common surface rather than
+infer coverage from the partition name. This pilot is a scaling and causality
+test, not the final full-history statistical evaluation.
 
 The pilot must read the existing immutable V6 files and observation ledger,
 produce new derived outputs, and leave all accepted V1 artifacts unchanged.

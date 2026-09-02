@@ -203,7 +203,7 @@ for full-history feature building.
 
 ### Stage 3 — Build the causal intraday feature panel
 
-Status: **FIVE-DAY KLAX SMOKE PASS; scale-up required**
+Status: **TEN-MONTH KLAX PILOT PASS; observation fallback and scale-up required**
 
 Existing prototype features include:
 
@@ -236,13 +236,21 @@ Next work:
 - [x] Normalize and bind all 303 daily outcomes in the bounded KLAX overlap;
   preserve them as non-authoritative ACIS research proxies with DST-aware
   assumed availability.
+- [x] Build and independently validate the first real V2 causal panel: 51,642
+  rows over 302 KLAX dates, 57 local decision times, and three thresholds;
+  two complete builds reproduce SHA-256 `424f91579689...` exactly.
+- [ ] Add a locked Page-2 -> Page-1 -> five-minute observation fallback policy.
+  Page-2 alone leaves 5,227 of 17,214 pilot decision states without a fresh
+  observation, including 56 completely missing dates.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
   preferred.
 - [ ] Replace assumed observation availability with receipt-timestamped data
   wherever possible.
-- [ ] Add complete coverage accounting per station/date/decision/source.
-- [ ] Keep outcomes and market data out of the weather feature table.
+- [x] Add complete coverage accounting for the bounded KLAX pilot by
+  date/decision/source; repeat this gate when station scope expands.
+- [x] Keep outcomes and market data outside the weather feature allowlist;
+  labels are carried only as explicitly identified targets and metadata.
 
 Exit gate: full-history, causal, deterministic feature panel with coverage and
 independent validation.
@@ -421,6 +429,29 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-01 — KLAX causal Panel V2 pilot
+
+- Status: **PASS FOR BOUNDED PANEL MECHANICS; OBSERVATION FALLBACK REQUIRED**
+- Scope: 302 dates from 2025-09-01 through the true common V6 boundary of
+  2026-06-29, 57 local decision times per date, three thresholds, and 51,642
+  rows.
+- Output: 1,444,930 deterministic gzip bytes, SHA-256 `424f91579689...`;
+  two complete real builds are byte-identical.
+- Independent validation: reconstructed the exact key surface and verified
+  every selected forecast cycle/grid, observation time/source artifact,
+  same-day maximum, threshold label, and availability relationship. All rows
+  pass; no daily outcome is available by its decision.
+- Coverage finding: Page-2 alone leaves 5,227 of 17,214 decision states
+  without a fresh observation (56 fully missing dates, 127 partially missing,
+  119 complete). GEFS has 16 missing states and GFS 14; HRRR temperature and
+  supplemental have zero.
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/PANEL_BUILD_PILOT_V1.md`,
+  `PANEL_BUILD_PILOT_V1.json`, and `PANEL_VALIDATION_PILOT_V1.json`.
+- Next action: implement an identity-preserving Page-2 -> Page-1 -> five-minute
+  observation fallback, rebuild this same bounded panel, and quantify the
+  recovered decision coverage before prototype training.
 
 ### 2026-09-01 — KLAX checkpoint-bound forecast source assembly
 

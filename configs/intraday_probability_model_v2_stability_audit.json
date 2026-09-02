@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "audit_id": "intraday_probability_model_v2_stability_audit_v1",
+  "model_config_path": "configs/intraday_probability_model_v2_pilot.json",
+  "model_manifest": {
+    "path": "reports/research/intraday_probability_model_v2_pilot/model_manifest.json",
+    "bytes": 2258,
+    "sha256": "92f24c2768b4578a8c8ee1663dd6d81ff0892628b3936b9a3bf61955bea7b047"
+  },
+  "model_validation": {
+    "path": "reports/research/intraday_probability_model_v2_pilot/validation_result.json",
+    "bytes": 1067,
+    "sha256": "80c45281fb21704d0225ae824b05f4d021e47e0b7ac13853553eec1c6e64a891"
+  },
+  "predictions": {
+    "path": "reports/research/intraday_probability_model_v2_pilot/walk_forward_predictions.csv.gz",
+    "bytes": 395097,
+    "sha256": "6d855cc0ae444e61d3965cfdacf5e166530614237b584a35a50a5bb50fc80898"
+  },
+  "timezone": "America/Los_Angeles",
+  "thresholds_f": [65, 70, 75],
+  "local_time_bands": [
+    {"name": "early_0500_0845", "start": "05:00", "end": "08:45"},
+    {"name": "mid_0900_1345", "start": "09:00", "end": "13:45"},
+    {"name": "late_1400_1900", "start": "14:00", "end": "19:00"}
+  ],
+  "date_block_bootstrap": {
+    "resamples": 5000,
+    "seed": 2026,
+    "minimum_dates_for_interval": 10
+  },
+  "output": "reports/research/intraday_probability_model_v2_pilot/stability_audit.json",
+  "claim_scope": "post_fit_diagnostic_only_no_model_selection_market_or_profitability_claim"
+}

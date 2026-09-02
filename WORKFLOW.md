@@ -285,6 +285,10 @@ Status: **V2 TRAINING VIEW PASS; TEN-MONTH WALK-FORWARD BASELINE NOT YET RUN**
   date-block 95% interval for the difference is [-0.0898, -0.0512].
 - [ ] Evaluate proper scoring rules, calibration, threshold monotonicity, and
   station/month/regime stability.
+- [x] Audit the first V2 baseline by threshold, fold, month, and local decision
+  band. All 17 point estimates beat climatology; 15 of 16 eligible date-block
+  intervals are below zero. The 65 F interval crosses zero and remains
+  non-definitive.
 - [ ] Freeze the compact baseline before adding large feature families.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
@@ -446,6 +450,23 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — KLAX V2 post-fit stability audit
+
+- Status: **PASS WITH ONE NON-DEFINITIVE SLICE**
+- Scope: exact validated held-out predictions only; no refit or model selection
+- Result: model Brier beats climatology in point estimate for all 17 threshold,
+  month, fold, and local-time slices
+- Supported stability: all five folds, February-June months, and early/mid/late
+  decision bands have date-block intervals entirely below zero; January has
+  only one held-out date and receives no interval
+- Remaining weakness: 65 F improves from 0.0671 to 0.0458 Brier, but its 95%
+  interval [-0.0527, 0.0053] crosses zero because held-out positives are 94.7%;
+  70 F and 75 F gains remain supported
+- Next action: run compact predeclared feature-family ablations and investigate
+  weaker late-history/June performance before expanding stations and history
+- Evidence:
+  `reports/research/intraday_probability_model_v2_pilot/STABILITY_AUDIT.md`
 
 ### 2026-09-02 — First real KLAX V2 walk-forward model
 

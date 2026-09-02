@@ -219,6 +219,9 @@ Existing prototype features include:
 
 Next work:
 
+- [x] Assemble the bounded KLAX V6 forecast source without recollection:
+  1,490,672 rows from 76 checkpoint-selected shards, deterministic across two
+  builds, with the real final event date constrained to 2026-06-29.
 - [x] Audit the recovered NCEI ASOS bronze collection over the V6 window:
   5,760 unique station/product/month keys, with 5,532 `ok`, 227 explicit
   source-not-listed keys, one invalid payload, and zero unresolved keys.
@@ -418,6 +421,27 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-01 — KLAX checkpoint-bound forecast source assembly
+
+- Status: **PASS FOR BOUNDED PANEL CONSTRUCTION**
+- Scope: assembled all KLAX forecast shards selected by the final V6
+  checkpoint for cycle-month partitions 2025-09 through 2026-06, including
+  next-month valid-time spillover shards.
+- Identity: 76 shard sizes and SHA-256 values were reverified against final
+  checkpoint `f705931e22c...`; model and station identity were checked on all
+  1,490,672 output rows.
+- Output: 17,087,292 deterministic gzip bytes, SHA-256 `11ced6d0486a...`;
+  636,616 GEFS, 20,536 GFS, 166,704 HRRR-temperature, and 666,816
+  HRRR-supplemental rows.
+- Boundary correction: the `2026-06` checkpoint partition ends on local date
+  2026-06-29. The pilot will not claim June 30 merely from the partition name.
+- Verification: three focused tests and Ruff pass; two full real-data builds
+  are byte-identical.
+- Evidence:
+  `reports/research/intraday_probability_full_history_panel_v2/FORECAST_SOURCE_ASSEMBLY_PILOT_V1.{md,json}`.
+- Next action: join the now-complete bounded forecast, observation, and outcome
+  source layers into the first V2 causal decision-time panel.
 
 ### 2026-09-01 — KLAX daily outcome normalization pilot
 

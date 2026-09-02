@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-08-28
+Last updated: 2026-09-01
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -79,12 +79,16 @@ Suggested commit prefixes:
 
 ### Last confirmed project position
 
-The project remains between source collection and full-history model training:
+The project is now between the completed full-history forecast adapter and
+full-history causal-panel construction:
 
-1. The scalable intraday forecast adapter v6 implementation and its independent
-   validator are recovered and pass focused synthetic/adversarial tests.
-2. The April 2025 four-station canary reports 592,320 rows and zero validation
-   errors, but no committed full-history adapter build exists.
+1. The scalable intraday forecast adapter V6 completed all 96 months from
+   2018-07 through 2026-06 and was independently verified. The exact 15,568
+   data-file selection is also downloaded locally and bound to the final
+   checkpoint.
+2. The immutable V6 output is the canonical forecast table used by downstream
+   feature engineering. It is not raw recollection and does not include the
+   separately collected observations or daily outcome labels.
 3. Source-remediation and full-history launch tooling are recovered. Targeted
    retries recovered 1,522 of the 1,588 non-OK family/cycle jobs. The remaining
    66 exact cycles are individually bound to reviewed source-absence evidence.
@@ -183,16 +187,16 @@ and explicit reason codes for every terminal absence.
 
 ### Stage 2 — Build the full-history point-in-time adapter
 
-Status: **CANARY PASS; full history not built**
+Status: **COMPLETE — 96-MONTH BUILD INDEPENDENTLY VERIFIED**
 
 - [x] Prove the scalable adapter on the April 2025 four-station canary.
 - [x] Freeze the recovered v6 implementation and validator in Git.
-- [ ] Build all configured stations and dates using partitioned/resumable output.
-- [ ] Preserve issue, valid, assumed/observed availability, ingest, and revision
+- [x] Build all configured stations and dates using partitioned/resumable output.
+- [x] Preserve issue, valid, assumed/observed availability, ingest, and revision
   timestamps separately.
-- [ ] Validate exact source coverage, grid identity, duplicate keys, station
+- [x] Validate exact source coverage, grid identity, duplicate keys, station
   mapping, time zones, and deterministic publication.
-- [ ] Publish a full-history manifest and independent validation result.
+- [x] Publish a full-history manifest and independent validation result.
 
 Exit gate: a reproducible, independently validated adapter generation suitable
 for full-history feature building.
@@ -215,6 +219,13 @@ Existing prototype features include:
 
 Next work:
 
+- [x] Audit the recovered NCEI ASOS bronze collection over the V6 window:
+  5,760 unique station/product/month keys, with 5,532 `ok`, 227 explicit
+  source-not-listed keys, one invalid payload, and zero unresolved keys.
+- [ ] Normalize the accepted observation bytes into a canonical point-in-time
+  table with product and source identity retained.
+- [ ] Expand the daily maximum-temperature outcome table beyond the currently
+  materialized KLAX 2025-09 through 2026-06 overlap.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
   preferred.

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "model_id": "intraday_probability_model_v4_consensus_development",
+  "stations": {
+    "KLAX": {
+      "timezone": "America/Los_Angeles",
+      "fold_count": 5,
+      "training_view": {
+        "path": "data/processed/intraday_probability_panel_v2_pilot/training_view_KLAX_2025-09-01_2026-06-29.csv.gz",
+        "bytes": 540148,
+        "sha256": "47bc793df2b22c30514e3bf328cd523bba20035145d8b8ceb0fecc6084eb55e3",
+        "manifest_path": "reports/research/intraday_probability_full_history_panel_v2/TRAINING_VIEW_PILOT_V1.json",
+        "manifest_sha256": "299d5b5698bb00dadb9f5ac0da1a2e5470729318c2641568c6f953997e41d855",
+        "validation_path": "reports/research/intraday_probability_full_history_panel_v2/TRAINING_VIEW_VALIDATION_PILOT_V1.json",
+        "validation_sha256": "4347d188b774ecd4e9c810cdb92c61c59ff2934ce494e6853d7ece5eb521ba5e"
+      }
+    },
+    "KATL": {
+      "timezone": "America/New_York",
+      "fold_count": 3,
+      "training_view": {"path":"data/processed/intraday_probability_multistation_v3/KATL/training_view_KATL_2025-09-01_2026-06-29.csv.gz","bytes":475554,"sha256":"161b5acb7f4f72c95c9fd61d1155de8fb183a67b8e730b1b5651c063b197e693","manifest_path":"reports/research/intraday_probability_multistation_v3/KATL/TRAINING_VIEW_V1.json","manifest_sha256":"803f05b10697e2d128c4172b0e14b0ed1acba1ff8ef95b397057e33af3d2dd23","validation_path":"reports/research/intraday_probability_multistation_v3/KATL/TRAINING_VIEW_VALIDATION_V1.json","validation_sha256":"4c6d2272d9488a56eef7d53b09f6d3256df334000a84d0f0f91b3231f0125b7f"}
+    },
+    "KAUS": {
+      "timezone": "America/Chicago",
+      "fold_count": 2,
+      "training_view": {"path":"data/processed/intraday_probability_multistation_v3/KAUS/training_view_KAUS_2025-09-01_2026-06-29.csv.gz","bytes":347746,"sha256":"7a81636114f0a90a29bba59b4d84f4e998d570a089d39e22fa94192389a40ba7","manifest_path":"reports/research/intraday_probability_multistation_v3/KAUS/TRAINING_VIEW_V1.json","manifest_sha256":"49b3687b4a4ca8dcff87df4b6119d2d78350a5145884a5c04505f45d2771fb8e","validation_path":"reports/research/intraday_probability_multistation_v3/KAUS/TRAINING_VIEW_VALIDATION_V1.json","validation_sha256":"e6c3776661fd02739587979521ebec7a8e9711a00420135e5f38e5fc926a9211"}
+    },
+    "KSEA": {
+      "timezone": "America/Los_Angeles",
+      "fold_count": 4,
+      "training_view": {"path":"data/processed/intraday_probability_multistation_v3/KSEA/training_view_KSEA_2025-09-01_2026-06-29.csv.gz","bytes":469194,"sha256":"03e2b19cdafbe0538480146ad5a23a6ea686dd49dc22d4fe56c4a11bff386886","manifest_path":"reports/research/intraday_probability_multistation_v3/KSEA/TRAINING_VIEW_V1.json","manifest_sha256":"4daa908718b731a003ac8edb82b8dcfd6a5476f658f75d7eae54c3f9290d96ba","validation_path":"reports/research/intraday_probability_multistation_v3/KSEA/TRAINING_VIEW_VALIDATION_V1.json","validation_sha256":"2cdcfb4396d884c6d5f059c069644560ca33c7fa354eadc4bc20c997bb5e8697"}
+    }
+  },
+  "reserved_validation_stations": ["KBOS", "KDEN", "KMSY", "KPHX"],
+  "threshold_grid": {"start_f": 40, "end_f": 110, "step_f": 1},
+  "local_bands": {"early_05_10":[5,10],"mid_10_15":[10,15],"late_15_19":[15,20]},
+  "walk_forward": {"initial_train_dates":120,"calibration_dates":30,"label_embargo_dates":2,"test_dates_per_fold":30},
+  "scale_search": {"minimum_degf":0.75,"maximum_degf":12.0,"step_degf":0.25,"tie_break":"smallest_scale"},
+  "bootstrap": {"resamples":10000,"seed":2026},
+  "outputs": {"directory":"reports/research/intraday_probability_model_v4_consensus","predictions":"development_predictions.csv.gz","folds":"fold_manifests.json","metrics":"metrics.json","manifest":"model_manifest.json"},
+  "scope_guardrails": {"weather_only":true,"no_market_data":true,"no_pnl_or_strategy":true,"label_is_non_authoritative_research_proxy":true,"absorbing_state_projection":false}
+}

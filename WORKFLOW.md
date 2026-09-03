@@ -270,7 +270,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V2 PILOT PASS; DENSE-DISTRIBUTION V3 PREDECLARED**
+Status: **DENSE-DISTRIBUTION V3 PASS; MULTI-STATION/HISTORY VALIDATION NEXT**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -296,8 +296,10 @@ Status: **V2 PILOT PASS; DENSE-DISTRIBUTION V3 PREDECLARED**
 - [x] Predeclare a market-alignable dense-distribution V3 experiment over the
   one-degree 40-110 F survival grid. Seasonal climatology is not a selection
   gate; the corrected date-weighted climatology remains a sanity reference.
-- [ ] Fit and independently validate dense fixed-width and conditional-width
-  models on the unchanged V2 KLAX folds, using CRPS as the primary score.
+- [x] Fit and independently validate dense fixed-width and conditional-width
+  models on the unchanged V2 KLAX folds, using CRPS as the primary score. The
+  conditional model improves from 2.8570 to 2.7691 F CRPS with a date-block
+  95% interval of [-0.1067, -0.0694] F for its difference from fixed width.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -458,6 +460,38 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — Dense KLAX conditional-width distribution passes pilot gate
+
+- Status: **PASS FOR BOUNDED KLAX DENSE RESEARCH; NOT FROZEN OR MARKET READY**
+- Scope: 71 integer survival thresholds from 40 through 110 F on the unchanged
+  302-date / 17,180-decision KLAX training view and five V2 walk-forward folds
+- Result: calibrated conditional-width CRPS 2.769055 F versus calibrated
+  fixed-width 2.856962 F; held-out-date difference -0.087904 F with 95%
+  date-block interval [-0.106725, -0.069380]
+- References: corrected date-weighted climatology 3.259617 F and deterministic
+  consensus 3.968871 F; neither is the V3 selection gate
+- Uncertainty: conditional 50% interval coverage 63.4% at 6.77 F mean width;
+  90% coverage 91.4% at 18.15 F mean width; test scales remain inside 2.68-4.18 F
+- Stability: all five folds and early/mid/late decision bands have improvement
+  intervals below zero. The low 40-64 F region has a non-definitive +0.0012 F
+  point difference; core and high regions improve.
+- Interpretation: cross-model disagreement widens the distribution in every
+  fold and decision progress narrows it modestly in every fold
+- Verification: 12 focused V2/V3 tests pass; two clean fits reproduce all four
+  artifact hashes; the independent validator refits both models and rebuilds
+  606,695 probabilities per model, calibration, brackets, and all scores
+- Publication: the 13,324,785-byte dense prediction artifact is stored at an
+  immutable, generation-pinned GCS URI and independently downloaded/hash-checked
+  against SHA-256 `40413e9c7a93...bd2a`; Git retains its publication lock and
+  compact evidence rather than the bulk row-level file
+- Guardrail: ASOS maximum-so-far and ACIS labels are different operators, so no
+  absorbing-state projection or Kalshi claim is allowed in this pilot
+- Next action: normalize settlement-compatible observations and labels for
+  earlier KLAX history and untouched V6 stations, build their causal panels,
+  and repeat fixed-versus-conditional selection on station/date holdouts
+- Evidence:
+  `reports/research/intraday_probability_model_v3_dense/REPORT.md`
 
 ### 2026-09-02 — Dense KLAX distribution V3 predeclared
 

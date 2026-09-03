@@ -32,6 +32,7 @@ logs/*
 reports/backtest_runs/*
 !reports/backtest_runs/.gitkeep
 reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_evidence_20260816/
+reports/research/intraday_probability_model_v3_dense/walk_forward_dense_predictions.csv.gz
 
 # Notebooks
 .ipynb_checkpoints/

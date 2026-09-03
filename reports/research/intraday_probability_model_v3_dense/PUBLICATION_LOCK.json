@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "publication_id": "intraday_probability_model_v3_dense_klax_pilot_gcs_v1",
+  "model_id": "intraday_probability_model_v3_dense_klax_pilot",
+  "published_at_utc": "2026-09-03T03:34:39Z",
+  "bulk_artifact": {
+    "local_relative_path": "reports/research/intraday_probability_model_v3_dense/walk_forward_dense_predictions.csv.gz",
+    "bytes": 13324785,
+    "sha256": "40413e9c7a93470cf29d48be0261613c5ecf36cbfeaea68426dd718bb7a3bd2a",
+    "gcs_bucket": "kalshi-weather-research-noaa-native-20260712",
+    "gcs_object": "intraday-data-foundation-v1/model-artifacts/intraday_probability_model_v3_dense_klax_pilot/40413e9c7a93470cf29d48be0261613c5ecf36cbfeaea68426dd718bb7a3bd2a/walk_forward_dense_predictions.csv.gz",
+    "gcs_generation": "1788406479515147",
+    "gcs_metageneration": 1,
+    "gcs_versioned_uri": "gs://kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/model-artifacts/intraday_probability_model_v3_dense_klax_pilot/40413e9c7a93470cf29d48be0261613c5ecf36cbfeaea68426dd718bb7a3bd2a/walk_forward_dense_predictions.csv.gz#1788406479515147",
+    "gcs_crc32c_base64": "Pdy0uQ==",
+    "gcs_md5_base64": "oMIGnslsTAZlGFWjmOp2Gg==",
+    "content_type": "application/gzip",
+    "storage_class": "STANDARD",
+    "upload_precondition": "if-generation-match=0",
+    "custom_metadata": {
+      "model_id": "intraday_probability_model_v3_dense_klax_pilot",
+      "sha256": "40413e9c7a93470cf29d48be0261613c5ecf36cbfeaea68426dd718bb7a3bd2a"
+    },
+    "verification": {
+      "method": "download exact generation with do-not-decompress, then hash local bytes",
+      "downloaded_bytes": 13324785,
+      "downloaded_sha256": "40413e9c7a93470cf29d48be0261613c5ecf36cbfeaea68426dd718bb7a3bd2a",
+      "verdict": "PASS"
+    }
+  },
+  "bound_evidence": {
+    "model_manifest_sha256": "6880513abbd017c02a4695647b6b2ecf9d2e62a367787f092d536093928d8548",
+    "validation_result_sha256": "08b96860908ac968ada69ccddb08429e965f4700266301e1f21aaa309fad78b4",
+    "stability_audit_sha256": "8d014557f939d5c7754d84b337727f8f635664757f6ce35350cb5536c1572de8",
+    "fold_manifests_sha256": "254eeab983454269b805d25d3e00196b780300c5807c5d66c81667a7b0f8335c",
+    "metrics_sha256": "8fe4cef38ce0d6ae061586ba466d17310c46ee90f995785b62a6cce8e51e187d"
+  },
+  "verdict": "PASS"
+}

@@ -270,7 +270,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **DENSE-DISTRIBUTION V3 PASS; MULTI-STATION/HISTORY VALIDATION NEXT**
+Status: **V3 REJECTED CROSS-STATION; CONSENSUS-CENTERED V4 DEVELOPMENT PASS**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -300,6 +300,17 @@ Status: **DENSE-DISTRIBUTION V3 PASS; MULTI-STATION/HISTORY VALIDATION NEXT**
   models on the unchanged V2 KLAX folds, using CRPS as the primary score. The
   conditional model improves from 2.8570 to 2.7691 F CRPS with a date-block
   95% interval of [-0.1067, -0.0694] F for its difference from fixed width.
+- [x] Test V3 without refitting its architecture on KATL, KAUS, and KSEA. The
+  conditional-width model loses to fixed width at every station; pooled
+  equal-station difference is +0.3268 F CRPS with 95% interval
+  [+0.2844, +0.3709], so V3 is rejected rather than frozen.
+- [x] Predeclare and run consensus-centered V4 on KLAX, KATL, KAUS, and KSEA.
+  Across 420 held-out station-dates it improves equal-station CRPS by 1.9715 F
+  versus deterministic consensus and 0.9424 F versus an unadjusted consensus
+  distribution; both uncertainty intervals are wholly favorable and every
+  station passes the non-degradation gate.
+- [ ] Run the now-frozen V4 method once on reserved KBOS, KDEN, KMSY, and KPHX
+  station panels. Do not tune the method after observing their scores.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -460,6 +471,29 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — Consensus-centered V4 passes development gate
+
+- Status: **PASS DEVELOPMENT; RESERVED-STATION VALIDATION NEXT**
+- Scope: unchanged causal views for KLAX, KATL, KAUS, and KSEA; 14 expanding
+  walk-forward folds, 420 held-out station-dates, and 22,903 decisions
+- Result: adjusted V4 improves equal-station CRPS by 1.9715 F versus the
+  deterministic consensus (95% interval [-2.1362, -1.8052]) and 0.9424 F
+  versus the unadjusted consensus distribution ([-1.0444, -0.8345])
+- Stability: all four stations improve against both references; adjusted 90%
+  interval coverage is 89.3% to 94.2% by station
+- Method: training-only residual bias by three local-time bands and a single
+  calibration-only logistic scale around the causal consensus forecast
+- Verification: the independent validator reconstructed 22,903 rows and
+  1,626,113 probabilities per model, including all folds, fitted states,
+  metrics, uncertainty intervals, and the final gate
+- Guardrail: the large late-day bias is partly an explicit correction for the
+  remaining-maximum versus full-day-maximum operator mismatch; this is not yet
+  a settlement-grade or market-performance result
+- Next action: build and independently validate the reserved KBOS, KDEN, KMSY,
+  and KPHX panels, then execute the frozen V4 gate exactly once
+- Evidence:
+  `reports/research/intraday_probability_model_v4_consensus/REPORT.md`
 
 ### 2026-09-02 — Dense KLAX conditional-width distribution passes pilot gate
 

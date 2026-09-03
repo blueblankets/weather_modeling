@@ -1,0 +1,12 @@
+{
+  "schema_version":1,
+  "training_view_id":"intraday_probability_training_view_v3_katl",
+  "station":"KATL",
+  "panel_input":{"path":"data/processed/intraday_probability_multistation_v3/KATL/panel_KATL_2025-09-01_2026-06-29.csv.gz","bytes":1549358,"sha256":"042cc46f639731b1bfcafd905c4c0ef5acf2493389326e5076015c60c43c0104","manifest_path":"reports/research/intraday_probability_multistation_v3/KATL/PANEL_BUILD_V1.json","manifest_sha256":"6db5c5a69f2abaa35b41a2ca3dad8b4bf93877c9491fb8fce72dcb3e1744cbb6","validation_path":"reports/research/intraday_probability_multistation_v3/KATL/PANEL_VALIDATION_V1.json","validation_sha256":"32167f5456d9485ff406d8dde8680d33c29814d74952d238f69730bb2529adf8"},
+  "decision_group":{"key_columns":["station","event_local_date","decision_time_utc"],"expected_thresholds_f":[65.0,70.0,75.0],"require_exact_threshold_surface":true},
+  "complete_group_policy":{"require_is_missing_asos_zero":true,"forecast_missingness_allowed_with_indicators":true,"drop_individual_threshold_rows":false,"interpolation_allowed":false},
+  "feature_allowlist":["consensus_remaining_max_f","hrrr_remaining_max_f","gfs_remaining_max_f","gefs_mean_max_f","gefs_std_max_f","max_temp_so_far_f","current_temp_f","mins_since_max_temp","current_minus_max_f","near_max_count_1f","near_max_duration_mins","temp_slope_30m","temp_slope_60m","hrrr_supp_dewpoint_f","hrrr_supp_u_wind_ms","hrrr_supp_v_wind_ms","hrrr_supp_cloud_pct","model_disagreement_std_f","solar_elevation_deg","is_missing_hrrr","is_missing_hrrr_supp","is_missing_gfs","is_missing_gefs"],
+  "target_contract":{"daily_max_column":"label_max_temp_f","threshold_label_prefix":"y_ge_","require_label_unavailable_at_decision":true,"label_is_non_authoritative_research_proxy":true},
+  "output":{"path":"data/processed/intraday_probability_multistation_v3/KATL/training_view_KATL_2025-09-01_2026-06-29.csv.gz","manifest_path":"reports/research/intraday_probability_multistation_v3/KATL/TRAINING_VIEW_V1.json"},
+  "claim_scope":"untouched_station_weather_distribution_validation_no_market_claim"
+}

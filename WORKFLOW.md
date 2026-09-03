@@ -270,7 +270,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V2 TRAINING VIEW PASS; TEN-MONTH WALK-FORWARD BASELINE NOT YET RUN**
+Status: **V2 PILOT PASS; DENSE-DISTRIBUTION V3 PREDECLARED**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -293,6 +293,11 @@ Status: **V2 TRAINING VIEW PASS; TEN-MONTH WALK-FORWARD BASELINE NOT YET RUN**
 - [x] Run predeclared same-fold feature-family diagnostics. The 17-feature
   no-slope/no-HRRR-supplemental variant nearly matches the full model (0.09069
   versus 0.09035 Brier), but must be tested on untouched data before selection.
+- [x] Predeclare a market-alignable dense-distribution V3 experiment over the
+  one-degree 40-110 F survival grid. Seasonal climatology is not a selection
+  gate; the corrected date-weighted climatology remains a sanity reference.
+- [ ] Fit and independently validate dense fixed-width and conditional-width
+  models on the unchanged V2 KLAX folds, using CRPS as the primary score.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -453,6 +458,26 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-02 — Dense KLAX distribution V3 predeclared
+
+- Status: **PREDECLARED; IMPLEMENTATION NOT YET RUN**
+- Decision: retain V2 65/70/75 F as a coarse pipeline benchmark, but require a
+  coherent one-degree 40-110 F survival distribution before contract mapping
+- Primary comparison: conditional-width candidate versus the dense fixed-width
+  reference on the same five walk-forward folds; date-block CRPS uncertainty
+  is the selection gate
+- Calibration: one shared positive-slope logit transform per fold rather than
+  independent per-threshold isotonic maps with only 30 calibration dates
+- Baselines: corrected date-weighted climatology as a sanity reference and
+  deterministic consensus as a forecast reference; seasonal climatology is
+  not a gating requirement
+- Reuse: derive targets from the already-bound `label_max_temp_f`; do not rerun
+  the immutable V6 cloud forecast job
+- Claim limit: single station, ten months, non-authoritative ACIS outcome proxy,
+  no Kalshi prices or profitability conclusion
+- Evidence:
+  `reports/research/intraday_probability_model_v3_dense/RESEARCH_BRIEF.md`
 
 ### 2026-09-02 — KLAX V2 feature-family ablation audit
 

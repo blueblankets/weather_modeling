@@ -70,6 +70,122 @@ def inclusive_dates(start: date, end: date) -> list[str]:
     ]
 
 
+def resolve_config_path(value: str) -> Path:
+    path = Path(value)
+    return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+
+
+def verify_source_package(
+    config: dict[str, Any], source_path: Path
+) -> dict[str, Any] | None:
+    """Verify the optional package manifest and cloud-generation receipt."""
+    contract = config.get("source_package")
+    if contract is None:
+        return None
+    if not isinstance(contract, dict):
+        raise OutcomeNormalizationError("source_package must be an object")
+
+    manifest_path = resolve_config_path(str(contract["manifest_path"]))
+    if not manifest_path.is_file():
+        raise OutcomeNormalizationError(
+            f"daily outcome package manifest not found: {manifest_path}"
+        )
+    if manifest_path.stat().st_size != int(contract["manifest_bytes"]):
+        raise OutcomeNormalizationError("daily outcome package manifest size mismatch")
+    manifest_sha = file_sha256(manifest_path)
+    if manifest_sha != str(contract["manifest_sha256"]):
+        raise OutcomeNormalizationError("daily outcome package manifest SHA-256 mismatch")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("dataset") != config["source_collection_id"]:
+        raise OutcomeNormalizationError("daily outcome package dataset mismatch")
+    if manifest.get("complete") is not True:
+        raise OutcomeNormalizationError("daily outcome package is not complete")
+    if manifest.get("date_start") != config["event_date_start"] or manifest.get(
+        "date_end"
+    ) != config["event_date_end"]:
+        raise OutcomeNormalizationError("daily outcome package date surface mismatch")
+    if int(manifest.get("expected_dates_per_station", -1)) != int(
+        config["expected_date_count"]
+    ):
+        raise OutcomeNormalizationError("daily outcome package date count mismatch")
+
+    station = str(config["station"])
+    entry = manifest.get("csv_files", {}).get(station)
+    if not isinstance(entry, dict):
+        raise OutcomeNormalizationError(
+            f"daily outcome package lacks station entry: {station}"
+        )
+    expected_source = (manifest_path.parent / str(entry.get("path", ""))).resolve()
+    if expected_source != source_path.resolve():
+        raise OutcomeNormalizationError("daily outcome package source path mismatch")
+    if int(entry.get("length", -1)) != source_path.stat().st_size:
+        raise OutcomeNormalizationError("daily outcome package station size mismatch")
+    if str(entry.get("sha256", "")) != file_sha256(source_path):
+        raise OutcomeNormalizationError("daily outcome package station SHA-256 mismatch")
+    if int(entry.get("row_count", -1)) != int(config["expected_date_count"]):
+        raise OutcomeNormalizationError("daily outcome package station row count mismatch")
+
+    evidence = manifest.get("evidence")
+    if not isinstance(evidence, dict):
+        raise OutcomeNormalizationError("daily outcome package lacks evidence contract")
+    evidence_path = (manifest_path.parent / str(evidence.get("path", ""))).resolve()
+    if not evidence_path.is_file():
+        raise OutcomeNormalizationError("daily outcome package evidence is absent")
+    if evidence_path.stat().st_size != int(evidence.get("length", -1)):
+        raise OutcomeNormalizationError("daily outcome package evidence size mismatch")
+    if file_sha256(evidence_path) != str(evidence.get("sha256", "")):
+        raise OutcomeNormalizationError("daily outcome package evidence SHA-256 mismatch")
+
+    receipt_path = resolve_config_path(str(contract["cloud_receipt_path"]))
+    if not receipt_path.is_file():
+        raise OutcomeNormalizationError("daily outcome cloud receipt is absent")
+    receipt_sha = file_sha256(receipt_path)
+    if receipt_sha != str(contract["cloud_receipt_sha256"]):
+        raise OutcomeNormalizationError("daily outcome cloud receipt SHA-256 mismatch")
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    receipt_manifest = receipt.get("manifest", {})
+    if receipt_manifest.get("sha256") != manifest_sha:
+        raise OutcomeNormalizationError("cloud receipt manifest SHA-256 mismatch")
+    if receipt_manifest.get("versioned_gs_uri") != contract[
+        "manifest_versioned_gs_uri"
+    ]:
+        raise OutcomeNormalizationError("cloud receipt manifest generation mismatch")
+    receipt_entry = receipt.get("station_objects", {}).get(station)
+    if not isinstance(receipt_entry, dict):
+        raise OutcomeNormalizationError(f"cloud receipt lacks station entry: {station}")
+    if int(receipt_entry.get("size_bytes", -1)) != source_path.stat().st_size:
+        raise OutcomeNormalizationError("cloud receipt station size mismatch")
+    if receipt_entry.get("sha256") != file_sha256(source_path):
+        raise OutcomeNormalizationError("cloud receipt station SHA-256 mismatch")
+    generation = str(receipt_entry.get("generation", ""))
+    if not generation.isdigit():
+        raise OutcomeNormalizationError("cloud receipt station generation is invalid")
+    prefix = str(receipt.get("prefix", "")).strip("/")
+    bucket = str(receipt.get("bucket", ""))
+    source_versioned_gs_uri = (
+        f"gs://{bucket}/{prefix}/{entry['path']}#{generation}"
+    )
+    return {
+        "manifest_path": manifest_path,
+        "manifest_bytes": manifest_path.stat().st_size,
+        "manifest_sha256": manifest_sha,
+        "manifest_versioned_gs_uri": str(contract["manifest_versioned_gs_uri"]),
+        "evidence_path": evidence_path,
+        "evidence_bytes": evidence_path.stat().st_size,
+        "evidence_sha256": file_sha256(evidence_path),
+        "cloud_receipt_path": receipt_path,
+        "cloud_receipt_sha256": receipt_sha,
+        "source_versioned_gs_uri": source_versioned_gs_uri,
+        "collector_normalized_sha256": str(
+            manifest.get("collector_normalized_sha256", "")
+        ),
+        "policy_normalized_sha256": str(manifest.get("policy_normalized_sha256", "")),
+        "station_catalog_normalized_sha256": str(
+            manifest.get("station_catalog_normalized_sha256", "")
+        ),
+    }
+
+
 def write_deterministic_gzip_csv(path: Path, rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
@@ -93,6 +209,7 @@ def normalize(
     source_sha = file_sha256(source_path)
     if source_sha != str(config["accepted_source_sha256"]):
         raise OutcomeNormalizationError("daily outcome source SHA-256 mismatch")
+    package = verify_source_package(config, source_path)
 
     start = date.fromisoformat(str(config["event_date_start"]))
     end = date.fromisoformat(str(config["event_date_end"]))
@@ -175,7 +292,7 @@ def normalize(
         )
 
     write_deterministic_gzip_csv(output_path, output_rows)
-    return {
+    result = {
         "schema_version": 1,
         "normalization_id": str(config["normalization_id"]),
         "verdict": "PASS",
@@ -209,6 +326,37 @@ def normalize(
             "deterministic_gzip_mtime": 0,
         },
     }
+    if package is not None:
+        result["source"]["package"] = {
+            "manifest_path": (
+                package["manifest_path"].relative_to(ROOT.resolve()).as_posix()
+                if package["manifest_path"].is_relative_to(ROOT.resolve())
+                else package["manifest_path"].name
+            ),
+            "manifest_bytes": package["manifest_bytes"],
+            "manifest_sha256": package["manifest_sha256"],
+            "manifest_versioned_gs_uri": package["manifest_versioned_gs_uri"],
+            "evidence_path": (
+                package["evidence_path"].relative_to(ROOT.resolve()).as_posix()
+                if package["evidence_path"].is_relative_to(ROOT.resolve())
+                else package["evidence_path"].name
+            ),
+            "evidence_bytes": package["evidence_bytes"],
+            "evidence_sha256": package["evidence_sha256"],
+            "cloud_receipt_path": (
+                package["cloud_receipt_path"].relative_to(ROOT.resolve()).as_posix()
+                if package["cloud_receipt_path"].is_relative_to(ROOT.resolve())
+                else package["cloud_receipt_path"].name
+            ),
+            "cloud_receipt_sha256": package["cloud_receipt_sha256"],
+            "source_versioned_gs_uri": package["source_versioned_gs_uri"],
+            "collector_normalized_sha256": package["collector_normalized_sha256"],
+            "policy_normalized_sha256": package["policy_normalized_sha256"],
+            "station_catalog_normalized_sha256": package[
+                "station_catalog_normalized_sha256"
+            ],
+        }
+    return result
 
 
 def write_manifest(path: Path, manifest: dict[str, Any]) -> None:

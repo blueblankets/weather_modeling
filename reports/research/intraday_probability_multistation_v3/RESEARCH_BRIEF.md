@@ -60,6 +60,16 @@ The conditional-width V3 method, features, walk-forward schedule, threshold
 grid, and comparison rules remain those declared in the KLAX V3 protocol.
 No station result may be used to change them during this experiment.
 
+The source-only panel audit found fewer than 302 represented dates at each
+station because whole decision groups with missing Page-2 observations are
+excluded.  Before opening model results, the fold-count rule is therefore
+made explicit: preserve the frozen 120 training dates, 30 calibration dates,
+2-date embargo, and 30 test dates per fold, and run the maximum number of
+complete sequential folds each station can support.  That yields 3 folds for
+KATL (265 represented dates), 2 for KAUS (237), and 4 for KSEA (283).  This is
+a coverage adaptation only; no feature, optimizer, calibration, threshold, or
+selection rule changes by station.
+
 Primary hypothesis: conditional uncertainty width has lower date-weighted CRPS
 than the frozen fixed-width comparator when aggregated over the three untouched
 stations.  Report the paired date-level difference and a station-stratified
@@ -101,4 +111,3 @@ station test and exact contract/settlement mapping is frozen.
 4. Build and independently validate their causal panels.
 5. Run the frozen V3 distribution method once, publish all station results,
    and decide whether broader 20-station scaling is justified.
-

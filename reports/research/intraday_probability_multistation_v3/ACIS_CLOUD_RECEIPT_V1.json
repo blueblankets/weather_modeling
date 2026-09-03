@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "captured_on": "2026-09-02",
+  "bucket": "kalshi-weather-research-noaa-native-20260712",
+  "prefix": "geographic-rich-native-v2/recovery/acis-20260728T232906Z-complete",
+  "dataset": "acis_geographic_v2_daily_max",
+  "manifest": {
+    "versioned_gs_uri": "gs://kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/recovery/acis-20260728T232906Z-complete/manifest.json#1785540850237274",
+    "generation": "1785540850237274",
+    "size_bytes": 33171,
+    "sha256": "be81ee9b063f6bf587d5ad2a7fdb7b0303a0532e1591ceada6c3419ba72e620c",
+    "crc32c_b64": "bmifNw==",
+    "md5_b64": "j3nqO0T5GaHiKNSHjBr/Pw=="
+  },
+  "evidence": {
+    "versioned_gs_uri": "gs://kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/recovery/acis-20260728T232906Z-complete/acis_geographic_v2_evidence.jsonl#1785540850245426",
+    "generation": "1785540850245426",
+    "size_bytes": 44713,
+    "sha256": "82894b8629122d41a4a36a5c26ea37470dcf414c59fd9ef4482870bfb08d8de8",
+    "crc32c_b64": "MVKm2Q==",
+    "md5_b64": "HG2U5DV5ZACO+baoeIFgcQ=="
+  },
+  "station_objects": {
+    "KATL": {"generation":"1785540850260228","size_bytes":5775,"sha256":"d3d94be5cfc44162cfa0106f0ebfaa65e8a98a3f5c27870a5bd83c819ea84ed2","crc32c_b64":"9aJKbA==","md5_b64":"FwndCpwGZVWARlWW89Cyww=="},
+    "KAUS": {"generation":"1785540850238294","size_bytes":5778,"sha256":"b67df2b6be2f6d3a3c95ae1a9d09ba57805e25fe68cefce5eff1eee466ccd42b","crc32c_b64":"DR9fHQ==","md5_b64":"c8dFbGggNtBkHfYhgUS8Cg=="},
+    "KBOS": {"generation":"1785540850245142","size_bytes":5775,"sha256":"ef1c6a03430e5f4ff029a2395b3bdf88cc792dbc111d0cccd2f029157e9e76b6","crc32c_b64":"jIMv2w==","md5_b64":"iHWt0lULq4KjfxD14eeyCA=="},
+    "KDCA": {"generation":"1785540850253661","size_bytes":5776,"sha256":"3555626d7015baefdbf7ff63c02af6e64dbe17df4e19dc6a47ae2516286e2b34","crc32c_b64":"mITqtA==","md5_b64":"uYcd4qm7LovsVhZIisYt6Q=="},
+    "KDEN": {"generation":"1785540850244699","size_bytes":5775,"sha256":"1492159369e4626807cedd3acaeb5b5a9aa1c9e1b0c9a9c45e378de3da72f736","crc32c_b64":"1iM9jw==","md5_b64":"2Ew1ZRhPMbJQggmeYxp9XA=="},
+    "KDFW": {"generation":"1785540850249670","size_bytes":5776,"sha256":"7d7ae1cf25cdfb7606ee5a5e605e773c6179f25ac8509f4d2fe6be4a7f9ba32d","crc32c_b64":"o/ylow==","md5_b64":"yQcuqx/gsBhD/UERjnXqKA=="},
+    "KHOU": {"generation":"1785540850237181","size_bytes":5775,"sha256":"fd407a8f9a6621758469829877742f67e72fc98173572d57893ebf36658f45ae","crc32c_b64":"v1cTgA==","md5_b64":"M5H0g5AfIQhpgBherdtaMQ=="},
+    "KLAS": {"generation":"1785540850237253","size_bytes":5803,"sha256":"3b0e1f1c9d306348f2272ec0d8458dc756c14ccc32e5b8b579dd3dd5ed3fb970","crc32c_b64":"nR0MJQ==","md5_b64":"zLGFjrReu4Tnf7P/JziXgg=="},
+    "KLAX": {"generation":"1785540850238044","size_bytes":5775,"sha256":"f19b9161b80271bdc66d62c4ab66d68419183bbda28c0a75c8ffbce197013379","crc32c_b64":"ijhY+w==","md5_b64":"tmskP0G4oe9gw4APCK1ZUg=="},
+    "KMDW": {"generation":"1785540850245426","size_bytes":5772,"sha256":"f41b6534c7e584e9f79245673effeec2722cc18f7d8d4e39a2e6f84c079b7817","crc32c_b64":"WOoC6w==","md5_b64":"QNT1l0SNSw+bkmOBMMmnPw=="},
+    "KMIA": {"generation":"1785540850236879","size_bytes":5775,"sha256":"f1707a3f0085b578edb9c39c325157ab72df644f268d2a11004a9dbc0ab6427e","crc32c_b64":"p1eIJQ==","md5_b64":"XxKgr8Qo/bN9YuBRf/zKPg=="},
+    "KMSP": {"generation":"1785540850245487","size_bytes":5770,"sha256":"d61bb92b1c6dc00bb956e4deb9c3ddf12b229923c86daeb5de0ca469b1159510","crc32c_b64":"Q54sqA==","md5_b64":"QbzDWcU+R7OW4rYyAD6A8g=="},
+    "KMSY": {"generation":"1785540850260888","size_bytes":5775,"sha256":"ad1fa61e95e0aca83847a7fb3c80f353edba5ba75cf1333eac5be73fa0a133d1","crc32c_b64":"50c08w==","md5_b64":"DX+E0Zyua6b+03BlcVwRzg=="},
+    "KNYC": {"generation":"1785540850244777","size_bytes":5775,"sha256":"27c659f43eff857c0a01353fa2cf333532cd90781a34aaf959b6c070a13cd0e3","crc32c_b64":"wVd3nw==","md5_b64":"2THZu4181+aRfGyZ0qTDSg=="},
+    "KOKC": {"generation":"1785540850245492","size_bytes":5775,"sha256":"c1d009cd496811eab2f3bc21d9d87026ccfc4417fa93a379d3a83eb0ce06d2a9","crc32c_b64":"nnW1/w==","md5_b64":"pwUfVD1InvcDLZX7MEhYFA=="},
+    "KPHL": {"generation":"1785540850245385","size_bytes":5775,"sha256":"e2c30d3a7070eea3fe8b00108d84c71ff5c5e0523481d70234a3db7c36d654db","crc32c_b64":"ur2Ttg==","md5_b64":"wBKSWOpi6nr6BqiasiddfA=="},
+    "KPHX": {"generation":"1785540850259978","size_bytes":5845,"sha256":"6639edcc8d95c42a052f725381072334bdfef3a381d4f78cb0155ead1142b6cb","crc32c_b64":"+u8Mqg==","md5_b64":"S906vpWE9HqogLEkaqna/g=="},
+    "KSAT": {"generation":"1785540850245361","size_bytes":5776,"sha256":"e38cf6d10af0201badb92b1d672a2feaf58383fd601ac484f756711b01e47e90","crc32c_b64":"f2rYPA==","md5_b64":"U0Iy8PzTRySBYsS8Upo3Ng=="},
+    "KSEA": {"generation":"1785540850245032","size_bytes":5775,"sha256":"9c68059e3050c2cdb5d5e511ce7cfae0d7f0d1e649476f81d45eac26922fd9b5","crc32c_b64":"IWX3Xg==","md5_b64":"32jSSbW8OfX64FY8pwFlBA=="},
+    "KSFO": {"generation":"1785540850523124","size_bytes":5775,"sha256":"8d3735d5d06c648abbe4661ac608caacd0dc415b86f02b67525efdedbfb0e4f2","crc32c_b64":"ZHOA2g==","md5_b64":"1ORfdEaY/ncC+27rsP+eCg=="}
+  }
+}

@@ -476,6 +476,9 @@ Add a dated entry below whenever a meaningful step changes state.
   the immutable V6 cloud forecast job
 - Claim limit: single station, ten months, non-authoritative ACIS outcome proxy,
   no Kalshi prices or profitability conclusion
+- Operator audit: an absorbing-state projection is unsafe in this pilot because
+  ASOS maximum-so-far exceeds the ACIS label in 3,520 rows across 141 dates;
+  exact settlement-observation alignment is required before that constraint
 - Evidence:
   `reports/research/intraday_probability_model_v3_dense/RESEARCH_BRIEF.md`
 

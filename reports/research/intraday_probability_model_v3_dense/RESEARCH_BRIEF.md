@@ -55,10 +55,17 @@ contemporaneous Kalshi bracket distributions after the weather model is frozen.
    Scale is bounded to a physically defensible configured interval.
 
 Both models use the same training rows, feature preprocessing, folds, and
-optimization budget. Dense predictions must be monotone in threshold. If a
-reliable maximum-so-far already reaches a threshold, that threshold probability
-must be one after the explicit absorbing-state projection; the projection may
-only use information already available at the decision time.
+optimization budget. Dense predictions must be monotone in threshold.
+
+The production model will require an absorbing-state projection when a
+settlement-compatible observation has definitively reached a threshold. That
+projection is deliberately disabled for this pilot: the pre-implementation
+audit found 3,520 decision rows on 141 dates where the intraday ASOS-derived
+`max_temp_so_far_f` exceeds the ACIS daily label. These are different
+measurement operators. Forcing the ASOS state onto the ACIS proxy target would
+manufacture logically contradictory labels rather than repair them. V3 records
+this incompatibility, and exact operator alignment is a prerequisite for the
+later market-facing model.
 
 ## Calibration
 
@@ -73,7 +80,8 @@ correction. Record the fitted state and any bound hit.
 - Sanity baseline: one vote per training event date for each threshold, applied
   unchanged to the later test partition.
 - Forecast reference: the consensus remaining maximum represented as a
-  degenerate integer distribution, with the same absorbing-state rule.
+  degenerate integer distribution. No cross-operator absorbing-state projection
+  is applied in this pilot.
 - Primary metric: discrete CRPS in degrees F, calculated as the sum of binary
   Brier errors across the one-degree survival grid for each decision.
 - Secondary metrics: mean threshold Brier, log loss, central 50% and 90%

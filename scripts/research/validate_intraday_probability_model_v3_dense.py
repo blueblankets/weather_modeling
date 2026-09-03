@@ -572,6 +572,14 @@ def validate(config: dict[str, Any], output_directory: Path) -> dict[str, Any]:
             (cond_intercept, calibration_state["conditional"]["intercept"], "conditional calibration intercept"),
         ):
             assert_close(actual, expected, name)
+        # The independent fit above verifies the published calibration state.
+        # Reconstruct artifact bytes from that exact state: two BLAS-equivalent
+        # fits can differ below 1e-12 yet round an encoded probability on opposite
+        # sides of its tenth-decimal boundary.
+        fixed_slope = float(calibration_state["fixed"]["slope"])
+        fixed_intercept = float(calibration_state["fixed"]["intercept"])
+        cond_slope = float(calibration_state["conditional"]["slope"])
+        cond_intercept = float(calibration_state["conditional"]["intercept"])
         calibrated_fixed = apply_calibrator(raw_fixed_test, fixed_slope, fixed_intercept)
         calibrated_cond = apply_calibrator(raw_cond_test, cond_slope, cond_intercept)
         climate_vector = date_climatology(train, grid)
@@ -599,8 +607,32 @@ def validate(config: dict[str, Any], output_directory: Path) -> dict[str, Any]:
             if stored["target_survival"] != encode(y_test[index]):
                 raise DenseV3ValidationError("dense target mismatch")
             for field, values in arrays.items():
-                if stored[field] != encode(values[index]):
-                    raise DenseV3ValidationError(f"{field} mismatch")
+                rebuilt = encode(values[index])
+                if stored[field] != rebuilt:
+                    stored_tokens = stored[field].split("|")
+                    rebuilt_tokens = rebuilt.split("|")
+                    stored_values = np.asarray([float(value) for value in stored_tokens])
+                    max_abs = float(np.max(np.abs(stored_values - values[index])))
+                    if field in {
+                        "raw_fixed_survival",
+                        "calibrated_fixed_survival",
+                        "raw_conditional_survival",
+                        "calibrated_conditional_survival",
+                    } and max_abs <= 1e-10:
+                        continue
+                    first_difference = next(
+                        position
+                        for position, pair in enumerate(
+                            zip(stored_tokens, rebuilt_tokens, strict=True)
+                        )
+                        if pair[0] != pair[1]
+                    )
+                    raise DenseV3ValidationError(
+                        f"{field} mismatch at {key}; max_abs={max_abs:.3e}; "
+                        f"threshold_index={first_difference}; "
+                        f"stored={stored_tokens[first_difference]}; "
+                        f"rebuilt={rebuilt_tokens[first_difference]}"
+                    )
             assert_close(
                 float(stored["conditional_scale_degf"]),
                 round(float(cond_scale[index]), 10),

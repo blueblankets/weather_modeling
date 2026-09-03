@@ -1,0 +1,20 @@
+{
+  "schema_version":1,
+  "model_id":"intraday_probability_model_v3_dense_ksea_validation",
+  "station":"KSEA",
+  "timezone":"America/Los_Angeles",
+  "training_view":{"path":"data/processed/intraday_probability_multistation_v3/KSEA/training_view_KSEA_2025-09-01_2026-06-29.csv.gz","bytes":469194,"sha256":"03e2b19cdafbe0538480146ad5a23a6ea686dd49dc22d4fe56c4a11bff386886","manifest_path":"reports/research/intraday_probability_multistation_v3/KSEA/TRAINING_VIEW_V1.json","manifest_sha256":"4daa908718b731a003ac8edb82b8dcfd6a5476f658f75d7eae54c3f9290d96ba","validation_path":"reports/research/intraday_probability_multistation_v3/KSEA/TRAINING_VIEW_VALIDATION_V1.json","validation_sha256":"2cdcfb4396d884c6d5f059c069644560ca33c7fa354eadc4bc20c997bb5e8697"},
+  "shared_v2_implementation":{"path":"scripts/research/train_intraday_probability_model_v2.py","sha256":"21e892c83b28b6c6e2614df66b75d825deecf2ea6ba6ce8c258e009fd7b274e1"},
+  "threshold_grid":{"start_f":40,"end_f":110,"step_f":1},
+  "feature_allowlist":["consensus_remaining_max_f","hrrr_remaining_max_f","gfs_remaining_max_f","gefs_mean_max_f","gefs_std_max_f","max_temp_so_far_f","current_temp_f","mins_since_max_temp","current_minus_max_f","near_max_count_1f","near_max_duration_mins","temp_slope_30m","temp_slope_60m","hrrr_supp_dewpoint_f","hrrr_supp_u_wind_ms","hrrr_supp_v_wind_ms","hrrr_supp_cloud_pct","model_disagreement_std_f","solar_elevation_deg","is_missing_hrrr","is_missing_hrrr_supp","is_missing_gfs","is_missing_gefs"],
+  "width_feature_allowlist":["decision_progress_fraction","gefs_std_max_f","model_disagreement_std_f","is_missing_hrrr","is_missing_hrrr_supp","is_missing_gfs","is_missing_gefs"],
+  "decision_grid":{"local_start_hour":5,"local_end_hour":19},
+  "forbidden_feature_patterns":["label_","y_ge_","market","price","pnl","settlement"],
+  "walk_forward":{"initial_train_dates":120,"calibration_dates":30,"label_embargo_dates":2,"test_dates_per_fold":30,"fold_count":4,"expanding_training_window":true,"test_date_used_once":true,"require_label_available_before_test":true},
+  "fixed_width_model":{"initial_bias_degf":70.0,"scale_degf":4.0,"regularization_l2":0.1,"grad_steps":600,"learning_rate":0.05},
+  "conditional_width_model":{"initial_scale_degf":4.0,"minimum_scale_degf":0.75,"maximum_scale_degf":12.0,"location_regularization_l2":0.1,"width_regularization_l2":0.2,"grad_steps":600,"location_learning_rate":0.03,"width_learning_rate":0.03},
+  "calibration":{"algorithm":"shared_positive_slope_affine_logit","grad_steps":400,"learning_rate":0.05,"slope_minimum":0.25,"slope_maximum":4.0},
+  "evaluation":{"primary_metric":"discrete_crps_degf","selection_comparison":"calibrated_conditional_minus_calibrated_fixed","bootstrap_resamples":10000,"bootstrap_seed":2026,"advance_rule":"upper_95pct_date_block_ci_below_zero","seasonal_climatology_is_gate":false,"absorbing_state_projection":false,"absorbing_state_disabled_reason":"ASOS maximum-so-far and ACIS proxy label are different measurement operators"},
+  "outputs":{"directory":"reports/research/intraday_probability_multistation_v3/KSEA/model","predictions":"walk_forward_dense_predictions.csv.gz","folds":"fold_manifests.json","metrics":"metrics.json","manifest":"model_manifest.json"},
+  "scope_guardrails":{"weather_only":true,"no_market_data":true,"no_pnl_or_strategy":true,"label_is_non_authoritative_research_proxy":true,"single_station_ten_month_pilot":true,"untouched_station_validation":true}
+}

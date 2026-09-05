@@ -1,4 +1,4 @@
-"""Independently reconstruct the consensus-centered V4 development run."""
+"""Independently reconstruct a consensus-centered V4 station cohort."""
 
 from __future__ import annotations
 
@@ -229,6 +229,15 @@ def validate(config: dict[str, Any], directory: Path) -> dict[str, Any]:
         raise ConsensusV4ValidationError("trainer identity mismatch")
     if manifest["config_canonical_sha256"] != hashlib.sha256(canonical(config)).hexdigest():
         raise ConsensusV4ValidationError("config identity mismatch")
+    expected_claim_scope = str(
+        config.get("claim_scope", "four_station_development_weather_distribution_only")
+    )
+    if manifest.get("model_id") != config["model_id"]:
+        raise ConsensusV4ValidationError("model identity mismatch")
+    if manifest.get("claim_scope") != expected_claim_scope:
+        raise ConsensusV4ValidationError("claim scope mismatch")
+    if manifest.get("station_count") != len(config["stations"]):
+        raise ConsensusV4ValidationError("station count mismatch")
     for name, path in (
         ("predictions", predictions_path),
         ("folds", folds_path),
@@ -426,16 +435,28 @@ def validate(config: dict[str, Any], directory: Path) -> dict[str, Any]:
         for station in config["stations"]
         for name in ("adjusted_minus_deterministic", "adjusted_minus_unadjusted")
     )
+    gate_labels = config.get(
+        "gate_labels",
+        {
+            "pass": "PASS_V4_DEVELOPMENT_ADVANCE_TO_RESERVED_STATIONS",
+            "fail": "NO_GO_V4_DEVELOPMENT_GATE",
+        },
+    )
     expected_verdict = (
-        "PASS_V4_DEVELOPMENT_ADVANCE_TO_RESERVED_STATIONS"
+        str(gate_labels["pass"])
         if pooled_pass and no_station_degraded
-        else "NO_GO_V4_DEVELOPMENT_GATE"
+        else str(gate_labels["fail"])
     )
     if metrics["verdict"] != expected_verdict or manifest["verdict"] != expected_verdict:
         raise ConsensusV4ValidationError("verdict mismatch")
     return {
         "schema_version": 1,
-        "validation_id": "intraday_probability_model_v4_consensus_validation_v1",
+        "validation_id": str(
+            config.get(
+                "validation_id",
+                "intraday_probability_model_v4_consensus_validation_v1",
+            )
+        ),
         "verdict": "PASS",
         "model_verdict": expected_verdict,
         "reconstructed_station_count": len(config["stations"]),

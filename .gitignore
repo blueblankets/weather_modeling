@@ -35,6 +35,7 @@ reports/research/intraday_probability_forecast_adapter_v6/full_history_launch_ev
 reports/research/intraday_probability_model_v3_dense/walk_forward_dense_predictions.csv.gz
 reports/research/intraday_probability_multistation_v3/*/model/walk_forward_dense_predictions.csv.gz
 reports/research/intraday_probability_model_v4_consensus/development_predictions.csv.gz
+reports/research/intraday_probability_model_v4_consensus/reserved_validation/reserved_predictions.csv.gz
 
 # Notebooks
 .ipynb_checkpoints/

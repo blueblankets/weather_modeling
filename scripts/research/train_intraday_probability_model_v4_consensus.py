@@ -1,4 +1,4 @@
-"""Train the predeclared consensus-centered V4 development model."""
+"""Train a predeclared consensus-centered V4 station cohort."""
 
 from __future__ import annotations
 
@@ -522,10 +522,17 @@ def run(config: dict[str, Any], output_directory: Path) -> dict[str, Any]:
         for station_summary in summaries.values()
         for name in comparisons
     )
+    gate_labels = config.get(
+        "gate_labels",
+        {
+            "pass": "PASS_V4_DEVELOPMENT_ADVANCE_TO_RESERVED_STATIONS",
+            "fail": "NO_GO_V4_DEVELOPMENT_GATE",
+        },
+    )
     verdict = (
-        "PASS_V4_DEVELOPMENT_ADVANCE_TO_RESERVED_STATIONS"
+        str(gate_labels["pass"])
         if pooled_pass and no_station_clearly_degraded
-        else "NO_GO_V4_DEVELOPMENT_GATE"
+        else str(gate_labels["fail"])
     )
     metrics = {
         "schema_version": 1,
@@ -554,7 +561,11 @@ def run(config: dict[str, Any], output_directory: Path) -> dict[str, Any]:
         "schema_version": 1,
         "model_id": config["model_id"],
         "verdict": verdict,
-        "claim_scope": "four_station_development_weather_distribution_only",
+        "claim_scope": str(
+            config.get(
+                "claim_scope", "four_station_development_weather_distribution_only"
+            )
+        ),
         "config_canonical_sha256": hashlib.sha256(
             canonical_json_bytes(config)
         ).hexdigest(),

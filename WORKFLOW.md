@@ -270,7 +270,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V4 RESERVED-STATION GATE PASS; OPERATOR-BASELINE AUDIT REQUIRED**
+Status: **V4 REJECTED; OPERATOR-AWARE PROBABILISTIC CONSENSUS IS THE BASELINE**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -313,9 +313,10 @@ Status: **V4 RESERVED-STATION GATE PASS; OPERATOR-BASELINE AUDIT REQUIRED**
   Across 420 held-out station-dates it improves equal-station CRPS by 2.1653 F
   versus deterministic remaining maximum and 1.0390 F versus its unadjusted
   probabilistic version; all station intervals are favorable.
-- [ ] Audit V4 against the stronger causal operator-aware baseline centered on
+- [x] Audit V4 against the stronger causal operator-aware baseline centered on
   `max(max_temp_so_far_f, consensus_remaining_max_f)` before promotion. This
-  supplemental audit may reject V4 but may not be used to retune it.
+  supplemental audit rejects V4: pooled difference versus the probabilistic
+  baseline is +0.4715 F CRPS with 95% interval [+0.3288, +0.6365].
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -476,6 +477,30 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-04 — Stronger causal baseline rejects V4
+
+- Status: **NO-GO FOR V4; BENCHMARK DEFECT IDENTIFIED AND CORRECTED**
+- Audit: unchanged reserved-station V4 versus a causal baseline centered on
+  `max(max_temp_so_far_f, consensus_remaining_max_f)`, with width chosen only
+  on the same calibration dates
+- Result: V4 is worse than the operator-aware probabilistic baseline by
+  +0.4715 F CRPS, with station-stratified 95% interval [+0.3288, +0.6365]; its
+  +0.0134 F difference versus the deterministic baseline is non-definitive
+- Stability: KDEN and KMSY are clearly worse against both operator-aware
+  references, KBOS is clearly worse against the probabilistic reference, and
+  only KPHX improves
+- Interpretation: the earlier reserved pass was calculated correctly but used
+  references that forgot the maximum already observed; V4's band bias mainly
+  repaired that weak comparator rather than adding stable predictive skill
+- Verification: exact model/prediction/fold/input hashes checked, six focused
+  tests pass, and two complete audit runs produce identical SHA-256
+  `d70dcb00f1b5f9425f3aea917dd11dcd457a0ae371361efd4d4eaebe64e80c57`
+- Next action: audit the disagreement between one-minute ASOS maximum-so-far
+  and ACIS daily labels, then align both features and labels to the exact
+  first-published settlement observation operator before market comparison
+- Evidence:
+  `reports/research/intraday_probability_model_v4_consensus/OPERATOR_BASELINE_AUDIT_REPORT.md`
 
 ### 2026-09-04 — Frozen V4 replicates on four reserved stations
 

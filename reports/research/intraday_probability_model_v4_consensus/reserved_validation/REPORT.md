@@ -1,6 +1,6 @@
 # Consensus-Centered V4 Reserved-Station Result
 
-Status: **PASS PREDECLARED GATE; PROMOTION WITHHELD FOR OPERATOR-BASELINE AUDIT**
+Status: **PASS PREDECLARED GATE; SUPERSEDED BY OPERATOR-BASELINE NO-GO**
 
 ## Frozen Evaluation
 
@@ -67,3 +67,12 @@ claims at this stage.
 
 No market prices, trading policy, PnL, or authoritative Kalshi settlement
 labels are included in this result.
+
+## Subsequent Decision
+
+The predeclared operator-aware audit rejected V4. Against a probabilistic
+baseline centered on the greater of maximum-so-far and remaining forecast
+maximum, V4 is worse by 0.4715 F CRPS with 95% interval [0.3288, 0.6365]. See
+`../OPERATOR_BASELINE_AUDIT_REPORT.md`. The original result remains a correct
+comparison against its specified references, but it is not the promotion
+decision.

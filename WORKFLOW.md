@@ -203,7 +203,7 @@ for full-history feature building.
 
 ### Stage 3 — Build the causal intraday feature panel
 
-Status: **EIGHT-STATION TEN-MONTH QC PANELS PASS; CORRECTED VIEWS PENDING**
+Status: **EIGHT-STATION TEN-MONTH QC PANELS AND TRAINING VIEWS PASS**
 
 Existing prototype features include:
 
@@ -259,7 +259,7 @@ Next work:
   eight bounded panels. All 8 validators pass; the correction changes at least
   one feature in 736 of 137,712 decision states (0.534%) while leaving raw
   observations, forecasts, and labels untouched.
-- [ ] Regenerate and independently validate all eight training views from the
+- [x] Regenerate and independently validate all eight training views from the
   corrected panels.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
@@ -458,20 +458,19 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Build and independently validate eight corrected training views from the
-   now-validated observation-QC panels.
-2. Rerun the operator-aware probabilistic consensus benchmark on those exact
-   views and quantify whether the narrow correction changes the V4 rejection.
-3. Bind each historical Kalshi contract to its captured settlement rules and
+1. Rerun the operator-aware probabilistic consensus benchmark on the exact
+   corrected views and quantify whether the narrow correction changes the V4
+   rejection.
+2. Bind each historical Kalshi contract to its captured settlement rules and
    verify the exact daily observation product and revision policy. Keep ACIS
    explicitly marked as a proxy until this passes.
-4. Predeclare the next compact weather candidate against the stronger
+3. Predeclare the next compact weather candidate against the stronger
    operator-aware baseline, reserving untouched stations or later dates.
-5. Expand the accepted observation/label/panel construction to full history;
+4. Expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
-6. Finish the three deferred RAP cycles and remaining bronze observation
+5. Finish the three deferred RAP cycles and remaining bronze observation
    coverage work without weakening exact identity checks.
-7. Open contemporaneous Kalshi data only after the weather model and settlement
+6. Open contemporaneous Kalshi data only after the weather model and settlement
    operator are frozen, then compare proper scores and executable value.
 
 ## Update Template
@@ -491,6 +490,26 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — Corrected eight-station training views
+
+- Status: **PASS — READY FOR UNCHANGED BENCHMARK RERUN**
+- Scope: eight observation-QC panels over 2025-09-01 through 2026-06-29
+- Result: 111,577 of 137,712 complete decision groups retained; 26,135 groups
+  excluded by the existing missing-observation policy; total compressed view
+  size is 3,597,760 bytes
+- Changed: only the upstream panel identities and output namespace changed;
+  decision keys, thresholds, feature allowlist, target contract, and complete-
+  group exclusion policy remain identical to their frozen station configs
+- Verification: all eight views pass independent row-by-row reconstruction;
+  two complete builds produce identical index SHA-256
+  `d9057c3842724a86f20defaf7a89b2becaaaba6e1a545ab4f076cc5f3fa1caf2`
+- Guardrail: this proves deterministic training-input construction only; it is
+  not a model-performance, settlement, or market claim
+- Next action: rerun the unchanged operator-aware probabilistic benchmark on
+  the exact corrected view identities
+- Evidence:
+  `reports/research/intraday_probability_training_view_observation_qc_v1/REPORT.md`
 
 ### 2026-09-05 — Eight-station causal observation-QC panel rebuild
 

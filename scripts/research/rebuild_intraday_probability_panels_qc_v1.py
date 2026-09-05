@@ -128,7 +128,6 @@ def run(
             "decision_count_with_qc_exclusions": manifest[
                 "decisions_with_observation_qc_exclusions"
             ],
-            "reused_existing_panel": reused_existing_panel,
             "validation_verdict": validation["verdict"],
         }
     return {

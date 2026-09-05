@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "run_id": "intraday_probability_panel_observation_qc_v1",
+  "base_panel_index": {
+    "path": "configs/intraday_label_operator_audit_v1.json",
+    "sha256": "8a8f4f0fc4dbac1868c49b289c30f69446d583ce4b99420f80d01aca2f9190c4"
+  },
+  "observation_quality_policy": {
+    "path": "configs/intraday_observation_feature_qc_v1.json",
+    "sha256": "d0361fd4e529a56b317b27ef576415c800d691ca997ef268b0d14a98302e35fb"
+  },
+  "output_data_root": "data/processed/intraday_probability_observation_qc_v1",
+  "output_report_root": "reports/research/intraday_probability_observation_qc_v1",
+  "output_index": "reports/research/intraday_probability_observation_qc_v1/PANEL_REBUILD_INDEX_V1.json",
+  "claim_scope": "bounded_observation_quality_repair_no_model_settlement_or_market_claim"
+}

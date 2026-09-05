@@ -434,8 +434,13 @@ def validate_panel(
         raise PanelValidationError("observation QC decision count mismatch")
     report = {
         "schema_version": 1,
-        "validation_id": "intraday_probability_panel_v2_pilot_validation_v1",
+        "validation_id": f"{config['panel_id']}_validation_v1",
         "verdict": "PASS",
+        "config_canonical_sha256": hashlib.sha256(
+            canonical_json_bytes(config)
+        ).hexdigest(),
+        "panel_manifest_sha256": file_sha256(manifest_path),
+        "validator_program_sha256": file_sha256(Path(__file__).resolve()),
         "panel_sha256": file_sha256(panel_path),
         "panel_bytes": panel_path.stat().st_size,
         "row_count": row_count,

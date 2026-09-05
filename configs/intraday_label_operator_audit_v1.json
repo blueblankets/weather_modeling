@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "audit_id": "intraday_label_operator_audit_v1",
+  "panel_configs": {
+    "KLAX": {"path":"configs/intraday_probability_panel_v2_pilot.json","sha256":"653e7c0434b0b84fecd7462c178998d2a161e83855143001f5349e769338cb04"},
+    "KATL": {"path":"configs/intraday_probability_panel_v3_katl.json","sha256":"aedeafd258f62c0ff97fe1f2098e18f2e6d44a14150e61f1bcfa4f9847bf7723"},
+    "KAUS": {"path":"configs/intraday_probability_panel_v3_kaus.json","sha256":"5f28f77c0636a4ca90bb7b04c8566dc47b2eac75a14727bd0054bb80d264539b"},
+    "KSEA": {"path":"configs/intraday_probability_panel_v3_ksea.json","sha256":"854153dbc84f6dc77777f5ee8ab74c2b59b974ac9ed9b0d1ff3ad8684eb7ea2e"},
+    "KBOS": {"path":"configs/intraday_probability_panel_v4_kbos.json","sha256":"df7fa53ae7f1bcbeeba5cf6b6cd5e340499e26cf7b07416b0a1e9eab5c736395"},
+    "KDEN": {"path":"configs/intraday_probability_panel_v4_kden.json","sha256":"f7316a041a1ef28afc118476c538cb3e578caccf4eb606e0a2fe99c287ce995c"},
+    "KMSY": {"path":"configs/intraday_probability_panel_v4_kmsy.json","sha256":"e4b3f24a001f691b9eab3a00d79357dcf1e94acc06c7c5a1c0591c1cf7fd8164"},
+    "KPHX": {"path":"configs/intraday_probability_panel_v4_kphx.json","sha256":"8444d57bf365de50be15587e9a2d7b8307c8806b8dcb8df16bdaa8b890e19c2d"}
+  },
+  "comparison": {
+    "observation_operator": "maximum of retained NCEI DSI-6406 Page-2 one-minute dry-bulb values assigned to civil local date",
+    "label_operator": "ACIS RCC daily maximum proxy",
+    "integer_threshold_start_f": 40,
+    "integer_threshold_end_f": 110
+  },
+  "output": "reports/research/intraday_probability_label_operator_v1/audit.json"
+}

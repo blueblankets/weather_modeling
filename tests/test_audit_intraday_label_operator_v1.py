@@ -1,0 +1,33 @@
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+PROGRAM = ROOT / "scripts/research/audit_intraday_label_operator_v1.py"
+SPEC = importlib.util.spec_from_file_location("label_operator", PROGRAM)
+assert SPEC and SPEC.loader
+AUDIT = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(AUDIT)
+
+
+def test_local_date_uses_civil_timezone_not_fixed_standard_offset() -> None:
+    assert AUDIT.local_date("2026-06-01T04:30:00Z", "America/New_York") == "2026-06-01"
+    assert AUDIT.local_date("2026-01-01T04:30:00Z", "America/New_York") == "2025-12-31"
+
+
+def test_summary_counts_signs_and_threshold_disagreement() -> None:
+    rows = [
+        {"page2_minus_acis_f": 1.0, "integer_threshold_disagreement_count": 1},
+        {"page2_minus_acis_f": 0.0, "integer_threshold_disagreement_count": 0},
+        {"page2_minus_acis_f": -2.0, "integer_threshold_disagreement_count": 2},
+    ]
+
+    result = AUDIT.summarize(rows)
+
+    assert result["page2_higher_date_count"] == 1
+    assert result["equal_date_count"] == 1
+    assert result["page2_lower_date_count"] == 1
+    assert result["dates_with_any_integer_threshold_disagreement"] == 2
+    assert result["integer_threshold_disagreement_count"] == 3

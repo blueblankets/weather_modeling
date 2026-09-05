@@ -270,7 +270,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V3 REJECTED CROSS-STATION; CONSENSUS-CENTERED V4 DEVELOPMENT PASS**
+Status: **V4 RESERVED-STATION GATE PASS; OPERATOR-BASELINE AUDIT REQUIRED**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -309,8 +309,13 @@ Status: **V3 REJECTED CROSS-STATION; CONSENSUS-CENTERED V4 DEVELOPMENT PASS**
   versus deterministic consensus and 0.9424 F versus an unadjusted consensus
   distribution; both uncertainty intervals are wholly favorable and every
   station passes the non-degradation gate.
-- [ ] Run the now-frozen V4 method once on reserved KBOS, KDEN, KMSY, and KPHX
-  station panels. Do not tune the method after observing their scores.
+- [x] Run the frozen V4 method once on reserved KBOS, KDEN, KMSY, and KPHX.
+  Across 420 held-out station-dates it improves equal-station CRPS by 2.1653 F
+  versus deterministic remaining maximum and 1.0390 F versus its unadjusted
+  probabilistic version; all station intervals are favorable.
+- [ ] Audit V4 against the stronger causal operator-aware baseline centered on
+  `max(max_temp_so_far_f, consensus_remaining_max_f)` before promotion. This
+  supplemental audit may reject V4 but may not be used to retune it.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -471,6 +476,28 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-04 — Frozen V4 replicates on four reserved stations
+
+- Status: **PASS PREDECLARED GATE; PROMOTION HELD FOR STRONGER-BASELINE AUDIT**
+- Scope: KBOS, KDEN, KMSY, and KPHX; 14 walk-forward folds, 420 held-out
+  station-dates, and 21,464 decisions; all source and fold contracts committed
+  before scores were generated
+- Result: adjusted V4 improves equal-station CRPS by 2.1653 F versus the
+  deterministic remaining-maximum forecast (95% interval
+  [-2.3400, -1.9916]) and 1.0390 F versus its unadjusted probabilistic form
+  ([-1.1455, -0.9289]); every station improves against both
+- Verification: the independent validator reconstructed 21,464 rows and
+  1,523,944 threshold probabilities per model, all fitted states, scores,
+  uncertainty intervals, and the exact predeclared verdict
+- Audit finding: both predeclared references ignore the maximum already
+  observed during the day; V4's large late-day bias partly repairs that
+  operator mismatch, so this pass alone is insufficient for model promotion
+- Next action: compare unchanged V4 against a causal baseline centered on the
+  greater of maximum-so-far and consensus remaining maximum, using the same
+  folds and calibration-only width selection
+- Evidence:
+  `reports/research/intraday_probability_model_v4_consensus/reserved_validation/REPORT.md`
 
 ### 2026-09-02 — Consensus-centered V4 passes development gate
 

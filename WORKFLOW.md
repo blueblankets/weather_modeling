@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-09-02
+Last updated: 2026-09-04
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -203,7 +203,7 @@ for full-history feature building.
 
 ### Stage 3 — Build the causal intraday feature panel
 
-Status: **TEN-MONTH KLAX PILOT PASS; 99.8% observation coverage, scale-up required**
+Status: **EIGHT-STATION TEN-MONTH PILOTS BUILT; OBSERVATION QC REBUILD REQUIRED**
 
 Existing prototype features include:
 
@@ -264,6 +264,10 @@ Next work:
   date/decision/source; repeat this gate when station scope expands.
 - [x] Keep outcomes and market data outside the weather feature allowlist;
   labels are carried only as explicitly identified targets and metadata.
+- [x] Audit the bound observation-stream daily maximum against the ACIS proxy
+  across eight stations. On 1,068 fully covered, spike-screened station-days,
+  mean absolute difference is 0.526 F and mean signed difference is +0.418 F.
+  Eight isolated raw Page-2 spikes require a causal feature-construction fix.
 
 Exit gate: full-history, causal, deterministic feature panel with coverage and
 independent validation.
@@ -342,6 +346,9 @@ performance after multiple-comparison control.
 - [x] Raw maximum-so-far and threshold-distance prototypes.
 - [x] Research documentation for five-minute averaging, Celsius/Fahrenheit
   rounding, and first-published CLI behavior.
+- [x] Quantify observation-stream versus ACIS operator disagreement with civil
+  day coverage and raw-spike diagnostics; preserve ACIS as a proxy rather than
+  silently equating the operators.
 - [ ] Probabilistic official-observation operator.
 - [ ] Recent one-minute boundary crossings and five-minute average crossing
   probability.
@@ -445,20 +452,21 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Create and pin the separate execution-authorization artifact only when the
-   owner intends to launch the full-history build.
-2. Run the full-history v6 adapter only after all four readiness layers are
-   `GO`; package, source, and IAM/runtime are already `GO`.
-3. Monitor the month-atomic run, verify every uploaded generation, and stop at
-   the first fail-closed error rather than substituting an input.
-4. Finish the three deferred RAP cycles and the remaining observation-source
+1. Add a predeclared, past-only spike-quality rule to the causal observation
+   features; rebuild and validate the bounded eight-station panels and views.
+2. Rerun the operator-aware probabilistic consensus benchmark after that data
+   correction and quantify whether the eight spikes affected the rejection.
+3. Bind each historical Kalshi contract to its captured settlement rules and
+   verify the exact daily observation product and revision policy. Keep ACIS
+   explicitly marked as a proxy until this passes.
+4. Predeclare the next compact weather candidate against the stronger
+   operator-aware baseline, reserving untouched stations or later dates.
+5. Expand the accepted observation/label/panel construction to full history;
+   reuse the immutable V6 forecast table rather than regenerating it.
+6. Finish the three deferred RAP cycles and remaining bronze observation
    coverage work without weakening exact identity checks.
-5. Restore or explicitly remap the remaining causal panel, model, evaluator,
-   and end-to-end acceptance evidence.
-6. Scale the causal intraday panel from five KLAX days to multi-year,
-   multi-station data.
-7. Freeze and evaluate the compact threshold-survival baseline.
-8. Add the high-value feature groups in Stage 5 one at a time.
+7. Open contemporaneous Kalshi data only after the weather model and settlement
+   operator are frozen, then compare proper scores and executable value.
 
 ## Update Template
 
@@ -477,6 +485,27 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-04 — Observation-versus-label operator audit
+
+- Status: **PASS AUDIT; CAUSAL OBSERVATION QC REBUILD REQUIRED**
+- Scope: KLAX, KATL, KAUS, KSEA, KBOS, KDEN, KMSY, and KPHX over the bound
+  2025-09 through 2026-06 observation/ACIS overlap
+- Result: 1,068 fully covered, spike-screened station-days have 0.526 F pooled
+  mean absolute difference and +0.418 F mean observation-minus-ACIS difference;
+  99.6% are within 2 F, but 549 days differ at one or more integer boundaries
+- Data defect: eight isolated locked Page-2 values jump 6-51 F above the
+  second-highest daily reading and can permanently contaminate maximum-so-far
+  features; raw records prove these are source anomalies, not parser artifacts
+- Guardrail: all 2,221 comparable days and all anomalous values remain in the
+  audit evidence; incomplete and spike-screened summaries are separate
+- Verification: all eight panel/observation/label manifests and bytes verified,
+  civil-hour coverage is DST-aware, three focused tests pass, and audit SHA-256
+  is `2cfa082ce0ea191b7787a858c68691aa70954ae973b34310593408101cc4cb94`
+- Next action: implement a causal past-only spike rule, rebuild the bounded
+  panels/views, and rerun the operator-aware benchmark before model selection
+- Evidence:
+  `reports/research/intraday_probability_label_operator_v1/REPORT.md`
 
 ### 2026-09-04 — Stronger causal baseline rejects V4
 

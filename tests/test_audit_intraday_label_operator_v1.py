@@ -26,15 +26,15 @@ def test_expected_civil_hours_accounts_for_spring_dst_gap() -> None:
 
 def test_summary_counts_signs_and_threshold_disagreement() -> None:
     rows = [
-        {"page2_minus_acis_f": 1.0, "integer_threshold_disagreement_count": 1},
-        {"page2_minus_acis_f": 0.0, "integer_threshold_disagreement_count": 0},
-        {"page2_minus_acis_f": -2.0, "integer_threshold_disagreement_count": 2},
+        {"observation_minus_acis_f": 1.0, "integer_threshold_disagreement_count": 1},
+        {"observation_minus_acis_f": 0.0, "integer_threshold_disagreement_count": 0},
+        {"observation_minus_acis_f": -2.0, "integer_threshold_disagreement_count": 2},
     ]
 
     result = AUDIT.summarize(rows)
 
-    assert result["page2_higher_date_count"] == 1
+    assert result["observation_higher_date_count"] == 1
     assert result["equal_date_count"] == 1
-    assert result["page2_lower_date_count"] == 1
+    assert result["observation_lower_date_count"] == 1
     assert result["dates_with_any_integer_threshold_disagreement"] == 2
     assert result["integer_threshold_disagreement_count"] == 3

@@ -1,4 +1,4 @@
-"""Compare Page-2 one-minute daily maxima with bound ACIS daily labels."""
+"""Compare bound panel observation-stream daily maxima with ACIS labels."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ def load_station(
     timezone_name = panel["timezone"]
     observation_path = verify_input(panel["inputs"]["observations"], f"{station} observations")
     label_path = verify_input(panel["inputs"]["labels"], f"{station} labels")
-    values: dict[str, dict[datetime, tuple[float, str]]] = defaultdict(dict)
+    values: dict[str, dict[datetime, dict[str, Any]]] = defaultdict(dict)
     with gzip.open(observation_path, "rt", encoding="utf-8", newline="") as handle:
         for number, row in enumerate(csv.DictReader(handle), start=2):
             if row["station"] != station or row["variable"] != "temperature_2m":
@@ -99,8 +99,14 @@ def load_station(
             timestamp = parse_timestamp(row["observation_time_utc"])
             day = timestamp.astimezone(ZoneInfo(timezone_name)).date().isoformat()
             prior = values[day].get(timestamp)
-            current = (value, row["source_product"])
-            if prior is not None and prior != current:
+            current = {
+                "value": value,
+                "source_product": row["source_product"],
+                "source_quality_flag": row["source_quality_flag"],
+                "source_artifact_path": row["source_artifact_path"],
+                "source_artifact_sha256": row["source_artifact_sha256"],
+            }
+            if prior is not None and prior["value"] != value:
                 raise LabelOperatorAuditError(
                     f"{station} conflicting observation at {row['observation_time_utc']}"
                 )
@@ -115,8 +121,15 @@ def load_station(
     timezone_value = ZoneInfo(timezone_name)
     for day, timestamp_values in values.items():
         timestamps = sorted(timestamp_values)
-        day_values = [timestamp_values[value][0] for value in timestamps]
+        day_values = [timestamp_values[value]["value"] for value in timestamps]
         ordered_values = sorted(day_values, reverse=True)
+        maximum_f = ordered_values[0]
+        maximum_timestamp = min(
+            value
+            for value in timestamps
+            if timestamp_values[value]["value"] == maximum_f
+        )
+        maximum_record = timestamp_values[maximum_timestamp]
         observed_hours = {
             value.astimezone(timezone_value).hour for value in timestamps
         }
@@ -132,7 +145,16 @@ def load_station(
             else math.inf
         )
         observations[day] = {
-            "maximum_f": ordered_values[0],
+            "maximum_f": maximum_f,
+            "maximum_observation_time_utc": maximum_timestamp.strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            ),
+            "maximum_source_product": maximum_record["source_product"],
+            "maximum_source_quality_flag": maximum_record["source_quality_flag"],
+            "maximum_source_artifact_path": maximum_record["source_artifact_path"],
+            "maximum_source_artifact_sha256": maximum_record[
+                "source_artifact_sha256"
+            ],
             "observation_count": len(timestamps),
             "observed_civil_hour_count": len(observed_hours),
             "expected_civil_hour_count": len(expected_hours),
@@ -142,7 +164,7 @@ def load_station(
             "maximum_minus_second_highest_f": max_minus_second,
             "suspect_isolated_maximum": max_minus_second > spike_gap,
             "source_product_counts": dict(sorted(Counter(
-                source_product for _, source_product in timestamp_values.values()
+                record["source_product"] for record in timestamp_values.values()
             ).items())),
         }
     labels = {}
@@ -160,19 +182,19 @@ def load_station(
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     if not rows:
         raise LabelOperatorAuditError("comparison scope contains no dates")
-    differences = np.asarray([row["page2_minus_acis_f"] for row in rows])
+    differences = np.asarray([row["observation_minus_acis_f"] for row in rows])
     threshold_disagreements = np.asarray([row["integer_threshold_disagreement_count"] for row in rows])
     signs = Counter(
-        "page2_higher" if value > 0 else "page2_lower" if value < 0 else "equal"
+        "observation_higher" if value > 0 else "observation_lower" if value < 0 else "equal"
         for value in differences
     )
     absolute = np.abs(differences)
     return {
         "compared_date_count": len(rows),
-        "page2_higher_date_count": signs["page2_higher"],
+        "observation_higher_date_count": signs["observation_higher"],
         "equal_date_count": signs["equal"],
-        "page2_lower_date_count": signs["page2_lower"],
-        "mean_page2_minus_acis_f": float(np.mean(differences)),
+        "observation_lower_date_count": signs["observation_lower"],
+        "mean_observation_minus_acis_f": float(np.mean(differences)),
         "mean_absolute_difference_f": float(np.mean(absolute)),
         "root_mean_squared_difference_f": float(np.sqrt(np.mean(differences**2))),
         "maximum_absolute_difference_f": float(np.max(absolute)),
@@ -203,16 +225,32 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
         rows = []
         for day in common:
             observation = observations[day]
-            page2 = observation["maximum_f"]
+            observation_maximum = observation["maximum_f"]
             acis = labels[day]
-            disagreements = sum((page2 >= threshold) != (acis >= threshold) for threshold in range(start, end + 1))
+            disagreements = sum(
+                (observation_maximum >= threshold) != (acis >= threshold)
+                for threshold in range(start, end + 1)
+            )
             rows.append({
                 "station": station,
                 "event_local_date": day,
-                "page2_one_minute_max_f": page2,
+                "panel_observation_stream_max_f": observation_maximum,
                 "acis_daily_max_f": acis,
-                "page2_minus_acis_f": page2 - acis,
+                "observation_minus_acis_f": observation_maximum - acis,
                 "integer_threshold_disagreement_count": disagreements,
+                "maximum_observation_time_utc": observation[
+                    "maximum_observation_time_utc"
+                ],
+                "maximum_source_product": observation["maximum_source_product"],
+                "maximum_source_quality_flag": observation[
+                    "maximum_source_quality_flag"
+                ],
+                "maximum_source_artifact_path": observation[
+                    "maximum_source_artifact_path"
+                ],
+                "maximum_source_artifact_sha256": observation[
+                    "maximum_source_artifact_sha256"
+                ],
                 "observation_count": observation["observation_count"],
                 "observed_civil_hour_count": observation["observed_civil_hour_count"],
                 "expected_civil_hour_count": observation["expected_civil_hour_count"],

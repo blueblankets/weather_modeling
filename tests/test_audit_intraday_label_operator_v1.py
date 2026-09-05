@@ -17,6 +17,13 @@ def test_local_date_uses_civil_timezone_not_fixed_standard_offset() -> None:
     assert AUDIT.local_date("2026-01-01T04:30:00Z", "America/New_York") == "2025-12-31"
 
 
+def test_expected_civil_hours_accounts_for_spring_dst_gap() -> None:
+    assert AUDIT.expected_civil_hours("2026-03-08", "America/New_York") == (
+        set(range(24)) - {2}
+    )
+    assert AUDIT.expected_civil_hours("2026-11-01", "America/New_York") == set(range(24))
+
+
 def test_summary_counts_signs_and_threshold_disagreement() -> None:
     rows = [
         {"page2_minus_acis_f": 1.0, "integer_threshold_disagreement_count": 1},

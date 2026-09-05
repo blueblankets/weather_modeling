@@ -9,7 +9,7 @@ import hashlib
 import json
 import math
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -42,11 +42,31 @@ def resolve(value: str) -> Path:
     return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
 
 
-def local_date(timestamp: str, timezone_name: str) -> str:
+def parse_timestamp(timestamp: str) -> datetime:
     parsed = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
         raise LabelOperatorAuditError("naive observation timestamp")
-    return parsed.astimezone(ZoneInfo(timezone_name)).date().isoformat()
+    return parsed.astimezone(timezone.utc)
+
+
+def local_date(timestamp: str, timezone_name: str) -> str:
+    return parse_timestamp(timestamp).astimezone(ZoneInfo(timezone_name)).date().isoformat()
+
+
+def expected_civil_hours(day: str, timezone_name: str) -> set[int]:
+    """Return local clock hours that exist on a civil date, including DST dates."""
+    timezone_value = ZoneInfo(timezone_name)
+    day_value = date.fromisoformat(day)
+    expected: set[int] = set()
+    for hour in range(24):
+        naive = datetime.combine(day_value, time(hour=hour))
+        for fold in (0, 1):
+            candidate = naive.replace(tzinfo=timezone_value, fold=fold)
+            roundtrip = candidate.astimezone(timezone.utc).astimezone(timezone_value)
+            if roundtrip.replace(tzinfo=None) == naive:
+                expected.add(hour)
+                break
+    return expected
 
 
 def verify_input(contract: dict[str, Any], kind: str) -> Path:
@@ -61,12 +81,14 @@ def verify_input(contract: dict[str, Any], kind: str) -> Path:
     return path
 
 
-def load_station(panel: dict[str, Any]) -> tuple[dict[str, float], dict[str, float]]:
+def load_station(
+    panel: dict[str, Any], comparison: dict[str, Any]
+) -> tuple[dict[str, dict[str, Any]], dict[str, float]]:
     station = panel["station"]
     timezone_name = panel["timezone"]
     observation_path = verify_input(panel["inputs"]["observations"], f"{station} observations")
     label_path = verify_input(panel["inputs"]["labels"], f"{station} labels")
-    values: dict[str, list[float]] = defaultdict(list)
+    values: dict[str, dict[datetime, tuple[float, str]]] = defaultdict(dict)
     with gzip.open(observation_path, "rt", encoding="utf-8", newline="") as handle:
         for number, row in enumerate(csv.DictReader(handle), start=2):
             if row["station"] != station or row["variable"] != "temperature_2m":
@@ -74,8 +96,55 @@ def load_station(panel: dict[str, Any]) -> tuple[dict[str, float], dict[str, flo
             value = float(row["value"])
             if not math.isfinite(value):
                 raise LabelOperatorAuditError(f"{station} nonfinite observation at row {number}")
-            values[local_date(row["observation_time_utc"], timezone_name)].append(value)
-    observations = {day: max(day_values) for day, day_values in values.items()}
+            timestamp = parse_timestamp(row["observation_time_utc"])
+            day = timestamp.astimezone(ZoneInfo(timezone_name)).date().isoformat()
+            prior = values[day].get(timestamp)
+            current = (value, row["source_product"])
+            if prior is not None and prior != current:
+                raise LabelOperatorAuditError(
+                    f"{station} conflicting observation at {row['observation_time_utc']}"
+                )
+            values[day][timestamp] = current
+    coverage = comparison["coverage_rule"]
+    maximum_gap = float(coverage["maximum_consecutive_observation_gap_minutes"])
+    spike_gap = float(
+        comparison["suspect_isolated_maximum_rule"]
+        ["maximum_minus_second_highest_greater_than_f"]
+    )
+    observations: dict[str, dict[str, Any]] = {}
+    timezone_value = ZoneInfo(timezone_name)
+    for day, timestamp_values in values.items():
+        timestamps = sorted(timestamp_values)
+        day_values = [timestamp_values[value][0] for value in timestamps]
+        ordered_values = sorted(day_values, reverse=True)
+        observed_hours = {
+            value.astimezone(timezone_value).hour for value in timestamps
+        }
+        expected_hours = expected_civil_hours(day, timezone_name)
+        gaps = [
+            (right - left).total_seconds() / 60.0
+            for left, right in zip(timestamps, timestamps[1:])
+        ]
+        maximum_observation_gap = max(gaps, default=math.inf)
+        max_minus_second = (
+            ordered_values[0] - ordered_values[1]
+            if len(ordered_values) >= 2
+            else math.inf
+        )
+        observations[day] = {
+            "maximum_f": ordered_values[0],
+            "observation_count": len(timestamps),
+            "observed_civil_hour_count": len(observed_hours),
+            "expected_civil_hour_count": len(expected_hours),
+            "maximum_consecutive_observation_gap_minutes": maximum_observation_gap,
+            "coverage_eligible": expected_hours <= observed_hours
+            and maximum_observation_gap <= maximum_gap,
+            "maximum_minus_second_highest_f": max_minus_second,
+            "suspect_isolated_maximum": max_minus_second > spike_gap,
+            "source_product_counts": dict(sorted(Counter(
+                source_product for _, source_product in timestamp_values.values()
+            ).items())),
+        }
     labels = {}
     with gzip.open(label_path, "rt", encoding="utf-8", newline="") as handle:
         for number, row in enumerate(csv.DictReader(handle), start=2):
@@ -89,6 +158,8 @@ def load_station(panel: dict[str, Any]) -> tuple[dict[str, float], dict[str, flo
 
 
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    if not rows:
+        raise LabelOperatorAuditError("comparison scope contains no dates")
     differences = np.asarray([row["page2_minus_acis_f"] for row in rows])
     threshold_disagreements = np.asarray([row["integer_threshold_disagreement_count"] for row in rows])
     signs = Counter(
@@ -125,13 +196,14 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
         panel = json.loads(path.read_text(encoding="utf-8"))
         if panel["station"] != station:
             raise LabelOperatorAuditError(f"{station} panel-config station mismatch")
-        observations, labels = load_station(panel)
+        observations, labels = load_station(panel, config["comparison"])
         common = sorted(set(observations) & set(labels))
         if not common:
             raise LabelOperatorAuditError(f"{station} has no comparable dates")
         rows = []
         for day in common:
-            page2 = observations[day]
+            observation = observations[day]
+            page2 = observation["maximum_f"]
             acis = labels[day]
             disagreements = sum((page2 >= threshold) != (acis >= threshold) for threshold in range(start, end + 1))
             rows.append({
@@ -141,22 +213,63 @@ def run(config: dict[str, Any]) -> dict[str, Any]:
                 "acis_daily_max_f": acis,
                 "page2_minus_acis_f": page2 - acis,
                 "integer_threshold_disagreement_count": disagreements,
+                "observation_count": observation["observation_count"],
+                "observed_civil_hour_count": observation["observed_civil_hour_count"],
+                "expected_civil_hour_count": observation["expected_civil_hour_count"],
+                "maximum_consecutive_observation_gap_minutes": observation[
+                    "maximum_consecutive_observation_gap_minutes"
+                ],
+                "coverage_eligible": observation["coverage_eligible"],
+                "maximum_minus_second_highest_f": observation[
+                    "maximum_minus_second_highest_f"
+                ],
+                "suspect_isolated_maximum": observation[
+                    "suspect_isolated_maximum"
+                ],
+                "source_product_counts": observation["source_product_counts"],
             })
+        coverage_rows = [row for row in rows if row["coverage_eligible"]]
+        quality_rows = [
+            row for row in coverage_rows if not row["suspect_isolated_maximum"]
+        ]
         station_results[station] = {
-            **summarize(rows),
+            "all_comparable_dates": summarize(rows),
+            "coverage_eligible_dates": summarize(coverage_rows),
+            "quality_screened_dates": summarize(quality_rows),
+            "coverage_excluded_date_count": len(rows) - len(coverage_rows),
+            "suspect_isolated_maximum_date_count": sum(
+                row["suspect_isolated_maximum"] for row in coverage_rows
+            ),
             "observation_only_date_count": len(set(observations) - set(labels)),
             "label_only_date_count": len(set(labels) - set(observations)),
         }
         daily.extend(rows)
         source_configs[station] = {"path": contract["path"], "sha256": contract["sha256"]}
-    pooled = summarize(daily)
+    pooled_coverage = [row for row in daily if row["coverage_eligible"]]
+    pooled_quality = [
+        row for row in pooled_coverage if not row["suspect_isolated_maximum"]
+    ]
+    pooled = {
+        "all_comparable_dates": summarize(daily),
+        "coverage_eligible_dates": summarize(pooled_coverage),
+        "quality_screened_dates": summarize(pooled_quality),
+    }
     station_equal_weight_mean_absolute_difference = float(
-        np.mean([value["mean_absolute_difference_f"] for value in station_results.values()])
+        np.mean([
+            value["quality_screened_dates"]["mean_absolute_difference_f"]
+            for value in station_results.values()
+        ])
     )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "audit_id": config["audit_id"],
-        "verdict": "MATERIAL_OPERATOR_DISAGREEMENT",
+        "verdict": "PASS",
+        "finding": (
+            "OBSERVATION_AND_LABEL_OPERATORS_DIFFER"
+            if pooled["quality_screened_dates"]
+            ["dates_with_any_integer_threshold_disagreement"]
+            else "NO_INTEGER_THRESHOLD_DISAGREEMENT_OBSERVED"
+        ),
         "comparison": config["comparison"],
         "source_panel_configs": source_configs,
         "station_count": len(station_results),
@@ -182,7 +295,13 @@ def main() -> int:
     except (OSError, KeyError, ValueError, json.JSONDecodeError, LabelOperatorAuditError) as exc:
         print(f"ERROR: {exc}")
         return 2
-    print(json.dumps({"verdict": result["verdict"], "station_count": result["station_count"], "compared_date_count": result["pooled"]["compared_date_count"]}))
+    print(json.dumps({
+        "verdict": result["verdict"],
+        "finding": result["finding"],
+        "station_count": result["station_count"],
+        "quality_screened_date_count": result["pooled"]
+        ["quality_screened_dates"]["compared_date_count"],
+    }))
     return 0
 
 

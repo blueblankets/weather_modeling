@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "audit_id": "intraday_label_operator_audit_v1",
   "panel_configs": {
     "KLAX": {"path":"configs/intraday_probability_panel_v2_pilot.json","sha256":"653e7c0434b0b84fecd7462c178998d2a161e83855143001f5349e769338cb04"},
@@ -12,10 +12,18 @@
     "KPHX": {"path":"configs/intraday_probability_panel_v4_kphx.json","sha256":"8444d57bf365de50be15587e9a2d7b8307c8806b8dcb8df16bdaa8b890e19c2d"}
   },
   "comparison": {
-    "observation_operator": "maximum of retained NCEI DSI-6406 Page-2 one-minute dry-bulb values assigned to civil local date",
+    "observation_operator": "maximum of the retained causal panel observation stream assigned to civil local date (Page-2 preferred, with the panel's bound five-minute/LCD fallbacks where configured)",
     "label_operator": "ACIS RCC daily maximum proxy",
     "integer_threshold_start_f": 40,
-    "integer_threshold_end_f": 110
+    "integer_threshold_end_f": 110,
+    "coverage_rule": {
+      "required_civil_hours": "every civil local clock hour that exists on the date, accounting for DST",
+      "maximum_consecutive_observation_gap_minutes": 60
+    },
+    "suspect_isolated_maximum_rule": {
+      "maximum_minus_second_highest_greater_than_f": 5.0,
+      "treatment": "report and exclude only from the quality-screened comparison; preserve the source value and the unscreened comparison"
+    }
   },
   "output": "reports/research/intraday_probability_label_operator_v1/audit.json"
 }

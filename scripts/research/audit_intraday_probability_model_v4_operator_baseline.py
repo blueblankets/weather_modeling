@@ -273,8 +273,8 @@ def run(config: dict[str, Any], directory: Path) -> dict[str, Any]:
         "method": {
             "location": "max(max_temp_so_far_f, consensus_remaining_max_f)",
             "probabilistic_width": "same-fold calibration-only exhaustive scale grid",
-            "v4_refit": false,
-            "identified_after_reserved_result": true,
+            "v4_refit": False,
+            "identified_after_reserved_result": True,
         },
         "model_manifest_sha256": digest(manifest_path),
         "prediction_artifact_sha256": digest(predictions_path),

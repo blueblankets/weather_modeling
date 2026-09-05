@@ -73,7 +73,12 @@ def derived_panel_config(
     return derived
 
 
-def run(config: dict[str, Any], stations: set[str] | None = None) -> dict[str, Any]:
+def run(
+    config: dict[str, Any],
+    stations: set[str] | None = None,
+    *,
+    resume: bool = False,
+) -> dict[str, Any]:
     _, base_index = verify_json(config["base_panel_index"], "base panel index")
     _, policy = verify_json(
         config["observation_quality_policy"], "observation quality policy"
@@ -98,7 +103,13 @@ def run(config: dict[str, Any], stations: set[str] | None = None) -> dict[str, A
         derived_path.write_bytes(canonical(derived))
         panel_path = resolve(derived["output"]["panel_path"])
         manifest_path = resolve(derived["output"]["manifest_path"])
-        manifest = builder.build_panel(derived, panel_path, manifest_path)
+        reused_existing_panel = (
+            resume and panel_path.is_file() and manifest_path.is_file()
+        )
+        if reused_existing_panel:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        else:
+            manifest = builder.build_panel(derived, panel_path, manifest_path)
         validation = validator.validate_panel(derived, panel_path, manifest_path)
         validation_path = report_root / "PANEL_VALIDATION_V1.json"
         validation_path.write_bytes(canonical(validation))
@@ -117,6 +128,7 @@ def run(config: dict[str, Any], stations: set[str] | None = None) -> dict[str, A
             "decision_count_with_qc_exclusions": manifest[
                 "decisions_with_observation_qc_exclusions"
             ],
+            "reused_existing_panel": reused_existing_panel,
             "validation_verdict": validation["verdict"],
         }
     return {
@@ -138,10 +150,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--station", action="append")
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="independently revalidate complete existing panels and build only missing ones",
+    )
     args = parser.parse_args()
     try:
         config = json.loads(args.config.read_text(encoding="utf-8"))
-        result = run(config, set(args.station) if args.station else None)
+        result = run(
+            config,
+            set(args.station) if args.station else None,
+            resume=args.resume,
+        )
         output = resolve(str(config["output_index"]))
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(canonical(result))

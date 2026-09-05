@@ -251,6 +251,9 @@ def validate_panel(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("verdict") != "PASS":
         raise PanelValidationError("panel build manifest is not PASS")
+    expected_config_sha = hashlib.sha256(canonical_json_bytes(config)).hexdigest()
+    if manifest.get("config_canonical_sha256") != expected_config_sha:
+        raise PanelValidationError("panel build config identity mismatch")
     output_contract = manifest.get("output", {})
     verify_bound_file(panel_path, output_contract, "panel output")
     if resolve_path(str(output_contract.get("path", ""))) != panel_path.resolve():
@@ -439,9 +442,7 @@ def validate_panel(
         "schema_version": 1,
         "validation_id": f"{config['panel_id']}_validation_v1",
         "verdict": "PASS",
-        "config_canonical_sha256": hashlib.sha256(
-            canonical_json_bytes(config)
-        ).hexdigest(),
+        "config_canonical_sha256": expected_config_sha,
         "panel_manifest_sha256": file_sha256(manifest_path),
         "validator_program_sha256": file_sha256(Path(__file__).resolve()),
         "panel_sha256": file_sha256(panel_path),

@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import os
+import statistics
 import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -194,6 +195,51 @@ def close(actual: str, expected: float | None, name: str) -> None:
         raise PanelValidationError(f"{name} mismatch: {parsed} != {expected}")
 
 
+def apply_observation_quality_policy(
+    rows: list[dict[str, Any]], policy: dict[str, Any] | None
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Independently reconstruct the decision-time-causal quality rule."""
+    if not policy:
+        return rows, []
+    if policy.get("policy_id") != "causal_isolated_spike_confirmation_v1":
+        raise PanelValidationError("unknown observation quality policy")
+    lookback = timedelta(minutes=float(policy["lookback_minutes"]))
+    confirmation_window = timedelta(
+        minutes=float(policy["confirmation_window_minutes"])
+    )
+    minimum_prior = int(policy["minimum_prior_observations"])
+    deviation_limit = float(policy["deviation_from_prior_median_f"])
+    confirmation_tolerance = float(policy["confirmation_tolerance_f"])
+    accepted: list[dict[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+    for position, candidate in enumerate(rows):
+        prior = [
+            row["value"]
+            for row in rows[:position]
+            if candidate["observed"] - lookback <= row["observed"]
+        ]
+        if len(prior) < minimum_prior:
+            accepted.append(candidate)
+            continue
+        deviation = abs(candidate["value"] - statistics.median(prior))
+        if deviation <= deviation_limit:
+            accepted.append(candidate)
+            continue
+        confirmations = [
+            row
+            for row in rows[position + 1 :]
+            if row["observed"] <= candidate["observed"] + confirmation_window
+        ]
+        if any(
+            abs(row["value"] - candidate["value"]) <= confirmation_tolerance
+            for row in confirmations
+        ):
+            accepted.append(candidate)
+        else:
+            rejected.append(candidate)
+    return accepted, rejected
+
+
 def validate_panel(
     config: dict[str, Any], panel_path: Path, manifest_path: Path
 ) -> dict[str, Any]:
@@ -251,6 +297,7 @@ def validate_panel(
 
     row_count = 0
     missing_decisions: Counter[str] = Counter()
+    decisions_with_observation_qc_exclusions = 0
     current_decision: tuple[str, str] | None = None
     first_threshold_row: dict[str, str] | None = None
     with gzip.open(panel_path, "rt", encoding="utf-8", newline="") as handle:
@@ -291,16 +338,30 @@ def validate_panel(
                     for item in observations.get(event_date, [])
                     if item["observed"] <= decision and item["available"] <= decision
                 ]
+                quality_available, quality_rejected = apply_observation_quality_policy(
+                    available, config.get("observation_quality_policy")
+                )
                 fresh = [
                     item
-                    for item in available
+                    for item in quality_available
                     if (decision - item["observed"]).total_seconds() / 3600.0
                     <= float(config["max_staleness_hours"]["asos"])
                 ]
                 expected_current = fresh[-1] if fresh else None
-                expected_max = max((item["value"] for item in available), default=None)
+                expected_max = max(
+                    (item["value"] for item in quality_available), default=None
+                )
                 close(row["current_temp_f"], expected_current["value"] if expected_current else None, "current temperature")
                 close(row["max_temp_so_far_f"], expected_max, "maximum temperature so far")
+                if config.get("observation_quality_policy"):
+                    if int(row.get("observation_qc_excluded_count", "-1")) != len(
+                        quality_rejected
+                    ):
+                        raise PanelValidationError(
+                            "observation QC exclusion count mismatch"
+                        )
+                if quality_rejected:
+                    decisions_with_observation_qc_exclusions += 1
                 expected_time = expected_current["time"] if expected_current else ""
                 if row["current_observation_time_utc"] != expected_time:
                     raise PanelValidationError("current observation selection mismatch")
@@ -340,7 +401,7 @@ def validate_panel(
                     missing_decisions["asos"] += 1
             else:
                 assert first_threshold_row is not None
-                invariant_fields = (
+                invariant_fields = [
                     "current_temp_f",
                     "max_temp_so_far_f",
                     "hrrr_selected_cycle_utc",
@@ -348,7 +409,9 @@ def validate_panel(
                     "gfs_selected_cycle_utc",
                     "gefs_selected_cycle_utc",
                     "label_max_temp_f",
-                )
+                ]
+                if config.get("observation_quality_policy"):
+                    invariant_fields.append("observation_qc_excluded_count")
                 if any(row[field] != first_threshold_row[field] for field in invariant_fields):
                     raise PanelValidationError("threshold-independent field changed")
             row_count += 1
@@ -359,6 +422,16 @@ def validate_panel(
         )
     if row_count != int(manifest.get("row_count", -1)):
         raise PanelValidationError("manifest row count mismatch")
+    if manifest.get("observation_quality_policy") != config.get(
+        "observation_quality_policy"
+    ):
+        raise PanelValidationError("observation quality policy mismatch")
+    default_qc_count = -1 if config.get("observation_quality_policy") else 0
+    recorded_qc_count = int(
+        manifest.get("decisions_with_observation_qc_exclusions", default_qc_count)
+    )
+    if recorded_qc_count != decisions_with_observation_qc_exclusions:
+        raise PanelValidationError("observation QC decision count mismatch")
     report = {
         "schema_version": 1,
         "validation_id": "intraday_probability_panel_v2_pilot_validation_v1",
@@ -370,6 +443,9 @@ def validate_panel(
         "date_count": len(dates),
         "threshold_count": len(thresholds),
         "missing_decisions_by_source": dict(sorted(missing_decisions.items())),
+        "decisions_with_observation_qc_exclusions": (
+            decisions_with_observation_qc_exclusions
+        ),
         "checks": [
             "exact input and producer-manifest identities",
             "exact panel output identity and deterministic key order",
@@ -377,6 +453,7 @@ def validate_panel(
             "latest assumed-available forecast cycle under staleness cap",
             "latest assumed-available observation and observation lineage",
             "same-day maximum from only assumed-available observations",
+            "independent decision-time reconstruction of observation spike QC",
             "threshold label recomputation with no same-day label availability",
             "threshold-independent feature consistency",
         ],

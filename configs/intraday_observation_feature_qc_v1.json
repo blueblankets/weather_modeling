@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "policy_id": "causal_isolated_spike_confirmation_v1",
+  "lookback_minutes": 10,
+  "minimum_prior_observations": 3,
+  "deviation_from_prior_median_f": 5.0,
+  "confirmation_window_minutes": 5,
+  "confirmation_tolerance_f": 2.0,
+  "causal_contract": "For each decision, use only observations whose assumed availability is no later than that decision. A candidate more than 5 F from the median of at least three preceding observations in ten minutes is excluded unless an already-available observation within the next five observation minutes is within 2 F of it.",
+  "raw_data_treatment": "preserve every input row and source identity; apply this policy only while constructing decision-time features",
+  "known_anomaly_dates": {
+    "KLAX": ["2025-09-11", "2026-05-24"],
+    "KATL": ["2025-11-11", "2025-11-29", "2025-12-29", "2026-01-03", "2026-03-17", "2026-04-28"]
+  }
+}

@@ -17,6 +17,7 @@ import io
 import json
 import math
 import os
+import statistics
 import sys
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -50,6 +51,7 @@ PANEL_FIELDS = (
     "threshold_f",
     "current_temp_f",
     "max_temp_so_far_f",
+    "observation_qc_excluded_count",
     "mins_since_max_temp",
     "current_minus_max_f",
     "near_max_count_1f",
@@ -406,6 +408,51 @@ def _forecast_result(
     }
 
 
+def apply_observation_quality_policy(
+    rows: list[dict[str, Any]], policy: dict[str, Any] | None
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Apply a decision-time-causal isolated-spike confirmation rule."""
+    if not policy:
+        return rows, []
+    if policy.get("policy_id") != "causal_isolated_spike_confirmation_v1":
+        raise PanelBuildError("unknown observation quality policy")
+    lookback = timedelta(minutes=float(policy["lookback_minutes"]))
+    confirmation_window = timedelta(
+        minutes=float(policy["confirmation_window_minutes"])
+    )
+    minimum_prior = int(policy["minimum_prior_observations"])
+    deviation_limit = float(policy["deviation_from_prior_median_f"])
+    confirmation_tolerance = float(policy["confirmation_tolerance_f"])
+    accepted: list[dict[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+    for position, candidate in enumerate(rows):
+        prior = [
+            row["_value"]
+            for row in rows[:position]
+            if candidate["_observed"] - lookback <= row["_observed"]
+        ]
+        if len(prior) < minimum_prior:
+            accepted.append(candidate)
+            continue
+        deviation = abs(candidate["_value"] - statistics.median(prior))
+        if deviation <= deviation_limit:
+            accepted.append(candidate)
+            continue
+        confirmations = [
+            row
+            for row in rows[position + 1 :]
+            if row["_observed"] <= candidate["_observed"] + confirmation_window
+        ]
+        if any(
+            abs(row["_value"] - candidate["_value"]) <= confirmation_tolerance
+            for row in confirmations
+        ):
+            accepted.append(candidate)
+        else:
+            rejected.append(candidate)
+    return accepted, rejected
+
+
 def compute_panel_row(
     config: dict[str, Any],
     event_date: str,
@@ -425,7 +472,10 @@ def compute_panel_row(
         if day_start <= row["_observed"] <= decision_dt
         and row["_available"] <= decision_dt
     ]
-    observation_pairs = [(row["_observed"], row["_value"]) for row in available_rows]
+    quality_rows, quality_rejected = apply_observation_quality_policy(
+        available_rows, config.get("observation_quality_policy")
+    )
+    observation_pairs = [(row["_observed"], row["_value"]) for row in quality_rows]
     if observation_pairs:
         max_temp = max(value for _, value in observation_pairs)
         max_time = max(time for time, value in observation_pairs if value == max_temp)
@@ -440,7 +490,7 @@ def compute_panel_row(
 
     fresh = [
         row
-        for row in available_rows
+        for row in quality_rows
         if (decision_dt - row["_observed"]).total_seconds() / 3600.0
         <= float(max_stale["asos"])
     ]
@@ -544,6 +594,7 @@ def compute_panel_row(
         "threshold_f": threshold_f,
         "current_temp_f": current_temp,
         "max_temp_so_far_f": max_temp,
+        "observation_qc_excluded_count": len(quality_rejected),
         "mins_since_max_temp": minutes_since_max,
         "current_minus_max_f": current_minus_max,
         "near_max_count_1f": near_max_count,
@@ -669,6 +720,7 @@ def build_panel(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary = output_path.with_name(output_path.name + ".tmp")
     missing_decisions: Counter[str] = Counter()
+    decisions_with_observation_qc_exclusions = 0
     row_count = 0
     panel_keys: set[tuple[str, str, str, float]] = set()
     with temporary.open("wb") as raw:
@@ -710,6 +762,8 @@ def build_panel(
                             first_row = first_row or row
                             row_count += 1
                         if first_row:
+                            if int(first_row["observation_qc_excluded_count"]):
+                                decisions_with_observation_qc_exclusions += 1
                             for source in ("asos", "hrrr", "hrrr_supp", "gfs", "gefs"):
                                 if int(first_row[f"is_missing_{source}"]):
                                     missing_decisions[source] += 1
@@ -754,9 +808,14 @@ def build_panel(
             "labels_total": label_count,
         },
         "missing_decisions_by_source": dict(sorted(missing_decisions.items())),
+        "observation_quality_policy": config.get("observation_quality_policy"),
+        "decisions_with_observation_qc_exclusions": (
+            decisions_with_observation_qc_exclusions
+        ),
         "causality": {
             "forecast_selection": "assumed_available_at_utc <= decision_time_utc and cycle within model staleness cap",
             "observation_selection": "observation_time_utc <= decision_time_utc and assumed_available_at_utc <= decision_time_utc",
+            "observation_quality": "candidate confirmation uses only observations assumed available by the same decision time",
             "label_available_by_decision_count": 0,
             "outcomes_excluded_from_weather_feature_allowlist": True,
         },

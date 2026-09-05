@@ -8,6 +8,7 @@ import io
 import json
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -333,11 +334,38 @@ def test_build_is_deterministic_and_excludes_future_information(tmp_path: Path) 
     assert validation["row_count"] == 1
     row = read_one_row(output_a)
     assert row["current_temp_f"] == "60.0"
+    assert row["observation_qc_excluded_count"] == "0"
     assert row["current_observation_time_utc"] == "2026-01-01T12:40:00Z"
     assert row["hrrr_selected_cycle_utc"] == "2026-01-01T12:00:00Z"
     assert row["gfs_selected_cycle_utc"] == "2026-01-01T12:00:00Z"
     assert row["label_available_by_decision"] == "0"
     assert row["y_ge_threshold"] == "1"
+
+
+def test_causal_quality_rule_rejects_isolated_spike_and_accepts_confirmation() -> None:
+    base = datetime(2026, 1, 1, 12, tzinfo=timezone.utc)
+    policy = {
+        "policy_id": "causal_isolated_spike_confirmation_v1",
+        "lookback_minutes": 10,
+        "minimum_prior_observations": 3,
+        "deviation_from_prior_median_f": 5.0,
+        "confirmation_window_minutes": 5,
+        "confirmation_tolerance_f": 2.0,
+    }
+
+    def row(minute: int, value: float) -> dict[str, object]:
+        return {"_observed": base + timedelta(minutes=minute), "_value": value}
+
+    isolated = [row(0, 60), row(1, 60), row(2, 60), row(3, 80), row(4, 60)]
+    accepted, rejected = PANEL.apply_observation_quality_policy(isolated, policy)
+    assert [item["_value"] for item in accepted] == [60, 60, 60, 60]
+    assert [item["_value"] for item in rejected] == [80]
+
+    confirmed = [row(0, 60), row(1, 60), row(2, 60), row(3, 80), row(4, 80)]
+    accepted, rejected = PANEL.apply_observation_quality_policy(confirmed, policy)
+    assert max(item["_value"] for item in accepted) == 80
+    assert accepted[-1]["_observed"] == base + timedelta(minutes=3)
+    assert [item["_observed"] for item in rejected] == [base + timedelta(minutes=4)]
 
 
 def test_changed_input_bytes_fail_closed(tmp_path: Path) -> None:

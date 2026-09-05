@@ -273,7 +273,8 @@ Next work:
 - [x] Audit the bound observation-stream daily maximum against the ACIS proxy
   across eight stations. On 1,068 fully covered, spike-screened station-days,
   mean absolute difference is 0.526 F and mean signed difference is +0.418 F.
-  Eight isolated raw Page-2 spikes require a causal feature-construction fix.
+  Eight isolated raw Page-2 spikes are now handled by the validated causal
+  feature guard without altering source bytes.
 
 Exit gate: full-history, causal, deterministic feature panel with coverage and
 independent validation.
@@ -327,6 +328,9 @@ Status: **V4 REJECTED; OPERATOR-AWARE PROBABILISTIC CONSENSUS IS THE BASELINE**
   `max(max_temp_so_far_f, consensus_remaining_max_f)` before promotion. This
   supplemental audit rejects V4: pooled difference versus the probabilistic
   baseline is +0.4715 F CRPS with 95% interval [+0.3288, +0.6365].
+- [x] Rerun the frozen V4 and stronger comparator after observation QC. V4
+  remains rejected at +0.4718 F CRPS [0.3290, 0.6370]; its predictions are
+  byte-identical and the QC correction changes the gap by only +0.0003 F.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -458,19 +462,16 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Rerun the operator-aware probabilistic consensus benchmark on the exact
-   corrected views and quantify whether the narrow correction changes the V4
-   rejection.
-2. Bind each historical Kalshi contract to its captured settlement rules and
+1. Bind each historical Kalshi contract to its captured settlement rules and
    verify the exact daily observation product and revision policy. Keep ACIS
    explicitly marked as a proxy until this passes.
-3. Predeclare the next compact weather candidate against the stronger
+2. Predeclare the next compact weather candidate against the stronger
    operator-aware baseline, reserving untouched stations or later dates.
-4. Expand the accepted observation/label/panel construction to full history;
+3. Expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
-5. Finish the three deferred RAP cycles and remaining bronze observation
+4. Finish the three deferred RAP cycles and remaining bronze observation
    coverage work without weakening exact identity checks.
-6. Open contemporaneous Kalshi data only after the weather model and settlement
+5. Open contemporaneous Kalshi data only after the weather model and settlement
    operator are frozen, then compare proper scores and executable value.
 
 ## Update Template
@@ -490,6 +491,32 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — Observation-QC V4 benchmark rerun
+
+- Status: **NO-GO V4 — EARLIER REJECTION CONFIRMED**
+- Scope: unchanged V4 method and walk-forward folds on corrected KBOS, KDEN,
+  KMSY, and KPHX training-view identities
+- Result: V4 is worse than the operator-aware probabilistic baseline by
+  +0.47184 F CRPS with station-stratified 95% interval [+0.32902, +0.63704];
+  its +0.01535 F difference from the deterministic operator baseline remains
+  non-definitive with interval [-0.15199, +0.19766]
+- Correction impact: V4 prediction bytes are identical to the pre-QC run
+  (`634bc526...`) because V4 uses consensus forecast only. The corrected
+  maximum-so-far comparator changes the pooled probabilistic gap by just
+  +0.000325 F and the deterministic gap by +0.001985 F; the decision remains
+  unchanged
+- Verification: the independent validator reconstructed 21,464 held-out rows
+  and 1,523,944 probabilities per model; two complete reruns reproduce operator
+  audit SHA-256
+  `74096f13808628c2f663f742e87f8070f84a108fa3777e3662b58ebbd780a52c`
+- Guardrail: the trainer's legacy reserved gate still passes against its frozen
+  weaker references, but that result is superseded by this stronger causal
+  comparator audit; do not advance V4
+- Next action: bind exact Kalshi settlement observation rules before selecting
+  or evaluating the next model candidate
+- Evidence:
+  `reports/research/intraday_probability_model_v4_consensus/reserved_observation_qc_v1/REPORT.md`
 
 ### 2026-09-05 — Corrected eight-station training views
 

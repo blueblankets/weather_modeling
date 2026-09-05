@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-09-04
+Last updated: 2026-09-05
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -203,7 +203,7 @@ for full-history feature building.
 
 ### Stage 3 — Build the causal intraday feature panel
 
-Status: **EIGHT-STATION TEN-MONTH PILOTS BUILT; OBSERVATION QC REBUILD REQUIRED**
+Status: **EIGHT-STATION TEN-MONTH QC PANELS PASS; CORRECTED VIEWS PENDING**
 
 Existing prototype features include:
 
@@ -255,6 +255,12 @@ Next work:
   view. It retains 17,180 of 17,214 decisions across all 302 dates, excludes
   the 34 missing-observation states as whole groups, and reproduces SHA-256
   `47bc793df2b2...` across two builds.
+- [x] Add a frozen, decision-time-causal isolated-spike guard and rebuild all
+  eight bounded panels. All 8 validators pass; the correction changes at least
+  one feature in 736 of 137,712 decision states (0.534%) while leaving raw
+  observations, forecasts, and labels untouched.
+- [ ] Regenerate and independently validate all eight training views from the
+  corrected panels.
 - [ ] Generalize coordinates, local-day logic, and thresholds to all stations.
 - [ ] Build five-minute decision rows over at least three years; five years is
   preferred.
@@ -452,10 +458,10 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Add a predeclared, past-only spike-quality rule to the causal observation
-   features; rebuild and validate the bounded eight-station panels and views.
-2. Rerun the operator-aware probabilistic consensus benchmark after that data
-   correction and quantify whether the eight spikes affected the rejection.
+1. Build and independently validate eight corrected training views from the
+   now-validated observation-QC panels.
+2. Rerun the operator-aware probabilistic consensus benchmark on those exact
+   views and quantify whether the narrow correction changes the V4 rejection.
 3. Bind each historical Kalshi contract to its captured settlement rules and
    verify the exact daily observation product and revision policy. Keep ACIS
    explicitly marked as a proxy until this passes.
@@ -485,6 +491,33 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — Eight-station causal observation-QC panel rebuild
+
+- Status: **PASS — CORRECTED PANELS READY FOR TRAINING-VIEW CONSTRUCTION**
+- Scope: KLAX, KATL, KAUS, KSEA, KBOS, KDEN, KMSY, and KPHX over 302 dates
+  from 2025-09-01 through 2026-06-29; 137,712 decision states and 413,136
+  threshold rows
+- Changed: panel feature construction now excludes an isolated observation
+  more than 5 F from the prior-ten-minute median unless an observation already
+  available by the decision confirms it within the next five observation
+  minutes and within 2 F; raw observations, forecasts, and labels are unchanged
+- Impact: the policy produces QC-exclusion context in 2,424 decision states,
+  but only 736 decision states (0.534%) have any feature
+  change; maximum-so-far changes in 577 states. Four of the eight previously
+  identified daily-maximum spikes affect 185 in-window decisions, while four
+  arrive after the configured decision window and affect none
+- Verification: all eight panels independently reconstruct and validate PASS;
+  combined compressed panel size is 11,985,612 bytes; final rebuild index
+  SHA-256 is `0c34687cd6d50060c47c442934117d1fe617d422a17346bebdea6d44edc1f07b`
+- Impact audit SHA-256:
+  `4aa51730a4862fa17d2c828f24bb4bf2db7eb6a3c93afbcc03c842f6eec9f077`
+- Guardrail: the correction is a predeclared feature-quality policy, not a
+  label change, model improvement claim, settlement claim, or market claim
+- Next action: build and independently validate corrected training views, then
+  rerun the unchanged operator-aware benchmark on their exact identities
+- Evidence:
+  `reports/research/intraday_probability_observation_qc_v1/REPORT.md`
 
 ### 2026-09-04 — Observation-versus-label operator audit
 

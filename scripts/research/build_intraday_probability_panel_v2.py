@@ -426,11 +426,13 @@ def apply_observation_quality_policy(
     accepted: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
     for position, candidate in enumerate(rows):
-        prior = [
-            row["_value"]
-            for row in rows[:position]
-            if candidate["_observed"] - lookback <= row["_observed"]
-        ]
+        prior: list[float] = []
+        lower = candidate["_observed"] - lookback
+        for prior_position in range(position - 1, -1, -1):
+            row = rows[prior_position]
+            if row["_observed"] < lower:
+                break
+            prior.append(row["_value"])
         if len(prior) < minimum_prior:
             accepted.append(candidate)
             continue
@@ -438,15 +440,16 @@ def apply_observation_quality_policy(
         if deviation <= deviation_limit:
             accepted.append(candidate)
             continue
-        confirmations = [
-            row
-            for row in rows[position + 1 :]
-            if row["_observed"] <= candidate["_observed"] + confirmation_window
-        ]
-        if any(
-            abs(row["_value"] - candidate["_value"]) <= confirmation_tolerance
-            for row in confirmations
-        ):
+        upper = candidate["_observed"] + confirmation_window
+        confirmed = False
+        for later_position in range(position + 1, len(rows)):
+            row = rows[later_position]
+            if row["_observed"] > upper:
+                break
+            if abs(row["_value"] - candidate["_value"]) <= confirmation_tolerance:
+                confirmed = True
+                break
+        if confirmed:
             accepted.append(candidate)
         else:
             rejected.append(candidate)
@@ -463,6 +466,7 @@ def compute_panel_row(
     forecast_index: dict[str, Any],
     cycle_times: dict[str, list[datetime]],
     cycle_names: dict[str, list[str]],
+    observation_state: tuple[list[dict[str, Any]], list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     max_stale = config["max_staleness_hours"]
     day_start, day_end = event_day_bounds(event_date, str(config["timezone"]))
@@ -472,8 +476,10 @@ def compute_panel_row(
         if day_start <= row["_observed"] <= decision_dt
         and row["_available"] <= decision_dt
     ]
-    quality_rows, quality_rejected = apply_observation_quality_policy(
-        available_rows, config.get("observation_quality_policy")
+    quality_rows, quality_rejected = observation_state or (
+        apply_observation_quality_policy(
+            available_rows, config.get("observation_quality_policy")
+        )
     )
     observation_pairs = [(row["_observed"], row["_value"]) for row in quality_rows]
     if observation_pairs:
@@ -736,6 +742,19 @@ def build_panel(
                         decision_dt = datetime.combine(
                             date.fromisoformat(event_date), local_time, tzinfo=station_tz
                         ).astimezone(timezone.utc)
+                        day_start, _ = event_day_bounds(
+                            event_date, str(config["timezone"])
+                        )
+                        available_observations = [
+                            row
+                            for row in observations.get(event_date, [])
+                            if day_start <= row["_observed"] <= decision_dt
+                            and row["_available"] <= decision_dt
+                        ]
+                        observation_state = apply_observation_quality_policy(
+                            available_observations,
+                            config.get("observation_quality_policy"),
+                        )
                         first_row: dict[str, Any] | None = None
                         for threshold in thresholds:
                             row = compute_panel_row(
@@ -748,6 +767,7 @@ def build_panel(
                                 forecast_index,
                                 cycle_times,
                                 cycle_names,
+                                observation_state,
                             )
                             key = (
                                 str(row["station"]),

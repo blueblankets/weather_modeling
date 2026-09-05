@@ -213,11 +213,13 @@ def apply_observation_quality_policy(
     accepted: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
     for position, candidate in enumerate(rows):
-        prior = [
-            row["value"]
-            for row in rows[:position]
-            if candidate["observed"] - lookback <= row["observed"]
-        ]
+        prior: list[float] = []
+        lower = candidate["observed"] - lookback
+        for prior_position in range(position - 1, -1, -1):
+            row = rows[prior_position]
+            if row["observed"] < lower:
+                break
+            prior.append(row["value"])
         if len(prior) < minimum_prior:
             accepted.append(candidate)
             continue
@@ -225,15 +227,16 @@ def apply_observation_quality_policy(
         if deviation <= deviation_limit:
             accepted.append(candidate)
             continue
-        confirmations = [
-            row
-            for row in rows[position + 1 :]
-            if row["observed"] <= candidate["observed"] + confirmation_window
-        ]
-        if any(
-            abs(row["value"] - candidate["value"]) <= confirmation_tolerance
-            for row in confirmations
-        ):
+        upper = candidate["observed"] + confirmation_window
+        confirmed = False
+        for later_position in range(position + 1, len(rows)):
+            row = rows[later_position]
+            if row["observed"] > upper:
+                break
+            if abs(row["value"] - candidate["value"]) <= confirmation_tolerance:
+                confirmed = True
+                break
+        if confirmed:
             accepted.append(candidate)
         else:
             rejected.append(candidate)

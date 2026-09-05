@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "intraday_probability_training_view_observation_qc_v1",
+  "corrected_panel_index": {
+    "path": "reports/research/intraday_probability_observation_qc_v1/PANEL_REBUILD_INDEX_V1.json",
+    "sha256": "0c34687cd6d50060c47c442934117d1fe617d422a17346bebdea6d44edc1f07b"
+  },
+  "base_training_configs": {
+    "KATL": {"path": "configs/intraday_probability_training_view_v3_katl.json", "sha256": "d072dc6fe63b0a2dc2d4dc4d1a924cf0042f4f81c13f2007fab4c041b7f22525"},
+    "KAUS": {"path": "configs/intraday_probability_training_view_v3_kaus.json", "sha256": "eb0d8eb3beadd53cb063ed577664a868fdbc57f208dc1defbb1275dbc1495c20"},
+    "KBOS": {"path": "configs/intraday_probability_training_view_v4_kbos.json", "sha256": "2b9d37a3b9d36ca138068504f26e0ee9b65e31ddf41d8b61fb2642a2c4c524b6"},
+    "KDEN": {"path": "configs/intraday_probability_training_view_v4_kden.json", "sha256": "0bbf5c41a7151567001aa3e5584a15518cd41860ac20c06d1b5d88c145532876"},
+    "KLAX": {"path": "configs/intraday_probability_training_view_v2_pilot.json", "sha256": "52864ad973bbef1bef68f1fa7316377e7a176741844d27025385b8eb088f7e2c"},
+    "KMSY": {"path": "configs/intraday_probability_training_view_v4_kmsy.json", "sha256": "c4b1c73791fd83f247eccdffddcc82f64e783c4c6e0fe177947c3fef48a2cabd"},
+    "KPHX": {"path": "configs/intraday_probability_training_view_v4_kphx.json", "sha256": "20015bb54db96c8621556539ca1f51617b3a7c34b690bbf51148c5d6f2a6c7d3"},
+    "KSEA": {"path": "configs/intraday_probability_training_view_v3_ksea.json", "sha256": "95c8a638bd376544d27dd8ddff6c20088f819a3b80ee70d431c97c366e29a22a"}
+  },
+  "output_data_root": "data/processed/intraday_probability_training_view_observation_qc_v1",
+  "output_report_root": "reports/research/intraday_probability_training_view_observation_qc_v1",
+  "output_index": "reports/research/intraday_probability_training_view_observation_qc_v1/TRAINING_VIEW_REBUILD_INDEX_V1.json",
+  "claim_scope": "bounded_observation_qc_training_view_no_model_settlement_or_market_claim"
+}

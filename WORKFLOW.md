@@ -561,6 +561,33 @@ Add a dated entry below whenever a meaningful step changes state.
 - Next action: finish `geographic_v2_timestamp_readiness_v1/TASK.md`; do not run
   the deferred three-family model draft or silently replace V6 data.
 
+### 2026-09-06 — Geographic-v2 timestamp readiness audit completed
+
+- Status: **INTEGRITY PASS FOR SOURCE SUBSET; FULL EXPERIMENT NO-GO**
+- Commits: implementation `07661ab`, `5d9a93d`, `16268af`, `744922b`;
+  results `893d538`, `cc1ada7`
+- Scope: one exact mirrored geographic-v2 attempt; eight stations, 303 dates,
+  HRRR/GFS, four declared candidate cycles, and independent 05:00-local
+  selection with a 15-minute whole-trajectory source-availability margin
+- Verification: all 42 manifest files hash-match; 48,528 summary rows contain
+  48,475 complete and 53 explicit error rows; 12,120 coverage rows reconcile;
+  1,163,400 target snapshot rows validate; 4,848 / 4,848 full-day candidates
+  selected; 116,352 selected source rows emitted; 9 focused tests pass; V6
+  join is 1,949 decisions / 7,796 four-family rows with 3,898 HRRR/GFS joins
+- Evidence: `reports/research/geographic_v2_timestamp_readiness_v1/REPORT.md`,
+  `validation.json`, `manifest.json`, and `HANDOFF.md`; source manifest SHA
+  `f765ab159e2a47362345232a543d75e961af334c0548fae8c57cf4fb6ca718ab`
+- Limits: `dataset_complete=false` and 5 unresolved summary keys remain; the
+  fresh live NOAA re-HEAD is unsatisfied offline; metadata Last-Modified is not
+  contemporaneous receipt proof; HRRR/GFS evidence makes no GEFS claim and no
+  model, market, or evaluator was run
+- Remote: exact push to `origin/main` was attempted and rejected by automatic
+  review as a high-impact default-branch publication; read-only destination and
+  payload proof was recorded, with no workaround
+- Next action: root independently audits and publishes the focused commits when
+  the authorized remote path is available; do not launch the deferred model
+  experiment from this source audit alone.
+
 ### 2026-09-06 — Rolling versus expanding daily ridge draft deferred
 
 - Status: **DRAFT ONLY — DEFERRED BEFORE COMMIT/IMPLEMENTATION/TEST RESULTS**

@@ -1,5 +1,7 @@
 # Geographic-v2 timestamp readiness V1 handoff
 
+The final lead acceptance and repairs are recorded in `AUDIT.md`.
+
 ## Status
 
 - **Integrity result:** PASS for the audited source subset and emitted evidence.
@@ -10,8 +12,8 @@
 - **Branch:** `main`.
 - **Starting commit:** `2a548bbb81d076fe813e9437318e11805435af29`.
 - **Implementation commits:** `07661ab`, `5d9a93d`, `16268af`.
-- **Current local commit before the results refresh commit:**
-  `744922bef98cd704b4faa7c3ce55fa34d8ed79bb`.
+- **Lead repair commit published before final evidence regeneration:**
+  `1d081250f578c865f9390783e0d97540408c3d12`.
 
 ## Scope and inputs
 
@@ -32,8 +34,8 @@ It validates all 42 manifest-listed files and uses the locked v2 policy:
   `6c89c04fba924e927aabffd673e37578ef04304b8edef036975debb7b5a688dc`
 
 The code commit recorded in `validation.json` and `manifest.json` is
-`744922bef98cd704b4faa7c3ce55fa34d8ed79bb`; its normalized/raw SHA-256 is
-`4e3f8f3dffd62736dd3e19f6dd7c6d68b797ca8aba918f6a05515fc1a2d460b1`.
+`1d081250f578c865f9390783e0d97540408c3d12`; its normalized/raw SHA-256 is
+`478c9549359279d434076333fa6b033e0beba86510d61b940788766aeee05bbb`.
 
 ## Coverage and findings
 
@@ -64,11 +66,11 @@ into V6, and no model, market data, evaluator, or live NOAA request was run.
 
 ## Versioned outputs and SHA-256
 
-- `REPORT.md`: `12e7169936e7a5843cd4166219e1ad89c9d8fadfffd3507dbee256b288b2aa3d`
-- `validation.json`: `52c797483d97c3f63e748c2a3d233b5fc9c9642eab4a9ad699a87339cdbba011`
-- `manifest.json`: `ac94fd94b2472752d3b37f41aa08b5d059c81f25395fe4ec3b97d5f703e94fcb`
+- `REPORT.md`: `39bf6557c7a1232ba7058f700bf2b852fc30277d33523454d3b1898bfaee704d`
+- `validation.json`: `2d9309467b567f0384ba4944c9135bcc561c93fdb0263bfa0619e74725043a09`
+- `manifest.json`: `1d7c603bfff0b94e721329f9862c1d784a353f0b04ba4f991630c777a699d594`
 - `candidate_ledger.csv.gz`: `e60f1090645fc300fdf62c0de0df1e51d0e50263f8e1d463b55633dad1079f90`
-- `selected_daily_forecasts.csv.gz`: `97be4dc143862c0a8e175283e1b0d006da61a5045d0ab094c9acfd481ee2746c`
+- `selected_daily_forecasts.csv.gz`: `6d853ca74557db7b1c86cd152062719d6b194544a531378f64b8effab866b3d5`
 - `selected_source_rows.csv.gz`: `59e79b8ab3750014f83608f4cbc177a4a9bf7ad9e07df3a667bb7df00a06e4c0`
 
 ## Reproduction and verification
@@ -82,7 +84,7 @@ Commands run:
 .venv/Scripts/python.exe scripts/research/audit_geographic_v2_timestamp_readiness_v1.py
 ```
 
-Focused tests: **9 passed**. The independent row scan validated all 116,352
+Focused tests after lead repair: **12 passed**. The independent row scan validated all 116,352
 selected source rows with zero certificate failures. The independent selected
 key comparison matched all 4,848 runs, trajectory availabilities, maxima, and
 valid-hour counts against the lead reconstruction.
@@ -90,14 +92,10 @@ valid-hour counts against the lead reconstruction.
 ## Remote and next action
 
 The exact remote is
-`https://github.com/blueblankets/kalshi_weather_agent_loops.git`, branch
-`main`. The implementation push was attempted and rejected by automatic review
-as a high-impact direct default-branch publication. Read-only proof recorded
-the exact remote, branch, commit payload, and clean local status; no workaround
-or alternate publication path was used. Before this results refresh commit the
-local branch was four commits ahead of `origin/main` at the baseline above.
-
-Root should independently audit the generated files and then publish the
-focused implementation/results commits through the authorized repository path.
-Keep the full-experiment NO-GO, incomplete manifest, historical error history,
-and freshness limitation intact.
+`https://github.com/blueblankets/kalshi_weather_agent_loops.git`, branch `main`.
+Luna's initial pushes were rejected by automatic review. Lead verified the
+explicit user authorization and exact payload, then successfully pushed the
+worker history and repair as `1d08125` before regenerating final evidence.
+See `AUDIT.md` for the process deviation and completed independent checks.
+The full-experiment NO-GO, historical error history, and freshness limitation
+remain explicit. No model-performance conclusion follows from this audit.

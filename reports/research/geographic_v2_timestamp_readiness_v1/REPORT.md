@@ -69,7 +69,7 @@ GEFS or every-cycle V6 HRRR/GFS behavior by implication.
 ## Output hashes
 
 - `candidate_ledger.csv.gz`: `e60f1090645fc300fdf62c0de0df1e51d0e50263f8e1d463b55633dad1079f90`
-- `selected_daily_forecasts.csv.gz`: `97be4dc143862c0a8e175283e1b0d006da61a5045d0ab094c9acfd481ee2746c`
+- `selected_daily_forecasts.csv.gz`: `6d853ca74557db7b1c86cd152062719d6b194544a531378f64b8effab866b3d5`
 - `selected_source_rows.csv.gz`: `59e79b8ab3750014f83608f4cbc177a4a9bf7ad9e07df3a667bb7df00a06e4c0`
 
 Detailed row evidence is in `selected_source_rows.csv.gz`; all candidate reasons are in `candidate_ledger.csv.gz`.

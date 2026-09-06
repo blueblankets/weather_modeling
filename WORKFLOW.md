@@ -590,7 +590,7 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ### 2026-09-06 — Lead geographic-v2 audit repair
 
-- Status: **FINAL AUDIT IN PROGRESS**
+- Status: **LEAD AUDIT PASS FOR OFFLINE SOURCE CHARACTERIZATION**
 - Independent reconstruction agrees on all 4,848 selected runs, maxima,
   availability timestamps, and hour counts from 116,352 original source rows.
 - Local repair: `utc_day_end` must be next local midnight, exclusive, rather
@@ -599,8 +599,14 @@ Add a dated entry below whenever a meaningful step changes state.
   machine validation already had this correct value.
 - Process deviation: Luna committed implementation before execution but its
   required pre-execution push was rejected. Source characterization proceeded
-  locally; no model evaluation occurred. Lead will publish the repaired code
-  before regenerating evidence, then audit and integrate the final results.
+  locally; no model evaluation occurred. Lead pushed the repaired code as
+  `1d08125` before regenerating evidence, then verified all 4,848 daily rows
+  and 116,352 original source-row identities. Candidate ledger and hourly
+  evidence are unchanged; 12 focused tests and Ruff pass. See the report's
+  `AUDIT.md` for acceptance, repairs, process deviation, and remaining gates.
+- Next action: separately freeze model inputs and resolve applicable source
+  recheck/completeness gates before scoring. Timestamp coverage alone does not
+  explain earlier model performance; no model was fitted or evaluated here.
 
 ### 2026-09-06 — Rolling versus expanding daily ridge draft deferred
 

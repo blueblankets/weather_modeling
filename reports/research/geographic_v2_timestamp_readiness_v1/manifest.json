@@ -1,0 +1,63 @@
+{
+  "audit_id": "geographic_v2_timestamp_readiness_v1",
+  "code": {
+    "commit": "16268af55ffa9887bf491bd5f390eb5e6d9e4802",
+    "normalized_sha256": "f5076ee3face07c722c2fbcb9b20207da8e3d3802162c5a5601246c73f4f11a8",
+    "path": "scripts/research/audit_geographic_v2_timestamp_readiness_v1.py",
+    "raw_sha256": "f5076ee3face07c722c2fbcb9b20207da8e3d3802162c5a5601246c73f4f11a8"
+  },
+  "coverage": {
+    "missing_slots": 0,
+    "models": [
+      "hrrr_conus",
+      "gfs_025"
+    ],
+    "selected_slots": 4848,
+    "selected_source_rows": 116352,
+    "source_window_end": "2026-06-30",
+    "source_window_start": "2025-09-01",
+    "target_stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "deterministic_gzip": true,
+  "input_hashes_sha256": {
+    "policy_canonical_sha256": "6cd7b6aba1a2da9f8161c132cc8c891a14d43d5531f052714a55e2cf87089f6c",
+    "policy_normalized_sha256": "f6e03cb2438922b4b2b7b8f41044603e285dd612cbf8274c498b556e757a1b53",
+    "policy_raw_sha256": "f6e03cb2438922b4b2b7b8f41044603e285dd612cbf8274c498b556e757a1b53",
+    "source_manifest_sha256": "f765ab159e2a47362345232a543d75e961af334c0548fae8c57cf4fb6ca718ab",
+    "station_catalog_normalized_sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c",
+    "v6_lineage_sha256": "6c89c04fba924e927aabffd673e37578ef04304b8edef036975debb7b5a688dc"
+  },
+  "input_paths": {
+    "policy": "configs/geographic_rich_native_transfer_v2.json",
+    "source_attempt": "data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/intraday_weather_model_backfill/geographic_holdout_v2",
+    "v6_lineage": "reports/research/causal_rolling_source_readiness_v1/selected_source_lineage.csv.gz"
+  },
+  "manifest_schema_version": 1,
+  "output_manifest_excludes_self": true,
+  "outputs_sha256": {
+    "REPORT.md": "12e7169936e7a5843cd4166219e1ad89c9d8fadfffd3507dbee256b288b2aa3d",
+    "candidate_ledger.csv.gz": "e60f1090645fc300fdf62c0de0df1e51d0e50263f8e1d463b55633dad1079f90",
+    "selected_daily_forecasts.csv.gz": "97be4dc143862c0a8e175283e1b0d006da61a5045d0ab094c9acfd481ee2746c",
+    "selected_source_rows.csv.gz": "59e79b8ab3750014f83608f4cbc177a4a9bf7ad9e07df3a667bb7df00a06e4c0",
+    "validation.json": "93c1847560070ce3f1cdbe287101515adf7fc04b22f2beea35ec82cc78d98ff0"
+  },
+  "scope": "offline source qualification; no model fitting or market evaluation",
+  "source_attempt": {
+    "dataset_complete": false,
+    "declared_file_count": 42,
+    "jobs_complete": 48475,
+    "jobs_total": 48480,
+    "manifest_path": "data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/intraday_weather_model_backfill/geographic_holdout_v2/manifest.json",
+    "manifest_sha256": "f765ab159e2a47362345232a543d75e961af334c0548fae8c57cf4fb6ca718ab",
+    "path": "data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/intraday_weather_model_backfill/geographic_holdout_v2"
+  }
+}

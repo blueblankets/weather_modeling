@@ -290,7 +290,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V4 REJECTED; V5 OPERATOR-RESIDUAL EXPERIMENT PREDECLARED**
+Status: **V5 RETROSPECTIVE ENGINEERING GATE PASS; CONFIRMATION REQUIRED**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -344,7 +344,11 @@ Status: **V4 REJECTED; V5 OPERATOR-RESIDUAL EXPERIMENT PREDECLARED**
   learns a date-weighted, station-specific weather residual and retains an
   absorbing maximum-so-far floor; its method, features, folds, tuning grid,
   gate, and limitations are frozen before execution.
-- [ ] Run and independently validate the predeclared V5 retrospective gate.
+- [x] Run and independently validate the predeclared V5 retrospective gate. On
+  44,367 held-out decisions across 840 station-dates, V5 improves equal-station
+  CRPS by 0.3390 F versus the strong operator-aware probabilistic baseline,
+  with 95% interval [-0.3730, -0.3057]. All eight station point estimates
+  improve; seven station intervals are wholly favorable.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -478,16 +482,18 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Implement, run, and independently validate the frozen V5 operator-residual
-   experiment; do not change its method after seeing results.
-2. Expand the accepted observation/label/panel construction to full history;
+1. Run the post-freeze V5 label-sensitivity diagnostic on exact captured Kalshi
+   payouts, without refitting or tuning the weather model.
+2. Predeclare and test the conditional-width extension now that the V5 location
+   residual has cleared its gate.
+3. Expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
-3. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
+4. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
    when the exact archive collector is ready; keep captured Kalshi payouts
    immutable and separate.
-4. Finish the three deferred RAP cycles and remaining bronze observation
+5. Finish the three deferred RAP cycles and remaining bronze observation
    coverage work without weakening exact identity checks.
-5. Open contemporaneous Kalshi data only after the weather model and settlement
+6. Open contemporaneous Kalshi data only after the weather model and settlement
    operator are frozen, then compare proper scores and executable value.
 
 ## Update Template
@@ -507,6 +513,29 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — V5 clears the strong retrospective weather gate
+
+- Status: **PASS — ENGINEERING CANDIDATE, NOT PROMOTED**
+- Scope: 44,367 held-out decisions, 840 station-dates, eight corrected
+  training views, 28 chronological walk-forward folds
+- Result: equal-station V5-minus-operator CRPS is -0.33897 F with
+  station-stratified date-bootstrap interval [-0.37300, -0.30571]; all eight
+  station point estimates improve and no station is clearly degraded
+- Station caveat: seven station intervals are wholly favorable; KMSY's point
+  estimate is favorable but its interval crosses zero. KPHX contributes the
+  largest improvement and should receive explicit robustness diagnostics.
+- Verification: independent validator reconstructs every held-out key,
+  operator location, probability vector, daily/station/pooled score, bootstrap,
+  and gate; 13 focused trainer/validator tests pass; a second complete run
+  reproduces prediction, fold, metric, and model-manifest hashes byte-exact
+- Guardrails: exact Kalshi payouts and all market prices were excluded from fit
+  and tuning; the ACIS target remains a weather proxy; this previously inspected
+  period cannot alone promote V5
+- Next action: run the frozen-prediction exact-payout sensitivity diagnostic,
+  then predeclare conditional uncertainty width
+- Evidence:
+  `reports/research/intraday_probability_model_v5_operator_residual/REPORT.md`
 
 ### 2026-09-05 — V5 operator-residual experiment frozen
 

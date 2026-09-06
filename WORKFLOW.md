@@ -54,6 +54,21 @@ Suggested commit prefixes:
 
 ## Current Checkpoint
 
+### 2026-09-06 — Independent research consultation brief
+
+- Status: **BRIEF READY; EXTERNAL RESEARCH PENDING**
+- The user will run a separate Deep Research agent and relay its questions to
+  the coding agent. No research agent was launched and no experiment was run.
+- Prepared `reports/research/deep_research_consultation_v1/BRIEF.md` from the
+  verified V5, legacy comparison, V6 source, geographic-v2, and ACIS reports.
+  It distinguishes V5 the model from V6 the adapter, observed score differences
+  from causal evidence, and timestamp integrity from expected accuracy gains.
+- Consultation goal: rank explanations for the legacy/V5 gap and recommend a
+  small sequence of experiments separating adaptation, model form, forecast
+  diversity, run/horizon differences, and potential legacy timing advantages.
+- Next action: answer the external research agent's evidence questions through
+  the user, then review its recommendations before freezing another experiment.
+
 ### Repository
 
 - Branch: `main`

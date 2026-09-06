@@ -502,8 +502,12 @@ Work in this order unless new evidence changes the dependency chain:
    16 explicit missing) to expand observation/label/panel construction. Freeze
    normalization and label availability/revision limitations before training;
    reuse the immutable V6 forecast table rather than regenerating it.
-2. In parallel with outcome expansion, freeze the daily forecast input contract
-   and audit historical availability evidence. The eight views have 1,949
+2. First audit the separate geographic-v2 HRRR/GFS source certificates and
+   qualify complete-day 05:00 candidate trajectories before choosing the rolling
+   experiment's inputs. Geographic v2 retains recorded GRIB/index Last-Modified
+   times; the NO-GO from the eight V6-derived views must not be generalized to
+   that collection. The assumption-conditioned rolling draft is deferred and
+   unexecuted. The eight V6 views have 1,949
    exact 05:00 decisions, but every forecast uses assumed availability and
    1,722 selected HRRR runs end before the last local hour. Strict causal
    baseline readiness is NO-GO. A separately predeclared conditional engineering
@@ -538,6 +542,40 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-06 — Geographic-v2 timestamp evidence takes priority
+
+- Status: **SOURCE QUALIFICATION STARTED; MODEL DRAFT DEFERRED**
+- Correction: the source-readiness audit correctly identified assumed timing
+  in V6 views, but did not inspect geographic rich native v2's separately
+  recorded source certificates. Its NOAA collector retains GRIB/index
+  Last-Modified, ETags, payload hashes, and complete-day trajectories. A mirrored
+  KLAX GFS example has 2025-08-31 source timestamps and a 2026-07-29 retrieval
+  timestamp, demonstrating these fields are distinct recorded evidence.
+- Scope: one exact 20260730T072558Z geographic-v2 mirrored attempt; verify its
+  manifest and local source evidence, qualify the eight research stations at
+  05:00 using recorded source availability plus 15 minutes. Preserve its global
+  dataset_complete=false and 5/48,480 incomplete-job residue.
+- Handoff loop: Luna Max implements and executes the frozen source task; lead
+  waits, audits, fixes local errors, and integrates the result before reporting.
+- Next action: finish `geographic_v2_timestamp_readiness_v1/TASK.md`; do not run
+  the deferred three-family model draft or silently replace V6 data.
+
+### 2026-09-06 — Rolling versus expanding daily ridge draft deferred
+
+- Status: **DRAFT ONLY — DEFERRED BEFORE COMMIT/IMPLEMENTATION/TEST RESULTS**
+- Scope: same three exact 05:00 HRRR/GFS/GEFS predictors and eight existing
+  pinned station views; 120-calendar-day versus expanding direct ridge fits;
+  test dates 2026-02-15 through 2026-06-29 with 30-day calibration and two
+  separate two-day embargoes. Primary: equal-station analytic logistic CRPS
+  difference; common seven-calendar-day block bootstrap and frozen advance gate.
+- Decision: the proposed conditional comparison is deferred while separately
+  collected geographic-v2 timing evidence is audited. No results were generated.
+- Handoff: one Luna Max worker implements, tests, commits/pushes before scoring,
+  executes, and separately commits results. Lead waits, independently audits,
+  repairs local errors, and reports only after integration and remote checks.
+- Next action: complete that handoff/audit loop without changing the frozen design.
+- Evidence: `reports/research/rolling_daily_high_adaptation_v1/PREDECLARATION.md`.
 
 ### 2026-09-06 — Full-history ACIS collection completed and audited
 

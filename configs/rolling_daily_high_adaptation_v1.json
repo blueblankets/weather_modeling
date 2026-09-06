@@ -1,0 +1,40 @@
+{
+  "experiment_id": "rolling_daily_high_adaptation_v1",
+  "status": "DRAFT_DEFERRED_PENDING_GEOGRAPHIC_V2_SOURCE_REVIEW",
+  "claim_scope": "assumption_conditioned_retrospective_weather_engineering_only",
+  "view_config": {
+    "path": "configs/intraday_probability_model_v5_operator_residual.json",
+    "sha256": "ea9bee894cb4e7a64933b82833e95918fc51e38b8d6fcc73128577896cd42c44"
+  },
+  "source_lineage": {
+    "path": "reports/research/causal_rolling_source_readiness_v1/selected_source_lineage.csv.gz",
+    "sha256": "6c89c04fba924e927aabffd673e37578ef04304b8edef036975debb7b5a688dc"
+  },
+  "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+  "date_start": "2025-09-01",
+  "date_end": "2026-06-29",
+  "decision_time_local": "05:00:00",
+  "test_start": "2026-02-15",
+  "test_end": "2026-06-29",
+  "features": ["hrrr_remaining_max_f", "gfs_remaining_max_f", "gefs_mean_max_f"],
+  "models": ["expanding", "rolling_120", "operator"],
+  "expected_source_complete_decisions": 1945,
+  "split": {
+    "calibration_days": 30,
+    "embargo_days_before_test": 2,
+    "embargo_days_before_calibration": 2,
+    "rolling_calendar_days": 120,
+    "minimum_train_rows": 60,
+    "minimum_calibration_rows": 15
+  },
+  "ridge_alphas": [0.1, 1.0, 10.0, 100.0, 1000.0],
+  "logistic_scales_f": {"start": 0.25, "stop": 8.0, "step": 0.25},
+  "bootstrap": {"replicates": 10000, "seed": 20260906, "calendar_block_days": 7},
+  "gate": {
+    "minimum_test_dates_per_station": 30,
+    "pooled_crps_difference_ci_upper_below": 0.0,
+    "minimum_station_crps_improvements": 6,
+    "no_station_crps_ci_entirely_above_zero": true
+  },
+  "output_directory": "reports/research/rolling_daily_high_adaptation_v1"
+}

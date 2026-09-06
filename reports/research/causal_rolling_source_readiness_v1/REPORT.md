@@ -1,5 +1,14 @@
 # Rolling daily-high source readiness V1
 
+Correction of scope, 2026-09-06: this audit inspected only the V6-derived
+training inputs. Geographic rich native v2 is a separate HRRR/GFS collection
+with recorded NOAA GRIB/index Last-Modified times, ETags, and complete-day
+trajectories. Actual mirrored rows retain historical source timestamps distinct
+from their later retrieval times. The NO-GO below must not be generalized to
+that collection or to the whole project. Before proceeding with the proposed
+assumption-conditioned experiment, audit and qualify those source certificates
+under `geographic_v2_timestamp_readiness_v1/TASK.md`.
+
 The existing eight-station views support a bounded, assumption-conditioned
 engineering comparison. They do **not** support a claim that the selected
 forecasts were demonstrably available at 05:00 local. The strict historical

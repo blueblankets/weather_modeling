@@ -13,11 +13,13 @@ and test probabilities are immutable. Only the logistic scale may change.
 ## Method frozen before execution
 
 For each existing station/fold, reconstruct V5 locations from the already
-frozen fold model. Fit a log-linear scale model on training rows only by
-minimizing dense CRPS with each training date receiving equal total weight.
-Select one of four L2 penalties on calibration dates, with the larger penalty
-winning exact ties. The fixed comparator is the parent V5 probability forecast
-with its already selected station/fold scale.
+frozen fold model. Fit a ridge model on training rows only to predict
+`log(abs(label - frozen V5 location) + 0.5)`, with each training date receiving
+equal total weight. Jointly select one of four L2 penalties and a multiplicative
+scale factor from 0.50 through 2.00 in 0.05 steps on calibration-date dense
+CRPS. The larger penalty and then smaller multiplier win exact ties. The fixed
+comparator is the parent V5 probability forecast with its already selected
+station/fold scale.
 
 The six width signals are:
 
@@ -31,6 +33,11 @@ The six width signals are:
 Missing values use training-fold medians. Scaling uses training-fold statistics.
 The resulting scale is clipped to 0.75–12.0°F. There is no post-result feature,
 penalty, optimizer, or scale-range adjustment.
+
+The log-error ridge formulation replaced a computationally wasteful direct-
+CRPS gradient draft before any model output was run or inspected. It retains
+the same six signals and gate while making the calculation closed-form and
+reproducible.
 
 ## Gate
 

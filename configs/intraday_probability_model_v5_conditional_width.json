@@ -35,16 +35,12 @@
       "source_missing_count": "sum(is_missing_hrrr,is_missing_hrrr_supp,is_missing_gfs,is_missing_gefs)",
       "abs_v5_residual_correction_f": "absolute_frozen_parent_v5_ridge_correction_before_absorbing_floor"
     },
-    "fit_objective": "training_date_weighted_dense_CRPS_plus_l2_on_nonintercept_coefficients",
+    "fit_target": "log(abs(weather_proxy_f-frozen_v5_location_f)+0.5)",
+    "fit_objective": "training_date_weighted_ridge_squared_error_on_log_absolute_location_error",
     "training_only_preprocessing": "median_imputation_then_mean_and_population_standard_deviation",
-    "initial_scale": "training_only_best_constant_grid_scale",
-    "optimization": {
-      "gradient_steps": 1200,
-      "learning_rate": 0.02,
-      "gradient_norm_clip": 5.0
-    },
     "l2_candidates": [0.01, 0.1, 1.0, 10.0],
-    "selection": "minimum_calibration_date_weighted_CRPS_then_largest_l2",
+    "calibration_multiplier_grid": {"start": 0.5, "end": 2.0, "step": 0.05},
+    "selection": "joint_minimum_calibration_date_weighted_CRPS_over_l2_and_multiplier_then_largest_l2_then_smallest_multiplier",
     "minimum_scale_f": 0.75,
     "maximum_scale_f": 12.0
   },

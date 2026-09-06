@@ -525,8 +525,8 @@ Add a dated entry below whenever a meaningful step changes state.
 - Candidate: date-weighted log-linear logistic scale using local-time progress,
   remaining headroom, GEFS spread, model disagreement, source missingness, and
   absolute frozen V5 correction
-- Selection: training-only preprocessing and fitting; four L2 choices selected
-  only on calibration dates
+- Selection: training-only log-absolute-error ridge fitting; four L2 choices
+  and one multiplicative scale grid selected only on calibration-date CRPS
 - Gate: favorable pooled interval, at least six station point improvements, no
   clearly adverse station, and favorable point estimate after removing any one
   station

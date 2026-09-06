@@ -290,7 +290,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V5 RETROSPECTIVE ENGINEERING GATE PASS; CONFIRMATION REQUIRED**
+Status: **V5 RETROSPECTIVE ENGINEERING GATE PASS; CONDITIONAL WIDTH PREDECLARED**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -349,6 +349,9 @@ Status: **V5 RETROSPECTIVE ENGINEERING GATE PASS; CONFIRMATION REQUIRED**
   CRPS by 0.3390 F versus the strong operator-aware probabilistic baseline,
   with 95% interval [-0.3730, -0.3057]. All eight station point estimates
   improve; seven station intervals are wholly favorable.
+- [x] Freeze the V5 conditional-width experiment before execution. It keeps
+  every parent V5 location fixed, fits only six causal width features, and adds
+  an all-station leave-one-out influence requirement to the advancement gate.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -513,6 +516,22 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — V5 conditional-width extension frozen before execution
+
+- Status: **PREDECLARED — NOT YET RUN**
+- Scope: the same parent V5 folds and rows; parent locations and fixed-width
+  probabilities are immutable
+- Candidate: date-weighted log-linear logistic scale using local-time progress,
+  remaining headroom, GEFS spread, model disagreement, source missingness, and
+  absolute frozen V5 correction
+- Selection: training-only preprocessing and fitting; four L2 choices selected
+  only on calibration dates
+- Gate: favorable pooled interval, at least six station point improvements, no
+  clearly adverse station, and favorable point estimate after removing any one
+  station
+- Evidence:
+  `reports/research/intraday_probability_model_v5_conditional_width/PREDECLARATION.md`
 
 ### 2026-09-05 — Exact-payout sensitivity leaves V5 pooled result unchanged
 

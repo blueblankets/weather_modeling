@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "model_id": "intraday_probability_model_v5_conditional_width",
+  "status": "PREDECLARED_BEFORE_EXECUTION",
+  "parent_v5": {
+    "config_path": "configs/intraday_probability_model_v5_operator_residual.json",
+    "config_sha256": "ea9bee894cb4e7a64933b82833e95918fc51e38b8d6fcc73128577896cd42c44",
+    "manifest_path": "reports/research/intraday_probability_model_v5_operator_residual/model_manifest.json",
+    "manifest_sha256": "31ff345352b4b6fa86d188b60d08840658b5133705b9cd80475ed27a49fe51c2",
+    "folds_path": "reports/research/intraday_probability_model_v5_operator_residual/folds.json",
+    "folds_sha256": "1143672c80fe21b47b5d6504dbf2a98bcbdf90f700aa651e8ea039649da526e5",
+    "predictions_path": "reports/research/intraday_probability_model_v5_operator_residual/predictions.csv.gz",
+    "predictions_bytes": 11116426,
+    "predictions_sha256": "a2d2a9ab5fc3f9cea681508225f21270d857a640d265a592f642b72f710d6f95"
+  },
+  "frozen_location": {
+    "definition": "parent_v5_location_f_byte_reconstructed_from_parent_fold_models",
+    "test_requirement": "conditional_width_and_fixed_width_use_identical_frozen_v5_location",
+    "refit_or_retune_location": false
+  },
+  "conditional_width": {
+    "family": "logistic_survival_with_row_specific_positive_scale",
+    "scale_formula": "clip(exp(intercept+standardized_features_times_coefficients),0.75,12.0)",
+    "features": [
+      "decision_progress_fraction",
+      "remaining_headroom_f",
+      "gefs_std_max_f",
+      "model_disagreement_std_f",
+      "source_missing_count",
+      "abs_v5_residual_correction_f"
+    ],
+    "feature_definitions": {
+      "decision_progress_fraction": "local_minutes_since_0500_divided_by_840",
+      "remaining_headroom_f": "max(0,consensus_remaining_max_f-max_temp_so_far_f)",
+      "source_missing_count": "sum(is_missing_hrrr,is_missing_hrrr_supp,is_missing_gfs,is_missing_gefs)",
+      "abs_v5_residual_correction_f": "absolute_frozen_parent_v5_ridge_correction_before_absorbing_floor"
+    },
+    "fit_objective": "training_date_weighted_dense_CRPS_plus_l2_on_nonintercept_coefficients",
+    "training_only_preprocessing": "median_imputation_then_mean_and_population_standard_deviation",
+    "initial_scale": "training_only_best_constant_grid_scale",
+    "optimization": {
+      "gradient_steps": 1200,
+      "learning_rate": 0.02,
+      "gradient_norm_clip": 5.0
+    },
+    "l2_candidates": [0.01, 0.1, 1.0, 10.0],
+    "selection": "minimum_calibration_date_weighted_CRPS_then_largest_l2",
+    "minimum_scale_f": 0.75,
+    "maximum_scale_f": 12.0
+  },
+  "fixed_width_comparator": {
+    "location": "identical_frozen_parent_v5_location",
+    "scale": "parent_v5_station_fold_calibration_selected_fixed_scale",
+    "probabilities": "parent_v5_frozen_probabilities"
+  },
+  "evaluation": {
+    "threshold_grid": {"start_f": 40, "end_f": 110, "step_f": 1},
+    "primary_score": "decision_CRPS_then_mean_within_station_date_then_equal_weight_across_stations",
+    "primary_difference": "conditional_width_minus_parent_v5_fixed_width",
+    "bootstrap": {"resamples": 10000, "seed": 20260906, "unit": "event_date_stratified_by_station"},
+    "advance_gate": {
+      "pooled_difference_95pct_ci_upper_below_zero": true,
+      "minimum_station_point_improvements": 6,
+      "no_station_95pct_ci_entirely_above_zero": true,
+      "every_leave_one_station_out_point_difference_below_zero": true
+    },
+    "required_diagnostics": [
+      "station_results",
+      "leave_one_station_out_influence",
+      "early_mid_late_local_time_bands",
+      "conditional_scale_quantiles",
+      "50_and_90_percent_interval_coverage"
+    ]
+  },
+  "scope_guardrails": {
+    "weather_only_fit_and_tuning": true,
+    "no_market_prices_or_payouts": true,
+    "no_pnl_or_strategy": true,
+    "parent_location_frozen": true,
+    "existing_window_is_not_untouched": true,
+    "pass_retains_engineering_candidate_status_only": true
+  },
+  "outputs": {
+    "directory": "reports/research/intraday_probability_model_v5_conditional_width",
+    "predictions": "predictions.csv.gz",
+    "folds": "folds.json",
+    "metrics": "metrics.json",
+    "manifest": "model_manifest.json",
+    "validation": "validation.json"
+  },
+  "claim_scope": "retrospective_conditional_width_engineering_gate_no_market_edge_or_profitability_claim"
+}

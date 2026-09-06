@@ -52,6 +52,11 @@ def test_central_coverage_responds_to_scale() -> None:
     assert MODULE.central_coverage(labels, locations, np.asarray([3.0, 3.0]), 0.5) == 1.0
 
 
+def test_numpy_gate_counts_are_castable_to_canonical_json() -> None:
+    count = int(sum(np.mean(values) < 0 for values in [[-1.0], [1.0], [-0.5]]))
+    assert MODULE.canonical({"station_point_improvements": count}) == b'{"station_point_improvements":2}\n'
+
+
 @pytest.mark.parametrize("value", ["0|0.5|1", "1|nan|0", "1.2|0.5|0"])
 def test_parent_probability_parser_fails_closed(value: str) -> None:
     with pytest.raises(MODULE.ConditionalWidthError):

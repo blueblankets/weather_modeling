@@ -437,7 +437,7 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         station: float(np.mean([np.mean(station_daily[other]) for other in sorted_stations if other != station]))
         for station in sorted_stations
     }
-    improvements = sum(np.mean(values) < 0 for values in station_daily.values())
+    improvements = int(sum(np.mean(values) < 0 for values in station_daily.values()))
     no_adverse = all(result["date_bootstrap_95pct_ci"][0] <= 0 for result in station_results.values())
     gate = config["evaluation"]["advance_gate"]
     passes = (

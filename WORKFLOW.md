@@ -497,13 +497,18 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Run and validate the frozen full-history daily-outcome collection, then
+1. Finish and validate the frozen full-history daily-outcome collection, then
    expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
-2. Rebuild the rolling multi-model daily prior from exact V6 issue-time and
-   availability-bound inputs. Test it as both a standalone comparator and a
-   frozen V5 location feature; do not use the old Open-Meteo archive artifact
-   as production evidence.
+2. In parallel with outcome expansion, freeze the daily forecast input contract
+   and audit historical availability evidence. The eight views have 1,949
+   exact 05:00 decisions, but every forecast uses assumed availability and
+   1,722 selected HRRR runs end before the last local hour. Strict causal
+   baseline readiness is NO-GO. A separately predeclared conditional engineering
+   comparison may use the bounded window with these limitations explicit.
+   Hold HRRR/GFS/GEFS families constant for expanding versus 120-calendar-day
+   fits before architecture/prior ablations; never use the old target-date
+   archive as causal evidence. See `causal_rolling_source_readiness_v1/REPORT.md`.
 3. Confirm the frozen V5 location plus conditional-width candidate on later or
    otherwise locked dates, including explicit KPHX and KMSY reporting.
 4. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
@@ -531,6 +536,26 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-06 — Exact 05:00 rolling-source audit completed
+
+- Status: **INTEGRITY PASS; STRICT HISTORICAL AVAILABILITY NO-GO**
+- Scope: eight pinned QC views and their bound panels/forecast assemblies;
+  11,925,376 forecast rows, 1,949 retained 05:00 station-dates, and 467 excluded
+  05:00 states. All three temperature families are present on 1,945 dates.
+- Result: all 7,788 selected nonmissing family/decision records meet assumed
+  availability cutoffs, but none certifies historical publication timing.
+  Eight family selections are explicitly missing. Selected HRRR horizons end
+  before the final local hour on 1,722 decisions. No model results calculated.
+- Verification: source byte pins and exact panel/view feature joins pass;
+  six focused tests and Ruff pass; independent ledger aggregation reproduces
+  coverage, timing counts, and horizon counts.
+- Interpretation: source-bound conditional engineering is feasible without
+  waiting for full-history labels; strict causal claims require more timing
+  evidence. Record forecast horizons explicitly before daily-high modeling.
+- Next action: freeze the daily input contract and assess publication evidence;
+  finish the independently delegated frozen outcome collection separately.
+- Evidence: `reports/research/causal_rolling_source_readiness_v1/REPORT.md`.
 
 ### 2026-09-06 — Rolling-baseline source readiness and outcome collection
 

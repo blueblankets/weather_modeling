@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "collection_id": "intraday_daily_outcomes_full_history_v1",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "source": {
+    "url": "https://data.rcc-acis.org/StnData",
+    "station_identifier": "exact_icao_type_5",
+    "element": {"name": "maxt", "interval": "dly"},
+    "role": "non_authoritative_weather_training_proxy"
+  },
+  "date_start": "2018-07-01",
+  "date_end": "2026-06-30",
+  "expected_dates_per_station": 2922,
+  "chunking": "calendar_year_intersections",
+  "expected_chunk_count_per_station": 9,
+  "station_catalog": {
+    "path": "configs/geographic_rich_native_transfer_v1.json",
+    "sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c"
+  },
+  "stations": [
+    "KATL", "KAUS", "KBOS", "KDCA", "KDEN", "KDFW", "KHOU",
+    "KLAS", "KLAX", "KMDW", "KMIA", "KMSP", "KMSY", "KNYC",
+    "KOKC", "KPHL", "KPHX", "KSAT", "KSEA", "KSFO"
+  ],
+  "expected_station_count": 20,
+  "expected_station_dates": 58440,
+  "missing_policy": {
+    "accepted_tokens": ["M", ""],
+    "preserve_missing": true,
+    "impute": false,
+    "unreturned_dates": "explicit_missing_not_returned"
+  },
+  "identity_policy": {
+    "verify_exact_icao_sid": true,
+    "coordinate_tolerance_degrees": 0.15,
+    "raw_responses_content_addressed": true,
+    "append_only_evidence": true,
+    "resume_only_after_raw_revalidation": true,
+    "station_substitution_allowed": false,
+    "conflicting_duplicate_dates_allowed": false
+  },
+  "output_directory": "data/external/intraday_daily_outcomes_full_history_v1",
+  "claim_scope": "full_history_weather_proxy_collection_no_kalshi_settlement_or_model_claim"
+}

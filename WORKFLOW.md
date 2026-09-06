@@ -519,6 +519,21 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-09-05 — Full-history daily outcome collection frozen
+
+- Status: **PREDECLARED — COLLECTION NOT YET RUN**
+- Scope: 20 stations, 2018-07-01 through 2026-06-30, 58,440 station-dates
+- Collection shape: 180 resumable station-year ACIS requests with exact ICAO,
+  coordinate, raw-byte, and request-body identity checks
+- Missingness: missing and unreturned values remain explicit; no observation,
+  neighboring-date, or cross-station imputation
+- Guardrail: ACIS remains a non-authoritative weather proxy and cannot replace
+  exact Kalshi payout or revision/as-of-pinned NWS CLI labels
+- Next action: implement, test, and run the frozen collection, then validate its
+  raw evidence and coverage before panel construction
+- Evidence:
+  `reports/research/intraday_daily_outcomes_full_history_v1/COLLECTION_PLAN.md`
+
 ### 2026-09-05 — Conditional uncertainty width clears its frozen gate
 
 - Status: **PASS — ENGINEERING CANDIDATE, NOT PROMOTED**

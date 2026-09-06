@@ -1580,7 +1580,10 @@ def load_v6_joins(
         for row in reader:
             if row.get("station") in TARGET_STATIONS:
                 records.append({key: str(value or "") for key, value in row.items()})
-    retained = [row for row in records if row.get("timing_status") != "missing_selected_cycle"]
+    # Keep the eight explicit missing-cycle rows in the lineage join.  They are
+    # retained V6 decision records and explain why the family denominator is
+    # 1,949 while the nonempty cycle comparison denominator is 1,945.
+    retained = records
     by_decision: dict[tuple[str, str], list[dict[str, str]]] = {}
     for row in retained:
         by_decision.setdefault((row["station"], row["event_local_date"]), []).append(row)

@@ -75,3 +75,9 @@ def test_evidence_hash_detects_tampering(tmp_path: Path) -> None:
     path.write_text(path.read_text().replace('"value":1', '"value":2'))
     with pytest.raises(MODULE.FullHistoryOutcomeError, match="evidence hash"):
         MODULE.read_evidence(path)
+
+
+def test_station_accumulator_dependency_is_available() -> None:
+    grouped = MODULE.defaultdict(list)
+    grouped["KAAA"].append("2020-01-01")
+    assert grouped == {"KAAA": ["2020-01-01"]}

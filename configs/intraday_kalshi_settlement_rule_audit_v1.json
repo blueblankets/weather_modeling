@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "audit_id": "intraday_kalshi_settlement_rule_audit_v1",
+  "market_evidence": {
+    "path": "data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/market_candles/geographic_holdout_v2/geographic_holdout_v2_evidence.raw.jsonl",
+    "bytes": 108694257,
+    "sha256": "0c9e60a1cac83200e91f74fad58fb0c47bca45e80ffc23d9fc23d94919d717ae",
+    "manifest_path": "data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/market_candles/geographic_holdout_v2/geographic_holdout_v2_manifest.json",
+    "manifest_sha256": "65d49c2823cd1184d9c2b11e46a8a99b294736699cd587811733f83c617db59b"
+  },
+  "panel_index": {
+    "path": "reports/research/intraday_probability_observation_qc_v1/PANEL_REBUILD_INDEX_V1.json",
+    "sha256": "0c34687cd6d50060c47c442934117d1fe617d422a17346bebdea6d44edc1f07b"
+  },
+  "verified_revision_case": {
+    "path": "reports/research/intraday_kalshi_settlement_rule_audit_v1/KLAX_2026-01-04_CLI_TIMELINE_V1.json",
+    "sha256": "a577ce161d386eb92034f740701033dd185bd31b1ab9e0f79c81bce446b30cc2",
+    "case_id": "KLAX_2026-01-04_CLI_revision_timeline_v1"
+  },
+  "station_series": {
+    "KATL": "KXHIGHTATL",
+    "KAUS": "KXHIGHAUS",
+    "KBOS": "KXHIGHTBOS",
+    "KDEN": "KXHIGHDEN",
+    "KLAX": "KXHIGHLAX",
+    "KMSY": "KXHIGHTNOLA",
+    "KPHX": "KXHIGHTPHX",
+    "KSEA": "KXHIGHTSEA"
+  },
+  "required_product_phrase": "Climatological Report (Daily)",
+  "latest_revision_phrase": "Please use the latest version of the data for the desired date",
+  "output": "reports/research/intraday_kalshi_settlement_rule_audit_v1/AUDIT_V1.json",
+  "claim_scope": "captured_historical_contract_rule_and_proxy_label_audit_no_model_or_market_performance_claim"
+}

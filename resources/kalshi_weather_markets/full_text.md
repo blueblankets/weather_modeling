@@ -16,7 +16,7 @@ Three strike types, determined from the ticker name:
 | Ticker Pattern | Strike Type | Meaning | Example |
 |---|---|---|---|
 | `-B<num>` | Between | `floor <= actual <= cap` | `KXHIGHLAX-25MAR15-B60.5` → floor=60, cap=61 |
-| `-T<num>` with floor_strike | Greater | `actual >= threshold` | `KXHIGHLAX-25MAR15-T65` → floor=65, actual >= 65 wins |
+| `-T<num>` with floor_strike | Greater | `actual > threshold` | `KXHIGHLAX-25MAR15-T65` → floor=65, integer actual >= 66 wins |
 | `-T<num>` with cap_strike | Less | `actual < threshold` | `KXHIGHLAX-25MAR15-T58` → cap=58, actual < 58 wins |
 
 ### Bracket Width
@@ -27,29 +27,27 @@ Interior "between" buckets are 2 degrees F wide. The ticker encodes the midpoint
 
 The open-ended tails are:
 - `less` bucket: `< lowest_cap` (e.g., actual < 58)
-- `greater` bucket: `>= highest_floor` (e.g., actual >= 65)
+- `greater` bucket: `> highest_floor` (e.g., a floor of 65 covers integer actuals 66 and above)
 
 ### Settlement Rule: INCLUSIVE Upper Bound
 
 Empirically verified against Kalshi's `result` column (96.4% agreement, the remaining 3.6% are due to missing parsed ticker data on 9 rows):
 
 - **Between**: `floor_strike <= actual_temp <= cap_strike`  
-- **Greater**: `actual_temp >= floor_strike`
+- **Greater**: `actual_temp > floor_strike`
 - **Less**: `actual_temp < cap_strike`
 
 The inclusive upper bound for Between is critical. Using exclusive `< cap` (as some naive implementations do) misclassifies every event where actual_temp lands exactly on the cap boundary. In the existing codebase, this caused 148/423 events (35%) to have zero winners — a massive error.
 
-### Boundary Overlap Edge Case
+### Boundary Semantics Correction
 
-When actual_temp exactly equals a boundary value, both the `Between` bracket ending at that value AND an adjacent `Greater` bracket can both trigger simultaneously. Example:
-
-- Date 2025-02-09, actual_temp=66.0
-- `KXHIGHLAX-25FEB09-T66` → Greater: actual >= 66 → WINS
-- `KXHIGHLAX-25FEB09-B65.5` → Between: 65 <= actual <= 66 → WINS
-
-Kalshi's actual result column resolves this ambiguity, but stored floor_strike/cap_strike values will make both appear as winners. Any PnL calculation must either use the `result` column directly or implement Kalshi's exact settlement rule (which appears to give priority or use a slightly different boundary for greater/tail brackets).
-
-In practice, this overlap happens ~102/426 events (24%). For PnL that counts "bracket lost = win for NO buyer", you must use Kalshi's `result` column, not a reconstructed bracket_won function.
+An earlier analysis incorrectly treated Greater as inclusive and therefore
+manufactured overlapping winning brackets. Captured rule text says "greater
+than," and 6,912 captured settled market records reproduce their results with
+a strict floor. Between remains inclusive at both ends, so exactly one bracket
+wins for every settled event in the audited sample. Use Kalshi's recorded
+`result` when available; any reconstructed fallback must use the strict Greater
+condition.
 
 ### Price Sum Convention
 
@@ -57,7 +55,13 @@ The sum of all bracket mid-prices for a given event should equal approximately $
 
 ### Data Sources for Ground Truth
 
-The official settlement data comes from NWS/ACIS. ACIS API at `https://data.rcc-acis.org/StnData` provides daily max/min temperature with zero authentication, zero scraping.
+The captured contracts designate the corresponding NWS Climatological Report
+(Daily). ACIS is a useful research proxy, not a Kalshi settlement record and
+not necessarily the same NWS product revision. A verified KLAX case on
+2026-01-04 has Kalshi paying 63°F, an overnight CLILAX version reporting 63°F,
+and a later corrected CLILAX/ACIS value of 62°F. Historical payout evaluation
+must use Kalshi's captured expiration value/result; weather labels must pin an
+explicit NWS revision/as-of policy.
 
 Query format:
 ```
@@ -97,7 +101,7 @@ These don't always agree. About 378 rows have NaN actual_temp from the Kalshi so
 
 Approximately 9 rows per 3000 have NaN in the `strike_type` column. These rows still have valid bracket_tickers and Kalshi result data. They can be recovered by parsing the ticker name:
 - `-Bnn.n` → `between` with floor = floor(nn.n), cap = floor(nn.n) + 1
-- `-Tnn.n` → `greater` with floor = nn.n (if result=yes and actual >= num)
+- `-Tnn.n` → infer `greater` only when rule/result evidence implies actual > num; otherwise infer `less` from its cap field or rule text
 
 ## Liquidity and Trading
 

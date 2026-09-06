@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "case_id": "KLAX_2026-01-04_CLI_revision_timeline_v1",
+  "retrieved_date": "2026-09-05",
+  "source_archive": "Iowa Environmental Mesonet NWS text-product archive",
+  "claim_scope": "exact archived NWS product-version metadata and displayed daily maximum; not a claim that the archive controls Kalshi settlement",
+  "market_evidence": {
+    "event_ticker": "KXHIGHLAX-26JAN04",
+    "settlement_value_f": 63,
+    "winning_market_ticker": "KXHIGHLAX-26JAN04-B62.5",
+    "raw_evidence_sha256": "0c9e60a1cac83200e91f74fad58fb0c47bca45e80ffc23d9fc23d94919d717ae"
+  },
+  "acis_proxy": {
+    "settlement_max_temp_f": 62,
+    "source_sha256": "f19b9161b80271bdc66d62c4ab66d68419183bbda28c0a75c8ffbce197013379"
+  },
+  "archived_products": [
+    {
+      "archive_product_id": "202601050242-KLOX-CDUS46-CLILAX",
+      "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/202601050242-KLOX-CDUS46-CLILAX",
+      "raw_response_bytes": 4476,
+      "raw_response_sha256": "bf0b5a24c9f3c64ded1dfabdcafbe8c57db697b9bfb12187644c535c477f6720",
+      "wmo_header": "CDUS46 KLOX 050242",
+      "displayed_issue_time": "642 PM PST SUN JAN 04 2026",
+      "revision_marker": "VALID TODAY AS OF 0500 PM LOCAL TIME",
+      "maximum_f": 62,
+      "maximum_time": "2:26 PM"
+    },
+    {
+      "archive_product_id": "202601050929-KLOX-CDUS46-CLILAX",
+      "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/202601050929-KLOX-CDUS46-CLILAX",
+      "raw_response_bytes": 4435,
+      "raw_response_sha256": "e357533b1773ad08db1077a8f4b6723595f8553484d457f8a9ad66427471a724",
+      "wmo_header": "CDUS46 KLOX 050929",
+      "displayed_issue_time": "129 AM PST MON JAN 05 2026",
+      "revision_marker": null,
+      "maximum_f": 63,
+      "maximum_time": "2:10 PM"
+    },
+    {
+      "archive_product_id": "202601050929-KLOX-CDUS46-CLILAX-CCA",
+      "url": "https://mesonet.agron.iastate.edu/api/1/nwstext/202601050929-KLOX-CDUS46-CLILAX-CCA",
+      "raw_response_bytes": 4450,
+      "raw_response_sha256": "9b1cd1a4c7a13b77d11b6adf21fb402acd37ab92567cb5998af53b3adf5703fc",
+      "wmo_header": "CDUS46 KLOX 062142 CCA",
+      "wmo_transmission_time_utc": "2026-01-06T21:42:00Z",
+      "displayed_original_issue_time": "129 AM PST MON JAN 05 2026",
+      "revision_marker": "CORRECTED",
+      "maximum_f": 62,
+      "maximum_time": "2:26 PM"
+    }
+  ],
+  "finding": "The overnight uncorrected CLILAX product reported 63 F and agrees with Kalshi's payout. A later CCA transmission changed the maximum to 62 F and agrees with ACIS. The captured Kalshi secondary rule calls its value official and final but does not state how post-settlement NWS corrections are handled.",
+  "policy": {
+    "weather_target": "Use a revision-pinned NWS CLI value with an explicit as-of policy; do not silently mix versions.",
+    "market_payout_target": "Use Kalshi's captured expiration value/result when evaluating a historical contract.",
+    "forbidden_substitution": "Do not overwrite a historical Kalshi payout with a later NWS correction or use ACIS as if it were a Kalshi settlement record."
+  }
+}

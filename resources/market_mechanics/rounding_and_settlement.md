@@ -8,7 +8,7 @@ The official NWS daily high temperature is reported as a whole integer in degree
 ### Strike Types
 1. **Less** (`T<num>` with cap_strike): The bracket resolves YES if `actual_temp < cap_strike`. Examples: `< 58`, `< 60`
 2. **Between** (`B<num>` with floor_strike + cap_strike): The bracket resolves YES if `floor_strike <= actual_temp <= cap_strike`. Examples: [62, 63], [64, 65]
-3. **Greater** (`T<num>` with floor_strike): The bracket resolves YES if `actual_temp >= floor_strike`. Examples: `>= 65`, `>= 67`
+3. **Greater** (`T<num>` with floor_strike): The bracket resolves YES if `actual_temp > floor_strike`. For integer temperatures, a `T68` greater contract starts at 69°F.
 
 ### Inclusive Upper Bound (Critical)
 The Between bracket uses an INCLUSIVE upper bound. This means:
@@ -20,15 +20,13 @@ Between[60, 61]: actual_temp=62 → LOSES
 
 This is NOT the more common `[low, high)` half-open interval found in many programming contexts. Using `[low, high)` as in the existing repository's original code will misclassify all events where the actual temperature equals the cap_strike.
 
-### Boundary Overlap
-Because Between uses `<= cap` and Greater uses `>= floor`, the following scenario occurs when actual_temp equals exactly the boundary:
-
-| Date | Ticker | Type | Range | Actual | Result |
-|---|---|---|---|---|---|
-| 2025-02-09 | T66 | Greater | >= 66 | 66 | YES |
-| 2025-02-09 | B65.5 | Between | [65, 66] | 66 | YES |
-
-Both brackets resolve YES. Kalshi's system handles this correctly, but any reconstructed bracket_won logic using `[floor <= value <= cap]` for Between will also show both winning. For PnL simulation, always use Kalshi's `result` column when available.
+### No Boundary Overlap
+Between uses an inclusive cap while Greater uses a strict floor. Therefore an
+integer settlement can win exactly one bracket: `B67.5` covers 67-68°F and a
+`T68` greater contract covers 69°F and above. Captured settled events confirm
+this rule. For PnL simulation, use Kalshi's recorded `result` whenever it is
+available and treat reconstructed conditions as an independently checked
+fallback only.
 
 ### NaN strike_type Recovery
 About 9 rows per 3000 have NaN in the `strike_type` column but still have valid bracket_tickers and result data. Recovery rules:

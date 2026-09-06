@@ -275,6 +275,11 @@ Next work:
   mean absolute difference is 0.526 F and mean signed difference is +0.418 F.
   Eight isolated raw Page-2 spikes are now handled by the validated causal
   feature guard without altering source bytes.
+- [x] Audit 6,912 captured Kalshi contract records across eight series against
+  their exact rules and the bound ACIS proxy. All bracket results reproduce
+  with strict Greater semantics, but one of 1,132 comparable events proves
+  ACIS is not an exact payout-label substitute: KLAX 2026-01-04 paid 63 F
+  before a later CLILAX correction/ACIS value of 62 F.
 
 Exit gate: full-history, causal, deterministic feature panel with coverage and
 independent validation.
@@ -360,6 +365,8 @@ performance after multiple-comparison control.
   day coverage and raw-spike diagnostics; preserve ACIS as a proxy rather than
   silently equating the operators.
 - [ ] Probabilistic official-observation operator.
+- [x] Separate the revision-pinned NWS weather target from the immutable Kalshi
+  payout target; never replace a historical payout with a later correction.
 - [ ] Recent one-minute boundary crossings and five-minute average crossing
   probability.
 - [ ] Absorbing-state enforcement when a daily-high threshold is definitively
@@ -462,9 +469,10 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Bind each historical Kalshi contract to its captured settlement rules and
-   verify the exact daily observation product and revision policy. Keep ACIS
-   explicitly marked as a proxy until this passes.
+1. Build a dual-target label layer: exact captured Kalshi expiration values for
+   payout evaluation and revision/as-of-pinned NWS CLI values for weather
+   training. Keep ACIS explicitly marked as a proxy; do not synthesize missing
+   market payouts.
 2. Predeclare the next compact weather candidate against the stronger
    operator-aware baseline, reserving untouched stations or later dates.
 3. Expand the accepted observation/label/panel construction to full history;
@@ -491,6 +499,32 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — Exact settlement rules and label-version audit
+
+- Status: **NO-GO FOR ACIS AS AN EXACT PAYOUT LABEL**
+- Scope: 6,912 captured market records, 1,152 station-date events, eight
+  high-temperature series, corrected eight-station ACIS proxy labels, and the
+  archived CLILAX revision timeline for 2026-01-04
+- Result: all recorded market outcomes reproduce under Less `< cap`, Between
+  `floor <= T <= cap`, and Greater `> floor`; every settled event has one
+  winner. Of 1,132 market/ACIS comparisons, 1,131 match and one does not.
+- Revision finding: KLAX 2026-01-04 paid 63 F, matching the overnight CLILAX;
+  a later corrected CLILAX transmission and ACIS report 62 F. The three exact
+  archive responses are bound by product ID, byte count, and SHA-256.
+- Rule coverage: all eight primary rules uniquely name the daily climate
+  product and settlement location. Five series also capture explicit CLI/WFO
+  links and latest-version wording; KAUS, KDEN, and KLAX do not, so revision
+  policy is not silently copied between series.
+- Verification: the end-to-end audit returns
+  `NO_GO_PROXY_LABEL_MISMATCH`; 8 focused parsing/boundary tests pass; all
+  6,912 nested market hashes and outcomes validate; `git diff --check` passes
+- Correction: replaced the repository's obsolete inclusive-Greater/overlap
+  description with the captured strict-Greater rule.
+- Next action: materialize the dual-target label layer, then predeclare V5 with
+  the operator-aware center as its mandatory base predictor.
+- Evidence:
+  `reports/research/intraday_kalshi_settlement_rule_audit_v1/REPORT.md`
 
 ### 2026-09-05 — Observation-QC V4 benchmark rerun
 

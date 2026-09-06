@@ -482,10 +482,10 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Run the post-freeze V5 label-sensitivity diagnostic on exact captured Kalshi
-   payouts, without refitting or tuning the weather model.
-2. Predeclare and test the conditional-width extension now that the V5 location
+1. Predeclare and test the conditional-width extension now that the V5 location
    residual has cleared its gate.
+2. Run explicit KPHX influence and captured-subset/KMSY robustness diagnostics
+   without changing the frozen V5 candidate.
 3. Expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
 4. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
@@ -513,6 +513,24 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — Exact-payout sensitivity leaves V5 pooled result unchanged
+
+- Status: **NO OBSERVED LABEL EFFECT — NARROW CAPTURED SUBSET CLAIM**
+- Scope: 41,299 frozen V5 decisions on 778 station-dates with exact captured
+  Kalshi payouts; 93.1% of all held-out V5 decisions
+- Result: every exact payout in the represented held-out subset equals its ACIS
+  proxy, so the label-choice effect is exactly 0.00000 F; V5 still improves
+  pooled equal-station CRPS by 0.30339 F with interval [-0.34346, -0.26215]
+- Important limit: the known KLAX 2026-01-04 revision mismatch predates V5's
+  held-out period, so this is not evidence that revisions are irrelevant
+- Selection warning: KMSY is adverse by 0.06630 F on its 49 captured dates even
+  though its full held-out point estimate is favorable; this is a capture-date
+  composition effect, not a payout-label effect
+- Guardrails: frozen probabilities only; no refit, recalibration, payout
+  imputation, threshold selection, or market prices
+- Evidence:
+  `reports/research/intraday_probability_model_v5_payout_sensitivity/REPORT.md`
 
 ### 2026-09-05 — V5 clears the strong retrospective weather gate
 

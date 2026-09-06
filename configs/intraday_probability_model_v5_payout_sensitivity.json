@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagnostic_id": "intraday_probability_model_v5_exact_payout_sensitivity_v1",
+  "status": "POST_FREEZE_EVALUATION_ONLY",
+  "model": {
+    "config_path": "configs/intraday_probability_model_v5_operator_residual.json",
+    "config_sha256": "ea9bee894cb4e7a64933b82833e95918fc51e38b8d6fcc73128577896cd42c44",
+    "manifest_path": "reports/research/intraday_probability_model_v5_operator_residual/model_manifest.json",
+    "manifest_sha256": "31ff345352b4b6fa86d188b60d08840658b5133705b9cd80475ed27a49fe51c2",
+    "predictions_path": "reports/research/intraday_probability_model_v5_operator_residual/predictions.csv.gz",
+    "predictions_bytes": 11116426,
+    "predictions_sha256": "a2d2a9ab5fc3f9cea681508225f21270d857a640d265a592f642b72f710d6f95"
+  },
+  "dual_target_layer": {
+    "data_path": "data/processed/intraday_dual_target_labels_v1/dual_target_labels_2025-09-01_2026-06-30.csv.gz",
+    "data_bytes": 72279,
+    "data_sha256": "950fbfa73a78a5dec440f64b656ad8c06de5087bbaac7270fb0cacb57ee2af08",
+    "manifest_path": "reports/research/intraday_dual_target_labels_v1/MANIFEST_V1.json",
+    "manifest_sha256": "dc572da727c12e61fc2cd6eb1357a92d47333eb146fec20257d600f4759ae6e4",
+    "validation_path": "reports/research/intraday_dual_target_labels_v1/VALIDATION_V1.json",
+    "validation_sha256": "7f366114b934d31aa05102532cf63a7e618a773ffb54fe66ce0d4de72719e77b"
+  },
+  "evaluation": {
+    "eligible_rows": "frozen_v5_prediction_rows_with_market_payout_exact_equal_to_one",
+    "comparison": "v5_minus_operator_crps_on_identical_eligible_rows",
+    "aggregation": "mean_within_station_date_then_equal_weight_across_stations",
+    "threshold_grid": {"start_f": 40, "end_f": 110, "step_f": 1},
+    "bootstrap": {"resamples": 10000, "seed": 20260905, "unit": "event_date_stratified_by_station"},
+    "prohibitions": [
+      "no_refit",
+      "no_recalibration",
+      "no_threshold_or_feature_selection",
+      "no_missing_payout_imputation",
+      "no_market_price_use"
+    ]
+  },
+  "output_path": "reports/research/intraday_probability_model_v5_payout_sensitivity/metrics.json",
+  "claim_scope": "post_freeze_label_sensitivity_on_captured_exact_payout_subset_only"
+}

@@ -532,6 +532,24 @@ Add a dated entry below whenever a meaningful step changes state.
 
 ## Progress Log
 
+### 2026-09-06 — Rolling-baseline source readiness and outcome collection
+
+- Status: **STARTED — SOURCE AUDIT BEFORE MODEL PREDECLARATION**
+- Starting checkout: clean `main` at `be9c396`; live remote confirms the same
+  commit. No prior full-history ACIS output directory exists locally.
+- Scope: assess the eight existing QC training views at exactly 05:00 local,
+  tracing forecast run and availability identity through their bound panels;
+  independently execute the already frozen 20-station ACIS collection.
+- Decision: source readiness precedes choosing the rolling-model experiment.
+  Existing panel manifests explicitly use assumed forecast availability, so
+  exact run identity alone must not be described as observed publication proof.
+  No model fitting, test scoring, or legacy archive substitution is authorized
+  by this source audit. Full-history outcomes need not block bounded readiness.
+- Next action: finish source/coverage audit and collect/validate the frozen
+  outcome surface; then specify the smallest defensible model comparison.
+- Continuation: one-time wakeup scheduled in this task for 2026-09-06 at
+  03:00 America/Chicago, resuming from the latest committed checkpoint.
+
 ### 2026-09-06 — V5 versus legacy rolling-ridge comparison
 
 - Status: **NUMERICAL LOSS; LEGACY COMPARATOR CAUSAL NO-GO**

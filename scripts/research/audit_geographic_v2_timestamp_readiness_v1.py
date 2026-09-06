@@ -426,13 +426,16 @@ def expected_key_map(
 
 def load_station_catalog(policy: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     catalog_path = ROOT / str(policy["station_catalog_source"])
-    observed = normalized_file_sha256(catalog_path)
+    try:
+        observed = normalized_file_sha256(catalog_path)
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AuditTrustError(f"station catalog cannot be read: {exc}") from exc
     expected = str(policy["station_catalog_source_normalized_sha256"])
     if observed != expected or observed != EXPECTED_CATALOG_NORMALIZED_SHA256:
         raise AuditTrustError(
             f"station catalog hash mismatch: expected={expected}, observed={observed}"
         )
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     result: dict[str, dict[str, Any]] = {}
     for station, details in sorted(catalog["stations"].items()):
         result[str(station)] = {
@@ -446,8 +449,11 @@ def load_station_catalog(policy: Mapping[str, Any]) -> dict[str, dict[str, Any]]
 
 
 def load_locked_policy(path: Path) -> tuple[dict[str, Any], dict[str, dict[str, Any]], dict[str, str]]:
-    raw_sha = file_sha256(path)
-    policy = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        raw_sha = file_sha256(path)
+        policy = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AuditTrustError(f"locked policy cannot be read: {exc}") from exc
     canonical_sha = object_sha256(policy)
     failures: list[str] = []
     if path.resolve() != DEFAULT_POLICY.resolve():
@@ -493,7 +499,10 @@ def source_manifest_inventory(source_dir: Path) -> tuple[dict[str, Any], dict[st
                 "reason": "manifest_sha256_mismatch",
             }
         )
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise AuditTrustError(f"source manifest is not valid JSON: {exc}") from exc
     listed = manifest.get("file_hashes_sha256")
     if not isinstance(listed, dict):
         raise AuditTrustError("source manifest lacks file_hashes_sha256")
@@ -533,9 +542,12 @@ def source_manifest_inventory(source_dir: Path) -> tuple[dict[str, Any], dict[st
                 "observed": manifest.get("dataset_complete"),
             }
         )
-    if int(manifest.get("jobs_complete", -1)) != 48475 or int(
-        manifest.get("jobs_total", -1)
-    ) != 48480:
+    try:
+        observed_jobs_complete = int(manifest.get("jobs_complete", -1))
+        observed_jobs_total = int(manifest.get("jobs_total", -1))
+    except (TypeError, ValueError):
+        observed_jobs_complete = observed_jobs_total = -1
+    if observed_jobs_complete != 48475 or observed_jobs_total != 48480:
         discrepancies.append(
             {
                 "reason": "global_job_totals_changed",
@@ -1566,20 +1578,33 @@ def load_v6_joins(
     v6_path: Path,
     selected_daily: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    observed_hash = file_sha256(v6_path)
+    try:
+        observed_hash = file_sha256(v6_path)
+    except OSError as exc:
+        raise AuditTrustError(f"V6 source-lineage file cannot be read: {exc}") from exc
     if observed_hash != EXPECTED_V6_LINEAGE_SHA256:
         raise AuditTrustError(
             f"V6 source-lineage gzip hash mismatch: expected={EXPECTED_V6_LINEAGE_SHA256}, observed={observed_hash}"
         )
     records: list[dict[str, str]] = []
-    with gzip.open(v6_path, "rt", encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle)
-        required = {"station", "event_local_date", "decision_time_utc", "model", "cycle_utc", "timing_status"}
-        if reader.fieldnames is None or not required.issubset(reader.fieldnames):
-            raise AuditTrustError("V6 source-lineage schema lacks required join columns")
-        for row in reader:
-            if row.get("station") in TARGET_STATIONS:
-                records.append({key: str(value or "") for key, value in row.items()})
+    try:
+        with gzip.open(v6_path, "rt", encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            required = {
+                "station",
+                "event_local_date",
+                "decision_time_utc",
+                "model",
+                "cycle_utc",
+                "timing_status",
+            }
+            if reader.fieldnames is None or not required.issubset(reader.fieldnames):
+                raise AuditTrustError("V6 source-lineage schema lacks required join columns")
+            for row in reader:
+                if row.get("station") in TARGET_STATIONS:
+                    records.append({key: str(value or "") for key, value in row.items()})
+    except (OSError, gzip.BadGzipFile, UnicodeError) as exc:
+        raise AuditTrustError(f"V6 source-lineage archive cannot be read: {exc}") from exc
     # Keep the eight explicit missing-cycle rows in the lineage join.  They are
     # retained V6 decision records and explain why the family denominator is
     # 1,949 while the nonempty cycle comparison denominator is 1,945.
@@ -1884,7 +1909,14 @@ def run_audit(
             "jobs_total": source_manifest["jobs_total"],
         },
         "input_hashes_sha256": {
-            key: value for key, value in input_hashes.items() if key != "source_manifest_file_count"
+            key: value
+            for key, value in input_hashes.items()
+            if key.endswith("_sha256")
+        },
+        "input_paths": {
+            "policy": input_hashes["policy_path"],
+            "source_attempt": rel_path(source_dir),
+            "v6_lineage": rel_path(v6_lineage_path),
         },
         "code": validation["code"],
         "outputs_sha256": final_output_hashes,
@@ -1907,6 +1939,14 @@ def run_audit(
 
 def _failure_outputs(report_dir: Path, message: str, context: Mapping[str, Any] | None = None) -> None:
     report_dir.mkdir(parents=True, exist_ok=True)
+    for name in (
+        "candidate_ledger.csv.gz",
+        "selected_daily_forecasts.csv.gz",
+        "selected_source_rows.csv.gz",
+        "manifest.json",
+        "HANDOFF.md",
+    ):
+        (report_dir / name).unlink(missing_ok=True)
     validation = {
         "audit_id": "geographic_v2_timestamp_readiness_v1",
         "verdict": "NO_GO_TRUST_INVARIANT_FAILURE",

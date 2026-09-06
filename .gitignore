@@ -38,6 +38,7 @@ reports/research/intraday_probability_model_v4_consensus/development_predictions
 reports/research/intraday_probability_model_v4_consensus/reserved_validation/reserved_predictions.csv.gz
 reports/research/intraday_probability_model_v4_consensus/reserved_observation_qc_v1/reserved_predictions.csv.gz
 reports/research/intraday_probability_model_v5_operator_residual/predictions.csv.gz
+reports/research/intraday_probability_model_v5_conditional_width/predictions.csv.gz
 
 # Notebooks
 .ipynb_checkpoints/

@@ -290,7 +290,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V5 RETROSPECTIVE ENGINEERING GATE PASS; CONDITIONAL WIDTH PREDECLARED**
+Status: **V5 LOCATION + CONDITIONAL WIDTH RETROSPECTIVE GATES PASS; CONFIRMATION REQUIRED**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -352,6 +352,10 @@ Status: **V5 RETROSPECTIVE ENGINEERING GATE PASS; CONDITIONAL WIDTH PREDECLARED*
 - [x] Freeze the V5 conditional-width experiment before execution. It keeps
   every parent V5 location fixed, fits only six causal width features, and adds
   an all-station leave-one-out influence requirement to the advancement gate.
+- [x] Run and independently validate the conditional-width gate. It improves
+  equal-station CRPS by 0.01620 F (1.64%) with interval
+  [-0.02131, -0.01120], improves seven station point estimates, and remains
+  favorable after removing any one station.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -485,18 +489,16 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Predeclare and test the conditional-width extension now that the V5 location
-   residual has cleared its gate.
-2. Run explicit KPHX influence and captured-subset/KMSY robustness diagnostics
-   without changing the frozen V5 candidate.
-3. Expand the accepted observation/label/panel construction to full history;
+1. Expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
-4. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
+2. Confirm the frozen V5 location plus conditional-width candidate on later or
+   otherwise locked dates, including explicit KPHX and KMSY reporting.
+3. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
    when the exact archive collector is ready; keep captured Kalshi payouts
    immutable and separate.
-5. Finish the three deferred RAP cycles and remaining bronze observation
+4. Finish the three deferred RAP cycles and remaining bronze observation
    coverage work without weakening exact identity checks.
-6. Open contemporaneous Kalshi data only after the weather model and settlement
+5. Open contemporaneous Kalshi data only after the weather model and settlement
    operator are frozen, then compare proper scores and executable value.
 
 ## Update Template
@@ -516,6 +518,25 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — Conditional uncertainty width clears its frozen gate
+
+- Status: **PASS — ENGINEERING CANDIDATE, NOT PROMOTED**
+- Scope: the same 44,367 V5 held-out decisions and 840 station-dates; every V5
+  location and fixed-width probability remained frozen
+- Result: conditional-minus-fixed equal-station CRPS is -0.01620 F (1.64%)
+  with interval [-0.02131, -0.01120]; seven station point estimates improve
+- Influence: KPHX is +0.00106 F with an interval crossing zero; removing any
+  station leaves the pooled point estimate favorable
+- Time bands: favorable early, midday, and late; the gain is smallest midday
+- Verification: independent reconstruction confirms every fit, calibration
+  selection, row-specific scale, probability vector, score, bootstrap, and
+  gate; 15 focused tests pass; a second full run is byte-deterministic
+- Guardrails: no parent-location changes and no market prices or payouts used
+- Next action: build the full-history observation/label/panel layer around the
+  immutable V6 forecast table, then run a locked confirmation
+- Evidence:
+  `reports/research/intraday_probability_model_v5_conditional_width/REPORT.md`
 
 ### 2026-09-05 — V5 conditional-width extension frozen before execution
 

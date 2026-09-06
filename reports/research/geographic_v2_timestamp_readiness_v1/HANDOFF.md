@@ -10,8 +10,8 @@
 - **Branch:** `main`.
 - **Starting commit:** `2a548bbb81d076fe813e9437318e11805435af29`.
 - **Implementation commits:** `07661ab`, `5d9a93d`, `16268af`.
-- **Current local commit before this handoff commit:**
-  `16268af55ffa9887bf491bd5f390eb5e6d9e4802`.
+- **Current local commit before the results refresh commit:**
+  `744922bef98cd704b4faa7c3ce55fa34d8ed79bb`.
 
 ## Scope and inputs
 
@@ -32,8 +32,8 @@ It validates all 42 manifest-listed files and uses the locked v2 policy:
   `6c89c04fba924e927aabffd673e37578ef04304b8edef036975debb7b5a688dc`
 
 The code commit recorded in `validation.json` and `manifest.json` is
-`16268af55ffa9887bf491bd5f390eb5e6d9e4802`; its normalized/raw SHA-256 is
-`f5076ee3face07c722c2fbcb9b20207da8e3d3802162c5a5601246c73f4f11a8`.
+`744922bef98cd704b4faa7c3ce55fa34d8ed79bb`; its normalized/raw SHA-256 is
+`4e3f8f3dffd62736dd3e19f6dd7c6d68b797ca8aba918f6a05515fc1a2d460b1`.
 
 ## Coverage and findings
 
@@ -65,8 +65,8 @@ into V6, and no model, market data, evaluator, or live NOAA request was run.
 ## Versioned outputs and SHA-256
 
 - `REPORT.md`: `12e7169936e7a5843cd4166219e1ad89c9d8fadfffd3507dbee256b288b2aa3d`
-- `validation.json`: `93c1847560070ce3f1cdbe287101515adf7fc04b22f2beea35ec82cc78d98ff0`
-- `manifest.json`: `fe11830279f9b26c364a85b3fb3bd11e4ab75d16d9bb1c55c840774613739f3a`
+- `validation.json`: `52c797483d97c3f63e748c2a3d233b5fc9c9642eab4a9ad699a87339cdbba011`
+- `manifest.json`: `ac94fd94b2472752d3b37f41aa08b5d059c81f25395fe4ec3b97d5f703e94fcb`
 - `candidate_ledger.csv.gz`: `e60f1090645fc300fdf62c0de0df1e51d0e50263f8e1d463b55633dad1079f90`
 - `selected_daily_forecasts.csv.gz`: `97be4dc143862c0a8e175283e1b0d006da61a5045d0ab094c9acfd481ee2746c`
 - `selected_source_rows.csv.gz`: `59e79b8ab3750014f83608f4cbc177a4a9bf7ad9e07df3a667bb7df00a06e4c0`
@@ -94,8 +94,8 @@ The exact remote is
 `main`. The implementation push was attempted and rejected by automatic review
 as a high-impact direct default-branch publication. Read-only proof recorded
 the exact remote, branch, commit payload, and clean local status; no workaround
-or alternate publication path was used. Before this handoff commit the local
-branch was three commits ahead of `origin/main` at the baseline above.
+or alternate publication path was used. Before this results refresh commit the
+local branch was four commits ahead of `origin/main` at the baseline above.
 
 Root should independently audit the generated files and then publish the
 focused implementation/results commits through the authorized repository path.

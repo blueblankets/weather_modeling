@@ -1,10 +1,10 @@
 {
   "audit_id": "geographic_v2_timestamp_readiness_v1",
   "code": {
-    "commit": "16268af55ffa9887bf491bd5f390eb5e6d9e4802",
-    "normalized_sha256": "f5076ee3face07c722c2fbcb9b20207da8e3d3802162c5a5601246c73f4f11a8",
+    "commit": "744922bef98cd704b4faa7c3ce55fa34d8ed79bb",
+    "normalized_sha256": "4e3f8f3dffd62736dd3e19f6dd7c6d68b797ca8aba918f6a05515fc1a2d460b1",
     "path": "scripts/research/audit_geographic_v2_timestamp_readiness_v1.py",
-    "raw_sha256": "f5076ee3face07c722c2fbcb9b20207da8e3d3802162c5a5601246c73f4f11a8"
+    "raw_sha256": "4e3f8f3dffd62736dd3e19f6dd7c6d68b797ca8aba918f6a05515fc1a2d460b1"
   },
   "coverage": {
     "missing_slots": 0,
@@ -48,7 +48,7 @@
     "candidate_ledger.csv.gz": "e60f1090645fc300fdf62c0de0df1e51d0e50263f8e1d463b55633dad1079f90",
     "selected_daily_forecasts.csv.gz": "97be4dc143862c0a8e175283e1b0d006da61a5045d0ab094c9acfd481ee2746c",
     "selected_source_rows.csv.gz": "59e79b8ab3750014f83608f4cbc177a4a9bf7ad9e07df3a667bb7df00a06e4c0",
-    "validation.json": "93c1847560070ce3f1cdbe287101515adf7fc04b22f2beea35ec82cc78d98ff0"
+    "validation.json": "52c797483d97c3f63e748c2a3d233b5fc9c9642eab4a9ad699a87339cdbba011"
   },
   "scope": "offline source qualification; no model fitting or market evaluation",
   "source_attempt": {

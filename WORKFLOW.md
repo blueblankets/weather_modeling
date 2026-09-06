@@ -516,6 +516,9 @@ Add a dated entry below whenever a meaningful step changes state.
 - Changed: froze exact inputs, 21 causal/derived features, date-equal training
   weights, train-only preprocessing, ridge/scale grids, folds, embargo,
   absorbing-state projection, bootstrap, and the three-part advance gate
+- Implementation checkpoint: the frozen trainer is implemented; 6 focused
+  weighting, preprocessing, absorbing-floor, clipping, monotonicity, and
+  date-aggregation tests pass. No V5 training result has been generated yet.
 - Guardrails: no market price/result/payout may enter fitting or tuning; the
   exact payout layer remains sealed until predictions are frozen; this already
   inspected window cannot by itself promote the model

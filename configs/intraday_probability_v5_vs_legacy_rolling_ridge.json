@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "comparison_id": "intraday_probability_v5_vs_legacy_rolling_ridge_v1",
+  "status": "PREDECLARED_BEFORE_EXECUTION",
+  "current_model": {
+    "name": "V5 operator residual plus conditional width",
+    "config_path": "configs/intraday_probability_model_v5_conditional_width.json",
+    "config_bytes": 4334,
+    "config_sha256": "ee48ece2693ebcfa16c80337b44cc7cf2cd9192f5e2c30afa3bf6f6af5de27d7",
+    "manifest_path": "reports/research/intraday_probability_model_v5_conditional_width/model_manifest.json",
+    "manifest_bytes": 1534,
+    "manifest_sha256": "c0c0bef6a7706bbefb61713d61bb893035e3da56182dd82ae15448f07d094012",
+    "folds_path": "reports/research/intraday_probability_model_v5_conditional_width/folds.json",
+    "folds_bytes": 105832,
+    "folds_sha256": "7056df4e562ccd1da8db6e5edebb76c36ae6c9a92e166b323818a158f7296f9c",
+    "predictions_path": "reports/research/intraday_probability_model_v5_conditional_width/predictions.csv.gz",
+    "predictions_bytes": 15172296,
+    "predictions_sha256": "c92955caa1d6679f5646b2a5c861e5e8041807142c5c072dd2ba2a3501d1cc21"
+  },
+  "legacy_rolling_ridge": {
+    "name": "120-calendar-day rolling five-model ridge",
+    "predictions_path": "reports/research/ensemble_to_market_error_transfer/rolling_ridge_predictions.csv",
+    "predictions_bytes": 1102508,
+    "predictions_sha256": "e9b7c959884b675a423bc62783b6e5c502825f97086a9702f50acd2fcb271217",
+    "producer_path": "scripts/research/ensemble_to_market_error_transfer.py",
+    "producer_bytes": 18596,
+    "producer_sha256": "9b1efd21b85d7c577c090fb2df5765b7b32dde752e3466848c3d73006766b4c7",
+    "legacy_report_path": "reports/research/ensemble_to_market_error_transfer/analysis_report.md",
+    "legacy_report_bytes": 4335,
+    "legacy_report_sha256": "fd7d9101ac95bef194ee1c2bc974693e89cd74f50a3bff94b986d019bc4ec96c",
+    "features": ["gfs_f", "icon_f", "gem_f", "ecmwf_f", "hrrr_f"],
+    "training_window_calendar_days": 120,
+    "minimum_training_rows": 20,
+    "known_limitation": "The retained legacy prediction artifact does not bind each daily model input to a point-in-time forecast issue or availability identity. Treat it as a descriptive, potentially optimistic research comparator, not a production-safe causal benchmark."
+  },
+  "matched_sample": {
+    "stations": ["KATL", "KBOS", "KDEN", "KLAX", "KPHX", "KSEA"],
+    "join_key": ["station", "event_local_date"],
+    "require_exact_label_equality": true,
+    "require_unique_legacy_row_per_key": true,
+    "primary_decision_progress_fraction": 0.0,
+    "primary_interpretation": "earliest retained V5 decision, 05:00 local",
+    "exclude_nonoverlap_without_imputation": true
+  },
+  "legacy_probability_adapter": {
+    "family": "logistic_survival_centered_on_frozen_rolling_ridge_prediction",
+    "scale_grid_f": {"start": 0.5, "end": 8.0, "step": 0.05},
+    "selection": "minimum equal-date discrete CRPS on that station-fold's V5 calibration dates only, then smallest scale",
+    "refit_legacy_location": false,
+    "use_test_labels_for_scale": false
+  },
+  "evaluation": {
+    "threshold_grid": {"start_f": 40, "end_f": 110, "step_f": 1},
+    "primary_score": "equal-station mean of station-date discrete CRPS at 05:00 local",
+    "primary_difference": "V5_conditional_width_minus_probabilized_legacy_rolling_ridge",
+    "secondary_point_score": "equal-station mean station-date absolute error at 05:00 local",
+    "secondary_full_intraday_score": "equal-station mean station-date average decision CRPS with the legacy daily distribution repeated at every V5 decision",
+    "bootstrap": {"resamples": 10000, "seed": 20260906, "unit": "event_date_stratified_by_station"},
+    "required_diagnostics": [
+      "coverage_by_station_and_fold",
+      "selected_legacy_scale_by_station_and_fold",
+      "primary_crps_by_station",
+      "primary_center_mae_by_station",
+      "full_intraday_crps_by_station",
+      "leave_one_station_out_primary_difference"
+    ]
+  },
+  "interpretation": {
+    "negative_difference_favors_v5": true,
+    "no_market_prices_or_payouts": true,
+    "no_profitability_claim": true,
+    "no_model_promotion_gate": true,
+    "next_action_if_legacy_center_is_complementary": "test a strictly causal, source-bound rolling multi-model daily prior as a frozen V5 location feature"
+  },
+  "outputs": {
+    "directory": "reports/research/intraday_probability_v5_vs_legacy_rolling_ridge",
+    "matched_predictions": "matched_predictions.csv.gz",
+    "metrics": "metrics.json",
+    "manifest": "manifest.json",
+    "report": "REPORT.md"
+  }
+}

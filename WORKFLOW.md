@@ -231,8 +231,9 @@ Next work:
   through 2026-06 overlap: 267,498 canonical temperature rows, deterministic
   across two clean builds, with malformed/missing/conflicting source records
   accounted for explicitly.
-- [ ] Expand the daily maximum-temperature outcome table beyond the currently
-  materialized KLAX 2025-09 through 2026-06 overlap.
+- [x] Collect the full-history daily maximum-temperature outcome table for all
+  20 exact stations, 2018-07 through 2026-06: 58,424 valid values and 16 explicit
+  missing station-dates. Normalization and as-of label contracts remain separate.
 - [x] Normalize and bind all 303 daily outcomes in the bounded KLAX overlap;
   preserve them as non-authoritative ACIS research proxies with DST-aware
   assumed availability.
@@ -497,8 +498,9 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Finish and validate the frozen full-history daily-outcome collection, then
-   expand the accepted observation/label/panel construction to full history;
+1. Use the independently validated full-history daily outcomes (58,424 valid,
+   16 explicit missing) to expand observation/label/panel construction. Freeze
+   normalization and label availability/revision limitations before training;
    reuse the immutable V6 forecast table rather than regenerating it.
 2. In parallel with outcome expansion, freeze the daily forecast input contract
    and audit historical availability evidence. The eight views have 1,949
@@ -536,6 +538,31 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-06 — Full-history ACIS collection completed and audited
+
+- Status: **PASS FOR COLLECTION; NON-AUTHORITATIVE WEATHER PROXY**
+- Scope: 180/180 exact-station requests, 20 stations, 2018-07-01 through
+  2026-06-30, 58,440 station-date rows. Valid: 58,424; explicit source-missing:
+  16 (KHOU 2, KLAX 2, KMDW 1, KSFO 11); unreturned dates: 0. No imputation.
+- Work: bounded Luna worker executed the frozen collector and independently
+  validated request, station/coordinate, raw/evidence, row, and output identities.
+  Lead independently reconstructed every station CSV row directly from raw
+  JSON, including numeric values, missing statuses, hashes, and retrieval times.
+- Verification: all eight collector tests pass; independent validation and
+  lead 58,440-row reconstruction pass. Manifest SHA-256 is
+  `820e3c77032616119cdcfd51b4cbe91cf77ec0239cab3d9c423f11e59924f140`;
+  evidence SHA-256 is
+  `612929c6eb8cce9b588baeb53862028484df0a327032eb59fc9e527bd12ee17e`.
+- Storage: raw responses and station tables remain local/ignored in
+  `data/external/intraday_daily_outcomes_full_history_v1`; report, validation,
+  and manifest are versioned. No cloud publication or paid compute was used.
+- Limits: current retrieved ACIS values may include revisions. Retrieval times
+  are not historical label availability; no settlement, causal model, or
+  profitability claim is made, and existing bounded labels were not replaced.
+- Next action: freeze daily forecast input/timing contracts for the rolling
+  baseline while preparing full-history observation and outcome normalization.
+- Evidence: `reports/research/intraday_daily_outcomes_full_history_v1/REPORT.md`.
 
 ### 2026-09-06 — Exact 05:00 rolling-source audit completed
 

@@ -290,7 +290,7 @@ independent validation.
 
 ### Stage 4 — Freeze the compact weather baseline
 
-Status: **V4 REJECTED; OPERATOR-AWARE PROBABILISTIC CONSENSUS IS THE BASELINE**
+Status: **V4 REJECTED; V5 OPERATOR-RESIDUAL EXPERIMENT PREDECLARED**
 
 - [x] Implement a monotone threshold-survival model.
 - [x] Convert survival probabilities to mutually exclusive temperature brackets
@@ -340,6 +340,11 @@ Status: **V4 REJECTED; OPERATOR-AWARE PROBABILISTIC CONSENSUS IS THE BASELINE**
 - [x] Rerun the frozen V4 and stronger comparator after observation QC. V4
   remains rejected at +0.4718 F CRPS [0.3290, 0.6370]; its predictions are
   byte-identical and the QC correction changes the gap by only +0.0003 F.
+- [x] Predeclare V5 around the mandatory operator-aware base. The candidate
+  learns a date-weighted, station-specific weather residual and retains an
+  absorbing maximum-so-far floor; its method, features, folds, tuning grid,
+  gate, and limitations are frozen before execution.
+- [ ] Run and independently validate the predeclared V5 retrospective gate.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -473,8 +478,8 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Predeclare the next compact weather candidate against the stronger
-   operator-aware baseline, reserving untouched stations or later dates.
+1. Implement, run, and independently validate the frozen V5 operator-residual
+   experiment; do not change its method after seeing results.
 2. Expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
 3. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
@@ -502,6 +507,24 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — V5 operator-residual experiment frozen
+
+- Status: **PREDECLARED — NOT YET RUN**
+- Scope: corrected eight-station training views; weather-only residual model
+  centered on `max(max_temp_so_far_f, consensus_remaining_max_f)`
+- Changed: froze exact inputs, 21 causal/derived features, date-equal training
+  weights, train-only preprocessing, ridge/scale grids, folds, embargo,
+  absorbing-state projection, bootstrap, and the three-part advance gate
+- Guardrails: no market price/result/payout may enter fitting or tuning; the
+  exact payout layer remains sealed until predictions are frozen; this already
+  inspected window cannot by itself promote the model
+- Deferred: conditional uncertainty width is a separate experiment and is not
+  attempted unless the residual-location candidate first clears its gate
+- Next action: implement the trainer and independent validator exactly from the
+  frozen config, then run once
+- Evidence:
+  `reports/research/intraday_probability_model_v5_operator_residual/PREDECLARATION.md`
 
 ### 2026-09-05 — Dual weather/payout target layer
 

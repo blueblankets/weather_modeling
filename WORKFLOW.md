@@ -280,6 +280,10 @@ Next work:
   with strict Greater semantics, but one of 1,132 comparable events proves
   ACIS is not an exact payout-label substitute: KLAX 2026-01-04 paid 63 F
   before a later CLILAX correction/ACIS value of 62 F.
+- [x] Materialize and independently validate a dual-target label layer over all
+  2,424 station-dates. It retains 1,132 exact Kalshi payouts, preserves 20
+  captured missing expirations and 1,272 uncaptured dates as missing, and keeps
+  the ACIS weather proxy explicitly non-authoritative.
 
 Exit gate: full-history, causal, deterministic feature panel with coverage and
 independent validation.
@@ -469,14 +473,13 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Build a dual-target label layer: exact captured Kalshi expiration values for
-   payout evaluation and revision/as-of-pinned NWS CLI values for weather
-   training. Keep ACIS explicitly marked as a proxy; do not synthesize missing
-   market payouts.
-2. Predeclare the next compact weather candidate against the stronger
+1. Predeclare the next compact weather candidate against the stronger
    operator-aware baseline, reserving untouched stations or later dates.
-3. Expand the accepted observation/label/panel construction to full history;
+2. Expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
+3. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
+   when the exact archive collector is ready; keep captured Kalshi payouts
+   immutable and separate.
 4. Finish the three deferred RAP cycles and remaining bronze observation
    coverage work without weakening exact identity checks.
 5. Open contemporaneous Kalshi data only after the weather model and settlement
@@ -499,6 +502,23 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-05 — Dual weather/payout target layer
+
+- Status: **PASS — TARGET ROLES SEPARATED**
+- Scope: eight stations, 303 dates, bound ACIS proxy labels, and 6,912 captured
+  market records
+- Result: deterministic 2,424-row layer with 1,132 exact Kalshi payouts, 20
+  captured missing payouts, and 1,272 station-dates without a captured event;
+  the KLAX 2026-01-04 62 F versus 63 F disagreement remains explicit
+- Identity: output is 72,279 bytes with SHA-256 `950fbfa7...`; every weather
+  source and market-record set remains hash-bound
+- Verification: independent source reconstruction `PASS`; 9 focused tests
+  pass; missing market payouts cannot be filled from ACIS and captured payouts
+  cannot be replaced by the proxy
+- Next action: predeclare V5 around the operator-aware base center, then run it
+  without changing its method after seeing evaluation results
+- Evidence: `reports/research/intraday_dual_target_labels_v1/REPORT.md`
 
 ### 2026-09-05 — Exact settlement rules and label-version audit
 

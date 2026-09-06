@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "label_layer_id": "intraday_dual_target_labels_v1",
+  "market_evidence": {
+    "path": "data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/market_candles/geographic_holdout_v2/geographic_holdout_v2_evidence.raw.jsonl",
+    "bytes": 108694257,
+    "sha256": "0c9e60a1cac83200e91f74fad58fb0c47bca45e80ffc23d9fc23d94919d717ae",
+    "manifest_path": "data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/market_candles/geographic_holdout_v2/geographic_holdout_v2_manifest.json",
+    "manifest_sha256": "65d49c2823cd1184d9c2b11e46a8a99b294736699cd587811733f83c617db59b"
+  },
+  "panel_index": {
+    "path": "reports/research/intraday_probability_observation_qc_v1/PANEL_REBUILD_INDEX_V1.json",
+    "sha256": "0c34687cd6d50060c47c442934117d1fe617d422a17346bebdea6d44edc1f07b"
+  },
+  "settlement_audit": {
+    "path": "reports/research/intraday_kalshi_settlement_rule_audit_v1/AUDIT_V1.json",
+    "sha256": "b804168861560d346076878d76c71a7297997e3f9fec415b971fe2b748991a3f",
+    "required_verdict": "NO_GO_PROXY_LABEL_MISMATCH"
+  },
+  "station_series": {
+    "KATL": "KXHIGHTATL",
+    "KAUS": "KXHIGHAUS",
+    "KBOS": "KXHIGHTBOS",
+    "KDEN": "KXHIGHDEN",
+    "KLAX": "KXHIGHLAX",
+    "KMSY": "KXHIGHTNOLA",
+    "KPHX": "KXHIGHTPHX",
+    "KSEA": "KXHIGHTSEA"
+  },
+  "policy": {
+    "weather_proxy_role": "model_development_target_not_authoritative_for_kalshi",
+    "market_payout_role": "historical_contract_evaluation_only_when_captured_settled",
+    "missing_market_payout": "preserve_missing_never_fill_from_weather_proxy",
+    "revision_rule": "never_replace_captured_market_payout_with_later_weather_revision"
+  },
+  "output": {
+    "data_path": "data/processed/intraday_dual_target_labels_v1/dual_target_labels_2025-09-01_2026-06-30.csv.gz",
+    "manifest_path": "reports/research/intraday_dual_target_labels_v1/MANIFEST_V1.json",
+    "validation_path": "reports/research/intraday_dual_target_labels_v1/VALIDATION_V1.json"
+  },
+  "claim_scope": "dual_target_identity_layer_no_model_or_market_performance_claim"
+}

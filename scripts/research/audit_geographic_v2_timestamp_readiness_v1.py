@@ -1428,7 +1428,7 @@ def selected_daily_rows(
             base.update(
                 {
                     "utc_day_start": iso_utc(valid_times[0]),
-                    "utc_day_end": iso_utc(valid_times[-1]),
+                    "utc_day_end": iso_utc(valid_times[-1] + timedelta(hours=1)),
                     "valid_hour_count": len(valid_times),
                     "full_day_max_temperature_f": item.max_temperature_f,
                     "max_temperature_valid_time_utc": iso_utc(item.max_temperature_valid_time_utc)

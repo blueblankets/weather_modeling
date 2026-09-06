@@ -246,6 +246,36 @@ def test_latest_eligible_run_is_selected_and_error_history_is_explicit():
     assert error_audit.summary_error_history[0]["error"] == "no rows"
 
 
+@pytest.mark.parametrize("event_date", ["2026-03-08", "2026-04-01", "2026-11-01"])
+def test_selected_daily_bounds_end_at_next_local_midnight(event_date):
+    from zoneinfo import ZoneInfo
+
+    expected = MODULE.expected_valid_times(event_date, STATION["timezone"])
+    candidate = MODULE.CandidateCycle(
+        "KATL", event_date, "gfs_025", expected[0] - timedelta(hours=12), expected
+    )
+    item = MODULE.CandidateAudit(
+        candidate=candidate, timezone=STATION["timezone"], decision_local="",
+        decision_utc=expected[0], cutoff_utc=expected[0], summary_row=None,
+        summary_row_sha256="", summary_error_history=[], snapshot_file="",
+        snapshot_file_sha256="", valid_hours=len(expected), availability_utc=None,
+        row_hashes=[], max_temperature_f=70.0, max_temperature_valid_time_utc=expected[0],
+        eligible=True, selection_status="selected", reason_codes=[],
+    )
+    row, = MODULE.selected_daily_rows(
+        {("KATL", event_date, "gfs_025"): item}, {"KATL": STATION},
+        {"noaa_safety_margin_minutes": 15}, "m" * 64,
+    )
+    start = datetime.fromisoformat(row["utc_day_start"].replace("Z", "+00:00"))
+    end = datetime.fromisoformat(row["utc_day_end"].replace("Z", "+00:00"))
+    next_midnight = (
+        datetime.fromisoformat(event_date).replace(tzinfo=ZoneInfo(STATION["timezone"]))
+        + timedelta(days=1)
+    )
+    assert end == next_midnight.astimezone(timezone.utc)
+    assert end - start == timedelta(hours=len(expected))
+
+
 def test_write_gzip_csv_is_deterministic():
     scratch = MODULE.ROOT / ".codex_tmp"
     scratch.mkdir(exist_ok=True)

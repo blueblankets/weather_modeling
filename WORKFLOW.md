@@ -571,7 +571,7 @@ Add a dated entry below whenever a meaningful step changes state.
   selection with a 15-minute whole-trajectory source-availability margin
 - Verification: all 42 manifest files hash-match; 48,528 summary rows contain
   48,475 complete and 53 explicit error rows; 12,120 coverage rows reconcile;
-  1,163,400 target snapshot rows validate; 4,848 / 4,848 full-day candidates
+  465,360 target snapshot rows validate; 4,848 / 4,848 full-day candidates
   selected; 116,352 selected source rows emitted; 9 focused tests pass; V6
   join is 1,949 decisions / 7,796 four-family rows with 3,898 HRRR/GFS joins
 - Evidence: `reports/research/geographic_v2_timestamp_readiness_v1/REPORT.md`,
@@ -587,6 +587,20 @@ Add a dated entry below whenever a meaningful step changes state.
 - Next action: root independently audits and publishes the focused commits when
   the authorized remote path is available; do not launch the deferred model
   experiment from this source audit alone.
+
+### 2026-09-06 — Lead geographic-v2 audit repair
+
+- Status: **FINAL AUDIT IN PROGRESS**
+- Independent reconstruction agrees on all 4,848 selected runs, maxima,
+  availability timestamps, and hour counts from 116,352 original source rows.
+- Local repair: `utc_day_end` must be next local midnight, exclusive, rather
+  than the last hourly valid timestamp. Added regression checks for 23-, 24-,
+  and 25-hour days. Corrected the handoff snapshot count to 465,360; the
+  machine validation already had this correct value.
+- Process deviation: Luna committed implementation before execution but its
+  required pre-execution push was rejected. Source characterization proceeded
+  locally; no model evaluation occurred. Lead will publish the repaired code
+  before regenerating evidence, then audit and integrate the final results.
 
 ### 2026-09-06 — Rolling versus expanding daily ridge draft deferred
 

@@ -43,7 +43,7 @@ The code commit recorded in `validation.json` and `manifest.json` is
 - Summary inventory: 48,528 rows; 48,475 complete and 53 explicit errors;
   48,480 unique keys; 5 unresolved; 44 failed-then-recovered keys.
 - Coverage inventory: 12,120 rows and 48,475 / 48,480 complete candidates.
-- Target snapshots: 1,163,400 rows; selected evidence is 116,352 rows.
+- Target snapshots: 465,360 rows; selected evidence is 116,352 rows.
 - Candidate ledger: 19,392 rows (4 candidate cycles for each of 4,848 slots);
   4,848 selected, 14,512 eligible older candidates, 32 excluded.
 - Selected trajectories: 4,848 / 4,848 slots, with 4,820 24-hour, 14 23-hour,

@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-09-05
+Last updated: 2026-09-06
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -356,6 +356,14 @@ Status: **V5 LOCATION + CONDITIONAL WIDTH RETROSPECTIVE GATES PASS; CONFIRMATION
   equal-station CRPS by 0.01620 F (1.64%) with interval
   [-0.02131, -0.01120], improves seven station point estimates, and remains
   favorable after removing any one station.
+- [x] Compare V5 against the retained 120-day five-model rolling ridge on a
+  strict matched 05:00-local sample. The old ridge is numerically much better:
+  0.8229 F versus 1.2174 F CRPS and 1.0513 F versus 1.6238 F center MAE across
+  647 station-dates; all six stations favor it and the CRPS-difference interval
+  is wholly unfavorable to V5. This is not an accepted causal benchmark: the
+  four global-model inputs came from a target-date historical archive backfill
+  with no retained run/availability identity, and the existing leakage audit
+  classifies that legacy corpus as 100% temporally unverifiable.
 
 Exit gate: statistically meaningful held-out dates and a calibrated baseline
 that beats locked simple weather baselines without relying on market prices.
@@ -489,16 +497,21 @@ Every production candidate must pass all applicable checks:
 
 Work in this order unless new evidence changes the dependency chain:
 
-1. Expand the accepted observation/label/panel construction to full history;
+1. Run and validate the frozen full-history daily-outcome collection, then
+   expand the accepted observation/label/panel construction to full history;
    reuse the immutable V6 forecast table rather than regenerating it.
-2. Confirm the frozen V5 location plus conditional-width candidate on later or
+2. Rebuild the rolling multi-model daily prior from exact V6 issue-time and
+   availability-bound inputs. Test it as both a standalone comparator and a
+   frozen V5 location feature; do not use the old Open-Meteo archive artifact
+   as production evidence.
+3. Confirm the frozen V5 location plus conditional-width candidate on later or
    otherwise locked dates, including explicit KPHX and KMSY reporting.
-3. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
+4. Replace the ACIS weather proxy with revision/as-of-pinned NWS CLI history
    when the exact archive collector is ready; keep captured Kalshi payouts
    immutable and separate.
-4. Finish the three deferred RAP cycles and remaining bronze observation
+5. Finish the three deferred RAP cycles and remaining bronze observation
    coverage work without weakening exact identity checks.
-5. Open contemporaneous Kalshi data only after the weather model and settlement
+6. Open contemporaneous Kalshi data only after the weather model and settlement
    operator are frozen, then compare proper scores and executable value.
 
 ## Update Template
@@ -518,6 +531,32 @@ Add a dated entry below whenever a meaningful step changes state.
 ```
 
 ## Progress Log
+
+### 2026-09-06 — V5 versus legacy rolling-ridge comparison
+
+- Status: **NUMERICAL LOSS; LEGACY COMPARATOR CAUSAL NO-GO**
+- Scope: strict 05:00-local matched evaluation on 647 held-out station-dates
+  across KATL, KBOS, KDEN, KLAX, KPHX, and KSEA; 41 otherwise overlapping days
+  without a 05:00 V5 row were not replaced with later forecasts
+- Result: V5 conditional-width CRPS 1.2174 F versus probabilized legacy ridge
+  0.8229 F, difference +0.3946 F with station-stratified date-bootstrap 95%
+  interval [+0.2855, +0.4963]. V5 center MAE is 1.6238 F versus 1.0513 F.
+  Every station favors the old ridge on both scores.
+- Method: preserved the rolling-ridge centers; selected only a logistic width
+  on each station-fold's earlier 30 calibration dates; exact labels agree on
+  all matched rows; no market prices, payouts, PnL, or test-label tuning used
+- Audit: the old ridge's GFS/ICON/GEM/ECMWF inputs were backfilled from a
+  target-date historical archive endpoint without model-init or availability
+  identities. Existing audit evidence marks the relevant legacy corpus 100%
+  temporally unverifiable. The numerical loss is a strong feature hypothesis,
+  not proof that a tradable 05:00 forecast beat V5.
+- Verification: four focused tests pass; a separate reconstruction from the
+  emitted matched rows reproduces all station and equal-station headline
+  scores exactly; deterministic input hashes and legacy residual identities
+  pass
+- Next action: after full-history daily labels are ready, reconstruct the
+  rolling multi-model prior from exact V6 point-in-time inputs and test whether
+  its information improves V5 on a genuinely causal matched sample.
 
 ### 2026-09-05 — Full-history daily outcome collection frozen
 

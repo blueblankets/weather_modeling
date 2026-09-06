@@ -228,7 +228,9 @@ def run(config_path: Path) -> dict[str, Any]:
         raise ComparisonError("predeclared station unavailable")
 
     lookup = fold_lookup(folds)
-    rolling_index = rolling.set_index(["station", "date"], verify_integrity=True)
+    rolling_index = rolling.set_index(["station", "date"])
+    if not rolling_index.index.is_unique:
+        raise ComparisonError("duplicate legacy station-date index")
     selected_scales: dict[tuple[str, int], float] = {}
     scale_records: list[dict[str, Any]] = []
     for key in sorted({(str(row.station), int(row.fold_id)) for row in v5.itertuples() if row.station in stations}):
@@ -253,6 +255,7 @@ def run(config_path: Path) -> dict[str, Any]:
         })
 
     selected = v5[v5["station"].isin(stations)].copy()
+    current_station_dates = int(selected.groupby(["station", "event_local_date"]).ngroups)
     selected = selected.merge(
         rolling,
         left_on=["station", "event_local_date"],
@@ -290,9 +293,9 @@ def run(config_path: Path) -> dict[str, Any]:
     earliest = selected[np.isclose(selected["decision_progress_fraction"], earliest_value)].copy()
     if earliest.duplicated(["station", "event_local_date"]).any():
         raise ComparisonError("primary sample is not one row per station-date")
-    expected_dates = selected.groupby("station")["event_local_date"].nunique().sum()
-    if len(earliest) != expected_dates:
-        raise ComparisonError("one or more matched dates lacks the primary decision")
+    matched_dates = int(selected.groupby("station")["event_local_date"].nunique().sum())
+    if earliest.empty or set(earliest["station"]) != set(stations):
+        raise ComparisonError("strict 05:00 primary sample does not represent every station")
 
     station_primary = {
         station: summarize_station(frame)
@@ -353,11 +356,13 @@ def run(config_path: Path) -> dict[str, Any]:
         "matched_sample": {
             "stations": len(station_primary),
             "station_dates": int(len(earliest)),
+            "all_overlapping_station_dates": matched_dates,
+            "overlapping_station_dates_without_0500_decision": matched_dates - int(len(earliest)),
             "intraday_decisions": int(len(selected)),
             "date_min": str(earliest["event_local_date"].min()),
             "date_max": str(earliest["event_local_date"].max()),
             "excluded_current_station_dates_without_legacy_prediction": int(
-                v5[v5["station"].isin(stations)].groupby(["station", "event_local_date"]).ngroups - len(earliest)
+                current_station_dates - matched_dates
             ),
             "label_mismatches": 0,
         },
@@ -416,6 +421,8 @@ def run(config_path: Path) -> dict[str, Any]:
         "",
         "## Result",
         "",
+        "**Numerical verdict: the retained rolling ridge wins. Causal-benchmark verdict: NO-GO because its forecast issue times cannot be verified.**",
+        "",
         f"On {metrics['matched_sample']['station_dates']} exactly matched held-out station-dates across six stations, at the earliest retained V5 decision (05:00 local), V5 conditional-width CRPS was **{primary['v5_conditional_width_crps_degf']:.4f}°F** versus **{primary['legacy_rolling_ridge_crps_degf']:.4f}°F** for the probabilized legacy rolling ridge. The V5-minus-ridge difference was **{primary['v5_minus_legacy_crps_degf']:+.4f}°F**, with a station-stratified date-bootstrap 95% interval of **[{primary_ci[0]:+.4f}, {primary_ci[1]:+.4f}]°F**.",
         "",
         f"For center accuracy on the same rows, V5 MAE was **{primary['v5_center_mae_degf']:.4f}°F** and rolling-ridge MAE was **{primary['legacy_rolling_center_mae_degf']:.4f}°F** (V5 minus ridge **{primary['v5_minus_legacy_center_mae_degf']:+.4f}°F**).",
@@ -437,6 +444,8 @@ def run(config_path: Path) -> dict[str, Any]:
         "## Important limitation",
         "",
         config["legacy_rolling_ridge"]["known_limitation"],
+        "",
+        "The repository's upstream backfill program requests the four global-model daily maxima from Open-Meteo's historical archive endpoint by target-date range; it does not request or retain a specific model initialization. A prior project audit separately classifies 100% of the relevant legacy forecast corpus as temporally unverifiable. This does not prove numerical leakage, but it prevents a causal 05:00-as-of claim.",
         "",
         "Therefore this result can tell us whether the retained rolling-ridge predictions contain useful forecast information. It cannot certify that the old pipeline could have produced every forecast at 05:00 local without hindsight. A production successor must rebuild these five model inputs with exact issue-time and availability identities.",
         "",

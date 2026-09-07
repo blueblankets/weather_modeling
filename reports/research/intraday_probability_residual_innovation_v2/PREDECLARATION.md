@@ -5,9 +5,16 @@ Status: **FROZEN BEFORE FRESH LABEL COLLECTION OR SCORING**
 This experiment is a new follow-up to the rejected raw current-run residual
 candidate.  The prior 2026-02..2026-06 exact-05 rows have been inspected and
 are no longer confirmation data.  They may be used for second-stage training
-only.  The sole promotion surface is the untouched local-date block
+only.  The sole promotion universe is the untouched local-date block
 **2026-07-01 through 2026-08-31** at exactly **05:00:00 local** for the same
-eight V5 stations: KATL, KAUS, KBOS, KDEN, KLAX, KMSY, KPHX, KSEA.
+eight V5 stations: KATL, KAUS, KBOS, KDEN, KLAX, KMSY, KPHX, KSEA.  This is
+496 station-dates.  Before any fresh outcome is opened, every station-date must
+be placed in an immutable inclusion ledger.  A row is evaluable only when the
+latest causal Page-2 observation and every source needed to reproduce fixed C0
+are available under the frozen source rules.  Source-incomplete rows remain in
+the ledger with their exclusion reason; they are never silently dropped,
+replaced by another station/source, or restored after outcomes are known.  The
+primary score uses the full pre-outcome source-evaluable subset.
 
 ## Fixed comparator
 
@@ -70,13 +77,16 @@ are required; otherwise fall back to all same-station/model exact-05 aligned
 errors in the preceding 120 days, still strictly earlier.  At least 30 fallback
 values are required; otherwise the innovation is missing.
 
-For every July-August confirmation row, expected bias is computed by the same
-rule but **history is hard-capped at 2026-06-30**.  July or August observations,
-errors, labels, or scores may not update the bias climatology.
+For every July-August confirmation row, expected bias is computed from one
+constant trailing-120-day history window ending **2026-06-30**.  The window is
+not allowed to shrink or roll forward through July-August.  July or August
+observations, errors, labels, or scores may not update the bias climatology.
 
 ## Frozen second-stage models
 
-All second-stage fits are pooled across stations and have **zero intercept**.
+All second-stage fits are pooled across stations, give each station equal total
+weight among rows where the fitted predictor(s) are finite, and have **zero
+intercept**.
 No station coefficient, local-hour coefficient, refit of C0, calibration-width
 selection, or post-result tuning is allowed.
 
@@ -112,16 +122,25 @@ same non-authoritative ACIS daily-maximum weather proxy family used by V5.
 Market prices, Kalshi outcomes/payouts, later forecast runs, and alternative
 weather labels are forbidden from fitting, tuning, or weather scoring.
 
-Before opening fresh ACIS labels, implementation must prove on pre-July source
-data that the fresh native source path reproduces the historical V5 inputs to
-within source encoding precision and must commit/push this pre-score design,
-implementation, tests, and source-validation evidence.
+Before opening fresh ACIS labels, implementation must prove on a deterministic,
+source-complete pre-July audit sample that the fresh native source path
+reproduces the historical V5 raw feature inputs and fixed-C0 predictions to
+within declared source-encoding tolerances.  This audit must cover HRRR future
+temperature, HRRR supplemental dewpoint/wind/cloud, parent-lattice GFS future
+temperature, GEFS member-derived mean/std, Page-2 observation state, consensus,
+disagreement, and the final 21-feature V5 transformation.  The audit sample is
+chosen only by date/source completeness, never by model error or score.  The
+implementation, tests, inclusion ledger, and source-validation evidence must be
+committed/pushed before fresh labels are opened.
 
 ## Primary score and gate
 
 Primary score is the same bounded one-degree survival-grid CRPS on thresholds
 40..110 F used by V5.  Compare H minus C0 on identical fresh station/date rows.
 Use 10,000 station-stratified event-date bootstrap resamples with seed 20260907.
+If any row in the pre-outcome source-evaluable inclusion ledger lacks a valid
+fresh ACIS proxy label, the confirmation is INCOMPLETE and no promotion verdict
+is produced; outcome-missing rows may not be silently dropped after opening.
 
 Advance H only if all three conditions hold:
 

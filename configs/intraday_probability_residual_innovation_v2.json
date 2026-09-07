@@ -40,7 +40,10 @@
     "local_date_start": "2026-07-01",
     "local_date_end": "2026-08-31",
     "decision_time_local": "05:00:00",
-    "labels_must_remain_unread_until_pre_score_commit": true
+    "labels_must_remain_unread_until_pre_score_commit": true,
+    "station_date_universe": 496,
+    "evaluation_subset": "pre_outcome_source_complete_exact05_rows_from_immutable_inclusion_ledger",
+    "source_incomplete_rows": "exclude_with_pre_outcome_reason_never_silently_drop_or_restore"
   },
   "availability_delay_minutes": {
     "hrrr": 45,
@@ -60,6 +63,7 @@
     "minimum_regime_values": 20,
     "minimum_fallback_values": 30,
     "confirmation_history_cap_local_date": "2026-06-30",
+    "confirmation_window": "constant_trailing_120_calendar_days_ending_2026-06-30",
     "solar_regimes": [
       {"name": "deep_night", "min_inclusive": -90.0, "max_exclusive": -12.0},
       {"name": "nautical", "min_inclusive": -12.0, "max_exclusive": -6.0},
@@ -70,6 +74,7 @@
   "second_stage": {
     "training_time": "exact_05_only",
     "pooled_across_stations": true,
+    "station_weighting": "equal_total_weight_per_station_among_finite_rows",
     "intercept": 0.0,
     "primary": "hrrr_innovation_only_zero_intercept_ols",
     "secondary": [
@@ -89,6 +94,13 @@
     "bootstrap_seed": 20260907,
     "advance_minimum_station_improvements": 6,
     "reject_minimum_station_degradations": 3
+  },
+  "historical_c0_reproduction_audit": {
+    "sample_dates_per_station": 3,
+    "selection": "latest_three_source_complete_exact05_dates_on_or_before_2026-06-29_independent_of_label_or_score",
+    "maximum_raw_temperature_difference_f": 0.15,
+    "maximum_other_numeric_feature_difference": 0.15,
+    "maximum_c0_location_difference_f": 0.15
   },
   "fresh_source_root": "data/raw/intraday_probability_residual_innovation_v2",
   "fresh_feature_root": "data/processed/intraday_probability_residual_innovation_v2",

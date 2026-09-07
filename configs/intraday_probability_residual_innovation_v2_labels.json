@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "collection_id": "intraday_probability_residual_innovation_v2_fresh_labels",
+  "status": "FROZEN_BEFORE_COLLECTION",
+  "source": {
+    "url": "https://data.rcc-acis.org/StnData",
+    "station_identifier": "exact_icao_type_5",
+    "element": {"name": "maxt", "interval": "dly"},
+    "role": "non_authoritative_weather_confirmation_proxy"
+  },
+  "date_start": "2026-07-01",
+  "date_end": "2026-08-31",
+  "expected_dates_per_station": 62,
+  "chunking": "calendar_year_intersections",
+  "expected_chunk_count_per_station": 1,
+  "station_catalog": {
+    "path": "configs/geographic_rich_native_transfer_v1.json",
+    "sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c"
+  },
+  "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+  "expected_station_count": 8,
+  "expected_station_dates": 496,
+  "missing_policy": {
+    "accepted_tokens": ["M", ""],
+    "preserve_missing": true,
+    "impute": false,
+    "unreturned_dates": "explicit_missing_not_returned"
+  },
+  "identity_policy": {
+    "verify_exact_icao_sid": true,
+    "coordinate_tolerance_degrees": 0.15,
+    "raw_responses_content_addressed": true,
+    "append_only_evidence": true,
+    "resume_only_after_raw_revalidation": true,
+    "station_substitution_allowed": false,
+    "conflicting_duplicate_dates_allowed": false
+  },
+  "output_directory": "data/raw/intraday_probability_residual_innovation_v2/acis_labels",
+  "claim_scope": "fresh_weather_confirmation_proxy_no_kalshi_settlement_or_market_claim"
+}

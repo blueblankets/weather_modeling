@@ -202,6 +202,43 @@ def _joint_wald(model, parameter_prefixes: tuple[str, ...]) -> dict[str, float]:
     }
 
 
+def pairwise_categorical_contrasts(
+    model, factor: str, levels: list[object], outcome: str
+) -> pd.DataFrame:
+    """All pairwise treatment-coded contrasts with Holm multiplicity control."""
+    names = list(model.params.index)
+    rows: list[dict[str, object]] = []
+    for i, level_a in enumerate(levels):
+        for level_b in levels[i + 1 :]:
+            contrast = np.zeros(len(names))
+            key_a = f"C({factor})[T.{level_a}]"
+            key_b = f"C({factor})[T.{level_b}]"
+            if key_a in names:
+                contrast[names.index(key_a)] += 1.0
+            if key_b in names:
+                contrast[names.index(key_b)] -= 1.0
+            test = model.t_test(contrast)
+            ci = np.asarray(test.conf_int()).reshape(-1, 2)[0]
+            rows.append(
+                {
+                    "outcome": outcome,
+                    "factor": factor,
+                    "level_a": str(level_a),
+                    "level_b": str(level_b),
+                    "difference_a_minus_b": float(np.asarray(test.effect).reshape(-1)[0]),
+                    "std_error": float(np.asarray(test.sd).reshape(-1)[0]),
+                    "ci95_low": float(ci[0]),
+                    "ci95_high": float(ci[1]),
+                    "p_raw": float(np.asarray(test.pvalue).reshape(-1)[0]),
+                }
+            )
+    if rows:
+        adjusted = multipletests([row["p_raw"] for row in rows], method="holm")[1]
+        for row, p_adj in zip(rows, adjusted):
+            row["p_holm_within_factor_outcome"] = float(p_adj)
+    return pd.DataFrame(rows)
+
+
 def adjusted_seasonality_tests(frame: pd.DataFrame) -> dict[str, object]:
     # January has only one OOF station-date (KLAX 2026-01-31), so it cannot
     # support a month effect.  Exclude it from inferential calendar diagnostics.
@@ -228,6 +265,7 @@ def adjusted_seasonality_tests(frame: pd.DataFrame) -> dict[str, object]:
         "C(station_fold) + bs(solar_elevation_deg, df=5, degree=3) + "
         "local_hour_sin + local_hour_cos + local_hour_sin2 + local_hour_cos2"
     )
+    pairwise_frames: list[pd.DataFrame] = []
     for outcome in ("signed_center_error_f", "abs_center_error_f", "v5_crps_f"):
         month_model = smf.ols(f"{outcome} ~ {base} + C(month)", work).fit(
             cov_type="cluster",
@@ -252,6 +290,19 @@ def adjusted_seasonality_tests(frame: pd.DataFrame) -> dict[str, object]:
             "season_condition_number": float(np.linalg.cond(season_model.model.exog)),
             "doy_condition_number": float(np.linalg.cond(doy_model.model.exog)),
         }
+        pairwise_frames.append(
+            pairwise_categorical_contrasts(
+                month_model, "month", sorted(work["month"].unique().tolist()), outcome
+            )
+        )
+        pairwise_frames.append(
+            pairwise_categorical_contrasts(
+                season_model,
+                "broad_season",
+                sorted(work["broad_season"].unique().tolist()),
+                outcome,
+            )
+        )
 
     # Diagnostic only: test each already-materialized current-run temperature
     # residual as an association with remaining V5 signed error, then test
@@ -287,7 +338,8 @@ def adjusted_seasonality_tests(frame: pd.DataFrame) -> dict[str, object]:
     result["temperature_residual_diagnostics"] = residual_tests
     result["inferential_rows"] = int(len(work))
     result["inferential_station_dates"] = int(work["station_date_block"].nunique())
-    return result
+    pairwise = pd.concat(pairwise_frames, ignore_index=True)
+    return result, pairwise
 
 
 def forecast_age_summary(frame: pd.DataFrame) -> pd.DataFrame:
@@ -391,7 +443,10 @@ def main() -> None:
         OUT / "forecast_age_by_model.csv", index=False, float_format="%.8f"
     )
 
-    seasonality = adjusted_seasonality_tests(frame)
+    seasonality, calendar_pairwise = adjusted_seasonality_tests(frame)
+    calendar_pairwise.to_csv(
+        OUT / "calendar_pairwise_holm.csv", index=False, float_format="%.10f"
+    )
     seasonality["data"] = {
         "prediction_rows": int(len(frame)),
         "station_dates": int(frame["station_date_block"].nunique()),

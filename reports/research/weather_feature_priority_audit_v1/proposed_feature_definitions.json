@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "EXPLORATORY_AUDIT_ONLY_NOT_A_MODEL_SPECIFICATION_OR_PROMOTION",
+  "priority_order": [
+    "B_newly_observed_weather_state_residuals",
+    "C_additional_raw_forecast_variables_targeted_only",
+    "A_ordinary_seasonal_calendar_features"
+  ],
+  "recommended_next_predeclared_families": [
+    {
+      "priority": 1,
+      "family_id": "selected_run_temperature_residual_v1",
+      "readiness": "IMMEDIATE_FROM_EXISTING_FROZEN_PANEL",
+      "feature_columns": [
+        {
+          "name": "hrrr_obs_error_f",
+          "definition": "current_temp_f - hrrr_current_selected_run_f",
+          "hrrr_current_selected_run_f": "For the latest HRRR cycle whose assumed_available_at_utc <= decision_time_utc and whose cycle age is within the locked staleness limit, use the latest temperature_2m forecast valid_time <= decision_time_utc.",
+          "existing_materialization": "scripts/research/build_intraday_probability_panel_v2.py:617-621",
+          "oof_coverage_fraction": 0.75423175
+        },
+        {
+          "name": "gfs_obs_error_f",
+          "definition": "current_temp_f - gfs_current_selected_run_f",
+          "gfs_current_selected_run_f": "For the latest GFS cycle whose assumed_available_at_utc <= decision_time_utc and whose cycle age is within the locked staleness limit, use the latest temperature_2m forecast valid_time <= decision_time_utc.",
+          "existing_materialization": "scripts/research/build_intraday_probability_panel_v2.py:627-631",
+          "oof_coverage_fraction": 1.0
+        },
+        {
+          "name": "is_missing_hrrr_obs_error",
+          "definition": "1 if hrrr_obs_error_f is non-finite, else 0",
+          "oof_expected_missing_fraction": 0.24576825
+        },
+        {
+          "name": "is_missing_gfs_obs_error",
+          "definition": "1 if gfs_obs_error_f is non-finite, else 0",
+          "oof_expected_missing_fraction": 0.0
+        }
+      ],
+      "causal_gate": "Both the current observation and the selected forecast cycle must satisfy their locked availability-at-or-before-decision gates. No later observation, forecast run, label, market price, or payout may enter the row.",
+      "missing_value_policy_for_future_experiment": "Predeclare fold-local imputation for residual values plus the residual-specific missingness indicators; do not use global medians.",
+      "why_compact": "Two physical residuals plus two missingness indicators; the residuals compress newly observed local model error without a broad raw-state expansion.",
+      "warning": "Historical source receipt times are not fully certified; current source adapters use locked delay assumptions. Treat causal claims as conditional on those availability assumptions until receipt timing is reconstructed."
+    },
+    {
+      "priority": 2,
+      "family_id": "observed_dewpoint_error_and_tendency_v1",
+      "readiness": "CONDITIONAL_ON_CANONICAL_OBSERVED_DEWPOINT_PARSER_AND_ASOF_VALIDATION",
+      "feature_columns": [
+        {
+          "name": "hrrr_dewpoint_obs_error_f",
+          "definition": "current_observed_dewpoint_f - hrrr_selected_run_dewpoint_f",
+          "current_observed_dewpoint_f": "Latest quality-accepted station dewpoint observation with observation_time_utc <= decision_time_utc and available_time_utc <= decision_time_utc.",
+          "hrrr_selected_run_dewpoint_f": "From the same causally selected HRRR supplemental cycle, use the latest dewpoint_2m valid_time <= current_observed_dewpoint_time_utc.",
+          "forecast_side_oof_coverage_fraction_if_reusing_current_HRRR_supplemental_lineage": 0.75423175
+        },
+        {
+          "name": "dewpoint_slope_60m_f_per_h",
+          "definition": "OLS slope of quality-accepted observed dewpoint_f versus observation time over the trailing 60 minutes ending at the current observed-dewpoint timestamp, expressed in degF/hour; require at least two distinct timestamps and use only observations available by decision_time_utc."
+        },
+        {
+          "name": "is_missing_hrrr_dewpoint_obs_error",
+          "definition": "1 if hrrr_dewpoint_obs_error_f is non-finite, else 0"
+        },
+        {
+          "name": "is_missing_dewpoint_slope_60m",
+          "definition": "1 if dewpoint_slope_60m_f_per_h is non-finite, else 0"
+        }
+      ],
+      "causal_gate": "Do not predeclare this family until the observed-dewpoint parser proves station identity, observation/availability timestamps, revision handling, and OOF coverage. Forecast dewpoint must use the exact same selected HRRR run identity as the decision row.",
+      "why_second": "It adds observed moisture/PBL error that arrives after forecast initialization, while V5 currently has only forecast dewpoint mixed with observed temperature. It is more independent than another raw HRRR scalar but costs more to normalize safely."
+    }
+  ],
+  "not_recommended_for_the_immediate_next_experiment": [
+    {
+      "family_id": "ordinary_month_or_day_of_year_main_effects",
+      "reason": "The OOF support covers only 2026-01-31 through 2026-06-29; January is one KLAX station-date and JJA is June only. Fold-adjusted month effects survive for signed bias but not absolute error or CRPS. A half-year day-of-year harmonic is not identified as an annual seasonal cycle and can act as a smooth chronological trend."
+    },
+    {
+      "family_id": "temperature_residual_x_season_interactions",
+      "reason": "Conceptually more defensible than raw calendar main effects because they let model-error persistence vary by regime, but current exploratory interaction tests are not significant after Holm correction (GFS p=0.3156; HRRR p=0.5921). Do not spend degrees of freedom on these interactions in the immediate next experiment."
+    },
+    {
+      "family_id": "broad_raw_forecast_dump",
+      "reason": "V5 already consumes HRRR forecast dewpoint, wind speed, cloud cover, deterministic/ensemble temperature maxima and disagreement. Added raw variables should be mechanism-specific; the best low-cost raw-forecast fallback is HRRR wind-vector orientation because V5 currently collapses u/v to speed."
+    }
+  ],
+  "targeted_raw_forecast_fallback": {
+    "family_id": "hrrr_wind_vector_orientation_v1",
+    "when_to_use": "Only if the next experiment must avoid new observation parsing.",
+    "columns": [
+      "hrrr_supp_u_wind_ms",
+      "hrrr_supp_v_wind_ms"
+    ],
+    "oof_coverage_fraction_each": 0.75423175,
+    "note": "These columns are already present in the frozen panel, but V5 uses only hypot(u,v). They add direction/orientation information, not new post-initialization information."
+  }
+}

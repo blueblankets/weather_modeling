@@ -1,0 +1,32 @@
+{
+  "arms": [
+    "reference_mixed_intraday_v6",
+    "c0_0500_v6",
+    "c1_0500_geo_gfs",
+    "c2_0500_geo_hrrr",
+    "c3_0500_geo_gfs_hrrr"
+  ],
+  "crps_note": "existing bounded 40-110F one-degree survival-grid score; not a tail-repaired proper CRPS",
+  "experiment_id": "intraday_probability_source_ablation_v1",
+  "outputs": {
+    "comparison_to_c0": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\reports\\research\\intraday_probability_source_ablation_v1\\comparison_to_c0.csv",
+    "paired_rows": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\reports\\research\\intraday_probability_source_ablation_v1\\paired_0500_rows.csv",
+    "predictions": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\reports\\research\\intraday_probability_source_ablation_v1\\predictions.csv",
+    "summary": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\reports\\research\\intraday_probability_source_ablation_v1\\summary.csv"
+  },
+  "primary_metric": "equal_station_05:00_location_mae_f",
+  "schema_version": 1,
+  "shared_source_rows": 1949,
+  "shared_source_sha256": "4a17efebc7dc61ccd1b8637f1fdf62438b137c9dddda22d1a7a4e7b55c85ecc0",
+  "source_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\reports\\research\\requested_weather_diagnostics_v1\\geographic_v2_vs_v6_shared_1949.csv",
+  "station_count": 8,
+  "training_policy": {
+    "c0_c3": "one exact 05:00 row per matched event date",
+    "fold_count": 1,
+    "fold_rule": "120 train / 30 calibration / 2 embargo / 30 test",
+    "folds": "same matched-date fold schedule across arms",
+    "gefs": "V6 GEFS fields held fixed in C0-C3",
+    "reference_mixed_intraday_v6": "all retained intraday rows on matched dates"
+  },
+  "verdict": "PASS_RETROSPECTIVE_ENGINEERING_RUN"
+}

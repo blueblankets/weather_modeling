@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "audit_id": "weather_model_next_experiment_audit_v1",
+  "generated_date": "2026-09-06",
+  "claim_scope": "repository evidence audit and frozen next-experiment design; no final fit",
+  "branch": "codex/luna-max-weather-research-audit-v1",
+  "required_input_hashes": {
+    "configs/nbm_native_feature_v1.json": "84882a46c356303a68c79de9b78acb0ca736d36c3342e981cf491ae2f90cb9f7",
+    "reports/research/geographic_v2_timestamp_readiness_v1/selected_daily_forecasts.csv.gz": "6d853ca74557db7b1c86cd152062719d6b194544a531378f64b8effab866b3d5",
+    "reports/research/causal_rolling_source_readiness_v1/source_lineage_gzip": "6c89c04fba924e927aabffd673e37578ef04304b8edef036975debb7b5a688dc"
+  },
+  "tests": {
+    "command": "python -m pytest -q --basetemp .codex_tmp/pytest_luna tests/test_recheck_nbm_feature_sources.py tests/test_collect_nbm_native_t24.py tests/test_intraday_probability_forecast_adapter_v6.py tests/test_train_intraday_probability_model_v5_operator_residual.py",
+    "result": "74 passed, 17 warnings",
+    "warning_note": "Default Windows pytest temp root was inaccessible; repository-local basetemp was used."
+  },
+  "final_experiment_run": false,
+  "deliverable_sha256_excluding_manifest": {
+    "EXPLORATORY_ARTIFACT_AUDIT.json": "89d4d0beb05343e740e61c8ce8f635b21f2f08cac1640db09e99d6b95a4fbc80",
+    "FEATURE_COVERAGE.json": "c21c8908b90e56f0c3f62f84b7f2985595fd59913bc374e797940daf983af0eb",
+    "HANDOFF.md": "9a6775455d8b414ce0904afb9a51d2e754970ba9a30b5c6b6f6c782e745bcbf2",
+    "NBM_EXISTING_WORK_AUDIT.md": "6baa4c524aedbdf6646d5cf3f0ca37d80491e1b552cde706764fa15f0589c5f4",
+    "NEXT_EXPERIMENT_PREDECLARATION.md": "134e7e8ade9e335d283796cdfb9206133760260fdfa4623d0961f095b463626f",
+    "REPORT.md": "634fa079239703b769e47534137a9383dd02d3ac8b7ac2bff9b6515b0c19e640",
+    "SOURCE_CAPABILITY_MATRIX.csv": "c307b7bb4be750e3bde055eeffd21306b9209a692a32e0506a79cf02eaa70b07"
+  }
+}

@@ -1,0 +1,4 @@
+season,matched_rows,stations,v5_mae_f,legacy_mae_f,legacy_minus_v5_abs_error_f,mean_legacy_usable_training_dates_120d,min_legacy_usable_training_dates_120d,max_legacy_usable_training_dates_120d,mean_legacy_training_history_age_days
+DJF,71,5,1.648774,1.016483,-0.632291,120.000000,120,120,120.000000
+JJA,98,6,1.266798,0.926984,-0.339814,120.000000,120,120,120.000000
+MAM,478,6,1.698503,1.096824,-0.601679,120.000000,120,120,120.000000

@@ -1832,3 +1832,14 @@ Add a dated entry below whenever a meaningful step changes state.
   from the other machine; multiple source collections still have explicit gaps
 - Next action: recover and commit the missing implementation one component at a
   time, starting with the HRRR supplemental collector and its config
+
+### 2026-09-06 — Weather-model next-experiment audit v1
+
+- Status: **AUDIT COMPLETE; FINAL EXPERIMENT NOT RUN**
+- Branch: `codex/luna-max-weather-research-audit-v1`
+- Scope: read the required research docs and code; reproduce diagnostics; audit source capability and provenance; freeze one next experiment.
+- Changed: added the versioned audit directory; preserved the pre-existing exploratory outputs and scripts; no prior artifact was overwritten.
+- Verification: requested and follow-up diagnostics reproduced byte-for-byte; source-ablation CSVs reproduced byte-for-byte with only path-dependent manifest differences; focused suite passed 74 tests with 17 warnings using a repository-local temp root because the default Windows pytest temp root was inaccessible.
+- Findings: the legacy comparison is not causal because its historical-forecast availability is unproven; geographic-v2 GFS is better against labels while HRRR is slightly worse; 05:00 residual fields exist in the panel but are absent from the V5 training view; the latest NBM attempt stopped before scoring because of source-recheck identity binding.
+- Limitations: ACIS is configured as a non-authoritative proxy; V6 availability is uncertified; legacy raw API/run receipts are absent; no retained native TMAX, probabilistic MaxT, MOS, LAMP, or NDFD capability was established.
+- Next action: lead approval, repair NBM input identity without recollection, then run only the predeclared residual experiment under a new experiment ID.

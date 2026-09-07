@@ -1,0 +1,9 @@
+family,split,count,mean_abs_daily_max_diff_f,median_abs_daily_max_diff_f,p90_abs_daily_max_diff_f
+hrrr,all,1949,1.217495,0.760500,2.727580
+hrrr,same_initialization,0,,,
+hrrr,different_initialization,1949,1.217495,0.760500,2.727580
+hrrr,horizon_complete,227,1.142229,0.813500,2.325080
+hrrr,horizon_truncated,1722,1.227417,0.751900,2.754000
+gfs,all,1945,0.632614,0.389400,1.537200
+gfs,same_initialization,1144,0.456721,0.259750,1.198260
+gfs,different_initialization,801,0.883828,0.549000,2.105500

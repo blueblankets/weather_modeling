@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "claim_scope": "coverage_only_no_model_score",
+  "population": {
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "date_range": ["2025-09-01", "2026-06-29"],
+    "decision_rule": "decision_time_utc converted to station IANA timezone equals 05:00 local",
+    "panel_exact_0500_decisions": 1949,
+    "training_view_exact_0500_decisions": 1949
+  },
+  "current_run_residuals": {
+    "definition": {
+      "hrrr_obs_error_f": "current_temp_f - hrrr_current_f",
+      "gfs_obs_error_f": "current_temp_f - gfs_current_f"
+    },
+    "panel_nonmissing_total": {
+      "hrrr_obs_error_f": 1909,
+      "gfs_obs_error_f": 1903
+    },
+    "panel_missing_total": {
+      "hrrr_obs_error_f": 40,
+      "gfs_obs_error_f": 46
+    },
+    "training_view_schema": {
+      "hrrr_obs_error_f_present": false,
+      "gfs_obs_error_f_present": false,
+      "reason": "the V5 observation-QC training-view allowlist omits both panel residual fields"
+    },
+    "by_station": [
+      {"station": "KATL", "decisions": 258, "hrrr_nonmissing": 258, "gfs_nonmissing": 257},
+      {"station": "KAUS", "decisions": 198, "hrrr_nonmissing": 198, "gfs_nonmissing": 198},
+      {"station": "KBOS", "decisions": 228, "hrrr_nonmissing": 228, "gfs_nonmissing": 227},
+      {"station": "KDEN", "decisions": 277, "hrrr_nonmissing": 277, "gfs_nonmissing": 277},
+      {"station": "KLAX", "decisions": 300, "hrrr_nonmissing": 300, "gfs_nonmissing": 300},
+      {"station": "KMSY", "decisions": 245, "hrrr_nonmissing": 245, "gfs_nonmissing": 245},
+      {"station": "KPHX", "decisions": 197, "hrrr_nonmissing": 197, "gfs_nonmissing": 196},
+      {"station": "KSEA", "decisions": 246, "hrrr_nonmissing": 246, "gfs_nonmissing": 245}
+    ]
+  },
+  "source_ablation_dependency_audit": {
+    "recomputed": [
+      "hrrr_remaining_max_f",
+      "gfs_remaining_max_f",
+      "gefs_mean_max_f",
+      "gefs_std_max_f",
+      "gefs_member_count",
+      "is_missing_hrrr",
+      "is_missing_gfs",
+      "is_missing_gefs",
+      "consensus_remaining_max_f",
+      "model_disagreement_std_f",
+      "V5 source-minus-base features through feature_values()"
+    ],
+    "held_fixed": [
+      "current observation features",
+      "HRRR supplemental weather features",
+      "hrrr_obs_error_f and gfs_obs_error_f (not in the V5 feature list)",
+      "GEFS member distribution beyond mean, spread, and count"
+    ],
+    "post_hoc_source_offsets": true,
+    "interpretation": "The source-ablation arms are retrospective engineering diagnostics, not a confirmatory experiment. Their source offsets were selected after earlier results, and the one-fold schedule is insufficient for a final claim."
+  }
+}

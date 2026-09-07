@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "claim_scope": "reproducibility_and_provenance_audit_only",
+  "classification": "all_three_existing_artifact_families_are_exploratory",
+  "preservation_rule": "Existing untracked artifacts were not deleted or overwritten; they are preserved and committed on this branch with this explicit audit classification.",
+  "artifacts": [
+    {
+      "path": "reports/research/requested_weather_diagnostics_v1",
+      "producer": "scripts/research/build_requested_weather_diagnostics_v1.py",
+      "files": 4,
+      "bytes": 1141263,
+      "tree_hash_sha256": "24277e6d8a552790f15c02ce8b59f33c48166d62b863d288c2dbbe8ef5b307f1",
+      "reproduction": {
+        "isolated_output": ".codex_tmp/luna_audit_v1/repro/requested",
+        "all_output_files_byte_equal": true,
+        "semantic_check": "647-row V5/legacy join and 1,949-row geographic-v2/V6 source join both completed with expected row counts"
+      },
+      "exploratory_limitations": [
+        "ACIS is a non-authoritative proxy for Kalshi settlement.",
+        "Legacy Open-Meteo daily maxima have no contemporaneous run-availability proof.",
+        "Geographic-v2 Last-Modified is object metadata, not receipt-time proof."
+      ]
+    },
+    {
+      "path": "reports/research/followup_weather_diagnostics_v1",
+      "producer": "scripts/research/build_followup_weather_diagnostics_v1.py",
+      "files": 7,
+      "bytes": 357782,
+      "tree_hash_sha256": "5416613a6049b277efe44532688871d5ad10bf71538f4b30478847f32579aae0",
+      "reproduction": {
+        "isolated_output": ".codex_tmp/luna_audit_v1/repro/followup",
+        "all_output_files_byte_equal": true,
+        "semantic_check": "direct source skill metrics and legacy time-history summaries reproduced"
+      },
+      "exploratory_limitations": [
+        "No retraining was performed.",
+        "Source skill uses the ACIS proxy label.",
+        "The legacy 120-date count is a data-availability description, not a causal proof that the model was fit only on information available at 05:00."
+      ]
+    },
+    {
+      "path": "reports/research/intraday_probability_source_ablation_v1",
+      "producer": "scripts/research/run_intraday_probability_source_ablation_v1.py",
+      "files": 5,
+      "bytes": 331231,
+      "tree_hash_sha256": "3957e2778e6e63dc3089a1631a2e031cbd212c6ee7550c05c847c8018cd212a8",
+      "reproduction": {
+        "isolated_output": ".codex_tmp/luna_audit_v1/repro/source_ablation",
+        "csv_files_byte_equal": true,
+        "manifest_byte_equal": false,
+        "manifest_difference": "only absolute output-path values differed"
+      },
+      "design": {
+        "rows_in_shared_source_intersection": 1949,
+        "arms": ["reference_mixed_intraday_v6", "c0_0500_v6", "c1_0500_geo_gfs", "c2_0500_geo_hrrr", "c3_0500_geo_gfs_hrrr"],
+        "fold_schedule": "120 train / 30 calibration / 2 embargo / 30 test",
+        "fold_count": 1,
+        "evaluation_rows": 240,
+        "gefs_held_fixed": true,
+        "source_offsets_selected_post_hoc": true
+      },
+      "classification": "retrospective_engineering_diagnostic_not_confirmatory",
+      "why": [
+        "Source offsets were chosen after earlier results.",
+        "Only one fold was feasible on the intersection.",
+        "The output manifest's PASS_RETROSPECTIVE_ENGINEERING_RUN label is not a scientific pass gate.",
+        "The script recomputes source-dependent V5 fields but leaves panel residual fields fixed because V5 does not consume them."
+      ]
+    }
+  ],
+  "producer_script_hashes_sha256": {
+    "scripts/research/build_requested_weather_diagnostics_v1.py": "7526411380afbfc216fac9bc94c6a352901ef83e9592ebe6ed29f0d6d9c58b26",
+    "scripts/research/build_followup_weather_diagnostics_v1.py": "cc3b92041a05d23a311a73ae07d2336323b31a04394f88666c9ae3c9ca12df97",
+    "scripts/research/run_intraday_probability_source_ablation_v1.py": "8262769d3602c74bdb75155175ffc003b949995675b9129e076964d8774f31b8"
+  }
+}

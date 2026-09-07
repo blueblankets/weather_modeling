@@ -60,4 +60,3 @@ The corrected predeclaration resolves those points while preserving the
 experiment as retrospective and non-settlement-authoritative.
 
 Do not run it until the corrected design is separately committed and reviewed.
-

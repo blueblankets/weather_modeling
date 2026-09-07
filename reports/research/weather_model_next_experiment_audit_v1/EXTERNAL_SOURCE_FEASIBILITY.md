@@ -99,4 +99,3 @@ Official references:
 3. Resolve GFS MOS historical archive/issuance evidence before downloading.
 4. Sample LAMP only after the project's own current-run residual experiment.
 5. Defer NDFD.
-

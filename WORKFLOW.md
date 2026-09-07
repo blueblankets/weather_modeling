@@ -1843,3 +1843,9 @@ Add a dated entry below whenever a meaningful step changes state.
 - Findings: the legacy comparison is not causal because its historical-forecast availability is unproven; geographic-v2 GFS is better against labels while HRRR is slightly worse; 05:00 residual fields exist in the panel but are absent from the V5 training view; the latest NBM attempt stopped before scoring because of source-recheck identity binding.
 - Limitations: ACIS is configured as a non-authoritative proxy; V6 availability is uncertified; legacy raw API/run receipts are absent; no retained native TMAX, probabilistic MaxT, MOS, LAMP, or NDFD capability was established.
 - Next action: lead approval, repair NBM input identity without recollection, then run only the predeclared residual experiment under a new experiment ID.
+
+### 2026-09-06 — Audit checkpoint
+
+- Commit: `0b7385f` (`research: audit weather model next experiment`)
+- Verification recorded in the committed manifest: the requested diagnostics and follow-up diagnostics reproduced byte-for-byte; source-ablation CSVs reproduced byte-for-byte; focused tests `74 passed, 17 warnings` with repository-local pytest temp.
+- Remaining action: push this branch, then obtain lead approval before any NBM identity repair or model fitting.

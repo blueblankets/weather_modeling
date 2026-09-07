@@ -1,8 +1,8 @@
 # Wethr causal forecast-source audit v1
 
-Date: 2026-09-07  
-Branch: `codex/wethr-causal-source-audit-v1`  
-Base commit: `dec3dd7`  
+Date: 2026-09-07
+Branch: `codex/wethr-causal-source-audit-v1`
+Base commit: `dec3dd7`
 Scope: source/provenance feasibility only. No model fitting, scoring, market-price use, or bulk download.
 
 ## Executive conclusion

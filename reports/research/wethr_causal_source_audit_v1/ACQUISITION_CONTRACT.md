@@ -1,6 +1,6 @@
 # Proposed fail-closed Wethr acquisition contract
 
-Status: **PROPOSED / NOT YET AUTHORIZED FOR BULK COLLECTION**  
+Status: **PROPOSED / NOT YET AUTHORIZED FOR BULK COLLECTION**
 Purpose: qualify Wethr forecast rows for historical causal weather-model research without using future information.
 
 ## 1. Scope and non-goals

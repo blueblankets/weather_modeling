@@ -24,6 +24,9 @@ import train_intraday_probability_current_run_residual_augmentation_v1 as prior 
 
 
 DEFAULT_CONFIG = ROOT / "configs/intraday_probability_residual_innovation_v2.json"
+PREDECL = ROOT / "reports/research/intraday_probability_residual_innovation_v2/PREDECLARATION.md"
+LABEL_CONFIG = ROOT / "configs/intraday_probability_residual_innovation_v2_labels.json"
+SCORER = ROOT / "scripts/research/score_intraday_probability_residual_innovation_v2.py"
 
 
 class ScoredValidationError(RuntimeError):
@@ -42,22 +45,102 @@ def canonical(value: Any) -> bytes:
     return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii")
 
 
+def load_labels(config: dict[str, Any]) -> tuple[dict[tuple[str, str], float], Path]:
+    root = ROOT / "data/raw/intraday_probability_residual_innovation_v2/acis_labels"
+    manifest_path = root / "manifest.json"
+    if not manifest_path.is_file():
+        raise ScoredValidationError("fresh ACIS label manifest is absent")
+    manifest = json.loads(manifest_path.read_text(encoding="ascii"))
+    label_config = json.loads(LABEL_CONFIG.read_text(encoding="utf-8"))
+    if (
+        manifest.get("verdict") != "PASS"
+        or manifest.get("market_authoritative") is not False
+        or manifest.get("config_sha256") != sha256(LABEL_CONFIG)
+        or manifest.get("collection_id") != label_config["collection_id"]
+    ):
+        raise ScoredValidationError("fresh label source/config identity mismatch")
+    labels: dict[tuple[str, str], float] = {}
+    for station in config["stations"]:
+        path = root / "stations" / f"daily_max_{station}.csv"
+        artifact = manifest["station_artifacts"][station]
+        if sha256(path) != artifact["sha256"]:
+            raise ScoredValidationError(f"{station} fresh label artifact hash mismatch")
+        with path.open("r", encoding="ascii", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["station"] != station:
+                    raise ScoredValidationError("fresh label station substitution")
+                if row["status"] == "valid":
+                    labels[(station, row["date"])] = float(row["maxt"])
+    return labels, manifest_path
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    root = ROOT / config["report_root"] / "fresh_scored_outputs"
+    report_root = ROOT / config["report_root"]
+    pre_score_path = report_root / "PRE_SCORING_VALIDATION.json"
+    if not pre_score_path.is_file():
+        raise ScoredValidationError("pre-scoring validation artifact is absent")
+    pre_score = json.loads(pre_score_path.read_text(encoding="ascii"))
+    if pre_score.get("verdict") != "PASS":
+        raise ScoredValidationError("pre-scoring validation is not PASS")
+    live_hashes = {
+        "config_sha256": sha256(args.config),
+        "predeclaration_sha256": sha256(PREDECL),
+        "label_config_sha256": sha256(LABEL_CONFIG),
+        "scorer_program_sha256": sha256(SCORER),
+        "scored_validator_program_sha256": sha256(Path(__file__).resolve()),
+        "source_collection_sha256": sha256(report_root / "FRESH_SOURCE_COLLECTION.json"),
+        "second_stage_model_sha256": sha256(report_root / "SECOND_STAGE_MODEL.json"),
+        "historical_c0_reproduction_sha256": sha256(report_root / "HISTORICAL_C0_REPRODUCTION.json"),
+        "fresh_label_blind_surface_manifest_sha256": sha256(report_root / "FRESH_LABEL_BLIND_SURFACE.json"),
+    }
+    for field, observed in live_hashes.items():
+        if pre_score.get(field) != observed:
+            raise ScoredValidationError(f"live pre-score-bound artifact changed: {field}")
+
+    surface_manifest_path = report_root / "FRESH_LABEL_BLIND_SURFACE.json"
+    surface_manifest = json.loads(surface_manifest_path.read_text(encoding="ascii"))
+    surface_path = ROOT / surface_manifest["output"]["path"]
+    if pre_score.get("fresh_label_blind_surface_sha256") != sha256(surface_path):
+        raise ScoredValidationError("label-blind surface changed after pre-score")
+    surface: dict[tuple[str, str], dict[str, str]] = {}
+    with gzip.open(surface_path, "rt", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            key = (row["station"], row["event_local_date"])
+            if key in surface:
+                raise ScoredValidationError("duplicate label-blind station/date")
+            surface[key] = row
+    labels, label_manifest_path = load_labels(config)
+
+    root = report_root / "fresh_scored_outputs"
     predictions = root / "fresh_scored_predictions.csv.gz"
     metrics_path = root / "metrics.json"
     manifest_path = root / "manifest.json"
-    for path in (predictions, metrics_path, manifest_path):
+    opened_path = root / "OPENED.json"
+    for path in (opened_path, predictions, metrics_path, manifest_path):
         if not path.is_file():
             raise ScoredValidationError(f"missing fresh scored artifact {path.name}")
     metrics = json.loads(metrics_path.read_text(encoding="ascii"))
     manifest = json.loads(manifest_path.read_text(encoding="ascii"))
     if manifest.get("predictions_sha256") != sha256(predictions) or manifest.get("metrics_sha256") != sha256(metrics_path):
         raise ScoredValidationError("fresh scored manifest artifact hash mismatch")
+    if manifest.get("pre_scoring_validation_sha256") != sha256(pre_score_path):
+        raise ScoredValidationError("scored manifest pre-score identity mismatch")
+    if manifest.get("single_open_marker_sha256") != sha256(opened_path):
+        raise ScoredValidationError("single-open marker identity mismatch")
+    if manifest.get("label_blind_surface_sha256") != sha256(surface_path):
+        raise ScoredValidationError("scored manifest surface identity mismatch")
+    if manifest.get("fresh_label_manifest_sha256") != sha256(label_manifest_path):
+        raise ScoredValidationError("scored manifest label identity mismatch")
+    if manifest.get("label_config_sha256") != sha256(LABEL_CONFIG):
+        raise ScoredValidationError("scored manifest label config identity mismatch")
+    if manifest.get("scorer_program_sha256") != sha256(SCORER):
+        raise ScoredValidationError("scored manifest scorer identity mismatch")
+    if manifest.get("scored_validator_program_sha256") != sha256(Path(__file__).resolve()):
+        raise ScoredValidationError("scored manifest validator identity mismatch")
     if manifest.get("market_inputs_used") is not False or manifest.get("secondary_arms_promotion_eligible") is not False:
         raise ScoredValidationError("fresh scored scope guard changed")
 
@@ -66,6 +149,11 @@ def main() -> int:
         station: {arm: [] for arm in ("c0", "h", "g", "hg")} for station in config["stations"]
     }
     seen = set()
+    grid = np.arange(
+        float(config["evaluation"]["grid_start_f"]),
+        float(config["evaluation"]["grid_end_f"]) + 0.5 * float(config["evaluation"]["grid_step_f"]),
+        float(config["evaluation"]["grid_step_f"]),
+    )
     with gzip.open(predictions, "rt", encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             key = (row["station"], row["event_local_date"])
@@ -73,16 +161,34 @@ def main() -> int:
                 raise ScoredValidationError("duplicate scored station/date")
             seen.add(key)
             station = row["station"]
-            c0 = float(row["c0_crps"])
-            h = float(row["h_crps"])
-            g = float(row["g_crps"])
-            hg = float(row["hg_crps"])
+            if key not in surface or key not in labels:
+                raise ScoredValidationError("scored key absent from frozen surface or fresh labels")
+            frozen = surface[key]
+            label = labels[key]
+            if abs(float(row["label_max_temp_f"]) - label) > 1e-9:
+                raise ScoredValidationError("stored fresh label differs from bound label source")
+            scale = float(frozen["c0_scale_f"])
+            target = v5.target_survival(np.asarray([label]), grid)[0]
+            recomputed = {}
+            for arm, field in (("c0", "c0_location_f"), ("h", "h_location_f"), ("g", "g_location_f"), ("hg", "hg_location_f")):
+                if abs(float(row[field]) - float(frozen[field])) > 1e-9:
+                    raise ScoredValidationError(f"scored {arm} location differs from label-blind surface")
+                probability = v5.logistic(np.asarray([float(frozen[field])]), grid, scale)[0]
+                recomputed[arm] = float(v5.crps_rows(target[None, :], probability[None, :])[0])
+                if abs(recomputed[arm] - float(row[f"{arm}_crps"])) > 2e-9:
+                    raise ScoredValidationError(f"stored {arm} CRPS does not independently reproduce")
+            c0, h, g, hg = (recomputed[arm] for arm in ("c0", "h", "g", "hg"))
             delta = float(row["h_minus_c0_crps"])
             if abs((h - c0) - delta) > 2e-9:
                 raise ScoredValidationError("stored H-C0 row contrast does not reproduce")
             differences[station].append(delta)
             for arm, value in (("c0", c0), ("h", h), ("g", g), ("hg", hg)):
                 arm_scores[station][arm].append(value)
+
+    if seen != set(surface):
+        raise ScoredValidationError("scored station/date set differs from frozen label-blind surface")
+    if int(metrics.get("scored_rows", -1)) != len(surface):
+        raise ScoredValidationError("stored scored row count differs from frozen surface")
 
     seed = int(config["evaluation"]["bootstrap_seed"])
     count = int(config["evaluation"]["bootstrap_resamples"])
@@ -141,6 +247,9 @@ def main() -> int:
         "recomputed_station_point_degradations": degradations,
         "checks": [
             "unique scored station/date rows",
+            "exact scored key set equals frozen label-blind surface",
+            "fresh labels independently reloaded from hash-bound ACIS artifacts",
+            "C0/H/G/HG CRPS independently recomputed from labels, frozen locations, and frozen scale",
             "stored row CRPS contrasts",
             "station means and bootstrap intervals",
             "equal-station pooled contrast and station-stratified bootstrap",

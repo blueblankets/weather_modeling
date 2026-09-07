@@ -26,6 +26,10 @@
     "path": "reports/research/intraday_probability_current_run_residual_augmentation_v1/TRAINING_VIEW_PACKAGE_INDEX_V1.json",
     "sha256": "34e52b9f29248d36bc72751a13c3a39afc4c3f90e7e9133b0aadd87af51c8149"
   },
+  "historical_residual_experiment_config": {
+    "path": "configs/intraday_probability_current_run_residual_augmentation_v1.json",
+    "sha256": "309a59f94387b43ebe4758302e2305689911747f83cde6fe2acff21cb70c2dbc"
+  },
   "stations": {
     "KATL": "America/New_York",
     "KAUS": "America/Chicago",

@@ -11,6 +11,7 @@ import math
 import os
 import subprocess
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -28,6 +29,9 @@ import train_intraday_probability_model_v5_operator_residual as v5  # noqa: E402
 
 DEFAULT_CONFIG = ROOT / "configs/intraday_probability_residual_innovation_v2.json"
 PREDECL = ROOT / "reports/research/intraday_probability_residual_innovation_v2/PREDECLARATION.md"
+LABEL_CONFIG = ROOT / "configs/intraday_probability_residual_innovation_v2_labels.json"
+SCORER = ROOT / "scripts/research/score_intraday_probability_residual_innovation_v2.py"
+SCORED_VALIDATOR = ROOT / "scripts/research/validate_intraday_probability_residual_innovation_v2_scored.py"
 
 
 class PreScoreValidationError(RuntimeError):
@@ -191,11 +195,19 @@ def main() -> int:
             raise PreScoreValidationError("excluded fresh ledger key lacks a pre-outcome reason")
     if included_keys != keys:
         raise PreScoreValidationError("label-blind prediction keys differ from pre-outcome inclusion ledger")
+    start = date.fromisoformat(config["confirmation"]["local_date_start"])
+    end = date.fromisoformat(config["confirmation"]["local_date_end"])
+    expected_universe = {
+        (station, (start + timedelta(days=offset)).isoformat())
+        for station in config["stations"]
+        for offset in range((end - start).days + 1)
+    }
+    if ledger_keys != expected_universe:
+        raise PreScoreValidationError("fresh inclusion ledger is not the exact station-by-date Cartesian universe")
 
     # Ensure the scorer cannot run without the explicit single-open flag.
-    scorer = ROOT / "scripts/research/score_intraday_probability_residual_innovation_v2.py"
     probe = subprocess.run(
-        [sys.executable, str(scorer), "--config", str(args.config)],
+        [sys.executable, str(SCORER), "--config", str(args.config)],
         cwd=ROOT,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -212,6 +224,9 @@ def main() -> int:
         "fresh_scores_calculated": False,
         "config_sha256": sha256(args.config),
         "predeclaration_sha256": sha256(PREDECL),
+        "label_config_sha256": sha256(LABEL_CONFIG),
+        "scorer_program_sha256": sha256(SCORER),
+        "scored_validator_program_sha256": sha256(SCORED_VALIDATOR),
         "source_collection_sha256": sha256(source_path),
         "second_stage_model_sha256": sha256(second_path),
         "historical_c0_reproduction_sha256": sha256(historical_c0_path),

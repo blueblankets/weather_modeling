@@ -267,6 +267,10 @@ def main() -> int:
             cycle_text = raw[f"{model}_selected_cycle_utc"].strip()
             aligned = float("nan")
             model_at_obs = float("nan")
+            if raw.get("current_observation_source_product") != "page2":
+                row[f"aligned_{model}_model_temp_f"] = model_at_obs
+                row[f"aligned_{model}_obs_error_f"] = aligned
+                continue
             if cycle_text:
                 cycle = native.parse_utc(cycle_text)
                 offset = (observation - cycle).total_seconds() / 3600.0

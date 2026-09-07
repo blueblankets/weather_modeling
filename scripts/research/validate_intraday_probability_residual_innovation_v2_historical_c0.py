@@ -82,7 +82,10 @@ def canonical_sample(config: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
         "hrrr_supp_cloud_pct", "model_disagreement_std_f", "solar_elevation_deg",
     ]
     for station, timezone_name in sorted(config["stations"].items()):
-        path = ROOT / package["stations"][station]["view_path"]
+        entry = package["stations"][station]
+        path = ROOT / entry["view_path"]
+        if sha256(path) != entry["view_sha256"]:
+            raise HistoricalC0AuditError(f"{station} historical training view identity mismatch")
         tz = ZoneInfo(timezone_name)
         candidates = []
         with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
@@ -163,6 +166,11 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    old_contract = config["historical_residual_experiment_config"]
+    if old_contract["path"] != OLD_EXPERIMENT_CONFIG.relative_to(ROOT).as_posix():
+        raise HistoricalC0AuditError("historical residual experiment config path changed")
+    if sha256(OLD_EXPERIMENT_CONFIG) != old_contract["sha256"]:
+        raise HistoricalC0AuditError("historical residual experiment config identity mismatch")
     old_config = json.loads(OLD_EXPERIMENT_CONFIG.read_text(encoding="utf-8"))
     sample = canonical_sample(config)
     obs_state = {station: observation_rebuild(old_config, station, rows) for station, rows in sample.items()}
@@ -349,6 +357,10 @@ def main() -> int:
         "experiment_id": config["experiment_id"],
         "verdict": verdict,
         "fresh_labels_read": False,
+        "historical_residual_experiment_config_sha256": sha256(OLD_EXPERIMENT_CONFIG),
+        "historical_training_package_sha256": sha256(
+            ROOT / config["historical_residual_training_package"]["path"]
+        ),
         "selection": rule["selection"],
         "sample_rows": len(audit_rows),
         "sample_dates_per_station": int(rule["sample_dates_per_station"]),

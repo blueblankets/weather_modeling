@@ -36,6 +36,13 @@ the immutable paired-prediction file.  Its target is
 These rows are training data, not evidence for promotion.  No result on them
 may be used to alter the rules below after this file is committed.
 
+The aligned-error predictor itself is defined only on historical rows whose
+frozen current-observation source product is Page-2, matching the fresh source
+family.  Non-Page-2 OOF rows remain part of the 791 target ledger but have
+missing innovations and therefore do not enter a coefficient fit requiring
+that innovation.  They are never silently substituted with a different
+historical observation source.
+
 ## Time-aligned model error
 
 For each decision, take the latest qualifying observation available by the

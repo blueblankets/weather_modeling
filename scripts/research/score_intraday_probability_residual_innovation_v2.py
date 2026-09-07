@@ -28,6 +28,7 @@ import train_intraday_probability_current_run_residual_augmentation_v1 as prior 
 DEFAULT_CONFIG = ROOT / "configs/intraday_probability_residual_innovation_v2.json"
 LABEL_CONFIG = ROOT / "configs/intraday_probability_residual_innovation_v2_labels.json"
 PREDECL = ROOT / "reports/research/intraday_probability_residual_innovation_v2/PREDECLARATION.md"
+SCORED_VALIDATOR = ROOT / "scripts/research/validate_intraday_probability_residual_innovation_v2_scored.py"
 
 
 class FreshScoreError(RuntimeError):
@@ -118,6 +119,12 @@ def main() -> int:
         raise FreshScoreError("experiment config changed after pre-score validation")
     if validation.get("predeclaration_sha256") != sha256(PREDECL):
         raise FreshScoreError("predeclaration changed after pre-score validation")
+    if validation.get("label_config_sha256") != sha256(LABEL_CONFIG):
+        raise FreshScoreError("fresh label config changed after pre-score validation")
+    if validation.get("scorer_program_sha256") != sha256(Path(__file__).resolve()):
+        raise FreshScoreError("scorer program changed after pre-score validation")
+    if validation.get("scored_validator_program_sha256") != sha256(SCORED_VALIDATOR):
+        raise FreshScoreError("scored-result validator changed after pre-score validation")
 
     source_path = report_root / "FRESH_SOURCE_COLLECTION.json"
     second_path = report_root / "SECOND_STAGE_MODEL.json"
@@ -138,12 +145,23 @@ def main() -> int:
         raise FreshScoreError("label-blind prediction surface identity mismatch")
     if validation.get("fresh_label_blind_surface_sha256") != sha256(surface_path):
         raise FreshScoreError("label-blind prediction surface changed after pre-score validation")
-    labels, label_evidence = load_labels(config)
-
     output_root = report_root / "fresh_scored_outputs"
     if output_root.exists() and any(output_root.iterdir()):
         raise FreshScoreError("fresh scored output directory is non-empty; scorer is single-open")
     output_root.mkdir(parents=True, exist_ok=True)
+    opened_path = output_root / "OPENED.json"
+    opened_path.write_bytes(canonical({
+        "schema_version": 1,
+        "experiment_id": config["experiment_id"],
+        "single_open_started": True,
+        "pre_scoring_validation_sha256": sha256(validation_path),
+        "label_blind_surface_sha256": sha256(surface_path),
+        "label_config_sha256": sha256(LABEL_CONFIG),
+        "scorer_program_sha256": sha256(Path(__file__).resolve()),
+    }))
+    # From this line onward the single-open is consumed even if label validation
+    # or scoring fails.  The marker deliberately prevents a post-outcome rerun.
+    labels, label_evidence = load_labels(config)
     grid = np.arange(
         float(config["evaluation"]["grid_start_f"]),
         float(config["evaluation"]["grid_end_f"]) + 0.5 * float(config["evaluation"]["grid_step_f"]),
@@ -273,6 +291,10 @@ def main() -> int:
         "experiment_id": config["experiment_id"],
         "single_open_supplied": True,
         "pre_scoring_validation_sha256": sha256(validation_path),
+        "single_open_marker_sha256": sha256(opened_path),
+        "scorer_program_sha256": sha256(Path(__file__).resolve()),
+        "scored_validator_program_sha256": sha256(SCORED_VALIDATOR),
+        "label_config_sha256": sha256(LABEL_CONFIG),
         "label_blind_surface_sha256": sha256(surface_path),
         "fresh_label_manifest_sha256": label_evidence["manifest_sha256"],
         "predictions_sha256": sha256(predictions_path),

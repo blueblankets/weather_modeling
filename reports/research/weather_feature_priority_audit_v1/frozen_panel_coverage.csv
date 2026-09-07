@@ -1,0 +1,10 @@
+family,representation,column,scope,rows,nonmissing_rows,coverage_fraction,stations_with_any
+temperature,raw_observed,current_temp_f,frozen_V5_OOF_decision_rows,44367,44367,1.00000000,8
+temperature,obs_minus_forecast_residual,hrrr_obs_error_f,frozen_V5_OOF_decision_rows,44367,33463,0.75423175,8
+temperature,obs_minus_forecast_residual,gfs_obs_error_f,frozen_V5_OOF_decision_rows,44367,44367,1.00000000,8
+temperature,observed_tendency,temp_slope_30m,frozen_V5_OOF_decision_rows,44367,39547,0.89136070,8
+temperature,observed_tendency,temp_slope_60m,frozen_V5_OOF_decision_rows,44367,40064,0.90301350,8
+dewpoint_humidity,raw_forecast,hrrr_supp_dewpoint_f,frozen_V5_OOF_decision_rows,44367,33463,0.75423175,8
+wind_vector,raw_forecast,hrrr_supp_u_wind_ms,frozen_V5_OOF_decision_rows,44367,33463,0.75423175,8
+wind_vector,raw_forecast,hrrr_supp_v_wind_ms,frozen_V5_OOF_decision_rows,44367,33463,0.75423175,8
+cloud_ceiling,raw_forecast,hrrr_supp_cloud_pct,frozen_V5_OOF_decision_rows,44367,33463,0.75423175,8

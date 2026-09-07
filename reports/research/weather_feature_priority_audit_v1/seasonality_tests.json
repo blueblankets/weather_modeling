@@ -1,0 +1,130 @@
+{
+  "aggregation": "original V5 OOF decision rows; cluster covariance by station-date",
+  "controls": [
+    "station-specific rolling-fold fixed effects",
+    "cubic B-spline of solar_elevation_deg (df=5, degree=3)",
+    "first local-hour harmonic",
+    "second local-hour harmonic"
+  ],
+  "data": {
+    "broad_seasons_present": [
+      "DJF_winter",
+      "JJA_summer",
+      "MAM_spring"
+    ],
+    "first_oof_date": "2026-01-31",
+    "last_oof_date": "2026-06-29",
+    "months_present": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "prediction_rows": 44367,
+    "station_dates": 840,
+    "stations": 8
+  },
+  "inferential_rows": 44310,
+  "inferential_station_dates": 839,
+  "outcomes": {
+    "abs_center_error_f": {
+      "broad_season_joint": {
+        "df": 2.0,
+        "p_value": 0.5597004395714236,
+        "statistic": 1.1607071354308536
+      },
+      "day_of_year_sin_cos_joint": {
+        "df": 2.0,
+        "p_value": 0.010094564841629412,
+        "statistic": 9.191516268946787
+      },
+      "doy_condition_number": 86.83070618050559,
+      "doy_model_r2": 0.11135082305588395,
+      "month_condition_number": 76.79470283648193,
+      "month_joint": {
+        "df": 4.0,
+        "p_value": 0.24268804688382464,
+        "statistic": 5.466520722888668
+      },
+      "month_model_r2": 0.1094422246559057,
+      "season_condition_number": 84.45986019930031,
+      "season_model_r2": 0.10622275866481368
+    },
+    "signed_center_error_f": {
+      "broad_season_joint": {
+        "df": 2.0,
+        "p_value": 0.023906133393222093,
+        "statistic": 7.46724045127273
+      },
+      "day_of_year_sin_cos_joint": {
+        "df": 2.0,
+        "p_value": 4.120109797747683e-07,
+        "statistic": 29.404431676026462
+      },
+      "doy_condition_number": 86.83070618050559,
+      "doy_model_r2": 0.14371529224317747,
+      "month_condition_number": 76.79470283648193,
+      "month_joint": {
+        "df": 4.0,
+        "p_value": 0.0032721555222300224,
+        "statistic": 15.818829803750587
+      },
+      "month_model_r2": 0.13494648643425167,
+      "season_condition_number": 84.45986019930031,
+      "season_model_r2": 0.1285098547821989
+    },
+    "v5_crps_f": {
+      "broad_season_joint": {
+        "df": 2.0,
+        "p_value": 0.16224316161912958,
+        "statistic": 3.637318142943595
+      },
+      "day_of_year_sin_cos_joint": {
+        "df": 2.0,
+        "p_value": 0.16312735098724707,
+        "statistic": 3.6264481776533524
+      },
+      "doy_condition_number": 86.83070618050559,
+      "doy_model_r2": 0.13081541117382456,
+      "month_condition_number": 76.79470283648193,
+      "month_joint": {
+        "df": 4.0,
+        "p_value": 0.25198834213295224,
+        "statistic": 5.363529205600793
+      },
+      "month_model_r2": 0.13172208381441386,
+      "season_condition_number": 84.45986019930031,
+      "season_model_r2": 0.13051905649531148
+    }
+  },
+  "temperature_residual_diagnostics": {
+    "gfs_obs_error_f": {
+      "condition_number": 291.20098517569886,
+      "main_residual_p": 0.3103993593543687,
+      "main_residual_slope": 0.018706058605944372,
+      "rows": 44310,
+      "season_interaction_joint": {
+        "df": 2.0,
+        "p_value": 0.1578210802376598,
+        "statistic": 3.6925865823352964
+      },
+      "season_interaction_p_holm_across_residuals": 0.3156421604753196,
+      "station_dates": 839
+    },
+    "hrrr_obs_error_f": {
+      "condition_number": 167.99061076323792,
+      "main_residual_p": 0.10898420106971558,
+      "main_residual_slope": 0.04228470358193953,
+      "rows": 33420,
+      "season_interaction_joint": {
+        "df": 2.0,
+        "p_value": 0.5921167275806247,
+        "statistic": 1.0481029771345776
+      },
+      "season_interaction_p_holm_across_residuals": 0.5921167275806247,
+      "station_dates": 839
+    }
+  }
+}

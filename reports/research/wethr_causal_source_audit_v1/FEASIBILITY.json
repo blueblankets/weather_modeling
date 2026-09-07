@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "audit_id": "wethr_causal_source_audit_v1",
+  "audit_date": "2026-09-07",
+  "branch": "codex/wethr-causal-source-audit-v1",
+  "base_commit": "dec3dd7",
+  "overall_status": "BLOCKED_AUTH_UNAVAILABLE_AND_CAUSAL_SEMANTICS_UNPROVEN",
+  "claim_scope": "source_feasibility_and_provenance_only_no_model_fit_or_score",
+  "provider": {
+    "name": "Wethr.net",
+    "forecast_api": "https://wethr.net/api/v2/forecasts.php",
+    "api_docs": "https://wethr.net/edu/api-docs",
+    "model_schedule": "https://wethr.net/model-schedule",
+    "pricing": "https://wethr.net/subscribe",
+    "data_policy": "https://wethr.net/data-disclaimer",
+    "update_log": "https://wethr.net/updates"
+  },
+  "project_scope": {
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ],
+    "station_timezones": {
+      "KATL": "America/New_York",
+      "KAUS": "America/Chicago",
+      "KBOS": "America/New_York",
+      "KDEN": "America/Denver",
+      "KLAX": "America/Los_Angeles",
+      "KMSY": "America/Chicago",
+      "KPHX": "America/Phoenix",
+      "KSEA": "America/Los_Angeles"
+    },
+    "v5_date_start": "2025-09-01",
+    "v5_date_end": "2026-06-29",
+    "v5_event_dates_per_station": 302,
+    "decision_time_local_civil": "05:00:00",
+    "settlement_day_convention": "Local Standard Time year-round",
+    "priority_models": [
+      "LAV-MOS",
+      "ECMWF-IFS",
+      "NAM4KM",
+      "GEM-GDPS"
+    ],
+    "control_model": "GFS-MOS"
+  },
+  "authentication": {
+    "configured": false,
+    "checks": {
+      "process_environment_wethr_named_variables": "none_found",
+      "repository_env_files": "only_.env.example_no_wethr_named_key_found",
+      "repository_text_or_config_credential_reference": "none_found"
+    },
+    "credentials_exposed": false,
+    "broader_credential_search_attempted": false,
+    "authenticated_forecast_requests_made": 0,
+    "unauthenticated_probe": {
+      "count": 1,
+      "http_status": 401,
+      "body_path": "reports/research/wethr_causal_source_audit_v1/evidence/auth_probe_body.json",
+      "body_bytes": 104,
+      "body_sha256": "a1916a8d51d2d51b5da28782834480c3902029895ea5e5e23fcf2ac40b1eb993",
+      "headers_path": "reports/research/wethr_causal_source_audit_v1/evidence/auth_probe_headers.txt",
+      "headers_bytes": 203,
+      "headers_sha256": "62746cef2932adbeefab75b7f439fea285e6cbe275d303c413815e14882fa55a"
+    }
+  },
+  "documented_common_forecast_capabilities": {
+    "historical_run_pin_by_exact_run_time": true,
+    "raw_hourly_mode_available": true,
+    "daily_summary_exists_but_forbidden_as_final_research_input": true,
+    "fields": {
+      "id": true,
+      "model": true,
+      "location_name": true,
+      "latitude": true,
+      "longitude": true,
+      "run_time": true,
+      "valid_time": true,
+      "forecast_hour": true,
+      "temperature_k": true,
+      "temperature_f": true,
+      "temperature_c": true,
+      "inserted_at": true,
+      "explicit_upstream_artifact_identity": false,
+      "explicit_upstream_artifact_hash": false,
+      "explicit_source_product_version": false
+    },
+    "inserted_at_documented_semantics": "UTC timestamp when forecast record was ingested into the Wethr database",
+    "historical_immutability_guaranteed": false,
+    "backfill_timestamp_semantics_documented": false,
+    "in_place_update_timestamp_semantics_documented": false
+  },
+  "station_catalog": {
+    "all_project_stations_present": true,
+    "per_model_historical_coverage_proven": false,
+    "reason": "Wethr lists all eight stations, but its documentation warns that not all models have data for all run times or stations; auth is unavailable for direct verification."
+  },
+  "models": {
+    "LAV-MOS": {
+      "priority_rank": 1,
+      "wethr_identifier_documented": true,
+      "project_station_catalog_support": "ALL_8_STATION_CODES_RECOGNIZED_PER_MODEL_COVERAGE_UNVERIFIED",
+      "earliest_historical_run": null,
+      "earliest_historical_run_status": "BLOCKED_AUTH",
+      "cadence": "hourly",
+      "run_cycles_utc": "every_hour",
+      "typical_fully_ingested_lag_minutes": 51,
+      "forecast_horizon_hours": null,
+      "forecast_horizon_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "raw_temperature_resolution": null,
+      "raw_temperature_resolution_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED_GUIDANCE_MAY_BE_COARSER",
+      "historical_run_pin": true,
+      "missingness": "UNMEASURED_AUTH_BLOCKED",
+      "immutability": "UNPROVEN",
+      "nominal_05_local_availability": "YES_BY_AVERAGE_SCHEDULE_FOR_A_RECENT_HOURLY_RUN_BUT_EXACT_ELIGIBILITY_REQUIRES_REQUIRED_ROW_INSERTED_AT_AND_COMPLETE_HORIZON"
+    },
+    "ECMWF-IFS": {
+      "priority_rank": 2,
+      "wethr_identifier_documented": true,
+      "project_station_catalog_support": "ALL_8_STATION_CODES_RECOGNIZED_PER_MODEL_COVERAGE_UNVERIFIED",
+      "earliest_historical_run": null,
+      "earliest_historical_run_status": "BLOCKED_AUTH",
+      "cadence": "4x_daily",
+      "run_cycles_utc": [0, 6, 12, 18],
+      "typical_fully_ingested_lag_minutes": 475,
+      "forecast_horizon_hours": null,
+      "forecast_horizon_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "raw_temperature_resolution": null,
+      "raw_temperature_resolution_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "historical_run_pin": true,
+      "missingness": "UNMEASURED_AUTH_BLOCKED",
+      "immutability": "UNPROVEN",
+      "nominal_05_local_availability": "00Z_RUN_BY_AVERAGE_SCHEDULE_AT_ALL_8_PROJECT_DECISIONS_EXACT_INSERTED_AT_STILL_REQUIRED"
+    },
+    "NAM4KM": {
+      "priority_rank": 3,
+      "wethr_identifier_documented": true,
+      "project_station_catalog_support": "ALL_8_STATION_CODES_RECOGNIZED_PER_MODEL_COVERAGE_UNVERIFIED",
+      "earliest_historical_run": null,
+      "earliest_historical_run_status": "BLOCKED_AUTH",
+      "cadence": "4x_daily",
+      "run_cycles_utc": [0, 6, 12, 18],
+      "typical_fully_ingested_lag_minutes": 179,
+      "forecast_horizon_hours": null,
+      "forecast_horizon_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "raw_temperature_resolution": null,
+      "raw_temperature_resolution_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "historical_run_pin": true,
+      "missingness": "UNMEASURED_AUTH_BLOCKED",
+      "immutability": "UNPROVEN",
+      "nominal_05_local_availability": "06Z_RUN_BY_AVERAGE_SCHEDULE_AT_ALL_8_PROJECT_DECISIONS_EXACT_INSERTED_AT_STILL_REQUIRED"
+    },
+    "GEM-GDPS": {
+      "priority_rank": 4,
+      "wethr_identifier_documented": true,
+      "project_station_catalog_support": "ALL_8_STATION_CODES_RECOGNIZED_PER_MODEL_COVERAGE_UNVERIFIED",
+      "earliest_historical_run": null,
+      "earliest_historical_run_status": "BLOCKED_AUTH",
+      "cadence": "2x_daily",
+      "run_cycles_utc": [0, 12],
+      "typical_fully_ingested_lag_minutes": 334,
+      "forecast_horizon_hours": null,
+      "forecast_horizon_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "raw_temperature_resolution": null,
+      "raw_temperature_resolution_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "historical_run_pin": true,
+      "missingness": "UNMEASURED_AUTH_BLOCKED_DOCUMENTED_2026_05_29_INGESTION_BREAK",
+      "immutability": "UNPROVEN",
+      "nominal_05_local_availability": "00Z_RUN_BY_AVERAGE_SCHEDULE_AT_ALL_8_PROJECT_DECISIONS_EXACT_INSERTED_AT_STILL_REQUIRED"
+    },
+    "GFS-MOS": {
+      "role": "control",
+      "wethr_identifier_documented": true,
+      "project_station_catalog_support": "ALL_8_STATION_CODES_RECOGNIZED_PER_MODEL_COVERAGE_UNVERIFIED",
+      "earliest_historical_run": null,
+      "earliest_historical_run_status": "BLOCKED_AUTH",
+      "cadence": "4x_daily",
+      "run_cycles_utc": [0, 6, 12, 18],
+      "typical_fully_ingested_lag_minutes": 264,
+      "forecast_horizon_hours": null,
+      "forecast_horizon_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED",
+      "raw_temperature_resolution": null,
+      "raw_temperature_resolution_status": "NOT_DOCUMENTED_FOR_THIS_MODEL_AND_UNSAMPLED_GUIDANCE_MAY_BE_COARSER",
+      "historical_run_pin": true,
+      "missingness": "UNMEASURED_AUTH_BLOCKED",
+      "immutability": "UNPROVEN",
+      "nominal_05_local_availability": "00Z_FOR_EASTERN_AND_CENTRAL_DST_DECISIONS_06Z_FOR_LATER_UTC_DECISIONS_BY_AVERAGE_SCHEDULE_EXACT_INSERTED_AT_STILL_REQUIRED"
+    }
+  },
+  "causal_gate": {
+    "rule": "For a selected pinned run, every required raw row must have non-null inserted_at and max(inserted_at) must be <= decision_time_utc.",
+    "run_time_alone_sufficient": false,
+    "inserted_at_alone_currently_sufficient_for_availability_certified_true": false,
+    "additional_evidence_required": [
+      "provider_confirmation_of_first-insertion_semantics",
+      "provider_backfill_timestamp_semantics",
+      "provider_in-place-update/version_semantics",
+      "historical_retention_or_append-only_evidence",
+      "repeated_pinned-run_stability_checks",
+      "exact_model-id_to_upstream_product/grid/postprocessing_mapping",
+      "earliest-retained-run_and_archive-migration_policy",
+      "eight-station_resolution_horizon_and_missingness_sample"
+    ]
+  },
+  "lst_daily_max": {
+    "reconstructible_in_principle": true,
+    "final_research_must_use_provider_daily_summary": false,
+    "provider_daily_summary_allowed_as_qa_only": true,
+    "day_definition": "fixed standard-time offset [00:00,24:00) year-round",
+    "requires_complete_expected_raw_valid_time_grid": true,
+    "requires_all_required_rows_causally_available": true,
+    "missing_point_policy": "FAIL_CLOSED_NO_SILENT_INTERPOLATION",
+    "coarse_guidance_interpretation": "sampled_guidance_maximum_not_continuous_hourly_maximum"
+  },
+  "request_estimates": {
+    "v5_station_date_model_units": 12080,
+    "v5_one_pinned_response_floor": 12080,
+    "v5_two_call_discover_then_pin_envelope": 24160,
+    "archive_365_days": {
+      "one_pinned_response_floor": 14600,
+      "two_call_envelope": 29200
+    },
+    "archive_730_days": {
+      "one_pinned_response_floor": 29200,
+      "two_call_envelope": 58400
+    },
+    "archive_length_availability_proven": false
+  },
+  "byte_estimates": {
+    "status": "BLOCKED_NO_AUTHENTICATED_FORECAST_PAYLOAD_SAMPLE",
+    "invented_row_size_assumption_used": false,
+    "unauthenticated_401_body_excluded_as_proxy": true,
+    "required_measurement": "Capture raw bytes for the bounded 30-response model/station/date qualification sample, stratify by model, then project p50 and p95 bytes per pinned response to each request-count scenario."
+  },
+  "subscription": {
+    "professional": {
+      "usd_per_month": 24.99,
+      "requests_per_minute": 60,
+      "requests_per_day": 5000,
+      "forecasts_api_included": true
+    },
+    "developer": {
+      "usd_per_month": 99.0,
+      "requests_per_minute": 300,
+      "requests_per_day": 100000,
+      "forecasts_api_included": true
+    },
+    "enterprise": {
+      "pricing": "custom"
+    },
+    "purchase_made": false,
+    "broader_credentials_requested": false
+  },
+  "recommended_shortlist": [
+    {
+      "rank": 1,
+      "source": "Wethr Forecasts API",
+      "status": "CONDITIONAL_PENDING_CAUSAL_QUALIFICATION",
+      "reason": "Single interface for all requested families with documented inserted_at and exact historical run pinning; especially valuable for LAV-MOS/GFS-MOS."
+    },
+    {
+      "rank": 2,
+      "source": "Direct NOAA/NCEP/MDL products",
+      "status": "PROVENANCE_COMPARATOR_OR_FALLBACK",
+      "reason": "Direct producer path for LAV-MOS, NAM-family and GFS-MOS with stronger potential product/file identity than an aggregator."
+    },
+    {
+      "rank": 3,
+      "source": "Direct ECMWF/ECCC producer data path",
+      "status": "PROVENANCE_COMPARATOR_OR_FALLBACK_CLASS",
+      "reason": "Direct producer-origin alternative for IFS and GEM-GDPS; exact endpoints/archive retention still require separate audit."
+    }
+  ]
+}

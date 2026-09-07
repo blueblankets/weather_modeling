@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import ctypes
 import gzip
 import hashlib
 import json
@@ -108,6 +109,49 @@ def git_commit() -> str:
         return "unavailable"
 
 
+def peak_process_memory_bytes() -> int | None:
+    """Return process peak working-set/RSS bytes when the platform exposes it."""
+    if os.name == "nt":
+        class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+            _fields_ = [
+                ("cb", ctypes.c_ulong),
+                ("PageFaultCount", ctypes.c_ulong),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+        counters = PROCESS_MEMORY_COUNTERS()
+        counters.cb = ctypes.sizeof(counters)
+        get_current_process = ctypes.windll.kernel32.GetCurrentProcess
+        get_current_process.restype = ctypes.c_void_p
+        get_process_memory_info = ctypes.windll.psapi.GetProcessMemoryInfo
+        get_process_memory_info.argtypes = [
+            ctypes.c_void_p,
+            ctypes.POINTER(PROCESS_MEMORY_COUNTERS),
+            ctypes.c_ulong,
+        ]
+        get_process_memory_info.restype = ctypes.c_int
+        ok = get_process_memory_info(
+            get_current_process(),
+            ctypes.byref(counters),
+            counters.cb,
+        )
+        return int(counters.PeakWorkingSetSize) if ok else None
+    try:
+        import resource
+
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        # Linux reports KiB; macOS reports bytes.
+        return int(rss * 1024 if sys.platform.startswith("linux") else rss)
+    except Exception:
+        return None
+
+
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -172,11 +216,13 @@ def build_session(config: dict[str, Any]) -> requests.Session:
     return session
 
 
-def parse_http_identity(response: requests.Response) -> HttpIdentity:
+def parse_http_identity(
+    response: requests.Response, *, require_etag: bool = True
+) -> HttpIdentity:
     etag = str(response.headers.get("ETag") or "").strip()
     last_modified = str(response.headers.get("Last-Modified") or "").strip()
     length_raw = str(response.headers.get("Content-Length") or "").strip()
-    if not etag:
+    if require_etag and not etag:
         raise CollectionError("source_identity_invalid", "missing ETag")
     if not last_modified:
         raise CollectionError("source_identity_invalid", "missing Last-Modified")
@@ -439,6 +485,33 @@ def derive_valid_times(cycle: datetime, utc_hours: list[int]) -> list[datetime]:
     return result
 
 
+def fixed_width_lamp_fields(raw: str, expected: int) -> list[str]:
+    """Decode the 3-column LAMP alphanumeric fields after the 4-char label.
+
+    Splitting on whitespace is incorrect for temperature values >=100 F: the
+    operational fixed-width bulletin legitimately renders adjacent fields as
+    ``98100102``. The canonical text format allocates three columns per value.
+    """
+    padded = raw.rstrip("\r\n")
+    if len(padded) >= 5 + expected * 3:
+        fields = [
+            padded[start : start + 3].strip()
+            for start in range(5, 5 + expected * 3, 3)
+        ]
+        if all(fields):
+            return fields
+    # A defensive fallback supports compact synthetic/current renderings that
+    # preserve whitespace separators, but never guesses boundaries for a row
+    # whose token count is ambiguous.
+    fields = padded.strip().split()[1:]
+    if len(fields) != expected:
+        raise CollectionError(
+            "parse_failed",
+            f"cannot decode {expected} fixed-width LAMP values from {raw!r}",
+        )
+    return fields
+
+
 def parse_lav_text(
     text: str,
     stations: Iterable[str],
@@ -490,11 +563,14 @@ def parse_lav_text(
             stripped = raw.strip()
             if stripped.startswith("UTC "):
                 try:
-                    utc_tokens = [int(item) for item in stripped.split()[1:]]
+                    utc_tokens = [
+                        int(item)
+                        for item in fixed_width_lamp_fields(raw, expected_horizons)
+                    ]
                 except ValueError as exc:
                     raise CollectionError("parse_failed", "invalid UTC row") from exc
             elif stripped.startswith("TMP "):
-                raw_values = stripped.split()[1:]
+                raw_values = fixed_width_lamp_fields(raw, expected_horizons)
                 try:
                     temp_tokens = [float(item) for item in raw_values]
                 except ValueError as exc:
@@ -562,10 +638,10 @@ def parse_lav_text(
             f"{year:04d}-{month:02d}-{day:02d}"
             for day in range(1, expected_days + 1)
         }
-        if set(by_date) != expected_dates:
-            missing_dates = sorted(expected_dates - set(by_date))
+        unexpected_dates = sorted(set(by_date) - expected_dates)
+        if unexpected_dates:
             raise CollectionError(
-                "coverage_incomplete", f"missing model dates: {missing_dates[:5]}"
+                "coverage_incomplete", f"unexpected model dates: {unexpected_dates[:5]}"
             )
         for date, present in by_date.items():
             if present != target:
@@ -839,29 +915,54 @@ def collect_one(
         )
         raise
     os.replace(source_part, source)
-    text = validate_gzip_source(source)
-    source_identity = {
-        "source_url": item["source_url"],
-        "source_etag": item["source_etag"],
-        "source_last_modified_utc": item["source_last_modified_utc"],
-        "source_content_length": item["source_content_length"],
-        "source_payload_sha256": source_sha,
-        "source_capture_utc": captured_at,
-    }
-    rows = parse_lav_text(
-        text,
-        plan["stations"],
-        str(item["source_filename"]),
-        source_identity,
-        plan["variables"]["TMP"],
-        require_month=str(item["year_month"]),
-        require_complete_month=True,
-    )
-    payload = deterministic_jsonl_gzip(rows)
-    write_new_file_atomic(extracted, payload)
-    extracted_sha = sha256_file(extracted)
+    try:
+        text = validate_gzip_source(source)
+        source_identity = {
+            "source_url": item["source_url"],
+            "source_etag": item["source_etag"],
+            "source_last_modified_utc": item["source_last_modified_utc"],
+            "source_content_length": item["source_content_length"],
+            "source_payload_sha256": source_sha,
+            "source_capture_utc": captured_at,
+        }
+        rows = parse_lav_text(
+            text,
+            plan["stations"],
+            str(item["source_filename"]),
+            source_identity,
+            plan["variables"]["TMP"],
+            require_month=str(item["year_month"]),
+            require_complete_month=True,
+        )
+        payload = deterministic_jsonl_gzip(rows)
+        write_new_file_atomic(extracted, payload)
+        extracted_sha = sha256_file(extracted)
+    except BaseException as exc:
+        append_ledger(
+            ledger,
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event": "post_download_validation_failed",
+                "object_id": item["object_id"],
+                "plan_sha256": plan["plan_sha256"],
+                "at_utc": iso_utc(utc_now()),
+                "classification": getattr(exc, "classification", type(exc).__name__),
+                "reason": str(exc),
+            },
+        )
+        quarantine(root, source, "post_download_validation_failed")
+        quarantine(root, extracted, "post_download_validation_failed")
+        quarantine(root, extracted_part, "post_download_validation_failed")
+        raise
     elapsed = time.monotonic() - started
     coverage_dates = sorted({row["model_initialization_utc"][:10] for row in rows})
+    object_year = int(str(item["year_month"])[:4])
+    object_month = int(str(item["year_month"])[4:])
+    expected_dates = {
+        f"{object_year:04d}-{object_month:02d}-{day:02d}"
+        for day in range(1, calendar.monthrange(object_year, object_month)[1] + 1)
+    }
+    missing_model_dates = sorted(expected_dates - set(coverage_dates))
     record = {
         "schema_version": SCHEMA_VERSION,
         "event": "accepted",
@@ -894,6 +995,7 @@ def collect_one(
         "station_coverage": sorted({row["station"] for row in rows}),
         "variable_coverage": ["temperature_2m"],
         "model_date_count": len(coverage_dates),
+        "missing_model_dates": missing_model_dates,
         "station_run_count": len(rows),
         "download_attempts": attempts,
         "elapsed_seconds": elapsed,
@@ -991,6 +1093,7 @@ def collect_plan(
             "downloaded_bytes_this_run": total_bytes,
             "retry_count_this_run": total_retries,
             "elapsed_seconds_this_run": time.monotonic() - started,
+            "peak_process_memory_bytes": peak_process_memory_bytes(),
         }
     )
     return summary
@@ -1067,7 +1170,7 @@ def discover_current(config: dict[str, Any]) -> tuple[str, str, bytes, HttpIdent
             if payload_response.status_code != 200:
                 continue
             payload = bytes(payload_response.content)
-            identity = parse_http_identity(payload_response)
+            identity = parse_http_identity(payload_response, require_etag=False)
             if len(payload) != identity.content_length:
                 raise CollectionError("source_payload_invalid", "live content-length mismatch")
             return (

@@ -106,9 +106,28 @@ def test_parse_modern_half_hour_cycle_has_30_minute_first_lead():
     assert row["forecast_lead_minutes"][-1] == 1470
 
 
-def test_parser_fails_closed_on_incomplete_monthly_coverage():
+def test_fixed_width_temperature_row_decodes_adjacent_three_digit_values():
+    raw = " TMP  88 86 85 84 83 85 89 92 95 98100102103104105105105103101 99 97 95 93 91 89 "
+    values = collector.fixed_width_lamp_fields(raw, 25)
+    assert values[8:20] == [
+        "95",
+        "98",
+        "100",
+        "102",
+        "103",
+        "104",
+        "105",
+        "105",
+        "105",
+        "103",
+        "101",
+        "99",
+    ]
+
+
+def test_parser_fails_closed_when_an_observed_model_date_lacks_a_canonical_station():
     text = make_block("KATL")
-    with pytest.raises(collector.CollectionError, match="missing model dates|missing stations"):
+    with pytest.raises(collector.CollectionError, match="missing stations"):
         collector.parse_lav_text(
             text,
             ["KATL", "KLAX"],

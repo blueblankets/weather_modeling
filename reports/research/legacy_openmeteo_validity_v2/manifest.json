@@ -5,8 +5,10 @@
   "decision": "HARD_DROP",
   "inputs": {
     "reports/research/requested_weather_diagnostics_v1/v5_legacy_647_matched_0500.csv": {
-      "sha256": "a42792c3d53cb641c1137cdf01ba9eb4d169f13fe114970537a58b293c258e3d",
-      "size_bytes": 139184
+      "sha256": "7f759fe91843862f345d9bfb3ae18e05c1a95afdc7d3689561e5252d8b789478",
+      "size_bytes": 138536,
+      "windows_checkout_sha256": "a42792c3d53cb641c1137cdf01ba9eb4d169f13fe114970537a58b293c258e3d",
+      "windows_checkout_size_bytes": 139184
     },
     "reports/research/ensemble_to_market_error_transfer/rolling_ridge_predictions.csv": {
       "sha256": "e9b7c959884b675a423bc62783b6e5c502825f97086a9702f50acd2fcb271217",

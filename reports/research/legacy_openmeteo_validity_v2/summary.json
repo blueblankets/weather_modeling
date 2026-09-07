@@ -1,0 +1,493 @@
+{
+  "classification": "HARD_DROP",
+  "common_620_row_scores": [
+    {
+      "bias_f": -0.12732766290322595,
+      "mae_f": 1.6253803887096772,
+      "n": 620,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 2.267404028535401
+    },
+    {
+      "bias_f": 0.020359580645161135,
+      "mae_f": 1.0687249096774192,
+      "n": 620,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 1.7463506476126263
+    },
+    {
+      "bias_f": 0.04058381626220904,
+      "mae_f": 2.163568437581302,
+      "n": 620,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 2.947144664650174
+    }
+  ],
+  "fixed_day1_complete_predictions": 620,
+  "generated_at_utc": "2026-09-07T01:28:17.400750+00:00",
+  "matched_rows": 647,
+  "paired_station_balanced_differences": {
+    "fixed_day1_minus_legacy": {
+      "bootstrap_95pct_ci_f": [
+        0.9488007711524687,
+        1.2441995508228125
+      ],
+      "equal_station_mean_difference_f": 1.0956951671394826
+    },
+    "fixed_day1_minus_v5": {
+      "bootstrap_95pct_ci_f": [
+        0.3988780799854737,
+        0.6735072847726713
+      ],
+      "equal_station_mean_difference_f": 0.5333834387584275
+    },
+    "legacy_minus_v5": {
+      "bootstrap_95pct_ci_f": [
+        -0.7061460280176443,
+        -0.4135313490247092
+      ],
+      "equal_station_mean_difference_f": -0.5623117283810548
+    }
+  },
+  "peak_timing": [
+    {
+      "component": "ecmwf_ifs025",
+      "first_peak_after_decision": 493,
+      "first_peak_after_decision_pct": 76.19783616692428,
+      "last_peak_after_decision": 499,
+      "median_first_peak_hours_after_decision": 9.0,
+      "n": 647
+    },
+    {
+      "component": "gem",
+      "first_peak_after_decision": 482,
+      "first_peak_after_decision_pct": 74.49768160741885,
+      "last_peak_after_decision": 492,
+      "median_first_peak_hours_after_decision": 10.0,
+      "n": 647
+    },
+    {
+      "component": "gfs",
+      "first_peak_after_decision": 482,
+      "first_peak_after_decision_pct": 74.49768160741885,
+      "last_peak_after_decision": 488,
+      "median_first_peak_hours_after_decision": 9.0,
+      "n": 647
+    },
+    {
+      "component": "hrrr",
+      "first_peak_after_decision": 608,
+      "first_peak_after_decision_pct": 93.97217928902627,
+      "last_peak_after_decision": 608,
+      "median_first_peak_hours_after_decision": 10.0,
+      "n": 647
+    },
+    {
+      "component": "icon",
+      "first_peak_after_decision": 472,
+      "first_peak_after_decision_pct": 72.95208655332303,
+      "last_peak_after_decision": 475,
+      "median_first_peak_hours_after_decision": 9.0,
+      "n": 647
+    }
+  ],
+  "per_station_scores": [
+    {
+      "bias_f": -0.13739651136363695,
+      "mae_f": 1.9594685113636365,
+      "n": 88,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 2.6537641561749323,
+      "station": "KATL"
+    },
+    {
+      "bias_f": 0.02453404545454596,
+      "mae_f": 1.0100810227272723,
+      "n": 88,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 1.2618252839013422,
+      "station": "KATL"
+    },
+    {
+      "bias_f": -0.21214767625757167,
+      "mae_f": 2.137693308490542,
+      "n": 88,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 2.7381042459083207,
+      "station": "KATL"
+    },
+    {
+      "bias_f": -0.2776048715596335,
+      "mae_f": 2.1476730733944955,
+      "n": 109,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 2.8853543299870057,
+      "station": "KBOS"
+    },
+    {
+      "bias_f": 0.21828391743119274,
+      "mae_f": 1.2328634770642197,
+      "n": 109,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 1.6862060683058402,
+      "station": "KBOS"
+    },
+    {
+      "bias_f": -0.02708698788121522,
+      "mae_f": 2.5587939243345312,
+      "n": 104,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 3.26844721207636,
+      "station": "KBOS"
+    },
+    {
+      "bias_f": 0.43475957142857125,
+      "mae_f": 1.6544288991596632,
+      "n": 119,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 2.376557881652937,
+      "station": "KDEN"
+    },
+    {
+      "bias_f": 0.012743294117646829,
+      "mae_f": 1.384301798319328,
+      "n": 119,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 2.788428500619732,
+      "station": "KDEN"
+    },
+    {
+      "bias_f": 0.8044766311255227,
+      "mae_f": 2.4093918882648087,
+      "n": 113,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 3.528779667459078,
+      "station": "KDEN"
+    },
+    {
+      "bias_f": -0.46214016891891935,
+      "mae_f": 1.3694450743243234,
+      "n": 148,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 1.760254330629151,
+      "station": "KLAX"
+    },
+    {
+      "bias_f": -0.02773032432432464,
+      "mae_f": 0.8698960810810806,
+      "n": 148,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 1.2485447644203302,
+      "station": "KLAX"
+    },
+    {
+      "bias_f": 0.19493051899310804,
+      "mae_f": 1.826893757197454,
+      "n": 142,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 2.419667046594217,
+      "station": "KLAX"
+    },
+    {
+      "bias_f": -0.014182329113923609,
+      "mae_f": 0.9839976708860761,
+      "n": 79,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 1.2360107738154733,
+      "station": "KPHX"
+    },
+    {
+      "bias_f": -0.19723154430379772,
+      "mae_f": 0.7092040253164564,
+      "n": 79,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 0.9417917308999212,
+      "station": "KPHX"
+    },
+    {
+      "bias_f": -0.7189680542438963,
+      "mae_f": 1.5414645261735147,
+      "n": 74,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 2.0046783428652257,
+      "station": "KPHX"
+    },
+    {
+      "bias_f": -0.15581901923076866,
+      "mae_f": 1.6276264807692304,
+      "n": 104,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 2.2240309768403246,
+      "station": "KSEA"
+    },
+    {
+      "bias_f": 0.0006296057692304602,
+      "mae_f": 1.101189490384616,
+      "n": 104,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 1.568748928273839,
+      "station": "KSEA"
+    },
+    {
+      "bias_f": -0.18923584512398767,
+      "mae_f": 2.438709900905518,
+      "n": 99,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 3.3005584463958373,
+      "station": "KSEA"
+    }
+  ],
+  "reason": "The retained legacy values reproduce from Open-Meteo's stitched first-hours series. They are full-day maxima assembled using valid hours after the 05:00 decision, not forecasts frozen at 05:00.",
+  "reproduction": [
+    {
+      "component": "ecmwf",
+      "exact_to_0_011f": 647,
+      "exact_to_0_101f": 647,
+      "max_absolute_difference_f": 1.4210854715202004e-14,
+      "max_archive_minus_historical_f": 0.0,
+      "mean_absolute_difference_f": 1.5759332701943489e-15,
+      "n": 647
+    },
+    {
+      "component": "gem",
+      "exact_to_0_011f": 647,
+      "exact_to_0_101f": 647,
+      "max_absolute_difference_f": 1.4210854715202004e-14,
+      "max_archive_minus_historical_f": 0.0,
+      "mean_absolute_difference_f": 1.5539690434320583e-15,
+      "n": 647
+    },
+    {
+      "component": "gfs",
+      "exact_to_0_011f": 647,
+      "exact_to_0_101f": 647,
+      "max_absolute_difference_f": 1.4210854715202004e-14,
+      "max_archive_minus_historical_f": 0.0,
+      "mean_absolute_difference_f": 1.603388553647212e-15,
+      "n": 647
+    },
+    {
+      "component": "hrrr",
+      "exact_to_0_011f": 608,
+      "exact_to_0_101f": 647,
+      "max_absolute_difference_f": 0.10000000000000853,
+      "max_archive_minus_historical_f": null,
+      "mean_absolute_difference_f": 0.006027820710973755,
+      "n": 647
+    },
+    {
+      "component": "icon",
+      "exact_to_0_011f": 647,
+      "exact_to_0_101f": 647,
+      "max_absolute_difference_f": 1.4210854715202004e-14,
+      "max_archive_minus_historical_f": 0.0,
+      "mean_absolute_difference_f": 1.559460100122631e-15,
+      "n": 647
+    }
+  ],
+  "request_manifest": [
+    {
+      "kind": "archive_global_original",
+      "payload_sha256": "634d5d0e8ae727b59d4b67470a53dd9e520eafd56c9aa1ad0ddfb79c9905ff78",
+      "station": "KATL",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.64&longitude=-84.43&start_date=2026-02-12&end_date=2026-06-05&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_global_comparator",
+      "payload_sha256": "634d5d0e8ae727b59d4b67470a53dd9e520eafd56c9aa1ad0ddfb79c9905ff78",
+      "station": "KATL",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=33.64&longitude=-84.43&start_date=2026-02-12&end_date=2026-06-05&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_hrrr_original",
+      "payload_sha256": "df8670ce2a66f19019d03ac5bcab62de345c7080954ab3824e40dd8ad2ba597e",
+      "station": "KATL",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=33.64&longitude=-84.43&start_date=2026-02-12&end_date=2026-06-05&daily=temperature_2m_max&hourly=temperature_2m&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "previous_day1_global",
+      "payload_sha256": "e50782b3ac10c05e9c3ce3d39a4adb6f08354145ef2c809ce5fcf15f4bee92c7",
+      "station": "KATL",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.64&longitude=-84.43&start_date=2025-10-10&end_date=2026-06-05&hourly=temperature_2m_previous_day1&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "previous_day1_hrrr",
+      "payload_sha256": "67819f4140bd62dbec36ac793ba0809e4c5fb72d9158e99da2a2332f7b48710a",
+      "station": "KATL",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.64&longitude=-84.43&start_date=2025-10-10&end_date=2026-06-05&hourly=temperature_2m_previous_day1&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "archive_global_original",
+      "payload_sha256": "fd3d1b0a5e9b8ba6e54928f3f2ebb4ca96bb9906e37da038f6f821d75b27ea97",
+      "station": "KBOS",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.36&longitude=-71.01&start_date=2026-02-18&end_date=2026-06-22&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_global_comparator",
+      "payload_sha256": "fd3d1b0a5e9b8ba6e54928f3f2ebb4ca96bb9906e37da038f6f821d75b27ea97",
+      "station": "KBOS",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=42.36&longitude=-71.01&start_date=2026-02-18&end_date=2026-06-22&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_hrrr_original",
+      "payload_sha256": "ad95f68a9e7e697f84c13eaa516b48ea7f218facd82afda028f7ee3e5d5737c0",
+      "station": "KBOS",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=42.36&longitude=-71.01&start_date=2026-02-18&end_date=2026-06-22&daily=temperature_2m_max&hourly=temperature_2m&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "previous_day1_global",
+      "payload_sha256": "3b78fb365012d11c2057a569e4750372e4fe0ea7c849cd75f3e0fcf980e073ec",
+      "station": "KBOS",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.36&longitude=-71.01&start_date=2025-10-16&end_date=2026-06-22&hourly=temperature_2m_previous_day1&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "previous_day1_hrrr",
+      "payload_sha256": "c8488477fcfe555981e0f361e0365cb86184b2c3472e049483cd1787765920df",
+      "station": "KBOS",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.36&longitude=-71.01&start_date=2025-10-16&end_date=2026-06-22&hourly=temperature_2m_previous_day1&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "archive_global_original",
+      "payload_sha256": "c59d1c7c45f50f7bad0fb60689c9ccd0a09d4f97695012869c19b990048bd9c6",
+      "station": "KDEN",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.86&longitude=-104.67&start_date=2026-02-13&end_date=2026-06-17&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_global_comparator",
+      "payload_sha256": "c59d1c7c45f50f7bad0fb60689c9ccd0a09d4f97695012869c19b990048bd9c6",
+      "station": "KDEN",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=39.86&longitude=-104.67&start_date=2026-02-13&end_date=2026-06-17&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_hrrr_original",
+      "payload_sha256": "28b9bc349619eb2e2354cf5933d8c2e41a7a6395253d64b9b912645cbe56ef88",
+      "station": "KDEN",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=39.86&longitude=-104.67&start_date=2026-02-13&end_date=2026-06-17&daily=temperature_2m_max&hourly=temperature_2m&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "previous_day1_global",
+      "payload_sha256": "d50b4b55fdd402a925abf9709e50f75da94cf86bbb50add67bccd6e2db4fa889",
+      "station": "KDEN",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.86&longitude=-104.67&start_date=2025-10-11&end_date=2026-06-17&hourly=temperature_2m_previous_day1&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "previous_day1_hrrr",
+      "payload_sha256": "2cafcaae53fb1bf9036e489e4cb4246009d551a79d12427af8484f13ee0c447c",
+      "station": "KDEN",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.86&longitude=-104.67&start_date=2025-10-11&end_date=2026-06-17&hourly=temperature_2m_previous_day1&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "archive_global_original",
+      "payload_sha256": "f6a690bdc486490e38a9102e9bea9074ddb9eac7d7f74218cd64e008de42d06e",
+      "station": "KLAX",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.94&longitude=-118.41&start_date=2026-01-31&end_date=2026-06-27&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_global_comparator",
+      "payload_sha256": "f6a690bdc486490e38a9102e9bea9074ddb9eac7d7f74218cd64e008de42d06e",
+      "station": "KLAX",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=33.94&longitude=-118.41&start_date=2026-01-31&end_date=2026-06-27&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_hrrr_original",
+      "payload_sha256": "588684bee8b817872d2b58207d5de7f7a332cb007e9daa33ad073a4f0a8ca551",
+      "station": "KLAX",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=33.94&longitude=-118.41&start_date=2026-01-31&end_date=2026-06-27&daily=temperature_2m_max&hourly=temperature_2m&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "previous_day1_global",
+      "payload_sha256": "6ba4c3af630c70dd8ce7651ace58f5c7d08ce57c07a90435909ced59205b51d2",
+      "station": "KLAX",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.94&longitude=-118.41&start_date=2025-09-28&end_date=2026-06-27&hourly=temperature_2m_previous_day1&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "previous_day1_hrrr",
+      "payload_sha256": "c53dafe569dc664f93fd2b86bd9abd60e2e2470d8d7beb407db79789cf90461b",
+      "station": "KLAX",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.94&longitude=-118.41&start_date=2025-09-28&end_date=2026-06-27&hourly=temperature_2m_previous_day1&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "archive_global_original",
+      "payload_sha256": "eba9ac031410d3a03e270c4ca2d9c8dcc0b1de39033b017ea97ae165a4074380",
+      "station": "KPHX",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.43&longitude=-112.02&start_date=2026-03-07&end_date=2026-06-15&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_global_comparator",
+      "payload_sha256": "eba9ac031410d3a03e270c4ca2d9c8dcc0b1de39033b017ea97ae165a4074380",
+      "station": "KPHX",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=33.43&longitude=-112.02&start_date=2026-03-07&end_date=2026-06-15&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_hrrr_original",
+      "payload_sha256": "6f846d31db577bc938638c02219a53c2b79b2d2afb7abe87ed4f398006774539",
+      "station": "KPHX",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=33.43&longitude=-112.02&start_date=2026-03-07&end_date=2026-06-15&daily=temperature_2m_max&hourly=temperature_2m&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "previous_day1_global",
+      "payload_sha256": "06d27ef99f0e8ff7a8336f934dff84490dcc350f5d83570b277a15bc608bcf52",
+      "station": "KPHX",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.43&longitude=-112.02&start_date=2025-11-02&end_date=2026-06-15&hourly=temperature_2m_previous_day1&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "previous_day1_hrrr",
+      "payload_sha256": "85db94394a59cbcea5ace1e67a456690e9c9f7170c69c447f942978368eb27b5",
+      "station": "KPHX",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=33.43&longitude=-112.02&start_date=2025-11-02&end_date=2026-06-15&hourly=temperature_2m_previous_day1&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "archive_global_original",
+      "payload_sha256": "fdd64f725e32914d2a456b307e20cb3b6cc9af63e882f3788bc3a5873fdab89b",
+      "station": "KSEA",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.45&longitude=-122.31&start_date=2026-02-14&end_date=2026-06-17&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_global_comparator",
+      "payload_sha256": "fdd64f725e32914d2a456b307e20cb3b6cc9af63e882f3788bc3a5873fdab89b",
+      "station": "KSEA",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=47.45&longitude=-122.31&start_date=2026-02-14&end_date=2026-06-17&daily=temperature_2m_max&hourly=temperature_2m&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "historical_hrrr_original",
+      "payload_sha256": "2d96bbea229d195ed07f9faa1c27c81c0c24acb2863bf7a58d997520f58b2464",
+      "station": "KSEA",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=47.45&longitude=-122.31&start_date=2026-02-14&end_date=2026-06-17&daily=temperature_2m_max&hourly=temperature_2m&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    },
+    {
+      "kind": "previous_day1_global",
+      "payload_sha256": "2ce3f5008cb6e7da4a2862b42d3a1e3d711ccff5e7d535163c605472d63e06a0",
+      "station": "KSEA",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=47.45&longitude=-122.31&start_date=2025-10-12&end_date=2026-06-17&hourly=temperature_2m_previous_day1&models=gfs_seamless%2Cicon_global%2Cgem_global%2Cecmwf_ifs04%2Cecmwf_ifs025&timezone=GMT"
+    },
+    {
+      "kind": "previous_day1_hrrr",
+      "payload_sha256": "770c60796fa51c453432b392dc3747b1efde3694c92cf610cb33dca6e5705204",
+      "station": "KSEA",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=47.45&longitude=-122.31&start_date=2025-10-12&end_date=2026-06-17&hourly=temperature_2m_previous_day1&models=ncep_hrrr_conus&temperature_unit=fahrenheit&timezone=America%2FNew_York"
+    }
+  ],
+  "scores": [
+    {
+      "bias_f": -0.11798417619783633,
+      "mae_f": 1.627656064914992,
+      "n": 647,
+      "prediction": "v5_corrected_center_f",
+      "rmse_f": 2.256020802600683
+    },
+    {
+      "bias_f": 0.01213059350850066,
+      "mae_f": 1.0622822380216381,
+      "n": 647,
+      "prediction": "legacy_ridge_center_f",
+      "rmse_f": 1.728040010668587
+    },
+    {
+      "bias_f": 0.04058381626220904,
+      "mae_f": 2.163568437581302,
+      "n": 620,
+      "prediction": "fixed_day1_ridge_center_f",
+      "rmse_f": 2.947144664650174
+    }
+  ]
+}

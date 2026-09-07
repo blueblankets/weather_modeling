@@ -22,7 +22,7 @@
 
 ## Recommended lead decision
 
-Accept the preserved diagnostics as exploratory evidence. Do not yet approve execution until the corrected predeclaration has its own commit and review checkpoint. Do not approve a confirmatory geographic-v2 substitution or a causal legacy comparison on the current evidence.
+Accept the preserved diagnostics as exploratory evidence. Do not yet approve execution until the corrected predeclaration has its own commit and review checkpoint. Do not approve a confirmatory geographic-v2 substitution. The later `legacy_openmeteo_validity_v2` audit has resolved the legacy comparison as a hard drop because the inputs contain post-decision information.
 
 ## If approved later
 

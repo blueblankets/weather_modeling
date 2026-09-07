@@ -1867,3 +1867,26 @@ Add a dated entry below whenever a meaningful step changes state.
   augmentation predeclaration now specifies paired arms, residual missingness,
   one primary CRPS contrast, and frozen advance/reject/inconclusive rules. Do
   not execute until this correction is separately committed and reviewed.
+### 2026-09-06 — Legacy Open-Meteo benchmark resolved: HARD DROP
+
+- Recovered the exact legacy construction from Git history: global inputs were
+  retrospectively backfilled on 2026-07-05 as GMT daily maxima; HRRR was
+  retrospectively backfilled on 2026-07-07 using America/New_York for every
+  station; the rolling ridge was produced on 2026-07-08.
+- Replayed the exact API parameters against all 647 matched station-dates.
+  GFS, ICON, GEM, and ECMWF reproduce exactly for all rows; HRRR reproduces
+  within 0.1 F for all rows.
+- Confirmed the inputs are full-day maxima over Open-Meteo's stitched
+  first-hours series, not forecasts frozen at 05:00. The selected maximum is
+  post-decision for 73.0%-94.0% of rows by model, with a median peak 9-10 hours
+  after decision.
+- Rebuilt the same rolling ridge with fixed-24-hour inputs. On 620 common rows,
+  leaked legacy MAE is 1.069 F, V5 is 1.625 F, and fixed-lead ridge is 2.164 F.
+  The fixed-lead ridge loses to V5 at all six stations; its equal-station paired
+  loss is +0.533 F, bootstrap 95% interval [+0.399, +0.674].
+- Decision: remove the legacy score from model ranking and launch-readiness
+  claims. Preserve it only as a documented leakage case. The rolling-ridge
+  algorithm may be rebuilt later using exact availability-bound V6 inputs.
+- Evidence: `reports/research/legacy_openmeteo_validity_v2/REPORT.md` and
+  `summary.json`; reproducible program:
+  `scripts/research/audit_legacy_openmeteo_validity_v2.py`.

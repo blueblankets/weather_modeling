@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "audit_id": "legacy_openmeteo_validity_v2",
+  "generated_date": "2026-09-06",
+  "decision": "HARD_DROP",
+  "inputs": {
+    "reports/research/requested_weather_diagnostics_v1/v5_legacy_647_matched_0500.csv": {
+      "sha256": "a42792c3d53cb641c1137cdf01ba9eb4d169f13fe114970537a58b293c258e3d",
+      "size_bytes": 139184
+    },
+    "reports/research/ensemble_to_market_error_transfer/rolling_ridge_predictions.csv": {
+      "sha256": "e9b7c959884b675a423bc62783b6e5c502825f97086a9702f50acd2fcb271217",
+      "size_bytes": 1102508
+    }
+  },
+  "program": {
+    "path": "scripts/research/audit_legacy_openmeteo_validity_v2.py",
+    "sha256": "ccbd33de644bdacc2bc1250bca70bdbdd121481daadf638361b7704ccd1758e2",
+    "size_bytes": 22440
+  },
+  "test": {
+    "path": "tests/test_audit_legacy_openmeteo_validity_v2.py",
+    "sha256": "2be7d5803385638c11d39be4d206ba48aefc82ad1930475289ffb341431a32ed",
+    "size_bytes": 1540,
+    "result": "2 passed"
+  },
+  "outputs": {
+    "REPORT.md": {
+      "sha256": "3b3d0a91d705a4fd5a71b88d9ab9d77708cee945ad6fd0137592fb079c704bc1",
+      "size_bytes": 7517
+    },
+    "api_reproduction_rows.csv": {
+      "sha256": "41870b601d680b551162df18d8561744cefe653cb15c07a45b998299a86f374b",
+      "size_bytes": 142037
+    },
+    "daily_max_peak_timing.csv": {
+      "sha256": "e3e57ebff8f00ef8d6e44cce2c0cbb3722f2d929c83ec58fb12e8b553e575dfc",
+      "size_bytes": 381583
+    },
+    "fixed_day1_replay_predictions.csv": {
+      "sha256": "bf1f24d16dbc575587ef18a20ea64e5591d1335606f6642419d424f79e66497d",
+      "size_bytes": 156019
+    },
+    "summary.json": {
+      "sha256": "c840b3ca39dedff693e24c11b5cbafc903686ba999c11d0435e487c018236939",
+      "size_bytes": 22331
+    }
+  },
+  "live_source_note": "Exact request URLs and normalized response hashes are retained in summary.json. API responses were retrieved on 2026-09-06/07 UTC."
+}

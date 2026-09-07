@@ -22,8 +22,10 @@ Status: **PARTIAL PASS FOR EVIDENCE PRESERVATION; NO-GO FOR MODEL EXECUTION**
 1. KATL fold 1 contains 29 unique exact-05:00 decisions on 29 of its 30 test
    dates, not 116 decisions. The 116 figure is threshold-expanded and cannot be
    used as an exact-decision count.
-2. Missing historical Open-Meteo receipts make the legacy comparison causally
-   unverifiable; they do not prove every legacy forecast was noncausal.
+2. This checkpoint initially classified the legacy comparison as causally
+   unverifiable. The follow-up `legacy_openmeteo_validity_v2` audit resolved
+   the construction by exact API replay and classified the benchmark as a
+   hard drop: its full-day stitched inputs contain post-decision information.
 3. The 74-test command exercises existing NBM, adapter, and V5 trainer tests.
    It does not directly test the three newly preserved diagnostic programs.
 4. The source-ablation manifest contains machine-specific absolute paths and

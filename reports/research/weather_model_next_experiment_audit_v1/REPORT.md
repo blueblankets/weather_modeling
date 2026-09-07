@@ -55,7 +55,14 @@ The retained legacy collection code is scripts/data/collect_open_meteo_models.py
 
 It reads daily.time and each temperature_2m_max_<model> array, then stores those daily values in Fahrenheit-derived CSVs. The rolling-ridge producer (scripts/research/ensemble_to_market_error_transfer.py) converts the ECMWF archive values from Celsius to Fahrenheit, combines GFS/ICON/GEM/ECMWF with an HRRR daily-max input, standardizes within a trailing 120-calendar-day window, selects alpha from a small holdout slice, and refits on the full window. The stored legacy ridge output is therefore a direct daily-target model on five daily-max inputs, not the V5 residual model.
 
-The raw Historical Forecast API JSON response and a contemporaneous receipt or run-initialization record were not retained for the representative legacy rows. Therefore the audit cannot rule out that Historical Forecast stitched successive model runs or used later same-day information. The legacy comparison's causal status is **unverifiable and a causal no-go**; the missing evidence does not prove that every legacy value was actually noncausal.
+The follow-up `legacy_openmeteo_validity_v2` audit resolves this question. All
+2,588 global component values in the 647-row comparison reproduce exactly from
+Open-Meteo's stitched short-lead series, and all 647 HRRR values reproduce
+within 0.1 F. The selected daily maximum occurs after the 05:00 decision on
+73.0%-94.0% of rows by component. A fixed-24-hour replay of the same rolling
+ridge scores 2.164 F MAE versus 1.625 F for V5 on their 620-row common set.
+The legacy benchmark is therefore a **hard drop**, not an unresolved causal
+comparison. See `reports/research/legacy_openmeteo_validity_v2/REPORT.md`.
 
 ### V5 training-row construction
 

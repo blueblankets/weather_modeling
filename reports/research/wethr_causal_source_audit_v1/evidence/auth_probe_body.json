@@ -1,0 +1,1 @@
+{"error":"API key missing. Provide via \"Authorization: Bearer <key>\" or \"X-API-Key: <key>\" header."}

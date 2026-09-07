@@ -106,3 +106,49 @@ def test_equal_station_date_aggregation_matches_v5_weighting() -> None:
     ]
     # A: date means 2 and 6 -> 4. B: 10. Equal station mean -> 7.
     assert audit.aggregate_equal_station_date(rows, "x") == 7.0
+
+
+def test_page2_rolling5_uses_asos_midpoint_up_rounding() -> None:
+    rows = [
+        obs("2026-06-01T14:00:00Z", 100, "2026-06-01T09:00:00"),
+        obs("2026-06-01T14:01:00Z", 101, "2026-06-01T09:01:00"),
+        obs("2026-06-01T14:02:00Z", 101, "2026-06-01T09:02:00"),
+        obs("2026-06-01T14:03:00Z", 100, "2026-06-01T09:03:00"),
+        # Four-value average is 100.5, which ASOS rounds upward to 101 F.
+    ]
+    assert (
+        audit.reconstruct_page2_rolling5_lst_max(
+            rows, "2026-06-01", "2026-06-01T14:05:00Z"
+        )
+        == 101.0
+    )
+
+
+def test_page2_rolling5_can_apply_frozen_causal_qc_before_averaging() -> None:
+    policy = {
+        "policy_id": "causal_isolated_spike_confirmation_v1",
+        "lookback_minutes": 10,
+        "confirmation_window_minutes": 5,
+        "minimum_prior_observations": 3,
+        "deviation_from_prior_median_f": 5,
+        "confirmation_tolerance_f": 2,
+    }
+    rows = [
+        obs("2026-06-01T14:00:00Z", 70, "2026-06-01T09:00:00"),
+        obs("2026-06-01T14:01:00Z", 70, "2026-06-01T09:01:00"),
+        obs("2026-06-01T14:02:00Z", 70, "2026-06-01T09:02:00"),
+        obs("2026-06-01T14:03:00Z", 90, "2026-06-01T09:03:00"),
+        obs("2026-06-01T14:04:00Z", 70, "2026-06-01T09:04:00"),
+        obs("2026-06-01T14:05:00Z", 70, "2026-06-01T09:05:00"),
+    ]
+    unfiltered = audit.reconstruct_page2_rolling5_lst_max(
+        rows, "2026-06-01", "2026-06-01T14:06:00Z"
+    )
+    filtered = audit.reconstruct_page2_rolling5_lst_max(
+        rows,
+        "2026-06-01",
+        "2026-06-01T14:06:00Z",
+        quality_policy=policy,
+    )
+    assert unfiltered and unfiltered > 70
+    assert filtered == 70

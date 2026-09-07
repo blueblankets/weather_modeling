@@ -230,6 +230,54 @@ def reconstruct_decision_max(
     return maximum, record, len(rejected)
 
 
+def reconstruct_page2_rolling5_lst_max(
+    observations: list[dict[str, Any]],
+    event_date: str,
+    decision_time: str,
+    *,
+    quality_policy: dict[str, Any] | None = None,
+) -> float | None:
+    """Approximate the ASOS climate-extrema operator from Page-2 1-minute values.
+
+    The ASOS User's Guide says the ACU computes a five-minute average once per
+    minute when at least four valid one-minute averages are available, then
+    rounds that average to the nearest degree Fahrenheit with midpoint values
+    rounded upward.  This diagnostic deliberately uses only Page-2 rows on the
+    recorded local-standard date; it does not claim to recreate private ASOS
+    internal state or later WFO edits/revisions.
+    """
+    decision = parse_utc(decision_time)
+    eligible = [
+        row
+        for row in observations
+        if row.get("source_product") == "page2"
+        and row.get("_lst_date") == event_date
+        and row["_observed"] <= decision
+        and row["_available"] <= decision
+    ]
+    eligible.sort(key=lambda row: row["_observed"])
+    if quality_policy:
+        eligible, _ = _quality_filter(eligible, quality_policy)
+    if not eligible:
+        return None
+    window: list[dict[str, Any]] = []
+    maximum: float | None = None
+    four_minutes = timedelta(minutes=4)
+    for row in eligible:
+        cutoff = row["_observed"] - four_minutes
+        window.append(row)
+        while window and window[0]["_observed"] < cutoff:
+            window.pop(0)
+        # There can be at most one normalized row per timestamp.  A count of
+        # four or five therefore mirrors the manual's validity threshold.
+        if len(window) < 4:
+            continue
+        mean = sum(float(item["_value"]) for item in window) / len(window)
+        rounded_f = float(math.floor(mean + 0.5))
+        maximum = rounded_f if maximum is None else max(maximum, rounded_f)
+    return maximum
+
+
 def decode_probabilities(value: str) -> list[float]:
     result = [float(item) for item in value.split("|")]
     if len(result) != len(GRID):
@@ -358,6 +406,10 @@ def candidate_value(name: str, raw: float, lst_value: float | None) -> float | N
         return raw - 4.0
     if name == "lst_aligned_max":
         return lst_value
+    if name == "page2_rolling5_lst_max":
+        return lst_value
+    if name == "qc_page2_rolling5_lst_max":
+        return lst_value
     raise ValueError(name)
 
 
@@ -371,6 +423,8 @@ def candidate_diagnostics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "raw_minus_3f",
         "raw_minus_4f",
         "lst_aligned_max",
+        "page2_rolling5_lst_max",
+        "qc_page2_rolling5_lst_max",
     ]
     result: dict[str, Any] = {}
     for name in names:
@@ -381,7 +435,16 @@ def candidate_diagnostics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         max_acis_excess = 0.0
         max_market_excess = 0.0
         for row in rows:
-            value = candidate_value(name, row["max_temp_so_far_f"], row["lst_aligned_max_f"])
+            alternative = (
+                row["page2_rolling5_lst_max_f"]
+                if name == "page2_rolling5_lst_max"
+                else (
+                    row["qc_page2_rolling5_lst_max_f"]
+                    if name == "qc_page2_rolling5_lst_max"
+                    else row["lst_aligned_max_f"]
+                )
+            )
+            value = candidate_value(name, row["max_temp_so_far_f"], alternative)
             if value is None:
                 missing += 1
                 continue
@@ -518,6 +581,10 @@ def analyze(
             # Exact LST values are reconstructed below for every mismatch row.
             "lst_aligned_max_f": v5_max,
             "lst_aligned_minus_acis_f": v5_max - acis,
+            "page2_rolling5_lst_max_f": v5_max,
+            "page2_rolling5_lst_minus_acis_f": v5_max - acis,
+            "qc_page2_rolling5_lst_max_f": v5_max,
+            "qc_page2_rolling5_lst_minus_acis_f": v5_max - acis,
             "observation_qc_rejected_count": None,
             "max_observation_time_utc": "",
             "max_observation_local_standard_time": "",
@@ -559,6 +626,15 @@ def analyze(
             raw["decision_time_utc"],
             day_basis="local_standard",
         )
+        page2_rolling5 = reconstruct_page2_rolling5_lst_max(
+            lst_by_date[station].get(day, []), day, raw["decision_time_utc"]
+        )
+        qc_page2_rolling5 = reconstruct_page2_rolling5_lst_max(
+            lst_by_date[station].get(day, []),
+            day,
+            raw["decision_time_utc"],
+            quality_policy=panel.get("observation_quality_policy"),
+        )
         item.update(
             {
                 "lst_aligned_max_f": lst_max,
@@ -577,6 +653,18 @@ def analyze(
                     bool(max_record) and max_record.get("_lst_date") == day
                 ),
                 "lst_max_source_product": lst_record.get("source_product", "") if lst_record else "",
+                "page2_rolling5_lst_max_f": page2_rolling5,
+                "page2_rolling5_lst_minus_acis_f": (
+                    None
+                    if page2_rolling5 is None
+                    else page2_rolling5 - item["acis_target_f"]
+                ),
+                "qc_page2_rolling5_lst_max_f": qc_page2_rolling5,
+                "qc_page2_rolling5_lst_minus_acis_f": (
+                    None
+                    if qc_page2_rolling5 is None
+                    else qc_page2_rolling5 - item["acis_target_f"]
+                ),
             }
         )
         mismatches.append(item)
@@ -650,6 +738,10 @@ MISMATCH_FIELDS = [
     "lst_aligned_max_f",
     "lst_aligned_minus_acis_f",
     "lst_max_source_product",
+    "page2_rolling5_lst_max_f",
+    "page2_rolling5_lst_minus_acis_f",
+    "qc_page2_rolling5_lst_max_f",
+    "qc_page2_rolling5_lst_minus_acis_f",
     "observation_qc_rejected_count",
 ]
 

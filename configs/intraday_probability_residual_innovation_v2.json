@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "experiment_id": "intraday_probability_residual_innovation_v2",
+  "status": "FROZEN_BEFORE_FRESH_LABEL_COLLECTION_OR_SCORING",
+  "parent_commit": "c25f5ec93bda17b62228e5650e247f8b16a0226f",
+  "parent_v5_config": {
+    "path": "configs/intraday_probability_model_v5_operator_residual.json",
+    "sha256": "ea9bee894cb4e7a64933b82833e95918fc51e38b8d6fcc73128577896cd42c44"
+  },
+  "parent_v5_trainer": {
+    "path": "scripts/research/train_intraday_probability_model_v5_operator_residual.py",
+    "sha256": "d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184"
+  },
+  "fixed_c0_folds": {
+    "path": "reports/research/intraday_probability_current_run_residual_augmentation_v1/model_outputs/folds.json",
+    "sha256": "1861ed39479051fd06f2ec059eac8a2d46fe3db170e90331c428fdb4ee426c9b",
+    "selection": "highest_fold_id_per_station_c0_model_and_c0_scale_f"
+  },
+  "second_stage_training_predictions": {
+    "path": "reports/research/intraday_probability_current_run_residual_augmentation_v1/model_outputs/paired_predictions.csv.gz",
+    "sha256": "d6e3401fed747c77f9791b84c41cbb037f6b5eae9438f2a9483b033505cd5a10",
+    "expected_rows": 791,
+    "role": "training_only_not_confirmation"
+  },
+  "historical_residual_training_package": {
+    "path": "reports/research/intraday_probability_current_run_residual_augmentation_v1/TRAINING_VIEW_PACKAGE_INDEX_V1.json",
+    "sha256": "34e52b9f29248d36bc72751a13c3a39afc4c3f90e7e9133b0aadd87af51c8149"
+  },
+  "stations": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "confirmation": {
+    "local_date_start": "2026-07-01",
+    "local_date_end": "2026-08-31",
+    "decision_time_local": "05:00:00",
+    "labels_must_remain_unread_until_pre_score_commit": true
+  },
+  "availability_delay_minutes": {
+    "hrrr": 45,
+    "hrrr_supp": 45,
+    "gfs": 210,
+    "gefs": 240,
+    "asos": 15
+  },
+  "time_alignment": {
+    "method": "same_selected_run_linear_interpolation_to_observation_timestamp",
+    "maximum_bracket_distance_minutes": 60,
+    "hrrr_native_source": "noaa-hrrr-bdp-pds",
+    "gfs_native_source": "noaa-gfs-bdp-pds_0p25_hourly_through_120h"
+  },
+  "bias_climatology": {
+    "lookback_calendar_days": 120,
+    "minimum_regime_values": 20,
+    "minimum_fallback_values": 30,
+    "confirmation_history_cap_local_date": "2026-06-30",
+    "solar_regimes": [
+      {"name": "deep_night", "min_inclusive": -90.0, "max_exclusive": -12.0},
+      {"name": "nautical", "min_inclusive": -12.0, "max_exclusive": -6.0},
+      {"name": "civil", "min_inclusive": -6.0, "max_exclusive": 0.0},
+      {"name": "sun_up", "min_inclusive": 0.0, "max_exclusive": 90.1}
+    ]
+  },
+  "second_stage": {
+    "training_time": "exact_05_only",
+    "pooled_across_stations": true,
+    "intercept": 0.0,
+    "primary": "hrrr_innovation_only_zero_intercept_ols",
+    "secondary": [
+      "gfs_innovation_only_zero_intercept_ols",
+      "hrrr_plus_gfs_innovation_zero_intercept_ols"
+    ],
+    "incremental_correction_cap_f": 8.0,
+    "missing_innovation_primary_delta_f": 0.0,
+    "c0_scale_recalibration_allowed": false,
+    "c0_refit_allowed": false
+  },
+  "evaluation": {
+    "grid_start_f": 40,
+    "grid_end_f": 110,
+    "grid_step_f": 1,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260907,
+    "advance_minimum_station_improvements": 6,
+    "reject_minimum_station_degradations": 3
+  },
+  "fresh_source_root": "data/raw/intraday_probability_residual_innovation_v2",
+  "fresh_feature_root": "data/processed/intraday_probability_residual_innovation_v2",
+  "report_root": "reports/research/intraday_probability_residual_innovation_v2"
+}

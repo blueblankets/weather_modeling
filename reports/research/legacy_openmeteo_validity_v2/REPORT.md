@@ -1,6 +1,6 @@
 # Legacy Open-Meteo validity audit v2
 
-Date: 2026-09-06  
+Date: 2026-09-06
 Decision: **HARD DROP**
 
 ## Bottom line

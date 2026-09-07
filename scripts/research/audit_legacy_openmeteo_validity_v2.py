@@ -504,11 +504,13 @@ def main() -> int:
         "request_manifest": request_manifest,
     }
 
-    reproduction.to_csv(output_dir / "api_reproduction_rows.csv", index=False)
-    timing.to_csv(output_dir / "daily_max_peak_timing.csv", index=False)
-    comparison.to_csv(output_dir / "fixed_day1_replay_predictions.csv", index=False)
+    reproduction.to_csv(output_dir / "api_reproduction_rows.csv", index=False, lineterminator="\n")
+    timing.to_csv(output_dir / "daily_max_peak_timing.csv", index=False, lineterminator="\n")
+    comparison.to_csv(output_dir / "fixed_day1_replay_predictions.csv", index=False, lineterminator="\n")
     summary = json_safe(summary)
-    (output_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8")
+    (output_dir / "summary.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8", newline="\n"
+    )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 0
 

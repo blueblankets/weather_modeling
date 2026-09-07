@@ -1,0 +1,112 @@
+{
+  "floor_raw": {
+    "acis_violation_rows": 7421,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 7131,
+    "maximum_acis_excess_f": 4.0,
+    "maximum_exact_market_excess_f": 4.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "lst_aligned_max": {
+    "acis_violation_rows": 6692,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 6402,
+    "maximum_acis_excess_f": 2.0,
+    "maximum_exact_market_excess_f": 2.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "page2_rolling5_lst_max": {
+    "acis_violation_rows": 18,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41261,
+    "exact_market_violation_rows": 18,
+    "maximum_acis_excess_f": 4.0,
+    "maximum_exact_market_excess_f": 4.0,
+    "missing_candidate_rows": 38,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "qc_page2_rolling5_lst_max": {
+    "acis_violation_rows": 0,
+    "classification": "EMPIRICALLY_CONSERVATIVE_ON_EVALUATED_ACIS_PERIOD_NOT_GUARANTEED",
+    "exact_market_comparable_rows": 41261,
+    "exact_market_violation_rows": 0,
+    "maximum_acis_excess_f": 0.0,
+    "maximum_exact_market_excess_f": 0.0,
+    "missing_candidate_rows": 38,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "raw_minus_1f": {
+    "acis_violation_rows": 463,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 463,
+    "maximum_acis_excess_f": 3.0,
+    "maximum_exact_market_excess_f": 3.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "raw_minus_2f": {
+    "acis_violation_rows": 110,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 110,
+    "maximum_acis_excess_f": 2.0,
+    "maximum_exact_market_excess_f": 2.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "raw_minus_3f": {
+    "acis_violation_rows": 57,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 57,
+    "maximum_acis_excess_f": 1.0,
+    "maximum_exact_market_excess_f": 1.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "raw_minus_4f": {
+    "acis_violation_rows": 0,
+    "classification": "EMPIRICALLY_CONSERVATIVE_ON_EVALUATED_ACIS_PERIOD_NOT_GUARANTEED",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 0,
+    "maximum_acis_excess_f": 0.0,
+    "maximum_exact_market_excess_f": 0.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "raw_v5_max": {
+    "acis_violation_rows": 7497,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 7207,
+    "maximum_acis_excess_f": 4.0,
+    "maximum_exact_market_excess_f": 4.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  },
+  "strict_integer_below_raw": {
+    "acis_violation_rows": 463,
+    "classification": "INVALID_ON_EVALUATED_ACIS_PERIOD",
+    "exact_market_comparable_rows": 41299,
+    "exact_market_violation_rows": 463,
+    "maximum_acis_excess_f": 3.0,
+    "maximum_exact_market_excess_f": 3.0,
+    "missing_candidate_rows": 0,
+    "note": "classification is observational only; zero violations is not a mathematical guarantee",
+    "rows": 44367
+  }
+}

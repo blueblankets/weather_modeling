@@ -1,0 +1,240 @@
+{
+  "acis": {
+    "operator": {
+      "base_crps_degf": 1.3256917182361765,
+      "naive_floor_crps_degf": 1.3012791281625211,
+      "naive_floor_minus_base_crps_degf": -0.02441259007365537
+    },
+    "v5": {
+      "base_crps_degf": 0.9867175394699192,
+      "naive_floor_crps_degf": 1.0281258298003946,
+      "naive_floor_minus_base_crps_degf": 0.04140829033047533
+    }
+  },
+  "aggregation": "mean decisions within station-date, mean dates within station, equal mean across stations",
+  "exact_market_prediction_rows": 41299,
+  "market": {
+    "operator": {
+      "base_crps_degf": 1.3035175782279527,
+      "naive_floor_crps_degf": 1.288447910984007,
+      "naive_floor_minus_base_crps_degf": -0.01506966724394565
+    },
+    "v5": {
+      "base_crps_degf": 1.0001273185647452,
+      "naive_floor_crps_degf": 1.045066818538401,
+      "naive_floor_minus_base_crps_degf": 0.04493949997365587
+    }
+  },
+  "prediction_rows": 44367,
+  "stations": {
+    "KATL": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 1.5465227677570093,
+          "delta_crps_degf": -0.020866795947528827,
+          "naive_floor_crps_degf": 1.5256559718094804
+        },
+        "v5": {
+          "base_crps_degf": 1.1238527760253727,
+          "delta_crps_degf": 0.05196486005641887,
+          "naive_floor_crps_degf": 1.1758176360817916
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 1.5465227677570093,
+          "delta_crps_degf": -0.020866795947528827,
+          "naive_floor_crps_degf": 1.5256559718094804
+        },
+        "v5": {
+          "base_crps_degf": 1.1238527760253727,
+          "delta_crps_degf": 0.05196486005641887,
+          "naive_floor_crps_degf": 1.1758176360817916
+        }
+      }
+    },
+    "KAUS": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 1.3498395887685333,
+          "delta_crps_degf": -0.08589968038389406,
+          "naive_floor_crps_degf": 1.2639399083846392
+        },
+        "v5": {
+          "base_crps_degf": 1.0180272121011764,
+          "delta_crps_degf": 0.01272725999863944,
+          "naive_floor_crps_degf": 1.0307544720998159
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 1.2001947547889822,
+          "delta_crps_degf": -0.05347739597720169,
+          "naive_floor_crps_degf": 1.1467173588117805
+        },
+        "v5": {
+          "base_crps_degf": 1.0247763951529754,
+          "delta_crps_degf": 0.02104878607388505,
+          "naive_floor_crps_degf": 1.0458251812268604
+        }
+      }
+    },
+    "KBOS": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 1.529681807971236,
+          "delta_crps_degf": -0.07274178945798804,
+          "naive_floor_crps_degf": 1.456940018513248
+        },
+        "v5": {
+          "base_crps_degf": 1.2637949530781543,
+          "delta_crps_degf": -0.014071480982108087,
+          "naive_floor_crps_degf": 1.2497234720960462
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 1.529681807971236,
+          "delta_crps_degf": -0.07274178945798804,
+          "naive_floor_crps_degf": 1.456940018513248
+        },
+        "v5": {
+          "base_crps_degf": 1.2637949530781543,
+          "delta_crps_degf": -0.014071480982108087,
+          "naive_floor_crps_degf": 1.2497234720960462
+        }
+      }
+    },
+    "KDEN": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 1.2094660676554052,
+          "delta_crps_degf": 0.02196919728586777,
+          "naive_floor_crps_degf": 1.231435264941273
+        },
+        "v5": {
+          "base_crps_degf": 1.0178804817381317,
+          "delta_crps_degf": 0.0604053770006403,
+          "naive_floor_crps_degf": 1.078285858738772
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 1.2094660676554052,
+          "delta_crps_degf": 0.02196919728586777,
+          "naive_floor_crps_degf": 1.231435264941273
+        },
+        "v5": {
+          "base_crps_degf": 1.0178804817381317,
+          "delta_crps_degf": 0.0604053770006403,
+          "naive_floor_crps_degf": 1.078285858738772
+        }
+      }
+    },
+    "KLAX": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 1.255665544264185,
+          "delta_crps_degf": 0.028597033788974935,
+          "naive_floor_crps_degf": 1.28426257805316
+        },
+        "v5": {
+          "base_crps_degf": 0.9262860517622825,
+          "delta_crps_degf": 0.07381531652413698,
+          "naive_floor_crps_degf": 1.0001013682864195
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 1.255665544264185,
+          "delta_crps_degf": 0.028597033788974935,
+          "naive_floor_crps_degf": 1.28426257805316
+        },
+        "v5": {
+          "base_crps_degf": 0.9262860517622825,
+          "delta_crps_degf": 0.07381531652413698,
+          "naive_floor_crps_degf": 1.0001013682864195
+        }
+      }
+    },
+    "KMSY": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 0.8845010877255304,
+          "delta_crps_degf": -0.026790635838097154,
+          "naive_floor_crps_degf": 0.8577104518874332
+        },
+        "v5": {
+          "base_crps_degf": 0.8225191795654344,
+          "delta_crps_degf": 0.02971643153051584,
+          "naive_floor_crps_degf": 0.8522356110959503
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 0.8567528016392899,
+          "delta_crps_degf": 0.015530462392889355,
+          "naive_floor_crps_degf": 0.8722832640321793
+        },
+        "v5": {
+          "base_crps_degf": 0.9230482292722437,
+          "delta_crps_degf": 0.04964458260071336,
+          "naive_floor_crps_degf": 0.9726928118729571
+        }
+      }
+    },
+    "KPHX": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 1.7148056934236922,
+          "delta_crps_degf": -0.019217786197045506,
+          "naive_floor_crps_degf": 1.6955879072266467
+        },
+        "v5": {
+          "base_crps_degf": 0.677458158533007,
+          "delta_crps_degf": 0.1001048584766161,
+          "naive_floor_crps_degf": 0.777563017009623
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 1.7148056934236922,
+          "delta_crps_degf": -0.019217786197045506,
+          "naive_floor_crps_degf": 1.6955879072266467
+        },
+        "v5": {
+          "base_crps_degf": 0.677458158533007,
+          "delta_crps_degf": 0.1001048584766161,
+          "naive_floor_crps_degf": 0.777563017009623
+        }
+      }
+    },
+    "KSEA": {
+      "acis": {
+        "operator": {
+          "base_crps_degf": 1.1150511883238212,
+          "delta_crps_degf": -0.020350263839532312,
+          "naive_floor_crps_degf": 1.094700924484289
+        },
+        "v5": {
+          "base_crps_degf": 1.0439215029557949,
+          "delta_crps_degf": 0.016603700038943625,
+          "naive_floor_crps_degf": 1.0605252029947385
+        }
+      },
+      "market": {
+        "operator": {
+          "base_crps_degf": 1.1150511883238212,
+          "delta_crps_degf": -0.020350263839532312,
+          "naive_floor_crps_degf": 1.094700924484289
+        },
+        "v5": {
+          "base_crps_degf": 1.0439215029557949,
+          "delta_crps_degf": 0.016603700038943625,
+          "naive_floor_crps_degf": 1.0605252029947385
+        }
+      }
+    }
+  },
+  "status": "POST_HOC_DIAGNOSTIC_ONLY_NOT_MODEL_SELECTION"
+}

@@ -62,6 +62,13 @@ def resolve_evidence(root: Path, value: str | Path) -> Path:
     return path if path.is_absolute() else (root / path)
 
 
+def evidence_name(root: Path, path: Path) -> str:
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
+
+
 def load_gzip_csv(path: Path) -> list[dict[str, str]]:
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
@@ -707,8 +714,14 @@ def analyze(
             for row in mismatches
         ),
         "inputs": {
-            "predictions": {"path": str(predictions_path), "sha256": digest(predictions_path)},
-            "dual_targets": {"path": str(dual_path), "sha256": digest(dual_path)},
+            "predictions": {
+                "path": evidence_name(evidence_root, predictions_path),
+                "sha256": digest(predictions_path),
+            },
+            "dual_targets": {
+                "path": evidence_name(evidence_root, dual_path),
+                "sha256": digest(dual_path),
+            },
             "panel_index_sha256": digest(DEFAULT_PANEL_INDEX),
         },
     }

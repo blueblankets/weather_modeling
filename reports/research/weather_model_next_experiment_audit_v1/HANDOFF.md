@@ -6,6 +6,7 @@
 - Audit directory: reports/research/weather_model_next_experiment_audit_v1.
 - Existing exploratory diagnostics were preserved and explicitly classified; no existing output was overwritten.
 - The final next experiment was not fitted.
+- Lead audit status is partial pass for preservation and no-go for model execution.
 - Lead approval is required before any new fit, score, source substitution, or settlement-authoritative claim.
 
 ## Evidence to review first
@@ -15,11 +16,13 @@
 3. EXPLORATORY_ARTIFACT_AUDIT.json for hashes and isolated reproduction.
 4. FEATURE_COVERAGE.json for current-run residual coverage and source-ablation dependencies.
 5. NBM_EXISTING_WORK_AUDIT.md for the no-recollection identity-binding repair.
-6. NEXT_EXPERIMENT_PREDECLARATION.md for the single frozen candidate.
+6. LEAD_AUDIT.md for independent corrections and remaining gates.
+7. EXTERNAL_SOURCE_FEASIBILITY.md for the official-source feasibility audit.
+8. NEXT_EXPERIMENT_PREDECLARATION.md for the corrected single candidate.
 
 ## Recommended lead decision
 
-Approve only the audit/repair work and the predeclared current-run-residual experiment design. Do not approve a confirmatory geographic-v2 substitution or a causal legacy comparison on the current evidence.
+Accept the preserved diagnostics as exploratory evidence. Do not yet approve execution until the corrected predeclaration has its own commit and review checkpoint. Do not approve a confirmatory geographic-v2 substitution or a causal legacy comparison on the current evidence.
 
 ## If approved later
 

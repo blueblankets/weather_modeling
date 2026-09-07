@@ -1,7 +1,7 @@
 # Weather model next-experiment audit v1
 
-Date: 2026-09-06  
-Status: audit complete; next experiment predeclared but not fitted  
+Date: 2026-09-06
+Status: worker audit complete; lead audit found corrections and incomplete source-feasibility work
 Branch: codex/luna-max-weather-research-audit-v1
 
 ## Bottom line
@@ -55,7 +55,7 @@ The retained legacy collection code is scripts/data/collect_open_meteo_models.py
 
 It reads daily.time and each temperature_2m_max_<model> array, then stores those daily values in Fahrenheit-derived CSVs. The rolling-ridge producer (scripts/research/ensemble_to_market_error_transfer.py) converts the ECMWF archive values from Celsius to Fahrenheit, combines GFS/ICON/GEM/ECMWF with an HRRR daily-max input, standardizes within a trailing 120-calendar-day window, selects alpha from a small holdout slice, and refits on the full window. The stored legacy ridge output is therefore a direct daily-target model on five daily-max inputs, not the V5 residual model.
 
-The raw Historical Forecast API JSON response and a contemporaneous receipt or run-initialization record were not retained for the representative legacy rows. Therefore the audit cannot rule out that Historical Forecast stitched successive model runs or used later same-day information. Legacy is explicitly noncausal for a 05:00 comparison.
+The raw Historical Forecast API JSON response and a contemporaneous receipt or run-initialization record were not retained for the representative legacy rows. Therefore the audit cannot rule out that Historical Forecast stitched successive model runs or used later same-day information. The legacy comparison's causal status is **unverifiable and a causal no-go**; the missing evidence does not prove that every legacy value was actually noncausal.
 
 ### V5 training-row construction
 
@@ -67,7 +67,7 @@ The exact functions are in scripts/research/build_intraday_probability_training_
 - folds use 120 initial train dates, 30 calibration dates, two embargo dates, and 30 test dates;
 - label_available_at_utc > decision_time_utc is enforced on input rows, and fold construction leaves the two-date embargo between calibration and test.
 
-For representative KATL fold 1: 120 training dates produce 6,698 training rows, 30 calibration dates produce 1,685 rows, two embargo dates produce 110 rows, and 30 test dates produce 1,600 rows, including 116 exact-05:00 test rows. This confirms that the current V5 fit is mixed-intraday and date-weighted; it is not a 05:00-only training fit.
+For representative KATL fold 1: 120 training dates produce 6,698 training rows, 30 calibration dates produce 1,685 rows, two embargo dates produce 110 rows, and 30 test dates produce 1,600 rows. Independent lead reconstruction finds **29 unique exact-05:00 decisions on 29 dates**, with no duplicate station/date/time key; 2026-02-23 has no exact-05:00 row. The earlier count of 116 was a threshold-expanded count, not a count of decisions. This confirms that the current V5 fit is mixed-intraday and date-weighted; it is not a 05:00-only training fit.
 
 ### Geographic-v2 provenance and trajectory capability
 
@@ -82,9 +82,11 @@ The rich-native evaluator already has selected-run age, availability age, previo
 - Panel v2 computes current-run residuals for HRRR and GFS. On the 1,949 exact-05:00 panel decisions, HRRR residual is present on 1,909 rows and GFS residual on 1,903 rows. The V5 training view excludes both fields.
 - The existing source-ablation script recomputes source-dependent maxima, consensus, disagreement, missingness, and V5 source-minus-base features. It leaves current-run residual fields fixed because V5 does not consume them; this is recorded in FEATURE_COVERAGE.json.
 
-## Phase 2 NBM findings
+## Phase 2 NBM and external-source findings
 
-The deterministic NBM v4.1 payload is substantially collected and source rechecked, but the latest evaluator did not reach scoring. It failed on an identity-binding mismatch between the source-recheck manifest's VM-state paths/hashes and the evaluation forecast inputs. This can be repaired without recollection by binding both to one materialized immutable input set. No NBM probabilistic MaxT/PMaxT, GFS MOS, LAMP, or NDFD capability result is supported by the retained work.
+The deterministic NBM v4.1 payload is substantially collected and source rechecked, but the latest evaluator did not reach scoring. It failed on an identity-binding mismatch between the source-recheck manifest's VM-state paths/hashes and the evaluation forecast inputs. This can be repaired without recollection only if both identities are proved to represent the same immutable bytes; a genuine mismatch must still fail closed.
+
+The repository does not contain retained NBM probabilistic MaxT/PMaxT, GFS MOS, LAMP, or NDFD observations. A lead external-source audit nevertheless establishes that public product/archive paths exist for all four. That is a **feasibility finding, not a recovered-data or causal-availability pass**. See `EXTERNAL_SOURCE_FEASIBILITY.md` for product semantics, archive limits, version boundaries, and the recommended acquisition order.
 
 ## Decision table
 
@@ -103,5 +105,7 @@ The deterministic NBM v4.1 payload is substantially collected and source recheck
 - EXPLORATORY_ARTIFACT_AUDIT.json records producer hashes and isolated reproduction results.
 - FEATURE_COVERAGE.json records residual coverage and source-ablation dependency handling.
 - NBM_EXISTING_WORK_AUDIT.md records the no-recollection repair path.
+- EXTERNAL_SOURCE_FEASIBILITY.md records the missing official-source feasibility audit.
+- LEAD_AUDIT.md records independent verification, corrections, and remaining no-go gates.
 - NEXT_EXPERIMENT_PREDECLARATION.md is the one frozen next experiment.
 - The final experiment was not fitted or scored during this task.

@@ -1849,3 +1849,21 @@ Add a dated entry below whenever a meaningful step changes state.
 - Commit: `0b7385f` (`research: audit weather model next experiment`)
 - Verification recorded in the committed manifest: the requested diagnostics and follow-up diagnostics reproduced byte-for-byte; source-ablation CSVs reproduced byte-for-byte; focused tests `74 passed, 17 warnings` with repository-local pytest temp.
 - Remaining action: push this branch, then obtain lead approval before any NBM identity repair or model fitting.
+
+### 2026-09-06 — Lead audit of weather-model research checkpoint
+
+- Status: **PARTIAL PASS FOR EVIDENCE PRESERVATION; MODEL EXECUTION NO-GO**
+- Independent verification: committed deliverable/input hashes match; the
+  reported focused suite reproduces at 74 passed / 17 pre-existing warnings.
+- Corrections: KATL fold 1 has 29 unique exact-05:00 decisions, not 116;
+  missing legacy receipts make causality unverifiable rather than proving
+  noncausality; the source ablation uses reconstructed full-day maxima that
+  differ from V5 remaining maxima on 28 HRRR and 88 GFS rows.
+- Gap: the worker did not complete the external NOAA archive/capability audit
+  or geographic extraction decomposition. The lead added a bounded official-
+  source feasibility audit; the geographic decomposition remains required
+  before any source migration.
+- Decision: preserve the diagnostics as exploratory. The corrected residual-
+  augmentation predeclaration now specifies paired arms, residual missingness,
+  one primary CRPS contrast, and frozen advance/reject/inconclusive rules. Do
+  not execute until this correction is separately committed and reviewed.

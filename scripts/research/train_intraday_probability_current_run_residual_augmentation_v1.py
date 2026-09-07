@@ -16,6 +16,7 @@ import io
 import json
 import math
 import os
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -23,11 +24,14 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from scripts.research import build_intraday_probability_training_view_current_run_residual_v1 as view_builder
 from scripts.research import train_intraday_probability_model_v5_operator_residual as v5
 
 
-ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs/intraday_probability_current_run_residual_augmentation_v1.json"
 PARENT_CONFIG = ROOT / "configs/intraday_probability_model_v5_operator_residual.json"
 PARENT_TRAINER = ROOT / "scripts/research/train_intraday_probability_model_v5_operator_residual.py"

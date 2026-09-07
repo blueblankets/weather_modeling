@@ -4,6 +4,8 @@ import csv
 import gzip
 import io
 import json
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -318,3 +320,19 @@ def test_scoring_requires_separate_approval_before_any_output(tmp_path: Path) ->
     with pytest.raises(experiment.CurrentRunResidualExperimentError, match="approval"):
         experiment.score(config, Path("unused.json"), approved=False)
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("program", [
+    "train_intraday_probability_current_run_residual_augmentation_v1.py",
+    "validate_intraday_probability_current_run_residual_augmentation_v1.py",
+])
+def test_direct_entrypoints_load_repository_modules(program: str) -> None:
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, str(root / "scripts/research" / program), "--help"],
+        cwd=root,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr

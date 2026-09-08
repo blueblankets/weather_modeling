@@ -90,6 +90,7 @@ def test_parse_historical_header_keeps_archive_nominal_distinct_from_model_init(
     assert len(rows) == 2
     atl = rows[0]
     assert atl["model_initialization_utc"] == "2018-07-01T00:00:00Z"
+    assert atl["schema_version"] == collector.EXTRACTED_RECORD_SCHEMA_VERSION
     assert atl["archive_nominal_time_utc"] == "2018-07-01T00:30:00Z"
     assert atl["valid_times_utc"][0] == "2018-07-01T01:00:00Z"
     assert atl["valid_times_utc"][-1] == "2018-07-02T01:00:00Z"
@@ -204,6 +205,74 @@ def test_active_ledger_requires_invalidation_before_second_acceptance():
     assert collector.active_accepts([accepted, invalidated, accepted]) == {"a": accepted}
     with pytest.raises(collector.CollectionError, match="second active acceptance"):
         collector.active_accepts([accepted, accepted])
+
+
+def test_atomic_reextracted_acceptance_replaces_exact_predecessor():
+    accepted = {
+        "event": "accepted",
+        "object_id": "a",
+        "plan_sha256": "old",
+        "source_sha256": "s" * 64,
+        "extracted_sha256": "e" * 64,
+    }
+    reextracted = {
+        "event": "reextracted_accepted",
+        "object_id": "a",
+        "plan_sha256": "new",
+        "previous_plan_sha256": "old",
+        "source_sha256": "s" * 64,
+        "previous_extracted_sha256": "e" * 64,
+        "extracted_sha256": "n" * 64,
+    }
+    assert collector.active_accepts([accepted, reextracted]) == {"a": reextracted}
+
+
+@pytest.mark.parametrize(
+    "field,value,match",
+    [
+        ("previous_plan_sha256", "wrong", "predecessor plan mismatch"),
+        ("previous_extracted_sha256", "wrong", "predecessor extracted SHA mismatch"),
+        ("source_sha256", "wrong", "predecessor source SHA mismatch"),
+    ],
+)
+def test_atomic_reextracted_acceptance_rejects_predecessor_mismatch(
+    field: str, value: str, match: str
+):
+    accepted = {
+        "event": "accepted",
+        "object_id": "a",
+        "plan_sha256": "old",
+        "source_sha256": "s" * 64,
+        "extracted_sha256": "e" * 64,
+    }
+    reextracted = {
+        "event": "reextracted_accepted",
+        "object_id": "a",
+        "plan_sha256": "new",
+        "previous_plan_sha256": "old",
+        "source_sha256": "s" * 64,
+        "previous_extracted_sha256": "e" * 64,
+        "extracted_sha256": "n" * 64,
+    }
+    reextracted[field] = value
+    with pytest.raises(collector.CollectionError, match=match):
+        collector.active_accepts([accepted, reextracted])
+
+
+def test_reextracted_acceptance_without_predecessor_fails_closed():
+    with pytest.raises(collector.CollectionError, match="without active predecessor"):
+        collector.active_accepts(
+            [
+                {
+                    "event": "reextracted_accepted",
+                    "object_id": "a",
+                    "plan_sha256": "new",
+                    "previous_plan_sha256": "old",
+                    "source_sha256": "s" * 64,
+                    "previous_extracted_sha256": "e" * 64,
+                }
+            ]
+        )
 
 
 def test_deterministic_extracted_gzip():

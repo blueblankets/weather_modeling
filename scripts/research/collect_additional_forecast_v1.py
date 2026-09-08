@@ -46,6 +46,8 @@ DEFAULT_PLAN = (
     / "reports/research/additional_forecast_collection_v1/frozen_collection_plan_full_source.json"
 )
 SCHEMA_VERSION = 1
+EXTRACTED_RECORD_SCHEMA_VERSION = 2
+CURRENT_EXTRACTED_DIRECTORY = f"extracted_v{EXTRACTED_RECORD_SCHEMA_VERSION}"
 UTC = timezone.utc
 STOP_REQUESTED = threading.Event()
 
@@ -641,7 +643,7 @@ def parse_lav_text(
         archive_nominal = parse_archive_nominal(source_filename, cycle)
         records.append(
             {
-                "schema_version": SCHEMA_VERSION,
+                "schema_version": EXTRACTED_RECORD_SCHEMA_VERSION,
                 "source_family": "noaa_lamp_lav",
                 "source_product": "gfs_lamp_station_alphanumeric_guidance",
                 "station": station,
@@ -742,6 +744,35 @@ def active_accepts(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
                     "ledger_corrupt", f"second active acceptance for {oid}"
                 )
             active[oid] = row
+        elif event == "reextracted_accepted":
+            predecessor = active.get(oid)
+            if predecessor is None:
+                raise CollectionError(
+                    "ledger_corrupt",
+                    f"reextracted acceptance without active predecessor for {oid}",
+                )
+            if str(row.get("previous_plan_sha256") or "") != str(
+                predecessor.get("plan_sha256") or ""
+            ):
+                raise CollectionError(
+                    "ledger_corrupt",
+                    f"reextracted predecessor plan mismatch for {oid}",
+                )
+            if str(row.get("previous_extracted_sha256") or "") != str(
+                predecessor.get("extracted_sha256") or ""
+            ):
+                raise CollectionError(
+                    "ledger_corrupt",
+                    f"reextracted predecessor extracted SHA mismatch for {oid}",
+                )
+            if str(row.get("source_sha256") or "") != str(
+                predecessor.get("source_sha256") or ""
+            ):
+                raise CollectionError(
+                    "ledger_corrupt",
+                    f"reextracted predecessor source SHA mismatch for {oid}",
+                )
+            active[oid] = row
         elif event == "invalidated":
             active.pop(oid, None)
     return active
@@ -766,7 +797,7 @@ def quarantine(root: Path, path: Path, reason: str) -> Path | None:
 def object_paths(root: Path, item: dict[str, Any]) -> tuple[Path, Path, Path]:
     month = str(item["year_month"])
     source = root / "source" / month / str(item["source_filename"])
-    extracted = root / "extracted" / month / (
+    extracted = root / CURRENT_EXTRACTED_DIRECTORY / month / (
         str(item["source_filename"]) + ".jsonl.gz"
     )
     return source, extracted, root / "ledger.jsonl"
@@ -781,22 +812,18 @@ def source_identity_matches_plan(identity: HttpIdentity, item: dict[str, Any]) -
     )
 
 
-def existing_accept_valid(
+def existing_source_valid(
     config: dict[str, Any],
     item: dict[str, Any],
     accepted: dict[str, Any],
     root: Path,
 ) -> bool:
-    source, extracted, _ = object_paths(root, item)
-    if not source.is_file() or not extracted.is_file():
+    source, _, _ = object_paths(root, item)
+    if not source.is_file():
         return False
     if source.stat().st_size != int(accepted["downloaded_size"]):
         return False
-    if extracted.stat().st_size != int(accepted["extracted_size"]):
-        return False
     if sha256_file(source) != str(accepted["source_sha256"]):
-        return False
-    if sha256_file(extracted) != str(accepted["extracted_sha256"]):
         return False
     identity, _ = head_identity(config, str(item["source_url"]))
     if not source_identity_matches_plan(identity, item):
@@ -804,6 +831,23 @@ def existing_accept_valid(
             "source_identity_drift",
             f"source identity drift for previously accepted {item['object_id']}",
         )
+    return True
+
+
+def existing_extracted_valid(
+    item: dict[str, Any], accepted: dict[str, Any], root: Path
+) -> bool:
+    _, extracted, _ = object_paths(root, item)
+    if int(accepted.get("extracted_record_schema_version", -1)) != (
+        EXTRACTED_RECORD_SCHEMA_VERSION
+    ):
+        return False
+    if not extracted.is_file():
+        return False
+    if extracted.stat().st_size != int(accepted["extracted_size"]):
+        return False
+    if sha256_file(extracted) != str(accepted["extracted_sha256"]):
+        return False
     return True
 
 
@@ -822,6 +866,19 @@ def accepted_identity_matches_plan(accepted: dict[str, Any], item: dict[str, Any
         and int(accepted.get("advertised_size", -1))
         == int(item["source_content_length"])
     )
+
+
+def source_identity_from_acceptance(
+    item: dict[str, Any], accepted: dict[str, Any]
+) -> dict[str, Any]:
+    return {
+        "source_url": item["source_url"],
+        "source_etag": item["source_etag"],
+        "source_last_modified_utc": item["source_last_modified_utc"],
+        "source_content_length": item["source_content_length"],
+        "source_payload_sha256": accepted["source_sha256"],
+        "source_capture_utc": accepted["capture_timestamp_utc"],
+    }
 
 
 def stream_download(
@@ -898,6 +955,163 @@ def write_new_file_atomic(path: Path, payload: bytes) -> None:
     os.replace(part, path)
 
 
+def build_acceptance_record(
+    plan: dict[str, Any],
+    item: dict[str, Any],
+    source: Path,
+    extracted: Path,
+    root: Path,
+    rows: list[dict[str, Any]],
+    *,
+    source_sha: str,
+    downloaded_size: int,
+    captured_at: str,
+    attempts: int,
+    elapsed: float,
+    event: str = "accepted",
+    previous_plan_sha256: str | None = None,
+    previous_extracted_sha256: str | None = None,
+    source_reused_without_download: bool = False,
+) -> dict[str, Any]:
+    coverage_dates = sorted({row["model_initialization_utc"][:10] for row in rows})
+    object_year = int(str(item["year_month"])[:4])
+    object_month = int(str(item["year_month"])[4:])
+    expected_dates = {
+        f"{object_year:04d}-{object_month:02d}-{day:02d}"
+        for day in range(1, calendar.monthrange(object_year, object_month)[1] + 1)
+    }
+    missing_model_dates = sorted(expected_dates - set(coverage_dates))
+    record = {
+        "schema_version": SCHEMA_VERSION,
+        "event": event,
+        "object_id": item["object_id"],
+        "plan_sha256": plan["plan_sha256"],
+        "source_family": plan["source_family"],
+        "source_product": plan["source_product"],
+        "source_initialization_range_utc": [
+            min(row["model_initialization_utc"] for row in rows),
+            max(row["model_initialization_utc"] for row in rows),
+        ],
+        "valid_time_range_utc": [
+            min(row["valid_times_utc"][0] for row in rows),
+            max(row["valid_times_utc"][-1] for row in rows),
+        ],
+        "source_url": item["source_url"],
+        "source_filename": item["source_filename"],
+        "http_status": item["source_http_status"],
+        "etag": item["source_etag"],
+        "last_modified_utc": item["source_last_modified_utc"],
+        "advertised_size": item["source_content_length"],
+        "downloaded_size": downloaded_size,
+        "source_sha256": source_sha,
+        "capture_timestamp_utc": captured_at,
+        "parser_version_commit": git_commit(),
+        "extracted_record_schema_version": EXTRACTED_RECORD_SCHEMA_VERSION,
+        "extracted_sha256": sha256_file(extracted),
+        "extracted_size": extracted.stat().st_size,
+        "stored_source_path": str(source.relative_to(root)).replace("\\", "/"),
+        "stored_extracted_path": str(extracted.relative_to(root)).replace("\\", "/"),
+        "station_coverage": sorted({row["station"] for row in rows}),
+        "variable_coverage": ["temperature_2m"],
+        "model_date_count": len(coverage_dates),
+        "missing_model_dates": missing_model_dates,
+        "station_run_count": len(rows),
+        "temperature_missing_value_count": sum(
+            len(row.get("temperature_missing_horizon_indices", [])) for row in rows
+        ),
+        "temperature_source_anomaly_count": sum(
+            len(row.get("temperature_source_anomalies", [])) for row in rows
+        ),
+        "download_attempts": attempts,
+        "elapsed_seconds": elapsed,
+        "accepted_at_utc": iso_utc(utc_now()),
+        "availability_certified": False,
+        "source_reused_without_download": source_reused_without_download,
+        "final_outcome": "ok",
+    }
+    if previous_plan_sha256 is not None:
+        record["previous_plan_sha256"] = previous_plan_sha256
+    if previous_extracted_sha256 is not None:
+        record["previous_extracted_sha256"] = previous_extracted_sha256
+    return record
+
+
+def reextract_accepted_source(
+    config: dict[str, Any],
+    plan: dict[str, Any],
+    item: dict[str, Any],
+    accepted: dict[str, Any],
+    root: Path,
+) -> dict[str, Any]:
+    source, extracted, ledger = object_paths(root, item)
+    started = time.monotonic()
+    if extracted.exists():
+        quarantined = quarantine(root, extracted, "superseded_extracted_schema")
+        append_ledger(
+            ledger,
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event": "extracted_quarantined_for_rebuild",
+                "object_id": item["object_id"],
+                "plan_sha256": plan["plan_sha256"],
+                "previous_plan_sha256": accepted.get("plan_sha256"),
+                "at_utc": iso_utc(utc_now()),
+                "quarantine_path": (
+                    str(quarantined.relative_to(root)).replace("\\", "/")
+                    if quarantined
+                    else None
+                ),
+            },
+        )
+    try:
+        text = validate_gzip_source(source)
+        rows = parse_lav_text(
+            text,
+            plan["stations"],
+            str(item["source_filename"]),
+            source_identity_from_acceptance(item, accepted),
+            plan["variables"]["TMP"],
+            require_month=str(item["year_month"]),
+            require_complete_month=True,
+        )
+        write_new_file_atomic(extracted, deterministic_jsonl_gzip(rows))
+        record = build_acceptance_record(
+            plan,
+            item,
+            source,
+            extracted,
+            root,
+            rows,
+            source_sha=str(accepted["source_sha256"]),
+            downloaded_size=int(accepted["downloaded_size"]),
+            captured_at=str(accepted["capture_timestamp_utc"]),
+            attempts=0,
+            elapsed=time.monotonic() - started,
+            event="reextracted_accepted",
+            previous_plan_sha256=str(accepted.get("plan_sha256") or ""),
+            previous_extracted_sha256=str(accepted.get("extracted_sha256") or ""),
+            source_reused_without_download=True,
+        )
+        append_ledger(ledger, record)
+        return {"outcome": "reextracted_local", **record}
+    except BaseException as exc:
+        append_ledger(
+            ledger,
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event": "local_reextract_failed",
+                "object_id": item["object_id"],
+                "plan_sha256": plan["plan_sha256"],
+                "previous_plan_sha256": accepted.get("plan_sha256"),
+                "at_utc": iso_utc(utc_now()),
+                "classification": getattr(exc, "classification", type(exc).__name__),
+                "reason": str(exc),
+            },
+        )
+        quarantine(root, extracted, "local_reextract_failed")
+        raise
+
+
 def collect_one(
     config: dict[str, Any],
     plan: dict[str, Any],
@@ -919,12 +1133,19 @@ def collect_one(
                 "source_identity_drift",
                 "previously accepted object identity differs from superseding plan",
             )
-        if existing_accept_valid(config, item, accepted, root):
+        source_valid = existing_source_valid(config, item, accepted, root)
+        if (
+            source_valid
+            and str(accepted.get("plan_sha256")) == str(plan["plan_sha256"])
+            and existing_extracted_valid(item, accepted, root)
+        ):
             return {
                 "outcome": "skipped_valid",
                 "object_id": item["object_id"],
                 "accepted_plan_sha256": accepted.get("plan_sha256"),
             }
+        if source_valid:
+            return reextract_accepted_source(config, plan, item, accepted, root)
         append_ledger(
             ledger,
             {
@@ -1010,7 +1231,6 @@ def collect_one(
         )
         payload = deterministic_jsonl_gzip(rows)
         write_new_file_atomic(extracted, payload)
-        extracted_sha = sha256_file(extracted)
     except BaseException as exc:
         append_ledger(
             ledger,
@@ -1028,61 +1248,19 @@ def collect_one(
         quarantine(root, extracted, "post_download_validation_failed")
         quarantine(root, extracted_part, "post_download_validation_failed")
         raise
-    elapsed = time.monotonic() - started
-    coverage_dates = sorted({row["model_initialization_utc"][:10] for row in rows})
-    object_year = int(str(item["year_month"])[:4])
-    object_month = int(str(item["year_month"])[4:])
-    expected_dates = {
-        f"{object_year:04d}-{object_month:02d}-{day:02d}"
-        for day in range(1, calendar.monthrange(object_year, object_month)[1] + 1)
-    }
-    missing_model_dates = sorted(expected_dates - set(coverage_dates))
-    record = {
-        "schema_version": SCHEMA_VERSION,
-        "event": "accepted",
-        "object_id": item["object_id"],
-        "plan_sha256": plan["plan_sha256"],
-        "source_family": plan["source_family"],
-        "source_product": plan["source_product"],
-        "source_initialization_range_utc": [
-            min(row["model_initialization_utc"] for row in rows),
-            max(row["model_initialization_utc"] for row in rows),
-        ],
-        "valid_time_range_utc": [
-            min(row["valid_times_utc"][0] for row in rows),
-            max(row["valid_times_utc"][-1] for row in rows),
-        ],
-        "source_url": item["source_url"],
-        "source_filename": item["source_filename"],
-        "http_status": item["source_http_status"],
-        "etag": item["source_etag"],
-        "last_modified_utc": item["source_last_modified_utc"],
-        "advertised_size": item["source_content_length"],
-        "downloaded_size": downloaded_size,
-        "source_sha256": source_sha,
-        "capture_timestamp_utc": captured_at,
-        "parser_version_commit": git_commit(),
-        "extracted_sha256": extracted_sha,
-        "extracted_size": extracted.stat().st_size,
-        "stored_source_path": str(source.relative_to(root)).replace("\\", "/"),
-        "stored_extracted_path": str(extracted.relative_to(root)).replace("\\", "/"),
-        "station_coverage": sorted({row["station"] for row in rows}),
-        "variable_coverage": ["temperature_2m"],
-        "model_date_count": len(coverage_dates),
-        "missing_model_dates": missing_model_dates,
-        "station_run_count": len(rows),
-        "temperature_missing_value_count": sum(
-            len(row.get("temperature_missing_horizon_indices", [])) for row in rows
-        ),
-        "temperature_source_anomaly_count": sum(
-            len(row.get("temperature_source_anomalies", [])) for row in rows
-        ),
-        "download_attempts": attempts,
-        "elapsed_seconds": elapsed,
-        "accepted_at_utc": iso_utc(utc_now()),
-        "availability_certified": False,
-        "final_outcome": "ok",
-    }
+    record = build_acceptance_record(
+        plan,
+        item,
+        source,
+        extracted,
+        root,
+        rows,
+        source_sha=source_sha,
+        downloaded_size=downloaded_size,
+        captured_at=captured_at,
+        attempts=attempts,
+        elapsed=time.monotonic() - started,
+    )
     append_ledger(ledger, record)
     return {"outcome": "downloaded", **record}
 
@@ -1141,6 +1319,7 @@ def collect_plan(
         objects = objects[:limit]
     started = time.monotonic()
     downloaded = 0
+    reextracted = 0
     skipped = 0
     total_bytes = 0
     total_retries = 0
@@ -1165,6 +1344,8 @@ def collect_plan(
             downloaded += 1
             total_bytes += int(result["downloaded_size"])
             total_retries += max(0, int(result["download_attempts"]) - 1)
+        elif result["outcome"] == "reextracted_local":
+            reextracted += 1
         else:
             skipped += 1
         elapsed = max(time.monotonic() - started, 1e-6)
@@ -1192,6 +1373,7 @@ def collect_plan(
     summary.update(
         {
             "downloaded_objects_this_run": downloaded,
+            "reextracted_objects_this_run": reextracted,
             "skipped_objects_this_run": skipped,
             "downloaded_bytes_this_run": total_bytes,
             "retry_count_this_run": total_retries,
@@ -1200,6 +1382,76 @@ def collect_plan(
         }
     )
     return summary
+
+
+def verify_plan_binding(plan: dict[str, Any], root: Path) -> tuple[bool, str | None]:
+    binding = root / "plan_binding.json"
+    if not binding.is_file():
+        return False, "missing plan_binding.json"
+    expected_current = {
+        "plan_sha256": str(plan["plan_sha256"]),
+        "plan_id": str(plan["plan_id"]),
+        "local_only": True,
+    }
+    observed = load_json(binding)
+    if observed == expected_current:
+        return True, None
+    observed_hash = str(observed.get("plan_sha256") or "")
+    if observed_hash not in {str(item) for item in plan.get("supersedes_plan_sha256", [])}:
+        return False, "plan_binding.json is neither current nor an explicitly superseded plan"
+    supersession = root / "plan_supersession_binding.json"
+    if not supersession.is_file():
+        return False, "missing plan_supersession_binding.json"
+    expected_supersession = {
+        "schema_version": SCHEMA_VERSION,
+        "superseded_plan_sha256": observed_hash,
+        "active_plan_sha256": str(plan["plan_sha256"]),
+        "active_plan_id": str(plan["plan_id"]),
+        "local_only": True,
+    }
+    if load_json(supersession) != expected_supersession:
+        return False, "plan_supersession_binding.json does not match corrected plan"
+    return True, None
+
+
+def extracted_rows_match_acceptance(
+    extracted: Path,
+    item: dict[str, Any],
+    accepted: dict[str, Any],
+    stations: set[str],
+) -> bool:
+    try:
+        row_count = 0
+        present: set[str] = set()
+        missing_count = 0
+        anomaly_count = 0
+        with gzip.open(extracted, "rt", encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if int(row.get("schema_version", -1)) != EXTRACTED_RECORD_SCHEMA_VERSION:
+                    return False
+                if str(row.get("source_filename")) != str(item["source_filename"]):
+                    return False
+                if str(row.get("source_payload_sha256")) != str(accepted["source_sha256"]):
+                    return False
+                station = str(row.get("station") or "")
+                if station not in stations:
+                    return False
+                present.add(station)
+                row_count += 1
+                missing_count += len(row.get("temperature_missing_horizon_indices", []))
+                anomaly_count += len(row.get("temperature_source_anomalies", []))
+        return (
+            row_count == int(accepted.get("station_run_count", -1))
+            and present == set(accepted.get("station_coverage", []))
+            and present == stations
+            and missing_count == int(accepted.get("temperature_missing_value_count", -1))
+            and anomaly_count == int(accepted.get("temperature_source_anomaly_count", -1))
+        )
+    except (OSError, EOFError, json.JSONDecodeError, TypeError, ValueError):
+        return False
 
 
 def verify_collection(
@@ -1221,10 +1473,15 @@ def verify_collection(
         accepted = active.get(oid)
         if accepted is None:
             continue
-        if str(accepted.get("plan_sha256")) not in allowed_accept_plan_hashes(plan):
+        if str(accepted.get("plan_sha256")) != str(plan["plan_sha256"]):
             invalid.append(oid)
             continue
         if not accepted_identity_matches_plan(accepted, item):
+            invalid.append(oid)
+            continue
+        if int(accepted.get("extracted_record_schema_version", -1)) != (
+            EXTRACTED_RECORD_SCHEMA_VERSION
+        ):
             invalid.append(oid)
             continue
         source, extracted, _ = object_paths(root, item)
@@ -1238,9 +1495,15 @@ def verify_collection(
         ):
             invalid.append(oid)
             continue
+        if not extracted_rows_match_acceptance(
+            extracted, item, accepted, set(str(x) for x in plan["stations"])
+        ):
+            invalid.append(oid)
+            continue
         total_source += source.stat().st_size
         total_extracted += extracted.stat().st_size
     parts = [str(path.relative_to(root)) for path in root.rglob("*.part")]
+    binding_valid, binding_error = verify_plan_binding(plan, root)
     return {
         "expected_objects": len(objects),
         "active_accepted_objects": len(expected_ids - set(missing) - set(invalid)),
@@ -1249,7 +1512,9 @@ def verify_collection(
         "source_bytes": total_source,
         "extracted_bytes": total_extracted,
         "temporary_part_files": parts,
-        "complete": not missing and not invalid and not parts,
+        "plan_binding_valid": binding_valid,
+        "plan_binding_error": binding_error,
+        "complete": not missing and not invalid and not parts and binding_valid,
     }
 
 

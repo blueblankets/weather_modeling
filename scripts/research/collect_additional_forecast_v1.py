@@ -50,6 +50,7 @@ EXTRACTED_RECORD_SCHEMA_VERSION = 2
 CURRENT_EXTRACTED_DIRECTORY = f"extracted_v{EXTRACTED_RECORD_SCHEMA_VERSION}"
 UTC = timezone.utc
 STOP_REQUESTED = threading.Event()
+LEDGER_LOCK = threading.RLock()
 
 HEADER_RE = re.compile(
     r"^\s*(?P<station>K[A-Z0-9]{3})\s+GFS LAMP GUIDANCE\s+"
@@ -708,29 +709,31 @@ def deterministic_jsonl_gzip(rows: list[dict[str, Any]]) -> bytes:
 
 
 def append_ledger(path: Path, event: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    line = canonical_bytes(event) + b"\n"
-    with path.open("ab", buffering=0) as handle:
-        handle.write(line)
-        handle.flush()
-        os.fsync(handle.fileno())
+    with LEDGER_LOCK:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        line = canonical_bytes(event) + b"\n"
+        with path.open("ab", buffering=0) as handle:
+            handle.write(line)
+            handle.flush()
+            os.fsync(handle.fileno())
 
 
 def read_ledger(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
-    rows: list[dict[str, Any]] = []
-    with path.open("r", encoding="utf-8") as handle:
-        for lineno, line in enumerate(handle, start=1):
-            if not line.strip():
-                continue
-            try:
-                rows.append(json.loads(line))
-            except json.JSONDecodeError as exc:
-                raise CollectionError(
-                    "ledger_corrupt", f"invalid JSON at ledger line {lineno}"
-                ) from exc
-    return rows
+    with LEDGER_LOCK:
+        if not path.exists():
+            return []
+        rows: list[dict[str, Any]] = []
+        with path.open("r", encoding="utf-8") as handle:
+            for lineno, line in enumerate(handle, start=1):
+                if not line.strip():
+                    continue
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError as exc:
+                    raise CollectionError(
+                        "ledger_corrupt", f"invalid JSON at ledger line {lineno}"
+                    ) from exc
+        return rows
 
 
 def active_accepts(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -1180,11 +1183,52 @@ def collect_one(
             },
         )
     if extracted_part.exists():
-        quarantine(root, extracted_part, "stale_partial_extracted")
+        quarantined = quarantine(root, extracted_part, "stale_partial_extracted")
+        append_ledger(
+            ledger,
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event": "partial_recovered",
+                "object_id": item["object_id"],
+                "plan_sha256": plan["plan_sha256"],
+                "at_utc": iso_utc(utc_now()),
+                "artifact_kind": "extracted",
+                "quarantine_path": (
+                    str(quarantined.relative_to(root)).replace("\\", "/")
+                    if quarantined
+                    else None
+                ),
+            },
+        )
     if source.exists() or extracted.exists():
-        raise CollectionError(
-            "untracked_existing_file",
-            f"existing output without active acceptance for {item['object_id']}",
+        # A hard process termination can occur after the downloaded source has
+        # been atomically promoted but before the acceptance ledger fsync. Do
+        # not trust such an untracked artifact and do not delete it. Preserve it
+        # in quarantine, record the recovery, then redownload under the frozen
+        # HTTP identity. This also safely handles manually injected/untracked
+        # files without weakening acceptance checks.
+        source_quarantine = quarantine(root, source, "untracked_source")
+        extracted_quarantine = quarantine(root, extracted, "untracked_extracted")
+        append_ledger(
+            ledger,
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event": "untracked_artifacts_quarantined",
+                "object_id": item["object_id"],
+                "plan_sha256": plan["plan_sha256"],
+                "at_utc": iso_utc(utc_now()),
+                "reason": "no active acceptance; preserve untracked artifacts and redownload",
+                "source_quarantine_path": (
+                    str(source_quarantine.relative_to(root)).replace("\\", "/")
+                    if source_quarantine
+                    else None
+                ),
+                "extracted_quarantine_path": (
+                    str(extracted_quarantine.relative_to(root)).replace("\\", "/")
+                    if extracted_quarantine
+                    else None
+                ),
+            },
         )
 
     started = time.monotonic()
@@ -1324,22 +1368,16 @@ def collect_plan(
     total_bytes = 0
     total_retries = 0
     completed = 0
-    for idx, item in enumerate(objects):
-        partial_interrupt = None
-        if (
-            interrupt_after_completed is not None
-            and completed >= interrupt_after_completed
-            and interrupt_after_bytes is not None
-        ):
-            partial_interrupt = interrupt_after_bytes
-        result = collect_one(
-            config,
-            plan,
-            item,
-            root,
-            partial_interrupt_bytes=partial_interrupt,
-        )
+    completed_source_bytes = 0
+    total_planned_source_bytes = sum(
+        int(obj["source_content_length"]) for obj in objects
+    )
+
+    def record_progress(item: dict[str, Any], result: dict[str, Any]) -> None:
+        nonlocal downloaded, reextracted, skipped
+        nonlocal total_bytes, total_retries, completed, completed_source_bytes
         completed += 1
+        completed_source_bytes += int(item["source_content_length"])
         if result["outcome"] == "downloaded":
             downloaded += 1
             total_bytes += int(result["downloaded_size"])
@@ -1351,9 +1389,7 @@ def collect_plan(
         elapsed = max(time.monotonic() - started, 1e-6)
         pct = 100.0 * completed / max(len(objects), 1)
         rate = total_bytes / elapsed
-        remaining_source = sum(
-            int(obj["source_content_length"]) for obj in objects[idx + 1 :]
-        )
+        remaining_source = max(total_planned_source_bytes - completed_source_bytes, 0)
         eta = remaining_source / rate if rate > 0 else None
         print(
             json.dumps(
@@ -1369,6 +1405,63 @@ def collect_plan(
             ),
             flush=True,
         )
+
+    configured_workers = max(1, int(config["network"].get("download_worker_count", 1)))
+    # Keep deliberate interruption tests serial so the requested completed-object
+    # boundary and partial-byte injection remain deterministic. Normal collection
+    # uses the already configured bounded worker count.
+    worker_count = (
+        1
+        if interrupt_after_completed is not None or interrupt_after_bytes is not None
+        else configured_workers
+    )
+    if worker_count == 1:
+        for item in objects:
+            partial_interrupt = None
+            if (
+                interrupt_after_completed is not None
+                and completed >= interrupt_after_completed
+                and interrupt_after_bytes is not None
+            ):
+                partial_interrupt = interrupt_after_bytes
+            result = collect_one(
+                config,
+                plan,
+                item,
+                root,
+                partial_interrupt_bytes=partial_interrupt,
+            )
+            record_progress(item, result)
+    else:
+        futures: dict[Any, dict[str, Any]] = {}
+        pool = ThreadPoolExecutor(max_workers=worker_count)
+        try:
+            for item in objects:
+                future = pool.submit(collect_one, config, plan, item, root)
+                futures[future] = item
+            for future in as_completed(futures):
+                item = futures[future]
+                try:
+                    result = future.result()
+                except BaseException:
+                    # Stop running downloads before waiting for executor
+                    # shutdown. Without this inner catch, a context-manager
+                    # shutdown would wait for queued work before the outer
+                    # failure handler could set STOP_REQUESTED.
+                    STOP_REQUESTED.set()
+                    for pending in futures:
+                        pending.cancel()
+                    raise
+                record_progress(item, result)
+        except BaseException:
+            # Running object downloads observe STOP_REQUESTED between chunks.
+            # Any resulting .part file is handled by the same tested
+            # append-only resume/quarantine path next run.
+            for future in futures:
+                future.cancel()
+            raise
+        finally:
+            pool.shutdown(wait=True, cancel_futures=True)
     summary = verify_collection(plan, root, subset_objects=objects)
     summary.update(
         {

@@ -3,6 +3,8 @@ from __future__ import annotations
 import gzip
 import json
 import sys
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -273,6 +275,187 @@ def test_reextracted_acceptance_without_predecessor_fails_closed():
                 }
             ]
         )
+
+
+def test_ledger_parallel_appends_remain_parseable_and_complete(tmp_path: Path):
+    ledger = tmp_path / "ledger.jsonl"
+
+    def append_one(index: int) -> None:
+        collector.append_ledger(
+            ledger,
+            {"event": "accepted", "object_id": f"object-{index}"},
+        )
+
+    threads = [threading.Thread(target=append_one, args=(index,)) for index in range(32)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+    rows = collector.read_ledger(ledger)
+    assert len(rows) == 32
+    assert len(collector.active_accepts(rows)) == 32
+
+
+def test_collect_plan_uses_configured_bounded_workers_without_interruptions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    plan = {
+        "schema_version": 1,
+        "plan_id": "parallel-test",
+        "objects": [
+            {"object_id": f"object-{index}", "source_content_length": 10}
+            for index in range(4)
+        ],
+    }
+    plan["plan_sha256"] = collector.plan_digest(plan)
+    observed_active = 0
+    observed_max = 0
+    state_lock = threading.Lock()
+
+    def fake_collect_one(_config, _plan, item, _root, **_kwargs):
+        nonlocal observed_active, observed_max
+        with state_lock:
+            observed_active += 1
+            observed_max = max(observed_max, observed_active)
+        time.sleep(0.03)
+        with state_lock:
+            observed_active -= 1
+        return {
+            "outcome": "downloaded",
+            "object_id": item["object_id"],
+            "downloaded_size": item["source_content_length"],
+            "download_attempts": 1,
+        }
+
+    monkeypatch.setattr(collector, "collect_one", fake_collect_one)
+    monkeypatch.setattr(
+        collector,
+        "verify_collection",
+        lambda *_args, **_kwargs: {"complete": True},
+    )
+    test_config = {"network": {"download_worker_count": 2}}
+    summary = collector.collect_plan(test_config, plan, tmp_path)
+    assert observed_max == 2
+    assert summary["downloaded_objects_this_run"] == 4
+    assert summary["downloaded_bytes_this_run"] == 40
+
+
+def test_parallel_collect_failure_sets_stop_and_cancels_pending_work(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    collector.STOP_REQUESTED.clear()
+    plan = {
+        "schema_version": 1,
+        "plan_id": "parallel-failure-test",
+        "objects": [
+            {"object_id": f"object-{index}", "source_content_length": 10}
+            for index in range(8)
+        ],
+    }
+    plan["plan_sha256"] = collector.plan_digest(plan)
+    started: list[str] = []
+    state_lock = threading.Lock()
+
+    def fake_collect_one(_config, _plan, item, _root, **_kwargs):
+        with state_lock:
+            started.append(item["object_id"])
+        if item["object_id"] == "object-0":
+            time.sleep(0.02)
+            raise collector.CollectionError("synthetic_failure", "boom")
+        deadline = time.monotonic() + 1.0
+        while time.monotonic() < deadline:
+            if collector.STOP_REQUESTED.is_set():
+                raise collector.PlannedInterruption("parallel stop observed")
+            time.sleep(0.005)
+        raise AssertionError("worker did not observe STOP_REQUESTED")
+
+    monkeypatch.setattr(collector, "collect_one", fake_collect_one)
+    monkeypatch.setattr(
+        collector,
+        "verify_collection",
+        lambda *_args, **_kwargs: {"complete": True},
+    )
+    test_config = {"network": {"download_worker_count": 2}}
+    try:
+        with pytest.raises(collector.CollectionError, match="boom"):
+            collector.collect_plan(test_config, plan, tmp_path)
+        assert collector.STOP_REQUESTED.is_set()
+        # At most the two workers plus a race to start one newly freed slot may
+        # begin; the remaining queue must not drain after the first failure.
+        assert len(started) <= 3
+    finally:
+        collector.STOP_REQUESTED.clear()
+
+
+def test_untracked_promoted_source_and_extracted_part_are_quarantined_then_recovered(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    item = {
+        "object_id": "lamp_lav/201807/0030",
+        "year_month": "201807",
+        "source_filename": "lmp_lavtxt.201807.0030z.gz",
+        "source_url": "https://example.invalid/lav.gz",
+        "source_http_status": 200,
+        "source_etag": '"abc"',
+        "source_last_modified_utc": "2026-01-01T00:00:00Z",
+        "source_content_length": 5,
+    }
+    plan = {
+        "plan_sha256": "p" * 64,
+        "source_family": "noaa_lamp_lav",
+        "source_product": "gfs_lamp_station_alphanumeric_guidance",
+        "stations": ["KATL"],
+        "variables": {"TMP": config()["variables"]["TMP"]},
+    }
+    test_config = {"storage": {"temporary_suffix": ".part"}}
+    source, extracted, ledger = collector.object_paths(tmp_path, item)
+    source.parent.mkdir(parents=True, exist_ok=True)
+    extracted.parent.mkdir(parents=True, exist_ok=True)
+    source.write_bytes(b"orphan")
+    extracted_part = extracted.with_name(extracted.name + ".part")
+    extracted_part.write_bytes(b"partial-extract")
+
+    fresh = b"fresh"
+    fresh_sha = collector.sha256_bytes(fresh)
+
+    def fake_stream_download(_config, _item, part, **_kwargs):
+        part.parent.mkdir(parents=True, exist_ok=True)
+        part.write_bytes(fresh)
+        return fresh_sha, len(fresh), 1, "2026-01-02T00:00:00Z"
+
+    rows = [
+        {
+            "schema_version": collector.EXTRACTED_RECORD_SCHEMA_VERSION,
+            "station": "KATL",
+            "model_initialization_utc": "2018-07-01T00:00:00Z",
+            "valid_times_utc": ["2018-07-01T01:00:00Z"],
+            "temperature_missing_horizon_indices": [],
+            "temperature_source_anomalies": [],
+            "source_filename": item["source_filename"],
+            "source_payload_sha256": fresh_sha,
+        }
+    ]
+    monkeypatch.setattr(collector, "stream_download", fake_stream_download)
+    monkeypatch.setattr(collector, "validate_gzip_source", lambda _path: "text")
+    monkeypatch.setattr(collector, "parse_lav_text", lambda *_args, **_kwargs: rows)
+
+    result = collector.collect_one(test_config, plan, item, tmp_path)
+    assert result["outcome"] == "downloaded"
+    assert source.read_bytes() == fresh
+    assert extracted.is_file()
+    assert not extracted_part.exists()
+    events = collector.read_ledger(ledger)
+    assert [event["event"] for event in events] == [
+        "partial_recovered",
+        "untracked_artifacts_quarantined",
+        "accepted",
+    ]
+    assert events[0]["artifact_kind"] == "extracted"
+    quarantined = list((tmp_path / "quarantine").iterdir())
+    assert len(quarantined) == 2
+    assert any("untracked_source" in path.name for path in quarantined)
+    assert any("stale_partial_extracted" in path.name for path in quarantined)
 
 
 def test_deterministic_extracted_gzip():

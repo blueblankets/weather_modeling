@@ -85,8 +85,9 @@ sample scope, multiplicity status, and practical implication.
 - Historical market backtests are not live fill evidence.
 
 Exact 05:00 local is not the canonical decision time. It was a bounded slice in
-several audits. The intended operational model updates when a causally accepted
-observation, forecast run, or other material input becomes available.
+several audits. The intended operational model is event-driven: update when a
+causally accepted observation, forecast run, or other material input becomes
+available.
 
 ## Source and data contracts
 
@@ -167,7 +168,7 @@ require prospective order/fill evidence.
 
 - Inspect the active branch, worktrees, and dirty files before editing.
 - Preserve unrelated user and worker changes.
-- Use an isolated `codex/` branch/worktree for material work.
+- Use an isolated `codex/` branch or worktree for material work.
 - Commit coherent checkpoints frequently and push after each commit.
 - Do not push worker work directly to `main` unless the user explicitly asks.
 - Do not commit bulk raw data, secrets, credentials, or transient runtime files.

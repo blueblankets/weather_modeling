@@ -11,8 +11,13 @@ forecast.
 
 The canonical project catalog is the 20-station file
 `configs/intraday_data_foundation_v1_stations.txt`. The canonical full-history
-weather-label interval is 2018-07-01 through 2026-06-30. The current production
-research path gives special importance to the 05:00 station-local decision.
+weather-label interval is 2018-07-01 through 2026-06-30.
+
+**Scope correction, 2026-09-07:** 05:00 station-local is a legacy/testing slice,
+not a canonical project decision point. The original five-hour LAV tranche below
+is preserved as historical reasoning only and is superseded for project-wide
+collection by the full hourly source surface documented in
+`DECISION_TIME_SCOPE_CORRECTION.md` and `CORRECTED_FROZEN_PLAN.md`.
 
 ## Decision
 
@@ -24,13 +29,12 @@ object contains all 20 canonical stations and 25 hourly `TMP` values per station
 run. The same compact station product therefore covers the full project period
 without downloading a national grid.
 
-For the smallest useful causal tranche, freeze archive hours 08:30, 09:30,
-10:30, 11:30, and 12:30 UTC for every month from 2018-07 through 2026-06. This
-five-hour union covers the UTC neighborhood needed to select guidance available
-before a 05:00 local decision across the project time zones while retaining the
-source run itself rather than a preselected downstream feature. That is 480
-monthly source objects. Exact source bytes and runtime must be measured by the
-frozen-plan inventory before any full collection starts.
+The corrected project-wide tranche retains **all 24 hourly HH30 source objects**
+for every month from 2018-07 through 2026-06. This is 2,304 monthly source
+objects. A fresh complete HEAD inventory found all 2,304 objects and measured
+25,317,451,620 compressed source bytes. The old 08:30-12:30 five-hour union and
+480-object plan remain preserved only as the superseded 05:00 test-slice plan.
+Exact decision-time/as-of selection belongs downstream.
 
 Historical archive `Last-Modified` values are metadata about the archived
 object, not a certificate of when the operational guidance was first available.
@@ -70,4 +74,3 @@ historical substitutes for this task.
 - ECCC HRDPS: https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps_en/
 - DWD ICON operational tree: https://opendata.dwd.de/weather/nwp/icon/
 - DWD ICON-DREAM description: https://opendata.dwd.de/climate_environment/REA/ICON-DREAM-EU/Readme_intro_ICON.pdf
-

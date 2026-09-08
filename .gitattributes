@@ -14,5 +14,8 @@
 reports/research/intraday_probability_source_adapter_v5/validation_result_v5.json text eol=crlf
 *.csv text eol=lf
 
+# Preserve the resumed settlement diagnostic's audited raw bytes.
+reports/research/intraday_settlement_window_alignment_v1/summary.json text eol=crlf
+
 # This recovered cloud program is byte-locked to its historical CRLF hash.
 scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py text eol=crlf whitespace=-blank-at-eol,-blank-at-eof

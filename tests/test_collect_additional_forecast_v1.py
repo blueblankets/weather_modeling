@@ -173,6 +173,43 @@ def test_klas_177_anomaly_allowlist_is_exact_and_does_not_relax_bounds():
         )
 
 
+def test_exact_klax_20230820_upstream_215_anomaly_is_preserved_as_null():
+    text = (
+        " KLAX   GFS LAMP GUIDANCE   8/20/2023  0230 UTC\n"
+        " UTC  03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 00 01 02 03\n"
+        " TMP  70 70 70 69 69 68 68 67 67 68 68 70 70 71 67 75 75215 72 72 74 70 70 68 67\n"
+    )
+    row = collector.parse_lav_text(
+        text,
+        ["KLAX"],
+        "lmp_lavtxt.202308.0230z.gz",
+        source_identity(),
+        config()["variables"]["TMP"],
+    )[0]
+    assert row["temperature_2m_f"][17] is None
+    assert row["temperature_missing_horizon_indices"] == [17]
+    assert row["temperature_source_anomalies"][0]["raw_token"] == "215"
+    assert row["temperature_source_anomalies"][0]["classification"] == (
+        "upstream_invalid_numeric"
+    )
+
+
+def test_klax_215_parser_allowlist_is_exact_and_does_not_relax_bounds():
+    text = (
+        " KLAX   GFS LAMP GUIDANCE   8/20/2023  0230 UTC\n"
+        " UTC  03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 00 01 02 03\n"
+        " TMP  70 70 70 69 69 68 68 67 67 68 68 70 70 71 67 75 75215 72 72 74 70 70 68 67\n"
+    )
+    with pytest.raises(collector.CollectionError, match="implausible TMP value"):
+        collector.parse_lav_text(
+            text,
+            ["KLAX"],
+            "lmp_lavtxt.202308.0330z.gz",
+            source_identity(),
+            config()["variables"]["TMP"],
+        )
+
+
 def test_documented_three_column_missing_sentinel_is_null_not_999f():
     text = make_block("KATL").replace(" TMP  70", " TMP 999", 1)
     row = collector.parse_lav_text(

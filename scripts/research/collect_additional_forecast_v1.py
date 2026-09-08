@@ -52,6 +52,25 @@ UTC = timezone.utc
 STOP_REQUESTED = threading.Event()
 LEDGER_LOCK = threading.RLock()
 
+# Parser-semantic exceptions discovered after the source plan was frozen. These
+# are exact source-field allowlist entries, not source-scope changes; acceptance
+# records bind the semantics through parser_version_commit.
+PARSER_KNOWN_SOURCE_ANOMALIES: tuple[dict[str, Any], ...] = (
+    {
+        "source_filename": "lmp_lavtxt.202308.0230z.gz",
+        "station": "KLAX",
+        "model_initialization_utc": "2023-08-20T02:30:00Z",
+        "horizon_index": 17,
+        "raw_token": "215",
+        "action": "preserve_as_null",
+        "classification": "upstream_invalid_numeric",
+        "evidence": (
+            "Archived fixed-width KLAX TMP field is literally 215; the adjacent "
+            "01:30Z cycle forecasts 73F for the corresponding 20Z valid hour."
+        ),
+    },
+)
+
 HEADER_RE = re.compile(
     r"^\s*(?P<station>K[A-Z0-9]{3})\s+GFS LAMP GUIDANCE\s+"
     r"(?P<month>\d{1,2})/(?P<day>\d{1,2})/(?P<year>\d{4})\s+"
@@ -594,7 +613,7 @@ def parse_lav_text(
                     str(item)
                     for item in variable_config.get("documented_missing_sentinels", [])
                 }
-                known_anomalies = list(variable_config.get("known_source_anomalies", []))
+                known_anomalies = list(variable_config.get("known_source_anomalies", [])) + list(PARSER_KNOWN_SOURCE_ANOMALIES)
                 cycle_text = iso_utc(cycle)
                 for horizon_index, item in enumerate(raw_values):
                     if item in missing_sentinels:

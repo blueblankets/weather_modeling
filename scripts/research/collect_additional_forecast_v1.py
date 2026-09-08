@@ -38,10 +38,12 @@ import requests
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_CONFIG = ROOT / "configs/additional_forecast_collection_v1_lamp_lav.json"
+DEFAULT_CONFIG = (
+    ROOT / "configs/additional_forecast_collection_v1_lamp_lav_full_source.json"
+)
 DEFAULT_PLAN = (
     ROOT
-    / "reports/research/additional_forecast_collection_v1/frozen_collection_plan.json"
+    / "reports/research/additional_forecast_collection_v1/frozen_collection_plan_full_source.json"
 )
 SCHEMA_VERSION = 1
 UTC = timezone.utc
@@ -406,9 +408,10 @@ def inventory_plan(
         if throughput_bps is not None and throughput_bps > 0
         else None
     )
+    history = config["history"]
     plan: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
-        "plan_id": "additional_forecast_collection_v1_lamp_lav",
+        "plan_id": str(config["collection_id"]),
         "created_at_utc": iso_utc(utc_now()),
         "status": "FROZEN_BEFORE_COLLECTION" if not selected else "BOUNDED_TEST_PLAN",
         "local_only": True,
@@ -419,9 +422,18 @@ def inventory_plan(
         "station_catalog_path": str(station_path.relative_to(ROOT)).replace("\\", "/"),
         "station_catalog_sha256": sha256_file(station_path),
         "stations": stations,
-        "event_date_start": str(config["history"]["event_date_start"]),
-        "event_date_end": str(config["history"]["event_date_end"]),
-        "decision_focus_local": str(config["history"]["decision_focus_local"]),
+        "event_date_start": str(history["event_date_start"]),
+        "event_date_end": str(history["event_date_end"]),
+        "collection_scope": str(history.get("collection_scope", "legacy_decision_slice")),
+        "source_cycle_policy": str(history.get("source_cycle_policy", "")),
+        "decision_selection_policy": str(history.get("decision_selection_policy", "")),
+        "legacy_scope_correction": str(history.get("legacy_scope_correction", "")),
+        "legacy_decision_focus_local": history.get("decision_focus_local"),
+        "supersedes_plan_sha256": [
+            str(config["supersedes_plan_sha256"])
+        ]
+        if config.get("supersedes_plan_sha256")
+        else [],
         "variables": config["variables"],
         "source_archive_hours_utc": sorted({int(item[1]) for item in specs}),
         "object_count": len(objects),
@@ -558,7 +570,9 @@ def parse_lav_text(
                 f"header month {cycle:%Y%m} does not match object month {require_month}",
             )
         utc_tokens: list[int] | None = None
-        temp_tokens: list[float] | None = None
+        temp_tokens: list[float | None] | None = None
+        temp_missing_indices: list[int] = []
+        temp_source_anomalies: list[dict[str, Any]] = []
         for raw in lines[line_idx + 1 : end]:
             stripped = raw.strip()
             if stripped.startswith("UTC "):
@@ -571,12 +585,48 @@ def parse_lav_text(
                     raise CollectionError("parse_failed", "invalid UTC row") from exc
             elif stripped.startswith("TMP "):
                 raw_values = fixed_width_lamp_fields(raw, expected_horizons)
-                try:
-                    temp_tokens = [float(item) for item in raw_values]
-                except ValueError as exc:
-                    raise CollectionError(
-                        "parse_failed", f"non-numeric TMP value for {station} {cycle}"
-                    ) from exc
+                temp_tokens = []
+                missing_sentinels = {
+                    str(item)
+                    for item in variable_config.get("documented_missing_sentinels", [])
+                }
+                known_anomalies = list(variable_config.get("known_source_anomalies", []))
+                cycle_text = iso_utc(cycle)
+                for horizon_index, item in enumerate(raw_values):
+                    if item in missing_sentinels:
+                        temp_tokens.append(None)
+                        temp_missing_indices.append(horizon_index)
+                        continue
+                    try:
+                        value = float(item)
+                    except ValueError as exc:
+                        raise CollectionError(
+                            "parse_failed", f"non-numeric TMP value for {station} {cycle}"
+                        ) from exc
+                    if value < min_value or value > max_value:
+                        matches = [
+                            anomaly
+                            for anomaly in known_anomalies
+                            if str(anomaly.get("source_filename")) == source_filename
+                            and str(anomaly.get("station")) == station
+                            and str(anomaly.get("model_initialization_utc")) == cycle_text
+                            and int(anomaly.get("horizon_index", -1)) == horizon_index
+                            and str(anomaly.get("raw_token")) == item
+                            and str(anomaly.get("action")) == "preserve_as_null"
+                        ]
+                        if len(matches) != 1:
+                            raise CollectionError(
+                                "parse_failed",
+                                f"implausible TMP value for {station} {cycle}",
+                            )
+                        anomaly = dict(matches[0])
+                        anomaly["horizon_index"] = horizon_index
+                        anomaly["raw_token"] = item
+                        temp_source_anomalies.append(anomaly)
+                        temp_tokens.append(None)
+                        temp_missing_indices.append(horizon_index)
+                        continue
+                    temp_tokens.append(value)
         if utc_tokens is None or temp_tokens is None:
             raise CollectionError(
                 "parse_failed", f"missing UTC/TMP row for {station} {cycle}"
@@ -586,10 +636,6 @@ def parse_lav_text(
                 "parse_failed",
                 f"unexpected horizon count for {station} {cycle}: "
                 f"UTC={len(utc_tokens)} TMP={len(temp_tokens)} expected={expected_horizons}",
-            )
-        if any(value < min_value or value > max_value for value in temp_tokens):
-            raise CollectionError(
-                "parse_failed", f"implausible TMP value for {station} {cycle}"
             )
         valid_times = derive_valid_times(cycle, utc_tokens)
         archive_nominal = parse_archive_nominal(source_filename, cycle)
@@ -606,6 +652,8 @@ def parse_lav_text(
                     int((item - cycle).total_seconds() // 60) for item in valid_times
                 ],
                 "temperature_2m_f": temp_tokens,
+                "temperature_missing_horizon_indices": temp_missing_indices,
+                "temperature_source_anomalies": temp_source_anomalies,
                 "temperature_unit": "degF",
                 "availability_certified": False,
                 "source_url": source_identity["source_url"],
@@ -759,6 +807,23 @@ def existing_accept_valid(
     return True
 
 
+def allowed_accept_plan_hashes(plan: dict[str, Any]) -> set[str]:
+    hashes = {str(plan["plan_sha256"])}
+    hashes.update(str(item) for item in plan.get("supersedes_plan_sha256", []))
+    return hashes
+
+
+def accepted_identity_matches_plan(accepted: dict[str, Any], item: dict[str, Any]) -> bool:
+    return (
+        str(accepted.get("source_url")) == str(item["source_url"])
+        and str(accepted.get("etag")) == str(item["source_etag"])
+        and str(accepted.get("last_modified_utc"))
+        == str(item["source_last_modified_utc"])
+        and int(accepted.get("advertised_size", -1))
+        == int(item["source_content_length"])
+    )
+
+
 def stream_download(
     config: dict[str, Any],
     item: dict[str, Any],
@@ -845,12 +910,21 @@ def collect_one(
     active = active_accepts(read_ledger(ledger))
     accepted = active.get(str(item["object_id"]))
     if accepted is not None:
-        if str(accepted.get("plan_sha256")) != str(plan["plan_sha256"]):
+        if str(accepted.get("plan_sha256")) not in allowed_accept_plan_hashes(plan):
             raise CollectionError(
                 "incompatible_plan", "existing acceptance is bound to another plan"
             )
+        if not accepted_identity_matches_plan(accepted, item):
+            raise CollectionError(
+                "source_identity_drift",
+                "previously accepted object identity differs from superseding plan",
+            )
         if existing_accept_valid(config, item, accepted, root):
-            return {"outcome": "skipped_valid", "object_id": item["object_id"]}
+            return {
+                "outcome": "skipped_valid",
+                "object_id": item["object_id"],
+                "accepted_plan_sha256": accepted.get("plan_sha256"),
+            }
         append_ledger(
             ledger,
             {
@@ -997,6 +1071,12 @@ def collect_one(
         "model_date_count": len(coverage_dates),
         "missing_model_dates": missing_model_dates,
         "station_run_count": len(rows),
+        "temperature_missing_value_count": sum(
+            len(row.get("temperature_missing_horizon_indices", [])) for row in rows
+        ),
+        "temperature_source_anomaly_count": sum(
+            len(row.get("temperature_source_anomalies", [])) for row in rows
+        ),
         "download_attempts": attempts,
         "elapsed_seconds": elapsed,
         "accepted_at_utc": iso_utc(utc_now()),
@@ -1025,10 +1105,33 @@ def collect_plan(
         "local_only": True,
     }
     if binding.exists():
-        if load_json(binding) != binding_payload:
-            raise CollectionError(
-                "incompatible_plan", f"output root bound to another plan: {root}"
-            )
+        existing_binding = load_json(binding)
+        if existing_binding != binding_payload:
+            existing_hash = str(existing_binding.get("plan_sha256") or "")
+            if existing_hash not in set(plan.get("supersedes_plan_sha256", [])):
+                raise CollectionError(
+                    "incompatible_plan", f"output root bound to another plan: {root}"
+                )
+            supersession_binding = root / "plan_supersession_binding.json"
+            supersession_payload = {
+                "schema_version": SCHEMA_VERSION,
+                "superseded_plan_sha256": existing_hash,
+                "active_plan_sha256": str(plan["plan_sha256"]),
+                "active_plan_id": str(plan["plan_id"]),
+                "local_only": True,
+            }
+            if supersession_binding.exists():
+                if load_json(supersession_binding) != supersession_payload:
+                    raise CollectionError(
+                        "incompatible_plan",
+                        f"output root has another supersession binding: {root}",
+                    )
+            else:
+                write_new_file_atomic(
+                    supersession_binding,
+                    json.dumps(supersession_payload, indent=2, sort_keys=True).encode("utf-8")
+                    + b"\n",
+                )
     else:
         write_new_file_atomic(
             binding, json.dumps(binding_payload, indent=2, sort_keys=True).encode("utf-8") + b"\n"
@@ -1117,6 +1220,12 @@ def verify_collection(
         oid = str(item["object_id"])
         accepted = active.get(oid)
         if accepted is None:
+            continue
+        if str(accepted.get("plan_sha256")) not in allowed_accept_plan_hashes(plan):
+            invalid.append(oid)
+            continue
+        if not accepted_identity_matches_plan(accepted, item):
+            invalid.append(oid)
             continue
         source, extracted, _ = object_paths(root, item)
         if (

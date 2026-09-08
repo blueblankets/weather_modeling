@@ -34,7 +34,22 @@
       "unit": "degF",
       "minimum": -80.0,
       "maximum": 140.0,
-      "expected_standard_horizon_count": 25
+      "expected_standard_horizon_count": 25,
+      "documented_missing_sentinels": ["999"],
+      "format_evidence_url": "https://vlab.noaa.gov/web/mdl/lamp-card-2.6.0",
+      "format_evidence_note": "NOAA MDL documents missing numerical LAMP forecast elements as 99 or 999. TMP is a three-column field, so 999 is the unambiguous missing sentinel; 99 remains a valid Fahrenheit temperature.",
+      "known_source_anomalies": [
+        {
+          "source_filename": "lmp_lavtxt.202309.0930z.gz",
+          "station": "KLAS",
+          "model_initialization_utc": "2023-09-01T09:30:00Z",
+          "horizon_index": 9,
+          "raw_token": "177",
+          "action": "preserve_as_null",
+          "classification": "upstream_invalid_numeric",
+          "evidence": "The archived fixed-width field is literally 177 at valid 19Z. Adjacent 08:30 and 10:30 cycles forecast 88F and 86F for 19Z, and all other canonical TMP fields in the 09:30 monthly object are within configured bounds. NOAA documents only 99/999 as missing numerical codes, so 177 is not decoded as a sentinel or temperature."
+        }
+      ]
     }
   },
   "network": {

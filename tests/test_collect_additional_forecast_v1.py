@@ -17,7 +17,8 @@ import collect_additional_forecast_v1 as collector  # noqa: E402
 
 
 UTC = timezone.utc
-CONFIG_PATH = ROOT / "configs/additional_forecast_collection_v1_lamp_lav.json"
+CONFIG_PATH = ROOT / "configs/additional_forecast_collection_v1_lamp_lav_full_source.json"
+LEGACY_CONFIG_PATH = ROOT / "configs/additional_forecast_collection_v1_lamp_lav.json"
 
 
 def config() -> dict:
@@ -46,11 +47,21 @@ def make_block(station: str, date: str = "7/01/2018", cycle: str = "0000") -> st
     )
 
 
-def test_config_is_local_only_and_first_tranche_is_480_objects():
+def test_corrected_config_is_local_only_and_keeps_all_hourly_source_cycles():
     observed = config()
     assert observed["local_only"] is True
     months = collector.month_values("2018-07", "2026-06")
     assert len(months) == 96
+    assert observed["source"]["archive_hours_utc"] == list(range(24))
+    assert len(months) * len(observed["source"]["archive_hours_utc"]) == 2304
+    assert observed["history"]["collection_scope"] == "full_hourly_source_surface"
+    assert "decision_focus_local" not in observed["history"]
+
+
+def test_legacy_five_cycle_config_is_preserved_as_lineage_only():
+    observed = json.loads(LEGACY_CONFIG_PATH.read_text(encoding="utf-8"))
+    months = collector.month_values("2018-07", "2026-06")
+    assert observed["history"]["decision_focus_local"] == "05:00:00"
     assert len(months) * len(observed["source"]["archive_hours_utc"]) == 480
 
 
@@ -123,6 +134,53 @@ def test_fixed_width_temperature_row_decodes_adjacent_three_digit_values():
         "101",
         "99",
     ]
+
+
+def test_exact_klas_20230901_upstream_177_anomaly_is_preserved_as_null():
+    text = (ROOT / "tests/fixtures/lav_klas_20230901_0930_anomaly.txt").read_text(
+        encoding="ascii"
+    )
+    row = collector.parse_lav_text(
+        text,
+        ["KLAS"],
+        "lmp_lavtxt.202309.0930z.gz",
+        source_identity(),
+        config()["variables"]["TMP"],
+    )[0]
+    assert row["valid_times_utc"][9] == "2023-09-01T19:00:00Z"
+    assert row["temperature_2m_f"][9] is None
+    assert row["temperature_missing_horizon_indices"] == [9]
+    assert row["temperature_source_anomalies"][0]["raw_token"] == "177"
+    assert row["temperature_source_anomalies"][0]["classification"] == (
+        "upstream_invalid_numeric"
+    )
+
+
+def test_klas_177_anomaly_allowlist_is_exact_and_does_not_relax_bounds():
+    text = (ROOT / "tests/fixtures/lav_klas_20230901_0930_anomaly.txt").read_text(
+        encoding="ascii"
+    )
+    with pytest.raises(collector.CollectionError, match="implausible TMP value"):
+        collector.parse_lav_text(
+            text,
+            ["KLAS"],
+            "lmp_lavtxt.202309.1030z.gz",
+            source_identity(),
+            config()["variables"]["TMP"],
+        )
+
+
+def test_documented_three_column_missing_sentinel_is_null_not_999f():
+    text = make_block("KATL").replace(" TMP  70", " TMP 999", 1)
+    row = collector.parse_lav_text(
+        text,
+        ["KATL"],
+        "lmp_lavtxt.201807.0030z.gz",
+        source_identity(),
+        config()["variables"]["TMP"],
+    )[0]
+    assert row["temperature_2m_f"][0] is None
+    assert row["temperature_missing_horizon_indices"] == [0]
 
 
 def test_parser_fails_closed_when_an_observed_model_date_lacks_a_canonical_station():

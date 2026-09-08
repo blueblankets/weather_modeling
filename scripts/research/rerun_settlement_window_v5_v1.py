@@ -79,7 +79,7 @@ def run(arm):
     if (output / cfg['outputs']['manifest']).exists():
         raise RuntimeError('result already exists; explicitly audit before rerunning')
     manifest = (v5 if arm == 'location' else width).run(cfg, p)
-    validation = (vv5 if arm == 'location' else vwidth).validate(cfg, p)
+    validation = vv5.validate(cfg, p) if arm == 'location' else vwidth.run(cfg, p)
     save(output / cfg['outputs']['validation'], validation)
     assert validation['verdict'] == 'PASS'
     if arm == 'location':

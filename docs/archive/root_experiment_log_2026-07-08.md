@@ -1,3 +1,6 @@
+> **HISTORICAL — NON-AUTHORITATIVE.** This root-level experiment log is retired.
+> Current evidence is indexed by `/reports/research/INDEX.md`.
+
 # Experiment Log — Meteological-Context Error Prediction
 
 ## v113: 7-City Extension (2026-07-08)

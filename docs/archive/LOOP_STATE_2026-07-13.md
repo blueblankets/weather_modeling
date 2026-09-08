@@ -1,3 +1,6 @@
+> **HISTORICAL — NON-AUTHORITATIVE.** Replaced by `/PROJECT_STATUS.md` on
+> 2026-09-07. Later audits invalidated some conclusions below.
+
 ## Loop State
 
 **Date**: 2026-07-13 (H13: Fair-Value-Gated Passive Execution — HYPOTHESIS PARTIALLY CONFIRMED)

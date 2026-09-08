@@ -1,104 +1,57 @@
 # Project Structure
 
+Status: **CANONICAL REPOSITORY MAP**
+Last reviewed: **2026-09-07**
+
+This is a purpose map, not an exhaustive file listing.
+
 ```text
-kalshi_weather_agent_loops/
-  README.md
-  MASTER_PROMPT.md
-  PROJECT_STRUCTURE.md
-  pyproject.toml
-  .env.example
-  .gitignore
+weather_markets/
+  AGENTS.md                 worker bootstrap and authority
+  MASTER_PROMPT.md          durable operating policy
+  PROJECT_STATUS.md         current project truth
+  WORKFLOW.md               pipeline stages and gates
+  NEXT_ACTIONS.md           active queue
+  DECISIONS.md              durable interpretation register
 
-  configs/
-    data_sources.example.yaml
-    backtest_defaults.yaml
-    markets.yaml
-
-  resources/
-    README.md
-    kalshi_weather_markets/
-      abridged.md
-      full_text.md
-      sources.md
-    meteorology/
-      abridged.md
-      full_text.md
-      sources.md
-    cities/
-      README.md
-    market_mechanics/
-      rounding_and_settlement.md
-      daily_high_low_definitions.md
-      station_reference_notes.md
-    strategy_research/
-      README.md
-
-  strategies/
-    README.md
-    _template/
-      about.md
-      status.md
-      research_plan.md
-      experiment_log.md
-      assumptions.md
-      data/
-        README.md
-      src/
-        README.md
-      notebooks/
-        README.md
-      backtests/
-        README.md
-      reports/
-        README.md
-
-  src/
-    kalshi_weather_agent/
-      __init__.py
-      data/
-      markets/
-      weather/
-      backtesting/
-      evaluation/
-      execution/
-      utils/
+  configs/                  frozen data, panel, model, and evaluation contracts
+  data/
+    raw/                    immutable captured source bytes/evidence
+    external/               externally managed or mirrored inputs
+    interim/                recoverable intermediate products
+    processed/              canonical and experiment-ready derived tables
 
   scripts/
-    data/
-    research/
-    backtests/
-    maintenance/
+    data/                   collection and normalization entry points
+    research/               experiment, audit, and validation entry points
+    backtests/              market-policy evaluation entry points
+    maintenance/            repository/data operations
 
-  data/
-    README.md
-    raw/
-    external/
-    interim/
-    processed/
+  src/kalshi_weather_agent/ reusable library code
+  tests/                    focused unit, integration, live-contract, and regression tests
 
-  notebooks/
-    exploratory/
-
-  tests/
-    unit/
-    integration/
-
-  reports/
-    strategy_summaries/
-    backtest_runs/
-
-  logs/
-    README.md
+  reports/research/         immutable experiment/audit evidence
+  resources/                reusable domain and source research
+  strategies/               legacy and strategy-specific research histories
+  docs/
+    DOCUMENTATION.md        documentation lifecycle and conflict rules
+    archive/                retired whole-project instructions/status
 ```
 
-## Conventions
+## Placement rules
 
-- `resources/` contains reusable research, not strategy code.
-- `strategies/<strategy_slug>/` contains one strategy's hypothesis, assumptions, code, data, notebooks, backtests, and reports.
-- `src/kalshi_weather_agent/` contains reusable project code.
-- `scripts/` contains thin command-line wrappers around reusable code.
-- `data/raw/` is immutable once written.
-- `data/interim/` and `data/processed/` contain derived datasets.
-- `reports/` contains durable, human-readable outputs.
-- `logs/` is for local runtime logs and should usually not be committed.
+- Put exact machine contracts in `configs/`, not prose.
+- Put reusable implementation in `src/`; scripts should remain bounded entry
+  points when practical.
+- Raw source evidence is immutable once accepted. Corrections create a new
+  version or generation.
+- Derived tables bind their exact inputs, configuration, producer, and output
+  identity.
+- Every material experiment has one directory under `reports/research/` with a
+  clear verdict and evidence manifest.
+- Whole-project current state belongs only in `PROJECT_STATUS.md`.
+- Retired master plans/status files belong in `docs/archive/` and cannot direct
+  current work.
 
+Large cloud or local data should not be committed merely to make it discoverable.
+Record durable object identities, sizes, hashes, and reconstruction instructions.

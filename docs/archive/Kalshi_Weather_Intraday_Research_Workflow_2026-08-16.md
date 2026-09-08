@@ -1,5 +1,6 @@
 ---
 title: Kalshi Weather Intraday Research Workflow
+status: historical-non-authoritative
 aliases:
   - Intraday Weather Trading Master Workflow
 tags:

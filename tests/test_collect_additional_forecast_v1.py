@@ -200,6 +200,55 @@ def test_parser_fails_closed_when_an_observed_model_date_lacks_a_canonical_stati
         )
 
 
+def test_parser_preserves_whole_date_missing_tmp_as_missing_model_date():
+    complete = make_block("KATL", date="7/01/2018") + make_block(
+        "KLAX", date="7/01/2018"
+    )
+    missing = make_block("KATL", date="7/02/2018") + make_block(
+        "KLAX", date="7/02/2018"
+    )
+    missing = "\n".join(
+        line for line in missing.splitlines() if not line.strip().startswith("TMP ")
+    )
+    rows = collector.parse_lav_text(
+        complete + missing,
+        ["KATL", "KLAX"],
+        "lmp_lavtxt.201807.0030z.gz",
+        source_identity(),
+        config()["variables"]["TMP"],
+        require_month="201807",
+        require_complete_month=True,
+    )
+    assert len(rows) == 2
+    assert {row["model_initialization_utc"][:10] for row in rows} == {"2018-07-01"}
+
+
+def test_parser_fails_closed_on_partial_station_missing_tmp_row():
+    text = make_block("KATL", date="7/01/2018") + make_block(
+        "KLAX", date="7/01/2018"
+    )
+    lines = text.splitlines()
+    drop_next_tmp = False
+    repaired: list[str] = []
+    for line in lines:
+        if line.startswith(" KATL"):
+            drop_next_tmp = True
+        if drop_next_tmp and line.strip().startswith("TMP "):
+            drop_next_tmp = False
+            continue
+        repaired.append(line)
+    with pytest.raises(collector.CollectionError, match="missing TMP rows"):
+        collector.parse_lav_text(
+            "\n".join(repaired),
+            ["KATL", "KLAX"],
+            "lmp_lavtxt.201807.0030z.gz",
+            source_identity(),
+            config()["variables"]["TMP"],
+            require_month="201807",
+            require_complete_month=True,
+        )
+
+
 def test_active_ledger_requires_invalidation_before_second_acceptance():
     accepted = {"event": "accepted", "object_id": "a"}
     invalidated = {"event": "invalidated", "object_id": "a"}

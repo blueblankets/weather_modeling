@@ -547,6 +547,7 @@ def parse_lav_text(
     if not headers:
         raise CollectionError("parse_failed", "no GFS LAMP station headers found")
     records: list[dict[str, Any]] = []
+    missing_temperature_rows_by_date: dict[str, set[str]] = {}
     expected_horizons = int(variable_config["expected_standard_horizon_count"])
     min_value = float(variable_config["minimum"])
     max_value = float(variable_config["maximum"])
@@ -630,10 +631,15 @@ def parse_lav_text(
                         temp_missing_indices.append(horizon_index)
                         continue
                     temp_tokens.append(value)
-        if utc_tokens is None or temp_tokens is None:
+        if utc_tokens is None:
             raise CollectionError(
-                "parse_failed", f"missing UTC/TMP row for {station} {cycle}"
+                "parse_failed", f"missing UTC row for {station} {cycle}"
             )
+        if temp_tokens is None:
+            missing_temperature_rows_by_date.setdefault(
+                cycle.strftime("%Y-%m-%d"), set()
+            ).add(station)
+            continue
         if len(utc_tokens) != expected_horizons or len(temp_tokens) != expected_horizons:
             raise CollectionError(
                 "parse_failed",
@@ -675,16 +681,28 @@ def parse_lav_text(
     keys = [(row["station"], row["model_initialization_utc"]) for row in records]
     if len(keys) != len(set(keys)):
         raise CollectionError("parse_failed", "duplicate station/model-cycle records")
+    present_by_date: dict[str, set[str]] = {}
+    for row in records:
+        date = row["model_initialization_utc"][:10]
+        present_by_date.setdefault(date, set()).add(str(row["station"]))
+    for date, missing_temperature_stations in missing_temperature_rows_by_date.items():
+        present = present_by_date.get(date, set())
+        # A source date with no TMP row for every requested station is a genuine
+        # whole-date temperature gap and is represented downstream through
+        # missing_model_dates. Any partial station loss still fails closed.
+        if missing_temperature_stations != target or present:
+            raise CollectionError(
+                "coverage_incomplete",
+                f"{date} missing TMP rows for stations "
+                f"{sorted(missing_temperature_stations)}",
+            )
     if require_complete_month:
         if require_month is None:
             raise ValueError("require_complete_month requires require_month")
         year = int(require_month[:4])
         month = int(require_month[4:])
         expected_days = calendar.monthrange(year, month)[1]
-        by_date: dict[str, set[str]] = {}
-        for row in records:
-            date = row["model_initialization_utc"][:10]
-            by_date.setdefault(date, set()).add(str(row["station"]))
+        by_date = present_by_date
         expected_dates = {
             f"{year:04d}-{month:02d}-{day:02d}"
             for day in range(1, expected_days + 1)

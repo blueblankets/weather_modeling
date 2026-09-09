@@ -1,0 +1,15 @@
+{
+  "capture_rows": 8,
+  "distinct_cycle_hours": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "distinct_logical_cycles": 4,
+  "left_censored_capture_rows": 8,
+  "uncensored_capture_rows": 0,
+  "utc_dates": [
+    "2026-09-09"
+  ]
+}

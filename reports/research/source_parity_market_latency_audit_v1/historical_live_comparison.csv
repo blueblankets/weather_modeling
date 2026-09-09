@@ -1,0 +1,5 @@
+model_initialization_utc,live_filename,archive_filename,archive_http_status,archive_payload_sha256,live_payload_sha256,scientifically_equal,live_key_count,archive_key_count,mismatch_count,comparison_status
+2026-09-09T12:30:00Z,lmp.t1230z.lavtxt.ascii,lmp_lavtxt.202609.1230z.gz,404,,a8a018192157098742d011678f2eb1a08792bfd3cd503523f0d92711931629c1,,500,0,,ARCHIVE_COUNTERPART_UNAVAILABLE
+2026-09-09T13:30:00Z,lmp.t1330z.lavtxt.ascii,lmp_lavtxt.202609.1330z.gz,404,,60e32c4cdc8ea54fb9f07b1c246c750c23e0c9284194c21245e9f28f67646026,,500,0,,ARCHIVE_COUNTERPART_UNAVAILABLE
+2026-09-09T14:30:00Z,lmp.t1430z.lavtxt.ascii,lmp_lavtxt.202609.1430z.gz,404,,8d39696493ad2b7bac4cb5e25f771f436bede748625526ca2f84b612d569fd11,,500,0,,ARCHIVE_COUNTERPART_UNAVAILABLE
+2026-09-09T15:30:00Z,lmp.t1530z.lavtxt.ascii,lmp_lavtxt.202609.1530z.gz,404,,53dd042ac4c02ba74d7fe63c7983cec54e956f7e8c03d1674c5e3e260687478a,,500,0,,ARCHIVE_COUNTERPART_UNAVAILABLE

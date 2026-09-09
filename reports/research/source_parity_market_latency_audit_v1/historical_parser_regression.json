@@ -1,0 +1,29 @@
+{
+  "cycle_utc": "2023-09-01T09:30:00Z",
+  "known_source_anomalies": [
+    {
+      "forecast_lead_minutes": 570,
+      "is_known_source_anomaly": true,
+      "is_missing": true,
+      "level": "2m",
+      "model_initialization_utc": "2023-09-01T09:30:00Z",
+      "raw_token": "177",
+      "source_product": "gfs_lamp_station_alphanumeric_guidance",
+      "station": "KLAS",
+      "valid_time_utc": "2023-09-01T19:00:00Z",
+      "value_f": null,
+      "variable": "temperature_2m"
+    }
+  ],
+  "known_source_anomaly_count": 1,
+  "missing_key_count": 1,
+  "program": {
+    "path": "scripts/research/source_parity_market_latency_audit_v1.py",
+    "sha256": "ba2c81cff1267803c27c95d55e1ee7aee1a15dc61a5ba9f027d8ebaff06a6063"
+  },
+  "scientific_key_count": 500,
+  "source_bytes": 11963827,
+  "source_filename": "lmp_lavtxt.202309.0930z.gz",
+  "source_sha256": "870a8aca55f3817333becf3ff0f2c92f32328ada6b304322a1a4b3a6fbe520f2",
+  "station_count": 20
+}

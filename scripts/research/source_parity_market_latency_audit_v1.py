@@ -919,6 +919,108 @@ def copy_sanitized_ledger(data_root: Path, output: Path) -> None:
     output.write_bytes(payload)
 
 
+def historical_parser_regression(
+    source_path: Path, cycle_text: str, output: Path
+) -> dict[str, Any]:
+    """Exercise the production-equivalent parser on one retained real archive object."""
+    payload = source_path.read_bytes()
+    try:
+        text = gzip.decompress(payload).decode("ascii", "replace")
+    except (OSError, EOFError) as exc:
+        raise AuditError(f"invalid gzip: {source_path}") from exc
+    rows = parse_lav_text(
+        text,
+        source_filename=source_path.name,
+        only_cycles={cycle_text},
+    )
+    anomalies = [row for row in rows if row["is_known_source_anomaly"]]
+    result = {
+        "source_filename": source_path.name,
+        "source_bytes": len(payload),
+        "source_sha256": sha256_bytes(payload),
+        "cycle_utc": cycle_text,
+        "station_count": len({row["station"] for row in rows}),
+        "scientific_key_count": len(rows),
+        "missing_key_count": sum(bool(row["is_missing"]) for row in rows),
+        "known_source_anomaly_count": len(anomalies),
+        "known_source_anomalies": anomalies,
+        "program": program_identity(),
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return result
+
+
+def retained_payload_resume_smoke(data_root: Path, output: Path) -> dict[str, Any]:
+    """Prove interrupted-write recovery using a byte-exact retained real LAV payload."""
+    ledger = read_jsonl(data_root / "lav/live_receipt_ledger.jsonl")
+    captures = [row for row in ledger if row.get("event") == "captured"]
+    if not captures:
+        raise AuditError("no real retained LAV capture available")
+    capture = captures[0]
+    payload = _read_live_payload(data_root, capture)
+    smoke_dir = data_root / "lav/retained_resume_smoke"
+    target = smoke_dir / f"payload.{capture['payload_sha256'][:16]}.ascii"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        target.unlink()
+    part = target.with_name(target.name + ".part")
+    if part.exists():
+        part.unlink()
+    part.write_bytes(payload[: max(1, len(payload) // 17)])
+    recovered = atomic_write_new(target, payload)
+    parsed = parse_lav_text(
+        target.read_text(encoding="ascii", errors="replace"),
+        source_filename=str(capture["filename"]),
+    )
+    result = {
+        "source_payload_sha256": capture["payload_sha256"],
+        "source_payload_bytes": len(payload),
+        "partial_bytes_before_resume": max(1, len(payload) // 17),
+        "recovered_partial_preserved": recovered is not None and recovered.is_file(),
+        "resumed_payload_sha256": sha256_file(target),
+        "resumed_payload_matches_source": sha256_file(target) == capture["payload_sha256"],
+        "parsed_station_count": len({row["station"] for row in parsed}),
+        "parsed_scientific_key_count": len(parsed),
+        "program": program_identity(),
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return result
+
+
+def export_evidence(data_root: Path, report_dir: Path) -> dict[str, Any]:
+    """Materialize small, credential-free machine-readable audit evidence."""
+    copy_sanitized_ledger(data_root, report_dir / "live_receipt_ledger.jsonl")
+    revisions = revision_table(data_root)
+    write_csv(
+        report_dir / "revision_table.csv",
+        revisions,
+        fieldnames=[
+            "logical_id",
+            "capture_count",
+            "unique_payload_versions",
+            "revision_observed",
+            "first_payload_sha256",
+            "latest_payload_sha256",
+        ],
+    )
+    latency = latency_distribution(data_root)
+    (report_dir / "latency_distribution.json").write_text(
+        json.dumps(latency, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    evidence = summarize_evidence(data_root)
+    (report_dir / "live_smoke_summary.json").write_text(
+        json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return {
+        "live_receipt_ledger_rows": len(read_jsonl(data_root / "lav/live_receipt_ledger.jsonl")),
+        "revision_identities": len(revisions),
+        "latency": latency,
+        "evidence": evidence,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", type=Path, default=DEFAULT_DATA_ROOT)
@@ -946,6 +1048,21 @@ def build_parser() -> argparse.ArgumentParser:
     sensitivity.add_argument(
         "--output", type=Path, default=REPORT_DIR / "selected_cycle_sensitivity_clock_only.csv"
     )
+
+    regression = sub.add_parser("historical-parser-regression")
+    regression.add_argument("--source-path", type=Path, required=True)
+    regression.add_argument("--cycle-utc", required=True)
+    regression.add_argument(
+        "--output", type=Path, default=REPORT_DIR / "historical_parser_regression.json"
+    )
+
+    resume = sub.add_parser("retained-resume-smoke")
+    resume.add_argument(
+        "--output", type=Path, default=REPORT_DIR / "retained_resume_smoke.json"
+    )
+
+    export = sub.add_parser("export-evidence")
+    export.add_argument("--report-dir", type=Path, default=REPORT_DIR)
     return parser
 
 
@@ -980,6 +1097,20 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "sensitivity-clock-only":
         result = sensitivity_clock_only(args.output.resolve())
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0
+    if args.command == "historical-parser-regression":
+        result = historical_parser_regression(
+            args.source_path.resolve(), args.cycle_utc, args.output.resolve()
+        )
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0
+    if args.command == "retained-resume-smoke":
+        result = retained_payload_resume_smoke(data_root, args.output.resolve())
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0
+    if args.command == "export-evidence":
+        result = export_evidence(data_root, args.report_dir.resolve())
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0
     return 2

@@ -1,0 +1,5 @@
+logical_id,capture_count,unique_payload_versions,revision_observed,first_payload_sha256,latest_payload_sha256
+https://nomads.ncep.noaa.gov/pub/data/nccf/com/lmp/prod/lmp.20260909/lmp.t1230z.lavtxt.ascii,2,1,False,a8a018192157098742d011678f2eb1a08792bfd3cd503523f0d92711931629c1,a8a018192157098742d011678f2eb1a08792bfd3cd503523f0d92711931629c1
+https://nomads.ncep.noaa.gov/pub/data/nccf/com/lmp/prod/lmp.20260909/lmp.t1330z.lavtxt.ascii,2,1,False,60e32c4cdc8ea54fb9f07b1c246c750c23e0c9284194c21245e9f28f67646026,60e32c4cdc8ea54fb9f07b1c246c750c23e0c9284194c21245e9f28f67646026
+https://nomads.ncep.noaa.gov/pub/data/nccf/com/lmp/prod/lmp.20260909/lmp.t1430z.lavtxt.ascii,2,1,False,8d39696493ad2b7bac4cb5e25f771f436bede748625526ca2f84b612d569fd11,8d39696493ad2b7bac4cb5e25f771f436bede748625526ca2f84b612d569fd11
+https://nomads.ncep.noaa.gov/pub/data/nccf/com/lmp/prod/lmp.20260909/lmp.t1530z.lavtxt.ascii,2,1,False,53dd042ac4c02ba74d7fe63c7983cec54e956f7e8c03d1674c5e3e260687478a,53dd042ac4c02ba74d7fe63c7983cec54e956f7e8c03d1674c5e3e260687478a

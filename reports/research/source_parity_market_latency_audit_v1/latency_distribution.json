@@ -1,0 +1,9 @@
+{
+  "distribution_certifiable_under_predecl": false,
+  "historical_timing_verdict": "HISTORICAL_TIMING_UNCERTIFIED",
+  "max_seconds": null,
+  "median_seconds": null,
+  "p90_seconds": null,
+  "p95_seconds": null,
+  "uncensored_event_count": 0
+}

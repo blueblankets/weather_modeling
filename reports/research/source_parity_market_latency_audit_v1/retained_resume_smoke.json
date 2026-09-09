@@ -1,0 +1,14 @@
+{
+  "parsed_scientific_key_count": 500,
+  "parsed_station_count": 20,
+  "partial_bytes_before_resume": 269510,
+  "program": {
+    "path": "scripts/research/source_parity_market_latency_audit_v1.py",
+    "sha256": "ba2c81cff1267803c27c95d55e1ee7aee1a15dc61a5ba9f027d8ebaff06a6063"
+  },
+  "recovered_partial_preserved": true,
+  "resumed_payload_matches_source": true,
+  "resumed_payload_sha256": "a8a018192157098742d011678f2eb1a08792bfd3cd503523f0d92711931629c1",
+  "source_payload_bytes": 4581670,
+  "source_payload_sha256": "a8a018192157098742d011678f2eb1a08792bfd3cd503523f0d92711931629c1"
+}

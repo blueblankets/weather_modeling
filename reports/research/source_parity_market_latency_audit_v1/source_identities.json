@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "audit_id": "source_parity_market_latency_audit_v1",
+  "audit_branch": "codex/source-parity-market-latency-audit-v1",
+  "audit_base_commit": "412e4e8d4c0a1ffa318c352020c6af1b71c7495f",
+  "historical_lav": {
+    "family": "noaa_lamp_lav",
+    "product": "gfs_lamp_station_alphanumeric_guidance",
+    "archive_base_url": "https://lamp.mdl.nws.noaa.gov/lamp/Data/archives",
+    "filename_template": "lmp_lavtxt.{YYYYMM}.{HH}30z.gz",
+    "frozen_history_start": "2018-07",
+    "frozen_history_end": "2026-06",
+    "frozen_object_count": 2304,
+    "frozen_source_bytes": 25317451620,
+    "frozen_plan_canonical_sha256": "b1e939b5328046daebf505a59b059c209b633d2696b8a6df02eef5d81de1290f",
+    "frozen_plan_serialized_file_sha256": "fb2923f52316be7bfc7b1c694f636ac65ce0780dbdcd4c9a85182e7a8045217e",
+    "availability_certified": false
+  },
+  "live_lav": {
+    "root_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/lmp/prod",
+    "path_template": "lmp.{YYYYMMDD}/lmp.t{HH}30z.lavtxt.ascii",
+    "capture_utc_date": "2026-09-09",
+    "captured_cycles_utc": [
+      "2026-09-09T12:30:00Z",
+      "2026-09-09T13:30:00Z",
+      "2026-09-09T14:30:00Z",
+      "2026-09-09T15:30:00Z"
+    ],
+    "left_censored_cycle_count": 4,
+    "uncensored_cycle_count": 0
+  },
+  "scientific_contract": {
+    "station_count": 20,
+    "variable": "temperature_2m",
+    "source_field": "TMP",
+    "unit": "degF",
+    "standard_horizon_count": 25,
+    "missing_sentinel": "999",
+    "valid_99_f": true,
+    "matching_key": [
+      "source_product",
+      "station",
+      "model_initialization_utc",
+      "valid_time_utc",
+      "variable",
+      "level",
+      "forecast_lead_minutes"
+    ]
+  },
+  "real_historical_regression": {
+    "filename": "lmp_lavtxt.202309.0930z.gz",
+    "sha256": "870a8aca55f3817333becf3ff0f2c92f32328ada6b304322a1a4b3a6fbe520f2",
+    "bytes": 11963827,
+    "cycle_utc": "2023-09-01T09:30:00Z"
+  }
+}

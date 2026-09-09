@@ -251,6 +251,82 @@ def test_klas_20230901_1530_parser_allowlist_is_exact():
         )
 
 
+@pytest.mark.parametrize(
+    ("source_filename", "date", "cycle", "utc_row", "tmp_row", "horizon_index", "raw_token"),
+    [
+        (
+            "lmp_lavtxt.202309.1630z.gz",
+            "9/01/2023",
+            "1630",
+            " UTC  17 18 19 20 21 22 23 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17",
+            " TMP  78 79 80256 79 78 74 76 75 74 79 73 75 72 72 72 72 72 73 72 73 72 73 75 77",
+            3,
+            "256",
+        ),
+        (
+            "lmp_lavtxt.202309.1730z.gz",
+            "9/01/2023",
+            "1730",
+            " UTC  18 19 20 21 22 23 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18",
+            " TMP  80 82176 81 84 75 75 76 74102 72 74 73 73 73 73 72 73 73 72 72 73 75 77 77",
+            2,
+            "176",
+        ),
+        (
+            "lmp_lavtxt.202309.2030z.gz",
+            "9/02/2023",
+            "2030",
+            " UTC  21 22 23 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21",
+            " TMP  84 80 80168 80 80 79 78 77 76 76 76 75 75 75 75 74 75 75 77 79 81 84 87 89",
+            3,
+            "168",
+        ),
+        (
+            "lmp_lavtxt.202309.2330z.gz",
+            "9/02/2023",
+            "2330",
+            " UTC  00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 00",
+            " TMP  79 80206 77 77 75 75 74 74 74 74 74 74 74 73 74 76 79 81 84 87 89 88 88 88",
+            2,
+            "206",
+        ),
+    ],
+)
+def test_exact_remaining_september_klas_anomalies_are_preserved_as_null(
+    source_filename,
+    date,
+    cycle,
+    utc_row,
+    tmp_row,
+    horizon_index,
+    raw_token,
+):
+    text = (
+        f" KLAS   GFS LAMP GUIDANCE   {date}  {cycle} UTC\n"
+        f"{utc_row}\n"
+        f"{tmp_row}\n"
+    )
+    row = collector.parse_lav_text(
+        text,
+        ["KLAS"],
+        source_filename,
+        source_identity(),
+        config()["variables"]["TMP"],
+    )[0]
+    assert row["temperature_2m_f"][horizon_index] is None
+    assert row["temperature_missing_horizon_indices"] == [horizon_index]
+    assert row["temperature_source_anomalies"][0]["raw_token"] == raw_token
+
+    with pytest.raises(collector.CollectionError, match="implausible TMP value"):
+        collector.parse_lav_text(
+            text,
+            ["KLAS"],
+            "lmp_lavtxt.202309.0030z.gz",
+            source_identity(),
+            config()["variables"]["TMP"],
+        )
+
+
 def test_documented_three_column_missing_sentinel_is_null_not_999f():
     text = make_block("KATL").replace(" TMP  70", " TMP 999", 1)
     row = collector.parse_lav_text(

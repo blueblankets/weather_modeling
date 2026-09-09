@@ -97,6 +97,62 @@ PARSER_KNOWN_SOURCE_ANOMALIES: tuple[dict[str, Any], ...] = (
             "among the 15,000 canonical TMP fields in this monthly object."
         ),
     },
+    {
+        "source_filename": "lmp_lavtxt.202309.1630z.gz",
+        "station": "KLAS",
+        "model_initialization_utc": "2023-09-01T16:30:00Z",
+        "horizon_index": 3,
+        "raw_token": "256",
+        "action": "preserve_as_null",
+        "classification": "upstream_invalid_numeric",
+        "evidence": (
+            "Archived fixed-width KLAS TMP field is literally 256 at the 20Z "
+            "valid hour; it is the only configured-bound violation among the "
+            "15,000 canonical TMP fields in this monthly object."
+        ),
+    },
+    {
+        "source_filename": "lmp_lavtxt.202309.1730z.gz",
+        "station": "KLAS",
+        "model_initialization_utc": "2023-09-01T17:30:00Z",
+        "horizon_index": 2,
+        "raw_token": "176",
+        "action": "preserve_as_null",
+        "classification": "upstream_invalid_numeric",
+        "evidence": (
+            "Archived fixed-width KLAS TMP field is literally 176 at the 20Z "
+            "valid hour; it is the only configured-bound violation among the "
+            "15,000 canonical TMP fields in this monthly object."
+        ),
+    },
+    {
+        "source_filename": "lmp_lavtxt.202309.2030z.gz",
+        "station": "KLAS",
+        "model_initialization_utc": "2023-09-02T20:30:00Z",
+        "horizon_index": 3,
+        "raw_token": "168",
+        "action": "preserve_as_null",
+        "classification": "upstream_invalid_numeric",
+        "evidence": (
+            "Archived fixed-width KLAS TMP field is literally 168; it is the "
+            "only configured-bound violation among the 15,000 canonical TMP "
+            "fields in this monthly object."
+        ),
+    },
+    {
+        "source_filename": "lmp_lavtxt.202309.2330z.gz",
+        "station": "KLAS",
+        "model_initialization_utc": "2023-09-02T23:30:00Z",
+        "horizon_index": 2,
+        "raw_token": "206",
+        "action": "preserve_as_null",
+        "classification": "upstream_invalid_numeric",
+        "evidence": (
+            "Archived fixed-width KLAS TMP field is literally 206; it is the "
+            "only configured-bound violation among the 15,000 canonical TMP "
+            "fields in this monthly object."
+        ),
+    },
 )
 
 HEADER_RE = re.compile(

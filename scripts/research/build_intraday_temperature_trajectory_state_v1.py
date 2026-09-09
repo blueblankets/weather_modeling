@@ -235,13 +235,30 @@ def select_hrrr_reference_cycle(
         )
     parent_cycle_dt = cycles[corrected_selected_cycle]["cycle_dt"]
     lower = decision_dt - timedelta(hours=maximum_staleness_hours)
-    ordered = sorted(
-        cycles.items(), key=lambda item: item[1]["cycle_dt"], reverse=True
-    )
-    for name, entry in ordered:
+    cache = forecast_index.setdefault("_trajectory_state_cache", {})
+    ordered_names = cache.get("hrrr_cycle_names_ascending")
+    positions = cache.get("hrrr_cycle_positions")
+    if ordered_names is None or positions is None:
+        ordered_names = [
+            name
+            for _cycle_dt, name in sorted(
+                (entry["cycle_dt"], name) for name, entry in cycles.items()
+            )
+        ]
+        positions = {name: index for index, name in enumerate(ordered_names)}
+        cache["hrrr_cycle_names_ascending"] = ordered_names
+        cache["hrrr_cycle_positions"] = positions
+    parent_position = positions.get(corrected_selected_cycle)
+    if parent_position is None:
+        raise TrajectoryStateError("corrected selected HRRR cycle missing from cached order")
+    for position in range(parent_position, -1, -1):
+        name = ordered_names[position]
+        entry = cycles[name]
         cycle_dt = entry["cycle_dt"]
-        if cycle_dt > parent_cycle_dt or cycle_dt < lower:
-            continue
+        if cycle_dt > parent_cycle_dt:
+            raise TrajectoryStateError("cached HRRR order violates parent-cycle ceiling")
+        if cycle_dt < lower:
+            break
         if entry["available_at_utc"] > decision_dt:
             continue
         series = hrrr_temperature_series(forecast_index, name)

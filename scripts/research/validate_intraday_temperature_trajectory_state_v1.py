@@ -82,6 +82,22 @@ def num(row: dict[str, str], name: str) -> float:
     return value if math.isfinite(value) else float("nan")
 
 
+def vector(value: str, size: int, label: str) -> np.ndarray:
+    try:
+        result = np.asarray([float(item) for item in value.split("|")], dtype=float)
+    except ValueError as exc:
+        raise TrajectoryValidationError(f"invalid {label} vector") from exc
+    if (
+        len(result) != size
+        or not np.all(np.isfinite(result))
+        or np.any(result < 0.0)
+        or np.any(result > 1.0)
+        or np.any(np.diff(result) > 1e-10)
+    ):
+        raise TrajectoryValidationError(f"invalid {label} survival vector")
+    return result
+
+
 def feature_names(config: dict[str, Any]) -> dict[str, list[str]]:
     t = list(config["trajectory_features"])
     r = list(config["forecast_relative_features"])
@@ -413,6 +429,22 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
     width_folds = json.loads(parents["width_folds"].read_text(encoding="utf-8"))
     location_map = {(row["station"], int(row["fold_id"])): row for row in location_folds}
     width_map = {(row["station"], int(row["fold_id"])): row for row in width_folds}
+    parent_width_predictions: dict[tuple[str, str], dict[str, str]] = {}
+    with gzip.open(parents["width_predictions"], "rt", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            key = (row["station"], row["decision_time_utc"])
+            if key in parent_width_predictions:
+                raise TrajectoryValidationError("duplicate corrected width prediction")
+            parent_width_predictions[key] = row
+    parent_location_predictions: dict[tuple[str, str], dict[str, str]] = {}
+    with gzip.open(parents["location_predictions"], "rt", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            key = (row["station"], row["decision_time_utc"])
+            if key in parent_location_predictions:
+                raise TrajectoryValidationError("duplicate corrected location prediction")
+            parent_location_predictions[key] = row
+    if set(parent_width_predictions) != set(parent_location_predictions):
+        raise TrajectoryValidationError("corrected parent prediction key sets differ")
 
     feature_manifest_path = REPORT_ROOT / "source_input_manifest.json"
     feature_manifest = json.loads(feature_manifest_path.read_text(encoding="utf-8"))
@@ -481,6 +513,7 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
     alphas = [float(value) for value in config["model"]["ridge_alphas"]]
     clip_f = float(config["model"]["residual_correction_clip_f"])
     seen: set[tuple[str, int, str, str]] = set()
+    parent_seen: set[tuple[str, str]] = set()
     station_primary: dict[str, dict[str, list[float]]] = {
         station: {arm: [] for arm in ("T", "R", "TR")} for station in config["stations"]
     }
@@ -612,6 +645,73 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
                     raise TrajectoryValidationError("held-out prediction key mismatch")
                 seen.add(prediction_key)
                 stored = predictions[prediction_key]
+                parent_key = (station, source["time"])
+                if parent_key in parent_seen or parent_key not in parent_width_predictions:
+                    raise TrajectoryValidationError("corrected parent prediction coverage mismatch")
+                parent_seen.add(parent_key)
+                frozen_width = parent_width_predictions[parent_key]
+                frozen_location = parent_location_predictions[parent_key]
+                if (
+                    int(frozen_width["fold_id"]) != key[1]
+                    or int(frozen_location["fold_id"]) != key[1]
+                ):
+                    raise TrajectoryValidationError("corrected parent fold assignment mismatch")
+                close(
+                    frozen_width["frozen_v5_location_f"],
+                    test_c0[index],
+                    "corrected parent C0 location",
+                )
+                close(
+                    frozen_location["v5_location_f"],
+                    test_c0[index],
+                    "corrected location-parent C0 location",
+                )
+                close(
+                    frozen_width["conditional_scale_f"],
+                    test_scale[index],
+                    "corrected parent conditional scale",
+                )
+                close(
+                    frozen_width["fixed_v5_scale_f"],
+                    float(parent_fold["v5_scale_f"]),
+                    "corrected parent fixed scale",
+                )
+                parent_conditional_probability = WIDTH.logistic_rows(
+                    test_c0[index : index + 1],
+                    grid,
+                    test_scale[index : index + 1],
+                )[0]
+                parent_fixed_probability = V5.logistic(
+                    test_c0[index : index + 1],
+                    grid,
+                    float(parent_fold["v5_scale_f"]),
+                )[0]
+                if not np.allclose(
+                    vector(
+                        frozen_width["conditional_width_survival"],
+                        len(grid),
+                        "corrected conditional C0",
+                    ),
+                    parent_conditional_probability,
+                    atol=5e-10,
+                    rtol=0.0,
+                ):
+                    raise TrajectoryValidationError(
+                        "corrected conditional parent probability mismatch"
+                    )
+                if not np.allclose(
+                    vector(
+                        frozen_location["v5_probabilistic_survival"],
+                        len(grid),
+                        "corrected location C0",
+                    ),
+                    parent_fixed_probability,
+                    atol=5e-10,
+                    rtol=0.0,
+                ):
+                    raise TrajectoryValidationError(
+                        "corrected location parent probability mismatch"
+                    )
                 close(stored["c0_location_f"], test_c0[index], "C0 location")
                 close(stored["c0_conditional_scale_f"], test_scale[index], "C0 scale")
                 close(stored["c0_primary_crps"], c0_score[index], "C0 score", 2e-10)
@@ -671,6 +771,8 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
 
     if seen != set(predictions):
         raise TrajectoryValidationError("prediction coverage mismatch")
+    if parent_seen != set(parent_width_predictions):
+        raise TrajectoryValidationError("corrected parent prediction consumption mismatch")
     if len(seen) != int(manifest["artifacts"]["predictions"]["rows"]):
         raise TrajectoryValidationError("prediction row count mismatch")
 
@@ -736,6 +838,7 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
             feature_manifest.get("market_data_used") is False,
             feature_manifest.get("lav_used") is False,
             len(seen) == len(predictions),
+            parent_seen == set(parent_width_predictions),
             digest(coverage_path) == coverage_contract.get("sha256"),
         ]
     )

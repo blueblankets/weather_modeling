@@ -54,7 +54,17 @@ in research reports and the archive.
    persistence, tendency, time-to-settlement, and uncertainty effects. Do not
    repeat the rejected universal exact-05 coefficient.
 
-9. **Compare frozen weather distributions with Kalshi.**
+9. **Test MADIS spatial observation edge on the corrected frozen base.**
+   Treat MADIS primarily as a dense nearby/upwind observation network, not as a
+   replacement copy of target-station ASOS. Predeclare spatial-temperature (S),
+   moisture/wind (M), combined (SM), and coverage-qualified radiation (R) arms;
+   test only incremental correction to the frozen comparator. Require point-in-
+   time availability evidence for every historical observation. Start with
+   unrestricted/public sources; research-restricted Category-2/2* data remain
+   research-only until MADIS confirms live trading use in writing. See
+   `reports/research/madis_spatial_observation_edge_v1/RESEARCH_DIRECTION.md`.
+
+10. **Compare frozen weather distributions with Kalshi.**
    Begin only after the weather model, settlement operator, and evaluation dates
    are frozen. Use executable prices and preserve a prospective holdout.
 
@@ -69,6 +79,10 @@ in research reports and the archive.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result
   as a complete corrected-window experiment.
 - Do not rerun immutable V6 full history for ordinary feature additions.
+- Do not treat MADIS observation timestamps as availability timestamps; recovered
+  or delayed historical observations require a qualified first-availability rule.
+- Do not use research-restricted MADIS data for live trading without written
+  permission covering the intended use.
 - Do not launch paid/cloud collection without the applicable approval and cost
   boundary.
 

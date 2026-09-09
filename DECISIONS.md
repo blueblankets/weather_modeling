@@ -18,6 +18,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D008 | Additional forecast collection uses genuine archived, source-native operational runs with immutable identities. | Accepted policy | No paid Wethr dependency, Open-Meteo substitution, reanalysis substitution, or current-only endpoint masquerading as history. |
 | D009 | Immutable V6 full-history output is reused for downstream feature work. | Accepted | Rebuild derived layers when necessary; do not rerun the 96-month adapter merely because features/models change. |
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
+| D011 | MADIS is an approved incremental research direction focused on spatial/upwind observation state, not a wholesale replacement for target-station ASOS. | Accepted research direction 2026-09-09 | Test frozen spatial-temperature, moisture/wind, combined, and coverage-qualified radiation arms against the corrected comparator. Require first-availability evidence; restricted Research-level data remain research-only until written permission covers live trading use. See `reports/research/madis_spatial_observation_edge_v1/RESEARCH_DIRECTION.md`. |
 
 ## Reversal procedure
 

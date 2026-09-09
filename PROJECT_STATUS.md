@@ -77,6 +77,20 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 
+## Approved research directions
+
+- **MADIS spatial observation edge:** test whether causal nearby/upwind surface
+  observations improve the corrected frozen weather comparator beyond existing
+  target-station ASOS state and NWP features. Highest-priority families are
+  spatial temperature innovations/gradients, observed dewpoint/moisture
+  innovations, wind/advection state, and coverage-qualified solar-radiation
+  deficit. Another copy of target-station temperature is a low-priority control,
+  not the main hypothesis. Historical inclusion requires qualified first-
+  availability evidence; research-restricted MADIS data are not production
+  inputs without written permission for the intended trading use. Detailed scope
+  and frozen-arm design:
+  `reports/research/madis_spatial_observation_edge_v1/RESEARCH_DIRECTION.md`.
+
 ## Completed isolated work awaiting audit or integration
 
 | Branch | Head | Decision state |
@@ -99,6 +113,10 @@ merged into `main` as of this status date.
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New
   promotion decisions require an exposure ledger and untouched confirmation.
+- Finalized historical MADIS archives can contain delayed/recovered observations;
+  observation time alone is not sufficient to establish causal availability.
+- Research-level MADIS credentials do not by themselves establish permission for
+  commercial/live trading use of Category-2/2* or otherwise restricted data.
 
 ## Next dependency
 

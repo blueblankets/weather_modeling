@@ -21,8 +21,10 @@ never treated as first-publication time. The retained live smoke is consistent
 with prompt operational publication (`00:30Z` nominal; `00:40:37Z` mtime), but
 one current observation cannot certify historical latency.
 
-Accordingly, the experiment freezes a conservative primary lag of 30 minutes
-after the nominal `HH:30Z` initialization, plus 45- and 60-minute sensitivities.
+Accordingly, the experiment freezes an assumed primary lag of 30 minutes after
+the nominal `HH:30Z` initialization, plus 45- and 60-minute sensitivities. The
+30-minute rule is an experiment clock, not certified historical receipt timing
+and not a claim that the delay was conservative relative to every access path.
 Every decision uses only the latest expected run satisfying that rule; it never
 uses a later initialization and never falls back around an absent or incomplete
 expected run. The generated `availability_summary.json` and `coverage.csv.gz`

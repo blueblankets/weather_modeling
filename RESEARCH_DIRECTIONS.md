@@ -73,7 +73,157 @@ not a confirmed strategy. See
 
 ---
 
-## 2. Weather Modeling
+## 2. Report-Aware Settlement-State Modeling (ACTIVE, HIGH PRIORITY)
+
+### Direction recorded 2026-09-09
+
+The current model is substantially more aware of numerical forecasts and
+temperature trajectories than it is of the official observation/report stream
+that progressively reveals the eventual settlement value. Add a causal,
+report-aware settlement-state layer before spending heavily on generic weather
+variables or undirected model expansion.
+
+This direction came from the Wethr education material, especially its treatment
+of routine and special observations, six-hour and 24-hour extrema, Daily Summary
+Messages (DSMs), Climatological Reports (CLIs), rounded-temperature blind spots,
+and the distinction between the latest known high and the time through which
+that high is valid. Wethr is a useful secondary description of trader-visible
+information, not the authority for settlement or ASOS semantics. Confirm every
+implemented rule against primary NWS/NOAA documentation and the exact Kalshi
+contract before freezing it.
+
+Primary leads:
+
+- Wethr chart guide: <https://wethr.net/edu/wethr-chart>
+- Wethr temperature guide: <https://wethr.net/edu/the-temperature>
+- Wethr market-bot guide: <https://wethr.net/edu/market-bots>
+- Wethr city/report schedules: <https://wethr.net/edu/city-resources>
+- Wethr market-resolution guide: <https://wethr.net/market-resolution>
+- NWS ASOS reporting documentation:
+  <https://www.weather.gov/asos/InformationReporting.html>
+- NWS explanation of ASOS temperature/extrema measurement:
+  <https://www.weather.gov/lox/asostemperature>
+- IEM METAR/ASOS archive documentation:
+  <https://mesonet.agron.iastate.edu/info/datasets/metar.html>
+- IEM scriptable ASOS download service:
+  <https://mesonet.agron.iastate.edu/request/download.phtml>
+- IEM one-minute ASOS archive:
+  <https://mesonet.agron.iastate.edu/request/asos/1min.phtml>
+
+### Why this is distinct from another weather feature
+
+Official reports do two different jobs and must be modeled separately:
+
+1. **Settlement-state evidence:** precise observations, six-hour extrema, DSMs,
+   and certain CLI products can reveal temperature extrema that do not appear in
+   the rounded public five-minute series. These inputs update the probability
+   distribution of the settlement high.
+2. **Market/execution timing:** time until the next scheduled report and the
+   arrival of a bot-sensitive release can affect whether to trade now or wait.
+   These belong in an execution or market-response layer, not in the physical
+   weather model.
+
+Do not equate an archive timestamp with historical first availability without
+evidence. Preserve observation time, product issue time, receipt/retrieval time,
+source identity, raw message bytes, corrections, and parser version separately.
+
+### Candidate causal features
+
+Build an event stream first, then materialize state as of every actual decision
+timestamp. Candidate fields include:
+
+- report type: routine METAR, SPECI, six-hour/24-hour extrema report, DSM, CLI,
+  or correction;
+- latest precise temperature and source, retaining the raw T-group precision
+  where present;
+- `observed_temp_lower_f` and `observed_temp_upper_f` rather than inventing a
+  point value from a whole-C/whole-F rounded report;
+- time since the most recent routine and special observation, recent SPECI
+  counts, temperature change, and forecast-relative surprise;
+- latest six-hour maximum/minimum, exact coverage interval, report age, and a
+  flag for whether the entire interval lies inside the fixed-LST settlement day;
+- latest 24-hour extrema with the portion outside the settlement day represented
+  explicitly rather than silently attributed to the current day;
+- latest DSM high/low, issue time, correction status, change from the prior
+  report, and the report's valid-through timestamp;
+- a probabilistic reported-high interval and unresolved-blind-spot state;
+- trajectory summaries from the one/five-minute observation curve: distance
+  below the running high, duration and density near the high, plateau length,
+  reversals, acceleration, new-high count, and divergence from the selected
+  forecast path;
+- source/missingness indicators for every report family.
+
+The earlier settlement-bound audit remains controlling: raw observed maxima and
+simple adjusted floors are not guaranteed to match settlement. Report-aware
+features must update a distribution and expose uncertainty. Do not impose an
+absorbing hard lower bound unless exact contract-specific evidence proves it.
+
+### Data-feasibility plan
+
+1. **High feasibility:** acquire historical raw routine METAR and SPECI reports,
+   report types, encoded remarks, and precision groups from NOAA/IEM. Confirm
+   station mapping and sample coverage across early, middle, and late history.
+2. **Medium-high feasibility:** parse six-hour and 24-hour extrema from raw
+   reports. Audit station-specific schedules and missing/correction behavior.
+3. **Highest value but uncertain historical coverage:** locate complete
+   issue-by-issue DSM history with defensible availability timestamps. Audit NWS,
+   NOAA/NCEI, IEM, and existing project/cloud holdings before building a bulk
+   collector. Do not assume a recent product feed is a 2018-2026 archive.
+4. **Labels and revision audit:** use CLI products for authoritative label and
+   correction analysis. A final CLI is not a pre-settlement model feature;
+   include an intraday/preliminary CLI only when its exact issue/receipt time
+   proves it was available while the contract was tradable.
+5. A Wethr subscription is not required for the initial implementation. Use
+   Wethr to identify report mechanics and trader-visible events; acquire the raw
+   evidence from NOAA/NWS/IEM wherever possible.
+
+The availability audit must report exact station/date coverage, missingness,
+duplicate/correction behavior, sample raw messages, timing semantics, expected
+volume and runtime, and whether each source supports causal historical research,
+live operation only, or neither.
+
+### Experiment sequence and promotion gate
+
+1. Complete the bounded source/availability audit before bulk collection.
+2. Implement a resumable, immutable raw-report collector with terminal
+   validation and interruption/resume live-smoke tests.
+3. Build a causal event-state materializer at every real decision timestamp,
+   with fixed-LST settlement windows and no forward fill across unknown receipt
+   time.
+4. Freeze a narrow comparison of corrected V5 against corrected V5 plus the
+   report-state family. Keep this separate from the richer trajectory-feature
+   experiment so attribution remains possible.
+5. Evaluate the full temperature distribution using paired CRPS, station/date
+   clustered uncertainty, calibration, bracket-level diagnostics, temporal and
+   geographic consistency, missing-source sensitivity, and explicit leakage
+   checks. Market PnL is secondary and requires contemporaneous executable
+   quotes and fees.
+6. Only after weather-value is established, test a separate execution layer for
+   report-release timing, market repricing, and adverse selection.
+
+Advance the family only if it improves the predeclared primary distributional
+metric without relying on one station, one report type, or a leaky availability
+assumption. Preserve useful station-specific heterogeneity as a hypothesis for
+a later station-aware model; do not select stations after opening evaluation
+outcomes.
+
+### Relative priority
+
+This direction currently outranks blindly adding more raw humidity, cloud,
+pressure, or forecast families because it represents decision-time information
+that the market actually receives and the current model largely omits. Observed
+dewpoint/wind residuals and additional forecast models remain valid independent
+directions, but do not bundle them into the first report-state experiment.
+
+Yesterday overlays and five-day time-of-day envelopes are cheap later features,
+but are mostly transformations of observation history and rank below precise
+report identity, extrema coverage, and DSM state. Current Wethr model-ingest lag
+tables may inform live polling, but are not historical publication receipts and
+must not be used to certify old forecast availability.
+
+---
+
+## 3. Weather Modeling
 
 Legacy research reports that the ensemble beats market MAE across many cities,
 but those claims largely use approximation data and are not deployment-grade
@@ -96,7 +246,7 @@ until the corrected native replication passes.
 
 ---
 
-## 3. Market Making
+## 4. Market Making
 
 LOWT inside-spread shows +$0.425/trade, 82.3% WR from 147 observations.
 KXHIGH is structurally limited by the 100bps spread barrier. Adverse
@@ -109,11 +259,14 @@ See `strategies/market_making/` for full details.
 
 ## Priority Order
 
-1. **Intraday trading** — build a causally valid observation/forecast update
+1. **Report-aware intraday settlement state** — audit and materialize the exact
+   official report stream, while keeping settlement evidence separate from
+   report-release execution timing.
+2. **Intraday trading** — build a causally valid observation/forecast update
    policy while T-24 replication is rerun in parallel.
-2. **Unified integration** — integrate only components that survive native,
+3. **Unified integration** — integrate only components that survive native,
    executable validation.
-3. **Market making (LOWT)** — deployment-ready, awaiting auth.
+4. **Market making (LOWT)** — deployment-ready, awaiting auth.
 
 ## Where to Find Relevant Data
 

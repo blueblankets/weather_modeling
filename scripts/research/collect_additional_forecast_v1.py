@@ -69,6 +69,34 @@ PARSER_KNOWN_SOURCE_ANOMALIES: tuple[dict[str, Any], ...] = (
             "01:30Z cycle forecasts 73F for the corresponding 20Z valid hour."
         ),
     },
+    {
+        "source_filename": "lmp_lavtxt.202309.1530z.gz",
+        "station": "KLAS",
+        "model_initialization_utc": "2023-09-01T15:30:00Z",
+        "horizon_index": 4,
+        "raw_token": "226",
+        "action": "preserve_as_null",
+        "classification": "upstream_invalid_numeric",
+        "evidence": (
+            "Archived fixed-width KLAS TMP field is literally 226 at the 20Z "
+            "valid hour; it is one of exactly two configured-bound violations "
+            "among the 15,000 canonical TMP fields in this monthly object."
+        ),
+    },
+    {
+        "source_filename": "lmp_lavtxt.202309.1530z.gz",
+        "station": "KLAS",
+        "model_initialization_utc": "2023-09-01T15:30:00Z",
+        "horizon_index": 5,
+        "raw_token": "436",
+        "action": "preserve_as_null",
+        "classification": "upstream_invalid_numeric",
+        "evidence": (
+            "Archived fixed-width KLAS TMP field is literally 436 at the 21Z "
+            "valid hour; it is one of exactly two configured-bound violations "
+            "among the 15,000 canonical TMP fields in this monthly object."
+        ),
+    },
 )
 
 HEADER_RE = re.compile(

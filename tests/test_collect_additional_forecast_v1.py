@@ -210,6 +210,47 @@ def test_klax_215_parser_allowlist_is_exact_and_does_not_relax_bounds():
         )
 
 
+def test_exact_klas_20230901_1530_upstream_anomalies_are_preserved_as_null():
+    text = (
+        " KLAS   GFS LAMP GUIDANCE   9/01/2023  1530 UTC\n"
+        " UTC  16 17 18 19 20 21 22 23 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16\n"
+        " TMP  78 80 80 83226436 78 77 77 83 76 82 73 73 72 72 72 74 73 74 73 73 72 73 75\n"
+    )
+    row = collector.parse_lav_text(
+        text,
+        ["KLAS"],
+        "lmp_lavtxt.202309.1530z.gz",
+        source_identity(),
+        config()["variables"]["TMP"],
+    )[0]
+    assert row["valid_times_utc"][4:6] == [
+        "2023-09-01T20:00:00Z",
+        "2023-09-01T21:00:00Z",
+    ]
+    assert row["temperature_2m_f"][4:6] == [None, None]
+    assert row["temperature_missing_horizon_indices"] == [4, 5]
+    assert [item["raw_token"] for item in row["temperature_source_anomalies"]] == [
+        "226",
+        "436",
+    ]
+
+
+def test_klas_20230901_1530_parser_allowlist_is_exact():
+    text = (
+        " KLAS   GFS LAMP GUIDANCE   9/01/2023  1530 UTC\n"
+        " UTC  16 17 18 19 20 21 22 23 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16\n"
+        " TMP  78 80 80 83226436 78 77 77 83 76 82 73 73 72 72 72 74 73 74 73 73 72 73 75\n"
+    )
+    with pytest.raises(collector.CollectionError, match="implausible TMP value"):
+        collector.parse_lav_text(
+            text,
+            ["KLAS"],
+            "lmp_lavtxt.202309.1630z.gz",
+            source_identity(),
+            config()["variables"]["TMP"],
+        )
+
+
 def test_documented_three_column_missing_sentinel_is_null_not_999f():
     text = make_block("KATL").replace(" TMP  70", " TMP 999", 1)
     row = collector.parse_lav_text(

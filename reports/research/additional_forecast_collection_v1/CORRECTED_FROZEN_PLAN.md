@@ -40,16 +40,23 @@ and exact byte total are the fresh inventory facts.
 
 ## Reuse audit
 
-The existing output root contains 311 active accepted objects from the
-superseded plan. Every one of the 311:
+The existing output root contains 311 active accepted **raw source objects**
+from the superseded plan. Every one of the 311:
 
 * is a member of the corrected plan;
 * has the same source URL, ETag, Last-Modified, and Content-Length as the fresh
   corrected HEAD inventory;
 * has the expected local source size and SHA-256 from its acceptance ledger;
-* has the expected extracted size and SHA-256 from its acceptance ledger.
+* has the expected legacy extracted size and SHA-256 from its predecessor
+  acceptance ledger; those legacy extracts are preserved for lineage but are
+  not accepted as corrected-plan schema-v2 output.
 
-Reuse verdict: **311 / 311 reusable; 0 identity/hash mismatches**.
+Raw-source reuse verdict: **311 / 311 reusable; 0 identity/hash mismatches**.
+
+Corrected-plan completion requires each reusable raw object to be reparsed
+locally into `extracted_v2/` and replaced in the append-only active ledger by an
+atomic `reextracted_accepted` event. This migration performs no source GET when
+the predecessor raw identity and hash remain valid.
 
 Reusable accepted source bytes: **3,120,684,686**.
 
@@ -57,9 +64,12 @@ Remaining corrected-plan source bytes after reuse:
 **22,196,766,934** (~20.67 GiB).
 
 The previously failed `lamp_lav/202309/0930` object is in the corrected plan but
-is not counted as accepted/reusable. Its quarantined raw bytes remain preserved;
-the exact KLAS anomaly is handled by the corrected parser, so the object can be
-recollected and accepted without weakening the general plausibility gate.
+is not counted among the 311 reusable predecessor acceptances. Its quarantined
+raw bytes remain preserved. A bounded real-source acceptance smoke has already
+confirmed that the corrected parser accepts the monthly object as 600 canonical
+station-runs with exactly one explicit null/anomaly at KLAS 2023-09-01 09:30Z;
+the production collection must still record its final corrected-plan acceptance
+before full-plan PASS is claimed.
 
 ## Expected logical coverage
 
@@ -74,4 +84,3 @@ Before genuine source-level missing dates/values:
 Object-level availability does not imply original publication-time
 certification. `Last-Modified` remains source identity metadata only;
 `availability_certified=false` is retained.
-

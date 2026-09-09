@@ -1,0 +1,2510 @@
+{
+  "bindings": {
+    "plan_binding": {
+      "local_only": true,
+      "plan_id": "additional_forecast_collection_v1_lamp_lav",
+      "plan_sha256": "00f258a981e3e74676c0b6fb424823dfd71e96937bd51c5538b6224165b5c513"
+    },
+    "plan_supersession_binding": {
+      "active_plan_id": "additional_forecast_collection_v1_lamp_lav_full_source",
+      "active_plan_sha256": "b1e939b5328046daebf505a59b059c209b633d2696b8a6df02eef5d81de1290f",
+      "local_only": true,
+      "schema_version": 1,
+      "superseded_plan_sha256": "00f258a981e3e74676c0b6fb424823dfd71e96937bd51c5538b6224165b5c513"
+    }
+  },
+  "coverage": {
+    "forecast_cell_count": 34777000,
+    "missing_model_date_count": 574,
+    "missing_model_dates": [
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0830"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0830"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0930"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0930"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1030"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1030"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1130"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1130"
+      },
+      {
+        "model_date": "2018-07-02",
+        "object_id": "lamp_lav/201807/1230"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1230"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1230"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0830"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0830"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0930"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0930"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1030"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1030"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1130"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1130"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1230"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1230"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0830"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0930"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1030"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1130"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1230"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0830"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0930"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1030"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1130"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1230"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0830"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0830"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0930"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0930"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1030"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1030"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1130"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1130"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1230"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1230"
+      },
+      {
+        "model_date": "2020-10-19",
+        "object_id": "lamp_lav/202010/0930"
+      },
+      {
+        "model_date": "2020-11-12",
+        "object_id": "lamp_lav/202011/0830"
+      },
+      {
+        "model_date": "2020-11-12",
+        "object_id": "lamp_lav/202011/0930"
+      },
+      {
+        "model_date": "2020-11-12",
+        "object_id": "lamp_lav/202011/1030"
+      },
+      {
+        "model_date": "2020-11-12",
+        "object_id": "lamp_lav/202011/1130"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1230"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0830"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0930"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1030"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1130"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1230"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0830"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0930"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1030"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1130"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1230"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0830"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0930"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1030"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1130"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1230"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0830"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0930"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1030"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1130"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1230"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0830"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0930"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1030"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1130"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1230"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0830"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0830"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0930"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0930"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1030"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1030"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1130"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1130"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1230"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1230"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0830"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0930"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1030"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1130"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1230"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0030"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0030"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0130"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0130"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0230"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0230"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0330"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0330"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0430"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0430"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0530"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0530"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0630"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0630"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/0730"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/0730"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1330"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1330"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1430"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1430"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1530"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1530"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1630"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1630"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1730"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1730"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1830"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1830"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/1930"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/1930"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/2030"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/2030"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/2130"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/2130"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/2230"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/2230"
+      },
+      {
+        "model_date": "2018-07-08",
+        "object_id": "lamp_lav/201807/2330"
+      },
+      {
+        "model_date": "2018-07-22",
+        "object_id": "lamp_lav/201807/2330"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0030"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0030"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0130"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0130"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0230"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0230"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0330"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0330"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0430"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0430"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0530"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0530"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0630"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0630"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/0730"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/0730"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1330"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1330"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1430"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1430"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1530"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1530"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1630"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1630"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1730"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1730"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1830"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1830"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/1930"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/1930"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/2030"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/2030"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/2130"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/2130"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/2230"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/2230"
+      },
+      {
+        "model_date": "2019-04-08",
+        "object_id": "lamp_lav/201904/2330"
+      },
+      {
+        "model_date": "2019-04-09",
+        "object_id": "lamp_lav/201904/2330"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0030"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0130"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0230"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0330"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0430"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0530"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0630"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/0730"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1330"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1430"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1530"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1630"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1730"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1830"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/1930"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/2030"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/2130"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/2330"
+      },
+      {
+        "model_date": "2019-08-01",
+        "object_id": "lamp_lav/201908/2230"
+      },
+      {
+        "model_date": "2019-11-26",
+        "object_id": "lamp_lav/201911/0130"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0030"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0130"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0230"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0330"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0430"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0530"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0630"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/0730"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1330"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1430"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1530"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1630"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1730"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1830"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/1930"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/2030"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/2130"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/2230"
+      },
+      {
+        "model_date": "2020-02-05",
+        "object_id": "lamp_lav/202002/2330"
+      },
+      {
+        "model_date": "2020-03-10",
+        "object_id": "lamp_lav/202003/0030"
+      },
+      {
+        "model_date": "2020-03-10",
+        "object_id": "lamp_lav/202003/0130"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0030"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0030"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0130"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0130"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0230"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0230"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0330"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0330"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0430"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0430"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0530"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0530"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0630"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0630"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/0730"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/0730"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1330"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1330"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1430"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1430"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1530"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1530"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1630"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1630"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1730"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1730"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1830"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1830"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/1930"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/1930"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/2030"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/2030"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/2130"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/2130"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/2230"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/2230"
+      },
+      {
+        "model_date": "2020-09-09",
+        "object_id": "lamp_lav/202009/2330"
+      },
+      {
+        "model_date": "2020-09-10",
+        "object_id": "lamp_lav/202009/2330"
+      },
+      {
+        "model_date": "2020-11-26",
+        "object_id": "lamp_lav/202011/2130"
+      },
+      {
+        "model_date": "2020-11-26",
+        "object_id": "lamp_lav/202011/2230"
+      },
+      {
+        "model_date": "2020-11-29",
+        "object_id": "lamp_lav/202011/2330"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1330"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1430"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1530"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1630"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1730"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1830"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/1930"
+      },
+      {
+        "model_date": "2020-12-11",
+        "object_id": "lamp_lav/202012/1930"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/2030"
+      },
+      {
+        "model_date": "2020-12-11",
+        "object_id": "lamp_lav/202012/2030"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/2130"
+      },
+      {
+        "model_date": "2020-12-11",
+        "object_id": "lamp_lav/202012/2130"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/2230"
+      },
+      {
+        "model_date": "2020-12-11",
+        "object_id": "lamp_lav/202012/2230"
+      },
+      {
+        "model_date": "2020-12-07",
+        "object_id": "lamp_lav/202012/2330"
+      },
+      {
+        "model_date": "2020-12-11",
+        "object_id": "lamp_lav/202012/2330"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0130"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0230"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0330"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0430"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0530"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0630"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/0730"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1330"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1430"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1530"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1630"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1730"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1830"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/1930"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/2030"
+      },
+      {
+        "model_date": "2021-02-20",
+        "object_id": "lamp_lav/202102/2030"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/2130"
+      },
+      {
+        "model_date": "2021-02-20",
+        "object_id": "lamp_lav/202102/2130"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/2230"
+      },
+      {
+        "model_date": "2021-02-20",
+        "object_id": "lamp_lav/202102/2230"
+      },
+      {
+        "model_date": "2021-02-04",
+        "object_id": "lamp_lav/202102/2330"
+      },
+      {
+        "model_date": "2021-02-20",
+        "object_id": "lamp_lav/202102/2330"
+      },
+      {
+        "model_date": "2021-03-30",
+        "object_id": "lamp_lav/202103/1930"
+      },
+      {
+        "model_date": "2021-07-28",
+        "object_id": "lamp_lav/202107/1430"
+      },
+      {
+        "model_date": "2021-10-04",
+        "object_id": "lamp_lav/202110/1430"
+      },
+      {
+        "model_date": "2021-10-04",
+        "object_id": "lamp_lav/202110/1530"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0030"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0130"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0230"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0330"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0430"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0530"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0630"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/0730"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1330"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1430"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1530"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1630"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1730"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1830"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/1930"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/2030"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/2130"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/2230"
+      },
+      {
+        "model_date": "2021-11-04",
+        "object_id": "lamp_lav/202111/2330"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0030"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0130"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0230"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0330"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0430"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0530"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0630"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/0730"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1330"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1430"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1530"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1630"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1730"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1830"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/1930"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/2030"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/2130"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/2230"
+      },
+      {
+        "model_date": "2021-12-09",
+        "object_id": "lamp_lav/202112/2330"
+      },
+      {
+        "model_date": "2022-01-30",
+        "object_id": "lamp_lav/202201/1930"
+      },
+      {
+        "model_date": "2022-04-18",
+        "object_id": "lamp_lav/202204/0430"
+      },
+      {
+        "model_date": "2022-05-29",
+        "object_id": "lamp_lav/202205/2230"
+      },
+      {
+        "model_date": "2022-05-29",
+        "object_id": "lamp_lav/202205/2330"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0030"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0130"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0230"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0330"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0430"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0530"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0630"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/0730"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1330"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1430"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1530"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1630"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1730"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1830"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/2030"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/1930"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/2130"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/2230"
+      },
+      {
+        "model_date": "2022-07-11",
+        "object_id": "lamp_lav/202207/2330"
+      },
+      {
+        "model_date": "2022-07-19",
+        "object_id": "lamp_lav/202207/2330"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0030"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0130"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0230"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0330"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0430"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0530"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0630"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/0730"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1330"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1430"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1530"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1630"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1730"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1830"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/1930"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/2030"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/2130"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/2230"
+      },
+      {
+        "model_date": "2022-08-02",
+        "object_id": "lamp_lav/202208/2330"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0030"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0030"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0130"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0130"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0230"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0230"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0330"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0330"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0430"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0430"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0530"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0530"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0630"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0630"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/0730"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/0730"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1330"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1330"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1430"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1430"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1530"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1530"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1630"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1630"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1730"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1730"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1830"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1830"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/1930"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/1930"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/2030"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/2030"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/2130"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/2130"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/2230"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/2230"
+      },
+      {
+        "model_date": "2023-04-09",
+        "object_id": "lamp_lav/202304/2330"
+      },
+      {
+        "model_date": "2023-04-12",
+        "object_id": "lamp_lav/202304/2330"
+      },
+      {
+        "model_date": "2023-05-21",
+        "object_id": "lamp_lav/202305/2130"
+      },
+      {
+        "model_date": "2023-05-21",
+        "object_id": "lamp_lav/202305/2230"
+      },
+      {
+        "model_date": "2023-05-21",
+        "object_id": "lamp_lav/202305/2330"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0130"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0030"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0230"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0330"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0430"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0530"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0630"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/0730"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1330"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1430"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1530"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1630"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1730"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1830"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/1930"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/2030"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/2130"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/2230"
+      },
+      {
+        "model_date": "2023-06-13",
+        "object_id": "lamp_lav/202306/2330"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0030"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0030"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0030"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0130"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0130"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0130"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0230"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0230"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0230"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0330"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0330"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0330"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0430"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0430"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0430"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0530"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0530"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0530"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0630"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0630"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0630"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0730"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0730"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0730"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0830"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0830"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0830"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/0930"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/0930"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/0930"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1030"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1030"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1030"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1130"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1130"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1130"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1230"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1230"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1230"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1330"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1330"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1330"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1430"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1430"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1430"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1530"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1530"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1530"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1630"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1630"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1630"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1730"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1730"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1730"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1830"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1830"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1830"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/1930"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/1930"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/1930"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/2030"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/2030"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/2030"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/2130"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/2130"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/2130"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/2230"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/2230"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/2230"
+      },
+      {
+        "model_date": "2024-11-08",
+        "object_id": "lamp_lav/202411/2230"
+      },
+      {
+        "model_date": "2024-11-04",
+        "object_id": "lamp_lav/202411/2330"
+      },
+      {
+        "model_date": "2024-11-05",
+        "object_id": "lamp_lav/202411/2330"
+      },
+      {
+        "model_date": "2024-11-06",
+        "object_id": "lamp_lav/202411/2330"
+      },
+      {
+        "model_date": "2024-11-08",
+        "object_id": "lamp_lav/202411/2330"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0030"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0030"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0030"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0130"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0130"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0130"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0230"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0230"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0230"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0330"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0330"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0330"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0430"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0430"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0430"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0530"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0530"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0530"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0630"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0630"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0630"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0730"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0730"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0730"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0830"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0830"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0830"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/0930"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/0930"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/0930"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1030"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1030"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1030"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1130"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1130"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1130"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1230"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1230"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1230"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1330"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1330"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1330"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1430"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1430"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1430"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1530"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1530"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1530"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1630"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1630"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1630"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1730"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1730"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1730"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1830"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1830"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1830"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/1930"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/1930"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/1930"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/2030"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/2030"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/2030"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/2130"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/2130"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/2130"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/2230"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/2230"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/2230"
+      },
+      {
+        "model_date": "2026-03-27",
+        "object_id": "lamp_lav/202603/2330"
+      },
+      {
+        "model_date": "2026-03-28",
+        "object_id": "lamp_lav/202603/2330"
+      },
+      {
+        "model_date": "2026-03-29",
+        "object_id": "lamp_lav/202603/2330"
+      }
+    ],
+    "model_date_count_sum": 69554,
+    "numeric_forecast_cell_count": 34776980,
+    "objects_with_temperature_missing_values": [
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202308/0230"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/0930"
+      },
+      {
+        "count": 2,
+        "object_id": "lamp_lav/202309/1530"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/1630"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/1730"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/2030"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/2330"
+      },
+      {
+        "count": 3,
+        "object_id": "lamp_lav/202410/2030"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202410/2230"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202502/2130"
+      },
+      {
+        "count": 4,
+        "object_id": "lamp_lav/202505/2030"
+      },
+      {
+        "count": 3,
+        "object_id": "lamp_lav/202602/2030"
+      }
+    ],
+    "objects_with_temperature_source_anomalies": [
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202308/0230"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/0930"
+      },
+      {
+        "count": 2,
+        "object_id": "lamp_lav/202309/1530"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/1630"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/1730"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/2030"
+      },
+      {
+        "count": 1,
+        "object_id": "lamp_lav/202309/2330"
+      }
+    ],
+    "source_bytes": 25317451620,
+    "standard_horizon_count": 25,
+    "station_run_count": 1391080,
+    "temperature_missing_value_count": 20,
+    "temperature_source_anomaly_count": 8,
+    "v2_extracted_bytes_from_active_ledger": 60198036
+  },
+  "files": {
+    "legacy_extracted": {
+      "bytes": 7191558,
+      "file_count": 311
+    },
+    "quarantine": {
+      "bytes": 112752465,
+      "file_count": 15
+    },
+    "source": {
+      "bytes": 25317451620,
+      "file_count": 2304
+    },
+    "temporary_parts": {
+      "file_count": 0,
+      "paths": []
+    },
+    "v2_extracted": {
+      "bytes": 60198036,
+      "file_count": 2304
+    }
+  },
+  "generated_at_utc": "2026-09-09T16:17:21Z",
+  "invariants": {
+    "active_acceptance_unambiguous": true,
+    "active_current_plan_count_matches": true,
+    "active_source_bytes_match_plan": true,
+    "no_temporary_parts": true,
+    "plan_binding_valid": true,
+    "source_file_count_matches_plan": true,
+    "strict_verifier_complete": true,
+    "v2_file_count_matches_plan": true
+  },
+  "ledger": {
+    "active_all_plan_count": 2304,
+    "active_current_plan_expected_count": 2304,
+    "active_download_retry_count": 0,
+    "active_event_counts": {
+      "accepted": 1993,
+      "reextracted_accepted": 311
+    },
+    "active_fresh_download_count": 1993,
+    "active_objects_with_retries": 0,
+    "active_parser_version_commit_counts": {
+      "1c45151244327282ba9604db4be2116563de83c3": 800,
+      "51c6c84e929a9e5cf5287581139028cf6bd89a49": 593,
+      "8b0b947ed93fd07019d6df3d83d295d4b0ca641d": 194,
+      "d79bab3611fa1eb5f52e13556eaaa89185f17247": 37,
+      "e39889e56c21a47267e13f822a8de77f499be69c": 1,
+      "ed210cf30d90314ae682ba8de8c969b1f8e5c34c": 679
+    },
+    "active_source_reused_without_download_count": 311,
+    "current_plan_event_counts": {
+      "accepted": 1993,
+      "interrupted": 12,
+      "partial_recovered": 7,
+      "post_download_validation_failed": 6,
+      "reextracted_accepted": 311,
+      "untracked_artifacts_quarantined": 1
+    },
+    "event_counts": {
+      "accepted": 2304,
+      "interrupted": 12,
+      "partial_recovered": 7,
+      "post_download_validation_failed": 7,
+      "reextracted_accepted": 311,
+      "untracked_artifacts_quarantined": 1
+    },
+    "path": "data/external/additional_forecast_collection_v1/lamp_lav/ledger.jsonl",
+    "row_count": 2642
+  },
+  "local_only": true,
+  "plan": {
+    "availability_certified": false,
+    "collection_scope": "full_hourly_source_surface",
+    "event_date_end": "2026-06-30",
+    "event_date_start": "2018-07-01",
+    "expected_source_bytes": 25317451620,
+    "object_count": 2304,
+    "path": "reports/research/additional_forecast_collection_v1/frozen_collection_plan_full_source.json",
+    "plan_sha256": "b1e939b5328046daebf505a59b059c209b633d2696b8a6df02eef5d81de1290f",
+    "serialized_file_sha256": "fb2923f52316be7bfc7b1c694f636ac65ce0780dbdcd4c9a85182e7a8045217e"
+  },
+  "program": {
+    "collector_path": "scripts/research/collect_additional_forecast_v1.py",
+    "collector_sha256": "842473331f9ff8e9e522bb960d966c13e4694432a62504893352e37b78503f9f",
+    "git_head": "1c45151244327282ba9604db4be2116563de83c3",
+    "path": "scripts/research/summarize_additional_forecast_collection_v1.py",
+    "sha256": "e56f4ceb64902ea0a1d10c8b1be94a98889c03d39dbbb1f494e7cafb6d1ba0c6"
+  },
+  "schema_version": 1,
+  "strict_verifier": {
+    "active_accepted_objects": 2304,
+    "complete": true,
+    "expected_objects": 2304,
+    "extracted_bytes": 60198036,
+    "invalid_objects": [],
+    "missing_objects": [],
+    "plan_binding_error": null,
+    "plan_binding_valid": true,
+    "source_bytes": 25317451620,
+    "temporary_part_files": []
+  },
+  "verdict": "PASS"
+}

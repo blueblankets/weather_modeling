@@ -5,11 +5,13 @@ Date: 2026-09-07
 ## Verdict
 
 The existing 480-object LAV plan is **superseded for project-wide collection**.
-It was intentionally narrowed to five UTC source hours around a 05:00
-station-local research slice. 05:00 local is not a canonical project decision
-point; it is a legacy/testing/experiment-specific slice. The already collected
-objects remain valid NOAA source bytes, but the five-cycle plan is not a valid
-general LAV source layer.
+It was intentionally narrowed to five UTC source hours around a 05:00-only
+station-local research slice. Treating that single time as the basis for source
+acquisition is a legacy/testing assumption. The checked-in current intraday
+panels instead cover a broader 05:00-through-19:00 local surface at 15-minute
+spacing, and source-cycle eligibility is resolved per decision downstream. The
+already collected objects remain valid NOAA source bytes, but the five-cycle
+plan is not a valid general LAV source layer.
 
 The corrected collection policy is to retain every hourly LAV source-cycle
 archive object for July 2018 through June 2026 (00:30Z through 23:30Z each
@@ -47,7 +49,8 @@ source-cycle pruning around 05:00.
 
 References elsewhere such as `local_minutes_since_0500`, 05:00 geographic
 source-readiness experiments, and V5/V6 model-specific grids are not evidence
-that 05:00 is a canonical project decision point.
+that **05:00 alone** should define or prune the project-wide source-acquisition
+layer.
 
 ## Corrected LAV source-cycle scope
 
@@ -67,10 +70,14 @@ Planned interval: 2018-07 through 2026-06 inclusive = 96 months.
 * At the historical standard 25 TMP horizons, expected temperature forecast
   values before genuine upstream gaps: **35,064,000**.
 
-Exact HTTP source bytes, extracted-byte estimate, and measured-runtime estimate
-must come from a fresh HEAD inventory of all 2,304 objects before the corrected
-plan is frozen. Object existence and identity must fail closed; no missing
-archive hour may be silently synthesized.
+A fresh HEAD inventory has now completed for all 2,304 corrected objects with
+**zero missing objects** and **25,317,451,620 exact compressed source bytes**.
+The corrected immutable plan is
+`reports/research/additional_forecast_collection_v1/frozen_collection_plan_full_source.json`,
+SHA-256
+`b1e939b5328046daebf505a59b059c209b633d2696b8a6df02eef5d81de1290f`.
+Object existence and identity remain fail-closed; no missing archive hour may be
+silently synthesized.
 
 ## Lineage and reuse
 
@@ -81,15 +88,17 @@ The old frozen plan remains immutable historical evidence:
 
 The 311 accepted objects already present under
 `data/external/additional_forecast_collection_v1/lamp_lav` are not invalidated
-by this scope correction. They may be reused under the superseding plan only
-after source URL/HTTP identity, local source size/SHA-256, extracted size/SHA-256,
-and corrected-plan membership are revalidated. The collector must record the
-supersession explicitly rather than pretending the old plan hash was the new
-plan hash.
+as **raw NOAA source evidence** by this scope correction. Their raw gzip bytes
+may be reused under the superseding plan only after source URL/HTTP identity,
+local source size/SHA-256, predecessor acceptance identity, and corrected-plan
+membership are revalidated. Their legacy extracted JSONL files are preserved as
+historical artifacts but do not count as corrected-plan completion: the current
+collector reparses verified raw bytes into schema-v2 `extracted_v2/` records and
+records an atomic `reextracted_accepted` supersession event rather than
+pretending the old plan hash or extraction contract was the new one.
 
 ## Governing rule
 
 Forecast source collection should preserve the reusable causal source surface;
 decision-time/as-of filtering belongs downstream unless an explicit, justified
 collection constraint says otherwise.
-

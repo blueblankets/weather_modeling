@@ -13,11 +13,15 @@ The canonical project catalog is the 20-station file
 `configs/intraday_data_foundation_v1_stations.txt`. The canonical full-history
 weather-label interval is 2018-07-01 through 2026-06-30.
 
-**Scope correction, 2026-09-07:** 05:00 station-local is a legacy/testing slice,
-not a canonical project decision point. The original five-hour LAV tranche below
-is preserved as historical reasoning only and is superseded for project-wide
-collection by the full hourly source surface documented in
-`DECISION_TIME_SCOPE_CORRECTION.md` and `CORRECTED_FROZEN_PLAN.md`.
+**Scope correction, 2026-09-07:** the old **05:00-only source-pruning premise**
+is a legacy/testing assumption, not the current project-wide collection
+contract. Current intraday panels materialize a broader local-time surface
+(05:00 through 19:00 at 15-minute spacing in the checked-in canonical panel
+configs), and exact as-of selection is performed downstream. The original
+five-hour LAV tranche below is preserved as historical reasoning only and is
+superseded for project-wide collection by the full hourly source surface
+documented in `DECISION_TIME_SCOPE_CORRECTION.md` and
+`CORRECTED_FROZEN_PLAN.md`.
 
 ## Decision
 

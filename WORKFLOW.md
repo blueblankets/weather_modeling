@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-09-06
+Last updated: 2026-09-09
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -53,6 +53,71 @@ Suggested commit prefixes:
 - `WIP:` recoverable checkpoint before work continues
 
 ## Current Checkpoint
+
+### 2026-09-09 — LAMP/LAV reusable full-source collection terminal validation
+
+- Status: **COMPLETE; TERMINAL VERIFICATION PASS**
+- Branch: `codex/additional-forecast-collector-v1`. Scope/parser/plan/migration
+  commits are `3d4ab9e`, `a5c77fc`, `ea2da1d`, `8b0b947`; bounded local
+  collection hardening is `51c6c84`; whole-model-date TMP gap handling is
+  `ed210cf`; bounded-worker hardening is `1c45151`.
+- Scope correction: the old 480-object LAV plan pruned source acquisition around
+  a 05:00-only local testing slice. That is not the current project-wide source
+  contract. Checked-in intraday panels span 05:00 through 19:00 local at
+  15-minute spacing, while causal source-cycle selection belongs downstream.
+  The corrected reusable LAV layer therefore keeps all 24 hourly `HH30Z`
+  archive objects for every project month.
+- Frozen plan:
+  `reports/research/additional_forecast_collection_v1/frozen_collection_plan_full_source.json`,
+  canonical unsigned-payload digest
+  `b1e939b5328046daebf505a59b059c209b633d2696b8a6df02eef5d81de1290f`
+  and serialized file SHA-256
+  `fb2923f52316be7bfc7b1c694f636ac65ce0780dbdcd4c9a85182e7a8045217e`;
+  96 months, 2,304 objects, all 24 hours, 25,317,451,620 exact source bytes,
+  and zero misses in the fresh 2,304-object HEAD inventory. The old
+  `00f258...` plan remains immutable superseded lineage.
+- Parser correction: the stopped `202309/0930` collection exposed one literal
+  fixed-width KLAS `177` TMP field at 2023-09-01 19Z. It is an isolated upstream
+  invalid numeric, not parser drift. Only that exact bound field is retained as
+  null with anomaly metadata; all other out-of-range TMP values still fail
+  closed. A real monthly smoke passes with 600 station-runs and exactly one
+  explicit null/anomaly.
+- Source-gap correction: `202103/1930` contains UTC rows but no TMP row for all
+  20 canonical stations on 2021-03-30. The committed `ed210cf` parser preserves
+  this only as a whole-model-date gap: that object has 600 represented
+  station-runs across 30 dates and `missing_model_dates=["2021-03-30"]`.
+  Partial/mixed station TMP-row loss still fails closed.
+- Reuse/migration: all 311 predecessor raw gzip acceptances revalidated against
+  the corrected frozen identity and local SHA. Legacy v1 extracts remain
+  immutable under `extracted/`; verified raw bytes are reparsed locally into
+  schema-v2 `extracted_v2/` and promoted by atomic `reextracted_accepted`
+  events, without source redownload.
+- Collector safety: normal local collection uses the config's bounded two
+  download workers with process-locked ledger reads/appends and fail-fast queue
+  cancellation. Hard-stop crash artifacts are quarantined and reacquired rather
+  than trusted. Deliberate interruption tests remain serial/deterministic.
+- Acceptance: 31 focused tests, py_compile, and diff checks pass; live current
+  guidance parses all 20 stations; exact KLAS historical smoke, partial resume,
+  idempotence, corruption recovery, 2018/2025 × 00/06/12/18Z endurance, and
+  zero-redownload predecessor migration all pass. Independent read-only reviews
+  found no migration or bounded-worker blocker. See
+  `reports/research/additional_forecast_collection_v1/COLLECTOR_ACCEPTANCE.md`.
+- Production root:
+  `data/external/additional_forecast_collection_v1/lamp_lav`. The corrected
+  terminal verifier reports all 2,304 active corrected-plan objects, no
+  missing/invalid objects, no live `.part` files, and valid plan/supersession
+  binding. The accepted corpus contains 25,317,451,620 source bytes and
+  60,198,036 schema-v2 extracted bytes across 1,391,080 represented
+  station-runs. Its 34,777,000 forecast cells contain 34,776,980 numeric TMP
+  values and 20 explicit upstream-missing values; 574 whole-model-date gaps
+  represent 11,480 intentionally absent station-runs. The ledger has one
+  unambiguous active acceptance per object: 1,993 `accepted` and 311
+  `reextracted_accepted` events.
+- Guardrail: archive `Last-Modified` is source identity metadata, not historical
+  first-publication proof; `availability_certified=false` remains explicit.
+- Next action: audit LAV decision-time availability and predeclare one compact
+  causal feature family before any outcome-aware model scoring. No gcloud, paid
+  cloud compute, or cloud upload is needed.
 
 ### 2026-09-06 — Independent research consultation brief
 

@@ -1,0 +1,48 @@
+{
+  "availability_certified": false,
+  "canonical_station_count": 20,
+  "canonical_stations_present": [
+    "KATL",
+    "KAUS",
+    "KBOS",
+    "KDCA",
+    "KDEN",
+    "KDFW",
+    "KHOU",
+    "KLAS",
+    "KLAX",
+    "KMDW",
+    "KMIA",
+    "KMSP",
+    "KMSY",
+    "KNYC",
+    "KOKC",
+    "KPHL",
+    "KPHX",
+    "KSAT",
+    "KSEA",
+    "KSFO"
+  ],
+  "capture_timestamp_utc": "2026-09-08T01:18:05Z",
+  "content_length": 4584622,
+  "discovered_filename": "lmp.t0030z.lavtxt.ascii",
+  "discovered_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/lmp/prod/lmp.20260908/lmp.t0030z.lavtxt.ascii",
+  "etag": "",
+  "http_status": 200,
+  "last_modified_utc": "2026-09-08T00:40:37Z",
+  "parser_version_commit": "8b0b947ed93fd07019d6df3d83d295d4b0ca641d",
+  "passed": true,
+  "payload_sha256": "f826d16467896b1e9050e62f03ee292e1fd064101fa8259e0c1bcda1d1d09f82",
+  "request_attempts": 3,
+  "sample_model_initializations": [
+    "2026-09-08T00:30:00Z"
+  ],
+  "sample_valid_time_range_utc": [
+    "2026-09-08T01:00:00Z",
+    "2026-09-09T01:00:00Z"
+  ],
+  "schema_version": 1,
+  "test": "current_live_source_smoke",
+  "unit": "degF",
+  "variable": "temperature_2m"
+}

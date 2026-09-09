@@ -1,0 +1,107 @@
+{
+  "availability_certified": false,
+  "availability_note": "Archive object metadata are identity evidence, not historical first-publication receipts. Preserve parsed model initialization, archive nominal time, valid time, and capture time separately; downstream causal selection requires an independently locked availability rule.",
+  "collection_scope": "full_hourly_source_surface",
+  "config_path": "configs/additional_forecast_collection_v1_lamp_lav_full_source.json",
+  "config_sha256": "b1a2e6f67825277c19dc214aa2ee7be3e2225cb100e25929acc1a0a5fd04d745",
+  "conservative_runtime_seconds": null,
+  "created_at_utc": "2026-09-08T01:15:50Z",
+  "decision_selection_policy": "perform exact local-decision/as-of selection downstream",
+  "estimated_download_seconds_at_measured_rate": null,
+  "estimated_extracted_bytes": null,
+  "event_date_end": "2026-06-30",
+  "event_date_start": "2018-07-01",
+  "expected_source_bytes": 11963827,
+  "inventory_head_attempts": 1,
+  "legacy_decision_focus_local": null,
+  "legacy_scope_correction": "05:00 local was a legacy/testing slice and is not a canonical project decision point",
+  "local_only": true,
+  "measured_throughput_assumption_bytes_per_second": null,
+  "object_count": 1,
+  "objects": [
+    {
+      "archive_hour_utc": 9,
+      "archive_nominal_minute": 30,
+      "inventory_captured_at_utc": "2026-09-08T01:15:50Z",
+      "object_id": "lamp_lav/202309/0930",
+      "source_content_length": 11963827,
+      "source_etag": "\"b68db3-606e401e493fe\"",
+      "source_filename": "lmp_lavtxt.202309.0930z.gz",
+      "source_http_status": 200,
+      "source_last_modified_utc": "2023-10-04T13:30:14Z",
+      "source_url": "https://lamp.mdl.nws.noaa.gov/lamp/Data/archives/lmp_lavtxt.202309.0930z.gz",
+      "year_month": "202309"
+    }
+  ],
+  "plan_id": "additional_forecast_collection_v1_lamp_lav_full_source",
+  "plan_sha256": "c1a6e969ef981f69033b71a89d6f189fa800aadd776c768977f8e924e2511ec5",
+  "resume_rules": {
+    "existing_invalid_or_partial_file": "move_to_append_only_quarantine_then_recover",
+    "overwrite_existing_files": false,
+    "plan_hash_mismatch": "fail_closed",
+    "source_identity_drift": "fail_closed",
+    "temporary_suffix": ".part",
+    "validate_size_and_sha256_before_skip": true
+  },
+  "schema_version": 1,
+  "source_archive_hours_utc": [
+    9
+  ],
+  "source_cycle_policy": "retain every available hourly HH30 archive object; do not preselect source cycles around a model-specific decision time",
+  "source_family": "noaa_lamp_lav",
+  "source_product": "gfs_lamp_station_alphanumeric_guidance",
+  "station_catalog_path": "configs/intraday_data_foundation_v1_stations.txt",
+  "station_catalog_sha256": "2776d218f2a38f320be170746d990ecb887164ae642495810290a806bf80417d",
+  "stations": [
+    "KATL",
+    "KAUS",
+    "KBOS",
+    "KDCA",
+    "KDEN",
+    "KDFW",
+    "KHOU",
+    "KLAS",
+    "KLAX",
+    "KMDW",
+    "KMIA",
+    "KMSP",
+    "KMSY",
+    "KNYC",
+    "KOKC",
+    "KPHL",
+    "KPHX",
+    "KSAT",
+    "KSEA",
+    "KSFO"
+  ],
+  "status": "BOUNDED_TEST_PLAN",
+  "supersedes_plan_sha256": [
+    "00f258a981e3e74676c0b6fb424823dfd71e96937bd51c5538b6224165b5c513"
+  ],
+  "variables": {
+    "TMP": {
+      "canonical_name": "temperature_2m",
+      "documented_missing_sentinels": [
+        "999"
+      ],
+      "expected_standard_horizon_count": 25,
+      "format_evidence_note": "NOAA MDL documents missing numerical LAMP forecast elements as 99 or 999. TMP is a three-column field, so 999 is the unambiguous missing sentinel; 99 remains a valid Fahrenheit temperature.",
+      "format_evidence_url": "https://vlab.noaa.gov/web/mdl/lamp-card-2.6.0",
+      "known_source_anomalies": [
+        {
+          "action": "preserve_as_null",
+          "classification": "upstream_invalid_numeric",
+          "evidence": "The archived fixed-width field is literally 177 at valid 19Z. Adjacent 08:30 and 10:30 cycles forecast 88F and 86F for 19Z, and all other canonical TMP fields in the 09:30 monthly object are within configured bounds. NOAA documents only 99/999 as missing numerical codes, so 177 is not decoded as a sentinel or temperature.",
+          "horizon_index": 9,
+          "model_initialization_utc": "2023-09-01T09:30:00Z",
+          "raw_token": "177",
+          "source_filename": "lmp_lavtxt.202309.0930z.gz",
+          "station": "KLAS"
+        }
+      ],
+      "maximum": 140.0,
+      "minimum": -80.0,
+      "unit": "degF"
+    }
+  }
+}

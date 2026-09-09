@@ -18,11 +18,11 @@
     "width_validation": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/validation.json","bytes":1212,"sha256":"cc2b26ccc512d6238c3e48b66940f625be935da20b31b9cd942169a583d1bff0"}
   },
   "implementation_freeze": {
-    "commit": "97a03f8a281fb50e32aa11c8c7293e18e98a9c17",
+    "commit": "d56dfa500a654702aa10fc45e37b83aa1b065087",
     "materializer": {"path":"scripts/research/build_intraday_temperature_trajectory_state_v1.py","bytes":31784,"sha256":"d411d4f8f99dbdba3b6a042b9afe087bb3cc555c254c758a94cf42a9defd1c3d"},
     "trainer": {"path":"scripts/research/train_intraday_temperature_trajectory_state_v1.py","bytes":51614,"sha256":"6bf372e57ebb7626fd18478863d93b44f1b229d1ea63929b1d8e59fc9d1efea5"},
     "validator": {"path":"scripts/research/validate_intraday_temperature_trajectory_state_v1.py","bytes":43683,"sha256":"3476082e060bb34e3ad6f72e2037f3ad156677e402f611b067e23c1b8242ad3c"},
-    "materializer_tests": {"path":"tests/test_intraday_temperature_trajectory_state_v1.py","bytes":9920,"sha256":"bc174f449ccbf6216922ec1602405758dfc75e18abf3c57ef695bfd19c232ea3"},
+    "materializer_tests": {"path":"tests/test_intraday_temperature_trajectory_state_v1.py","bytes":10279,"sha256":"3dd3e315e052c2783cbff2fd8de3d416b5fbf87acc1a411fa44f6a95f5cd6774"},
     "trainer_tests": {"path":"tests/test_train_intraday_temperature_trajectory_state_v1.py","bytes":3248,"sha256":"6bece91e8ccc27a41b5f4b087c441694d934e0b80583f4ccb522dc6ccfdbd117"}
   },
   "amendment_reason": "Two pre-score amendments were frozen before any candidate label-derived metric or model score was inspected. First, independent V5 audit required freezing C0 and fitting only an incremental trajectory correction so the experiment cannot win by re-estimating the existing 21 V5 coefficients; exact corrected C0 location/width configs, folds, predictions, manifests, and validations were hash-bound. Second, feature-availability audit found the exact newest selected HRRR run could not span the preceding 30-60 minute observation windows, making forecast-residual trend and heating features structurally 100% missing. The R feature formulas were not changed; reference-cycle selection was amended to the latest causally available HRRR run no newer than the corrected selected cycle that spans each feature-required window under the same parent staleness and interpolation limits. No labels, candidate model scores, or outcomes informed either amendment."

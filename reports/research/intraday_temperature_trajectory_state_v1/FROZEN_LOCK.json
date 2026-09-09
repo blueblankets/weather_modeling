@@ -18,10 +18,11 @@
     "width_validation": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/validation.json","bytes":1212,"sha256":"cc2b26ccc512d6238c3e48b66940f625be935da20b31b9cd942169a583d1bff0"}
   },
   "implementation_freeze": {
-    "commit": "5e95d0966958a27e0c4e624dc44b89b8fca04771",
+    "commit": "cb172a856108054fc5533c27665a84f95730d9cf",
     "materializer": {"path":"scripts/research/build_intraday_temperature_trajectory_state_v1.py","bytes":32657,"sha256":"06197fbe11dc9bd587a7a06b284b8f3e65ee2f6e20bb0bac494211c2df564a7e"},
-    "trainer": {"path":"scripts/research/train_intraday_temperature_trajectory_state_v1.py","bytes":51614,"sha256":"6bf372e57ebb7626fd18478863d93b44f1b229d1ea63929b1d8e59fc9d1efea5"},
-    "validator": {"path":"scripts/research/validate_intraday_temperature_trajectory_state_v1.py","bytes":43683,"sha256":"3476082e060bb34e3ad6f72e2037f3ad156677e402f611b067e23c1b8242ad3c"},
+    "trainer": {"path":"scripts/research/train_intraday_temperature_trajectory_state_v1.py","bytes":53978,"sha256":"aef5834eba2938c4b7733d77afda2b4fa36a8d4f197b4bd3dce95604fa485acc"},
+    "validator": {"path":"scripts/research/validate_intraday_temperature_trajectory_state_v1.py","bytes":45832,"sha256":"2a3d2299b2c2949b9b8cdc4f383a2220afda7200f8f72c1b93c739649fb123bb"},
+    "determinism_audit": {"path":"scripts/research/audit_intraday_temperature_trajectory_determinism_v1.py","bytes":2994,"sha256":"4332f22352543543dce619d4a5535fccaa37e27d43094ad5562ca8e96e27a589"},
     "materializer_tests": {"path":"tests/test_intraday_temperature_trajectory_state_v1.py","bytes":10279,"sha256":"3dd3e315e052c2783cbff2fd8de3d416b5fbf87acc1a411fa44f6a95f5cd6774"},
     "trainer_tests": {"path":"tests/test_train_intraday_temperature_trajectory_state_v1.py","bytes":3248,"sha256":"6bece91e8ccc27a41b5f4b087c441694d934e0b80583f4ccb522dc6ccfdbd117"}
   },

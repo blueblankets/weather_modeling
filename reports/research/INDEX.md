@@ -18,6 +18,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `intraday_settlement_running_lower_bound_v1/` | V5 held-out decisions and exact-payout subset | Raw running max invalid as hard floor; reconstructed candidates soft-feature only | branch `f6de1e2` |
 | `intraday_probability_residual_innovation_v2/` | exact 05:00, July-August 2026 | Universal HRRR residual not promoted; station diagnostics exploratory | branch `8b192fb` |
 | `intraday_settlement_window_alignment_v1/` | eight-station observation/forecast/label window semantics and corrected V5 reruns | Fixed-LST membership accepted; main V5 gates pass with small score changes; NBM and Innovation V2 remain source-limited | main |
+| `fixed_lst_innovation_v2_recovery_v1/` | exact-05 July–August 2026, all 393 frozen keys | All 32 exact GFS/GEFS records recovered; primary H inconclusive, G/HG rejected; do not promote | branch `codex/fixed-lst-innovation-v2-recovery` |
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 

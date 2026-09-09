@@ -53,8 +53,10 @@ yet.
   not establish a new predictive gain.
 - The corrected current-run Residual V1 result narrowly passes its old mechanical
   gate only on exposed retrospective dates. It is not promoted and still needs
-  fresh confirmation. Full Innovation V2 remains blocked by 32 missing source
-  records for one ledger row; corrected NBM remains a source-coverage NO-GO.
+  fresh confirmation. On `codex/fixed-lst-innovation-v2-recovery`, all 32 exact
+  Innovation V2 source records are recovered and the complete 393-row replay is
+  audited: primary H is inconclusive, while G and HG are rejected. Corrected NBM
+  remains a source-coverage NO-GO.
 
 ### Audited branch results pending integration
 
@@ -83,6 +85,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | `codex/settlement-running-lower-bound-audit-v1` | `f6de1e2` | audited; integrate negative result |
 | `codex/residual-innovation-fresh-confirmation-v2` | `8b192fb` | audited; do not promote universal exact-05 residual |
+| `codex/fixed-lst-innovation-v2-recovery` | `e7a7f61` | all 32 exact records recovered; complete 393-row primary H inconclusive, G/HG rejected |
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
@@ -102,8 +105,7 @@ merged into `main` as of this status date.
 
 ## Next dependency
 
-Recover the 32 source records needed for the complete Innovation V2 ledger,
-repair corrected-window NBM source coverage, obtain fresh Residual V1
+Repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
 The ASOS five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.

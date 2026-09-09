@@ -18,6 +18,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D008 | Additional forecast collection uses genuine archived, source-native operational runs with immutable identities. | Accepted policy | No paid Wethr dependency, Open-Meteo substitution, reanalysis substitution, or current-only endpoint masquerading as history. |
 | D009 | Immutable V6 full-history output is reused for downstream feature work. | Accepted | Rebuild derived layers when necessary; do not rerun the 96-month adapter merely because features/models change. |
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
+| D011 | Do not promote the frozen exact-05 Innovation V2 candidate. | Audited branch result 2026-09-09 | All 32 exact missing records were recovered and all 393 keys scored. Primary H is inconclusive at -0.000477 CRPS, CI [-0.001516, 0.000569]; G and HG are rejected. Dates are exposed and exact-05 scope does not generalize intraday. |
 
 ## Reversal procedure
 

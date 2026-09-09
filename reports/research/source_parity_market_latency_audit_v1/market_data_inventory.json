@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "verdict": "MARKET_TIMING_UNMEASURED",
+  "admissible_synchronized_lav_event_count": 0,
+  "predeclared_minimum_usable_events": 20,
+  "existing_sources": [
+    {
+      "path": "data/processed/merged_1min/*.csv",
+      "kind": "one_minute_weather_candles",
+      "admissible_for_market_lead": false,
+      "reason": "minute aggregation lacks event-level L2 sequence and source synchronization"
+    },
+    {
+      "path": "data/market_making/deep_orderbook_2026-07-06.json",
+      "kind": "isolated_weather_orderbook_snapshot",
+      "admissible_for_market_lead": false,
+      "reason": "isolated point snapshot; not synchronized to LAV receipt"
+    },
+    {
+      "path": "data/market_making/orderbook_snapshot_2026-07-06T03-56-43.610668+00-00.json",
+      "kind": "isolated_weather_orderbook_snapshot",
+      "admissible_for_market_lead": false,
+      "reason": "isolated point snapshot; no continuous sequence/trade reaction window"
+    },
+    {
+      "path": "data/market_making/orderbook_snapshots.csv",
+      "kind": "snapshot_table",
+      "admissible_for_market_lead": false,
+      "reason": "header only on audited base"
+    }
+  ],
+  "required_prospective_channels": [
+    "orderbook_delta",
+    "trade",
+    "ticker",
+    "market_lifecycle_v2"
+  ],
+  "required_ordering_fields": [
+    "local_receive_time_utc",
+    "monotonic_capture_time",
+    "capture_index",
+    "sid",
+    "seq",
+    "exchange_ts_ms_when_present"
+  ]
+}
+

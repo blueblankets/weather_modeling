@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "credentials_safely_available": false,
+  "authenticated_sample_performed": false,
+  "required_local_config": {
+    "username_env": "MADIS_USERNAME",
+    "password_file_env": "MADIS_PASSWORD_FILE"
+  },
+  "causal_backtest_admitted": false,
+  "public_priority": [
+    {
+      "product": "OMO / 1-minute ASOS",
+      "path_family": "LDAD/hfmetar/netCDF",
+      "restriction": "public_unrestricted",
+      "status": "RESEARCH_ONLY_PENDING_PARITY"
+    },
+    {
+      "product": "standard METAR",
+      "path_family": "point/metar/netcdf",
+      "restriction": "public_unrestricted",
+      "status": "RESEARCH_ONLY_PENDING_PARITY"
+    },
+    {
+      "product": "category-3 mesonet providers",
+      "path_family": "LDAD/mesonet/netCDF",
+      "restriction": "public_full_distribution_provider_specific",
+      "status": "RESEARCH_ONLY_PENDING_PARITY"
+    }
+  ],
+  "restricted": [
+    {
+      "class": "category-2_or_2star_mesonet",
+      "status": "RESEARCH_ONLY",
+      "written_permission_needed_for_intended_live_trading_use": true
+    },
+    {
+      "class": "category-4_mesonet",
+      "status": "REJECTED"
+    },
+    {
+      "class": "restricted_real_time_aircraft",
+      "status": "REJECTED_FOR_LIVE_TRADING",
+      "official_commercial_restriction": true
+    }
+  ],
+  "causal_archive_risks": [
+    "observation_time_is_not_first_receipt",
+    "surface_processing_runs_every_5_minutes",
+    "typical_mesonet_lag_8_to_45_minutes_or_longer",
+    "stage2_qc_average_8_minutes_after_receipt",
+    "full_qc_average_11_minutes_after_receipt",
+    "late_data_after_2_hours_enters_daily_recovery",
+    "recovery_can_add_rows_to_historical_observation_time_files"
+  ]
+}

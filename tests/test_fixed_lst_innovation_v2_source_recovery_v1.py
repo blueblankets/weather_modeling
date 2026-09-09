@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from scripts.research import recover_fixed_lst_innovation_v2_sources_v1 as recovery
+from scripts.research import rerun_settlement_window_residuals_v1 as rerun
 
 
 def test_authoritative_manifest_is_exactly_the_frozen_32_requests():
@@ -93,3 +94,9 @@ def test_manifest_refuses_31_of_32_records(tmp_path):
             [{}] * 31,
             {"commit": "test", "path": "script", "sha256": "0" * 64},
         )
+
+
+def test_complete_evaluation_refuses_any_missing_source_record():
+    rerun.require_complete_requests([], 29265)
+    with pytest.raises(AssertionError, match="29265/29265"):
+        rerun.require_complete_requests([{"request_key": "missing"}], 29265)

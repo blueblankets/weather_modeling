@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import importlib.util
 import json
 import sys
@@ -58,6 +59,26 @@ def write_rows(path, values):
 
 def key(row):
     return tuple(row[k] for k in ("station", "event_local_date", "decision_time_utc"))
+
+
+def cache_record_path(source_module, cache_root, request, request_key, recovery_root=None):
+    """Resolve a frozen cache row without modifying the historical cache."""
+    historical = source_module.cache_path(cache_root / request["kind"], request_key)
+    if historical.exists() or recovery_root is None:
+        return historical
+    digest = hashlib.sha256(request_key.encode("ascii")).hexdigest()
+    recovered = recovery_root / digest[:2] / f"{digest}.json.gz"
+    return recovered if recovered.exists() else historical
+
+
+def require_complete_requests(missing, expected_count):
+    if expected_count != 29265:
+        raise AssertionError(f"frozen request count changed: {expected_count}")
+    if missing:
+        raise AssertionError(
+            f"complete Innovation V2 rerun requires 29265/29265 records; "
+            f"missing {len(missing)}"
+        )
 
 
 def module(name):
@@ -247,12 +268,12 @@ def residual_v1():
     print(json.dumps(metrics["c1_minus_c0"]))
 
 
-def innovation_v2():
+def innovation_v2(output_dir=None, recovery_record_root=None, require_complete=False):
     from collections import Counter
     from scripts.research import build_intraday_probability_panel_v2 as panel
     from scripts.research.settlement_window import settlement_day_bounds
 
-    dest = REPORT / "innovation_v2"
+    dest = output_dir.resolve() if output_dir else REPORT / "innovation_v2"
     if (dest / "manifest.json").exists():
         previous = json.loads((dest / "manifest.json").read_bytes())
         assert previous["verdict"] == "BLOCKED_MISSING_LOCAL_FORECAST_HOURS", (
@@ -395,7 +416,13 @@ def innovation_v2():
     for request_number, (request_key, req) in enumerate(planned["requests"].items(), 1):
         if request_number % 5000 == 0:
             print("V2 forecast records verified", request_number, flush=True)
-        path = source.cache_path(cache_root / req["kind"], request_key)
+        path = cache_record_path(
+            source,
+            cache_root,
+            req,
+            request_key,
+            recovery_record_root.resolve() if recovery_record_root else None,
+        )
         if not path.exists():
             missing.append({"request_key": request_key, "kind": req["kind"]})
             continue
@@ -461,6 +488,8 @@ def innovation_v2():
             "rule": "original393keys retained; incomplete rows unscored; matched complete subset descriptive only, full evaluation NO_GO",
         },
     )
+    if require_complete:
+        require_complete_requests(missing, len(planned["requests"]))
     included = {key(r) for r in ledger if r["computed"]}
     folds = read(REPORT / "residual_v1/folds.json")
     models = {
@@ -575,5 +604,13 @@ def innovation_v2():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("experiment", choices=["residual_v1", "innovation_v2"])
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--recovery-record-root", type=Path)
+    parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
-    (residual_v1 if args.experiment == "residual_v1" else innovation_v2)()
+    if args.experiment == "residual_v1":
+        if args.output_dir or args.recovery_record_root or args.require_complete:
+            parser.error("recovery options apply only to innovation_v2")
+        residual_v1()
+    else:
+        innovation_v2(args.output_dir, args.recovery_record_root, args.require_complete)

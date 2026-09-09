@@ -49,8 +49,8 @@ def paired(values, a, b, seed):
     return result
 
 
-def main(arm):
-    dest = REPORT / arm
+def main(arm, output_dir=None):
+    dest = output_dir.resolve() if output_dir else REPORT / arm
     output = []
     if arm == "residual_v1":
         original_contract = read(
@@ -144,9 +144,16 @@ def main(arm):
     for r in output:
         for f in fields:
             r[f] = float(r[f])
+    complete_innovation = arm == "innovation_v2" and len(output) == 393
     results = {
         "verdict": "PASS_PROBABILITY_SCORE_AND_BOOTSTRAP_AUDIT",
-        "scope": "reused exposed dates; no fresh confirmation or promotion; innovation V2 full evaluation NO_GO with one missing source row",
+        "scope": (
+            "complete frozen 393-row corrected fixed-LST Innovation V2 evaluation; "
+            "reused exposed dates, no fresh confirmation or retuning"
+            if complete_innovation
+            else "reused exposed dates; no fresh confirmation or promotion; "
+            "innovation V2 full evaluation NO_GO with one missing source row"
+        ),
         "rows": len(output),
         "summary": mean_grouped(output, fields),
         "corrected_comparisons": {
@@ -176,4 +183,6 @@ def main(arm):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arm", choices=["residual_v1", "innovation_v2"])
-    main(parser.parse_args().arm)
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    main(args.arm, args.output_dir)

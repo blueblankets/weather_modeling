@@ -1,0 +1,1 @@
+{"fits":{"g":{"betas":[-0.04296323711244481],"rows":754},"h":{"betas":[0.01067959564988799],"rows":702},"hg":{"betas":[0.05036024837025285,-0.06057618908329964],"rows":702}},"historical_alignment_sha256":"9e218cf388e61bdf4df7eec29071f9b69b6026d6d70bdc7aaada59bc5dbdc4df","scope":"corrected historical OOF targets, no July-August fit"}

@@ -7,7 +7,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.research.rerun_settlement_window_residuals_v1 import (
+from scripts.research.rerun_settlement_window_residuals_v1 import (  # noqa: E402
     REPORT,
     SOURCE,
     rows,
@@ -17,7 +17,7 @@ from scripts.research.rerun_settlement_window_residuals_v1 import (
     comparison,
     INPUTS,
     v5,
-)  # noqa: E402
+)
 
 
 def mean_grouped(values, fields):

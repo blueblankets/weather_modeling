@@ -240,7 +240,7 @@ def residual_v1():
             "artifacts": {
                 p.name: {"sha256": v5.digest(p), "bytes": p.stat().st_size}
                 for p in dest.iterdir()
-                if p.is_file()
+                if p.is_file() and p.name != "manifest.json"
             },
         },
     )
@@ -253,7 +253,13 @@ def innovation_v2():
     from scripts.research.settlement_window import settlement_day_bounds
 
     dest = REPORT / "innovation_v2"
-    assert not (dest / "manifest.json").exists(), "completed replay exists"
+    if (dest / "manifest.json").exists():
+        previous = json.loads((dest / "manifest.json").read_bytes())
+        assert previous["verdict"] == "BLOCKED_MISSING_LOCAL_FORECAST_HOURS", (
+            "completed replay exists"
+        )
+        save(dest / "SOURCE_GAP_MANIFEST.json", previous)
+        bound(dest / "SOURCE_GAP_MANIFEST.json")
     cfg = read(SOURCE / "configs/intraday_probability_residual_innovation_v2.json")
     oldreport = SOURCE / cfg["report_root"]
     second = read(oldreport / "SECOND_STAGE_MODEL.json")
@@ -428,17 +434,34 @@ def innovation_v2():
             ),
         },
     )
-    if missing:
-        save(
-            dest / "manifest.json",
+    ledger = []
+    for old in old_surface:
+        state = by_key[key(old)]
+        required = [("hrrr", state["hrrr_cycle_utc"], h, "") for h in state["hrrr_future_hours"]]
+        required += [("gfs", state["gfs_cycle_utc"], h, "") for h in state["gfs_parent_hours"]]
+        required += [
+            ("gefs", state["gefs_cycle_utc"], h, m)
+            for h in state["gefs_future_hours"]
+            for m in ["c00", *[f"p{i:02d}" for i in range(1, 31)]]
+        ]
+        absent = [list(k) for k in required if k not in cache]
+        ledger.append(
             {
-                "verdict": "BLOCKED_MISSING_LOCAL_FORECAST_HOURS",
-                "missing_requests": missing,
-                "inputs": INPUTS,
-            },
+                **{f: old[f] for f in ("station", "event_local_date", "decision_time_utc")},
+                "computed": not absent,
+                "missing_requests": absent,
+            }
         )
-        print("V2 missing requests", len(missing), flush=True)
-        return
+    save(
+        dest / "ROW_LEDGER.json",
+        {
+            "universe_rows": len(old_surface),
+            "computed_rows": sum(r["computed"] for r in ledger),
+            "rows": ledger,
+            "rule": "original393keys retained; incomplete rows unscored; matched complete subset descriptive only, full evaluation NO_GO",
+        },
+    )
+    included = {key(r) for r in ledger if r["computed"]}
     folds = read(REPORT / "residual_v1/folds.json")
     models = {
         s: max([f for f in folds if f["station"] == s], key=lambda f: f["fold_id"])
@@ -446,6 +469,8 @@ def innovation_v2():
     }
     out = []
     for old in old_surface:
+        if key(old) not in included:
+            continue
         r = dict(old)
         state = by_key[key(old)]
         s = r["station"]
@@ -525,7 +550,11 @@ def innovation_v2():
     save(
         dest / "manifest.json",
         {
-            "verdict": "PASS_LOCAL_CORRECTED_FEATURE_REPLAY",
+            "verdict": "NO_GO_SOURCE_COVERAGE_PARTIAL_REPLAY"
+            if missing
+            else "PASS_LOCAL_CORRECTED_FEATURE_REPLAY",
+            "missing_requests": missing,
+            "full_evaluation_rows": len(old_surface),
             "rows": len(out),
             "inputs": INPUTS,
             "program_sha256": v5.digest(Path(__file__)),
@@ -536,7 +565,7 @@ def innovation_v2():
             "artifacts": {
                 p.name: {"sha256": v5.digest(p), "bytes": p.stat().st_size}
                 for p in dest.iterdir()
-                if p.is_file()
+                if p.is_file() and p.name != "manifest.json"
             },
         },
     )

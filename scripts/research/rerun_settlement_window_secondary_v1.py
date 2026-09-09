@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.research.rerun_settlement_window_residuals_v1 import (
+from scripts.research.rerun_settlement_window_residuals_v1 import (  # noqa: E402
     REPORT,
     SOURCE,
     read,
@@ -13,7 +13,7 @@ from scripts.research.rerun_settlement_window_residuals_v1 import (
     bound,
     v5,
     INPUTS,
-)  # noqa: E402
+)
 from scripts.research import evaluate_intraday_probability_model_v5_payout_sensitivity as payout  # noqa: E402
 from scripts.research import evaluate_intraday_probability_v5_vs_legacy_rolling_ridge as legacy  # noqa: E402
 

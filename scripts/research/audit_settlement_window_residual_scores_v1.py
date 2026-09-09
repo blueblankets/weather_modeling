@@ -9,7 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.research.rerun_settlement_window_residuals_v1 import (
+from scripts.research.rerun_settlement_window_residuals_v1 import (  # noqa: E402
     REPORT,
     SOURCE,
     read,
@@ -21,7 +21,7 @@ from scripts.research.rerun_settlement_window_residuals_v1 import (
     module,
     comparison,
     INPUTS,
-)  # noqa: E402
+)
 from scripts.research.compare_settlement_window_models_v1 import mean_grouped  # noqa: E402
 
 
@@ -98,12 +98,17 @@ def main(arm):
             )
         }
         manifest = read(dest / "manifest.json")
-        assert manifest["verdict"] == "PASS_LOCAL_CORRECTED_FEATURE_REPLAY"
+        assert manifest["verdict"] in {
+            "PASS_LOCAL_CORRECTED_FEATURE_REPLAY",
+            "NO_GO_SOURCE_COVERAGE_PARTIAL_REPLAY",
+        }
         corrected = rows(
             dest / "predictions.csv.gz", manifest["artifacts"]["predictions.csv.gz"]["sha256"]
         )
         oldmap = {key(r): r for r in originals}
-        assert set(oldmap) == {key(r) for r in corrected}
+        ledger = read(dest / "ROW_LEDGER.json")
+        assert set(oldmap) == {key(r) for r in ledger["rows"]}
+        assert {key(r) for r in corrected} == {key(r) for r in ledger["rows"] if r["computed"]}
         seed = 20260907
         arms = ["c0", "h", "g", "hg"]
         for r in corrected:
@@ -141,7 +146,7 @@ def main(arm):
             r[f] = float(r[f])
     results = {
         "verdict": "PASS_PROBABILITY_SCORE_AND_BOOTSTRAP_AUDIT",
-        "scope": "reused exposed dates; no fresh confirmation or promotion",
+        "scope": "reused exposed dates; no fresh confirmation or promotion; innovation V2 full evaluation NO_GO with one missing source row",
         "rows": len(output),
         "summary": mean_grouped(output, fields),
         "corrected_comparisons": {

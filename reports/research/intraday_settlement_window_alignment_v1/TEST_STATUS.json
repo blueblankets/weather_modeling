@@ -1,0 +1,45 @@
+{
+  "verdict": "PREEXISTING_FROZEN_FIXTURE_HASH_MISMATCH_REPRODUCED_AT_BASE",
+  "base_commit": "9001c3accdb3a83b9beff04f779f7f88e0caf635",
+  "base_builder_sha256": "0d83b651dbcf059c5c31b682eb54d4c4fb8ad39bad50b49122a17e171d7b3f9a",
+  "identical_base_and_repaired_errors": [
+    "source byte mismatch for forecast_records.csv.gz: panel input hash 438c5f3493f627971c7c500c18c5c0f2fa132b425989ae1586d2dd0c4c49f555 != accepted V5 evidence hash 44358013d595789640cc02cd5e5359182f77c139cf40c071478f3aee2b7ad951",
+    "source byte mismatch for observation_records.csv.gz: panel input hash 53aa1f1818d64c3f6a3032f8e168c53d4275bdb789ef7a8c24d1319ebb8aa7e3 != accepted V5 evidence hash 1fd69d17b831afa5edabd84ebb47a2e9f67771f83248dc7e4cdf3aecd34b1b9d"
+  ],
+  "focused_panel_model_suite": {
+    "passed": 43,
+    "failed": 0
+  },
+  "broader_panel_model_causal_NBM_suite": {
+    "passed": 75,
+    "failed": 1,
+    "failed_test": "tests/test_intraday_probability_panel_causal_v1.py::test_real_build_deterministic_and_validator_pass"
+  },
+  "after_copying_local_fixture_causal_suite": {
+    "passed": 10,
+    "failed": 1
+  },
+  "test_not_disabled": true,
+  "frozen_pins_not_relaxed": true,
+  "ruff": {
+    "exit_code": 0,
+    "files": [
+      "scripts/research/audit_intraday_settlement_window_alignment_v1.py",
+      "scripts/research/audit_settlement_window_residual_scores_v1.py",
+      "scripts/research/build_intraday_probability_panel_causal_v1.py",
+      "scripts/research/build_intraday_probability_panel_v2.py",
+      "scripts/research/compare_settlement_window_models_v1.py",
+      "scripts/research/rebuild_settlement_window_panels_v1.py",
+      "scripts/research/rerun_settlement_window_nbm_v1.py",
+      "scripts/research/rerun_settlement_window_residuals_v1.py",
+      "scripts/research/rerun_settlement_window_secondary_v1.py",
+      "scripts/research/rerun_settlement_window_v4_v1.py",
+      "scripts/research/rerun_settlement_window_v5_v1.py",
+      "scripts/research/settlement_window.py",
+      "scripts/research/validate_intraday_probability_panel_v2.py",
+      "scripts/research/verify_settlement_window_diagnostic_v1.py",
+      "tests/test_settlement_window_alignment_v1.py"
+    ],
+    "output": "All checks passed!\n"
+  }
+}

@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-09-06
+Last updated: 2026-09-08
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -54,6 +54,28 @@ Suggested commit prefixes:
 
 ## Current Checkpoint
 
+### 2026-09-08 — Fixed-LST settlement-window repair audited
+
+- Corrected eight-station V5 panels and location/width models are complete under
+  `reports/research/intraday_settlement_window_alignment_v1/`. Read its `REPORT.md`,
+  `HANDOFF.md`, `CONSUMERS.md` and exact corrected `corrected_panels/INDEX.json`.
+- 21,749 decision states / 65,247 threshold rows / 954 station-dates change.
+  Cycles, availability gates, decision clocks and labels are invariant.
+- Overall V5 CRPS changes only slightly (0.986718 → 0.985851); its existing gate
+  and the conditional-width gate survive. V1 residual's old gate narrowly flips
+  on reused dates; this is not new confirmation. V4 QC, payout and legacy
+  comparisons are replayed and documented.
+- Full NBM remains coverage NO-GO. Innovation V2 has 392 computable original
+  rows and one missing source slice (KDEN July 16); its matched HRRR innovation
+  result remains inconclusive and the full 393-row evaluation remains NO-GO.
+- Validation: 43 focused tests passed; broader suite 75 passed / 1 preexisting
+  frozen-fixture hash failure, independently reproduced at the original base.
+- Next action is recovery of exact missing source evidence in a new version,
+  followed by unchanged-protocol full reruns. Keep the five-minute ASOS operator,
+  availability assumptions and revision semantics separate. No raw V6 rebuild.
+- Work is isolated on `codex/settlement-window-alignment-v1`; original dirty
+  checkout and old frozen artifacts are preserved. No merge to main.
+
 ### 2026-09-06 — Independent research consultation brief
 
 - Status: **BRIEF READY; EXTERNAL RESEARCH PENDING**
@@ -71,7 +93,7 @@ Suggested commit prefixes:
 
 ### Repository
 
-- Branch: `main`
+- Branch in this isolated worktree: `codex/settlement-window-alignment-v1`
 - Remote: `origin` -> `blueblankets/kalshi_weather_agent_loops`
 - Baseline before this document: `b378f0a`
 - Adapter v6, full-history launch engineering, source-remediation tooling, the

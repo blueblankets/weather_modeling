@@ -19,3 +19,17 @@ reports/research/intraday_settlement_window_alignment_v1/summary.json text eol=c
 
 # This recovered cloud program is byte-locked to its historical CRLF hash.
 scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py text eol=crlf whitespace=-blank-at-eol,-blank-at-eof
+
+# Reproduce byte-pinned Windows replay programs on checkout.
+scripts/research/audit_settlement_window_residual_scores_v1.py text eol=crlf
+scripts/research/compare_settlement_window_models_v1.py text eol=crlf
+scripts/research/rerun_settlement_window_residuals_v1.py text eol=crlf
+scripts/research/rerun_settlement_window_secondary_v1.py text eol=crlf
+scripts/research/rerun_settlement_window_v4_v1.py text eol=crlf
+scripts/research/rerun_settlement_window_v5_v1.py text eol=crlf
+
+# Preserve the exact audited mixed-newline protocol bytes.
+reports/research/intraday_settlement_window_alignment_v1/DOWNSTREAM_RERUN_CONTRACT.md -text whitespace=cr-at-eol
+reports/research/intraday_settlement_window_alignment_v1/innovation_v2/AVAILABLE_SOURCE_DIAGNOSTIC_RULE.md -text whitespace=cr-at-eol
+
+.gitattributes text eol=lf

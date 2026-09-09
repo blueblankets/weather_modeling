@@ -18,7 +18,9 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `intraday_settlement_running_lower_bound_v1/` | V5 held-out decisions and exact-payout subset | Raw running max invalid as hard floor; reconstructed candidates soft-feature only | branch `f6de1e2` |
 | `intraday_probability_residual_innovation_v2/` | exact 05:00, July-August 2026 | Universal HRRR residual not promoted; station diagnostics exploratory | branch `8b192fb` |
 | `intraday_settlement_window_alignment_v1/` | eight-station observation/forecast/label window semantics and corrected V5 reruns | Fixed-LST membership accepted; main V5 gates pass with small score changes; NBM and Innovation V2 remain source-limited | main |
-| `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
+| `additional_forecast_collection_v1/` | NOAA GFS LAMP/LAV archived source layer | Complete and terminally validated at 2,304/2,304 objects; historical receipt timing uncertified | branch lineage through `92973ba` |
+| `lav_native_feature_integration_v1/` | corrected V5 plus four frozen LAV fields; eight stations, 44,367 held-out decisions | Availability-assumed incremental screen passes by 3.068% CRPS; advance unchanged to fresh confirmation only after timing resolution | branch audit `e5aa14c` |
+| `source_parity_market_latency_audit_v1/` | LAV live/archive parity, first receipt, and market reaction | Parity evidence incomplete; historical timing uncertified; market timing unmeasured | branch committed evidence `0794992`; prospective trace continues |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 
 ## Index update rule

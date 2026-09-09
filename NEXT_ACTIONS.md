@@ -10,25 +10,32 @@ in research reports and the archive.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 1 | LAV source parity and timing | `codex/source-parity-market-latency-audit-v1` | genuinely first-seen receipts, same-record live/archive parity and revision evidence, plus synchronized market timing when tradability is evaluated |
 
 ## Dependency-ordered queue
 
-1. **Recover the 32 missing Innovation V2 source records.**
-   Recover genuine source-bound GFS plus all 31 GEFS-member records for the
-   KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all
-   393 original keys under the already-fixed method. Do not retune against the
-   exposed July-August dates or reduce the full ledger to the 392-row diagnostic.
+The broader report-aware settlement-state source audit remains the highest
+project research direction and may proceed in parallel. The ordering below
+governs the additional-forecast/LAV dependency chain and the existing corrected
+weather experiments.
 
-2. **Repair NBM corrected-window source coverage.**
+1. **Resolve the LAV source-timing contract.**
+   Continue the frozen prospective first-seen/live-archive parity protocol. Do
+   not call the +30-minute experiment rule certified or conservative. Keep model
+   initialization, complete feature readiness, archive metadata, retrieval,
+   third-party ingestion, and Kalshi reaction as separate clocks.
+
+2. **Predeclare genuinely untouched LAV confirmation.**
+   Only after the source-timing rule is usable, freeze a new temporal or
+   geographic test of the unchanged four-field family. Keep station-date as the
+   independent event unit and retain contiguous source outages as an explicit
+   missingness stress test. Do not select stations, months, or decision times
+   from the exposed screen.
+
+3. **Repair NBM corrected-window source coverage.**
    Collect or recover the missing fixed-LST valid hours in a new version while
    retaining all source-certificate gates. The current 43-date / nine-ridge-row
    result is a source-coverage NO-GO and cannot support promotion.
-
-3. **Finish collector acceptance before bulk collection.**
-   The LAV adapter and frozen local plan exist, but no bulk run is authorized by
-   code completion alone. Require real-source overnight-readiness evidence and a
-   measured estimate. Obtain explicit approval before new Google Cloud spending.
 
 4. **Obtain fresh Residual V1 confirmation.**
    Predeclare an untouched temporal or geographic confirmation set for the
@@ -40,9 +47,10 @@ in research reports and the archive.
    and payout revision semantics before certifying any hard lower bound or exact
    settlement label.
 
-6. **Complete the selected additional-forecast tranche.**
-   Preserve official source identities and gaps. Add new model families to the
-   modeling table only after source and causal-availability gates pass.
+6. **Integrate completed isolated evidence.**
+   Lead-review and merge the complete 393-row Innovation V2 recovery branch and
+   this LAV evidence branch without treating either exposed result as fresh
+   confirmation.
 
 7. **Predeclare station-aware modeling.**
    Test partial pooling and station-by-source behavior without post-hoc feature
@@ -66,6 +74,11 @@ in research reports and the archive.
 - Do not adopt NBM globally or at KDEN from the exposed development result.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
+- Do not restart the complete 2,304-object LAV collector or rerun the exposed
+  LAV screen to tune its family.
+- Do not call an assumed LAV availability lag historical receipt certification.
+- Do not bundle NAM, MOS, NBM, or another forecast family into the scored LAV
+  experiment; predeclare and evaluate one family at a time.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result
   as a complete corrected-window experiment.
 - Do not rerun immutable V6 full history for ordinary feature additions.

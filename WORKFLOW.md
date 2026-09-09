@@ -29,13 +29,13 @@ weather-feature fitting unless a separately declared market model is being built
 
 | Stage | Purpose | Current gate |
 |---|---|---|
-| 0. Source inventory | Identify exact products, versions, coverage, licenses, and availability semantics | Existing core families inventoried; additional LAV/MOS work active |
-| 1. Immutable bronze | Capture exact source bytes/byte ranges and identities with explicit gaps | Core evidence substantially recovered; source-specific gaps remain explicit |
+| 0. Source inventory | Identify exact products, versions, coverage, licenses, and availability semantics | LAV inventoried and collected; MOS remains access-blocked and other families stay one-at-a-time |
+| 1. Immutable bronze | Capture exact source bytes/byte ranges and identities with explicit gaps | LAV is complete at 2,304/2,304 objects; core source-specific gaps remain explicit |
 | 2. Point-in-time adapter | Normalize forecasts while preserving cycle, valid time, availability, source, and output identity | V6 full history complete for 2018-07 through 2026-06 |
 | 3. Settlement contract | Define station-specific settlement source, climate day, operator, rounding, QC, and revision semantics | Fixed-LST day membership accepted; measurement-operator and revision gaps remain |
 | 4. Causal intraday panel | Join only information available at each decision and aggregate over the correct settlement window | Corrected eight-station V5 panels validated; use the versioned corrected index |
 | 5. Weather comparator | Fit/calibrate a compact weather-only distribution under walk-forward isolation | V5 is retrospective comparator only |
-| 6. Incremental information | Test forecast diversity, ensemble shape, residual evolution, spatial context, and station-aware effects | NBM global gate failed; exact-05 residual not promoted; additional sources active |
+| 6. Incremental information | Test forecast diversity, ensemble shape, residual evolution, spatial context, and station-aware effects | Availability-assumed LAV passes its frozen incremental screen and advances unchanged to fresh confirmation only; NBM global gate failed and exact-05 residual is not promoted |
 | 7. Locked weather evaluation | Score complete distributions on untouched station-date blocks and exact/qualified targets | Not production-complete |
 | 8. Market benchmark | Compare frozen probabilities with historical Kalshi distributions and executable quotes | Deferred until weather/settlement freeze |
 | 9. Prospective execution | Validate latency, orders, fills, fees, markouts, and risk with no historical fill assumptions | Not started for this candidate |
@@ -67,13 +67,21 @@ Every source family must have:
 
 - exact model/product/version;
 - cycle and valid-time semantics;
-- publication or conservative availability rule;
+- publication or explicitly justified availability rule;
 - immutable URL/object identity and content hash;
 - station/grid extraction identity;
 - explicit missing-cycle ledger;
 - parser/output version and deterministic output identity;
 - live production-shaped smoke evidence before an overnight/full run;
 - crash-safe resume, corruption rejection, and idempotent rerun behavior.
+
+For forecast availability, preserve model initialization, first product
+publication/receipt, completion of all horizons required by the feature,
+archive timestamp, collector retrieval, third-party ingestion, and market
+reaction as separate clocks. An assumed delay may support an explicitly
+conditioned weather screen with predeclared sensitivities, but it does not
+satisfy historical receipt certification. A gain surviving multiple assumed
+delays is robustness evidence, not timing or tradability proof.
 
 Unavailable historical forecasts remain missing. Do not fill them with
 reanalysis, later forecasts, reconstructed APIs, or another model version.
@@ -127,6 +135,9 @@ be a lower bound under the same settlement operator and permitted revisions.
 - Calibration, tail behavior, missingness, and failure cases are assessed.
 - Evaluation exposure is recorded; promotion uses untouched confirmation.
 - Independent validation reproduces the score and gate from frozen predictions.
+- A family with uncertified historical receipt timing may advance only to an
+  unchanged fresh-confirmation test after its timing contract is resolved; it
+  may not be called adopted or deployment-grade from the assumed-timing screen.
 
 ## Market and execution gate
 

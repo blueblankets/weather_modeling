@@ -21,7 +21,7 @@ yet.
 
 | Layer | Current state |
 |---|---|
-| Raw/native forecasts | GFS, GEFS, HRRR, HRRR supplemental, RAP, and NBM evidence exist at differing coverage levels. Gaps remain explicit. |
+| Raw/native forecasts | GFS, GEFS, HRRR, HRRR supplemental, RAP, NBM, and LAV evidence exist at differing coverage levels. LAV is complete at 2,304/2,304 archived objects; gaps remain explicit. |
 | Canonical forecast adapter | V6 completed and independently verified 96 months from 2018-07 through 2026-06. Reuse it; do not regenerate it for ordinary feature work. |
 | Local cloud mirror | 201,745 canonical non-script objects; 13,686,309,628 bytes (12.75 GiB). |
 | Observations and labels | Settlement-day membership is fixed Local Standard Time. ACIS remains a proxy; exact measurement-operator and revision semantics remain unresolved. |
@@ -53,8 +53,12 @@ yet.
   not establish a new predictive gain.
 - The corrected current-run Residual V1 result narrowly passes its old mechanical
   gate only on exposed retrospective dates. It is not promoted and still needs
-  fresh confirmation. Full Innovation V2 remains blocked by 32 missing source
-  records for one ledger row; corrected NBM remains a source-coverage NO-GO.
+  fresh confirmation. The integrated baseline still records the old Innovation
+  V2 source gap, but an isolated recovery branch has since restored the 32
+  records and completed all 393 rows. Corrected NBM remains a source-coverage
+  NO-GO.
+- NOAA GFS LAMP/LAV collection is terminally complete and integrity-validated at
+  2,304/2,304 source objects. Historical first-receipt timing is not certified.
 
 ### Audited branch results pending integration
 
@@ -67,15 +71,22 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- `codex/lav-feature-integration-v1` at audit commit `e5aa14c`:
+  corrected V5 plus the frozen four-field LAV family improves equal-station/
+  equal-date CRPS by `0.0302455°F` (3.068%), with 95% interval
+  `[-0.0392176, -0.0212559]` and point improvement at all eight stations. The
+  result is availability-assumed and outcome-exposed; advance the unchanged
+  family to genuinely fresh confirmation only after its timing contract is
+  resolved.
 
-These conclusions are valid only for their frozen scopes. Neither branch is
-merged into `main` as of this status date.
+These conclusions are valid only for their frozen scopes. The listed audit
+branches are not merged into `main` as of this status date.
 
 ## Active work
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
-| Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
+| LAV source timing / market-latency resolution | `codex/source-parity-market-latency-audit-v1` at committed `0794992` | **EVIDENCE INCOMPLETE** — live/archive overlap, uncensored first receipts, and synchronized market reaction remain unmeasured |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -86,6 +97,8 @@ merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
+| `codex/fixed-lst-innovation-v2-recovery` | `1a01013` | all 32 missing records recovered and complete 393-row rerun audited; H inconclusive, G/HG rejected |
+| `codex/lav-feature-integration-v1` | `e5aa14c` audit checkpoint | frozen weather-value screen passes; merge evidence, then resolve timing and obtain fresh confirmation |
 
 ## Important limitations
 
@@ -102,8 +115,7 @@ merged into `main` as of this status date.
 
 ## Next dependency
 
-Recover the 32 source records needed for the complete Innovation V2 ledger,
-repair corrected-window NBM source coverage, obtain fresh Residual V1
-confirmation, and finish the additional-forecast collector acceptance tests.
-The ASOS five-minute operator limitation remains a separate settlement gate. See
-`NEXT_ACTIONS.md`.
+Resolve the LAV source-timing contract, then predeclare genuinely untouched LAV
+confirmation without changing the four-field family. Corrected-window NBM
+source coverage, fresh Residual V1 confirmation, and the ASOS five-minute
+operator limitation remain separate dependencies. See `NEXT_ACTIONS.md`.

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "experiment_id": "intraday_temperature_trajectory_state_v1",
+  "status": "FROZEN_BEFORE_FEATURE_SCORE_INSPECTION_OR_MODEL_SCORING",
+  "git_parent": "412e4e8d4c0a1ffa318c352020c6af1b71c7495f",
+  "corrected_worktree": "../.settlement-window-alignment",
+  "source_data_root": "..",
+  "corrected_panel_index": {
+    "path": "reports/research/intraday_settlement_window_alignment_v1/corrected_panels/INDEX.json",
+    "sha256": "c4cf423c73a67d3cb27277984a06a185ab091545da7beb9ce1c5a0c6b5126182"
+  },
+  "corrected_location_config": "reports/research/intraday_settlement_window_alignment_v1/model_configs/location.json",
+  "corrected_width_config": "reports/research/intraday_settlement_window_alignment_v1/model_configs/width.json",
+  "corrected_location_predictions": {
+    "path": "reports/research/intraday_settlement_window_alignment_v1/v5_location/predictions.csv.gz",
+    "sha256": "a0e5e848edac84920aac91ffd8a0ebe2ac0fefa3741d0e44bca95e61a62ebb77"
+  },
+  "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+  "date_start": "2025-09-01",
+  "date_end": "2026-06-29",
+  "decision_grid": {"local_start": "05:00", "local_end": "19:00", "step_minutes": 15, "count": 57},
+  "event_driven_materializer": true,
+  "settlement_window": {
+    "rules_path": "configs/intraday_settlement_window_rules_v1.json",
+    "rules_sha256": "0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb"
+  },
+  "observation_qc": {
+    "policy_path": "configs/intraday_observation_feature_qc_v1.json",
+    "policy_sha256": "d0361fd4e529a56b317b27ef576415c800d691ca997ef268b0d14a98302e35fb",
+    "rolling5_min_observations": 4,
+    "rolling5_min_span_minutes": 3.0,
+    "mean15_min_endpoints": 5,
+    "mean15_min_span_minutes": 10.0,
+    "trend30_min_endpoints": 8,
+    "trend30_min_span_minutes": 20.0,
+    "window60_min_endpoints": 12,
+    "window60_min_span_minutes": 45.0,
+    "reversal_min_change_f": 0.5,
+    "peak_band_f": 1.0,
+    "heating_start_target_minutes": 60.0,
+    "heating_start_tolerance_minutes": 5.0
+  },
+  "forecast_relative": {
+    "model": "hrrr",
+    "selection": "exact_corrected_panel_selected_cycle",
+    "interpolation": "linear_between_same_selected_run_hourly_valid_times",
+    "maximum_bracket_distance_minutes": 60.0
+  },
+  "trajectory_features": [
+    "rolling5_temp_f",
+    "rolling5_minus_mean15_f",
+    "mean15_minus_mean60_f",
+    "robust_trend_30m_f_per_hr",
+    "trend_acceleration_f_per_hr",
+    "rolling5_range_60m_f",
+    "rolling5_robust_volatility_60m_f",
+    "drawdown_from_recent_peak_f",
+    "minutes_since_recent_peak",
+    "recent_peak_persistence_minutes",
+    "trajectory_reversal_count_60m"
+  ],
+  "forecast_relative_features": [
+    "current_forecast_residual_f",
+    "forecast_residual_trend_30m_f_per_hr",
+    "observed_minus_forecast_heating_60m_f"
+  ],
+  "control_features": [
+    "newest_observation_age_minutes",
+    "rolling5_observation_count",
+    "rolling5_effective_span_minutes",
+    "rolling5_endpoint_count_15m",
+    "rolling5_endpoint_span_15m",
+    "rolling5_endpoint_count_30m",
+    "rolling5_endpoint_span_30m",
+    "rolling5_endpoint_count_60m",
+    "rolling5_endpoint_span_60m",
+    "is_missing_trajectory_family",
+    "is_missing_forecast_relative_family"
+  ],
+  "arms": {
+    "C0": {"extra": []},
+    "T": {"extra_family": ["trajectory_features", "control_features"]},
+    "R": {"extra_family": ["forecast_relative_features", "control_features"]},
+    "TR": {"extra_family": ["trajectory_features", "forecast_relative_features", "control_features"], "decisive": true}
+  },
+  "model": {
+    "family": "station_specific_date_weighted_ridge",
+    "ridge_alphas": [0.1, 1.0, 10.0, 100.0, 1000.0],
+    "missing": "training_fold_median_imputation_with_explicit_family_indicators",
+    "scaling": "training_fold_weighted_mean_population_sd",
+    "residual_correction_clip_f": 8.0,
+    "threshold_grid": {"start_f": 40, "end_f": 110, "step_f": 1},
+    "walk_forward": {"initial_train_dates": 120, "calibration_dates": 30, "label_embargo_dates": 2, "test_dates_per_fold": 30},
+    "fixed_width_selection": "same_outer_calibration_grid_as_corrected_v5",
+    "conditional_width": {
+      "status": "secondary_diagnostic",
+      "training_centers": "leave_one_event_date_out_within_outer_training_partition",
+      "width_features": ["decision_progress_fraction", "remaining_headroom_f", "gefs_std_max_f", "model_disagreement_std_f", "source_missing_count", "abs_arm_residual_correction_f"],
+      "ridge_alphas": [0.01, 0.1, 1.0, 10.0],
+      "multiplier_grid": {"start": 0.5, "end": 2.0, "step": 0.05},
+      "minimum_scale_f": 0.75,
+      "maximum_scale_f": 12.0
+    }
+  },
+  "evaluation": {
+    "primary": "TR_minus_C0_equal_station_equal_station_date_fixed_width_CRPS",
+    "bootstrap": {"resamples": 10000, "seed": 20260909, "unit": "event_date_stratified_by_station"},
+    "advance_gate": {
+      "difference_negative": true,
+      "ci_upper_below_zero": true,
+      "minimum_absolute_crps_improvement_f": 0.01,
+      "minimum_station_point_improvements": 5,
+      "maximum_station_point_degradation_crps_f": 0.02,
+      "maximum_center_mae_worsening_f": 0.01,
+      "maximum_coverage_error_worsening_probability": 0.01,
+      "minimum_overall_trajectory_coverage": 0.80,
+      "all_causal_lineage_identity_gates_pass": true
+    }
+  },
+  "outputs": {
+    "feature_data_root": "data/processed/intraday_temperature_trajectory_state_v1",
+    "report_root": "reports/research/intraday_temperature_trajectory_state_v1"
+  },
+  "guardrails": {
+    "no_lav": true,
+    "no_market_prices_payouts_or_trades": true,
+    "no_future_observations": true,
+    "rolling5_is_soft_feature_not_settlement_floor": true,
+    "exposed_retrospective_evidence_only": true,
+    "no_post_score_retuning": true
+  }
+}

@@ -71,6 +71,7 @@ def main() -> int:
         "verdict": "PASS" if not mismatches else "FAIL",
         "artifact_count": len(actual),
         "mismatches": mismatches,
+        "validated_artifacts": actual,
         "baseline_sha256": digest(BASELINE),
         "program_sha256": digest(Path(__file__)),
     }

@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = ROOT / "configs/intraday_temperature_trajectory_state_v1.json"
 LOCK_PATH = ROOT / "reports/research/intraday_temperature_trajectory_state_v1/FROZEN_LOCK.json"
 REPORT_ROOT = ROOT / "reports/research/intraday_temperature_trajectory_state_v1"
+DETERMINISM_BASELINE = REPORT_ROOT / "DETERMINISM_BASELINE.json"
+DETERMINISM_VALIDATION = REPORT_ROOT / "DETERMINISM_VALIDATION.json"
+DETERMINISM_PROGRAM = ROOT / "scripts/research/audit_intraday_temperature_trajectory_determinism_v1.py"
 V5_PROGRAM = ROOT / "scripts/research/train_intraday_probability_model_v5_operator_residual.py"
 WIDTH_PROGRAM = ROOT / "scripts/research/train_intraday_probability_model_v5_conditional_width.py"
 TRAINER_PROGRAM = ROOT / "scripts/research/train_intraday_temperature_trajectory_state_v1.py"
@@ -468,6 +471,40 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
     )
     if not deterministic_feature_contracts:
         raise TrajectoryValidationError("feature deterministic-gzip contract failed")
+    determinism_contract = lock["implementation_freeze"].get("determinism_audit")
+    if determinism_contract is None:
+        raise TrajectoryValidationError("frozen determinism-audit identity is missing")
+    verify_contract(ROOT, determinism_contract, "determinism audit")
+    if not DETERMINISM_BASELINE.is_file() or not DETERMINISM_VALIDATION.is_file():
+        raise TrajectoryValidationError("two-pass real-data determinism audit is missing")
+    determinism = json.loads(DETERMINISM_VALIDATION.read_text(encoding="utf-8"))
+    if (
+        determinism.get("verdict") != "PASS"
+        or determinism.get("mismatches") != {}
+        or int(determinism.get("artifact_count", -1)) != len(config["stations"]) + 2
+        or determinism.get("program_sha256") != digest(DETERMINISM_PROGRAM)
+        or determinism.get("baseline_sha256") != digest(DETERMINISM_BASELINE)
+    ):
+        raise TrajectoryValidationError("two-pass real-data determinism audit did not pass")
+    validated_artifacts = determinism.get("validated_artifacts", {})
+    expected_deterministic_paths = {
+        feature_manifest_path.relative_to(ROOT).as_posix(),
+        coverage_path.relative_to(ROOT).as_posix(),
+        *(
+            station_contract["features"]["path"]
+            for station_contract in feature_manifest["stations"].values()
+        ),
+    }
+    if set(validated_artifacts) != expected_deterministic_paths:
+        raise TrajectoryValidationError("determinism audit artifact universe mismatch")
+    for relative_path, contract in validated_artifacts.items():
+        path = ROOT / relative_path
+        if (
+            not path.is_file()
+            or path.stat().st_size != int(contract["bytes"])
+            or digest(path) != contract["sha256"]
+        ):
+            raise TrajectoryValidationError("current feature package differs from determinism audit")
 
     manifest_path = REPORT_ROOT / "model_manifest.json"
     folds_path = REPORT_ROOT / "folds.json"
@@ -834,6 +871,7 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
     reconstructed_lineage = all(
         [
             deterministic_feature_contracts,
+            determinism.get("verdict") == "PASS",
             feature_manifest.get("verdict") == "PASS",
             feature_manifest.get("market_data_used") is False,
             feature_manifest.get("lav_used") is False,

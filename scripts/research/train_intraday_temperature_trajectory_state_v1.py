@@ -29,6 +29,9 @@ DEFAULT_CONFIG = ROOT / "configs/intraday_temperature_trajectory_state_v1.json"
 FROZEN_LOCK = ROOT / "reports/research/intraday_temperature_trajectory_state_v1/FROZEN_LOCK.json"
 FEATURE_MANIFEST = ROOT / "reports/research/intraday_temperature_trajectory_state_v1/source_input_manifest.json"
 FEATURE_COVERAGE = ROOT / "reports/research/intraday_temperature_trajectory_state_v1/coverage.json"
+DETERMINISM_BASELINE = ROOT / "reports/research/intraday_temperature_trajectory_state_v1/DETERMINISM_BASELINE.json"
+DETERMINISM_VALIDATION = ROOT / "reports/research/intraday_temperature_trajectory_state_v1/DETERMINISM_VALIDATION.json"
+DETERMINISM_PROGRAM = ROOT / "scripts/research/audit_intraday_temperature_trajectory_determinism_v1.py"
 V5_PROGRAM = ROOT / "scripts/research/train_intraday_probability_model_v5_operator_residual.py"
 WIDTH_PROGRAM = ROOT / "scripts/research/train_intraday_probability_model_v5_conditional_width.py"
 
@@ -516,6 +519,40 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         or int(coverage_contract.get("bytes", -1)) != FEATURE_COVERAGE.stat().st_size
     ):
         raise TrajectoryModelError("trajectory coverage artifact identity mismatch")
+    determinism_contract = lock["implementation_freeze"].get("determinism_audit")
+    if determinism_contract is None:
+        raise TrajectoryModelError("frozen determinism-audit identity is missing")
+    verify_contract(ROOT, determinism_contract, "determinism audit")
+    if not DETERMINISM_BASELINE.is_file() or not DETERMINISM_VALIDATION.is_file():
+        raise TrajectoryModelError("two-pass real-data determinism audit is missing")
+    determinism = json.loads(DETERMINISM_VALIDATION.read_text(encoding="utf-8"))
+    if (
+        determinism.get("verdict") != "PASS"
+        or determinism.get("mismatches") != {}
+        or int(determinism.get("artifact_count", -1)) != len(config["stations"]) + 2
+        or determinism.get("program_sha256") != digest(DETERMINISM_PROGRAM)
+        or determinism.get("baseline_sha256") != digest(DETERMINISM_BASELINE)
+    ):
+        raise TrajectoryModelError("two-pass real-data determinism audit did not pass")
+    expected_deterministic_paths = {
+        FEATURE_MANIFEST.relative_to(ROOT).as_posix(),
+        FEATURE_COVERAGE.relative_to(ROOT).as_posix(),
+        *(
+            station_contract["features"]["path"]
+            for station_contract in feature_manifest["stations"].values()
+        ),
+    }
+    validated_artifacts = determinism.get("validated_artifacts", {})
+    if set(validated_artifacts) != expected_deterministic_paths:
+        raise TrajectoryModelError("determinism audit artifact universe mismatch")
+    for relative_path, contract in validated_artifacts.items():
+        path = ROOT / relative_path
+        if (
+            not path.is_file()
+            or path.stat().st_size != int(contract["bytes"])
+            or digest(path) != contract["sha256"]
+        ):
+            raise TrajectoryModelError("current feature package differs from determinism audit")
 
     location_folds = json.loads(parent_paths["location_folds"].read_text(encoding="utf-8"))
     width_folds = json.loads(parent_paths["width_folds"].read_text(encoding="utf-8"))
@@ -573,6 +610,7 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
             station_contract["features"].get("deterministic_gzip_mtime") == 0
             for station_contract in feature_manifest["stations"].values()
         ),
+        "two_pass_real_data_determinism": True,
     }
 
     for station in sorted(config["stations"]):
@@ -1026,6 +1064,8 @@ def run(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
         "program_sha256": digest(Path(__file__)),
         "feature_manifest_sha256": digest(FEATURE_MANIFEST),
         "feature_coverage_sha256": digest(FEATURE_COVERAGE),
+        "determinism_baseline_sha256": digest(DETERMINISM_BASELINE),
+        "determinism_validation_sha256": digest(DETERMINISM_VALIDATION),
         "corrected_parent_artifacts": lock["corrected_parent_artifacts"],
         "parent_predictions_reconstructed": len(parent_seen),
         "market_prices_payouts_or_trades_used": False,

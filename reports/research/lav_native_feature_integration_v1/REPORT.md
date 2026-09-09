@@ -1,7 +1,7 @@
 # LAV native-feature integration v1 — final report
 
-Status: **INDEPENDENTLY AUDITED; ADVANCE TO FRESH CONFIRMATION ONLY**  
-Date: **2026-09-09**  
+Status: **INDEPENDENTLY AUDITED; ADVANCE TO FRESH CONFIRMATION ONLY**
+Date: **2026-09-09**
 Branch: `codex/lav-feature-integration-v1`
 
 ## Result in ordinary language
@@ -227,4 +227,3 @@ Before promotion:
 
 The fixed-LST measurement-operator, ACIS proxy-label, revision, and event-driven
 panel limitations remain unchanged.
-

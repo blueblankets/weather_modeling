@@ -1,7 +1,7 @@
 # Handoff — LAV native-feature integration v1
 
-Date: **2026-09-09**  
-Branch: `codex/lav-feature-integration-v1`  
+Date: **2026-09-09**
+Branch: `codex/lav-feature-integration-v1`
 Decision: **`ADVANCE_FRESH_CONFIRMATION_ONLY`**
 
 ## Completed

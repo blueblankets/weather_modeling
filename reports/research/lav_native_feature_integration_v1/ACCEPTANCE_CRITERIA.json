@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "frozen_before_candidate_scoring": true,
+  "primary_metric": "C1_minus_C0_equal_station_mean_station_date_CRPS_degf",
+  "practical_improvement_threshold_degf": -0.01,
+  "bootstrap": {
+    "unit": "event_date_stratified_by_station",
+    "resamples": 10000,
+    "seed": 20260909
+  },
+  "advance_requires": {
+    "pooled_difference_at_or_below_practical_threshold": true,
+    "pooled_95pct_ci_upper_below_zero": true,
+    "minimum_station_point_improvements": 6,
+    "no_station_95pct_ci_entirely_above_zero": true,
+    "primary_gain_not_reversed_at_45_or_60_minute_lag": true,
+    "no_material_calibration_regression": true,
+    "identical_C0_keys_and_predictions": true,
+    "lineage_and_leakage_checks_pass": true
+  },
+  "advance_consequence": "retain the unchanged feature family for genuinely fresh confirmation; do not adopt globally from exposed availability-assumed dates",
+  "reject_when": "the practical pooled improvement gate fails or the candidate materially degrades",
+  "inconclusive_when": "coverage, availability, lineage, or uncertainty prevents a defensible comparison"
+}

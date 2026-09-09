@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "experiment_id": "lav_native_feature_integration_v1",
+  "status": "PREDECLARED_BEFORE_CANDIDATE_SCORING",
+  "claim_scope": "availability_assumed_retrospective_incremental_weather_screen_on_exposed_corrected_v5_dates",
+  "baseline": {
+    "model": "corrected_fixed_lst_v5_operator_residual",
+    "config_path": "reports/research/intraday_settlement_window_alignment_v1/model_configs/location.json",
+    "config_sha256": "c26d08c8a037e9f895657db5eb20bc16db9543240e74d5ecc204367e5bd00c00",
+    "manifest_path": "reports/research/intraday_settlement_window_alignment_v1/v5_location/model_manifest.json",
+    "manifest_sha256": "0507bedf2eff20aae50097da01a6e32217bbf70814175d6001bcb660c9ee7934",
+    "folds_path": "reports/research/intraday_settlement_window_alignment_v1/v5_location/folds.json",
+    "folds_sha256": "2812dd8f897afdf31e30bb465ec1b1058e6d2e8b4241f6b48f470d7f7053c528",
+    "predictions_path": "reports/research/intraday_settlement_window_alignment_v1/v5_location/predictions.csv.gz",
+    "predictions_bytes": 11237173,
+    "predictions_sha256": "a0e5e848edac84920aac91ffd8a0ebe2ac0fefa3741d0e44bca95e61a62ebb77",
+    "metrics_path": "reports/research/intraday_settlement_window_alignment_v1/v5_location/metrics.json",
+    "metrics_sha256": "63b30010d3f2e6391e29b5f88de5d2b040334c83e543ee5594a4c6b5d2284bd1",
+    "validation_path": "reports/research/intraday_settlement_window_alignment_v1/v5_location/validation.json",
+    "validation_sha256": "5c95f0c0f02468c0f436695168b3860dfdf9e432c07bf78349028ac7f55f05e5"
+  },
+  "lav_source": {
+    "data_root": "data/external/additional_forecast_collection_v1/lamp_lav",
+    "extract_subdirectory": "extracted_v2",
+    "plan_path": "reports/research/additional_forecast_collection_v1/frozen_collection_plan_full_source.json",
+    "canonical_plan_digest": "b1e939b5328046daebf505a59b059c209b633d2696b8a6df02eef5d81de1290f",
+    "serialized_plan_sha256": "fb2923f52316be7bfc7b1c694f636ac65ce0780dbdcd4c9a85182e7a8045217e",
+    "production_validation_path": "reports/research/additional_forecast_collection_v1/production_validation.json",
+    "production_validation_sha256": "1a0048f0821f89aac7566b0bbcaa4f9e7470dcd80e2a0ae1c20c1a90864ccc36",
+    "required_schema_version": 2,
+    "availability_certified": false
+  },
+  "availability": {
+    "basis": "fixed lag after parsed nominal HH:30 UTC model initialization; archive Last-Modified and capture timestamps are identity evidence only",
+    "primary_lag_minutes": 30,
+    "sensitivity_lag_minutes": [45, 60],
+    "historical_receipt_certified": false,
+    "official_nominal_cycle_url": "https://vlab.noaa.gov/web/mdl/lamp-elements",
+    "official_timing_evidence_url": "https://www.weather.gov/media/mdl/pub/lamp_hrrr_ams_new_orleans_1_6_16_final.pdf",
+    "retained_live_smoke_path": "reports/research/additional_forecast_collection_v1/live_smoke_corrected_final.json",
+    "selection": "latest expected nominal hourly run whose initialization plus fixed lag is no later than decision",
+    "fallback_to_older_run": false
+  },
+  "settlement_window": {
+    "rules_path": "configs/intraday_settlement_window_rules_v1.json",
+    "rules_sha256": "0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb",
+    "membership": "fixed Local Standard Time [00:00, next 00:00)",
+    "decision_clock": "civil local time"
+  },
+  "forecast_operator": {
+    "required_valid_times": "hourly UTC timestamps from ceiling(decision_time) inclusive through fixed-LST settlement end exclusive",
+    "boundary_convention": "inclusive settlement start and exclusive next fixed-LST midnight",
+    "interpolation": "none",
+    "minimum_remaining_horizon_coverage": "all required hourly valid times",
+    "incomplete_or_missing": "mark the entire LAV family missing; retain explicit reason; do not fall back",
+    "multiple_or_conflicting_records": "fail closed",
+    "parser_null_or_anomaly": "explicit incomplete coverage when on a required horizon",
+    "temperature_99_f": "valid numeric Fahrenheit value, not a missing sentinel"
+  },
+  "candidate": {
+    "model": "same station-specific date-weighted ridge and calibration selection as C0 with four appended LAV fields",
+    "feature_names": [
+      "lav_remaining_max_minus_operator_base_f",
+      "lav_first_remaining_minus_current_temp_f",
+      "lav_forecast_age_minutes",
+      "is_missing_lav"
+    ],
+    "missing_values": "C0 training-fold median imputation/scaling extended to LAV numeric fields; is_missing_lav remains explicit",
+    "station_interactions": "none; C0 already fits separate station models",
+    "post_score_feature_selection": false
+  },
+  "evaluation": {
+    "primary_score": "paired C1 minus C0 CRPS, mean within station-date then equal weight across stations",
+    "bootstrap": {
+      "unit": "event_date_stratified_by_station",
+      "resamples": 10000,
+      "seed": 20260909
+    },
+    "practical_improvement_threshold_degf": -0.01,
+    "advance_gate": {
+      "pooled_difference_at_or_below_practical_threshold": true,
+      "pooled_95pct_ci_upper_below_zero": true,
+      "minimum_station_point_improvements": 6,
+      "no_station_95pct_ci_entirely_above_zero": true,
+      "primary_gain_not_reversed_at_45_or_60_minute_lag": true,
+      "no_material_calibration_regression": true,
+      "lineage_and_leakage_checks_pass": true
+    },
+    "classification": {
+      "advance": "all frozen gates pass; retain for fresh confirmation, not global production adoption, because dates are exposed and availability is assumed",
+      "reject": "practical pooled improvement gate fails or material degradation is present",
+      "inconclusive": "availability, coverage, lineage, or uncertainty prevents a defensible comparison"
+    },
+    "least_exposed_subset": "last chronological C0 test fold per station; still exposed and descriptive only",
+    "market_data_used": false
+  },
+  "outputs": {
+    "directory": "reports/research/lav_native_feature_integration_v1",
+    "availability_summary": "availability_summary.json",
+    "coverage": "coverage.csv.gz",
+    "input_manifest": "INPUT_MANIFEST.json",
+    "exposure_ledger": "EXPOSURE_LEDGER.json",
+    "features": "features.csv.gz",
+    "predictions": "predictions.csv.gz",
+    "folds": "folds.json",
+    "metrics": "metrics.json",
+    "manifest": "manifest.json",
+    "audit": "AUDIT.json"
+  }
+}

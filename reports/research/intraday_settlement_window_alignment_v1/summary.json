@@ -1,0 +1,405 @@
+{
+  "artifact_root": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets",
+  "audit_id": "intraday_settlement_window_alignment_v1",
+  "causal_availability_changed": false,
+  "changed_decision_rows": 21749,
+  "changed_materialized_rows_if_decision_state_is_repeated": 65247,
+  "changed_station_dates": 954,
+  "note": "No model was fit or scored. Selected cycles and observation/forecast availability gates remain decision-time causal; only valid-time settlement-day membership is recomputed.",
+  "panel_decision_rows": 137712,
+  "panel_index_sha256": "0c34687cd6d50060c47c442934117d1fe617d422a17346bebdea6d44edc1f07b",
+  "panel_materialized_rows": 413136,
+  "payout_check": {
+    "corrected_lst_max_available_rows": 44367,
+    "corrected_lst_raw_max_exceeds_acis_rows": 6692,
+    "corrected_lst_raw_max_exceeds_exact_payout_rows": 6402,
+    "exact_payout_comparable_rows": 41299,
+    "interpretation": "LST fixes only the date boundary; one-minute-vs-five-minute and revision semantics remain unresolved, so this is not a hard-bound proof.",
+    "v5_prediction_rows": 44367
+  },
+  "rules_sha256": "0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb",
+  "schema_version": 1,
+  "station_count": 8,
+  "station_summaries": {
+    "KATL": {
+      "changed_decision_rows": 3196,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 9588,
+      "changed_station_dates": 136,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 10089,
+      "feature_change_counts": {
+        "current_minus_max_f": 1830,
+        "deterministic_max_exceeded": 105,
+        "dist_threshold_max": 1909,
+        "max_temp_so_far_f": 1909,
+        "mins_since_max_temp": 1909,
+        "near_max_count_1f": 3154,
+        "near_max_duration_mins": 3154
+      },
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gefs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gfs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 3196,
+          "changed_station_dates": 136
+        }
+      },
+      "station": "KATL"
+    },
+    "KAUS": {
+      "changed_decision_rows": 2910,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 8730,
+      "changed_station_dates": 107,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 10089,
+      "feature_change_counts": {
+        "consensus_remaining_max_f": 41,
+        "current_minus_max_f": 983,
+        "deterministic_max_exceeded": 220,
+        "dist_threshold_max": 1686,
+        "hrrr_remaining_max_f": 41,
+        "max_temp_so_far_f": 1686,
+        "mins_since_max_temp": 1686,
+        "model_disagreement_std_f": 41,
+        "near_max_count_1f": 2849,
+        "near_max_duration_mins": 2849
+      },
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 41,
+          "changed_station_dates": 2
+        },
+        "gefs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gfs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr": {
+          "changed_decision_rows": 41,
+          "changed_station_dates": 2
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 2869,
+          "changed_station_dates": 105
+        }
+      },
+      "station": "KAUS"
+    },
+    "KBOS": {
+      "changed_decision_rows": 3234,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 9702,
+      "changed_station_dates": 137,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 10089,
+      "feature_change_counts": {
+        "consensus_remaining_max_f": 212,
+        "current_minus_max_f": 1245,
+        "deterministic_max_exceeded": 32,
+        "dist_threshold_max": 1493,
+        "hrrr_remaining_max_f": 212,
+        "max_temp_so_far_f": 1493,
+        "mins_since_max_temp": 1493,
+        "model_disagreement_std_f": 212,
+        "near_max_count_1f": 3096,
+        "near_max_duration_mins": 3096
+      },
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 212,
+          "changed_station_dates": 14
+        },
+        "gefs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gfs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr": {
+          "changed_decision_rows": 212,
+          "changed_station_dates": 14
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 3106,
+          "changed_station_dates": 129
+        }
+      },
+      "station": "KBOS"
+    },
+    "KDEN": {
+      "changed_decision_rows": 3126,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 9378,
+      "changed_station_dates": 138,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 10089,
+      "feature_change_counts": {
+        "consensus_remaining_max_f": 479,
+        "current_minus_max_f": 1328,
+        "deterministic_max_exceeded": 86,
+        "dist_threshold_max": 1444,
+        "gefs_mean_max_f": 464,
+        "gefs_q10_max_f": 233,
+        "gefs_q50_max_f": 138,
+        "gefs_q90_max_f": 66,
+        "gefs_raw_prob_ge_threshold": 40,
+        "gefs_skew_max_f": 464,
+        "gefs_std_max_f": 464,
+        "gefs_weighted_prob_ge_threshold": 40,
+        "gfs_remaining_max_f": 111,
+        "hrrr_remaining_max_f": 4,
+        "max_temp_so_far_f": 1444,
+        "mins_since_max_temp": 1444,
+        "model_disagreement_std_f": 479,
+        "near_max_count_1f": 2645,
+        "near_max_duration_mins": 2645
+      },
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 479,
+          "changed_station_dates": 69
+        },
+        "gefs": {
+          "changed_decision_rows": 464,
+          "changed_station_dates": 66
+        },
+        "gfs": {
+          "changed_decision_rows": 111,
+          "changed_station_dates": 15
+        },
+        "hrrr": {
+          "changed_decision_rows": 4,
+          "changed_station_dates": 1
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 2700,
+          "changed_station_dates": 123
+        }
+      },
+      "station": "KDEN"
+    },
+    "KLAX": {
+      "changed_decision_rows": 2860,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 8580,
+      "changed_station_dates": 168,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 10089,
+      "feature_change_counts": {
+        "consensus_remaining_max_f": 6,
+        "current_minus_max_f": 992,
+        "deterministic_max_exceeded": 138,
+        "dist_threshold_max": 992,
+        "hrrr_remaining_max_f": 6,
+        "max_temp_so_far_f": 992,
+        "mins_since_max_temp": 992,
+        "model_disagreement_std_f": 6,
+        "near_max_count_1f": 2813,
+        "near_max_duration_mins": 2813
+      },
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 6,
+          "changed_station_dates": 4
+        },
+        "gefs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gfs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr": {
+          "changed_decision_rows": 6,
+          "changed_station_dates": 4
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 2854,
+          "changed_station_dates": 168
+        }
+      },
+      "station": "KLAX"
+    },
+    "KMSY": {
+      "changed_decision_rows": 2555,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 7665,
+      "changed_station_dates": 123,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 10089,
+      "feature_change_counts": {
+        "consensus_remaining_max_f": 4,
+        "current_minus_max_f": 762,
+        "deterministic_max_exceeded": 31,
+        "dist_threshold_max": 1050,
+        "hrrr_remaining_max_f": 4,
+        "max_temp_so_far_f": 1050,
+        "mins_since_max_temp": 1050,
+        "model_disagreement_std_f": 4,
+        "near_max_count_1f": 2549,
+        "near_max_duration_mins": 2549
+      },
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 4,
+          "changed_station_dates": 1
+        },
+        "gefs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gfs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr": {
+          "changed_decision_rows": 4,
+          "changed_station_dates": 1
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 2551,
+          "changed_station_dates": 123
+        }
+      },
+      "station": "KMSY"
+    },
+    "KPHX": {
+      "changed_decision_rows": 0,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 0,
+      "changed_station_dates": 0,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 0,
+      "feature_change_counts": {},
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gefs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gfs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        }
+      },
+      "station": "KPHX"
+    },
+    "KSEA": {
+      "changed_decision_rows": 3868,
+      "changed_materialized_panel_rows_if_decision_state_is_repeated": 11604,
+      "changed_station_dates": 145,
+      "decision_rows": 17214,
+      "decision_rows_with_different_civil_vs_lst_window": 10089,
+      "feature_change_counts": {
+        "consensus_remaining_max_f": 88,
+        "current_minus_max_f": 1863,
+        "deterministic_max_exceeded": 97,
+        "dist_threshold_max": 2178,
+        "hrrr_remaining_max_f": 88,
+        "max_temp_so_far_f": 2178,
+        "mins_since_max_temp": 2178,
+        "model_disagreement_std_f": 88,
+        "near_max_count_1f": 3798,
+        "near_max_duration_mins": 3798
+      },
+      "materialized_thresholds_per_decision": 3,
+      "panel_rows": 51642,
+      "sources": {
+        "derived_consensus": {
+          "changed_decision_rows": 88,
+          "changed_station_dates": 8
+        },
+        "gefs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "gfs": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "hrrr": {
+          "changed_decision_rows": 88,
+          "changed_station_dates": 8
+        },
+        "hrrr_supplemental": {
+          "changed_decision_rows": 0,
+          "changed_station_dates": 0
+        },
+        "observations": {
+          "changed_decision_rows": 3815,
+          "changed_station_dates": 145
+        }
+      },
+      "station": "KSEA"
+    }
+  },
+  "verdict": "PROVEN_BROADER_PANEL_MISALIGNMENT"
+}

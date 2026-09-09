@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-09-07**
+As of: **2026-09-09**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -17,8 +17,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `weather_feature_priority_audit_v1/` | feature availability and prioritization | Residual-state families are hypotheses; seasonality not identified from half-year support | branch `a438e80` |
 | `intraday_settlement_running_lower_bound_v1/` | V5 held-out decisions and exact-payout subset | Raw running max invalid as hard floor; reconstructed candidates soft-feature only | branch `f6de1e2` |
 | `intraday_probability_residual_innovation_v2/` | exact 05:00, July-August 2026 | Universal HRRR residual not promoted; station diagnostics exploratory | branch `8b192fb` |
-| `intraday_settlement_window_alignment_v1/` | observation/forecast/label window semantics | Active; no final conclusion yet | branch/worktree active |
-| `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `4d9035d` |
+| `intraday_settlement_window_alignment_v1/` | eight-station observation/forecast/label window semantics and corrected V5 reruns | Fixed-LST membership accepted; main V5 gates pass with small score changes; NBM and Innovation V2 remain source-limited | main |
+| `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 
 ## Index update rule

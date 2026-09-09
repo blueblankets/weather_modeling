@@ -1,0 +1,416 @@
+{
+  "captured_lst_rows_checked": 2498643,
+  "changed_decisions": 21749,
+  "changed_materialized_rows": 65247,
+  "changed_station_dates": 954,
+  "decisions": 137712,
+  "identities": {
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\configs\\intraday_settlement_window_rules_v1.json": {
+      "bytes": 3503,
+      "sha256": "0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_dual_target_labels_v1\\dual_target_labels_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 72279,
+      "sha256": "950fbfa73a78a5dec440f64b656ad8c06de5087bbaac7270fb0cacb57ee2af08"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_full_history_panel_v2\\DAILY_OUTCOME_NORMALIZATION_PILOT_V1.json": {
+      "bytes": 943,
+      "sha256": "95e9712cae5408d872cec56af722ba12d26a3a96456eac0bf8c48f832760cdc0"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_full_history_panel_v2\\FORECAST_SOURCE_ASSEMBLY_PILOT_V1.json": {
+      "bytes": 17910,
+      "sha256": "698aa2d758891558ea224f7010a47db37fb18f3b5fab250b2ad7965f1df180d4"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_full_history_panel_v2\\OBSERVATION_LCD_FALLBACK_PILOT_V1.json": {
+      "bytes": 1698,
+      "sha256": "38d1309f9c91fb3a29cb6102be1b6f889f8a5f37e8218591f16628dd7f3f2c9b"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KBOS\\DAILY_OUTCOME_NORMALIZATION_V1.json": {
+      "bytes": 2265,
+      "sha256": "22700099e8debd67228abb535d534cc70b62e1a72c17e597c25a5b643baaf52e"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KBOS\\FORECAST_SOURCE_ASSEMBLY_V1.json": {
+      "bytes": 17881,
+      "sha256": "508af94775d122a9fc6a7a2aeaa99641c7ad467ac35434b925e5abd10e4bd148"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KBOS\\OBSERVATION_NORMALIZATION_V1.json": {
+      "bytes": 4066,
+      "sha256": "e644e67cbf8db9ebbfb5cf7e2755d1dedfcaecc4459a2b5529e3193893caefb9"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KDEN\\DAILY_OUTCOME_NORMALIZATION_V1.json": {
+      "bytes": 2263,
+      "sha256": "5f4bd17636f35da8def35df1f54553b0fc155b5a0728f2013140f7ec2468cb9a"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KDEN\\FORECAST_SOURCE_ASSEMBLY_V1.json": {
+      "bytes": 17897,
+      "sha256": "6f1461c55711cae55773078847625f4522a10dc39dc668cad9dd5db60efeb458"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KDEN\\OBSERVATION_NORMALIZATION_V1.json": {
+      "bytes": 4073,
+      "sha256": "fd385817c4888032d99ee135d803bcd404bd5b1e1b4e0d005494a2b71f6d5455"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KMSY\\DAILY_OUTCOME_NORMALIZATION_V1.json": {
+      "bytes": 2264,
+      "sha256": "bf1adf6379f8733274bc569bdac34bd700293d795b7d7ec50d3fba719ac30f14"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KMSY\\FORECAST_SOURCE_ASSEMBLY_V1.json": {
+      "bytes": 17881,
+      "sha256": "ba37d4f33f488f16d3e8f163db07e742d33337547cde0c920ed34b90fb86fb0c"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KMSY\\OBSERVATION_NORMALIZATION_V1.json": {
+      "bytes": 4074,
+      "sha256": "c141bfc18ee797fb0727d1dd8b657ffaab9a3d1dfb5310f89e6542a86e496a17"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KPHX\\DAILY_OUTCOME_NORMALIZATION_V1.json": {
+      "bytes": 2264,
+      "sha256": "1f3b2ae269820081ad913035c1bf622f989264c33a9c74f15a3ee47796f21cf6"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KPHX\\FORECAST_SOURCE_ASSEMBLY_V1.json": {
+      "bytes": 17916,
+      "sha256": "02b1fb38ad53f1c94068432656219731960b2f7d3a26ecdc6703ecb0ee73ddae"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_model_v4_consensus\\reserved\\KPHX\\OBSERVATION_NORMALIZATION_V1.json": {
+      "bytes": 4073,
+      "sha256": "26c84d2bc55b38220ffe9ae530f95191389c777213c1f15c9dc347d2cab7b411"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KATL\\DAILY_OUTCOME_NORMALIZATION_V1.json": {
+      "bytes": 2263,
+      "sha256": "d177cfeaa0c1ecf3412d10612933f981c1485bbcd7ea66637cad31ee394890b6"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KATL\\FORECAST_SOURCE_ASSEMBLY_V1.json": {
+      "bytes": 17879,
+      "sha256": "8671fff1780f3ed750d8d22f5fd42b8284ce9e333458ccccd029fae8890da626"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KATL\\OBSERVATION_NORMALIZATION_V1.json": {
+      "bytes": 4075,
+      "sha256": "f309c82b77bc176cc4ac52c7d1b2da8b443f8d56a674cd1e1946885cb715afe0"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KAUS\\DAILY_OUTCOME_NORMALIZATION_V1.json": {
+      "bytes": 2262,
+      "sha256": "5a21047b4587ded2e0929a75bcd527f7843ce4c3a18277c3ac546c2e119aa679"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KAUS\\FORECAST_SOURCE_ASSEMBLY_V1.json": {
+      "bytes": 17879,
+      "sha256": "7fb15884eb7b45ec057a359fc4548ba33fec951370fed4a7189ce515ecb705c0"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KAUS\\OBSERVATION_NORMALIZATION_V1.json": {
+      "bytes": 4148,
+      "sha256": "56526ac6efee0c897b9cdea1440222e3d80b26f69de3f5bbc54f18e5160185f4"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KSEA\\DAILY_OUTCOME_NORMALIZATION_V1.json": {
+      "bytes": 2266,
+      "sha256": "d35d67f59ca6198a6132c3b6fc20a39c8b03614fb6cae8917c173d1304d1be1e"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KSEA\\FORECAST_SOURCE_ASSEMBLY_V1.json": {
+      "bytes": 17915,
+      "sha256": "b9e5d24a5a13b63fe59f28a3d28e0f480b75ea2e030e7ecf9c6c25ff34aef794"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_multistation_v3\\KSEA\\OBSERVATION_NORMALIZATION_V1.json": {
+      "bytes": 4120,
+      "sha256": "6b6de035f2f8c4dea38ba17d2b94c1afb837eeeb549891e935b907456772ce6c"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KATL\\PANEL_BUILD_V1.json": {
+      "bytes": 3629,
+      "sha256": "f717024a1eb0e54ba2fdbe702c6c869461d76ed78412a40d4a72a9a55c2f7b68"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KATL\\PANEL_CONFIG_V1.json": {
+      "bytes": 3804,
+      "sha256": "823fa93a01e04e1bd75f99094416e5b93f077a99dc4906841edb6e375e7c7674"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KATL\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1228,
+      "sha256": "00ca5a2d776d9dcc1df96061292f4d5509503b9bbf36463df02643614fc447c1"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KAUS\\PANEL_BUILD_V1.json": {
+      "bytes": 3611,
+      "sha256": "20572c0752a0039966aaa8b02f2df4af648a2813f2835bfad5de5d541c4522a4"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KAUS\\PANEL_CONFIG_V1.json": {
+      "bytes": 3804,
+      "sha256": "338097f44cb3b179b26417d7bdd0786f5032ec205a1050da9c0db48ceed8177b"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KAUS\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1211,
+      "sha256": "016572f79878545651a4c53525c446e814f00a85bd36006a4dae3164f038a99e"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KBOS\\PANEL_BUILD_V1.json": {
+      "bytes": 3670,
+      "sha256": "ddcc5232a7ae87edbe99936a15b5d85810837a5a300ab360b74508d87f164780"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KBOS\\PANEL_CONFIG_V1.json": {
+      "bytes": 3846,
+      "sha256": "e39ef493310a734162536d0ef1d5dcbf5bdc328cf495696d626687858002b761"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KBOS\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1227,
+      "sha256": "193b50a9b55f108881672340cabbfac42d7cff289524e91fe5a02581b7b7eda3"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KDEN\\PANEL_BUILD_V1.json": {
+      "bytes": 3652,
+      "sha256": "7a680fa448de3da9148e14ac1eef0c0883d727e7ef276b2303fe1568b81ec697"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KDEN\\PANEL_CONFIG_V1.json": {
+      "bytes": 3845,
+      "sha256": "39f28f7f2aa46a9473574b80efd875d36b7bc7aac9d68a8d96a8e552d9baed65"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KDEN\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1211,
+      "sha256": "b0c35d544370b0665056b1d87330f2d87bfb8ba3aca594a48810fcfc5f7e2463"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KLAX\\PANEL_BUILD_V1.json": {
+      "bytes": 3653,
+      "sha256": "3a65f61594eeed1b7f0723ee289c72e5a34e932de6d8452fa326ca083465b6c5"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KLAX\\PANEL_CONFIG_V1.json": {
+      "bytes": 3829,
+      "sha256": "8eefa6b8401cce7fbbddc80cbd1ac9cb440f9c50a167dbb2ded660a1f8bb062e"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KLAX\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1234,
+      "sha256": "fd8df5ff4c948ef22fee49311448c2f6416201a82136829b32d45e5c65880140"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KMSY\\PANEL_BUILD_V1.json": {
+      "bytes": 3652,
+      "sha256": "c2048bc6a36bef640392a088b1d69bdbfbcf3ca55ed0dac79eb596d8c5994554"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KMSY\\PANEL_CONFIG_V1.json": {
+      "bytes": 3847,
+      "sha256": "e1f50cbdb45ea763cd14405e7b158ba3a9064c9dc020840a894e5740272873ba"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KMSY\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1210,
+      "sha256": "4e2dd1dce5ceed7d5dd641bd97a92055bbf90c09ae72b53811bc9405dc2faaab"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KPHX\\PANEL_BUILD_V1.json": {
+      "bytes": 3672,
+      "sha256": "72320d703e991d78aa20a5424453adbea46a2d3a97b0be8e67b463c9e8b76ff9"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KPHX\\PANEL_CONFIG_V1.json": {
+      "bytes": 3846,
+      "sha256": "3657ac12d2c66eede5f715a46dcc2348d45e455550864d538174934150609562"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KPHX\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1230,
+      "sha256": "5ea0325929c2e78a7c92274cffd330795ad60fac19a849a95c1562cb35e6cbec"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KSEA\\PANEL_BUILD_V1.json": {
+      "bytes": 3632,
+      "sha256": "72b8acf68969b2a2a0a84b0e9e499d94549b89c59ad83d0d215aef48cd80a3a1"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KSEA\\PANEL_CONFIG_V1.json": {
+      "bytes": 3808,
+      "sha256": "beab46789721bf22f8406f47839127092f3255061ec77d2de041dae3aad5dc72"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\KSEA\\PANEL_VALIDATION_V1.json": {
+      "bytes": 1228,
+      "sha256": "24a9820f7f25f5989fd8d16402d55f76009673a637ff67d5ffb9b428c5ed4e31"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_probability_observation_qc_v1\\PANEL_REBUILD_INDEX_V1.json": {
+      "bytes": 8895,
+      "sha256": "0c34687cd6d50060c47c442934117d1fe617d422a17346bebdea6d44edc1f07b"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_settlement_window_alignment_v1\\affected_rows_by_source.csv": {
+      "bytes": 1652,
+      "sha256": "132e46874a3b75160f0042908e6c61d845338fcfc48937030e5d12a07eaadf03"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_settlement_window_alignment_v1\\changed_rows_diagnostic.csv": {
+      "bytes": 3954058,
+      "sha256": "1f18ca802e249122bf69c9057bdc0a2617a1c1d55ada5ddf6eaaaed8d9fa21f9"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\reports\\research\\intraday_settlement_window_alignment_v1\\summary.json": {
+      "bytes": 13343,
+      "sha256": "a16122a791e103e46e669e09674a617aaceedff4169520f5befe04a6f812cbf0"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KBOS\\daily_labels_KBOS_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2870,
+      "sha256": "970f47237e94be68fdc61c10d76a9063a4ccd0a59f2e2c7862443bd884e82c23"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KBOS\\forecast_records_KBOS_2025-09_2026-06.csv.gz": {
+      "bytes": 17270471,
+      "sha256": "df158e06371ed4e9db2cfd91be7572a0dabc14375541e81f1505a562d1305f00"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KBOS\\observation_records_KBOS_2025-09_2026-06.csv.gz": {
+      "bytes": 2729553,
+      "sha256": "3f3f29711127f728666e0677a1abcfa7090977d45e0e99dc947dad507d5c8549"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KDEN\\daily_labels_KDEN_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2861,
+      "sha256": "d2e82ca34087f336c44d896ea3008558122dcb9fac3ccd0362b82edd1946bb23"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KDEN\\forecast_records_KDEN_2025-09_2026-06.csv.gz": {
+      "bytes": 17395638,
+      "sha256": "22443f87e7a6f81446a6647c756f46cfa793090fd06cbcf6e2eff24de193d413"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KDEN\\observation_records_KDEN_2025-09_2026-06.csv.gz": {
+      "bytes": 3523333,
+      "sha256": "4458183001a8a1df39bfe4218b56c972d27980840c00910bd1e2e93d4cdc8683"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KMSY\\daily_labels_KMSY_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2773,
+      "sha256": "7d68d78928540754f5eb580fb3e2202eb6bdd24807461394d74e0cb202eaec81"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KMSY\\forecast_records_KMSY_2025-09_2026-06.csv.gz": {
+      "bytes": 17296837,
+      "sha256": "f2d67101fba8a74a01f16bbf17a44ea589d0dbc2320024d66ef38e6445a85488"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KMSY\\observation_records_KMSY_2025-09_2026-06.csv.gz": {
+      "bytes": 2904722,
+      "sha256": "45881c047ee3bffd766be24a1449a961e62a387df0f9b39117e3ee92e4657e28"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KPHX\\daily_labels_KPHX_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2767,
+      "sha256": "2451344f4b48a0dd7fad5ad2ef99dca0adf78fcc977f638528e74789570193e9"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KPHX\\forecast_records_KPHX_2025-09_2026-06.csv.gz": {
+      "bytes": 17129994,
+      "sha256": "b5065428dd9e20f6d6cfc4e2474ae033d97cc103e03cb0ad655b86092812054d"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_model_v4_reserved\\KPHX\\observation_records_KPHX_2025-09_2026-06.csv.gz": {
+      "bytes": 2411459,
+      "sha256": "cd09f3b03fd6a79388cad9ac510e8847612a4b6579bfa57bfa1ccfd33766b1a8"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KATL\\daily_labels_KATL_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2828,
+      "sha256": "2723d123d9087c0445a445e085cfd1996bc44708a284b6d7676a98a15e700a59"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KATL\\forecast_records_KATL_2025-09_2026-06.csv.gz": {
+      "bytes": 17307925,
+      "sha256": "8280603f7632895d8a3dc35523b122cd3e9eddf49df0a368a763020e0d64ac58"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KATL\\observation_records_KATL_2025-09_2026-06.csv.gz": {
+      "bytes": 3255812,
+      "sha256": "e1a9fa2b13a66c22fa9664cca7f81bfccfb1fca284d6752347ab0cb2ffaffddc"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KAUS\\daily_labels_KAUS_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2812,
+      "sha256": "9f6b66cfeaa1a849aa0b685373fa88021db7950b343585ccce615503b194ff3d"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KAUS\\forecast_records_KAUS_2025-09_2026-06.csv.gz": {
+      "bytes": 17299765,
+      "sha256": "8ed7abfc18c5b7056a3429f0a59617478e6391c5ed2bdb70147594dc5143e03f"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KAUS\\observation_records_KAUS_2025-09_2026-06.csv.gz": {
+      "bytes": 2198908,
+      "sha256": "270b72e357312356b7236e06004a3715585505bf2850bbfca6559343fb874534"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KSEA\\daily_labels_KSEA_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2785,
+      "sha256": "09be0d24309186892c75b61b96bb67f528b1b4de8f23e47d5a0b23a104eb1548"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KSEA\\forecast_records_KSEA_2025-09_2026-06.csv.gz": {
+      "bytes": 17098406,
+      "sha256": "f8329bd72684a63f8f98a33ad35bb7c142a6cd2889f816298ff2587067f191b1"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_multistation_v3\\KSEA\\observation_records_KSEA_2025-09_2026-06.csv.gz": {
+      "bytes": 3109174,
+      "sha256": "eae1fa9b6b0d4acaa78abb5a7f33aa77d115046d80b458dfe12626ed6bf8aadb"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KATL\\panel_KATL_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1552593,
+      "sha256": "a56f16100578968cf4108dfe5d46dbf945f32fface9c728be0940e6e0c4bd86e"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KAUS\\panel_KAUS_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1376685,
+      "sha256": "896f310707d24c3e87ee64bfe52ea5d17184557c08e4ac8283c41c58a2668b51"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KBOS\\panel_KBOS_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1451804,
+      "sha256": "4ed1f62651b6a757663c5d79a409b874bc8a627c91b15f120fdda576031c038a"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KDEN\\panel_KDEN_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1638696,
+      "sha256": "68d4277441e1bf5d6dcdd0f07937b547965c2a0d880caa3158a9b1a9016b89fd"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KLAX\\panel_KLAX_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1603158,
+      "sha256": "e24229b765f927ba68dbb24917e524df77ab96f22e867d362c0870344a7614c2"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KMSY\\panel_KMSY_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1488368,
+      "sha256": "830594e69a686d5e2d3af721d6fa9fb7ebcdb5c4185ea532240a6f77fad60734"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KPHX\\panel_KPHX_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1393340,
+      "sha256": "e67060b70d96b34f20c22c699041efe8ba583374bd45fe6ac3208c5d82f49f3f"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_observation_qc_v1\\KSEA\\panel_KSEA_2025-09-01_2026-06-29.csv.gz": {
+      "bytes": 1480968,
+      "sha256": "236aa9617d877066449b0bbc770eebbf1988ff3537f95b6e3c6b0f89364bdef4"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_panel_v2_pilot\\daily_labels_KLAX_2025-09-01_2026-06-30.csv.gz": {
+      "bytes": 2489,
+      "sha256": "337ec765036b61dfbeb40e195464d985b1f1e88e43154c70d06768daf137bc76"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_panel_v2_pilot\\forecast_records_KLAX_2025-09_2026-06.csv.gz": {
+      "bytes": 17087292,
+      "sha256": "11ced6d0486aee52b8d2ac29376d513572ec6161833ab0c9d79a05f331262558"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\intraday_probability_panel_v2_pilot\\observation_records_KLAX_2025-09_2026-06_fallback_lcd.csv.gz": {
+      "bytes": 2485362,
+      "sha256": "a3f4a636465af8cf808f9d2604a19d3629595c2502d339a317247810cf73b0b6"
+    },
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\reports\\research\\intraday_probability_model_v5_operator_residual\\predictions.csv.gz": {
+      "bytes": 11116426,
+      "sha256": "a2d2a9ab5fc3f9cea681508225f21270d857a640d265a592f642b72f710d6f95"
+    }
+  },
+  "kbos_displaced_observation": [
+    {
+      "assumed_available_at_utc": "2026-05-18T04:39:00Z",
+      "availability_method": "historical_archive_assumed_delay",
+      "causal_availability_certified": "false",
+      "local_standard_time": "2026-05-17T23:24:00",
+      "observation_time_utc": "2026-05-18T04:24:00Z",
+      "source_artifact_path": "raw/page2/kbos/2026-05.dat.gz",
+      "source_artifact_sha256": "8319698e960441aa9fed33abd817ae133277d58f5e9423c088a7163d89de6dbc",
+      "source_product": "page2",
+      "source_quality_flag": "unflagged",
+      "source_terminal_ledger_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+      "station": "KBOS",
+      "unit": "degF",
+      "value": "75.0",
+      "variable": "temperature_2m"
+    }
+  ],
+  "limitations": [
+    "Original diagnostic only inspected first threshold: full production rebuild must test all thresholds.",
+    "Original causal_availability_changed=false was unconditional: production comparison must prove invariant fields.",
+    "No model evaluation in this stage."
+  ],
+  "panel_rows": 413136,
+  "stations": {
+    "KATL": {
+      "changed_dates": 136,
+      "changed_decisions": 3196
+    },
+    "KAUS": {
+      "changed_dates": 107,
+      "changed_decisions": 2910
+    },
+    "KBOS": {
+      "changed_dates": 137,
+      "changed_decisions": 3234
+    },
+    "KDEN": {
+      "changed_dates": 138,
+      "changed_decisions": 3126
+    },
+    "KLAX": {
+      "changed_dates": 168,
+      "changed_decisions": 2860
+    },
+    "KMSY": {
+      "changed_dates": 123,
+      "changed_decisions": 2555
+    },
+    "KPHX": {
+      "changed_dates": 0,
+      "changed_decisions": 0
+    },
+    "KSEA": {
+      "changed_dates": 145,
+      "changed_decisions": 3868
+    }
+  },
+  "verdict": "PASS_DIAGNOSTIC_INVENTORY_FULL_REBUILD_STILL_REQUIRED"
+}

@@ -35,11 +35,14 @@ from scripts.research.build_intraday_probability_panel_causal_v1 import (  # noq
     _slope,
     _solar_elevation,
     _std,
-    event_day_bounds,
+    event_day_bounds as event_day_bounds,  # retained historical public alias
     parse_utc,
     remaining_max_and_current,
     utc_text,
 )
+
+
+from scripts.research.settlement_window import settlement_day_bounds, settlement_event_date  # noqa: E402
 
 
 DEFAULT_CONFIG = ROOT / "configs/intraday_probability_panel_v2_pilot.json"
@@ -193,7 +196,10 @@ def verify_input_bindings(config: dict[str, Any]) -> dict[str, dict[str, Any]]:
             raise PanelBuildError(f"{name} producer output SHA-256 mismatch")
         if int(output.get("bytes", -1)) != data_path.stat().st_size:
             raise PanelBuildError(f"{name} producer output size mismatch")
-        if resolve_path(str(output.get("relative_path", ""))) != data_path:
+        producer_path = Path(str(output.get("relative_path", "")))
+        if not producer_path.is_absolute():
+            producer_path = Path(config.get("source_artifact_root", ROOT)) / producer_path
+        if producer_path.resolve() != data_path:
             raise PanelBuildError(f"{name} producer output path mismatch")
         verified[name] = {
             "path": data_path,
@@ -305,7 +311,6 @@ def load_observations(
     path: Path, config: dict[str, Any], expected_dates: set[str]
 ) -> tuple[dict[str, list[dict[str, Any]]], int]:
     station = str(config["station"])
-    station_tz = ZoneInfo(str(config["timezone"]))
     by_date: dict[str, list[dict[str, Any]]] = defaultdict(list)
     seen: set[str] = set()
     total = 0
@@ -336,7 +341,10 @@ def load_observations(
                 ) from exc
             if not math.isfinite(value):
                 raise PanelBuildError(f"nonfinite observation at line {line_number}")
-            event_date = observed.astimezone(station_tz).date().isoformat()
+            event_date = settlement_event_date(observed, config)
+            if config.get("settlement_window") and row.get("local_standard_time"):
+                if row["local_standard_time"][:10] != event_date:
+                    raise PanelBuildError("captured source LST date mismatch")
             if event_date in expected_dates:
                 enriched: dict[str, Any] = dict(row)
                 enriched["_observed"] = observed
@@ -469,11 +477,11 @@ def compute_panel_row(
     observation_state: tuple[list[dict[str, Any]], list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     max_stale = config["max_staleness_hours"]
-    day_start, day_end = event_day_bounds(event_date, str(config["timezone"]))
+    day_start, day_end = settlement_day_bounds(event_date, config)
     available_rows = [
         row
         for row in observations
-        if day_start <= row["_observed"] <= decision_dt
+        if day_start <= row["_observed"] < day_end and row["_observed"] <= decision_dt
         and row["_available"] <= decision_dt
     ]
     quality_rows, quality_rejected = observation_state or (
@@ -562,7 +570,7 @@ def compute_panel_row(
     gefs = None
     if selected["gefs"]:
         per_member_max, per_member_current = _gefs_member_forecasts(
-            forecast_index, selected["gefs"], decision_dt, day_end
+            forecast_index, selected["gefs"], decision_dt, day_end, day_start
         )
         gefs = _aggregate_gefs(
             per_member_max,
@@ -742,13 +750,11 @@ def build_panel(
                         decision_dt = datetime.combine(
                             date.fromisoformat(event_date), local_time, tzinfo=station_tz
                         ).astimezone(timezone.utc)
-                        day_start, _ = event_day_bounds(
-                            event_date, str(config["timezone"])
-                        )
+                        day_start, day_end = settlement_day_bounds(event_date, config)
                         available_observations = [
                             row
                             for row in observations.get(event_date, [])
-                            if day_start <= row["_observed"] <= decision_dt
+                            if day_start <= row["_observed"] < day_end and row["_observed"] <= decision_dt
                             and row["_available"] <= decision_dt
                         ]
                         observation_state = apply_observation_quality_policy(
@@ -812,6 +818,7 @@ def build_panel(
             canonical_json_bytes(config)
         ).hexdigest(),
         "program_sha256": file_sha256(Path(__file__).resolve()),
+        "settlement_window": config.get("settlement_window"),
         "inputs": {
             name: {
                 "path": relative_path(item["path"]),

@@ -1,8 +1,8 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-07**
-Integrated baseline: `origin/main` at `9001c3a`
+As of: **2026-09-09**
+Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
 work integrated into `main`.
@@ -24,8 +24,8 @@ yet.
 | Raw/native forecasts | GFS, GEFS, HRRR, HRRR supplemental, RAP, and NBM evidence exist at differing coverage levels. Gaps remain explicit. |
 | Canonical forecast adapter | V6 completed and independently verified 96 months from 2018-07 through 2026-06. Reuse it; do not regenerate it for ordinary feature work. |
 | Local cloud mirror | 201,745 canonical non-script objects; 13,686,309,628 bytes (12.75 GiB). |
-| Observations and labels | Multi-station causal observation and ACIS proxy layers exist. Exact settlement/operator semantics remain under active audit. |
-| Intraday panel | Existing V5-era panels contain 57 local decisions per day at 15-minute intervals from 05:00 through 19:00. |
+| Observations and labels | Settlement-day membership is fixed Local Standard Time. ACIS remains a proxy; exact measurement-operator and revision semantics remain unresolved. |
+| Intraday panel | Corrected eight-station V5 panels use fixed-LST valid-time membership and retain 57 civil-local decisions per day from 05:00 through 19:00. |
 | Operational cadence | Intended live inference is event-driven after an accepted observation, newly available forecast run, or other material input update. This is not implemented as the canonical training/evaluation surface yet. |
 | Weather comparator | V5 operator-residual plus conditional-width work is the current retrospective comparator, not a production model. |
 | Market evaluation | Must wait for a settlement-aligned weather model and frozen predictions. Historical market evidence alone cannot establish prospective fills. |
@@ -45,6 +45,16 @@ yet.
   adoption gate because only KDEN improved materially and separate source-
   certificate gates failed. KDEN remains an exploratory station-specific lead,
   not an adopted feature.
+- The audited settlement-window repair replaces DST-changing civil-day
+  membership with fixed 24-hour Local Standard Time membership while preserving
+  civil-local decision clocks, selected cycles, availability gates, and labels.
+  It changed 21,749 of 137,712 decision states across 954 station-dates. The
+  corrected V5 location and width gates pass, but score changes are small and do
+  not establish a new predictive gain.
+- The corrected current-run Residual V1 result narrowly passes its old mechanical
+  gate only on exposed retrospective dates. It is not promoted and still needs
+  fresh confirmation. Full Innovation V2 remains blocked by 32 missing source
+  records for one ledger row; corrected NBM remains a source-coverage NO-GO.
 
 ### Audited branch results pending integration
 
@@ -65,9 +75,7 @@ merged into `main` as of this status date.
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
-| Settlement-window alignment | `codex/settlement-window-alignment-v1`; uncommitted implementation/audit files | **ACTIVE** — determine whether civil-time versus Local Standard Time affects broader panels and forecasts |
-| Additional forecast collector | `codex/additional-forecast-collector-v1` at `4d9035d` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| Documentation authority cleanup | `codex/documentation-authority-v1` | **ACTIVE** — this reorganization |
+| Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -81,9 +89,8 @@ merged into `main` as of this status date.
 
 ## Important limitations
 
-- The civil-local versus Local Standard Time settlement window may affect more
-  than the running-maximum feature. Do not freeze the next production candidate
-  until that audit resolves the scope.
+- Fixed-LST membership repairs the climate-day boundary but does not resolve the
+  one-minute Page-2 versus five-minute ASOS climate-extremum operator.
 - The raw one-minute Page-2 maximum and final CLI/settlement maximum use
   different operators and revision semantics.
 - ACIS remains a useful weather proxy but is not universally identical to the
@@ -95,6 +102,8 @@ merged into `main` as of this status date.
 
 ## Next dependency
 
-Finish the settlement-window audit and additional-forecast collector acceptance
-tests. Then rebuild only data proven affected, establish a corrected intraday
-comparator, and predeclare station-aware modeling. See `NEXT_ACTIONS.md`.
+Recover the 32 source records needed for the complete Innovation V2 ledger,
+repair corrected-window NBM source coverage, obtain fresh Residual V1
+confirmation, and finish the additional-forecast collector acceptance tests.
+The ASOS five-minute operator limitation remains a separate settlement gate. See
+`NEXT_ACTIONS.md`.

@@ -1,7 +1,7 @@
 # Weather Markets Pipeline
 
 Status: **CANONICAL PIPELINE AND GATES**
-Last reviewed: **2026-09-07**
+Last reviewed: **2026-09-09**
 
 This file describes how work moves from sources to a production decision. It is
 not the chronological experiment log and does not own current task priority.
@@ -32,8 +32,8 @@ weather-feature fitting unless a separately declared market model is being built
 | 0. Source inventory | Identify exact products, versions, coverage, licenses, and availability semantics | Existing core families inventoried; additional LAV/MOS work active |
 | 1. Immutable bronze | Capture exact source bytes/byte ranges and identities with explicit gaps | Core evidence substantially recovered; source-specific gaps remain explicit |
 | 2. Point-in-time adapter | Normalize forecasts while preserving cycle, valid time, availability, source, and output identity | V6 full history complete for 2018-07 through 2026-06 |
-| 3. Settlement contract | Define station-specific settlement source, climate day, operator, rounding, QC, and revision semantics | **ACTIVE AUDIT**; hard-floor assumption rejected |
-| 4. Causal intraday panel | Join only information available at each decision and aggregate over the correct settlement window | Existing V5 panels available; correction scope pending Stage 3 |
+| 3. Settlement contract | Define station-specific settlement source, climate day, operator, rounding, QC, and revision semantics | Fixed-LST day membership accepted; measurement-operator and revision gaps remain |
+| 4. Causal intraday panel | Join only information available at each decision and aggregate over the correct settlement window | Corrected eight-station V5 panels validated; use the versioned corrected index |
 | 5. Weather comparator | Fit/calibrate a compact weather-only distribution under walk-forward isolation | V5 is retrospective comparator only |
 | 6. Incremental information | Test forecast diversity, ensemble shape, residual evolution, spatial context, and station-aware effects | NBM global gate failed; exact-05 residual not promoted; additional sources active |
 | 7. Locked weather evaluation | Score complete distributions on untouched station-date blocks and exact/qualified targets | Not production-complete |
@@ -89,6 +89,13 @@ For each Kalshi series/station, bind:
 - correction/revision and version-as-of policy;
 - payout evidence where available.
 
+Settlement-day valid-time membership uses the fixed Local Standard Time interval
+`[event-date 00:00 LST, next-event-date 00:00 LST)`, with an inclusive start,
+exclusive end, and a fixed 24-hour duration. Decision clocks remain civil local
+time. Apply the versioned fixed-offset rules in
+`configs/intraday_settlement_window_rules_v1.json`; do not apply civil-time DST
+offsets to settlement membership or fixed-LST offsets to the decision schedule.
+
 An observation-derived value may be a soft feature under an empirically useful
 definition. It may be a hard probability constraint only when it is proven to
 be a lower bound under the same settlement operator and permitted revisions.
@@ -103,7 +110,11 @@ be a lower bound under the same settlement operator and permitted revisions.
 - Labels are unavailable at prediction time and isolated by fold/embargo.
 - Threshold rows reconstruct one coherent monotone distribution.
 - Every derived artifact binds its exact inputs, configuration, and producer.
-- A bounded reconstruction and independent validator pass before scaling.
+- Every corrected config binds the settlement-window rules path and SHA-256;
+  configs without that binding remain historical civil-window reproductions.
+- A bounded reconstruction and independent validator prove fixed-LST boundary
+  membership, unchanged decision/source-availability gates, and artifact
+  identities before scaling.
 
 ## Model acceptance gate
 

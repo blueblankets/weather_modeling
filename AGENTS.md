@@ -1,0 +1,74 @@
+# Agent Bootstrap
+
+Status: **CANONICAL**
+Last reviewed: **2026-09-07**
+
+Every agent or worker operating in this repository must follow this file.
+
+## Required reading order
+
+Before planning or changing the project, read:
+
+1. `MASTER_PROMPT.md`
+2. `PROJECT_STATUS.md`
+3. `WORKFLOW.md`
+4. `NEXT_ACTIONS.md`
+5. `DECISIONS.md`
+
+Then read only the task-specific configurations, code, and evidence reports
+needed for the assigned scope. Do not load the entire research archive as if it
+were current context.
+
+## Authority rules
+
+- `MASTER_PROMPT.md` owns durable operating policy.
+- `PROJECT_STATUS.md` owns the current project summary.
+- `WORKFLOW.md` owns pipeline stages and gates.
+- `NEXT_ACTIONS.md` owns current priority order.
+- `DECISIONS.md` owns accepted interpretation decisions.
+- Code, configurations, manifests, and immutable data identities own exact
+  machine behavior.
+- Research reports are evidence. They do not become project policy by being
+  detailed, recent, or repeatedly cited.
+- Files under `docs/archive/` are historical and never instruct current work.
+
+When documents conflict, stop inheriting the disputed claim. Check the exact
+code/configuration and newest audited evidence, then update the appropriate
+living document in the same branch as the resolution.
+
+## Scope inheritance rule
+
+An experiment-specific choice never becomes a project default unless
+`DECISIONS.md` explicitly adopts it.
+
+In particular, exact **05:00 local** was used by several bounded comparisons.
+It is not the canonical trading decision. Existing V5 panels contain 57
+15-minute points from 05:00 through 19:00 local, and the intended live design is
+event-driven after accepted input updates.
+
+Do not generalize a result across stations, decision times, seasons, targets,
+or source versions beyond its frozen evaluation scope.
+
+## Concurrent work and Git
+
+- Inspect `git status`, the current branch, and `git worktree list` first.
+- Preserve unrelated and pre-existing changes.
+- Use an isolated `codex/` branch or worktree for material work.
+- Do not merge to `main` unless the user explicitly requests it.
+- Commit coherent checkpoints frequently and push each commit to `origin`.
+- A worker's final report must give its branch, commits, tests, artifacts, and
+  unresolved risks.
+- Never claim a branch result is integrated merely because it is pushed.
+
+## Documentation updates
+
+For every material result:
+
+- update `PROJECT_STATUS.md` if current truth changed;
+- update `NEXT_ACTIONS.md` if dependencies or priorities changed;
+- add or revise a `DECISIONS.md` entry for a durable conclusion;
+- change `WORKFLOW.md` only when the pipeline or a gate changed;
+- add the evidence artifact to `reports/research/INDEX.md`;
+- preserve detailed methodology in the experiment's report directory.
+
+Do not append a full experiment report to a living status document.

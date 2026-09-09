@@ -1,3 +1,6 @@
+> **HISTORICAL — NON-AUTHORITATIVE.** Durable policy moved to
+> `/MASTER_PROMPT.md`; current priorities are in `/NEXT_ACTIONS.md`.
+
 # User's Research Priorities
 
 These are high-level research directions the user wants pursued. They

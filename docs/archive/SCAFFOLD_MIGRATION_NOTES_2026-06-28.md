@@ -1,5 +1,8 @@
 ﻿# Scaffold Migration Notes
 
+> **HISTORICAL — NON-AUTHORITATIVE.** The current map is
+> `/PROJECT_STRUCTURE.md`.
+
 Imported strategy candidate:
 
 `weather_model_error_lax_t24h`

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "policy_id": "intraday_settlement_window_rules_v1",
+  "date_label_semantics": "Kalshi market/event date is retained unchanged; valid timestamps are assigned to that date using the settlement source's fixed Local Standard Time day.",
+  "window_operator": "fixed_local_standard_time",
+  "interval_convention": "[event_date 00:00 LST, next_event_date 00:00 LST)",
+  "market_rule_evidence": {
+    "config_path": "configs/intraday_kalshi_settlement_rule_audit_v1.json",
+    "audit_path": "reports/research/intraday_kalshi_settlement_rule_audit_v1/AUDIT_V1.json",
+    "required_product": "NWS Climatological Report (Daily)"
+  },
+  "source_semantics_evidence": {
+    "asos_users_guide_url": "https://www.weather.gov/media/asos/aum-toc.pdf",
+    "claim": "ASOS Daily Summary Message climate day is 00:00 through 23:59 Local Standard Time; climate extrema use the ASOS climate operator, not an IANA DST-changing civil day."
+  },
+  "rules": {
+    "KATL": {
+      "series_ticker": "KXHIGHTATL",
+      "civil_timezone": "America/New_York",
+      "standard_utc_offset_minutes": -300,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "CAPTURED_EXPLICIT_LATEST_VERSION"
+    },
+    "KAUS": {
+      "series_ticker": "KXHIGHAUS",
+      "civil_timezone": "America/Chicago",
+      "standard_utc_offset_minutes": -360,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "UNPROVEN_SOURCE_SEMANTICS"
+    },
+    "KBOS": {
+      "series_ticker": "KXHIGHTBOS",
+      "civil_timezone": "America/New_York",
+      "standard_utc_offset_minutes": -300,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "CAPTURED_EXPLICIT_LATEST_VERSION"
+    },
+    "KDEN": {
+      "series_ticker": "KXHIGHDEN",
+      "civil_timezone": "America/Denver",
+      "standard_utc_offset_minutes": -420,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "UNPROVEN_SOURCE_SEMANTICS"
+    },
+    "KLAX": {
+      "series_ticker": "KXHIGHLAX",
+      "civil_timezone": "America/Los_Angeles",
+      "standard_utc_offset_minutes": -480,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "UNPROVEN_SOURCE_SEMANTICS"
+    },
+    "KMSY": {
+      "series_ticker": "KXHIGHTNOLA",
+      "civil_timezone": "America/Chicago",
+      "standard_utc_offset_minutes": -360,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "CAPTURED_EXPLICIT_LATEST_VERSION"
+    },
+    "KPHX": {
+      "series_ticker": "KXHIGHTPHX",
+      "civil_timezone": "America/Phoenix",
+      "standard_utc_offset_minutes": -420,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "CAPTURED_EXPLICIT_LATEST_VERSION"
+    },
+    "KSEA": {
+      "series_ticker": "KXHIGHTSEA",
+      "civil_timezone": "America/Los_Angeles",
+      "standard_utc_offset_minutes": -480,
+      "settlement_product": "NWS Climatological Report (Daily)",
+      "window_semantics_status": "PROVEN",
+      "revision_policy_status": "CAPTURED_EXPLICIT_LATEST_VERSION"
+    }
+  }
+}

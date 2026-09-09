@@ -409,7 +409,7 @@ def remaining_max_and_current(
     values = [
         (valid, value)
         for valid, value in series
-        if decision_dt < valid < day_end
+        if day_start <= valid < day_end and decision_dt < valid
     ]
     values.sort(key=lambda pair: pair[0])
     # current hour estimate: latest valid time <= decision for this var
@@ -443,13 +443,14 @@ def compute_features(
     delays = cfg["publication_delays_minutes"]
     asos_delay = float(delays["asos_observation_delay_minutes"])
     max_stale = cfg["max_staleness_hours"]
-    day_start, day_end = event_day_bounds(event_date, tz_name)
+    from scripts.research.settlement_window import settlement_day_bounds
+    day_start, day_end = settlement_day_bounds(event_date, cfg)
 
     # ---- ASOS -----------------------------------------------------------
     available_day_obs: list[tuple[datetime, float]] = []
     for row in observations:
         obs_dt = parse_utc(row["observation_time_utc"])
-        if obs_dt < day_start or obs_dt > decision_dt:
+        if obs_dt < day_start or obs_dt >= day_end or obs_dt > decision_dt:
             continue
         avail_dt = obs_dt + timedelta(minutes=asos_delay)
         if avail_dt > decision_dt:
@@ -564,7 +565,7 @@ def compute_features(
         cycle = gefs_cycles[-1][0]
         identity = cycle_grid_identity(forecast_index, "gefs", cycle)
         per_member_max, per_member_current = _gefs_member_forecasts(
-            forecast_index, cycle, decision_dt, day_end
+            forecast_index, cycle, decision_dt, day_end, day_start
         )
         gefs_results = _aggregate_gefs(
             per_member_max, per_member_current, threshold_f, current_temp_f, cycle
@@ -735,14 +736,15 @@ def _std(values: list[float]) -> float | None:
 
 
 def _gefs_member_forecasts(
-    index: dict[str, Any], cycle: str, decision_dt: datetime, day_end: datetime
+    index: dict[str, Any], cycle: str, decision_dt: datetime, day_end: datetime,
+    day_start: datetime | None = None
 ) -> tuple[dict[str, float], dict[str, float]]:
     """Return each member's remaining max and latest forecast valid by decision."""
     per_member: dict[str, float] = {}
     per_member_current: dict[str, float] = {}
     series_by_member = index.get("gefs", {}).get(cycle, {}).get("vars", {}).get("temperature_2m", {})
     for member, series in series_by_member.items():
-        in_window = [value for valid, value in series if decision_dt < valid < day_end]
+        in_window = [value for valid, value in series if decision_dt < valid < day_end and (day_start is None or valid >= day_start)]
         if in_window:
             per_member[member] = max(in_window)
         prior = [value for valid, value in series if valid <= decision_dt]

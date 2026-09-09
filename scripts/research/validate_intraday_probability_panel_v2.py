@@ -20,6 +20,11 @@ from zoneinfo import ZoneInfo
 
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.research.settlement_window import settlement_event_date  # noqa: E402
+
 DEFAULT_CONFIG = ROOT / "configs/intraday_probability_panel_v2_pilot.json"
 DEFAULT_REPORT = (
     ROOT
@@ -139,7 +144,6 @@ def load_observation_catalog(
     path: Path, config: dict[str, Any], dates: set[str]
 ) -> dict[str, list[dict[str, Any]]]:
     station = str(config["station"])
-    station_tz = ZoneInfo(str(config["timezone"]))
     by_date: dict[str, list[dict[str, Any]]] = defaultdict(list)
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
         for line_number, row in enumerate(csv.DictReader(handle), start=2):
@@ -149,7 +153,7 @@ def load_observation_catalog(
                 )
             observed = parse_utc(row["observation_time_utc"])
             available = parse_utc(row["assumed_available_at_utc"])
-            event_date = observed.astimezone(station_tz).date().isoformat()
+            event_date = settlement_event_date(observed, config)
             if event_date in dates:
                 by_date[event_date].append(
                     {

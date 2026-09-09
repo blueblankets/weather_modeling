@@ -92,3 +92,60 @@ def test_c0_artifact_hashes_remain_the_predeclared_baseline() -> None:
     )
     assert reproduction["verdict"] == "PASS_BYTE_IDENTICAL_CORRECTED_FIXED_LST_V5"
     assert reproduction["checks"]["LAV_data_entered_C0"] is False
+
+
+def test_metric_summary_uses_json_native_gate_scalars() -> None:
+    rows = []
+    for station in ("A", "B"):
+        for day in ("2026-01-01", "2026-01-02"):
+            rows.append(
+                {
+                    "station": station,
+                    "event_local_date": day,
+                    "decision_time_utc": f"{day}T12:00:00Z",
+                    "difference_crps_degf": -0.02,
+                    "c0_crps_degf": 1.0,
+                    "c1_crps_degf": 0.98,
+                    "c0_abs_error_degf": 1.2,
+                    "c1_abs_error_degf": 1.1,
+                    "c0_survival_bias": 0.01,
+                    "c1_survival_bias": 0.005,
+                    "is_missing_lav": 0,
+                    "coverage_label": "complete",
+                    "forecast_age_minutes": 30,
+                }
+            )
+    config = {
+        "evaluation": {"bootstrap": {"resamples": 20, "seed": 7}}
+    }
+    result = MODEL.summarize_lag(rows, config, {"A": "UTC", "B": "UTC"})
+    assert type(result["primary"]["station_point_improvements"]) is int
+    assert type(result["primary"]["no_station_95pct_ci_entirely_above_zero"]) is bool
+    json.dumps(result)
+
+
+def test_secondary_mae_uses_equal_dates_not_dense_decision_weighting() -> None:
+    rows = []
+    for index in range(10):
+        rows.append(
+            {
+                "station": "A", "event_local_date": "2026-01-01",
+                "decision_time_utc": f"2026-01-01T{index:02d}:00:00Z",
+                "difference_crps_degf": 0.0, "c0_crps_degf": 1.0, "c1_crps_degf": 1.0,
+                "c0_abs_error_degf": 0.0, "c1_abs_error_degf": 0.0,
+                "c0_survival_bias": 0.0, "c1_survival_bias": 0.0,
+                "is_missing_lav": 0, "coverage_label": "complete", "forecast_age_minutes": 30,
+            }
+        )
+    rows.append(
+        {
+            "station": "A", "event_local_date": "2026-01-02", "decision_time_utc": "2026-01-02T00:00:00Z",
+            "difference_crps_degf": 0.0, "c0_crps_degf": 1.0, "c1_crps_degf": 1.0,
+            "c0_abs_error_degf": 10.0, "c1_abs_error_degf": 8.0,
+            "c0_survival_bias": 0.1, "c1_survival_bias": 0.08,
+            "is_missing_lav": 0, "coverage_label": "complete", "forecast_age_minutes": 30,
+        }
+    )
+    result = MODEL.summarize_lag(rows, {"evaluation": {"bootstrap": {"resamples": 20, "seed": 7}}}, {"A": "UTC"})
+    assert result["stations"]["A"]["c0_center_mae_degf"] == 5.0
+    assert result["stations"]["A"]["c1_center_mae_degf"] == 4.0

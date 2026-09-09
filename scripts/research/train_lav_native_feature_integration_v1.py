@@ -210,10 +210,10 @@ def summarize_lag(
             "date_bootstrap_95pct_ci": bootstrap(
                 daily, seed + int(hashlib.sha256(station.encode()).hexdigest()[:8], 16), count
             ),
-            "c0_center_mae_degf": float(np.mean([row["c0_abs_error_degf"] for row in values])),
-            "c1_center_mae_degf": float(np.mean([row["c1_abs_error_degf"] for row in values])),
-            "c0_survival_bias": float(np.mean([row["c0_survival_bias"] for row in values])),
-            "c1_survival_bias": float(np.mean([row["c1_survival_bias"] for row in values])),
+            "c0_center_mae_degf": float(np.mean(date_means(values, "c0_abs_error_degf"))),
+            "c1_center_mae_degf": float(np.mean(date_means(values, "c1_abs_error_degf"))),
+            "c0_survival_bias": float(np.mean(date_means(values, "c0_survival_bias"))),
+            "c1_survival_bias": float(np.mean(date_means(values, "c1_survival_bias"))),
         }
     pooled = float(np.mean([np.mean(values) for values in station_daily.values()]))
     ci = pooled_bootstrap(station_daily, seed, count)
@@ -231,7 +231,7 @@ def summarize_lag(
         "primary": {
             "c1_minus_c0_equal_station_mean_date_crps_degf": pooled,
             "station_stratified_date_bootstrap_95pct_ci": ci,
-            "station_point_improvements": sum(np.mean(values) < 0 for values in station_daily.values()),
+            "station_point_improvements": int(sum(np.mean(values) < 0 for values in station_daily.values())),
             "no_station_95pct_ci_entirely_above_zero": all(value["date_bootstrap_95pct_ci"][0] <= 0 for value in station_metrics.values()),
         },
         "equal_station_mean_absolute_survival_bias": {
@@ -377,13 +377,13 @@ def run(config_path: Path) -> dict[str, Any]:
     primary = by_lag[primary_lag]
     primary_gate = primary["primary"]
     evaluation = config["evaluation"]
-    practical = primary_gate["c1_minus_c0_equal_station_mean_date_crps_degf"] <= float(evaluation["practical_improvement_threshold_degf"])
-    uncertainty = primary_gate["station_stratified_date_bootstrap_95pct_ci"][1] < 0
-    station_count = primary_gate["station_point_improvements"] >= int(evaluation["advance_gate"]["minimum_station_point_improvements"])
-    no_adverse_station = primary_gate["no_station_95pct_ci_entirely_above_zero"]
-    lag_robust = all(by_lag[str(lag)]["primary"]["c1_minus_c0_equal_station_mean_date_crps_degf"] < 0 for lag in config["availability"]["sensitivity_lag_minutes"])
-    coverage = primary["coverage"]["complete_fraction"] >= float(evaluation["minimum_primary_complete_coverage_fraction"])
-    calibration = primary["equal_station_mean_absolute_survival_bias"]["increase"] <= float(evaluation["maximum_equal_station_mean_absolute_survival_bias_increase"])
+    practical = bool(primary_gate["c1_minus_c0_equal_station_mean_date_crps_degf"] <= float(evaluation["practical_improvement_threshold_degf"]))
+    uncertainty = bool(primary_gate["station_stratified_date_bootstrap_95pct_ci"][1] < 0)
+    station_count = bool(primary_gate["station_point_improvements"] >= int(evaluation["advance_gate"]["minimum_station_point_improvements"]))
+    no_adverse_station = bool(primary_gate["no_station_95pct_ci_entirely_above_zero"])
+    lag_robust = bool(all(by_lag[str(lag)]["primary"]["c1_minus_c0_equal_station_mean_date_crps_degf"] < 0 for lag in config["availability"]["sensitivity_lag_minutes"]))
+    coverage = bool(primary["coverage"]["complete_fraction"] >= float(evaluation["minimum_primary_complete_coverage_fraction"]))
+    calibration = bool(primary["equal_station_mean_absolute_survival_bias"]["increase"] <= float(evaluation["maximum_equal_station_mean_absolute_survival_bias_increase"]))
     gates = {
         "practical_improvement": practical,
         "uncertainty_clears_zero": uncertainty,

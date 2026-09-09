@@ -2,9 +2,9 @@
   "schema_version": 1,
   "status": "FROZEN_BEFORE_FEATURE_SCORE_INSPECTION_OR_MODEL_SCORING",
   "config_path": "configs/intraday_temperature_trajectory_state_v1.json",
-  "config_sha256": "28fa87d8c1372a7b1e5520f6d29558d2137c80b902cb5d59ddc6286ef6d5a0dd",
+  "config_sha256": "d67d18a2adf2ab803f62fa4890d4560b60d543b2d8f80b7c37398c56d279e6e2",
   "predeclaration_path": "reports/research/intraday_temperature_trajectory_state_v1/PREDECLARATION.md",
-  "predeclaration_sha256": "34115b36e60a6959360f36f35642ac435e1759e66e62d641efa03a6bbd504ca9",
+  "predeclaration_sha256": "0f03bc899266ac272fa0dd342f48f2f862f067d4daba7b46df37e95c9194347d",
   "corrected_parent_artifacts": {
     "location_config": {"path":"reports/research/intraday_settlement_window_alignment_v1/model_configs/location.json","bytes":9690,"sha256":"c26d08c8a037e9f895657db5eb20bc16db9543240e74d5ecc204367e5bd00c00"},
     "location_folds": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_location/folds.json","bytes":143603,"sha256":"2812dd8f897afdf31e30bb465ec1b1058e6d2e8b4241f6b48f470d7f7053c528"},
@@ -18,12 +18,12 @@
     "width_validation": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/validation.json","bytes":1212,"sha256":"cc2b26ccc512d6238c3e48b66940f625be935da20b31b9cd942169a583d1bff0"}
   },
   "implementation_freeze": {
-    "commit": "7532cedc9ff96a8c0cb33654d64b50d4fd305b45",
-    "materializer": {"path":"scripts/research/build_intraday_temperature_trajectory_state_v1.py","bytes":28089,"sha256":"df0aeb5a73e685a06436b9610e4051541fb6b63a9e41d8ca3e36ad94e5fbad01"},
+    "commit": "97a03f8a281fb50e32aa11c8c7293e18e98a9c17",
+    "materializer": {"path":"scripts/research/build_intraday_temperature_trajectory_state_v1.py","bytes":31784,"sha256":"d411d4f8f99dbdba3b6a042b9afe087bb3cc555c254c758a94cf42a9defd1c3d"},
     "trainer": {"path":"scripts/research/train_intraday_temperature_trajectory_state_v1.py","bytes":51614,"sha256":"6bf372e57ebb7626fd18478863d93b44f1b229d1ea63929b1d8e59fc9d1efea5"},
     "validator": {"path":"scripts/research/validate_intraday_temperature_trajectory_state_v1.py","bytes":43683,"sha256":"3476082e060bb34e3ad6f72e2037f3ad156677e402f611b067e23c1b8242ad3c"},
-    "materializer_tests": {"path":"tests/test_intraday_temperature_trajectory_state_v1.py","bytes":6489,"sha256":"ac5ce36a3b1260387590ca7a6bd40312b4bbc91e1e3b3917a43a5c78006dd98c"},
+    "materializer_tests": {"path":"tests/test_intraday_temperature_trajectory_state_v1.py","bytes":9920,"sha256":"bc174f449ccbf6216922ec1602405758dfc75e18abf3c57ef695bfd19c232ea3"},
     "trainer_tests": {"path":"tests/test_train_intraday_temperature_trajectory_state_v1.py","bytes":3248,"sha256":"6bece91e8ccc27a41b5f4b087c441694d934e0b80583f4ccb522dc6ccfdbd117"}
   },
-  "amendment_reason": "Independent pre-score V5 audit required freezing C0 and fitting only an incremental trajectory correction so the experiment cannot win by re-estimating the existing 21 V5 coefficients. Exact corrected C0 location/width configs, folds, predictions, manifests, and validations were additionally hash-bound here before any candidate feature or model score was inspected."
+  "amendment_reason": "Two pre-score amendments were frozen before any candidate label-derived metric or model score was inspected. First, independent V5 audit required freezing C0 and fitting only an incremental trajectory correction so the experiment cannot win by re-estimating the existing 21 V5 coefficients; exact corrected C0 location/width configs, folds, predictions, manifests, and validations were hash-bound. Second, feature-availability audit found the exact newest selected HRRR run could not span the preceding 30-60 minute observation windows, making forecast-residual trend and heating features structurally 100% missing. The R feature formulas were not changed; reference-cycle selection was amended to the latest causally available HRRR run no newer than the corrected selected cycle that spans each feature-required window under the same parent staleness and interpolation limits. No labels, candidate model scores, or outcomes informed either amendment."
 }

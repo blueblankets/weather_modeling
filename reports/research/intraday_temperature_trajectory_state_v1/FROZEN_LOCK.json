@@ -5,5 +5,17 @@
   "config_sha256": "28fa87d8c1372a7b1e5520f6d29558d2137c80b902cb5d59ddc6286ef6d5a0dd",
   "predeclaration_path": "reports/research/intraday_temperature_trajectory_state_v1/PREDECLARATION.md",
   "predeclaration_sha256": "34115b36e60a6959360f36f35642ac435e1759e66e62d641efa03a6bbd504ca9",
-  "amendment_reason": "Independent pre-score V5 audit required freezing C0 and fitting only an incremental trajectory correction so the experiment cannot win by re-estimating the existing 21 V5 coefficients. No candidate feature or model score had been inspected before this lock."
+  "corrected_parent_artifacts": {
+    "location_config": {"path":"reports/research/intraday_settlement_window_alignment_v1/model_configs/location.json","bytes":9690,"sha256":"c26d08c8a037e9f895657db5eb20bc16db9543240e74d5ecc204367e5bd00c00"},
+    "location_folds": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_location/folds.json","bytes":143603,"sha256":"2812dd8f897afdf31e30bb465ec1b1058e6d2e8b4241f6b48f470d7f7053c528"},
+    "location_predictions": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_location/predictions.csv.gz","bytes":11237173,"sha256":"a0e5e848edac84920aac91ffd8a0ebe2ac0fefa3741d0e44bca95e61a62ebb77"},
+    "location_manifest": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_location/model_manifest.json","bytes":4098,"sha256":"0507bedf2eff20aae50097da01a6e32217bbf70814175d6001bcb660c9ee7934"},
+    "location_validation": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_location/validation.json","bytes":1303,"sha256":"5c95f0c0f02468c0f436695168b3860dfdf9e432c07bf78349028ac7f55f05e5"},
+    "width_config": {"path":"reports/research/intraday_settlement_window_alignment_v1/model_configs/width.json","bytes":4225,"sha256":"6e2cba624dec508db674c75bc1e27dcf544850d337300348ffe7d42e0fa6fa0f"},
+    "width_folds": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/folds.json","bytes":105782,"sha256":"b741f3a65d7b195430097de863c4dc748741c1bf5c443b4003c9e05080d022c0"},
+    "width_predictions": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/predictions.csv.gz","bytes":15273243,"sha256":"9a0e176779a40b77d02457773879eb2554a7599f9dbd33a758e9741f7252e3da"},
+    "width_manifest": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/model_manifest.json","bytes":1554,"sha256":"054924aed3f553dbdcaf4e66c0d2115db17a100e86f2c5dacedc2967c17bdce8"},
+    "width_validation": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/validation.json","bytes":1212,"sha256":"cc2b26ccc512d6238c3e48b66940f625be935da20b31b9cd942169a583d1bff0"}
+  },
+  "amendment_reason": "Independent pre-score V5 audit required freezing C0 and fitting only an incremental trajectory correction so the experiment cannot win by re-estimating the existing 21 V5 coefficients. Exact corrected C0 location/width configs, folds, predictions, manifests, and validations were additionally hash-bound here before any candidate feature or model score was inspected."
 }

@@ -541,8 +541,11 @@ def build(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
                 decision_keys.append((row["event_local_date"], row["decision_time_utc"]))
         if len(decision_keys) != len(set(decision_keys)):
             raise TrajectoryStateError(f"{station} corrected training decisions duplicate")
-        if set(decision_keys) != set(cycles):
-            raise TrajectoryStateError(f"{station} panel/training decision keys differ")
+        missing_parent_decisions = set(decision_keys) - set(cycles)
+        if missing_parent_decisions:
+            raise TrajectoryStateError(
+                f"{station} frozen V5 training decisions missing from corrected panel"
+            )
 
         feature_rows: list[dict[str, Any]] = []
         for event_date, decision_text in decision_keys:
@@ -601,6 +604,11 @@ def build(config: dict[str, Any], config_path: Path) -> dict[str, Any]:
                 "bytes": output.stat().st_size,
                 "sha256": digest(output),
                 "deterministic_gzip_mtime": 0,
+            },
+            "key_contract": {
+                "corrected_panel_decisions": len(cycles),
+                "frozen_v5_training_decisions": len(decision_keys),
+                "training_decisions_are_subset_of_panel": True,
             },
             "coverage": coverage,
         }

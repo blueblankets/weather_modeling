@@ -93,20 +93,34 @@ Observation family `T`:
 
 Forecast-relative family `R` uses **HRRR only**, because HRRR is an accepted V5
 source with hourly temperature resolution and selected-cycle identity in the
-corrected panel.  For every decision, use exactly the HRRR cycle selected by the
-corrected V5 panel; do not select a newer/different run for this experiment.
-Within that single selected run, evaluate temperature at an observation endpoint
-by linear interpolation between the two bracketing hourly valid times.  Exact
-valid-time matches are direct.  A forecast value is missing unless both brackets
-exist and each is no more than 60 minutes from the observation timestamp.
+corrected panel.  The first frozen materialization exposed a source-lattice design
+defect before any candidate score was opened: the newest corrected V5-selected
+HRRR run generally begins at a future lead and therefore cannot span the prior
+30--60 minutes.  That made features 13--14 structurally missing on 100% of rows.
+This pre-score amendment changes only causal reference-run selection, not the
+feature formulas, arms, folds, labels, model grids, score, or promotion gate.
 
-12. `current_forecast_residual_f`: latest rolling5 minus selected-run HRRR at the
+For each R feature independently, choose the **latest HRRR cycle causally
+available by the decision, no newer than the corrected V5-selected HRRR cycle,
+within the corrected HRRR staleness limit, whose single-run valid-time series
+brackets every observation timestamp required by that feature**.  Thus the
+current residual requires coverage of the current rolling endpoint; the residual
+trend requires one same run covering all valid 30-minute residual endpoints; and
+the heating residual requires one same run covering the chosen ~60-minute start
+and current endpoint.  Never mix cycles within one feature.  A newer-than-parent
+run, a run unavailable by the decision, or a run outside the parent staleness
+limit is forbidden.  Within the chosen run, evaluate temperature by linear
+interpolation between bracketing hourly valid times.  Exact matches are direct.
+A forecast value is missing unless both brackets exist and each is no more than
+60 minutes from the requested observation timestamp.
+
+12. `current_forecast_residual_f`: latest rolling5 minus reference-run HRRR at the
     same endpoint time.
 13. `forecast_residual_trend_30m_f_per_hr`: robust 30-minute trend of rolling5
-    observation-minus-HRRR residuals at matching timestamps.
+    observation-minus-HRRR residuals at matching timestamps from one reference run.
 14. `observed_minus_forecast_heating_60m_f`: observed rolling5 change from the
-    endpoint nearest `s-60m` within +/-5 minutes to `s`, minus selected-run HRRR
-    expected change between those same two actual timestamps.
+    endpoint nearest `s-60m` within +/-5 minutes to `s`, minus one reference-run
+    HRRR expected change between those same two actual timestamps.
 
 Controls supplied with every candidate arm are newest-observation age, rolling5
 contributing count/span, valid rolling5 endpoint counts/spans in 15/30/60-minute

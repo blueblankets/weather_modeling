@@ -42,7 +42,7 @@
   },
   "forecast_relative": {
     "model": "hrrr",
-    "selection": "exact_corrected_panel_selected_cycle",
+    "selection": "latest_causally_available_cycle_no_newer_than_corrected_selected_that_brackets_each_feature_window",
     "interpolation": "linear_between_same_selected_run_hourly_valid_times",
     "maximum_bracket_distance_minutes": 60.0
   },

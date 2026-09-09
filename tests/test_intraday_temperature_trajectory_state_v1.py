@@ -98,6 +98,96 @@ def test_forecast_interpolation_same_run():
     assert MOD.interpolate_forecast(series, base - timedelta(minutes=1), 60) is None
 
 
+def test_hrrr_reference_cycle_is_causal_not_newer_and_spans_window():
+    base = datetime(2026, 1, 1, 10, 0, tzinfo=timezone.utc)
+
+    def entry(cycle_hour: int, available_minute: int, valid_start_hour: int):
+        cycle = base + timedelta(hours=cycle_hour)
+        series = [
+            (base + timedelta(hours=valid_start_hour + offset), 60.0 + offset)
+            for offset in range(4)
+        ]
+        return {
+            "cycle_dt": cycle,
+            "available_at_utc": base + timedelta(minutes=available_minute),
+            "vars": {"temperature_2m": {"": series}},
+        }
+
+    forecast_index = {
+        "hrrr": {
+            "parent": entry(0, 45, 1),
+            "older": entry(-1, -15, 0),
+            "too_new": entry(1, 105, 1),
+        }
+    }
+    decision = base + timedelta(hours=1)
+    selected = MOD.select_hrrr_reference_cycle(
+        forecast_index=forecast_index,
+        corrected_selected_cycle="parent",
+        decision_dt=decision,
+        required_times=[base, base + timedelta(hours=1)],
+        maximum_bracket_distance_minutes=60,
+        maximum_staleness_hours=6,
+    )
+    assert selected == "older"
+
+
+def test_hrrr_reference_cycle_prefers_parent_when_parent_spans_window():
+    base = datetime(2026, 1, 1, 10, 0, tzinfo=timezone.utc)
+    series = [(base + timedelta(hours=offset), 60.0 + offset) for offset in range(4)]
+    forecast_index = {
+        "hrrr": {
+            "parent": {
+                "cycle_dt": base,
+                "available_at_utc": base + timedelta(minutes=45),
+                "vars": {"temperature_2m": {"": series}},
+            },
+            "older": {
+                "cycle_dt": base - timedelta(hours=1),
+                "available_at_utc": base - timedelta(minutes=15),
+                "vars": {"temperature_2m": {"": series}},
+            },
+        }
+    }
+    selected = MOD.select_hrrr_reference_cycle(
+        forecast_index=forecast_index,
+        corrected_selected_cycle="parent",
+        decision_dt=base + timedelta(hours=1),
+        required_times=[base + timedelta(minutes=30)],
+        maximum_bracket_distance_minutes=60,
+        maximum_staleness_hours=6,
+    )
+    assert selected == "parent"
+
+
+def test_hrrr_reference_cycle_rejects_unavailable_and_stale_runs():
+    base = datetime(2026, 1, 1, 10, 0, tzinfo=timezone.utc)
+    series = [(base + timedelta(hours=offset), 60.0 + offset) for offset in range(4)]
+    forecast_index = {
+        "hrrr": {
+            "parent": {
+                "cycle_dt": base,
+                "available_at_utc": base + timedelta(hours=2),
+                "vars": {"temperature_2m": {"": series}},
+            },
+            "stale": {
+                "cycle_dt": base - timedelta(hours=7),
+                "available_at_utc": base - timedelta(hours=6),
+                "vars": {"temperature_2m": {"": series}},
+            },
+        }
+    }
+    selected = MOD.select_hrrr_reference_cycle(
+        forecast_index=forecast_index,
+        corrected_selected_cycle="parent",
+        decision_dt=base + timedelta(hours=1),
+        required_times=[base + timedelta(minutes=30)],
+        maximum_bracket_distance_minutes=60,
+        maximum_staleness_hours=6,
+    )
+    assert selected == ""
+
+
 def test_conflicting_timestamp_fails_closed(monkeypatch):
     station_cfg = {"observation_quality_policy": None}
     monkeypatch.setattr(
@@ -151,5 +241,8 @@ def test_real_kphx_non_grid_decision_materializes_and_fixed_lst_is_invariant():
         experiment_config=config,
     )
     assert state["decision_time_utc"].endswith("Z")
+    assert state["current_forecast_residual_f"] is not None
+    assert state["hrrr_current_reference_cycle_utc"]
+    assert MOD.PANEL.parse_utc(state["hrrr_current_reference_cycle_utc"]) <= MOD.PANEL.parse_utc(cycle)
     # Phoenix never changes offset, so civil and fixed-LST event dates coincide.
     assert MOD.PANEL.settlement_event_date(decision, panel_cfg) == "2026-05-01"

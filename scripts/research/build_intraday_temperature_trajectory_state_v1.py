@@ -81,6 +81,9 @@ OUTPUT_FIELDS = [
     "latest_observation_source_product",
     "latest_observation_source_artifact_sha256",
     "hrrr_selected_cycle_utc",
+    "hrrr_current_reference_cycle_utc",
+    "hrrr_trend_reference_cycle_utc",
+    "hrrr_heating_reference_cycle_utc",
     *FEATURE_FIELDS,
     *CONTROL_FIELDS,
 ]
@@ -213,6 +216,44 @@ def hrrr_temperature_series(
     return series
 
 
+def select_hrrr_reference_cycle(
+    *,
+    forecast_index: dict[str, Any],
+    corrected_selected_cycle: str,
+    decision_dt: datetime,
+    required_times: list[datetime],
+    maximum_bracket_distance_minutes: float,
+    maximum_staleness_hours: float,
+) -> str:
+    """Latest causal HRRR run, no newer than parent selection, spanning all times."""
+    if not corrected_selected_cycle or not required_times:
+        return ""
+    cycles = forecast_index.get("hrrr", {})
+    if corrected_selected_cycle not in cycles:
+        raise TrajectoryStateError(
+            f"corrected selected HRRR cycle missing: {corrected_selected_cycle}"
+        )
+    parent_cycle_dt = cycles[corrected_selected_cycle]["cycle_dt"]
+    lower = decision_dt - timedelta(hours=maximum_staleness_hours)
+    ordered = sorted(
+        cycles.items(), key=lambda item: item[1]["cycle_dt"], reverse=True
+    )
+    for name, entry in ordered:
+        cycle_dt = entry["cycle_dt"]
+        if cycle_dt > parent_cycle_dt or cycle_dt < lower:
+            continue
+        if entry["available_at_utc"] > decision_dt:
+            continue
+        series = hrrr_temperature_series(forecast_index, name)
+        if all(
+            interpolate_forecast(series, when, maximum_bracket_distance_minutes)
+            is not None
+            for when in required_times
+        ):
+            return name
+    return ""
+
+
 def _requirements(
     rows: list[tuple[datetime, float, int, float]], minimum_count: int, minimum_span: float
 ) -> bool:
@@ -279,6 +320,9 @@ def materialize_decision_state(
         "latest_observation_source_product": "",
         "latest_observation_source_artifact_sha256": "",
         "hrrr_selected_cycle_utc": selected_hrrr_cycle,
+        "hrrr_current_reference_cycle_utc": "",
+        "hrrr_trend_reference_cycle_utc": "",
+        "hrrr_heating_reference_cycle_utc": "",
     }
     for field in FEATURE_FIELDS:
         result[field] = None
@@ -385,33 +429,54 @@ def materialize_decision_state(
         any(not finite(result[name]) for name in observation_family)
     )
 
-    # Forecast-relative family uses only the exact corrected selected HRRR run.
+    # Forecast-relative family uses causal same-run references no newer than the
+    # exact corrected V5-selected HRRR cycle. A separate run may be required for
+    # each feature because the newest selected run does not necessarily extend
+    # backward across the observed trajectory window.
     if selected_hrrr_cycle:
-        series = hrrr_temperature_series(forecast_index, selected_hrrr_cycle)
         max_distance = float(
             experiment_config["forecast_relative"]["maximum_bracket_distance_minutes"]
         )
-        forecast_cache: dict[datetime, float | None] = {}
+        max_staleness = float(station_config["max_staleness_hours"]["hrrr"])
 
-        def forecast_at(when: datetime) -> float | None:
-            if when not in forecast_cache:
-                forecast_cache[when] = interpolate_forecast(series, when, max_distance)
-            return forecast_cache[when]
-
-        current_forecast = forecast_at(endpoint)
-        if current_forecast is not None:
+        current_cycle = select_hrrr_reference_cycle(
+            forecast_index=forecast_index,
+            corrected_selected_cycle=selected_hrrr_cycle,
+            decision_dt=decision_dt,
+            required_times=[endpoint],
+            maximum_bracket_distance_minutes=max_distance,
+            maximum_staleness_hours=max_staleness,
+        )
+        if current_cycle:
+            result["hrrr_current_reference_cycle_utc"] = current_cycle
+            current_forecast = interpolate_forecast(
+                hrrr_temperature_series(forecast_index, current_cycle), endpoint, max_distance
+            )
+            if current_forecast is None:
+                raise TrajectoryStateError("selected current HRRR reference lost coverage")
             result["current_forecast_residual_f"] = latest_value - current_forecast
-        residual_rows: list[tuple[datetime, float, int, float]] = []
-        for row in w30:
-            forecast = forecast_at(row[0])
-            if forecast is not None:
-                residual_rows.append((row[0], row[1] - forecast, row[2], row[3]))
-        if _requirements(
-            residual_rows,
-            int(rules["trend30_min_endpoints"]),
-            float(rules["trend30_min_span_minutes"]),
-        ):
-            result["forecast_residual_trend_30m_f_per_hr"] = robust_slope(residual_rows)
+
+        if valid30:
+            trend_cycle = select_hrrr_reference_cycle(
+                forecast_index=forecast_index,
+                corrected_selected_cycle=selected_hrrr_cycle,
+                decision_dt=decision_dt,
+                required_times=[row[0] for row in w30],
+                maximum_bracket_distance_minutes=max_distance,
+                maximum_staleness_hours=max_staleness,
+            )
+            if trend_cycle:
+                result["hrrr_trend_reference_cycle_utc"] = trend_cycle
+                trend_series = hrrr_temperature_series(forecast_index, trend_cycle)
+                residual_rows: list[tuple[datetime, float, int, float]] = []
+                for row in w30:
+                    forecast = interpolate_forecast(trend_series, row[0], max_distance)
+                    if forecast is None:
+                        raise TrajectoryStateError("selected trend HRRR reference lost coverage")
+                    residual_rows.append((row[0], row[1] - forecast, row[2], row[3]))
+                result["forecast_residual_trend_30m_f_per_hr"] = robust_slope(
+                    residual_rows
+                )
 
         target = endpoint - timedelta(minutes=float(rules["heating_start_target_minutes"]))
         tolerance = float(rules["heating_start_tolerance_minutes"])
@@ -426,9 +491,25 @@ def materialize_decision_state(
                 candidates,
                 key=lambda row: (abs((row[0] - target).total_seconds()), -row[0].timestamp()),
             )
-            start_forecast = forecast_at(start[0])
-            end_forecast = forecast_at(endpoint)
-            if start_forecast is not None and end_forecast is not None:
+            heating_cycle = select_hrrr_reference_cycle(
+                forecast_index=forecast_index,
+                corrected_selected_cycle=selected_hrrr_cycle,
+                decision_dt=decision_dt,
+                required_times=[start[0], endpoint],
+                maximum_bracket_distance_minutes=max_distance,
+                maximum_staleness_hours=max_staleness,
+            )
+            if heating_cycle:
+                result["hrrr_heating_reference_cycle_utc"] = heating_cycle
+                heating_series = hrrr_temperature_series(forecast_index, heating_cycle)
+                start_forecast = interpolate_forecast(
+                    heating_series, start[0], max_distance
+                )
+                end_forecast = interpolate_forecast(
+                    heating_series, endpoint, max_distance
+                )
+                if start_forecast is None or end_forecast is None:
+                    raise TrajectoryStateError("selected heating HRRR reference lost coverage")
                 result["observed_minus_forecast_heating_60m_f"] = (
                     latest_value - start[1]
                 ) - (end_forecast - start_forecast)

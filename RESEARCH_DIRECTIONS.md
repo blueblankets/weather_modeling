@@ -110,6 +110,32 @@ Primary leads:
 - IEM one-minute ASOS archive:
   <https://mesonet.agron.iastate.edu/request/asos/1min.phtml>
 
+### Operational OMO access correction (2026-09-09)
+
+Do **not** repeat the blanket claim that one-minute ASOS observations are
+unavailable in real time. Wethr visibly provides a one-minute KLAX stream and
+documents that OMO already updates its real-time high/low calculation. Wethr
+also says raw OMO is not yet exposed through its REST Observations API and
+describes specialized FAA/ASOS telephone access used by OMO bots. These facts
+show that operational access exists, while also showing that ordinary public
+web, paid Wethr, MADIS, and specialized FAA/ASOS access are different access
+classes with potentially different first-visible times.
+
+The user's KLAX example showed an approximately three-minute countdown on the
+free display. Treat that as Wethr free-tier withholding, not as upstream source
+latency. The displayed Fahrenheit value was an exact whole-Celsius conversion,
+consistent with Wethr's precision warning; it must not be confused with an
+unrounded internal ASOS Fahrenheit climate value.
+
+The NCEI Page-2 archive may represent the same underlying one-minute process,
+but archive timestamp/value parity, revision behavior, and live first-arrival
+parity remain unproven. Accordingly, the existing `observation + 15 minutes`
+policy remains an assumption: it may be too late relative to specialist market
+participants, but it is not automatically leakage. See
+`reports/research/operational_omo_access_correction_v1/NOTE.md` for sources,
+required fields, the prospective MADIS/Wethr/NCEI comparison, and the
+source-admission rule.
+
 ### Why this is distinct from another weather feature
 
 Official reports do two different jobs and must be modeled separately:
@@ -173,9 +199,12 @@ absorbing hard lower bound unless exact contract-specific evidence proves it.
    correction analysis. A final CLI is not a pre-settlement model feature;
    include an intraday/preliminary CLI only when its exact issue/receipt time
    proves it was available while the contract was tradable.
-5. A Wethr subscription is not required for the initial implementation. Use
-   Wethr to identify report mechanics and trader-visible events; acquire the raw
-   evidence from NOAA/NWS/IEM wherever possible.
+5. A Wethr subscription is not required to begin the report-mechanics parser,
+   but Wethr is a relevant competing information surface and cannot be omitted
+   from latency research. Use the user's MADIS credentials for a concurrent
+   receipt study and compare MADIS, Wethr paid/free visibility, ordinary public
+   reports, and the later NCEI Page-2 archive. Do not infer one access class's
+   timing from another.
 
 The availability audit must report exact station/date coverage, missingness,
 duplicate/correction behavior, sample raw messages, timing semantics, expected

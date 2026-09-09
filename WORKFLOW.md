@@ -1,6 +1,6 @@
 # Weather Markets Research Workflow
 
-Last updated: 2026-09-06
+Last updated: 2026-09-09
 
 This is the living source of truth for project status, pipeline order, current
 work, and handoff notes. Update it whenever a step starts, finishes, changes
@@ -53,6 +53,36 @@ Suggested commit prefixes:
 - `WIP:` recoverable checkpoint before work continues
 
 ## Current Checkpoint
+
+### 2026-09-09 — Operational OMO access correction and timing gate
+
+- Status: **CORRECTION RECORDED; HISTORICAL/LIVE PARITY UNRESOLVED**
+- Correction: one-minute ASOS/OMO must not be described as categorically
+  unavailable in real time. The user supplied a current KLAX Wethr view with
+  consecutive one-minute observations; Wethr documents real-time OMO use in
+  its high/low state and specialized FAA/ASOS access, while raw OMO remains
+  absent from its REST Observations API.
+- Timing interpretation: the roughly three-minute lock/countdown in the free
+  Wethr view is evidence of a Wethr access-tier delay, not upstream FAA/ASOS
+  latency. Observation time, upstream issue time, first receipt, paid
+  visibility, free visibility, parsing, and decision time are separate clocks.
+- Precision interpretation: the example Fahrenheit value is an exact
+  whole-Celsius conversion. Treat transmitted units/precision and the internal
+  ASOS climate state as distinct until field-level parity is established.
+- Backtest decision: the Page-2 `+15 minute` rule remains uncertified. It may be
+  later than specialist availability, but it is not automatically leakage.
+  Existing assumption-conditioned weather results remain usable within their
+  stated limits; no historical executable Kalshi conclusion may rely on this
+  timing.
+- Required gate: prospectively compare synchronized Wethr paid/free, MADIS
+  OMO/HF-METAR using the user's credentials, public METAR/SPECI/five-minute,
+  and later NCEI Page-2 records. Verify value, timestamp, coverage, revisions,
+  recovery insertions, and first-arrival timing separately, then align source
+  receipts with Kalshi order-book sequence timestamps.
+- Evidence: `reports/research/operational_omo_access_correction_v1/NOTE.md`.
+- Next action: feed this correction into the in-progress source-parity and
+  market-latency audit; do not freeze an observation availability rule before
+  receipt evidence and sensitivity bounds exist.
 
 ### 2026-09-06 — Independent research consultation brief
 

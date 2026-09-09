@@ -2,6 +2,42 @@
 
 This file is the research queue for autonomous workers. It exists to prevent the loop from drifting into operational monitoring.
 
+## Immediate Causality Blocker - Operational Source Timing (2026-09-09)
+
+The project's fixed availability delays are assumptions, not historical
+receipts. Do not resolve this by merely choosing larger "conservative" delays:
+an early delay leaks future data, while a late delay suppresses information
+available to sophisticated Kalshi participants and invalidates market-relative
+performance conclusions.
+
+The prior blanket statement that one-minute ASOS is unavailable in real time
+is corrected. Wethr visibly provides one-minute KLAX OMO, says OMO updates its
+real-time high/low state, and describes specialized FAA/ASOS access. Its free
+interface appears to withhold the newest rows by roughly three minutes, which
+is a product-tier delay rather than proven upstream latency. Raw OMO is not yet
+available through Wethr's REST Observations API.
+
+Next required work:
+
+1. Finish the in-progress source-parity and market-latency audit without
+   replacing evidence with fixed-delay guesses.
+2. Use the user's MADIS credentials to prospectively capture synchronized
+   Wethr, MADIS OMO/HF-METAR, public METAR/SPECI/five-minute, and later NCEI
+   Page-2 records for KLAX plus representative settlement stations.
+3. Establish value, timestamp, missingness, correction/recovery, and access-tier
+   parity separately; record first receipt and first visibility with raw bytes
+   and hashes.
+4. Measure exact required-object arrival for every forecast family/horizon used
+   by a feature instead of assigning one delay to an entire model cycle.
+5. Align first receipts with Kalshi order-book sequence timestamps to measure
+   market lead/lag. Browser display times and one-minute candles do not certify
+   executable timing.
+6. Until those gates pass, permit assumption-conditioned weather research but
+   prohibit causal/executable historical Kalshi claims based on those timings.
+
+Controlling note:
+`reports/research/operational_omo_access_correction_v1/NOTE.md`.
+
 ## Current Implementation Checkpoint - 2026-08-16
 
 The immediate critical path is the five-component bounded KLAX vertical slice. This section supersedes older confirmation and profitability language below; the older sections remain research history, not authorization to trade or evidence of current acceptance.

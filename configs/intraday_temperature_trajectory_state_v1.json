@@ -84,14 +84,19 @@
     "TR": {"extra_family": ["trajectory_features", "forecast_relative_features", "control_features"], "decisive": true}
   },
   "model": {
-    "family": "station_specific_date_weighted_ridge",
+    "family": "frozen_c0_plus_station_specific_date_weighted_incremental_ridge",
+    "incremental_target": "label_max_temp_f-frozen_c0_location_f",
+    "incremental_candidate_location": "max(max_temp_so_far_f,frozen_c0_location_f+clip(delta,-8,8))",
+    "c0_refit_allowed": false,
     "ridge_alphas": [0.1, 1.0, 10.0, 100.0, 1000.0],
     "missing": "training_fold_median_imputation_with_explicit_family_indicators",
     "scaling": "training_fold_weighted_mean_population_sd",
     "residual_correction_clip_f": 8.0,
     "threshold_grid": {"start_f": 40, "end_f": 110, "step_f": 1},
     "walk_forward": {"initial_train_dates": 120, "calibration_dates": 30, "label_embargo_dates": 2, "test_dates_per_fold": 30},
-    "fixed_width_selection": "same_outer_calibration_grid_as_corrected_v5",
+    "primary_uncertainty": "frozen_corrected_c0_conditional_scale_per_decision_for_both_c0_and_candidate",
+    "alpha_selection": "minimum_outer_calibration_equal_date_CRPS_using_frozen_c0_conditional_scale_then_largest_alpha",
+    "fixed_width_diagnostic": "frozen_corrected_c0_fixed_scale_for_both_c0_and_candidate",
     "conditional_width": {
       "status": "secondary_diagnostic",
       "training_centers": "leave_one_event_date_out_within_outer_training_partition",
@@ -103,7 +108,7 @@
     }
   },
   "evaluation": {
-    "primary": "TR_minus_C0_equal_station_equal_station_date_fixed_width_CRPS",
+    "primary": "TR_minus_C0_equal_station_equal_station_date_CRPS_with_frozen_C0_conditional_width",
     "bootstrap": {"resamples": 10000, "seed": 20260909, "unit": "event_date_stratified_by_station"},
     "advance_gate": {
       "difference_negative": true,

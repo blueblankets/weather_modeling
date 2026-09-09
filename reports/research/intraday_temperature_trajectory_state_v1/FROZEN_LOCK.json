@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_FEATURE_SCORE_INSPECTION_OR_MODEL_SCORING",
+  "config_path": "configs/intraday_temperature_trajectory_state_v1.json",
+  "config_sha256": "28fa87d8c1372a7b1e5520f6d29558d2137c80b902cb5d59ddc6286ef6d5a0dd",
+  "predeclaration_path": "reports/research/intraday_temperature_trajectory_state_v1/PREDECLARATION.md",
+  "predeclaration_sha256": "34115b36e60a6959360f36f35642ac435e1759e66e62d641efa03a6bbd504ca9",
+  "amendment_reason": "Independent pre-score V5 audit required freezing C0 and fitting only an incremental trajectory correction so the experiment cannot win by re-estimating the existing 21 V5 coefficients. No candidate feature or model score had been inspected before this lock."
+}

@@ -116,47 +116,69 @@ imputed; the frozen missing indicators remain explicit.
 
 ## Arms and model protocol
 
-- `C0`: corrected fixed-LST V5 baseline, exactly the existing 21 V5 features.
-- `T`: C0 plus features 1-11 and trajectory controls.
-- `R`: C0 plus features 12-14 and trajectory controls.
-- `TR`: C0 plus features 1-14 and trajectory controls.
+- `C0`: corrected fixed-LST V5 baseline, byte/numerically frozen from the
+  settlement-window repair artifacts.
+- `T`: C0 plus an incremental correction learned from features 1-11 and
+  trajectory controls.
+- `R`: C0 plus an incremental correction learned from features 12-14 and
+  trajectory controls.
+- `TR`: C0 plus an incremental correction learned from features 1-14 and
+  trajectory controls.
 
 `TR` is the only decisive candidate.  T and R are decomposition diagnostics and
 cannot replace TR after results are seen.
 
-Every arm preserves V5's station-specific date-weighted ridge family, alpha grid
+The candidate ridge is deliberately **incremental** so adding a trajectory family
+cannot silently re-estimate C0's existing 21 coefficients.  Within each outer
+fold, reconstruct the frozen C0 ridge model and C0 locations for train,
+calibration and test rows.  Fit the candidate ridge on outer-train rows only with
+target `label_max_temp_f - frozen_c0_location_f` and only that arm's extra
+trajectory/control columns.  Candidate location is
+`max(max_temp_so_far_f, frozen_c0_location_f + clip(incremental_delta,-8,8))`.
+This preserves V5's station-specific date weighting, alpha grid
 `[0.1,1,10,100,1000]`, fold-local median imputation and weighted standardization,
-walk-forward train/calibration/embargo/test dates, +/-8 F residual-correction cap,
-existing V5 location operator, one-degree 40..110 F survival grid, and
-station/date weighting.  The trajectory features do **not** add any new absorbing
-floor.  C0 must reproduce the corrected V5 held-out locations, scales and
-probabilities within the validator tolerances before candidate scoring is accepted.
+walk-forward train/calibration/embargo/test dates, +/-8 F incremental cap,
+one-degree 40..110 F survival grid, and station/date weighting.  The trajectory
+features do **not** add any new absorbing floor.  C0 must reproduce the corrected
+V5 held-out locations, fixed-width scales/probabilities and conditional-width
+scales/probabilities within validator tolerances before candidate scoring is accepted.
 
 Rows are one decision state each; the three historical threshold-materialization
 rows are never supplied as three training examples.
 
-For fixed-width probabilities, each arm selects its ridge alpha and logistic
-scale on the existing calibration dates exactly as V5 does.  All reported test
-centers are therefore genuinely outer-fold out-of-sample.
+For the **primary probability comparison**, uncertainty is also frozen: use the
+already-corrected C0 conditional-width scale for each decision for both C0 and
+the candidate location.  Select the candidate incremental ridge alpha on the
+existing outer calibration dates by equal-date CRPS using those frozen C0
+conditional scales.  This makes the decisive test an isolated question about
+new location information, not a simultaneous uncertainty retune.  All reported
+test centers are genuinely outer-fold out-of-sample.
 
-Conditional-width results are secondary diagnostics.  To prevent a center from
-training its own width target, width training uses leave-one-event-date-out
-center predictions inside the outer training partition, with the already-selected
-outer-arm ridge alpha.  Width ridge family/features/bounds remain V5-compatible;
-width alpha and multiplier are selected only on the outer calibration partition.
-No held-out test label participates in center, preprocessing, width fitting or
-selection.
+As a secondary fixed-width diagnostic, use the already-frozen C0 fixed V5 scale
+for both C0 and each candidate location; do not recalibrate it for a candidate.
+
+Candidate-specific conditional-width refitting is a separate secondary diagnostic.
+To prevent a center from training its own width target, that diagnostic trains
+width from leave-one-event-date-out candidate centers inside the outer training
+partition, with the already-selected outer-arm ridge alpha.  Width ridge
+family/features/bounds remain V5-compatible; width alpha and multiplier are
+selected only on the outer calibration partition.  No held-out test label
+participates in center, preprocessing, width fitting or selection.  This
+candidate-specific width diagnostic cannot override the primary frozen-width
+TR verdict.
 
 ## Frozen metrics and uncertainty
 
-Primary metric: equal-station, equal-station-date **fixed-width CRPS** for
-`TR - C0` on the complete held-out decision surface.
+Primary metric: equal-station, equal-station-date CRPS for `TR - C0` on the
+complete held-out decision surface using the **same frozen corrected C0
+conditional-width scale per decision** for both locations.
 
 Secondary metrics:
 
 - center MAE and its paired difference;
-- fixed-width CRPS for T and R;
-- OOF-trained conditional-width CRPS for all four arms;
+- frozen-C0-conditional-width CRPS for T and R;
+- fixed-width CRPS for T, R and TR using the frozen C0 fixed scale;
+- candidate-specific OOF-trained conditional-width CRPS for T, R and TR;
 - 50% and 90% central interval coverage and mean survival bias;
 - station-level CRPS and MAE;
 - early/mid/late time bands using the existing progress thirds;
@@ -172,7 +194,7 @@ station and averages station means equally.
 
 TR advances this retrospective engineering gate only if all conditions hold:
 
-1. `TR - C0` primary fixed-width CRPS < 0.
+1. `TR - C0` primary frozen-C0-conditional-width CRPS < 0.
 2. Bootstrap 95% CI upper endpoint < 0.
 3. Absolute equal-station CRPS improvement >= 0.01 F.
 4. At least 5 of 8 station point estimates improve.
@@ -206,4 +228,3 @@ appropriate.  The final package must contain source/input manifests, coverage,
 feature panels or their identity manifests, OOF predictions, fold manifests,
 metrics, station/time breakdowns, bootstrap results, feature influence,
 independent audit, report/handoff and a complete bytes/SHA-256 inventory.
-

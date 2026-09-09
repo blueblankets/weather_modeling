@@ -4,8 +4,11 @@ import gzip
 import hashlib
 import importlib.util
 import json
+import csv
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,8 +95,12 @@ def test_numeric_99_is_valid_temperature_not_missing_sentinel() -> None:
     assert selected["lav_remaining_max_f"] == 99.0
 
 
+SOURCE_ROOT = ROOT / "data/external/additional_forecast_collection_v1/lamp_lav"
+
+
+@pytest.mark.skipif(not SOURCE_ROOT.exists(), reason="local accepted LAV corpus is not present")
 def test_real_anomaly_and_whole_model_date_omission_are_preserved() -> None:
-    root = ROOT / "data/external/additional_forecast_collection_v1/lamp_lav"
+    root = SOURCE_ROOT
     extracted = root / "extracted_v2/202309/lmp_lavtxt.202309.0930z.gz.jsonl.gz"
     anomaly = None
     with gzip.open(extracted, "rt", encoding="utf-8") as handle:
@@ -119,3 +126,61 @@ def test_real_anomaly_and_whole_model_date_omission_are_preserved() -> None:
             for line in handle
         }
     assert "2021-03-30" not in dates
+
+
+def test_materialized_feature_keys_are_unique_and_have_no_outcome_columns() -> None:
+    directory = ROOT / "reports/research/lav_native_feature_integration_v1"
+    manifest = json.loads((directory / "FEATURE_MANIFEST.json").read_text(encoding="utf-8"))
+    feature_path = ROOT / manifest["artifact"]["path"]
+    assert hashlib.sha256(feature_path.read_bytes()).hexdigest() == manifest["artifact"]["sha256"]
+    keys = []
+    with gzip.open(feature_path, "rt", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        assert reader.fieldnames is not None
+        assert not any("label" in name or "outcome" in name for name in reader.fieldnames)
+        for item in reader:
+            keys.append((item["station"], item["decision_time_utc"], item["availability_lag_minutes"]))
+    assert len(keys) == 334731
+    assert len(keys) == len(set(keys))
+
+
+@pytest.mark.skipif(not SOURCE_ROOT.exists(), reason="local accepted LAV corpus is not present")
+def test_real_materialized_values_reconstruct_across_timezones_and_dates() -> None:
+    directory = ROOT / "reports/research/lav_native_feature_integration_v1"
+    feature_path = directory / "features.csv.gz"
+    candidates: dict[str, list[dict[str, str]]] = {"KATL": [], "KPHX": [], "KSEA": []}
+    with gzip.open(feature_path, "rt", encoding="utf-8", newline="") as handle:
+        for item in csv.DictReader(handle):
+            if (
+                item["station"] in candidates
+                and item["availability_lag_minutes"] == "30"
+                and item["coverage_complete"] == "true"
+            ):
+                candidates[item["station"]].append(item)
+    selected = [candidates["KATL"][0], candidates["KPHX"][len(candidates["KPHX"]) // 2], candidates["KSEA"][-1]]
+    rules = json.loads((ROOT / "configs/intraday_settlement_window_rules_v1.json").read_text(encoding="utf-8"))["rules"]
+    for item in selected:
+        obj = item["source_object_id"].split("/")
+        extracted = SOURCE_ROOT / "extracted_v2" / obj[1] / f"lmp_lavtxt.{obj[1]}.{obj[2]}z.gz.jsonl.gz"
+        source_record = None
+        with gzip.open(extracted, "rt", encoding="utf-8") as handle:
+            for line in handle:
+                candidate = json.loads(line)
+                if candidate["station"] == item["station"] and candidate["model_initialization_utc"] == item["selected_initialization_utc"]:
+                    source_record = candidate
+                    break
+        assert source_record is not None
+        decision = utc(item["decision_time_utc"])
+        required = LAV.required_valid_times(
+            decision,
+            LAV.settlement_end(item["event_local_date"], rules[item["station"]]),
+        )
+        direct = {
+            utc(timestamp): float(value)
+            for timestamp, value in zip(source_record["valid_times_utc"], source_record["temperature_2m_f"], strict=True)
+            if value is not None
+        }
+        assert float(item["lav_first_remaining_f"]) == direct[required[0]]
+        assert float(item["lav_remaining_max_f"]) == max(direct[timestamp] for timestamp in required)
+        assert item["source_payload_sha256"] == source_record["source_payload_sha256"]
+        assert utc(item["selected_availability_time_utc"]) <= decision

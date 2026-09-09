@@ -67,7 +67,9 @@ date bootstrap with seed 20260909.
 - at least six of eight station point estimates improve;
 - no station interval lies wholly above zero;
 - the point gain does not reverse at either stricter availability lag;
-- no material calibration regression and all lineage/leakage checks pass.
+- primary complete LAV coverage is at least **95%**;
+- equal-station mean absolute survival bias worsens by no more than **0.005**;
+- all lineage/leakage checks pass.
 
 `ADVANCE` means retain the fixed family for genuinely fresh confirmation; it
 does not mean global adoption. Failure of the practical gate or material

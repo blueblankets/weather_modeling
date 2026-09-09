@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS_BYTE_IDENTICAL_CORRECTED_FIXED_LST_V5",
+  "reproduced_before_candidate_fit": true,
+  "command": "python scripts/research/train_intraday_probability_model_v5_operator_residual.py --config reports/research/intraday_settlement_window_alignment_v1/model_configs/location.json",
+  "validator_command": "python scripts/research/validate_intraday_probability_model_v5_operator_residual.py --config reports/research/intraday_settlement_window_alignment_v1/model_configs/location.json",
+  "validator_result": "PASS_V5_RETROSPECTIVE_ENGINEERING_GATE",
+  "surface": {
+    "stations": 8,
+    "held_out_station_dates": 840,
+    "held_out_decisions": 44367,
+    "represented_station_dates_before_folds": 2169,
+    "represented_decisions_before_folds": 111577,
+    "decision_grid": "57 civil-local points from 05:00 through 19:00 at 15-minute cadence where source/label eligibility permits",
+    "threshold_grid": "40 through 110 degF inclusive at 1 degF"
+  },
+  "headline_metrics": {
+    "v5_minus_operator_equal_station_mean_date_crps_degf": -0.3418331081370193,
+    "station_stratified_date_bootstrap_95pct_ci": [
+      -0.3763467374221338,
+      -0.3084482254604845
+    ],
+    "station_point_improvements": 8
+  },
+  "identities": {
+    "config_sha256": "c26d08c8a037e9f895657db5eb20bc16db9543240e74d5ecc204367e5bd00c00",
+    "trainer_sha256": "d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184",
+    "validator_sha256": "0dcb10699aace13eb1f3510e8508ef811dd9f298ac7a9a38ca111fdbd5005789",
+    "model_manifest_sha256": "0507bedf2eff20aae50097da01a6e32217bbf70814175d6001bcb660c9ee7934",
+    "folds_sha256": "2812dd8f897afdf31e30bb465ec1b1058e6d2e8b4241f6b48f470d7f7053c528",
+    "predictions_sha256": "a0e5e848edac84920aac91ffd8a0ebe2ac0fefa3741d0e44bca95e61a62ebb77",
+    "metrics_sha256": "63b30010d3f2e6391e29b5f88de5d2b040334c83e543ee5594a4c6b5d2284bd1",
+    "validation_sha256": "5c95f0c0f02468c0f436695168b3860dfdf9e432c07bf78349028ac7f55f05e5"
+  },
+  "checks": {
+    "all_artifacts_match_predeclared_bytes_and_hashes": true,
+    "corrected_fixed_lst_rules_bound": true,
+    "labels_and_decision_keys_unchanged": true,
+    "LAV_data_entered_C0": false,
+    "C0_predictions_byte_identical": true,
+    "independent_validator_passed": true
+  }
+}

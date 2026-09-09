@@ -17,5 +17,13 @@
     "width_manifest": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/model_manifest.json","bytes":1554,"sha256":"054924aed3f553dbdcaf4e66c0d2115db17a100e86f2c5dacedc2967c17bdce8"},
     "width_validation": {"path":"reports/research/intraday_settlement_window_alignment_v1/v5_width/validation.json","bytes":1212,"sha256":"cc2b26ccc512d6238c3e48b66940f625be935da20b31b9cd942169a583d1bff0"}
   },
+  "implementation_freeze": {
+    "commit": "7532cedc9ff96a8c0cb33654d64b50d4fd305b45",
+    "materializer": {"path":"scripts/research/build_intraday_temperature_trajectory_state_v1.py","bytes":28089,"sha256":"df0aeb5a73e685a06436b9610e4051541fb6b63a9e41d8ca3e36ad94e5fbad01"},
+    "trainer": {"path":"scripts/research/train_intraday_temperature_trajectory_state_v1.py","bytes":51614,"sha256":"6bf372e57ebb7626fd18478863d93b44f1b229d1ea63929b1d8e59fc9d1efea5"},
+    "validator": {"path":"scripts/research/validate_intraday_temperature_trajectory_state_v1.py","bytes":43683,"sha256":"3476082e060bb34e3ad6f72e2037f3ad156677e402f611b067e23c1b8242ad3c"},
+    "materializer_tests": {"path":"tests/test_intraday_temperature_trajectory_state_v1.py","bytes":6489,"sha256":"ac5ce36a3b1260387590ca7a6bd40312b4bbc91e1e3b3917a43a5c78006dd98c"},
+    "trainer_tests": {"path":"tests/test_train_intraday_temperature_trajectory_state_v1.py","bytes":3248,"sha256":"6bece91e8ccc27a41b5f4b087c441694d934e0b80583f4ccb522dc6ccfdbd117"}
+  },
   "amendment_reason": "Independent pre-score V5 audit required freezing C0 and fitting only an incremental trajectory correction so the experiment cannot win by re-estimating the existing 21 V5 coefficients. Exact corrected C0 location/width configs, folds, predictions, manifests, and validations were additionally hash-bound here before any candidate feature or model score was inspected."
 }

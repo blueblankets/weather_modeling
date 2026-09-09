@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "audit_id": "source_parity_market_latency_audit_v1",
+  "frozen_date_utc": "2026-09-09",
+  "source": {
+    "family": "noaa_lamp_lav",
+    "product": "gfs_lamp_station_alphanumeric_guidance",
+    "historical_archive_base_url": "https://lamp.mdl.nws.noaa.gov/lamp/Data/archives",
+    "historical_filename_template": "lmp_lavtxt.{YYYYMM}.{HH}30z.gz",
+    "live_root_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/lmp/prod",
+    "live_filename_template": "lmp.tHH30z.lavtxt.ascii",
+    "historical_plan_sha256": "b1e939b5328046daebf505a59b059c209b633d2696b8a6df02eef5d81de1290f"
+  },
+  "matching_key": [
+    "source_product",
+    "station",
+    "model_initialization_utc",
+    "valid_time_utc",
+    "variable",
+    "level",
+    "forecast_lead_minutes"
+  ],
+  "numeric_tolerance_f": 0.0,
+  "provisional_parity_minimum": {
+    "logical_cycles": 12,
+    "utc_dates": 3,
+    "distinct_cycle_hours": 4,
+    "canonical_stations_per_complete_cycle": 20,
+    "require_all_standard_matching_horizons": true,
+    "require_known_anomaly_or_gap_regression": true
+  },
+  "final_parity_minimum": {
+    "genuinely_first_seen_cycles": 24,
+    "utc_dates": 7,
+    "distinct_cycle_hours": 8,
+    "canonical_stations_per_complete_cycle": 20,
+    "require_archive_rollover_comparison": true,
+    "require_revision_checks": true
+  },
+  "polling": {
+    "interval_seconds": 30,
+    "max_watch_minutes": 60,
+    "max_concurrent_source_requests": 1
+  },
+  "latency": {
+    "minimum_uncensored_events_for_distribution": 20,
+    "primary_quantile": 0.95,
+    "safety_margin_seconds": 120,
+    "insufficient_sample_stress_delays_minutes": [15, 30, 45, 60]
+  },
+  "market": {
+    "response_windows_minutes": [[0, 1], [1, 5], [5, 15]],
+    "minimum_usable_first_seen_events": 20,
+    "minimum_utc_dates": 3,
+    "pre_event_coverage_minutes": 1,
+    "post_event_coverage_minutes": 15,
+    "executable_buffer_seconds": 5,
+    "minimum_buffer_pass_fraction": 0.8,
+    "minimum_median_stale_window_seconds": 10
+  },
+  "madis_safe_config": {
+    "username_env": "MADIS_USERNAME",
+    "password_file_env": "MADIS_PASSWORD_FILE"
+  }
+}

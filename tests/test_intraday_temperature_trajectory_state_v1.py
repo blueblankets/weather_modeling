@@ -242,7 +242,16 @@ def test_real_kphx_non_grid_decision_materializes_and_fixed_lst_is_invariant():
     )
     assert state["decision_time_utc"].endswith("Z")
     assert state["current_forecast_residual_f"] is not None
+    assert state["forecast_residual_trend_30m_f_per_hr"] is not None
+    assert state["observed_minus_forecast_heating_60m_f"] is not None
+    assert state["is_missing_forecast_relative_family"] == 0
     assert state["hrrr_current_reference_cycle_utc"]
-    assert MOD.PANEL.parse_utc(state["hrrr_current_reference_cycle_utc"]) <= MOD.PANEL.parse_utc(cycle)
+    for field in (
+        "hrrr_current_reference_cycle_utc",
+        "hrrr_trend_reference_cycle_utc",
+        "hrrr_heating_reference_cycle_utc",
+    ):
+        assert state[field]
+        assert MOD.PANEL.parse_utc(state[field]) <= MOD.PANEL.parse_utc(cycle)
     # Phoenix never changes offset, so civil and fixed-LST event dates coincide.
     assert MOD.PANEL.settlement_event_date(decision, panel_cfg) == "2026-05-01"

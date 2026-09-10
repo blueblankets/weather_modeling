@@ -1,0 +1,1094 @@
+{
+  "artifact_hashes": {
+    "coverage": "a7e3c2d48e3af2ea5d33e8b956e2510a60accc2bc79ae57152d5ec6c7d9e63bd",
+    "paired_scores": "8c15a8ac11313b5460ba808ba0161b15ce245d57837dd35c9b5833b95f53a21e"
+  },
+  "audit_id": "lav_vs_kalshi_benchmark_v1",
+  "by_lag": {
+    "30": {
+      "calibration_descriptive": {
+        "c0": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 54,
+            "mean_probability": 0.0325705664852963,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 21,
+            "mean_probability": 0.1398024370222381,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 8,
+            "mean_probability": 0.258518423485125,
+            "observed_frequency": 0.625
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 17,
+            "mean_probability": 0.3570585316875882,
+            "observed_frequency": 0.6470588235294118
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "count": 14,
+            "mean_probability": 0.4405139861255714,
+            "observed_frequency": 0.21428571428571427
+          }
+        ],
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 71,
+            "mean_probability": 0.029382408455394367,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 5,
+            "mean_probability": 0.1230075251672,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 3,
+            "mean_probability": 0.2628891530276667,
+            "observed_frequency": 0.6666666666666666
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 11,
+            "mean_probability": 0.36109304028727274,
+            "observed_frequency": 0.6363636363636364
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "count": 14,
+            "mean_probability": 0.44551754918435715,
+            "observed_frequency": 0.5714285714285714
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "count": 10,
+            "mean_probability": 0.5300874783008,
+            "observed_frequency": 0.2
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 81,
+            "mean_probability": 0.017751848905037036,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 3,
+            "mean_probability": 0.14270145553766667,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 7,
+            "mean_probability": 0.25276869399985713,
+            "observed_frequency": 0.14285714285714285
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 4,
+            "mean_probability": 0.31423204882125,
+            "observed_frequency": 0.25
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "count": 5,
+            "mean_probability": 0.5829069716142,
+            "observed_frequency": 0.6
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "count": 2,
+            "mean_probability": 0.6365718799365,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "count": 5,
+            "mean_probability": 0.730436895929,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "count": 2,
+            "mean_probability": 0.838961471645,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "count": 5,
+            "mean_probability": 0.9179801555804,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "eligible_rows": 19,
+      "eligible_station_dates": 2,
+      "exact_vs_proxy": {
+        "score_results_identical": true,
+        "winner_disagreement_rows": 0
+      },
+      "incremental_information_diagnostics": {
+        "c0_market_argmax_disagreement_rows": 13,
+        "c1_minus_c0_rps_on_disagreement_rows": -0.011523092075567861,
+        "c1_moves_winner_probability_up_vs_c0_fraction": 1.0,
+        "mean_c0_market_l1": 0.8433695860830962,
+        "mean_c1_market_l1": 0.7571776333668814
+      },
+      "market_mass": {
+        "market_ask_sum": {
+          "max": 1.1600000000000001,
+          "mean": 1.086842105263158,
+          "min": 1.06
+        },
+        "market_bid_sum": {
+          "max": 1.03,
+          "mean": 0.9931578947368421,
+          "min": 0.9400000000000001
+        },
+        "market_midpoint_sum": {
+          "max": 1.09,
+          "mean": 1.04,
+          "min": 1.015
+        }
+      },
+      "models": {
+        "c0": {
+          "brier": {
+            "event_weighted": 0.10693241290417638,
+            "row_weighted": 0.10521148660746328
+          },
+          "correct_bracket": {
+            "event_weighted": 0.22619047619047616,
+            "row_weighted": 0.21052631578947367
+          },
+          "entropy": {
+            "event_weighted": 1.3276466540125123,
+            "row_weighted": 1.32622159412136
+          },
+          "log_loss": {
+            "event_weighted": 1.1109398634001915,
+            "row_weighted": 1.092695053132005
+          },
+          "max_probability": {
+            "event_weighted": 0.4304423050349292,
+            "row_weighted": 0.42539644094580675
+          },
+          "rps": {
+            "event_weighted": 0.07384742308070848,
+            "row_weighted": 0.07162455384547009
+          },
+          "winning_probability": {
+            "event_weighted": 0.3363545599574633,
+            "row_weighted": 0.3414849745817152
+          }
+        },
+        "c1": {
+          "brier": {
+            "event_weighted": 0.09915913867474074,
+            "row_weighted": 0.09675687468989651
+          },
+          "correct_bracket": {
+            "event_weighted": 0.39285714285714285,
+            "row_weighted": 0.42105263157894735
+          },
+          "entropy": {
+            "event_weighted": 1.1036279828523627,
+            "row_weighted": 1.1035648369058464
+          },
+          "log_loss": {
+            "event_weighted": 0.9408284634984603,
+            "row_weighted": 0.9209981213855456
+          },
+          "max_probability": {
+            "event_weighted": 0.5046743447676851,
+            "row_weighted": 0.4975458955280367
+          },
+          "rps": {
+            "event_weighted": 0.06325022378950482,
+            "row_weighted": 0.06113803177869071
+          },
+          "winning_probability": {
+            "event_weighted": 0.39941030446218684,
+            "row_weighted": 0.4060098470764616
+          }
+        },
+        "market": {
+          "brier": {
+            "event_weighted": 0.030266979554980745,
+            "row_weighted": 0.03160624987637768
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.7229782398380744,
+            "row_weighted": 0.7149989850345633
+          },
+          "log_loss": {
+            "event_weighted": 0.37014581092225884,
+            "row_weighted": 0.37784336294529064
+          },
+          "max_probability": {
+            "event_weighted": 0.7377813444069979,
+            "row_weighted": 0.7425098325674708
+          },
+          "rps": {
+            "event_weighted": 0.01728993072725116,
+            "row_weighted": 0.01818973773827036
+          },
+          "winning_probability": {
+            "event_weighted": 0.716163712855801,
+            "row_weighted": 0.7152033506080642
+          }
+        },
+        "market_ask": {
+          "brier": {
+            "event_weighted": 0.031201642594792574,
+            "row_weighted": 0.03239757952294792
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.8021149452991274,
+            "row_weighted": 0.7950650313169508
+          },
+          "log_loss": {
+            "event_weighted": 0.39258902815478314,
+            "row_weighted": 0.3997864246377815
+          },
+          "max_probability": {
+            "event_weighted": 0.7184366855562562,
+            "row_weighted": 0.7227584539875334
+          },
+          "rps": {
+            "event_weighted": 0.017848654178843754,
+            "row_weighted": 0.018697335082667032
+          },
+          "winning_probability": {
+            "event_weighted": 0.6989841125308422,
+            "row_weighted": 0.6981867827975369
+          }
+        },
+        "market_bid": {
+          "brier": {
+            "event_weighted": 0.029482650140980098,
+            "row_weighted": 0.030996628743948033
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.6148912850937356,
+            "row_weighted": 0.6055531405245632
+          },
+          "log_loss": {
+            "event_weighted": 0.3464814881226413,
+            "row_weighted": 0.3548170960458154
+          },
+          "max_probability": {
+            "event_weighted": 0.759023741645319,
+            "row_weighted": 0.7641937719228326
+          },
+          "rps": {
+            "event_weighted": 0.016859592485077592,
+            "row_weighted": 0.01782626841750341
+          },
+          "winning_probability": {
+            "event_weighted": 0.734905051616116,
+            "row_weighted": 0.7337280582017338
+          }
+        }
+      },
+      "paired_rps_differences": {
+        "c0_minus_market": {
+          "ci_95_high": 0.06842366208923611,
+          "ci_95_low": 0.04469132261767851,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": 0.05655749235345731,
+          "replicates": 20000,
+          "seed": 20260909
+        },
+        "c1_minus_c0": {
+          "ci_95_high": -0.01017662583839143,
+          "ci_95_low": -0.011017772744015874,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": -0.010597199291203653,
+          "replicates": 20000,
+          "seed": 20260909
+        },
+        "c1_minus_market": {
+          "ci_95_high": 0.05740588934522024,
+          "ci_95_low": 0.034514696779287084,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": 0.04596029306225366,
+          "replicates": 20000,
+          "seed": 20260909
+        }
+      }
+    },
+    "45": {
+      "calibration_descriptive": {
+        "c0": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 54,
+            "mean_probability": 0.0325705664852963,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 21,
+            "mean_probability": 0.1398024370222381,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 8,
+            "mean_probability": 0.258518423485125,
+            "observed_frequency": 0.625
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 17,
+            "mean_probability": 0.3570585316875882,
+            "observed_frequency": 0.6470588235294118
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "count": 14,
+            "mean_probability": 0.4405139861255714,
+            "observed_frequency": 0.21428571428571427
+          }
+        ],
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 70,
+            "mean_probability": 0.028162354909785716,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 6,
+            "mean_probability": 0.12389012504516667,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 4,
+            "mean_probability": 0.2735970698095,
+            "observed_frequency": 0.75
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 8,
+            "mean_probability": 0.349100074242375,
+            "observed_frequency": 0.625
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "count": 16,
+            "mean_probability": 0.4405602979149375,
+            "observed_frequency": 0.5625
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "count": 10,
+            "mean_probability": 0.5349140766227,
+            "observed_frequency": 0.2
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 81,
+            "mean_probability": 0.017751848905037036,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 3,
+            "mean_probability": 0.14270145553766667,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 7,
+            "mean_probability": 0.25276869399985713,
+            "observed_frequency": 0.14285714285714285
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 4,
+            "mean_probability": 0.31423204882125,
+            "observed_frequency": 0.25
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "count": 5,
+            "mean_probability": 0.5829069716142,
+            "observed_frequency": 0.6
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "count": 2,
+            "mean_probability": 0.6365718799365,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "count": 5,
+            "mean_probability": 0.730436895929,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "count": 2,
+            "mean_probability": 0.838961471645,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "count": 5,
+            "mean_probability": 0.9179801555804,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "eligible_rows": 19,
+      "eligible_station_dates": 2,
+      "exact_vs_proxy": {
+        "score_results_identical": true,
+        "winner_disagreement_rows": 0
+      },
+      "incremental_information_diagnostics": {
+        "c0_market_argmax_disagreement_rows": 13,
+        "c1_minus_c0_rps_on_disagreement_rows": -0.00970810578471844,
+        "c1_moves_winner_probability_up_vs_c0_fraction": 0.8947368421052632,
+        "mean_c0_market_l1": 0.8433695860830962,
+        "mean_c1_market_l1": 0.7666709469732262
+      },
+      "market_mass": {
+        "market_ask_sum": {
+          "max": 1.1600000000000001,
+          "mean": 1.086842105263158,
+          "min": 1.06
+        },
+        "market_bid_sum": {
+          "max": 1.03,
+          "mean": 0.9931578947368421,
+          "min": 0.9400000000000001
+        },
+        "market_midpoint_sum": {
+          "max": 1.09,
+          "mean": 1.04,
+          "min": 1.015
+        }
+      },
+      "models": {
+        "c0": {
+          "brier": {
+            "event_weighted": 0.10693241290417638,
+            "row_weighted": 0.10521148660746328
+          },
+          "correct_bracket": {
+            "event_weighted": 0.22619047619047616,
+            "row_weighted": 0.21052631578947367
+          },
+          "entropy": {
+            "event_weighted": 1.3276466540125123,
+            "row_weighted": 1.32622159412136
+          },
+          "log_loss": {
+            "event_weighted": 1.1109398634001915,
+            "row_weighted": 1.092695053132005
+          },
+          "max_probability": {
+            "event_weighted": 0.4304423050349292,
+            "row_weighted": 0.42539644094580675
+          },
+          "rps": {
+            "event_weighted": 0.07384742308070848,
+            "row_weighted": 0.07162455384547009
+          },
+          "winning_probability": {
+            "event_weighted": 0.3363545599574633,
+            "row_weighted": 0.3414849745817152
+          }
+        },
+        "c1": {
+          "brier": {
+            "event_weighted": 0.10038915763938559,
+            "row_weighted": 0.09814523519428779
+          },
+          "correct_bracket": {
+            "event_weighted": 0.39285714285714285,
+            "row_weighted": 0.42105263157894735
+          },
+          "entropy": {
+            "event_weighted": 1.1028229297421004,
+            "row_weighted": 1.1025365673872491
+          },
+          "log_loss": {
+            "event_weighted": 0.9510193758998313,
+            "row_weighted": 0.9330786963787665
+          },
+          "max_probability": {
+            "event_weighted": 0.5044655557133104,
+            "row_weighted": 0.498304911146746
+          },
+          "rps": {
+            "event_weighted": 0.06432252155135045,
+            "row_weighted": 0.06238428880665769
+          },
+          "winning_probability": {
+            "event_weighted": 0.39590108959108494,
+            "row_weighted": 0.4021492393260302
+          }
+        },
+        "market": {
+          "brier": {
+            "event_weighted": 0.030266979554980745,
+            "row_weighted": 0.03160624987637768
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.7229782398380744,
+            "row_weighted": 0.7149989850345633
+          },
+          "log_loss": {
+            "event_weighted": 0.37014581092225884,
+            "row_weighted": 0.37784336294529064
+          },
+          "max_probability": {
+            "event_weighted": 0.7377813444069979,
+            "row_weighted": 0.7425098325674708
+          },
+          "rps": {
+            "event_weighted": 0.01728993072725116,
+            "row_weighted": 0.01818973773827036
+          },
+          "winning_probability": {
+            "event_weighted": 0.716163712855801,
+            "row_weighted": 0.7152033506080642
+          }
+        },
+        "market_ask": {
+          "brier": {
+            "event_weighted": 0.031201642594792574,
+            "row_weighted": 0.03239757952294792
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.8021149452991274,
+            "row_weighted": 0.7950650313169508
+          },
+          "log_loss": {
+            "event_weighted": 0.39258902815478314,
+            "row_weighted": 0.3997864246377815
+          },
+          "max_probability": {
+            "event_weighted": 0.7184366855562562,
+            "row_weighted": 0.7227584539875334
+          },
+          "rps": {
+            "event_weighted": 0.017848654178843754,
+            "row_weighted": 0.018697335082667032
+          },
+          "winning_probability": {
+            "event_weighted": 0.6989841125308422,
+            "row_weighted": 0.6981867827975369
+          }
+        },
+        "market_bid": {
+          "brier": {
+            "event_weighted": 0.029482650140980098,
+            "row_weighted": 0.030996628743948033
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.6148912850937356,
+            "row_weighted": 0.6055531405245632
+          },
+          "log_loss": {
+            "event_weighted": 0.3464814881226413,
+            "row_weighted": 0.3548170960458154
+          },
+          "max_probability": {
+            "event_weighted": 0.759023741645319,
+            "row_weighted": 0.7641937719228326
+          },
+          "rps": {
+            "event_weighted": 0.016859592485077592,
+            "row_weighted": 0.01782626841750341
+          },
+          "winning_probability": {
+            "event_weighted": 0.734905051616116,
+            "row_weighted": 0.7337280582017338
+          }
+        }
+      },
+      "paired_rps_differences": {
+        "c0_minus_market": {
+          "ci_95_high": 0.06842366208923611,
+          "ci_95_low": 0.04469132261767851,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": 0.05655749235345731,
+          "replicates": 20000,
+          "seed": 20260909
+        },
+        "c1_minus_c0": {
+          "ci_95_high": -0.008443282865284658,
+          "ci_95_low": -0.010606520193431397,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": -0.009524901529358028,
+          "replicates": 20000,
+          "seed": 20260909
+        },
+        "c1_minus_market": {
+          "ci_95_high": 0.057817141895804725,
+          "ci_95_low": 0.03624803975239385,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": 0.04703259082409929,
+          "replicates": 20000,
+          "seed": 20260909
+        }
+      }
+    },
+    "60": {
+      "calibration_descriptive": {
+        "c0": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 54,
+            "mean_probability": 0.0325705664852963,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 21,
+            "mean_probability": 0.1398024370222381,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 8,
+            "mean_probability": 0.258518423485125,
+            "observed_frequency": 0.625
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 17,
+            "mean_probability": 0.3570585316875882,
+            "observed_frequency": 0.6470588235294118
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "count": 14,
+            "mean_probability": 0.4405139861255714,
+            "observed_frequency": 0.21428571428571427
+          }
+        ],
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 70,
+            "mean_probability": 0.028092541519014285,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 6,
+            "mean_probability": 0.12544959673116668,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 4,
+            "mean_probability": 0.27103463284725,
+            "observed_frequency": 0.75
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 9,
+            "mean_probability": 0.35600487600388886,
+            "observed_frequency": 0.5555555555555556
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "count": 16,
+            "mean_probability": 0.4461053452555,
+            "observed_frequency": 0.5625
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "count": 9,
+            "mean_probability": 0.5394396193074444,
+            "observed_frequency": 0.2222222222222222
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "count": 81,
+            "mean_probability": 0.017751848905037036,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "count": 3,
+            "mean_probability": 0.14270145553766667,
+            "observed_frequency": 0.0
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "count": 7,
+            "mean_probability": 0.25276869399985713,
+            "observed_frequency": 0.14285714285714285
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "count": 4,
+            "mean_probability": 0.31423204882125,
+            "observed_frequency": 0.25
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "count": 5,
+            "mean_probability": 0.5829069716142,
+            "observed_frequency": 0.6
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "count": 2,
+            "mean_probability": 0.6365718799365,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "count": 5,
+            "mean_probability": 0.730436895929,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "count": 2,
+            "mean_probability": 0.838961471645,
+            "observed_frequency": 1.0
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "count": 5,
+            "mean_probability": 0.9179801555804,
+            "observed_frequency": 1.0
+          }
+        ]
+      },
+      "eligible_rows": 19,
+      "eligible_station_dates": 2,
+      "exact_vs_proxy": {
+        "score_results_identical": true,
+        "winner_disagreement_rows": 0
+      },
+      "incremental_information_diagnostics": {
+        "c0_market_argmax_disagreement_rows": 13,
+        "c1_minus_c0_rps_on_disagreement_rows": -0.009068711786716522,
+        "c1_moves_winner_probability_up_vs_c0_fraction": 0.8947368421052632,
+        "mean_c0_market_l1": 0.8433695860830962,
+        "mean_c1_market_l1": 0.7683894085060095
+      },
+      "market_mass": {
+        "market_ask_sum": {
+          "max": 1.1600000000000001,
+          "mean": 1.086842105263158,
+          "min": 1.06
+        },
+        "market_bid_sum": {
+          "max": 1.03,
+          "mean": 0.9931578947368421,
+          "min": 0.9400000000000001
+        },
+        "market_midpoint_sum": {
+          "max": 1.09,
+          "mean": 1.04,
+          "min": 1.015
+        }
+      },
+      "models": {
+        "c0": {
+          "brier": {
+            "event_weighted": 0.10693241290417638,
+            "row_weighted": 0.10521148660746328
+          },
+          "correct_bracket": {
+            "event_weighted": 0.22619047619047616,
+            "row_weighted": 0.21052631578947367
+          },
+          "entropy": {
+            "event_weighted": 1.3276466540125123,
+            "row_weighted": 1.32622159412136
+          },
+          "log_loss": {
+            "event_weighted": 1.1109398634001915,
+            "row_weighted": 1.092695053132005
+          },
+          "max_probability": {
+            "event_weighted": 0.4304423050349292,
+            "row_weighted": 0.42539644094580675
+          },
+          "rps": {
+            "event_weighted": 0.07384742308070848,
+            "row_weighted": 0.07162455384547009
+          },
+          "winning_probability": {
+            "event_weighted": 0.3363545599574633,
+            "row_weighted": 0.3414849745817152
+          }
+        },
+        "c1": {
+          "brier": {
+            "event_weighted": 0.10068783444311377,
+            "row_weighted": 0.09872859768415239
+          },
+          "correct_bracket": {
+            "event_weighted": 0.43452380952380953,
+            "row_weighted": 0.47368421052631576
+          },
+          "entropy": {
+            "event_weighted": 1.102293706643859,
+            "row_weighted": 1.1016991142258388
+          },
+          "log_loss": {
+            "event_weighted": 0.9554526390650742,
+            "row_weighted": 0.9403741773847087
+          },
+          "max_probability": {
+            "event_weighted": 0.5049085890470671,
+            "row_weighted": 0.499965448427894
+          },
+          "rps": {
+            "event_weighted": 0.0646918490195034,
+            "row_weighted": 0.06303438617414361
+          },
+          "winning_probability": {
+            "event_weighted": 0.39494960700999837,
+            "row_weighted": 0.40050723969472696
+          }
+        },
+        "market": {
+          "brier": {
+            "event_weighted": 0.030266979554980745,
+            "row_weighted": 0.03160624987637768
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.7229782398380744,
+            "row_weighted": 0.7149989850345633
+          },
+          "log_loss": {
+            "event_weighted": 0.37014581092225884,
+            "row_weighted": 0.37784336294529064
+          },
+          "max_probability": {
+            "event_weighted": 0.7377813444069979,
+            "row_weighted": 0.7425098325674708
+          },
+          "rps": {
+            "event_weighted": 0.01728993072725116,
+            "row_weighted": 0.01818973773827036
+          },
+          "winning_probability": {
+            "event_weighted": 0.716163712855801,
+            "row_weighted": 0.7152033506080642
+          }
+        },
+        "market_ask": {
+          "brier": {
+            "event_weighted": 0.031201642594792574,
+            "row_weighted": 0.03239757952294792
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.8021149452991274,
+            "row_weighted": 0.7950650313169508
+          },
+          "log_loss": {
+            "event_weighted": 0.39258902815478314,
+            "row_weighted": 0.3997864246377815
+          },
+          "max_probability": {
+            "event_weighted": 0.7184366855562562,
+            "row_weighted": 0.7227584539875334
+          },
+          "rps": {
+            "event_weighted": 0.017848654178843754,
+            "row_weighted": 0.018697335082667032
+          },
+          "winning_probability": {
+            "event_weighted": 0.6989841125308422,
+            "row_weighted": 0.6981867827975369
+          }
+        },
+        "market_bid": {
+          "brier": {
+            "event_weighted": 0.029482650140980098,
+            "row_weighted": 0.030996628743948033
+          },
+          "correct_bracket": {
+            "event_weighted": 0.9166666666666667,
+            "row_weighted": 0.8947368421052632
+          },
+          "entropy": {
+            "event_weighted": 0.6148912850937356,
+            "row_weighted": 0.6055531405245632
+          },
+          "log_loss": {
+            "event_weighted": 0.3464814881226413,
+            "row_weighted": 0.3548170960458154
+          },
+          "max_probability": {
+            "event_weighted": 0.759023741645319,
+            "row_weighted": 0.7641937719228326
+          },
+          "rps": {
+            "event_weighted": 0.016859592485077592,
+            "row_weighted": 0.01782626841750341
+          },
+          "winning_probability": {
+            "event_weighted": 0.734905051616116,
+            "row_weighted": 0.7337280582017338
+          }
+        }
+      },
+      "paired_rps_differences": {
+        "c0_minus_market": {
+          "ci_95_high": 0.06842366208923611,
+          "ci_95_low": 0.04469132261767851,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": 0.05655749235345731,
+          "replicates": 20000,
+          "seed": 20260909
+        },
+        "c1_minus_c0": {
+          "ci_95_high": -0.007007029779666435,
+          "ci_95_low": -0.011304118342743716,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": -0.009155574061205075,
+          "replicates": 20000,
+          "seed": 20260909
+        },
+        "c1_minus_market": {
+          "ci_95_high": 0.057119543746492404,
+          "ci_95_low": 0.03768429283801208,
+          "interpretation": "MECHANICAL_DESCRIPTIVE_ONLY_TWO_DATES_ONE_STATION",
+          "point_estimate": 0.04740191829225224,
+          "replicates": 20000,
+          "seed": 20260909
+        }
+      }
+    }
+  },
+  "combination_model": "NOT_FIT_MINIMUM_40_STATION_DATES_NOT_MET",
+  "coverage_gate_pass": false,
+  "primary_lag_minutes": 30,
+  "schema_version": 1,
+  "verdicts": {
+    "EXECUTABLE_VALUE": "NOT_TESTABLE_NO_SEQUENCE_LEVEL_BOOK",
+    "INCREMENTAL_INFORMATION": "NOT_TESTABLE_INSUFFICIENT_EVENT_COVERAGE",
+    "OVERALL": "NOT_TESTABLE_FOR_PROMOTION",
+    "SOURCE_TIMING_READINESS": "HISTORICAL_TIMING_UNCERTIFIED",
+    "WEATHER_VS_MARKET_INFORMATIONAL_BENCHMARK": "DESCRIPTIVE_ONLY_INSUFFICIENT_COVERAGE"
+  }
+}

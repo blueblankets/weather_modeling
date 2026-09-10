@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "audit_id": "lav_vs_kalshi_benchmark_v1",
+  "sealed_utc_date": "2026-09-09",
+  "branch": "codex/lav-vs-kalshi-benchmark-v1",
+  "base_commit": "b9ccf78fa2fded18f93a5b52b5745b8fbee17ed8",
+  "per_decision_market_prices_opened_before_seal": false,
+  "per_event_payout_values_opened_before_seal": false,
+  "inputs": [
+    {
+      "role": "frozen_weather_predictions",
+      "path": "reports/research/lav_native_feature_integration_v1/predictions.csv.gz",
+      "bytes": 10438405,
+      "sha256": "d73e8c7b0b9a6d1706be86ff97e7daf7c6468f2284a807238ea6b50d8acab053",
+      "rows": 133101
+    },
+    {
+      "role": "frozen_weather_experiment_contract",
+      "path": "reports/research/lav_native_feature_integration_v1/experiment.json",
+      "bytes": 6502,
+      "sha256": "b55fb9a6b20e126b4ba828d5b5048b041d2c1b7f723f100787133c6a59c99ea0"
+    },
+    {
+      "role": "frozen_weather_folds",
+      "path": "reports/research/lav_native_feature_integration_v1/folds.json",
+      "bytes": 457313,
+      "sha256": "481c90fac908dec40313777d9b0b47c207bb1c968b268179637ef9aed9e9ddb3"
+    },
+    {
+      "role": "market_collection_manifest_with_nested_raw_hashes",
+      "path": "data/raw/kalshi_klax_model_contract_evaluator_v4/collection_manifest_v4.json",
+      "sha256": "66f9f6c267518b6f7da0e3eb161f86315266fc42a6e9d8fbb8ff6f8fdc3c126f",
+      "attempts": 39,
+      "raw_event_files": 2,
+      "raw_candle_chunk_files": 36
+    },
+    {
+      "role": "event_contract_and_exact_payout_payload",
+      "path": "data/raw/kalshi_klax_model_contract_evaluator_v4/KXHIGHLAX-26JUN18/event_KXHIGHLAX-26JUN18.json",
+      "bytes": 14932,
+      "sha256": "370b3e108986b06fab0133719c714208bf9d3c838ab60f166a911514d1954009"
+    },
+    {
+      "role": "event_contract_and_exact_payout_payload",
+      "path": "data/raw/kalshi_klax_model_contract_evaluator_v4/KXHIGHLAX-26JUN19/event_KXHIGHLAX-26JUN19.json",
+      "bytes": 14927,
+      "sha256": "b04f265e1fdbe69afcfc442cf68c3d6bc8bcd2ab08c806c1713c5fef3caa93b3"
+    },
+    {
+      "role": "independent_market_lineage_cross_check",
+      "path": "reports/research/kalshi_klax_model_contract_evaluator_v4/candidate_table_canonical.csv",
+      "sha256": "9671528584e2f2caac50678eec2689e971b7cbdbe902720925eb2cdf780935b3"
+    },
+    {
+      "role": "settlement_semantics_audit",
+      "path": "reports/research/intraday_kalshi_settlement_rule_audit_v1/AUDIT_V1.json",
+      "bytes": 7445,
+      "sha256": "b804168861560d346076878d76c71a7297997e3f9fec415b971fe2b748991a3f"
+    }
+  ],
+  "nested_hash_policy": "Every event and candle payload used must match its path, byte count, and SHA-256 in collection_manifest_v4.json; the benchmark fails closed on any mismatch.",
+  "weather_inventory": {
+    "availability_lags_minutes": [30, 45, 60],
+    "rows_per_lag": 44367,
+    "station_dates": 840,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "date_min": "2026-01-31",
+    "date_max": "2026-06-29"
+  },
+  "admitted_overlap": {
+    "station": "KLAX",
+    "event_local_dates": ["2026-06-18", "2026-06-19"],
+    "weather_decisions_per_lag": 114,
+    "market_events": 2,
+    "contracts_per_event": 6,
+    "market_evidence_class": "ONE_MINUTE_CANDLE_BBO_INFORMATIONAL"
+  }
+}

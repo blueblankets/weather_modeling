@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "series_ticker": "KXHIGHLAX",
+  "station": "KLAX",
+  "settlement_target": "NWS Climatological Report daily maximum temperature for Los Angeles",
+  "outcome_domain": "integer degrees Fahrenheit",
+  "events": [
+    {
+      "event_local_date": "2026-06-18",
+      "event_ticker": "KXHIGHLAX-26JUN18",
+      "event_payload_sha256": "370b3e108986b06fab0133719c714208bf9d3c838ab60f166a911514d1954009"
+    },
+    {
+      "event_local_date": "2026-06-19",
+      "event_ticker": "KXHIGHLAX-26JUN19",
+      "event_payload_sha256": "b04f265e1fdbe69afcfc442cf68c3d6bc8bcd2ab08c806c1713c5fef3caa93b3"
+    }
+  ],
+  "ordered_partition": [
+    {
+      "suffix": "T66",
+      "strike_type": "less",
+      "payload_cap_strike": 66,
+      "yes_integer_condition": "T <= 65",
+      "weather_mass_formula": "1-S(65)"
+    },
+    {
+      "suffix": "B66.5",
+      "strike_type": "between",
+      "payload_floor_strike": 66,
+      "payload_cap_strike": 67,
+      "yes_integer_condition": "66 <= T <= 67",
+      "weather_mass_formula": "S(65)-S(67)"
+    },
+    {
+      "suffix": "B68.5",
+      "strike_type": "between",
+      "payload_floor_strike": 68,
+      "payload_cap_strike": 69,
+      "yes_integer_condition": "68 <= T <= 69",
+      "weather_mass_formula": "S(67)-S(69)"
+    },
+    {
+      "suffix": "B70.5",
+      "strike_type": "between",
+      "payload_floor_strike": 70,
+      "payload_cap_strike": 71,
+      "yes_integer_condition": "70 <= T <= 71",
+      "weather_mass_formula": "S(69)-S(71)"
+    },
+    {
+      "suffix": "B72.5",
+      "strike_type": "between",
+      "payload_floor_strike": 72,
+      "payload_cap_strike": 73,
+      "yes_integer_condition": "72 <= T <= 73",
+      "weather_mass_formula": "S(71)-S(73)"
+    },
+    {
+      "suffix": "T73",
+      "strike_type": "greater",
+      "payload_floor_strike": 73,
+      "yes_integer_condition": "T >= 74",
+      "weather_mass_formula": "S(73)"
+    }
+  ],
+  "partition_checks": {
+    "mutually_exclusive": true,
+    "integer_domain_exhaustive": true,
+    "contracts_per_event": 6,
+    "exact_payout_winner_required": true,
+    "partial_ladders_allowed": false
+  }
+}

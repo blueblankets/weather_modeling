@@ -151,6 +151,11 @@ be a lower bound under the same settlement operator and permitted revisions.
 - Prospective order/fill telemetry validates latency and queue assumptions.
 - Live deployment requires explicit user authorization.
 
+The sealed `lav_vs_kalshi_benchmark_v1` result establishes that existing KLAX
+one-minute candles can support only a two-date informational diagnostic. They do
+not satisfy the executable-price gate, and repeated intraday decisions do not
+replace station-date breadth.
+
 ## Change protocol
 
 - Update this file only when a stage, dependency, or acceptance gate changes.

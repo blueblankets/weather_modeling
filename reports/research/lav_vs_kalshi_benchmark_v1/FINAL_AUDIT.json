@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "CONTRACT_MAPPING.json": {
+      "bytes": 2138,
+      "sha256": "67934bf9459cf7e4d50bd9de55e7f7ae732af7c278400660807394e1167d6067"
+    },
+    "COVERAGE.json": {
+      "bytes": 1037,
+      "sha256": "a7e3c2d48e3af2ea5d33e8b956e2510a60accc2bc79ae57152d5ec6c7d9e63bd"
+    },
+    "HANDOFF.md": {
+      "bytes": 1663,
+      "sha256": "15d0b932cb0498a8cebef32b7fb67217e18bd24d094c8c9340fa8bf0b8215ddc"
+    },
+    "INPUT_MANIFEST.json": {
+      "bytes": 3254,
+      "sha256": "c4a1d1c24914245285d2a9de366a0eef16a8b231d95fe79ee5e90eb5d9ae7581"
+    },
+    "METRICS.json": {
+      "bytes": 34985,
+      "sha256": "96bee8efe9963823aec9cf72312f9af6076c18f149efb302234beb5d5c0f1ade"
+    },
+    "PREDECLARATION.md": {
+      "bytes": 8132,
+      "sha256": "3120f2fd3c0b41cfd4c91a3b787da6d669ca04627d88db8920f69cc742ca8c84"
+    },
+    "REPORT.md": {
+      "bytes": 6600,
+      "sha256": "cdd1104a75d23c9cba64de93e4d9b3f7e9ab95a136d97abcf85d9e878c8599cc"
+    },
+    "paired_scores.csv.gz": {
+      "bytes": 31124,
+      "sha256": "8c15a8ac11313b5460ba808ba0161b15ce245d57837dd35c9b5833b95f53a21e"
+    },
+    "scripts/research/audit_lav_vs_kalshi_benchmark_v1.py": {
+      "sha256": "30ed049d92ed27d25a38c06790cb94bd9a16b8fdf57eeb7f70c40c33176924f5"
+    },
+    "scripts/research/benchmark_lav_vs_kalshi_v1.py": {
+      "sha256": "69970e910b19199190ff11e9f18617dbec6d8041e6db251049908dda43b5d238"
+    },
+    "tests/test_benchmark_lav_vs_kalshi_v1.py": {
+      "sha256": "973ff15801b6ffa433ee0ef8836c2cfc0addb7288f20a17645a25a40a2ca545f"
+    }
+  },
+  "audit_id": "lav_vs_kalshi_benchmark_v1_final_independent_audit",
+  "base_commit": "b9ccf78fa2fded18f93a5b52b5745b8fbee17ed8",
+  "benchmark_verdicts": {
+    "EXECUTABLE_VALUE": "NOT_TESTABLE_NO_SEQUENCE_LEVEL_BOOK",
+    "INCREMENTAL_INFORMATION": "NOT_TESTABLE_INSUFFICIENT_EVENT_COVERAGE",
+    "OVERALL": "NOT_TESTABLE_FOR_PROMOTION",
+    "SOURCE_TIMING_READINESS": "HISTORICAL_TIMING_UNCERTIFIED",
+    "WEATHER_VS_MARKET_INFORMATIONAL_BENCHMARK": "DESCRIPTIVE_ONLY_INSUFFICIENT_COVERAGE"
+  },
+  "checks": {
+    "all_39_collection_units_hash_and_size_match": "PASS",
+    "declared_input_hashes": "PASS",
+    "event_weighted_primary_metrics_reconstructed": "PASS",
+    "fail_closed_verdicts": "PASS",
+    "paired_key_counts_and_hash": "PASS",
+    "predeclaration_committed_before_scoring": "PASS",
+    "probabilities_outcomes_and_row_scores_reconstructed": "PASS"
+  },
+  "claim_scope": "two-date one-station one-minute-candle informational benchmark only",
+  "paired_rows_reconstructed": 57,
+  "predeclaration_commit": "08c25450b7f41be9dc1e441eab6d544bf1f7b7ed",
+  "primary_station_dates": 2,
+  "schema_version": 1,
+  "scoring_commit": "8079c62ed9b469a8e3c76c0a8e2eaf5b8228e2cb",
+  "verdict": "PASS"
+}

@@ -62,9 +62,11 @@ weather experiments.
    persistence, tendency, time-to-settlement, and uncertainty effects. Do not
    repeat the rejected universal exact-05 coefficient.
 
-9. **Compare frozen weather distributions with Kalshi.**
-   Begin only after the weather model, settlement operator, and evaluation dates
-   are frozen. Use executable prices and preserve a prospective holdout.
+9. **Broaden the frozen weather-versus-Kalshi comparison prospectively.**
+   The sealed two-date KLAX candle benchmark is descriptive only. Preserve the
+   unchanged weather family and capture complete sequenced contract ladders on
+   at least 20 dates across four stations. Keep informational scoring separate
+   from executable depth/fill evidence and preserve a prospective holdout.
 
 ## Do not start or repeat
 

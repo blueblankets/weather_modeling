@@ -78,6 +78,12 @@ yet.
   result is availability-assumed and outcome-exposed; advance the unchanged
   family to genuinely fresh confirmation only after its timing contract is
   resolved.
+- `codex/lav-vs-kalshi-benchmark-v1` at predeclaration `08c2545`:
+  only 19 exact-time complete-ladder decisions per lag survive across two KLAX
+  dates. C1 descriptively improves RPS over C0 at +30/+45/+60, while Kalshi's
+  normalized candle-BBO midpoint distribution is substantially better than
+  both. Coverage and market evidence fail promotion/execution gates; overall
+  `NOT_TESTABLE_FOR_PROMOTION`.
 
 These conclusions are valid only for their frozen scopes. The listed audit
 branches are not merged into `main` as of this status date.
@@ -99,6 +105,7 @@ branches are not merged into `main` as of this status date.
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
 | `codex/fixed-lst-innovation-v2-recovery` | `1a01013` | all 32 missing records recovered and complete 393-row rerun audited; H inconclusive, G/HG rejected |
 | `codex/lav-feature-integration-v1` | `e5aa14c` audit checkpoint | frozen weather-value screen passes; merge evidence, then resolve timing and obtain fresh confirmation |
+| `codex/lav-vs-kalshi-benchmark-v1` | `08c2545` predeclaration plus sealed scoring | two-date candle benchmark complete; descriptive only, not executable or promotion-grade |
 
 ## Important limitations
 

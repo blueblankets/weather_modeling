@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "metadata_inventory_path": "reports/research/lav_vs_kalshi_benchmark_v2/MARKET_METADATA_INVENTORY.json",
+  "metadata_inventory_sha256": "3367432127fb8969b60f068b633bee4284683d2d653cfacdc84902ef98361363",
+  "mapped_station_dates_in_archive": 1338,
+  "contracts_per_event": 6,
+  "ordered_mapping": {
+    "less": {
+      "condition": "T < cap_strike",
+      "weather_probability": "1-S(cap_strike-1)"
+    },
+    "between": {
+      "condition": "floor_strike <= T <= cap_strike",
+      "weather_probability": "S(floor_strike-1)-S(cap_strike)"
+    },
+    "greater": {
+      "condition": "T > floor_strike",
+      "weather_probability": "S(floor_strike)"
+    }
+  },
+  "partition_requirements": {
+    "less_contracts": 1,
+    "between_contracts": 4,
+    "greater_contracts": 1,
+    "between_width_integer_degrees": 2,
+    "no_gaps": true,
+    "no_overlaps": true,
+    "complete_integer_domain": true
+  }
+}

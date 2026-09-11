@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "audit_id": "lav_vs_kalshi_benchmark_v2",
+  "frozen_utc_date": "2026-09-11",
+  "weather": {
+    "path": "reports/research/lav_native_feature_integration_v1/predictions.csv.gz",
+    "bytes": 10438405,
+    "sha256": "d73e8c7b0b9a6d1706be86ff97e7daf7c6468f2284a807238ea6b50d8acab053",
+    "primary_rows": 44367,
+    "station_dates": 840
+  },
+  "market_root": "data/external/legacy_gce_20260703/kalshi_1min",
+  "market_root_resolution": "sibling main workspace because the recovered immutable archive is ignored and shared read-only across worktrees",
+  "metadata_inventory": {
+    "path": "reports/research/lav_vs_kalshi_benchmark_v2/MARKET_METADATA_INVENTORY.json",
+    "bytes": 1481102,
+    "sha256": "3367432127fb8969b60f068b633bee4284683d2d653cfacdc84902ef98361363"
+  },
+  "market_files": [
+    {"station":"KATL","filename":"KXHIGHTATL_1min_2026.csv","bytes":121279837,"sha256":"ea63513f715e23c0782407d362d1d4d2517fff992dd6703bd8af99d9278d518d"},
+    {"station":"KAUS","filename":"KXHIGHAUS_1min_2026.csv","bytes":184201305,"sha256":"67a2347856ce62308ab86cf5560ffe0a88ead582aac2bc1fc762f61687ee02c0"},
+    {"station":"KBOS","filename":"KXHIGHTBOS_1min_2026.csv","bytes":117583243,"sha256":"8c8c6196015a3df0bcc754fa5a286ba3ffc984cd6c4b7756ae1d0ae7c17d1166"},
+    {"station":"KDEN","filename":"KXHIGHDEN_1min_2026.csv","bytes":184580830,"sha256":"826eca15d1e5f1334600e1251bd68620c435cb41489e09330e5251f33143796f"},
+    {"station":"KLAX","filename":"KXHIGHLAX_1min_2026.csv","bytes":225722732,"sha256":"63fc7a0d9bb0fe174884c1e18a44ebe0a63ce73939f7f653c6289cf65b8fdcd7"},
+    {"station":"KMSY","filename":"KXHIGHTNOLA_1min_2026.csv","bytes":135253131,"sha256":"4f2b7d8e620f60dbaf9d23915fb109c247a906cc07d2f37055303a3186a24841"},
+    {"station":"KPHX","filename":"KXHIGHTPHX_1min_2026.csv","bytes":122745215,"sha256":"e918d05cfca8fb3ba0ae560a27bff6e5d4196be41ce83d8544909befaa078d2c"},
+    {"station":"KSEA","filename":"KXHIGHTSEA_1min_2026.csv","bytes":170689033,"sha256":"d2ebcaceb7a71f17717b12f7b40607f3e74b7b0e3faf5a74efa3661b52e235bb"}
+  ],
+  "excluded_duplicate_container": {
+    "path": "data/external/legacy_gce_20260703/all_weather_data.zip",
+    "bytes": 151304149,
+    "sha256": "4c99b1d0dd8d01d9bf7559e8697913d9a091d990f6b06364fdbdac66419c4612",
+    "reason": "compressed copy; not a separate input"
+  },
+  "pre_score_value_access": {
+    "broader_archive_quotes_scored": false,
+    "broader_archive_outcomes_scored": false,
+    "previously_exposed_subset": "KLAX 2026-06-18 and 2026-06-19 from V1"
+  }
+}

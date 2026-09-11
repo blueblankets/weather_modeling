@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "audit_id": "weather_vs_kalshi_root_cause_audit_v1",
+  "parent_commit": "4d4e985",
+  "primary_population": "V2 lag30 rows with primary_15m_eligible=1",
+  "inputs": [
+    {"path":"reports/research/lav_vs_kalshi_benchmark_v2/paired_scores_v2.csv.gz","bytes":63686127,"sha256":"5577a4760ce455f42a2bcd4344449febbe46e53b0465ce910e707b59885c9b88"},
+    {"path":"reports/research/lav_vs_kalshi_benchmark_v2/MARKET_METADATA_INVENTORY.json","bytes":1430119,"sha256":"18cc38e6d87656d78549324a9eb934ec2df8ebdd94f4b5478cd1edaff5185649"},
+    {"path":"reports/research/lav_native_feature_integration_v1/predictions.csv.gz","bytes":10438405,"sha256":"d73e8c7b0b9a6d1706be86ff97e7daf7c6468f2284a807238ea6b50d8acab053"},
+    {"path":"reports/research/lav_native_feature_integration_v1/features.csv.gz","bytes":4700081,"sha256":"64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad"},
+    {"path":"reports/research/lav_native_feature_integration_v1/folds.json","bytes":457313,"sha256":"481c90fac908dec40313777d9b0b47c207bb1c968b268179637ef9aed9e9ddb3"},
+    {"path":"reports/research/lav_native_feature_integration_v1/experiment.json","bytes":6502,"sha256":"b55fb9a6b20e126b4ba828d5b5048b041d2c1b7f723f100787133c6a59c99ea0"},
+    {"path":"scripts/research/train_lav_native_feature_integration_v1.py","bytes":23888,"sha256":"020725c44189e7c694964796a763ed214d08a8c7804f5541dc0dc91368af0f26"},
+    {"path":"scripts/research/train_intraday_probability_model_v5_operator_residual.py","bytes":27552,"sha256":"d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184"},
+    {"path":"scripts/research/train_intraday_probability_model_v5_conditional_width.py","bytes":24159,"sha256":"42962f97b3cf2bb64a7f3cbf3b98467d760b28293d736378ae80c95b570eebd9"},
+    {"path":"scripts/research/benchmark_lav_vs_kalshi_v2.py","bytes":35465,"sha256":"b742dc56467156667574ed63b761d60e14befaf7c38bed256bdb134b3bd41b04"},
+    {"path":"configs/intraday_probability_model_v5_conditional_width.json","bytes":4334,"sha256":"ee48ece2693ebcfa16c80337b44cc7cf2cd9192f5e2c30afa3bf6f6af5de27d7"}
+  ],
+  "external_training_views": "exact paths, byte sizes, and hashes are bound by the corrected fixed-LST V5 location config and will be independently verified",
+  "external_market_csvs": "the eight exact recovered candle hashes are inherited from the V2 input manifest and will be independently reverified",
+  "duplicate_container_excluded": "all_weather_data.zip is an exact compressed copy, not a second input",
+  "market_fit_or_target_use": false
+}

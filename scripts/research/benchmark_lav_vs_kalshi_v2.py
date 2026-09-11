@@ -198,7 +198,7 @@ def vector_metrics(probability: list[float], winner: int) -> dict[str, float]:
 
 
 def encode(vector: list[float]) -> str:
-    return "|".join(f"{value:.12f}" for value in vector)
+    return "|".join(format(value, ".17g") for value in vector)
 
 
 def iso_to_epoch(value: str) -> int:

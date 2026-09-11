@@ -1,0 +1,34 @@
+{
+  "artifact_hashes": {
+    "CONTRACT_MAPPING.json": "1b8553f5e4a4a387ec20ea7fbae5aa03bd4177a175b5db2869f5c9b4d752bb51",
+    "COVERAGE.json": "a6d958a3c3bfbf51f349a45676167fa2bd6852caab7cd73dda32003aafed19b7",
+    "DIAGNOSTICS.json": "6edc72f289080f5d72e2d7812fcbf3977473ae72f8d1c7d30bacb0dc50d7b549",
+    "HANDOFF.md": "9011630bab90f4243d44024b4c61a5cebff38df167181291a72d57393589104a",
+    "INPUT_MANIFEST.json": "722793ee19e8b367e93073d10a20aa2ee90246a8cb317bf519ee92b1b7b2eb31",
+    "MARKET_METADATA_INVENTORY.json": "3367432127fb8969b60f068b633bee4284683d2d653cfacdc84902ef98361363",
+    "METRICS.json": "359f2c87f1d6dde2bdfb6bdc63345e3e792d137707eb6966489228b3c74fbd27",
+    "PREDECLARATION.md": "8bb00468312c12981183f94d3d2a31cec5fc1f80c04c9a90cb6a86abff52c216",
+    "REPORT.md": "b6521426469b00d2c72a1786f7a9095c7c3b80cba155859e19544254234a88bf",
+    "paired_scores_v2.csv.gz": "5577a4760ce455f42a2bcd4344449febbe46e53b0465ce910e707b59885c9b88"
+  },
+  "audit_id": "lav_vs_kalshi_benchmark_v2_final_audit",
+  "checks": {
+    "all_forward_timestamp_constraints_verified": true,
+    "all_probability_vectors_recomputed": true,
+    "all_scores_recomputed": true,
+    "coverage_recomputed": true,
+    "market_state_identical_across_lag_sensitivities": true,
+    "outcome_label_mismatch_rows": 0,
+    "paired_rows": 122286,
+    "primary_bootstrap_intervals_recomputed": true,
+    "primary_equal_station_event_metrics_recomputed": true,
+    "unique_decision_lag_keys": 122286,
+    "unique_market_decisions": 40762
+  },
+  "non_claims": [
+    "No execution, fill, book-depth, or source-reaction timing claim is audited.",
+    "The future-advantaged informational comparison is not an alpha or profitability test."
+  ],
+  "result": "PASS",
+  "schema_version": 1
+}

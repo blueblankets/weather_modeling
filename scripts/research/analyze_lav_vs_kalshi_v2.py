@@ -43,6 +43,13 @@ def summarize(rows: list[dict[str, str]]) -> dict[str, Any]:
     c1_rps = base.equal_station_event_mean(rows, "c1_rps")
     market_rps = base.equal_station_event_mean(rows, "market_rps")
     c0_rps = base.equal_station_event_mean(rows, "c0_rps")
+    event_differences: dict[tuple[str, str], dict[str, list[float]]] = defaultdict(
+        lambda: {"c1_market": [], "c1_c0": []}
+    )
+    for row in rows:
+        key = (row["station"], row["event_local_date"])
+        event_differences[key]["c1_market"].append(float(row["c1_minus_market_rps"]))
+        event_differences[key]["c1_c0"].append(float(row["c1_minus_c0_rps"]))
     return {
         "rows": len(rows),
         "station_dates": len({(row["station"], row["event_local_date"]) for row in rows}),
@@ -52,6 +59,14 @@ def summarize(rows: list[dict[str, str]]) -> dict[str, Any]:
         "market_rps_reduction_vs_c1_fraction": (c1_rps - market_rps) / c1_rps,
         "c1_minus_c0_rps": base.equal_station_event_mean(rows, "c1_minus_c0_rps"),
         "c1_minus_market_rps": base.equal_station_event_mean(rows, "c1_minus_market_rps"),
+        "market_better_rps_row_fraction": mean(float(row["c1_minus_market_rps"]) > 0 for row in rows),
+        "market_better_rps_station_date_fraction": mean(
+            mean(values["c1_market"]) > 0 for values in event_differences.values()
+        ),
+        "c1_better_c0_rps_row_fraction": mean(float(row["c1_minus_c0_rps"]) < 0 for row in rows),
+        "c1_better_c0_rps_station_date_fraction": mean(
+            mean(values["c1_c0"]) < 0 for values in event_differences.values()
+        ),
         "c1_winning_probability": base.equal_station_event_mean(rows, "c1_winning_probability"),
         "market_winning_probability": base.equal_station_event_mean(rows, "market_winning_probability"),
         "c1_correct_bracket": base.equal_station_event_mean(rows, "c1_correct_bracket"),

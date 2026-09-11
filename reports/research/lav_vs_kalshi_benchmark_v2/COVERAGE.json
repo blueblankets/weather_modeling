@@ -205,10 +205,10 @@
     }
   },
   "paired_scores": {
-    "bytes": 59957148,
+    "bytes": 63686127,
     "path": "reports/research/lav_vs_kalshi_benchmark_v2/paired_scores_v2.csv.gz",
     "rows": 122286,
-    "sha256": "c9a9886e955de4ee9d32f404939ea66af74f0565742b976846cbdb4a34c7ea51"
+    "sha256": "5577a4760ce455f42a2bcd4344449febbe46e53b0465ce910e707b59885c9b88"
   },
   "required_stations": [
     "KATL",

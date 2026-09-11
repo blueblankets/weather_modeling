@@ -1,7 +1,7 @@
 {
   "artifact_hashes": {
-    "coverage": "015d5e7245f4a99b44554e1cb99a596dbfaa37c7cdda8ccda84dd5cea7b84568",
-    "paired_scores_v2": "c9a9886e955de4ee9d32f404939ea66af74f0565742b976846cbdb4a34c7ea51"
+    "coverage": "a6d958a3c3bfbf51f349a45676167fa2bd6852caab7cd73dda32003aafed19b7",
+    "paired_scores_v2": "5577a4760ce455f42a2bcd4344449febbe46e53b0465ce910e707b59885c9b88"
   },
   "audit_id": "lav_vs_kalshi_benchmark_v2",
   "calibration_primary_lag30": {
@@ -10,70 +10,70 @@
         "bin_high": 0.1,
         "bin_low": 0.0,
         "contract_predictions": 98668,
-        "mean_probability": 0.025358269583065342,
+        "mean_probability": 0.025358269583063604,
         "observed_frequency": 0.033536708963392385
       },
       {
         "bin_high": 0.2,
         "bin_low": 0.1,
         "contract_predictions": 25146,
-        "mean_probability": 0.1454570682843943,
+        "mean_probability": 0.14545706828439897,
         "observed_frequency": 0.15584983695219914
       },
       {
         "bin_high": 0.3,
         "bin_low": 0.2,
         "contract_predictions": 20354,
-        "mean_probability": 0.2465128198300875,
+        "mean_probability": 0.24651281983010773,
         "observed_frequency": 0.2756214994595657
       },
       {
         "bin_high": 0.4,
         "bin_low": 0.3,
         "contract_predictions": 18577,
-        "mean_probability": 0.3538877201210407,
+        "mean_probability": 0.353887720121031,
         "observed_frequency": 0.37907089411638045
       },
       {
         "bin_high": 0.5,
         "bin_low": 0.4,
         "contract_predictions": 14081,
-        "mean_probability": 0.4447828017896338,
+        "mean_probability": 0.4447828017896549,
         "observed_frequency": 0.40302535331297495
       },
       {
         "bin_high": 0.6,
         "bin_low": 0.5,
         "contract_predictions": 8366,
-        "mean_probability": 0.5529963789171553,
+        "mean_probability": 0.552996378917154,
         "observed_frequency": 0.4101123595505618
       },
       {
         "bin_high": 0.7,
         "bin_low": 0.6,
         "contract_predictions": 614,
-        "mean_probability": 0.6554601360728762,
+        "mean_probability": 0.6554601360728176,
         "observed_frequency": 0.5928338762214984
       },
       {
         "bin_high": 0.8,
         "bin_low": 0.7,
         "contract_predictions": 597,
-        "mean_probability": 0.7504345190920352,
+        "mean_probability": 0.7504345190920323,
         "observed_frequency": 0.5393634840871022
       },
       {
         "bin_high": 0.9,
         "bin_low": 0.8,
         "contract_predictions": 758,
-        "mean_probability": 0.860045210117091,
+        "mean_probability": 0.8600452101170485,
         "observed_frequency": 0.7044854881266491
       },
       {
         "bin_high": 1.0,
         "bin_low": 0.9,
         "contract_predictions": 1311,
-        "mean_probability": 0.9678582512982296,
+        "mean_probability": 0.9678582512982159,
         "observed_frequency": 0.919908466819222
       }
     ],
@@ -82,70 +82,70 @@
         "bin_high": 0.1,
         "bin_low": 0.0,
         "contract_predictions": 100404,
-        "mean_probability": 0.024661903880202243,
+        "mean_probability": 0.024661903880199138,
         "observed_frequency": 0.03159236683797458
       },
       {
         "bin_high": 0.2,
         "bin_low": 0.1,
         "contract_predictions": 24278,
-        "mean_probability": 0.1467098420157684,
+        "mean_probability": 0.14670984201577209,
         "observed_frequency": 0.16706483235851388
       },
       {
         "bin_high": 0.3,
         "bin_low": 0.2,
         "contract_predictions": 19040,
-        "mean_probability": 0.24720255044608933,
+        "mean_probability": 0.2472025504461062,
         "observed_frequency": 0.2683298319327731
       },
       {
         "bin_high": 0.4,
         "bin_low": 0.3,
         "contract_predictions": 17327,
-        "mean_probability": 0.3516115158787726,
+        "mean_probability": 0.3516115158787673,
         "observed_frequency": 0.36959658336699946
       },
       {
         "bin_high": 0.5,
         "bin_low": 0.4,
         "contract_predictions": 14317,
-        "mean_probability": 0.4446254426336311,
+        "mean_probability": 0.4446254426336609,
         "observed_frequency": 0.43102605294405255
       },
       {
         "bin_high": 0.6,
         "bin_low": 0.5,
         "contract_predictions": 9876,
-        "mean_probability": 0.5540750757243591,
+        "mean_probability": 0.5540750757243553,
         "observed_frequency": 0.4146415552855407
       },
       {
         "bin_high": 0.7,
         "bin_low": 0.6,
         "contract_predictions": 541,
-        "mean_probability": 0.6570129522256561,
+        "mean_probability": 0.6570129522256016,
         "observed_frequency": 0.55637707948244
       },
       {
         "bin_high": 0.8,
         "bin_low": 0.7,
         "contract_predictions": 663,
-        "mean_probability": 0.7511591785417798,
+        "mean_probability": 0.7511591785417792,
         "observed_frequency": 0.5641025641025641
       },
       {
         "bin_high": 0.9,
         "bin_low": 0.8,
         "contract_predictions": 717,
-        "mean_probability": 0.8604710046264463,
+        "mean_probability": 0.8604710046264108,
         "observed_frequency": 0.7182705718270572
       },
       {
         "bin_high": 1.0,
         "bin_low": 0.9,
         "contract_predictions": 1309,
-        "mean_probability": 0.9677213134790558,
+        "mean_probability": 0.9677213134790416,
         "observed_frequency": 0.9281894576012223
       }
     ],
@@ -153,71 +153,71 @@
       {
         "bin_high": 0.1,
         "bin_low": 0.0,
-        "contract_predictions": 117843,
-        "mean_probability": 0.019764794906710886,
-        "observed_frequency": 0.014239284471712363
+        "contract_predictions": 117869,
+        "mean_probability": 0.01978249349870668,
+        "observed_frequency": 0.014236143515258464
       },
       {
         "bin_high": 0.2,
         "bin_low": 0.1,
-        "contract_predictions": 16111,
-        "mean_probability": 0.14509615101346582,
-        "observed_frequency": 0.1436906461423872
+        "contract_predictions": 16114,
+        "mean_probability": 0.14526772303447608,
+        "observed_frequency": 0.14428447312895618
       },
       {
         "bin_high": 0.3,
         "bin_low": 0.2,
-        "contract_predictions": 13464,
-        "mean_probability": 0.24959689334088175,
-        "observed_frequency": 0.24777183600713013
+        "contract_predictions": 13435,
+        "mean_probability": 0.24970395027477785,
+        "observed_frequency": 0.24756233717901005
       },
       {
         "bin_high": 0.4,
         "bin_low": 0.3,
-        "contract_predictions": 11287,
-        "mean_probability": 0.3479637492565796,
-        "observed_frequency": 0.35199787365996277
+        "contract_predictions": 11323,
+        "mean_probability": 0.3481291917211744,
+        "observed_frequency": 0.3522034796432041
       },
       {
         "bin_high": 0.5,
         "bin_low": 0.4,
-        "contract_predictions": 9214,
-        "mean_probability": 0.446585052352765,
-        "observed_frequency": 0.47753418710657697
+        "contract_predictions": 9181,
+        "mean_probability": 0.4467851728982266,
+        "observed_frequency": 0.47761681734015904
       },
       {
         "bin_high": 0.6,
         "bin_low": 0.5,
-        "contract_predictions": 6222,
-        "mean_probability": 0.5455996720394651,
-        "observed_frequency": 0.5689488910318226
+        "contract_predictions": 6221,
+        "mean_probability": 0.545639151170144,
+        "observed_frequency": 0.5692010930718534
       },
       {
         "bin_high": 0.7,
         "bin_low": 0.6,
-        "contract_predictions": 3544,
-        "mean_probability": 0.6435216576465144,
-        "observed_frequency": 0.6343115124153499
+        "contract_predictions": 3542,
+        "mean_probability": 0.6435462322696952,
+        "observed_frequency": 0.6343873517786561
       },
       {
         "bin_high": 0.8,
         "bin_low": 0.7,
-        "contract_predictions": 2150,
-        "mean_probability": 0.7473033750694419,
-        "observed_frequency": 0.7525581395348837
+        "contract_predictions": 2160,
+        "mean_probability": 0.7475473409255884,
+        "observed_frequency": 0.7527777777777778
       },
       {
         "bin_high": 0.9,
         "bin_low": 0.8,
-        "contract_predictions": 2161,
-        "mean_probability": 0.8526511688346737,
-        "observed_frequency": 0.8736695974086072
+        "contract_predictions": 2151,
+        "mean_probability": 0.8528959441430868,
+        "observed_frequency": 0.8740120874012087
       },
       {
         "bin_high": 1.0,
         "bin_low": 0.9,
         "contract_predictions": 6476,
-        "mean_probability": 0.9601136127644977,
+        "mean_probability": 0.9601136127647468,
         "observed_frequency": 0.9907350216182829
       }
     ]

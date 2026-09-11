@@ -1,0 +1,224 @@
+{
+  "audit_id": "lav_vs_kalshi_benchmark_v2",
+  "candidate_decisions_by_lag": {
+    "30": 44367,
+    "45": 44367,
+    "60": 44367
+  },
+  "comparative_coverage_gate_pass": true,
+  "exclusion_reasons_all_lags": {
+    "no_complete_forward_state_within_60m": 10815
+  },
+  "input_market_files": [
+    {
+      "bytes": 121279837,
+      "filename": "KXHIGHTATL_1min_2026.csv",
+      "sha256": "ea63513f715e23c0782407d362d1d4d2517fff992dd6703bd8af99d9278d518d",
+      "station": "KATL"
+    },
+    {
+      "bytes": 184201305,
+      "filename": "KXHIGHAUS_1min_2026.csv",
+      "sha256": "67a2347856ce62308ab86cf5560ffe0a88ead582aac2bc1fc762f61687ee02c0",
+      "station": "KAUS"
+    },
+    {
+      "bytes": 117583243,
+      "filename": "KXHIGHTBOS_1min_2026.csv",
+      "sha256": "8c8c6196015a3df0bcc754fa5a286ba3ffc984cd6c4b7756ae1d0ae7c17d1166",
+      "station": "KBOS"
+    },
+    {
+      "bytes": 184580830,
+      "filename": "KXHIGHDEN_1min_2026.csv",
+      "sha256": "826eca15d1e5f1334600e1251bd68620c435cb41489e09330e5251f33143796f",
+      "station": "KDEN"
+    },
+    {
+      "bytes": 225722732,
+      "filename": "KXHIGHLAX_1min_2026.csv",
+      "sha256": "63fc7a0d9bb0fe174884c1e18a44ebe0a63ce73939f7f653c6289cf65b8fdcd7",
+      "station": "KLAX"
+    },
+    {
+      "bytes": 135253131,
+      "filename": "KXHIGHTNOLA_1min_2026.csv",
+      "sha256": "4f2b7d8e620f60dbaf9d23915fb109c247a906cc07d2f37055303a3186a24841",
+      "station": "KMSY"
+    },
+    {
+      "bytes": 122745215,
+      "filename": "KXHIGHTPHX_1min_2026.csv",
+      "sha256": "e918d05cfca8fb3ba0ae560a27bff6e5d4196be41ce83d8544909befaa078d2c",
+      "station": "KPHX"
+    },
+    {
+      "bytes": 170689033,
+      "filename": "KXHIGHTSEA_1min_2026.csv",
+      "sha256": "d2ebcaceb7a71f17717b12f7b40607f3e74b7b0e3faf5a74efa3661b52e235bb",
+      "station": "KSEA"
+    }
+  ],
+  "market_evidence_class": "ONE_MINUTE_CANDLE_BBO_INFORMATIONAL_FUTURE_ADVANTAGED",
+  "minimum_comparative_station_dates": 500,
+  "modes": {
+    "exact_same_minute_reference": {
+      "30": {
+        "eligible_decisions": 10652,
+        "eligible_fraction": 0.24008835395676967,
+        "eligible_station_dates": 755,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      },
+      "45": {
+        "eligible_decisions": 10652,
+        "eligible_fraction": 0.24008835395676967,
+        "eligible_station_dates": 755,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      },
+      "60": {
+        "eligible_decisions": 10652,
+        "eligible_fraction": 0.24008835395676967,
+        "eligible_station_dates": 755,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      }
+    },
+    "expanded_forward_complete_60m": {
+      "30": {
+        "eligible_decisions": 40762,
+        "eligible_fraction": 0.9187459147564632,
+        "eligible_station_dates": 840,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      },
+      "45": {
+        "eligible_decisions": 40762,
+        "eligible_fraction": 0.9187459147564632,
+        "eligible_station_dates": 840,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      },
+      "60": {
+        "eligible_decisions": 40762,
+        "eligible_fraction": 0.9187459147564632,
+        "eligible_station_dates": 840,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      }
+    },
+    "primary_forward_complete_15m": {
+      "30": {
+        "eligible_decisions": 31412,
+        "eligible_fraction": 0.7080036964410485,
+        "eligible_station_dates": 840,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      },
+      "45": {
+        "eligible_decisions": 31412,
+        "eligible_fraction": 0.7080036964410485,
+        "eligible_station_dates": 840,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      },
+      "60": {
+        "eligible_decisions": 31412,
+        "eligible_fraction": 0.7080036964410485,
+        "eligible_station_dates": 840,
+        "eligible_stations": [
+          "KATL",
+          "KAUS",
+          "KBOS",
+          "KDEN",
+          "KLAX",
+          "KMSY",
+          "KPHX",
+          "KSEA"
+        ]
+      }
+    }
+  },
+  "paired_scores": {
+    "bytes": 59957148,
+    "path": "reports/research/lav_vs_kalshi_benchmark_v2/paired_scores_v2.csv.gz",
+    "rows": 122286,
+    "sha256": "c9a9886e955de4ee9d32f404939ea66af74f0565742b976846cbdb4a34c7ea51"
+  },
+  "required_stations": [
+    "KATL",
+    "KAUS",
+    "KBOS",
+    "KDEN",
+    "KLAX",
+    "KMSY",
+    "KPHX",
+    "KSEA"
+  ],
+  "schema_version": 2
+}

@@ -3,10 +3,15 @@ from datetime import datetime, timezone
 import pytest
 
 from scripts.research.collect_missing_kalshi_weather_candles_v1 import (
+    canonical_candle_endpoint,
+    canonical_market_endpoint,
     chunk_ranges,
+    cutoff_date_from_payload,
     event_ticker,
     local_window,
     parse_target,
+    settlement_summary,
+    target_dates,
     validate_six_contract_ladder,
 )
 
@@ -62,3 +67,54 @@ def test_chunk_ranges_have_no_overlap_or_gap():
 def test_bounded_local_window_is_exact_requested_minutes():
     start, end = local_window("2026-07-04", "KLAX", "12:00", 240)
     assert (end - start) // 60 + 1 == 240
+
+
+def test_cutoff_routes_historical_and_current_endpoints():
+    cutoff = cutoff_date_from_payload({"market_settled_ts": "2026-07-14T00:00:00Z"})
+    assert canonical_market_endpoint("2026-07-13", cutoff) == "/historical/markets"
+    assert canonical_market_endpoint("2026-07-14", cutoff) == "/markets"
+    assert canonical_candle_endpoint("KXHIGHLAX", "ABC", "2026-07-13", cutoff) == "/historical/markets/ABC/candlesticks"
+    assert canonical_candle_endpoint("KXHIGHLAX", "ABC", "2026-07-14", cutoff) == "/series/KXHIGHLAX/markets/ABC/candlesticks"
+
+
+def test_target_dates_are_inclusive():
+    assert target_dates("2026-01-01", "2026-01-03") == ["2026-01-01", "2026-01-02", "2026-01-03"]
+
+
+def test_settlement_summary_requires_one_winner_and_common_expiration():
+    markets = _ladder()
+    for index, market in enumerate(markets):
+        market.update(
+            {
+                "status": "finalized",
+                "result": "yes" if index == 0 else "no",
+                "expiration_value": "69.00",
+                "settlement_ts": "2026-07-05T12:00:00Z",
+            }
+        )
+    summary = settlement_summary(markets)
+    assert summary["resolved"] is True
+    assert summary["malformed"] is False
+
+    markets[1]["result"] = "yes"
+    bad = settlement_summary(markets)
+    assert bad["resolved"] is False
+    assert bad["malformed"] is True
+
+
+def test_settlement_summary_detects_bracket_result_conflict():
+    markets = _ladder()
+    # 75 falls in the B74 contract (74 <= 75 <= 75), so marking the lower tail
+    # as the winner must fail closed even if exactly one market says yes.
+    for market in markets:
+        market.update(
+            {
+                "status": "finalized",
+                "result": "yes" if market["strike_type"] == "less" else "no",
+                "expiration_value": "75.00",
+                "settlement_ts": "2026-07-05T12:00:00Z",
+            }
+        )
+    summary = settlement_summary(markets)
+    assert summary["resolved"] is False
+    assert summary["malformed"] is True

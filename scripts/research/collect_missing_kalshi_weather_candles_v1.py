@@ -9,12 +9,16 @@ nearby or future candle for an absent minute.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
+import math
 import os
 import re
 import sys
+import threading
 import time
+from collections import Counter
 from datetime import date, datetime, time as wall_time, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -33,8 +37,18 @@ from scripts.research.kalshi_calendar_coverage_expansion_v1 import (
 
 
 BASE_URL = "https://external-api.kalshi.com/trade-api/v2"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 TRANSIENT_HTTP = {429, 500, 502, 503, 504}
+TERMINAL_TARGET_STATUSES = {
+    "accepted",
+    "genuine_no_market",
+    "ticker_or_series_mapping_failure",
+    "market_exists_candles_unavailable",
+    "candles_exist_settlement_unresolved",
+    "malformed_or_conflicting_result_state",
+    "evidence_backed_permanent_api_failure",
+    "existing_source_api_conflict",
+}
 
 
 class EventEnumerationError(ValueError):
@@ -141,8 +155,16 @@ def request_json(
                 break
         except requests.RequestException as exc:
             last_error = repr(exc)
-        if delay:
-            time.sleep(delay * (attempt + 1))
+        if delay and attempt + 1 < retries:
+            base = max(delay, 0.25)
+            backoff = min(8.0, base * (2 ** attempt))
+            if last_status == 429:
+                try:
+                    retry_after = float(response.headers.get("Retry-After", "0"))
+                except (TypeError, ValueError, UnboundLocalError):
+                    retry_after = 0.0
+                backoff = max(backoff, min(30.0, retry_after))
+            time.sleep(backoff)
     return {
         "ok": False,
         "status_code": last_status,
@@ -277,10 +299,580 @@ def raw_store(root: Path, payload: Any) -> tuple[Path, str]:
     path = root / "raw" / "sha256" / f"{digest}.json"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(".json.tmp")
+        temporary = path.with_name(
+            f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp"
+        )
         temporary.write_bytes(canonical_json_bytes(payload))
-        temporary.replace(path)
+        if path.exists():
+            temporary.unlink(missing_ok=True)
+        else:
+            temporary.replace(path)
     return path, digest
+
+
+def cutoff_date_from_payload(payload: Any) -> date:
+    if not isinstance(payload, dict):
+        raise ValueError("historical cutoff payload is not an object")
+    value = payload.get("market_settled_ts")
+    if not value:
+        raise ValueError("historical cutoff missing market_settled_ts")
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date()
+
+
+def canonical_market_endpoint(event_date: str, cutoff_date: date) -> str:
+    return "/historical/markets" if date.fromisoformat(event_date) < cutoff_date else "/markets"
+
+
+def canonical_candle_endpoint(series: str, ticker: str, event_date: str, cutoff_date: date) -> str:
+    if date.fromisoformat(event_date) < cutoff_date:
+        return f"/historical/markets/{ticker}/candlesticks"
+    return f"/series/{series}/markets/{ticker}/candlesticks"
+
+
+def settlement_summary(markets: list[dict[str, Any]]) -> dict[str, Any]:
+    statuses = sorted({str(m.get("status") or "") for m in markets})
+    results = [str(m.get("result") or "") for m in markets]
+    expiration_values = sorted({str(m.get("expiration_value") or "") for m in markets})
+    settlement_ts = sorted({str(m.get("settlement_ts") or "") for m in markets})
+    numeric_expirations: list[float] = []
+    numeric_parse_error = False
+    for value in expiration_values:
+        if value == "":
+            continue
+        try:
+            number = float(value)
+        except ValueError:
+            numeric_parse_error = True
+            continue
+        if not math.isfinite(number):
+            numeric_parse_error = True
+            continue
+        numeric_expirations.append(number)
+    malformed = (
+        any(result not in {"yes", "no", ""} for result in results)
+        or (all(result in {"yes", "no"} for result in results) and results.count("yes") != 1)
+        or numeric_parse_error
+        or len(numeric_expirations) > 1
+        or ("" in expiration_values and len(expiration_values) > 1)
+    )
+    bracket_consistency: list[dict[str, Any]] = []
+    if not malformed and len(numeric_expirations) == 1 and all(result in {"yes", "no"} for result in results):
+        value = numeric_expirations[0]
+        for market in markets:
+            kind = str(market.get("strike_type") or "")
+            floor = market.get("floor_strike")
+            cap = market.get("cap_strike")
+            expected_yes = (
+                (kind == "less" and cap is not None and value < float(cap))
+                or (kind == "between" and floor is not None and cap is not None and float(floor) <= value <= float(cap))
+                or (kind == "greater" and floor is not None and value > float(floor))
+            )
+            actual_yes = str(market.get("result") or "") == "yes"
+            bracket_consistency.append(
+                {
+                    "ticker": market.get("ticker"),
+                    "expected_result": "yes" if expected_yes else "no",
+                    "actual_result": market.get("result"),
+                    "matches": expected_yes == actual_yes,
+                }
+            )
+        if any(not item["matches"] for item in bracket_consistency):
+            malformed = True
+    resolved = (
+        not malformed
+        and statuses == ["finalized"]
+        and len(markets) == 6
+        and results.count("yes") == 1
+        and results.count("no") == 5
+        and len(expiration_values) == 1
+        and expiration_values[0] != ""
+        and len(settlement_ts) == 1
+        and settlement_ts[0] != ""
+    )
+    return {
+        "resolved": resolved,
+        "malformed": malformed,
+        "statuses": statuses,
+        "result_counts": dict(sorted(Counter(results).items())),
+        "expiration_values": expiration_values,
+        "settlement_ts": settlement_ts,
+        "bracket_consistency": bracket_consistency,
+    }
+
+
+def full_enumeration(
+    session: requests.Session,
+    series: str,
+    event_date: str,
+    cutoff_date: date,
+    output_dir: Path,
+    *,
+    timeout: float,
+    retries: int,
+    delay: float,
+) -> dict[str, Any]:
+    expected_event = event_ticker(series, event_date)
+    endpoint = canonical_market_endpoint(event_date, cutoff_date)
+    result = request_json(
+        session,
+        endpoint,
+        {"event_ticker": expected_event, "limit": 1000},
+        timeout=timeout,
+        retries=retries,
+        delay=delay,
+    )
+    raw_path = None
+    raw_hash = None
+    rows: list[dict[str, Any]] = []
+    if result["payload"] is not None:
+        raw_path, raw_hash = raw_store(output_dir, result["payload"])
+        payload_rows = result["payload"].get("markets", []) if isinstance(result["payload"], dict) else []
+        if isinstance(payload_rows, list):
+            rows = payload_rows
+    receipt = {
+        "retrieved_at_utc": utc_now(),
+        "endpoint": endpoint,
+        "url": result["url"],
+        "status_code": result["status_code"],
+        "ok": result["ok"],
+        "error": result["error"],
+        "market_count": len(rows) if result["ok"] else None,
+        "raw_response_sha256": raw_hash,
+        "raw_response_path": str(raw_path) if raw_path else None,
+    }
+    if not result["ok"]:
+        retryable = result["status_code"] is None or result["status_code"] in TRANSIENT_HTTP
+        return {"status": "retryable_api_failure" if retryable else "evidence_backed_permanent_api_failure", "markets": [], "receipt": receipt}
+    if not rows:
+        return {"status": "genuine_no_market", "markets": [], "receipt": receipt}
+    try:
+        markets = validate_six_contract_ladder(rows, expected_event)
+    except ValueError as exc:
+        return {"status": "ticker_or_series_mapping_failure", "markets": rows, "receipt": receipt, "error": str(exc)}
+    return {"status": "ok", "markets": markets, "receipt": receipt}
+
+
+def full_chunk_receipt_path(
+    output_dir: Path,
+    series: str,
+    event_date: str,
+    ticker: str,
+    start_ts: int,
+    end_ts: int,
+) -> Path:
+    safe_ticker = re.sub(r"[^A-Za-z0-9_.-]+", "_", ticker)
+    return output_dir / "chunk_receipts" / series / event_date / safe_ticker / f"{start_ts}-{end_ts}.json"
+
+
+def collect_canonical_chunk(
+    session: requests.Session,
+    series: str,
+    event_date: str,
+    ticker: str,
+    cutoff_date: date,
+    output_dir: Path,
+    start_ts: int,
+    end_ts: int,
+    *,
+    timeout: float,
+    retries: int,
+    delay: float,
+) -> dict[str, Any]:
+    receipt_path = full_chunk_receipt_path(output_dir, series, event_date, ticker, start_ts, end_ts)
+    if receipt_path.exists():
+        previous = json.loads(receipt_path.read_text(encoding="utf-8"))
+        if previous.get("status") in {"ok", "ok_empty"}:
+            return {**previous, "resumed": True}
+
+    endpoint = canonical_candle_endpoint(series, ticker, event_date, cutoff_date)
+    params = {"period_interval": 1, "start_ts": start_ts, "end_ts": end_ts}
+    result = request_json(
+        session,
+        endpoint,
+        params,
+        timeout=timeout,
+        retries=retries,
+        delay=delay,
+    )
+    raw_path = None
+    raw_hash = None
+    rows: list[dict[str, Any]] | None = None
+    if result["payload"] is not None:
+        raw_path, raw_hash = raw_store(output_dir, result["payload"])
+        payload_rows = result["payload"].get("candlesticks", []) if isinstance(result["payload"], dict) else None
+        rows = payload_rows if isinstance(payload_rows, list) else None
+    if result["ok"] and rows is not None:
+        seen: dict[int, str] = {}
+        for row in rows:
+            if not isinstance(row, dict) or row.get("end_period_ts") is None:
+                raise ValueError(f"malformed candle from {endpoint} for {ticker}")
+            ts = int(row["end_period_ts"])
+            digest = object_sha256(row)
+            previous = seen.get(ts)
+            if previous is not None and previous != digest:
+                raise ValueError(f"conflicting duplicate candle at {ticker} {ts}")
+            seen[ts] = digest
+        status = "ok" if rows else "ok_empty"
+    else:
+        status = "retryable_api_failure" if result["status_code"] is None or result["status_code"] in TRANSIENT_HTTP else "permanent_api_failure"
+    receipt = {
+        "schema_version": SCHEMA_VERSION,
+        "retrieved_at_utc": utc_now(),
+        "series_ticker": series,
+        "event_date": event_date,
+        "market_ticker": ticker,
+        "start_ts": start_ts,
+        "end_ts": end_ts,
+        "status": status,
+        "endpoint": endpoint,
+        "url": result["url"],
+        "status_code": result["status_code"],
+        "error": result["error"],
+        "candle_count": len(rows) if rows is not None else 0,
+        "raw_response_sha256": raw_hash,
+        "raw_response_path": str(raw_path) if raw_path else None,
+        "resumed": False,
+    }
+    if status in {"ok", "ok_empty", "permanent_api_failure"}:
+        stable_json(receipt_path, receipt)
+    return receipt
+
+
+def load_existing_archive_index(coverage_csv: Path, source_inventory_json: Path) -> tuple[set[tuple[str, str]], dict[str, dict[str, Any]]]:
+    existing: set[tuple[str, str]] = set()
+    if coverage_csv.exists():
+        import csv
+
+        with coverage_csv.open("r", encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if str(row.get("six_contract_complete", "")).lower() == "true":
+                    existing.add((str(row["series_ticker"]), str(row["event_date"])))
+    identities: dict[str, dict[str, Any]] = {}
+    if source_inventory_json.exists():
+        inventory = json.loads(source_inventory_json.read_text(encoding="utf-8"))
+        for item in inventory.get("sources", {}).get("legacy_gce_extracted", {}).get("files", []):
+            name = str(item.get("name") or "")
+            match = re.match(r"(KXHIGH[A-Z]+)_1min_2026\.csv$", name)
+            if match:
+                identities[match.group(1)] = {
+                    "name": name,
+                    "bytes": item.get("bytes"),
+                    "sha256": item.get("sha256"),
+                }
+    return existing, identities
+
+
+def terminal_record_path(output_dir: Path, series: str, event_date: str) -> Path:
+    return output_dir / "terminal" / series / f"{event_date}.json"
+
+
+def load_terminal_record(output_dir: Path, series: str, event_date: str) -> dict[str, Any] | None:
+    path = terminal_record_path(output_dir, series, event_date)
+    if not path.exists():
+        return None
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    return record if record.get("terminal_status") in TERMINAL_TARGET_STATUSES else None
+
+
+def collect_full_target(
+    series: str,
+    event_date: str,
+    cutoff_date: date,
+    output_dir: Path,
+    existing_archive_dates: set[tuple[str, str]],
+    existing_source_identities: dict[str, dict[str, Any]],
+    *,
+    chunk_minutes: int,
+    timeout: float,
+    retries: int,
+    delay: float,
+) -> dict[str, Any]:
+    previous_terminal = load_terminal_record(output_dir, series, event_date)
+    if previous_terminal is not None:
+        return {**previous_terminal, "resumed_terminal": True}
+
+    station = SERIES_STATION[series]
+    session = requests.Session()
+    enumeration = full_enumeration(
+        session,
+        series,
+        event_date,
+        cutoff_date,
+        output_dir,
+        timeout=timeout,
+        retries=retries,
+        delay=delay,
+    )
+    existing = (series, event_date) in existing_archive_dates
+    base = {
+        "schema_version": SCHEMA_VERSION,
+        "classified_at_utc": utc_now(),
+        "station": station,
+        "series_ticker": series,
+        "event_date": event_date,
+        "event_ticker": event_ticker(series, event_date),
+        "historical_cutoff_date": cutoff_date.isoformat(),
+        "enumeration": enumeration["receipt"],
+        "existing_archive_candles": existing,
+        "existing_archive_source": existing_source_identities.get(series) if existing else None,
+        "resumed_terminal": False,
+    }
+    if enumeration["status"] != "ok":
+        status = enumeration["status"]
+        if status == "genuine_no_market" and existing:
+            status = "existing_source_api_conflict"
+        record = {**base, "terminal_status": status, "error": enumeration.get("error", ""), "market_count": len(enumeration.get("markets", []))}
+        if status in TERMINAL_TARGET_STATUSES:
+            stable_json(terminal_record_path(output_dir, series, event_date), record)
+        return record
+
+    markets = enumeration["markets"]
+    settlement = settlement_summary(markets)
+    contract_receipts: list[dict[str, Any]] = []
+    for market in markets:
+        contract_path, contract_hash = raw_store(output_dir, {"market": market})
+        contract_receipts.append(
+            {
+                "market_ticker": market["ticker"],
+                "strike_type": market.get("strike_type"),
+                "floor_strike": market.get("floor_strike"),
+                "cap_strike": market.get("cap_strike"),
+                "result": market.get("result"),
+                "expiration_value": market.get("expiration_value"),
+                "settlement_ts": market.get("settlement_ts"),
+                "status": market.get("status"),
+                "contract_identity_sha256": contract_hash,
+                "contract_raw_path": str(contract_path),
+                "chunks": [],
+            }
+        )
+
+    candle_failure = None
+    if not existing:
+        start_ts, end_ts = local_window(event_date, station, None, None)
+        for contract in contract_receipts:
+            for chunk_start, chunk_end in chunk_ranges(start_ts, end_ts, chunk_minutes):
+                chunk = collect_canonical_chunk(
+                    session,
+                    series,
+                    event_date,
+                    str(contract["market_ticker"]),
+                    cutoff_date,
+                    output_dir,
+                    chunk_start,
+                    chunk_end,
+                    timeout=timeout,
+                    retries=retries,
+                    delay=delay,
+                )
+                contract["chunks"].append(chunk)
+                if chunk["status"] == "retryable_api_failure":
+                    candle_failure = "retryable_api_failure"
+                    break
+                if chunk["status"] == "permanent_api_failure":
+                    candle_failure = "market_exists_candles_unavailable"
+                    break
+            if candle_failure:
+                break
+    if candle_failure == "retryable_api_failure":
+        return {**base, "terminal_status": "retryable_api_failure", "market_count": 6, "settlement": settlement, "contracts": contract_receipts}
+    if candle_failure == "market_exists_candles_unavailable":
+        status = "market_exists_candles_unavailable"
+    elif settlement["malformed"]:
+        status = "malformed_or_conflicting_result_state"
+    elif not settlement["resolved"]:
+        status = "candles_exist_settlement_unresolved"
+    else:
+        status = "accepted"
+    record = {
+        **base,
+        "terminal_status": status,
+        "market_count": 6,
+        "settlement": settlement,
+        "candle_source": "legacy_gce_20260703" if existing else "kalshi_public_api",
+        "contracts": contract_receipts,
+    }
+    stable_json(terminal_record_path(output_dir, series, event_date), record)
+    return record
+
+
+def target_dates(start_date: str, end_date: str) -> list[str]:
+    start = date.fromisoformat(start_date)
+    end = date.fromisoformat(end_date)
+    if end < start:
+        raise ValueError("end date precedes start date")
+    out: list[str] = []
+    current = start
+    while current <= end:
+        out.append(current.isoformat())
+        current += timedelta(days=1)
+    return out
+
+
+def candidate_is_fully_settled(
+    candidate: date,
+    cutoff_date: date,
+    *,
+    timeout: float,
+    retries: int,
+    delay: float,
+) -> bool:
+    session = requests.Session()
+    event_date = candidate.isoformat()
+    for series in sorted(SERIES_STATION):
+        endpoint = canonical_market_endpoint(event_date, cutoff_date)
+        result = request_json(
+            session,
+            endpoint,
+            {"event_ticker": event_ticker(series, event_date), "limit": 1000},
+            timeout=timeout,
+            retries=retries,
+            delay=delay,
+        )
+        if not result["ok"]:
+            return False
+        rows = result["payload"].get("markets", []) if isinstance(result["payload"], dict) else []
+        if not isinstance(rows, list):
+            return False
+        if not rows:
+            continue
+        try:
+            markets = validate_six_contract_ladder(rows, event_ticker(series, event_date))
+        except ValueError:
+            return False
+        if not settlement_summary(markets)["resolved"]:
+            return False
+    return True
+
+
+def discover_latest_fully_settled_date(
+    cutoff_date: date,
+    *,
+    timeout: float,
+    retries: int,
+    delay: float,
+) -> date:
+    candidate = datetime.now(timezone.utc).date()
+    for _ in range(14):
+        if candidate_is_fully_settled(candidate, cutoff_date, timeout=timeout, retries=retries, delay=delay):
+            return candidate
+        candidate -= timedelta(days=1)
+    raise RuntimeError("could not establish a fully settled date within the last 14 days")
+
+
+def rebuild_terminal_ledger(output_dir: Path, start_date: str, end_date: str) -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
+    missing: list[dict[str, str]] = []
+    for event_date in target_dates(start_date, end_date):
+        for series in sorted(SERIES_STATION):
+            record = load_terminal_record(output_dir, series, event_date)
+            if record is None:
+                missing.append({"series_ticker": series, "event_date": event_date})
+                continue
+            rows.append(record)
+    ledger_path = output_dir / "terminal_ledger.jsonl"
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    with ledger_path.open("w", encoding="utf-8", newline="\n") as handle:
+        for row in sorted(rows, key=lambda r: (r["event_date"], r["series_ticker"])):
+            handle.write(json.dumps(row, sort_keys=True) + "\n")
+    counts = Counter(str(row["terminal_status"]) for row in rows)
+    return {
+        "terminal_ledger_path": str(ledger_path),
+        "terminal_ledger_sha256": hashlib.sha256(ledger_path.read_bytes()).hexdigest(),
+        "terminal_rows": len(rows),
+        "terminal_status_counts": dict(sorted(counts.items())),
+        "missing_or_unexamined": missing,
+    }
+
+
+def run_full_backfill(args: argparse.Namespace) -> int:
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    cutoff_request = request_json(
+        requests.Session(),
+        "/historical/cutoff",
+        None,
+        timeout=args.timeout,
+        retries=args.retries,
+        delay=args.delay,
+    )
+    if not cutoff_request["ok"]:
+        raise RuntimeError(f"historical cutoff unavailable: {cutoff_request['error']}")
+    cutoff_payload_path, cutoff_hash = raw_store(args.output_dir, cutoff_request["payload"])
+    cutoff_date = cutoff_date_from_payload(cutoff_request["payload"])
+    end_date = args.end_date or discover_latest_fully_settled_date(
+        cutoff_date,
+        timeout=args.timeout,
+        retries=args.retries,
+        delay=args.delay,
+    ).isoformat()
+    existing_dates, existing_identities = load_existing_archive_index(
+        args.existing_coverage_csv,
+        args.existing_source_inventory,
+    )
+    all_targets = [(series, day) for day in target_dates(args.start_date, end_date) for series in sorted(SERIES_STATION)]
+    for pass_number in range(1, args.max_passes + 1):
+        pending = [(s, d) for s, d in all_targets if load_terminal_record(args.output_dir, s, d) is None]
+        if not pending:
+            break
+        print(f"full-backfill pass {pass_number}: {len(pending)} pending targets", file=sys.stderr, flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {
+                pool.submit(
+                    collect_full_target,
+                    series,
+                    event_date,
+                    cutoff_date,
+                    args.output_dir,
+                    existing_dates,
+                    existing_identities,
+                    chunk_minutes=args.chunk_minutes,
+                    timeout=args.timeout,
+                    retries=args.retries,
+                    delay=args.delay,
+                ): (series, event_date)
+                for series, event_date in pending
+            }
+            completed_count = 0
+            for future in concurrent.futures.as_completed(futures):
+                series, event_date = futures[future]
+                try:
+                    result = future.result()
+                except Exception as exc:
+                    print(f"ERROR {series}:{event_date}: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+                    continue
+                completed_count += 1
+                if completed_count % 100 == 0 or result.get("terminal_status") not in {"accepted", "genuine_no_market"}:
+                    print(
+                        f"pass {pass_number} progress {completed_count}/{len(pending)} {series}:{event_date} -> {result.get('terminal_status')}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+    ledger = rebuild_terminal_ledger(args.output_dir, args.start_date, end_date)
+    manifest = {
+        "schema_version": SCHEMA_VERSION,
+        "collector": str(Path(__file__).resolve()),
+        "collector_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "run_completed_at_utc": utc_now(),
+        "claim_scope": "complete_public_read_only_weather_market_calendar_backfill_no_orders_no_model_scoring",
+        "start_date": args.start_date,
+        "end_date": end_date,
+        "expected_series": sorted(SERIES_STATION),
+        "expected_target_count": len(all_targets),
+        "historical_cutoff": {
+            "payload": cutoff_request["payload"],
+            "date": cutoff_date.isoformat(),
+            "raw_response_sha256": cutoff_hash,
+            "raw_response_path": str(cutoff_payload_path),
+        },
+        "existing_archive_station_dates": len(existing_dates),
+        **ledger,
+    }
+    stable_json(args.output_dir / "COLLECTION_MANIFEST.json", manifest)
+    print(json.dumps(manifest, indent=2, sort_keys=True))
+    return 0 if not ledger["missing_or_unexamined"] else 2
 
 
 def candle_paths(series: str, ticker: str) -> list[str]:
@@ -469,16 +1061,42 @@ def collect_target(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--target", action="append", required=True, help="SERIES:YYYY-MM-DD; repeatable")
+    parser.add_argument("--target", action="append", help="SERIES:YYYY-MM-DD; repeatable")
+    parser.add_argument("--full-backfill", action="store_true", help="enumerate the complete 19-series daily calendar")
+    parser.add_argument("--start-date", default="2026-01-01")
+    parser.add_argument("--end-date", help="inclusive YYYY-MM-DD; omit in --full-backfill mode to discover latest fully settled date")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--receipt", type=Path)
+    parser.add_argument(
+        "--existing-coverage-csv",
+        type=Path,
+        default=ROOT / "reports/research/kalshi_calendar_coverage_expansion_v1/COVERAGE_BY_STATION_DATE.csv",
+    )
+    parser.add_argument(
+        "--existing-source-inventory",
+        type=Path,
+        default=ROOT / "reports/research/kalshi_calendar_coverage_expansion_v1/SOURCE_INVENTORY.json",
+    )
     parser.add_argument("--window-start-local", help="HH:MM; omit for the full local event day")
     parser.add_argument("--window-minutes", type=int)
-    parser.add_argument("--chunk-minutes", type=int, default=240)
+    parser.add_argument("--chunk-minutes", type=int, default=1440)
     parser.add_argument("--timeout", type=float, default=30.0)
-    parser.add_argument("--retries", type=int, default=3)
-    parser.add_argument("--delay", type=float, default=0.05)
+    parser.add_argument("--retries", type=int, default=5)
+    parser.add_argument("--delay", type=float, default=0.1)
+    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--max-passes", type=int, default=4)
     args = parser.parse_args()
+
+    if args.full_backfill:
+        if args.target:
+            parser.error("--target and --full-backfill are mutually exclusive")
+        if args.window_start_local or args.window_minutes:
+            parser.error("bounded windows are not allowed in --full-backfill mode")
+        if args.workers <= 0 or args.max_passes <= 0:
+            parser.error("--workers and --max-passes must be positive")
+        return run_full_backfill(args)
+    if not args.target:
+        parser.error("provide at least one --target or use --full-backfill")
 
     targets = [parse_target(text) for text in args.target]
     args.output_dir.mkdir(parents=True, exist_ok=True)

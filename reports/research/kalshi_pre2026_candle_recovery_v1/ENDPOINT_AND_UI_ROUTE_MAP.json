@@ -76,6 +76,19 @@
     "sha256": "a979f21eff60784dc86746998fd925d57497ab39ec97a37092b5b6fee0855b45",
     "purpose": "independent authoritative daily-market corroboration; not candle source"
   },
+  "additional_official_daily_reporting_provenance": [
+    {
+      "url": "https://kalshi-public-docs.s3.amazonaws.com/reporting/market_data_2024-06-15.json",
+      "bytes": 2908894,
+      "sha256": "3e96dc55f7c482ded3e67ea643d33cfb3a2ff35f6d848183685c43a0cd6dc579"
+    },
+    {
+      "url": "https://kalshi-public-docs.s3.amazonaws.com/reporting/market_data_2024-12-25.json",
+      "bytes": 10216187,
+      "sha256": "01488c17d8ede6ba4c426701032795400a9c92f1f6af0cb98e22e1fa4f96c8c0"
+    }
+  ],
+  "daily_reporting_window_caveat": "official daily-reporting rows do not always share the station-local event-day window used for candle collection; do not require broad daily volume/high/low equality outside separately verified anchors",
   "verified_live_examples": [
     {
       "event_ticker": "HIGHNY-24JAN01",

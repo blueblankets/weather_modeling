@@ -1286,8 +1286,26 @@ def build_source_inventory(
     workspace = repo_root.parents[1] if repo_root.parent.name == ".worktrees" else repo_root
     gce_zip = workspace / "data" / "external" / "legacy_gce_20260703" / "all_weather_data.zip"
     gce_dir = workspace / "data" / "external" / "legacy_gce_20260703" / "kalshi_1min"
-    s3_receipt = raw_root / "independent_sources" / "kalshi_public_docs_s3" / "market_data_2024-01-01.receipt.json"
+    s3_dir = raw_root / "independent_sources" / "kalshi_public_docs_s3"
+    s3_receipt = s3_dir / "market_data_2024-01-01.receipt.json"
     raw_objects = raw_root / "raw" / "sha256"
+    s3_receipts = []
+    if s3_dir.is_dir():
+        for receipt_path in sorted(s3_dir.glob("market_data_*.receipt.json")):
+            try:
+                value = read_json(receipt_path)
+            except Exception:
+                continue
+            if not isinstance(value, dict):
+                continue
+            s3_receipts.append({
+                "receipt_name": receipt_path.name,
+                "url": value.get("url"),
+                "status_code": value.get("status_code"),
+                "bytes": value.get("bytes"),
+                "sha256": value.get("sha256"),
+                "last_modified": (value.get("headers") or {}).get("last-modified"),
+            })
     inventory = {
         "schema_version": 1,
         "git_branch": git_value(repo_root, "branch", "--show-current"),
@@ -1300,6 +1318,8 @@ def build_source_inventory(
             "calendar": calendar_info,
         },
         "independent_official_s3": read_json(s3_receipt) if s3_receipt.is_file() else {"present": False},
+        "independent_official_s3_directory": directory_inventory(s3_dir),
+        "independent_official_s3_receipts": s3_receipts,
         "preserved_2025_t24": {
             "present": t24_path.is_file(),
             "path": str(t24_path),

@@ -39,7 +39,8 @@ def test_integer_pmf_sums_exact_contract_sets():
         "contract_floor_strikes": "|51|53|55|57|58",
         "contract_cap_strikes": "51|52|54|56|58|",
     }
-    assert head.contract_probabilities(probability, row) == pytest.approx([0.1, 0.3, 0.2, 0.1, 0.1, 0.2])
+    serialized = head.decode(head.encode(probability))
+    assert head.contract_probabilities(serialized, row) == pytest.approx([0.1, 0.3, 0.2, 0.1, 0.1, 0.2])
 
 
 def test_date_weights_give_each_date_equal_total_mass():

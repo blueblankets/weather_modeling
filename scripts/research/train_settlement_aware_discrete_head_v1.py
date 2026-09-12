@@ -341,6 +341,9 @@ def local_band(station: str, timestamp: str) -> str:
 
 
 def contract_probabilities(pmf: np.ndarray, row: dict[str, str]) -> list[float]:
+    pmf = np.asarray(pmf, dtype=float)
+    if len(pmf) != len(SUPPORT) or not math.isclose(float(pmf.sum()), 1.0, abs_tol=1e-11):
+        raise HeadError("invalid integer PMF for contract aggregation")
     kinds = row["contract_strike_types"].split("|")
     floors = row["contract_floor_strikes"].split("|")
     caps = row["contract_cap_strikes"].split("|")

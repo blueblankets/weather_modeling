@@ -421,7 +421,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "schema_version": SCHEMA_VERSION,
         "materializer": str(Path(__file__).resolve()),
         "materializer_sha256": sha256_file(Path(__file__)),
-        "materialized_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "source_collection_completed_at_utc": collection_manifest.get("run_completed_at_utc"),
         "collection_manifest_path": str((collector_dir / "COLLECTION_MANIFEST.json").resolve()),
         "collection_manifest_sha256": sha256_file(collector_dir / "COLLECTION_MANIFEST.json"),
         "collection_terminal_ledger_integrity": {

@@ -1,0 +1,4882 @@
+{
+  "attribution_is_nonadditive": true,
+  "audit_id": "weather_vs_kalshi_root_cause_audit_v1",
+  "benchmark_gate": {
+    "decomposition_rows": {
+      "bytes": 16518194,
+      "rows": 31412,
+      "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77"
+    },
+    "final_raw_candle_selections": [
+      {
+        "event_local_date": "2026-02-13",
+        "local_time": "2026-02-13T19:03:00-05:00",
+        "selected_epoch": 1771027260,
+        "station": "KATL",
+        "ticker": "KXHIGHTATL-26FEB13-T67"
+      },
+      {
+        "event_local_date": "2026-05-29",
+        "local_time": "2026-05-29T18:49:00-05:00",
+        "selected_epoch": 1780098540,
+        "station": "KAUS",
+        "ticker": "KXHIGHAUS-26MAY29-B95.5"
+      },
+      {
+        "event_local_date": "2026-02-13",
+        "local_time": "2026-02-13T19:08:00-07:00",
+        "selected_epoch": 1771034400,
+        "station": "KDEN",
+        "ticker": "KXHIGHDEN-26FEB13-B59.5"
+      },
+      {
+        "event_local_date": "2026-02-13",
+        "local_time": "2026-02-13T19:08:00-07:00",
+        "selected_epoch": 1771034400,
+        "station": "KDEN",
+        "ticker": "KXHIGHDEN-26FEB13-T62"
+      },
+      {
+        "event_local_date": "2026-06-08",
+        "local_time": "2026-06-08T15:39:00-06:00",
+        "selected_epoch": 1780954740,
+        "station": "KDEN",
+        "ticker": "KXHIGHDEN-26JUN08-B90.5"
+      },
+      {
+        "event_local_date": "2026-05-26",
+        "local_time": "2026-05-26T19:03:00-07:00",
+        "selected_epoch": 1779847380,
+        "station": "KSEA",
+        "ticker": "KXHIGHTSEA-26MAY26-B66.5"
+      },
+      {
+        "event_local_date": "2026-05-26",
+        "local_time": "2026-05-26T19:03:00-07:00",
+        "selected_epoch": 1779847380,
+        "station": "KSEA",
+        "ticker": "KXHIGHTSEA-26MAY26-T67"
+      },
+      {
+        "event_local_date": "2026-05-29",
+        "local_time": "2026-05-29T18:09:00-07:00",
+        "selected_epoch": 1780103220,
+        "station": "KSEA",
+        "ticker": "KXHIGHTSEA-26MAY29-B65.5"
+      }
+    ],
+    "label_payout_mismatch_rows": 0,
+    "legacy_mapping_semantic_defect": "one_degree_downward_shift",
+    "market_completions_outside_event_local_date": 0,
+    "raw_market_evidence": {
+      "files": [
+        {
+          "bytes": 121279837,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTATL_1min_2026.csv",
+          "sha256": "ea63513f715e23c0782407d362d1d4d2517fff992dd6703bd8af99d9278d518d",
+          "station": "KATL"
+        },
+        {
+          "bytes": 184201305,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHAUS_1min_2026.csv",
+          "sha256": "67a2347856ce62308ab86cf5560ffe0a88ead582aac2bc1fc762f61687ee02c0",
+          "station": "KAUS"
+        },
+        {
+          "bytes": 117583243,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTBOS_1min_2026.csv",
+          "sha256": "8c8c6196015a3df0bcc754fa5a286ba3ffc984cd6c4b7756ae1d0ae7c17d1166",
+          "station": "KBOS"
+        },
+        {
+          "bytes": 184580830,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHDEN_1min_2026.csv",
+          "sha256": "826eca15d1e5f1334600e1251bd68620c435cb41489e09330e5251f33143796f",
+          "station": "KDEN"
+        },
+        {
+          "bytes": 225722732,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHLAX_1min_2026.csv",
+          "sha256": "63fc7a0d9bb0fe174884c1e18a44ebe0a63ce73939f7f653c6289cf65b8fdcd7",
+          "station": "KLAX"
+        },
+        {
+          "bytes": 135253131,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTNOLA_1min_2026.csv",
+          "sha256": "4f2b7d8e620f60dbaf9d23915fb109c247a906cc07d2f37055303a3186a24841",
+          "station": "KMSY"
+        },
+        {
+          "bytes": 122745215,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTPHX_1min_2026.csv",
+          "sha256": "e918d05cfca8fb3ba0ae560a27bff6e5d4196be41ce83d8544909befaa078d2c",
+          "station": "KPHX"
+        },
+        {
+          "bytes": 170689033,
+          "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTSEA_1min_2026.csv",
+          "sha256": "d2ebcaceb7a71f17717b12f7b40607f3e74b7b0e3faf5a74efa3661b52e235bb",
+          "station": "KSEA"
+        }
+      ],
+      "selected_quote_keys": 187219
+    },
+    "result": "PASS_AFTER_NARROW_MAPPING_REPAIR",
+    "rows_changed_by_mapping_repair": 31412,
+    "selected_contract_quote_count": 188472,
+    "selected_contract_quotes_at_final_raw_candle": 8,
+    "selected_contract_quotes_with_later_raw_candle": 188464,
+    "weather_head_isolation": {
+      "c1_feature_count": 25,
+      "c1_feature_names": [
+        "hrrr_minus_operator_base_f",
+        "gfs_minus_operator_base_f",
+        "gefs_mean_minus_operator_base_f",
+        "gefs_std_max_f",
+        "current_minus_max_f",
+        "mins_since_max_temp",
+        "near_max_count_1f",
+        "near_max_duration_mins",
+        "temp_slope_30m",
+        "temp_slope_60m",
+        "current_minus_dewpoint_f",
+        "hrrr_supp_wind_speed_ms",
+        "hrrr_supp_cloud_pct",
+        "model_disagreement_std_f",
+        "solar_elevation_deg",
+        "local_hour_sin",
+        "local_hour_cos",
+        "is_missing_hrrr",
+        "is_missing_hrrr_supp",
+        "is_missing_gfs",
+        "is_missing_gefs",
+        "lav_remaining_max_minus_operator_base_f",
+        "lav_first_remaining_minus_current_temp_f",
+        "lav_forecast_age_minutes",
+        "is_missing_lav"
+      ],
+      "fold_train_calibration_test_dates_disjoint_and_chronological": true,
+      "forbidden_feature_name_matches": [],
+      "market_values_used_in_fit_or_scale_selection": false,
+      "test_settlement_or_payout_used_in_prediction": false,
+      "training_labels_used_only_as_historical_supervision": true
+    }
+  },
+  "by_center_error": {
+    "abs_gt_0.5_to_1F": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1476762248706094,
+          "top_bracket_correct": 0.7055423187445379,
+          "winning_probability": 0.4516962829450779
+        },
+        "c1_fixed": {
+          "entropy": 1.1305690712197585,
+          "top_bracket_correct": 0.7788777120239404,
+          "winning_probability": 0.4652907985846344
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.3070626912470471,
+          "top_bracket_correct": 0.8231565464128597,
+          "winning_probability": 0.8300991313801517
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1454864988393594,
+          "top_bracket_correct": 0.6440006835709834,
+          "winning_probability": 0.42790987065760755
+        },
+        "market": {
+          "entropy": 0.7808550345041098,
+          "top_bracket_correct": 0.7639154199036466,
+          "winning_probability": 0.6307419058298717
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1488704009069413,
+          "top_bracket_correct": 0.7899630089177593,
+          "winning_probability": 0.46212108246240835
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0798871715292175,
+          "top_bracket_correct": 0.6403497542532058,
+          "winning_probability": 0.49445688589746517
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1173207295541794,
+          "top_bracket_correct": 0.704995508094335,
+          "winning_probability": 0.5032647170289128
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.2937996122800374,
+          "top_bracket_correct": 0.57613675634849,
+          "winning_probability": 0.788068378174245
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.542928475829328,
+          "winning_probability": 0.542928475829328
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.2996410674898895,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.4131718965415019,
+            -0.22224464056703935
+          ],
+          "minus_c1": 0.0033726722904385623,
+          "minus_c1_ci95": [
+            0.002694396723889994,
+            0.004090172189574228
+          ],
+          "rps": 0.05050343884683737
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.047130766556398807
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.356618298907988,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.9085328586854828,
+            3.094755106419384
+          ],
+          "minus_c1": -0.02652540688914618,
+          "minus_c1_ci95": [
+            -0.02764721322337126,
+            -0.025405480334876097
+          ],
+          "rps": 0.020605359667252625
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -1.0101159786756548,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.4415668225522489,
+            -0.708017825285924
+          ],
+          "minus_c1": 0.011369570266010223,
+          "minus_c1_ci95": [
+            0.008679881261404471,
+            0.014021326400102303
+          ],
+          "rps": 0.05850033682240903
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.011255707766267262,
+          "minus_c1_ci95": [
+            -0.013779710403469233,
+            -0.008627362560653802
+          ],
+          "rps": 0.035875058790131545
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": -0.025470516468123514,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.0671146720197157,
+            0.009121959996934962
+          ],
+          "minus_c1": 0.00028668869002109604,
+          "minus_c1_ci95": [
+            -0.00010659915367820689,
+            0.000686434579294345
+          ],
+          "rps": 0.0474174552464199
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.2441479455567162,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.13874305590693803,
+            0.3711544144462322
+          ],
+          "minus_c1": -0.002748057926920927,
+          "minus_c1_ci95": [
+            -0.003923660034439233,
+            -0.0015736001291850683
+          ],
+          "rps": 0.04438270862947788
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 0.9655482504286576,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.7686182123626752,
+            1.2662392948369816
+          ],
+          "minus_c1": -0.010867928941055607,
+          "minus_c1_ci95": [
+            -0.012414341337791896,
+            -0.009263205890352578
+          ],
+          "rps": 0.0362628376153432
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.304395681945198,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.8772725673955903,
+            3.0081734088637107
+          ],
+          "minus_c1": -0.02593760437382331,
+          "minus_c1_ci95": [
+            -0.027950035005425294,
+            -0.023839995469912802
+          ],
+          "rps": 0.021193162182575498
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -3.9343184095851287,
+          "corrected_gap_recovery_fraction_ci95": [
+            -5.210919148941312,
+            -3.125760110999791
+          ],
+          "minus_c1": 0.044283538277735596,
+          "minus_c1_ci95": [
+            0.03918244802484089,
+            0.049366478134962095
+          ],
+          "rps": 0.0914143048341344
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.011255707766267262,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.008627362560653799,
+        0.01377971040346923
+      ],
+      "rows": 7701,
+      "station_dates": 762,
+      "stations": 8
+    },
+    "abs_gt_1_to_2F": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1542663917876548,
+          "top_bracket_correct": 0.3723569421148505,
+          "winning_probability": 0.3669602777523458
+        },
+        "c1_fixed": {
+          "entropy": 1.1374816346294985,
+          "top_bracket_correct": 0.33494646256220134,
+          "winning_probability": 0.3730508891231825
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.9269876917353413,
+          "top_bracket_correct": 0.37879848762621565,
+          "winning_probability": 0.5189795427730926
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1518411437119487,
+          "top_bracket_correct": 0.2786163702663096,
+          "winning_probability": 0.3343606812268913
+        },
+        "market": {
+          "entropy": 0.8954531735544221,
+          "top_bracket_correct": 0.6658191287454313,
+          "winning_probability": 0.5490737362510547
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1781485960727844,
+          "top_bracket_correct": 0.3310385358934853,
+          "winning_probability": 0.3706871696794186
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0865142109383337,
+          "top_bracket_correct": 0.3424279613299046,
+          "winning_probability": 0.36948473835112916
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.115504612907687,
+          "top_bracket_correct": 0.7015085436157651,
+          "winning_probability": 0.5037123167979232
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.2890031127229466,
+          "top_bracket_correct": 0.583056642473131,
+          "winning_probability": 0.7915283212365656
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.3347457768783646,
+          "winning_probability": 0.3347457768783646
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.08532409341292815,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.12806754693298283,
+            -0.04595738509338051
+          ],
+          "minus_c1": 0.002553039855208439,
+          "minus_c1_ci95": [
+            0.0013815254426809969,
+            0.0037496850046492298
+          ],
+          "rps": 0.0825718039683494
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.08001876411314096
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.5019095300364523,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.44071762785471474,
+            0.5773912828894834
+          ],
+          "minus_c1": -0.015017974204433154,
+          "minus_c1_ci95": [
+            -0.016100743438613493,
+            -0.013957023246755936
+          ],
+          "rps": 0.0650007899087078
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.44318121627919993,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.610652675667965,
+            -0.2976395245363548
+          ],
+          "minus_c1": 0.013260724643915311,
+          "minus_c1_ci95": [
+            0.00942881648038809,
+            0.017096639255726367
+          ],
+          "rps": 0.09327948875705627
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.029921675731764727,
+          "minus_c1_ci95": [
+            -0.03346733726436097,
+            -0.026377418635737088
+          ],
+          "rps": 0.050097088381376234
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.01975600927092289,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.00521584959309363,
+            0.033861338528802194
+          ],
+          "minus_c1": -0.0005911329031582924,
+          "minus_c1_ci95": [
+            -0.0010241812209221546,
+            -0.00015208601847973628
+          ],
+          "rps": 0.07942763120998267
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": -0.09431050342481426,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.16485679809336742,
+            -0.031758298158921026
+          ],
+          "minus_c1": 0.0028219283015767788,
+          "minus_c1_ci95": [
+            0.0009872186930170994,
+            0.004688520933933992
+          ],
+          "rps": 0.08284069241471774
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.4679909548400984,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.3246883356946193,
+            1.645218336399163
+          ],
+          "minus_c1": -0.043924749327889104,
+          "minus_c1_ci95": [
+            -0.0470639368335192,
+            -0.040800383543886376
+          ],
+          "rps": 0.03609401478525186
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.9775495452609695,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.7839554345925361,
+            2.217977253943879
+          ],
+          "minus_c1": -0.05917159623679752,
+          "minus_c1_ci95": [
+            -0.06260358632911091,
+            -0.05569270293662926
+          ],
+          "rps": 0.020847167876343446
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.772363319039899,
+          "corrected_gap_recovery_fraction_ci95": [
+            -2.0529891162183067,
+            -1.545220169333531
+          ],
+          "minus_c1": 0.05303208051118613,
+          "minus_c1_ci95": [
+            0.049144730493508836,
+            0.0568816079132471
+          ],
+          "rps": 0.1330508446243271
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.029921675731764727,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.026377418635737084,
+        0.03346733726436096
+      ],
+      "rows": 9246,
+      "station_dates": 741,
+      "stations": 8
+    },
+    "abs_gt_2F": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1334869230363631,
+          "top_bracket_correct": 0.11557202191450358,
+          "winning_probability": 0.2157853720811458
+        },
+        "c1_fixed": {
+          "entropy": 1.1205509299453458,
+          "top_bracket_correct": 0.07837973195947746,
+          "winning_probability": 0.20840748551515803
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 1.3896528478926937,
+          "top_bracket_correct": 0.18277653079517306,
+          "winning_probability": 0.27004244264521166
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.140076015392977,
+          "top_bracket_correct": 0.06499100896182829,
+          "winning_probability": 0.18905450272099522
+        },
+        "market": {
+          "entropy": 1.0496740998056038,
+          "top_bracket_correct": 0.4792364266802953,
+          "winning_probability": 0.4260054360415093
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1937843753308397,
+          "top_bracket_correct": 0.08782031929245653,
+          "winning_probability": 0.21700507185972792
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.067476088801883,
+          "top_bracket_correct": 0.06944908391017049,
+          "winning_probability": 0.17725215120800628
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.0748335675391363,
+          "top_bracket_correct": 0.7339612749552633,
+          "winning_probability": 0.5254573069951104
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.26477053113217003,
+          "top_bracket_correct": 0.6180168677620816,
+          "winning_probability": 0.8090084338810408
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.06472982020652257,
+          "winning_probability": 0.06472982020652257
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": 0.012226530846586259,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.01751358760222183,
+            0.04222600681702996
+          ],
+          "minus_c1": -0.0010420480658633324,
+          "minus_c1_ci95": [
+            -0.0035819745029334474,
+            0.001483830174551828
+          ],
+          "rps": 0.17170568859912894
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.17274773666499227
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.46500876675314434,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.42547723393941,
+            0.5082999481956422
+          ],
+          "minus_c1": -0.03963196855139828,
+          "minus_c1_ci95": [
+            -0.04388316575037444,
+            -0.03566251712991879
+          ],
+          "rps": 0.133115768113594
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.1227015878473838,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.2086593239974945,
+            -0.04275201803644397
+          ],
+          "minus_c1": 0.010457664066698513,
+          "minus_c1_ci95": [
+            0.0037600790515455325,
+            0.0171255868659459
+          ],
+          "rps": 0.18320540073169078
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.08522843306401016,
+          "minus_c1_ci95": [
+            -0.09241198683476007,
+            -0.07806330370494564
+          ],
+          "rps": 0.0875193036009821
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.06488395857926273,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.05224881315514632,
+            0.07788619348310213
+          ],
+          "minus_c1": -0.005529958120700701,
+          "minus_c1_ci95": [
+            -0.0066591502483496125,
+            -0.004433316641899298
+          ],
+          "rps": 0.16721777854429157
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": -0.11227272679592765,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.1574214500712874,
+            -0.0704578641097531
+          ],
+          "minus_c1": 0.00956882858064062,
+          "minus_c1_ci95": [
+            0.006158891815116466,
+            0.012925982717816479
+          ],
+          "rps": 0.1823165652456329
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.6272813489260864,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.5231741978274582,
+            1.750175683010535
+          ],
+          "minus_c1": -0.13869063952325913,
+          "minus_c1_ci95": [
+            -0.14728782062094073,
+            -0.1303565996247481
+          ],
+          "rps": 0.03405709714173314
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.8027854617214392,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.6887151814717112,
+            1.9383829889376423
+          ],
+          "minus_c1": -0.15364858005309634,
+          "minus_c1_ci95": [
+            -0.16237041229732585,
+            -0.1450714693978441
+          ],
+          "rps": 0.01909915661189592
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.8089282454417812,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.9102680914155383,
+            -0.7192219033613294
+          ],
+          "minus_c1": 0.06894368682022203,
+          "minus_c1_ci95": [
+            0.06429612718991899,
+            0.0736582727324041
+          ],
+          "rps": 0.2416914234852143
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.08522843306401016,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.07806330370494562,
+        0.09241198683476005
+      ],
+      "rows": 6599,
+      "station_dates": 487,
+      "stations": 8
+    },
+    "abs_le_0.5F": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1503002167503782,
+          "top_bracket_correct": 0.7608499851857998,
+          "winning_probability": 0.47631822899261134
+        },
+        "c1_fixed": {
+          "entropy": 1.1339683885695617,
+          "top_bracket_correct": 0.7859604972708685,
+          "winning_probability": 0.49273242157610797
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.2308722203610132,
+          "top_bracket_correct": 0.7871167753991009,
+          "winning_probability": 0.8682738023264395
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1530273974522842,
+          "top_bracket_correct": 0.7202332950286805,
+          "winning_probability": 0.4747915724670615
+        },
+        "market": {
+          "entropy": 0.7785795896984588,
+          "top_bracket_correct": 0.7774730325789031,
+          "winning_probability": 0.6355227012579917
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1422863175549374,
+          "top_bracket_correct": 0.7732164137916108,
+          "winning_probability": 0.4901314429126111
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0810302919886292,
+          "top_bracket_correct": 0.9369218360810645,
+          "winning_probability": 0.5538891415081127
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.130506137703575,
+          "top_bracket_correct": 0.6961210604916971,
+          "winning_probability": 0.4954718167708355
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.30231158266083263,
+          "top_bracket_correct": 0.5638565788919231,
+          "winning_probability": 0.7819282894459616
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 1.0,
+          "winning_probability": 1.0
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -1.307696424625068,
+          "corrected_gap_recovery_fraction_ci95": [
+            -7.006834870862788,
+            -0.5571305389791081
+          ],
+          "minus_c1": 0.004013599388336446,
+          "minus_c1_ci95": [
+            0.0033217817538613915,
+            0.0047352058678725596
+          ],
+          "rps": 0.041829945234910806
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.03781634584657436
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 7.794765523519427,
+          "corrected_gap_recovery_fraction_ci95": [
+            3.47348563050034,
+            42.45108981171156
+          ],
+          "minus_c1": -0.02392379878716376,
+          "minus_c1_ci95": [
+            -0.024900298099739756,
+            -0.022946832015261757
+          ],
+          "rps": 0.013892547059410601
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -1.3905082537407896,
+          "corrected_gap_recovery_fraction_ci95": [
+            -8.246590571793876,
+            -0.2717132317129944
+          ],
+          "minus_c1": 0.00426776656385746,
+          "minus_c1_ci95": [
+            0.0019945916256396534,
+            0.006548765637937641
+          ],
+          "rps": 0.04208411241043182
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.0030692133990403714,
+          "minus_c1_ci95": [
+            -0.0059084747983285755,
+            -0.00012432331578673454
+          ],
+          "rps": 0.03474713244753399
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": -0.09011254052211691,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.7553889690980841,
+            0.11582396059415057
+          ],
+          "minus_c1": 0.00027657461679204964,
+          "minus_c1_ci95": [
+            -0.00017568090173193004,
+            0.0007366403889799338
+          ],
+          "rps": 0.03809292046336641
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 3.2127393857403,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.446802290692234,
+            17.14359132251645
+          ],
+          "minus_c1": -0.009860582770338862,
+          "minus_c1_ci95": [
+            -0.010781331515309125,
+            -0.008936167545058436
+          ],
+          "rps": 0.0279557630762355
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 0.26545491685695166,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.017652719535638926,
+            1.593981320584417
+          ],
+          "minus_c1": -0.0008147377876585038,
+          "minus_c1_ci95": [
+            -0.0013533207812280155,
+            -0.0002671472973868466
+          ],
+          "rps": 0.03700160805891586
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 5.216051381821801,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.2795924146778925,
+            28.845097843995312
+          ],
+          "minus_c1": -0.016009174791170516,
+          "minus_c1_ci95": [
+            -0.01720079863022496,
+            -0.014800756758537852
+          ],
+          "rps": 0.021807171055403845
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": 12.321184919366676,
+          "corrected_gap_recovery_fraction_ci95": [
+            5.554020324831875,
+            66.33850535772982
+          ],
+          "minus_c1": -0.03781634584657436,
+          "minus_c1_ci95": [
+            -0.03924461947250473,
+            -0.03639176546649628
+          ],
+          "rps": 0.0
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.0030692133990403714,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.00012432331578673337,
+        0.0059084747983285685
+      ],
+      "rows": 7866,
+      "station_dates": 697,
+      "stations": 8
+    }
+  },
+  "by_local_time": {
+    "08_to_10": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.160612730239553,
+          "top_bracket_correct": 0.36999617758336756,
+          "winning_probability": 0.32564071748446594
+        },
+        "c1_fixed": {
+          "entropy": 1.1457895340456306,
+          "top_bracket_correct": 0.3909129079228898,
+          "winning_probability": 0.3353426542803395
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.8775066731814359,
+          "top_bracket_correct": 0.4604244324705229,
+          "winning_probability": 0.5419256843034215
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.167877644300463,
+          "top_bracket_correct": 0.4303759387248498,
+          "winning_probability": 0.3362335769529735
+        },
+        "market": {
+          "entropy": 1.1535815427984755,
+          "top_bracket_correct": 0.5206363805373561,
+          "winning_probability": 0.40107466471352055
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.2526004472191636,
+          "top_bracket_correct": 0.38226683835898145,
+          "winning_probability": 0.3211659712858034
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.099236922304637,
+          "top_bracket_correct": 0.4151914159435711,
+          "winning_probability": 0.3483012630624397
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1027033324127342,
+          "top_bracket_correct": 0.7040217792894744,
+          "winning_probability": 0.5082029185034761
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.2962313135614704,
+          "top_bracket_correct": 0.5726285529688433,
+          "winning_probability": 0.7863142764844216
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.4164921311086238,
+          "winning_probability": 0.4164921311086238
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.14420207380834774,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.21266673822339682,
+            -0.08646921571112445
+          ],
+          "minus_c1": 0.004351603816828517,
+          "minus_c1_ci95": [
+            0.00265365614251903,
+            0.006069587107339063
+          ],
+          "rps": 0.1153224808711793
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.11097087705435078
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.0835138396399995,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.9250590705203879,
+            1.3169648262112137
+          ],
+          "minus_c1": -0.032697331152327674,
+          "minus_c1_ci95": [
+            -0.0357826476129759,
+            -0.02981088727143228
+          ],
+          "rps": 0.07827354590202311
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": 0.010738514013044343,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.1397796537069335,
+            0.14994700094836458
+          ],
+          "minus_c1": -0.00032405746555584647,
+          "minus_c1_ci95": [
+            -0.004634180020385347,
+            0.003936913133796325
+          ],
+          "rps": 0.11064681958879494
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.03017712368417136,
+          "minus_c1_ci95": [
+            -0.03603988484226747,
+            -0.024282662919337363
+          ],
+          "rps": 0.08079375337017942
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.05808174490616748,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.028958705071800466,
+            0.0866497819661877
+          ],
+          "minus_c1": -0.0017527399998259058,
+          "minus_c1_ci95": [
+            -0.0027147478497667665,
+            -0.000807595910902549
+          ],
+          "rps": 0.10921813705452488
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.06996279877915884,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.003193434245762057,
+            0.1454581334572778
+          ],
+          "minus_c1": -0.0021112760320494695,
+          "minus_c1_ci95": [
+            -0.004316459145195899,
+            9.834342329884055e-05
+          ],
+          "rps": 0.10885960102230131
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 2.4848191333184437,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.162406871093095,
+            2.9557080258903192
+          ],
+          "minus_c1": -0.07498469431894615,
+          "minus_c1_ci95": [
+            -0.08233219460210653,
+            -0.06784990078691087
+          ],
+          "rps": 0.03598618273540463
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.9692128925392436,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.5736589174168407,
+            3.548948405466395
+          ],
+          "minus_c1": -0.08960230470279296,
+          "minus_c1_ci95": [
+            -0.09703977756700993,
+            -0.08238972739820895
+          ],
+          "rps": 0.021368572351557834
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.222870442642975,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.5365003381249305,
+            -0.9949986047749921
+          ],
+          "minus_c1": 0.036902712597354434,
+          "minus_c1_ci95": [
+            0.0320182050566778,
+            0.04177410605261435
+          ],
+          "rps": 0.14787358965170522
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.03017712368417136,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.024282662919337356,
+        0.03603988484226746
+      ],
+      "rows": 4868,
+      "station_dates": 782,
+      "stations": 8
+    },
+    "10_to_12": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.152989380605244,
+          "top_bracket_correct": 0.38974054027819816,
+          "winning_probability": 0.3328555041374073
+        },
+        "c1_fixed": {
+          "entropy": 1.1356314826608411,
+          "top_bracket_correct": 0.39746509737747926,
+          "winning_probability": 0.34247782157603046
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.8619670251319169,
+          "top_bracket_correct": 0.4661617041271702,
+          "winning_probability": 0.5477274529636971
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1632335537166962,
+          "top_bracket_correct": 0.4589204430607479,
+          "winning_probability": 0.3515042052383765
+        },
+        "market": {
+          "entropy": 1.0747184342312295,
+          "top_bracket_correct": 0.5436318938608048,
+          "winning_probability": 0.432691004429872
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.2037725483963293,
+          "top_bracket_correct": 0.3932099047711629,
+          "winning_probability": 0.336343552126876
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.091773595924682,
+          "top_bracket_correct": 0.42259947491416605,
+          "winning_probability": 0.3613343332805141
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.10185651162225,
+          "top_bracket_correct": 0.7133257228563658,
+          "winning_probability": 0.5097468495087462
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.2899721229930215,
+          "top_bracket_correct": 0.5816586561619236,
+          "winning_probability": 0.7908293280809617
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.43366038679973135,
+          "winning_probability": 0.43366038679973135
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.11698881934545353,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.17465645064467664,
+            -0.06720113091350317
+          ],
+          "minus_c1": 0.0038709760683370426,
+          "minus_c1_ci95": [
+            0.0022890889624683965,
+            0.005455946045834706
+          ],
+          "rps": 0.10980420696593361
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.10593323089759657
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.9372444230957717,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.8166306237492392,
+            1.101965222569285
+          ],
+          "minus_c1": -0.03101194415231172,
+          "minus_c1_ci95": [
+            -0.03393972985078114,
+            -0.02829392122381921
+          ],
+          "rps": 0.07492128674528485
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": 0.14831563036228967,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.022173449038554126,
+            0.2694330528208767
+          ],
+          "minus_c1": -0.0049075309837722375,
+          "minus_c1_ci95": [
+            -0.009208987855817634,
+            -0.0006847166596426051
+          ],
+          "rps": 0.10102569991382433
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.033088427509525745,
+          "minus_c1_ci95": [
+            -0.03891793799879914,
+            -0.027379519468000234
+          ],
+          "rps": 0.07284480338807083
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.04974696639090154,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.028553556334939684,
+            0.07121161945503317
+          ],
+          "minus_c1": -0.001646048891244159,
+          "minus_c1_ci95": [
+            -0.002420785746668143,
+            -0.0009006130412812258
+          ],
+          "rps": 0.10428718200635241
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.1511927122772273,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.08893210292726358,
+            0.217036426075527
+          ],
+          "minus_c1": -0.005002729100153619,
+          "minus_c1_ci95": [
+            -0.00708584782794329,
+            -0.0028975468286336482
+          ],
+          "rps": 0.10093050179744295
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 2.122414911884776,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.884071523382043,
+            2.447065666587254
+          ],
+          "minus_c1": -0.07022737195703589,
+          "minus_c1_ci95": [
+            -0.07721186551465158,
+            -0.06348058300507015
+          ],
+          "rps": 0.03570585894056068
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.569362466113497,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.271302677278711,
+            2.9772198004212034
+          ],
+          "minus_c1": -0.08501616370569275,
+          "minus_c1_ci95": [
+            -0.09200746857708898,
+            -0.07820505515952295
+          ],
+          "rps": 0.020917067191903824
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.0337967901864027,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.2809697166498042,
+            -0.8476374555177
+          ],
+          "minus_c1": 0.03420671015166318,
+          "minus_c1_ci95": [
+            0.029326553633440763,
+            0.03908037402315121
+          ],
+          "rps": 0.14013994104925975
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.033088427509525745,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.027379519468000234,
+        0.03891793799879914
+      ],
+      "rows": 4650,
+      "station_dates": 777,
+      "stations": 8
+    },
+    "12_to_14": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.148015466362319,
+          "top_bracket_correct": 0.4684905579081832,
+          "winning_probability": 0.3729653185513438
+        },
+        "c1_fixed": {
+          "entropy": 1.1312966786437084,
+          "top_bracket_correct": 0.47518563438177236,
+          "winning_probability": 0.38240319015544055
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.7213876371057191,
+          "top_bracket_correct": 0.5401946858603276,
+          "winning_probability": 0.6166026905334528
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1605957542086216,
+          "top_bracket_correct": 0.4750572008577931,
+          "winning_probability": 0.3715702536266613
+        },
+        "market": {
+          "entropy": 0.9281128843027826,
+          "top_bracket_correct": 0.6341938677309222,
+          "winning_probability": 0.5140421342135304
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1453777679028116,
+          "top_bracket_correct": 0.4761193907349376,
+          "winning_probability": 0.38383811903809006
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0871233771844038,
+          "top_bracket_correct": 0.5216595907305569,
+          "winning_probability": 0.40400881701476
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1039470838038046,
+          "top_bracket_correct": 0.7106981622004843,
+          "winning_probability": 0.5089766632100777
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.2924833138448544,
+          "top_bracket_correct": 0.5780357735732585,
+          "winning_probability": 0.7890178867866293
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5173680253945558,
+          "winning_probability": 0.5173680253945558
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.08754188594862453,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.1340173293164798,
+            -0.04698046304108165
+          ],
+          "minus_c1": 0.00267818097318738,
+          "minus_c1_ci95": [
+            0.0014788844415466584,
+            0.0038808624858007903
+          ],
+          "rps": 0.0895351864283683
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.08685700545518092
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.8813223378731856,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.7673753986741105,
+            1.0335736903445476
+          ],
+          "minus_c1": -0.026962415659198755,
+          "minus_c1_ci95": [
+            -0.02923973612028336,
+            -0.024903460108771272
+          ],
+          "rps": 0.05989458979598217
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": 0.013319391125022886,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.12111781267485805,
+            0.13285012212322092
+          ],
+          "minus_c1": -0.0004074819670484564,
+          "minus_c1_ci95": [
+            -0.004338488652989868,
+            0.0034169939054338404
+          ],
+          "rps": 0.08644952348813247
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.03059313772105752,
+          "minus_c1_ci95": [
+            -0.035763944541895076,
+            -0.025534796966156424
+          ],
+          "rps": 0.0562638677341234
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.02938310828770707,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.01175094535224831,
+            0.047282178638614995
+          ],
+          "minus_c1": -0.000898921478518569,
+          "minus_c1_ci95": [
+            -0.001447912458961027,
+            -0.0003518090014837973
+          ],
+          "rps": 0.08595808397666235
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.15936861311353326,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.10185727914761901,
+            0.21888870671880303
+          ],
+          "minus_c1": -0.004875585929396256,
+          "minus_c1_ci95": [
+            -0.006673424981690077,
+            -0.0030838831596853174
+          ],
+          "rps": 0.08198141952578467
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.666499977751118,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.487335046478797,
+            1.9022862469513835
+          ],
+          "minus_c1": -0.050983463331479247,
+          "minus_c1_ci95": [
+            -0.05676618574594225,
+            -0.045425633889680274
+          ],
+          "rps": 0.035873542123701675
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.1494622334400666,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.9105478445742836,
+            2.472790815867677
+          ],
+          "minus_c1": -0.06575879413384385,
+          "minus_c1_ci95": [
+            -0.07157870684907805,
+            -0.060107454005589506
+          ],
+          "rps": 0.021098211321337077
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.7998535746338514,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.0056256892754851,
+            -0.6353736355805901
+          ],
+          "minus_c1": 0.024470030565453577,
+          "minus_c1_ci95": [
+            0.02010363840179905,
+            0.028912362034454575
+          ],
+          "rps": 0.1113270360206345
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.03059313772105752,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.02553479696615642,
+        0.03576394454189507
+      ],
+      "rows": 4698,
+      "station_dates": 773,
+      "stations": 8
+    },
+    "14_or_later": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.133801841678085,
+          "top_bracket_correct": 0.6494754554669833,
+          "winning_probability": 0.44496641706393025
+        },
+        "c1_fixed": {
+          "entropy": 1.1147874359936423,
+          "top_bracket_correct": 0.6509505393563952,
+          "winning_probability": 0.4532892061426323
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.4567447025624199,
+          "top_bracket_correct": 0.6887552020735794,
+          "winning_probability": 0.7441235413427334
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1260869258057844,
+          "top_bracket_correct": 0.4392791492506548,
+          "winning_probability": 0.3829263296987841
+        },
+        "market": {
+          "entropy": 0.48608464538151486,
+          "top_bracket_correct": 0.8656421909452562,
+          "winning_probability": 0.7813963995298961
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.071060910548509,
+          "top_bracket_correct": 0.6619960672860002,
+          "winning_probability": 0.4700959654101294
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.062633076512647,
+          "top_bracket_correct": 0.6355403295536957,
+          "winning_probability": 0.46837287139343453
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1013510243284959,
+          "top_bracket_correct": 0.7040791463204132,
+          "winning_probability": 0.5091989116354416
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.29412026816929016,
+          "top_bracket_correct": 0.5756741476872334,
+          "winning_probability": 0.7878370738436167
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5979427233421017,
+          "winning_probability": 0.5979427233421017
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.03195666651692999,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.04877184532804493,
+            -0.015887939406466163
+          ],
+          "minus_c1": 0.0011253726519233967,
+          "minus_c1_ci95": [
+            0.0005722346577715523,
+            0.001673307373185846
+          ],
+          "rps": 0.05774799171845828
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.05662261906653488
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.6509298984498099,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.600527151818759,
+            0.7079161685187424
+          ],
+          "minus_c1": -0.022922876065518467,
+          "minus_c1_ci95": [
+            -0.024451100327632258,
+            -0.021548506940535166
+          ],
+          "rps": 0.03369974300101641
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.6688699932770966,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.7679474674207746,
+            -0.5775741470813958
+          ],
+          "minus_c1": 0.0235546469694344,
+          "minus_c1_ci95": [
+            0.020958895456316025,
+            0.02613828181469972
+          ],
+          "rps": 0.08017726603596928
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.03521558330645023,
+          "minus_c1_ci95": [
+            -0.038423461567824106,
+            -0.0322054372395672
+          ],
+          "rps": 0.021407035760084653
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.04255701370543084,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.029327991671169694,
+            0.05547005027227038
+          ],
+          "minus_c1": -0.001498670061417344,
+          "minus_c1_ci95": [
+            -0.0019036167584724054,
+            -0.0010585997834396145
+          ],
+          "rps": 0.05512394900511754
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": -0.09901194420834103,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.13625964372020818,
+            -0.06313027668175776
+          ],
+          "minus_c1": 0.003486763369602436,
+          "minus_c1_ci95": [
+            0.0022194561604913666,
+            0.004794701721942962
+          ],
+          "rps": 0.06010938243613732
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 0.5872564726575185,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.5161051746374197,
+            0.6588444762596111
+          ],
+          "minus_c1": -0.020680579235122953,
+          "minus_c1_ci95": [
+            -0.024218246618029363,
+            -0.017365420730638265
+          ],
+          "rps": 0.03594203983141193
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.0054164414312392,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.928080439369868,
+            1.0859750991260957
+          ],
+          "minus_c1": -0.035406326450896544,
+          "minus_c1_ci95": [
+            -0.03923945057440742,
+            -0.03173296006434244
+          ],
+          "rps": 0.021216292615638333
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.811109958393808,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.9323488540810261,
+            -0.696736612680986
+          ],
+          "minus_c1": 0.02856371031050852,
+          "minus_c1_ci95": [
+            0.024563052548361556,
+            0.032621290070413464
+          ],
+          "rps": 0.0851863293770434
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.03521558330645023,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.0322054372395672,
+        0.038423461567824106
+      ],
+      "rows": 10066,
+      "station_dates": 795,
+      "stations": 8
+    },
+    "before_08": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1695578931452388,
+          "top_bracket_correct": 0.38239935037577544,
+          "winning_probability": 0.32696972138398744
+        },
+        "c1_fixed": {
+          "entropy": 1.1545055543869056,
+          "top_bracket_correct": 0.4002506057868989,
+          "winning_probability": 0.3360313756272137
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.8635808201509513,
+          "top_bracket_correct": 0.4695119579682115,
+          "winning_probability": 0.5497715620911524
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.173990606816026,
+          "top_bracket_correct": 0.40168215640237237,
+          "winning_probability": 0.3258950266574353
+        },
+        "market": {
+          "entropy": 1.2168659777339783,
+          "top_bracket_correct": 0.5208737797736803,
+          "winning_probability": 0.3830446086631636
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.270838002827339,
+          "top_bracket_correct": 0.39754949017167285,
+          "winning_probability": 0.3212844185206905
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.1029606010905664,
+          "top_bracket_correct": 0.4177172378812175,
+          "winning_probability": 0.34719714603743057
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1064048089367504,
+          "top_bracket_correct": 0.6990265950746702,
+          "winning_probability": 0.506466507475535
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.29636744360247536,
+          "top_bracket_correct": 0.5724321588337695,
+          "winning_probability": 0.7862160794168848
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.41941495780821286,
+          "winning_probability": 0.41941495780821286
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.12711970516388504,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.20049671778576975,
+            -0.06575565899040096
+          ],
+          "minus_c1": 0.0034667602392742664,
+          "minus_c1_ci95": [
+            0.0018490022109735646,
+            0.005067707775860055
+          ],
+          "rps": 0.11386300203301399
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.11039624179373972
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.2246651678521343,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.038138376038036,
+            1.5027586752323276
+          ],
+          "minus_c1": -0.03339860256016479,
+          "minus_c1_ci95": [
+            -0.03667868753755156,
+            -0.03032273415331277
+          ],
+          "rps": 0.07699763923357493
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.15548093860202203,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.3450314355238938,
+            0.0007245968285392478
+          ],
+          "minus_c1": 0.004240217008178435,
+          "minus_c1_ci95": [
+            -1.9328507319543717e-05,
+            0.008511825006927091
+          ],
+          "rps": 0.11463645880191815
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.02727161957152792,
+          "minus_c1_ci95": [
+            -0.03325050527478157,
+            -0.021469279863234547
+          ],
+          "rps": 0.0831246222222118
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.0751482797742711,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.043790749235692074,
+            0.10603979264515567
+          ],
+          "minus_c1": -0.0020494152974586677,
+          "minus_c1_ci95": [
+            -0.0030371285145111846,
+            -0.0010826151796662616
+          ],
+          "rps": 0.10834682649628105
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.01189862815058209,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.07317086118518014,
+            0.09291284160307434
+          ],
+          "minus_c1": -0.0003244948603457476,
+          "minus_c1_ci95": [
+            -0.0025407611666042594,
+            0.0019174954440573813
+          ],
+          "rps": 0.11007174693339397
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 2.72281018133037,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.348907778972225,
+            3.2779121798157913
+          ],
+          "minus_c1": -0.0742554434307248,
+          "minus_c1_ci95": [
+            -0.0818056552218226,
+            -0.06683566017463351
+          ],
+          "rps": 0.036140798363014925
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 3.2641203982019644,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.8035246784389023,
+            3.957876619197123
+          ],
+          "minus_c1": -0.0890178497354282,
+          "minus_c1_ci95": [
+            -0.09665111100324855,
+            -0.08157943166354742
+          ],
+          "rps": 0.021378392058311525
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.3980336865738918,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.797312572048061,
+            -1.122446359668631
+          ],
+          "minus_c1": 0.038126642848423875,
+          "minus_c1_ci95": [
+            0.03310247390470236,
+            0.04302844324636876
+          ],
+          "rps": 0.1485228846421636
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.02727161957152792,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.021469279863234544,
+        0.033250505274781565
+      ],
+      "rows": 7130,
+      "station_dates": 803,
+      "stations": 8
+    }
+  },
+  "by_match_type": {
+    "exact_minute": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1626007742310944,
+          "top_bracket_correct": 0.48620804738866985,
+          "winning_probability": 0.3722480081232652
+        },
+        "c1_fixed": {
+          "entropy": 1.1454763447163177,
+          "top_bracket_correct": 0.508888961549803,
+          "winning_probability": 0.38158822337560905
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.693360601887518,
+          "top_bracket_correct": 0.560982609552652,
+          "winning_probability": 0.6307446309943927
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1640538984606197,
+          "top_bracket_correct": 0.43981408890121515,
+          "winning_probability": 0.3577928347937686
+        },
+        "market": {
+          "entropy": 0.9238631153523326,
+          "top_bracket_correct": 0.6601981890984387,
+          "winning_probability": 0.5315681370626236
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1832189192958775,
+          "top_bracket_correct": 0.5078677191801203,
+          "winning_probability": 0.3804359000840608
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0962890282397884,
+          "top_bracket_correct": 0.5151398299127332,
+          "winning_probability": 0.39877452554141457
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1186739474112497,
+          "top_bracket_correct": 0.7054340123293494,
+          "winning_probability": 0.5027611371516939
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.2968761213026545,
+          "top_bracket_correct": 0.5716982920383102,
+          "winning_probability": 0.7858491460191551
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5025129256612842,
+          "winning_probability": 0.5025129256612842
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.09909410697302667,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.14133718053377964,
+            -0.060760558607543105
+          ],
+          "minus_c1": 0.002919091096426435,
+          "minus_c1_ci95": [
+            0.0018174332512718228,
+            0.004013583168290008
+          ],
+          "rps": 0.08956404466404522
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.08664495356761878
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.9581324103846856,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.8455529585703057,
+            1.1044243157195603
+          ],
+          "minus_c1": -0.028224441127592398,
+          "minus_c1_ci95": [
+            -0.030339080477015886,
+            -0.026313872053012537
+          ],
+          "rps": 0.058420512440026384
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.21386415722522817,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.3559217046976661,
+            -0.08594865996626096
+          ],
+          "minus_c1": 0.006299960474651006,
+          "minus_c1_ci95": [
+            0.002610820359358334,
+            0.009961921144358054
+          ],
+          "rps": 0.09294491404226979
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.02945776681978686,
+          "minus_c1_ci95": [
+            -0.03374776341389057,
+            -0.02526253466418502
+          ],
+          "rps": 0.05718718674783192
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.04330882299847537,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.022786094229965873,
+            0.06347651240823572
+          ],
+          "minus_c1": -0.0012757812091285098,
+          "minus_c1_ci95": [
+            -0.0018915028616340757,
+            -0.0006568557677373153
+          ],
+          "rps": 0.08536917235849027
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.05200928998388471,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.009472117872073482,
+            0.11375725061750269
+          ],
+          "minus_c1": -0.001532077536807952,
+          "minus_c1_ci95": [
+            -0.00332271596866347,
+            0.0002705610223462583
+          ],
+          "rps": 0.08511287603081083
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.7045971698484401,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.5298781366916594,
+            1.9256588020601741
+          ],
+          "minus_c1": -0.05021362595106397,
+          "minus_c1_ci95": [
+            -0.055776784032034864,
+            -0.044974090667483715
+          ],
+          "rps": 0.036431327616554814
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.2143521119095566,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.9906346554018044,
+            2.5083052910170838
+          ],
+          "minus_c1": -0.0652298681695343,
+          "minus_c1_ci95": [
+            -0.07089316692394233,
+            -0.05984400474937763
+          ],
+          "rps": 0.02141508539808449
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.0371749106719912,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.246041507520437,
+            -0.861099592086865
+          ],
+          "minus_c1": 0.030552856669908784,
+          "minus_c1_ci95": [
+            0.026057750642530988,
+            0.035092471232286364
+          ],
+          "rps": 0.11719781023752757
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.02945776681978686,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.02526253466418502,
+        0.03374776341389056
+      ],
+      "rows": 10652,
+      "station_dates": 755,
+      "stations": 8
+    },
+    "forward_positive_delay": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1466384760263566,
+          "top_bracket_correct": 0.4823564667210511,
+          "winning_probability": 0.37545715401565544
+        },
+        "c1_fixed": {
+          "entropy": 1.129304111191332,
+          "top_bracket_correct": 0.4924112731576042,
+          "winning_probability": 0.38490310910327485
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.708195374051925,
+          "top_bracket_correct": 0.5511734476826368,
+          "winning_probability": 0.6241216970506641
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1504068902569409,
+          "top_bracket_correct": 0.4398737906154367,
+          "winning_probability": 0.3590552555521953
+        },
+        "market": {
+          "entropy": 0.90375130909709,
+          "top_bracket_correct": 0.6581131128900441,
+          "winning_probability": 0.5436348091293278
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.171251199399278,
+          "top_bracket_correct": 0.49445179599617073,
+          "winning_probability": 0.38295126308523
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0804104979313387,
+          "top_bracket_correct": 0.506249833705437,
+          "winning_probability": 0.400153206428433
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1010099064594805,
+          "top_bracket_correct": 0.704477836996096,
+          "winning_probability": 0.5097028757703183
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.29321379354644383,
+          "top_bracket_correct": 0.5769819141303053,
+          "winning_probability": 0.7884909570651527
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.4947489807866078,
+          "winning_probability": 0.4947489807866078
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.09711839695837068,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.1321071692304407,
+            -0.06510339753024862
+          ],
+          "minus_c1": 0.0030018704939167584,
+          "minus_c1_ci95": [
+            0.0020521835602557484,
+            0.003953976456312718
+          ],
+          "rps": 0.09082018671707742
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.08781831622316066
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.9114514469738065,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.8205181261556284,
+            1.0258078818323273
+          ],
+          "minus_c1": -0.028172409049144448,
+          "minus_c1_ci95": [
+            -0.030154527560622462,
+            -0.026344778808898274
+          ],
+          "rps": 0.059645907174016216
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.25512632189700113,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.38035219236818224,
+            -0.1473027847988474
+          ],
+          "minus_c1": 0.007885799209107591,
+          "minus_c1_ci95": [
+            0.004740487632944117,
+            0.011068320129623962
+          ],
+          "rps": 0.09570411543226826
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.030909390887119928,
+          "minus_c1_ci95": [
+            -0.03498136328613275,
+            -0.02697758576412575
+          ],
+          "rps": 0.056908925336040736
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.0425172866977464,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.025756297542749412,
+            0.05946791059822686
+          ],
+          "minus_c1": -0.0013141834340003877,
+          "minus_c1_ci95": [
+            -0.001867666549176113,
+            -0.0007712259778080478
+          ],
+          "rps": 0.08650413278916028
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.020887934370096974,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.03028251385125032,
+            0.0699188560992304
+          ],
+          "minus_c1": -0.0006456333282698345,
+          "minus_c1_ci95": [
+            -0.002184225211810716,
+            0.0009281331381815438
+          ],
+          "rps": 0.08717268289489083
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.6812620230262705,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.52693467407014,
+            1.873092022053978
+          ],
+          "minus_c1": -0.05196678505338902,
+          "minus_c1_ci95": [
+            -0.05699772607610407,
+            -0.04729464398417611
+          ],
+          "rps": 0.03585153116977165
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.1568659237945877,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.957750843094564,
+            2.4074269395284507
+          ],
+          "minus_c1": -0.06666741192967593,
+          "minus_c1_ci95": [
+            -0.07173875941555953,
+            -0.06184656578327914
+          ],
+          "rps": 0.02115090429348473
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.0471158046423306,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.2293828243391989,
+            -0.9002405427753456
+          ],
+          "minus_c1": 0.0323657117097709,
+          "minus_c1_ci95": [
+            0.02904504276471757,
+            0.0357437689723049
+          ],
+          "rps": 0.12018402793293156
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.030909390887119928,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.02697758576412574,
+        0.034981363286132744
+      ],
+      "rows": 20760,
+      "station_dates": 838,
+      "stations": 8
+    }
+  },
+  "by_station": {
+    "KATL": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1960284282965263,
+          "top_bracket_correct": 0.4671295675080434,
+          "winning_probability": 0.3533337521296146
+        },
+        "c1_fixed": {
+          "entropy": 1.1308534062512905,
+          "top_bracket_correct": 0.49738378915515785,
+          "winning_probability": 0.37826496723911474
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.7140945467718263,
+          "top_bracket_correct": 0.5177557006739402,
+          "winning_probability": 0.6038953280252249
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1303699896208228,
+          "top_bracket_correct": 0.42000872608931367,
+          "winning_probability": 0.3582041460867158
+        },
+        "market": {
+          "entropy": 1.0050232505271373,
+          "top_bracket_correct": 0.6142480167282487,
+          "winning_probability": 0.49777148840571683
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.2228172809612758,
+          "top_bracket_correct": 0.4832082884458829,
+          "winning_probability": 0.37117259613905895
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0762721728149387,
+          "top_bracket_correct": 0.5010974088630996,
+          "winning_probability": 0.40010988611419684
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.1109228532542068,
+          "top_bracket_correct": 0.8222222222222222,
+          "winning_probability": 0.5031960569482953
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.3080654135821981,
+          "top_bracket_correct": 0.5555555555555556,
+          "winning_probability": 0.7777777777777778
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5046129798474818,
+          "winning_probability": 0.5046129798474818
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.18343010949666347,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.3811450488379697,
+            -0.032489508858755865
+          ],
+          "minus_c1": 0.005898070328840585,
+          "minus_c1_ci95": [
+            0.0010891443440693492,
+            0.010594809684589384
+          ],
+          "rps": 0.10276089634358516
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.09686282601474458
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.0080414251203824,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.7905789005272151,
+            1.394177218219912
+          ],
+          "minus_c1": -0.0324128859545431,
+          "minus_c1_ci95": [
+            -0.04120909273876942,
+            -0.025128628238511242
+          ],
+          "rps": 0.06444994006020148
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.15405449919959588,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.563460118012423,
+            0.15033883510949153
+          ],
+          "minus_c1": 0.004953517572697408,
+          "minus_c1_ci95": [
+            -0.005255596651899512,
+            0.0150545813929447
+          ],
+          "rps": 0.10181634358744199
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.032154319402768874,
+          "minus_c1_ci95": [
+            -0.044273915083159816,
+            -0.021069533103171167
+          ],
+          "rps": 0.0647085066119757
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.09021266527080977,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.03759448832567853,
+            0.13555884690112865
+          ],
+          "minus_c1": -0.0029007268532926928,
+          "minus_c1_ci95": [
+            -0.005040848051685098,
+            -0.0009354131427130929
+          ],
+          "rps": 0.09396209916145189
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.08093014952215054,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.07430778453286534,
+            0.2308902801649587
+          ],
+          "minus_c1": -0.002602253877049071,
+          "minus_c1_ci95": [
+            -0.007295648051645658,
+            0.002187325748090199
+          ],
+          "rps": 0.09426057213769551
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.9029489826015809,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.5271917948911642,
+            2.5325048565155033
+          ],
+          "minus_c1": -0.0611880293937453,
+          "minus_c1_ci95": [
+            -0.07951625220948097,
+            -0.044641565959273564
+          ],
+          "rps": 0.03567479662099928
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.321324325281626,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.8749269607351249,
+            3.134193965486172
+          ],
+          "minus_c1": -0.07464060379252235,
+          "minus_c1_ci95": [
+            -0.09311581429198525,
+            -0.05769416620379833
+          ],
+          "rps": 0.022222222222222223
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.9431204955086405,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.466586473701384,
+            -0.6105178658885534
+          ],
+          "minus_c1": 0.030325397647882474,
+          "minus_c1_ci95": [
+            0.02114497446534484,
+            0.03968374571889649
+          ],
+          "rps": 0.12718822366262705
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.032154319402768874,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.02106953310317116,
+        0.044273915083159796
+      ],
+      "rows": 3671,
+      "station_dates": 90,
+      "stations": 1
+    },
+    "KAUS": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.22774857891286,
+          "top_bracket_correct": 0.4351437321331181,
+          "winning_probability": 0.3561937140126416
+        },
+        "c1_fixed": {
+          "entropy": 1.227892699738034,
+          "top_bracket_correct": 0.44061732821226346,
+          "winning_probability": 0.3570893880216878
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.7812684536726512,
+          "top_bracket_correct": 0.5189757744446079,
+          "winning_probability": 0.594515495971906
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.262468853967434,
+          "top_bracket_correct": 0.42466875504696344,
+          "winning_probability": 0.3351735598736156
+        },
+        "market": {
+          "entropy": 0.9493070708547026,
+          "top_bracket_correct": 0.6360925130553271,
+          "winning_probability": 0.5170236719397542
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1887557971548963,
+          "top_bracket_correct": 0.43794897019602974,
+          "winning_probability": 0.36374291201919057
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.1016483940430408,
+          "top_bracket_correct": 0.4442984539857764,
+          "winning_probability": 0.3787542500503234
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.182519796318922,
+          "top_bracket_correct": 0.7666666666666667,
+          "winning_probability": 0.47769692115653317
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.27725887222397827,
+          "top_bracket_correct": 0.6,
+          "winning_probability": 0.8
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.4338509605613226,
+          "winning_probability": 0.4338509605613226
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.017624294607538206,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.030757357341940586,
+            -0.006941527523652903
+          ],
+          "minus_c1": 0.0006426195949068153,
+          "minus_c1_ci95": [
+            0.00022422877713529146,
+            0.001083400547402287
+          ],
+          "rps": 0.09529292551773674
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.09465030592282993
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.74507218823976,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.5607843319929577,
+            1.1571354737657693
+          ],
+          "minus_c1": -0.027166930560623914,
+          "minus_c1_ci95": [
+            -0.032375032014447365,
+            -0.022423998880334216
+          ],
+          "rps": 0.06748337536220601
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.3094796260008785,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.8206871518627081,
+            0.021730798056183744
+          ],
+          "minus_c1": 0.011284291162923135,
+          "minus_c1_ci95": [
+            -0.0009015655118756032,
+            0.023104165001050395
+          ],
+          "rps": 0.10593459708575306
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.03646214553358386,
+          "minus_c1_ci95": [
+            -0.05195205484292743,
+            -0.02152467451223807
+          ],
+          "rps": 0.05818816038924607
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": -0.020400203494775088,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.07234032612710581,
+            0.026205891252873276
+          ],
+          "minus_c1": 0.0007438351887412153,
+          "minus_c1_ci95": [
+            -0.0009287119156150883,
+            0.0023721880468603657
+          ],
+          "rps": 0.09539414111157114
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": -0.09583017342495341,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.2960114035170626,
+            0.06615426329388925
+          ],
+          "minus_c1": 0.0034941737299292314,
+          "minus_c1_ci95": [
+            -0.002357245092025522,
+            0.009436422825643258
+          ],
+          "rps": 0.09814447965275916
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.5203432296357065,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.1737145417547283,
+            2.197272128252361
+          ],
+          "minus_c1": -0.05543497609997603,
+          "minus_c1_ci95": [
+            -0.07267883646359,
+            -0.039688806281656185
+          ],
+          "rps": 0.039215329822853896
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.0473371720287945,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.5761009207472019,
+            3.074916028340423
+          ],
+          "minus_c1": -0.07465030592282992,
+          "minus_c1_ci95": [
+            -0.09211736483612297,
+            -0.05844146146063298
+          ],
+          "rps": 0.02
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.163176554820426,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.9786692998430526,
+            -0.7575744019822446
+          ],
+          "minus_c1": 0.04241191282311506,
+          "minus_c1_ci95": [
+            0.030192496455136008,
+            0.0548412507447759
+          ],
+          "rps": 0.13706221874594499
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.03646214553358386,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.02152467451223806,
+        0.05195205484292742
+      ],
+      "rows": 2268,
+      "station_dates": 60,
+      "stations": 1
+    },
+    "KBOS": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.2907119734492187,
+          "top_bracket_correct": 0.4921202701635753,
+          "winning_probability": 0.336266609121746
+        },
+        "c1_fixed": {
+          "entropy": 1.2815991010013847,
+          "top_bracket_correct": 0.5035918629215888,
+          "winning_probability": 0.3386377270657983
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.668602186874383,
+          "top_bracket_correct": 0.5818321154123007,
+          "winning_probability": 0.6228948008587604
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.3149313745905544,
+          "top_bracket_correct": 0.48597734444165697,
+          "winning_probability": 0.3368989269754293
+        },
+        "market": {
+          "entropy": 0.9149528783406531,
+          "top_bracket_correct": 0.6372781385541566,
+          "winning_probability": 0.5362076518917227
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.2223614715862268,
+          "top_bracket_correct": 0.5029298046538067,
+          "winning_probability": 0.3584038081154338
+        },
+        "oof_empirical_residual": {
+          "entropy": 0.9687311193657528,
+          "top_bracket_correct": 0.527404113727753,
+          "winning_probability": 0.4142248517312729
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.2855164502157845,
+          "top_bracket_correct": 0.5916666666666667,
+          "winning_probability": 0.4357867568064744
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.2945875517379769,
+          "top_bracket_correct": 0.575,
+          "winning_probability": 0.7875
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5200786408158136,
+          "winning_probability": 0.5200786408158136
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.013290980042831078,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.09846093719529718,
+            0.06671860105201145
+          ],
+          "minus_c1": 0.0005370640543721633,
+          "minus_c1_ci95": [
+            -0.002723752024632789,
+            0.0036192955699709296
+          ],
+          "rps": 0.11053572543594485
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.10999866138157269
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.047512284249023,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.8281605108042225,
+            1.3942463293774419
+          ],
+          "minus_c1": -0.0423280444760635,
+          "minus_c1_ci95": [
+            -0.051624695790402214,
+            -0.034339611796724956
+          ],
+          "rps": 0.06767061690550918
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": 0.12285879766100533,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.05776126133654574,
+            0.2841927311435579
+          ],
+          "minus_c1": -0.004964498011017546,
+          "minus_c1_ci95": [
+            -0.011951829716715226,
+            0.002057962549182938
+          ],
+          "rps": 0.10503416337055514
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.04040816046984032,
+          "minus_c1_ci95": [
+            -0.05455969077366181,
+            -0.028523564736967176
+          ],
+          "rps": 0.06959050091173237
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.05559575161101127,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.005119390303666598,
+            0.1177160505313162
+          ],
+          "minus_c1": -0.0022465220525391266,
+          "minus_c1_ci95": [
+            -0.004207629510115141,
+            -0.00022858636678699406
+          ],
+          "rps": 0.10775213932903356
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.10269822341075219,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0033380113595426865,
+            0.22792163601296203
+          ],
+          "minus_c1": -0.004149846291549186,
+          "minus_c1_ci95": [
+            -0.007937341286695617,
+            -0.0001283254354868045
+          ],
+          "rps": 0.1058488150900235
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.548594117265003,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.2167369064529545,
+            2.0378998867865024
+          ],
+          "minus_c1": -0.06257583959309496,
+          "minus_c1_ci95": [
+            -0.08059045793213554,
+            -0.04628529561752288
+          ],
+          "rps": 0.04742282178847773
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.1963054083546454,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.7528707390326608,
+            2.897198456333594
+          ],
+          "minus_c1": -0.08874866138157268,
+          "minus_c1_ci95": [
+            -0.1069661851729732,
+            -0.07237193596713128
+          ],
+          "rps": 0.02125
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.5873411050599477,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.9438146673576933,
+            -0.3396007496127057
+          ],
+          "minus_c1": 0.02373337362379571,
+          "minus_c1_ci95": [
+            0.01438229650911974,
+            0.033171099163704365
+          ],
+          "rps": 0.1337320350053684
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.04040816046984032,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.028523564736967155,
+        0.054559690773661795
+      ],
+      "rows": 4130,
+      "station_dates": 120,
+      "stations": 1
+    },
+    "KDEN": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.0783585402380924,
+          "top_bracket_correct": 0.5040866493744088,
+          "winning_probability": 0.4082659070620139
+        },
+        "c1_fixed": {
+          "entropy": 1.045895383888208,
+          "top_bracket_correct": 0.5073700978874649,
+          "winning_probability": 0.42142651137518855
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.6711952236516654,
+          "top_bracket_correct": 0.5734998792263031,
+          "winning_probability": 0.6364703962931837
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.0822958197612902,
+          "top_bracket_correct": 0.5102697168857144,
+          "winning_probability": 0.40691683365742914
+        },
+        "market": {
+          "entropy": 0.956260021784502,
+          "top_bracket_correct": 0.6693110053125012,
+          "winning_probability": 0.5307486702704627
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1319321090404382,
+          "top_bracket_correct": 0.5212977597957907,
+          "winning_probability": 0.40910393300509973
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.1143774158938662,
+          "top_bracket_correct": 0.5370537076955371,
+          "winning_probability": 0.4205226855514447
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.0186582481696658,
+          "top_bracket_correct": 0.7,
+          "winning_probability": 0.5475928513982877
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.25415396620531344,
+          "top_bracket_correct": 0.6333333333333333,
+          "winning_probability": 0.8166666666666667
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5443082958940951,
+          "winning_probability": 0.5443082958940951
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.1367973265514582,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.25142301734586536,
+            -0.056110623157587955
+          ],
+          "minus_c1": 0.0031639249341076647,
+          "minus_c1_ci95": [
+            0.0012297042606851077,
+            0.005246883361035643
+          ],
+          "rps": 0.08489925100572868
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.08173532607162101
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.1117823039079462,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.8262533196176942,
+            1.789240874196019
+          ],
+          "minus_c1": -0.02571392176520953,
+          "minus_c1_ci95": [
+            -0.030128037098501984,
+            -0.021770970780110522
+          ],
+          "rps": 0.05602140430641148
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.09450785659469399,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.6056207542499485,
+            0.1861541977453054
+          ],
+          "minus_c1": 0.002185830465309166,
+          "minus_c1_ci95": [
+            -0.0051779464765628405,
+            0.009678515388105994
+          ],
+          "rps": 0.08392115653693018
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.023128558239166395,
+          "minus_c1_ci95": [
+            -0.03319909655437835,
+            -0.013280866575052721
+          ],
+          "rps": 0.058606767832454616
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.03906908446317991,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.0374607969843949,
+            0.1074210730918568
+          ],
+          "minus_c1": -0.0009036115953575674,
+          "minus_c1_ci95": [
+            -0.002661133376929055,
+            0.0007026511615049319
+          ],
+          "rps": 0.08083171447626344
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.1485950820236914,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.041068173055961645,
+            0.2938796602612777
+          ],
+          "minus_c1": -0.0034367900086386544,
+          "minus_c1_ci95": [
+            -0.0074876369866848464,
+            0.0007066027408989521
+          ],
+          "rps": 0.07829853606298236
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 2.1431805566890145,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.6005174639776674,
+            3.4087050153416514
+          ],
+          "minus_c1": -0.04956867632243093,
+          "minus_c1_ci95": [
+            -0.0609086163120771,
+            -0.038953054080051654
+          ],
+          "rps": 0.032166649749190084
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.7412859929557296,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.049122275681749,
+            4.388873686021042
+          ],
+          "minus_c1": -0.06340199273828767,
+          "minus_c1_ci95": [
+            -0.07468507877246709,
+            -0.052485013052303464
+          ],
+          "rps": 0.018333333333333333
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.1446415392478748,
+          "corrected_gap_recovery_fraction_ci95": [
+            -2.1412427981453925,
+            -0.7057050798854172
+          ],
+          "minus_c1": 0.02647390850346354,
+          "minus_c1_ci95": [
+            0.019619909228892972,
+            0.03370223153608321
+          ],
+          "rps": 0.10820923457508455
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.023128558239166395,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.013280866575052704,
+        0.033199096554378346
+      ],
+      "rows": 4838,
+      "station_dates": 120,
+      "stations": 1
+    },
+    "KLAX": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.0706949808948252,
+          "top_bracket_correct": 0.49274682823960714,
+          "winning_probability": 0.40065583453160036
+        },
+        "c1_fixed": {
+          "entropy": 1.0319917570333825,
+          "top_bracket_correct": 0.5088522856124812,
+          "winning_probability": 0.4155683784120535
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.6829817050249212,
+          "top_bracket_correct": 0.5536907507949389,
+          "winning_probability": 0.637652976052016
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.046423339215687,
+          "top_bracket_correct": 0.5428142117972481,
+          "winning_probability": 0.4316709701761357
+        },
+        "market": {
+          "entropy": 0.7578800167218889,
+          "top_bracket_correct": 0.74892365671815,
+          "winning_probability": 0.6377415046830202
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1130206679904242,
+          "top_bracket_correct": 0.5044928824240912,
+          "winning_probability": 0.4105591826092468
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0312862297555554,
+          "top_bracket_correct": 0.5686599812456182,
+          "winning_probability": 0.44460486958758094
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.022557097791303,
+          "top_bracket_correct": 0.6533333333333333,
+          "winning_probability": 0.5303841968610151
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.3511945714837058,
+          "top_bracket_correct": 0.49333333333333335,
+          "winning_probability": 0.7466666666666667
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5768425004978284,
+          "winning_probability": 0.5768425004978284
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.10227841262650278,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.1641173923214576,
+            -0.04624895330189666
+          ],
+          "minus_c1": 0.004267541600324165,
+          "minus_c1_ci95": [
+            0.001996180912332601,
+            0.00643579344369603
+          ],
+          "rps": 0.08677510983864553
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.08250756823832137
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.6207896835872571,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.5358339696460162,
+            0.7389545554171503
+          ],
+          "minus_c1": -0.025902296796833667,
+          "minus_c1_ci95": [
+            -0.029219987950849652,
+            -0.022888607738949886
+          ],
+          "rps": 0.0566052714414877
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": 0.30008707753160957,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.17622118774501755,
+            0.40471713987989166
+          ],
+          "minus_c1": -0.012521059470901527,
+          "minus_c1_ci95": [
+            -0.01873674611168281,
+            -0.006359396438973262
+          ],
+          "rps": 0.06998650876741984
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.04172475394107107,
+          "minus_c1_ci95": [
+            -0.049887935216093277,
+            -0.03363377513645478
+          ],
+          "rps": 0.040782814297250294
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.05831830416886477,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.03603927307522523,
+            0.07764726939068117
+          ],
+          "minus_c1": -0.002433316891706422,
+          "minus_c1_ci95": [
+            -0.003560062867113126,
+            -0.0013321710910231012
+          ],
+          "rps": 0.08007425134661494
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.2652693435202304,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.2166082073128997,
+            0.31510987453209865
+          ],
+          "minus_c1": -0.011068298086491068,
+          "minus_c1_ci95": [
+            -0.0138578997630883,
+            -0.008316641829942925
+          ],
+          "rps": 0.0714392701518303
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.1385127765176337,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.998463905359595,
+            1.311882580800488
+          ],
+          "minus_c1": -0.04750416545896391,
+          "minus_c1_ci95": [
+            -0.056706256276140905,
+            -0.03878476399438752
+          ],
+          "rps": 0.035003402779357456
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.3702713498499393,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.2015929767144533,
+            1.5889481871618427
+          ],
+          "minus_c1": -0.05717423490498803,
+          "minus_c1_ci95": [
+            -0.06656478498121722,
+            -0.04818546272135172
+          ],
+          "rps": 0.025333333333333336
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.3156573425700438,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.4707739162915067,
+            -0.18863395515097023
+          ],
+          "minus_c1": 0.013170724948427456,
+          "minus_c1_ci95": [
+            0.007973839259303195,
+            0.018473018875269677
+          ],
+          "rps": 0.09567829318674882
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.04172475394107107,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.033633775136454776,
+        0.049887935216093277
+      ],
+      "rows": 7323,
+      "station_dates": 150,
+      "stations": 1
+    },
+    "KMSY": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.0275247163847232,
+          "top_bracket_correct": 0.5184913972149369,
+          "winning_probability": 0.41190935749557595
+        },
+        "c1_fixed": {
+          "entropy": 1.0291446597539262,
+          "top_bracket_correct": 0.5194182883119283,
+          "winning_probability": 0.4123525619069879
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.6843579274511994,
+          "top_bracket_correct": 0.6083204604644634,
+          "winning_probability": 0.6514277014045898
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.0407543650281241,
+          "top_bracket_correct": 0.2735845799868299,
+          "winning_probability": 0.29683916375508884
+        },
+        "market": {
+          "entropy": 0.902237139621359,
+          "top_bracket_correct": 0.6459155518901953,
+          "winning_probability": 0.5397599695234989
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1214879258396335,
+          "top_bracket_correct": 0.5209642898991198,
+          "winning_probability": 0.3999049776097872
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.0750143878667437,
+          "top_bracket_correct": 0.4836147652825468,
+          "winning_probability": 0.3744887176466984
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 0.9398084450509798,
+          "top_bracket_correct": 0.6333333333333333,
+          "winning_probability": 0.5782610958534923
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.25415396620531344,
+          "top_bracket_correct": 0.6333333333333333,
+          "winning_probability": 0.8166666666666667
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.4171706339218122,
+          "winning_probability": 0.4171706339218122
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.04446172637972242,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.09906901534535678,
+            0.008350518648932753
+          ],
+          "minus_c1": 0.0010665428382666264,
+          "minus_c1_ci95": [
+            -0.00016730476523962,
+            0.0024110174675774044
+          ],
+          "rps": 0.08078981602017599
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.07972327318190936
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.0570443630328883,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.7866912057962338,
+            1.6745229318689592
+          ],
+          "minus_c1": -0.025356260022260373,
+          "minus_c1_ci95": [
+            -0.029813495563699905,
+            -0.02148861957013802
+          ],
+          "rps": 0.05436701315964899
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -2.0305810079980398,
+          "corrected_gap_recovery_fraction_ci95": [
+            -3.32608623368752,
+            -1.4025900988775786
+          ],
+          "minus_c1": 0.048709346396145436,
+          "minus_c1_ci95": [
+            0.03952337579672679,
+            0.0573338560636285
+          ],
+          "rps": 0.1284326195780548
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.023987886326272807,
+          "minus_c1_ci95": [
+            -0.03476967596460167,
+            -0.014047918805101185
+          ],
+          "rps": 0.05573538685563655
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.04710874412758849,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0018859647512264321,
+            0.08990189882073842
+          ],
+          "minus_c1": -0.0011300391991060643,
+          "minus_c1_ci95": [
+            -0.0022758698860159696,
+            -3.4604825464775794e-05
+          ],
+          "rps": 0.0785932339828033
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": -0.6801918571533666,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.1083446338025444,
+            -0.4620991634656013
+          ],
+          "minus_c1": 0.01631636494945135,
+          "minus_c1_ci95": [
+            0.01235573638339815,
+            0.02017206852539945
+          ],
+          "rps": 0.09603963813136071
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 2.1639119662952955,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.669038783390555,
+            3.1868451463701826
+          ],
+          "minus_c1": -0.05190767426755302,
+          "minus_c1_ci95": [
+            -0.0672280435023044,
+            -0.037718736627893594
+          ],
+          "rps": 0.027815598914356334
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.5592058847360177,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.9745729233913762,
+            3.809925063267312
+          ],
+          "minus_c1": -0.061389939848576026,
+          "minus_c1_ci95": [
+            -0.07716604713434651,
+            -0.04654044239153157
+          ],
+          "rps": 0.018333333333333333
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -2.3573329155385596,
+          "corrected_gap_recovery_fraction_ci95": [
+            -3.8008389409536516,
+            -1.6747004459524242
+          ],
+          "minus_c1": 0.05654743401112022,
+          "minus_c1_ci95": [
+            0.04565263342141081,
+            0.06742771272889803
+          ],
+          "rps": 0.13627070719302958
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.023987886326272807,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.014047918805101183,
+        0.034769675964601655
+      ],
+      "rows": 2087,
+      "station_dates": 90,
+      "stations": 1
+    },
+    "KPHX": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.158947304504297,
+          "top_bracket_correct": 0.5043810466036871,
+          "winning_probability": 0.3897383625555813
+        },
+        "c1_fixed": {
+          "entropy": 1.1603197311017244,
+          "top_bracket_correct": 0.5046432408758875,
+          "winning_probability": 0.3915335938353766
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.6958436819013979,
+          "top_bracket_correct": 0.5402208422868222,
+          "winning_probability": 0.6423792517641913
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1690983600922402,
+          "top_bracket_correct": 0.42266655304751566,
+          "winning_probability": 0.3378176938897899
+        },
+        "market": {
+          "entropy": 0.8424539699509648,
+          "top_bracket_correct": 0.7045080189607016,
+          "winning_probability": 0.5725585188020876
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.1721269103833887,
+          "top_bracket_correct": 0.5162559799886266,
+          "winning_probability": 0.39042452228463237
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.1801300898227247,
+          "top_bracket_correct": 0.48502435081048356,
+          "winning_probability": 0.376434545902902
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.143854023498543,
+          "top_bracket_correct": 0.7666666666666667,
+          "winning_probability": 0.5025489559108595
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.25415396620531344,
+          "top_bracket_correct": 0.6333333333333333,
+          "winning_probability": 0.8166666666666667
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.4788003300173605,
+          "winning_probability": 0.4788003300173605
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.011758049729418447,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.09048487545757812,
+            0.06534533274997754
+          ],
+          "minus_c1": 0.00028337204253138515,
+          "minus_c1_ci95": [
+            -0.0015082530360566143,
+            0.0020869610333803293
+          ],
+          "rps": 0.06926070533761096
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.06897733329507957
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.8387986855220781,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.6386547654547589,
+            1.2081024171939254
+          ],
+          "minus_c1": -0.020215265478451802,
+          "minus_c1_ci95": [
+            -0.02174463946785116,
+            -0.018694489107093003
+          ],
+          "rps": 0.04876206781662777
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.9322643546081615,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.5779912813506152,
+            -0.5042770077602698
+          ],
+          "minus_c1": 0.022467812300840176,
+          "minus_c1_ci95": [
+            0.013367158286072975,
+            0.03154737991663041
+          ],
+          "rps": 0.09144514559591975
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.024100258890927546,
+          "minus_c1_ci95": [
+            -0.03102929452217139,
+            -0.016966570936839398
+          ],
+          "rps": 0.04487707440415203
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.007402971621404295,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.00587505734097017,
+            0.01996212056606129
+          ],
+          "minus_c1": -0.00017841353263803317,
+          "minus_c1_ci95": [
+            -0.0004991994540487048,
+            0.00012703778699567955
+          ],
+          "rps": 0.06879891976244154
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": -0.24900585881576065,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.5004132970056424,
+            -0.06243555018603405
+          ],
+          "minus_c1": 0.006001105662817585,
+          "minus_c1_ci95": [
+            0.001602605794959622,
+            0.01040060631246538
+          ],
+          "rps": 0.07497843895789716
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.503001132519827,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.1296330189971355,
+            2.1517777538840708
+          ],
+          "minus_c1": -0.03622271640708513,
+          "minus_c1_ci95": [
+            -0.043544232478773356,
+            -0.029027263167034814
+          ],
+          "rps": 0.03275461688799444
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.101388212921272,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.6091094885151929,
+            2.9912805547185384
+          ],
+          "minus_c1": -0.05064399996174624,
+          "minus_c1_ci95": [
+            -0.05870405144035571,
+            -0.04246085473148709
+          ],
+          "rps": 0.018333333333333333
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -1.6500221704749238,
+          "corrected_gap_recovery_fraction_ci95": [
+            -2.4989063194446204,
+            -1.1411615612865034
+          ],
+          "minus_c1": 0.03976596148421585,
+          "minus_c1_ci95": [
+            0.030085645845974056,
+            0.04957286902416783
+          ],
+          "rps": 0.10874329477929542
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.024100258890927546,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.01696657093683937,
+        0.03102929452217139
+      ],
+      "rows": 2577,
+      "station_dates": 90,
+      "stations": 1
+    },
+    "KSEA": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.1368131648151734,
+          "top_bracket_correct": 0.45355229399773306,
+          "winning_probability": 0.3431506569375951
+        },
+        "c1_fixed": {
+          "entropy": 1.1418250085264217,
+          "top_bracket_correct": 0.4726428833228313,
+          "winning_probability": 0.3578272220933489
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.7689350982163031,
+          "top_bracket_correct": 0.5238402786237968,
+          "winning_probability": 0.6003541939318067
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.1673296335451537,
+          "top_bracket_correct": 0.4463537316880281,
+          "winning_probability": 0.3675571350561382
+        },
+        "market": {
+          "entropy": 0.9440661062146251,
+          "top_bracket_correct": 0.6177815593946084,
+          "winning_probability": 0.5090804787001999
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.221466247435447,
+          "top_bracket_correct": 0.48464206307426627,
+          "winning_probability": 0.35399576351255135
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.1102132017111441,
+          "top_bracket_correct": 0.5048926385923909,
+          "winning_probability": 0.3864236585552512
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.105411902000816,
+          "top_bracket_correct": 0.6916666666666667,
+          "winning_probability": 0.5005703164189882
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.35812604328930525,
+          "top_bracket_correct": 0.48333333333333334,
+          "winning_probability": 0.7416666666666667
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.48925874802021824,
+          "winning_probability": 0.48925874802021824
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.23170186133523557,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.3677833129441358,
+            -0.13796359044682052
+          ],
+          "minus_c1": 0.007263417555299134,
+          "minus_c1_ci95": [
+            0.0044662822637796555,
+            0.01014077125789707
+          ],
+          "rps": 0.09843889497281887
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.09117547741751973
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.8822375732855783,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.6956753595815289,
+            1.235614193471699
+          ],
+          "minus_c1": -0.027656488561719136,
+          "minus_c1_ci95": [
+            -0.030512154599032053,
+            -0.024932136711603773
+          ],
+          "rps": 0.0635189888558006
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": 0.33036784793521373,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.06486209703351016,
+            0.5662165411007594
+          ],
+          "minus_c1": -0.010356410658812917,
+          "minus_c1_ci95": [
+            -0.018829144852598907,
+            -0.0017281699937214993
+          ],
+          "rps": 0.08081906675870681
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.03134811914518947,
+          "minus_c1_ci95": [
+            -0.04083390967354318,
+            -0.02167745294688968
+          ],
+          "rps": 0.05982735827233026
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.056189790106464285,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.01539225239002934,
+            0.09469696815632507
+          ],
+          "minus_c1": -0.001761444235000631,
+          "minus_c1_ci95": [
+            -0.003150964163095232,
+            -0.0004121131487765005
+          ],
+          "rps": 0.0894140331825191
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.33236469262176055,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.19795519969398107,
+            0.47975049199200415
+          ],
+          "minus_c1": -0.010419007983961226,
+          "minus_c1_ci95": [
+            -0.014907168703592698,
+            -0.005724598904728378
+          ],
+          "rps": 0.0807564694335585
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.7270684125943117,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.3895620709553789,
+            2.351858780312061
+          ],
+          "minus_c1": -0.054140346369899735,
+          "minus_c1_ci95": [
+            -0.06474128828156438,
+            -0.04407489244564018
+          ],
+          "rps": 0.03703513104762
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 2.0844039727408488,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.678077265477836,
+            2.8544173971661584
+          ],
+          "minus_c1": -0.0653421440841864,
+          "minus_c1_ci95": [
+            -0.07623453489920269,
+            -0.055102200287135056
+          ],
+          "rps": 0.025833333333333333
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.7434305959325154,
+          "corrected_gap_recovery_fraction_ci95": [
+            -1.2442927844495493,
+            -0.44376091091032355
+          ],
+          "minus_c1": 0.023305150897471705,
+          "minus_c1_ci95": [
+            0.015166955954159086,
+            0.03197855262312874
+          ],
+          "rps": 0.11448062831499144
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.03134811914518947,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.02167745294688967,
+        0.04083390967354318
+      ],
+      "rows": 4518,
+      "station_dates": 120,
+      "stations": 1
+    }
+  },
+  "by_winner_type": {
+    "interior": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 1.2273392619000083,
+          "top_bracket_correct": 0.4398871320588472,
+          "winning_probability": 0.3292070279041468
+        },
+        "c1_fixed": {
+          "entropy": 1.2088515922985152,
+          "top_bracket_correct": 0.4541841146396902,
+          "winning_probability": 0.3399045297595742
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.7468039749644679,
+          "top_bracket_correct": 0.47389188957040146,
+          "winning_probability": 0.5942375822191641
+        },
+        "legacy_v2_c1": {
+          "entropy": 1.2222281883224309,
+          "top_bracket_correct": 0.40631756009402825,
+          "winning_probability": 0.3221941390977828
+        },
+        "market": {
+          "entropy": 0.9454960317410864,
+          "top_bracket_correct": 0.6422823977964799,
+          "winning_probability": 0.5211239157933435
+        },
+        "oof_conditional_scale": {
+          "entropy": 1.2493729996619876,
+          "top_bracket_correct": 0.451185437198305,
+          "winning_probability": 0.3372929639209242
+        },
+        "oof_empirical_residual": {
+          "entropy": 1.1530561612113068,
+          "top_bracket_correct": 0.48184122325663337,
+          "winning_probability": 0.3639881040320188
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 1.227212645222027,
+          "top_bracket_correct": 0.6393871578818106,
+          "winning_probability": 0.44486108227821775
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.3381160987505069,
+          "top_bracket_correct": 0.5122015810879209,
+          "winning_probability": 0.7561007905439605
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.47526953654285664,
+          "winning_probability": 0.47526953654285664
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": -0.08822414529979279,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.12020153088437636,
+            -0.05816646368039954
+          ],
+          "minus_c1": 0.0030722176380752475,
+          "minus_c1_ci95": [
+            0.002046938508390197,
+            0.004085731091561453
+          ],
+          "rps": 0.0934342570027219
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.09036203936464665
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 0.848495647840665,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.772226988491244,
+            0.9436106271066967
+          ],
+          "minus_c1": -0.02954705071121043,
+          "minus_c1_ci95": [
+            -0.03166835584040625,
+            -0.027627153588700524
+          ],
+          "rps": 0.06081498865343622
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -0.12383459386690723,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.23173201197111493,
+            -0.028000616758237583
+          ],
+          "minus_c1": 0.004312275536237933,
+          "minus_c1_ci95": [
+            0.0010214384250338854,
+            0.007706655469249316
+          ],
+          "rps": 0.09467431490088458
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.034822866547877605,
+          "minus_c1_ci95": [
+            -0.03890958867405093,
+            -0.03078003424100777
+          ],
+          "rps": 0.055539172816769046
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.03533854690749542,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.01990770371999783,
+            0.05088645892958762
+          ],
+          "minus_c1": -0.0012305895029556257,
+          "minus_c1_ci95": [
+            -0.0017973924793031246,
+            -0.0006773242744504193
+          ],
+          "rps": 0.08913144986169103
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": 0.09413661865893155,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.047336946879444786,
+            0.13973293613425572
+          ],
+          "minus_c1": -0.003278106908828418,
+          "minus_c1_ci95": [
+            -0.004864463666738365,
+            -0.0016185434138372037
+          ],
+          "rps": 0.08708393245581823
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 1.416696198276197,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.3027040632284161,
+            1.5532185100324667
+          ],
+          "minus_c1": -0.049333422651457556,
+          "minus_c1_ci95": [
+            -0.05428040694589893,
+            -0.04459848911456853
+          ],
+          "rps": 0.041028616713189095
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.8945056785700942,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.7422125569211397,
+            2.083980054487191
+          ],
+          "minus_c1": -0.0659721184190427,
+          "minus_c1_ci95": [
+            -0.07109028656604013,
+            -0.061090226117198256
+          ],
+          "rps": 0.024389920945603955
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -0.8529934666660121,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.9975855158409174,
+            -0.7298520999204494
+          ],
+          "minus_c1": 0.029703677655922023,
+          "minus_c1_ci95": [
+            0.026241622883176684,
+            0.033187266718405745
+          ],
+          "rps": 0.12006571702056867
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.034822866547877605,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.030780034241007767,
+        0.03890958867405093
+      ],
+      "rows": 26580,
+      "station_dates": 702,
+      "stations": 8
+    },
+    "tail": {
+      "arm_diagnostics": {
+        "c0_fixed": {
+          "entropy": 0.791734263716954,
+          "top_bracket_correct": 0.642121276787078,
+          "winning_probability": 0.564008698776195
+        },
+        "c1_fixed": {
+          "entropy": 0.7816906950155009,
+          "top_bracket_correct": 0.6372366055751575,
+          "winning_probability": 0.5623231286166299
+        },
+        "fixed_center_oracle_scale": {
+          "entropy": 0.6043164657387529,
+          "top_bracket_correct": 0.9600447554664315,
+          "winning_probability": 0.7286898635887732
+        },
+        "legacy_v2_c1": {
+          "entropy": 0.8476356799450242,
+          "top_bracket_correct": 0.5279174015854278,
+          "winning_probability": 0.4872437793235914
+        },
+        "market": {
+          "entropy": 0.7513510096629495,
+          "top_bracket_correct": 0.6966419169946887,
+          "winning_probability": 0.6166772093519934
+        },
+        "oof_conditional_scale": {
+          "entropy": 0.8391882775541717,
+          "top_bracket_correct": 0.6718635074067313,
+          "winning_probability": 0.5668809770398521
+        },
+        "oof_empirical_residual": {
+          "entropy": 0.7623087247894883,
+          "top_bracket_correct": 0.5580971616730526,
+          "winning_probability": 0.5287620238587561
+        },
+        "oracle_center_fixed_scale": {
+          "entropy": 0.48132007393493653,
+          "top_bracket_correct": 1.0,
+          "winning_probability": 0.8261045959322643
+        },
+        "oracle_center_oracle_scale": {
+          "entropy": 0.05604204801869674,
+          "top_bracket_correct": 0.9191484152421653,
+          "winning_probability": 0.9595742076210826
+        },
+        "point_mass_nearest_integer": {
+          "entropy": 0.0,
+          "top_bracket_correct": 0.5216299389495034,
+          "winning_probability": 0.5216299389495034
+        }
+      },
+      "arms": {
+        "c0_fixed": {
+          "corrected_gap_recovery_fraction": 0.01141169222174576,
+          "corrected_gap_recovery_fraction_ci95": [
+            -0.33853087953998284,
+            0.2690726760705117
+          ],
+          "minus_c1": -0.00015408141198250402,
+          "minus_c1_ci95": [
+            -0.001957256278063833,
+            0.0018144425559727525
+          ],
+          "rps": 0.08669897245512967
+        },
+        "c1_fixed": {
+          "corrected_gap_recovery_fraction": 0.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.0,
+            0.0
+          ],
+          "minus_c1": 0.0,
+          "minus_c1_ci95": [
+            0.0,
+            0.0
+          ],
+          "rps": 0.08685305386711217
+        },
+        "fixed_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 1.8094997058710531,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.8287375119428577,
+            10.835023772387764
+          ],
+          "minus_c1": -0.024431982938625488,
+          "minus_c1_ci95": [
+            -0.02954171498096781,
+            -0.019773849929540673
+          ],
+          "rps": 0.062421070928486685
+        },
+        "legacy_v2_c1": {
+          "corrected_gap_recovery_fraction": -2.4443576083288283,
+          "corrected_gap_recovery_fraction_ci95": [
+            -15.974647307897625,
+            -0.9907955478822276
+          ],
+          "minus_c1": 0.03300387570598759,
+          "minus_c1_ci95": [
+            0.025975288023029855,
+            0.03965717456894423
+          ],
+          "rps": 0.11985692957309976
+        },
+        "market": {
+          "corrected_gap_recovery_fraction": 1.0,
+          "corrected_gap_recovery_fraction_ci95": [
+            1.0,
+            1.0
+          ],
+          "minus_c1": -0.013502065161632326,
+          "minus_c1_ci95": [
+            -0.026865501023072107,
+            -0.00017752122827253015
+          ],
+          "rps": 0.07335098870547985
+        },
+        "oof_conditional_scale": {
+          "corrected_gap_recovery_fraction": 0.15014484939248288,
+          "corrected_gap_recovery_fraction_ci95": [
+            0.006810954471440232,
+            0.7800007427074527
+          ],
+          "minus_c1": -0.0020272655401807754,
+          "minus_c1_ci95": [
+            -0.0034269107768768433,
+            -0.0006493399146992122
+          ],
+          "rps": 0.0848257883269314
+        },
+        "oof_empirical_residual": {
+          "corrected_gap_recovery_fraction": -1.210384675145586,
+          "corrected_gap_recovery_fraction_ci95": [
+            -8.290005163335158,
+            -0.47486270097525934
+          ],
+          "minus_c1": 0.016342692754456878,
+          "minus_c1_ci95": [
+            0.01272219163931583,
+            0.01994650996924276
+          ],
+          "rps": 0.10319574662156905
+        },
+        "oracle_center_fixed_scale": {
+          "corrected_gap_recovery_fraction": 5.630973633639907,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.5302449206268416,
+            34.870723666807415
+          ],
+          "minus_c1": -0.07602977292483958,
+          "minus_c1_ci95": [
+            -0.08994651341038959,
+            -0.06291376312567756
+          ],
+          "rps": 0.010823280942272603
+        },
+        "oracle_center_oracle_scale": {
+          "corrected_gap_recovery_fraction": 6.1331710103529895,
+          "corrected_gap_recovery_fraction_ci95": [
+            2.7348216447281795,
+            38.53810018481641
+          ],
+          "minus_c1": -0.08281047462922043,
+          "minus_c1_ci95": [
+            -0.09691305996293177,
+            -0.06940942653160098
+          ],
+          "rps": 0.0040425792378917386
+        },
+        "point_mass_nearest_integer": {
+          "corrected_gap_recovery_fraction": -4.0586091358672824,
+          "corrected_gap_recovery_fraction_ci95": [
+            -26.23811060393235,
+            -1.7410059994620442
+          ],
+          "minus_c1": 0.05479960501807632,
+          "minus_c1_ci95": [
+            0.04669941860625009,
+            0.06305187119699272
+          ],
+          "rps": 0.1416526588851885
+        }
+      },
+      "corrected_c1_minus_market_gap": 0.013502065161632326,
+      "corrected_c1_minus_market_gap_ci95": [
+        0.00017752122827252654,
+        0.026865501023072082
+      ],
+      "rows": 4832,
+      "station_dates": 138,
+      "stations": 8
+    }
+  },
+  "limitations": [
+    "Oracle arms use settlement outcomes and are noncausal upper bounds.",
+    "The future-complete market comparison is informational, not executable.",
+    "Attribution fractions interact and must not be added."
+  ],
+  "oof_fit": {
+    "assigned_rows": 31412,
+    "feature_names": [
+      "hrrr_minus_operator_base_f",
+      "gfs_minus_operator_base_f",
+      "gefs_mean_minus_operator_base_f",
+      "gefs_std_max_f",
+      "current_minus_max_f",
+      "mins_since_max_temp",
+      "near_max_count_1f",
+      "near_max_duration_mins",
+      "temp_slope_30m",
+      "temp_slope_60m",
+      "current_minus_dewpoint_f",
+      "hrrr_supp_wind_speed_ms",
+      "hrrr_supp_cloud_pct",
+      "model_disagreement_std_f",
+      "solar_elevation_deg",
+      "local_hour_sin",
+      "local_hour_cos",
+      "is_missing_hrrr",
+      "is_missing_hrrr_supp",
+      "is_missing_gfs",
+      "is_missing_gefs",
+      "lav_remaining_max_minus_operator_base_f",
+      "lav_first_remaining_minus_current_temp_f",
+      "lav_forecast_age_minutes",
+      "is_missing_lav"
+    ],
+    "folds": [
+      {
+        "calibration_continuous_crps": 0.9130936138753399,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 0.01,
+        "selected_multiplier": 0.8,
+        "station": "KATL",
+        "test_primary_rows": 1397,
+        "training_centered_residual_count": 6698,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 0.9902755523301582,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.75,
+        "station": "KATL",
+        "test_primary_rows": 1032,
+        "training_centered_residual_count": 8383,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 0.9824160521581581,
+        "calibration_dates": 30,
+        "fold_id": 3,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.7,
+        "station": "KATL",
+        "test_primary_rows": 1242,
+        "training_centered_residual_count": 9979,
+        "training_dates": 180
+      },
+      {
+        "calibration_continuous_crps": 1.2708633102150817,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.9,
+        "station": "KAUS",
+        "test_primary_rows": 1208,
+        "training_centered_residual_count": 4788,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 0.9696100685108561,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.5,
+        "station": "KAUS",
+        "test_primary_rows": 1060,
+        "training_centered_residual_count": 6385,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 0.1353818759500981,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 1.05,
+        "station": "KBOS",
+        "test_primary_rows": 1048,
+        "training_centered_residual_count": 5480,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 0.9950066174655353,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 1.2,
+        "station": "KBOS",
+        "test_primary_rows": 971,
+        "training_centered_residual_count": 6911,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 1.2856281844751174,
+        "calibration_dates": 30,
+        "fold_id": 3,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.65,
+        "station": "KBOS",
+        "test_primary_rows": 1147,
+        "training_centered_residual_count": 8299,
+        "training_dates": 180
+      },
+      {
+        "calibration_continuous_crps": 1.2643021104780332,
+        "calibration_dates": 30,
+        "fold_id": 4,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.7,
+        "station": "KBOS",
+        "test_primary_rows": 964,
+        "training_centered_residual_count": 9784,
+        "training_dates": 210
+      },
+      {
+        "calibration_continuous_crps": 0.637024385021862,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.55,
+        "station": "KDEN",
+        "test_primary_rows": 1571,
+        "training_centered_residual_count": 6666,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 1.1094076527581713,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 1.0,
+        "selected_multiplier": 0.8,
+        "station": "KDEN",
+        "test_primary_rows": 1255,
+        "training_centered_residual_count": 8333,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 1.118743648433483,
+        "calibration_dates": 30,
+        "fold_id": 3,
+        "selected_alpha": 0.01,
+        "selected_multiplier": 0.7,
+        "station": "KDEN",
+        "test_primary_rows": 973,
+        "training_centered_residual_count": 10023,
+        "training_dates": 180
+      },
+      {
+        "calibration_continuous_crps": 0.6647675256253947,
+        "calibration_dates": 30,
+        "fold_id": 4,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.5,
+        "station": "KDEN",
+        "test_primary_rows": 1039,
+        "training_centered_residual_count": 11714,
+        "training_dates": 210
+      },
+      {
+        "calibration_continuous_crps": 0.8342285612112698,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 0.1,
+        "selected_multiplier": 0.65,
+        "station": "KLAX",
+        "test_primary_rows": 1382,
+        "training_centered_residual_count": 6811,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 0.9672845768353777,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.7,
+        "station": "KLAX",
+        "test_primary_rows": 1708,
+        "training_centered_residual_count": 8521,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 0.8468377240361131,
+        "calibration_dates": 30,
+        "fold_id": 3,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.6,
+        "station": "KLAX",
+        "test_primary_rows": 1583,
+        "training_centered_residual_count": 10226,
+        "training_dates": 180
+      },
+      {
+        "calibration_continuous_crps": 0.9320406176371557,
+        "calibration_dates": 30,
+        "fold_id": 4,
+        "selected_alpha": 0.01,
+        "selected_multiplier": 0.8,
+        "station": "KLAX",
+        "test_primary_rows": 1369,
+        "training_centered_residual_count": 11936,
+        "training_dates": 210
+      },
+      {
+        "calibration_continuous_crps": 0.7796839730920063,
+        "calibration_dates": 30,
+        "fold_id": 5,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.7,
+        "station": "KLAX",
+        "test_primary_rows": 1281,
+        "training_centered_residual_count": 13646,
+        "training_dates": 240
+      },
+      {
+        "calibration_continuous_crps": 0.7838238727461779,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.65,
+        "station": "KMSY",
+        "test_primary_rows": 820,
+        "training_centered_residual_count": 6103,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 0.7002086926384596,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 0.01,
+        "selected_multiplier": 0.5,
+        "station": "KMSY",
+        "test_primary_rows": 604,
+        "training_centered_residual_count": 7747,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 0.7783984029465858,
+        "calibration_dates": 30,
+        "fold_id": 3,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.5,
+        "station": "KMSY",
+        "test_primary_rows": 663,
+        "training_centered_residual_count": 9276,
+        "training_dates": 180
+      },
+      {
+        "calibration_continuous_crps": 0.9830490899100036,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.7,
+        "station": "KPHX",
+        "test_primary_rows": 907,
+        "training_centered_residual_count": 5202,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 0.7258874092407296,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.55,
+        "station": "KPHX",
+        "test_primary_rows": 760,
+        "training_centered_residual_count": 6617,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 0.6238339475957294,
+        "calibration_dates": 30,
+        "fold_id": 3,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.5,
+        "station": "KPHX",
+        "test_primary_rows": 910,
+        "training_centered_residual_count": 8116,
+        "training_dates": 180
+      },
+      {
+        "calibration_continuous_crps": 0.7428490326864677,
+        "calibration_dates": 30,
+        "fold_id": 1,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.6,
+        "station": "KSEA",
+        "test_primary_rows": 1408,
+        "training_centered_residual_count": 6117,
+        "training_dates": 120
+      },
+      {
+        "calibration_continuous_crps": 0.752588056587845,
+        "calibration_dates": 30,
+        "fold_id": 2,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.55,
+        "station": "KSEA",
+        "test_primary_rows": 884,
+        "training_centered_residual_count": 7749,
+        "training_dates": 150
+      },
+      {
+        "calibration_continuous_crps": 0.9996781029322876,
+        "calibration_dates": 30,
+        "fold_id": 3,
+        "selected_alpha": 10.0,
+        "selected_multiplier": 0.7,
+        "station": "KSEA",
+        "test_primary_rows": 1096,
+        "training_centered_residual_count": 9354,
+        "training_dates": 180
+      },
+      {
+        "calibration_continuous_crps": 1.0359918105017285,
+        "calibration_dates": 30,
+        "fold_id": 4,
+        "selected_alpha": 0.01,
+        "selected_multiplier": 0.6,
+        "station": "KSEA",
+        "test_primary_rows": 1130,
+        "training_centered_residual_count": 10854,
+        "training_dates": 210
+      }
+    ],
+    "training_sources": [
+      {
+        "bytes": 475945,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KATL/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KATL\\training_view.csv.gz",
+        "sha256": "f4186cc1d4776da590a4a402be8a33e80fb54770839c4692ac87d19d17805869",
+        "station": "KATL"
+      },
+      {
+        "bytes": 347404,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KAUS/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KAUS\\training_view.csv.gz",
+        "sha256": "b04f98c277d56f5f97d5ea397d1f90c17ec818f3f5b0c67df5eaef57c66302f2",
+        "station": "KAUS"
+      },
+      {
+        "bytes": 437979,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KBOS/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KBOS\\training_view.csv.gz",
+        "sha256": "374f6f4e35f0e68868aa4edba01ed79cbb4353bf03e6bd8b4975830514891558",
+        "station": "KBOS"
+      },
+      {
+        "bytes": 509329,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KDEN/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KDEN\\training_view.csv.gz",
+        "sha256": "acb3b789a6ec4fa53aa7838d96831c3c84e21634246877fc8ee358bd4e6972af",
+        "station": "KDEN"
+      },
+      {
+        "bytes": 540196,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KLAX/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KLAX\\training_view.csv.gz",
+        "sha256": "f072da4bc9bdebb88b0c1b2afe1798608f6812c3b84921f6ec6235cd4d7622b6",
+        "station": "KLAX"
+      },
+      {
+        "bytes": 445984,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KMSY/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KMSY\\training_view.csv.gz",
+        "sha256": "fd10894349b2cb9636c833eb09fe565aa12cba682926fd1d815c79c60cddf143",
+        "station": "KMSY"
+      },
+      {
+        "bytes": 371655,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KPHX/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KPHX\\training_view.csv.gz",
+        "sha256": "9fe544c001331692c0f4fb3408c991c0aba67f713de06a104e85d5851c7f0da6",
+        "station": "KPHX"
+      },
+      {
+        "bytes": 469601,
+        "configured_path": "data/processed/intraday_settlement_window_alignment_v1/KSEA/training_view.csv.gz",
+        "resolved_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.settlement-window-alignment\\data\\processed\\intraday_settlement_window_alignment_v1\\KSEA\\training_view.csv.gz",
+        "sha256": "c6051b89ece6ea0202016413ecfeb52444dfd8de6a7ea82f600566d0f08b32ef",
+        "station": "KSEA"
+      }
+    ],
+    "weather_head_isolation": {
+      "c1_feature_count": 25,
+      "c1_feature_names": [
+        "hrrr_minus_operator_base_f",
+        "gfs_minus_operator_base_f",
+        "gefs_mean_minus_operator_base_f",
+        "gefs_std_max_f",
+        "current_minus_max_f",
+        "mins_since_max_temp",
+        "near_max_count_1f",
+        "near_max_duration_mins",
+        "temp_slope_30m",
+        "temp_slope_60m",
+        "current_minus_dewpoint_f",
+        "hrrr_supp_wind_speed_ms",
+        "hrrr_supp_cloud_pct",
+        "model_disagreement_std_f",
+        "solar_elevation_deg",
+        "local_hour_sin",
+        "local_hour_cos",
+        "is_missing_hrrr",
+        "is_missing_hrrr_supp",
+        "is_missing_gfs",
+        "is_missing_gefs",
+        "lav_remaining_max_minus_operator_base_f",
+        "lav_first_remaining_minus_current_temp_f",
+        "lav_forecast_age_minutes",
+        "is_missing_lav"
+      ],
+      "fold_train_calibration_test_dates_disjoint_and_chronological": true,
+      "forbidden_feature_name_matches": [],
+      "market_values_used_in_fit_or_scale_selection": false,
+      "test_settlement_or_payout_used_in_prediction": false,
+      "training_labels_used_only_as_historical_supervision": true
+    }
+  },
+  "overall": {
+    "arm_diagnostics": {
+      "c0_fixed": {
+        "entropy": 1.1483534609369646,
+        "top_bracket_correct": 0.4834564731543887,
+        "winning_probability": 0.3749392742307961
+      },
+      "c1_fixed": {
+        "entropy": 1.1311902184117966,
+        "top_bracket_correct": 0.4943149720374504,
+        "winning_probability": 0.3840875437436945
+      },
+      "fixed_center_oracle_scale": {
+        "entropy": 0.7084098529455434,
+        "top_bracket_correct": 0.5522669752408966,
+        "winning_probability": 0.6236987680377098
+      },
+      "legacy_v2_c1": {
+        "entropy": 1.1517089669776632,
+        "top_bracket_correct": 0.4407929523729088,
+        "winning_probability": 0.35888480368379283
+      },
+      "market": {
+        "entropy": 0.9090225567519791,
+        "top_bracket_correct": 0.6592573075767361,
+        "winning_probability": 0.5426114942770579
+      },
+      "oof_conditional_scale": {
+        "entropy": 1.1742460512989663,
+        "top_bracket_correct": 0.49646750480970175,
+        "winning_probability": 0.3821634619118751
+      },
+      "oof_empirical_residual": {
+        "entropy": 1.0822091264092208,
+        "top_bracket_correct": 0.5065056775254007,
+        "winning_probability": 0.3994454331424588
+      },
+      "oracle_center_fixed_scale": {
+        "entropy": 1.1011561020375276,
+        "top_bracket_correct": 0.7031944444444445,
+        "winning_probability": 0.5095046439192432
+      },
+      "oracle_center_oracle_scale": {
+        "entropy": 0.29396179386663807,
+        "top_bracket_correct": 0.5759027777777778,
+        "winning_probability": 0.7879513888888889
+      },
+      "point_mass_nearest_integer": {
+        "entropy": 0.0,
+        "top_bracket_correct": 0.4956153861969915,
+        "winning_probability": 0.4956153861969915
+      }
+    },
+    "arms": {
+      "c0_fixed": {
+        "corrected_gap_recovery_fraction": -0.09128012867324474,
+        "corrected_gap_recovery_fraction_ci95": [
+          -0.12281786008508797,
+          -0.06138590927476297
+        ],
+        "minus_c1": 0.002890319118581078,
+        "minus_c1_ci95": [
+          0.0019747137259896047,
+          0.0038068973066789323
+        ],
+        "rps": 0.09109416555903085
+      },
+      "c1_fixed": {
+        "corrected_gap_recovery_fraction": 0.0,
+        "corrected_gap_recovery_fraction_ci95": [
+          0.0,
+          0.0
+        ],
+        "minus_c1": 0.0,
+        "minus_c1_ci95": [
+          0.0,
+          0.0
+        ],
+        "rps": 0.08820384644044978
+      },
+      "fixed_center_oracle_scale": {
+        "corrected_gap_recovery_fraction": 0.8951416536113441,
+        "corrected_gap_recovery_fraction_ci95": [
+          0.8121357586145043,
+          0.9950591663984923
+        ],
+        "minus_c1": -0.028344011701963122,
+        "minus_c1_ci95": [
+          -0.030239457897969866,
+          -0.026552605329921656
+        ],
+        "rps": 0.059859834738486654
+      },
+      "legacy_v2_c1": {
+        "corrected_gap_recovery_fraction": -0.2438032659916208,
+        "corrected_gap_recovery_fraction_ci95": [
+          -0.3624076723556916,
+          -0.14032797647416165
+        ],
+        "minus_c1": 0.007719853719647923,
+        "minus_c1_ci95": [
+          0.004622726424234489,
+          0.010879403965303597
+        ],
+        "rps": 0.0959237001600977
+      },
+      "market": {
+        "corrected_gap_recovery_fraction": 1.0,
+        "corrected_gap_recovery_fraction_ci95": [
+          1.0,
+          1.0
+        ],
+        "minus_c1": -0.03166427524360254,
+        "minus_c1_ci95": [
+          -0.03560320162214175,
+          -0.02787355743706631
+        ],
+        "rps": 0.05653957119684724
+      },
+      "oof_conditional_scale": {
+        "corrected_gap_recovery_fraction": 0.04267521950105031,
+        "corrected_gap_recovery_fraction_ci95": [
+          0.02663621338880174,
+          0.058472116695695596
+        ],
+        "minus_c1": -0.0013512798963624117,
+        "minus_c1_ci95": [
+          -0.0018790607400881506,
+          -0.0008235389778096035
+        ],
+        "rps": 0.08685256654408736
+      },
+      "oof_empirical_residual": {
+        "corrected_gap_recovery_fraction": 0.023151295349306718,
+        "corrected_gap_recovery_fraction_ci95": [
+          -0.02659565333594537,
+          0.07095678695709938
+        ],
+        "minus_c1": -0.0007330689881863833,
+        "minus_c1_ci95": [
+          -0.0022734108086887,
+          0.0008280090731150521
+        ],
+        "rps": 0.08747077745226339
+      },
+      "oracle_center_fixed_scale": {
+        "corrected_gap_recovery_fraction": 1.652265923871538,
+        "corrected_gap_recovery_fraction_ci95": [
+          1.5119913219647765,
+          1.818114519075154
+        ],
+        "minus_c1": -0.05231780298909362,
+        "minus_c1_ci95": [
+          -0.05717244850719697,
+          -0.04768202905664873
+        ],
+        "rps": 0.03588604345135615
+      },
+      "oracle_center_oracle_scale": {
+        "corrected_gap_recovery_fraction": 2.115917222607998,
+        "corrected_gap_recovery_fraction_ci95": [
+          1.933236745622531,
+          2.335759550240989
+        ],
+        "minus_c1": -0.06699898532933866,
+        "minus_c1_ci95": [
+          -0.07193239338580462,
+          -0.06223032596919849
+        ],
+        "rps": 0.021204861111111112
+      },
+      "point_mass_nearest_integer": {
+        "corrected_gap_recovery_fraction": -1.0095520186868978,
+        "corrected_gap_recovery_fraction_ci95": [
+          -1.1726821292870364,
+          -0.8711503663869461
+        ],
+        "minus_c1": 0.031966732992436506,
+        "minus_c1_ci95": [
+          0.02872101466010933,
+          0.03528832149806048
+        ],
+        "rps": 0.12017057943288628
+      }
+    },
+    "corrected_c1_minus_market_gap": 0.03166427524360254,
+    "corrected_c1_minus_market_gap_ci95": [
+      0.02787355743706631,
+      0.03560320162214174
+    ],
+    "rows": 31412,
+    "station_dates": 840,
+    "stations": 8
+  },
+  "schema_version": 1
+}

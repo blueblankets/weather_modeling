@@ -1,0 +1,161 @@
+{
+  "decomposition_rows": {
+    "bytes": 16518194,
+    "rows": 31412,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77"
+  },
+  "final_raw_candle_selections": [
+    {
+      "event_local_date": "2026-02-13",
+      "local_time": "2026-02-13T19:03:00-05:00",
+      "selected_epoch": 1771027260,
+      "station": "KATL",
+      "ticker": "KXHIGHTATL-26FEB13-T67"
+    },
+    {
+      "event_local_date": "2026-05-29",
+      "local_time": "2026-05-29T18:49:00-05:00",
+      "selected_epoch": 1780098540,
+      "station": "KAUS",
+      "ticker": "KXHIGHAUS-26MAY29-B95.5"
+    },
+    {
+      "event_local_date": "2026-02-13",
+      "local_time": "2026-02-13T19:08:00-07:00",
+      "selected_epoch": 1771034400,
+      "station": "KDEN",
+      "ticker": "KXHIGHDEN-26FEB13-B59.5"
+    },
+    {
+      "event_local_date": "2026-02-13",
+      "local_time": "2026-02-13T19:08:00-07:00",
+      "selected_epoch": 1771034400,
+      "station": "KDEN",
+      "ticker": "KXHIGHDEN-26FEB13-T62"
+    },
+    {
+      "event_local_date": "2026-06-08",
+      "local_time": "2026-06-08T15:39:00-06:00",
+      "selected_epoch": 1780954740,
+      "station": "KDEN",
+      "ticker": "KXHIGHDEN-26JUN08-B90.5"
+    },
+    {
+      "event_local_date": "2026-05-26",
+      "local_time": "2026-05-26T19:03:00-07:00",
+      "selected_epoch": 1779847380,
+      "station": "KSEA",
+      "ticker": "KXHIGHTSEA-26MAY26-B66.5"
+    },
+    {
+      "event_local_date": "2026-05-26",
+      "local_time": "2026-05-26T19:03:00-07:00",
+      "selected_epoch": 1779847380,
+      "station": "KSEA",
+      "ticker": "KXHIGHTSEA-26MAY26-T67"
+    },
+    {
+      "event_local_date": "2026-05-29",
+      "local_time": "2026-05-29T18:09:00-07:00",
+      "selected_epoch": 1780103220,
+      "station": "KSEA",
+      "ticker": "KXHIGHTSEA-26MAY29-B65.5"
+    }
+  ],
+  "label_payout_mismatch_rows": 0,
+  "legacy_mapping_semantic_defect": "one_degree_downward_shift",
+  "market_completions_outside_event_local_date": 0,
+  "raw_market_evidence": {
+    "files": [
+      {
+        "bytes": 121279837,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTATL_1min_2026.csv",
+        "sha256": "ea63513f715e23c0782407d362d1d4d2517fff992dd6703bd8af99d9278d518d",
+        "station": "KATL"
+      },
+      {
+        "bytes": 184201305,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHAUS_1min_2026.csv",
+        "sha256": "67a2347856ce62308ab86cf5560ffe0a88ead582aac2bc1fc762f61687ee02c0",
+        "station": "KAUS"
+      },
+      {
+        "bytes": 117583243,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTBOS_1min_2026.csv",
+        "sha256": "8c8c6196015a3df0bcc754fa5a286ba3ffc984cd6c4b7756ae1d0ae7c17d1166",
+        "station": "KBOS"
+      },
+      {
+        "bytes": 184580830,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHDEN_1min_2026.csv",
+        "sha256": "826eca15d1e5f1334600e1251bd68620c435cb41489e09330e5251f33143796f",
+        "station": "KDEN"
+      },
+      {
+        "bytes": 225722732,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHLAX_1min_2026.csv",
+        "sha256": "63fc7a0d9bb0fe174884c1e18a44ebe0a63ce73939f7f653c6289cf65b8fdcd7",
+        "station": "KLAX"
+      },
+      {
+        "bytes": 135253131,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTNOLA_1min_2026.csv",
+        "sha256": "4f2b7d8e620f60dbaf9d23915fb109c247a906cc07d2f37055303a3186a24841",
+        "station": "KMSY"
+      },
+      {
+        "bytes": 122745215,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTPHX_1min_2026.csv",
+        "sha256": "e918d05cfca8fb3ba0ae560a27bff6e5d4196be41ce83d8544909befaa078d2c",
+        "station": "KPHX"
+      },
+      {
+        "bytes": 170689033,
+        "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\legacy_gce_20260703\\kalshi_1min\\KXHIGHTSEA_1min_2026.csv",
+        "sha256": "d2ebcaceb7a71f17717b12f7b40607f3e74b7b0e3faf5a74efa3661b52e235bb",
+        "station": "KSEA"
+      }
+    ],
+    "selected_quote_keys": 187219
+  },
+  "result": "PASS_AFTER_NARROW_MAPPING_REPAIR",
+  "rows_changed_by_mapping_repair": 31412,
+  "selected_contract_quote_count": 188472,
+  "selected_contract_quotes_at_final_raw_candle": 8,
+  "selected_contract_quotes_with_later_raw_candle": 188464,
+  "weather_head_isolation": {
+    "c1_feature_count": 25,
+    "c1_feature_names": [
+      "hrrr_minus_operator_base_f",
+      "gfs_minus_operator_base_f",
+      "gefs_mean_minus_operator_base_f",
+      "gefs_std_max_f",
+      "current_minus_max_f",
+      "mins_since_max_temp",
+      "near_max_count_1f",
+      "near_max_duration_mins",
+      "temp_slope_30m",
+      "temp_slope_60m",
+      "current_minus_dewpoint_f",
+      "hrrr_supp_wind_speed_ms",
+      "hrrr_supp_cloud_pct",
+      "model_disagreement_std_f",
+      "solar_elevation_deg",
+      "local_hour_sin",
+      "local_hour_cos",
+      "is_missing_hrrr",
+      "is_missing_hrrr_supp",
+      "is_missing_gfs",
+      "is_missing_gefs",
+      "lav_remaining_max_minus_operator_base_f",
+      "lav_first_remaining_minus_current_temp_f",
+      "lav_forecast_age_minutes",
+      "is_missing_lav"
+    ],
+    "fold_train_calibration_test_dates_disjoint_and_chronological": true,
+    "forbidden_feature_name_matches": [],
+    "market_values_used_in_fit_or_scale_selection": false,
+    "test_settlement_or_payout_used_in_prediction": false,
+    "training_labels_used_only_as_historical_supervision": true
+  }
+}

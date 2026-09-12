@@ -1,0 +1,47 @@
+{
+  "artifact_hashes": {
+    "BENCHMARK_AUDIT.json": "50eea77e99dd050d96c573c2f0e107d30b9de83a1ffe73200d8444b8fa96f3b6",
+    "DECOMPOSITION.json": "9ebbf389d0e4887dfd310cf97f561fc91072e19735187d6b2a5ed88673ea6a29",
+    "SCALE_AUDIT.json": "9ccf23e4b0917a42a0ce1a3c6923a5c4f803ce6890f7f47f148765b0b437decb",
+    "decomposition_rows.csv.gz": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77"
+  },
+  "audit_id": "weather_vs_kalshi_root_cause_audit_v1_independent",
+  "checks": {
+    "all_saved_slice_point_estimates": true,
+    "corrected_and_legacy_probability_reconstruction": true,
+    "exact_primary_population_and_lineage": true,
+    "fixed_scale_grouping_and_ceiling": true,
+    "frozen_v2_input_hash": true,
+    "overall_station_stratified_bootstrap": true,
+    "payout_and_contract_semantics": true,
+    "probability_normalization_and_rps": true,
+    "timestamp_constraints": true
+  },
+  "limitations": [
+    "The independent reconstruction validates saved diagnostic vectors and aggregation; it does not claim oracle arms are causal.",
+    "The informational midpoint comparison does not establish executability or profitability."
+  ],
+  "population": {
+    "rows": 31412,
+    "station_dates": 840,
+    "stations": 8
+  },
+  "results": {
+    "corrected_c1_minus_market_gap": 0.03166427524360254,
+    "corrected_c1_rps": 0.08820384644044978,
+    "corrected_gap_ci95": [
+      0.02787355743706631,
+      0.03560320162214174
+    ],
+    "joint_oracle_recovery_fraction": 2.115917222607998,
+    "legacy_c1_rps": 0.0959237001600977,
+    "market_rps": 0.05653957119684724,
+    "oof_conditional_scale_recovery_fraction": 0.04267521950105031,
+    "oof_empirical_recovery_fraction": 0.023151295349306718,
+    "oracle_center_recovery_fraction": 1.652265923871538,
+    "oracle_scale_recovery_fraction": 0.8951416536113441
+  },
+  "schema_version": 1,
+  "status": "PASS",
+  "verdict": "BENCHMARK_DEFECT_FOUND"
+}

@@ -1,0 +1,427 @@
+{
+  "associations": {
+    "conditional_scale_vs_abs_center_error": {
+      "correlation": 0.2947969601461146,
+      "pairs": 31412
+    },
+    "conditional_scale_vs_gefs_spread": {
+      "correlation": 0.22645110165962867,
+      "pairs": 31412
+    },
+    "conditional_scale_vs_model_disagreement": {
+      "correlation": 0.24607352565789506,
+      "pairs": 31412
+    },
+    "conditional_scale_vs_observed_maximum": {
+      "correlation": -0.3520432178480788,
+      "pairs": 31412
+    },
+    "fixed_scale_vs_abs_center_error": {
+      "correlation": 0.11601472906290208,
+      "pairs": 31412
+    },
+    "fixed_scale_vs_gefs_spread": {
+      "correlation": 0.1928636194550078,
+      "pairs": 31412
+    },
+    "fixed_scale_vs_model_disagreement": {
+      "correlation": 0.06125729804001909,
+      "pairs": 31412
+    },
+    "fixed_scale_vs_observed_maximum": {
+      "correlation": -0.22372977421652218,
+      "pairs": 31412
+    }
+  },
+  "by_center_error": {
+    "abs_gt_0.5_to_1F": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 0.806335412026594,
+      "mean_conditional_entropy": 1.1577951183283985,
+      "mean_fixed_entropy": 1.132494826191356,
+      "mean_fixed_scale_f": 0.9558498896247241,
+      "mean_market_entropy": 0.7987449250313474,
+      "mean_oof_conditional_scale_f": 1.0025885980316254,
+      "rows": 7701
+    },
+    "abs_gt_1_to_2F": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 1.4534045203714796,
+      "mean_conditional_entropy": 1.1976135816285713,
+      "mean_fixed_entropy": 1.1410333588451091,
+      "mean_fixed_scale_f": 0.941109669046074,
+      "mean_market_entropy": 0.9242416991460592,
+      "mean_oof_conditional_scale_f": 1.0318292290441249,
+      "rows": 9246
+    },
+    "abs_gt_2F": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 3.2545917051298683,
+      "mean_conditional_entropy": 1.2223903245756496,
+      "mean_fixed_entropy": 1.1248968034758011,
+      "mean_fixed_scale_f": 1.009887861797242,
+      "mean_market_entropy": 1.1394821546950447,
+      "mean_oof_conditional_scale_f": 1.1982439440595218,
+      "rows": 6599
+    },
+    "abs_le_0.5F": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 0.19921748593019317,
+      "mean_conditional_entropy": 1.1555745655341638,
+      "mean_fixed_entropy": 1.1348802045152158,
+      "mean_fixed_scale_f": 0.959096109839817,
+      "mean_market_entropy": 0.798333004225127,
+      "mean_oof_conditional_scale_f": 0.9926192937748466,
+      "rows": 7866
+    }
+  },
+  "by_local_time": {
+    "08_to_10": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 1.655231102171405,
+      "mean_conditional_entropy": 1.2739830087770794,
+      "mean_fixed_entropy": 1.146345910870074,
+      "mean_fixed_scale_f": 0.9661051766639277,
+      "mean_market_entropy": 1.1743088579786716,
+      "mean_oof_conditional_scale_f": 1.188718633055089,
+      "rows": 4868
+    },
+    "10_to_12": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 1.5937303530013762,
+      "mean_conditional_entropy": 1.218892648339547,
+      "mean_fixed_entropy": 1.1340613227714247,
+      "mean_fixed_scale_f": 0.9649462365591398,
+      "mean_market_entropy": 1.081384498475273,
+      "mean_oof_conditional_scale_f": 1.1062807164979052,
+      "rows": 4650
+    },
+    "12_to_14": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 1.2928064803883355,
+      "mean_conditional_entropy": 1.1476120448063314,
+      "mean_fixed_entropy": 1.1301028724098978,
+      "mean_fixed_scale_f": 0.9615793954874414,
+      "mean_market_entropy": 0.9051755470073062,
+      "mean_oof_conditional_scale_f": 0.9873630777329426,
+      "rows": 4698
+    },
+    "14_or_later": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 0.9485102267538148,
+      "mean_conditional_entropy": 1.064013028476653,
+      "mean_fixed_entropy": 1.114872813119067,
+      "mean_fixed_scale_f": 0.9666699781442479,
+      "mean_market_entropy": 0.4648036910426557,
+      "mean_oof_conditional_scale_f": 0.8881550960344502,
+      "rows": 10066
+    },
+    "before_08": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 1.6272149615224825,
+      "mean_conditional_entropy": 1.286701547503417,
+      "mean_fixed_entropy": 1.1551428766892198,
+      "mean_fixed_scale_f": 0.9583450210378681,
+      "mean_market_entropy": 1.2369707511377883,
+      "mean_oof_conditional_scale_f": 1.1874746737118769,
+      "rows": 7130
+    }
+  },
+  "by_station": {
+    "KATL": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0
+      ],
+      "mean_abs_center_error_f": 1.4048332151444838,
+      "mean_conditional_entropy": 1.2322559952689438,
+      "mean_fixed_entropy": 1.1395533355020038,
+      "mean_fixed_scale_f": 0.915418142195587,
+      "mean_market_entropy": 1.0101186115659981,
+      "mean_oof_conditional_scale_f": 1.0704404127215912,
+      "rows": 3671
+    },
+    "KAUS": {
+      "distinct_fixed_scales": [
+        1.0,
+        1.25
+      ],
+      "mean_abs_center_error_f": 1.461023787741887,
+      "mean_conditional_entropy": 1.2321120213193346,
+      "mean_fixed_entropy": 1.2722062317674543,
+      "mean_fixed_scale_f": 1.1331569664902998,
+      "mean_market_entropy": 0.9768434089241157,
+      "mean_oof_conditional_scale_f": 1.1395035985788315,
+      "rows": 2268
+    },
+    "KBOS": {
+      "distinct_fixed_scales": [
+        1.25,
+        1.5,
+        1.75
+      ],
+      "mean_abs_center_error_f": 1.720500151212276,
+      "mean_conditional_entropy": 1.2864357491239784,
+      "mean_fixed_entropy": 1.3387291265535297,
+      "mean_fixed_scale_f": 1.430992736077482,
+      "mean_market_entropy": 0.9804801318371975,
+      "mean_oof_conditional_scale_f": 1.3722120180341335,
+      "rows": 4130
+    },
+    "KDEN": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0,
+        1.25
+      ],
+      "mean_abs_center_error_f": 1.4417120849217238,
+      "mean_conditional_entropy": 1.1416309182008089,
+      "mean_fixed_entropy": 1.058856384247767,
+      "mean_fixed_scale_f": 0.9299813972715998,
+      "mean_market_entropy": 0.9687055438088328,
+      "mean_oof_conditional_scale_f": 1.0893703700731707,
+      "rows": 4838
+    },
+    "KLAX": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0
+      ],
+      "mean_abs_center_error_f": 1.189842868376608,
+      "mean_conditional_entropy": 1.1003095443429292,
+      "mean_fixed_entropy": 1.0255990346493822,
+      "mean_fixed_scale_f": 0.8550457462788474,
+      "mean_market_entropy": 0.7532415213493991,
+      "mean_oof_conditional_scale_f": 0.9695533560835422,
+      "rows": 7323
+    },
+    "KMSY": {
+      "distinct_fixed_scales": [
+        0.75
+      ],
+      "mean_abs_center_error_f": 1.4165016554366554,
+      "mean_conditional_entropy": 1.1441801693591807,
+      "mean_fixed_entropy": 1.0537929617990247,
+      "mean_fixed_scale_f": 0.75,
+      "mean_market_entropy": 0.9001829868872303,
+      "mean_oof_conditional_scale_f": 0.8595987586987303,
+      "rows": 2087
+    },
+    "KPHX": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0
+      ],
+      "mean_abs_center_error_f": 1.077011456635351,
+      "mean_conditional_entropy": 1.175133148602023,
+      "mean_fixed_entropy": 1.1626017888723335,
+      "mean_fixed_scale_f": 0.8379899107489329,
+      "mean_market_entropy": 0.8462917422808873,
+      "mean_oof_conditional_scale_f": 0.8540090749655359,
+      "rows": 2577
+    },
+    "KSEA": {
+      "distinct_fixed_scales": [
+        0.75,
+        1.0
+      ],
+      "mean_abs_center_error_f": 1.2606313482361444,
+      "mean_conditional_entropy": 1.2212478722013784,
+      "mean_fixed_entropy": 1.1499300193372732,
+      "mean_fixed_scale_f": 0.8731739707835325,
+      "mean_market_entropy": 0.9430353151331873,
+      "mean_oof_conditional_scale_f": 0.9805200029000256,
+      "rows": 4518
+    }
+  },
+  "by_station_fold_distinct_values": {
+    "KATL/fold_1": [
+      1.0
+    ],
+    "KATL/fold_2": [
+      1.0
+    ],
+    "KATL/fold_3": [
+      0.75
+    ],
+    "KAUS/fold_1": [
+      1.25
+    ],
+    "KAUS/fold_2": [
+      1.0
+    ],
+    "KBOS/fold_1": [
+      1.5
+    ],
+    "KBOS/fold_2": [
+      1.75
+    ],
+    "KBOS/fold_3": [
+      1.25
+    ],
+    "KBOS/fold_4": [
+      1.25
+    ],
+    "KDEN/fold_1": [
+      0.75
+    ],
+    "KDEN/fold_2": [
+      1.25
+    ],
+    "KDEN/fold_3": [
+      1.0
+    ],
+    "KDEN/fold_4": [
+      0.75
+    ],
+    "KLAX/fold_1": [
+      0.75
+    ],
+    "KLAX/fold_2": [
+      1.0
+    ],
+    "KLAX/fold_3": [
+      0.75
+    ],
+    "KLAX/fold_4": [
+      1.0
+    ],
+    "KLAX/fold_5": [
+      0.75
+    ],
+    "KMSY/fold_1": [
+      0.75
+    ],
+    "KMSY/fold_2": [
+      0.75
+    ],
+    "KMSY/fold_3": [
+      0.75
+    ],
+    "KPHX/fold_1": [
+      1.0
+    ],
+    "KPHX/fold_2": [
+      0.75
+    ],
+    "KPHX/fold_3": [
+      0.75
+    ],
+    "KSEA/fold_1": [
+      0.75
+    ],
+    "KSEA/fold_2": [
+      0.75
+    ],
+    "KSEA/fold_3": [
+      1.0
+    ],
+    "KSEA/fold_4": [
+      1.0
+    ]
+  },
+  "fixed_scale_selection_from_code": {
+    "all_25_weather_LAV_inputs_affect_location_only": true,
+    "already_observed_maximum_can_affect_scale": false,
+    "can_vary_within_station_fold_by_time_or_state": false,
+    "current_observation_can_affect_scale": false,
+    "distribution_family": "single logistic survival curve translated to discrete contracts",
+    "group": "one value per station/fold selected on calibration-date continuous-temperature CRPS",
+    "location_feature_names": [
+      "hrrr_minus_operator_base_f",
+      "gfs_minus_operator_base_f",
+      "gefs_mean_minus_operator_base_f",
+      "gefs_std_max_f",
+      "current_minus_max_f",
+      "mins_since_max_temp",
+      "near_max_count_1f",
+      "near_max_duration_mins",
+      "temp_slope_30m",
+      "temp_slope_60m",
+      "current_minus_dewpoint_f",
+      "hrrr_supp_wind_speed_ms",
+      "hrrr_supp_cloud_pct",
+      "model_disagreement_std_f",
+      "solar_elevation_deg",
+      "local_hour_sin",
+      "local_hour_cos",
+      "is_missing_hrrr",
+      "is_missing_hrrr_supp",
+      "is_missing_gfs",
+      "is_missing_gefs",
+      "lav_remaining_max_minus_operator_base_f",
+      "lav_first_remaining_minus_current_temp_f",
+      "lav_forecast_age_minutes",
+      "is_missing_lav"
+    ],
+    "operator_base_location_inputs": [
+      "consensus_remaining_max_f",
+      "max_temp_so_far_f"
+    ],
+    "rounding_explicit_in_production_head": false,
+    "variables_directly_affecting_scale": []
+  },
+  "schema_version": 1,
+  "station_date_distinct_scale_count_distribution": {
+    "1": 840
+  },
+  "winning_probability_ceiling": {
+    "market_exceeds_ceiling_fraction": 0.4110531007258373,
+    "market_exceeds_ceiling_rows": 12912,
+    "mean_all_rows_including_unit_tail_ceiling": 0.5765779797662499
+  }
+}

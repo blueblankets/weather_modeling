@@ -1,0 +1,101 @@
+import json
+
+import pytest
+
+from scripts.research.materialize_expanded_kalshi_weather_archive_v1 import (
+    authoritative_result_map,
+    flatten_candle,
+    load_collection_manifest,
+    terminal_actual_temp,
+)
+
+
+def _terminal(expiration="85.00"):
+    return {
+        "series_ticker": "KXHIGHLAX",
+        "event_date": "2026-09-11",
+        "settlement": {"expiration_values": [expiration]},
+        "contracts": [
+            {"market_ticker": "A", "result": "no"},
+            {"market_ticker": "B", "result": "yes"},
+        ],
+    }
+
+
+def test_flatten_candle_preserves_nested_bbo_and_trade_fields():
+    candle = {
+        "end_period_ts": 1789111440,
+        "yes_bid": {
+            "open_dollars": "0.1000",
+            "high_dollars": "0.2000",
+            "low_dollars": "0.0900",
+            "close_dollars": "0.1500",
+        },
+        "yes_ask": {
+            "open_dollars": "0.1200",
+            "high_dollars": "0.2200",
+            "low_dollars": "0.1100",
+            "close_dollars": "0.1700",
+        },
+        "price": {
+            "open_dollars": "0.1300",
+            "high_dollars": "0.1600",
+            "low_dollars": "0.1200",
+            "close_dollars": "0.1400",
+        },
+        "volume_fp": "12.50",
+    }
+    contract = {
+        "market_ticker": "KXHIGHLAX-26SEP11-B84.5",
+        "strike_type": "between",
+        "floor_strike": 84,
+        "cap_strike": 85,
+        "result": "yes",
+    }
+    row = flatten_candle(
+        candle,
+        city="Los Angeles",
+        station="KLAX",
+        series="KXHIGHLAX",
+        event_date="2026-09-11",
+        event_ticker="KXHIGHLAX-26SEP11",
+        contract=contract,
+        actual_temp=85.0,
+    )
+    assert row["yes_bid_close"] == pytest.approx(0.15)
+    assert row["yes_ask_close"] == pytest.approx(0.17)
+    assert row["midpoint"] == pytest.approx(0.16)
+    assert row["trade_close"] == pytest.approx(0.14)
+    assert row["trade_volume"] == pytest.approx(12.5)
+    assert row["actual_temp"] == pytest.approx(85.0)
+    assert row["result"] == "yes"
+
+
+def test_terminal_helpers_never_infer_weather_outcome():
+    terminal = _terminal("")
+    assert terminal_actual_temp(terminal) is None
+    assert authoritative_result_map(terminal) == {"A": "no", "B": "yes"}
+
+
+def test_terminal_actual_temp_requires_at_most_one_numeric_value():
+    terminal = _terminal()
+    assert terminal_actual_temp(terminal) == pytest.approx(85.0)
+    terminal["settlement"]["expiration_values"] = ["84.00", "85.00"]
+    with pytest.raises(ValueError, match="multiple expiration values"):
+        terminal_actual_temp(terminal)
+
+
+def test_collection_manifest_must_be_exhaustive(tmp_path):
+    path = tmp_path / "COLLECTION_MANIFEST.json"
+    path.write_text(
+        json.dumps(
+            {
+                "expected_target_count": 19,
+                "terminal_rows": 18,
+                "missing_or_unexamined": [{"series_ticker": "KXHIGHLAX", "event_date": "2026-09-11"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="incomplete"):
+        load_collection_manifest(tmp_path)

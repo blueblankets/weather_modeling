@@ -406,6 +406,7 @@ def audit_event(event: pd.DataFrame) -> EventAudit:
         "rows_without_two_sided_close_quote": int((~quote_present).sum()),
         "captured_actual_temp_values": "|".join(str(x) for x in actuals),
         "captured_result_values": "|".join(results),
+        "settlement_evaluable": results == ["no", "yes"],
         "definition_conflict_count": len(definition_conflicts),
         "record_conflict_count": len(record_conflicts),
         "exact_duplicate_rows": exact_duplicate_rows,
@@ -501,7 +502,8 @@ def run_audit(args: argparse.Namespace) -> None:
     repo_root = Path(args.repo_root).resolve()
     source_dir = Path(args.source_dir).resolve()
     zip_path = Path(args.zip_path).resolve()
-    report_dir = repo_root / "reports/research/kalshi_calendar_coverage_expansion_v1"
+    report_dir = Path(args.report_dir).resolve()
+    report_dir.mkdir(parents=True, exist_ok=True)
     output_dir = Path(args.output_dir).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -700,6 +702,13 @@ def run_audit(args: argparse.Namespace) -> None:
         f"causal_6c_age_le_{limit}m_buckets": int(coverage[f"causal_6c_age_le_{limit}m_buckets"].sum())
         for limit in AGE_LIMITS_MIN
     }
+    evaluable_coverage = coverage[coverage["settlement_evaluable"]].copy()
+    evaluable_age_totals = {
+        f"causal_6c_age_le_{limit}m_buckets": int(
+            evaluable_coverage[f"causal_6c_age_le_{limit}m_buckets"].sum()
+        )
+        for limit in AGE_LIMITS_MIN
+    }
     legacy_age_totals = {
         f"causal_6c_age_le_{limit}m_buckets": int(
             coverage[f"legacy_05_19_causal_6c_age_le_{limit}m_buckets"].sum()
@@ -708,30 +717,45 @@ def run_audit(args: argparse.Namespace) -> None:
     }
     cloud_inventory = inventory_cloud_market_artifacts(Path(args.cloud_root).resolve())
 
+    external_source_manifest: dict[str, Any] | None = None
+    if args.source_manifest:
+        source_manifest_path = Path(args.source_manifest).resolve()
+        if not source_manifest_path.exists():
+            raise SystemExit(f"source manifest not found: {source_manifest_path}")
+        external_source_manifest = {
+            "path": str(source_manifest_path),
+            "bytes": source_manifest_path.stat().st_size,
+            "sha256": sha256_file(source_manifest_path),
+            "payload": json.loads(source_manifest_path.read_text(encoding="utf-8")),
+        }
+
     source_inventory = {
         "schema_version": SCHEMA_VERSION,
         "inventory_stage": "final_existing_source_inventory",
         "git_base": args.git_base,
         "sources": {
-            "legacy_gce_extracted": {
+            "active_source_csvs": {
                 "path": str(source_dir),
                 "file_count": len(csvs),
                 "total_bytes": sum(p.stat().st_size for p in csvs),
                 "files": file_inventory,
             },
-            "legacy_gce_zip": {
+            "legacy_gce_base_zip": {
                 "path": str(zip_path),
                 "bytes": zip_path.stat().st_size,
                 "sha256": zip_sha,
                 "members": zip_members,
                 "all_members_match_extracted": all(x["matches_extracted_sha256"] for x in zip_members),
             },
+            "active_source_manifest": external_source_manifest,
             "downloaded_google_cloud_market_artifacts": cloud_inventory,
             "repo_tracked_raw_kalshi_1min_present": (repo_root / "data/raw/kalshi_1min").exists(),
         },
         "coverage": {
             "unique_calendar_dates": int(coverage["event_date"].nunique()),
             "unique_station_dates": len(coverage),
+            "settlement_evaluable_calendar_dates": int(evaluable_coverage["event_date"].nunique()),
+            "settlement_evaluable_station_dates": len(evaluable_coverage),
             "station_count": int(coverage["station"].nunique()),
             "series_count": int(coverage["series_ticker"].nunique()),
             "earliest_event_date": coverage["event_date"].min(),
@@ -767,6 +791,12 @@ def run_audit(args: argparse.Namespace) -> None:
         "record_conflicts": record_conflicts,
         "definition_conflicts": definition_conflicts,
         "causal_decision_bucket_totals": age_totals,
+        "settlement_evaluable": {
+            "station_dates": len(evaluable_coverage),
+            "calendar_dates": int(evaluable_coverage["event_date"].nunique()),
+            "decision_buckets": int(evaluable_coverage["decision_bucket_count"].sum()),
+            "causal_decision_bucket_totals": evaluable_age_totals,
+        },
         "decision_surface": {
             "primary": "all 96 quarter-hour buckets from 00:00 through 23:45 local event date; diagnostic coverage grid only, not a production decision-time assumption",
             "legacy_comparison": "57 quarter-hour buckets from 05:00 through 19:00 local, retained only to reproduce prior feasibility accounting",
@@ -800,6 +830,7 @@ def run_audit(args: argparse.Namespace) -> None:
             "decision_surface": "00:00-23:45 local event day in 15-minute buckets; 05:00-19:00 retained only as a labeled legacy comparison",
         },
         "source_zip_sha256": zip_sha,
+        "source_manifest_sha256": external_source_manifest["sha256"] if external_source_manifest else None,
         "source_csv_count": len(csvs),
         "normalized_partitions": normalized_series,
         "decision_bucket_match_detail": bucket_detail_artifact,
@@ -810,6 +841,8 @@ def run_audit(args: argparse.Namespace) -> None:
     print(json.dumps({
         "calendar_dates": int(coverage["event_date"].nunique()),
         "station_dates": len(coverage),
+        "settlement_evaluable_calendar_dates": int(evaluable_coverage["event_date"].nunique()),
+        "settlement_evaluable_station_dates": len(evaluable_coverage),
         "raw_rows": int(totals["raw_rows"]),
         "six_contract_complete": int(coverage["six_contract_complete"].sum()),
         **age_totals,
@@ -826,6 +859,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--repo-root", default=str(repo))
     parser.add_argument("--source-dir", default=str(workspace / "data/external/legacy_gce_20260703/kalshi_1min"))
     parser.add_argument("--zip-path", default=str(workspace / "data/external/legacy_gce_20260703/all_weather_data.zip"))
+    parser.add_argument(
+        "--report-dir",
+        default=str(repo / "reports/research/kalshi_calendar_coverage_expansion_v1"),
+    )
+    parser.add_argument("--source-manifest")
     parser.add_argument("--cloud-root", default=str(workspace / "data/external/google_cloud"))
     parser.add_argument("--output-dir", default=str(workspace / "data/processed/kalshi_calendar_coverage_expansion_v1/normalized"))
     parser.add_argument("--git-base", default="a23c989010ebefb68f80a57722b39c015251ee42")

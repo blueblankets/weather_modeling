@@ -455,6 +455,190 @@ def full_enumeration(
     return {"status": "ok", "markets": markets, "receipt": receipt}
 
 
+def bulk_market_index_path(output_dir: Path, endpoint: str, series: str) -> Path:
+    if endpoint not in {"/historical/markets", "/markets"}:
+        raise ValueError(f"unsupported bulk market endpoint: {endpoint}")
+    tier = "historical" if endpoint == "/historical/markets" else "current"
+    return output_dir / "bulk_market_indexes" / tier / f"{series}.json"
+
+
+def fetch_series_market_index(
+    session: requests.Session,
+    series: str,
+    endpoint: str,
+    output_dir: Path,
+    *,
+    timeout: float,
+    retries: int,
+    delay: float,
+) -> dict[str, Any]:
+    """Fetch a complete series market listing once and cache it durably.
+
+    The historical market list supports ``series_ticker`` plus cursor
+    pagination.  Using that authoritative listing avoids one market-list
+    request per station-date while preserving the exact raw API pages and
+    hashes used to prove both market presence and genuine absence.
+    """
+    cache_path = bulk_market_index_path(output_dir, endpoint, series)
+    if cache_path.exists():
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if (
+            cached.get("schema_version") == SCHEMA_VERSION
+            and cached.get("complete") is True
+            and cached.get("endpoint") == endpoint
+            and cached.get("series_ticker") == series
+            and isinstance(cached.get("events"), dict)
+            and isinstance(cached.get("pages"), list)
+        ):
+            return {**cached, "cache_path": str(cache_path), "resumed": True}
+
+    pages: list[dict[str, Any]] = []
+    events: dict[str, list[dict[str, Any]]] = {}
+    cursor = ""
+    seen_cursors: set[str] = set()
+    page_number = 0
+    while True:
+        params: dict[str, Any] = {"series_ticker": series, "limit": 1000}
+        if cursor:
+            params["cursor"] = cursor
+        result = request_json(
+            session,
+            endpoint,
+            params,
+            timeout=timeout,
+            retries=retries,
+            delay=delay,
+        )
+        if not result["ok"]:
+            raise RuntimeError(
+                f"bulk enumeration failed for {series} {endpoint}: "
+                f"status={result['status_code']} error={result['error']}"
+            )
+        payload = result.get("payload")
+        if not isinstance(payload, dict) or not isinstance(payload.get("markets"), list):
+            raise ValueError(f"malformed bulk market page for {series} {endpoint}")
+        raw_path, raw_hash = raw_store(output_dir, payload)
+        rows = payload["markets"]
+        page_number += 1
+        pages.append(
+            {
+                "page_number": page_number,
+                "url": result["url"],
+                "status_code": result["status_code"],
+                "market_count": len(rows),
+                "raw_response_sha256": raw_hash,
+                "raw_response_path": str(raw_path),
+                "request_cursor": cursor,
+                "next_cursor": str(payload.get("cursor") or ""),
+            }
+        )
+        for market in rows:
+            if not isinstance(market, dict):
+                raise ValueError(f"non-object market in bulk page for {series} {endpoint}")
+            observed_event = str(market.get("event_ticker") or "")
+            ticker = str(market.get("ticker") or "")
+            if not observed_event or not ticker:
+                raise ValueError(f"market missing event/ticker in bulk page for {series} {endpoint}")
+            if not observed_event.startswith(series + "-"):
+                raise ValueError(
+                    f"series filter returned wrong event {observed_event} for {series} {endpoint}"
+                )
+            events.setdefault(observed_event, []).append(
+                {"market": market, "source_page_sha256": raw_hash}
+            )
+        next_cursor = str(payload.get("cursor") or "")
+        if not next_cursor:
+            break
+        if next_cursor in seen_cursors:
+            raise ValueError(f"cursor cycle for {series} {endpoint}: {next_cursor}")
+        seen_cursors.add(next_cursor)
+        cursor = next_cursor
+        if delay:
+            time.sleep(delay)
+
+    cache = {
+        "schema_version": SCHEMA_VERSION,
+        "complete": True,
+        "retrieved_at_utc": utc_now(),
+        "series_ticker": series,
+        "endpoint": endpoint,
+        "page_count": len(pages),
+        "market_count": sum(int(page["market_count"]) for page in pages),
+        "pages": pages,
+        "events": events,
+    }
+    stable_json(cache_path, cache)
+    return {**cache, "cache_path": str(cache_path), "resumed": False}
+
+
+def full_enumeration_from_series_index(
+    series: str,
+    event_date: str,
+    cutoff_date: date,
+    index: dict[str, Any],
+) -> dict[str, Any]:
+    expected_event = event_ticker(series, event_date)
+    endpoint = canonical_market_endpoint(event_date, cutoff_date)
+    if index.get("complete") is not True:
+        raise ValueError(f"incomplete series market index for {series} {endpoint}")
+    if index.get("series_ticker") != series or index.get("endpoint") != endpoint:
+        raise ValueError(f"wrong series market index for {series} {endpoint}")
+    events = index.get("events")
+    if not isinstance(events, dict):
+        raise ValueError(f"malformed series market index for {series} {endpoint}")
+    entries = events.get(expected_event, [])
+    if not isinstance(entries, list):
+        raise ValueError(f"malformed event entry for {expected_event}")
+    rows: list[dict[str, Any]] = []
+    source_hashes: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("market"), dict):
+            raise ValueError(f"malformed indexed market for {expected_event}")
+        rows.append(entry["market"])
+        source_hash = str(entry.get("source_page_sha256") or "")
+        if source_hash:
+            source_hashes.add(source_hash)
+    # Proving absence requires the complete page set, not an empty subset.
+    if not rows:
+        for page in index.get("pages", []):
+            if isinstance(page, dict) and page.get("raw_response_sha256"):
+                source_hashes.add(str(page["raw_response_sha256"]))
+    hashes = sorted(source_hashes)
+    receipt = {
+        "retrieved_at_utc": index.get("retrieved_at_utc"),
+        "endpoint": endpoint,
+        "url": "",
+        "status_code": 200,
+        "ok": True,
+        "error": "",
+        "market_count": len(rows),
+        "enumeration_mode": "series_cursor_pages",
+        "bulk_market_index_path": index.get("cache_path"),
+        "source_page_sha256s": hashes,
+        "enumeration_evidence_sha256": object_sha256(
+            {
+                "endpoint": endpoint,
+                "series_ticker": series,
+                "event_ticker": expected_event,
+                "source_page_sha256s": hashes,
+            }
+        ),
+        "raw_response_sha256": hashes[0] if len(hashes) == 1 else None,
+    }
+    if not rows:
+        return {"status": "genuine_no_market", "markets": [], "receipt": receipt}
+    try:
+        markets = validate_six_contract_ladder(rows, expected_event)
+    except ValueError as exc:
+        return {
+            "status": "ticker_or_series_mapping_failure",
+            "markets": rows,
+            "receipt": receipt,
+            "error": str(exc),
+        }
+    return {"status": "ok", "markets": markets, "receipt": receipt}
+
+
 def full_chunk_receipt_path(
     output_dir: Path,
     series: str,
@@ -587,6 +771,7 @@ def collect_full_target(
     output_dir: Path,
     existing_archive_dates: set[tuple[str, str]],
     existing_source_identities: dict[str, dict[str, Any]],
+    bulk_market_index: dict[str, Any] | None = None,
     *,
     chunk_minutes: int,
     timeout: float,
@@ -599,16 +784,24 @@ def collect_full_target(
 
     station = SERIES_STATION[series]
     session = requests.Session()
-    enumeration = full_enumeration(
-        session,
-        series,
-        event_date,
-        cutoff_date,
-        output_dir,
-        timeout=timeout,
-        retries=retries,
-        delay=delay,
-    )
+    if bulk_market_index is None:
+        enumeration = full_enumeration(
+            session,
+            series,
+            event_date,
+            cutoff_date,
+            output_dir,
+            timeout=timeout,
+            retries=retries,
+            delay=delay,
+        )
+    else:
+        enumeration = full_enumeration_from_series_index(
+            series,
+            event_date,
+            cutoff_date,
+            bulk_market_index,
+        )
     existing = (series, event_date) in existing_archive_dates
     base = {
         "schema_version": SCHEMA_VERSION,
@@ -816,6 +1009,26 @@ def run_full_backfill(args: argparse.Namespace) -> int:
         args.existing_source_inventory,
     )
     all_targets = [(series, day) for day in target_dates(args.start_date, end_date) for series in sorted(SERIES_STATION)]
+    pending_initial = [(s, d) for s, d in all_targets if load_terminal_record(args.output_dir, s, d) is None]
+    required_indexes = sorted(
+        {
+            (canonical_market_endpoint(event_date, cutoff_date), series)
+            for series, event_date in pending_initial
+        }
+    )
+    bulk_indexes: dict[tuple[str, str], dict[str, Any]] = {}
+    bulk_session = requests.Session()
+    for endpoint, series in required_indexes:
+        print(f"bulk market index {endpoint} {series}", file=sys.stderr, flush=True)
+        bulk_indexes[(endpoint, series)] = fetch_series_market_index(
+            bulk_session,
+            series,
+            endpoint,
+            args.output_dir,
+            timeout=args.timeout,
+            retries=args.retries,
+            delay=args.delay,
+        )
     for pass_number in range(1, args.max_passes + 1):
         pending = [(s, d) for s, d in all_targets if load_terminal_record(args.output_dir, s, d) is None]
         if not pending:
@@ -831,6 +1044,7 @@ def run_full_backfill(args: argparse.Namespace) -> int:
                     args.output_dir,
                     existing_dates,
                     existing_identities,
+                    bulk_indexes[(canonical_market_endpoint(event_date, cutoff_date), series)],
                     chunk_minutes=args.chunk_minutes,
                     timeout=args.timeout,
                     retries=args.retries,

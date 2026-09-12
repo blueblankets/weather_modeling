@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -8,6 +8,8 @@ from scripts.research.collect_missing_kalshi_weather_candles_v1 import (
     chunk_ranges,
     cutoff_date_from_payload,
     event_ticker,
+    fetch_series_market_index,
+    full_enumeration_from_series_index,
     local_window,
     parse_target,
     settlement_summary,
@@ -137,3 +139,87 @@ def test_settlement_summary_accepts_historical_winner_without_expiration_value()
     assert summary["resolved"] is True
     assert summary["malformed"] is False
     assert summary["scoring_basis"] == "authoritative_winning_contract_result"
+
+
+def test_bulk_series_market_index_paginates_resumes_and_proves_absence(tmp_path, monkeypatch):
+    event = "KXHIGHLAX-26JAN02"
+    ladder = _ladder(event)
+    responses = [
+        {
+            "ok": True,
+            "status_code": 200,
+            "url": "https://example.test/historical/markets?page=1",
+            "payload": {"markets": ladder[:3], "cursor": "next-page"},
+            "error": "",
+        },
+        {
+            "ok": True,
+            "status_code": 200,
+            "url": "https://example.test/historical/markets?page=2",
+            "payload": {"markets": ladder[3:], "cursor": ""},
+            "error": "",
+        },
+    ]
+    calls = []
+
+    def fake_request_json(session, endpoint, params, *, timeout, retries, delay):
+        calls.append((endpoint, dict(params)))
+        return responses[len(calls) - 1]
+
+    monkeypatch.setattr(
+        "scripts.research.collect_missing_kalshi_weather_candles_v1.request_json",
+        fake_request_json,
+    )
+    index = fetch_series_market_index(
+        object(),
+        "KXHIGHLAX",
+        "/historical/markets",
+        tmp_path,
+        timeout=1,
+        retries=1,
+        delay=0,
+    )
+    assert index["page_count"] == 2
+    assert index["market_count"] == 6
+    assert len(index["events"][event]) == 6
+    assert calls == [
+        ("/historical/markets", {"series_ticker": "KXHIGHLAX", "limit": 1000}),
+        (
+            "/historical/markets",
+            {"series_ticker": "KXHIGHLAX", "limit": 1000, "cursor": "next-page"},
+        ),
+    ]
+
+    # A second call must use the durable complete cache and make no API call.
+    resumed = fetch_series_market_index(
+        object(),
+        "KXHIGHLAX",
+        "/historical/markets",
+        tmp_path,
+        timeout=1,
+        retries=1,
+        delay=0,
+    )
+    assert resumed["resumed"] is True
+    assert len(calls) == 2
+
+    enumeration = full_enumeration_from_series_index(
+        "KXHIGHLAX",
+        "2026-01-02",
+        date(2026, 7, 14),
+        resumed,
+    )
+    assert enumeration["status"] == "ok"
+    assert len(enumeration["markets"]) == 6
+    assert len(enumeration["receipt"]["source_page_sha256s"]) == 2
+    assert enumeration["receipt"]["raw_response_sha256"] is None
+
+    absent = full_enumeration_from_series_index(
+        "KXHIGHLAX",
+        "2026-01-03",
+        date(2026, 7, 14),
+        resumed,
+    )
+    assert absent["status"] == "genuine_no_market"
+    # Absence is supported by the complete page set, not an empty evidence set.
+    assert len(absent["receipt"]["source_page_sha256s"]) == 2

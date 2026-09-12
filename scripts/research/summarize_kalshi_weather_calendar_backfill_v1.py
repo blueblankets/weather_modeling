@@ -26,6 +26,7 @@ LEDGER_COLUMNS = [
     "enumeration_endpoint",
     "enumeration_http_status",
     "enumeration_response_sha256",
+    "enumeration_source_page_sha256s",
     "settlement_resolved",
     "settlement_malformed",
     "settlement_scoring_basis",
@@ -88,7 +89,14 @@ def compact_row(record: dict[str, Any]) -> dict[str, Any]:
         "candle_source": record.get("candle_source") or "",
         "enumeration_endpoint": enumeration.get("endpoint") or "",
         "enumeration_http_status": enumeration.get("status_code"),
-        "enumeration_response_sha256": enumeration.get("raw_response_sha256") or "",
+        "enumeration_response_sha256": (
+            enumeration.get("raw_response_sha256")
+            or enumeration.get("enumeration_evidence_sha256")
+            or ""
+        ),
+        "enumeration_source_page_sha256s": json.dumps(
+            enumeration.get("source_page_sha256s", []), separators=(",", ":")
+        ),
         "settlement_resolved": settlement_resolved,
         "settlement_malformed": bool(settlement.get("malformed")),
         "settlement_scoring_basis": scoring_basis,

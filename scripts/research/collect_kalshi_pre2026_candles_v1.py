@@ -530,6 +530,8 @@ def market_close_ts(market: dict[str, Any]) -> int | None:
 def validate_market_ladder(markets: list[dict[str, Any]], event_ticker: str) -> list[dict[str, Any]]:
     if not markets:
         return []
+    if len(markets) != 6:
+        raise ValueError(f"expected exactly six weather contracts for {event_ticker}, got {len(markets)}")
     if any(str(m.get("event_ticker") or "") != event_ticker for m in markets):
         raise ValueError(f"market/event identity mismatch for {event_ticker}")
     tickers = [str(m.get("ticker") or "") for m in markets]
@@ -747,6 +749,11 @@ def terminal_is_verified(value: dict[str, Any]) -> bool:
         return False
     if value.get("terminal_status") == "genuine_no_markets":
         return len(enumerated_markets) == 0 and len(stored_markets) == 0
+    if len(enumerated_markets) != 6:
+        return False
+    results = [str(m.get("result") or "") for m in enumerated_markets]
+    if results.count("yes") != 1 or results.count("no") != 5:
+        return False
     if len(stored_markets) != len(enumerated_markets):
         return False
     expected_tickers = {str(m.get("ticker") or "") for m in enumerated_markets}
@@ -953,18 +960,36 @@ def run_backfill(
     def _one(row: dict[str, str]) -> tuple[dict[str, str], dict[str, Any]]:
         # requests.Session is not documented as thread-safe; use one session per
         # event task while sharing only the global rate limiter/raw store.
-        with requests.Session() as session:
-            result = collect_event(
-                row,
-                root,
-                session=session,
-                limiter=limiter,
-                timeout=timeout,
-                retries=retries,
-                period_interval=period_interval,
-                prior_terminal=prior,
-                cutoff_date=cutoff_date,
-            )
+        try:
+            with requests.Session() as session:
+                result = collect_event(
+                    row,
+                    root,
+                    session=session,
+                    limiter=limiter,
+                    timeout=timeout,
+                    retries=retries,
+                    period_interval=period_interval,
+                    prior_terminal=prior,
+                    cutoff_date=cutoff_date,
+                )
+        except Exception as exc:
+            # A single malformed/ambiguous event must fail closed without
+            # aborting thousands of unrelated recoverable events.  Nothing is
+            # appended to the terminal ledger for this status, so a corrected
+            # rerun will retry it.
+            result = {
+                "schema_version": SCHEMA_VERSION,
+                "series_ticker": row["series_ticker"],
+                "station": row["station"],
+                "event_date": row["event_date"],
+                "event_ticker": row["event_ticker"],
+                "terminal_status": "worker_exception_nonterminal",
+                "error": f"{type(exc).__name__}: {exc}",
+                "market_count": None,
+                "markets": [],
+                "total_candles": 0,
+            }
         return row, result
 
     # Keep only a bounded amount of work queued.  This matters for an operator

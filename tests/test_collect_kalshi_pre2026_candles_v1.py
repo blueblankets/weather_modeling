@@ -67,6 +67,8 @@ def _ladder(event="HIGHNY-24JAN01"):
 
 def test_market_ladder_rejects_wrong_event_or_duplicate_ticker():
     assert len(validate_market_ladder(_ladder(), "HIGHNY-24JAN01")) == 6
+    with pytest.raises(ValueError, match="exactly six"):
+        validate_market_ladder(_ladder()[:-1], "HIGHNY-24JAN01")
     wrong = _ladder()
     wrong[0]["event_ticker"] = "HIGHNY-24JAN02"
     with pytest.raises(ValueError, match="identity mismatch"):

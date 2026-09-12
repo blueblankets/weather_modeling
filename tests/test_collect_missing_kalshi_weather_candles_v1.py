@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime, timezone
 
 import pytest
@@ -13,6 +14,7 @@ from scripts.research.collect_missing_kalshi_weather_candles_v1 import (
     full_enumeration_from_series_index,
     local_window,
     parse_target,
+    repair_terminal_settlement_classifications,
     settlement_summary,
     target_dates,
     validate_six_contract_ladder,
@@ -140,6 +142,77 @@ def test_settlement_summary_accepts_historical_winner_without_expiration_value()
     assert summary["resolved"] is True
     assert summary["malformed"] is False
     assert summary["scoring_basis"] == "authoritative_winning_contract_result"
+
+
+def test_settlement_summary_accepts_expiration_value_only_on_winner():
+    markets = _ladder()
+    for market in markets:
+        winner = market["strike_type"] == "between" and market["floor_strike"] == 74
+        market.update(
+            {
+                "status": "finalized",
+                "result": "yes" if winner else "no",
+                "expiration_value": "75.00" if winner else "",
+                "settlement_ts": "2026-04-16T12:00:00Z",
+            }
+        )
+    summary = settlement_summary(markets)
+    assert summary["resolved"] is True
+    assert summary["malformed"] is False
+    assert summary["expiration_values"] == ["", "75.00"]
+    assert summary["scoring_basis"] == "authoritative_result_plus_expiration_value"
+
+
+def test_repair_stale_malformed_terminal_from_preserved_contract_evidence(tmp_path):
+    markets = _ladder("KXHIGHLAX-26APR15")
+    for market in markets:
+        winner = market["strike_type"] == "between" and market["floor_strike"] == 74
+        market.update(
+            {
+                "status": "finalized",
+                "result": "yes" if winner else "no",
+                "expiration_value": "75.00" if winner else "",
+                "settlement_ts": "2026-04-16T12:00:00Z",
+            }
+        )
+    record = {
+        "series_ticker": "KXHIGHLAX",
+        "station": "KLAX",
+        "event_date": "2026-04-15",
+        "event_ticker": "KXHIGHLAX-26APR15",
+        "terminal_status": "malformed_or_conflicting_result_state",
+        "settlement": {"resolved": False, "malformed": True},
+        "contracts": [
+            {
+                "market_ticker": market["ticker"],
+                "strike_type": market["strike_type"],
+                "floor_strike": market["floor_strike"],
+                "cap_strike": market["cap_strike"],
+                "result": market["result"],
+                "expiration_value": market["expiration_value"],
+                "settlement_ts": market["settlement_ts"],
+                "status": market["status"],
+                "chunks": [],
+            }
+            for market in markets
+        ],
+    }
+    path = tmp_path / "terminal" / "KXHIGHLAX" / "2026-04-15.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(record), encoding="utf-8")
+    repaired = repair_terminal_settlement_classifications(tmp_path)
+    assert repaired == [
+        {
+            "series_ticker": "KXHIGHLAX",
+            "event_date": "2026-04-15",
+            "from": "malformed_or_conflicting_result_state",
+            "to": "accepted",
+        }
+    ]
+    updated = json.loads(path.read_text(encoding="utf-8"))
+    assert updated["terminal_status"] == "accepted"
+    assert updated["settlement"]["resolved"] is True
+    assert updated["classification_history"][-1]["from"] == "malformed_or_conflicting_result_state"
 
 
 def test_bulk_series_market_index_paginates_resumes_and_proves_absence(tmp_path, monkeypatch):

@@ -353,7 +353,6 @@ def settlement_summary(markets: list[dict[str, Any]]) -> dict[str, Any]:
         or (all(result in {"yes", "no"} for result in results) and results.count("yes") != 1)
         or numeric_parse_error
         or len(numeric_expirations) > 1
-        or ("" in expiration_values and len(expiration_values) > 1)
     )
     bracket_consistency: list[dict[str, Any]] = []
     if not malformed and len(numeric_expirations) == 1 and all(result in {"yes", "no"} for result in results):
@@ -401,6 +400,76 @@ def settlement_summary(markets: list[dict[str, Any]]) -> dict[str, Any]:
             else "authoritative_winning_contract_result"
         ),
     }
+
+
+def terminal_contracts_as_markets(record: dict[str, Any]) -> list[dict[str, Any]]:
+    markets: list[dict[str, Any]] = []
+    for contract in record.get("contracts", []):
+        if not isinstance(contract, dict):
+            continue
+        markets.append(
+            {
+                "ticker": contract.get("market_ticker"),
+                "event_ticker": record.get("event_ticker"),
+                "strike_type": contract.get("strike_type"),
+                "floor_strike": contract.get("floor_strike"),
+                "cap_strike": contract.get("cap_strike"),
+                "result": contract.get("result"),
+                "expiration_value": contract.get("expiration_value"),
+                "settlement_ts": contract.get("settlement_ts"),
+                "status": contract.get("status"),
+            }
+        )
+    return markets
+
+
+def repair_terminal_settlement_classifications(output_dir: Path) -> list[dict[str, Any]]:
+    """Reclassify stale derived settlement terminals from preserved evidence.
+
+    Raw API objects and candle receipts are immutable.  This only repairs a
+    terminal classification when the already-preserved six contract records
+    now satisfy the current, stricter settlement classifier.  In particular,
+    historical Kalshi responses may place ``expiration_value`` only on the
+    winning market while leaving the five losing markets blank.
+    """
+    repaired: list[dict[str, Any]] = []
+    for path in sorted((output_dir / "terminal").glob("KXHIGH*/*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        old_status = str(record.get("terminal_status") or "")
+        if old_status not in {
+            "malformed_or_conflicting_result_state",
+            "candles_exist_settlement_unresolved",
+        }:
+            continue
+        markets = terminal_contracts_as_markets(record)
+        if len(markets) != 6:
+            continue
+        settlement = settlement_summary(markets)
+        if not settlement["resolved"]:
+            continue
+        updated = dict(record)
+        updated["terminal_status"] = "accepted"
+        updated["settlement"] = settlement
+        updated["reclassified_at_utc"] = utc_now()
+        history = list(updated.get("classification_history", []))
+        history.append(
+            {
+                "from": old_status,
+                "to": "accepted",
+                "reason": "recomputed_from_preserved_contract_evidence",
+            }
+        )
+        updated["classification_history"] = history
+        stable_json(path, updated)
+        repaired.append(
+            {
+                "series_ticker": updated.get("series_ticker"),
+                "event_date": updated.get("event_date"),
+                "from": old_status,
+                "to": "accepted",
+            }
+        )
+    return repaired
 
 
 def full_enumeration(
@@ -1202,6 +1271,13 @@ def rebuild_terminal_ledger(output_dir: Path, start_date: str, end_date: str) ->
 
 def run_full_backfill(args: argparse.Namespace) -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    repaired = repair_terminal_settlement_classifications(args.output_dir)
+    if repaired:
+        print(
+            f"reclassified {len(repaired)} terminal settlement records from preserved evidence",
+            file=sys.stderr,
+            flush=True,
+        )
     cutoff_request = request_json(
         requests.Session(),
         "/historical/cutoff",

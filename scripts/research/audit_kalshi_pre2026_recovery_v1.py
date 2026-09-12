@@ -286,6 +286,14 @@ def audit_terminals(
     timestamp_post_close = 0
     candle_count = 0
     empty_markets = 0
+    empty_candle_markets = 0
+    nonempty_candle_markets = 0
+    quote_close_missing_rows = 0
+    trade_close_missing_rows = 0
+    zero_volume_rows = 0
+    one_minute_steps = 0
+    multi_minute_gaps = 0
+    max_inter_candle_gap_seconds = 0
     accepted_events = 0
     accepted_station_dates: set[tuple[str, str]] = set()
     accepted_dates: set[str] = set()
@@ -385,6 +393,10 @@ def audit_terminals(
                 event_valid = False
                 metadata_failures.append({"event_ticker": key[2], "market_ticker": market.get("market_ticker"), "error": "candlestick payload malformed"})
                 continue
+            if candles:
+                nonempty_candle_markets += 1
+            else:
+                empty_candle_markets += 1
             if int(market.get("candle_count", -1)) != len(candles):
                 event_valid = False
                 metadata_failures.append({"event_ticker": key[2], "market_ticker": market.get("market_ticker"), "error": "candle_count mismatch"})
@@ -424,6 +436,24 @@ def audit_terminals(
                     timestamp_post_close += 1
                     event_valid = False
                 local_total += 1
+                bid_close = (candle.get("yes_bid") or {}).get("close") if isinstance(candle, dict) else None
+                ask_close = (candle.get("yes_ask") or {}).get("close") if isinstance(candle, dict) else None
+                if bid_close is None or ask_close is None:
+                    quote_close_missing_rows += 1
+                trade_close = (candle.get("price") or {}).get("close") if isinstance(candle, dict) else None
+                if trade_close is None:
+                    trade_close_missing_rows += 1
+                volume = _decimal(candle.get("volume")) if isinstance(candle, dict) else None
+                if volume == Decimal(0):
+                    zero_volume_rows += 1
+            ordered_ts = sorted(seen_local)
+            for left, right in zip(ordered_ts, ordered_ts[1:]):
+                gap = right - left
+                max_inter_candle_gap_seconds = max(max_inter_candle_gap_seconds, gap)
+                if gap == 60:
+                    one_minute_steps += 1
+                elif gap > 60:
+                    multi_minute_gaps += 1
             first = min(seen_local) if seen_local else None
             last = max(seen_local) if seen_local else None
             if first != market.get("first_end_period_ts") or last != market.get("last_end_period_ts"):
@@ -452,6 +482,16 @@ def audit_terminals(
         "independently_validated_calendar_dates": len(accepted_dates),
         "market_responses_checked": market_count,
         "candles_checked": candle_count,
+        "cadence_missingness": {
+            "nonempty_candle_markets": nonempty_candle_markets,
+            "successful_empty_candle_markets": empty_candle_markets,
+            "one_minute_adjacent_steps": one_minute_steps,
+            "multi_minute_gaps": multi_minute_gaps,
+            "max_inter_candle_gap_seconds": max_inter_candle_gap_seconds,
+            "rows_missing_bid_or_ask_close": quote_close_missing_rows,
+            "rows_missing_trade_close": trade_close_missing_rows,
+            "zero_volume_rows": zero_volume_rows,
+        },
         "unique_raw_object_hashes_checked": len(raw_objects_checked),
         "raw_hash_failure_count": len(raw_hash_failures),
         "raw_hash_failures_sample": raw_hash_failures[:100],
@@ -1016,6 +1056,34 @@ def build_source_inventory(
     return inventory
 
 
+def load_accepted_2026_reference_audit(repo_root: Path) -> dict[str, Any]:
+    workspace = repo_root.parents[1] if repo_root.parent.name == ".worktrees" else repo_root
+    sibling = workspace / ".worktrees" / "kalshi-calendar-coverage-expansion-v1" / "reports" / "research" / "kalshi_calendar_coverage_expansion_v1"
+    missingness_path = sibling / "MISSINGNESS_AND_CONFLICTS.json"
+    source_path = sibling / "SOURCE_INVENTORY.json"
+    if not missingness_path.is_file():
+        return {"present": False}
+    missingness = read_json(missingness_path)
+    source = read_json(source_path) if source_path.is_file() else {}
+    coverage = source.get("coverage", {}) if isinstance(source, dict) else {}
+    return {
+        "present": True,
+        "source_audit_dir": str(sibling),
+        "missingness_audit_sha256": sha256_file(missingness_path),
+        "source_inventory_sha256": sha256_file(source_path) if source_path.is_file() else None,
+        "raw_rows": missingness.get("raw_rows"),
+        "station_dates": missingness.get("station_dates"),
+        "exact_duplicate_rows": missingness.get("exact_duplicate_rows"),
+        "record_conflict_count": len(missingness.get("record_conflicts") or []),
+        "definition_conflict_count": len(missingness.get("definition_conflicts") or []),
+        "rows_without_two_sided_close_quote": missingness.get("rows_without_two_sided_close_quote"),
+        "calendar_dates": coverage.get("unique_calendar_dates"),
+        "earliest_event_date": coverage.get("earliest_event_date"),
+        "latest_event_date": coverage.get("latest_event_date"),
+        "note": "Independent accepted-2026 identity/normalization audit from the parallel calendar-coverage branch; compact facts copied here for parity comparison only.",
+    }
+
+
 def render_report(
     report_dir: Path,
     terminal_audit: dict[str, Any],
@@ -1027,6 +1095,7 @@ def render_report(
     schema: dict[str, Any],
     normalized_binding: dict[str, Any],
     recovery_manifest_binding: dict[str, Any],
+    accepted_2026_reference: dict[str, Any],
     source_inventory: dict[str, Any],
 ) -> None:
     usable_dates = int(recovery_manifest.get("usable_independent_calendar_dates") or 0)
@@ -1079,6 +1148,8 @@ The exact former web candle-CSV request route could not be proven from retained 
 Historical candle time is `end_period_ts`: it marks the **end of the candle period**, not its start. The independent audit checked **{terminal_audit.get('candles_checked', 0):,} candles** and found **{terminal_audit.get('timestamps_after_market_close', 0)} post-close timestamps** and **{terminal_audit.get('timestamps_outside_request_window', 0)} request-window violations**. Missing minutes and successful empty candle arrays remain missing; no forward, nearest, or synthetic fill is performed.
 
 Historical `yes_bid` and `yes_ask` objects are BBO quote OHLC. Historical `price` is executed-trade OHLC and is never substituted for quotes. Historical `volume` maps to canonical `trade_volume`; `open_interest` is retained as a separate extra field. Schema parity with the accepted 2026 flattened archive is **{'PASS' if schema.get('pass') else 'FAIL'}**: the locked 2026 column set is preserved as the normalized prefix and historical-only provenance/open-interest fields are appended.
+
+The accepted 2026 identity audit provides a useful duplicate/missingness contrast: **{int(accepted_2026_reference.get('raw_rows') or 0):,} rows**, **{int(accepted_2026_reference.get('exact_duplicate_rows') or 0):,} exact duplicate rows**, **{int(accepted_2026_reference.get('record_conflict_count') or 0)} conflicting duplicate keys**, and **{int(accepted_2026_reference.get('rows_without_two_sided_close_quote') or 0):,} rows without a two-sided close quote**. The recovered pre-2026 audit found **{terminal_audit.get('exact_duplicate_candle_rows', 0):,} exact** and **{terminal_audit.get('conflicting_duplicate_candle_rows', 0):,} conflicting** duplicate candle identities. Both surfaces use one-minute `end_period_ts` semantics, but the historical API is sparse: successful empty market streams and multi-minute gaps are preserved rather than expanded into synthetic minutes. Pre-2026 multi-minute gaps: **{terminal_audit.get('cadence_missingness', {}).get('multi_minute_gaps', 0):,}**; missing trade-close rows: **{terminal_audit.get('cadence_missingness', {}).get('rows_missing_trade_close', 0):,}**.
 
 The normalization is not trusted merely because its headers match. The independent auditor re-derived **{normalized_binding.get('expected_rows_from_raw', 0):,} normalized rows field-by-field from hash-bound raw market/candle responses** and compared them in order to the materialized partitions. Field mismatch rows: **{normalized_binding.get('field_mismatch_rows', 0):,}**; missing/extra rows: **{normalized_binding.get('missing_actual_rows', 0):,}/{normalized_binding.get('extra_actual_rows', 0):,}**. The recovery manifest's row totals, partition hashes/byte counts, and final ledger SHA binding are **{'PASS' if recovery_manifest_binding.get('pass') else 'FAIL'}**.
 
@@ -1190,6 +1261,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     s3 = audit_s3_independent(raw_root, latest)
     t24 = audit_t24_overlap(t24_path, latest, raw_root)
     schema = audit_schema(normalized_root, reference_2026_dir)
+    accepted_2026_reference = load_accepted_2026_reference_audit(repo_root)
+    schema["accepted_2026_reference_audit"] = accepted_2026_reference
     normalized_binding = audit_normalized_binding(normalized_root, raw_root, latest)
     recovery_manifest_path = report_dir / "RECOVERY_MANIFEST.json"
     recovery_manifest = read_json(recovery_manifest_path) if recovery_manifest_path.is_file() else {}
@@ -1202,6 +1275,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     )
     source_inventory = build_source_inventory(repo_root, raw_root, calendar_info, t24_path, reference_2026_dir)
     stable_json(report_dir / "SOURCE_INVENTORY.json", source_inventory)
+    stable_json(report_dir / "SCHEMA_PARITY_AUDIT.json", schema)
 
     overall_pass = all([
         calendar_source_audit.get("pass") is True,
@@ -1248,6 +1322,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         schema,
         normalized_binding,
         recovery_manifest_binding,
+        accepted_2026_reference,
         source_inventory,
     )
     render_handoff(repo_root, report_dir, raw_root, normalized_root, final)

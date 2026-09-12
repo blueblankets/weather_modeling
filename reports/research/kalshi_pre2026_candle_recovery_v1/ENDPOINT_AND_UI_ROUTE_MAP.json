@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "api_base": "https://external-api.kalshi.com/trade-api/v2",
+  "authentication": {
+    "public_market_data_used_here": "none",
+    "portfolio_fills_or_orders": "not used; authenticated and unnecessary for public exchange history"
+  },
+  "event_discovery": {
+    "method": "GET /events?series_ticker={current_series}&status=settled&limit={n}&cursor={cursor}",
+    "historical_behavior": "old events remain on the ordinary events endpoint even after their markets move to the historical tier",
+    "critical_rule": "use the exact returned event_ticker; do not synthesize an old event ticker from the current series ticker"
+  },
+  "historical": {
+    "cutoff": "GET /historical/cutoff",
+    "markets_for_event": "GET /historical/markets?event_ticker={exact_event_ticker}&limit=1000",
+    "market_direct": "GET /historical/markets/{market_ticker}",
+    "candlesticks": "GET /historical/markets/{market_ticker}/candlesticks?start_ts={unix}&end_ts={unix}&period_interval={1|60|1440}",
+    "trades": "GET /historical/trades?ticker={market_ticker}&min_ts={unix}&max_ts={unix}&limit=1000&cursor={cursor}",
+    "candle_timestamp_field": "end_period_ts",
+    "candle_timestamp_semantics": "end of candle period"
+  },
+  "current": {
+    "markets": "GET /markets",
+    "candlesticks": "GET /series/{series_ticker}/markets/{market_ticker}/candlesticks",
+    "batch_candlesticks": "GET /markets/candlesticks"
+  },
+  "negative_route_evidence": {
+    "archived_market_on_current_batch_candles": "HTTP 200 with empty markets array for known 2024 ticker; not evidence of nonexistence",
+    "archived_market_on_current_single_market_route": "historical markets are expected to be absent from current /markets/{ticker} after cutoff"
+  },
+  "former_web_market_data": {
+    "page": "https://kalshi.com/market-data",
+    "backing_daily_reporting_pattern": "https://kalshi-public-docs.s3.amazonaws.com/reporting/market_data_YYYY-MM-DD.json",
+    "observed_2024_object": "https://kalshi-public-docs.s3.amazonaws.com/reporting/market_data_2024-01-01.json",
+    "content_type": "daily market-level reporting snapshot",
+    "csv_behavior": "public code shows JSON downloaded then serialized to CSV client-side",
+    "one_minute_candle_csv_route_status": "not yet independently proven"
+  },
+  "verified_live_examples": [
+    {
+      "event_ticker": "HIGHNY-24JAN01",
+      "series_ticker": "KXHIGHNY",
+      "market_ticker": "HIGHNY-24JAN01-B46.5",
+      "market_count": 6,
+      "historical_one_minute_candle_count_in_probe_window": 440
+    },
+    {
+      "event_ticker": "KXHIGHLAX-25FEB01",
+      "series_ticker": "KXHIGHLAX",
+      "market_ticker": "KXHIGHLAX-25FEB01-T65",
+      "historical_one_minute_candle_count_in_probe_window": 243
+    }
+  ]
+}

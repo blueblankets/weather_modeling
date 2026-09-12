@@ -9,6 +9,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import importlib.util
 import io
 import json
 import math
@@ -21,6 +22,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 import numpy as np
 from scipy.special import expit
+from sklearn.ensemble import ExtraTreesClassifier
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT.parent.parent
@@ -40,6 +42,8 @@ ARMS = [
     "SUPPORT_SENSITIVITY_MEAN_TILTED",
 ]
 INPUTS = {}
+OFFSETS = np.arange(-12, 13)
+GRID = [(0.0, 0.75)] + [(a, b) for a in [0.33, 0.67, 0.98] for b in [0.75, 1.5, 3.0]]
 
 
 class HeadError(ValueError):
@@ -723,12 +727,499 @@ def stage1():
     print(result["status"], market_metrics["overall"]["scores"], flush=True)
 
 
+def bounded_blend(prior_mean, learned_mean, center, nominal, bound_f):
+    """Largest permitted mixture weight along the segment toward the tree PMF."""
+    prior_mean, learned_mean, center = map(np.asarray, (prior_mean, learned_mean, center))
+    assert np.all(abs(prior_mean - center) <= bound_f + 1e-10)
+    delta = learned_mean - prior_mean
+    allowed = np.full_like(delta, nominal, dtype=float)
+    positive, negative = delta > 0, delta < 0
+    allowed[positive] = np.minimum(
+        nominal, (center[positive] + bound_f - prior_mean[positive]) / delta[positive]
+    )
+    allowed[negative] = np.minimum(
+        nominal, (center[negative] - bound_f - prior_mean[negative]) / delta[negative]
+    )
+    return np.maximum(0.0, allowed)
+
+
+def learned_survival(q, atoms, thresholds=THRESHOLDS):
+    return np.column_stack([np.sum(q * (atoms >= k), axis=1) for k in thresholds])
+
+
+def predict_sparse(model, matrix, centers):
+    q = np.zeros((len(matrix), len(OFFSETS)))
+    q[:, model.classes_.astype(int) - OFFSETS[0]] = model.predict_proba(matrix)
+    atoms = np.floor(centers + 0.5).astype(int)[:, None] + OFFSETS
+    assert np.max(abs(q.sum(axis=1) - 1)) < 1e-12 and q.min() >= 0
+    return q, atoms
+
+
+def mixture_diagnostics(mu, scale, q, atoms, weight):
+    prior_mean, _, mean_error = implied_integer_moments(mu, scale)
+    candidate_mean = (1 - weight) * prior_mean + weight * np.sum(q * atoms, axis=1)
+    lower = np.minimum(np.floor(mu - 50 * scale - 10), atoms[:, 0] - 1).astype(int)
+    upper = np.maximum(np.ceil(mu + 50 * scale + 10), atoms[:, -1] + 1).astype(int)
+    while np.any(lower < upper):
+        mid = (lower + upper) // 2
+        cdf = (1 - weight) * (1 - survival(mu, scale, mid + 1)) + weight * np.sum(
+            q * (atoms <= mid[:, None]), axis=1
+        )
+        upper = np.where(cdf >= 0.5, mid, upper)
+        lower = np.where(cdf < 0.5, mid + 1, lower)
+    entropy = np.zeros((len(mu), 2))
+    entropy_error = np.zeros(len(mu))
+    omitted_mass = np.zeros(len(mu))
+    for i, (center, s) in enumerate(zip(mu, scale, strict=True)):
+        lo = int(min(math.floor(center - 50 * s - 10), atoms[i, 0]))
+        hi = int(max(math.ceil(center + 50 * s + 10), atoms[i, -1]))
+        k = np.arange(lo, hi + 1)
+        z = (center - k) / s
+        p = expit(z) * expit(1 / s - z) * (-math.expm1(-1 / s))
+        candidate = (1 - weight[i]) * p
+        candidate[atoms[i] - lo] += weight[i] * q[i]
+        for j, values in enumerate([p, candidate]):
+            positive = values > 0
+            entropy[i, j] = -np.sum(values[positive] * np.log(values[positive]))
+        omitted_mass[i] = float(expit((lo - center) / s) + expit((center - hi - 1) / s))
+        ratio = math.exp(-1 / s)
+        for c in [math.exp((lo - center) / s), math.exp((center - hi - 1) / s)]:
+            if c:
+                entropy_error[i] += c * (
+                    -math.log(c) / (1 - ratio) + ratio / (s * (1 - ratio) ** 2)
+                )
+    assert entropy_error.max() < 1e-10
+    return prior_mean, candidate_mean, lower, entropy, entropy_error, omitted_mass, mean_error
+
+
+def training_path(relative):
+    for base in [ROOT, SOURCE, SOURCE / ".settlement-window-alignment"]:
+        path = base / relative
+        if path.exists():
+            return path
+    raise HeadError(f"missing training view {relative}")
+
+
+def stage2_fit():
+    assert not (REPORT / "FIT_RECEIPT.json").exists(), "candidate already fitted"
+    stage1_result = json_read(REPORT / "REPRESENTATION_ABLATION.json")
+    assert stage1_result["safe_base"] == "ROUNDING_BIN_DISCRETE"
+    protocol = bound(REPORT / "PREDECLARATION_STAGE2.md")
+    base = (
+        SOURCE
+        / ".weather-vs-kalshi-root-cause-audit-v1/reports/research/lav_native_feature_integration_v1"
+    )
+    c1 = [
+        r
+        for r in csv_read(base / "predictions.csv.gz", HASHES["predictions"])
+        if r["availability_lag_minutes"] == "30"
+    ]
+    c1.sort(key=lambda r: (r["station"], r["decision_time_utc"]))
+    lookup = {(r["station"], r["decision_time_utc"]): i for i, r in enumerate(c1)}
+    lav = {
+        (r["station"], r["decision_time_utc"]): r
+        for r in csv_read(base / "features.csv.gz", HASHES["features"])
+        if r["availability_lag_minutes"] == "30"
+    }
+    folds = [
+        f
+        for f in json_read(base / "folds.json", HASHES["folds"])
+        if int(f["availability_lag_minutes"]) == 30
+    ]
+    config = json_read(
+        ROOT
+        / "reports/research/intraday_settlement_window_alignment_v1/model_configs/location.json"
+    )
+    module_path = bound(
+        ROOT / "scripts/research/train_intraday_probability_model_v5_operator_residual.py"
+    )
+    spec = importlib.util.spec_from_file_location("frozen_v5", module_path)
+    v5 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v5)
+    count = len(c1)
+    mu = np.array([float(r["c1_location_f"]) for r in c1])
+    scales = np.array([float(r["c1_scale_f"]) for r in c1])
+    labels = np.array([float(r["label_max_temp_f"]) for r in c1])
+    q_all = np.full((count, 25), np.nan)
+    atoms_all = np.zeros((count, 25), dtype=int)
+    effective, nominal, bounds = [np.full(count, np.nan) for _ in range(3)]
+    fold_log, assigned = [], set()
+    clipped = 0
+    for station_index, station in enumerate(sorted(TIMEZONES)):
+        contract = config["stations"][station]
+        raw_rows = csv_read(training_path(contract["path"]), contract["sha256"])
+        by_date = defaultdict(list)
+        for raw in raw_rows:
+            lf = lav[(station, raw["decision_time_utc"])]
+            maximum = number(raw, "max_temp_so_far_f")
+            features = [
+                *v5.feature_values(raw, contract["timezone"]),
+                *[
+                    number(lf, n)
+                    for n in [
+                        "lav_remaining_max_minus_operator_base_f",
+                        "lav_first_remaining_minus_current_temp_f",
+                        "forecast_age_minutes",
+                        "is_missing_lav",
+                    ]
+                ],
+            ]
+            by_date[raw["event_local_date"]].append(
+                {
+                    "date": raw["event_local_date"],
+                    "time": raw["decision_time_utc"],
+                    "label": number(raw, "label_max_temp_f"),
+                    "base": max(number(raw, "consensus_remaining_max_f"), maximum),
+                    "maximum": maximum,
+                    "c1_features": features,
+                    "raw": raw,
+                    "lav": lf,
+                }
+            )
+        for fold in [f for f in folds if f["station"] == station]:
+            dates = [set(fold[n]) for n in ["train_dates", "calibration_dates", "test_dates"]]
+            assert not (dates[0] & dates[1] or dates[0] & dates[2] or dates[1] & dates[2])
+            assert max(dates[0]) < min(dates[1]) and max(dates[1]) < min(dates[2])
+            parts = [
+                [r for d in fold[n] for r in by_date[d]]
+                for n in ["train_dates", "calibration_dates", "test_dates"]
+            ]
+            centers, matrices = [], []
+            for part in parts:
+                correction = np.clip(
+                    v5.predict_ridge(
+                        np.asarray([r["c1_features"] for r in part]), fold["ridge_model"]
+                    ),
+                    -8,
+                    8,
+                )
+                center = v5.candidate_location(
+                    {
+                        "base": np.array([r["base"] for r in part]),
+                        "maximum": np.array([r["maximum"] for r in part]),
+                    },
+                    correction,
+                )
+                centers.append(center)
+                matrices.append(
+                    np.array(
+                        [
+                            derive_head_features(r["raw"], r["lav"], float(c), contract["timezone"])
+                            for r, c in zip(part, center, strict=True)
+                        ]
+                    )
+                )
+            medians = imputation(matrices[0])
+            matrices = [fill(m, medians) for m in matrices]
+            target_raw = np.array([r["label"] for r in parts[0]]).astype(int) - np.floor(
+                centers[0] + 0.5
+            ).astype(int)
+            clipped += int(np.sum((target_raw < -12) | (target_raw > 12)))
+            model = ExtraTreesClassifier(
+                n_estimators=256,
+                max_depth=8,
+                min_samples_leaf=20,
+                max_features=0.75,
+                bootstrap=False,
+                n_jobs=-1,
+                random_state=20260911 + station_index * 100 + int(fold["fold_id"]),
+            )
+            model.fit(
+                matrices[0], np.clip(target_raw, -12, 12), sample_weight=date_weights(parts[0])
+            )
+            calq, calatoms = predict_sparse(model, matrices[1], centers[1])
+            cal_scale = np.full(len(parts[1]), float(fold["candidate_scale_f"]))
+            calmean, _, _ = implied_integer_moments(centers[1], cal_scale)
+            prior_s = survival(centers[1][:, None], cal_scale[:, None], THRESHOLDS)
+            learned_s = learned_survival(calq, calatoms)
+            cal_target = np.array([r["label"] for r in parts[1]])[:, None] >= THRESHOLDS
+            selection_rows = [{"station": station, "date": r["date"]} for r in parts[1]]
+            grid_results = []
+            for alpha, bound_f in GRID:
+                w = bounded_blend(
+                    calmean, np.sum(calq * calatoms, axis=1), centers[1], alpha, bound_f
+                )
+                score = np.sum(
+                    ((1 - w[:, None]) * prior_s + w[:, None] * learned_s - cal_target) ** 2, axis=1
+                )
+                grid_results.append(
+                    {
+                        "weight": alpha,
+                        "bound_f": bound_f,
+                        "weather_crps": summarize(selection_rows, score)["scores"][0],
+                    }
+                )
+            best = min(grid_results, key=lambda r: (r["weather_crps"], r["weight"], r["bound_f"]))
+            q, atoms = predict_sparse(model, matrices[2], centers[2])
+            idx = np.array([lookup[(station, r["time"])] for r in parts[2]])
+            assert not (set(idx) & assigned)
+            assigned.update(idx)
+            assert np.max(abs(mu[idx] - centers[2])) < 5e-9
+            assert np.max(abs(scales[idx] - float(fold["candidate_scale_f"]))) < 5e-9
+            assert np.array_equal(labels[idx], [r["label"] for r in parts[2]])
+            assert all(int(c1[i]["fold_id"]) == int(fold["fold_id"]) for i in idx)
+            prior_mean, _, _ = implied_integer_moments(mu[idx], scales[idx])
+            q_all[idx], atoms_all[idx] = q, atoms
+            effective[idx] = bounded_blend(
+                prior_mean, np.sum(q * atoms, axis=1), mu[idx], best["weight"], best["bound_f"]
+            )
+            nominal[idx], bounds[idx] = best["weight"], best["bound_f"]
+            fold_log.append(
+                {
+                    "station": station,
+                    "fold_id": int(fold["fold_id"]),
+                    "selected": best,
+                    "grid": grid_results,
+                    "partition_counts": list(map(len, parts)),
+                    "partition_dates": [sorted(d) for d in dates],
+                    "medians": medians.tolist(),
+                    "classes": model.classes_.tolist(),
+                }
+            )
+            print("fitted", station, fold["fold_id"], best, flush=True)
+    assert len(assigned) == count == 44367
+    assert np.isfinite(q_all).all() and np.isfinite(effective).all()
+    diagnostics = mixture_diagnostics(mu, scales, q_all, atoms_all, effective)
+    prior_mean, candidate_mean, median, entropy, entropy_error, omitted, mean_error = diagnostics
+    assert np.max(abs(candidate_mean - mu) - bounds) < 1e-9
+    arrays = {
+        "station": np.array([r["station"] for r in c1]),
+        "date": np.array([r["event_local_date"] for r in c1]),
+        "time": np.array([r["decision_time_utc"] for r in c1]),
+        "fold_id": np.array([int(r["fold_id"]) for r in c1]),
+        "center": mu,
+        "scale": scales,
+        "label": labels,
+        "learned_probability": q_all,
+        "learned_atoms": atoms_all,
+        "effective_weight": effective,
+        "nominal_weight": nominal,
+        "bound_f": bounds,
+        "prior_integer_mean": prior_mean,
+        "candidate_mean": candidate_mean,
+        "candidate_median": median,
+        "signed_shift": candidate_mean - mu,
+        "absolute_shift": abs(candidate_mean - mu),
+        "incremental_shift": candidate_mean - prior_mean,
+        "entropy": entropy,
+        "entropy_change": entropy[:, 1] - entropy[:, 0],
+        "entropy_error_bound": entropy_error,
+        "omitted_prior_mass": omitted,
+        "mean_error_bound": mean_error,
+    }
+    artifact = archive(DATA / "stage2_predictions.npz", arrays)
+    artifact["rows"] = count
+    save(
+        REPORT / "FIT_RECEIPT.json",
+        {
+            "artifact": artifact,
+            "protocol_sha256": digest(protocol),
+            "script_sha256": digest(Path(__file__)),
+            "inputs": INPUTS,
+            "folds": fold_log,
+            "training_clipped_targets": clipped,
+            "features": HEAD_FEATURE_NAMES,
+            "market_data_opened": False,
+        },
+    )
+    print("PREDICTIONS_FROZEN", artifact, flush=True)
+
+
+def center_band(value):
+    return (
+        "0_to_1" if value < 1 else "1_to_2" if value < 2 else "2_to_4" if value < 4 else "4_or_more"
+    )
+
+
+def reliability(rows, probabilities, winner):
+    stations = sorted({r["station"] for r in rows})
+    date_counts = Counter(
+        {s: len({r["date"] for r in rows if r["station"] == s}) for s in stations}
+    )
+    row_counts = Counter((r["station"], r["date"]) for r in rows)
+    mass, predicted, observed = np.zeros(10), np.zeros(10), np.zeros(10)
+    for i, row in enumerate(rows):
+        weight = (
+            1
+            / len(stations)
+            / date_counts[row["station"]]
+            / row_counts[(row["station"], row["date"])]
+            / 6
+        )
+        for j, p in enumerate(probabilities[i]):
+            b = min(9, int(p * 10))
+            mass[b] += weight
+            predicted[b] += p * weight
+            observed[b] += (winner[i] == j) * weight
+    pred = np.divide(predicted, mass, out=np.zeros(10), where=mass > 0)
+    obs = np.divide(observed, mass, out=np.zeros(10), where=mass > 0)
+    return {
+        "rmse": float(np.sqrt(np.sum(mass * (pred - obs) ** 2) / mass.sum())),
+        "bin_mass": mass.tolist(),
+        "prediction": pred.tolist(),
+        "observed": obs.tolist(),
+        "residual": (pred - obs).tolist(),
+    }
+
+
+def stage2_score():
+    receipt = json_read(REPORT / "FIT_RECEIPT.json")
+    path = bound(ROOT / receipt["artifact"]["path"], receipt["artifact"]["sha256"])
+    with np.load(path, allow_pickle=False) as raw:
+        a = {k: raw[k] for k in raw.files}
+    c1, market, mi = load_inputs()
+    assert np.array_equal(a["time"], [r["decision_time_utc"] for r in c1])
+    mu, scale, q, atoms, w = [
+        a[k]
+        for k in ["center", "scale", "learned_probability", "learned_atoms", "effective_weight"]
+    ]
+    ps = survival(mu[:, None], scale[:, None], THRESHOLDS)
+    cs = (1 - w[:, None]) * ps + w[:, None] * learned_survival(q, atoms)
+    weather = np.column_stack(
+        [np.sum((v - (a["label"][:, None] >= THRESHOLDS)) ** 2, axis=1) for v in [ps, cs]]
+    )
+    prob = np.empty((len(market), 2, 6))
+    winner = np.array([int(r["winner_index"]) for r in market])
+    for j, (row, i) in enumerate(zip(market, mi, strict=True)):
+        prob[j, 0] = canonical_probabilities(mu[i], scale[i], row)
+        prob[j, 1] = (1 - w[i]) * prob[j, 0] + w[i] * aggregate_pmf(q[i], atoms[i], row)
+        row["center_error_band"] = center_band(abs(mu[i] - a["label"][i]))
+    for i, r in enumerate(c1):
+        r["center_error_band"] = center_band(abs(mu[i] - a["label"][i]))
+    scores = np.column_stack([rps(prob[:, k], winner) for k in range(2)])
+    weather_metrics = slices(c1, weather, ["station", "local_time_band", "center_error_band"])
+    bracket_metrics = slices(
+        market,
+        scores,
+        ["station", "winner_type", "local_time_band", "center_error_band", "match_type"],
+    )
+    matched_weather = slices(market, weather[mi], ["winner_type", "match_type"])
+    calibration = {}
+    for name, ix in [
+        ("overall", np.arange(len(market))),
+        (
+            "14_or_later",
+            np.array([i for i, r in enumerate(market) if r["local_time_band"] == "14_or_later"]),
+        ),
+    ]:
+        calibration[name] = [
+            reliability([market[i] for i in ix], prob[ix, k], winner[ix]) for k in range(2)
+        ]
+
+    def comparison(section):
+        return section["differences_vs_first"][1]
+
+    wd, bd = comparison(weather_metrics["overall"]), comparison(bracket_metrics["overall"])
+    tail = comparison(bracket_metrics["winner_type"]["tail"])
+    largew = comparison(weather_metrics["center_error_band"]["4_or_more"])
+    largeb = comparison(bracket_metrics["center_error_band"]["4_or_more"])
+    stations = bracket_metrics["station"]
+    gates = {
+        "weather_ci_below_zero": wd["ci95"][1] < 0,
+        "bracket_ci_below_zero": bd["ci95"][1] < 0,
+        "late_rps_not_worse": comparison(bracket_metrics["local_time_band"]["14_or_later"])[
+            "difference"
+        ]
+        <= 0,
+        "late_calibration_not_worse": calibration["14_or_later"][1]["rmse"]
+        <= calibration["14_or_later"][0]["rmse"],
+        "no_station_ci_wholly_worse": all(comparison(s)["ci95"][0] <= 0 for s in stations.values()),
+        "six_station_improvements": sum(comparison(s)["difference"] < 0 for s in stations.values())
+        >= 6,
+        "tails_not_materially_worse": tail["difference"] <= 0.001 and tail["ci95"][0] <= 0,
+        "large_errors_not_materially_worse": largew["difference"] <= 0.01
+        and largeb["difference"] <= 0.001
+        and largew["ci95"][0] <= 0
+        and largeb["ci95"][0] <= 0,
+        "normalized_mapping": bool(
+            np.max(abs(prob.sum(axis=2) - 1)) <= 1e-12
+            and prob.min() >= -1e-15
+            and np.max(abs(q.sum(axis=1) - 1)) <= 1e-12
+            and q.min() >= 0
+        ),
+        "center_bounds": bool(np.max(a["absolute_shift"] - a["bound_f"]) <= 1e-9),
+    }
+    shift_slices = {}
+    for field in ["station", "local_time_band"]:
+        shift_slices[field] = {}
+        for name in sorted({r[field] for r in c1}):
+            ix = np.array([i for i, r in enumerate(c1) if r[field] == name])
+            shift_slices[field][name] = {
+                "equal_station_date_means": summarize(
+                    [c1[i] for i in ix],
+                    np.column_stack(
+                        [
+                            a["signed_shift"][ix],
+                            a["absolute_shift"][ix],
+                            a["incremental_shift"][ix],
+                            a["entropy_change"][ix],
+                        ]
+                    ),
+                ),
+                "row_quantiles_signed_shift": np.quantile(
+                    a["signed_shift"][ix], [0, 0.05, 0.25, 0.5, 0.75, 0.95, 1]
+                ).tolist(),
+                "row_quantiles_abs_shift": np.quantile(
+                    a["absolute_shift"][ix], [0, 0.05, 0.25, 0.5, 0.75, 0.95, 1]
+                ).tolist(),
+            }
+    artifact = archive(
+        DATA / "stage2_evaluation.npz",
+        {
+            "market_index": mi,
+            "bracket_probabilities": prob,
+            "bracket_scores": scores,
+            "weather_scores": weather,
+            "winner": winner,
+            "winner_type": np.array([r["winner_type"] for r in market]),
+            "winning_bracket_probability": prob[
+                np.arange(len(market))[:, None], np.arange(2)[None, :], winner[:, None]
+            ],
+        },
+    )
+    artifact["rows"], artifact["market_rows"] = len(c1), len(market)
+    result = {
+        "status": "SOFT_PRIOR_CANDIDATE_PASSES_RETROSPECTIVE_GATES"
+        if all(gates.values())
+        else "SOFT_PRIOR_CANDIDATE_REJECTED",
+        "score_columns": ["C1", "candidate"],
+        "gates": gates,
+        "independent_reconstruction_pending": True,
+        "weather": weather_metrics,
+        "brackets": bracket_metrics,
+        "matched_weather": matched_weather,
+        "calibration": calibration,
+        "center_shifts": shift_slices,
+        "center_shift_columns": [
+            "signed_vs_C1",
+            "absolute_vs_C1",
+            "incremental_vs_prior",
+            "entropy_change",
+        ],
+        "quantile_levels": [0, 0.05, 0.25, 0.5, 0.75, 0.95, 1],
+        "max_shift": float(a["absolute_shift"].max()),
+        "max_normalization_error": float(np.max(abs(prob.sum(axis=2) - 1))),
+        "max_entropy_error_bound": float(a["entropy_error_bound"].max()),
+        "prediction_artifact": receipt["artifact"],
+        "evaluation_artifact": artifact,
+        "protocol_sha256": digest(REPORT / "PREDECLARATION_STAGE2.md"),
+        "fit_receipt_sha256": digest(REPORT / "FIT_RECEIPT.json"),
+        "scope": "exposed retrospective development; no production promotion",
+    }
+    save(REPORT / "METRICS.json", result)
+    print(result["status"], gates, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["stage1"])
+    parser.add_argument("stage", choices=["stage1", "stage2-fit", "stage2-score"])
     args = parser.parse_args()
     if args.stage == "stage1":
         stage1()
+    elif args.stage == "stage2-fit":
+        stage2_fit()
+    else:
+        stage2_score()
 
 
 if __name__ == "__main__":

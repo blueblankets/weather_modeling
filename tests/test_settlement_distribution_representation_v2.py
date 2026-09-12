@@ -64,6 +64,7 @@ def test_full_tails_are_conserved_and_canonical_brackets_reproduced():
     # The plotting range omits substantial true mass at both ends.
     assert pmf[1, 0] > 0.25 and pmf[1, -1] > 0.25
     for i, (center, scale) in enumerate(zip(centers, scales, strict=True)):
+
         def independent_survival(k):
             z = (center - k) / scale
             return 1 / (1 + math.exp(-z)) if z >= 0 else math.exp(z) / (1 + math.exp(z))
@@ -73,15 +74,21 @@ def test_full_tails_are_conserved_and_canonical_brackets_reproduced():
         expected = np.diff([0.0, *cumulative, 1.0])
         np.testing.assert_allclose(
             experiment.canonical_probabilities(center, scale, ladder()),
-            expected, atol=1e-15, rtol=0,
+            expected,
+            atol=1e-15,
+            rtol=0,
         )
         np.testing.assert_allclose(
             experiment.rounded_probabilities(center, scale, ladder()),
-            expected, atol=1e-15, rtol=0,
+            expected,
+            atol=1e-15,
+            rtol=0,
         )
         np.testing.assert_allclose(
             experiment.aggregate_pmf(pmf[i], support, ladder()),
-            expected, atol=1e-15, rtol=0,
+            expected,
+            atol=1e-15,
+            rtol=0,
         )
 
 
@@ -99,10 +106,15 @@ def test_tilt_changes_distribution_and_implied_integer_mean():
     np.testing.assert_allclose(tilted.sum(axis=1), 1.0, atol=1e-15, rtol=0)
     assert tilted.min() >= 0.0
     assert np.max(np.abs(raw - tilted)) > 0.01
-    assert np.max(np.abs(
-        experiment.aggregate_pmf(raw, support, ladder())
-        - experiment.aggregate_pmf(tilted, support, ladder())
-    )) > 0.01
+    assert (
+        np.max(
+            np.abs(
+                experiment.aggregate_pmf(raw, support, ladder())
+                - experiment.aggregate_pmf(tilted, support, ladder())
+            )
+        )
+        > 0.01
+    )
     with pytest.raises(experiment.HeadError, match="outside support"):
         experiment.tilt_pmf(raw[:1], np.array([support[-1]]), support)
 
@@ -122,7 +134,9 @@ def test_station_date_weighting_and_paired_bootstrap():
     assert result["stations"] == 2
     assert result["differences_vs_first"][1]["difference"] == pytest.approx(2.0)
     assert result["differences_vs_first"][1]["ci95"] == pytest.approx([2.0, 2.0])
-    reverse = experiment.summarize(rows[::-1], np.column_stack([baseline, baseline + 2])[::-1], True)
+    reverse = experiment.summarize(
+        rows[::-1], np.column_stack([baseline, baseline + 2])[::-1], True
+    )
     assert reverse == result
 
 
@@ -132,7 +146,13 @@ def test_saved_synthetic_probabilities_reconstruct_scores():
     probabilities = experiment.aggregate_pmf(pmf, support, ladder())
     winners = np.array([3, 5])
     scores = experiment.rps(probabilities, winners)
-    arrays = {"pmf": pmf, "support": support, "brackets": probabilities, "winner": winners, "rps": scores}
+    arrays = {
+        "pmf": pmf,
+        "support": support,
+        "brackets": probabilities,
+        "winner": winners,
+        "rps": scores,
+    }
     # archive() only accepts output paths beneath ROOT; use an ordinary NPY
     # container here so the test's reconstruction does not reuse its writer.
     output = io.BytesIO()
@@ -141,12 +161,45 @@ def test_saved_synthetic_probabilities_reconstruct_scores():
     with np.load(output, allow_pickle=False) as saved:
         independently_scored = []
         for probability, winner in zip(saved["brackets"], saved["winner"], strict=True):
-            independently_scored.append(sum(
-                (sum(probability[:j + 1]) - int(winner <= j)) ** 2
-                for j in range(5)
-            ) / 5)
+            independently_scored.append(
+                sum((sum(probability[: j + 1]) - int(winner <= j)) ** 2 for j in range(5)) / 5
+            )
         np.testing.assert_allclose(saved["rps"], independently_scored, atol=1e-15, rtol=0)
         np.testing.assert_allclose(
             experiment.aggregate_pmf(saved["pmf"], saved["support"], ladder()),
-            saved["brackets"], atol=1e-15, rtol=0,
+            saved["brackets"],
+            atol=1e-15,
+            rtol=0,
         )
+
+
+def test_soft_prior_bounds_full_mass_median_entropy_and_zero_blend():
+    mu = np.array([55.25, 55.25, 55.25])
+    scale = np.full(3, 1.5)
+    atoms = np.tile(np.arange(43, 68), (3, 1))
+    q = np.zeros((3, 25))
+    q[0, -1] = q[1, 0] = q[2, 12] = 1
+    prior_mean = experiment.implied_integer_moments(mu, scale)[0]
+    weight = experiment.bounded_blend(prior_mean, (q * atoms).sum(1), mu, 0.98, 0.75)
+    result = experiment.mixture_diagnostics(mu, scale, q, atoms, weight)
+    _, candidate_mean, median, entropy, error, omitted, _ = result
+    assert np.max(abs(candidate_mean - mu)) <= 0.75 + 1e-12
+    assert np.all((weight >= 0) & (weight <= 0.98))
+    assert weight[0] < 0.98 and weight[1] < 0.98
+    support = np.arange(-200, 300)
+    z = (mu[:, None] - support) / scale[:, None]
+    # Independent direct CDF differences are adequate on this wide grid.
+    prior = 1 / (1 + np.exp(-z)) - 1 / (1 + np.exp(-(z - 1 / scale[:, None])))
+    candidate = (1 - weight[:, None]) * prior
+    for i in range(3):
+        candidate[i, atoms[i] - support[0]] += weight[i] * q[i]
+    np.testing.assert_allclose(candidate.sum(1), 1, atol=1e-14)
+    np.testing.assert_allclose(candidate @ support, candidate_mean, atol=1e-12)
+    np.testing.assert_array_equal(support[np.argmax(candidate.cumsum(1) >= 0.5, axis=1)], median)
+    direct_entropy = [-np.sum(p[p > 0] * np.log(p[p > 0])) for p in candidate]
+    np.testing.assert_allclose(entropy[:, 1], direct_entropy, atol=1e-12)
+    assert max(error) < 1e-10 and max(omitted) < 1e-20
+    zero = experiment.bounded_blend(prior_mean, (q * atoms).sum(1), mu, 0, 0.75)
+    np.testing.assert_array_equal(zero, 0)
+    zero_result = experiment.mixture_diagnostics(mu, scale, q, atoms, zero)
+    np.testing.assert_array_equal(zero_result[3][:, 0], zero_result[3][:, 1])

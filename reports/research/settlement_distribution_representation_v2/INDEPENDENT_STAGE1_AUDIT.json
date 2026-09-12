@@ -1,0 +1,68 @@
+{
+  "aggregate_summaries_reconstructed": 91,
+  "artifact": {
+    "bytes": 92506893,
+    "market_rows": 31412,
+    "path": "data/processed/settlement_distribution_representation_v2/stage1_rows.npz",
+    "rows": 44367,
+    "sha256": "3613899d86c1e188c1c65fc0447651cb1ab6907b5513eee3a5c4c017cd3ae4bc"
+  },
+  "audited_result_sha256": "9e5d59fdc55af73ecf0862b06315a518ec756de1e8c0e8a8aaf327458468086a",
+  "auditor_script_sha256": "a731d8ec2fe728b2b02e468cb46f722baa7620d956a857d73019a97e26e59f0b",
+  "bootstrap_intervals_reconstructed": 218,
+  "contract_strike_range": [
+    26,
+    113
+  ],
+  "finite_pmf_checks": {
+    "FINITE_SUPPORT_MEAN_TILTED": {
+      "max_sum_error": 5.551115123125783e-16,
+      "minimum_mass": 0.0
+    },
+    "FINITE_SUPPORT_UNTILTED": {
+      "max_sum_error": 4.440892098500626e-16,
+      "minimum_mass": 0.0
+    },
+    "SUPPORT_SENSITIVITY_MEAN_TILTED": {
+      "max_sum_error": 5.551115123125783e-16,
+      "minimum_mass": 0.0
+    },
+    "SUPPORT_SENSITIVITY_UNTILTED": {
+      "max_sum_error": 4.440892098500626e-16,
+      "minimum_mass": 0.0
+    }
+  },
+  "input_identities_checked": 4,
+  "interpretation": "Untilting preserves C1 on every evaluated threshold and contract; exponential mean forcing accounts for KMSY/tail regression. Endpoint tail folding has no pre-tilt probability loss.",
+  "limitations": [
+    "Independent reconstruction checks saved probabilities, scores and aggregates; full training is not applicable to Stage 1.",
+    "Stage 1 report contains stale publication/status prose to be superseded in final report."
+  ],
+  "market_rows": 31412,
+  "max_reconstruction_errors": {
+    "aggregate_scores": 2.220446049250313e-16,
+    "all_bracket_row_scores": 3.3306690738754696e-16,
+    "all_bracket_vectors": 2.220446049250313e-16,
+    "all_weather_row_scores": 1.5987211554602254e-14,
+    "bootstrap_ci": 4.440892098500626e-16,
+    "bootstrap_point": 2.220446049250313e-16,
+    "canonical_frozen_bracket_vectors": 0,
+    "continuous_location_moments": 0,
+    "finite_mean": 4.263256414560601e-14,
+    "finite_median": 0,
+    "frozen_center": 0,
+    "frozen_label": 0,
+    "frozen_scale": 0,
+    "moment_summary_max": 0,
+    "moment_summary_min": 0,
+    "original_c1_weather_row": 4.983657930779373e-11,
+    "tilted_mean_equals_C1": 5.684341886080802e-14,
+    "unbounded_integer_mean": 2.842170943040401e-14,
+    "unbounded_integer_median": 0,
+    "untilted_survival_equivalence": 8.881784197001252e-16
+  },
+  "scope": "Independent Stage 1 reconstruction; no experiment implementation imported and no model fitting.",
+  "station_dates": 840,
+  "status": "PASS",
+  "weather_rows": 44367
+}

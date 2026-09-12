@@ -3,7 +3,7 @@
   "experiment_id": "settlement_aware_discrete_head_v1",
   "base_commit": "a23c989",
   "availability_lag_minutes": 30,
-  "integer_support_f": {"minimum": 20, "maximum": 130},
+  "integer_support_f": {"minimum": -20, "maximum": 150, "feasibility_correction": "expanded before scoring after calibration center 15.258907F violated original lower support"},
   "residual_offset_support": {"minimum": -12, "maximum": 12, "overflow": "clip"},
   "classifier": {
     "type": "sklearn.ensemble.ExtraTreesClassifier",
@@ -34,4 +34,3 @@
   "market_values_used_in_fit_or_selection": false,
   "status": "PREDECLARED_BEFORE_SCORING"
 }
-

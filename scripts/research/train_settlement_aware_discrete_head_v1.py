@@ -22,7 +22,7 @@ from sklearn.ensemble import ExtraTreesClassifier
 
 
 REPORT = Path("reports/research/settlement_aware_discrete_head_v1")
-SUPPORT = np.arange(20, 131, dtype=float)
+SUPPORT = np.arange(-20, 151, dtype=float)
 THRESHOLDS = np.arange(40, 111, dtype=float)
 OFFSETS = np.arange(-12, 13, dtype=int)
 BLENDS = np.arange(0.0, 1.01, 0.1)

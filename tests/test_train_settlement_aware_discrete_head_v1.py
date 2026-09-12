@@ -22,7 +22,8 @@ def test_centered_discrete_logistic_is_normalized_and_preserves_center():
 
 def test_mean_tilt_preserves_shape_support_and_target():
     raw = np.zeros(len(head.SUPPORT))
-    raw[50:55] = [0.1, 0.2, 0.4, 0.2, 0.1]
+    start = 70 - int(head.SUPPORT[0])
+    raw[start:start + 5] = [0.1, 0.2, 0.4, 0.2, 0.1]
     result = head.tilt_to_mean(raw, 71.7)
     assert result.sum() == pytest.approx(1.0)
     assert result @ head.SUPPORT == pytest.approx(71.7, abs=1e-9)
@@ -57,4 +58,3 @@ def test_crps_is_zero_for_correct_integer_point_mass():
     probability = np.zeros((1, len(head.SUPPORT)))
     probability[0, 72 - int(head.SUPPORT[0])] = 1.0
     assert head.crps_rows(probability, np.asarray([72.0]))[0] == pytest.approx(0.0)
-

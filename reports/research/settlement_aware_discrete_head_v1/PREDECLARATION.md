@@ -34,8 +34,11 @@ The classifier is an `ExtraTreesClassifier` with:
 Training-fold medians impute missing numeric inputs. A fixed 2% discretized C1
 kernel prior prevents unsupported residual classes from receiving structural
 zero probability. The classifier and prior form a probability mass function on
-integer temperatures 20–130°F. Exponential tilting then constrains its expected
-temperature to the unchanged continuous C1 center to `1e-9°F`; this permits
+integer temperatures -20–150°F. The originally frozen 20–130°F support was
+expanded before any candidate score existed after a calibration-row C1 center
+of 15.26°F failed the support invariant; no other protocol field changed.
+Exponential tilting then constrains its expected temperature to the unchanged
+continuous C1 center to `1e-9°F`; this permits
 adaptive dispersion, skew, and tail weight without changing the center.
 
 On calibration dates, select a blend between the tilted head and the

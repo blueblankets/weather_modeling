@@ -6,6 +6,7 @@ from scripts.research.collect_missing_kalshi_weather_candles_v1 import (
     canonical_candle_endpoint,
     canonical_market_endpoint,
     chunk_ranges,
+    collect_current_event_candles,
     cutoff_date_from_payload,
     event_ticker,
     fetch_series_market_index,
@@ -223,3 +224,80 @@ def test_bulk_series_market_index_paginates_resumes_and_proves_absence(tmp_path,
     assert absent["status"] == "genuine_no_market"
     # Absence is supported by the complete page set, not an empty evidence set.
     assert len(absent["receipt"]["source_page_sha256s"]) == 2
+
+
+def test_current_event_candles_paginate_all_six_markets_and_resume(tmp_path, monkeypatch):
+    tickers = [f"KXHIGHLAX-26SEP10-B{x}" for x in range(6)]
+    payloads = [
+        {
+            "market_tickers": tickers,
+            "market_candlesticks": [
+                [{"end_period_ts": 1200 + i, "price": {"close_dollars": "0.1000"}}]
+                for i in range(6)
+            ],
+            "adjusted_end_ts": 1500,
+        },
+        {
+            "market_tickers": tickers,
+            "market_candlesticks": [
+                [{"end_period_ts": 1800 + i, "price": {"close_dollars": "0.2000"}}]
+                for i in range(6)
+            ],
+            "adjusted_end_ts": 2000,
+        },
+    ]
+    calls = []
+
+    def fake_request_json(session, endpoint, params, *, timeout, retries, delay):
+        calls.append((endpoint, dict(params)))
+        payload = payloads[len(calls) - 1]
+        return {
+            "ok": True,
+            "status_code": 200,
+            "url": f"https://example.test/event?page={len(calls)}",
+            "payload": payload,
+            "error": "",
+        }
+
+    monkeypatch.setattr(
+        "scripts.research.collect_missing_kalshi_weather_candles_v1.request_json",
+        fake_request_json,
+    )
+    receipt = collect_current_event_candles(
+        object(),
+        "KXHIGHLAX",
+        "2026-09-10",
+        tickers,
+        tmp_path,
+        1000,
+        2000,
+        timeout=1,
+        retries=1,
+        delay=0,
+    )
+    assert receipt["status"] == "ok"
+    assert len(receipt["pages"]) == 2
+    assert calls[0][1]["start_ts"] == 1000
+    assert calls[1][1]["start_ts"] == 1500
+    assert all(len(receipt["contract_chunks"][ticker]) == 2 for ticker in tickers)
+    hashes = {
+        chunk["raw_response_sha256"]
+        for chunks in receipt["contract_chunks"].values()
+        for chunk in chunks
+    }
+    assert len(hashes) == 2
+
+    resumed = collect_current_event_candles(
+        object(),
+        "KXHIGHLAX",
+        "2026-09-10",
+        tickers,
+        tmp_path,
+        1000,
+        2000,
+        timeout=1,
+        retries=1,
+        delay=0,
+    )
+    assert resumed["resumed"] is True
+    assert len(calls) == 2

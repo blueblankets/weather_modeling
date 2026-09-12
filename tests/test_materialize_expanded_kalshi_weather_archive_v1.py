@@ -4,6 +4,7 @@ import pytest
 
 from scripts.research.materialize_expanded_kalshi_weather_archive_v1 import (
     authoritative_result_map,
+    candle_rows_from_chunk_payload,
     flatten_candle,
     load_collection_manifest,
     terminal_actual_temp,
@@ -99,3 +100,20 @@ def test_collection_manifest_must_be_exhaustive(tmp_path):
     )
     with pytest.raises(ValueError, match="incomplete"):
         load_collection_manifest(tmp_path)
+
+
+def test_event_candle_raw_payload_selects_only_requested_market():
+    payload = {
+        "market_tickers": ["A", "B"],
+        "market_candlesticks": [
+            [{"end_period_ts": 1, "volume_fp": "1.00"}],
+            [{"end_period_ts": 2, "volume_fp": "2.00"}],
+        ],
+        "adjusted_end_ts": 2,
+    }
+    chunk = {"raw_payload_format": "event_market_candlesticks_parallel_arrays"}
+    assert candle_rows_from_chunk_payload(payload, chunk, "B") == [
+        {"end_period_ts": 2, "volume_fp": "2.00"}
+    ]
+    with pytest.raises(ValueError, match="exactly one"):
+        candle_rows_from_chunk_payload(payload, chunk, "C")

@@ -725,6 +725,191 @@ def collect_canonical_chunk(
     return receipt
 
 
+def current_event_chunk_receipt_path(
+    output_dir: Path,
+    series: str,
+    event_date: str,
+    start_ts: int,
+    end_ts: int,
+) -> Path:
+    return output_dir / "event_chunk_receipts" / series / event_date / f"{start_ts}-{end_ts}.json"
+
+
+def collect_current_event_candles(
+    session: requests.Session,
+    series: str,
+    event_date: str,
+    market_tickers: list[str],
+    output_dir: Path,
+    start_ts: int,
+    end_ts: int,
+    *,
+    timeout: float,
+    retries: int,
+    delay: float,
+) -> dict[str, Any]:
+    """Collect current-era candles for all six event contracts together.
+
+    Kalshi's event-candlestick endpoint returns parallel ``market_tickers`` and
+    ``market_candlesticks`` arrays.  Responses are preserved byte-for-byte via
+    the content-addressed JSON store; each per-contract chunk points at that
+    same raw response hash so downstream materialization can independently
+    select only its ticker's candle array.
+    """
+    expected = sorted(str(ticker) for ticker in market_tickers)
+    if len(expected) != 6 or len(set(expected)) != 6:
+        raise ValueError(f"expected six unique event market tickers for {series} {event_date}")
+    receipt_path = current_event_chunk_receipt_path(output_dir, series, event_date, start_ts, end_ts)
+    if receipt_path.exists():
+        previous = json.loads(receipt_path.read_text(encoding="utf-8"))
+        if previous.get("status") == "ok" and sorted(previous.get("market_tickers", [])) == expected:
+            return {**previous, "resumed": True}
+
+    endpoint = f"/series/{series}/events/{event_ticker(series, event_date)}/candlesticks"
+    page_start = start_ts
+    page_number = 0
+    pages: list[dict[str, Any]] = []
+    contract_chunks: dict[str, list[dict[str, Any]]] = {ticker: [] for ticker in expected}
+    while page_start <= end_ts:
+        params = {"period_interval": 1, "start_ts": page_start, "end_ts": end_ts}
+        result = request_json(
+            session,
+            endpoint,
+            params,
+            timeout=timeout,
+            retries=retries,
+            delay=delay,
+        )
+        if not result["ok"]:
+            status = (
+                "retryable_api_failure"
+                if result["status_code"] is None or result["status_code"] in TRANSIENT_HTTP
+                else "permanent_api_failure"
+            )
+            return {
+                "schema_version": SCHEMA_VERSION,
+                "status": status,
+                "series_ticker": series,
+                "event_date": event_date,
+                "event_ticker": event_ticker(series, event_date),
+                "endpoint": endpoint,
+                "status_code": result["status_code"],
+                "error": result["error"],
+                "start_ts": start_ts,
+                "end_ts": end_ts,
+                "pages": pages,
+                "market_tickers": expected,
+                "contract_chunks": contract_chunks,
+                "resumed": False,
+            }
+        payload = result.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError(f"event candlestick payload is not an object for {series} {event_date}")
+        response_tickers = payload.get("market_tickers")
+        response_candles = payload.get("market_candlesticks")
+        if not isinstance(response_tickers, list) or not isinstance(response_candles, list):
+            raise ValueError(f"malformed event candlestick arrays for {series} {event_date}")
+        if len(response_tickers) != len(response_candles):
+            raise ValueError(f"event candlestick ticker/array length mismatch for {series} {event_date}")
+        normalized_tickers = [str(ticker) for ticker in response_tickers]
+        if sorted(normalized_tickers) != expected or len(set(normalized_tickers)) != 6:
+            raise ValueError(
+                f"event candlestick market identity mismatch for {series} {event_date}: "
+                f"expected={expected} got={sorted(normalized_tickers)}"
+            )
+        raw_path, raw_hash = raw_store(output_dir, payload)
+        page_number += 1
+        page_counts: dict[str, int] = {}
+        for ticker, rows in zip(normalized_tickers, response_candles):
+            if not isinstance(rows, list):
+                raise ValueError(f"non-list event candle array for {ticker}")
+            seen: dict[int, str] = {}
+            for row in rows:
+                if not isinstance(row, dict) or row.get("end_period_ts") is None:
+                    raise ValueError(f"malformed event candle for {ticker}")
+                ts = int(row["end_period_ts"])
+                if ts < page_start or ts > end_ts:
+                    raise ValueError(
+                        f"event candle outside requested range for {ticker}: {ts} not in [{page_start}, {end_ts}]"
+                    )
+                digest = object_sha256(row)
+                previous = seen.get(ts)
+                if previous is not None and previous != digest:
+                    raise ValueError(f"conflicting duplicate event candle at {ticker} {ts}")
+                seen[ts] = digest
+            page_counts[ticker] = len(rows)
+            contract_chunks[ticker].append(
+                {
+                    "schema_version": SCHEMA_VERSION,
+                    "retrieved_at_utc": utc_now(),
+                    "series_ticker": series,
+                    "event_date": event_date,
+                    "market_ticker": ticker,
+                    "start_ts": page_start,
+                    "end_ts": end_ts,
+                    "status": "ok" if rows else "ok_empty",
+                    "endpoint": endpoint,
+                    "url": result["url"],
+                    "status_code": result["status_code"],
+                    "error": "",
+                    "candle_count": len(rows),
+                    "raw_response_sha256": raw_hash,
+                    "raw_response_path": str(raw_path),
+                    "raw_payload_format": "event_market_candlesticks_parallel_arrays",
+                    "event_page_number": page_number,
+                    "resumed": False,
+                }
+            )
+        adjusted = payload.get("adjusted_end_ts")
+        pages.append(
+            {
+                "page_number": page_number,
+                "request_start_ts": page_start,
+                "request_end_ts": end_ts,
+                "adjusted_end_ts": adjusted,
+                "raw_response_sha256": raw_hash,
+                "raw_response_path": str(raw_path),
+                "candle_counts": page_counts,
+            }
+        )
+        if adjusted in {None, ""}:
+            break
+        try:
+            adjusted_ts = int(adjusted)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"invalid adjusted_end_ts for {series} {event_date}: {adjusted!r}") from exc
+        if adjusted_ts >= end_ts:
+            break
+        if adjusted_ts <= page_start:
+            raise ValueError(
+                f"non-progressing adjusted_end_ts for {series} {event_date}: {adjusted_ts} <= {page_start}"
+            )
+        # Kalshi documents adjusted_end_ts as the next request's start_ts.
+        # Any boundary duplicate is harmless and is independently de-duplicated
+        # by exact candle identity during materialization.
+        page_start = adjusted_ts
+        if delay:
+            time.sleep(delay)
+
+    receipt = {
+        "schema_version": SCHEMA_VERSION,
+        "retrieved_at_utc": utc_now(),
+        "status": "ok",
+        "series_ticker": series,
+        "event_date": event_date,
+        "event_ticker": event_ticker(series, event_date),
+        "endpoint": endpoint,
+        "start_ts": start_ts,
+        "end_ts": end_ts,
+        "market_tickers": expected,
+        "pages": pages,
+        "contract_chunks": contract_chunks,
+        "resumed": False,
+    }
+    stable_json(receipt_path, receipt)
+    return receipt
+
+
 def load_existing_archive_index(coverage_csv: Path, source_inventory_json: Path) -> tuple[set[tuple[str, str]], dict[str, dict[str, Any]]]:
     existing: set[tuple[str, str]] = set()
     if coverage_csv.exists():
@@ -849,30 +1034,61 @@ def collect_full_target(
     candle_failure = None
     if not existing:
         start_ts, end_ts = local_window(event_date, station, None, None)
-        for contract in contract_receipts:
-            for chunk_start, chunk_end in chunk_ranges(start_ts, end_ts, chunk_minutes):
-                chunk = collect_canonical_chunk(
-                    session,
-                    series,
-                    event_date,
-                    str(contract["market_ticker"]),
-                    cutoff_date,
-                    output_dir,
-                    chunk_start,
-                    chunk_end,
-                    timeout=timeout,
-                    retries=retries,
-                    delay=delay,
-                )
-                contract["chunks"].append(chunk)
-                if chunk["status"] == "retryable_api_failure":
-                    candle_failure = "retryable_api_failure"
+        use_individual_chunks = date.fromisoformat(event_date) < cutoff_date
+        if not use_individual_chunks:
+            event_candles = collect_current_event_candles(
+                session,
+                series,
+                event_date,
+                [str(contract["market_ticker"]) for contract in contract_receipts],
+                output_dir,
+                start_ts,
+                end_ts,
+                timeout=timeout,
+                retries=retries,
+                delay=delay,
+            )
+            if event_candles["status"] == "ok":
+                chunks_by_ticker = event_candles["contract_chunks"]
+                for contract in contract_receipts:
+                    ticker = str(contract["market_ticker"])
+                    chunks = chunks_by_ticker.get(ticker)
+                    if not isinstance(chunks, list):
+                        raise ValueError(f"event candle receipt missing contract chunks for {ticker}")
+                    contract["chunks"].extend(chunks)
+            elif event_candles["status"] == "retryable_api_failure":
+                candle_failure = "retryable_api_failure"
+            else:
+                # A permanent event-endpoint failure does not prove the
+                # canonical per-market endpoint is unavailable. Fall back to
+                # individual market requests before terminalizing the gap.
+                use_individual_chunks = True
+
+        if use_individual_chunks and candle_failure is None:
+            for contract in contract_receipts:
+                for chunk_start, chunk_end in chunk_ranges(start_ts, end_ts, chunk_minutes):
+                    chunk = collect_canonical_chunk(
+                        session,
+                        series,
+                        event_date,
+                        str(contract["market_ticker"]),
+                        cutoff_date,
+                        output_dir,
+                        chunk_start,
+                        chunk_end,
+                        timeout=timeout,
+                        retries=retries,
+                        delay=delay,
+                    )
+                    contract["chunks"].append(chunk)
+                    if chunk["status"] == "retryable_api_failure":
+                        candle_failure = "retryable_api_failure"
+                        break
+                    if chunk["status"] == "permanent_api_failure":
+                        candle_failure = "market_exists_candles_unavailable"
+                        break
+                if candle_failure:
                     break
-                if chunk["status"] == "permanent_api_failure":
-                    candle_failure = "market_exists_candles_unavailable"
-                    break
-            if candle_failure:
-                break
     if candle_failure == "retryable_api_failure":
         return {**base, "terminal_status": "retryable_api_failure", "market_count": 6, "settlement": settlement, "contracts": contract_receipts}
     if candle_failure == "market_exists_candles_unavailable":

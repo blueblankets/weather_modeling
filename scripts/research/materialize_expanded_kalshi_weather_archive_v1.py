@@ -197,6 +197,34 @@ def raw_payload(collector_dir: Path, digest: str) -> dict[str, Any]:
     return payload
 
 
+def candle_rows_from_chunk_payload(
+    payload: dict[str, Any],
+    chunk: dict[str, Any],
+    market_ticker: str,
+) -> list[dict[str, Any]]:
+    payload_format = str(chunk.get("raw_payload_format") or "single_market_candlesticks")
+    if payload_format == "single_market_candlesticks":
+        candles = payload.get("candlesticks", [])
+        if not isinstance(candles, list):
+            raise ValueError(f"candlestick payload malformed for {market_ticker}")
+        return candles
+    if payload_format == "event_market_candlesticks_parallel_arrays":
+        tickers = payload.get("market_tickers")
+        arrays = payload.get("market_candlesticks")
+        if not isinstance(tickers, list) or not isinstance(arrays, list) or len(tickers) != len(arrays):
+            raise ValueError(f"event candlestick payload malformed for {market_ticker}")
+        normalized = [str(ticker) for ticker in tickers]
+        if normalized.count(market_ticker) != 1:
+            raise ValueError(
+                f"event candlestick payload does not contain exactly one {market_ticker}: {normalized}"
+            )
+        candles = arrays[normalized.index(market_ticker)]
+        if not isinstance(candles, list):
+            raise ValueError(f"event candle array malformed for {market_ticker}")
+        return candles
+    raise ValueError(f"unknown candle raw payload format for {market_ticker}: {payload_format}")
+
+
 def write_api_terminal_rows(
     writer: csv.DictWriter,
     collector_dir: Path,
@@ -211,6 +239,7 @@ def write_api_terminal_rows(
     actual_temp = terminal_actual_temp(terminal) if terminal.get("terminal_status") == "accepted" else None
     rows_written = 0
     for contract in terminal.get("contracts", []):
+        market_ticker = str(contract.get("market_ticker") or "")
         seen_ts: dict[int, str] = {}
         for chunk in contract.get("chunks", []):
             if chunk.get("status") not in {"ok", "ok_empty"}:
@@ -223,9 +252,7 @@ def write_api_terminal_rows(
                     continue
                 raise ValueError(f"missing raw response hash for {contract.get('market_ticker')}")
             payload = raw_payload(collector_dir, str(digest))
-            candles = payload.get("candlesticks", [])
-            if not isinstance(candles, list):
-                raise ValueError(f"candlestick payload malformed for {contract.get('market_ticker')}")
+            candles = candle_rows_from_chunk_payload(payload, chunk, market_ticker)
             if len(candles) != int(chunk.get("candle_count", -1)):
                 raise ValueError(f"candle count mismatch for {contract.get('market_ticker')}")
             for candle in candles:

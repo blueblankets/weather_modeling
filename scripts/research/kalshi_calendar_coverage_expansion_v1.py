@@ -419,6 +419,7 @@ def audit_event(event: pd.DataFrame) -> EventAudit:
                 "series_ticker": series,
                 "event_date": event_date_s,
                 "event_ticker": event_ticker,
+                "settlement_evaluable": results == ["no", "yes"],
             }
         )
     return EventAudit(
@@ -598,6 +599,16 @@ def run_audit(args: argparse.Namespace) -> None:
     coverage.to_csv(coverage_path, index=False, lineterminator="\n")
 
     bucket_detail = pd.DataFrame(decision_bucket_rows)
+    bucket_detail_path = output_dir / "decision_bucket_match_detail.parquet"
+    bucket_detail.to_parquet(bucket_detail_path, index=False, compression="zstd")
+    bucket_detail_artifact = {
+        "path": str(bucket_detail_path),
+        "rows": len(bucket_detail),
+        "bytes": bucket_detail_path.stat().st_size,
+        "sha256": sha256_file(bucket_detail_path),
+        "contains_exact_forward_delay": True,
+        "forward_policy": "first strictly later two-sided candle independently per contract; exact maximum six-contract delay retained per decision bucket",
+    }
     bucket_metric_cols = [
         "causal_6c_any_age",
         *[f"causal_6c_age_le_{limit}m" for limit in AGE_LIMITS_MIN],
@@ -619,6 +630,57 @@ def run_audit(args: argparse.Namespace) -> None:
         )
     bucket_coverage.to_csv(
         report_dir / "COVERAGE_BY_LOCAL_DECISION_BUCKET.csv",
+        index=False,
+        lineterminator="\n",
+    )
+
+    delay_bins = [-math.inf, 1, 2, 5, 10, 30, 60, math.inf]
+    delay_labels = ["<=1m", ">1-2m", ">2-5m", ">5-10m", ">10-30m", ">30-60m", ">60m"]
+    forward_rows = bucket_detail[bucket_detail["forward_max_delay_min"].notna()].copy()
+    forward_rows["delay_stratum"] = pd.cut(
+        forward_rows["forward_max_delay_min"],
+        bins=delay_bins,
+        labels=delay_labels,
+        right=True,
+        include_lowest=True,
+    )
+    strata_rows: list[dict[str, Any]] = []
+    for scope, scoped in (
+        ("all_raw_station_dates", bucket_detail),
+        ("settlement_evaluable_station_dates", bucket_detail[bucket_detail["settlement_evaluable"]]),
+    ):
+        available = scoped[scoped["forward_max_delay_min"].notna()].copy()
+        available["delay_stratum"] = pd.cut(
+            available["forward_max_delay_min"],
+            bins=delay_bins,
+            labels=delay_labels,
+            right=True,
+            include_lowest=True,
+        )
+        counts = available["delay_stratum"].value_counts(sort=False)
+        for label in delay_labels:
+            strata_rows.append(
+                {
+                    "scope": scope,
+                    "delay_stratum": label,
+                    "decision_buckets": int(counts.get(label, 0)),
+                    "scope_decision_buckets": len(scoped),
+                }
+            )
+        strata_rows.append(
+            {
+                "scope": scope,
+                "delay_stratum": "no_complete_future_six_contract_state",
+                "decision_buckets": int(scoped["forward_max_delay_min"].isna().sum()),
+                "scope_decision_buckets": len(scoped),
+            }
+        )
+    forward_strata = pd.DataFrame(strata_rows)
+    forward_strata["fraction_of_scope"] = (
+        forward_strata["decision_buckets"] / forward_strata["scope_decision_buckets"]
+    )
+    forward_strata.to_csv(
+        report_dir / "FORWARD_DELAY_STRATA.csv",
         index=False,
         lineterminator="\n",
     )
@@ -712,6 +774,8 @@ def run_audit(args: argparse.Namespace) -> None:
         },
         "forward_diagnostic": {
             "policy": "first strictly later two-sided candle independently per contract; never used as causal state",
+            "exact_delay_artifact": bucket_detail_artifact,
+            "delay_strata_csv": "reports/research/kalshi_calendar_coverage_expansion_v1/FORWARD_DELAY_STRATA.csv",
             "six_contract_available_buckets": int(coverage["forward_6c_available_buckets"].sum()),
             "delay_le_1m_buckets": int(coverage["forward_6c_delay_le_1m_buckets"].sum()),
             "delay_le_2m_buckets": int(coverage["forward_6c_delay_le_2m_buckets"].sum()),
@@ -738,6 +802,7 @@ def run_audit(args: argparse.Namespace) -> None:
         "source_zip_sha256": zip_sha,
         "source_csv_count": len(csvs),
         "normalized_partitions": normalized_series,
+        "decision_bucket_match_detail": bucket_detail_artifact,
         "total_rows": int(totals["raw_rows"]),
     }
     stable_json(report_dir / "NORMALIZED_DATASET_MANIFEST.json", manifest)

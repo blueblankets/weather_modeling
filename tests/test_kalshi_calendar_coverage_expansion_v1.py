@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from scripts.research.kalshi_calendar_coverage_expansion_v1 import (
+    _quote_match_detail,
     _quote_match_stats,
     audit_event,
     decision_times,
@@ -60,6 +61,28 @@ def test_causal_match_never_uses_later_candle_and_forward_uses_first_later():
     # First future quote is +2m; t+5 must not be substituted.
     assert stats["forward_6c_delay_le_1m_buckets"] == 0
     assert stats["forward_6c_delay_le_2m_buckets"] >= 1
+
+
+def test_exact_causal_age_and_first_forward_delay_are_retained():
+    rows = []
+    for i in range(6):
+        ticker = f"C{i}"
+        rows.extend([
+            _row(ticker, "2026-01-01 12:59:00", floor=60 + i, cap=60 + i),
+            _row(ticker, "2026-01-01 13:02:00", floor=60 + i, cap=60 + i),
+            _row(ticker, "2026-01-01 13:05:00", floor=60 + i, cap=60 + i),
+        ])
+    _, detail = _quote_match_detail(
+        _event(rows),
+        date(2026, 1, 1),
+        "KLAX",
+        [f"C{i}" for i in range(6)],
+        start=time(5, 0),
+        end=time(5, 0),
+    )
+    assert len(detail) == 1
+    assert detail[0]["causal_max_quote_age_min"] == 1.0
+    assert detail[0]["forward_max_delay_min"] == 2.0
 
 
 def test_fail_closed_on_series_station_mapping_mismatch():

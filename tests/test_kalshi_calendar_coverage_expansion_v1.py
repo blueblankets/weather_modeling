@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
 
 import pandas as pd
 import pytest
@@ -32,11 +32,15 @@ def _row(ticker, ts, *, station="KLAX", series="KXHIGHLAX", floor=None, cap=None
     }
 
 
-def test_decision_surface_is_57_local_quarter_hours():
+def test_decision_surface_is_full_local_day_and_legacy_window_is_explicit():
     values = decision_times(date(2026, 1, 1), "KLAX")
-    assert len(values) == 57
-    assert values[0].hour == 13  # 05:00 PST
-    assert values[-1].hour == 3 and values[-1].day == 2  # 19:00 PST
+    assert len(values) == 96
+    assert values[0].hour == 8  # 00:00 PST
+    assert values[-1].hour == 7 and values[-1].day == 2  # 23:45 PST
+    legacy = decision_times(date(2026, 1, 1), "KLAX", time(5, 0), time(19, 0))
+    assert len(legacy) == 57
+    assert legacy[0].hour == 13
+    assert legacy[-1].hour == 3 and legacy[-1].day == 2
 
 
 def test_causal_match_never_uses_later_candle_and_forward_uses_first_later():

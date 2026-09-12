@@ -27,9 +27,11 @@ import numpy as np
 
 
 SCHEMA_VERSION = 1
-AGE_LIMITS_MIN = (0, 1, 2, 5, 10, 30, 60)
-DECISION_START = time(5, 0)
-DECISION_END = time(19, 0)
+AGE_LIMITS_MIN = (0, 1, 2, 5, 10, 15, 30, 60)
+DECISION_START = time(0, 0)
+DECISION_END = time(23, 45)
+LEGACY_DECISION_START = time(5, 0)
+LEGACY_DECISION_END = time(19, 0)
 DECISION_STEP_MIN = 15
 
 SERIES_STATION = {
@@ -133,12 +135,17 @@ def stable_json(path: Path, obj: Any) -> None:
     path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def decision_times(local_date: date, station: str) -> list[datetime]:
+def decision_times(
+    local_date: date,
+    station: str,
+    start: time = DECISION_START,
+    end: time = DECISION_END,
+) -> list[datetime]:
     tz = ZoneInfo(STATION_TZ[station])
-    current = datetime.combine(local_date, DECISION_START, tzinfo=tz)
-    end = datetime.combine(local_date, DECISION_END, tzinfo=tz)
+    current = datetime.combine(local_date, start, tzinfo=tz)
+    end_dt = datetime.combine(local_date, end, tzinfo=tz)
     out: list[datetime] = []
-    while current <= end:
+    while current <= end_dt:
         out.append(current.astimezone(timezone.utc))
         current += timedelta(minutes=DECISION_STEP_MIN)
     return out
@@ -170,9 +177,18 @@ class EventAudit:
     definition_conflicts: list[dict[str, Any]]
     record_conflicts: list[dict[str, Any]]
     exact_duplicate_rows: int
+    bucket_rows: list[dict[str, Any]]
 
 
-def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tickers: list[str]) -> dict[str, Any]:
+def _quote_match_detail(
+    event: pd.DataFrame,
+    event_date: date,
+    station: str,
+    tickers: list[str],
+    *,
+    start: time = DECISION_START,
+    end: time = DECISION_END,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # Store sorted nanosecond timestamps rather than repeatedly filtering pandas
     # Series at each decision point.  np.searchsorted preserves the exact same
     # latest-<=t / first->t semantics in O(log n) per contract and decision.
@@ -185,7 +201,7 @@ def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tick
     result: dict[str, Any] = {f"causal_6c_age_le_{limit}m_buckets": 0 for limit in AGE_LIMITS_MIN}
     result.update(
         {
-            "decision_bucket_count": 57,
+            "decision_bucket_count": len(decision_times(event_date, station, start, end)),
             "causal_6c_any_age_buckets": 0,
             "forward_6c_available_buckets": 0,
             "forward_6c_delay_le_1m_buckets": 0,
@@ -199,11 +215,12 @@ def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tick
         }
     )
     if len(tickers) != 6:
-        return result
+        return result, []
 
     causal_max_ages: list[float] = []
     forward_max_delays: list[float] = []
-    for dt in decision_times(event_date, station):
+    bucket_rows: list[dict[str, Any]] = []
+    for dt in decision_times(event_date, station, start, end):
         ts = pd.Timestamp(dt)
         ts_ns = ts.value
         causal_ages: list[float] = []
@@ -235,6 +252,8 @@ def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tick
             for limit in AGE_LIMITS_MIN:
                 if max_age <= limit + 1e-9:
                     result[f"causal_6c_age_le_{limit}m_buckets"] += 1
+        else:
+            max_age = None
         if forward_ok:
             max_delay = max(forward_delays)
             forward_max_delays.append(max_delay)
@@ -242,6 +261,25 @@ def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tick
             for limit in (1, 2, 5, 10):
                 if max_delay <= limit + 1e-9:
                     result[f"forward_6c_delay_le_{limit}m_buckets"] += 1
+        else:
+            max_delay = None
+        local_dt = dt.astimezone(ZoneInfo(STATION_TZ[station]))
+        bucket_row = {
+            "local_time": local_dt.strftime("%H:%M"),
+            "causal_6c_any_age": int(causal_ok),
+            "causal_max_quote_age_min": max_age,
+            "forward_6c_available": int(forward_ok),
+            "forward_max_delay_min": max_delay,
+        }
+        for limit in AGE_LIMITS_MIN:
+            bucket_row[f"causal_6c_age_le_{limit}m"] = int(
+                causal_ok and max_age is not None and max_age <= limit + 1e-9
+            )
+        for limit in (1, 2, 5, 10):
+            bucket_row[f"forward_6c_delay_le_{limit}m"] = int(
+                forward_ok and max_delay is not None and max_delay <= limit + 1e-9
+            )
+        bucket_rows.append(bucket_row)
 
     if causal_max_ages:
         series = pd.Series(causal_max_ages)
@@ -251,7 +289,19 @@ def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tick
         series = pd.Series(forward_max_delays)
         result["forward_max_delay_min_median"] = round(float(series.median()), 6)
         result["forward_max_delay_min_p95"] = round(float(series.quantile(0.95)), 6)
-    return result
+    return result, bucket_rows
+
+
+def _quote_match_stats(
+    event: pd.DataFrame,
+    event_date: date,
+    station: str,
+    tickers: list[str],
+    *,
+    start: time = DECISION_START,
+    end: time = DECISION_END,
+) -> dict[str, Any]:
+    return _quote_match_detail(event, event_date, station, tickers, start=start, end=end)[0]
 
 
 def audit_event(event: pd.DataFrame) -> EventAudit:
@@ -329,7 +379,15 @@ def audit_event(event: pd.DataFrame) -> EventAudit:
 
     tickers = sorted(event["bracket_ticker"].dropna().astype(str).unique())
     event_day = date.fromisoformat(event_date_s)
-    match_stats = _quote_match_stats(event, event_day, station, tickers)
+    match_stats, bucket_rows = _quote_match_detail(event, event_day, station, tickers)
+    legacy_stats = _quote_match_stats(
+        event,
+        event_day,
+        station,
+        tickers,
+        start=LEGACY_DECISION_START,
+        end=LEGACY_DECISION_END,
+    )
     quote_present = event["yes_bid_close"].notna() & event["yes_ask_close"].notna()
     actuals = sorted({float(x) for x in event["actual_temp"].dropna().unique() if math.isfinite(float(x))})
     results = sorted(event["result"].dropna().astype(str).unique())
@@ -352,8 +410,25 @@ def audit_event(event: pd.DataFrame) -> EventAudit:
         "record_conflict_count": len(record_conflicts),
         "exact_duplicate_rows": exact_duplicate_rows,
         **match_stats,
+        **{f"legacy_05_19_{k}": v for k, v in legacy_stats.items()},
     }
-    return EventAudit(row, contract_defs, definition_conflicts, record_conflicts, exact_duplicate_rows)
+    for bucket in bucket_rows:
+        bucket.update(
+            {
+                "station": station,
+                "series_ticker": series,
+                "event_date": event_date_s,
+                "event_ticker": event_ticker,
+            }
+        )
+    return EventAudit(
+        row,
+        contract_defs,
+        definition_conflicts,
+        record_conflicts,
+        exact_duplicate_rows,
+        bucket_rows,
+    )
 
 
 def read_series(path: Path) -> pd.DataFrame:
@@ -458,6 +533,7 @@ def run_audit(args: argparse.Namespace) -> None:
             )
 
     coverage_rows: list[dict[str, Any]] = []
+    decision_bucket_rows: list[dict[str, Any]] = []
     mapping_events: list[dict[str, Any]] = []
     definition_conflicts: list[dict[str, Any]] = []
     record_conflicts: list[dict[str, Any]] = []
@@ -501,6 +577,7 @@ def run_audit(args: argparse.Namespace) -> None:
                 )
             )
             coverage_rows.append(audited.row)
+            decision_bucket_rows.extend(audited.bucket_rows)
             mapping_events.append(
                 {
                     "station": audited.row["station"],
@@ -520,6 +597,32 @@ def run_audit(args: argparse.Namespace) -> None:
     coverage_path = report_dir / "COVERAGE_BY_STATION_DATE.csv"
     coverage.to_csv(coverage_path, index=False, lineterminator="\n")
 
+    bucket_detail = pd.DataFrame(decision_bucket_rows)
+    bucket_metric_cols = [
+        "causal_6c_any_age",
+        *[f"causal_6c_age_le_{limit}m" for limit in AGE_LIMITS_MIN],
+        "forward_6c_available",
+        "forward_6c_delay_le_1m",
+        "forward_6c_delay_le_2m",
+        "forward_6c_delay_le_5m",
+        "forward_6c_delay_le_10m",
+    ]
+    bucket_coverage = (
+        bucket_detail.groupby(["station", "local_time"], sort=True)[bucket_metric_cols]
+        .agg(["count", "sum"])
+    )
+    bucket_coverage.columns = [f"{metric}_{agg}" for metric, agg in bucket_coverage.columns]
+    bucket_coverage = bucket_coverage.reset_index()
+    for metric in bucket_metric_cols:
+        bucket_coverage[f"{metric}_fraction"] = (
+            bucket_coverage[f"{metric}_sum"] / bucket_coverage[f"{metric}_count"]
+        )
+    bucket_coverage.to_csv(
+        report_dir / "COVERAGE_BY_LOCAL_DECISION_BUCKET.csv",
+        index=False,
+        lineterminator="\n",
+    )
+
     station_summary: dict[str, Any] = {}
     for station, group in coverage.groupby("station", sort=True):
         station_summary[station] = {
@@ -533,6 +636,12 @@ def run_audit(args: argparse.Namespace) -> None:
 
     age_totals = {
         f"causal_6c_age_le_{limit}m_buckets": int(coverage[f"causal_6c_age_le_{limit}m_buckets"].sum())
+        for limit in AGE_LIMITS_MIN
+    }
+    legacy_age_totals = {
+        f"causal_6c_age_le_{limit}m_buckets": int(
+            coverage[f"legacy_05_19_causal_6c_age_le_{limit}m_buckets"].sum()
+        )
         for limit in AGE_LIMITS_MIN
     }
     cloud_inventory = inventory_cloud_market_artifacts(Path(args.cloud_root).resolve())
@@ -596,6 +705,11 @@ def run_audit(args: argparse.Namespace) -> None:
         "record_conflicts": record_conflicts,
         "definition_conflicts": definition_conflicts,
         "causal_decision_bucket_totals": age_totals,
+        "decision_surface": {
+            "primary": "all 96 quarter-hour buckets from 00:00 through 23:45 local event date; diagnostic coverage grid only, not a production decision-time assumption",
+            "legacy_comparison": "57 quarter-hour buckets from 05:00 through 19:00 local, retained only to reproduce prior feasibility accounting",
+            "legacy_05_19_causal_decision_bucket_totals": legacy_age_totals,
+        },
         "forward_diagnostic": {
             "policy": "first strictly later two-sided candle independently per contract; never used as causal state",
             "six_contract_available_buckets": int(coverage["forward_6c_available_buckets"].sum()),
@@ -619,6 +733,7 @@ def run_audit(args: argparse.Namespace) -> None:
             "ambiguous_contract_definition": "record_conflict_and_exclude_from_six_contract_complete",
             "causal_match": "latest two-sided quote with timestamp <= decision time independently per contract",
             "forward_diagnostic": "first two-sided quote with timestamp > decision time independently per contract",
+            "decision_surface": "00:00-23:45 local event day in 15-minute buckets; 05:00-19:00 retained only as a labeled legacy comparison",
         },
         "source_zip_sha256": zip_sha,
         "source_csv_count": len(csvs),

@@ -177,6 +177,24 @@ def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(
     assert result["all_metadata_consistent"] is True
     assert result["all_candle_identities_unique"] is True
     assert result["all_candle_timestamps_within_request_and_close"] is True
+    assert result["independently_recovered_any_candle_station_dates"] == 1
+    assert result["independently_usable_station_dates"] == 1
+
+    # Authentic recovery remains accepted when one contract has a genuine empty
+    # stream, but it is no longer counted as a strict six-contract candle surface.
+    first_ticker = stored[0]["market_ticker"]
+    empty_receipt = _store(tmp_path, {"ticker": first_ticker, "candlesticks": []})
+    stored[0].update(empty_receipt)
+    stored[0]["status"] = "ok_empty"
+    stored[0]["candle_count"] = 0
+    stored[0]["first_end_period_ts"] = None
+    stored[0]["last_end_period_ts"] = None
+    terminal["terminal_status"] = "accepted_with_empty_candles"
+    terminal["total_candles"] = 5
+    partial, _ = audit_terminals(target, {("KXHIGHNY", "2024-01-01", event): terminal}, tmp_path)
+    assert partial["independently_validated_accepted_events"] == 1
+    assert partial["independently_recovered_any_candle_station_dates"] == 1
+    assert partial["independently_usable_station_dates"] == 0
 
     stored[0]["endpoint"] = "/historical/markets/WRONG/candlesticks"
     bad_route, _ = audit_terminals(target, {("KXHIGHNY", "2024-01-01", event): terminal}, tmp_path)
@@ -460,9 +478,18 @@ def test_latest_ledger_reports_conflicting_duplicate_terminal_keys(tmp_path):
 def test_recovery_manifest_binding_reconciles_usable_date_sets(tmp_path):
     coverage = tmp_path / "COVERAGE_BY_STATION_DATE.csv"
     with coverage.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["station", "event_date", "usable_recovered_station_date"], lineterminator="\n")
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["station", "event_date", "usable_recovered_station_date", "strict_synchronized_quote_surface_station_date"],
+            lineterminator="\n",
+        )
         writer.writeheader()
-        writer.writerow({"station": "KNYC", "event_date": "2024-01-01", "usable_recovered_station_date": True})
+        writer.writerow({
+            "station": "KNYC",
+            "event_date": "2024-01-01",
+            "usable_recovered_station_date": True,
+            "strict_synchronized_quote_surface_station_date": True,
+        })
     coverage_hash = hashlib.sha256(coverage.read_bytes()).hexdigest()
     manifest_path = tmp_path / "RECOVERY_MANIFEST.json"
     manifest = {
@@ -471,6 +498,8 @@ def test_recovery_manifest_binding_reconciles_usable_date_sets(tmp_path):
         "terminal_ledger_sha256": "ledger-sha",
         "usable_recovered_station_dates": 1,
         "usable_independent_calendar_dates": 1,
+        "strict_synchronized_quote_surface_station_dates": 1,
+        "strict_synchronized_quote_surface_calendar_dates": 1,
         "coverage_csv": str(coverage),
         "coverage_csv_sha256": coverage_hash,
     }
@@ -481,6 +510,8 @@ def test_recovery_manifest_binding_reconciles_usable_date_sets(tmp_path):
     terminal_audit = {
         "independently_usable_station_date_keys": ["KNYC|2024-01-01"],
         "independently_usable_calendar_date_values": ["2024-01-01"],
+        "independently_synchronized_quote_surface_station_date_keys": ["KNYC|2024-01-01"],
+        "independently_synchronized_quote_surface_calendar_date_values": ["2024-01-01"],
     }
     accepted_2026 = {"earliest_event_date": "2026-01-01"}
     result = audit_recovery_manifest_binding(

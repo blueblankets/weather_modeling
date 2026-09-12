@@ -376,8 +376,14 @@ def audit_terminals(
     accepted_events = 0
     accepted_station_dates: set[tuple[str, str]] = set()
     accepted_dates: set[str] = set()
+    recovered_any_candle_station_dates: set[tuple[str, str]] = set()
+    recovered_any_candle_dates: set[str] = set()
     usable_station_dates: set[tuple[str, str]] = set()
     usable_dates: set[str] = set()
+    synchronized_candle_surface_station_dates: set[tuple[str, str]] = set()
+    synchronized_candle_surface_dates: set[str] = set()
+    synchronized_quote_surface_station_dates: set[tuple[str, str]] = set()
+    synchronized_quote_surface_dates: set[str] = set()
     market_count = 0
     candle_keys: dict[tuple[str, str, str, int], str] = {}
 
@@ -470,6 +476,9 @@ def audit_terminals(
             event_valid = False
             metadata_failures.append({"event_ticker": key[2], "error": f"settlement ladder is not one-yes/five-no: {dict(Counter(results))}"})
         local_total = 0
+        event_nonempty_market_count = 0
+        event_timestamp_sets: list[set[int]] = []
+        event_two_sided_quote_timestamp_sets: list[set[int]] = []
         for market in stored_markets:
             market_count += 1
             raw_market = raw_market_by_ticker.get(str(market.get("market_ticker") or ""))
@@ -519,6 +528,7 @@ def audit_terminals(
                 continue
             if candles:
                 nonempty_candle_markets += 1
+                event_nonempty_market_count += 1
             else:
                 empty_candle_markets += 1
             if int(market.get("candle_count", -1)) != len(candles):
@@ -597,6 +607,7 @@ def audit_terminals(
                     "stored_period_interval_minutes": market.get("period_interval_minutes"),
                 })
             seen_local: dict[int, str] = {}
+            two_sided_quote_timestamps: set[int] = set()
             for candle in candles:
                 ts = int(candle["end_period_ts"])
                 digest = canonical_payload_hash(candle)
@@ -630,6 +641,8 @@ def audit_terminals(
                 ask_close = (candle.get("yes_ask") or {}).get("close") if isinstance(candle, dict) else None
                 if bid_close is None or ask_close is None:
                     quote_close_missing_rows += 1
+                else:
+                    two_sided_quote_timestamps.add(ts)
                 trade_close = (candle.get("price") or {}).get("close") if isinstance(candle, dict) else None
                 if trade_close is None:
                     trade_close_missing_rows += 1
@@ -637,6 +650,8 @@ def audit_terminals(
                 if volume == Decimal(0):
                     zero_volume_rows += 1
             ordered_ts = sorted(seen_local)
+            event_timestamp_sets.append(set(ordered_ts))
+            event_two_sided_quote_timestamp_sets.append(two_sided_quote_timestamps)
             for left, right in zip(ordered_ts, ordered_ts[1:]):
                 gap = right - left
                 max_inter_candle_gap_seconds = max(max_inter_candle_gap_seconds, gap)
@@ -658,8 +673,21 @@ def audit_terminals(
             accepted_station_dates.add((target["station"], target["event_date"]))
             accepted_dates.add(target["event_date"])
             if local_total > 0:
+                recovered_any_candle_station_dates.add((target["station"], target["event_date"]))
+                recovered_any_candle_dates.add(target["event_date"])
+            if len(stored_markets) == 6 and event_nonempty_market_count == 6:
                 usable_station_dates.add((target["station"], target["event_date"]))
                 usable_dates.add(target["event_date"])
+                if len(event_timestamp_sets) == 6 and set.intersection(*event_timestamp_sets):
+                    synchronized_candle_surface_station_dates.add((target["station"], target["event_date"]))
+                    synchronized_candle_surface_dates.add(target["event_date"])
+                if (
+                    len(event_two_sided_quote_timestamp_sets) == 6
+                    and all(event_two_sided_quote_timestamp_sets)
+                    and set.intersection(*event_two_sided_quote_timestamp_sets)
+                ):
+                    synchronized_quote_surface_station_dates.add((target["station"], target["event_date"]))
+                    synchronized_quote_surface_dates.add(target["event_date"])
 
     out = {
         "expected_event_targets": len(targets),
@@ -673,10 +701,20 @@ def audit_terminals(
         "independently_validated_accepted_events": accepted_events,
         "independently_validated_station_dates": len(accepted_station_dates),
         "independently_validated_calendar_dates": len(accepted_dates),
+        "independently_recovered_any_candle_station_dates": len(recovered_any_candle_station_dates),
+        "independently_recovered_any_candle_calendar_dates": len(recovered_any_candle_dates),
         "independently_usable_station_dates": len(usable_station_dates),
         "independently_usable_calendar_dates": len(usable_dates),
         "independently_usable_station_date_keys": [f"{station}|{day}" for station, day in sorted(usable_station_dates)],
         "independently_usable_calendar_date_values": sorted(usable_dates),
+        "independently_synchronized_candle_surface_station_dates": len(synchronized_candle_surface_station_dates),
+        "independently_synchronized_candle_surface_calendar_dates": len(synchronized_candle_surface_dates),
+        "independently_synchronized_quote_surface_station_dates": len(synchronized_quote_surface_station_dates),
+        "independently_synchronized_quote_surface_calendar_dates": len(synchronized_quote_surface_dates),
+        "independently_synchronized_quote_surface_station_date_keys": [
+            f"{station}|{day}" for station, day in sorted(synchronized_quote_surface_station_dates)
+        ],
+        "independently_synchronized_quote_surface_calendar_date_values": sorted(synchronized_quote_surface_dates),
         "market_responses_checked": market_count,
         "candles_checked": candle_count,
         "cadence_missingness": {
@@ -688,6 +726,8 @@ def audit_terminals(
             "rows_missing_bid_or_ask_close": quote_close_missing_rows,
             "rows_missing_trade_close": trade_close_missing_rows,
             "zero_volume_rows": zero_volume_rows,
+            "strict_usable_definition": "station-date has at least one independently valid six-contract event for which all six contract candle responses are nonempty",
+            "synchronized_quote_surface_definition": "station-date has at least one independently valid six-contract event with a common end_period_ts where all six contracts have both yes_bid.close and yes_ask.close",
         },
         "unique_raw_object_hashes_checked": len(raw_objects_checked),
         "raw_hash_failure_count": len(raw_hash_failures),
@@ -1198,11 +1238,19 @@ def audit_recovery_manifest_binding(
     row_count_matches = declared_rows == expected_rows == actual_rows
     terminal_station_dates = set(terminal_audit.get("independently_usable_station_date_keys") or [])
     terminal_calendar_dates = set(terminal_audit.get("independently_usable_calendar_date_values") or [])
+    terminal_sync_quote_station_dates = set(terminal_audit.get("independently_synchronized_quote_surface_station_date_keys") or [])
+    terminal_sync_quote_calendar_dates = set(terminal_audit.get("independently_synchronized_quote_surface_calendar_date_values") or [])
     declared_usable_station_dates = int(manifest.get("usable_recovered_station_dates", -1))
     declared_usable_calendar_dates = int(manifest.get("usable_independent_calendar_dates", -1))
     declared_usable_counts_match = (
         declared_usable_station_dates == len(terminal_station_dates)
         and declared_usable_calendar_dates == len(terminal_calendar_dates)
+    )
+    declared_sync_quote_station_dates = int(manifest.get("strict_synchronized_quote_surface_station_dates", -1))
+    declared_sync_quote_calendar_dates = int(manifest.get("strict_synchronized_quote_surface_calendar_dates", -1))
+    declared_sync_quote_counts_match = (
+        declared_sync_quote_station_dates == len(terminal_sync_quote_station_dates)
+        and declared_sync_quote_calendar_dates == len(terminal_sync_quote_calendar_dates)
     )
     coverage_path = Path(str(manifest.get("coverage_csv") or ""))
     if not coverage_path.is_absolute():
@@ -1213,6 +1261,8 @@ def audit_recovery_manifest_binding(
     )
     coverage_station_dates: set[str] = set()
     coverage_calendar_dates: set[str] = set()
+    coverage_sync_quote_station_dates: set[str] = set()
+    coverage_sync_quote_calendar_dates: set[str] = set()
     if coverage_hash_matches:
         with coverage_path.open("r", encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
@@ -1222,10 +1272,21 @@ def audit_recovery_manifest_binding(
                     if station and day:
                         coverage_station_dates.add(f"{station}|{day}")
                         coverage_calendar_dates.add(day)
+                if str(row.get("strict_synchronized_quote_surface_station_date") or "").lower() == "true":
+                    station = str(row.get("station") or "")
+                    day = str(row.get("event_date") or "")
+                    if station and day:
+                        coverage_sync_quote_station_dates.add(f"{station}|{day}")
+                        coverage_sync_quote_calendar_dates.add(day)
     coverage_sets_match_terminal = (
         coverage_hash_matches
         and coverage_station_dates == terminal_station_dates
         and coverage_calendar_dates == terminal_calendar_dates
+    )
+    coverage_sync_quote_sets_match_terminal = (
+        coverage_hash_matches
+        and coverage_sync_quote_station_dates == terminal_sync_quote_station_dates
+        and coverage_sync_quote_calendar_dates == terminal_sync_quote_calendar_dates
     )
     accepted_2026_earliest = str(accepted_2026_reference.get("earliest_event_date") or "")
     recovered_dates_strictly_pre2026 = all(day < "2026-01-01" for day in terminal_calendar_dates)
@@ -1249,9 +1310,15 @@ def audit_recovery_manifest_binding(
         "declared_usable_calendar_dates": declared_usable_calendar_dates,
         "independent_usable_calendar_dates": len(terminal_calendar_dates),
         "declared_usable_counts_match_independent_terminal_sets": declared_usable_counts_match,
+        "declared_synchronized_quote_station_dates": declared_sync_quote_station_dates,
+        "independent_synchronized_quote_station_dates": len(terminal_sync_quote_station_dates),
+        "declared_synchronized_quote_calendar_dates": declared_sync_quote_calendar_dates,
+        "independent_synchronized_quote_calendar_dates": len(terminal_sync_quote_calendar_dates),
+        "declared_synchronized_quote_counts_match_independent_terminal_sets": declared_sync_quote_counts_match,
         "coverage_csv_path": str(coverage_path),
         "coverage_csv_hash_matches_manifest": coverage_hash_matches,
         "coverage_usable_sets_match_independent_terminal_sets": coverage_sets_match_terminal,
+        "coverage_synchronized_quote_sets_match_independent_terminal_sets": coverage_sync_quote_sets_match_terminal,
         "recovered_dates_strictly_pre2026": recovered_dates_strictly_pre2026,
         "accepted_2026_earliest_event_date": accepted_2026_earliest,
         "new_recovered_dates_disjoint_from_accepted_2026": disjoint_from_accepted_2026,
@@ -1265,6 +1332,8 @@ def audit_recovery_manifest_binding(
             and not partition_failures
             and declared_usable_counts_match
             and coverage_sets_match_terminal
+            and declared_sync_quote_counts_match
+            and coverage_sync_quote_sets_match_terminal
             and disjoint_from_accepted_2026
         ),
     }
@@ -1434,6 +1503,10 @@ def render_report(
 ) -> None:
     usable_dates = int(recovery_manifest.get("usable_independent_calendar_dates") or 0)
     usable_station_dates = int(recovery_manifest.get("usable_recovered_station_dates") or 0)
+    any_candle_dates = int(recovery_manifest.get("any_candle_recovered_calendar_dates") or 0)
+    any_candle_station_dates = int(recovery_manifest.get("any_candle_recovered_station_dates") or 0)
+    synchronized_quote_dates = int(recovery_manifest.get("strict_synchronized_quote_surface_calendar_dates") or 0)
+    synchronized_quote_station_dates = int(recovery_manifest.get("strict_synchronized_quote_surface_station_dates") or 0)
     rows = int(recovery_manifest.get("normalized_rows") or 0)
     raw_bytes = int(source_inventory.get("primary_recovery", {}).get("raw_root", {}).get("total_bytes") or 0)
     final_pass = all([
@@ -1469,7 +1542,7 @@ Authentic pre-2026 Kalshi weather candles **are recoverable directly from Kalshi
 
 For 2024-01-01 through 2025-12-31 the frozen expected calendar contains **{calendar_info['pre2026_event_targets']:,} events**, **{calendar_info['pre2026_event_station_dates']:,} station-dates**, and **{calendar_info['pre2026_event_calendar_dates']:,} independent calendar dates with at least one weather event**. Historical naming changes are preserved: current series can enumerate legacy event prefixes such as `HIGHAUS`, `HIGHCHI`, `HIGHMIA`, and `HIGHNY`; old tickers are never regenerated from the current series name.
 
-The completed normalized recovery contains **{rows:,} one-minute candle rows**, **{usable_station_dates:,} usable recovered station-dates**, and **{usable_dates:,} new independent pre-2026 calendar dates**. The local raw evidence store occupies **{raw_bytes:,} bytes** and every accepted object is bound to exact request identity, acquisition metadata, byte count, and SHA-256.
+The completed normalized recovery contains **{rows:,} one-minute candle rows**. Recovery coverage is reported at multiple strengths rather than conflated: **{any_candle_station_dates:,} station-dates / {any_candle_dates:,} calendar dates** have at least some validated candle evidence; **{usable_station_dates:,} station-dates / {usable_dates:,} calendar dates** have at least one event with all six official contract candle streams nonempty and are the primary **recovery-usable** count; and **{synchronized_quote_station_dates:,} station-dates / {synchronized_quote_dates:,} calendar dates** satisfy the stronger condition of at least one common `end_period_ts` where all six contracts have two-sided close quotes. The local raw evidence store occupies **{raw_bytes:,} bytes** and every accepted object is bound to exact request identity, acquisition metadata, byte count, and SHA-256.
 
 ## Provenance and independent validation
 
@@ -1491,7 +1564,7 @@ The accepted 2026 identity audit provides a useful duplicate/missingness contras
 
 The normalization is not trusted merely because its headers match. The independent auditor re-derived **{normalized_binding.get('expected_rows_from_raw', 0):,} normalized rows field-by-field from hash-bound raw market/candle responses** and compared them in order to the materialized partitions. Field mismatch rows: **{normalized_binding.get('field_mismatch_rows', 0):,}**; missing/extra rows: **{normalized_binding.get('missing_actual_rows', 0):,}/{normalized_binding.get('extra_actual_rows', 0):,}**. The recovery manifest's row totals, partition hashes/byte counts, and final ledger SHA binding are **{'PASS' if recovery_manifest_binding.get('pass') else 'FAIL'}**.
 
-The reported **{usable_dates:,} new independent calendar dates** are also re-derived rather than trusted from the manifest: the coverage CSV's usable station/date set must exactly match independently validated terminal data, the usable counts must match, and every recovered date must be strictly pre-2026 and therefore disjoint from the accepted 2026 archive.
+The reported **{usable_dates:,} new independent recovery-usable calendar dates** are also re-derived rather than trusted from the manifest: the coverage CSV's all-six-stream station/date set must exactly match independently validated terminal data, the usable counts must match, and every recovered date must be strictly pre-2026 and therefore disjoint from the accepted 2026 archive. The stronger synchronized two-sided quote-surface count is separately re-derived and bound as well, so partial or asynchronous six-contract histories are never silently promoted to synchronized surfaces.
 
 ## Completeness and conflicts
 

@@ -269,6 +269,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 "event_tickers": [],
                 "market_count": 0,
                 "nonempty_market_count": 0,
+                "full_six_contract_surface_event_count": 0,
+                "synchronized_six_contract_candle_event_count": 0,
+                "synchronized_six_contract_two_sided_quote_event_count": 0,
                 "candle_rows": 0,
                 "first_candle_ts_utc": "",
                 "last_candle_ts_utc": "",
@@ -289,6 +292,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 resolve_raw_path(market_enumeration, raw_root)
             except ValueError:
                 cov["all_raw_hashes_verified"] = False
+            event_nonempty_market_count = 0
+            event_timestamp_sets: list[set[int]] = []
+            event_two_sided_quote_timestamp_sets: list[set[int]] = []
             for market in markets:
                 try:
                     payload = read_payload(market, raw_root)
@@ -300,10 +306,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     raise ValueError(f"malformed candle payload for {market.get('market_ticker')}")
                 if candles:
                     cov["nonempty_market_count"] += 1
+                    event_nonempty_market_count += 1
+                event_timestamps: set[int] = set()
+                event_two_sided_quotes: set[int] = set()
                 seen: dict[int, str] = {}
                 close_ts = market.get("market_close_ts")
                 for candle in candles:
                     ts = int(candle["end_period_ts"])
+                    event_timestamps.add(ts)
+                    if ohlc_value(candle.get("yes_bid") or {}, "close") and ohlc_value(candle.get("yes_ask") or {}, "close"):
+                        event_two_sided_quotes.add(ts)
                     digest = hashlib.sha256(json.dumps(candle, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
                     previous = seen.get(ts)
                     if previous is not None:
@@ -325,8 +337,20 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                         cov["first_candle_ts_utc"] = stamp
                     if not cov["last_candle_ts_utc"] or stamp > cov["last_candle_ts_utc"]:
                         cov["last_candle_ts_utc"] = stamp
+                event_timestamp_sets.append(event_timestamps)
+                event_two_sided_quote_timestamp_sets.append(event_two_sided_quotes)
                 series_stats[series]["markets"] += 1
                 series_stats[series]["rows"] += len(candles)
+            if len(markets) == 6 and event_nonempty_market_count == 6:
+                cov["full_six_contract_surface_event_count"] += 1
+                if len(event_timestamp_sets) == 6 and set.intersection(*event_timestamp_sets):
+                    cov["synchronized_six_contract_candle_event_count"] += 1
+                if (
+                    len(event_two_sided_quote_timestamp_sets) == 6
+                    and all(event_two_sided_quote_timestamp_sets)
+                    and set.intersection(*event_two_sided_quote_timestamp_sets)
+                ):
+                    cov["synchronized_six_contract_two_sided_quote_event_count"] += 1
     finally:
         for handle in handles.values():
             handle.close()
@@ -339,10 +363,28 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         value["actual_temp_values"] = "|".join(temps)
         value["has_six_contract_event"] = value["market_count"] >= 6 and value["market_count"] % 6 == 0
         value["has_any_candles"] = value["candle_rows"] > 0
+        value["has_full_six_contract_candle_surface"] = value["full_six_contract_surface_event_count"] > 0
+        value["has_synchronized_six_contract_candle_surface"] = value["synchronized_six_contract_candle_event_count"] > 0
+        value["has_synchronized_six_contract_two_sided_quote_surface"] = value["synchronized_six_contract_two_sided_quote_event_count"] > 0
+        value["all_event_variants_have_full_six_contract_candle_surface"] = (
+            value["event_count"] > 0 and value["full_six_contract_surface_event_count"] == value["event_count"]
+        )
         value["settlement_resolved_for_all_events"] = value["settlement_yes_count"] == value["event_count"]
-        value["usable_recovered_station_date"] = bool(
+        value["recovered_station_date_with_any_candles"] = bool(
             value["has_six_contract_event"]
             and value["has_any_candles"]
+            and value["all_raw_hashes_verified"]
+            and value["timestamp_post_close_violations"] == 0
+        )
+        value["usable_recovered_station_date"] = bool(
+            value["has_six_contract_event"]
+            and value["has_full_six_contract_candle_surface"]
+            and value["all_raw_hashes_verified"]
+            and value["timestamp_post_close_violations"] == 0
+        )
+        value["strict_synchronized_quote_surface_station_date"] = bool(
+            value["has_six_contract_event"]
+            and value["has_synchronized_six_contract_two_sided_quote_surface"]
             and value["all_raw_hashes_verified"]
             and value["timestamp_post_close_violations"] == 0
         )
@@ -371,8 +413,14 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "sha256": sha256_file(path),
         })
 
+    recovered_station_dates = len(coverage_rows)
+    recovered_calendar_dates = len({r["event_date"] for r in coverage_rows})
+    any_candle_station_dates = sum(bool(r["recovered_station_date_with_any_candles"]) for r in coverage_rows)
+    any_candle_calendar_dates = len({r["event_date"] for r in coverage_rows if r["recovered_station_date_with_any_candles"]})
     usable_station_dates = sum(bool(r["usable_recovered_station_date"]) for r in coverage_rows)
     unique_dates = len({r["event_date"] for r in coverage_rows if r["usable_recovered_station_date"]})
+    synchronized_quote_station_dates = sum(bool(r["strict_synchronized_quote_surface_station_date"]) for r in coverage_rows)
+    synchronized_quote_calendar_dates = len({r["event_date"] for r in coverage_rows if r["strict_synchronized_quote_surface_station_date"]})
     collection_manifest_path = raw_root / "RECOVERY_MANIFEST.json"
     collection_manifest_summary: dict[str, Any] | None = None
     if collection_manifest_path.is_file():
@@ -410,8 +458,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "normalized_rows": row_count,
         "normalized_partitions": partitions,
         "coverage_station_dates": len(coverage_rows),
+        "validated_recovered_station_dates": recovered_station_dates,
+        "validated_recovered_calendar_dates": recovered_calendar_dates,
+        "any_candle_recovered_station_dates": any_candle_station_dates,
+        "any_candle_recovered_calendar_dates": any_candle_calendar_dates,
         "usable_recovered_station_dates": usable_station_dates,
         "usable_independent_calendar_dates": unique_dates,
+        "strict_synchronized_quote_surface_station_dates": synchronized_quote_station_dates,
+        "strict_synchronized_quote_surface_calendar_dates": synchronized_quote_calendar_dates,
+        "usable_definition": "station-date has at least one accepted six-contract event for which all six official one-minute candle streams are nonempty",
+        "strict_synchronized_quote_surface_definition": "station-date has at least one accepted six-contract event with a common end_period_ts at which all six contracts have both yes_bid.close and yes_ask.close",
         "actual_temp_status_counts": dict(sorted(temp_status_counts.items())),
         "duplicate_audit": {
             "exact_duplicate_rows_within_response": exact_duplicate_rows,

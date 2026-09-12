@@ -210,6 +210,8 @@ def request_raw_json(
     timeout: float,
     retries: int,
 ) -> RawResponse:
+    if retries <= 0:
+        raise ValueError("retries must be positive")
     params = dict(params or {})
     last_status: int | None = None
     last_error = ""
@@ -354,7 +356,12 @@ def paginate_events(
             raise ValueError(f"malformed events page for {series}: events must be a list")
         page_receipt["event_count"] = len(rows) if isinstance(rows, list) else None
         pages.append(page_receipt)
-        page_fingerprint = sha256_bytes(response.content or b"")
+        # Fingerprint the event rows rather than the entire response so that a
+        # backend returning the same page under a different cursor is still
+        # detected.  The cursor itself is pagination metadata, not page data.
+        page_fingerprint = sha256_bytes(
+            json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()
+        )
         if page_fingerprint in seen_page_fingerprints:
             raise ValueError(f"duplicate events page payload detected for {series}: {page_fingerprint}")
         seen_page_fingerprints.add(page_fingerprint)
@@ -586,8 +593,13 @@ def validate_candle_payload(payload: Any, start_ts: int, end_ts: int) -> tuple[i
             raise ValueError(f"candle end timestamp outside request window: {ts} not in [{start_ts}, {end_ts}]")
         digest = hashlib.sha256(json.dumps(candle, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         previous = seen.get(ts)
-        if previous is not None and previous != digest:
-            raise ValueError(f"conflicting duplicate candle at {ts}")
+        if previous is not None:
+            if previous != digest:
+                raise ValueError(f"conflicting duplicate candle at {ts}")
+            # One market can have at most one candle for a given period end.
+            # Preserve the raw object for forensics, but do not accept a
+            # duplicated bar as a valid normalized source page.
+            raise ValueError(f"exact duplicate candle at {ts}")
         seen[ts] = digest
     timestamps = sorted(seen)
     return len(candles), (timestamps[0] if timestamps else None), (timestamps[-1] if timestamps else None)
@@ -721,14 +733,58 @@ def terminal_is_verified(value: dict[str, Any]) -> bool:
     enumeration = value.get("market_enumeration") or {}
     if not verify_raw_reference(enumeration):
         return False
-    for market in value.get("markets", []):
+    try:
+        enumeration_payload = load_payload_from_receipt(enumeration)
+    except (ValueError, OSError, json.JSONDecodeError):
+        return False
+    if not isinstance(enumeration_payload, dict) or not isinstance(enumeration_payload.get("markets"), list):
+        return False
+    enumerated_markets = enumeration_payload["markets"]
+    if int(enumeration.get("market_count", -1)) != len(enumerated_markets):
+        return False
+    stored_markets = list(value.get("markets") or [])
+    if int(value.get("market_count", -1)) != len(enumerated_markets):
+        return False
+    if value.get("terminal_status") == "genuine_no_markets":
+        return len(enumerated_markets) == 0 and len(stored_markets) == 0
+    if len(stored_markets) != len(enumerated_markets):
+        return False
+    expected_tickers = {str(m.get("ticker") or "") for m in enumerated_markets}
+    stored_tickers = {str(m.get("market_ticker") or "") for m in stored_markets}
+    if not expected_tickers or expected_tickers != stored_tickers:
+        return False
+    total_candles = 0
+    for market in stored_markets:
+        if market.get("status") not in {"ok", "ok_empty"}:
+            return False
         if not verify_raw_reference(market):
             return False
         try:
             payload = load_payload_from_receipt(market)
-            validate_candle_payload(payload, int(market["start_ts"]), int(market["end_ts"]))
+            count, first_ts, last_ts = validate_candle_payload(
+                payload,
+                int(market["start_ts"]),
+                int(market["end_ts"]),
+            )
         except (ValueError, OSError, json.JSONDecodeError):
             return False
+        if count != int(market.get("candle_count", -1)):
+            return False
+        if first_ts != market.get("first_end_period_ts"):
+            return False
+        if last_ts != market.get("last_end_period_ts"):
+            return False
+        close_ts = market.get("market_close_ts")
+        if close_ts is None or (last_ts is not None and last_ts > int(close_ts)):
+            return False
+        total_candles += count
+    if total_candles != int(value.get("total_candles", -1)):
+        return False
+    expected_status = "accepted_with_empty_candles" if any(
+        int(m.get("candle_count", 0)) == 0 for m in stored_markets
+    ) else "accepted"
+    if value.get("terminal_status") != expected_status:
+        return False
     return True
 
 
@@ -911,21 +967,57 @@ def run_backfill(
             )
         return row, result
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [pool.submit(_one, row) for row in rows]
-        for index, future in enumerate(concurrent.futures.as_completed(futures), 1):
-            row, result = future.result()
-            status = str(result.get("terminal_status") or "unknown")
-            status_counts[status] = status_counts.get(status, 0) + 1
-            if status in {"accepted", "accepted_with_empty_candles", "genuine_no_markets"}:
-                completed += 1
-            total_candles += int(result.get("total_candles") or 0)
-            if index % 25 == 0 or status not in {"accepted", "accepted_with_empty_candles", "genuine_no_markets"}:
-                print(
-                    f"progress={index}/{len(rows)} {row['event_date']} {row['series_ticker']} {row['event_ticker']} "
-                    f"-> {status} candles={result.get('total_candles', 0)}",
-                    flush=True,
-                )
+    # Keep only a bounded amount of work queued.  This matters for an operator
+    # interruption: Ctrl-C should leave at most a small number of in-flight
+    # events, not thousands of already-submitted tasks that the executor then
+    # waits to drain.  Completed terminal events remain append-only/resumable.
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
+    pending: dict[concurrent.futures.Future[tuple[dict[str, str], dict[str, Any]]], dict[str, str]] = {}
+    row_iter = iter(rows)
+    max_inflight = max(workers, workers * 2)
+
+    def _fill() -> None:
+        while len(pending) < max_inflight:
+            try:
+                row = next(row_iter)
+            except StopIteration:
+                break
+            pending[pool.submit(_one, row)] = row
+
+    interrupted = False
+    try:
+        _fill()
+        index = 0
+        while pending:
+            done, _ = concurrent.futures.wait(
+                pending,
+                return_when=concurrent.futures.FIRST_COMPLETED,
+            )
+            for future in done:
+                pending.pop(future, None)
+                row, result = future.result()
+                index += 1
+                status = str(result.get("terminal_status") or "unknown")
+                status_counts[status] = status_counts.get(status, 0) + 1
+                if status in {"accepted", "accepted_with_empty_candles", "genuine_no_markets"}:
+                    completed += 1
+                total_candles += int(result.get("total_candles") or 0)
+                if index % 25 == 0 or status not in {"accepted", "accepted_with_empty_candles", "genuine_no_markets"}:
+                    print(
+                        f"progress={index}/{len(rows)} {row['event_date']} {row['series_ticker']} {row['event_ticker']} "
+                        f"-> {status} candles={result.get('total_candles', 0)}",
+                        flush=True,
+                    )
+            _fill()
+    except KeyboardInterrupt:
+        interrupted = True
+        for future in pending:
+            future.cancel()
+        raise
+    finally:
+        # On interruption, cancel queued work and wait only for the bounded set
+        # of already-running event tasks to finish their current safe writes.
+        pool.shutdown(wait=True, cancel_futures=interrupted)
     manifest = {
         "schema_version": SCHEMA_VERSION,
         "run_completed_at_utc": utc_now(),

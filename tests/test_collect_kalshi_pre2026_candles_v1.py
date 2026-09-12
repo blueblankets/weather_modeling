@@ -10,6 +10,7 @@ from scripts.research.collect_kalshi_pre2026_candles_v1 import (
     append_jsonl,
     canonical_candle_endpoint,
     canonical_market_endpoint,
+    collect_event,
     collect_market_day,
     cutoff_date_from_payload,
     fetch_event_markets,
@@ -101,6 +102,12 @@ def test_conflicting_duplicate_candle_page_fails_closed():
         validate_candle_payload(payload, 100, 160)
 
 
+def test_exact_duplicate_candle_page_fails_closed():
+    candle = {"end_period_ts": 100, "price": {"close": "0.20"}}
+    with pytest.raises(ValueError, match="exact duplicate"):
+        validate_candle_payload({"candlesticks": [candle, dict(candle)]}, 100, 160)
+
+
 def test_malformed_candle_response_fails_closed():
     with pytest.raises(ValueError, match="malformed"):
         validate_candle_payload({"not_candles": []}, 0, 60)
@@ -174,6 +181,78 @@ def test_retry_after_429_reuses_clean_endpoint_not_previous_response_url(monkeyp
     assert session.calls[1][1] == {"limit": 100}
 
 
+def test_request_rejects_nonpositive_retries():
+    with pytest.raises(ValueError, match="retries must be positive"):
+        request_raw_json(
+            _RetrySession(),
+            "/events",
+            {},
+            limiter=RateLimiter(1000000),
+            timeout=1,
+            retries=0,
+        )
+
+
+def test_nontransient_http_does_not_retry():
+    class _One404:
+        def __init__(self):
+            self.calls = 0
+
+        def get(self, url, params=None, timeout=None):
+            self.calls += 1
+            return _Response(404, url, b'{"msg":"missing"}')
+
+    session = _One404()
+    result = request_raw_json(
+        session,
+        "/events",
+        {},
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=5,
+    )
+    assert result.ok is False
+    assert result.status_code == 404
+    assert result.attempts == 1
+    assert session.calls == 1
+
+
+def test_retry_after_header_takes_precedence(monkeypatch):
+    sleeps = []
+    monkeypatch.setattr("scripts.research.collect_kalshi_pre2026_candles_v1.time.sleep", lambda value: sleeps.append(value))
+    session = _RetrySession()
+    session.responses[0].headers["Retry-After"] = "2.5"
+    result = request_raw_json(
+        session,
+        "/events",
+        {"limit": 100},
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=2,
+    )
+    assert result.ok
+    assert any(value >= 2.5 for value in sleeps)
+
+
+def test_rate_limiter_enforces_shared_spacing(monkeypatch):
+    clock = {"now": 100.0}
+    sleeps = []
+
+    def _monotonic():
+        return clock["now"]
+
+    def _sleep(value):
+        sleeps.append(value)
+        clock["now"] += value
+
+    monkeypatch.setattr("scripts.research.collect_kalshi_pre2026_candles_v1.time.monotonic", _monotonic)
+    monkeypatch.setattr("scripts.research.collect_kalshi_pre2026_candles_v1.time.sleep", _sleep)
+    limiter = RateLimiter(2.0)
+    limiter.wait()
+    limiter.wait()
+    assert sleeps == [0.5]
+
+
 class _SequenceSession:
     def __init__(self, payloads):
         self.payloads = list(payloads)
@@ -222,6 +301,23 @@ def test_duplicate_cursor_page_fails_closed(tmp_path):
         )
 
 
+def test_duplicate_event_page_under_new_cursor_fails_closed(tmp_path):
+    repeated = [{"event_ticker": "HIGHNY-24JAN01", "series_ticker": "KXHIGHNY"}]
+    session = _SequenceSession([
+        {"events": repeated, "cursor": "cursor-a"},
+        {"events": repeated, "cursor": "cursor-b"},
+    ])
+    with pytest.raises(ValueError, match="duplicate events page payload"):
+        paginate_events(
+            "KXHIGHNY",
+            tmp_path,
+            session=session,
+            limiter=RateLimiter(1000000),
+            timeout=1,
+            retries=1,
+        )
+
+
 def test_explicit_zero_historical_markets_is_preserved_not_guessed(tmp_path):
     session = _SequenceSession([{"markets": [], "cursor": ""}])
     markets, receipt = fetch_event_markets(
@@ -238,6 +334,34 @@ def test_explicit_zero_historical_markets_is_preserved_not_guessed(tmp_path):
     assert receipt["ok"] is True
     assert receipt["market_count"] == 0
     assert verify_raw_reference(receipt)
+
+
+def test_fetch_event_markets_routes_on_cutoff_date(tmp_path):
+    old = _SequenceSession([{"markets": [], "cursor": ""}])
+    fetch_event_markets(
+        "HIGHNY-24JAN01",
+        date(2024, 1, 1),
+        date(2026, 7, 14),
+        tmp_path,
+        session=old,
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+    )
+    assert old.calls[0][0] == f"{BASE_URL}/historical/markets"
+
+    current = _SequenceSession([{"markets": [], "cursor": ""}])
+    fetch_event_markets(
+        "KXHIGHNY-26AUG01",
+        date(2026, 8, 1),
+        date(2026, 7, 14),
+        tmp_path,
+        session=current,
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+    )
+    assert current.calls[0][0] == f"{BASE_URL}/markets"
 
 
 def test_resume_verifies_raw_hash_and_skips_network(tmp_path):
@@ -287,12 +411,140 @@ def test_resume_verifies_raw_hash_and_skips_network(tmp_path):
     assert result["candle_count"] == 1
 
 
+def test_corrupt_resume_raw_forces_recollection(tmp_path):
+    series = "KXHIGHNY"
+    event_date = "2024-01-01"
+    market = {
+        "ticker": "HIGHNY-24JAN01-B46.5",
+        "event_ticker": "HIGHNY-24JAN01",
+        "close_time": "2024-01-02T04:59:00Z",
+    }
+    start_ts, end_ts = local_event_day_window(date.fromisoformat(event_date), "KNYC")
+    stale = b'{"candlesticks":[]}'
+    digest = sha256_bytes(stale)
+    raw_path = tmp_path / "raw" / "sha256" / digest[:2] / f"{digest}.json"
+    raw_path.parent.mkdir(parents=True)
+    raw_path.write_bytes(b"corrupt")
+    rec_path = market_receipt_path(tmp_path, series, event_date, market["ticker"])
+    rec_path.parent.mkdir(parents=True)
+    rec_path.write_text(json.dumps({
+        "status": "ok_empty",
+        "candle_count": 0,
+        "start_ts": start_ts,
+        "end_ts": end_ts,
+        "raw_response_path": str(raw_path),
+        "raw_response_sha256": digest,
+        "raw_response_bytes": len(stale),
+        "market_ticker": market["ticker"],
+    }), encoding="utf-8")
+
+    payload = {"candlesticks": [{"end_period_ts": start_ts}], "ticker": market["ticker"]}
+    session = _SequenceSession([payload])
+    result = collect_market_day(
+        series,
+        event_date,
+        market,
+        tmp_path,
+        session=session,
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+        period_interval=1,
+        cutoff_date=date(2026, 7, 14),
+    )
+    assert len(session.calls) == 1
+    assert result["resumed_verified"] is False
+    assert result["candle_count"] == 1
+    assert verify_raw_reference(result)
+
+
 def test_terminal_jsonl_is_append_only(tmp_path):
     path = tmp_path / "terminal.jsonl"
     append_jsonl(path, {"event_ticker": "A"})
     append_jsonl(path, {"event_ticker": "B"})
     lines = path.read_text(encoding="utf-8").splitlines()
     assert [json.loads(line)["event_ticker"] for line in lines] == ["A", "B"]
+
+
+def test_completed_terminal_event_resumes_without_network_or_ledger_append(tmp_path):
+    event = "HIGHNY-24JAN01"
+    series = "KXHIGHNY"
+    day = "2024-01-01"
+    market_payload = {"markets": [], "cursor": ""}
+    market_bytes = json.dumps(market_payload, separators=(",", ":")).encode()
+    market_digest = sha256_bytes(market_bytes)
+    market_path = tmp_path / "raw" / "sha256" / market_digest[:2] / f"{market_digest}.json"
+    market_path.parent.mkdir(parents=True)
+    market_path.write_bytes(market_bytes)
+    enumeration = {
+        "ok": True,
+        "market_count": 0,
+        "raw_response_path": str(market_path),
+        "raw_response_sha256": market_digest,
+        "raw_response_bytes": len(market_bytes),
+    }
+    terminal = {
+        "terminal_status": "genuine_no_markets",
+        "series_ticker": series,
+        "station": "KNYC",
+        "event_date": day,
+        "event_ticker": event,
+        "market_enumeration": enumeration,
+        "market_count": 0,
+        "markets": [],
+        "total_candles": 0,
+    }
+    ledger = tmp_path / "terminal_ledger.jsonl"
+    append_jsonl(ledger, terminal)
+    before = ledger.read_bytes()
+
+    class _MustNotCall:
+        def get(self, *args, **kwargs):
+            raise AssertionError("network should not be used for a verified terminal resume")
+
+    row = {
+        "series_ticker": series,
+        "station": "KNYC",
+        "event_date": day,
+        "event_ticker": event,
+        "event_prefix": "HIGHNY",
+    }
+    result = collect_event(
+        row,
+        tmp_path,
+        session=_MustNotCall(),
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+        period_interval=1,
+        prior_terminal={(series, day, event): terminal},
+        cutoff_date=date(2026, 7, 14),
+    )
+    assert result["resumed_terminal_verified"] is True
+    assert ledger.read_bytes() == before
+
+
+def test_terminal_resume_rejects_stale_metadata_even_when_raw_hashes_are_valid(tmp_path):
+    event = "HIGHNY-24JAN01"
+    market_payload = {"markets": [], "cursor": ""}
+    raw = json.dumps(market_payload, separators=(",", ":")).encode()
+    digest = sha256_bytes(raw)
+    path = tmp_path / "raw" / "sha256" / digest[:2] / f"{digest}.json"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(raw)
+    terminal = {
+        "terminal_status": "genuine_no_markets",
+        "market_count": 1,  # corrupt metadata: raw object has zero markets
+        "market_enumeration": {
+            "market_count": 0,
+            "raw_response_path": str(path),
+            "raw_response_sha256": digest,
+            "raw_response_bytes": len(raw),
+        },
+        "markets": [],
+    }
+    from scripts.research.collect_kalshi_pre2026_candles_v1 import terminal_is_verified
+    assert terminal_is_verified(terminal) is False
 
 
 @pytest.mark.parametrize("payload", [[], None, {}, {"markets": None}])

@@ -13,11 +13,16 @@ import gzip
 import hashlib
 import json
 import math
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.research.collect_kalshi_pre2026_candles_v1 import (
     SERIES_STATION,

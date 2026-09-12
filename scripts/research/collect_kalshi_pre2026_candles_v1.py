@@ -332,6 +332,7 @@ def paginate_events(
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     cursor = ""
     seen_cursors: set[str] = set()
+    seen_page_fingerprints: set[str] = set()
     seen_tickers: dict[str, str] = {}
     pages: list[dict[str, Any]] = []
     events: list[dict[str, Any]] = []
@@ -341,19 +342,29 @@ def paginate_events(
             params["cursor"] = cursor
         response = request_raw_json(session, "/events", params, limiter=limiter, timeout=timeout, retries=retries)
         page_receipt = receipt(response, root, endpoint="/events")
-        payload = response.payload if isinstance(response.payload, dict) else {}
-        rows = payload.get("events", []) if response.ok else []
-        if response.ok and not isinstance(rows, list):
-            raise ValueError(f"malformed events page for {series}")
+        if not response.ok:
+            page_receipt["event_count"] = None
+            pages.append(page_receipt)
+            raise RuntimeError(f"event pagination failed for {series}: {response.error}")
+        if not isinstance(response.payload, dict) or "events" not in response.payload:
+            raise ValueError(f"malformed events page for {series}: top-level object/events key required")
+        payload = response.payload
+        rows = payload["events"]
+        if not isinstance(rows, list):
+            raise ValueError(f"malformed events page for {series}: events must be a list")
         page_receipt["event_count"] = len(rows) if isinstance(rows, list) else None
         pages.append(page_receipt)
-        if not response.ok:
-            raise RuntimeError(f"event pagination failed for {series}: {response.error}")
         page_fingerprint = sha256_bytes(response.content or b"")
+        if page_fingerprint in seen_page_fingerprints:
+            raise ValueError(f"duplicate events page payload detected for {series}: {page_fingerprint}")
+        seen_page_fingerprints.add(page_fingerprint)
         for event in rows:
             if not isinstance(event, dict) or not event.get("event_ticker"):
                 raise ValueError(f"malformed event for {series}")
             ticker = str(event["event_ticker"])
+            returned_series = str(event.get("series_ticker") or "")
+            if returned_series and returned_series != series:
+                raise ValueError(f"event {ticker} returned under wrong series {returned_series}; expected {series}")
             event_digest = hashlib.sha256(json.dumps(event, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
             previous = seen_tickers.get(ticker)
             if previous is not None and previous != event_digest:
@@ -522,6 +533,8 @@ def validate_market_ladder(markets: list[dict[str, Any]], event_ticker: str) -> 
 
 def fetch_event_markets(
     event_ticker: str,
+    event_date: date,
+    cutoff_date: date,
     root: Path,
     *,
     session: requests.Session,
@@ -529,22 +542,25 @@ def fetch_event_markets(
     timeout: float,
     retries: int,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    endpoint = canonical_market_endpoint(event_date, cutoff_date)
     response = request_raw_json(
         session,
-        "/historical/markets",
+        endpoint,
         {"event_ticker": event_ticker, "limit": 1000},
         limiter=limiter,
         timeout=timeout,
         retries=retries,
     )
-    rec = receipt(response, root, endpoint="/historical/markets")
+    rec = receipt(response, root, endpoint=endpoint)
     if not response.ok:
         rec["market_count"] = None
         return [], rec
-    payload = response.payload if isinstance(response.payload, dict) else {}
-    rows = payload.get("markets", [])
+    if not isinstance(response.payload, dict) or "markets" not in response.payload:
+        raise ValueError(f"malformed markets payload for {event_ticker}: top-level object/markets key required")
+    payload = response.payload
+    rows = payload["markets"]
     if not isinstance(rows, list):
-        raise ValueError(f"malformed historical markets payload for {event_ticker}")
+        raise ValueError(f"malformed markets payload for {event_ticker}: markets must be a list")
     rec["market_count"] = len(rows)
     rec["cursor"] = payload.get("cursor")
     if payload.get("cursor"):
@@ -588,13 +604,51 @@ def collect_market_day(
     timeout: float,
     retries: int,
     period_interval: int,
+    cutoff_date: date,
 ) -> dict[str, Any]:
     ticker = str(market["ticker"])
     station = SERIES_STATION[series]
     start_ts, end_ts = local_event_day_window(date.fromisoformat(event_date), station)
     close_ts = market_close_ts(market)
-    if close_ts is not None:
-        end_ts = min(end_ts, close_ts)
+    if close_ts is None:
+        return {
+            "schema_version": SCHEMA_VERSION,
+            "series_ticker": series,
+            "station": station,
+            "event_date": event_date,
+            "event_ticker": market.get("event_ticker"),
+            "market_ticker": ticker,
+            "period_interval_minutes": period_interval,
+            "start_ts": start_ts,
+            "end_ts": end_ts,
+            "market_close_ts": None,
+            "status": "metadata_ambiguous_missing_close_time",
+            "candle_count": 0,
+            "resumed_verified": False,
+            "raw_response_path": None,
+            "raw_response_sha256": None,
+            "raw_response_bytes": None,
+        }
+    if close_ts < start_ts:
+        return {
+            "schema_version": SCHEMA_VERSION,
+            "series_ticker": series,
+            "station": station,
+            "event_date": event_date,
+            "event_ticker": market.get("event_ticker"),
+            "market_ticker": ticker,
+            "period_interval_minutes": period_interval,
+            "start_ts": start_ts,
+            "end_ts": end_ts,
+            "market_close_ts": close_ts,
+            "status": "metadata_ambiguous_close_before_event_day",
+            "candle_count": 0,
+            "resumed_verified": False,
+            "raw_response_path": None,
+            "raw_response_sha256": None,
+            "raw_response_bytes": None,
+        }
+    end_ts = min(end_ts, close_ts)
     rec_path = market_receipt_path(root, series, event_date, ticker)
     if rec_path.exists():
         try:
@@ -606,7 +660,7 @@ def collect_market_day(
                     return {**previous, "resumed_verified": True}
         except (OSError, ValueError, json.JSONDecodeError):
             pass
-    endpoint = f"/historical/markets/{ticker}/candlesticks"
+    endpoint = canonical_candle_endpoint(series, ticker, date.fromisoformat(event_date), cutoff_date)
     params = {"start_ts": start_ts, "end_ts": end_ts, "period_interval": period_interval}
     response = request_raw_json(session, endpoint, params, limiter=limiter, timeout=timeout, retries=retries)
     rec = receipt(response, root, endpoint=endpoint)
@@ -688,6 +742,7 @@ def collect_event(
     retries: int,
     period_interval: int,
     prior_terminal: dict[tuple[str, str, str], dict[str, Any]],
+    cutoff_date: date,
 ) -> dict[str, Any]:
     series = row["series_ticker"]
     day = row["event_date"]
@@ -698,6 +753,8 @@ def collect_event(
         return {**previous, "resumed_terminal_verified": True}
     markets, enumeration = fetch_event_markets(
         event_ticker,
+        date.fromisoformat(day),
+        cutoff_date,
         root,
         session=session,
         limiter=limiter,
@@ -736,6 +793,7 @@ def collect_event(
             timeout=timeout,
             retries=retries,
             period_interval=period_interval,
+            cutoff_date=cutoff_date,
         )
         item.update({
             "strike_type": market.get("strike_type"),
@@ -752,7 +810,7 @@ def collect_event(
         if item["status"] == "ok_empty" and terminal_status == "accepted":
             terminal_status = "accepted_with_empty_candles"
         elif item["status"] not in {"ok", "ok_empty"}:
-            terminal_status = "retryable_candle_failure" if item["status"] == "retryable_api_failure" else "permanent_candle_failure"
+            terminal_status = "retryable_candle_failure" if item["status"] == "retryable_api_failure" else "nonterminal_candle_failure"
             break
     record = {
         **base,
@@ -761,10 +819,27 @@ def collect_event(
         "markets": candle_receipts,
         "total_candles": sum(int(x.get("candle_count") or 0) for x in candle_receipts),
     }
-    if terminal_status in {"accepted", "accepted_with_empty_candles", "permanent_candle_failure"}:
+    if terminal_status in {"accepted", "accepted_with_empty_candles"}:
         append_jsonl(root / "terminal_ledger.jsonl", record)
         prior_terminal[key] = record
     return record
+
+
+def fetch_historical_cutoff(
+    root: Path,
+    *,
+    session: requests.Session,
+    limiter: RateLimiter,
+    timeout: float,
+    retries: int,
+) -> tuple[date, dict[str, Any]]:
+    response = request_raw_json(session, "/historical/cutoff", {}, limiter=limiter, timeout=timeout, retries=retries)
+    rec = receipt(response, root, endpoint="/historical/cutoff")
+    if not response.ok:
+        raise RuntimeError(f"historical cutoff request failed: {response.error}")
+    cutoff = cutoff_date_from_payload(response.payload)
+    rec["market_cutoff_date"] = cutoff.isoformat()
+    return cutoff, rec
 
 
 def compact_terminal_index(root: Path) -> dict[tuple[str, str, str], dict[str, Any]]:
@@ -804,6 +879,14 @@ def run_backfill(
     if max_events is not None:
         rows = rows[:max_events]
     limiter = RateLimiter(rps)
+    with requests.Session() as cutoff_session:
+        cutoff_date, cutoff_receipt = fetch_historical_cutoff(
+            root,
+            session=cutoff_session,
+            limiter=limiter,
+            timeout=timeout,
+            retries=retries,
+        )
     prior = compact_terminal_index(root)
     status_counts: dict[str, int] = {}
     completed = 0
@@ -824,6 +907,7 @@ def run_backfill(
                 retries=retries,
                 period_interval=period_interval,
                 prior_terminal=prior,
+                cutoff_date=cutoff_date,
             )
         return row, result
 
@@ -853,6 +937,8 @@ def run_backfill(
         "end_date": end_date.isoformat(),
         "pre2026_only": pre2026_only,
         "period_interval_minutes": period_interval,
+        "market_cutoff_date": cutoff_date.isoformat(),
+        "cutoff_receipt": cutoff_receipt,
         "workers": workers,
         "target_events": len(rows),
         "terminal_complete_events_this_pass": completed,

@@ -7,13 +7,19 @@ from scripts.research.collect_kalshi_pre2026_candles_v1 import (
     BASE_URL,
     RawResponse,
     RateLimiter,
+    append_jsonl,
     canonical_candle_endpoint,
     canonical_market_endpoint,
+    collect_market_day,
     cutoff_date_from_payload,
+    fetch_event_markets,
     local_event_day_window,
+    market_receipt_path,
+    paginate_events,
     parse_event_date,
     preserve_raw,
     request_raw_json,
+    sha256_bytes,
     validate_candle_payload,
     validate_market_ladder,
     verify_raw_reference,
@@ -166,3 +172,175 @@ def test_retry_after_429_reuses_clean_endpoint_not_previous_response_url(monkeyp
     assert session.calls[1][0] == f"{BASE_URL}/events"
     assert session.calls[0][1] == {"limit": 100}
     assert session.calls[1][1] == {"limit": 100}
+
+
+class _SequenceSession:
+    def __init__(self, payloads):
+        self.payloads = list(payloads)
+        self.calls = []
+
+    def get(self, url, params=None, timeout=None):
+        self.calls.append((url, dict(params or {})))
+        payload = self.payloads.pop(0)
+        content = json.dumps(payload, separators=(",", ":")).encode()
+        return _Response(200, url, content, {"Content-Type": "application/json"})
+
+
+def test_event_pagination_uses_cursor_and_keeps_legacy_exact_tickers(tmp_path):
+    session = _SequenceSession([
+        {"events": [{"event_ticker": "KXHIGHNY-25JAN01"}], "cursor": "next-page"},
+        {"events": [{"event_ticker": "HIGHNY-24JAN01"}], "cursor": ""},
+    ])
+    events, pages = paginate_events(
+        "KXHIGHNY",
+        tmp_path,
+        session=session,
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+        limit=100,
+    )
+    assert [e["event_ticker"] for e in events] == ["KXHIGHNY-25JAN01", "HIGHNY-24JAN01"]
+    assert len(pages) == 2
+    assert session.calls[0][1] == {"series_ticker": "KXHIGHNY", "status": "settled", "limit": 100}
+    assert session.calls[1][1]["cursor"] == "next-page"
+
+
+def test_duplicate_cursor_page_fails_closed(tmp_path):
+    session = _SequenceSession([
+        {"events": [{"event_ticker": "HIGHNY-24JAN02"}], "cursor": "same"},
+        {"events": [{"event_ticker": "HIGHNY-24JAN01"}], "cursor": "same"},
+    ])
+    with pytest.raises(ValueError, match="cursor loop"):
+        paginate_events(
+            "KXHIGHNY",
+            tmp_path,
+            session=session,
+            limiter=RateLimiter(1000000),
+            timeout=1,
+            retries=1,
+        )
+
+
+def test_explicit_zero_historical_markets_is_preserved_not_guessed(tmp_path):
+    session = _SequenceSession([{"markets": [], "cursor": ""}])
+    markets, receipt = fetch_event_markets(
+        "HIGHNY-24JAN01",
+        date(2024, 1, 1),
+        date(2026, 7, 14),
+        tmp_path,
+        session=session,
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+    )
+    assert markets == []
+    assert receipt["ok"] is True
+    assert receipt["market_count"] == 0
+    assert verify_raw_reference(receipt)
+
+
+def test_resume_verifies_raw_hash_and_skips_network(tmp_path):
+    series = "KXHIGHNY"
+    event_date = "2024-01-01"
+    market = {
+        "ticker": "HIGHNY-24JAN01-B46.5",
+        "event_ticker": "HIGHNY-24JAN01",
+        "close_time": "2024-01-02T04:59:00Z",
+    }
+    start_ts, end_ts = local_event_day_window(date.fromisoformat(event_date), "KNYC")
+    raw = json.dumps({"candlesticks": [{"end_period_ts": start_ts}], "ticker": market["ticker"]}, separators=(",", ":")).encode()
+    digest = sha256_bytes(raw)
+    raw_path = tmp_path / "raw" / "sha256" / digest[:2] / f"{digest}.json"
+    raw_path.parent.mkdir(parents=True)
+    raw_path.write_bytes(raw)
+    rec_path = market_receipt_path(tmp_path, series, event_date, market["ticker"])
+    rec_path.parent.mkdir(parents=True)
+    rec_path.write_text(json.dumps({
+        "status": "ok",
+        "candle_count": 1,
+        "start_ts": start_ts,
+        "end_ts": end_ts,
+        "raw_response_path": str(raw_path),
+        "raw_response_sha256": digest,
+        "raw_response_bytes": len(raw),
+        "market_ticker": market["ticker"],
+    }), encoding="utf-8")
+
+    class _MustNotCall:
+        def get(self, *args, **kwargs):
+            raise AssertionError("network should not be used for verified resume")
+
+    result = collect_market_day(
+        series,
+        event_date,
+        market,
+        tmp_path,
+        session=_MustNotCall(),
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+        period_interval=1,
+        cutoff_date=date(2026, 7, 14),
+    )
+    assert result["resumed_verified"] is True
+    assert result["candle_count"] == 1
+
+
+def test_terminal_jsonl_is_append_only(tmp_path):
+    path = tmp_path / "terminal.jsonl"
+    append_jsonl(path, {"event_ticker": "A"})
+    append_jsonl(path, {"event_ticker": "B"})
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert [json.loads(line)["event_ticker"] for line in lines] == ["A", "B"]
+
+
+@pytest.mark.parametrize("payload", [[], None, {}, {"markets": None}])
+def test_malformed_or_ambiguous_market_200_is_not_zero_market_evidence(tmp_path, payload):
+    session = _SequenceSession([payload])
+    with pytest.raises(ValueError, match="malformed markets payload"):
+        fetch_event_markets(
+            "HIGHNY-24JAN01",
+            date(2024, 1, 1),
+            date(2026, 7, 14),
+            tmp_path,
+            session=session,
+            limiter=RateLimiter(1000000),
+            timeout=1,
+            retries=1,
+        )
+
+
+@pytest.mark.parametrize("payload", [[], None, {}, {"events": None}])
+def test_malformed_or_ambiguous_event_200_cannot_truncate_pagination(tmp_path, payload):
+    session = _SequenceSession([payload])
+    with pytest.raises(ValueError, match="malformed events page"):
+        paginate_events(
+            "KXHIGHNY",
+            tmp_path,
+            session=session,
+            limiter=RateLimiter(1000000),
+            timeout=1,
+            retries=1,
+        )
+
+
+def test_missing_close_time_fails_closed_before_network(tmp_path):
+    class _MustNotCall:
+        def get(self, *args, **kwargs):
+            raise AssertionError("network should not be used without market close_time")
+
+    result = collect_market_day(
+        "KXHIGHNY",
+        "2024-01-01",
+        {"ticker": "HIGHNY-24JAN01-B46.5", "event_ticker": "HIGHNY-24JAN01"},
+        tmp_path,
+        session=_MustNotCall(),
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=1,
+        period_interval=1,
+        cutoff_date=date(2026, 7, 14),
+    )
+    assert result["status"] == "metadata_ambiguous_missing_close_time"
+    assert result["raw_response_sha256"] is None

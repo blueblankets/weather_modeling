@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "inventory_stage": "initial_pre_normalization",
+  "git_base": "a23c989010ebefb68f80a57722b39c015251ee42",
+  "sources": [
+    {
+      "source_id": "legacy_gce_20260703_extracted_kalshi_1min",
+      "acquisition_location": "/weather_markets/data/external/legacy_gce_20260703/kalshi_1min",
+      "reported_remote_origin": "/home/foodgao500/kalshi_project/data/kalshi_1min",
+      "kind": "recovered_extracted_csv_directory",
+      "file_count": 19,
+      "total_bytes": 3045243298,
+      "series_count": 19,
+      "calendar_span_observed_from_first_last_rows": ["2026-01-01", "2026-07-03"],
+      "hash_status": "pending_final_inventory",
+      "notes": "Recovered local copy of the old GCE one-minute weather-market archive; no transformation has been applied in this branch."
+    },
+    {
+      "source_id": "legacy_gce_20260703_all_weather_data_zip",
+      "acquisition_location": "/weather_markets/data/external/legacy_gce_20260703/all_weather_data.zip",
+      "reported_remote_origin": "/home/foodgao500/kalshi_project/data/all_weather_data.zip",
+      "kind": "zip_archive",
+      "file_count": 1,
+      "bytes": 151304149,
+      "zip_member_count_including_directory": 20,
+      "zip_csv_member_count": 19,
+      "zip_member_uncompressed_sizes_match_extracted_files": true,
+      "hash_status": "pending_final_inventory",
+      "notes": "Initial ZIP listing shows the same 19 one-minute CSV filenames and uncompressed sizes as the recovered extracted directory; byte identity will be verified before final audit."
+    },
+    {
+      "source_id": "repo_tracked_market_material",
+      "acquisition_location": "/weather_markets/.worktrees/kalshi-calendar-coverage-expansion-v1",
+      "kind": "git_tracked_code_reports_and_compact_market_artifacts",
+      "git_commit": "a23c989010ebefb68f80a57722b39c015251ee42",
+      "raw_kalshi_1min_directory_present": false,
+      "notes": "The clean worktree does not contain data/raw/kalshi_1min; raw one-minute history is not represented by tracked files in this checkout."
+    },
+    {
+      "source_id": "local_downloaded_google_cloud_material",
+      "acquisition_location": "/weather_markets/data/external/google_cloud",
+      "kind": "downloaded_external_cloud_results",
+      "market_artifacts_observed": [
+        "geographic_holdout_v1 evidence raw JSONL",
+        "geographic_holdout_v2 coverage CSV",
+        "geographic_holdout_v2 canonical/raw evidence JSONL",
+        "geographic_holdout_v2 manifest JSON",
+        "geographic_holdout_v2 quotes CSV"
+      ],
+      "hash_status": "pending_final_inventory",
+      "notes": "Targeted prior cloud-run captures exist locally and will be compared against the recovered GCE archive for incremental dates/stations/records."
+    },
+    {
+      "source_id": "legacy_merged_1min_inventory",
+      "acquisition_location": "/weather_markets/reports/research/intraday_data_foundation_v1/file_inventory.json",
+      "kind": "prior_manifest_of_derived_merged_market_weather_files",
+      "series_count": 19,
+      "hash_status": "prior_manifest_did_not_compute_market_file_hashes",
+      "notes": "Prior manifest enumerates 19 data/processed/merged_1min files and exact row counts. These are derived market+weather merges and are not treated as independent raw candle sources."
+    }
+  ],
+  "initial_findings": {
+    "remote_archive_was_not_absent": true,
+    "recovered_archive_is_local": true,
+    "recovered_archive_total_bytes_including_zip": 3196547447,
+    "recovered_archive_series": [
+      "KXHIGHAUS", "KXHIGHCHI", "KXHIGHDEN", "KXHIGHLAX", "KXHIGHMIA",
+      "KXHIGHNY", "KXHIGHPHIL", "KXHIGHTATL", "KXHIGHTBOS", "KXHIGHTDAL",
+      "KXHIGHTDC", "KXHIGHTHOU", "KXHIGHTLV", "KXHIGHTMIN", "KXHIGHTNOLA",
+      "KXHIGHTOKC", "KXHIGHTPHX", "KXHIGHTSEA", "KXHIGHTSFO"
+    ],
+    "observed_file_first_dates": {
+      "KXHIGHAUS": "2026-01-01", "KXHIGHCHI": "2026-01-01", "KXHIGHDEN": "2026-01-01",
+      "KXHIGHLAX": "2026-01-01", "KXHIGHMIA": "2026-01-01", "KXHIGHNY": "2026-01-01",
+      "KXHIGHPHIL": "2026-01-01", "KXHIGHTATL": "2026-02-04", "KXHIGHTBOS": "2026-02-05",
+      "KXHIGHTDAL": "2026-02-11", "KXHIGHTDC": "2026-01-14", "KXHIGHTHOU": "2026-02-11",
+      "KXHIGHTLV": "2026-01-14", "KXHIGHTMIN": "2026-02-04", "KXHIGHTNOLA": "2026-01-14",
+      "KXHIGHTOKC": "2026-02-11", "KXHIGHTPHX": "2026-02-04", "KXHIGHTSEA": "2026-01-14",
+      "KXHIGHTSFO": "2026-01-14"
+    },
+    "observed_file_last_dates": {
+      "KXHIGHAUS": "2026-07-02", "KXHIGHCHI": "2026-07-02", "KXHIGHDEN": "2026-07-02",
+      "KXHIGHLAX": "2026-07-02", "KXHIGHMIA": "2026-07-02", "KXHIGHNY": "2026-07-02",
+      "KXHIGHPHIL": "2026-07-02", "KXHIGHTATL": "2026-07-03", "KXHIGHTBOS": "2026-07-03",
+      "KXHIGHTDAL": "2026-07-02", "KXHIGHTDC": "2026-07-03", "KXHIGHTHOU": "2026-07-02",
+      "KXHIGHTLV": "2026-07-03", "KXHIGHTMIN": "2026-07-03", "KXHIGHTNOLA": "2026-07-03",
+      "KXHIGHTOKC": "2026-07-03", "KXHIGHTPHX": "2026-07-02", "KXHIGHTSEA": "2026-07-02",
+      "KXHIGHTSFO": "2026-07-02"
+    }
+  },
+  "pending_before_transformation": [
+    "Compute SHA-256 for all recovered raw CSVs and ZIP and verify ZIP member hashes against extracted files.",
+    "Compute exact row/date/station/event/contract coverage and duplicate/conflict statistics.",
+    "Compare targeted downloaded cloud market artifacts for records outside or conflicting with the recovered archive.",
+    "Trace the prior 182-calendar-date evaluation filters before deciding whether any historical data was ignored.",
+    "Inventory authoritative settlement/bracket-definition artifacts and source semantics."
+  ]
+}

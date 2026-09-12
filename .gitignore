@@ -18,6 +18,9 @@ test_tmp_*/
 # Temp files
 temp_*.txt
 temp_prompt.txt
+.local_kalshi_normalized/
+.local_kalshi_smoke/
+.local_kalshi_smoke_final/
 
 # Data and local artifacts
 data/raw/*

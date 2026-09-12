@@ -5,6 +5,7 @@ import pytest
 from scripts.research.collect_missing_kalshi_weather_candles_v1 import (
     chunk_ranges,
     event_ticker,
+    local_window,
     parse_target,
     validate_six_contract_ladder,
 )
@@ -56,3 +57,8 @@ def test_chunk_ranges_have_no_overlap_or_gap():
     for previous, current in zip(chunks, chunks[1:]):
         assert current[0] == previous[1] + 60
     assert chunks[-1][1] == 14_340
+
+
+def test_bounded_local_window_is_exact_requested_minutes():
+    start, end = local_window("2026-07-04", "KLAX", "12:00", 240)
+    assert (end - start) // 60 + 1 == 240

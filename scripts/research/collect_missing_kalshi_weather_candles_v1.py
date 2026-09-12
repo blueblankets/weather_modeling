@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import time
 from datetime import date, datetime, time as wall_time, timedelta, timezone
 from pathlib import Path
@@ -20,6 +21,10 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import requests
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from scripts.research.kalshi_calendar_coverage_expansion_v1 import (
     SERIES_STATION,
@@ -30,6 +35,12 @@ from scripts.research.kalshi_calendar_coverage_expansion_v1 import (
 BASE_URL = "https://external-api.kalshi.com/trade-api/v2"
 SCHEMA_VERSION = 1
 TRANSIENT_HTTP = {429, 500, 502, 503, 504}
+
+
+class EventEnumerationError(ValueError):
+    def __init__(self, message: str, evidence: list[dict[str, Any]]):
+        super().__init__(message)
+        self.evidence = evidence
 
 
 def utc_now() -> str:
@@ -226,7 +237,10 @@ def enumerate_event(
             if previous is not None and object_sha256(contract_identity(previous[0])) != object_sha256(contract_identity(market)):
                 raise ValueError(f"conflicting contract definition across endpoints for {ticker}")
             observed[ticker] = (market, path)
-    markets = validate_six_contract_ladder([item[0] for item in observed.values()], expected_event)
+    try:
+        markets = validate_six_contract_ladder([item[0] for item in observed.values()], expected_event)
+    except ValueError as exc:
+        raise EventEnumerationError(str(exc), evidence) from exc
     return markets, evidence
 
 
@@ -241,7 +255,7 @@ def local_window(event_date: str, station: str, start_local: str | None, minutes
         start = datetime.combine(day, parsed, tzinfo=tz)
         if minutes is None or minutes <= 0:
             raise ValueError("positive --window-minutes required with --window-start-local")
-        end = start + timedelta(minutes=minutes)
+        end = start + timedelta(minutes=minutes - 1)
     return int(start.astimezone(timezone.utc).timestamp()), int(end.astimezone(timezone.utc).timestamp())
 
 
@@ -324,7 +338,7 @@ def collect_chunk(
                 raise ValueError(f"conflicting duplicate candle at {ticker} {ts}")
             seen[ts] = digest
         return {
-            "status": "ok",
+            "status": "ok" if rows else "ok_empty",
             "endpoint": path,
             "url": result["url"],
             "payload": payload,
@@ -367,9 +381,9 @@ def collect_target(
     start_ts, end_ts = local_window(event_date, station, start_local, window_minutes)
     ledger_path = output_dir / "ledger.jsonl"
     completed = {
-        (r.get("series_ticker"), r.get("event_date"), r.get("market_ticker"), r.get("start_ts"), r.get("end_ts"))
+        (r.get("series_ticker"), r.get("event_date"), r.get("market_ticker"), r.get("start_ts"), r.get("end_ts")): r
         for r in read_jsonl(ledger_path)
-        if r.get("status") == "ok"
+        if r.get("status") in {"ok", "ok_empty"}
     }
     market_summaries: list[dict[str, Any]] = []
     for market in markets:
@@ -379,7 +393,18 @@ def collect_target(
         for chunk_start, chunk_end in chunk_ranges(start_ts, end_ts, chunk_minutes):
             key = (series, event_date, ticker, chunk_start, chunk_end)
             if key in completed:
-                chunks.append({"start_ts": chunk_start, "end_ts": chunk_end, "status": "already_complete"})
+                previous = completed[key]
+                chunks.append(
+                    {
+                        "start_ts": chunk_start,
+                        "end_ts": chunk_end,
+                        "status": previous["status"],
+                        "endpoint": previous.get("endpoint", ""),
+                        "candle_count": previous.get("candle_count"),
+                        "raw_response_sha256": previous.get("raw_response_sha256"),
+                        "resumed": True,
+                    }
+                )
                 continue
             fetched = collect_chunk(
                 session,
@@ -468,8 +493,8 @@ def main() -> int:
     )
     results: list[dict[str, Any]] = []
     for series, event_date in targets:
-        results.append(
-            collect_target(
+        try:
+            result = collect_target(
                 session,
                 series,
                 event_date,
@@ -481,7 +506,23 @@ def main() -> int:
                 retries=args.retries,
                 delay=args.delay,
             )
-        )
+            result["target_status"] = "ok"
+        except EventEnumerationError as exc:
+            conclusive = bool(exc.evidence) and all(item.get("ok") for item in exc.evidence)
+            result = {
+                "station": SERIES_STATION[series],
+                "series_ticker": series,
+                "event_date": event_date,
+                "event_ticker": event_ticker(series, event_date),
+                "target_status": (
+                    "fail_closed_event_not_coherently_enumerable"
+                    if conclusive
+                    else "fail_closed_enumeration_inconclusive_api_error"
+                ),
+                "error": str(exc),
+                "enumeration": exc.evidence,
+            }
+        results.append(result)
     receipt = {
         "schema_version": SCHEMA_VERSION,
         "collector": str(Path(__file__).resolve()),

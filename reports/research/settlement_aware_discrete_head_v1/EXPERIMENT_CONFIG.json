@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "experiment_id": "settlement_aware_discrete_head_v1",
+  "base_commit": "a23c989",
+  "availability_lag_minutes": 30,
+  "integer_support_f": {"minimum": 20, "maximum": 130},
+  "residual_offset_support": {"minimum": -12, "maximum": 12, "overflow": "clip"},
+  "classifier": {
+    "type": "sklearn.ensemble.ExtraTreesClassifier",
+    "n_estimators": 256,
+    "max_depth": 8,
+    "min_samples_leaf": 20,
+    "max_features": 0.75,
+    "bootstrap": false,
+    "n_jobs": -1,
+    "base_random_seed": 20260911
+  },
+  "probability_head": {
+    "c1_kernel_prior_weight": 0.02,
+    "preserve_expected_c1_center": true,
+    "center_tolerance_f": 1e-9,
+    "calibration_blend_grid": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+    "blend_selection_score": "equal_date_integer_grid_crps",
+    "blend_tie_break": "smaller_candidate_weight"
+  },
+  "evaluation": {
+    "weather_threshold_grid_f": {"minimum": 40, "maximum": 110, "step": 1},
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20260912,
+    "independent_unit": "station_date",
+    "station_weighting": "equal",
+    "market_mapping": "sum integer PMF over exact contract settlement set"
+  },
+  "market_values_used_in_fit_or_selection": false,
+  "status": "PREDECLARED_BEFORE_SCORING"
+}
+

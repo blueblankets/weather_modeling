@@ -1,0 +1,17 @@
+scope,delay_stratum,decision_buckets,scope_decision_buckets,fraction_of_scope
+all_raw_station_dates,<=1m,88094,302976,0.2907623046049852
+all_raw_station_dates,>1-2m,20726,302976,0.06840805872412337
+all_raw_station_dates,>2-5m,31877,302976,0.10521295416138572
+all_raw_station_dates,>5-10m,28878,302976,0.09531448035487959
+all_raw_station_dates,>10-30m,50078,302976,0.16528701943388255
+all_raw_station_dates,>30-60m,32508,302976,0.10729562737642585
+all_raw_station_dates,>60m,39670,302976,0.1309344634558513
+all_raw_station_dates,no_complete_future_six_contract_state,11145,302976,0.03678509188846641
+settlement_evaluable_station_dates,<=1m,87766,300096,0.2924597462145447
+settlement_evaluable_station_dates,>1-2m,20607,300096,0.06866802623160588
+settlement_evaluable_station_dates,>2-5m,31624,300096,0.10537961185753893
+settlement_evaluable_station_dates,>5-10m,28680,300096,0.09556941778630838
+settlement_evaluable_station_dates,>10-30m,49723,300096,0.16569031243335466
+settlement_evaluable_station_dates,>30-60m,32221,300096,0.10736897526124974
+settlement_evaluable_station_dates,>60m,39124,300096,0.13037161441672
+settlement_evaluable_station_dates,no_complete_future_six_contract_state,10351,300096,0.034492295798677755

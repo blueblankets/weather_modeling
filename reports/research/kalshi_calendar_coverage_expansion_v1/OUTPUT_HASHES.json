@@ -1,0 +1,67 @@
+{
+  "artifacts": {
+    "bulk:.local_kalshi_normalized/decision_bucket_match_detail.parquet": {
+      "bytes": 815053,
+      "rows": 302976,
+      "sha256": "4ad394152ff746a855ec5d3b14ac0505ae69d90fc97b4991423ca6c87988e100"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/CONTRACT_MAPPING_AUDIT.json": {
+      "bytes": 3974488,
+      "sha256": "e912b0af91073ee7d5521b46f473bf346a3fa230625a39bf571b3a6dc95d4be1"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/COVERAGE_BY_LOCAL_DECISION_BUCKET.csv": {
+      "bytes": 652543,
+      "sha256": "2e7da48b3a7c22f569c630ff2706a26e7e75c62c1926cb07002a0adac7c171d0"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/COVERAGE_BY_STATION_DATE.csv": {
+      "bytes": 1022137,
+      "sha256": "d8b18bce5ccfdec629f0f46a0baaee3ec7b598a6f2ffc163663b029c8812fc27"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/FORWARD_DELAY_STRATA.csv": {
+      "bytes": 1223,
+      "sha256": "e5999c650a611aa37f05d9670f1dc9ba067ad41f70afc815a9859412cab202b9"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/HANDOFF.md": {
+      "bytes": 6527,
+      "sha256": "998f9c2b7d2002def74302de0b5ea2d61dcd56c3c97e5da1579caabbfac8eec1"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/LIVE_SOURCE_SMOKE_TEST.json": {
+      "bytes": 12616,
+      "sha256": "5bd25345dbcc4a7a4e1132f0fa1a9f4486b4c4be1bc0b82a8ef0b06c5da6d4a8"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/MISSINGNESS_AND_CONFLICTS.json": {
+      "bytes": 2462,
+      "sha256": "5ff34715dfe3f6c6ecc4b17c0eb4721fd5fce650b1bcb590af3d475d2edb29c1"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/NORMALIZED_DATASET_MANIFEST.json": {
+      "bytes": 17959,
+      "sha256": "650f70168372c5a20c4470b91134ea627cd038d35c23464632984f579556d9db"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/REPORT.md": {
+      "bytes": 14417,
+      "sha256": "80448db108c4c085acbc7dddf6392e8eda01dd0c79ba23f7328f701046df0194"
+    },
+    "reports/research/kalshi_calendar_coverage_expansion_v1/SOURCE_INVENTORY.json": {
+      "bytes": 43105,
+      "sha256": "86b4b1c38e6b590424abe90b4b4de8d7b719ce792060bbb43bdd9459331947b7"
+    },
+    "scripts/research/collect_missing_kalshi_weather_candles_v1.py": {
+      "bytes": 20049,
+      "sha256": "1e7efa69fe4e93e2665812c0ba79a1cbd8d17aef01b987ba7b17f451fcaa49ab"
+    },
+    "scripts/research/kalshi_calendar_coverage_expansion_v1.py": {
+      "bytes": 34773,
+      "sha256": "7303fafbd79f339aa429d054486d2a37a15eefa73ae0315b68120e4eb1f52485"
+    },
+    "tests/test_collect_missing_kalshi_weather_candles_v1.py": {
+      "bytes": 2192,
+      "sha256": "917e60c7488e228153c05155e556f5b570281a6ac65ad31e65a5ed97df744c6e"
+    },
+    "tests/test_kalshi_calendar_coverage_expansion_v1.py": {
+      "bytes": 4583,
+      "sha256": "a05fe0e23512c8f63bde461e522bdc1d9a510cdece1cb2a10409b6df571bd373"
+    }
+  },
+  "note": "Hashes exclude this OUTPUT_HASHES.json file itself. Bulk normalized partitions are hash-bound in NORMALIZED_DATASET_MANIFEST.json.",
+  "schema_version": 1
+}

@@ -1,0 +1,318 @@
+{
+  "claim_scope": "bounded_public_read_only_smoke_or_gap_collection_no_orders_no_model_scoring",
+  "collector": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\scripts\\research\\collect_missing_kalshi_weather_candles_v1.py",
+  "collector_sha256": "1e7efa69fe4e93e2665812c0ba79a1cbd8d17aef01b987ba7b17f451fcaa49ab",
+  "historical_cutoff_request": {
+    "error": "",
+    "ok": true,
+    "payload": {
+      "market_positions_last_updated_ts": "2026-07-14T00:00:00Z",
+      "market_settled_ts": "2026-07-14T00:00:00Z",
+      "orders_updated_ts": "2026-07-14T00:00:00Z",
+      "trades_created_ts": "2026-07-14T00:00:00Z"
+    },
+    "response_sha256": "f0cb115e7a379ef411ec380d844a93bed8eeb73ad168233df31720e8242884b4",
+    "status_code": 200,
+    "url": "https://external-api.kalshi.com/trade-api/v2/historical/cutoff"
+  },
+  "run_at_utc": "2026-09-12T20:25:39.365608Z",
+  "schema_version": 1,
+  "targets": [
+    {
+      "enumeration": [
+        {
+          "endpoint": "/historical/markets",
+          "error": "",
+          "market_count": 6,
+          "ok": true,
+          "response_sha256": "8010542ee648b0bf2c7ca838099dd022c9bdf5d2cf74bd480660c7d44975ac83",
+          "status_code": 200,
+          "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets?event_ticker=KXHIGHLAX-26JUL04&limit=1000"
+        },
+        {
+          "endpoint": "/markets",
+          "error": "",
+          "market_count": 0,
+          "ok": true,
+          "response_sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac",
+          "status_code": 200,
+          "url": "https://external-api.kalshi.com/trade-api/v2/markets?event_ticker=KXHIGHLAX-26JUL04&limit=1000"
+        }
+      ],
+      "event_date": "2026-07-04",
+      "event_ticker": "KXHIGHLAX-26JUL04",
+      "market_count": 6,
+      "markets": [
+        {
+          "cap_strike": 68,
+          "chunks": [
+            {
+              "candle_count": 113,
+              "end_ts": 1783205940,
+              "endpoint": "/historical/markets/KXHIGHLAX-26JUL04-B67.5/candlesticks",
+              "raw_response_sha256": "f15f4b42d16ca30b6a4f36d2232c801ee764c8ee7d5dec5caaa3c66bf7343ffd",
+              "start_ts": 1783191600,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "a2124735c032ec655a57b0ca7e21e2d2b5b39b1aca64f9c7c3af79b31e2ebae7",
+          "floor_strike": 67,
+          "market_ticker": "KXHIGHLAX-26JUL04-B67.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 70,
+          "chunks": [
+            {
+              "candle_count": 121,
+              "end_ts": 1783205940,
+              "endpoint": "/historical/markets/KXHIGHLAX-26JUL04-B69.5/candlesticks",
+              "raw_response_sha256": "4f83d35133ab56c22599535dea42a573fdbf85ce364b8653dffb15c0a7b4d022",
+              "start_ts": 1783191600,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "3e5a4a1225e8f9ec7339bc9b9a1a5b640b1515ec2128d2da61190582268e1169",
+          "floor_strike": 69,
+          "market_ticker": "KXHIGHLAX-26JUL04-B69.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 72,
+          "chunks": [
+            {
+              "candle_count": 88,
+              "end_ts": 1783205940,
+              "endpoint": "/historical/markets/KXHIGHLAX-26JUL04-B71.5/candlesticks",
+              "raw_response_sha256": "db2c224622adb2716b79a4766517e387dc15f252ad5c360c2ffad478f7e11996",
+              "start_ts": 1783191600,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "3345365be9e4e88f3b8df22dd47071be91e51d9ad6d6c7a67c96249fb157e1d6",
+          "floor_strike": 71,
+          "market_ticker": "KXHIGHLAX-26JUL04-B71.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 74,
+          "chunks": [
+            {
+              "candle_count": 196,
+              "end_ts": 1783205940,
+              "endpoint": "/historical/markets/KXHIGHLAX-26JUL04-B73.5/candlesticks",
+              "raw_response_sha256": "702cd2e5e89ad780bc48deadc49dfc12efdaa0b45ee0d13781d612544cbf81f8",
+              "start_ts": 1783191600,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "7f75ef2d94e3ccce4664a1de07b05f8d5c3016afb57cb19708e02df907812941",
+          "floor_strike": 73,
+          "market_ticker": "KXHIGHLAX-26JUL04-B73.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 67,
+          "chunks": [
+            {
+              "candle_count": 113,
+              "end_ts": 1783205940,
+              "endpoint": "/historical/markets/KXHIGHLAX-26JUL04-T67/candlesticks",
+              "raw_response_sha256": "30ea4a38674bf73320bdb3d751d87db38e07d9828e2d19c4efa1b2e71172a237",
+              "start_ts": 1783191600,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "06ff1a6e9ecb142b0642bb10da46c75b1b09c35479eec726b46b2d242d971adc",
+          "floor_strike": null,
+          "market_ticker": "KXHIGHLAX-26JUL04-T67",
+          "strike_type": "less"
+        },
+        {
+          "cap_strike": null,
+          "chunks": [
+            {
+              "candle_count": 229,
+              "end_ts": 1783205940,
+              "endpoint": "/historical/markets/KXHIGHLAX-26JUL04-T74/candlesticks",
+              "raw_response_sha256": "a25ec3ef1322e47f4d66933f5cae59a9e01b6a3ca0215407e008bf8a996ff3f6",
+              "start_ts": 1783191600,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "e39b81a6e644b5a85279254573104467231d1ff67acad5f5f3911f7f2c421eb9",
+          "floor_strike": 74,
+          "market_ticker": "KXHIGHLAX-26JUL04-T74",
+          "strike_type": "greater"
+        }
+      ],
+      "series_ticker": "KXHIGHLAX",
+      "station": "KLAX",
+      "target_status": "ok",
+      "window_end_ts": 1783205940,
+      "window_start_ts": 1783191600
+    },
+    {
+      "enumeration": [
+        {
+          "endpoint": "/historical/markets",
+          "error": "",
+          "market_count": 0,
+          "ok": true,
+          "response_sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac",
+          "status_code": 200,
+          "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets?event_ticker=KXHIGHLAX-26AUG01&limit=1000"
+        },
+        {
+          "endpoint": "/markets",
+          "error": "",
+          "market_count": 6,
+          "ok": true,
+          "response_sha256": "195949401a2576e7918fa1b58671852aeeb868d9e93a61b573baec91d8a4790f",
+          "status_code": 200,
+          "url": "https://external-api.kalshi.com/trade-api/v2/markets?event_ticker=KXHIGHLAX-26AUG01&limit=1000"
+        }
+      ],
+      "event_date": "2026-08-01",
+      "event_ticker": "KXHIGHLAX-26AUG01",
+      "market_count": 6,
+      "markets": [
+        {
+          "cap_strike": 79,
+          "chunks": [
+            {
+              "candle_count": 58,
+              "end_ts": 1785625140,
+              "endpoint": "/series/KXHIGHLAX/markets/KXHIGHLAX-26AUG01-B78.5/candlesticks",
+              "raw_response_sha256": "2af50d62fcdbc5a7ea1a09fb01ff9128e3b0a8d0b2c8308d1b7dc1942f132ebc",
+              "start_ts": 1785610800,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "4e1807e5d04232c5ada291a7de525cf64a4d7bde6277bf0a815ce3f9a12695ab",
+          "floor_strike": 78,
+          "market_ticker": "KXHIGHLAX-26AUG01-B78.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 81,
+          "chunks": [
+            {
+              "candle_count": 175,
+              "end_ts": 1785625140,
+              "endpoint": "/series/KXHIGHLAX/markets/KXHIGHLAX-26AUG01-B80.5/candlesticks",
+              "raw_response_sha256": "94e420d95ce5135e98e96ce3100e3c187edec33cc8dc1ef42cd7924df9111f72",
+              "start_ts": 1785610800,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "8d7c6cab271c996a736ac419b30fddca8b9a9360ec582d80e3e4d21faab3909f",
+          "floor_strike": 80,
+          "market_ticker": "KXHIGHLAX-26AUG01-B80.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 83,
+          "chunks": [
+            {
+              "candle_count": 154,
+              "end_ts": 1785625140,
+              "endpoint": "/series/KXHIGHLAX/markets/KXHIGHLAX-26AUG01-B82.5/candlesticks",
+              "raw_response_sha256": "d4f4ae2f5e3f1c5c9843707a90683e2b085ed2d16348dc5f7df0d2000551f9ec",
+              "start_ts": 1785610800,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "9f9c1f2961a080f7d28bffa26514d0ecf1b713c1a130061cd99c16c871287b2a",
+          "floor_strike": 82,
+          "market_ticker": "KXHIGHLAX-26AUG01-B82.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 85,
+          "chunks": [
+            {
+              "candle_count": 30,
+              "end_ts": 1785625140,
+              "endpoint": "/series/KXHIGHLAX/markets/KXHIGHLAX-26AUG01-B84.5/candlesticks",
+              "raw_response_sha256": "9634a232636226e97a909c0c91ac95a6edf9ef9d7a03a7b9e77bff51f12a3c8c",
+              "start_ts": 1785610800,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "83ca092c2ad94c33c26b5183a9750172fb0ed778e4c5e014b2163aa75180450b",
+          "floor_strike": 84,
+          "market_ticker": "KXHIGHLAX-26AUG01-B84.5",
+          "strike_type": "between"
+        },
+        {
+          "cap_strike": 78,
+          "chunks": [
+            {
+              "candle_count": 28,
+              "end_ts": 1785625140,
+              "endpoint": "/series/KXHIGHLAX/markets/KXHIGHLAX-26AUG01-T78/candlesticks",
+              "raw_response_sha256": "054870d9eeb14b87266be1896648224052eda26a0f0981475e9605f4854fde86",
+              "start_ts": 1785610800,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "831a27fa67a95384dfd4a5c8482c30dc4feef8fa03b3b7f153ad58d78cb04902",
+          "floor_strike": null,
+          "market_ticker": "KXHIGHLAX-26AUG01-T78",
+          "strike_type": "less"
+        },
+        {
+          "cap_strike": null,
+          "chunks": [
+            {
+              "candle_count": 93,
+              "end_ts": 1785625140,
+              "endpoint": "/series/KXHIGHLAX/markets/KXHIGHLAX-26AUG01-T85/candlesticks",
+              "raw_response_sha256": "39c4e733062923b262e4355e3bb8ebce0d6f11682846e94d741ce7568ab246ed",
+              "start_ts": 1785610800,
+              "status": "ok"
+            }
+          ],
+          "contract_identity_sha256": "7862150fdcff3e803060cd42271e8ad9316e130cdb4c5fa0a549ba569259768d",
+          "floor_strike": 85,
+          "market_ticker": "KXHIGHLAX-26AUG01-T85",
+          "strike_type": "greater"
+        }
+      ],
+      "series_ticker": "KXHIGHLAX",
+      "station": "KLAX",
+      "target_status": "ok",
+      "window_end_ts": 1785625140,
+      "window_start_ts": 1785610800
+    },
+    {
+      "enumeration": [
+        {
+          "endpoint": "/historical/markets",
+          "error": "",
+          "market_count": 0,
+          "ok": true,
+          "response_sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac",
+          "status_code": 200,
+          "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets?event_ticker=KXHIGHTDC-26FEB08&limit=1000"
+        },
+        {
+          "endpoint": "/markets",
+          "error": "",
+          "market_count": 0,
+          "ok": true,
+          "response_sha256": "50699ea1db13415ea46ec367dcfa58decd9660083271c5dc061561f38337fbac",
+          "status_code": 200,
+          "url": "https://external-api.kalshi.com/trade-api/v2/markets?event_ticker=KXHIGHTDC-26FEB08&limit=1000"
+        }
+      ],
+      "error": "expected exactly six markets for KXHIGHTDC-26FEB08, got 0",
+      "event_date": "2026-02-08",
+      "event_ticker": "KXHIGHTDC-26FEB08",
+      "series_ticker": "KXHIGHTDC",
+      "station": "KDCA",
+      "target_status": "fail_closed_event_not_coherently_enumerable"
+    }
+  ]
+}

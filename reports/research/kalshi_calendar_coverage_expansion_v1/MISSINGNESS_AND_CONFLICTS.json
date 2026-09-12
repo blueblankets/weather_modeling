@@ -1,0 +1,51 @@
+{
+  "causal_decision_bucket_totals": {
+    "causal_6c_age_le_0m_buckets": 84783,
+    "causal_6c_age_le_10m_buckets": 169987,
+    "causal_6c_age_le_15m_buckets": 188768,
+    "causal_6c_age_le_1m_buckets": 103639,
+    "causal_6c_age_le_2m_buckets": 115500,
+    "causal_6c_age_le_30m_buckets": 220091,
+    "causal_6c_age_le_5m_buckets": 142295,
+    "causal_6c_age_le_60m_buckets": 249788
+  },
+  "decision_surface": {
+    "legacy_05_19_causal_decision_bucket_totals": {
+      "causal_6c_age_le_0m_buckets": 51533,
+      "causal_6c_age_le_10m_buckets": 114214,
+      "causal_6c_age_le_15m_buckets": 126837,
+      "causal_6c_age_le_1m_buckets": 65354,
+      "causal_6c_age_le_2m_buckets": 74476,
+      "causal_6c_age_le_30m_buckets": 147116,
+      "causal_6c_age_le_5m_buckets": 94504,
+      "causal_6c_age_le_60m_buckets": 164287
+    },
+    "legacy_comparison": "57 quarter-hour buckets from 05:00 through 19:00 local, retained only to reproduce prior feasibility accounting",
+    "primary": "all 96 quarter-hour buckets from 00:00 through 23:45 local event date; diagnostic coverage grid only, not a production decision-time assumption"
+  },
+  "definition_conflicts": [],
+  "exact_duplicate_rows": 254466,
+  "forward_diagnostic": {
+    "delay_le_10m_buckets": 169575,
+    "delay_le_1m_buckets": 88094,
+    "delay_le_2m_buckets": 108820,
+    "delay_le_5m_buckets": 140697,
+    "delay_strata_csv": "reports/research/kalshi_calendar_coverage_expansion_v1/FORWARD_DELAY_STRATA.csv",
+    "exact_delay_artifact": {
+      "bytes": 815053,
+      "contains_exact_forward_delay": true,
+      "forward_policy": "first strictly later two-sided candle independently per contract; exact maximum six-contract delay retained per decision bucket",
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\.local_kalshi_normalized\\decision_bucket_match_detail.parquet",
+      "rows": 302976,
+      "sha256": "4ad394152ff746a855ec5d3b14ac0505ae69d90fc97b4991423ca6c87988e100"
+    },
+    "policy": "first strictly later two-sided candle independently per contract; never used as causal state",
+    "six_contract_available_buckets": 291831
+  },
+  "raw_rows": 14847431,
+  "record_conflicts": [],
+  "rows_without_two_sided_close_quote": 0,
+  "schema_version": 1,
+  "six_contract_incomplete_station_dates": 0,
+  "station_dates": 3156
+}

@@ -541,6 +541,44 @@ def test_t24_overlap_requires_frozen_hash_and_exact_value_match(tmp_path, monkey
     assert bad_hash["pass"] is False
 
 
+def test_t24_60m_trade_close_without_exact_1m_trade_is_diagnostic_not_mismatch(tmp_path, monkeypatch):
+    import scripts.research.audit_kalshi_pre2026_recovery_v1 as audit
+
+    t24 = tmp_path / "t24.csv"
+    fields = [
+        "event_date", "event_ticker", "bracket_ticker", "t24h_yes_bid", "t24h_yes_ask",
+        "t24h_trade_price", "actual_temp", "result", "candle_ts_utc",
+    ]
+    with t24.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerow({
+            "event_date": "2025-02-01", "event_ticker": "KXHIGHLAX-25FEB01",
+            "bracket_ticker": "KXHIGHLAX-25FEB01-T65", "t24h_yes_bid": "0.1000",
+            "t24h_yes_ask": "0.2000", "t24h_trade_price": "0.1500", "actual_temp": "67.00",
+            "result": "yes", "candle_ts_utc": "2025-02-01 08:00",
+        })
+    receipt = _store(tmp_path, {
+        "ticker": "KXHIGHLAX-25FEB01-T65",
+        "candlesticks": [{
+            "end_period_ts": 1738396800,
+            "yes_bid": {"close": "0.1000"},
+            "yes_ask": {"close": "0.2000"},
+            "price": {"close": None},
+        }],
+    })
+    latest = {("KXHIGHLAX", "2025-02-01", "KXHIGHLAX-25FEB01"): {
+        "terminal_status": "accepted",
+        "markets": [{**receipt, "market_ticker": "KXHIGHLAX-25FEB01-T65", "result": "yes", "expiration_value": "67.00"}],
+    }}
+    monkeypatch.setattr(audit, "EXPECTED_T24_SHA256", hashlib.sha256(t24.read_bytes()).hexdigest())
+    result = audit_t24_overlap(t24, latest, tmp_path)
+    assert result["pass"] is True
+    assert result["trade_close_mismatches"] == 0
+    assert result["trade_close_point_comparable_rows"] == 0
+    assert result["frozen_60m_trade_close_without_exact_1m_trade"] == 1
+
+
 def test_accepted_2026_reference_timestamp_sample_is_row_level(tmp_path):
     workspace = tmp_path / "workspace"
     repo_root = workspace / ".worktrees" / "branch"

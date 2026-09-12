@@ -813,6 +813,8 @@ def audit_t24_overlap(
     bid_mismatch = 0
     ask_mismatch = 0
     trade_mismatch = 0
+    trade_comparable = 0
+    expected_trade_without_exact_minute_trade = 0
     result_mismatch = 0
     temp_mismatch = 0
     skipped_blank_mid = 0
@@ -863,8 +865,17 @@ def audit_t24_overlap(
             bid_mismatch += 1
         if expected_ask is not None and ask != expected_ask:
             ask_mismatch += 1
-        if expected_trade is not None and trade != expected_trade:
-            trade_mismatch += 1
+        if expected_trade is not None:
+            if trade is None:
+                # The frozen source was a 60-minute aggregate. Its trade close is
+                # the last trade anywhere in that hour, whereas the exact
+                # one-minute candle ending at the same timestamp can legitimately
+                # contain no trade at all. That case is not point-comparable.
+                expected_trade_without_exact_minute_trade += 1
+            else:
+                trade_comparable += 1
+                if trade != expected_trade:
+                    trade_mismatch += 1
         market_meta = next((m for m in terminal.get("markets", []) if m.get("market_ticker") == ticker), {})
         if row.get("result") and str(market_meta.get("result") or "") != row.get("result"):
             result_mismatch += 1
@@ -876,7 +887,7 @@ def audit_t24_overlap(
         if len(mismatch_sample) < 25 and any((
             expected_bid is not None and bid != expected_bid,
             expected_ask is not None and ask != expected_ask,
-            expected_trade is not None and trade != expected_trade,
+            expected_trade is not None and trade is not None and trade != expected_trade,
         )):
             mismatch_sample.append({
                 "event_ticker": event,
@@ -902,11 +913,13 @@ def audit_t24_overlap(
         "bid_close_mismatches": bid_mismatch,
         "ask_close_mismatches": ask_mismatch,
         "trade_close_mismatches": trade_mismatch,
+        "trade_close_point_comparable_rows": trade_comparable,
+        "frozen_60m_trade_close_without_exact_1m_trade": expected_trade_without_exact_minute_trade,
         "result_mismatches": result_mismatch,
         "actual_temp_mismatches": temp_mismatch,
         "mismatch_sample": mismatch_sample,
         "pass": t24_sha256 == EXPECTED_T24_SHA256 and compared > 0 and value_mismatches == 0,
-        "note": "Frozen artifact used 60-minute candles nearest T-24h. Exact end timestamp is compared to recovered one-minute close; market total_volume is intentionally not compared to per-candle volume.",
+        "note": "Frozen artifact used 60-minute candles nearest T-24h. Bid/ask closes are point-comparable at an exact shared end timestamp. A 60-minute trade close can be the last trade anywhere inside that hour, so when the exact one-minute endpoint candle has no trade that trade value is reported as aggregation-not-point-comparable rather than a mismatch. When both sources have a trade close at the shared endpoint, equality is required. Market total_volume is intentionally not compared to per-candle volume.",
     }
 
 
@@ -1442,7 +1455,8 @@ def render_report(
         f"The preserved 2025 KLAX T-24h cross-check compared {t24.get('compared_exact_timestamp_rows', 0)} rows and "
         f"reported bid/ask/trade/result/temp mismatches of "
         f"{t24.get('bid_close_mismatches', 0)}/{t24.get('ask_close_mismatches', 0)}/{t24.get('trade_close_mismatches', 0)}/"
-        f"{t24.get('result_mismatches', 0)}/{t24.get('actual_temp_mismatches', 0)}."
+        f"{t24.get('result_mismatches', 0)}/{t24.get('actual_temp_mismatches', 0)}; "
+        f"{t24.get('frozen_60m_trade_close_without_exact_1m_trade', 0)} frozen 60-minute trade closes were not point-comparable because the exact endpoint minute had no trade."
         if t24.get("status") == "checked" else "The preserved 2025 KLAX T-24h overlap check was not available."
     )
     text = f"""# Kalshi Pre-2026 Candle Recovery V1

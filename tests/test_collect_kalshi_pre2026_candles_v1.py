@@ -1,0 +1,168 @@
+import json
+from datetime import date
+
+import pytest
+
+from scripts.research.collect_kalshi_pre2026_candles_v1 import (
+    BASE_URL,
+    RawResponse,
+    RateLimiter,
+    canonical_candle_endpoint,
+    canonical_market_endpoint,
+    cutoff_date_from_payload,
+    local_event_day_window,
+    parse_event_date,
+    preserve_raw,
+    request_raw_json,
+    validate_candle_payload,
+    validate_market_ladder,
+    verify_raw_reference,
+)
+
+
+def test_legacy_ticker_generation_is_parsed_without_current_series_guessing():
+    assert parse_event_date("HIGHNY-24JAN01") == date(2024, 1, 1)
+    assert parse_event_date("HIGHAUS-24JUL04") == date(2024, 7, 4)
+    assert parse_event_date("KXHIGHLAX-25FEB01") == date(2025, 2, 1)
+
+
+def test_unparseable_event_ticker_fails_closed():
+    with pytest.raises(ValueError, match="cannot parse"):
+        parse_event_date("KXHIGHNY-WEEKLY")
+
+
+def test_cutoff_routes_historical_and_current():
+    cutoff = cutoff_date_from_payload({"market_settled_ts": "2026-07-14T00:00:00Z"})
+    assert canonical_market_endpoint(date(2026, 7, 13), cutoff) == "/historical/markets"
+    assert canonical_market_endpoint(date(2026, 7, 14), cutoff) == "/markets"
+    assert canonical_candle_endpoint("KXHIGHNY", "OLD", date(2024, 1, 1), cutoff) == "/historical/markets/OLD/candlesticks"
+    assert canonical_candle_endpoint("KXHIGHNY", "NEW", date(2026, 8, 1), cutoff) == "/series/KXHIGHNY/markets/NEW/candlesticks"
+
+
+def test_local_window_is_exact_local_day_and_dst_aware():
+    start, end = local_event_day_window(date(2024, 1, 1), "KNYC")
+    assert end - start == 23 * 3600 + 59 * 60
+    # DST spring-forward day has only 23 elapsed hours but still ends at local 23:59.
+    dst_start, dst_end = local_event_day_window(date(2024, 3, 10), "KNYC")
+    assert dst_end - dst_start == 22 * 3600 + 59 * 60
+
+
+def _ladder(event="HIGHNY-24JAN01"):
+    return [
+        {"ticker": f"{event}-T42", "event_ticker": event},
+        {"ticker": f"{event}-B42.5", "event_ticker": event},
+        {"ticker": f"{event}-B44.5", "event_ticker": event},
+        {"ticker": f"{event}-B46.5", "event_ticker": event},
+        {"ticker": f"{event}-B48.5", "event_ticker": event},
+        {"ticker": f"{event}-T49", "event_ticker": event},
+    ]
+
+
+def test_market_ladder_rejects_wrong_event_or_duplicate_ticker():
+    assert len(validate_market_ladder(_ladder(), "HIGHNY-24JAN01")) == 6
+    wrong = _ladder()
+    wrong[0]["event_ticker"] = "HIGHNY-24JAN02"
+    with pytest.raises(ValueError, match="identity mismatch"):
+        validate_market_ladder(wrong, "HIGHNY-24JAN01")
+    duplicate = _ladder()
+    duplicate[-1]["ticker"] = duplicate[0]["ticker"]
+    with pytest.raises(ValueError, match="duplicate"):
+        validate_market_ladder(duplicate, "HIGHNY-24JAN01")
+
+
+def test_candles_are_end_timestamps_and_future_window_rows_fail_closed():
+    payload = {
+        "candlesticks": [
+            {"end_period_ts": 100, "price": {"open": "0.1", "close": "0.2"}},
+            {"end_period_ts": 160, "price": {"open": "0.2", "close": "0.3"}},
+        ]
+    }
+    count, first, last = validate_candle_payload(payload, 100, 160)
+    assert (count, first, last) == (2, 100, 160)
+    bad = {"candlesticks": payload["candlesticks"] + [{"end_period_ts": 220}]}
+    with pytest.raises(ValueError, match="outside request window"):
+        validate_candle_payload(bad, 100, 160)
+
+
+def test_conflicting_duplicate_candle_page_fails_closed():
+    payload = {
+        "candlesticks": [
+            {"end_period_ts": 100, "price": {"close": "0.20"}},
+            {"end_period_ts": 100, "price": {"close": "0.21"}},
+        ]
+    }
+    with pytest.raises(ValueError, match="conflicting duplicate"):
+        validate_candle_payload(payload, 100, 160)
+
+
+def test_malformed_candle_response_fails_closed():
+    with pytest.raises(ValueError, match="malformed"):
+        validate_candle_payload({"not_candles": []}, 0, 60)
+    with pytest.raises(ValueError, match="missing end_period_ts"):
+        validate_candle_payload({"candlesticks": [{}]}, 0, 60)
+
+
+def test_raw_response_is_preserved_byte_exact_and_hash_verified(tmp_path):
+    content = b'{"candlesticks":[{"end_period_ts":100}],"ticker":"X"}\n'
+    response = RawResponse(
+        ok=True,
+        status_code=200,
+        url="https://example.test/x?a=1",
+        params={"a": 1},
+        content=content,
+        headers={"content-type": "application/json"},
+        payload=json.loads(content),
+        error="",
+        attempts=1,
+    )
+    stored = preserve_raw(tmp_path, response)
+    path = tmp_path / "raw" / "sha256" / stored["raw_response_sha256"][:2] / f'{stored["raw_response_sha256"]}.json'
+    assert path.read_bytes() == content
+    assert verify_raw_reference(stored)
+    path.write_bytes(b"tampered")
+    assert not verify_raw_reference(stored)
+
+
+def test_rate_limiter_rejects_invalid_rate():
+    with pytest.raises(ValueError):
+        RateLimiter(0)
+
+
+class _Response:
+    def __init__(self, status_code, url, content, headers=None):
+        self.status_code = status_code
+        self.url = url
+        self.content = content
+        self.headers = headers or {}
+
+
+class _RetrySession:
+    def __init__(self):
+        self.calls = []
+        self.responses = [
+            _Response(429, f"{BASE_URL}/events?limit=100", b'{"msg":"rate limited"}', {"Retry-After": "0"}),
+            _Response(200, f"{BASE_URL}/events?limit=100", b'{"events":[],"cursor":""}'),
+        ]
+
+    def get(self, url, params=None, timeout=None):
+        self.calls.append((url, dict(params or {}), timeout))
+        return self.responses.pop(0)
+
+
+def test_retry_after_429_reuses_clean_endpoint_not_previous_response_url(monkeypatch):
+    monkeypatch.setattr("scripts.research.collect_kalshi_pre2026_candles_v1.time.sleep", lambda _: None)
+    session = _RetrySession()
+    result = request_raw_json(
+        session,
+        "/events",
+        {"limit": 100},
+        limiter=RateLimiter(1000000),
+        timeout=1,
+        retries=2,
+    )
+    assert result.ok
+    assert len(session.calls) == 2
+    assert session.calls[0][0] == f"{BASE_URL}/events"
+    assert session.calls[1][0] == f"{BASE_URL}/events"
+    assert session.calls[0][1] == {"limit": 100}
+    assert session.calls[1][1] == {"limit": 100}

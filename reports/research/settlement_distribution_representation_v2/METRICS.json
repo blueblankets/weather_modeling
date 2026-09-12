@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "experiment_id": "settlement_distribution_representation_v2",
+  "status": "REPRESENTATION_DEFECT_IDENTIFIED_STAGE2_NOT_RUN",
+  "stage1_status": "SAFE_REPRESENTATION_IDENTIFIED",
+  "safe_base": "ROUNDING_BIN_DISCRETE",
+  "authoritative_c1_bracket_rps": 0.08820384644044979,
+  "arms_overall_bracket_rps": {
+    "C1_CONTINUOUS": 0.08820384644044979,
+    "ROUNDING_BIN_DISCRETE": 0.08820384644044979,
+    "FINITE_SUPPORT_UNTILTED": 0.08820384644044979,
+    "FINITE_SUPPORT_MEAN_TILTED": 0.08769234131836282,
+    "SUPPORT_SENSITIVITY_UNTILTED": 0.08820384644044979,
+    "SUPPORT_SENSITIVITY_MEAN_TILTED": 0.08778444865748528
+  },
+  "key_contributions": {
+    "KMSY_rounding": 0.0,
+    "KMSY_finite_support": 0.0,
+    "KMSY_mean_tilting": 0.01789486318250906,
+    "KMSY_wider_support_after_tilt": -0.00005519900512418424,
+    "tail_rounding": 0.0,
+    "tail_finite_support": 0.0,
+    "tail_mean_tilting": 0.013351119501128335,
+    "tail_wider_support_after_tilt": -0.000019643192175459676
+  },
+  "v1_baseline_max_vector_error": 8.198441925344468e-12,
+  "unbounded_mean_tail_error_bound_max": 1.9271534533853835e-24,
+  "stage2": {"ran": false, "reason": "Stage 1 results checkpoint could not be committed or pushed after automatic review rejected the git command at the current usage limit."},
+  "large_artifact": {
+    "path": "data/processed/settlement_distribution_representation_v2/stage1_rows.npz",
+    "rows": 44367,
+    "market_rows": 31412,
+    "bytes": 92506893,
+    "sha256": "3613899d86c1e188c1c65fc0447651cb1ab6907b5513eee3a5c4c017cd3ae4bc",
+    "committed": false
+  }
+}

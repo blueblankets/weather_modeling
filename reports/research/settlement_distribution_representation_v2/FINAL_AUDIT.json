@@ -1,0 +1,25 @@
+{
+  "status": "REPRESENTATION_DEFECT_IDENTIFIED_STAGE2_NOT_RUN",
+  "reconstruction": {
+    "script": "scripts/research/experiment_settlement_distribution_representation_v2.py",
+    "stage1_result": "REPRESENTATION_ABLATION.json",
+    "c1_rps_reproduced": true,
+    "c1_rps_abs_error": 1.3877787807814457e-17,
+    "finite_support_untilted_bracket_error": 4.440892098500626e-16,
+    "v1_tilted_reproduction_max_error": 8.198441925344468e-12,
+    "normalization_error_max": 2.220446049250313e-16,
+    "minimum_pmf_mass": 0.0,
+    "unbounded_mean_error_bound_max": 1.9271534533853835e-24,
+    "contract_partition_checked": true
+  },
+  "tests": {"command": "python -m pytest -q tests/test_settlement_distribution_representation_v2.py", "passed": 6, "failed": 0},
+  "publication": {
+    "protocol_commit": "abdc81975d79ae3d938966c644024ecc697a522a",
+    "protocol_pushed": true,
+    "implementation_results_commit": null,
+    "implementation_results_pushed": false,
+    "blocker": "Automatic approval review rejected the commit/push command because the account usage limit was reached."
+  },
+  "large_artifact_not_committed": true,
+  "scope": "exposed retrospective development evidence only; no production edits, data collection, price fitting, or Stage 2 fitting"
+}

@@ -34,7 +34,47 @@
     "observed_2024_object": "https://kalshi-public-docs.s3.amazonaws.com/reporting/market_data_2024-01-01.json",
     "content_type": "daily market-level reporting snapshot",
     "csv_behavior": "public code shows JSON downloaded then serialized to CSV client-side",
-    "one_minute_candle_csv_route_status": "not yet independently proven"
+    "same_name_s3_csv_key": "404 NoSuchKey; historical clients downloaded JSON and serialized CSV locally",
+    "wayback_2024_12_28_build": "Yt3MtRLtPNWf0xhMckmcK",
+    "wayback_market_data_lazy_module": "73111",
+    "wayback_lazy_chunk": "73111.46707c8d3eee62ad.js",
+    "wayback_lazy_chunk_status": "not retained: direct replay 404 and exact CDX lookup empty",
+    "preserved_core_bundle_csv_literals": 0,
+    "preserved_download_behavior": "image export only in retained core bundle",
+    "one_minute_candle_csv_route_status": "not independently provable from retained public archives checked; do not claim an exact route"
+  },
+  "frozen_pre2026_calendar": {
+    "calendar_sha256": "b9762923e0536457f560a4d37c6c1ce2d833c6f8889bc4c5b252f17ecc27a4dd",
+    "range": "2024-01-01 through 2025-12-31",
+    "event_rows": 4099,
+    "series_date_pairs": 4098,
+    "calendar_dates": 731,
+    "series_with_pre2026_events": [
+      "KXHIGHAUS",
+      "KXHIGHCHI",
+      "KXHIGHDEN",
+      "KXHIGHLAX",
+      "KXHIGHMIA",
+      "KXHIGHNY",
+      "KXHIGHPHIL"
+    ],
+    "legacy_prefixes_verified_via_current_series_event_pages": {
+      "KXHIGHAUS": ["HIGHAUS", "KXHIGHAUS"],
+      "KXHIGHCHI": ["HIGHCHI", "KXHIGHCHI"],
+      "KXHIGHMIA": ["HIGHMIA", "KXHIGHMIA"],
+      "KXHIGHNY": ["HIGHNY", "KXHIGHNY"]
+    },
+    "multi_event_date": {
+      "series_ticker": "KXHIGHCHI",
+      "event_date": "2024-02-28",
+      "event_tickers": ["HIGHCHI-24FEB28", "HIGHCHI-2-24FEB28"]
+    }
+  },
+  "independent_official_daily_reporting_sample": {
+    "url": "https://kalshi-public-docs.s3.amazonaws.com/reporting/market_data_2024-01-01.json",
+    "bytes": 440561,
+    "sha256": "a979f21eff60784dc86746998fd925d57497ab39ec97a37092b5b6fee0855b45",
+    "purpose": "independent authoritative daily-market corroboration; not candle source"
   },
   "verified_live_examples": [
     {

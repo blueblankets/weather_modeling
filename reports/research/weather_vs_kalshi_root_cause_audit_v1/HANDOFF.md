@@ -77,8 +77,9 @@ Observed focused result: `11 passed`. The primary script emitted
 | `d687065dc4a202388c9dedbd0d71cbe908aa2697` | hash-bound generated training-view resolution |
 | `0e2ad4b487eeff8d2c1eaf28b9bb555dd254af5f` | strengthened timestamp, contract, isolation, and diagnostic evidence |
 | `488f5e7f659a839a9dff00ae8e1d92ce44128b87` | decomposition artifacts and independent reviewer |
+| `eb8b6fb36bd0abcb7970bfe3e5c5258f979d1110` | final report, handoff, independent final-candle sensitivity, and living-document updates |
 
-The final documentation/synchronization checkpoint follows this ledger and is
+The final ledger-only synchronization commit follows this table and is
 identifiable as the branch head; a commit cannot contain its own Git hash.
 
 ## Limitations and unresolved questions
@@ -98,4 +99,3 @@ identifiable as the branch head; a commit cannot contain its own Git hash.
 - The audit can prove that current observation/state inputs cannot affect C1
   uncertainty. It cannot identify which private/public information caused each
   market update.
-

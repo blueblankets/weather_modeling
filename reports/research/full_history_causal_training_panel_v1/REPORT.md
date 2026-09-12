@@ -35,7 +35,7 @@ After targeted recovery, 66 explicit source-cycle gaps remain: 18 GEFS, 24 HRRR 
 
 The frozen NCEI coverage audit previously content-hash verified 5,532 accepted station/product/month objects (1,685,448,133 stored bytes) out of 5,760 expected keys. It records 228 explicit gaps and no silent station/month substitution. The accepted terminal-ledger SHA-256 is `c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c`.
 
-However, the raw archive bound by that ledger is not currently present on this machine at the historical project path. Therefore the checked-in audit is evidence that the bytes existed and were verified, **not** a substitute for independently re-reading those source bytes in this Stage 1 run. A local resumable recovery/reverification is required before Stage 1 can pass.
+The original archive bound by that ledger is preserved locally under the historical Google Cloud download in `data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/attempts/20260729T085914Z-intraday-data-foundation-v1-1/results/data/ncei_asos`. Its terminal ledger re-hashes to the exact accepted `c386...` identity. The Stage-1 source audit therefore has the original byte-identical observation lineage available locally; no relaxed provenance rule is required. Current NCEI upstream drift remains a diagnostic about re-downloadability, not a loss of the accepted source bytes.
 
 For the eight corrected C1 stations, Page-2 one-minute temperature and the five-minute fallback are both unavailable in nine station-month blocks:
 
@@ -64,6 +64,6 @@ The ACIS full-history manifest passes with 58,440 expected station-dates, 58,424
 
 ### Current Stage 1 gate
 
-The source/coverage inventory is complete enough to begin recovery and panel implementation, but model scoring remains prohibited. The blocking item at this checkpoint is independent local recovery/reverification of the raw NCEI observation objects. The materializer must additionally pass exact corrected-C1 overlap reconstruction, causal cutoff tests, fixed-LST/DST cases, resumability/corruption checks, a real-object smoke test, and an independent direct-source audit before the gate can change to PASS.
+The source/coverage inventory now has no missing-local-archive blocker: the forecast archive, preserved NCEI source bytes, ACIS outcomes, and LAV archive are all locally reachable under their frozen identities. Model scoring nevertheless remains prohibited until the materializer itself passes exact corrected-C1 overlap reconstruction, causal cutoff tests, fixed-LST/DST cases, resumability/corruption checks, a real-object smoke test, and an independent direct-source audit.
 
 No Stage 2 or Stage 3 result is claimed in this checkpoint.

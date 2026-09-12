@@ -113,11 +113,11 @@
     "frozen_audit_verdict": "PASS",
     "gap_keys": 228,
     "ok_keys": 5532,
-    "raw_ledger_matches_frozen_audit": false,
-    "raw_ledger_sha256_now": null,
-    "raw_root_present_now": false,
-    "raw_root_requested": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/data/external/asos_ncei_bronze_v1",
-    "recovery_required_before_stage1_acceptance": true,
+    "raw_ledger_matches_frozen_audit": true,
+    "raw_ledger_sha256_now": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+    "raw_root_present_now": true,
+    "raw_root_requested": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/attempts/20260729T085914Z-intraday-data-foundation-v1-1/results/data/ncei_asos",
+    "recovery_required_before_stage1_acceptance": false,
     "verified_object_count_in_frozen_audit": 5532,
     "verified_stored_bytes_in_frozen_audit": 1685448133
   },
@@ -155,9 +155,7 @@
     }
   },
   "stage1_gate": {
-    "blocking_reasons": [
-      "frozen_observation_raw_bytes_not_locally_reverified"
-    ],
+    "blocking_reasons": [],
     "model_scoring_allowed": false,
     "panel_materialization_allowed": true,
     "source_coverage_audit_pass": true

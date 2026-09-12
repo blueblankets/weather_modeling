@@ -24,9 +24,61 @@ def test_power_update_reads_evaluable_calendar_count_without_model_fit(tmp_path)
         json.dumps({"settlement_evaluable": {"calendar_dates": 250, "station_dates": 4300}}),
         encoding="utf-8",
     )
+    validation = tmp_path / "EXPANDED_ARCHIVE_VALIDATION.json"
+    validation.write_text(
+        json.dumps(
+            {
+                "verdict": "PASS",
+                "errors": [],
+                "expanded_coverage": {"evaluable_calendar_dates": 250, "evaluable_station_dates": 4300},
+                "inputs": {
+                    "expanded_source_manifest_sha256": "a" * 64,
+                    "coverage_csv_sha256": "b" * 64,
+                    "source_chain": {"normalized_dataset_manifest_sha256": "c" * 64},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
     output = tmp_path / "POWER_UPDATE.json"
-    payload = run(missingness, output)
+    payload = run(missingness, validation, output)
     assert payload["effective_calendar_date_sample_size"] == 250
     assert payload["settlement_evaluable_station_dates"] == 4300
     assert payload["planning_parameters"]["candidate_model_refit"] is False
+    assert payload["input"]["validation_verdict"] == "PASS"
     assert output.exists()
+
+
+def test_power_update_rejects_failed_validation_or_count_drift(tmp_path):
+    missingness = tmp_path / "MISSINGNESS_AND_CONFLICTS.json"
+    missingness.write_text(
+        json.dumps({"settlement_evaluable": {"calendar_dates": 250, "station_dates": 4300}}),
+        encoding="utf-8",
+    )
+    validation = tmp_path / "EXPANDED_ARCHIVE_VALIDATION.json"
+    output = tmp_path / "POWER_UPDATE.json"
+    validation.write_text(
+        json.dumps(
+            {
+                "verdict": "FAIL",
+                "errors": [{"type": "tamper"}],
+                "expanded_coverage": {"evaluable_calendar_dates": 250, "evaluable_station_dates": 4300},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="must PASS"):
+        run(missingness, validation, output)
+
+    validation.write_text(
+        json.dumps(
+            {
+                "verdict": "PASS",
+                "errors": [],
+                "expanded_coverage": {"evaluable_calendar_dates": 249, "evaluable_station_dates": 4300},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="count mismatch"):
+        run(missingness, validation, output)

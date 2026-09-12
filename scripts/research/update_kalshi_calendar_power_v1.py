@@ -52,12 +52,24 @@ def stable_json(path: Path, payload: Any) -> None:
     temporary.replace(path)
 
 
-def run(missingness_path: Path, output_path: Path) -> dict[str, Any]:
+def run(missingness_path: Path, validation_path: Path, output_path: Path) -> dict[str, Any]:
     missingness_path = missingness_path.resolve()
+    validation_path = validation_path.resolve()
     missingness = json.loads(missingness_path.read_text(encoding="utf-8"))
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
+    if validation.get("verdict") != "PASS" or validation.get("errors"):
+        raise ValueError("expanded archive validation must PASS with zero errors before power update")
     evaluable = missingness.get("settlement_evaluable", {})
     n_dates = int(evaluable["calendar_dates"])
     n_station_dates = int(evaluable["station_dates"])
+    validated_coverage = validation.get("expanded_coverage", {})
+    validated_dates = int(validated_coverage.get("evaluable_calendar_dates", -1))
+    validated_station_dates = int(validated_coverage.get("evaluable_station_dates", -1))
+    if (n_dates, n_station_dates) != (validated_dates, validated_station_dates):
+        raise ValueError(
+            "missingness/validator evaluable-count mismatch: "
+            f"missingness={(n_dates, n_station_dates)} validator={(validated_dates, validated_station_dates)}"
+        )
     sensitivities = [planning_mde(n_dates, multiplier) for multiplier in (0.5, 1.0, 1.5)]
     baseline = planning_mde(BASELINE_DATES, 1.0)
     payload = {
@@ -88,6 +100,16 @@ def run(missingness_path: Path, output_path: Path) -> dict[str, Any]:
         "input": {
             "missingness_path": str(missingness_path),
             "missingness_sha256": sha256_file(missingness_path),
+            "validation_path": str(validation_path),
+            "validation_sha256": sha256_file(validation_path),
+            "validation_verdict": validation.get("verdict"),
+            "validated_expanded_source_manifest_sha256": validation.get("inputs", {}).get(
+                "expanded_source_manifest_sha256"
+            ),
+            "validated_coverage_csv_sha256": validation.get("inputs", {}).get("coverage_csv_sha256"),
+            "validated_normalized_dataset_manifest_sha256": validation.get("inputs", {})
+            .get("source_chain", {})
+            .get("normalized_dataset_manifest_sha256"),
         },
         "interpretation": (
             "Planning-only paired calendar-date sensitivity. The paired-loss SD is frozen from the prior no-fit "
@@ -101,10 +123,11 @@ def run(missingness_path: Path, output_path: Path) -> dict[str, Any]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--missingness", type=Path, required=True)
+    parser.add_argument("--validation", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
-    print(json.dumps(run(args.missingness, args.output), indent=2, sort_keys=True))
+    print(json.dumps(run(args.missingness, args.validation, args.output), indent=2, sort_keys=True))

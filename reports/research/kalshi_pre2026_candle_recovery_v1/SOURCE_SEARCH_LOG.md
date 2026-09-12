@@ -37,3 +37,21 @@ This log records source-discovery evidence only. Large/raw payloads remain outsi
 
 - The locally recovered GCE archive at `data/external/legacy_gce_20260703/` is the accepted 2026 comparison source. This task does not repeat its normalization audit.
 - No `gcloud` command and no cloud VM start has been used in this branch, honoring the project constraint to avoid cloud-credit consumption. Local manifests, recovered archives, Git history and saved cloud artifacts may be inventoried without exposing credentials.
+
+## Local/Git/data-estate archaeology
+
+- `data/external/legacy_gce_20260703/all_weather_data.zip` is 151,304,149 bytes, SHA-256 `4c99b1d0dd8d01d9bf7559e8697913d9a091d990f6b06364fdbdac66419c4612`. Its central directory contains exactly the 19 known `_1min_2026.csv` members; there are no 2024/2025 members. The extracted `kalshi_1min` directory is the same accepted 2026 source, not an independent older archive.
+- Preserved 2025 evidence exists locally at `strategies/weather_model_error_lax_t24h/data/raw/kalshi_lax_t24h_prices.csv`: 303,641 bytes, 2,538 rows, SHA-256 `195f2ee284b23f66eba170fb5008565f42dfee727e6035045f54575626f45d82`. It begins 2025-02-01 and contains real KXHIGHLAX event/market tickers plus candle bid/ask/trade timestamp values. It is used as secondary overlap corroboration, not treated as the primary one-minute archive.
+- Repository code/history was searched for historical Kalshi routes and saved candle artifacts. Relevant surviving collectors include `scripts/data/historical_collector.py`, `scripts/data/multi_city_collector.py`, and `strategies/weather_model_error_lax_t24h/src/collect_kalshi_t24h.py`; they independently preserve the historical-market/candlestick API behavior but do not contain the old browser CSV implementation.
+- All local Git refs/branches/history and the deleted `data/market_candles` lineage were inspected. The latter was repair-state material, not a hidden 2024/2025 bulk archive. No Git tag/LFS/release artifact containing a full pre-2026 one-minute tape was found.
+- Historical scripts reference the former Windows data location `E:\\Projects\\kalshi_weather_agent_loops\\data\\raw\\kalshi_1min`; the current OneDrive project/data estate and project-adjacent saved data were searched without finding a separate 2024/2025 full one-minute archive.
+- The requested Linux GCE path `/home/foodgao500/kalshi_project/data/kalshi_1min` is not locally mounted. The preserved local GCE ZIP above is the recoverable machine artifact already copied off that environment. Saved `data/external/google_cloud/` market/quote artifacts were inventoried and contain no independent older one-minute archive; previously preserved geographic-holdout quote CSVs are empty/zero-row evidence rather than usable candles.
+- Shell/history-style project traces and old collector source were searched for additional download endpoints and filenames. No secret-bearing material was copied into reports, and no credentials/cookies/tokens were logged.
+
+## Public-source negative/fallback search
+
+- Official Kalshi historical API and official public-docs S3 reporting remain the authoritative sources and supersede third-party copies for this task.
+- GitHub/public-code search surfaced historical clients demonstrating the S3 `market_data_YYYY-MM-DD.json` feed and historical API use, but no authoritative bulk weather candle CSV mirror.
+- Hugging Face `TrevorJS/kalshi-trades` advertises a CC-BY-4.0 public trade archive spanning June 2021 through January 2026; it is a legitimate reconstruction fallback but was **not used** because official candles survived.
+- A second public Kalshi trade corpus associated with `thomaswmitch/kalshi-prediction-markets-betting` covers a large 2023-2025 trade sample, but again is not promoted over official exchange data.
+- Kaggle, Zenodo, OSF, academic-supplement and general public-web searches did not produce a stronger provenance weather-specific candle archive than the official surviving API. No unattributed third-party table was accepted as authoritative.

@@ -17,6 +17,7 @@ import gzip
 import hashlib
 import json
 import math
+import re
 import subprocess
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -34,6 +35,20 @@ EXPECTED_2026_COLUMNS = [
     "yes_ask_open", "yes_ask_high", "yes_ask_low", "yes_ask_close", "midpoint",
     "trade_open", "trade_high", "trade_low", "trade_close", "trade_volume", "actual_temp", "result",
 ]
+EXTRA_NORMALIZED_COLUMNS = [
+    "open_interest", "candle_interval_min", "source_type", "source_candle_response_sha256",
+    "source_market_response_sha256", "source_acquired_at_utc",
+]
+NORMALIZED_COLUMNS = EXPECTED_2026_COLUMNS + EXTRA_NORMALIZED_COLUMNS
+CITY = {
+    "KATL": "Atlanta", "KAUS": "Austin", "KBOS": "Boston", "KDCA": "Washington DC",
+    "KDEN": "Denver", "KDFW": "Dallas", "KHOU": "Houston", "KLAS": "Las Vegas",
+    "KLAX": "Los Angeles", "KMDW": "Chicago", "KMIA": "Miami", "KMSP": "Minneapolis",
+    "KMSY": "New Orleans", "KNYC": "New York", "KOKC": "Oklahoma City",
+    "KPHL": "Philadelphia", "KPHX": "Phoenix", "KSEA": "Seattle", "KSFO": "San Francisco",
+}
+EVENT_DATE_RE = re.compile(r"-(\d{2})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(\d{2})(?:-|$)")
+MONTHS = {m: i for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"), 1)}
 
 
 def sha256_file(path: Path, block: int = 8 * 1024 * 1024) -> str:
@@ -120,6 +135,17 @@ def calendar_targets(path: Path) -> tuple[list[dict[str, str]], dict[str, Any]]:
     }
 
 
+def parse_event_date_independent(ticker: str) -> str | None:
+    match = EVENT_DATE_RE.search(ticker.upper())
+    if not match:
+        return None
+    yy, mon, dd = match.groups()
+    try:
+        return datetime(2000 + int(yy), MONTHS[mon], int(dd), tzinfo=timezone.utc).date().isoformat()
+    except ValueError:
+        return None
+
+
 def audit_calendar_source_manifest(raw_root: Path, calendar_csv: Path) -> dict[str, Any]:
     path = raw_root / "calendar_source_manifest.json"
     if not path.is_file():
@@ -130,6 +156,7 @@ def audit_calendar_source_manifest(raw_root: Path, calendar_csv: Path) -> dict[s
     checked = 0
     legacy_prefix_examples: list[dict[str, str]] = []
     seen_legacy: set[tuple[str, str]] = set()
+    raw_pre2026_targets: set[tuple[str, str, str]] = set()
     for receipt in receipts:
         try:
             payload = load_raw(raw_root, receipt)
@@ -155,7 +182,28 @@ def audit_calendar_source_manifest(raw_root: Path, calendar_csv: Path) -> dict[s
             if ticker and current_series and prefix and prefix != current_series and (current_series, prefix) not in seen_legacy:
                 seen_legacy.add((current_series, prefix))
                 legacy_prefix_examples.append({"current_series": current_series, "legacy_event_prefix": prefix, "example_event_ticker": ticker})
+            event_day = parse_event_date_independent(ticker)
+            if current_series and event_day and "2024-01-01" <= event_day <= "2025-12-31":
+                raw_pre2026_targets.add((current_series, event_day, ticker))
     calendar_hash_ok = str(manifest.get("calendar_sha256") or "") == sha256_file(calendar_csv)
+    with calendar_csv.open("r", encoding="utf-8", newline="") as handle:
+        calendar_rows = list(csv.DictReader(handle))
+    calendar_target_set = {
+        (r["series_ticker"], r["event_date"], r["event_ticker"])
+        for r in calendar_rows
+        if r.get("calendar_status") == "event_present"
+        and "2024-01-01" <= r.get("event_date", "") <= "2025-12-31"
+    }
+    missing_from_calendar = sorted(raw_pre2026_targets - calendar_target_set)
+    extra_in_calendar = sorted(calendar_target_set - raw_pre2026_targets)
+    required_legacy = {
+        ("KXHIGHAUS", "HIGHAUS"),
+        ("KXHIGHCHI", "HIGHCHI"),
+        ("KXHIGHMIA", "HIGHMIA"),
+        ("KXHIGHNY", "HIGHNY"),
+    }
+    legacy_pairs = {(x["current_series"], x["legacy_event_prefix"]) for x in legacy_prefix_examples}
+    required_legacy_present = required_legacy <= legacy_pairs
     return {
         "present": True,
         "path": str(path),
@@ -166,8 +214,21 @@ def audit_calendar_source_manifest(raw_root: Path, calendar_csv: Path) -> dict[s
         "failure_count": len(failures),
         "failure_sample": failures[:100],
         "calendar_hash_matches_manifest": calendar_hash_ok,
+        "raw_pre2026_event_targets_reconstructed": len(raw_pre2026_targets),
+        "calendar_pre2026_event_targets": len(calendar_target_set),
+        "raw_events_missing_from_calendar_count": len(missing_from_calendar),
+        "raw_events_missing_from_calendar_sample": [list(x) for x in missing_from_calendar[:100]],
+        "calendar_events_absent_from_raw_pages_count": len(extra_in_calendar),
+        "calendar_events_absent_from_raw_pages_sample": [list(x) for x in extra_in_calendar[:100]],
         "legacy_prefix_examples_from_hash_verified_event_pages": legacy_prefix_examples,
-        "pass": bool(receipts) and checked == len(receipts) and not failures and calendar_hash_ok,
+        "required_legacy_prefixes_proven": required_legacy_present,
+        "pass": bool(receipts)
+        and checked == len(receipts)
+        and not failures
+        and calendar_hash_ok
+        and not missing_from_calendar
+        and not extra_in_calendar
+        and required_legacy_present,
     }
 
 
@@ -273,6 +334,18 @@ def audit_terminals(
         if expected_tickers != stored_tickers or len(stored_markets) != len(enum_markets):
             metadata_failures.append({"event_ticker": key[2], "error": "market ticker set/count mismatch"})
         event_valid = True
+        raw_market_by_ticker = {str(m.get("ticker") or ""): m for m in enum_markets}
+        metadata_fields = (
+            ("strike_type", "strike_type"),
+            ("floor_strike", "floor_strike"),
+            ("cap_strike", "cap_strike"),
+            ("result", "result"),
+            ("expiration_value", "expiration_value"),
+            ("status_market", "status"),
+            ("settlement_ts", "settlement_ts"),
+            ("open_time", "open_time"),
+            ("close_time", "close_time"),
+        )
         results = [str(m.get("result") or "") for m in stored_markets]
         if len(stored_markets) != 6 or results.count("yes") != 1 or results.count("no") != 5:
             event_valid = False
@@ -280,6 +353,21 @@ def audit_terminals(
         local_total = 0
         for market in stored_markets:
             market_count += 1
+            raw_market = raw_market_by_ticker.get(str(market.get("market_ticker") or ""))
+            if raw_market is None:
+                event_valid = False
+                metadata_failures.append({"event_ticker": key[2], "market_ticker": market.get("market_ticker"), "error": "stored market absent from raw enumeration"})
+                continue
+            for stored_field, raw_field in metadata_fields:
+                if market.get(stored_field) != raw_market.get(raw_field):
+                    event_valid = False
+                    metadata_failures.append({
+                        "event_ticker": key[2],
+                        "market_ticker": market.get("market_ticker"),
+                        "error": f"stored metadata mismatch for {stored_field}",
+                        "stored": market.get(stored_field),
+                        "raw": raw_market.get(raw_field),
+                    })
             if market.get("status") not in {"ok", "ok_empty"}:
                 event_valid = False
                 metadata_failures.append({"event_ticker": key[2], "market_ticker": market.get("market_ticker"), "error": "embedded market status not terminal-ok"})
@@ -584,9 +672,25 @@ def audit_schema(normalized_root: Path, reference_2026_dir: Path) -> dict[str, A
     normalized_files = sorted(normalized_root.glob("*_1min_pre2026.csv.gz")) if normalized_root.is_dir() else []
     normalized_headers: dict[str, list[str]] = {}
     normalized_hashes: list[dict[str, Any]] = []
+    normalized_rows_scanned = 0
+    normalized_timestamp_mismatches = 0
+    normalized_non_minute_aligned = 0
     for path in normalized_files:
         with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
-            normalized_headers[path.name] = next(csv.reader(handle))
+            reader = csv.DictReader(handle)
+            normalized_headers[path.name] = list(reader.fieldnames or [])
+            for row in reader:
+                normalized_rows_scanned += 1
+                try:
+                    ts = int(row["end_period_ts"])
+                except (KeyError, TypeError, ValueError):
+                    normalized_timestamp_mismatches += 1
+                    continue
+                expected = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
+                if row.get("candle_ts_utc") != expected:
+                    normalized_timestamp_mismatches += 1
+                if ts % 60 != 0:
+                    normalized_non_minute_aligned += 1
         normalized_hashes.append({"name": path.name, "bytes": path.stat().st_size, "sha256": sha256_file(path)})
     common_prefix_ok = bool(normalized_headers) and all(header[:len(EXPECTED_2026_COLUMNS)] == EXPECTED_2026_COLUMNS for header in normalized_headers.values())
     reference_ok = reference_header == EXPECTED_2026_COLUMNS
@@ -596,6 +700,9 @@ def audit_schema(normalized_root: Path, reference_2026_dir: Path) -> dict[str, A
         "reference_header_matches_locked_expected": reference_ok,
         "normalized_partition_count": len(normalized_files),
         "normalized_common_2026_columns_prefix_matches": common_prefix_ok,
+        "normalized_rows_scanned": normalized_rows_scanned,
+        "normalized_candle_ts_utc_end_period_ts_mismatches": normalized_timestamp_mismatches,
+        "normalized_non_minute_aligned_end_period_ts": normalized_non_minute_aligned,
         "normalized_partitions": normalized_hashes,
         "semantic_mapping": {
             "timestamp": "historical end_period_ts -> identical integer end_period_ts; candle_ts_utc is its UTC minute rendering",
@@ -605,7 +712,243 @@ def audit_schema(normalized_root: Path, reference_2026_dir: Path) -> dict[str, A
             "open_interest": "retained as an extra field; never mapped into volume",
             "legacy_tickers": "exact historical event/market tickers preserved even when prefix differs from current series",
         },
-        "pass": reference_ok and common_prefix_ok,
+        "pass": reference_ok and common_prefix_ok and normalized_timestamp_mismatches == 0 and normalized_non_minute_aligned == 0,
+    }
+
+
+def raw_ohlc(obj: Any, key: str) -> str:
+    if not isinstance(obj, dict):
+        return ""
+    value = obj.get(key)
+    if value is None and f"{key}_dollars" in obj:
+        value = obj.get(f"{key}_dollars")
+    return "" if value is None else str(value)
+
+
+def raw_scalar(candle: dict[str, Any], key: str) -> str:
+    value = candle.get(key)
+    if value is None and f"{key}_fp" in candle:
+        value = candle.get(f"{key}_fp")
+    return "" if value is None else str(value)
+
+
+def expected_midpoint(bid: str, ask: str) -> str:
+    if not bid or not ask:
+        return ""
+    try:
+        return f"{(Decimal(bid) + Decimal(ask)) / Decimal(2):.4f}"
+    except InvalidOperation:
+        return ""
+
+
+def expected_normalized_row(
+    terminal: dict[str, Any],
+    raw_market: dict[str, Any],
+    market_receipt: dict[str, Any],
+    candle: dict[str, Any],
+    actual_temp: str,
+) -> dict[str, str]:
+    ts = int(candle["end_period_ts"])
+    bid = candle.get("yes_bid") or {}
+    ask = candle.get("yes_ask") or {}
+    price = candle.get("price") or {}
+    bid_close = raw_ohlc(bid, "close")
+    ask_close = raw_ohlc(ask, "close")
+    station = str(terminal.get("station") or "")
+    result = {
+        "city": CITY.get(station, station),
+        "nws_station": station,
+        "series_ticker": str(terminal.get("series_ticker") or ""),
+        "event_date": str(terminal.get("event_date") or ""),
+        "event_ticker": str(terminal.get("event_ticker") or ""),
+        "bracket_ticker": str(raw_market.get("ticker") or ""),
+        "strike_type": str(raw_market.get("strike_type") or ""),
+        "floor_strike": "" if raw_market.get("floor_strike") is None else str(raw_market.get("floor_strike")),
+        "cap_strike": "" if raw_market.get("cap_strike") is None else str(raw_market.get("cap_strike")),
+        "candle_ts_utc": datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M"),
+        "end_period_ts": str(ts),
+        "yes_bid_open": raw_ohlc(bid, "open"),
+        "yes_bid_high": raw_ohlc(bid, "high"),
+        "yes_bid_low": raw_ohlc(bid, "low"),
+        "yes_bid_close": bid_close,
+        "yes_ask_open": raw_ohlc(ask, "open"),
+        "yes_ask_high": raw_ohlc(ask, "high"),
+        "yes_ask_low": raw_ohlc(ask, "low"),
+        "yes_ask_close": ask_close,
+        "midpoint": expected_midpoint(bid_close, ask_close),
+        "trade_open": raw_ohlc(price, "open"),
+        "trade_high": raw_ohlc(price, "high"),
+        "trade_low": raw_ohlc(price, "low"),
+        "trade_close": raw_ohlc(price, "close"),
+        "trade_volume": raw_scalar(candle, "volume"),
+        "actual_temp": actual_temp,
+        "result": str(raw_market.get("result") or ""),
+        "open_interest": raw_scalar(candle, "open_interest"),
+        "candle_interval_min": str(market_receipt.get("period_interval_minutes") or terminal.get("period_interval_minutes") or 1),
+        "source_type": "official_kalshi_historical_candlestick_api",
+        "source_candle_response_sha256": str(market_receipt.get("raw_response_sha256") or ""),
+        "source_market_response_sha256": str((terminal.get("market_enumeration") or {}).get("raw_response_sha256") or ""),
+        "source_acquired_at_utc": str(market_receipt.get("acquired_at_utc") or ""),
+    }
+    return result
+
+
+def independent_event_temp(enum_markets: list[dict[str, Any]]) -> str:
+    values = sorted({
+        str(m.get("expiration_value")).strip()
+        for m in enum_markets
+        if m.get("expiration_value") not in (None, "")
+    })
+    return values[0] if len(values) == 1 else ""
+
+
+def audit_normalized_binding(
+    normalized_root: Path,
+    raw_root: Path,
+    latest: dict[tuple[str, str, str], dict[str, Any]],
+) -> dict[str, Any]:
+    accepted = [v for v in latest.values() if v.get("terminal_status") in ACCEPTED_STATUSES and v.get("event_date", "") < "2026-01-01"]
+    by_series: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for terminal in accepted:
+        by_series[str(terminal.get("series_ticker") or "")].append(terminal)
+    for values in by_series.values():
+        values.sort(key=lambda t: (str(t.get("event_date") or ""), str(t.get("event_ticker") or "")))
+
+    expected_rows = 0
+    actual_rows = 0
+    field_mismatch_rows = 0
+    missing_actual_rows = 0
+    extra_actual_rows = 0
+    mismatch_sample: list[dict[str, Any]] = []
+    partitions_checked = 0
+
+    for series, terminals in sorted(by_series.items()):
+        path = normalized_root / f"{series}_1min_pre2026.csv.gz"
+        if not path.is_file():
+            # Count expected rows even when the whole partition is missing.
+            local_missing = 0
+            for terminal in terminals:
+                for market in terminal.get("markets", []):
+                    try:
+                        payload = load_raw(raw_root, market)
+                    except Exception:
+                        continue
+                    count = len(payload.get("candlesticks") or []) if isinstance(payload, dict) else 0
+                    expected_rows += count
+                    local_missing += count
+            missing_actual_rows += local_missing
+            continue
+        partitions_checked += 1
+        with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            if list(reader.fieldnames or []) != NORMALIZED_COLUMNS:
+                field_mismatch_rows += 1
+                if len(mismatch_sample) < 25:
+                    mismatch_sample.append({"series_ticker": series, "error": "normalized header mismatch"})
+            for terminal in terminals:
+                enum_payload = load_raw(raw_root, terminal.get("market_enumeration") or {})
+                enum_markets = list(enum_payload.get("markets") or []) if isinstance(enum_payload, dict) else []
+                raw_market_by_ticker = {str(m.get("ticker") or ""): m for m in enum_markets}
+                actual_temp = independent_event_temp(enum_markets)
+                for market in terminal.get("markets", []):
+                    ticker = str(market.get("market_ticker") or "")
+                    raw_market = raw_market_by_ticker.get(ticker)
+                    if raw_market is None:
+                        continue
+                    payload = load_raw(raw_root, market)
+                    candles = list(payload.get("candlesticks") or []) if isinstance(payload, dict) else []
+                    for candle in candles:
+                        expected_rows += 1
+                        expected = expected_normalized_row(terminal, raw_market, market, candle, actual_temp)
+                        actual = next(reader, None)
+                        if actual is None:
+                            missing_actual_rows += 1
+                            continue
+                        actual_rows += 1
+                        differences = {
+                            field: {"expected": expected.get(field, ""), "actual": actual.get(field, "")}
+                            for field in NORMALIZED_COLUMNS
+                            if expected.get(field, "") != actual.get(field, "")
+                        }
+                        if differences:
+                            field_mismatch_rows += 1
+                            if len(mismatch_sample) < 25:
+                                mismatch_sample.append({
+                                    "series_ticker": series,
+                                    "event_ticker": terminal.get("event_ticker"),
+                                    "market_ticker": ticker,
+                                    "end_period_ts": candle.get("end_period_ts"),
+                                    "differences": differences,
+                                })
+            for _ in reader:
+                actual_rows += 1
+                extra_actual_rows += 1
+    return {
+        "accepted_pre2026_events_bound": len(accepted),
+        "partitions_checked": partitions_checked,
+        "expected_rows_from_raw": expected_rows,
+        "actual_rows_consumed": actual_rows,
+        "field_mismatch_rows": field_mismatch_rows,
+        "missing_actual_rows": missing_actual_rows,
+        "extra_actual_rows": extra_actual_rows,
+        "mismatch_sample": mismatch_sample,
+        "pass": field_mismatch_rows == 0 and missing_actual_rows == 0 and extra_actual_rows == 0 and expected_rows == actual_rows,
+    }
+
+
+def audit_recovery_manifest_binding(
+    manifest: dict[str, Any],
+    manifest_path: Path,
+    normalized_binding: dict[str, Any],
+    schema: dict[str, Any],
+    ledger_info: dict[str, Any],
+) -> dict[str, Any]:
+    if not isinstance(manifest, dict) or not manifest:
+        return {"present": False, "pass": False, "path": str(manifest_path)}
+    actual_partitions = {
+        item["name"]: {"bytes": item["bytes"], "sha256": item["sha256"]}
+        for item in schema.get("normalized_partitions", [])
+    }
+    declared_partitions: dict[str, dict[str, Any]] = {}
+    partition_failures: list[dict[str, Any]] = []
+    for item in manifest.get("normalized_partitions", []):
+        name = Path(str(item.get("path") or "")).name
+        if not name:
+            partition_failures.append({"error": "manifest partition lacks path/name", "partition": item})
+            continue
+        declared_partitions[name] = {
+            "bytes": item.get("bytes"),
+            "sha256": item.get("sha256"),
+            "rows": item.get("rows"),
+        }
+        actual = actual_partitions.get(name)
+        if actual is None:
+            partition_failures.append({"name": name, "error": "partition absent from independent filesystem inventory"})
+        elif int(item.get("bytes", -1)) != int(actual["bytes"]) or item.get("sha256") != actual["sha256"]:
+            partition_failures.append({"name": name, "error": "partition byte/hash mismatch", "declared": declared_partitions[name], "actual": actual})
+    undeclared = sorted(set(actual_partitions) - set(declared_partitions))
+    if undeclared:
+        partition_failures.append({"error": "normalized partitions exist but are absent from manifest", "names": undeclared})
+    declared_rows = int(manifest.get("normalized_rows", -1))
+    expected_rows = int(normalized_binding.get("expected_rows_from_raw", -2))
+    actual_rows = int(normalized_binding.get("actual_rows_consumed", -3))
+    ledger_hash_matches = str(manifest.get("terminal_ledger_sha256") or "") == str(ledger_info.get("sha256") or "")
+    row_count_matches = declared_rows == expected_rows == actual_rows
+    return {
+        "present": True,
+        "path": str(manifest_path),
+        "bytes": manifest_path.stat().st_size,
+        "sha256": sha256_file(manifest_path),
+        "declared_normalized_rows": declared_rows,
+        "independent_expected_rows_from_raw": expected_rows,
+        "independent_actual_normalized_rows": actual_rows,
+        "row_count_matches": row_count_matches,
+        "ledger_sha256_matches_final_audited_ledger": ledger_hash_matches,
+        "declared_partition_count": len(declared_partitions),
+        "independent_partition_count": len(actual_partitions),
+        "partition_failure_count": len(partition_failures),
+        "partition_failures": partition_failures[:100],
+        "pass": row_count_matches and ledger_hash_matches and not partition_failures,
     }
 
 
@@ -677,10 +1020,13 @@ def render_report(
     report_dir: Path,
     terminal_audit: dict[str, Any],
     calendar_info: dict[str, Any],
+    calendar_source_audit: dict[str, Any],
     recovery_manifest: dict[str, Any],
     s3: dict[str, Any],
     t24: dict[str, Any],
     schema: dict[str, Any],
+    normalized_binding: dict[str, Any],
+    recovery_manifest_binding: dict[str, Any],
     source_inventory: dict[str, Any],
 ) -> None:
     usable_dates = int(recovery_manifest.get("usable_independent_calendar_dates") or 0)
@@ -688,6 +1034,7 @@ def render_report(
     rows = int(recovery_manifest.get("normalized_rows") or 0)
     raw_bytes = int(source_inventory.get("primary_recovery", {}).get("raw_root", {}).get("total_bytes") or 0)
     final_pass = all([
+        calendar_source_audit.get("pass"),
         terminal_audit.get("all_expected_targets_terminal"),
         terminal_audit.get("all_raw_hashes_valid"),
         terminal_audit.get("all_metadata_consistent"),
@@ -695,6 +1042,8 @@ def render_report(
         terminal_audit.get("all_candle_timestamps_within_request_and_close"),
         s3.get("pass"),
         schema.get("pass"),
+        normalized_binding.get("pass"),
+        recovery_manifest_binding.get("pass"),
     ])
     t24_note = (
         f"The preserved 2025 KLAX T-24h cross-check compared {t24.get('compared_exact_timestamp_rows', 0)} rows and "
@@ -717,6 +1066,8 @@ The completed normalized recovery contains **{rows:,} one-minute candle rows**, 
 
 ## Provenance and independent validation
 
+The frozen expected calendar is itself source-bound: **{calendar_source_audit.get('source_page_receipts_verified', 0):,}/{calendar_source_audit.get('source_page_receipts', 0):,}** paginated event-page receipts re-hash and parse cleanly, and the materialized calendar hash matches its source manifest. This is also the independent proof that current series enumeration returned legacy-prefix 2024 event tickers rather than the collector guessing them.
+
 The independent official 2024 representation is Kalshi's public reporting object `market_data_2024-01-01.json`. For `HIGHNY-24JAN01-B46.5`, the recovered minute candles reproduce the S3 daily volume, trade high/low, and final open interest check: **{'PASS' if s3.get('pass') else 'FAIL'}**. This S3 object is a daily market-level reporting snapshot, not a candle export and is not mislabeled as one.
 
 {t24_note}
@@ -728,6 +1079,8 @@ The exact former web candle-CSV request route could not be proven from retained 
 Historical candle time is `end_period_ts`: it marks the **end of the candle period**, not its start. The independent audit checked **{terminal_audit.get('candles_checked', 0):,} candles** and found **{terminal_audit.get('timestamps_after_market_close', 0)} post-close timestamps** and **{terminal_audit.get('timestamps_outside_request_window', 0)} request-window violations**. Missing minutes and successful empty candle arrays remain missing; no forward, nearest, or synthetic fill is performed.
 
 Historical `yes_bid` and `yes_ask` objects are BBO quote OHLC. Historical `price` is executed-trade OHLC and is never substituted for quotes. Historical `volume` maps to canonical `trade_volume`; `open_interest` is retained as a separate extra field. Schema parity with the accepted 2026 flattened archive is **{'PASS' if schema.get('pass') else 'FAIL'}**: the locked 2026 column set is preserved as the normalized prefix and historical-only provenance/open-interest fields are appended.
+
+The normalization is not trusted merely because its headers match. The independent auditor re-derived **{normalized_binding.get('expected_rows_from_raw', 0):,} normalized rows field-by-field from hash-bound raw market/candle responses** and compared them in order to the materialized partitions. Field mismatch rows: **{normalized_binding.get('field_mismatch_rows', 0):,}**; missing/extra rows: **{normalized_binding.get('missing_actual_rows', 0):,}/{normalized_binding.get('extra_actual_rows', 0):,}**. The recovery manifest's row totals, partition hashes/byte counts, and final ledger SHA binding are **{'PASS' if recovery_manifest_binding.get('pass') else 'FAIL'}**.
 
 ## Completeness and conflicts
 
@@ -793,6 +1146,8 @@ python -m pytest -q tests/test_collect_kalshi_pre2026_candles_v1.py tests/test_n
 - Official 2024 S3 corroboration: `{final_audit.get('independent_2024_s3', {}).get('pass')}`
 - 2025 T24 overlap: `{final_audit.get('independent_2025_t24', {}).get('pass')}`
 - Schema parity: `{final_audit.get('schema_parity', {}).get('pass')}`
+- Full raw-to-normalized field binding: `{final_audit.get('normalized_raw_binding', {}).get('pass')}`
+- Recovery manifest/partition/ledger binding: `{final_audit.get('recovery_manifest_binding', {}).get('pass')}`
 
 ## Git checkpoints visible at generation time
 
@@ -835,8 +1190,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     s3 = audit_s3_independent(raw_root, latest)
     t24 = audit_t24_overlap(t24_path, latest, raw_root)
     schema = audit_schema(normalized_root, reference_2026_dir)
+    normalized_binding = audit_normalized_binding(normalized_root, raw_root, latest)
     recovery_manifest_path = report_dir / "RECOVERY_MANIFEST.json"
     recovery_manifest = read_json(recovery_manifest_path) if recovery_manifest_path.is_file() else {}
+    recovery_manifest_binding = audit_recovery_manifest_binding(
+        recovery_manifest,
+        recovery_manifest_path,
+        normalized_binding,
+        schema,
+        ledger_info,
+    )
     source_inventory = build_source_inventory(repo_root, raw_root, calendar_info, t24_path, reference_2026_dir)
     stable_json(report_dir / "SOURCE_INVENTORY.json", source_inventory)
 
@@ -849,7 +1212,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         terminal_audit["all_candle_timestamps_within_request_and_close"],
         s3.get("pass") is True,
         schema.get("pass") is True,
-        bool(recovery_manifest),
+        normalized_binding.get("pass") is True,
+        recovery_manifest_binding.get("pass") is True,
     ])
     final = {
         "schema_version": 1,
@@ -864,6 +1228,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "independent_2024_s3": s3,
         "independent_2025_t24": t24,
         "schema_parity": schema,
+        "normalized_raw_binding": normalized_binding,
+        "recovery_manifest_binding": recovery_manifest_binding,
         "normalizer_manifest_present": bool(recovery_manifest),
         "normalizer_manifest_sha256": sha256_file(recovery_manifest_path) if recovery_manifest_path.is_file() else None,
         "overall_pass": overall_pass,
@@ -871,7 +1237,19 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "reason_t24_not_hard_gate": "T24 artifact used 60-minute nearest-time candles and is secondary corroboration; official 2024 S3 + raw hash/timestamp checks are the hard authoritative gates.",
     }
     stable_json(report_dir / "FINAL_INDEPENDENT_AUDIT.json", final)
-    render_report(report_dir, terminal_audit, calendar_info, recovery_manifest, s3, t24, schema, source_inventory)
+    render_report(
+        report_dir,
+        terminal_audit,
+        calendar_info,
+        calendar_source_audit,
+        recovery_manifest,
+        s3,
+        t24,
+        schema,
+        normalized_binding,
+        recovery_manifest_binding,
+        source_inventory,
+    )
     render_handoff(repo_root, report_dir, raw_root, normalized_root, final)
     stable_json(report_dir / "OUTPUT_HASHES.json", output_hashes(report_dir))
     return final

@@ -1,12 +1,18 @@
 import csv
+import gzip
 import hashlib
 import json
 
 from scripts.research.audit_kalshi_pre2026_recovery_v1 import (
+    NORMALIZED_COLUMNS,
+    EXPECTED_2026_COLUMNS,
     audit_calendar_source_manifest,
+    audit_normalized_binding,
+    audit_schema,
     audit_s3_independent,
     audit_terminals,
     calendar_targets,
+    expected_normalized_row,
 )
 
 
@@ -30,34 +36,41 @@ def test_calendar_source_manifest_hash_verifies_legacy_event_page(tmp_path):
         "event_variant_count", "event_ticker", "event_prefix", "event_title", "event_sub_title",
         "strike_date", "event_last_updated_ts",
     ]
-    row = {
-        "event_date": "2024-01-01", "series_ticker": "KXHIGHNY", "station": "KNYC",
+    specs = [
+        ("KXHIGHAUS", "KAUS", "HIGHAUS-24JAN01", "HIGHAUS"),
+        ("KXHIGHCHI", "KMDW", "HIGHCHI-24JAN01", "HIGHCHI"),
+        ("KXHIGHMIA", "KMIA", "HIGHMIA-24JAN01", "HIGHMIA"),
+        ("KXHIGHNY", "KNYC", "HIGHNY-24JAN01", "HIGHNY"),
+    ]
+    rows = [{
+        "event_date": "2024-01-01", "series_ticker": series, "station": station,
         "calendar_status": "event_present", "event_variant_index": "1", "event_variant_count": "1",
-        "event_ticker": "HIGHNY-24JAN01", "event_prefix": "HIGHNY", "event_title": "x",
+        "event_ticker": ticker, "event_prefix": prefix, "event_title": "x",
         "event_sub_title": "x", "strike_date": "2024-01-02T04:59:00Z", "event_last_updated_ts": "",
-    }
+    } for series, station, ticker, prefix in specs]
     with calendar.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
-        writer.writerow(row)
-    receipt = _store(tmp_path, {
-        "events": [{"event_ticker": "HIGHNY-24JAN01", "series_ticker": "KXHIGHNY"}],
-        "cursor": "",
-    })
-    receipt.update({"series_ticker": "KXHIGHNY", "event_count": 1})
+        writer.writerows(rows)
+    receipts = []
+    for series, _, ticker, _ in specs:
+        receipt = _store(tmp_path, {
+            "events": [{"event_ticker": ticker, "series_ticker": series}],
+            "cursor": "",
+        })
+        receipt.update({"series_ticker": series, "event_count": 1})
+        receipts.append(receipt)
     import scripts.research.audit_kalshi_pre2026_recovery_v1 as audit
     manifest = {
         "calendar_sha256": audit.sha256_file(calendar),
-        "source_page_receipts": [receipt],
+        "source_page_receipts": receipts,
     }
     (tmp_path / "calendar_source_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     result = audit_calendar_source_manifest(tmp_path, calendar)
     assert result["pass"] is True
-    assert result["legacy_prefix_examples_from_hash_verified_event_pages"] == [{
-        "current_series": "KXHIGHNY",
-        "legacy_event_prefix": "HIGHNY",
-        "example_event_ticker": "HIGHNY-24JAN01",
-    }]
+    assert result["required_legacy_prefixes_proven"] is True
+    assert result["raw_pre2026_event_targets_reconstructed"] == 4
+    assert result["calendar_pre2026_event_targets"] == 4
 
 
 def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(tmp_path):
@@ -174,3 +187,94 @@ def test_calendar_targets_counts_event_variants_separately_but_station_date_once
     assert info["pre2026_event_targets"] == 2
     assert info["pre2026_event_station_dates"] == 1
     assert info["pre2026_event_calendar_dates"] == 1
+
+
+def test_schema_audit_proves_normalized_timestamp_is_exact_end_period(tmp_path):
+    reference = tmp_path / "reference"
+    normalized = tmp_path / "normalized"
+    reference.mkdir()
+    normalized.mkdir()
+    with (reference / "KXHIGHNY_1min_2026.csv").open("w", newline="", encoding="utf-8") as handle:
+        csv.writer(handle, lineterminator="\n").writerow(EXPECTED_2026_COLUMNS)
+    extra = ["open_interest", "candle_interval_min", "source_type", "source_candle_response_sha256", "source_market_response_sha256", "source_acquired_at_utc"]
+    header = EXPECTED_2026_COLUMNS + extra
+    row = {key: "" for key in header}
+    row["candle_ts_utc"] = "2024-01-01 05:00"
+    row["end_period_ts"] = "1704085200"
+    with gzip.open(normalized / "KXHIGHNY_1min_pre2026.csv.gz", "wt", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=header, lineterminator="\n")
+        writer.writeheader()
+        writer.writerow(row)
+    result = audit_schema(normalized, reference)
+    assert result["pass"] is True
+    assert result["normalized_rows_scanned"] == 1
+    assert result["normalized_candle_ts_utc_end_period_ts_mismatches"] == 0
+
+
+def test_normalized_binding_rederives_every_field_from_raw(tmp_path):
+    raw_root = tmp_path / "rawroot"
+    normalized = tmp_path / "normalized"
+    normalized.mkdir()
+    event = "HIGHNY-24JAN01"
+    enum_markets = []
+    receipts = []
+    for index, suffix in enumerate(("T42", "B42.5", "B44.5", "B46.5", "B48.5", "T49")):
+        ticker = f"{event}-{suffix}"
+        market = {
+            "ticker": ticker,
+            "event_ticker": event,
+            "strike_type": "between" if suffix.startswith("B") else ("less" if suffix == "T42" else "greater"),
+            "floor_strike": 46 if suffix == "B46.5" else None,
+            "cap_strike": 47 if suffix == "B46.5" else None,
+            "result": "yes" if index == 3 else "no",
+            "expiration_value": "47.00",
+            "status": "finalized",
+            "settlement_ts": "2024-01-02T14:00:00Z",
+            "open_time": "2023-12-31T15:00:00Z",
+            "close_time": "2024-01-02T04:59:00Z",
+        }
+        enum_markets.append(market)
+        candle = {
+            "end_period_ts": 1704085200 + index * 60,
+            "yes_bid": {"open": "0.1000", "high": "0.1200", "low": "0.0900", "close": "0.1100"},
+            "yes_ask": {"open": "0.2000", "high": "0.2200", "low": "0.1900", "close": "0.2100"},
+            "price": {"open": None, "high": None, "low": None, "close": None},
+            "volume": "0.00", "open_interest": str(index) + ".00",
+        }
+        rec = _store(raw_root, {"ticker": ticker, "candlesticks": [candle]})
+        rec.update({
+            "market_ticker": ticker,
+            "period_interval_minutes": 1,
+            "acquired_at_utc": "2026-09-12T00:00:00Z",
+        })
+        receipts.append((market, rec, candle))
+    enum_receipt = _store(raw_root, {"markets": enum_markets, "cursor": ""})
+    terminal = {
+        "terminal_status": "accepted",
+        "series_ticker": "KXHIGHNY", "station": "KNYC", "event_date": "2024-01-01", "event_ticker": event,
+        "period_interval_minutes": 1,
+        "market_enumeration": enum_receipt,
+        "markets": [r for _, r, _ in receipts],
+    }
+    with gzip.open(normalized / "KXHIGHNY_1min_pre2026.csv.gz", "wt", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=NORMALIZED_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        for market, receipt, candle in receipts:
+            writer.writerow(expected_normalized_row(terminal, market, receipt, candle, "47.00"))
+    latest = {("KXHIGHNY", "2024-01-01", event): terminal}
+    result = audit_normalized_binding(normalized, raw_root, latest)
+    assert result["pass"] is True
+    assert result["expected_rows_from_raw"] == 6
+    assert result["actual_rows_consumed"] == 6
+
+    # Corrupt one normalized field while keeping structure/count intact.
+    with gzip.open(normalized / "KXHIGHNY_1min_pre2026.csv.gz", "rt", newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    rows[0]["yes_bid_close"] = "0.9900"
+    with gzip.open(normalized / "KXHIGHNY_1min_pre2026.csv.gz", "wt", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=NORMALIZED_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    bad = audit_normalized_binding(normalized, raw_root, latest)
+    assert bad["pass"] is False
+    assert bad["field_mismatch_rows"] == 1

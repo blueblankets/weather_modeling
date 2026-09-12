@@ -20,7 +20,9 @@ from scripts.research.collect_kalshi_pre2026_candles_v1 import (
     parse_event_date,
     preserve_raw,
     request_raw_json,
+    run_backfill,
     sha256_bytes,
+    terminal_is_verified,
     validate_candle_payload,
     validate_market_ladder,
     verify_raw_reference,
@@ -545,8 +547,144 @@ def test_terminal_resume_rejects_stale_metadata_even_when_raw_hashes_are_valid(t
         },
         "markets": [],
     }
-    from scripts.research.collect_kalshi_pre2026_candles_v1 import terminal_is_verified
     assert terminal_is_verified(terminal) is False
+
+
+def test_terminal_resume_rejects_market_metadata_not_matching_raw_enumeration(tmp_path):
+    event = "HIGHNY-24JAN01"
+    raw_markets = []
+    stored_markets = []
+    for index, suffix in enumerate(("T42", "B42.5", "B44.5", "B46.5", "B48.5", "T49")):
+        ticker = f"{event}-{suffix}"
+        result = "yes" if index == 3 else "no"
+        raw_market = {
+            "ticker": ticker,
+            "event_ticker": event,
+            "strike_type": "between" if suffix.startswith("B") else ("less" if suffix == "T42" else "greater"),
+            "floor_strike": 46 if suffix == "B46.5" else None,
+            "cap_strike": 47 if suffix == "B46.5" else None,
+            "result": result,
+            "expiration_value": "47.00",
+            "status": "finalized",
+            "settlement_ts": "2024-01-02T14:00:00Z",
+            "open_time": "2023-12-31T15:00:00Z",
+            "close_time": "2024-01-02T04:59:00Z",
+        }
+        raw_markets.append(raw_market)
+        raw = json.dumps({"ticker": ticker, "candlesticks": []}, separators=(",", ":")).encode()
+        digest = sha256_bytes(raw)
+        path = tmp_path / "raw" / "sha256" / digest[:2] / f"{digest}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        stored_markets.append({
+            "status": "ok_empty",
+            "market_ticker": ticker,
+            "candle_count": 0,
+            "start_ts": 100,
+            "end_ts": 200,
+            "market_close_ts": 200,
+            "first_end_period_ts": None,
+            "last_end_period_ts": None,
+            "raw_response_path": str(path),
+            "raw_response_sha256": digest,
+            "raw_response_bytes": len(raw),
+            "strike_type": raw_market["strike_type"],
+            "floor_strike": raw_market["floor_strike"],
+            "cap_strike": raw_market["cap_strike"],
+            "result": raw_market["result"],
+            "expiration_value": raw_market["expiration_value"],
+            "status_market": raw_market["status"],
+            "settlement_ts": raw_market["settlement_ts"],
+            "open_time": raw_market["open_time"],
+            "close_time": raw_market["close_time"],
+        })
+    enum_raw = json.dumps({"markets": raw_markets, "cursor": ""}, separators=(",", ":")).encode()
+    enum_digest = sha256_bytes(enum_raw)
+    enum_path = tmp_path / "raw" / "sha256" / enum_digest[:2] / f"{enum_digest}.json"
+    enum_path.parent.mkdir(parents=True, exist_ok=True)
+    enum_path.write_bytes(enum_raw)
+    terminal = {
+        "terminal_status": "accepted_with_empty_candles",
+        "market_count": 6,
+        "total_candles": 0,
+        "market_enumeration": {
+            "market_count": 6,
+            "raw_response_path": str(enum_path),
+            "raw_response_sha256": enum_digest,
+            "raw_response_bytes": len(enum_raw),
+        },
+        "markets": stored_markets,
+    }
+    assert terminal_is_verified(terminal) is True
+    terminal["markets"][3]["result"] = "no"
+    assert terminal_is_verified(terminal) is False
+
+
+def test_run_backfill_interrupt_has_bounded_submission(monkeypatch, tmp_path):
+    import scripts.research.collect_kalshi_pre2026_candles_v1 as module
+
+    rows = [{
+        "calendar_status": "event_present",
+        "event_date": f"2024-01-{day:02d}",
+        "series_ticker": "KXHIGHNY",
+        "station": "KNYC",
+        "event_ticker": f"HIGHNY-24JAN{day:02d}",
+        "event_prefix": "HIGHNY",
+    } for day in range(1, 21)]
+    monkeypatch.setattr(module, "load_calendar", lambda _: rows)
+    monkeypatch.setattr(module, "fetch_historical_cutoff", lambda *a, **k: (date(2026, 7, 14), {"ok": True}))
+    monkeypatch.setattr(module, "compact_terminal_index", lambda _: {})
+
+    class _FakeFuture:
+        def __init__(self):
+            self.cancelled = False
+
+        def cancel(self):
+            self.cancelled = True
+            return True
+
+    class _FakePool:
+        instance = None
+
+        def __init__(self, max_workers):
+            self.max_workers = max_workers
+            self.submitted = []
+            self.shutdown_args = None
+            _FakePool.instance = self
+
+        def submit(self, fn, row):
+            future = _FakeFuture()
+            self.submitted.append((future, row))
+            return future
+
+        def shutdown(self, wait=True, cancel_futures=False):
+            self.shutdown_args = (wait, cancel_futures)
+
+    monkeypatch.setattr(module.concurrent.futures, "ThreadPoolExecutor", _FakePool)
+    monkeypatch.setattr(module.concurrent.futures, "wait", lambda *a, **k: (_ for _ in ()).throw(KeyboardInterrupt()))
+
+    calendar = tmp_path / "calendar.csv"
+    calendar.write_text("placeholder\n", encoding="utf-8")
+    with pytest.raises(KeyboardInterrupt):
+        run_backfill(
+            tmp_path,
+            calendar,
+            pre2026_only=True,
+            series_filter=None,
+            start_date=date(2024, 1, 1),
+            end_date=date(2024, 1, 20),
+            rps=1000,
+            timeout=1,
+            retries=1,
+            period_interval=1,
+            max_events=None,
+            workers=2,
+        )
+    pool = _FakePool.instance
+    assert pool is not None
+    assert len(pool.submitted) == 4  # max_inflight = workers * 2
+    assert all(future.cancelled for future, _ in pool.submitted)
+    assert pool.shutdown_args == (True, True)
 
 
 @pytest.mark.parametrize("payload", [[], None, {}, {"markets": None}])

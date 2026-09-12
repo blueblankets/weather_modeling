@@ -373,12 +373,39 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 
     usable_station_dates = sum(bool(r["usable_recovered_station_date"]) for r in coverage_rows)
     unique_dates = len({r["event_date"] for r in coverage_rows if r["usable_recovered_station_date"]})
+    collection_manifest_path = raw_root / "RECOVERY_MANIFEST.json"
+    collection_manifest_summary: dict[str, Any] | None = None
+    if collection_manifest_path.is_file():
+        try:
+            collection_manifest = json.loads(collection_manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            collection_manifest = None
+        if isinstance(collection_manifest, dict):
+            collection_manifest_summary = {
+                "path": str(collection_manifest_path),
+                "sha256": sha256_file(collection_manifest_path),
+                "source": collection_manifest.get("source"),
+                "access": collection_manifest.get("access"),
+                "start_date": collection_manifest.get("start_date"),
+                "end_date": collection_manifest.get("end_date"),
+                "market_cutoff_date": collection_manifest.get("market_cutoff_date"),
+                "target_events": collection_manifest.get("target_events"),
+                "terminal_complete_events_this_pass": collection_manifest.get("terminal_complete_events_this_pass"),
+                "status_counts_this_pass": collection_manifest.get("status_counts_this_pass"),
+                "terminal_ledger_sha256_at_collection_end": collection_manifest.get("terminal_ledger_sha256"),
+            }
+    calendar_manifest_path = raw_root / "calendar_source_manifest.json"
     manifest = {
         "schema_version": 1,
         "source_type": "official_kalshi_historical_candlestick_api",
         "source_access": "public_unauthenticated_read_only",
         "terminal_ledger": str(raw_root / "terminal_ledger.jsonl"),
         "terminal_ledger_sha256": sha256_file(raw_root / "terminal_ledger.jsonl"),
+        "collection_manifest": collection_manifest_summary,
+        "calendar_source_manifest": {
+            "path": str(calendar_manifest_path),
+            "sha256": sha256_file(calendar_manifest_path),
+        } if calendar_manifest_path.is_file() else None,
         "accepted_terminal_events": len(accepted),
         "normalized_rows": row_count,
         "normalized_partitions": partitions,

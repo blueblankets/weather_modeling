@@ -760,10 +760,28 @@ def terminal_is_verified(value: dict[str, Any]) -> bool:
     stored_tickers = {str(m.get("market_ticker") or "") for m in stored_markets}
     if not expected_tickers or expected_tickers != stored_tickers:
         return False
+    enumerated_by_ticker = {str(m.get("ticker") or ""): m for m in enumerated_markets}
+    metadata_fields = (
+        ("strike_type", "strike_type"),
+        ("floor_strike", "floor_strike"),
+        ("cap_strike", "cap_strike"),
+        ("result", "result"),
+        ("expiration_value", "expiration_value"),
+        ("status_market", "status"),
+        ("settlement_ts", "settlement_ts"),
+        ("open_time", "open_time"),
+        ("close_time", "close_time"),
+    )
     total_candles = 0
     for market in stored_markets:
         if market.get("status") not in {"ok", "ok_empty"}:
             return False
+        raw_market = enumerated_by_ticker.get(str(market.get("market_ticker") or ""))
+        if raw_market is None:
+            return False
+        for stored_field, raw_field in metadata_fields:
+            if market.get(stored_field) != raw_market.get(raw_field):
+                return False
         if not verify_raw_reference(market):
             return False
         try:

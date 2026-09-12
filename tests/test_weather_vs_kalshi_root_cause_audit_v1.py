@@ -107,6 +107,10 @@ def test_station_date_aggregation_averages_decisions_then_dates_then_stations(mo
         row = {"station": station, "event_local_date": date}
         for arm in audit.ARMS:
             row[f"{arm}_rps"] = 0.01 if arm == "market" else c1
+            row[f"{arm}_probabilities"] = audit.encode([1 / 6] * 6)
+            row[f"{arm}_winning_probability"] = 1 / 6
+            row[f"{arm}_entropy"] = math.log(6)
+        row["winner_index"] = 0
         rows.append(row)
     result = audit.summarize_group(rows)
     assert result["arms"]["c1_fixed"]["rps"] == pytest.approx(0.6)

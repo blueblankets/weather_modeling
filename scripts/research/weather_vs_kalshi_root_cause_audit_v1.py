@@ -394,6 +394,8 @@ def build_repaired_rows(repo: Path, paired: list[dict[str, str]], events: dict[t
     legacy_differences = 0
     label_mismatches = 0
     later_candle_checks = 0
+    final_candle_selections = []
+    wrong_local_date = 0
     for source in paired:
         station, date = source["station"], source["event_local_date"]
         event = events[(station, date)]
@@ -406,6 +408,10 @@ def build_repaired_rows(repo: Path, paired: list[dict[str, str]], events: dict[t
         label_winner = contract_winner(float(source["weather_label_max_temp_f"]), contracts)
         label_mismatches += int(label_winner != winner)
         epochs, decision, completion = validate_match_timestamps(source)
+        completion_local = datetime.fromtimestamp(completion, tz=ZoneInfo("UTC")).astimezone(
+            ZoneInfo(TIMEZONES[station])
+        )
+        wrong_local_date += int(completion_local.date().isoformat() != date)
         mids = []
         for ticker, epoch in zip(tickers, epochs, strict=True):
             bid, ask = quotes[(station, date, ticker, epoch)]
@@ -414,6 +420,11 @@ def build_repaired_rows(repo: Path, paired: list[dict[str, str]], events: dict[t
             mids.append((bid + ask) / 2.0)
             if event["max_times"][ticker] > epoch:
                 later_candle_checks += 1
+            else:
+                final_candle_selections.append({
+                    "station": station, "event_local_date": date, "ticker": ticker,
+                    "selected_epoch": epoch, "local_time": completion_local.isoformat(),
+                })
         market = [value / sum(mids) for value in mids]
         stored_market = decode(source["market_probabilities"])
         if not np.allclose(market, stored_market, atol=1e-14, rtol=1e-14):
@@ -435,6 +446,8 @@ def build_repaired_rows(repo: Path, paired: list[dict[str, str]], events: dict[t
             "fold_id": int(source["fold_id"]),
             "match_type": "exact_minute" if source["exact_same_minute"] == "1" else "forward_positive_delay",
             "completion_delay_minutes": float(source["market_completion_delay_minutes"]),
+            "decision_epoch": decision, "market_completion_epoch": completion,
+            "selected_quote_epochs": source["selected_quote_epochs"],
             "winner_index": winner, "winner_type": "tail" if winner in (0, 5) else "interior",
             "settlement_temperature_f": actual,
             "c0_location_f": float(source["c0_location_f"]),
@@ -445,6 +458,9 @@ def build_repaired_rows(repo: Path, paired: list[dict[str, str]], events: dict[t
             "fixed_center_oracle_scale_f": fixed_oracle_scale,
             "oracle_center_oracle_scale_f": joint_oracle_scale,
             "contract_tickers": source["contract_tickers"],
+            "contract_strike_types": "|".join(item["kind"] for item in contracts),
+            "contract_floor_strikes": "|".join("" if item["floor"] is None else str(item["floor"]) for item in contracts),
+            "contract_cap_strikes": "|".join("" if item["cap"] is None else str(item["cap"]) for item in contracts),
         }
         initial = {
             "legacy_v2_c1": c1_legacy, "c0_fixed": c0, "c1_fixed": c1,
@@ -461,12 +477,17 @@ def build_repaired_rows(repo: Path, paired: list[dict[str, str]], events: dict[t
         output.append(row)
     if label_mismatches:
         raise AuditError(f"weather/payout winner mismatch rows: {label_mismatches}")
+    if wrong_local_date:
+        raise AuditError(f"market completions outside event local date: {wrong_local_date}")
     return output, {
         "result": "PASS_AFTER_NARROW_MAPPING_REPAIR",
         "legacy_mapping_semantic_defect": "one_degree_downward_shift",
         "rows_changed_by_mapping_repair": legacy_differences,
         "label_payout_mismatch_rows": label_mismatches,
         "selected_contract_quotes_with_later_raw_candle": later_candle_checks,
+        "selected_contract_quotes_at_final_raw_candle": len(final_candle_selections),
+        "final_raw_candle_selections": final_candle_selections,
+        "market_completions_outside_event_local_date": wrong_local_date,
         "selected_contract_quote_count": len(output) * 6,
     }
 
@@ -645,6 +666,11 @@ def add_oof_arms(repo: Path, rows: list[dict[str, Any]], events: dict[tuple[str,
         for item in station_rows:
             by_date[item["date"]].append(item)
         for fold in [item for item in folds if item["station"] == station]:
+            date_sets = [set(fold[name]) for name in ("train_dates", "calibration_dates", "test_dates")]
+            if any(left & right for i, left in enumerate(date_sets) for right in date_sets[i + 1:]):
+                raise AuditError("fold date partitions overlap")
+            if not (max(date_sets[0]) < min(date_sets[1]) < min(date_sets[2])):
+                raise AuditError("fold date partitions are not chronological")
             training = [item for date in fold["train_dates"] for item in by_date[date]]
             calibration = [item for date in fold["calibration_dates"] for item in by_date[date]]
             test_output = [
@@ -712,11 +738,24 @@ def add_oof_arms(repo: Path, rows: list[dict[str, Any]], events: dict[tuple[str,
             })
     if assigned != set(output_by_key):
         raise AuditError(f"OOF arms assigned {len(assigned)} of {len(output_by_key)} rows")
+    forbidden = ("market", "price", "bid", "ask", "result", "payout", "settlement", "label", "future")
+    contaminated = [name for name in frozen_fields if any(token in name.lower() for token in forbidden)]
+    if contaminated:
+        raise AuditError(f"forbidden C1 model fields: {contaminated}")
     return {
         "folds": fold_diagnostics,
         "feature_names": frozen_fields,
         "assigned_rows": len(assigned),
         "training_sources": training_sources,
+        "weather_head_isolation": {
+            "c1_feature_count": len(frozen_fields),
+            "c1_feature_names": frozen_fields,
+            "forbidden_feature_name_matches": contaminated,
+            "fold_train_calibration_test_dates_disjoint_and_chronological": True,
+            "market_values_used_in_fit_or_scale_selection": False,
+            "test_settlement_or_payout_used_in_prediction": False,
+            "training_labels_used_only_as_historical_supervision": True,
+        },
     }
 
 
@@ -742,6 +781,27 @@ def summarize_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
         arm: mean(mean(values[arm] for values in dates.values()) for dates in station_events.values())
         for arm in ARMS
     }
+    diagnostics = {}
+    for arm in ARMS:
+        metric_events: dict[str, dict[str, dict[str, list[float]]]] = defaultdict(
+            lambda: defaultdict(lambda: defaultdict(list))
+        )
+        for row in rows:
+            vector = decode(row[f"{arm}_probabilities"])
+            values = {
+                "winning_probability": float(row[f"{arm}_winning_probability"]),
+                "entropy": float(row[f"{arm}_entropy"]),
+                "top_bracket_correct": float(int(np.argmax(vector)) == int(row["winner_index"])),
+            }
+            for metric, value in values.items():
+                metric_events[row["station"]][row["event_local_date"]][metric].append(value)
+        diagnostics[arm] = {
+            metric: mean(
+                mean(mean(day[metric]) for day in station_days.values())
+                for station_days in metric_events.values()
+            )
+            for metric in ("winning_probability", "entropy", "top_bracket_correct")
+        }
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     draws = np.zeros((BOOTSTRAP_REPLICATES, len(ARMS)))
     for dates in station_events.values():
@@ -768,6 +828,7 @@ def summarize_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "stations": len(station_events), "corrected_c1_minus_market_gap": gap,
         "corrected_c1_minus_market_gap_ci95": [quantile(gap_draws, 0.025), quantile(gap_draws, 0.975)],
         "arms": comparisons,
+        "arm_diagnostics": diagnostics,
     }
 
 
@@ -835,6 +896,7 @@ def scale_audit(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "current_observation_can_affect_scale": False,
             "already_observed_maximum_can_affect_scale": False,
             "all_25_weather_LAV_inputs_affect_location_only": True,
+            "operator_base_location_inputs": ["consensus_remaining_max_f", "max_temp_so_far_f"],
             "distribution_family": "single logistic survival curve translated to discrete contracts",
             "rounding_explicit_in_production_head": False,
         },
@@ -849,6 +911,20 @@ def scale_audit(rows: list[dict[str, Any]]) -> dict[str, Any]:
             ),
             "fixed_scale_vs_gefs_spread": pearson_pairs(rows, "c1_scale_f", "gefs_std_max_f"),
             "fixed_scale_vs_model_disagreement": pearson_pairs(rows, "c1_scale_f", "model_disagreement_std_f"),
+            "fixed_scale_vs_observed_maximum": pearson_pairs(rows, "c1_scale_f", "max_temp_so_far_f"),
+            "conditional_scale_vs_abs_center_error": pearson_pairs(
+                [{**row, "abs_error": abs(float(row["c1_center_error_f"]))} for row in rows],
+                "oof_conditional_scale_f", "abs_error",
+            ),
+            "conditional_scale_vs_gefs_spread": pearson_pairs(
+                rows, "oof_conditional_scale_f", "gefs_std_max_f"
+            ),
+            "conditional_scale_vs_model_disagreement": pearson_pairs(
+                rows, "oof_conditional_scale_f", "model_disagreement_std_f"
+            ),
+            "conditional_scale_vs_observed_maximum": pearson_pairs(
+                rows, "oof_conditional_scale_f", "max_temp_so_far_f"
+            ),
         },
         "winning_probability_ceiling": {
             "mean_all_rows_including_unit_tail_ceiling": mean(ceilings),
@@ -901,6 +977,8 @@ def main() -> int:
         ],
     }
     scale = scale_audit(rows)
+    scale["fixed_scale_selection_from_code"]["location_feature_names"] = oof["feature_names"]
+    benchmark["weather_head_isolation"] = oof["weather_head_isolation"]
     out = repo / REPORT
     rows_path = out / "decomposition_rows.csv.gz"
     write_rows(rows_path, rows)

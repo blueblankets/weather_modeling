@@ -24,11 +24,15 @@ from datetime import date, datetime, time as wall_time, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 
 FINAL_STATUSES = {"accepted", "accepted_with_empty_candles", "genuine_no_markets"}
 ACCEPTED_STATUSES = {"accepted", "accepted_with_empty_candles"}
+KALSHI_API_BASE = "https://external-api.kalshi.com/trade-api/v2"
+KALSHI_PUBLIC_DOCS_BASE = "https://kalshi-public-docs.s3.amazonaws.com/reporting"
+EXPECTED_T24_SHA256 = "195f2ee284b23f66eba170fb5008565f42dfee727e6035045f54575626f45d82"
 EXPECTED_2026_COLUMNS = [
     "city", "nws_station", "series_ticker", "event_date", "event_ticker", "bracket_ticker",
     "strike_type", "floor_strike", "cap_strike", "candle_ts_utc", "end_period_ts",
@@ -99,11 +103,27 @@ def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def official_api_url_matches(value: Any, endpoint: str) -> bool:
+    try:
+        parsed = urlsplit(str(value or ""))
+    except ValueError:
+        return False
+    return (
+        parsed.scheme == "https"
+        and parsed.netloc == "external-api.kalshi.com"
+        and parsed.path == f"/trade-api/v2{endpoint}"
+    )
+
+
 def read_latest_ledger(path: Path) -> tuple[dict[tuple[str, str, str], dict[str, Any]], dict[str, Any]]:
     latest: dict[tuple[str, str, str], dict[str, Any]] = {}
+    latest_hashes: dict[tuple[str, str, str], str] = {}
     valid_lines = 0
     malformed_lines = 0
     duplicate_key_lines = 0
+    exact_duplicate_key_lines = 0
+    conflicting_duplicate_key_lines = 0
+    conflicting_duplicate_samples: list[dict[str, Any]] = []
     with path.open("r", encoding="utf-8") as handle:
         for line in handle:
             if not line.strip():
@@ -125,9 +145,23 @@ def read_latest_ledger(path: Path) -> tuple[dict[tuple[str, str, str], dict[str,
                 malformed_lines += 1
                 continue
             valid_lines += 1
+            digest = hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
             if key in latest:
                 duplicate_key_lines += 1
+                if latest_hashes[key] == digest:
+                    exact_duplicate_key_lines += 1
+                else:
+                    conflicting_duplicate_key_lines += 1
+                    if len(conflicting_duplicate_samples) < 100:
+                        conflicting_duplicate_samples.append({
+                            "series_ticker": key[0],
+                            "event_date": key[1],
+                            "event_ticker": key[2],
+                            "previous_sha256": latest_hashes[key],
+                            "new_sha256": digest,
+                        })
             latest[key] = value
+            latest_hashes[key] = digest
     return latest, {
         "path": str(path),
         "bytes": path.stat().st_size,
@@ -135,6 +169,9 @@ def read_latest_ledger(path: Path) -> tuple[dict[tuple[str, str, str], dict[str,
         "valid_json_records": valid_lines,
         "malformed_or_incomplete_lines_ignored": malformed_lines,
         "duplicate_event_key_records": duplicate_key_lines,
+        "exact_duplicate_event_key_records": exact_duplicate_key_lines,
+        "conflicting_duplicate_event_key_records": conflicting_duplicate_key_lines,
+        "conflicting_duplicate_event_key_sample": conflicting_duplicate_samples,
         "latest_unique_event_records": len(latest),
     }
 
@@ -186,6 +223,21 @@ def audit_calendar_source_manifest(raw_root: Path, calendar_csv: Path) -> dict[s
     seen_legacy: set[tuple[str, str]] = set()
     raw_pre2026_targets: set[tuple[str, str, str]] = set()
     for receipt in receipts:
+        current_series = str(receipt.get("series_ticker") or "")
+        request_params = receipt.get("request_params") or {}
+        try:
+            request_limit = int(request_params.get("limit", -1))
+        except (TypeError, ValueError):
+            request_limit = -1
+        if (
+            receipt.get("endpoint") != "/events"
+            or not official_api_url_matches(receipt.get("url"), "/events")
+            or str(request_params.get("series_ticker") or "") != current_series
+            or str(request_params.get("status") or "") != "settled"
+            or request_limit <= 0
+        ):
+            failures.append({"series_ticker": current_series, "error": "event-page route/request identity mismatch"})
+            continue
         try:
             payload = load_raw(raw_root, receipt)
         except Exception as exc:
@@ -198,7 +250,6 @@ def audit_calendar_source_manifest(raw_root: Path, calendar_csv: Path) -> dict[s
             failures.append({"series_ticker": receipt.get("series_ticker"), "error": "event_count mismatch"})
             continue
         checked += 1
-        current_series = str(receipt.get("series_ticker") or "")
         for event in payload["events"]:
             if not isinstance(event, dict):
                 continue
@@ -325,6 +376,8 @@ def audit_terminals(
     accepted_events = 0
     accepted_station_dates: set[tuple[str, str]] = set()
     accepted_dates: set[str] = set()
+    usable_station_dates: set[tuple[str, str]] = set()
+    usable_dates: set[str] = set()
     market_count = 0
     candle_keys: dict[tuple[str, str, str, int], str] = {}
 
@@ -353,6 +406,25 @@ def audit_terminals(
             })
             continue
         enumeration = terminal.get("market_enumeration") or {}
+        enum_params = enumeration.get("request_params") or {}
+        expected_enum_endpoint = "/historical/markets"
+        try:
+            enum_limit = int(enum_params.get("limit", -1))
+        except (TypeError, ValueError):
+            enum_limit = -1
+        if (
+            enumeration.get("endpoint") != expected_enum_endpoint
+            or not official_api_url_matches(enumeration.get("url"), expected_enum_endpoint)
+            or str(enum_params.get("event_ticker") or "") != key[2]
+            or enum_limit <= 0
+        ):
+            metadata_failures.append({
+                "event_ticker": key[2],
+                "error": "market-enumeration route/request identity mismatch",
+                "endpoint": enumeration.get("endpoint"),
+                "url": enumeration.get("url"),
+                "request_params": enum_params,
+            })
         try:
             enumeration_path = resolve_content_addressed(raw_root, enumeration)
             raw_objects_checked.add(str(enumeration.get("raw_response_sha256")))
@@ -419,6 +491,19 @@ def audit_terminals(
                 event_valid = False
                 metadata_failures.append({"event_ticker": key[2], "market_ticker": market.get("market_ticker"), "error": "embedded market status not terminal-ok"})
                 continue
+            expected_candle_endpoint = f"/historical/markets/{market.get('market_ticker')}/candlesticks"
+            if (
+                market.get("endpoint") != expected_candle_endpoint
+                or not official_api_url_matches(market.get("url"), expected_candle_endpoint)
+            ):
+                event_valid = False
+                metadata_failures.append({
+                    "event_ticker": key[2],
+                    "market_ticker": market.get("market_ticker"),
+                    "error": "candlestick route identity mismatch",
+                    "endpoint": market.get("endpoint"),
+                    "url": market.get("url"),
+                })
             try:
                 candle_path = resolve_content_addressed(raw_root, market)
                 raw_objects_checked.add(str(market.get("raw_response_sha256")))
@@ -572,6 +657,9 @@ def audit_terminals(
             accepted_events += 1
             accepted_station_dates.add((target["station"], target["event_date"]))
             accepted_dates.add(target["event_date"])
+            if local_total > 0:
+                usable_station_dates.add((target["station"], target["event_date"]))
+                usable_dates.add(target["event_date"])
 
     out = {
         "expected_event_targets": len(targets),
@@ -585,6 +673,10 @@ def audit_terminals(
         "independently_validated_accepted_events": accepted_events,
         "independently_validated_station_dates": len(accepted_station_dates),
         "independently_validated_calendar_dates": len(accepted_dates),
+        "independently_usable_station_dates": len(usable_station_dates),
+        "independently_usable_calendar_dates": len(usable_dates),
+        "independently_usable_station_date_keys": [f"{station}|{day}" for station, day in sorted(usable_station_dates)],
+        "independently_usable_calendar_date_values": sorted(usable_dates),
         "market_responses_checked": market_count,
         "candles_checked": candle_count,
         "cadence_missingness": {
@@ -629,6 +721,12 @@ def audit_s3_independent(raw_root: Path, latest: dict[tuple[str, str, str], dict
     if not receipt_path.is_file():
         return {"status": "missing_independent_s3_receipt", "pass": False}
     receipt = read_json(receipt_path)
+    expected_url = f"{KALSHI_PUBLIC_DOCS_BASE}/market_data_2024-01-01.json"
+    provenance_ok = (
+        receipt.get("url") == expected_url
+        and int(receipt.get("status_code", -1)) == 200
+        and str(receipt.get("sha256") or "") != ""
+    )
     source = Path(str(receipt.get("path") or ""))
     if not source.is_file():
         source = receipt_path.parent / f"{receipt['sha256']}.json"
@@ -662,6 +760,7 @@ def audit_s3_independent(raw_root: Path, latest: dict[tuple[str, str, str], dict
     recovered_high_cents = int(max(trade_values) * 100) if trade_values else None
     recovered_low_cents = int(min(trade_values) * 100) if trade_values else None
     checks = {
+        "receipt_provenance_is_exact_official_url": provenance_ok,
         "source_hash_matches_receipt": hash_ok,
         "official_s3_row_found": match is not None,
         "recovered_market_found": market is not None,
@@ -704,6 +803,7 @@ def audit_t24_overlap(
 ) -> dict[str, Any]:
     if not t24_path.is_file():
         return {"status": "missing_t24_file", "pass": False}
+    t24_sha256 = sha256_file(t24_path)
     with t24_path.open("r", encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     events_cache: dict[tuple[str, str], tuple[dict[str, Any] | None, dict[str, list[dict[str, Any]]]]] = {}
@@ -791,7 +891,9 @@ def audit_t24_overlap(
         "status": "checked",
         "path": str(t24_path),
         "bytes": t24_path.stat().st_size,
-        "sha256": sha256_file(t24_path),
+        "sha256": t24_sha256,
+        "expected_sha256": EXPECTED_T24_SHA256,
+        "source_hash_matches_frozen_expected": t24_sha256 == EXPECTED_T24_SHA256,
         "source_rows": len(rows),
         "compared_exact_timestamp_rows": compared,
         "ticker_or_event_missing_rows": ticker_missing,
@@ -803,7 +905,7 @@ def audit_t24_overlap(
         "result_mismatches": result_mismatch,
         "actual_temp_mismatches": temp_mismatch,
         "mismatch_sample": mismatch_sample,
-        "pass": compared > 0 and value_mismatches == 0,
+        "pass": t24_sha256 == EXPECTED_T24_SHA256 and compared > 0 and value_mismatches == 0,
         "note": "Frozen artifact used 60-minute candles nearest T-24h. Exact end timestamp is compared to recovered one-minute close; market total_volume is intentionally not compared to per-candle volume.",
     }
 
@@ -1047,6 +1149,8 @@ def audit_recovery_manifest_binding(
     normalized_binding: dict[str, Any],
     schema: dict[str, Any],
     ledger_info: dict[str, Any],
+    terminal_audit: dict[str, Any],
+    accepted_2026_reference: dict[str, Any],
 ) -> dict[str, Any]:
     if not isinstance(manifest, dict) or not manifest:
         return {"present": False, "pass": False, "path": str(manifest_path)}
@@ -1079,6 +1183,44 @@ def audit_recovery_manifest_binding(
     actual_rows = int(normalized_binding.get("actual_rows_consumed", -3))
     ledger_hash_matches = str(manifest.get("terminal_ledger_sha256") or "") == str(ledger_info.get("sha256") or "")
     row_count_matches = declared_rows == expected_rows == actual_rows
+    terminal_station_dates = set(terminal_audit.get("independently_usable_station_date_keys") or [])
+    terminal_calendar_dates = set(terminal_audit.get("independently_usable_calendar_date_values") or [])
+    declared_usable_station_dates = int(manifest.get("usable_recovered_station_dates", -1))
+    declared_usable_calendar_dates = int(manifest.get("usable_independent_calendar_dates", -1))
+    declared_usable_counts_match = (
+        declared_usable_station_dates == len(terminal_station_dates)
+        and declared_usable_calendar_dates == len(terminal_calendar_dates)
+    )
+    coverage_path = Path(str(manifest.get("coverage_csv") or ""))
+    if not coverage_path.is_absolute():
+        coverage_path = manifest_path.parent / coverage_path
+    coverage_hash_matches = (
+        coverage_path.is_file()
+        and str(manifest.get("coverage_csv_sha256") or "") == sha256_file(coverage_path)
+    )
+    coverage_station_dates: set[str] = set()
+    coverage_calendar_dates: set[str] = set()
+    if coverage_hash_matches:
+        with coverage_path.open("r", encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if str(row.get("usable_recovered_station_date") or "").lower() == "true":
+                    station = str(row.get("station") or "")
+                    day = str(row.get("event_date") or "")
+                    if station and day:
+                        coverage_station_dates.add(f"{station}|{day}")
+                        coverage_calendar_dates.add(day)
+    coverage_sets_match_terminal = (
+        coverage_hash_matches
+        and coverage_station_dates == terminal_station_dates
+        and coverage_calendar_dates == terminal_calendar_dates
+    )
+    accepted_2026_earliest = str(accepted_2026_reference.get("earliest_event_date") or "")
+    recovered_dates_strictly_pre2026 = all(day < "2026-01-01" for day in terminal_calendar_dates)
+    disjoint_from_accepted_2026 = (
+        recovered_dates_strictly_pre2026
+        and bool(accepted_2026_earliest)
+        and accepted_2026_earliest >= "2026-01-01"
+    )
     return {
         "present": True,
         "path": str(manifest_path),
@@ -1089,11 +1231,29 @@ def audit_recovery_manifest_binding(
         "independent_actual_normalized_rows": actual_rows,
         "row_count_matches": row_count_matches,
         "ledger_sha256_matches_final_audited_ledger": ledger_hash_matches,
+        "declared_usable_station_dates": declared_usable_station_dates,
+        "independent_usable_station_dates": len(terminal_station_dates),
+        "declared_usable_calendar_dates": declared_usable_calendar_dates,
+        "independent_usable_calendar_dates": len(terminal_calendar_dates),
+        "declared_usable_counts_match_independent_terminal_sets": declared_usable_counts_match,
+        "coverage_csv_path": str(coverage_path),
+        "coverage_csv_hash_matches_manifest": coverage_hash_matches,
+        "coverage_usable_sets_match_independent_terminal_sets": coverage_sets_match_terminal,
+        "recovered_dates_strictly_pre2026": recovered_dates_strictly_pre2026,
+        "accepted_2026_earliest_event_date": accepted_2026_earliest,
+        "new_recovered_dates_disjoint_from_accepted_2026": disjoint_from_accepted_2026,
         "declared_partition_count": len(declared_partitions),
         "independent_partition_count": len(actual_partitions),
         "partition_failure_count": len(partition_failures),
         "partition_failures": partition_failures[:100],
-        "pass": row_count_matches and ledger_hash_matches and not partition_failures,
+        "pass": (
+            row_count_matches
+            and ledger_hash_matches
+            and not partition_failures
+            and declared_usable_counts_match
+            and coverage_sets_match_terminal
+            and disjoint_from_accepted_2026
+        ),
     }
 
 
@@ -1161,7 +1321,7 @@ def build_source_inventory(
     return inventory
 
 
-def load_accepted_2026_reference_audit(repo_root: Path) -> dict[str, Any]:
+def load_accepted_2026_reference_audit(repo_root: Path, reference_2026_dir: Path) -> dict[str, Any]:
     workspace = repo_root.parents[1] if repo_root.parent.name == ".worktrees" else repo_root
     sibling = workspace / ".worktrees" / "kalshi-calendar-coverage-expansion-v1" / "reports" / "research" / "kalshi_calendar_coverage_expansion_v1"
     missingness_path = sibling / "MISSINGNESS_AND_CONFLICTS.json"
@@ -1171,6 +1331,32 @@ def load_accepted_2026_reference_audit(repo_root: Path) -> dict[str, Any]:
     missingness = read_json(missingness_path)
     source = read_json(source_path) if source_path.is_file() else {}
     coverage = source.get("coverage", {}) if isinstance(source, dict) else {}
+    timestamp_sample_path = reference_2026_dir / "KXHIGHNY_1min_2026.csv"
+    timestamp_sample_rows = 0
+    timestamp_sample_mismatches = 0
+    timestamp_sample_non_minute = 0
+    timestamp_sample_hash = None
+    if timestamp_sample_path.is_file():
+        timestamp_sample_hash = sha256_file(timestamp_sample_path)
+        with timestamp_sample_path.open("r", encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            for row in reader:
+                timestamp_sample_rows += 1
+                try:
+                    ts = int(row.get("end_period_ts") or "")
+                except ValueError:
+                    timestamp_sample_mismatches += 1
+                    continue
+                if ts % 60 != 0:
+                    timestamp_sample_non_minute += 1
+                expected = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
+                if row.get("candle_ts_utc") != expected:
+                    timestamp_sample_mismatches += 1
+    timestamp_sample_pass = (
+        timestamp_sample_rows > 0
+        and timestamp_sample_mismatches == 0
+        and timestamp_sample_non_minute == 0
+    )
     return {
         "present": True,
         "source_audit_dir": str(sibling),
@@ -1185,6 +1371,15 @@ def load_accepted_2026_reference_audit(repo_root: Path) -> dict[str, Any]:
         "calendar_dates": coverage.get("unique_calendar_dates"),
         "earliest_event_date": coverage.get("earliest_event_date"),
         "latest_event_date": coverage.get("latest_event_date"),
+        "timestamp_semantics_sample": {
+            "file": str(timestamp_sample_path),
+            "sha256": timestamp_sample_hash,
+            "rows_checked": timestamp_sample_rows,
+            "candle_ts_utc_end_period_ts_mismatches": timestamp_sample_mismatches,
+            "non_minute_aligned_end_period_ts": timestamp_sample_non_minute,
+            "pass": timestamp_sample_pass,
+        },
+        "timestamp_sample_pass": timestamp_sample_pass,
         "note": "Independent accepted-2026 identity/normalization audit from the parallel calendar-coverage branch; compact facts copied here for parity comparison only.",
     }
 
@@ -1194,6 +1389,7 @@ def render_report(
     terminal_audit: dict[str, Any],
     calendar_info: dict[str, Any],
     calendar_source_audit: dict[str, Any],
+    ledger_info: dict[str, Any],
     recovery_manifest: dict[str, Any],
     s3: dict[str, Any],
     t24: dict[str, Any],
@@ -1214,8 +1410,11 @@ def render_report(
         terminal_audit.get("all_metadata_consistent"),
         terminal_audit.get("all_candle_identities_unique"),
         terminal_audit.get("all_candle_timestamps_within_request_and_close"),
+        ledger_info.get("conflicting_duplicate_event_key_records", 0) == 0,
         s3.get("pass"),
+        t24.get("pass"),
         schema.get("pass"),
+        accepted_2026_reference.get("timestamp_sample_pass"),
         normalized_binding.get("pass"),
         recovery_manifest_binding.get("pass"),
     ])
@@ -1240,11 +1439,11 @@ The completed normalized recovery contains **{rows:,} one-minute candle rows**, 
 
 ## Provenance and independent validation
 
-The frozen expected calendar is itself source-bound: **{calendar_source_audit.get('source_page_receipts_verified', 0):,}/{calendar_source_audit.get('source_page_receipts', 0):,}** paginated event-page receipts re-hash and parse cleanly, and the materialized calendar hash matches its source manifest. This is also the independent proof that current series enumeration returned legacy-prefix 2024 event tickers rather than the collector guessing them.
+The frozen expected calendar is itself source-bound: **{calendar_source_audit.get('source_page_receipts_verified', 0):,}/{calendar_source_audit.get('source_page_receipts', 0):,}** paginated event-page receipts re-hash and parse cleanly, their `/events` route/request identities are checked, and the materialized calendar hash matches its source manifest. Historical market enumeration and candle receipts are likewise required to bind to the exact `/historical/markets` and `/historical/markets/{{ticker}}/candlesticks` routes with the expected event/ticker and one-minute request parameters. This is also the independent proof that current series enumeration returned legacy-prefix 2024 event tickers rather than the collector guessing them.
 
 The independent official 2024 representation is Kalshi's public reporting object `market_data_2024-01-01.json`. For `HIGHNY-24JAN01-B46.5`, the recovered minute candles reproduce the S3 daily volume, trade high/low, and final open interest check: **{'PASS' if s3.get('pass') else 'FAIL'}**. This S3 object is a daily market-level reporting snapshot, not a candle export and is not mislabeled as one.
 
-{t24_note}
+{t24_note} This overlap is a final hard gate once the complete recovery is audited: the frozen file hash must match, at least one exact timestamp overlap must compare, and all compared values must agree.
 
 The exact former web candle-CSV request route could not be proven from retained public archives. Wayback preserved a `/market-data` page shell and routing metadata but not the lazy page component required to reconstruct the download implementation. The provable former `/market-data` backend is the daily S3 JSON reporting pattern; historical public code converted that JSON to CSV client-side. This negative UI finding does **not** limit recovery because the underlying official historical candlestick API remains live.
 
@@ -1254,9 +1453,11 @@ Historical candle time is `end_period_ts`: it marks the **end of the candle peri
 
 Historical `yes_bid` and `yes_ask` objects are BBO quote OHLC. Historical `price` is executed-trade OHLC and is never substituted for quotes. Historical `volume` maps to canonical `trade_volume`; `open_interest` is retained as a separate extra field. Schema parity with the accepted 2026 flattened archive is **{'PASS' if schema.get('pass') else 'FAIL'}**: the locked 2026 column set is preserved as the normalized prefix and historical-only provenance/open-interest fields are appended.
 
-The accepted 2026 identity audit provides a useful duplicate/missingness contrast: **{int(accepted_2026_reference.get('raw_rows') or 0):,} rows**, **{int(accepted_2026_reference.get('exact_duplicate_rows') or 0):,} exact duplicate rows**, **{int(accepted_2026_reference.get('record_conflict_count') or 0)} conflicting duplicate keys**, and **{int(accepted_2026_reference.get('rows_without_two_sided_close_quote') or 0):,} rows without a two-sided close quote**. The recovered pre-2026 audit found **{terminal_audit.get('exact_duplicate_candle_rows', 0):,} exact** and **{terminal_audit.get('conflicting_duplicate_candle_rows', 0):,} conflicting** duplicate candle identities. Both surfaces use one-minute `end_period_ts` semantics, but the historical API is sparse: successful empty market streams and multi-minute gaps are preserved rather than expanded into synthetic minutes. Pre-2026 multi-minute gaps: **{terminal_audit.get('cadence_missingness', {}).get('multi_minute_gaps', 0):,}**; missing trade-close rows: **{terminal_audit.get('cadence_missingness', {}).get('rows_missing_trade_close', 0):,}**.
+The accepted 2026 identity audit provides a useful duplicate/missingness contrast: **{int(accepted_2026_reference.get('raw_rows') or 0):,} rows**, **{int(accepted_2026_reference.get('exact_duplicate_rows') or 0):,} exact duplicate rows**, **{int(accepted_2026_reference.get('record_conflict_count') or 0)} conflicting duplicate keys**, and **{int(accepted_2026_reference.get('rows_without_two_sided_close_quote') or 0):,} rows without a two-sided close quote**. As an independent timestamp-convention sample, the accepted 2026 KXHIGHNY partition contributes **{int((accepted_2026_reference.get('timestamp_semantics_sample') or {}).get('rows_checked') or 0):,} rows** with **{int((accepted_2026_reference.get('timestamp_semantics_sample') or {}).get('candle_ts_utc_end_period_ts_mismatches') or 0):,}** `candle_ts_utc`/`end_period_ts` mismatches. The recovered pre-2026 audit found **{terminal_audit.get('exact_duplicate_candle_rows', 0):,} exact** and **{terminal_audit.get('conflicting_duplicate_candle_rows', 0):,} conflicting** duplicate candle identities. The historical API is sparse: successful empty market streams and multi-minute gaps are preserved rather than expanded into synthetic minutes. Pre-2026 multi-minute gaps: **{terminal_audit.get('cadence_missingness', {}).get('multi_minute_gaps', 0):,}**; missing trade-close rows: **{terminal_audit.get('cadence_missingness', {}).get('rows_missing_trade_close', 0):,}**.
 
 The normalization is not trusted merely because its headers match. The independent auditor re-derived **{normalized_binding.get('expected_rows_from_raw', 0):,} normalized rows field-by-field from hash-bound raw market/candle responses** and compared them in order to the materialized partitions. Field mismatch rows: **{normalized_binding.get('field_mismatch_rows', 0):,}**; missing/extra rows: **{normalized_binding.get('missing_actual_rows', 0):,}/{normalized_binding.get('extra_actual_rows', 0):,}**. The recovery manifest's row totals, partition hashes/byte counts, and final ledger SHA binding are **{'PASS' if recovery_manifest_binding.get('pass') else 'FAIL'}**.
+
+The reported **{usable_dates:,} new independent calendar dates** are also re-derived rather than trusted from the manifest: the coverage CSV's usable station/date set must exactly match independently validated terminal data, the usable counts must match, and every recovered date must be strictly pre-2026 and therefore disjoint from the accepted 2026 archive.
 
 ## Completeness and conflicts
 
@@ -1267,6 +1468,7 @@ The normalization is not trusted merely because its headers match. The independe
 - Raw hash failures: **{terminal_audit.get('raw_hash_failure_count', 0):,}**.
 - Metadata consistency failures: **{terminal_audit.get('metadata_failure_count', 0):,}**.
 - Exact/conflicting duplicate candle identities: **{terminal_audit.get('exact_duplicate_candle_rows', 0):,} / {terminal_audit.get('conflicting_duplicate_candle_rows', 0):,}**.
+- Exact/conflicting repeated terminal-ledger records: **{ledger_info.get('exact_duplicate_event_key_records', 0):,} / {ledger_info.get('conflicting_duplicate_event_key_records', 0):,}**. Conflicting repeated terminal records are a hard failure.
 
 ## What remains unobtainable
 
@@ -1366,7 +1568,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     s3 = audit_s3_independent(raw_root, latest)
     t24 = audit_t24_overlap(t24_path, latest, raw_root)
     schema = audit_schema(normalized_root, reference_2026_dir)
-    accepted_2026_reference = load_accepted_2026_reference_audit(repo_root)
+    accepted_2026_reference = load_accepted_2026_reference_audit(repo_root, reference_2026_dir)
     schema["accepted_2026_reference_audit"] = accepted_2026_reference
     normalized_binding = audit_normalized_binding(normalized_root, raw_root, latest)
     recovery_manifest_path = report_dir / "RECOVERY_MANIFEST.json"
@@ -1377,6 +1579,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         normalized_binding,
         schema,
         ledger_info,
+        terminal_audit,
+        accepted_2026_reference,
     )
     source_inventory = build_source_inventory(repo_root, raw_root, calendar_info, t24_path, reference_2026_dir)
     stable_json(report_dir / "SOURCE_INVENTORY.json", source_inventory)
@@ -1389,8 +1593,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         terminal_audit["all_metadata_consistent"],
         terminal_audit["all_candle_identities_unique"],
         terminal_audit["all_candle_timestamps_within_request_and_close"],
+        ledger_info.get("conflicting_duplicate_event_key_records", 0) == 0,
         s3.get("pass") is True,
+        t24.get("pass") is True,
         schema.get("pass") is True,
+        accepted_2026_reference.get("timestamp_sample_pass") is True,
         normalized_binding.get("pass") is True,
         recovery_manifest_binding.get("pass") is True,
     ])
@@ -1412,8 +1619,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "normalizer_manifest_present": bool(recovery_manifest),
         "normalizer_manifest_sha256": sha256_file(recovery_manifest_path) if recovery_manifest_path.is_file() else None,
         "overall_pass": overall_pass,
-        "t24_is_required_for_overall_pass": False,
-        "reason_t24_not_hard_gate": "T24 artifact used 60-minute nearest-time candles and is secondary corroboration; official 2024 S3 + raw hash/timestamp checks are the hard authoritative gates.",
+        "t24_is_required_for_overall_pass": True,
+        "t24_gate_policy": "Frozen 2025 KLAX artifact hash must match, at least one exact timestamp overlap must compare, and all compared bid/ask/trade/result/temp values must match. Missing exact one-minute timestamps are reported separately because the frozen source used 60-minute aggregation.",
+        "accepted_2026_timestamp_sample_required_for_overall_pass": True,
     }
     stable_json(report_dir / "FINAL_INDEPENDENT_AUDIT.json", final)
     render_report(
@@ -1421,6 +1629,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         terminal_audit,
         calendar_info,
         calendar_source_audit,
+        ledger_info,
         recovery_manifest,
         s3,
         t24,

@@ -8,12 +8,16 @@ from scripts.research.audit_kalshi_pre2026_recovery_v1 import (
     EXPECTED_2026_COLUMNS,
     audit_calendar_source_manifest,
     audit_normalized_binding,
+    audit_recovery_manifest_binding,
     audit_schema,
     audit_s3_independent,
+    audit_t24_overlap,
     audit_terminals,
     calendar_targets,
     expected_normalized_row,
     independent_local_event_day_window,
+    load_accepted_2026_reference_audit,
+    read_latest_ledger,
 )
 
 
@@ -59,7 +63,13 @@ def test_calendar_source_manifest_hash_verifies_legacy_event_page(tmp_path):
             "events": [{"event_ticker": ticker, "series_ticker": series}],
             "cursor": "",
         })
-        receipt.update({"series_ticker": series, "event_count": 1})
+        receipt.update({
+            "series_ticker": series,
+            "event_count": 1,
+            "endpoint": "/events",
+            "url": "https://external-api.kalshi.com/trade-api/v2/events",
+            "request_params": {"series_ticker": series, "status": "settled", "limit": 100},
+        })
         receipts.append(receipt)
     import scripts.research.audit_kalshi_pre2026_recovery_v1 as audit
     manifest = {
@@ -72,6 +82,13 @@ def test_calendar_source_manifest_hash_verifies_legacy_event_page(tmp_path):
     assert result["required_legacy_prefixes_proven"] is True
     assert result["raw_pre2026_event_targets_reconstructed"] == 4
     assert result["calendar_pre2026_event_targets"] == 4
+
+    receipts[0]["endpoint"] = "/wrong-events"
+    manifest["source_page_receipts"] = receipts
+    (tmp_path / "calendar_source_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    bad_route = audit_calendar_source_manifest(tmp_path, calendar)
+    assert bad_route["pass"] is False
+    assert any("route/request identity" in row["error"] for row in bad_route["failure_sample"])
 
 
 def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(tmp_path):
@@ -110,6 +127,8 @@ def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(
         })
         stored.append({
             **candle_receipt,
+            "endpoint": f"/historical/markets/{ticker}/candlesticks",
+            "url": f"https://external-api.kalshi.com/trade-api/v2/historical/markets/{ticker}/candlesticks",
             "status": "ok",
             "market_ticker": ticker,
             "candle_count": 1,
@@ -131,7 +150,12 @@ def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(
             "close_time": raw_market["close_time"],
         })
     enumeration = _store(tmp_path, {"markets": markets, "cursor": ""})
-    enumeration["market_count"] = 6
+    enumeration.update({
+        "market_count": 6,
+        "endpoint": "/historical/markets",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets",
+        "request_params": {"event_ticker": event, "limit": 1000},
+    })
     terminal = {
         "terminal_status": "accepted",
         "series_ticker": "KXHIGHNY",
@@ -153,6 +177,11 @@ def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(
     assert result["all_metadata_consistent"] is True
     assert result["all_candle_identities_unique"] is True
     assert result["all_candle_timestamps_within_request_and_close"] is True
+
+    stored[0]["endpoint"] = "/historical/markets/WRONG/candlesticks"
+    bad_route, _ = audit_terminals(target, {("KXHIGHNY", "2024-01-01", event): terminal}, tmp_path)
+    assert bad_route["all_metadata_consistent"] is False
+    assert any("candlestick route identity mismatch" in row["error"] for row in bad_route["metadata_failures_sample"])
 
 
 def test_independent_terminal_audit_rejects_tampered_bounds_even_when_candles_fit_tampered_window(tmp_path):
@@ -181,6 +210,8 @@ def test_independent_terminal_audit_rejects_tampered_bounds_even_when_candles_fi
         receipt = _store(tmp_path, {"ticker": ticker, "candlesticks": []})
         stored.append({
             **receipt,
+            "endpoint": f"/historical/markets/{ticker}/candlesticks",
+            "url": f"https://external-api.kalshi.com/trade-api/v2/historical/markets/{ticker}/candlesticks",
             "status": "ok_empty",
             "market_ticker": ticker,
             "candle_count": 0,
@@ -202,7 +233,12 @@ def test_independent_terminal_audit_rejects_tampered_bounds_even_when_candles_fi
             "close_time": raw_market["close_time"],
         })
     enumeration = _store(tmp_path, {"markets": markets, "cursor": ""})
-    enumeration["market_count"] = 6
+    enumeration.update({
+        "market_count": 6,
+        "endpoint": "/historical/markets",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets",
+        "request_params": {"event_ticker": event, "limit": 1000},
+    })
     terminal = {
         "terminal_status": "accepted_with_empty_candles",
         "series_ticker": "KXHIGHNY",
@@ -277,7 +313,13 @@ def test_official_s3_anchor_matches_trade_volume_price_and_open_interest(tmp_pat
     folder.mkdir(parents=True)
     source = folder / f"{digest}.json"
     source.write_bytes(raw)
-    receipt = {"path": str(source), "sha256": digest, "bytes": len(raw)}
+    receipt = {
+        "path": str(source),
+        "sha256": digest,
+        "bytes": len(raw),
+        "url": "https://kalshi-public-docs.s3.amazonaws.com/reporting/market_data_2024-01-01.json",
+        "status_code": 200,
+    }
     (folder / "market_data_2024-01-01.receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
     result = audit_s3_independent(tmp_path, latest)
     assert result["pass"] is True
@@ -393,3 +435,145 @@ def test_normalized_binding_rederives_every_field_from_raw(tmp_path):
     bad = audit_normalized_binding(normalized, raw_root, latest)
     assert bad["pass"] is False
     assert bad["field_mismatch_rows"] == 1
+
+
+def test_latest_ledger_reports_conflicting_duplicate_terminal_keys(tmp_path):
+    path = tmp_path / "terminal_ledger.jsonl"
+    base = {
+        "series_ticker": "KXHIGHNY",
+        "event_date": "2024-01-01",
+        "event_ticker": "HIGHNY-24JAN01",
+        "terminal_status": "accepted",
+    }
+    changed = {**base, "terminal_status": "accepted_with_empty_candles"}
+    path.write_text(
+        json.dumps(base, sort_keys=True) + "\n" + json.dumps(base, sort_keys=True) + "\n" + json.dumps(changed, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    _, info = read_latest_ledger(path)
+    assert info["duplicate_event_key_records"] == 2
+    assert info["exact_duplicate_event_key_records"] == 1
+    assert info["conflicting_duplicate_event_key_records"] == 1
+    assert len(info["conflicting_duplicate_event_key_sample"]) == 1
+
+
+def test_recovery_manifest_binding_reconciles_usable_date_sets(tmp_path):
+    coverage = tmp_path / "COVERAGE_BY_STATION_DATE.csv"
+    with coverage.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["station", "event_date", "usable_recovered_station_date"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerow({"station": "KNYC", "event_date": "2024-01-01", "usable_recovered_station_date": True})
+    coverage_hash = hashlib.sha256(coverage.read_bytes()).hexdigest()
+    manifest_path = tmp_path / "RECOVERY_MANIFEST.json"
+    manifest = {
+        "normalized_rows": 0,
+        "normalized_partitions": [],
+        "terminal_ledger_sha256": "ledger-sha",
+        "usable_recovered_station_dates": 1,
+        "usable_independent_calendar_dates": 1,
+        "coverage_csv": str(coverage),
+        "coverage_csv_sha256": coverage_hash,
+    }
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    normalized_binding = {"expected_rows_from_raw": 0, "actual_rows_consumed": 0}
+    schema = {"normalized_partitions": []}
+    ledger_info = {"sha256": "ledger-sha"}
+    terminal_audit = {
+        "independently_usable_station_date_keys": ["KNYC|2024-01-01"],
+        "independently_usable_calendar_date_values": ["2024-01-01"],
+    }
+    accepted_2026 = {"earliest_event_date": "2026-01-01"}
+    result = audit_recovery_manifest_binding(
+        manifest, manifest_path, normalized_binding, schema, ledger_info, terminal_audit, accepted_2026
+    )
+    assert result["pass"] is True
+    assert result["new_recovered_dates_disjoint_from_accepted_2026"] is True
+    manifest["usable_independent_calendar_dates"] = 2
+    bad = audit_recovery_manifest_binding(
+        manifest, manifest_path, normalized_binding, schema, ledger_info, terminal_audit, accepted_2026
+    )
+    assert bad["pass"] is False
+
+
+def test_t24_overlap_requires_frozen_hash_and_exact_value_match(tmp_path, monkeypatch):
+    import scripts.research.audit_kalshi_pre2026_recovery_v1 as audit
+
+    t24 = tmp_path / "t24.csv"
+    fields = [
+        "event_date", "event_ticker", "bracket_ticker", "t24h_yes_bid", "t24h_yes_ask",
+        "t24h_trade_price", "actual_temp", "result", "candle_ts_utc",
+    ]
+    with t24.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerow({
+            "event_date": "2025-02-01",
+            "event_ticker": "KXHIGHLAX-25FEB01",
+            "bracket_ticker": "KXHIGHLAX-25FEB01-T65",
+            "t24h_yes_bid": "0.1000",
+            "t24h_yes_ask": "0.2000",
+            "t24h_trade_price": "0.1500",
+            "actual_temp": "67.00",
+            "result": "yes",
+            "candle_ts_utc": "2025-02-01 08:00",
+        })
+    ts = 1738396800
+    receipt = _store(tmp_path, {
+        "ticker": "KXHIGHLAX-25FEB01-T65",
+        "candlesticks": [{
+            "end_period_ts": ts,
+            "yes_bid": {"close": "0.1000"},
+            "yes_ask": {"close": "0.2000"},
+            "price": {"close": "0.1500"},
+        }],
+    })
+    terminal = {
+        "terminal_status": "accepted",
+        "markets": [{**receipt, "market_ticker": "KXHIGHLAX-25FEB01-T65", "result": "yes", "expiration_value": "67.00"}],
+    }
+    latest = {("KXHIGHLAX", "2025-02-01", "KXHIGHLAX-25FEB01"): terminal}
+    digest = hashlib.sha256(t24.read_bytes()).hexdigest()
+    monkeypatch.setattr(audit, "EXPECTED_T24_SHA256", digest)
+    result = audit_t24_overlap(t24, latest, tmp_path)
+    assert result["pass"] is True
+    monkeypatch.setattr(audit, "EXPECTED_T24_SHA256", "0" * 64)
+    bad_hash = audit_t24_overlap(t24, latest, tmp_path)
+    assert bad_hash["pass"] is False
+
+
+def test_accepted_2026_reference_timestamp_sample_is_row_level(tmp_path):
+    workspace = tmp_path / "workspace"
+    repo_root = workspace / ".worktrees" / "branch"
+    repo_root.mkdir(parents=True)
+    sibling = workspace / ".worktrees" / "kalshi-calendar-coverage-expansion-v1" / "reports" / "research" / "kalshi_calendar_coverage_expansion_v1"
+    sibling.mkdir(parents=True)
+    (sibling / "MISSINGNESS_AND_CONFLICTS.json").write_text(json.dumps({
+        "raw_rows": 1,
+        "station_dates": 1,
+        "exact_duplicate_rows": 0,
+        "record_conflicts": [],
+        "definition_conflicts": [],
+        "rows_without_two_sided_close_quote": 0,
+    }), encoding="utf-8")
+    (sibling / "SOURCE_INVENTORY.json").write_text(json.dumps({
+        "coverage": {"earliest_event_date": "2026-01-01", "latest_event_date": "2026-01-01"}
+    }), encoding="utf-8")
+    reference = tmp_path / "reference"
+    reference.mkdir()
+    sample = reference / "KXHIGHNY_1min_2026.csv"
+    row = {field: "" for field in EXPECTED_2026_COLUMNS}
+    row["candle_ts_utc"] = "2026-01-01 05:00"
+    row["end_period_ts"] = "1767243600"
+    with sample.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=EXPECTED_2026_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerow(row)
+    good = load_accepted_2026_reference_audit(repo_root, reference)
+    assert good["timestamp_sample_pass"] is True
+    row["candle_ts_utc"] = "2026-01-01 05:01"
+    with sample.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=EXPECTED_2026_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerow(row)
+    bad = load_accepted_2026_reference_audit(repo_root, reference)
+    assert bad["timestamp_sample_pass"] is False

@@ -1210,16 +1210,39 @@ def stage2_score():
     print(result["status"], gates, flush=True)
 
 
+def finalize_audit():
+    audit = json_read(REPORT / "INDEPENDENT_STAGE2_AUDIT.json")
+    metrics_path = REPORT / "METRICS.json"
+    metrics = json_read(metrics_path)
+    assert audit["status"] == "PASS"
+    assert audit["candidate_decision"] == metrics["status"]
+    assert audit["gates_recomputed"] == metrics["gates"]
+    assert audit["prediction_artifact"] == metrics["prediction_artifact"]
+    assert audit["evaluation_artifact"] == metrics["evaluation_artifact"]
+    if metrics["independent_reconstruction_pending"]:
+        assert digest(metrics_path) == audit["audited_metrics_sha256"]
+        metrics["independent_reconstruction_pending"] = False
+        metrics["independent_reconstruction_audit"] = {
+            "path": "INDEPENDENT_STAGE2_AUDIT.json",
+            "status": "PASS",
+            "scored_metrics_sha256_before_audit_metadata": audit["audited_metrics_sha256"],
+        }
+        save(metrics_path, metrics)
+    print("INDEPENDENT_RECONSTRUCTION_PASS", metrics["status"], flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["stage1", "stage2-fit", "stage2-score"])
+    parser.add_argument("stage", choices=["stage1", "stage2-fit", "stage2-score", "finalize-audit"])
     args = parser.parse_args()
     if args.stage == "stage1":
         stage1()
     elif args.stage == "stage2-fit":
         stage2_fit()
-    else:
+    elif args.stage == "stage2-score":
         stage2_score()
+    else:
+        finalize_audit()
 
 
 if __name__ == "__main__":

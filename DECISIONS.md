@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-09-12**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -20,6 +20,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
+| D013 | Exact integer encoding preserves C1; forcing its PMF mean to C1's latent location is a distribution change. The V2 soft-prior successor is rejected. | Audited branch evidence 2026-09-12; supersedes D012's remaining experiment order for this successor only | `settlement_distribution_representation_v2/` isolates mean tilting (+0.017895 KMSY RPS, +0.013351 tail RPS) with negligible rounding/support effects. User authorized one predeclared bounded-center soft-prior test after attribution. Its pooled RPS 0.07852 fails KMSY and tail gates. C1 stays unchanged; no production adoption or global model default follows. |
 
 ## Reversal procedure
 

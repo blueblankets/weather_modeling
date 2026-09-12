@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-09-12**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -16,6 +16,17 @@ requires prospective execution evidence.
 
 No production-approved weather model or verified executable trading edge exists
 yet.
+
+## Latest branch evidence
+
+`codex/settlement-distribution-representation-v2` identifies exponential mean
+forcing as the rejected V1 representation's KMSY/tail defect. Exact integer
+bins and untilted endpoint tail aggregation preserve C1. Its one soft-prior
+successor improves CRPS 12.02% and bracket RPS 10.97% (0.08820 to 0.07852),
+but is rejected: KMSY worsens significantly and tail RPS rises 0.00475, above
+the frozen 0.001 limit. Independent reconstruction passes. This is exposed
+retrospective branch evidence, not integrated into main or promoted.
+See `reports/research/settlement_distribution_representation_v2/REPORT.md`.
 
 ## Current system
 

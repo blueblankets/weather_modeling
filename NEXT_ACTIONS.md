@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-09-12**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -12,19 +12,17 @@ in research reports and the archive.
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 
-## Authorized controlled model experiment
+## Controlled model experiment: completed branch evidence
 
-1. **Freeze C1 and isolate an adaptive discrete settlement head.**
-   Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
-   labels, and row eligibility. Fit integer-settlement probabilities with only
-   causal weather, observation, trajectory, forecast-state, station, and regime
-   inputs. Evaluate late-day calibration explicitly and reject the candidate if
-   pooled improvement hides material station regressions.
-
-2. **Change the center only after the head result is frozen.**
-   Preserve the accepted head and separately test a station-aware center using
-   existing forecast/LAV/observation trajectory evidence. Report head-only,
-   center-only, and combined effects without adding oracle fractions.
+The bounded representation V2 successor is complete on
+`codex/settlement-distribution-representation-v2` and rejected. Stage 1 proves
+correct integer bins preserve C1 while exact mean forcing caused V1's
+representation regression. Stage 2 allowed a predeclared bounded center shift
+with a soft C1 prior; pooled gains did not clear KMSY/tail safety gates.
+No head was accepted, so the prior instruction to preserve an accepted head
+and proceed to a combined model is not actionable. C1 remains the comparator.
+No further tuning or feature work is authorized by this completed experiment.
+See D013 and `reports/research/settlement_distribution_representation_v2/`.
 
 ## Dependency-ordered queue
 

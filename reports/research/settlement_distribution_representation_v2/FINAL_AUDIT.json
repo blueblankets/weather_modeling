@@ -1,5 +1,9 @@
 {
-  "status": "REPRESENTATION_DEFECT_IDENTIFIED_STAGE2_NOT_RUN",
+  "status": "SOFT_PRIOR_CANDIDATE_REJECTED",
+  "work_complete": true,
+  "stage2_ran": true,
+  "independent_audit_status": "PASS",
+  "rejection_reasons": ["KMSY RPS confidence interval wholly indicates regression", "Tail RPS increase 0.0047498819 exceeds frozen 0.001 materiality limit"],
   "reconstruction": {
     "script": "scripts/research/experiment_settlement_distribution_representation_v2.py",
     "stage1_result": "REPRESENTATION_ABLATION.json",
@@ -7,19 +11,45 @@
     "c1_rps_abs_error": 1.3877787807814457e-17,
     "finite_support_untilted_bracket_error": 4.440892098500626e-16,
     "v1_tilted_reproduction_max_error": 8.198441925344468e-12,
-    "normalization_error_max": 2.220446049250313e-16,
+    "stage1_pmf_normalization_error_max": 5.551115123125783e-16,
     "minimum_pmf_mass": 0.0,
     "unbounded_mean_error_bound_max": 1.9271534533853835e-24,
     "contract_partition_checked": true
   },
-  "tests": {"command": "python -m pytest -q tests/test_settlement_distribution_representation_v2.py", "passed": 6, "failed": 0},
+  "stage2_reconstruction": {
+    "receipt": "INDEPENDENT_STAGE2_AUDIT.json",
+    "weather_rows": 44367,
+    "market_rows": 31412,
+    "features_identical_to_v1": 49,
+    "folds_audited": 28,
+    "summaries_reconstructed": 58,
+    "bootstrap_intervals_reconstructed": 90,
+    "max_aggregate_error": 2.3869795029440866e-15,
+    "max_bracket_vector_error": 2.220446049250313e-16,
+    "max_entropy_error": 8.881784197001252e-16,
+    "max_center_bound_excess_f": 2.842170943040401e-14,
+    "bracket_normalization_error_max": 1.1102230246251565e-14,
+    "audited_scored_metrics_sha256": "63678339ecc6ad914d00cde33722123e96c514a0194b1fd2ca45f3b945e05bfd",
+    "metrics_sha256_after_completion_metadata": "a22d13608d71564cd3502bdacf4581fdf6dcf936f08daa96dea4328224814460",
+    "completion_metadata_only": true,
+    "training_not_repeated": true,
+    "training_audit": "Frozen code, 15 input identities, V1 feature helper parity, fold dates/counts, classes, train-only imputation medians and calibration selection were audited; every saved prediction and evaluation was independently reconstructed."
+  },
+  "tests": {"command": "python -m pytest -q tests/test_settlement_distribution_representation_v2.py tests/test_kalshi_integer_bracket_mapping.py", "passed": 9, "failed": 0, "lint": "PASS", "whitespace": "PASS"},
   "publication": {
     "protocol_commit": "abdc81975d79ae3d938966c644024ecc697a522a",
     "protocol_pushed": true,
-    "implementation_results_commit": null,
-    "implementation_results_pushed": false,
-    "blocker": "Automatic approval review rejected the commit/push command because the account usage limit was reached."
+    "stage1_results_commit": "e44dd7c",
+    "stage1_results_pushed_before_stage2": true,
+    "stage2_predeclaration_commit": "c3ecd39",
+    "stage2_implementation_commit": "5ec824c",
+    "predictions_frozen_before_market_scoring_commit": "eec74d2",
+    "checkpoint_commits_pushed": true,
+    "final_results_commit": "Resolve the commit containing this final audit with git log; final remote verification is reported in the task completion.",
+    "branch": "codex/settlement-distribution-representation-v2",
+    "merged_to_main": false,
+    "earlier_blocker": "Usage-limit review rejection resolved after explicit user approval; Stage 1 was published before Stage 2 began."
   },
   "large_artifact_not_committed": true,
-  "scope": "exposed retrospective development evidence only; no production edits, data collection, price fitting, or Stage 2 fitting"
+  "scope": "Both requested stages complete on exposed retrospective development evidence only; no production edits, data collection, price fitting, retuning, or promotion."
 }

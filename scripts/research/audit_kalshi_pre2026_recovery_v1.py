@@ -1677,6 +1677,27 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     schema = audit_schema(normalized_root, reference_2026_dir)
     accepted_2026_reference = load_accepted_2026_reference_audit(repo_root, reference_2026_dir)
     schema["accepted_2026_reference_audit"] = accepted_2026_reference
+    schema["pre2026_recovery_characteristics"] = {
+        "validated_accepted_events": terminal_audit.get("independently_validated_accepted_events"),
+        "validated_station_dates": terminal_audit.get("independently_validated_station_dates"),
+        "validated_calendar_dates": terminal_audit.get("independently_validated_calendar_dates"),
+        "all_six_stream_usable_station_dates": terminal_audit.get("independently_usable_station_dates"),
+        "all_six_stream_usable_calendar_dates": terminal_audit.get("independently_usable_calendar_dates"),
+        "synchronized_two_sided_quote_surface_station_dates": terminal_audit.get("independently_synchronized_quote_surface_station_dates"),
+        "synchronized_two_sided_quote_surface_calendar_dates": terminal_audit.get("independently_synchronized_quote_surface_calendar_dates"),
+        "cadence_missingness": terminal_audit.get("cadence_missingness"),
+        "exact_duplicate_candle_rows": terminal_audit.get("exact_duplicate_candle_rows"),
+        "conflicting_duplicate_candle_rows": terminal_audit.get("conflicting_duplicate_candle_rows"),
+        "timestamps_outside_request_window": terminal_audit.get("timestamps_outside_request_window"),
+        "timestamps_after_market_close": terminal_audit.get("timestamps_after_market_close"),
+    }
+    schema["contract_and_quote_semantics"] = {
+        "contract_identity": "exact historical event_ticker and market_ticker are preserved; strike_type/floor_strike/cap_strike are bound to the raw historical market enumeration and are never regenerated from current series names",
+        "quotes": "yes_bid and yes_ask are quote OHLC; normalized quote fields come only from those objects",
+        "trades": "price is executed-trade OHLC; trade nulls remain blank and are never substituted with quote or midpoint values",
+        "volume": "historical candle volume maps to trade_volume; open_interest remains a distinct snapshot field",
+        "cadence": "period_interval is hard-gated to one minute, but returned historical rows are sparse; empty streams and gaps are preserved without synthetic fill",
+    }
     normalized_binding = audit_normalized_binding(normalized_root, raw_root, latest)
     recovery_manifest_path = report_dir / "RECOVERY_MANIFEST.json"
     recovery_manifest = read_json(recovery_manifest_path) if recovery_manifest_path.is_file() else {}
@@ -1727,7 +1748,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "normalizer_manifest_sha256": sha256_file(recovery_manifest_path) if recovery_manifest_path.is_file() else None,
         "overall_pass": overall_pass,
         "t24_is_required_for_overall_pass": True,
-        "t24_gate_policy": "Frozen 2025 KLAX artifact hash must match, at least one exact timestamp overlap must compare, and all compared bid/ask/trade/result/temp values must match. Missing exact one-minute timestamps are reported separately because the frozen source used 60-minute aggregation.",
+        "t24_gate_policy": "Frozen 2025 KLAX artifact hash must match, at least one exact timestamp overlap must compare, and bid/ask/result/temp plus every point-comparable trade close must match. A 60-minute trade close is not point-comparable when the exact endpoint one-minute candle has no trade; those cases are counted separately. Missing exact one-minute timestamps are also reported separately because the frozen source used 60-minute aggregation.",
         "accepted_2026_timestamp_sample_required_for_overall_pass": True,
     }
     stable_json(report_dir / "FINAL_INDEPENDENT_AUDIT.json", final)

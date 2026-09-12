@@ -1,3 +1,5 @@
+import csv
+import io
 import json
 
 import pytest
@@ -8,7 +10,9 @@ from scripts.research.materialize_expanded_kalshi_weather_archive_v1 import (
     flatten_candle,
     load_collection_manifest,
     terminal_actual_temp,
+    write_api_terminal_rows,
 )
+from scripts.research.kalshi_calendar_coverage_expansion_v1 import REQUIRED_COLUMNS
 
 
 def _terminal(expiration="85.00"):
@@ -161,3 +165,49 @@ def test_event_candle_raw_payload_selects_only_requested_market():
     ]
     with pytest.raises(ValueError, match="exactly one"):
         candle_rows_from_chunk_payload(payload, chunk, "C")
+
+
+def test_api_only_nonaccepted_terminal_is_forced_non_evaluable(monkeypatch, tmp_path):
+    candle = {
+        "end_period_ts": 1789111440,
+        "yes_bid": {"close_dollars": "0.1000"},
+        "yes_ask": {"close_dollars": "0.1200"},
+        "price": {"close_dollars": "0.1100"},
+        "volume_fp": "1.00",
+    }
+    monkeypatch.setattr(
+        "scripts.research.materialize_expanded_kalshi_weather_archive_v1.raw_payload",
+        lambda collector_dir, digest: {"candlesticks": [candle]},
+    )
+    terminal = {
+        "station": "KLAX",
+        "series_ticker": "KXHIGHLAX",
+        "event_date": "2026-09-10",
+        "event_ticker": "KXHIGHLAX-26SEP10",
+        "terminal_status": "candles_exist_settlement_unresolved",
+        "settlement": {"expiration_values": []},
+        "contracts": [
+            {
+                "market_ticker": "KXHIGHLAX-26SEP10-B80.5",
+                "strike_type": "between",
+                "floor_strike": 80,
+                "cap_strike": 81,
+                "result": "yes",
+                "chunks": [
+                    {
+                        "status": "ok",
+                        "raw_response_sha256": "fake",
+                        "candle_count": 1,
+                    }
+                ],
+            }
+        ],
+    }
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(REQUIRED_COLUMNS), lineterminator="\n")
+    writer.writeheader()
+    written, fail_closed = write_api_terminal_rows(writer, tmp_path, terminal, city="Los Angeles")
+    assert written == 1
+    assert fail_closed == 1
+    row = next(csv.DictReader(io.StringIO(buf.getvalue())))
+    assert row["result"] == "conflict:candles_exist_settlement_unresolved"

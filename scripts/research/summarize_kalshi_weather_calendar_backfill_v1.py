@@ -6,9 +6,16 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.research.kalshi_collection_integrity_v1 import verify_collection_terminal_ledger
 
 
 SCHEMA_VERSION = 1
@@ -114,13 +121,10 @@ def run(collector_dir: Path, output_dir: Path) -> dict[str, Any]:
     collector_dir = collector_dir.resolve()
     output_dir = output_dir.resolve()
     manifest_path = collector_dir / "COLLECTION_MANIFEST.json"
-    if not manifest_path.exists():
-        raise FileNotFoundError(manifest_path)
-    raw_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if raw_manifest.get("missing_or_unexamined"):
-        raise ValueError("raw collection manifest is incomplete")
+    integrity = verify_collection_terminal_ledger(collector_dir)
+    raw_manifest = integrity["manifest"]
     expected = int(raw_manifest["expected_target_count"])
-    terminals = read_terminals(collector_dir)
+    terminals = integrity["records"]
     if len(terminals) != expected:
         raise ValueError(f"terminal files {len(terminals)} != expected {expected}")
     compact = [compact_row(record) for record in terminals]
@@ -164,6 +168,11 @@ def run(collector_dir: Path, output_dir: Path) -> dict[str, Any]:
             "sha256": sha256_file(manifest_path),
             "collector_sha256": raw_manifest.get("collector_sha256"),
             "historical_cutoff": raw_manifest.get("historical_cutoff"),
+            "terminal_ledger_integrity": {
+                key: value
+                for key, value in integrity.items()
+                if key not in {"records", "manifest"}
+            },
         },
         "start_date": raw_manifest.get("start_date"),
         "end_date": raw_manifest.get("end_date"),

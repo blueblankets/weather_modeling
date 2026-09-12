@@ -30,6 +30,7 @@ from scripts.research.kalshi_calendar_coverage_expansion_v1 import (
     REQUIRED_COLUMNS,
     SERIES_STATION,
 )
+from scripts.research.kalshi_collection_integrity_v1 import verify_collection_terminal_ledger
 
 
 SCHEMA_VERSION = 1
@@ -242,15 +243,19 @@ def write_api_terminal_rows(
     terminal: dict[str, Any],
     *,
     city: str,
-) -> int:
+) -> tuple[int, int]:
     station = str(terminal["station"])
     series = str(terminal["series_ticker"])
     event_date = str(terminal["event_date"])
     event_ticker = str(terminal["event_ticker"])
     actual_temp = terminal_actual_temp(terminal) if terminal.get("terminal_status") == "accepted" else None
     rows_written = 0
+    fail_closed_rows = 0
     for contract in terminal.get("contracts", []):
         market_ticker = str(contract.get("market_ticker") or "")
+        effective_contract = dict(contract)
+        if terminal.get("terminal_status") != "accepted":
+            effective_contract["result"] = f"conflict:{terminal.get('terminal_status')}"
         seen_ts: dict[int, str] = {}
         for chunk in contract.get("chunks", []):
             if chunk.get("status") not in {"ok", "ok_empty"}:
@@ -287,12 +292,14 @@ def write_api_terminal_rows(
                         series=series,
                         event_date=event_date,
                         event_ticker=event_ticker,
-                        contract=contract,
+                        contract=effective_contract,
                         actual_temp=actual_temp,
                     )
                 )
                 rows_written += 1
-    return rows_written
+                if terminal.get("terminal_status") != "accepted":
+                    fail_closed_rows += 1
+    return rows_written, fail_closed_rows
 
 
 def materialize_series(
@@ -362,7 +369,9 @@ def materialize_series(
             key=lambda record: str(record["event_date"]),
         )
         for terminal in api_terminals:
-            api_rows += write_api_terminal_rows(writer, collector_dir, terminal, city=city)
+            written, fail_closed_written = write_api_terminal_rows(writer, collector_dir, terminal, city=city)
+            api_rows += written
+            fail_closed_result_rows += fail_closed_written
 
     temporary.replace(output_path)
     return {
@@ -387,8 +396,12 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     collector_dir = args.collector_dir.resolve()
     legacy_source_dir = args.legacy_source_dir.resolve()
     output_dir = args.output_dir.resolve()
-    collection_manifest = load_collection_manifest(collector_dir)
-    terminals = load_terminals(collector_dir)
+    integrity = verify_collection_terminal_ledger(collector_dir)
+    collection_manifest = integrity["manifest"]
+    terminals = {
+        (str(record["series_ticker"]), str(record["event_date"])): record
+        for record in integrity["records"]
+    }
     expected = int(collection_manifest["expected_target_count"])
     if len(terminals) != expected:
         raise ValueError(f"terminal file count {len(terminals)} != expected target count {expected}")
@@ -411,6 +424,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "materialized_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "collection_manifest_path": str((collector_dir / "COLLECTION_MANIFEST.json").resolve()),
         "collection_manifest_sha256": sha256_file(collector_dir / "COLLECTION_MANIFEST.json"),
+        "collection_terminal_ledger_integrity": {
+            key: value
+            for key, value in integrity.items()
+            if key not in {"records", "manifest"}
+        },
         "collection_terminal_status_counts": dict(sorted(status_counts.items())),
         "legacy_source_dir": str(legacy_source_dir),
         "output_dir": str(output_dir),

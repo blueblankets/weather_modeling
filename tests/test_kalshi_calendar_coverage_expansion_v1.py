@@ -8,6 +8,8 @@ from scripts.research.kalshi_calendar_coverage_expansion_v1 import (
     _quote_match_stats,
     audit_event,
     decision_times,
+    sha256_file,
+    validate_active_source_manifest_binding,
 )
 
 
@@ -115,3 +117,59 @@ def test_exact_duplicate_is_counted_not_conflicting():
     audited = audit_event(_event([a, dict(a)]))
     assert not audited.record_conflicts
     assert audited.exact_duplicate_rows == 1
+
+
+def test_conflict_result_marker_is_never_settlement_evaluable():
+    rows = []
+    for i in range(6):
+        row = _row(f"C{i}", "2026-01-01 13:00:00", floor=60 + i, cap=60 + i)
+        row["result"] = "conflict:candles_exist_settlement_unresolved"
+        rows.append(row)
+    audited = audit_event(_event(rows))
+    assert audited.row["settlement_evaluable"] is False
+    assert audited.row["captured_result_values"] == "conflict:candles_exist_settlement_unresolved"
+
+
+def test_active_source_manifest_binding_rejects_mutated_csv(tmp_path):
+    source_dir = tmp_path / "expanded" / "kalshi_1min"
+    source_dir.mkdir(parents=True)
+    path = source_dir / "KXHIGHLAX_1min_2026.csv"
+    path.write_text("original-bytes\n", encoding="utf-8")
+    original_hash = sha256_file(path)
+    normalized = [
+        {
+            "series_ticker": "KXHIGHLAX",
+            "source_file": str(path.resolve()),
+            "row_count": 7,
+        }
+    ]
+    manifest = {
+        "output_dir": str(source_dir.resolve()),
+        "series": [
+            {
+                "series_ticker": "KXHIGHLAX",
+                "output_path": str(path.resolve()),
+                "output_rows": 7,
+                "output_bytes": path.stat().st_size,
+                "output_sha256": original_hash,
+            }
+        ],
+    }
+    binding = validate_active_source_manifest_binding(
+        manifest,
+        source_dir,
+        [path],
+        {path.name: original_hash},
+        normalized,
+    )
+    assert binding["verified"] is True
+
+    path.write_text("mutated-bytes\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        validate_active_source_manifest_binding(
+            manifest,
+            source_dir,
+            [path],
+            {path.name: sha256_file(path)},
+            normalized,
+        )

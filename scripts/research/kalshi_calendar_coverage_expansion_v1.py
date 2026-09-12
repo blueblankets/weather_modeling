@@ -170,6 +170,75 @@ def source_csvs(source_dir: Path) -> list[Path]:
     return sorted(source_dir.glob("KXHIGH*_1min_2026.csv"))
 
 
+def validate_active_source_manifest_binding(
+    manifest_payload: dict[str, Any],
+    source_dir: Path,
+    csvs: list[Path],
+    source_hashes: dict[str, str],
+    normalized_series: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Bind a supplied expanded-source manifest to the exact CSV bytes audited."""
+    items = manifest_payload.get("series")
+    if not isinstance(items, list):
+        raise ValueError("active source manifest missing series list")
+    by_series: dict[str, dict[str, Any]] = {}
+    for item in items:
+        if not isinstance(item, dict) or not item.get("series_ticker"):
+            raise ValueError("active source manifest contains malformed series entry")
+        series = str(item["series_ticker"])
+        if series in by_series:
+            raise ValueError(f"active source manifest duplicates series {series}")
+        by_series[series] = item
+
+    normalized_by_series = {str(item["series_ticker"]): item for item in normalized_series}
+    observed_series = set(normalized_by_series)
+    if set(by_series) != observed_series:
+        raise ValueError(
+            f"active source manifest series mismatch: manifest={sorted(by_series)} observed={sorted(observed_series)}"
+        )
+    manifest_output_dir = manifest_payload.get("output_dir")
+    if manifest_output_dir and Path(str(manifest_output_dir)).resolve() != source_dir.resolve():
+        raise ValueError(
+            f"active source manifest output_dir mismatch: {Path(str(manifest_output_dir)).resolve()} != {source_dir.resolve()}"
+        )
+
+    csv_by_name = {path.name: path.resolve() for path in csvs}
+    if len(csv_by_name) != len(csvs):
+        raise ValueError("duplicate active source CSV basenames")
+    bound: list[dict[str, Any]] = []
+    for series in sorted(observed_series):
+        item = by_series[series]
+        normalized = normalized_by_series[series]
+        source_path = Path(str(normalized["source_file"])).resolve()
+        manifest_path = Path(str(item.get("output_path") or "")).resolve()
+        if manifest_path != source_path:
+            raise ValueError(f"active source manifest path mismatch for {series}: {manifest_path} != {source_path}")
+        if csv_by_name.get(source_path.name) != source_path:
+            raise ValueError(f"active source file for {series} not in audited source directory: {source_path}")
+        observed_hash = source_hashes[source_path.name]
+        if str(item.get("output_sha256") or "") != observed_hash:
+            raise ValueError(f"active source manifest SHA-256 mismatch for {series}")
+        if int(item.get("output_bytes", -1)) != source_path.stat().st_size:
+            raise ValueError(f"active source manifest byte-count mismatch for {series}")
+        if int(item.get("output_rows", -1)) != int(normalized["row_count"]):
+            raise ValueError(f"active source manifest row-count mismatch for {series}")
+        bound.append(
+            {
+                "series_ticker": series,
+                "path": str(source_path),
+                "bytes": source_path.stat().st_size,
+                "rows": int(normalized["row_count"]),
+                "sha256": observed_hash,
+            }
+        )
+    return {
+        "verified": True,
+        "series_count": len(bound),
+        "source_dir": str(source_dir.resolve()),
+        "series": bound,
+    }
+
+
 @dataclass
 class EventAudit:
     row: dict[str, Any]
@@ -722,11 +791,20 @@ def run_audit(args: argparse.Namespace) -> None:
         source_manifest_path = Path(args.source_manifest).resolve()
         if not source_manifest_path.exists():
             raise SystemExit(f"source manifest not found: {source_manifest_path}")
+        source_manifest_payload = json.loads(source_manifest_path.read_text(encoding="utf-8"))
+        manifest_binding = validate_active_source_manifest_binding(
+            source_manifest_payload,
+            source_dir,
+            csvs,
+            extracted_hashes,
+            normalized_series,
+        )
         external_source_manifest = {
             "path": str(source_manifest_path),
             "bytes": source_manifest_path.stat().st_size,
             "sha256": sha256_file(source_manifest_path),
-            "payload": json.loads(source_manifest_path.read_text(encoding="utf-8")),
+            "payload": source_manifest_payload,
+            "binding": manifest_binding,
         }
 
     source_inventory = {

@@ -20,10 +20,11 @@ import math
 import re
 import subprocess
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, time as wall_time, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Iterable
+from zoneinfo import ZoneInfo
 
 
 FINAL_STATUSES = {"accepted", "accepted_with_empty_candles", "genuine_no_markets"}
@@ -47,6 +48,15 @@ CITY = {
     "KMSY": "New Orleans", "KNYC": "New York", "KOKC": "Oklahoma City",
     "KPHL": "Philadelphia", "KPHX": "Phoenix", "KSEA": "Seattle", "KSFO": "San Francisco",
 }
+STATION_TZ = {
+    "KATL": "America/New_York", "KAUS": "America/Chicago", "KBOS": "America/New_York",
+    "KDCA": "America/New_York", "KDEN": "America/Denver", "KDFW": "America/Chicago",
+    "KHOU": "America/Chicago", "KLAS": "America/Los_Angeles", "KLAX": "America/Los_Angeles",
+    "KMDW": "America/Chicago", "KMIA": "America/New_York", "KMSP": "America/Chicago",
+    "KMSY": "America/Chicago", "KNYC": "America/New_York", "KOKC": "America/Chicago",
+    "KPHL": "America/New_York", "KPHX": "America/Phoenix", "KSEA": "America/Los_Angeles",
+    "KSFO": "America/Los_Angeles",
+}
 EVENT_DATE_RE = re.compile(r"-(\d{2})(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(\d{2})(?:-|$)")
 MONTHS = {m: i for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"), 1)}
 
@@ -65,6 +75,24 @@ def sha256_file(path: Path, block: int = 8 * 1024 * 1024) -> str:
 def stable_json(path: Path, value: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def independent_local_event_day_window(event_date: str, station: str) -> tuple[int, int]:
+    tz = ZoneInfo(STATION_TZ[station])
+    day = date.fromisoformat(event_date)
+    start = datetime.combine(day, wall_time(0, 0), tzinfo=tz).astimezone(timezone.utc)
+    end = datetime.combine(day, wall_time(23, 59), tzinfo=tz).astimezone(timezone.utc)
+    return int(start.timestamp()), int(end.timestamp())
+
+
+def iso_epoch(value: Any) -> int | None:
+    text = str(value or "")
+    if not text:
+        return None
+    try:
+        return int(datetime.fromisoformat(text.replace("Z", "+00:00")).timestamp())
+    except ValueError:
+        return None
 
 
 def read_json(path: Path) -> Any:
@@ -302,6 +330,17 @@ def audit_terminals(
 
     for target in targets:
         key = (target["series_ticker"], target["event_date"], target["event_ticker"])
+        try:
+            independently_derived_local_start_ts, independently_derived_local_end_ts = independent_local_event_day_window(
+                target["event_date"], target["station"]
+            )
+        except (ValueError, KeyError) as exc:
+            metadata_failures.append({
+                "event_ticker": key[2],
+                "error": f"cannot independently derive station-local event-day bounds: {exc}",
+            })
+            independently_derived_local_start_ts = None
+            independently_derived_local_end_ts = None
         terminal = latest.get(key)
         if terminal is None:
             missing_targets.append({k: target[k] for k in ("series_ticker", "station", "event_date", "event_ticker")})
@@ -400,12 +439,78 @@ def audit_terminals(
             if int(market.get("candle_count", -1)) != len(candles):
                 event_valid = False
                 metadata_failures.append({"event_ticker": key[2], "market_ticker": market.get("market_ticker"), "error": "candle_count mismatch"})
-            start_ts = int(market.get("start_ts"))
-            end_ts = int(market.get("end_ts"))
-            close_ts = market.get("market_close_ts")
-            if close_ts is None:
+            raw_close_ts = iso_epoch(raw_market.get("close_time"))
+            if raw_close_ts is None:
                 event_valid = False
-                metadata_failures.append({"event_ticker": key[2], "market_ticker": market.get("market_ticker"), "error": "missing market_close_ts"})
+                metadata_failures.append({
+                    "event_ticker": key[2],
+                    "market_ticker": market.get("market_ticker"),
+                    "error": "raw market close_time is missing or unparsable",
+                })
+                continue
+            if independently_derived_local_start_ts is None or independently_derived_local_end_ts is None:
+                event_valid = False
+                continue
+            if raw_close_ts < independently_derived_local_start_ts:
+                event_valid = False
+                metadata_failures.append({
+                    "event_ticker": key[2],
+                    "market_ticker": market.get("market_ticker"),
+                    "error": "raw market close_time precedes independently derived local event day",
+                    "raw_close_ts": raw_close_ts,
+                    "local_start_ts": independently_derived_local_start_ts,
+                })
+                continue
+            independently_derived_end_ts = min(independently_derived_local_end_ts, raw_close_ts)
+            stored_start_ts = market.get("start_ts")
+            stored_end_ts = market.get("end_ts")
+            stored_close_ts = market.get("market_close_ts")
+            if (
+                stored_start_ts != independently_derived_local_start_ts
+                or stored_end_ts != independently_derived_end_ts
+                or stored_close_ts != raw_close_ts
+            ):
+                event_valid = False
+                metadata_failures.append({
+                    "event_ticker": key[2],
+                    "market_ticker": market.get("market_ticker"),
+                    "error": "stored timestamp bounds do not match independently derived local-day/raw-close bounds",
+                    "stored": {
+                        "start_ts": stored_start_ts,
+                        "end_ts": stored_end_ts,
+                        "market_close_ts": stored_close_ts,
+                    },
+                    "derived": {
+                        "start_ts": independently_derived_local_start_ts,
+                        "end_ts": independently_derived_end_ts,
+                        "market_close_ts": raw_close_ts,
+                    },
+                })
+            request_params = market.get("request_params") or {}
+            try:
+                request_start_ts = int(request_params.get("start_ts", -1))
+                request_end_ts = int(request_params.get("end_ts", -1))
+                request_period = int(request_params.get("period_interval", -1))
+                stored_period = int(market.get("period_interval_minutes", -2))
+            except (TypeError, ValueError):
+                request_start_ts = request_end_ts = request_period = stored_period = -1
+            if (
+                request_start_ts != independently_derived_local_start_ts
+                or request_end_ts != independently_derived_end_ts
+                or request_period != 1
+                or stored_period != 1
+                or request_period != stored_period
+            ):
+                event_valid = False
+                metadata_failures.append({
+                    "event_ticker": key[2],
+                    "market_ticker": market.get("market_ticker"),
+                    "error": "recorded request_params do not match independently derived bounds/period",
+                    "request_params": request_params,
+                    "derived_start_ts": independently_derived_local_start_ts,
+                    "derived_end_ts": independently_derived_end_ts,
+                    "stored_period_interval_minutes": market.get("period_interval_minutes"),
+                })
             seen_local: dict[int, str] = {}
             for candle in candles:
                 ts = int(candle["end_period_ts"])
@@ -429,10 +534,10 @@ def audit_terminals(
                     event_valid = False
                 else:
                     candle_keys[identity] = digest
-                if ts < start_ts or ts > end_ts:
+                if ts < independently_derived_local_start_ts or ts > independently_derived_end_ts:
                     timestamp_outside_request += 1
                     event_valid = False
-                if close_ts is not None and ts > int(close_ts):
+                if ts > raw_close_ts:
                     timestamp_post_close += 1
                     event_valid = False
                 local_total += 1

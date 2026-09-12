@@ -772,6 +772,12 @@ def terminal_is_verified(value: dict[str, Any]) -> bool:
         ("open_time", "open_time"),
         ("close_time", "close_time"),
     )
+    station = str(value.get("station") or "")
+    event_date_text = str(value.get("event_date") or "")
+    try:
+        local_start_ts, local_end_ts = local_event_day_window(date.fromisoformat(event_date_text), station)
+    except (ValueError, KeyError):
+        return False
     total_candles = 0
     for market in stored_markets:
         if market.get("status") not in {"ok", "ok_empty"}:
@@ -782,6 +788,28 @@ def terminal_is_verified(value: dict[str, Any]) -> bool:
         for stored_field, raw_field in metadata_fields:
             if market.get(stored_field) != raw_market.get(raw_field):
                 return False
+        close_ts = market_close_ts(raw_market)
+        if close_ts is None or close_ts < local_start_ts:
+            return False
+        expected_end_ts = min(local_end_ts, close_ts)
+        if int(market.get("start_ts", -1)) != local_start_ts:
+            return False
+        if int(market.get("end_ts", -1)) != expected_end_ts:
+            return False
+        if int(market.get("market_close_ts", -1)) != close_ts:
+            return False
+        params = market.get("request_params") or {}
+        try:
+            request_start_ts = int(params.get("start_ts", -1))
+            request_end_ts = int(params.get("end_ts", -1))
+            request_period = int(params.get("period_interval", -1))
+            stored_period = int(market.get("period_interval_minutes", -2))
+        except (TypeError, ValueError):
+            return False
+        if request_start_ts != local_start_ts or request_end_ts != expected_end_ts:
+            return False
+        if request_period != 1 or stored_period != 1 or request_period != stored_period:
+            return False
         if not verify_raw_reference(market):
             return False
         try:
@@ -799,8 +827,7 @@ def terminal_is_verified(value: dict[str, Any]) -> bool:
             return False
         if last_ts != market.get("last_end_period_ts"):
             return False
-        close_ts = market.get("market_close_ts")
-        if close_ts is None or (last_ts is not None and last_ts > int(close_ts)):
+        if last_ts is not None and last_ts > close_ts:
             return False
         total_candles += count
     if total_candles != int(value.get("total_candles", -1)):

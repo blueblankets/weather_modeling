@@ -13,6 +13,7 @@ from scripts.research.audit_kalshi_pre2026_recovery_v1 import (
     audit_terminals,
     calendar_targets,
     expected_normalized_row,
+    independent_local_event_day_window,
 )
 
 
@@ -75,16 +76,31 @@ def test_calendar_source_manifest_hash_verifies_legacy_event_page(tmp_path):
 
 def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(tmp_path):
     event = "HIGHNY-24JAN01"
+    start_ts = 1704085200
+    end_ts = 1704171540
     markets = []
     stored = []
     for index, suffix in enumerate(("T42", "B42.5", "B44.5", "B46.5", "B48.5", "T49")):
         ticker = f"{event}-{suffix}"
         result = "yes" if index == 3 else "no"
-        markets.append({"ticker": ticker, "event_ticker": event, "result": result})
+        raw_market = {
+            "ticker": ticker,
+            "event_ticker": event,
+            "strike_type": "between",
+            "floor_strike": index,
+            "cap_strike": index + 1,
+            "result": result,
+            "expiration_value": "47.00",
+            "status": "finalized",
+            "settlement_ts": "2024-01-02T14:00:00Z",
+            "open_time": "2023-12-31T15:00:00Z",
+            "close_time": "2024-01-02T04:59:00Z",
+        }
+        markets.append(raw_market)
         candle_receipt = _store(tmp_path, {
             "ticker": ticker,
             "candlesticks": [{
-                "end_period_ts": 100,
+                "end_period_ts": start_ts,
                 "yes_bid": {"close": "0.1"},
                 "yes_ask": {"close": "0.2"},
                 "price": {"close": None},
@@ -97,12 +113,22 @@ def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(
             "status": "ok",
             "market_ticker": ticker,
             "candle_count": 1,
-            "start_ts": 100,
-            "end_ts": 100,
-            "market_close_ts": 100,
-            "first_end_period_ts": 100,
-            "last_end_period_ts": 100,
-            "result": result,
+            "start_ts": start_ts,
+            "end_ts": end_ts,
+            "market_close_ts": end_ts,
+            "period_interval_minutes": 1,
+            "request_params": {"start_ts": start_ts, "end_ts": end_ts, "period_interval": 1},
+            "first_end_period_ts": start_ts,
+            "last_end_period_ts": start_ts,
+            "strike_type": raw_market["strike_type"],
+            "floor_strike": raw_market["floor_strike"],
+            "cap_strike": raw_market["cap_strike"],
+            "result": raw_market["result"],
+            "expiration_value": raw_market["expiration_value"],
+            "status_market": raw_market["status"],
+            "settlement_ts": raw_market["settlement_ts"],
+            "open_time": raw_market["open_time"],
+            "close_time": raw_market["close_time"],
         })
     enumeration = _store(tmp_path, {"markets": markets, "cursor": ""})
     enumeration["market_count"] = 6
@@ -127,6 +153,95 @@ def test_independent_terminal_audit_rederives_hash_counts_ladder_and_timestamps(
     assert result["all_metadata_consistent"] is True
     assert result["all_candle_identities_unique"] is True
     assert result["all_candle_timestamps_within_request_and_close"] is True
+
+
+def test_independent_terminal_audit_rejects_tampered_bounds_even_when_candles_fit_tampered_window(tmp_path):
+    event = "HIGHNY-24JAN01"
+    start_ts = 1704085200
+    end_ts = 1704171540
+    markets = []
+    stored = []
+    for index, suffix in enumerate(("T42", "B42.5", "B44.5", "B46.5", "B48.5", "T49")):
+        ticker = f"{event}-{suffix}"
+        result = "yes" if index == 3 else "no"
+        raw_market = {
+            "ticker": ticker,
+            "event_ticker": event,
+            "strike_type": "between",
+            "floor_strike": index,
+            "cap_strike": index + 1,
+            "result": result,
+            "expiration_value": "47.00",
+            "status": "finalized",
+            "settlement_ts": "2024-01-02T14:00:00Z",
+            "open_time": "2023-12-31T15:00:00Z",
+            "close_time": "2024-01-02T04:59:00Z",
+        }
+        markets.append(raw_market)
+        receipt = _store(tmp_path, {"ticker": ticker, "candlesticks": []})
+        stored.append({
+            **receipt,
+            "status": "ok_empty",
+            "market_ticker": ticker,
+            "candle_count": 0,
+            "start_ts": start_ts,
+            "end_ts": end_ts,
+            "market_close_ts": end_ts,
+            "period_interval_minutes": 1,
+            "request_params": {"start_ts": start_ts, "end_ts": end_ts, "period_interval": 1},
+            "first_end_period_ts": None,
+            "last_end_period_ts": None,
+            "strike_type": raw_market["strike_type"],
+            "floor_strike": raw_market["floor_strike"],
+            "cap_strike": raw_market["cap_strike"],
+            "result": raw_market["result"],
+            "expiration_value": raw_market["expiration_value"],
+            "status_market": raw_market["status"],
+            "settlement_ts": raw_market["settlement_ts"],
+            "open_time": raw_market["open_time"],
+            "close_time": raw_market["close_time"],
+        })
+    enumeration = _store(tmp_path, {"markets": markets, "cursor": ""})
+    enumeration["market_count"] = 6
+    terminal = {
+        "terminal_status": "accepted_with_empty_candles",
+        "series_ticker": "KXHIGHNY",
+        "station": "KNYC",
+        "event_date": "2024-01-01",
+        "event_ticker": event,
+        "market_count": 6,
+        "market_enumeration": enumeration,
+        "markets": stored,
+        "total_candles": 0,
+    }
+    target = [{"series_ticker": "KXHIGHNY", "station": "KNYC", "event_date": "2024-01-01", "event_ticker": event}]
+    ok, _ = audit_terminals(target, {("KXHIGHNY", "2024-01-01", event): terminal}, tmp_path)
+    assert ok["all_metadata_consistent"] is True
+    terminal["markets"][0]["end_ts"] = end_ts + 3600
+    terminal["markets"][0]["request_params"]["end_ts"] = end_ts + 3600
+    bad, _ = audit_terminals(target, {("KXHIGHNY", "2024-01-01", event): terminal}, tmp_path)
+    assert bad["all_metadata_consistent"] is False
+    assert any("independently derived" in row["error"] for row in bad["metadata_failures_sample"])
+
+    terminal["markets"][0]["end_ts"] = end_ts
+    terminal["markets"][0]["request_params"]["end_ts"] = end_ts + 3600
+    bad_request, _ = audit_terminals(target, {("KXHIGHNY", "2024-01-01", event): terminal}, tmp_path)
+    assert bad_request["all_metadata_consistent"] is False
+    assert any("request_params" in row["error"] for row in bad_request["metadata_failures_sample"])
+
+    terminal["markets"][0]["request_params"]["end_ts"] = end_ts
+    terminal["markets"][0]["period_interval_minutes"] = 60
+    terminal["markets"][0]["request_params"]["period_interval"] = 60
+    bad_interval, _ = audit_terminals(target, {("KXHIGHNY", "2024-01-01", event): terminal}, tmp_path)
+    assert bad_interval["all_metadata_consistent"] is False
+    assert any("request_params" in row["error"] for row in bad_interval["metadata_failures_sample"])
+
+
+def test_independent_local_event_day_window_is_dst_aware():
+    winter_start, winter_end = independent_local_event_day_window("2024-01-01", "KNYC")
+    spring_start, spring_end = independent_local_event_day_window("2024-03-10", "KNYC")
+    assert winter_end - winter_start == 23 * 3600 + 59 * 60
+    assert spring_end - spring_start == 22 * 3600 + 59 * 60
 
 
 def test_official_s3_anchor_matches_trade_volume_price_and_open_interest(tmp_path):

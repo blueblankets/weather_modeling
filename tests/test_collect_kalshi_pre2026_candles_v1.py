@@ -552,6 +552,8 @@ def test_terminal_resume_rejects_stale_metadata_even_when_raw_hashes_are_valid(t
 
 def test_terminal_resume_rejects_market_metadata_not_matching_raw_enumeration(tmp_path):
     event = "HIGHNY-24JAN01"
+    start_ts = 1704085200  # 2024-01-01 00:00 America/New_York
+    end_ts = 1704171540    # 2024-01-01 23:59 America/New_York / raw close
     raw_markets = []
     stored_markets = []
     for index, suffix in enumerate(("T42", "B42.5", "B44.5", "B46.5", "B48.5", "T49")):
@@ -580,9 +582,11 @@ def test_terminal_resume_rejects_market_metadata_not_matching_raw_enumeration(tm
             "status": "ok_empty",
             "market_ticker": ticker,
             "candle_count": 0,
-            "start_ts": 100,
-            "end_ts": 200,
-            "market_close_ts": 200,
+            "start_ts": start_ts,
+            "end_ts": end_ts,
+            "market_close_ts": end_ts,
+            "period_interval_minutes": 1,
+            "request_params": {"start_ts": start_ts, "end_ts": end_ts, "period_interval": 1},
             "first_end_period_ts": None,
             "last_end_period_ts": None,
             "raw_response_path": str(path),
@@ -605,6 +609,10 @@ def test_terminal_resume_rejects_market_metadata_not_matching_raw_enumeration(tm
     enum_path.write_bytes(enum_raw)
     terminal = {
         "terminal_status": "accepted_with_empty_candles",
+        "series_ticker": "KXHIGHNY",
+        "station": "KNYC",
+        "event_date": "2024-01-01",
+        "event_ticker": event,
         "market_count": 6,
         "total_candles": 0,
         "market_enumeration": {
@@ -617,6 +625,95 @@ def test_terminal_resume_rejects_market_metadata_not_matching_raw_enumeration(tm
     }
     assert terminal_is_verified(terminal) is True
     terminal["markets"][3]["result"] = "no"
+    assert terminal_is_verified(terminal) is False
+
+
+def test_terminal_resume_rejects_tampered_timestamp_bounds_even_with_valid_raw_hashes(tmp_path):
+    event = "HIGHNY-24JAN01"
+    start_ts = 1704085200
+    end_ts = 1704171540
+    raw_markets = []
+    stored_markets = []
+    for index, suffix in enumerate(("T42", "B42.5", "B44.5", "B46.5", "B48.5", "T49")):
+        ticker = f"{event}-{suffix}"
+        result = "yes" if index == 3 else "no"
+        raw_market = {
+            "ticker": ticker,
+            "event_ticker": event,
+            "strike_type": "between",
+            "floor_strike": index,
+            "cap_strike": index + 1,
+            "result": result,
+            "expiration_value": "47.00",
+            "status": "finalized",
+            "settlement_ts": "2024-01-02T14:00:00Z",
+            "open_time": "2023-12-31T15:00:00Z",
+            "close_time": "2024-01-02T04:59:00Z",
+        }
+        raw_markets.append(raw_market)
+        raw = json.dumps({"ticker": ticker, "candlesticks": []}, separators=(",", ":")).encode()
+        digest = sha256_bytes(raw)
+        path = tmp_path / "raw" / "sha256" / digest[:2] / f"{digest}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        stored_markets.append({
+            "status": "ok_empty",
+            "market_ticker": ticker,
+            "candle_count": 0,
+            "start_ts": start_ts,
+            "end_ts": end_ts,
+            "market_close_ts": end_ts,
+            "period_interval_minutes": 1,
+            "request_params": {"start_ts": start_ts, "end_ts": end_ts, "period_interval": 1},
+            "first_end_period_ts": None,
+            "last_end_period_ts": None,
+            "raw_response_path": str(path),
+            "raw_response_sha256": digest,
+            "raw_response_bytes": len(raw),
+            "strike_type": raw_market["strike_type"],
+            "floor_strike": raw_market["floor_strike"],
+            "cap_strike": raw_market["cap_strike"],
+            "result": raw_market["result"],
+            "expiration_value": raw_market["expiration_value"],
+            "status_market": raw_market["status"],
+            "settlement_ts": raw_market["settlement_ts"],
+            "open_time": raw_market["open_time"],
+            "close_time": raw_market["close_time"],
+        })
+    enum_raw = json.dumps({"markets": raw_markets, "cursor": ""}, separators=(",", ":")).encode()
+    enum_digest = sha256_bytes(enum_raw)
+    enum_path = tmp_path / "raw" / "sha256" / enum_digest[:2] / f"{enum_digest}.json"
+    enum_path.parent.mkdir(parents=True, exist_ok=True)
+    enum_path.write_bytes(enum_raw)
+    terminal = {
+        "terminal_status": "accepted_with_empty_candles",
+        "series_ticker": "KXHIGHNY",
+        "station": "KNYC",
+        "event_date": "2024-01-01",
+        "event_ticker": event,
+        "market_count": 6,
+        "total_candles": 0,
+        "market_enumeration": {
+            "market_count": 6,
+            "raw_response_path": str(enum_path),
+            "raw_response_sha256": enum_digest,
+            "raw_response_bytes": len(enum_raw),
+        },
+        "markets": stored_markets,
+    }
+    assert terminal_is_verified(terminal) is True
+    terminal["markets"][0]["end_ts"] = end_ts + 3600
+    terminal["markets"][0]["request_params"]["end_ts"] = end_ts + 3600
+    assert terminal_is_verified(terminal) is False
+    terminal["markets"][0]["end_ts"] = end_ts
+    terminal["markets"][0]["request_params"]["end_ts"] = end_ts + 3600
+    assert terminal_is_verified(terminal) is False
+    terminal["markets"][0]["request_params"]["end_ts"] = end_ts
+    terminal["markets"][0]["period_interval_minutes"] = 60
+    terminal["markets"][0]["request_params"]["period_interval"] = 60
+    assert terminal_is_verified(terminal) is False
+    terminal["markets"][0]["period_interval_minutes"] = "bad"
+    terminal["markets"][0]["request_params"]["period_interval"] = "bad"
     assert terminal_is_verified(terminal) is False
 
 

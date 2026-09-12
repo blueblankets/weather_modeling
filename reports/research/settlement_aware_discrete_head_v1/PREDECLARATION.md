@@ -80,11 +80,13 @@ The head passes only if all are true:
 3. at least six of eight stations improve bracket RPS by point estimate;
 4. no station's bracket-RPS 95% interval lies wholly above 0;
 5. after 14:00 candidate bracket RPS improves and fixed-bin classwise
-   calibration error does not worsen;
+   calibration error does not worsen. Calibration uses ten fixed probability
+   bins `[0.0,0.1),...,[0.9,1.0]` over all row-contract pairs and reports the
+   square root of the weighted mean squared bin reliability gap, using the same
+   equal-station/equal-station-date row weights;
 6. all test PMFs normalize, satisfy the frozen-center constraint, and reproduce
    exact contract partitions.
 
 Failure of any gate rejects this head as the next comparator. The experiment is
 retrospective and outcome-exposed, so passing does not promote a production
 model or establish tradability.
-

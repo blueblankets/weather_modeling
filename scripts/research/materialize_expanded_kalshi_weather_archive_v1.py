@@ -33,6 +33,17 @@ from scripts.research.kalshi_calendar_coverage_expansion_v1 import (
 
 
 SCHEMA_VERSION = 1
+MATERIALIZABLE_API_STATUSES = {
+    "accepted",
+    "candles_exist_settlement_unresolved",
+    "malformed_or_conflicting_result_state",
+}
+FAIL_CLOSED_LEGACY_RESULT_STATUSES = {
+    "existing_source_api_conflict",
+    "malformed_or_conflicting_result_state",
+    "candles_exist_settlement_unresolved",
+    "ticker_or_series_mapping_failure",
+}
 
 
 def sha256_file(path: Path, block: int = 8 * 1024 * 1024) -> str:
@@ -197,7 +208,7 @@ def write_api_terminal_rows(
     series = str(terminal["series_ticker"])
     event_date = str(terminal["event_date"])
     event_ticker = str(terminal["event_ticker"])
-    actual_temp = terminal_actual_temp(terminal)
+    actual_temp = terminal_actual_temp(terminal) if terminal.get("terminal_status") == "accepted" else None
     rows_written = 0
     for contract in terminal.get("contracts", []):
         seen_ts: dict[int, str] = {}
@@ -260,6 +271,7 @@ def materialize_series(
     legacy_rows = 0
     api_rows = 0
     corrected_result_rows = 0
+    fail_closed_result_rows = 0
     filled_expiration_rows = 0
     with legacy_path.open("r", encoding="utf-8", newline="") as source, temporary.open(
         "w", encoding="utf-8", newline=""
@@ -275,14 +287,29 @@ def materialize_series(
             terminal = terminals.get((series, str(row["event_date"])))
             if terminal and terminal.get("terminal_status") == "accepted":
                 results = authoritative_result_map(terminal)
-                authoritative = results.get(str(row["bracket_ticker"]))
-                if authoritative in {"yes", "no"} and row.get("result") != authoritative:
+                ticker = str(row["bracket_ticker"])
+                if ticker not in results:
+                    raise ValueError(
+                        f"accepted API/legacy contract identity mismatch for {series} "
+                        f"{row['event_date']}: {ticker} absent from API ladder"
+                    )
+                authoritative = results[ticker]
+                if authoritative not in {"yes", "no"}:
+                    raise ValueError(
+                        f"accepted terminal has non-binary result for {ticker}: {authoritative!r}"
+                    )
+                if row.get("result") != authoritative:
                     row["result"] = authoritative
                     corrected_result_rows += 1
                 actual_temp = terminal_actual_temp(terminal)
                 if actual_temp is not None and row.get("actual_temp", "") in {"", None}:
                     row["actual_temp"] = actual_temp
                     filled_expiration_rows += 1
+            elif terminal and terminal.get("terminal_status") in FAIL_CLOSED_LEGACY_RESULT_STATUSES:
+                marker = f"conflict:{terminal['terminal_status']}"
+                if row.get("result") != marker:
+                    row["result"] = marker
+                    fail_closed_result_rows += 1
             writer.writerow({column: row.get(column, "") for column in REQUIRED_COLUMNS})
             legacy_rows += 1
 
@@ -291,7 +318,7 @@ def materialize_series(
                 record
                 for (record_series, _), record in terminals.items()
                 if record_series == series
-                and record.get("terminal_status") == "accepted"
+                and record.get("terminal_status") in MATERIALIZABLE_API_STATUSES
                 and not record.get("existing_archive_candles")
             ),
             key=lambda record: str(record["event_date"]),
@@ -309,6 +336,7 @@ def materialize_series(
         "legacy_rows": legacy_rows,
         "api_rows": api_rows,
         "corrected_result_rows": corrected_result_rows,
+        "fail_closed_result_rows": fail_closed_result_rows,
         "filled_expiration_rows": filled_expiration_rows,
         "output_path": str(output_path.resolve()),
         "output_rows": legacy_rows + api_rows,
@@ -355,11 +383,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "output_rows": sum(int(item["output_rows"]) for item in series_results),
             "output_bytes": sum(int(item["output_bytes"]) for item in series_results),
             "corrected_result_rows": sum(int(item["corrected_result_rows"]) for item in series_results),
+            "fail_closed_result_rows": sum(int(item["fail_closed_result_rows"]) for item in series_results),
             "filled_expiration_rows": sum(int(item["filled_expiration_rows"]) for item in series_results),
         },
         "policies": {
             "legacy_rows_immutable_source": True,
             "result_overlay_source": "authoritative Kalshi collected market result only",
+            "conflicting_legacy_results": "marked non-evaluable in derived copy; original legacy source remains unchanged",
             "actual_temp_fill_source": "Kalshi expiration_value only; never ACIS/NWS proxy",
             "missing_minute_synthesis": False,
             "forward_fill": False,

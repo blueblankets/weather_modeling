@@ -805,7 +805,7 @@ def run_audit(args: argparse.Namespace) -> None:
         "forward_diagnostic": {
             "policy": "first strictly later two-sided candle independently per contract; never used as causal state",
             "exact_delay_artifact": bucket_detail_artifact,
-            "delay_strata_csv": "reports/research/kalshi_calendar_coverage_expansion_v1/FORWARD_DELAY_STRATA.csv",
+            "delay_strata_csv": str((report_dir / "FORWARD_DELAY_STRATA.csv").resolve()),
             "six_contract_available_buckets": int(coverage["forward_6c_available_buckets"].sum()),
             "delay_le_1m_buckets": int(coverage["forward_6c_delay_le_1m_buckets"].sum()),
             "delay_le_2m_buckets": int(coverage["forward_6c_delay_le_2m_buckets"].sum()),

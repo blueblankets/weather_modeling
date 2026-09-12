@@ -305,12 +305,27 @@ def audit_event(event: pd.DataFrame) -> EventAudit:
     exact_duplicate_rows = 0
     record_conflicts: list[dict[str, Any]] = []
     if dup_mask.any():
-        for key, group in event[dup_mask].groupby(key_cols, dropna=False, sort=True):
-            unique_payloads = group[quote_cols].astype(object).where(pd.notna(group[quote_cols]), None).drop_duplicates()
-            if len(unique_payloads) == 1:
-                exact_duplicate_rows += len(group) - 1
-            else:
-                record_conflicts.append({"key": [None if pd.isna(x) else x for x in key], "row_count": len(group)})
+        dup = event.loc[dup_mask, key_cols + quote_cols].copy()
+        dup["_payload_hash"] = pd.util.hash_pandas_object(
+            dup[quote_cols], index=False, categorize=True
+        ).to_numpy()
+        grouped = (
+            dup.groupby(key_cols, dropna=False, sort=True)["_payload_hash"]
+            .agg(row_count="size", payload_count="nunique")
+            .reset_index()
+        )
+        exact = grouped[grouped["payload_count"] == 1]
+        exact_duplicate_rows = int((exact["row_count"] - 1).sum())
+        conflicts = grouped[grouped["payload_count"] > 1]
+        for r in conflicts.itertuples(index=False):
+            key = [getattr(r, c) for c in key_cols]
+            record_conflicts.append(
+                {
+                    "key": [None if pd.isna(x) else x for x in key],
+                    "row_count": int(r.row_count),
+                    "payload_count": int(r.payload_count),
+                }
+            )
 
     tickers = sorted(event["bracket_ticker"].dropna().astype(str).unique())
     event_day = date.fromisoformat(event_date_s)

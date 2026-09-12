@@ -23,6 +23,7 @@ from typing import Any, Iterable
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+import numpy as np
 
 
 SCHEMA_VERSION = 1
@@ -172,12 +173,14 @@ class EventAudit:
 
 
 def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tickers: list[str]) -> dict[str, Any]:
-    by_contract: dict[str, pd.DataFrame] = {}
+    # Store sorted nanosecond timestamps rather than repeatedly filtering pandas
+    # Series at each decision point.  np.searchsorted preserves the exact same
+    # latest-<=t / first->t semantics in O(log n) per contract and decision.
+    by_contract: dict[str, np.ndarray] = {}
     for ticker in tickers:
         c = event[event["bracket_ticker"] == ticker].copy()
         c = c[c["yes_bid_close"].notna() & c["yes_ask_close"].notna()]
-        c = c.sort_values("_ts")
-        by_contract[ticker] = c
+        by_contract[ticker] = np.sort(c["_ts"].astype("int64").to_numpy())
 
     result: dict[str, Any] = {f"causal_6c_age_le_{limit}m_buckets": 0 for limit in AGE_LIMITS_MIN}
     result.update(
@@ -202,26 +205,26 @@ def _quote_match_stats(event: pd.DataFrame, event_date: date, station: str, tick
     forward_max_delays: list[float] = []
     for dt in decision_times(event_date, station):
         ts = pd.Timestamp(dt)
+        ts_ns = ts.value
         causal_ages: list[float] = []
         forward_delays: list[float] = []
         causal_ok = True
         forward_ok = True
         for ticker in tickers:
-            c = by_contract[ticker]
-            times = c["_ts"]
-            prior = times[times <= ts]
-            if prior.empty:
+            times = by_contract[ticker]
+            prior_idx = int(np.searchsorted(times, ts_ns, side="right")) - 1
+            if prior_idx < 0:
                 causal_ok = False
             else:
-                age = (ts - prior.iloc[-1]).total_seconds() / 60.0
+                age = (ts_ns - int(times[prior_idx])) / 60_000_000_000.0
                 if age < -1e-9:
                     raise AssertionError("negative causal quote age")
                 causal_ages.append(age)
-            later = times[times > ts]
-            if later.empty:
+            later_idx = int(np.searchsorted(times, ts_ns, side="right"))
+            if later_idx >= len(times):
                 forward_ok = False
             else:
-                delay = (later.iloc[0] - ts).total_seconds() / 60.0
+                delay = (int(times[later_idx]) - ts_ns) / 60_000_000_000.0
                 if delay <= 0:
                     raise AssertionError("nonpositive forward delay")
                 forward_delays.append(delay)
@@ -272,7 +275,18 @@ def audit_event(event: pd.DataFrame) -> EventAudit:
     definition_conflicts: list[dict[str, Any]] = []
     contract_defs: list[dict[str, Any]] = []
     for ticker, group in event.groupby("bracket_ticker", sort=True):
-        signatures = sorted({contract_signature(r) for _, r in group.iterrows()}, key=str)
+        signature_frame = group[["strike_type", "floor_strike", "cap_strike"]].drop_duplicates()
+        signatures = sorted(
+            [
+                (
+                    str(r.strike_type),
+                    clean_float(r.floor_strike),
+                    clean_float(r.cap_strike),
+                )
+                for r in signature_frame.itertuples(index=False)
+            ],
+            key=str,
+        )
         if len(signatures) != 1:
             definition_conflicts.append({"bracket_ticker": ticker, "signatures": signatures})
             continue

@@ -257,8 +257,15 @@ def validate_match_timestamps(source: dict[str, str]) -> tuple[list[int], int, i
 
 
 def resolve_external(repo: Path, value: str) -> Path:
-    local = repo / value
-    return local if local.exists() else repo.parent / value
+    candidates = (
+        repo / value,
+        repo.parent / value,
+        repo.parent / ".settlement-window-alignment" / value,
+    )
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
 
 
 def load_primary_rows(repo: Path) -> list[dict[str, str]]:
@@ -601,11 +608,19 @@ def add_oof_arms(repo: Path, rows: list[dict[str, Any]], events: dict[tuple[str,
     output_by_key = {(row["station"], row["decision_time_utc"]): row for row in rows}
     assigned = set()
     fold_diagnostics = []
+    training_sources = []
     frozen_fields = None
     for station in sorted(TIMEZONES):
         contract = config["stations"][station]
         path = resolve_external(repo, contract["path"])
         require_hash(path, contract["sha256"])
+        training_sources.append({
+            "station": station,
+            "configured_path": contract["path"],
+            "resolved_path": str(path),
+            "bytes": path.stat().st_size,
+            "sha256": contract["sha256"],
+        })
         station_rows = []
         with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
             for raw in csv.DictReader(handle):
@@ -697,7 +712,12 @@ def add_oof_arms(repo: Path, rows: list[dict[str, Any]], events: dict[tuple[str,
             })
     if assigned != set(output_by_key):
         raise AuditError(f"OOF arms assigned {len(assigned)} of {len(output_by_key)} rows")
-    return {"folds": fold_diagnostics, "feature_names": frozen_fields, "assigned_rows": len(assigned)}
+    return {
+        "folds": fold_diagnostics,
+        "feature_names": frozen_fields,
+        "assigned_rows": len(assigned),
+        "training_sources": training_sources,
+    }
 
 
 def quantile(values: np.ndarray, probability: float) -> float:

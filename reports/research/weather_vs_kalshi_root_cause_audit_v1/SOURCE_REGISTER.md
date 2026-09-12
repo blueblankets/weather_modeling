@@ -3,6 +3,11 @@
 All sources are immutable repository evidence or code. No new external data is
 needed for this bounded forensic audit.
 
+The hash-bound generated training views are resolved from the sibling
+`.settlement-window-alignment` worktree because they are intentionally not
+committed in the benchmark checkout. The audit records each resolved absolute
+path, byte size, and frozen-config SHA-256.
+
 | Source | Type | Extracted fact | Why it matters | Reliability caveat | Effect on audit |
 |---|---|---|---|---|---|
 | `reports/research/lav_vs_kalshi_benchmark_v2/PREDECLARATION.md` | Frozen protocol | V2 used `1-S(c-1)`, `S(f-1)-S(c)`, and `S(f)` for the six brackets. | Defines the questioned mapping and row/timestamp rules. | It is a declaration, not independent verification. | Reconstruct rather than trust. |
@@ -17,4 +22,3 @@ needed for this bounded forensic audit.
 | `reports/research/intraday_probability_model_v5_conditional_width/REPORT.md` | Prior result, challenging evidence | Conditional width improved continuous CRPS only 1.64%, far smaller than the original location gain. | Complicates a claim that width alone explains everything. | It predates LAV and does not score exact Kalshi brackets. | Require corrected bracket decomposition rather than extrapolation. |
 | `reports/research/lav_vs_kalshi_benchmark_v2/REPORT.md` | Prior broad result, challenging evidence | Exact-minute Kalshi still beat C1 and payout labels matched on every included row. | Rules out future matching and label mismatch as sole explanations. | Reported weather RPS uses the shifted mapping. | Recompute the exact subset under corrected semantics. |
 | `reports/research/lav_native_feature_integration_v1/experiment.json` | Machine contract | Weather-only fitting, fixed-LST panel identities, exact folds, target role, and no-market guardrails are pinned. | Defines causal boundaries and input identities. | LAV availability remains assumed. | Bind every decomposition fit to its training/calibration dates. |
-

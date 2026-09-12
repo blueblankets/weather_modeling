@@ -78,7 +78,14 @@ def nested_dollars(row: dict[str, Any], group: str, field: str) -> float | None:
     nested = row.get(group)
     if not isinstance(nested, dict):
         return None
-    return clean_float(nested.get(f"{field}_dollars"))
+    # Current Trade API candles use *_dollars fixed-point field names, while
+    # the historical candlestick endpoint retains the older bare OHLC names.
+    # Prefer the current field when both are present, but preserve exact
+    # historical values rather than silently converting them to missing.
+    value = nested.get(f"{field}_dollars")
+    if value in {None, ""}:
+        value = nested.get(field)
+    return clean_float(value)
 
 
 def flatten_candle(
@@ -124,11 +131,15 @@ def flatten_candle(
         "yes_ask_low": nested_dollars(candle, "yes_ask", "low"),
         "yes_ask_close": yes_ask_close,
         "midpoint": midpoint,
-        "trade_open": clean_float(price.get("open_dollars")),
-        "trade_high": clean_float(price.get("high_dollars")),
-        "trade_low": clean_float(price.get("low_dollars")),
-        "trade_close": clean_float(price.get("close_dollars")),
-        "trade_volume": clean_float(candle.get("volume_fp")),
+        "trade_open": nested_dollars(candle, "price", "open"),
+        "trade_high": nested_dollars(candle, "price", "high"),
+        "trade_low": nested_dollars(candle, "price", "low"),
+        "trade_close": nested_dollars(candle, "price", "close"),
+        "trade_volume": clean_float(
+            candle.get("volume_fp")
+            if candle.get("volume_fp") not in {None, ""}
+            else candle.get("volume")
+        ),
         "actual_temp": actual_temp,
         "result": result,
     }

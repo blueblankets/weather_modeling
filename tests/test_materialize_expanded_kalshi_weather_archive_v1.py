@@ -72,6 +72,50 @@ def test_flatten_candle_preserves_nested_bbo_and_trade_fields():
     assert row["result"] == "yes"
 
 
+def test_flatten_candle_preserves_historical_bare_ohlc_schema():
+    # Shape verified against the preserved KXHIGHLAX-26JUL04 historical API
+    # response: historical candles use bare open/high/low/close and volume.
+    candle = {
+        "end_period_ts": 1783180800,
+        "yes_bid": {"open": "0.3000", "high": "0.3200", "low": "0.2900", "close": "0.3100"},
+        "yes_ask": {"open": "0.3400", "high": "0.3600", "low": "0.3300", "close": "0.3500"},
+        "price": {
+            "open": "0.3300",
+            "high": "0.3600",
+            "low": "0.3200",
+            "close": "0.3400",
+            "mean": "0.3400",
+            "previous": "0.3300",
+        },
+        "volume": "12.00",
+        "open_interest": "20.00",
+    }
+    contract = {
+        "market_ticker": "KXHIGHLAX-26JUL04-B70.5",
+        "strike_type": "between",
+        "floor_strike": 70,
+        "cap_strike": 71,
+        "result": "yes",
+    }
+    row = flatten_candle(
+        candle,
+        city="Los Angeles",
+        station="KLAX",
+        series="KXHIGHLAX",
+        event_date="2026-07-04",
+        event_ticker="KXHIGHLAX-26JUL04",
+        contract=contract,
+        actual_temp=71.0,
+    )
+    assert row["yes_bid_open"] == pytest.approx(0.30)
+    assert row["yes_bid_close"] == pytest.approx(0.31)
+    assert row["yes_ask_close"] == pytest.approx(0.35)
+    assert row["midpoint"] == pytest.approx(0.33)
+    assert row["trade_open"] == pytest.approx(0.33)
+    assert row["trade_close"] == pytest.approx(0.34)
+    assert row["trade_volume"] == pytest.approx(12.0)
+
+
 def test_terminal_helpers_never_infer_weather_outcome():
     terminal = _terminal("")
     assert terminal_actual_temp(terminal) is None

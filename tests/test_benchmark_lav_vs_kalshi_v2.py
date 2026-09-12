@@ -35,6 +35,21 @@ def test_generic_partition_and_temperature_mapping():
     assert benchmark.winner_from_temperature(59.0, contracts) == 5
 
 
+def test_partition_matches_integer_survival_thresholds():
+    contracts = benchmark.validate_contracts(definitions())
+    location, scale = 55.25, 1.2
+    survival = lambda threshold: 1 / (1 + math.exp(-(location - threshold) / scale))
+    expected = [
+        1 - survival(51),
+        survival(51) - survival(53),
+        survival(53) - survival(55),
+        survival(55) - survival(57),
+        survival(57) - survival(59),
+        survival(59),
+    ]
+    assert benchmark.weather_partition(location, scale, contracts) == pytest.approx(expected)
+
+
 def test_partition_rejects_gap():
     broken = definitions()
     broken["B2"] = ("between", "54", "55")

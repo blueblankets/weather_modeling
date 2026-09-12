@@ -134,11 +134,11 @@ def weather_partition(location: float, scale: float, contracts: list[dict[str, A
     masses = []
     for contract in contracts:
         if contract["kind"] == "less":
-            masses.append(1.0 - survival(contract["cap"] - 1))
+            masses.append(1.0 - survival(contract["cap"]))
         elif contract["kind"] == "between":
-            masses.append(survival(contract["floor"] - 1) - survival(contract["cap"]))
+            masses.append(survival(contract["floor"]) - survival(contract["cap"] + 1))
         else:
-            masses.append(survival(contract["floor"]))
+            masses.append(survival(contract["floor"] + 1))
     if any(not math.isfinite(value) or value < -1e-15 for value in masses):
         raise BenchmarkError(f"invalid weather masses: {masses}")
     masses = [max(0.0, value) for value in masses]

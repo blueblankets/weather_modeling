@@ -384,8 +384,6 @@ def settlement_summary(markets: list[dict[str, Any]]) -> dict[str, Any]:
         and len(markets) == 6
         and results.count("yes") == 1
         and results.count("no") == 5
-        and len(expiration_values) == 1
-        and expiration_values[0] != ""
         and len(settlement_ts) == 1
         and settlement_ts[0] != ""
     )
@@ -397,6 +395,11 @@ def settlement_summary(markets: list[dict[str, Any]]) -> dict[str, Any]:
         "expiration_values": expiration_values,
         "settlement_ts": settlement_ts,
         "bracket_consistency": bracket_consistency,
+        "scoring_basis": (
+            "authoritative_result_plus_expiration_value"
+            if len(numeric_expirations) == 1
+            else "authoritative_winning_contract_result"
+        ),
     }
 
 

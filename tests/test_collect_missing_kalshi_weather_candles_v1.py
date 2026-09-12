@@ -118,3 +118,22 @@ def test_settlement_summary_detects_bracket_result_conflict():
     summary = settlement_summary(markets)
     assert summary["resolved"] is False
     assert summary["malformed"] is True
+
+
+def test_settlement_summary_accepts_historical_winner_without_expiration_value():
+    markets = _ladder()
+    # Historical Kalshi responses can preserve the authoritative winning
+    # contract and settlement timestamp while omitting expiration_value.
+    for index, market in enumerate(markets):
+        market.update(
+            {
+                "status": "finalized",
+                "result": "yes" if index == 0 else "no",
+                "expiration_value": "",
+                "settlement_ts": "2026-01-02T12:31:55Z",
+            }
+        )
+    summary = settlement_summary(markets)
+    assert summary["resolved"] is True
+    assert summary["malformed"] is False
+    assert summary["scoring_basis"] == "authoritative_winning_contract_result"

@@ -53,9 +53,12 @@ All use the corrected mapping and the same exact rows/labels.
    inputs. On training dates fit date-weighted ridge to
    `log(abs(label-C1_center)+0.5)`. Candidate alphas are
    `[0.01,0.1,1,10]`; candidate multipliers are `0.50..2.00` by `0.05`;
-   row scales are `clip(exp(prediction)*multiplier,0.75,12)`. Select on
-   calibration-date corrected bracket RPS, tie-breaking by larger alpha then
-   smaller multiplier. Test centers remain frozen C1 centers. This is an
+   row scales are `clip(exp(prediction)*multiplier,0.75,12)`. Because recovered
+   contract metadata does not cover every training/calibration date, select on
+   the existing weather-only integer-grid CRPS objective from the frozen V5
+   conditional-width procedure; using bracket RPS there would silently change
+   the calibration population. Tie-break by larger alpha then smaller
+   multiplier. Test centers remain frozen C1 centers. This is an
    out-of-fold weather-only diagnostic, not a candidate model.
 8. `market`: unchanged normalized V2 midpoint vector.
 
@@ -94,4 +97,3 @@ may enter a fit or scale selection.
 
 No alpha, execution, fill, efficiency, profitability, fee, latency, or market
 reaction claim is allowed. Oracle arms remain explicitly noncausal.
-

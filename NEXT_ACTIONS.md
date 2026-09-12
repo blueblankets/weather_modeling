@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-09**
+As of: **2026-09-11**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -11,6 +11,20 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+
+## Authorized controlled model experiment
+
+1. **Freeze C1 and isolate an adaptive discrete settlement head.**
+   Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
+   labels, and row eligibility. Fit integer-settlement probabilities with only
+   causal weather, observation, trajectory, forecast-state, station, and regime
+   inputs. Evaluate late-day calibration explicitly and reject the candidate if
+   pooled improvement hides material station regressions.
+
+2. **Change the center only after the head result is frozen.**
+   Preserve the accepted head and separately test a station-aware center using
+   existing forecast/LAV/observation trajectory evidence. Report head-only,
+   center-only, and combined effects without adding oracle fractions.
 
 ## Dependency-ordered queue
 
@@ -63,6 +77,8 @@ in research reports and the archive.
 - Do not treat exact 05:00 as the project's canonical decision point.
 - Do not impose raw `max_temp_so_far_f` or a post-hoc buffer as a hard floor.
 - Do not use the legacy Open-Meteo rolling ridge as a causal benchmark.
+- Do not reuse the shifted weather-bracket formulas `1-S(c-1)`,
+  `S(f-1)-S(c)`, and `S(f)`.
 - Do not adopt NBM globally or at KDEN from the exposed development result.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.

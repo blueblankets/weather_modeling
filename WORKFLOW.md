@@ -1,7 +1,7 @@
 # Weather Markets Pipeline
 
 Status: **CANONICAL PIPELINE AND GATES**
-Last reviewed: **2026-09-09**
+Last reviewed: **2026-09-11**
 
 This file describes how work moves from sources to a production decision. It is
 not the chronological experiment log and does not own current task priority.
@@ -37,7 +37,7 @@ weather-feature fitting unless a separately declared market model is being built
 | 5. Weather comparator | Fit/calibrate a compact weather-only distribution under walk-forward isolation | V5 is retrospective comparator only |
 | 6. Incremental information | Test forecast diversity, ensemble shape, residual evolution, spatial context, and station-aware effects | NBM global gate failed; exact-05 residual not promoted; additional sources active |
 | 7. Locked weather evaluation | Score complete distributions on untouched station-date blocks and exact/qualified targets | Not production-complete |
-| 8. Market benchmark | Compare frozen probabilities with historical Kalshi distributions and executable quotes | Deferred until weather/settlement freeze |
+| 8. Market benchmark | Compare frozen probabilities with historical Kalshi distributions and executable quotes | Corrected C1 midpoint benchmark integrated; executable-price gate remains open |
 | 9. Prospective execution | Validate latency, orders, fills, fees, markouts, and risk with no historical fill assumptions | Not started for this candidate |
 | 10. Production | Deploy only after explicit user authorization and all prior gates | **NO-GO** |
 
@@ -127,6 +127,10 @@ be a lower bound under the same settlement operator and permitted revisions.
 - Calibration, tail behavior, missingness, and failure cases are assessed.
 - Evaluation exposure is recorded; promotion uses untouched confirmation.
 - Independent validation reproduces the score and gate from frozen predictions.
+- Integer-settlement heads emit a normalized probability mass function and form
+  Kalshi bracket probabilities by summing integer masses. When attribution is
+  the experiment's purpose, a frozen head-only comparison precedes any center
+  change.
 
 ## Market and execution gate
 

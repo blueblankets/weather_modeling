@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-09**
+As of: **2026-09-11**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -28,7 +28,7 @@ yet.
 | Intraday panel | Corrected eight-station V5 panels use fixed-LST valid-time membership and retain 57 civil-local decisions per day from 05:00 through 19:00. |
 | Operational cadence | Intended live inference is event-driven after an accepted observation, newly available forecast run, or other material input update. This is not implemented as the canonical training/evaluation surface yet. |
 | Weather comparator | V5 operator-residual plus conditional-width work is the current retrospective comparator, not a production model. |
-| Market evaluation | Must wait for a settlement-aligned weather model and frozen predictions. Historical market evidence alone cannot establish prospective fills. |
+| Market evaluation | Corrected C1 informational benchmark is authoritative at RPS 0.08820 versus Kalshi 0.05654 on 840 station-dates; historical midpoint evidence cannot establish prospective fills. |
 
 ## Current scientific conclusions
 
@@ -55,6 +55,10 @@ yet.
   gate only on exposed retrospective dates. It is not promoted and still needs
   fresh confirmation. Full Innovation V2 remains blocked by 32 missing source
   records for one ledger row; corrected NBM remains a source-coverage NO-GO.
+- The canonical Kalshi bracket mapping now follows `S(k)=P(T>=k)` exactly. The
+  authoritative corrected C1 informational RPS is `0.08820`; Kalshi is
+  `0.05654`, leaving a `0.03166` gap. The audit identifies mixed center and
+  distribution failure and does not establish execution evidence.
 
 ### Audited branch results pending integration
 
@@ -76,6 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
+| Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
 

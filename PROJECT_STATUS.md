@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-09**
+As of: **2026-09-11**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -28,7 +28,7 @@ yet.
 | Intraday panel | Corrected eight-station V5 panels use fixed-LST valid-time membership and retain 57 civil-local decisions per day from 05:00 through 19:00. |
 | Operational cadence | Intended live inference is event-driven after an accepted observation, newly available forecast run, or other material input update. This is not implemented as the canonical training/evaluation surface yet. |
 | Weather comparator | V5 operator-residual plus conditional-width work is the current retrospective comparator, not a production model. |
-| Market evaluation | Must wait for a settlement-aligned weather model and frozen predictions. Historical market evidence alone cannot establish prospective fills. |
+| Market evaluation | The broad eight-station informational benchmark is audited after a one-degree weather-bracket mapping repair. It diagnoses weather probability failure but cannot establish prospective fills. |
 
 ## Current scientific conclusions
 
@@ -84,6 +84,13 @@ yet.
   normalized candle-BBO midpoint distribution is substantially better than
   both. Coverage and market evidence fail promotion/execution gates; overall
   `NOT_TESTABLE_FOR_PROMOTION`.
+- `codex/weather-vs-kalshi-root-cause-audit-v1` based on V2 commit `4d4e985`:
+  V2's weather-to-contract mapping was shifted down one degree. The narrow
+  repair improves C1 RPS from `0.09592` to `0.08820` but leaves a `0.03166`
+  Kalshi gap (`[0.02787, 0.03560]`). The repaired failure is mixed: center
+  errors dominate large misses, while the static distribution is independently
+  material and at least as important late. This is informational, not
+  execution evidence.
 
 These conclusions are valid only for their frozen scopes. The listed audit
 branches are not merged into `main` as of this status date.
@@ -106,6 +113,7 @@ branches are not merged into `main` as of this status date.
 | `codex/fixed-lst-innovation-v2-recovery` | `1a01013` | all 32 missing records recovered and complete 393-row rerun audited; H inconclusive, G/HG rejected |
 | `codex/lav-feature-integration-v1` | `e5aa14c` audit checkpoint | frozen weather-value screen passes; merge evidence, then resolve timing and obtain fresh confirmation |
 | `codex/lav-vs-kalshi-benchmark-v1` | `08c2545` predeclaration plus sealed scoring | two-date candle benchmark complete; descriptive only, not executable or promotion-grade |
+| `codex/weather-vs-kalshi-root-cause-audit-v1` | audited decomposition checkpoints through `488f5e7` | benchmark defect repaired; remaining mixed center/distribution failure quantified on 31,412 rows |
 
 ## Important limitations
 

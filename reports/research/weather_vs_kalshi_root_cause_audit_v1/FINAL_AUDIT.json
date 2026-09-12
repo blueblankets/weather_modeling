@@ -33,6 +33,12 @@
       0.02787355743706631,
       0.03560320162214174
     ],
+    "final_raw_candle_sensitivity": {
+      "c1_minus_market_gap": 0.031663290210286854,
+      "corrected_c1_rps": 0.08821020916292929,
+      "excluded_rows": 6,
+      "market_rps": 0.05654691895264244
+    },
     "joint_oracle_recovery_fraction": 2.115917222607998,
     "legacy_c1_rps": 0.0959237001600977,
     "market_rps": 0.05653957119684724,

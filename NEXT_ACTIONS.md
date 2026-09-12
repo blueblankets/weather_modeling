@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-09**
+As of: **2026-09-11**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -62,11 +62,13 @@ weather experiments.
    persistence, tendency, time-to-settlement, and uncertainty effects. Do not
    repeat the rejected universal exact-05 coefficient.
 
-9. **Broaden the frozen weather-versus-Kalshi comparison prospectively.**
-   The sealed two-date KLAX candle benchmark is descriptive only. Preserve the
-   unchanged weather family and capture complete sequenced contract ladders on
-   at least 20 dates across four stations. Keep informational scoring separate
-   from executable depth/fill evidence and preserve a prospective holdout.
+9. **Preserve the audited weather-versus-Kalshi diagnosis.**
+   The recovered broad benchmark already covers 31,412 decisions, 840
+   station-dates, and eight stations. Use only the corrected integer-threshold
+   mapping. Do not repeat the mistaken two-date coverage claim, add oracle
+   recovery fractions, or interpret the result as execution evidence. Any
+   later weather comparison must keep the mapping regression tests and frozen
+   station-date weighting.
 
 ## Do not start or repeat
 
@@ -79,6 +81,9 @@ weather experiments.
 - Do not restart the complete 2,304-object LAV collector or rerun the exposed
   LAV screen to tune its family.
 - Do not call an assumed LAV availability lag historical receipt certification.
+- Do not reuse the V2 shifted weather-bracket formulas `1-S(c-1)`,
+  `S(f-1)-S(c)`, and `S(f)`; the audited integer-settlement formulas are
+  `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`.
 - Do not bundle NAM, MOS, NBM, or another forecast family into the scored LAV
   experiment; predeclare and evaluate one family at a time.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result

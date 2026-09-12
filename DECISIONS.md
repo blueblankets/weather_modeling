@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-09**
+Last reviewed: **2026-09-11**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -20,6 +20,8 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | The frozen four-field LAV family passes its availability-assumed incremental weather-value screen but is not adopted; advance it unchanged to genuinely fresh confirmation only after resolving source timing. | Audited branch result 2026-09-09 | `lav_native_feature_integration_v1/`: CRPS change `-0.0302455°F` (3.068%), interval `[-0.0392176, -0.0212559]`, all eight station point estimates improve. Outcomes were exposed; historical receipts, live/archive parity, market reaction, and tradability remain unproven. |
 | D012 | The two-date KLAX LAV-versus-Kalshi result is descriptive only and cannot promote the weather model or support execution claims. | Sealed branch result 2026-09-09 | `lav_vs_kalshi_benchmark_v1/`: 19 exact-time complete-ladder decisions per lag across two station-dates; C1 beats C0 descriptively, but Kalshi beats both. One-minute candles, one station, one winning bracket, and uncertified LAV receipt timing force `NOT_TESTABLE_FOR_PROMOTION`. |
+| D013 | Kalshi integer brackets must be derived from the weather head's `S(k)=P(T>=k)` semantics as `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the V2 formulas are invalid. | Audited branch result 2026-09-11 | `weather_vs_kalshi_root_cause_audit_v1/`: the one-degree repair changes every primary weather vector and removes 19.6% of the original gap. Mapping regression tests are mandatory for future benchmarks. |
+| D014 | After repairing D013, the informational C1-versus-Kalshi failure is mixed rather than solely a late uncertainty problem. | Audited branch result 2026-09-11 | Corrected C1 RPS `0.08820` versus market `0.05654`; center oracle recovers 165%, scale oracle 89.5%, nonadditively. Large center misses dominate overall; after 14:00 center and scale recover 58.7% and 65.1%. No execution or profitability consequence follows. |
 
 ## Reversal procedure
 

@@ -253,6 +253,11 @@ def main() -> int:
         raise IndependentAuditError("unexpected independent population size")
     seen = set()
     mapping_changed = 0
+    final_cases = {
+        (item["station"], item["event_local_date"], item["ticker"], int(item["selected_epoch"]))
+        for item in benchmark["final_raw_candle_selections"]
+    }
+    final_candle_rows = set()
     for row in rows:
         key = (row["station"], row["event_local_date"], row["decision_time_utc"])
         if key not in source or key in seen:
@@ -271,6 +276,9 @@ def main() -> int:
             raise IndependentAuditError("independent match-type failure")
         if row["selected_quote_epochs"] != original["selected_quote_epochs"]:
             raise IndependentAuditError("selected quote lineage mismatch")
+        for ticker, epoch in zip(row["contract_tickers"].split("|"), epochs, strict=True):
+            if (row["station"], row["event_local_date"], ticker, epoch) in final_cases:
+                final_candle_rows.add(key)
         reconstructed = {
             "legacy_v2_c1": partition(float(row["c1_location_f"]), float(row["c1_scale_f"]), contracts, True),
             "c0_fixed": partition(float(row["c0_location_f"]), float(original["c0_scale_f"]), contracts, False),
@@ -319,6 +327,12 @@ def main() -> int:
     verify_overall_bootstrap(rows, decomposition["overall"])
     verify_scale(rows, scale)
     overall = decomposition["overall"]
+    without_final = [
+        row for row in rows
+        if (row["station"], row["event_local_date"], row["decision_time_utc"]) not in final_candle_rows
+    ]
+    without_final_c1 = station_date_estimate(without_final, lambda row: float(row["c1_fixed_rps"]))
+    without_final_market = station_date_estimate(without_final, lambda row: float(row["market_rps"]))
     final = {
         "schema_version": 1,
         "audit_id": "weather_vs_kalshi_root_cause_audit_v1_independent",
@@ -347,6 +361,12 @@ def main() -> int:
             "joint_oracle_recovery_fraction": overall["arms"]["oracle_center_oracle_scale"]["corrected_gap_recovery_fraction"],
             "oof_empirical_recovery_fraction": overall["arms"]["oof_empirical_residual"]["corrected_gap_recovery_fraction"],
             "oof_conditional_scale_recovery_fraction": overall["arms"]["oof_conditional_scale"]["corrected_gap_recovery_fraction"],
+            "final_raw_candle_sensitivity": {
+                "excluded_rows": len(final_candle_rows),
+                "corrected_c1_rps": without_final_c1,
+                "market_rps": without_final_market,
+                "c1_minus_market_gap": without_final_c1 - without_final_market,
+            },
         },
         "artifact_hashes": {
             "decomposition_rows.csv.gz": digest(row_path),

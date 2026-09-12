@@ -1,7 +1,7 @@
 # Weather Markets Pipeline
 
 Status: **CANONICAL PIPELINE AND GATES**
-Last reviewed: **2026-09-09**
+Last reviewed: **2026-09-11**
 
 This file describes how work moves from sources to a production decision. It is
 not the chronological experiment log and does not own current task priority.
@@ -37,7 +37,7 @@ weather-feature fitting unless a separately declared market model is being built
 | 5. Weather comparator | Fit/calibrate a compact weather-only distribution under walk-forward isolation | V5 is retrospective comparator only |
 | 6. Incremental information | Test forecast diversity, ensemble shape, residual evolution, spatial context, and station-aware effects | Availability-assumed LAV passes its frozen incremental screen and advances unchanged to fresh confirmation only; NBM global gate failed and exact-05 residual is not promoted |
 | 7. Locked weather evaluation | Score complete distributions on untouched station-date blocks and exact/qualified targets | Not production-complete |
-| 8. Market benchmark | Compare frozen probabilities with historical Kalshi distributions and executable quotes | Deferred until weather/settlement freeze |
+| 8. Market benchmark | Compare frozen probabilities with historical Kalshi distributions and executable quotes | Broad midpoint informational audit complete after mapping repair; executable-price gate remains open |
 | 9. Prospective execution | Validate latency, orders, fills, fees, markouts, and risk with no historical fill assumptions | Not started for this candidate |
 | 10. Production | Deploy only after explicit user authorization and all prior gates | **NO-GO** |
 
@@ -155,6 +155,14 @@ The sealed `lav_vs_kalshi_benchmark_v1` result establishes that existing KLAX
 one-minute candles can support only a two-date informational diagnostic. They do
 not satisfy the executable-price gate, and repeated intraday decisions do not
 replace station-date breadth.
+
+The later broad candle audit covers eight stations and 840 station-dates for
+informational scoring. It found that weather contract masses must be derived
+from the trained survival semantics `S(k)=P(T>=k)` using `1-S(c)`,
+`S(f)-S(c+1)`, and `S(f+1)`. Any benchmark must regression-test lower,
+interior, and upper contracts against a manual six-bracket example before
+scoring. This strengthens Stage 8 construction; it does not satisfy the
+executable-price or prospective-fill gates.
 
 ## Change protocol
 

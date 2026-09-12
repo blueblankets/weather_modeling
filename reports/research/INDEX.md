@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-09-09**
+As of: **2026-09-11**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | NOAA GFS LAMP/LAV archived source layer | Complete and terminally validated at 2,304/2,304 objects; historical receipt timing uncertified | branch lineage through `92973ba` |
 | `lav_native_feature_integration_v1/` | corrected V5 plus four frozen LAV fields; eight stations, 44,367 held-out decisions | Availability-assumed incremental screen passes by 3.068% CRPS; advance unchanged to fresh confirmation only after timing resolution | branch audit `e5aa14c` |
 | `source_parity_market_latency_audit_v1/` | LAV live/archive parity, first receipt, and market reaction | Parity evidence incomplete; historical timing uncertified; market timing unmeasured | branch committed evidence `0794992`; prospective trace continues |
+| `weather_vs_kalshi_root_cause_audit_v1/` | corrected broad C1/Kalshi informational comparison; 31,412 decisions, 840 station-dates, eight stations | V2 mapping defect repaired; remaining gap is mixed center/distribution failure, not execution evidence | branch `codex/weather-vs-kalshi-root-cause-audit-v1`, audited result `488f5e7` plus final docs |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 
 ## Index update rule

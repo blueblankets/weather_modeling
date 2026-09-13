@@ -608,7 +608,11 @@ def fetch_series_market_index(
             ticker = str(market.get("ticker") or "")
             if not observed_event or not ticker:
                 raise ValueError(f"market missing event/ticker in bulk page for {series} {endpoint}")
-            if not observed_event.startswith(series + "-"):
+            allowed_event_prefixes = {series}
+            if series.startswith("KX"):
+                allowed_event_prefixes.add(series[2:])
+            observed_prefix = observed_event.split("-", 1)[0]
+            if observed_prefix not in allowed_event_prefixes:
                 raise ValueError(
                     f"series filter returned wrong event {observed_event} for {series} {endpoint}"
                 )

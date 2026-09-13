@@ -299,6 +299,32 @@ def test_bulk_series_market_index_paginates_resumes_and_proves_absence(tmp_path,
     assert len(absent["receipt"]["source_page_sha256s"]) == 2
 
 
+def test_bulk_series_market_index_accepts_legacy_event_prefix_for_same_series(tmp_path, monkeypatch):
+    market = _ladder("HIGHAUS-24OCT23")[0]
+    response = {
+        "ok": True,
+        "status_code": 200,
+        "url": "https://example.test/historical/markets",
+        "payload": {"markets": [market], "cursor": ""},
+        "error": "",
+    }
+
+    monkeypatch.setattr(
+        "scripts.research.collect_missing_kalshi_weather_candles_v1.request_json",
+        lambda *args, **kwargs: response,
+    )
+    index = fetch_series_market_index(
+        object(),
+        "KXHIGHAUS",
+        "/historical/markets",
+        tmp_path,
+        timeout=1,
+        retries=1,
+        delay=0,
+    )
+    assert "HIGHAUS-24OCT23" in index["events"]
+
+
 def test_current_event_candles_paginate_all_six_markets_and_resume(tmp_path, monkeypatch):
     tickers = [f"KXHIGHLAX-26SEP10-B{x}" for x in range(6)]
     payloads = [

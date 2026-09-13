@@ -31,6 +31,10 @@ def _store(root, payload):
         "raw_response_path": str(path),
         "raw_response_sha256": digest,
         "raw_response_bytes": len(raw),
+        "acquired_at_utc": "2026-09-12T00:00:00Z",
+        "http_status": 200,
+        "ok": True,
+        "error": "",
     }
 
 
@@ -473,6 +477,22 @@ def test_latest_ledger_reports_conflicting_duplicate_terminal_keys(tmp_path):
     assert info["exact_duplicate_event_key_records"] == 1
     assert info["conflicting_duplicate_event_key_records"] == 1
     assert len(info["conflicting_duplicate_event_key_sample"]) == 1
+    assert info["integrity_pass"] is False
+
+
+def test_latest_ledger_malformed_line_is_hard_integrity_failure(tmp_path):
+    path = tmp_path / "terminal_ledger.jsonl"
+    good = {
+        "series_ticker": "KXHIGHNY",
+        "event_date": "2024-01-01",
+        "event_ticker": "HIGHNY-24JAN01",
+        "terminal_status": "accepted",
+    }
+    path.write_text(json.dumps(good) + "\n{not-json\n", encoding="utf-8")
+    _, info = read_latest_ledger(path)
+    assert info["malformed_or_incomplete_lines_ignored"] == 1
+    assert info["conflicting_duplicate_event_key_records"] == 0
+    assert info["integrity_pass"] is False
 
 
 def test_recovery_manifest_binding_reconciles_usable_date_sets(tmp_path):
@@ -491,11 +511,43 @@ def test_recovery_manifest_binding_reconciles_usable_date_sets(tmp_path):
             "strict_synchronized_quote_surface_station_date": True,
         })
     coverage_hash = hashlib.sha256(coverage.read_bytes()).hexdigest()
+    raw_collection = {
+        "source": "official_kalshi_public_api",
+        "access": "unauthenticated_read_only",
+        "calendar_csv": "EXPECTED_MARKET_CALENDAR.csv",
+        "calendar_sha256": "calendar-sha",
+        "start_date": "2024-01-01",
+        "end_date": "2025-12-31",
+        "market_cutoff_date": "2026-07-14",
+        "pre2026_only": True,
+        "period_interval_minutes": 1,
+        "target_events": 4099,
+        "terminal_complete_events_this_pass": 4099,
+        "status_counts_this_pass": {"accepted": 4099},
+        "reported_candles_this_pass": 0,
+        "run_completed_at_utc": "2026-09-13T00:00:00Z",
+        "terminal_ledger_sha256": "ledger-sha",
+    }
+    raw_collection_path = tmp_path / "RAW_RECOVERY_MANIFEST.json"
+    raw_collection_path.write_text(json.dumps(raw_collection, sort_keys=True), encoding="utf-8")
+    raw_collection_sha = hashlib.sha256(raw_collection_path.read_bytes()).hexdigest()
+    collection_summary = {
+        "path": str(raw_collection_path),
+        "sha256": raw_collection_sha,
+        **{key: raw_collection[key] for key in (
+            "source", "access", "calendar_csv", "calendar_sha256", "start_date", "end_date",
+            "market_cutoff_date", "pre2026_only", "period_interval_minutes", "target_events",
+            "terminal_complete_events_this_pass", "status_counts_this_pass", "reported_candles_this_pass",
+            "run_completed_at_utc",
+        )},
+        "terminal_ledger_sha256_at_collection_end": "ledger-sha",
+    }
     manifest_path = tmp_path / "RECOVERY_MANIFEST.json"
     manifest = {
         "normalized_rows": 0,
         "normalized_partitions": [],
         "terminal_ledger_sha256": "ledger-sha",
+        "collection_manifest": collection_summary,
         "usable_recovered_station_dates": 1,
         "usable_independent_calendar_dates": 1,
         "strict_synchronized_quote_surface_station_dates": 1,
@@ -512,18 +564,28 @@ def test_recovery_manifest_binding_reconciles_usable_date_sets(tmp_path):
         "independently_usable_calendar_date_values": ["2024-01-01"],
         "independently_synchronized_quote_surface_station_date_keys": ["KNYC|2024-01-01"],
         "independently_synchronized_quote_surface_calendar_date_values": ["2024-01-01"],
+        "candles_checked": 0,
     }
     accepted_2026 = {"earliest_event_date": "2026-01-01"}
     result = audit_recovery_manifest_binding(
-        manifest, manifest_path, normalized_binding, schema, ledger_info, terminal_audit, accepted_2026
+        manifest, manifest_path, normalized_binding, schema, ledger_info, terminal_audit, tmp_path, "calendar-sha", accepted_2026
     )
     assert result["pass"] is True
     assert result["new_recovered_dates_disjoint_from_accepted_2026"] is True
     manifest["usable_independent_calendar_dates"] = 2
     bad = audit_recovery_manifest_binding(
-        manifest, manifest_path, normalized_binding, schema, ledger_info, terminal_audit, accepted_2026
+        manifest, manifest_path, normalized_binding, schema, ledger_info, terminal_audit, tmp_path, "calendar-sha", accepted_2026
     )
     assert bad["pass"] is False
+
+    manifest["usable_independent_calendar_dates"] = 1
+    raw_collection["target_events"] = 6
+    raw_collection_path.write_text(json.dumps(raw_collection, sort_keys=True), encoding="utf-8")
+    bad_scope = audit_recovery_manifest_binding(
+        manifest, manifest_path, normalized_binding, schema, ledger_info, terminal_audit, tmp_path, "calendar-sha", accepted_2026
+    )
+    assert bad_scope["pass"] is False
+    assert bad_scope["collection_manifest_hash_matches_normalizer_binding"] is False
 
 
 def test_t24_overlap_requires_frozen_hash_and_exact_value_match(tmp_path, monkeypatch):

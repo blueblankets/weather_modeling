@@ -434,12 +434,18 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 "sha256": sha256_file(collection_manifest_path),
                 "source": collection_manifest.get("source"),
                 "access": collection_manifest.get("access"),
+                "calendar_csv": collection_manifest.get("calendar_csv"),
+                "calendar_sha256": collection_manifest.get("calendar_sha256"),
                 "start_date": collection_manifest.get("start_date"),
                 "end_date": collection_manifest.get("end_date"),
                 "market_cutoff_date": collection_manifest.get("market_cutoff_date"),
+                "pre2026_only": collection_manifest.get("pre2026_only"),
+                "period_interval_minutes": collection_manifest.get("period_interval_minutes"),
                 "target_events": collection_manifest.get("target_events"),
                 "terminal_complete_events_this_pass": collection_manifest.get("terminal_complete_events_this_pass"),
                 "status_counts_this_pass": collection_manifest.get("status_counts_this_pass"),
+                "reported_candles_this_pass": collection_manifest.get("reported_candles_this_pass"),
+                "run_completed_at_utc": collection_manifest.get("run_completed_at_utc"),
                 "terminal_ledger_sha256_at_collection_end": collection_manifest.get("terminal_ledger_sha256"),
             }
     calendar_manifest_path = raw_root / "calendar_source_manifest.json"

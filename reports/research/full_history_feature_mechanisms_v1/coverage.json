@@ -1,0 +1,1 @@
+{"coverage":{"A":{"complete_rows":1326398,"missing_or_partial_rows":5920,"rows":1332318},"B":{"complete_rows":271204,"missing_or_partial_rows":1061114,"rows":1332318},"C":{"complete_rows":1134995,"missing_or_partial_rows":197323,"rows":1332318}},"market_or_outcome_data_read":false,"model_scoring_performed":false,"physical_decision_keys":1332318,"schema_version":1}

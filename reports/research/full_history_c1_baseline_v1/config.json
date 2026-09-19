@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment_id": "full_history_c1_baseline_v1",
+  "status": "PREDECLARED_NOT_SCORED",
+  "accepted_primary_lag": {
+    "lag_minutes": 30,
+    "features_path": "../../.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/features.csv.gz",
+    "features_bytes": 4700081,
+    "features_sha256": "64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad",
+    "primary_key_count": 111577,
+    "folds_path": "../../.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/folds.json",
+    "folds_bytes": 457313,
+    "folds_sha256": "481c90fac908dec40313777d9b0b47c207bb1c968b268179637ef9aed9e9ddb3",
+    "primary_fold_count": 28
+  },
+  "stage1": {
+    "root": "../../data/processed/full_history_causal_training_panel_v1",
+    "panel_manifest_bytes": 114300,
+    "panel_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "partition_count": 768,
+    "months_per_station": 96
+  },
+  "history_policy": {
+    "accepted_overlap_start_date": "2025-09-01",
+    "short": "accepted fold train_dates on accepted +30m keys using Stage1 values",
+    "full": "all model-eligible Stage1 dates strictly before fold calibration start; dates >= 2025-09-01 restricted to accepted +30m keys"
+  },
+  "model": {
+    "architecture": "accepted C1: V5 21 features plus four LAV fields",
+    "lav_features": ["lav_remaining_max_minus_operator_base_f", "lav_first_remaining_minus_current_temp_f", "lav_forecast_age_minutes", "is_missing_lav"],
+    "v5_trainer_sha256": "d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184",
+    "ridge_alphas": [0.1, 1.0, 10.0, 100.0, 1000.0],
+    "residual_clip_degf": 8.0,
+    "threshold_grid_degf": [40, 110, 1],
+    "scale_grid_degf": [0.75, 12.0, 0.25],
+    "market_data_used": false
+  },
+  "evaluation": {
+    "primary": "full-minus-short CRPS; mean within station-date then equal weight across stations",
+    "bootstrap_unit": "event_date_stratified_by_station",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260919,
+    "diagnostics": ["MAE", "survival_bias", "station", "local_time", "training_date_counts", "training_row_counts"]
+  },
+  "stations": {
+    "KATL": {"timezone": "America/New_York"}, "KAUS": {"timezone": "America/Chicago"},
+    "KBOS": {"timezone": "America/New_York"}, "KDEN": {"timezone": "America/Denver"},
+    "KLAX": {"timezone": "America/Los_Angeles"}, "KMSY": {"timezone": "America/Chicago"},
+    "KPHX": {"timezone": "America/Phoenix"}, "KSEA": {"timezone": "America/Los_Angeles"}
+  },
+  "outputs": {"directory": "reports/research/full_history_c1_baseline_v1/scored"}
+}

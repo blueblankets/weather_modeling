@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "experiment_id": "full_history_feature_mechanisms_v1",
+  "status": "PREDECLARED_NO_CANDIDATE_SCORING",
+  "parent": {
+    "commit": "a18556cc2bab79acc030aa40151d443157a21577",
+    "baseline_config_path": "reports/research/full_history_c1_baseline_v1/config.json",
+    "baseline_config_sha256": "2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26",
+    "baseline_evaluator_sha256": "5b9b1246d09265ca5723e9b2e84e70bc8e8616f44928ffccb9e9a744f3af3263",
+    "artifacts": {
+      "predictions": {"path":"reports/research/full_history_c1_baseline_v1/scored/predictions.csv.gz","bytes":3187562,"sha256":"3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489"},
+      "folds": {"path":"reports/research/full_history_c1_baseline_v1/scored/folds.json","bytes":94847,"sha256":"54781142099c0b6c4c81bca4ebaabfa99214e64074fc817e4eebb00e8d664f50"},
+      "metrics": {"path":"reports/research/full_history_c1_baseline_v1/scored/metrics.json","bytes":12869,"sha256":"400147cbd4ce135e38c1edca72261a9afd81974d4b14ecb60525e9c075daa821"},
+      "manifest": {"path":"reports/research/full_history_c1_baseline_v1/scored/manifest.json","bytes":916,"sha256":"e8b07c0f9d5398e1c256045a082c93da9c1ceb346ff8a37e7267615cabba07fe"},
+      "audit": {"path":"reports/research/full_history_c1_baseline_v1/scored/INDEPENDENT_AUDIT.json","bytes":2280,"sha256":"e82aef2e47dfa2b87d355ea9416aa50817fa5f57c0932058a2a33834a2324189"}
+    }
+  },
+  "stage1": {"panel_manifest_bytes":114300,"panel_manifest_sha256":"3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325"},
+  "families": {
+    "A": {"manifest_path":"reports/research/full_history_feature_mechanisms_v1/sidecars/A.MANIFEST.json","feature_columns":["hrrr_path_peak_lead_minutes","hrrr_path_end_minus_peak_f","hrrr_path_next3h_change_f","hrrr_path_next3h_range_f"]},
+    "B": {"manifest_path":"reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json","feature_columns":["hrrr_obs_residual_f","hrrr_obs_residual_innovation_f","gfs_obs_residual_f","gfs_obs_residual_innovation_f"]},
+    "C": {"manifest_path":"reports/research/full_history_feature_mechanisms_v1/sidecars/C.MANIFEST.json","feature_columns":["temp_delta_0_5m_f","temp_delta_5_10m_f","temp_delta_10_15m_f","temp_delta_15_20m_f","obs_5m_history_complete"]}
+  },
+  "sidecar_materializer_sha256":"fbf8a36b1db0ca2b38abb1fa76c51c269031c2de5def830d74bae433817579c2",
+  "scorer_sha256":"c322c29d7e81836ed4566dfd58a0caf176081f3fa6d0143cc7aaacc73e78b98c",
+  "model": {"ridge_alphas":[0.1,1.0,10.0,100.0,1000.0],"threshold_grid_degf":[40,110,1],"scale_grid_degf":[0.75,12.0,0.25],"parent_feature_count":25,"market_data_used":false},
+  "evaluation": {"primary":"candidate-minus-parent CRPS; mean within station-date then equal weight across stations","bootstrap_unit":"event_date_stratified_by_station","bootstrap_resamples":10000,"bootstrap_seed":20260919,"familywise_diagnostic_ci_level":0.9833333333333333,"advance_gate":{"practical_difference_at_or_below_degf":-0.01,"pooled_95pct_ci_upper_below_zero":true,"minimum_station_point_improvements":6,"no_station_95pct_ci_entirely_above_zero":true}},
+  "outputs": {"root":"reports/research/full_history_feature_mechanisms_v1/scored","preflight_root":"reports/research/full_history_feature_mechanisms_v1/preflight"}
+}

@@ -1,0 +1,50 @@
+{
+  "audit": "full_history_causal_training_panel_v1_stage1_gate",
+  "blocking_reasons": [],
+  "checks": {
+    "current_upstream_drift": "DIAGNOSTIC_ONLY",
+    "frozen_surface_bounds_2018_07_through_2026_06": "PASS",
+    "passed_in_prerequisite_audits": "PASS",
+    "preserved_c1_raw_object_identity": "PASS",
+    "preserved_observation_terminal_identity": "PASS"
+  },
+  "current_upstream_drift_accepted_rows": 0,
+  "current_upstream_drift_station_month_count": 0,
+  "current_upstream_temperature_source_gap_station_month_count": 9,
+  "feature_ablation_allowed": true,
+  "kalshi_prices_or_payouts_read": false,
+  "model_scoring_allowed": true,
+  "model_scoring_performed": false,
+  "prerequisite_blockers": [],
+  "preserved_observation_lineage": {
+    "c1_stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ],
+    "errors": [],
+    "expected_c1_station_product_month_keys": 1536,
+    "explicit_gap_keys_verified": 19,
+    "frozen_audit_terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+    "history_end_month": "2026-06",
+    "history_start_month": "2018-07",
+    "manifest_sha256": "9b09684fdbd621411fed8d41d41354a1697ca63809c19d6a2175e745819a4781",
+    "ok_objects_physically_verified": 1517,
+    "ok_stored_bytes_physically_verified": 334972007,
+    "passed": true,
+    "products": [
+      "page2",
+      "five_minute"
+    ],
+    "recovery_manifest_terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+    "terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c"
+  },
+  "schema_version": 1,
+  "stage": 1,
+  "verdict": "PASS"
+}

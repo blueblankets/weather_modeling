@@ -1,0 +1,116 @@
+{
+  "current_upstream_source_status_drift_vs_frozen_audit": [],
+  "current_upstream_temperature_source_gap_station_months": [
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2025-05",
+      "page2_status": "source_not_listed",
+      "station": "KATL"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2025-06",
+      "page2_status": "source_not_listed",
+      "station": "KATL"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2019-06",
+      "page2_status": "source_not_listed",
+      "station": "KDEN"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2019-07",
+      "page2_status": "source_not_listed",
+      "station": "KDEN"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2025-05",
+      "page2_status": "source_not_listed",
+      "station": "KDEN"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2025-06",
+      "page2_status": "source_not_listed",
+      "station": "KMSY"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2025-07",
+      "page2_status": "source_not_listed",
+      "station": "KMSY"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2025-08",
+      "page2_status": "source_not_listed",
+      "station": "KMSY"
+    },
+    {
+      "accepted_overlap_rows": 0,
+      "five_minute_status": "source_not_listed",
+      "month": "2025-06",
+      "page2_status": "source_not_listed",
+      "station": "KSEA"
+    }
+  ],
+  "kalshi_prices_or_payouts_read": false,
+  "model_scoring_performed": false,
+  "panel_id": "full_history_causal_training_panel_v1",
+  "partitioning_contract": "station/month; resumable verify-before-skip implementation is outside this lineage finalizer",
+  "prerequisite_audits": [
+    {
+      "path": "reports/research/full_history_causal_training_panel_v1/FULL_HISTORY_C1_OVERLAP_AUDIT.json",
+      "sha256": "ecc420e1e8b3c1feead4b2aae9f71dab9b26e9ddcb428976192f8237e5242d06",
+      "verdict": "PASS"
+    },
+    {
+      "path": "reports/research/full_history_causal_training_panel_v1/INDEPENDENT_PANEL_AUDIT.json",
+      "sha256": "7373e8f4ccf2d3d730fcc14347757214982712f1af7db3a619c1d0e7aff26709",
+      "verdict": "PASS"
+    }
+  ],
+  "prerequisite_blockers": [],
+  "preserved_observation_lineage": {
+    "c1_stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ],
+    "errors": [],
+    "expected_c1_station_product_month_keys": 1536,
+    "explicit_gap_keys_verified": 19,
+    "frozen_audit_terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+    "history_end_month": "2026-06",
+    "history_start_month": "2018-07",
+    "manifest_sha256": "9b09684fdbd621411fed8d41d41354a1697ca63809c19d6a2175e745819a4781",
+    "ok_objects_physically_verified": 1517,
+    "ok_stored_bytes_physically_verified": 334972007,
+    "passed": true,
+    "products": [
+      "page2",
+      "five_minute"
+    ],
+    "recovery_manifest_terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+    "terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c"
+  },
+  "schema_version": 1,
+  "stage": 1,
+  "verdict": "PASS"
+}

@@ -1,0 +1,369 @@
+{
+  "accepted_decision_count": 14746,
+  "accepted_identities": {
+    "c0_index_sha256": "c4cf423c73a67d3cb27277984a06a185ab091545da7beb9ce1c5a0c6b5126182",
+    "c0_training_view_sha256_by_station": {
+      "KATL": "f4186cc1d4776da590a4a402be8a33e80fb54770839c4692ac87d19d17805869"
+    },
+    "c1_lav_feature_artifact_sha256": "64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad",
+    "c1_primary_availability_lag_minutes": 30,
+    "corrected_panel_sha256_by_station": {
+      "KATL": "9f57da445ba47a30235cbb37bd7a5c22e381a505bca09089883d9edda04edd8b"
+    }
+  },
+  "accepted_keys_missing_from_rebuilt": 0,
+  "audit_id": "full_history_c1_overlap_reconstruction_v1",
+  "difference_examples": [
+    {
+      "accepted": "81.63",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "77.49913978494624"
+    },
+    {
+      "accepted": "",
+      "field": "gfs_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "73.28"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "3.4094447213434695"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gfs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "-0.630000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "3.5008602150537627"
+    },
+    {
+      "accepted": "81.63",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "77.49913978494624"
+    },
+    {
+      "accepted": "",
+      "field": "gfs_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "73.28"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "3.4094447213434695"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gfs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "-0.630000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "3.5008602150537627"
+    },
+    {
+      "accepted": "80.595",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "79.59247311827957"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "1.0349999999999966",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "1.6505363665015578"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "0.405000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "1.407526881720429"
+    },
+    {
+      "accepted": "80.57",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "79.5758064516129"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "1.009999999999998",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "1.6300025429353506"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "0.430000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "1.4241935483870947"
+    }
+  ],
+  "extra_overlap_keys_equal_frozen_missing_asos_surface": true,
+  "field_difference_counts": {
+    "consensus_remaining_max_f": 4,
+    "gefs_mean_max_f": 4,
+    "gefs_std_max_f": 4,
+    "gfs_remaining_max_f": 2,
+    "is_missing_gefs": 4,
+    "is_missing_gfs": 2,
+    "lav_remaining_max_minus_operator_base_f": 4,
+    "model_disagreement_std_f": 4
+  },
+  "missing_expected_missing_asos_extra_key_examples": [],
+  "missing_expected_missing_asos_extra_keys": 0,
+  "model_scoring_performed": false,
+  "proven_frozen_missing_asos_extra_keys": 2468,
+  "proven_left_edge_expansion_station_count": 1,
+  "proven_left_edge_expansions": {
+    "KATL": {
+      "accepted_first_local_date": "2025-09-01",
+      "accepted_partition_start_month": "2025-09",
+      "accepted_source_manifest_sha256": "8671fff1780f3ed750d8d22f5fd42b8284ce9e333458ccccd029fae8890da626",
+      "changed_fields": [
+        "consensus_remaining_max_f",
+        "gefs_mean_max_f",
+        "gefs_std_max_f",
+        "gfs_remaining_max_f",
+        "is_missing_gefs",
+        "is_missing_gfs",
+        "lav_remaining_max_minus_operator_base_f",
+        "model_disagreement_std_f"
+      ],
+      "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+      "corrected_panel_config_sha256": "90b9fe2f9e5c17cc524434f596292a0d46db76e8dc86f017124a0b78e8b7b8b3",
+      "predecessor_partition_month": "2025-08",
+      "spillover_objects": {
+        "gefs": {
+          "bytes": 7050,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T09:00:00Z",
+            "2025-09-01T09:15:00Z",
+            "2025-09-01T09:30:00Z",
+            "2025-09-01T09:45:00Z"
+          ],
+          "relative": "shards/model=gefs/station=KATL/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "b440b9770af5427113ed3c668b20e1571a56d2fb998686c2c53d722adafcaafb"
+        },
+        "gfs": {
+          "bytes": 969,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T09:00:00Z",
+            "2025-09-01T09:15:00Z",
+            "2025-09-01T09:30:00Z",
+            "2025-09-01T09:45:00Z"
+          ],
+          "relative": "shards/model=gfs/station=KATL/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "d1ed57e985f7664b0879a57fb78c1489b9ba15770a97dfa11b2858198acb7034"
+        }
+      },
+      "station": "KATL"
+    }
+  },
+  "rebuilt_extra_overlap_keys": 2468,
+  "rebuilt_overlap_decision_count": 17214,
+  "schema_version": 1,
+  "unexpected_extra_overlap_key_examples": [],
+  "unexpected_extra_overlap_keys": 0,
+  "unproven_field_difference_count": 0,
+  "unproven_field_difference_examples": [],
+  "verdict": "PASS"
+}

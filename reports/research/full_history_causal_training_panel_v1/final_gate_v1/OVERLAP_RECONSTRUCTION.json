@@ -1,0 +1,45 @@
+{
+  "accepted_c1_commit": "b9ccf78fa2fded18f93a5b52b5745b8fbee17ed8",
+  "accepted_overlap_index": {
+    "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.settlement-window-alignment/reports/research/intraday_settlement_window_alignment_v1/corrected_panels/INDEX.json",
+    "sha256": "c4cf423c73a67d3cb27277984a06a185ab091545da7beb9ce1c5a0c6b5126182"
+  },
+  "accepted_overlap_station_count": 8,
+  "accepted_overlap_total_rows": 111577,
+  "current_upstream_accepted_rows_in_affected_station_months": 0,
+  "current_upstream_affected_station_month_count": 0,
+  "current_upstream_diagnostic_root": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/intraday-data-foundation-v1/attempts/20260729T085914Z-intraday-data-foundation-v1-1/results/data/ncei_asos",
+  "current_upstream_raw_source_drift_affecting_overlap": [],
+  "explanation": "Current NCEI endpoint drift is retained as diagnostic evidence only. The strict C1 reconstruction is bound to the frozen terminal ledger and physically re-hashed preserved raw objects; current upstream state does not replace or invalidate byte-identical preserved lineage.",
+  "model_scoring_performed": false,
+  "preserved_strict_reconstruction": {
+    "c1_stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ],
+    "errors": [],
+    "expected_c1_station_product_month_keys": 1536,
+    "explicit_gap_keys_verified": 19,
+    "frozen_audit_terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+    "history_end_month": "2026-06",
+    "history_start_month": "2018-07",
+    "manifest_sha256": "9b09684fdbd621411fed8d41d41354a1697ca63809c19d6a2175e745819a4781",
+    "ok_objects_physically_verified": 1517,
+    "ok_stored_bytes_physically_verified": 334972007,
+    "passed": true,
+    "products": [
+      "page2",
+      "five_minute"
+    ],
+    "recovery_manifest_terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+    "terminal_records_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c"
+  },
+  "schema_version": 1,
+  "verdict": "PASS"
+}

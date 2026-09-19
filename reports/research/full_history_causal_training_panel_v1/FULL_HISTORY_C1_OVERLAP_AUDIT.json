@@ -1,0 +1,889 @@
+{
+  "accepted_decision_count": 111577,
+  "accepted_identities": {
+    "c0_index_sha256": "c4cf423c73a67d3cb27277984a06a185ab091545da7beb9ce1c5a0c6b5126182",
+    "c0_training_view_sha256_by_station": {
+      "KATL": "f4186cc1d4776da590a4a402be8a33e80fb54770839c4692ac87d19d17805869",
+      "KAUS": "b04f98c277d56f5f97d5ea397d1f90c17ec818f3f5b0c67df5eaef57c66302f2",
+      "KBOS": "374f6f4e35f0e68868aa4edba01ed79cbb4353bf03e6bd8b4975830514891558",
+      "KDEN": "acb3b789a6ec4fa53aa7838d96831c3c84e21634246877fc8ee358bd4e6972af",
+      "KLAX": "f072da4bc9bdebb88b0c1b2afe1798608f6812c3b84921f6ec6235cd4d7622b6",
+      "KMSY": "fd10894349b2cb9636c833eb09fe565aa12cba682926fd1d815c79c60cddf143",
+      "KPHX": "9fe544c001331692c0f4fb3408c991c0aba67f713de06a104e85d5851c7f0da6",
+      "KSEA": "c6051b89ece6ea0202016413ecfeb52444dfd8de6a7ea82f600566d0f08b32ef"
+    },
+    "c1_lav_feature_artifact_sha256": "64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad",
+    "c1_primary_availability_lag_minutes": 30,
+    "corrected_panel_sha256_by_station": {
+      "KATL": "9f57da445ba47a30235cbb37bd7a5c22e381a505bca09089883d9edda04edd8b",
+      "KAUS": "c7cdb2ff5b1c96759cd17bdf71990040c568cdfb0bf5e67694f877b13f609a2e",
+      "KBOS": "e1ba1bb680999088b40c24a2982fc13d5205ce16a574e496b39bf2fd40af8d2a",
+      "KDEN": "67580e3419d0d86c915f0f0badc0b694bcf30fb5f12370729fa8ddaa884a98f8",
+      "KLAX": "80dc37bc585601e6569fc130e82a1b2c8144a2cb89c70c8dd219583ac5fce795",
+      "KMSY": "b988ee448a78723b0760cabb8891b34ba99682aaca301d9c3a263ff849819c6b",
+      "KPHX": "e67060b70d96b34f20c22c699041efe8ba583374bd45fe6ac3208c5d82f49f3f",
+      "KSEA": "2ad05e16828feef890a8fd5526c8794311ceb606e3fb8569d2f80a0c7c74470c"
+    }
+  },
+  "accepted_keys_missing_from_rebuilt": 0,
+  "audit_id": "full_history_c1_overlap_reconstruction_v1",
+  "difference_examples": [
+    {
+      "accepted": "81.63",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "77.49913978494624"
+    },
+    {
+      "accepted": "",
+      "field": "gfs_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "73.28"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "3.4094447213434695"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gfs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "-0.630000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "3.5008602150537627"
+    },
+    {
+      "accepted": "81.63",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "77.49913978494624"
+    },
+    {
+      "accepted": "",
+      "field": "gfs_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "73.28"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "3.4094447213434695"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gfs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "-0.630000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "3.5008602150537627"
+    },
+    {
+      "accepted": "80.595",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "79.59247311827957"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "1.0349999999999966",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "1.6505363665015578"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "0.405000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "1.407526881720429"
+    },
+    {
+      "accepted": "80.57",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "79.5758064516129"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "77.58741935483872"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "3.678608579640681"
+    },
+    {
+      "accepted": "1.009999999999998",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "1.6300025429353506"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "0.430000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KATL",
+        "2025-09-01",
+        "2025-09-01T09:45:00Z"
+      ],
+      "rebuilt": "1.4241935483870947"
+    },
+    {
+      "accepted": "71.21",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "70.65354838709676"
+    },
+    {
+      "accepted": "",
+      "field": "gfs_remaining_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "69.35"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "71.40064516129033"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "1.0535682395458845"
+    },
+    {
+      "accepted": "",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0.9250279968764232"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gfs",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "-0.210000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:00:00Z"
+      ],
+      "rebuilt": "0.34645161290323756"
+    },
+    {
+      "accepted": "71.21",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "70.65354838709676"
+    },
+    {
+      "accepted": "",
+      "field": "gfs_remaining_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "69.35"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "71.40064516129033"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "1.0535682395458845"
+    },
+    {
+      "accepted": "",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0.9250279968764232"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gfs",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "-0.210000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:15:00Z"
+      ],
+      "rebuilt": "0.34645161290323756"
+    },
+    {
+      "accepted": "70.58",
+      "field": "consensus_remaining_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "70.85354838709678"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_mean_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "71.40064516129033"
+    },
+    {
+      "accepted": "",
+      "field": "gefs_std_max_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "1.0535682395458845"
+    },
+    {
+      "accepted": "0.6299999999999955",
+      "field": "model_disagreement_std_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "0.6436283400895986"
+    },
+    {
+      "accepted": "1",
+      "field": "is_missing_gefs",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "0"
+    },
+    {
+      "accepted": "0.420000",
+      "field": "lav_remaining_max_minus_operator_base_f",
+      "key": [
+        "KBOS",
+        "2025-09-01",
+        "2025-09-01T09:30:00Z"
+      ],
+      "rebuilt": "0.1464516129032205"
+    }
+  ],
+  "extra_overlap_keys_equal_frozen_missing_asos_surface": true,
+  "field_difference_counts": {
+    "consensus_remaining_max_f": 55,
+    "current_minus_max_f": 6462,
+    "current_temp_f": 5925,
+    "gefs_mean_max_f": 55,
+    "gefs_std_max_f": 55,
+    "gfs_remaining_max_f": 45,
+    "is_missing_gefs": 55,
+    "is_missing_gfs": 45,
+    "lav_first_remaining_minus_current_temp_f": 5913,
+    "lav_remaining_max_minus_operator_base_f": 4707,
+    "max_temp_so_far_f": 5599,
+    "mins_since_max_temp": 5625,
+    "model_disagreement_std_f": 55,
+    "near_max_count_1f": 6414,
+    "near_max_duration_mins": 6414,
+    "temp_slope_30m": 122,
+    "temp_slope_60m": 137
+  },
+  "missing_expected_missing_asos_extra_key_examples": [],
+  "missing_expected_missing_asos_extra_keys": 0,
+  "model_scoring_performed": false,
+  "proven_frozen_missing_asos_extra_keys": 26135,
+  "proven_left_edge_expansion_station_count": 5,
+  "proven_left_edge_expansions": {
+    "KATL": {
+      "accepted_first_local_date": "2025-09-01",
+      "accepted_partition_start_month": "2025-09",
+      "accepted_source_manifest_sha256": "8671fff1780f3ed750d8d22f5fd42b8284ce9e333458ccccd029fae8890da626",
+      "changed_fields": [
+        "consensus_remaining_max_f",
+        "gefs_mean_max_f",
+        "gefs_std_max_f",
+        "gfs_remaining_max_f",
+        "is_missing_gefs",
+        "is_missing_gfs",
+        "model_disagreement_std_f"
+      ],
+      "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+      "corrected_panel_config_sha256": "90b9fe2f9e5c17cc524434f596292a0d46db76e8dc86f017124a0b78e8b7b8b3",
+      "predecessor_partition_month": "2025-08",
+      "spillover_objects": {
+        "gefs": {
+          "bytes": 7050,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T09:00:00Z",
+            "2025-09-01T09:15:00Z",
+            "2025-09-01T09:30:00Z",
+            "2025-09-01T09:45:00Z"
+          ],
+          "relative": "shards/model=gefs/station=KATL/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "b440b9770af5427113ed3c668b20e1571a56d2fb998686c2c53d722adafcaafb"
+        },
+        "gfs": {
+          "bytes": 969,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T09:00:00Z",
+            "2025-09-01T09:15:00Z",
+            "2025-09-01T09:30:00Z",
+            "2025-09-01T09:45:00Z"
+          ],
+          "relative": "shards/model=gfs/station=KATL/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "d1ed57e985f7664b0879a57fb78c1489b9ba15770a97dfa11b2858198acb7034"
+        }
+      },
+      "station": "KATL"
+    },
+    "KBOS": {
+      "accepted_first_local_date": "2025-09-01",
+      "accepted_partition_start_month": "2025-09",
+      "accepted_source_manifest_sha256": "508af94775d122a9fc6a7a2aeaa99641c7ad467ac35434b925e5abd10e4bd148",
+      "changed_fields": [
+        "consensus_remaining_max_f",
+        "gefs_mean_max_f",
+        "gefs_std_max_f",
+        "gfs_remaining_max_f",
+        "is_missing_gefs",
+        "is_missing_gfs",
+        "model_disagreement_std_f"
+      ],
+      "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+      "corrected_panel_config_sha256": "29c8ebc088ad5f13dcc74627d5e03e9d49aef185de381f719817a9cbe8525468",
+      "predecessor_partition_month": "2025-08",
+      "spillover_objects": {
+        "gefs": {
+          "bytes": 6941,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T09:00:00Z",
+            "2025-09-01T09:15:00Z",
+            "2025-09-01T09:30:00Z",
+            "2025-09-01T09:45:00Z"
+          ],
+          "relative": "shards/model=gefs/station=KBOS/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "258017eaf384e46ee46588380f1b4d8443adb45bddc2482e3a24c4f1d598388c"
+        },
+        "gfs": {
+          "bytes": 961,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T09:00:00Z",
+            "2025-09-01T09:15:00Z",
+            "2025-09-01T09:30:00Z",
+            "2025-09-01T09:45:00Z"
+          ],
+          "relative": "shards/model=gfs/station=KBOS/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "7723b5feeebcd608923544f2c1abe8c2c54b57b3a692cf7be06b3fd345a95c6f"
+        }
+      },
+      "station": "KBOS"
+    },
+    "KLAX": {
+      "accepted_first_local_date": "2025-09-01",
+      "accepted_partition_start_month": "2025-09",
+      "accepted_source_manifest_sha256": "698aa2d758891558ea224f7010a47db37fb18f3b5fab250b2ad7965f1df180d4",
+      "changed_fields": [
+        "consensus_remaining_max_f",
+        "gefs_mean_max_f",
+        "gefs_std_max_f",
+        "gfs_remaining_max_f",
+        "is_missing_gefs",
+        "is_missing_gfs",
+        "model_disagreement_std_f"
+      ],
+      "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+      "corrected_panel_config_sha256": "f13a51343b2a4208c0c9e92210c8fddc4010b3c61799832524aca9d509e08096",
+      "predecessor_partition_month": "2025-08",
+      "spillover_objects": {
+        "gefs": {
+          "bytes": 13033,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T12:15:00Z",
+            "2025-09-01T12:30:00Z",
+            "2025-09-01T12:45:00Z",
+            "2025-09-01T13:00:00Z",
+            "2025-09-01T13:15:00Z",
+            "2025-09-01T13:30:00Z",
+            "2025-09-01T13:45:00Z",
+            "2025-09-01T14:00:00Z",
+            "2025-09-01T14:15:00Z",
+            "2025-09-01T14:30:00Z",
+            "2025-09-01T14:45:00Z",
+            "2025-09-01T15:00:00Z",
+            "2025-09-01T15:15:00Z",
+            "2025-09-01T15:30:00Z",
+            "2025-09-01T15:45:00Z"
+          ],
+          "relative": "shards/model=gefs/station=KLAX/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "be185fa17babad43828d1bc4f0a2bb65b397f980852ae618ded1d4a238997fdc"
+        },
+        "gfs": {
+          "bytes": 1310,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T12:15:00Z",
+            "2025-09-01T12:30:00Z",
+            "2025-09-01T12:45:00Z",
+            "2025-09-01T13:00:00Z",
+            "2025-09-01T13:15:00Z",
+            "2025-09-01T13:30:00Z",
+            "2025-09-01T13:45:00Z",
+            "2025-09-01T14:00:00Z",
+            "2025-09-01T14:15:00Z",
+            "2025-09-01T14:30:00Z",
+            "2025-09-01T14:45:00Z",
+            "2025-09-01T15:00:00Z",
+            "2025-09-01T15:15:00Z",
+            "2025-09-01T15:30:00Z",
+            "2025-09-01T15:45:00Z"
+          ],
+          "relative": "shards/model=gfs/station=KLAX/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "0ee8d1b06f194c2752d9d40b726bdcb8805b3ab7a470dc0f9de3843e5492b0c9"
+        }
+      },
+      "station": "KLAX"
+    },
+    "KPHX": {
+      "accepted_first_local_date": "2025-09-01",
+      "accepted_partition_start_month": "2025-09",
+      "accepted_source_manifest_sha256": "02b1fb38ad53f1c94068432656219731960b2f7d3a26ecdc6703ecb0ee73ddae",
+      "changed_fields": [
+        "consensus_remaining_max_f",
+        "gefs_mean_max_f",
+        "gefs_std_max_f",
+        "gfs_remaining_max_f",
+        "is_missing_gefs",
+        "is_missing_gfs",
+        "model_disagreement_std_f"
+      ],
+      "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+      "corrected_panel_config_sha256": "de3167cb911f118cdac01dd169234669c91f4b0ad7b71034c6bf88c530ba02c1",
+      "predecessor_partition_month": "2025-08",
+      "spillover_objects": {
+        "gefs": {
+          "bytes": 13265,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T12:00:00Z",
+            "2025-09-01T12:15:00Z",
+            "2025-09-01T12:30:00Z",
+            "2025-09-01T12:45:00Z",
+            "2025-09-01T13:00:00Z",
+            "2025-09-01T13:15:00Z",
+            "2025-09-01T13:30:00Z",
+            "2025-09-01T13:45:00Z",
+            "2025-09-01T14:00:00Z",
+            "2025-09-01T14:15:00Z",
+            "2025-09-01T14:30:00Z",
+            "2025-09-01T14:45:00Z",
+            "2025-09-01T15:00:00Z",
+            "2025-09-01T15:15:00Z",
+            "2025-09-01T15:30:00Z",
+            "2025-09-01T15:45:00Z"
+          ],
+          "relative": "shards/model=gefs/station=KPHX/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "22a29c1a14bf78d885b3b10b72d1861857e0b898399d92088bc5e850b9ce3348"
+        },
+        "gfs": {
+          "bytes": 1304,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T12:00:00Z",
+            "2025-09-01T12:15:00Z",
+            "2025-09-01T12:30:00Z",
+            "2025-09-01T12:45:00Z",
+            "2025-09-01T13:00:00Z",
+            "2025-09-01T13:15:00Z",
+            "2025-09-01T13:30:00Z",
+            "2025-09-01T13:45:00Z",
+            "2025-09-01T14:00:00Z",
+            "2025-09-01T14:15:00Z",
+            "2025-09-01T14:30:00Z",
+            "2025-09-01T14:45:00Z",
+            "2025-09-01T15:00:00Z",
+            "2025-09-01T15:15:00Z",
+            "2025-09-01T15:30:00Z",
+            "2025-09-01T15:45:00Z"
+          ],
+          "relative": "shards/model=gfs/station=KPHX/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "0e4e42746887d8a55e574b6c3a48d06f7a655f9cde9c0e441aa679531648330f"
+        }
+      },
+      "station": "KPHX"
+    },
+    "KSEA": {
+      "accepted_first_local_date": "2025-09-01",
+      "accepted_partition_start_month": "2025-09",
+      "accepted_source_manifest_sha256": "b9e5d24a5a13b63fe59f28a3d28e0f480b75ea2e030e7ecf9c6c25ff34aef794",
+      "changed_fields": [
+        "consensus_remaining_max_f",
+        "gefs_mean_max_f",
+        "gefs_std_max_f",
+        "gfs_remaining_max_f",
+        "is_missing_gefs",
+        "is_missing_gfs",
+        "model_disagreement_std_f"
+      ],
+      "checkpoint_sha256": "f705931e22c4b44d8424d455821467722b5b89a373dd9c5fa2285822fb7321d9",
+      "corrected_panel_config_sha256": "6a0f5e8f53146b7962a4e71daaca0edcc5d647de6586a7a535294c5ade5186f4",
+      "predecessor_partition_month": "2025-08",
+      "spillover_objects": {
+        "gefs": {
+          "bytes": 13274,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T12:00:00Z",
+            "2025-09-01T12:15:00Z",
+            "2025-09-01T12:30:00Z",
+            "2025-09-01T12:45:00Z",
+            "2025-09-01T13:00:00Z",
+            "2025-09-01T13:15:00Z",
+            "2025-09-01T13:30:00Z",
+            "2025-09-01T13:45:00Z",
+            "2025-09-01T14:00:00Z",
+            "2025-09-01T14:15:00Z",
+            "2025-09-01T14:30:00Z",
+            "2025-09-01T14:45:00Z",
+            "2025-09-01T15:00:00Z",
+            "2025-09-01T15:15:00Z",
+            "2025-09-01T15:30:00Z",
+            "2025-09-01T15:45:00Z"
+          ],
+          "relative": "shards/model=gefs/station=KSEA/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "c5abdd93e8edfba30588d953932d6e783009ab414bc655b72bd7ef6d7061923d"
+        },
+        "gfs": {
+          "bytes": 1307,
+          "checkpoint_partition": "2025-08",
+          "eligible_changed_decisions": [
+            "2025-09-01T12:00:00Z",
+            "2025-09-01T12:15:00Z",
+            "2025-09-01T12:30:00Z",
+            "2025-09-01T12:45:00Z",
+            "2025-09-01T13:00:00Z",
+            "2025-09-01T13:15:00Z",
+            "2025-09-01T13:30:00Z",
+            "2025-09-01T13:45:00Z",
+            "2025-09-01T14:00:00Z",
+            "2025-09-01T14:15:00Z",
+            "2025-09-01T14:30:00Z",
+            "2025-09-01T14:45:00Z",
+            "2025-09-01T15:00:00Z",
+            "2025-09-01T15:15:00Z",
+            "2025-09-01T15:30:00Z",
+            "2025-09-01T15:45:00Z"
+          ],
+          "relative": "shards/model=gfs/station=KSEA/2025-09/forecast_2025-09.csv.gz",
+          "sha256": "9ca9d3dae8b81edaec31fc8c0ff57cea491ff0e7af07cf457e2b6b8766b0907a"
+        }
+      },
+      "station": "KSEA"
+    }
+  },
+  "proven_observation_source_divergence_station_count": 1,
+  "proven_observation_source_divergences": {
+    "KLAX": {
+      "accepted_corrected_panel_config_sha256": "f13a51343b2a4208c0c9e92210c8fddc4010b3c61799832524aca9d509e08096",
+      "accepted_lcd_fallback_manifest_sha256": "38d1309f9c91fb3a29cb6102be1b6f889f8a5f37e8218591f16628dd7f3f2c9b",
+      "accepted_lcd_fallback_output_sha256": "a3f4a636465af8cf808f9d2604a19d3629595c2502d339a317247810cf73b0b6",
+      "accepted_lcd_fallback_rows_added": 3329,
+      "accepted_lcd_priority": [
+        "page2",
+        "five_minute",
+        "lcd_hourly"
+      ],
+      "accepted_lcd_recovered_decisions": 5076,
+      "changed_fields": [
+        "current_minus_max_f",
+        "current_temp_f",
+        "max_temp_so_far_f",
+        "mins_since_max_temp",
+        "near_max_count_1f",
+        "near_max_duration_mins",
+        "temp_slope_30m",
+        "temp_slope_60m"
+      ],
+      "changed_key_count": 7117,
+      "rebuilt_observation_manifest_sha256": "19c3406eef6f8eb655f72fbbd8495077984f2fa251dc7cc7e1cff0530ca77ca4",
+      "rebuilt_observation_output_sha256": "5320994d6dc2b3e12cca02c001883e12ae10d4736db418ae338ea9bf67126cc2",
+      "rebuilt_page2_authoritative_months": 96,
+      "rebuilt_selection_policy": "page2_is_station_month_authority_when_ok;five_minute_only_when_page2_month_non_ok_or_missing;page1_excluded",
+      "rebuilt_terminal_ledger_sha256": "c386333415bba77472960e45b8d70742adc8221f094e83129d2ac7caf0e9a85c",
+      "station": "KLAX"
+    }
+  },
+  "rebuilt_extra_overlap_keys": 26135,
+  "rebuilt_overlap_decision_count": 137712,
+  "schema_version": 1,
+  "unexpected_extra_overlap_key_examples": [],
+  "unexpected_extra_overlap_keys": 0,
+  "unproven_field_difference_count": 0,
+  "unproven_field_difference_examples": [],
+  "verdict": "PASS"
+}

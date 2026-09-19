@@ -135,18 +135,27 @@ def next_month(month):
  y,m=map(int,month.split("-")); m+=1
  if m==13:y+=1;m=1
  return f"{y:04d}-{m:02d}"
-def load_month_inputs(prep,month,fcm,ocm):
+def load_month_inputs(prep,month,fcm,ocm,forecast_cache=None,observation_cache=None):
+ if forecast_cache is None:forecast_cache={}
+ if observation_cache is None:observation_cache={}
  fc={"hrrr":{},"gfs":{}}; obs=defaultdict(list)
- for mo in (previous_month(month),month,next_month(month)):
+ needed=(previous_month(month),month,next_month(month))
+ for stale in list(forecast_cache):
+  if stale not in needed:del forecast_cache[stale]
+ for mo in needed:
   p=prep/"forecast_cycle_month_cache"/("cycle_"+mo+".forecast-shard.gz")
   if p.exists():
    if mo not in fcm["shards"] or sha(p)!=fcm["shards"][mo]["sha256"]:raise RuntimeError("forecast month-cache hash drift "+str(p))
-   part=load_forecast(p)
+   if mo not in forecast_cache:forecast_cache[mo]=load_forecast(p)
+   part=forecast_cache[mo]
    for model in fc:fc[model].update(part[model])
  p=prep/"observation_event_month_cache"/("event_"+month+".obs-month.gz")
  if p.exists():
   if month not in ocm["shards"] or sha(p)!=ocm["shards"][month]["sha256"]:raise RuntimeError("observation month-cache hash drift "+str(p))
-  for day,rows in load_obs(p).items():obs[day].extend(rows)
+  for stale in list(observation_cache):
+   if stale!=month:del observation_cache[stale]
+  if month not in observation_cache:observation_cache[month]=load_obs(p)
+  for day,rows in observation_cache[month].items():obs[day].extend(rows)
  for rows in obs.values():rows.sort()
  return fc,dict(obs)
 def gzip_writer(path):
@@ -180,8 +189,9 @@ def main(argv=None):
   lineage[st]={"forecast_source_sha256":fsha,"observation_source_sha256":osha}
   station_months=defaultdict(list)
   for key in by_station[st]:station_months[key[1][:7]].append(key)
+  forecast_cache={}; observation_cache={}
   for month in sorted(station_months):
-   fc,obs=load_month_inputs(prep,month,fcm,ocm)
+   fc,obs=load_month_inputs(prep,month,fcm,ocm,forecast_cache,observation_cache)
    for key in station_months[month]:
     A,B,C,reasons=features_for(key,fc,obs,rules,cfg,obs_policy)
     for m,vals in (("A",A),("B",B),("C",C)):

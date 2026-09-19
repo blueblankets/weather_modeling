@@ -21,7 +21,7 @@
     "B": {"manifest_path":"reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json","feature_columns":["hrrr_obs_residual_f","hrrr_obs_residual_innovation_f","gfs_obs_residual_f","gfs_obs_residual_innovation_f"]},
     "C": {"manifest_path":"reports/research/full_history_feature_mechanisms_v1/sidecars/C.MANIFEST.json","feature_columns":["temp_delta_0_5m_f","temp_delta_5_10m_f","temp_delta_10_15m_f","temp_delta_15_20m_f","obs_5m_history_complete"]}
   },
-  "sidecar_materializer_sha256":"fbf8a36b1db0ca2b38abb1fa76c51c269031c2de5def830d74bae433817579c2",
+  "sidecar_materializer_sha256":"962d5db3655ea017e1268e225bd047decf177448173dbc3fac41faefaa130f54",
   "scorer_sha256":"c322c29d7e81836ed4566dfd58a0caf176081f3fa6d0143cc7aaacc73e78b98c",
   "model": {"ridge_alphas":[0.1,1.0,10.0,100.0,1000.0],"threshold_grid_degf":[40,110,1],"scale_grid_degf":[0.75,12.0,0.25],"parent_feature_count":25,"market_data_used":false},
   "evaluation": {"primary":"candidate-minus-parent CRPS; mean within station-date then equal weight across stations","bootstrap_unit":"event_date_stratified_by_station","bootstrap_resamples":10000,"bootstrap_seed":20260919,"familywise_diagnostic_ci_level":0.9833333333333333,"advance_gate":{"practical_difference_at_or_below_degf":-0.01,"pooled_95pct_ci_upper_below_zero":true,"minimum_station_point_improvements":6,"no_station_95pct_ci_entirely_above_zero":true}},

@@ -15,6 +15,21 @@ def test_fixed_lst_bounds():
 def test_month_neighbors_cover_utc_boundary():
  assert M.previous_month("2026-01")=="2025-12"
  assert M.next_month("2026-12")=="2027-01"
+def test_month_loader_reuses_adjacent_parses(tmp_path,monkeypatch):
+ prep=tmp_path; (prep/"forecast_cycle_month_cache").mkdir(); (prep/"observation_event_month_cache").mkdir()
+ calls=[]
+ monkeypatch.setattr(M,"sha",lambda p:"ok")
+ monkeypatch.setattr(M,"load_forecast",lambda p:(calls.append(("f",p.name)) or {"hrrr":{},"gfs":{}}))
+ monkeypatch.setattr(M,"load_obs",lambda p:(calls.append(("o",p.name)) or {}))
+ fcm={"shards":{m:{"sha256":"ok"} for m in ["2025-12","2026-01","2026-02","2026-03"]}}
+ ocm={"shards":{m:{"sha256":"ok"} for m in ["2026-01","2026-02"]}}
+ for m in fcm["shards"]:(prep/"forecast_cycle_month_cache"/f"cycle_{m}.forecast-shard.gz").touch()
+ for m in ocm["shards"]:(prep/"observation_event_month_cache"/f"event_{m}.obs-month.gz").touch()
+ fc={}; oc={}; M.load_month_inputs(prep,"2026-01",fcm,ocm,fc,oc); M.load_month_inputs(prep,"2026-02",fcm,ocm,fc,oc)
+ assert calls.count(("f","cycle_2026-01.forecast-shard.gz"))==1
+ assert calls.count(("f","cycle_2026-02.forecast-shard.gz"))==1
+ assert calls.count(("o","event_2026-01.obs-month.gz"))==1
+ assert calls.count(("o","event_2026-02.obs-month.gz"))==1
 def test_observation_qc_rejects_unconfirmed_spike():
  policy={"policy_id":"causal_isolated_spike_confirmation_v1","lookback_minutes":10,"confirmation_window_minutes":5,"minimum_prior_observations":3,"deviation_from_prior_median_f":5,"confirmation_tolerance_f":2}
  rows=[(D("2026-01-01T10:00:00"),D("2026-01-01T10:00:00"),50),(D("2026-01-01T10:02:00"),D("2026-01-01T10:02:00"),50),(D("2026-01-01T10:04:00"),D("2026-01-01T10:04:00"),51),(D("2026-01-01T10:06:00"),D("2026-01-01T10:06:00"),70)]

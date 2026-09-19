@@ -34,6 +34,7 @@ def test_eligibility_matches_v5_core_not_row_status():
     assert not M.eligible_raw(raw(label_max_temp_f=""))
     assert not M.eligible_raw(raw(consensus_remaining_max_f="nan"))
     assert not M.eligible_raw(raw(label_available_at_utc="2026-01-01T11:00:00Z"))
+    assert M.core_ineligibility_reasons(raw(max_temp_so_far_f="")) == ["max_temp_so_far_f"]
 
 
 def test_training_arms_add_only_prehistory():

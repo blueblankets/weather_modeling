@@ -63,6 +63,8 @@ def load_config(path: Path) -> dict[str, Any]:
     config = json.loads(path.read_text(encoding="utf-8"))
     if config.get("experiment_id") != "full_history_c1_baseline_v1":
         raise BaselineHistoryError("wrong experiment id")
+    if config.get("status") != "PREDECLARED_AMENDED_BEFORE_SCORING":
+        raise BaselineHistoryError("baseline protocol is not the frozen amended predeclaration")
     if config["model"]["market_data_used"] is not False:
         raise BaselineHistoryError("market-data guardrail changed")
     verify(V5_PATH, config["model"]["v5_trainer_sha256"])
@@ -139,6 +141,24 @@ def eligible_raw(raw: dict[str, str]) -> bool:
         return False
 
 
+def core_ineligibility_reasons(raw: dict[str, str]) -> list[str]:
+    reasons: list[str] = []
+    for name in ("label_max_temp_f", "consensus_remaining_max_f", "max_temp_so_far_f"):
+        text = raw.get(name, "").strip()
+        try:
+            value = float(text)
+        except (TypeError, ValueError):
+            value = float("nan")
+        if not text or not math.isfinite(value):
+            reasons.append(name)
+    try:
+        if V5.parse_utc(raw["label_available_at_utc"]) <= V5.parse_utc(raw["decision_time_utc"]):
+            reasons.append("label_not_strictly_unavailable_at_decision")
+    except (KeyError, TypeError, ValueError):
+        reasons.append("invalid_label_or_decision_time")
+    return reasons
+
+
 def c1_row(raw: dict[str, str], station: str, timezone: str) -> dict[str, Any]:
     if not eligible_raw(raw):
         raise BaselineHistoryError("attempted to model an ineligible Stage-1 row")
@@ -168,7 +188,9 @@ def c1_row(raw: dict[str, str], station: str, timezone: str) -> dict[str, Any]:
     }
 
 
-def load_stage1(config: dict[str, Any], accepted_keys: dict[str, set[tuple[str, str]]]) -> dict[str, list[dict[str, Any]]]:
+def load_stage1(
+    config: dict[str, Any], accepted_keys: dict[str, set[tuple[str, str]]]
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, Any]]:
     stage = config["stage1"]
     root = resolve(stage["root"])
     manifest = root / "PANEL_MANIFEST.json"
@@ -181,9 +203,14 @@ def load_stage1(config: dict[str, Any], accepted_keys: dict[str, set[tuple[str, 
 
     cutoff = config["history_policy"]["accepted_overlap_start_date"]
     result: dict[str, list[dict[str, Any]]] = {}
+    audit_by_station: dict[str, Any] = {}
     for station, contract in sorted(config["stations"].items()):
         rows: list[dict[str, Any]] = []
         seen: set[tuple[str, str]] = set()
+        physical_accepted: set[tuple[str, str]] = set()
+        eligible_accepted: set[tuple[str, str]] = set()
+        ineligible_reasons: dict[str, int] = defaultdict(int)
+        ineligible_dates: set[str] = set()
         station_root = root / "partitions" / f"station={station}"
         paths = sorted(station_root.glob("month=*/training_view.csv.gz"))
         if len(paths) != int(stage["months_per_station"]):
@@ -193,23 +220,96 @@ def load_stage1(config: dict[str, Any], accepted_keys: dict[str, set[tuple[str, 
                 for raw in csv.DictReader(handle):
                     if raw.get("station") != station:
                         raise BaselineHistoryError(f"{station} substitution in {path}")
-                    if not eligible_raw(raw):
-                        continue
                     key = (raw["event_local_date"], raw["decision_time_utc"])
                     if key in seen:
-                        raise BaselineHistoryError(f"duplicate Stage-1 model key {station} {key}")
+                        raise BaselineHistoryError(f"duplicate Stage-1 physical key {station} {key}")
+                    seen.add(key)
                     # After the overlap boundary, accepted +30m C1 keys are the
                     # entire allowed universe.  Prehistory is the only added data.
                     if key[0] >= cutoff and key not in accepted_keys[station]:
                         continue
-                    seen.add(key)
+                    if key in accepted_keys[station]:
+                        physical_accepted.add(key)
+                    if not eligible_raw(raw):
+                        if key in accepted_keys[station]:
+                            reasons = core_ineligibility_reasons(raw)
+                            if not reasons:
+                                raise BaselineHistoryError("ineligible accepted row has no diagnosed reason")
+                            for reason in reasons:
+                                ineligible_reasons[reason] += 1
+                            ineligible_dates.add(key[0])
+                        continue
+                    if key in accepted_keys[station]:
+                        eligible_accepted.add(key)
                     rows.append(c1_row(raw, station, contract["timezone"]))
         rows.sort(key=lambda row: (row["date"], row["time"]))
-        missing = accepted_keys[station] - {(row["date"], row["time"]) for row in rows}
-        if missing:
-            sample = sorted(missing)[:3]
-            raise BaselineHistoryError(f"{station} missing accepted Stage-1 keys: {sample}")
+        missing_physical = accepted_keys[station] - physical_accepted
+        if missing_physical:
+            sample = sorted(missing_physical)[:3]
+            raise BaselineHistoryError(f"{station} physically missing accepted Stage-1 keys: {sample}")
+        station_audit = {
+            "accepted_primary_keys": len(accepted_keys[station]),
+            "physical_accepted_primary_keys": len(physical_accepted),
+            "model_eligible_primary_keys": len(eligible_accepted),
+            "model_ineligible_primary_keys": len(accepted_keys[station] - eligible_accepted),
+            "ineligibility_reasons": dict(sorted(ineligible_reasons.items())),
+            "ineligible_date_count": len(ineligible_dates),
+            "ineligible_date_span": [min(ineligible_dates), max(ineligible_dates)] if ineligible_dates else [],
+        }
+        expected = config["accepted_stage1_eligibility"]["by_station"][station]
+        if station_audit != expected:
+            raise BaselineHistoryError(
+                f"{station} accepted/Stage-1 eligibility surface changed: {station_audit} != {expected}"
+            )
+        audit_by_station[station] = station_audit
         result[station] = rows
+    audit = {
+        "policy": config["accepted_stage1_eligibility"]["policy"],
+        "accepted_primary_key_count": sum(x["accepted_primary_keys"] for x in audit_by_station.values()),
+        "model_eligible_primary_key_count": sum(x["model_eligible_primary_keys"] for x in audit_by_station.values()),
+        "model_ineligible_primary_key_count": sum(x["model_ineligible_primary_keys"] for x in audit_by_station.values()),
+        "by_station": audit_by_station,
+    }
+    for name in ("accepted_primary_key_count", "model_eligible_primary_key_count", "model_ineligible_primary_key_count"):
+        if int(audit[name]) != int(config["accepted_stage1_eligibility"][name]):
+            raise BaselineHistoryError(f"accepted/Stage-1 eligibility total changed: {name}")
+    return result, audit
+
+
+def preflight(config_path: Path) -> dict[str, Any]:
+    config = load_config(config_path)
+    accepted_keys, folds = accepted_contract(config)
+    rows_by_station, eligibility = load_stage1(config, accepted_keys)
+    cutoff = config["history_policy"]["accepted_overlap_start_date"]
+    eligible_keys = {
+        station: {(row["date"], row["time"]) for row in rows if row["date"] >= cutoff}
+        for station, rows in rows_by_station.items()
+    }
+    fold_counts = []
+    for fold in sorted(folds, key=lambda x: (x["station"], int(x["fold_id"]))):
+        station = fold["station"]
+        item: dict[str, Any] = {"station": station, "fold_id": int(fold["fold_id"])}
+        for part in ("train_dates", "calibration_dates", "embargo_dates", "test_dates"):
+            dates = set(fold[part])
+            accepted = {key for key in accepted_keys[station] if key[0] in dates}
+            eligible = accepted & eligible_keys[station]
+            item[part.replace("_dates", "_accepted_rows")] = len(accepted)
+            item[part.replace("_dates", "_eligible_rows")] = len(eligible)
+            item[part.replace("_dates", "_eligible_dates")] = len({key[0] for key in eligible})
+        fold_counts.append(item)
+    result = {
+        "schema_version": 1,
+        "experiment_id": config["experiment_id"],
+        "status": "PREFLIGHT_ONLY_NO_MODEL_FIT",
+        "config_sha256": digest(config_path),
+        "evaluator_sha256": digest(Path(__file__)),
+        "eligibility": eligibility,
+        "fold_counts": fold_counts,
+        "scoring_performed": False,
+    }
+    path = resolve(config["outputs"]["preflight"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
     return result
 
 
@@ -310,7 +410,7 @@ def summarize(rows: list[dict[str, Any]], config: dict[str, Any]) -> dict[str, A
 def run(config_path: Path) -> dict[str, Any]:
     config = load_config(config_path)
     accepted_keys, folds = accepted_contract(config)
-    rows_by_station = load_stage1(config, accepted_keys)
+    rows_by_station, eligibility = load_stage1(config, accepted_keys)
     threshold_start, threshold_end, threshold_step = [
         float(x) for x in config["model"]["threshold_grid_degf"]
     ]
@@ -323,6 +423,10 @@ def run(config_path: Path) -> dict[str, Any]:
     scales = np.arange(scale_start, scale_end + scale_step / 2.0, scale_step)
     alphas = [float(x) for x in config["model"]["ridge_alphas"]]
     overlap_start = config["history_policy"]["accepted_overlap_start_date"]
+    eligible_accepted_keys = {
+        station: {(row["date"], row["time"]) for row in rows if row["date"] >= overlap_start}
+        for station, rows in rows_by_station.items()
+    }
     output: list[dict[str, Any]] = []
     fold_output: list[dict[str, Any]] = []
     test_seen: set[tuple[str, str]] = set()
@@ -332,8 +436,8 @@ def run(config_path: Path) -> dict[str, Any]:
         short_train, full_train = training_arms(rows, fold, overlap_start)
         calibration = rows_for_dates(rows, fold["calibration_dates"])
         test = rows_for_dates(rows, fold["test_dates"])
-        expected_cal = {(d, t) for d, t in accepted_keys[station] if d in set(fold["calibration_dates"])}
-        expected_test = {(d, t) for d, t in accepted_keys[station] if d in set(fold["test_dates"])}
+        expected_cal = {(d, t) for d, t in eligible_accepted_keys[station] if d in set(fold["calibration_dates"])}
+        expected_test = {(d, t) for d, t in eligible_accepted_keys[station] if d in set(fold["test_dates"])}
         if {(r["date"], r["time"]) for r in calibration} != expected_cal:
             raise BaselineHistoryError("calibration key mismatch")
         if {(r["date"], r["time"]) for r in test} != expected_test:
@@ -379,7 +483,7 @@ def run(config_path: Path) -> dict[str, Any]:
     expected_test_keys = {
         (fold["station"], time)
         for fold in folds
-        for date, time in accepted_keys[fold["station"]]
+        for date, time in eligible_accepted_keys[fold["station"]]
         if date in set(fold["test_dates"])
     }
     if test_seen != expected_test_keys:
@@ -403,6 +507,7 @@ def run(config_path: Path) -> dict[str, Any]:
         "full_training_rows_total_across_folds": sum(x["full_training_rows"] for x in fold_output),
         "added_training_rows_total_across_folds": sum(x["added_training_rows"] for x in fold_output),
     }
+    metrics["accepted_stage1_eligibility"] = eligibility
     metrics_path = directory / "metrics.json"
     metrics_path.write_text(json.dumps(metrics, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
     manifest_out = {
@@ -422,13 +527,20 @@ def run(config_path: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
     try:
-        result = run(args.config.resolve())
+        result = preflight(args.config.resolve()) if args.preflight_only else run(args.config.resolve())
     except (OSError, KeyError, ValueError, json.JSONDecodeError, BaselineHistoryError, V5.OperatorResidualV5Error) as exc:
         print(f"ERROR: {exc}")
         return 2
-    print(f"{result['status']}: {result['artifacts']['predictions']['bytes']} prediction bytes")
+    if args.preflight_only:
+        print(
+            f"{result['status']}: {result['eligibility']['model_eligible_primary_key_count']} "
+            "common eligible accepted keys"
+        )
+    else:
+        print(f"{result['status']}: {result['artifacts']['predictions']['bytes']} prediction bytes")
     return 0
 
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "experiment_id": "full_history_c1_baseline_v1",
-  "status": "PREDECLARED_NOT_SCORED",
+  "status": "PREDECLARED_AMENDED_BEFORE_SCORING",
   "accepted_primary_lag": {
     "lag_minutes": 30,
     "features_path": "../../.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/features.csv.gz",
@@ -22,8 +22,24 @@
   },
   "history_policy": {
     "accepted_overlap_start_date": "2025-09-01",
-    "short": "accepted fold train_dates on accepted +30m keys using Stage1 values",
-    "full": "all model-eligible Stage1 dates strictly before fold calibration start; dates >= 2025-09-01 restricted to accepted +30m keys"
+    "short": "accepted fold train_dates on the accepted +30m / canonical-Stage1 core-eligible intersection using Stage1 values",
+    "full": "all model-eligible Stage1 dates strictly before fold calibration start; dates >= 2025-09-01 restricted to the accepted +30m / canonical-Stage1 core-eligible intersection"
+  },
+  "accepted_stage1_eligibility": {
+    "policy": "score only accepted +30m overlap keys that are also V5-core-eligible in canonical Stage1; use the identical common-eligible calibration/test universe for both arms; this source-defined restriction is frozen before any model fit",
+    "accepted_primary_key_count": 111577,
+    "model_eligible_primary_key_count": 107945,
+    "model_ineligible_primary_key_count": 3632,
+    "by_station": {
+      "KATL": {"accepted_primary_keys":14746,"physical_accepted_primary_keys":14746,"model_eligible_primary_keys":14746,"model_ineligible_primary_keys":0,"ineligibility_reasons":{},"ineligible_date_count":0,"ineligible_date_span":[]},
+      "KAUS": {"accepted_primary_keys":10698,"physical_accepted_primary_keys":10698,"model_eligible_primary_keys":10698,"model_ineligible_primary_keys":0,"ineligibility_reasons":{},"ineligible_date_count":0,"ineligible_date_span":[]},
+      "KBOS": {"accepted_primary_keys":13408,"physical_accepted_primary_keys":13408,"model_eligible_primary_keys":13408,"model_ineligible_primary_keys":0,"ineligibility_reasons":{},"ineligible_date_count":0,"ineligible_date_span":[]},
+      "KDEN": {"accepted_primary_keys":15453,"physical_accepted_primary_keys":15453,"model_eligible_primary_keys":15453,"model_ineligible_primary_keys":0,"ineligibility_reasons":{},"ineligible_date_count":0,"ineligible_date_span":[]},
+      "KLAX": {"accepted_primary_keys":17180,"physical_accepted_primary_keys":17180,"model_eligible_primary_keys":13548,"model_ineligible_primary_keys":3632,"ineligibility_reasons":{"max_temp_so_far_f":3632},"ineligible_date_count":79,"ineligible_date_span":["2025-09-06","2026-06-26"]},
+      "KMSY": {"accepted_primary_keys":13715,"physical_accepted_primary_keys":13715,"model_eligible_primary_keys":13715,"model_ineligible_primary_keys":0,"ineligibility_reasons":{},"ineligible_date_count":0,"ineligible_date_span":[]},
+      "KPHX": {"accepted_primary_keys":11587,"physical_accepted_primary_keys":11587,"model_eligible_primary_keys":11587,"model_ineligible_primary_keys":0,"ineligibility_reasons":{},"ineligible_date_count":0,"ineligible_date_span":[]},
+      "KSEA": {"accepted_primary_keys":14790,"physical_accepted_primary_keys":14790,"model_eligible_primary_keys":14790,"model_ineligible_primary_keys":0,"ineligibility_reasons":{},"ineligible_date_count":0,"ineligible_date_span":[]}
+    }
   },
   "model": {
     "architecture": "accepted C1: V5 21 features plus four LAV fields",
@@ -48,5 +64,8 @@
     "KLAX": {"timezone": "America/Los_Angeles"}, "KMSY": {"timezone": "America/Chicago"},
     "KPHX": {"timezone": "America/Phoenix"}, "KSEA": {"timezone": "America/Los_Angeles"}
   },
-  "outputs": {"directory": "reports/research/full_history_c1_baseline_v1/scored"}
+  "outputs": {
+    "directory": "reports/research/full_history_c1_baseline_v1/scored",
+    "preflight": "reports/research/full_history_c1_baseline_v1/ELIGIBILITY_PREFLIGHT.json"
+  }
 }

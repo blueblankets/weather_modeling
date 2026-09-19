@@ -3,6 +3,12 @@
 Status: **FROZEN BEFORE SCORING**.  This directory contains the evaluator
 contract only.  No real model evaluation has been run for this experiment.
 
+The original frozen execution attempt on 2026-09-19 stopped during input
+validation, before any model fit or score, because 3,632 accepted KLAX keys are
+physically present in canonical Stage-1 but lack `max_temp_so_far_f` under the
+strict preserved-NCEI observation policy.  `AMENDMENT_001_COMMON_ELIGIBILITY.md`
+records the source-defined amendment made before any outcome score was exposed.
+
 ## Question
 
 Does adding pre-September-2025 weather history improve the already accepted C1
@@ -13,9 +19,10 @@ The comparison is deliberately paired.  The short and full arms use Stage-1
 canonical values on the same accepted +30-minute C1 overlap keys.  The short
 arm trains on the accepted fold `train_dates`.  The full arm trains on every
 model-eligible Stage-1 date strictly before that fold's calibration start,
-while dates on or after 2025-09-01 remain restricted to accepted +30-minute
-keys.  Therefore the only intended treatment difference is added earlier
-history.
+while dates on or after 2025-09-01 remain restricted to the intersection of
+accepted +30-minute keys and V5-core-eligible canonical Stage-1 rows.  The same
+common-eligible calibration/test decisions are used by both arms.  Therefore
+the only intended treatment difference is added earlier history.
 
 ## Frozen model and eligibility
 

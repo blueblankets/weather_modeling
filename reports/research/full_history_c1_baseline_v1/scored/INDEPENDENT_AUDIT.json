@@ -1,0 +1,62 @@
+{
+  "audit_id": "full_history_c1_baseline_v1_independent_audit_v1",
+  "audited_artifacts": {
+    "folds_sha256": "54781142099c0b6c4c81bca4ebaabfa99214e64074fc817e4eebb00e8d664f50",
+    "manifest_sha256": "e8b07c0f9d5398e1c256045a082c93da9c1ceb346ff8a37e7267615cabba07fe",
+    "metrics_sha256": "400147cbd4ce135e38c1edca72261a9afd81974d4b14ecb60525e9c075daa821",
+    "predictions_sha256": "3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489"
+  },
+  "checks": {
+    "accepted_features_source_unchanged": true,
+    "accepted_folds_source_unchanged": true,
+    "bootstrap_matches_metrics": true,
+    "fold_counts_and_partitions_valid": true,
+    "fold_identities_unique": true,
+    "frozen_config_identity": true,
+    "frozen_evaluator_identity": true,
+    "frozen_preflight_identity": true,
+    "full_added_history_relation": true,
+    "manifest_accepted_features_hash": true,
+    "manifest_accepted_folds_hash": true,
+    "manifest_config_hash": true,
+    "manifest_evaluator_hash": true,
+    "manifest_market_guardrail_false": true,
+    "manifest_stage1_hash": true,
+    "no_market_columns": true,
+    "paired_fields_finite_and_consistent": true,
+    "prediction_keys_unique": true,
+    "prediction_row_count_matches_metrics": true,
+    "prediction_schema_exact": true,
+    "primary_crps_matches_metrics": true,
+    "scored_folds_identity": true,
+    "scored_metrics_identity": true,
+    "scored_predictions_identity": true,
+    "stage1_source_unchanged": true,
+    "station_counts_match_metrics": true,
+    "training_history_matches_metrics": true
+  },
+  "details": {
+    "prediction_rows_by_station": {
+      "KATL": 4966,
+      "KAUS": 3067,
+      "KBOS": 6077,
+      "KDEN": 6485,
+      "KLAX": 6835,
+      "KMSY": 4577,
+      "KPHX": 4325,
+      "KSEA": 6325
+    },
+    "recomputed_bootstrap_95pct_ci": [
+      -0.052871980499696866,
+      -0.015385284138456178
+    ],
+    "recomputed_primary_crps_difference_degf": -0.034160346619441076,
+    "recomputed_training_history": {
+      "added_training_rows_total_across_folds": 3719493,
+      "full_training_rows_total_across_folds": 3939245,
+      "short_training_rows_total_across_folds": 219752
+    }
+  },
+  "schema_version": 1,
+  "verdict": "PASS"
+}

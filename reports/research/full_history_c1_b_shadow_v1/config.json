@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment_id": "full_history_c1_b_shadow_v1",
+  "status": "PREDECLARED_BEFORE_FREEZE",
+  "adopted_main_commit": "8faccc5b025b3ad94df58d868a730c896209c0d2",
+  "freeze_date_utc": "2026-09-20",
+  "training_cutoff_event_local_date": "2026-06-29",
+  "prospective_start_event_local_date": "2026-09-21",
+  "source_contract": {
+    "baseline_config": {"path":"reports/research/full_history_c1_baseline_v1/config.json","sha256":"2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26"},
+    "baseline_folds": {"path":"reports/research/full_history_c1_baseline_v1/scored/folds.json","bytes":94847,"sha256":"54781142099c0b6c4c81bca4ebaabfa99214e64074fc817e4eebb00e8d664f50"},
+    "baseline_audit": {"path":"reports/research/full_history_c1_baseline_v1/scored/INDEPENDENT_AUDIT.json","bytes":2280,"sha256":"e82aef2e47dfa2b87d355ea9416aa50817fa5f57c0932058a2a33834a2324189"},
+    "feature_config": {"path":"reports/research/full_history_feature_mechanisms_v1/config.json","bytes":3317,"sha256":"79c0f8c688db8086d97d4a8018b10ba368c5058bd91363f84c5d489a00515e3f"},
+    "b_folds": {"path":"reports/research/full_history_feature_mechanisms_v1/scored/B/folds.json","bytes":5625,"sha256":"e3ba376ecdf1ea6fc2fda33615511d61c257c917e942af6ef15deaeabed968ee"},
+    "b_metrics": {"path":"reports/research/full_history_feature_mechanisms_v1/scored/B/metrics.json","bytes":32983,"sha256":"32c4e5bdc807b06aab13e3c13cdc5c21222d45f56c53d04475761aa123fa3572"},
+    "b_manifest": {"path":"reports/research/full_history_feature_mechanisms_v1/scored/B/manifest.json","bytes":1928,"sha256":"651e0e373e65d4099634de878d20b318e731b57960b34b21a82ae650ba823e18"},
+    "feature_audit": {"path":"reports/research/full_history_feature_mechanisms_v1/scored/INDEPENDENT_AUDIT.json","bytes":8064,"sha256":"b661e05d6297567838e3ed96ace971b7ca69e9122c5a5cab51ca247f1b8cfcf5"},
+    "b_sidecar_manifest": {"path":"reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json","bytes":3340,"sha256":"22a2a90c45738f6bfbe978b853e1c0a9231c5fff0eb63c704c6bff045f91ad62"},
+    "b_sidecar": {"path":"reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz","bytes":10335159,"sha256":"4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"},
+    "v5_trainer": {"path":"scripts/research/train_intraday_probability_model_v5_operator_residual.py","bytes":27552,"sha256":"d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184"},
+    "baseline_evaluator": {"path":"scripts/research/evaluate_full_history_c1_baseline_v1.py","bytes":28099,"sha256":"5b9b1246d09265ca5723e9b2e84e70bc8e8616f44928ffccb9e9a744f3af3263"},
+    "feature_scorer": {"path":"scripts/research/score_full_history_feature_family_v1.py","bytes":17107,"sha256":"c322c29d7e81836ed4566dfd58a0caf176081f3fa6d0143cc7aaacc73e78b98c"}
+  },
+  "freeze_policy": {
+    "hyperparameters": "per station, take alpha and logistic scale from the chronologically last retrospective fold; those values were selected only on that fold's calibration dates",
+    "coefficient_refit": "after hyperparameters are fixed, fit one station-specific date-weighted ridge coefficient vector on every exposed eligible historical row through the training cutoff",
+    "baseline_feature_count": 25,
+    "b_feature_count": 29,
+    "residual_clip_degf": 8.0,
+    "threshold_grid_degf": [40,110,1],
+    "missingness": "frozen all-history training medians per feature; then frozen date-weighted means/scales; no prospective updates"
+  },
+  "prospective_confirmation": {
+    "target_complete_calendar_dates": 75,
+    "maximum_elapsed_calendar_dates": 90,
+    "station_count_required": 8,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20260920,
+    "overall": {"candidate_minus_parent_crps_below_zero": true,"pooled_95pct_ci_upper_below_zero": true},
+    "station_guardrail": {"maximum_point_crps_degradation_degf":0.02,"no_station_95pct_ci_entirely_above_zero":true},
+    "tail_guardrail": {"maximum_p95_absolute_error_degradation_degf":0.25,"maximum_ge5f_error_rate_degradation":0.01,"maximum_p99_crps_degradation_degf":0.25}
+  },
+  "outputs": {
+    "root":"reports/research/full_history_c1_b_shadow_v1",
+    "frozen_model":"reports/research/full_history_c1_b_shadow_v1/FROZEN_MODEL.json",
+    "freeze_manifest":"reports/research/full_history_c1_b_shadow_v1/FREEZE_MANIFEST.json",
+    "input_schema":"reports/research/full_history_c1_b_shadow_v1/SHADOW_INPUT_SCHEMA.json",
+    "ledger":"reports/research/full_history_c1_b_shadow_v1/shadow/LEDGER.jsonl",
+    "shadow_batches":"reports/research/full_history_c1_b_shadow_v1/shadow/batches",
+    "shadow_inbox":"reports/research/full_history_c1_b_shadow_v1/shadow/inbox"
+  }
+}

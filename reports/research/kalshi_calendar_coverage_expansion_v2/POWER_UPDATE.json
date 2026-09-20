@@ -1,0 +1,66 @@
+{
+  "baseline_descriptive_clustering_only": {
+    "design_effect": 1.09016783734,
+    "effective_station_dates": 2851.85445169,
+    "icc": 0.005606609633,
+    "used_for_inferential_mde": false
+  },
+  "calendar_date_delta_vs_frozen_baseline": 71,
+  "central": {
+    "absolute_rps_mde": 0.006465462170845492,
+    "relative_rps_mde": 0.10366677785851945,
+    "relative_rps_mde_percent": 10.366677785851945,
+    "sd_multiplier": 1.0
+  },
+  "effective_calendar_date_sample_size": 253,
+  "frozen_baseline_182_dates": {
+    "absolute_rps_mde": 0.007622968788689353,
+    "relative_rps_mde": 0.12222615973269936,
+    "relative_rps_mde_percent": 12.222615973269937,
+    "sd_multiplier": 1.0
+  },
+  "inference_unit": "calendar_date",
+  "input": {
+    "missingness_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\MISSINGNESS_AND_CONFLICTS.json",
+    "missingness_sha256": "642a0133042472ba2cdd60f777965cb668e90c8f896e15a3b9c5b93383d01ae7",
+    "validated_coverage_csv_sha256": "9f0fe3cc7a353c7e7b19d34445d79472df76d778db12b5e76ee0284eed419cdf",
+    "validated_expanded_source_manifest_sha256": "64e46f214736d1eb4ec9a3d92f27104d1ed71ef0040486fa481dc3e6663efffe",
+    "validated_normalized_dataset_manifest_sha256": "e144eb7860e47fb4ab2fa05d7d3612953b28706b315634fcfca92d9c1d00ad5a",
+    "validation_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\EXPANDED_ARCHIVE_VALIDATION.json",
+    "validation_sha256": "59670fe2cb11f084c3eeafd367f4ca877dda984472cf014889a9a5beac3fcf63",
+    "validation_verdict": "PASS"
+  },
+  "interpretation": "Planning-only paired calendar-date sensitivity. The paired-loss SD is frozen from the prior no-fit feasibility audit; the expanded market calendar changes only inferential N.",
+  "planning_parameters": {
+    "alpha_two_sided": 0.05,
+    "candidate_model_refit": false,
+    "formula": "MDE = z * frozen_daily_paired_loss_sd * sd_multiplier / sqrt(calendar_dates)",
+    "frozen_daily_paired_loss_sd": 0.036707600652670966,
+    "reference_market_rps": 0.062367735396091056,
+    "target_power": 0.8,
+    "z_alpha_plus_power": 2.801585218112968
+  },
+  "schema_version": 1,
+  "sensitivity": [
+    {
+      "absolute_rps_mde": 0.003232731085422746,
+      "relative_rps_mde": 0.051833388929259726,
+      "relative_rps_mde_percent": 5.183338892925972,
+      "sd_multiplier": 0.5
+    },
+    {
+      "absolute_rps_mde": 0.006465462170845492,
+      "relative_rps_mde": 0.10366677785851945,
+      "relative_rps_mde_percent": 10.366677785851945,
+      "sd_multiplier": 1.0
+    },
+    {
+      "absolute_rps_mde": 0.009698193256268238,
+      "relative_rps_mde": 0.15550016678777917,
+      "relative_rps_mde_percent": 15.550016678777917,
+      "sd_multiplier": 1.5
+    }
+  ],
+  "settlement_evaluable_station_dates": 4475,
+  "station_date_delta_vs_frozen_baseline": 1349
+}

@@ -1,0 +1,482 @@
+{
+  "audit_id": "full_history_c1_vs_expanded_kalshi_v2_independent_audit",
+  "audited_paired_scores_sha256": "6de7a03bc20e0b629f45b8a4696b1f29d58745e4c8c440c0a64e2b52e61e3dd4",
+  "checks": {
+    "age0_bootstrap": {
+      "pass": true
+    },
+    "age0_c1_brier": {
+      "pass": true
+    },
+    "age0_c1_log_loss": {
+      "pass": true
+    },
+    "age0_c1_rps": {
+      "pass": true
+    },
+    "age0_c1_winning_probability": {
+      "pass": true
+    },
+    "age0_market_brier": {
+      "pass": true
+    },
+    "age0_market_log_loss": {
+      "pass": true
+    },
+    "age0_market_rps": {
+      "pass": true
+    },
+    "age0_market_winning_probability": {
+      "pass": true
+    },
+    "age0_n": {
+      "pass": true
+    },
+    "age0_station_dates": {
+      "pass": true
+    },
+    "age10_bootstrap": {
+      "pass": true
+    },
+    "age10_c1_brier": {
+      "pass": true
+    },
+    "age10_c1_log_loss": {
+      "pass": true
+    },
+    "age10_c1_rps": {
+      "pass": true
+    },
+    "age10_c1_winning_probability": {
+      "pass": true
+    },
+    "age10_market_brier": {
+      "pass": true
+    },
+    "age10_market_log_loss": {
+      "pass": true
+    },
+    "age10_market_rps": {
+      "pass": true
+    },
+    "age10_market_winning_probability": {
+      "pass": true
+    },
+    "age10_n": {
+      "pass": true
+    },
+    "age10_station_dates": {
+      "pass": true
+    },
+    "age15_bootstrap": {
+      "pass": true
+    },
+    "age15_c1_brier": {
+      "pass": true
+    },
+    "age15_c1_log_loss": {
+      "pass": true
+    },
+    "age15_c1_rps": {
+      "pass": true
+    },
+    "age15_c1_winning_probability": {
+      "pass": true
+    },
+    "age15_market_brier": {
+      "pass": true
+    },
+    "age15_market_log_loss": {
+      "pass": true
+    },
+    "age15_market_rps": {
+      "pass": true
+    },
+    "age15_market_winning_probability": {
+      "pass": true
+    },
+    "age15_n": {
+      "pass": true
+    },
+    "age15_station_dates": {
+      "pass": true
+    },
+    "age30_bootstrap": {
+      "pass": true
+    },
+    "age30_c1_brier": {
+      "pass": true
+    },
+    "age30_c1_log_loss": {
+      "pass": true
+    },
+    "age30_c1_rps": {
+      "pass": true
+    },
+    "age30_c1_winning_probability": {
+      "pass": true
+    },
+    "age30_market_brier": {
+      "pass": true
+    },
+    "age30_market_log_loss": {
+      "pass": true
+    },
+    "age30_market_rps": {
+      "pass": true
+    },
+    "age30_market_winning_probability": {
+      "pass": true
+    },
+    "age30_n": {
+      "pass": true
+    },
+    "age30_station_dates": {
+      "pass": true
+    },
+    "age5_bootstrap": {
+      "pass": true
+    },
+    "age5_c1_brier": {
+      "pass": true
+    },
+    "age5_c1_log_loss": {
+      "pass": true
+    },
+    "age5_c1_rps": {
+      "pass": true
+    },
+    "age5_c1_winning_probability": {
+      "pass": true
+    },
+    "age5_market_brier": {
+      "pass": true
+    },
+    "age5_market_log_loss": {
+      "pass": true
+    },
+    "age5_market_rps": {
+      "pass": true
+    },
+    "age5_market_winning_probability": {
+      "pass": true
+    },
+    "age5_n": {
+      "pass": true
+    },
+    "age5_station_dates": {
+      "pass": true
+    },
+    "age60_bootstrap": {
+      "pass": true
+    },
+    "age60_c1_brier": {
+      "pass": true
+    },
+    "age60_c1_log_loss": {
+      "pass": true
+    },
+    "age60_c1_rps": {
+      "pass": true
+    },
+    "age60_c1_winning_probability": {
+      "pass": true
+    },
+    "age60_market_brier": {
+      "pass": true
+    },
+    "age60_market_log_loss": {
+      "pass": true
+    },
+    "age60_market_rps": {
+      "pass": true
+    },
+    "age60_market_winning_probability": {
+      "pass": true
+    },
+    "age60_n": {
+      "pass": true
+    },
+    "age60_station_dates": {
+      "pass": true
+    },
+    "all_age_gate_counts": {
+      "detail": {
+        "0": 9890,
+        "10": 26644,
+        "15": 30127,
+        "30": 35515,
+        "5": 21320,
+        "60": 39769
+      },
+      "pass": true
+    },
+    "all_station_parquet_hashes_bound": {
+      "pass": true
+    },
+    "all_stations": {
+      "pass": true
+    },
+    "coverage_hash": {
+      "pass": true
+    },
+    "finite_actual_temp": {
+      "pass": true
+    },
+    "finite_age": {
+      "pass": true
+    },
+    "finite_c1_brier": {
+      "pass": true
+    },
+    "finite_c1_log_loss": {
+      "pass": true
+    },
+    "finite_c1_minus_market_rps": {
+      "pass": true
+    },
+    "finite_c1_rps": {
+      "pass": true
+    },
+    "finite_c1_winning_probability": {
+      "pass": true
+    },
+    "finite_market_brier": {
+      "pass": true
+    },
+    "finite_market_log_loss": {
+      "pass": true
+    },
+    "finite_market_rps": {
+      "pass": true
+    },
+    "finite_market_winning_probability": {
+      "pass": true
+    },
+    "input_bracket_mapper_hash": {
+      "pass": true
+    },
+    "input_decision_detail_hash": {
+      "pass": true
+    },
+    "input_final_independent_audit_hash": {
+      "pass": true
+    },
+    "input_manifest_hash": {
+      "pass": true
+    },
+    "input_normalized_manifest_hash": {
+      "pass": true
+    },
+    "input_source_manifest_hash": {
+      "pass": true
+    },
+    "input_weather_manifest_hash": {
+      "pass": true
+    },
+    "input_weather_predictions_hash": {
+      "pass": true
+    },
+    "integer_actual_temp": {
+      "pass": true
+    },
+    "max_age_60": {
+      "pass": true
+    },
+    "metrics_hash": {
+      "pass": true
+    },
+    "no_b": {
+      "pass": true
+    },
+    "no_duplicate_keys": {
+      "pass": true
+    },
+    "no_future_quote_age": {
+      "pass": true
+    },
+    "no_market_weather_fit": {
+      "pass": true
+    },
+    "paired_scores_bytes": {
+      "pass": true
+    },
+    "paired_scores_hash": {
+      "pass": true
+    },
+    "primary_declared": {
+      "pass": true
+    },
+    "recompute_c1_brier": {
+      "pass": true
+    },
+    "recompute_c1_log_loss": {
+      "pass": true
+    },
+    "recompute_c1_minus_market_rps": {
+      "pass": true
+    },
+    "recompute_c1_rps": {
+      "pass": true
+    },
+    "recompute_c1_winning_probability": {
+      "pass": true
+    },
+    "recompute_market_brier": {
+      "pass": true
+    },
+    "recompute_market_log_loss": {
+      "pass": true
+    },
+    "recompute_market_rps": {
+      "pass": true
+    },
+    "recompute_market_winning_probability": {
+      "pass": true
+    },
+    "row_count_60m": {
+      "pass": true
+    },
+    "selected_epochs_not_future": {
+      "pass": true
+    },
+    "six_selected_quote_epochs": {
+      "pass": true
+    },
+    "winner_range": {
+      "pass": true
+    }
+  },
+  "independence": "does not import benchmark implementation",
+  "market_source_reopen": "not needed; selected epochs and causal ages independently validated from frozen paired artifact; source/input hashes independently reverified",
+  "overall_pass": true,
+  "recomputed": {
+    "0": {
+      "c1": {
+        "brier": 0.10214932960721126,
+        "log_loss": 1.1733891014920124,
+        "rps": 0.08356502617601987,
+        "winning_probability": 0.387733396048063
+      },
+      "ci95": [
+        0.022410682470685096,
+        0.030579440953095595
+      ],
+      "diff": 0.02646420872542176,
+      "market": {
+        "brier": 0.0749517938970551,
+        "log_loss": 0.8355948693141959,
+        "rps": 0.05710081745059811,
+        "winning_probability": 0.5335605348411615
+      },
+      "n": 9890,
+      "station_dates": 727
+    },
+    "10": {
+      "c1": {
+        "brier": 0.10265396114224425,
+        "log_loss": 1.1906856899826193,
+        "rps": 0.08524000399768743,
+        "winning_probability": 0.38956892775170265
+      },
+      "ci95": [
+        0.024931146952990806,
+        0.03226256892203227
+      ],
+      "diff": 0.028563864225264232,
+      "market": {
+        "brier": 0.07349731183655402,
+        "log_loss": 0.8195636102804902,
+        "rps": 0.056676139772423195,
+        "winning_probability": 0.5415948701969996
+      },
+      "n": 26644,
+      "station_dates": 813
+    },
+    "15": {
+      "c1": {
+        "brier": 0.10249232314395347,
+        "log_loss": 1.1893207810716575,
+        "rps": 0.08501578745876165,
+        "winning_probability": 0.3903294436059198
+      },
+      "ci95": [
+        0.025383246684089925,
+        0.03262502033915151
+      ],
+      "diff": 0.02897483690638697,
+      "market": {
+        "brier": 0.07257950418899961,
+        "log_loss": 0.8101766008778781,
+        "rps": 0.05604095055237468,
+        "winning_probability": 0.5476227538581993
+      },
+      "n": 30127,
+      "station_dates": 813
+    },
+    "30": {
+      "c1": {
+        "brier": 0.10162703409659316,
+        "log_loss": 1.1786907195537175,
+        "rps": 0.08381145447556566,
+        "winning_probability": 0.39338872661443225
+      },
+      "ci95": [
+        0.0256464935376425,
+        0.03274402345573738
+      ],
+      "diff": 0.029167539614948872,
+      "market": {
+        "brier": 0.07067837962867612,
+        "log_loss": 0.7901540356791357,
+        "rps": 0.05464391486061679,
+        "winning_probability": 0.5589652316360141
+      },
+      "n": 35515,
+      "station_dates": 813
+    },
+    "5": {
+      "c1": {
+        "brier": 0.10276021690723505,
+        "log_loss": 1.18629796977181,
+        "rps": 0.08514322045917755,
+        "winning_probability": 0.38837618715898453
+      },
+      "ci95": [
+        0.024379897074973282,
+        0.03157438913706864
+      ],
+      "diff": 0.027947160755270997,
+      "market": {
+        "brier": 0.07432692643348696,
+        "log_loss": 0.826133109590673,
+        "rps": 0.057196059703906545,
+        "winning_probability": 0.5369895294292493
+      },
+      "n": 21320,
+      "station_dates": 811
+    },
+    "60": {
+      "c1": {
+        "brier": 0.1007687961621047,
+        "log_loss": 1.1681191695594442,
+        "rps": 0.08266920173008631,
+        "winning_probability": 0.3963527038644351
+      },
+      "ci95": [
+        0.025748981670696846,
+        0.032765817271940854
+      ],
+      "diff": 0.02922813161092857,
+      "market": {
+        "brier": 0.06907610525246027,
+        "log_loss": 0.7732926407188496,
+        "rps": 0.05344107011915773,
+        "winning_probability": 0.5681565023174426
+      },
+      "n": 39769,
+      "station_dates": 814
+    }
+  },
+  "schema_version": 1
+}

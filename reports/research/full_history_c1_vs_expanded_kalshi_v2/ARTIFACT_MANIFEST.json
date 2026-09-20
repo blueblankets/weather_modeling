@@ -1,0 +1,10 @@
+{
+  "coverage_sha256": "e50a91353691c2922eb9e7329d2bf26a8b9f80c4a642462914d0a362bc57dbff",
+  "input_manifest_sha256": "f56c2337347eb1dbec005029bdfbd41a2ca7dfb261adb2f693529d952aad95e8",
+  "metrics_sha256": "a48fcfcfcceeaa7e0327ba54327cc6810f22fb795e881947ec030283e49b99d0",
+  "paired_scores": {
+    "bytes": 6524316,
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\full_history_c1_vs_expanded_kalshi_v2\\paired_scores.csv.gz",
+    "sha256": "6de7a03bc20e0b629f45b8a4696b1f29d58745e4c8c440c0a64e2b52e61e3dd4"
+  }
+}

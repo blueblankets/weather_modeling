@@ -1,0 +1,1207 @@
+{
+  "audit_id": "full_history_c1_vs_expanded_kalshi_v2",
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 20260911,
+    "unit": "station-date stratified by station"
+  },
+  "modes": {
+    "0": {
+      "c1": {
+        "brier": 0.10214932960721132,
+        "log_loss": 1.1733891014920124,
+        "rps": 0.08356502617601991,
+        "winning_probability": 0.387733396048063
+      },
+      "calibration": {
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 32647,
+            "mean_probability": 0.024316882719441837,
+            "observed_frequency": 0.027241458373990255,
+            "weight": 3.180262626402755
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 7253,
+            "mean_probability": 0.1467029922970952,
+            "observed_frequency": 0.1346311438347377,
+            "weight": 0.7941021167237867
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 5306,
+            "mean_probability": 0.24691461455760721,
+            "observed_frequency": 0.20731443647107092,
+            "weight": 0.5596863500900783
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 4991,
+            "mean_probability": 0.3504919724536678,
+            "observed_frequency": 0.3825269103609772,
+            "weight": 0.5909887779379451
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 4613,
+            "mean_probability": 0.44371420260039796,
+            "observed_frequency": 0.4750978144347337,
+            "weight": 0.48789825526030933
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 3003,
+            "mean_probability": 0.5536390600146877,
+            "observed_frequency": 0.5286573070458023,
+            "weight": 0.28387813194353934
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 192,
+            "mean_probability": 0.6559569162514172,
+            "observed_frequency": 0.6338050258142448,
+            "weight": 0.017581273994292095
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 298,
+            "mean_probability": 0.762253383464748,
+            "observed_frequency": 0.7612601610058268,
+            "weight": 0.020274707332909866
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 286,
+            "mean_probability": 0.851822814454456,
+            "observed_frequency": 0.7489599898675262,
+            "weight": 0.02508168778149283
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 751,
+            "mean_probability": 0.9648549990694026,
+            "observed_frequency": 0.9222691046367256,
+            "weight": 0.040246072532891496
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 37082,
+            "mean_probability": 0.019266778264693085,
+            "observed_frequency": 0.01295863909495675,
+            "weight": 3.718725568775734
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 5208,
+            "mean_probability": 0.1471016508811746,
+            "observed_frequency": 0.14419472178726211,
+            "weight": 0.5257421510042197
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 4491,
+            "mean_probability": 0.24959972127692423,
+            "observed_frequency": 0.226654627845608,
+            "weight": 0.44408158797115127
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 3590,
+            "mean_probability": 0.34799063455694684,
+            "observed_frequency": 0.3453726438213291,
+            "weight": 0.3527016894647701
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 2719,
+            "mean_probability": 0.44792163603877494,
+            "observed_frequency": 0.5060888374482827,
+            "weight": 0.2847778631230084
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 1635,
+            "mean_probability": 0.5440003634504657,
+            "observed_frequency": 0.5781674178759042,
+            "weight": 0.19727006610426448
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 970,
+            "mean_probability": 0.6475631310370998,
+            "observed_frequency": 0.6819457776639566,
+            "weight": 0.13939769300206747
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 615,
+            "mean_probability": 0.7458763221674367,
+            "observed_frequency": 0.7564423057241043,
+            "weight": 0.09567159494118511
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 717,
+            "mean_probability": 0.84837219913983,
+            "observed_frequency": 0.8766500056762555,
+            "weight": 0.09809207396078878
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 2313,
+            "mean_probability": 0.9594233356324066,
+            "observed_frequency": 0.9888017814710597,
+            "weight": 0.1435397116528104
+          }
+        ]
+      },
+      "eligible_decisions": 9890,
+      "market": {
+        "brier": 0.07495179389705514,
+        "log_loss": 0.8355948693141959,
+        "rps": 0.05710081745059815,
+        "winning_probability": 0.5335605348411615
+      },
+      "paired_c1_minus_market_rps": {
+        "ci95_high": 0.030579440953095595,
+        "ci95_low": 0.022410682470685096,
+        "estimate": 0.02646420872542176,
+        "replicates": 20000,
+        "seed": 20260911
+      },
+      "station_dates": 727,
+      "stations": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ]
+    },
+    "10": {
+      "c1": {
+        "brier": 0.10265396114224429,
+        "log_loss": 1.1906856899826193,
+        "rps": 0.08524000399768748,
+        "winning_probability": 0.3895689277517027
+      },
+      "calibration": {
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 84850,
+            "mean_probability": 0.023876003517574483,
+            "observed_frequency": 0.029322511154150736,
+            "weight": 3.2041862374803545
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 20781,
+            "mean_probability": 0.14648094882696552,
+            "observed_frequency": 0.13659086629594705,
+            "weight": 0.7679483798903757
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 15865,
+            "mean_probability": 0.2465722770871721,
+            "observed_frequency": 0.21589843189452862,
+            "weight": 0.5875771060100692
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 14926,
+            "mean_probability": 0.3506847263088119,
+            "observed_frequency": 0.36806912707591816,
+            "weight": 0.5552866475706052
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 13279,
+            "mean_probability": 0.4443681268053761,
+            "observed_frequency": 0.4698994084587288,
+            "weight": 0.4886113587383553
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 7132,
+            "mean_probability": 0.5555782321554263,
+            "observed_frequency": 0.536935876659375,
+            "weight": 0.2787170633793421
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 487,
+            "mean_probability": 0.6567817392208062,
+            "observed_frequency": 0.5319448871650533,
+            "weight": 0.022760360322294858
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 635,
+            "mean_probability": 0.7600888192706008,
+            "observed_frequency": 0.7327233716204269,
+            "weight": 0.021692174908903083
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 654,
+            "mean_probability": 0.8525925611366758,
+            "observed_frequency": 0.7675943769672213,
+            "weight": 0.02536696757555761
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 1255,
+            "mean_probability": 0.9687767446244717,
+            "observed_frequency": 0.9024398519214603,
+            "weight": 0.04785370412414282
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 99240,
+            "mean_probability": 0.019689072532155693,
+            "observed_frequency": 0.012571037963107446,
+            "weight": 3.7462639634730093
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 14058,
+            "mean_probability": 0.14585566168656902,
+            "observed_frequency": 0.15253284154328794,
+            "weight": 0.5085822301421341
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 11703,
+            "mean_probability": 0.2493886550485891,
+            "observed_frequency": 0.23718380003945927,
+            "weight": 0.43095538384333687
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 9834,
+            "mean_probability": 0.3482480362457,
+            "observed_frequency": 0.3423738481658019,
+            "weight": 0.3601314622426261
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 7930,
+            "mean_probability": 0.447785363123802,
+            "observed_frequency": 0.4867185417988122,
+            "weight": 0.2928049251058245
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 5212,
+            "mean_probability": 0.546003421886764,
+            "observed_frequency": 0.5678070366090162,
+            "weight": 0.20480735126760435
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 3019,
+            "mean_probability": 0.6443878508970544,
+            "observed_frequency": 0.6657056893258201,
+            "weight": 0.12048155959519939
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 1806,
+            "mean_probability": 0.7479939965645354,
+            "observed_frequency": 0.7857597268512604,
+            "weight": 0.07443947516722631
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 1854,
+            "mean_probability": 0.8521237091270009,
+            "observed_frequency": 0.8936702374643641,
+            "weight": 0.07124805469227
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 5208,
+            "mean_probability": 0.9575129271825589,
+            "observed_frequency": 0.9913579766642208,
+            "weight": 0.19028559447076923
+          }
+        ]
+      },
+      "eligible_decisions": 26644,
+      "market": {
+        "brier": 0.07349731183655406,
+        "log_loss": 0.8195636102804902,
+        "rps": 0.05667613977242325,
+        "winning_probability": 0.5415948701969996
+      },
+      "paired_c1_minus_market_rps": {
+        "ci95_high": 0.03226256892203227,
+        "ci95_low": 0.024931146952990806,
+        "estimate": 0.028563864225264232,
+        "replicates": 20000,
+        "seed": 20260911
+      },
+      "station_dates": 813,
+      "stations": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ]
+    },
+    "15": {
+      "c1": {
+        "brier": 0.10249232314395351,
+        "log_loss": 1.1893207810716575,
+        "rps": 0.0850157874587617,
+        "winning_probability": 0.3903294436059198
+      },
+      "calibration": {
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 95888,
+            "mean_probability": 0.023830096865510606,
+            "observed_frequency": 0.029182977952807377,
+            "weight": 3.205212863239948
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 23482,
+            "mean_probability": 0.14631531073902868,
+            "observed_frequency": 0.13548023290780814,
+            "weight": 0.7674012702221247
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 17974,
+            "mean_probability": 0.24619786366288424,
+            "observed_frequency": 0.21567427861218627,
+            "weight": 0.5851755095354819
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 16928,
+            "mean_probability": 0.3506931041645244,
+            "observed_frequency": 0.36922934952649217,
+            "weight": 0.5566637658415191
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 15031,
+            "mean_probability": 0.4442326407412802,
+            "observed_frequency": 0.47211138372234374,
+            "weight": 0.48817553138811687
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 8043,
+            "mean_probability": 0.55549638122046,
+            "observed_frequency": 0.532711557982573,
+            "weight": 0.27814940231922364
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 565,
+            "mean_probability": 0.6565287240541647,
+            "observed_frequency": 0.5449013872465137,
+            "weight": 0.022974013334283665
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 719,
+            "mean_probability": 0.7583140411721242,
+            "observed_frequency": 0.7295450590721476,
+            "weight": 0.02212695289201427
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 750,
+            "mean_probability": 0.8532644437657194,
+            "observed_frequency": 0.7717521747060785,
+            "weight": 0.026066066450454756
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 1382,
+            "mean_probability": 0.9691427050641761,
+            "observed_frequency": 0.9016069434274634,
+            "weight": 0.04805462477683323
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 112887,
+            "mean_probability": 0.019383164713163887,
+            "observed_frequency": 0.012556017692801085,
+            "weight": 3.76454406066477
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 15569,
+            "mean_probability": 0.14574273112177394,
+            "observed_frequency": 0.15257402275813067,
+            "weight": 0.5022249035376666
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 12935,
+            "mean_probability": 0.249388620445577,
+            "observed_frequency": 0.23768466078942802,
+            "weight": 0.4234977211945784
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 10906,
+            "mean_probability": 0.34833511731984207,
+            "observed_frequency": 0.34369857937661574,
+            "weight": 0.35462510305930306
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 8891,
+            "mean_probability": 0.4477451859566911,
+            "observed_frequency": 0.4824575674643033,
+            "weight": 0.289378868054275
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 5868,
+            "mean_probability": 0.5460422386320425,
+            "observed_frequency": 0.5679147702261953,
+            "weight": 0.2020890125822479
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 3367,
+            "mean_probability": 0.6438163384056746,
+            "observed_frequency": 0.6686782200976907,
+            "weight": 0.11689922730596784
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 2053,
+            "mean_probability": 0.7479995748247408,
+            "observed_frequency": 0.7760629177182046,
+            "weight": 0.07317551421302221
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 2093,
+            "mean_probability": 0.852002103005145,
+            "observed_frequency": 0.8907325955373909,
+            "weight": 0.0697284196431807
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 6193,
+            "mean_probability": 0.9584558406859213,
+            "observed_frequency": 0.9915477230865828,
+            "weight": 0.20383716974498853
+          }
+        ]
+      },
+      "eligible_decisions": 30127,
+      "market": {
+        "brier": 0.07257950418899965,
+        "log_loss": 0.8101766008778781,
+        "rps": 0.05604095055237473,
+        "winning_probability": 0.5476227538581993
+      },
+      "paired_c1_minus_market_rps": {
+        "ci95_high": 0.03262502033915151,
+        "ci95_low": 0.025383246684089925,
+        "estimate": 0.02897483690638697,
+        "replicates": 20000,
+        "seed": 20260911
+      },
+      "station_dates": 813,
+      "stations": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ]
+    },
+    "30": {
+      "c1": {
+        "brier": 0.1016270340965932,
+        "log_loss": 1.1786907195537175,
+        "rps": 0.08381145447556572,
+        "winning_probability": 0.3933887266144323
+      },
+      "calibration": {
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 113260,
+            "mean_probability": 0.02366141087008206,
+            "observed_frequency": 0.02833620891492255,
+            "weight": 3.204212782537924
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 27606,
+            "mean_probability": 0.14614806173780184,
+            "observed_frequency": 0.13426702506650073,
+            "weight": 0.7675830457378352
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 21125,
+            "mean_probability": 0.2457009353734538,
+            "observed_frequency": 0.207649221900164,
+            "weight": 0.5874423152510778
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 19790,
+            "mean_probability": 0.3508918200654419,
+            "observed_frequency": 0.372462357974056,
+            "weight": 0.5566535986245916
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 17507,
+            "mean_probability": 0.4443397755395933,
+            "observed_frequency": 0.4799260561704392,
+            "weight": 0.48499872740239763
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 9626,
+            "mean_probability": 0.55566999080587,
+            "observed_frequency": 0.5401385911482218,
+            "weight": 0.27767692282692036
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 696,
+            "mean_probability": 0.6571870281983496,
+            "observed_frequency": 0.5626172254468167,
+            "weight": 0.02273512779080253
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 879,
+            "mean_probability": 0.7549124366937912,
+            "observed_frequency": 0.7239288063174337,
+            "weight": 0.023330622355113358
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 936,
+            "mean_probability": 0.8535292265245663,
+            "observed_frequency": 0.7728257318744444,
+            "weight": 0.026647433422986696
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 1665,
+            "mean_probability": 0.9697072696235594,
+            "observed_frequency": 0.8991682409638256,
+            "weight": 0.04871942405035071
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 134708,
+            "mean_probability": 0.01891076836261022,
+            "observed_frequency": 0.012321887533543501,
+            "weight": 3.800311717688663
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 17615,
+            "mean_probability": 0.14568045630413717,
+            "observed_frequency": 0.1496650370065243,
+            "weight": 0.48769769511686367
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 14559,
+            "mean_probability": 0.2495546236813206,
+            "observed_frequency": 0.24005205130891547,
+            "weight": 0.40737039809658776
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 12415,
+            "mean_probability": 0.3484175650858592,
+            "observed_frequency": 0.34583876642635425,
+            "weight": 0.3475964164068911
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 10152,
+            "mean_probability": 0.44777503249386397,
+            "observed_frequency": 0.48216160858078194,
+            "weight": 0.28225621555487546
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 6773,
+            "mean_probability": 0.5458354123166501,
+            "observed_frequency": 0.5642694670860682,
+            "weight": 0.19671803836771187
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 3915,
+            "mean_probability": 0.6438178415209996,
+            "observed_frequency": 0.6658124759326862,
+            "weight": 0.11435611214616578
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 2391,
+            "mean_probability": 0.747496498032832,
+            "observed_frequency": 0.7717096316044686,
+            "weight": 0.06941786594003062
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 2462,
+            "mean_probability": 0.8522587537154837,
+            "observed_frequency": 0.895981239206168,
+            "weight": 0.06815080514359328
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 8100,
+            "mean_probability": 0.9594532140848868,
+            "observed_frequency": 0.9919842619940166,
+            "weight": 0.22612473553861767
+          }
+        ]
+      },
+      "eligible_decisions": 35515,
+      "market": {
+        "brier": 0.07067837962867617,
+        "log_loss": 0.7901540356791357,
+        "rps": 0.054643914860616837,
+        "winning_probability": 0.5589652316360141
+      },
+      "paired_c1_minus_market_rps": {
+        "ci95_high": 0.03274402345573738,
+        "ci95_low": 0.0256464935376425,
+        "estimate": 0.029167539614948872,
+        "replicates": 20000,
+        "seed": 20260911
+      },
+      "station_dates": 813,
+      "stations": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ]
+    },
+    "5": {
+      "c1": {
+        "brier": 0.10276021690723511,
+        "log_loss": 1.18629796977181,
+        "rps": 0.0851432204591776,
+        "winning_probability": 0.3883761871589846
+      },
+      "calibration": {
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 68136,
+            "mean_probability": 0.023826220879106515,
+            "observed_frequency": 0.02902028188513191,
+            "weight": 3.194095256120697
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 16507,
+            "mean_probability": 0.14630355973389436,
+            "observed_frequency": 0.13850133695713313,
+            "weight": 0.7754815131538134
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 12640,
+            "mean_probability": 0.24717374170769202,
+            "observed_frequency": 0.21625621441574902,
+            "weight": 0.5908485955904591
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 11786,
+            "mean_probability": 0.35056740922390484,
+            "observed_frequency": 0.3683416838059968,
+            "weight": 0.5559879853956246
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 10566,
+            "mean_probability": 0.44457572784475285,
+            "observed_frequency": 0.46786215418152916,
+            "weight": 0.4874018468573054
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 5755,
+            "mean_probability": 0.5557810347083647,
+            "observed_frequency": 0.533514938797567,
+            "weight": 0.2815905551873433
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 401,
+            "mean_probability": 0.6561429526527515,
+            "observed_frequency": 0.5498286624311037,
+            "weight": 0.024522030380976
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 529,
+            "mean_probability": 0.760761291369969,
+            "observed_frequency": 0.7452662549951394,
+            "weight": 0.020717438558206
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 522,
+            "mean_probability": 0.8531877663764054,
+            "observed_frequency": 0.7621214484844551,
+            "weight": 0.023975214582057706
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 1078,
+            "mean_probability": 0.9694118184971899,
+            "observed_frequency": 0.9226268320668901,
+            "weight": 0.04537956417351763
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 79092,
+            "mean_probability": 0.019857942379889925,
+            "observed_frequency": 0.012538931844654879,
+            "weight": 3.7327266301127193
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 11456,
+            "mean_probability": 0.1459756334481128,
+            "observed_frequency": 0.14955937306699915,
+            "weight": 0.5172911275927737
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 9601,
+            "mean_probability": 0.24930168233240033,
+            "observed_frequency": 0.244295802090723,
+            "weight": 0.4358010467998175
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 7949,
+            "mean_probability": 0.3480447047678832,
+            "observed_frequency": 0.34087229234895977,
+            "weight": 0.35997602321571226
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 6303,
+            "mean_probability": 0.44834797683591265,
+            "observed_frequency": 0.48820903909967467,
+            "weight": 0.2936721848855713
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 4070,
+            "mean_probability": 0.5461909279390615,
+            "observed_frequency": 0.5702038410908489,
+            "weight": 0.20442885051858575
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 2414,
+            "mean_probability": 0.6444830728519246,
+            "observed_frequency": 0.6608670797391777,
+            "weight": 0.12596823099280627
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 1446,
+            "mean_probability": 0.7482252474161044,
+            "observed_frequency": 0.7782395689795863,
+            "weight": 0.07845910956474675
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 1475,
+            "mean_probability": 0.8519929215290446,
+            "observed_frequency": 0.8946041945725678,
+            "weight": 0.07283458605240048
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 4114,
+            "mean_probability": 0.9570537179082764,
+            "observed_frequency": 0.9911180472451966,
+            "weight": 0.1788422102648667
+          }
+        ]
+      },
+      "eligible_decisions": 21320,
+      "market": {
+        "brier": 0.074326926433487,
+        "log_loss": 0.826133109590673,
+        "rps": 0.057196059703906586,
+        "winning_probability": 0.5369895294292493
+      },
+      "paired_c1_minus_market_rps": {
+        "ci95_high": 0.03157438913706864,
+        "ci95_low": 0.024379897074973282,
+        "estimate": 0.027947160755270997,
+        "replicates": 20000,
+        "seed": 20260911
+      },
+      "station_dates": 811,
+      "stations": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ]
+    },
+    "60": {
+      "c1": {
+        "brier": 0.10076879616210474,
+        "log_loss": 1.1681191695594442,
+        "rps": 0.08266920173008635,
+        "winning_probability": 0.3963527038644351
+      },
+      "calibration": {
+        "c1": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 127300,
+            "mean_probability": 0.023590173676707762,
+            "observed_frequency": 0.027606065663865507,
+            "weight": 3.205356299405338
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 30773,
+            "mean_probability": 0.14621716008925692,
+            "observed_frequency": 0.1318164762801601,
+            "weight": 0.7674823797035608
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 23427,
+            "mean_probability": 0.24528987083678774,
+            "observed_frequency": 0.20245289864907454,
+            "weight": 0.586993398886543
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 21868,
+            "mean_probability": 0.35110066234464843,
+            "observed_frequency": 0.37551730990276183,
+            "weight": 0.557386924425983
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 19375,
+            "mean_probability": 0.4444167463033649,
+            "observed_frequency": 0.486136731745642,
+            "weight": 0.48217110398603835
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 10994,
+            "mean_probability": 0.5555637235715589,
+            "observed_frequency": 0.5474137667836739,
+            "weight": 0.27796535262149513
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 793,
+            "mean_probability": 0.6576010713216043,
+            "observed_frequency": 0.5623793880511411,
+            "weight": 0.022268968400351787
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 1025,
+            "mean_probability": 0.755145341065632,
+            "observed_frequency": 0.7395476254421354,
+            "weight": 0.02385680257409137
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 1087,
+            "mean_probability": 0.8538353567371954,
+            "observed_frequency": 0.7769303228122821,
+            "weight": 0.026808845079538
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 1972,
+            "mean_probability": 0.9700551920470135,
+            "observed_frequency": 0.8980167772121611,
+            "weight": 0.04970992491706052
+          }
+        ],
+        "market": [
+          {
+            "bin_high": 0.1,
+            "bin_low": 0.0,
+            "contract_predictions": 152348,
+            "mean_probability": 0.01854132369182522,
+            "observed_frequency": 0.01213515351621249,
+            "weight": 3.8272873049658993
+          },
+          {
+            "bin_high": 0.2,
+            "bin_low": 0.1,
+            "contract_predictions": 19025,
+            "mean_probability": 0.14568627571256826,
+            "observed_frequency": 0.1464419671041469,
+            "weight": 0.4765620928666687
+          },
+          {
+            "bin_high": 0.3,
+            "bin_low": 0.2,
+            "contract_predictions": 15727,
+            "mean_probability": 0.24960465253916111,
+            "observed_frequency": 0.24017530188653097,
+            "weight": 0.39567722724712495
+          },
+          {
+            "bin_high": 0.4,
+            "bin_low": 0.3,
+            "contract_predictions": 13484,
+            "mean_probability": 0.34861701716672855,
+            "observed_frequency": 0.34988718351840764,
+            "weight": 0.3432572635905411
+          },
+          {
+            "bin_high": 0.5,
+            "bin_low": 0.4,
+            "contract_predictions": 11047,
+            "mean_probability": 0.44771881352884685,
+            "observed_frequency": 0.4817018672860931,
+            "weight": 0.2755793379315572
+          },
+          {
+            "bin_high": 0.6,
+            "bin_low": 0.5,
+            "contract_predictions": 7445,
+            "mean_probability": 0.545793197508244,
+            "observed_frequency": 0.5624917498180849,
+            "weight": 0.19325605829704962
+          },
+          {
+            "bin_high": 0.7,
+            "bin_low": 0.6,
+            "contract_predictions": 4336,
+            "mean_probability": 0.6437267380693403,
+            "observed_frequency": 0.6647460573679939,
+            "weight": 0.1122815326167516
+          },
+          {
+            "bin_high": 0.8,
+            "bin_low": 0.7,
+            "contract_predictions": 2605,
+            "mean_probability": 0.7472795443090303,
+            "observed_frequency": 0.7724137277723901,
+            "weight": 0.06588250947968334
+          },
+          {
+            "bin_high": 0.9,
+            "bin_low": 0.8,
+            "contract_predictions": 2756,
+            "mean_probability": 0.8529243006001648,
+            "observed_frequency": 0.8985812686943802,
+            "weight": 0.06686584255839326
+          },
+          {
+            "bin_high": 1.0,
+            "bin_low": 0.9,
+            "contract_predictions": 9841,
+            "mean_probability": 0.9606607692681249,
+            "observed_frequency": 0.9926808180017831,
+            "weight": 0.24335083044633088
+          }
+        ]
+      },
+      "eligible_decisions": 39769,
+      "market": {
+        "brier": 0.06907610525246033,
+        "log_loss": 0.7732926407188496,
+        "rps": 0.053441070119157774,
+        "winning_probability": 0.5681565023174426
+      },
+      "paired_c1_minus_market_rps": {
+        "ci95_high": 0.032765817271940854,
+        "ci95_low": 0.025748981670696846,
+        "estimate": 0.02922813161092857,
+        "replicates": 20000,
+        "seed": 20260911
+      },
+      "station_dates": 814,
+      "stations": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ]
+    }
+  },
+  "primary_age_gate_minutes": 15,
+  "schema_version": 1,
+  "weighting": "mean decisions within station-date, then equal station weights"
+}

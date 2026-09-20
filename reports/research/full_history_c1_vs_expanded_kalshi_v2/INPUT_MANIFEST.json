@@ -1,0 +1,44 @@
+{
+  "audit_id": "full_history_c1_vs_expanded_kalshi_v2",
+  "b_model_used": false,
+  "bracket_mapper": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\scripts\\research\\kalshi_integer_bracket_mapping.py",
+    "sha256": "a6a1ce25b994e40ea65a397cdaa8561fe265d2dcd521e4baade48180766abf9a"
+  },
+  "decision_detail": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\kalshi_calendar_coverage_expansion_v2\\normalized\\decision_bucket_match_detail.parquet",
+    "sha256": "b3f14acf5b0b244373c77b3d40d2a629b6ad2b9a94280b89ffdfa7d44c6e4aab"
+  },
+  "final_independent_audit": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\FINAL_INDEPENDENT_AUDIT.json",
+    "sha256": "03425e7287b8ac1fcefc799ea2c4036a68e52f3b0b91d42b1b8d5fa7b9bb2144"
+  },
+  "market_used_in_weather_fit": false,
+  "normalized_manifest": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\NORMALIZED_DATASET_MANIFEST.json",
+    "sha256": "e144eb7860e47fb4ab2fa05d7d3612953b28706b315634fcfca92d9c1d00ad5a"
+  },
+  "schema_version": 1,
+  "source_manifest": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_expanded_v1\\EXPANDED_SOURCE_MANIFEST.json",
+    "sha256": "64e46f214736d1eb4ec9a3d92f27104d1ed71ef0040486fa481dc3e6663efffe"
+  },
+  "station_parquet_sha256": {
+    "KATL": "e8feed500ddabed0d15658c03e460899a0db0085ecf3d89565654fa9fafcae15",
+    "KAUS": "e3c7cd173e92de1ea5b852d3678b687bb932c04e80ace4fbb205a5795908738a",
+    "KBOS": "14caafb7131a6a72b48cdb96b5b087a650d6c36f2abd270f88a2c3775c5fd0d1",
+    "KDEN": "2717a8fa2cb83ef16c08bb4259130a9154413edc8afa724edd2ce293a6ca232b",
+    "KLAX": "668fa4297c64418d77da3fab61a78ce551f21e088273a4c8ea68562b417702d7",
+    "KMSY": "4113e053015f755d0604ddbabbbe5336a4677118f42768dc764021f4fa729141",
+    "KPHX": "f6b629df5144a04a48ece9b80d837014b57f6559900b2503804aa00ec4a05b8c",
+    "KSEA": "c690aa2fb90db5b235ae74d56ba025b73473fae8afbb08249811cf82837157ed"
+  },
+  "weather_manifest": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\full-history-causal-training-panel-v1\\reports\\research\\full_history_c1_baseline_v1\\scored\\manifest.json",
+    "sha256": "e8b07c0f9d5398e1c256045a082c93da9c1ceb346ff8a37e7267615cabba07fe"
+  },
+  "weather_predictions": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\full-history-causal-training-panel-v1\\reports\\research\\full_history_c1_baseline_v1\\scored\\predictions.csv.gz",
+    "sha256": "3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "age_gate_decisions": {
+    "0": 9890,
+    "10": 26644,
+    "15": 30127,
+    "30": 35515,
+    "5": 21320,
+    "60": 39769
+  },
+  "causal_within_60m_reselected": 39769,
+  "quote_policy": "latest two-sided close <= exact decision independently per contract; no future/synthetic/interpolated quotes",
+  "scored_within_60m": 39769,
+  "settlement_policy": "expanded-v2 only; loaded only after quote eligibility frozen",
+  "weather_date_max": "2026-06-29",
+  "weather_date_min": "2026-02-03",
+  "weather_decisions": 42657
+}

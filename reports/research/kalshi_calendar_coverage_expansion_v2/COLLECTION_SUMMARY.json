@@ -1,0 +1,329 @@
+{
+  "accepted_target_count": 4475,
+  "api_candle_rows_acquired": 4789324,
+  "api_chunk_count": 14664,
+  "end_date": "2026-09-11",
+  "expected_target_count": 4826,
+  "genuine_no_market_target_count": 347,
+  "ledger": {
+    "bytes": 1578730,
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\COLLECTION_LEDGER.csv",
+    "rows": 4826,
+    "sha256": "c45cad86d46e1057b669f4b98a5b39a91b300a261da5b27cd36094bb2f0b1b53"
+  },
+  "market_present_target_count": 4479,
+  "schema_version": 1,
+  "series": {
+    "KXHIGHAUS": {
+      "accepted_dates": 253,
+      "earliest_accepted_date": "2026-01-01",
+      "earliest_market_present_date": "2026-01-01",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 253,
+      "station": "KAUS",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 253,
+        "genuine_no_market": 1
+      }
+    },
+    "KXHIGHCHI": {
+      "accepted_dates": 253,
+      "earliest_accepted_date": "2026-01-01",
+      "earliest_market_present_date": "2026-01-01",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 253,
+      "station": "KMDW",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 253,
+        "genuine_no_market": 1
+      }
+    },
+    "KXHIGHDEN": {
+      "accepted_dates": 253,
+      "earliest_accepted_date": "2026-01-01",
+      "earliest_market_present_date": "2026-01-01",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 253,
+      "station": "KDEN",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 253,
+        "genuine_no_market": 1
+      }
+    },
+    "KXHIGHLAX": {
+      "accepted_dates": 253,
+      "earliest_accepted_date": "2026-01-01",
+      "earliest_market_present_date": "2026-01-01",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 253,
+      "station": "KLAX",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 253,
+        "genuine_no_market": 1
+      }
+    },
+    "KXHIGHMIA": {
+      "accepted_dates": 252,
+      "earliest_accepted_date": "2026-01-01",
+      "earliest_market_present_date": "2026-01-01",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 253,
+      "station": "KMIA",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 252,
+        "genuine_no_market": 1,
+        "malformed_or_conflicting_result_state": 1
+      }
+    },
+    "KXHIGHNY": {
+      "accepted_dates": 253,
+      "earliest_accepted_date": "2026-01-01",
+      "earliest_market_present_date": "2026-01-01",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 253,
+      "station": "KNYC",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 253,
+        "genuine_no_market": 1
+      }
+    },
+    "KXHIGHPHIL": {
+      "accepted_dates": 253,
+      "earliest_accepted_date": "2026-01-01",
+      "earliest_market_present_date": "2026-01-01",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 253,
+      "station": "KPHL",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 253,
+        "genuine_no_market": 1
+      }
+    },
+    "KXHIGHTATL": {
+      "accepted_dates": 219,
+      "earliest_accepted_date": "2026-02-04",
+      "earliest_market_present_date": "2026-02-04",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 219,
+      "station": "KATL",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 219,
+        "genuine_no_market": 35
+      }
+    },
+    "KXHIGHTBOS": {
+      "accepted_dates": 218,
+      "earliest_accepted_date": "2026-02-05",
+      "earliest_market_present_date": "2026-02-05",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 218,
+      "station": "KBOS",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 218,
+        "genuine_no_market": 36
+      }
+    },
+    "KXHIGHTDAL": {
+      "accepted_dates": 212,
+      "earliest_accepted_date": "2026-02-11",
+      "earliest_market_present_date": "2026-02-11",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 212,
+      "station": "KDFW",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 212,
+        "genuine_no_market": 42
+      }
+    },
+    "KXHIGHTDC": {
+      "accepted_dates": 234,
+      "earliest_accepted_date": "2026-01-14",
+      "earliest_market_present_date": "2026-01-14",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 237,
+      "station": "KDCA",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 234,
+        "genuine_no_market": 17,
+        "malformed_or_conflicting_result_state": 3
+      }
+    },
+    "KXHIGHTHOU": {
+      "accepted_dates": 212,
+      "earliest_accepted_date": "2026-02-11",
+      "earliest_market_present_date": "2026-02-11",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 212,
+      "station": "KHOU",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 212,
+        "genuine_no_market": 42
+      }
+    },
+    "KXHIGHTLV": {
+      "accepted_dates": 240,
+      "earliest_accepted_date": "2026-01-14",
+      "earliest_market_present_date": "2026-01-14",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 240,
+      "station": "KLAS",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 240,
+        "genuine_no_market": 14
+      }
+    },
+    "KXHIGHTMIN": {
+      "accepted_dates": 219,
+      "earliest_accepted_date": "2026-02-04",
+      "earliest_market_present_date": "2026-02-04",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 219,
+      "station": "KMSP",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 219,
+        "genuine_no_market": 35
+      }
+    },
+    "KXHIGHTNOLA": {
+      "accepted_dates": 240,
+      "earliest_accepted_date": "2026-01-14",
+      "earliest_market_present_date": "2026-01-14",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 240,
+      "station": "KMSY",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 240,
+        "genuine_no_market": 14
+      }
+    },
+    "KXHIGHTOKC": {
+      "accepted_dates": 212,
+      "earliest_accepted_date": "2026-02-11",
+      "earliest_market_present_date": "2026-02-11",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 212,
+      "station": "KOKC",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 212,
+        "genuine_no_market": 42
+      }
+    },
+    "KXHIGHTPHX": {
+      "accepted_dates": 219,
+      "earliest_accepted_date": "2026-02-04",
+      "earliest_market_present_date": "2026-02-04",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 219,
+      "station": "KPHX",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 219,
+        "genuine_no_market": 35
+      }
+    },
+    "KXHIGHTSEA": {
+      "accepted_dates": 240,
+      "earliest_accepted_date": "2026-01-14",
+      "earliest_market_present_date": "2026-01-14",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 240,
+      "station": "KSEA",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 240,
+        "genuine_no_market": 14
+      }
+    },
+    "KXHIGHTSFO": {
+      "accepted_dates": 240,
+      "earliest_accepted_date": "2026-01-14",
+      "earliest_market_present_date": "2026-01-14",
+      "latest_accepted_date": "2026-09-11",
+      "latest_market_present_date": "2026-09-11",
+      "market_present_dates": 240,
+      "station": "KSFO",
+      "targets": 254,
+      "terminal_status_counts": {
+        "accepted": 240,
+        "genuine_no_market": 14
+      }
+    }
+  },
+  "source_collection_manifest": {
+    "collector_sha256": "7f948c15f3d2da90b84d4eee32b24e0c519ba4507b653d36c744bab7982bd27e",
+    "historical_cutoff": {
+      "date": "2026-07-14",
+      "payload": {
+        "market_positions_last_updated_ts": "2026-07-14T00:00:00Z",
+        "market_settled_ts": "2026-07-14T00:00:00Z",
+        "orders_updated_ts": "2026-07-14T00:00:00Z",
+        "trades_created_ts": "2026-07-14T00:00:00Z"
+      },
+      "raw_response_path": "..\\..\\data\\external\\kalshi_weather_calendar_backfill_v1\\raw\\sha256\\f0cb115e7a379ef411ec380d844a93bed8eeb73ad168233df31720e8242884b4.json",
+      "raw_response_sha256": "f0cb115e7a379ef411ec380d844a93bed8eeb73ad168233df31720e8242884b4"
+    },
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\COLLECTION_MANIFEST.json",
+    "sha256": "80d82f0b41ed9bc2efd08ac0843a15e00303c7e6173fc614fa24d05ecf49c2e1",
+    "terminal_ledger_integrity": {
+      "end_date": "2026-09-11",
+      "expected_target_count": 4826,
+      "manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\COLLECTION_MANIFEST.json",
+      "manifest_sha256": "80d82f0b41ed9bc2efd08ac0843a15e00303c7e6173fc614fa24d05ecf49c2e1",
+      "start_date": "2026-01-01",
+      "terminal_ledger_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\terminal_ledger.jsonl",
+      "terminal_ledger_sha256": "ae3fee50626a4fb094da892e7ee20ce1d43f4fbe4c96007ff93bf7b5feb41aee",
+      "terminal_rows": 4826,
+      "terminal_status_counts": {
+        "accepted": 4475,
+        "genuine_no_market": 347,
+        "malformed_or_conflicting_result_state": 4
+      },
+      "verified": true
+    }
+  },
+  "start_date": "2026-01-01",
+  "terminal_conflict_or_failure_counts": {
+    "malformed_or_conflicting_result_state": 4
+  },
+  "terminal_status_counts": {
+    "accepted": 4475,
+    "genuine_no_market": 347,
+    "malformed_or_conflicting_result_state": 4
+  },
+  "terminal_target_count": 4826,
+  "unexamined_or_retryable_count": 0
+}

@@ -1,0 +1,66 @@
+{
+  "causal_decision_bucket_totals": {
+    "causal_6c_age_le_0m_buckets": 95954,
+    "causal_6c_age_le_10m_buckets": 224439,
+    "causal_6c_age_le_15m_buckets": 254451,
+    "causal_6c_age_le_1m_buckets": 122772,
+    "causal_6c_age_le_2m_buckets": 141064,
+    "causal_6c_age_le_30m_buckets": 303422,
+    "causal_6c_age_le_5m_buckets": 182336,
+    "causal_6c_age_le_60m_buckets": 350312
+  },
+  "decision_surface": {
+    "legacy_05_19_causal_decision_bucket_totals": {
+      "causal_6c_age_le_0m_buckets": 60863,
+      "causal_6c_age_le_10m_buckets": 156303,
+      "causal_6c_age_le_15m_buckets": 176141,
+      "causal_6c_age_le_1m_buckets": 81090,
+      "causal_6c_age_le_2m_buckets": 95293,
+      "causal_6c_age_le_30m_buckets": 207161,
+      "causal_6c_age_le_5m_buckets": 126203,
+      "causal_6c_age_le_60m_buckets": 233139
+    },
+    "legacy_comparison": "57 quarter-hour buckets from 05:00 through 19:00 local, retained only to reproduce prior feasibility accounting",
+    "primary": "all 96 quarter-hour buckets from 00:00 through 23:45 local event date; diagnostic coverage grid only, not a production decision-time assumption"
+  },
+  "definition_conflicts": [],
+  "exact_duplicate_rows": 254466,
+  "forward_diagnostic": {
+    "delay_le_10m_buckets": 224414,
+    "delay_le_1m_buckets": 101841,
+    "delay_le_2m_buckets": 131404,
+    "delay_le_5m_buckets": 180490,
+    "delay_strata_csv": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\FORWARD_DELAY_STRATA.csv",
+    "exact_delay_artifact": {
+      "bytes": 1212751,
+      "contains_exact_forward_delay": true,
+      "forward_policy": "first strictly later two-sided candle independently per contract; exact maximum six-contract delay retained per decision bucket",
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\kalshi_calendar_coverage_expansion_v2\\normalized\\decision_bucket_match_detail.parquet",
+      "rows": 429984,
+      "sha256": "b3f14acf5b0b244373c77b3d40d2a629b6ad2b9a94280b89ffdfa7d44c6e4aab"
+    },
+    "policy": "first strictly later two-sided candle independently per contract; never used as causal state",
+    "six_contract_available_buckets": 407327
+  },
+  "raw_rows": 19632941,
+  "record_conflicts": [],
+  "rows_without_two_sided_close_quote": 0,
+  "schema_version": 1,
+  "settlement_evaluable": {
+    "calendar_dates": 253,
+    "causal_decision_bucket_totals": {
+      "causal_6c_age_le_0m_buckets": 95725,
+      "causal_6c_age_le_10m_buckets": 224097,
+      "causal_6c_age_le_15m_buckets": 254098,
+      "causal_6c_age_le_1m_buckets": 122511,
+      "causal_6c_age_le_2m_buckets": 140776,
+      "causal_6c_age_le_30m_buckets": 303055,
+      "causal_6c_age_le_5m_buckets": 182011,
+      "causal_6c_age_le_60m_buckets": 349936
+    },
+    "decision_buckets": 429600,
+    "station_dates": 4475
+  },
+  "six_contract_incomplete_station_dates": 0,
+  "station_dates": 4479
+}

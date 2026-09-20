@@ -1,0 +1,245 @@
+{
+  "accepted_target_accounting": {
+    "accepted_targets": 4475,
+    "accepted_targets_accounted_for_in_coverage": 4475,
+    "coverage_station_dates": 4479,
+    "genuine_no_market_targets": 347,
+    "genuine_no_market_targets_absent_from_coverage": 347,
+    "malformed_market_present_targets": 4
+  },
+  "collection_terminal_ledger_integrity": {
+    "end_date": "2026-09-11",
+    "expected_target_count": 4826,
+    "manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\COLLECTION_MANIFEST.json",
+    "manifest_sha256": "80d82f0b41ed9bc2efd08ac0843a15e00303c7e6173fc614fa24d05ecf49c2e1",
+    "start_date": "2026-01-01",
+    "terminal_ledger_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\terminal_ledger.jsonl",
+    "terminal_ledger_sha256": "ae3fee50626a4fb094da892e7ee20ce1d43f4fbe4c96007ff93bf7b5feb41aee",
+    "terminal_rows": 4826,
+    "terminal_status_counts": {
+      "accepted": 4475,
+      "genuine_no_market": 347,
+      "malformed_or_conflicting_result_state": 4
+    },
+    "verified": true
+  },
+  "inputs": {
+    "coverage_csv": {
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\COVERAGE_BY_STATION_DATE.csv",
+      "sha256": "9f0fe3cc7a353c7e7b19d34445d79472df76d778db12b5e76ee0284eed419cdf"
+    },
+    "expanded_source_manifest": {
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_expanded_v1\\EXPANDED_SOURCE_MANIFEST.json",
+      "sha256": "64e46f214736d1eb4ec9a3d92f27104d1ed71ef0040486fa481dc3e6663efffe"
+    },
+    "missingness": {
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\MISSINGNESS_AND_CONFLICTS.json",
+      "sha256": "642a0133042472ba2cdd60f777965cb668e90c8f896e15a3b9c5b93383d01ae7"
+    },
+    "new_normalized_manifest": {
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\NORMALIZED_DATASET_MANIFEST.json",
+      "sha256": "e144eb7860e47fb4ab2fa05d7d3612953b28706b315634fcfca92d9c1d00ad5a"
+    },
+    "old_coverage_csv": {
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v1\\COVERAGE_BY_STATION_DATE.csv",
+      "sha256": "d8b18bce5ccfdec629f0f46a0baaee3ec7b598a6f2ffc163663b029c8812fc27"
+    },
+    "old_normalized_manifest": {
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v1\\NORMALIZED_DATASET_MANIFEST.json",
+      "sha256": "650f70168372c5a20c4470b91134ea627cd038d35c23464632984f579556d9db"
+    }
+  },
+  "jan1_jul3_overlap": {
+    "all_differences_evidence_backed": true,
+    "changed_column_cell_counts": {
+      "actual_temp": 54442,
+      "result": 81361
+    },
+    "difference_groups": 336,
+    "difference_register": {
+      "bytes": 2907,
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\OVERLAP_DIFFERENCE_REGISTER.csv.gz",
+      "sha256": "f471d69437710652f11033844b6a78e581c78e39ee9121892c5e689377c81859"
+    },
+    "differing_cells": 135803,
+    "differing_rows": 81361,
+    "exact_semantic_equality": false,
+    "excluded_from_comparison": [
+      "source_sha256",
+      "source_acquisition_location"
+    ],
+    "new_overlap_station_date_register": {
+      "bytes": 1197,
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\OVERLAP_NEW_STATION_DATES.csv",
+      "sha256": "ad7eb14d27b67d7e2adb75c777a9caf062d18ca42b66d47538d9cfc9456e9f90"
+    },
+    "newly_recovered_overlap_rows": 46327,
+    "newly_recovered_overlap_station_dates": 12,
+    "note": "Rows are normalized semantic columns only; provenance columns necessarily differ because the active source archive changed.",
+    "overlap_end": "2026-07-03",
+    "semantic_columns_compared": [
+      "city",
+      "nws_station",
+      "series_ticker",
+      "event_date",
+      "event_ticker",
+      "bracket_ticker",
+      "strike_type",
+      "floor_strike",
+      "cap_strike",
+      "candle_ts_utc",
+      "end_period_ts",
+      "yes_bid_open",
+      "yes_bid_high",
+      "yes_bid_low",
+      "yes_bid_close",
+      "yes_ask_open",
+      "yes_ask_high",
+      "yes_ask_low",
+      "yes_ask_close",
+      "midpoint",
+      "trade_open",
+      "trade_high",
+      "trade_low",
+      "trade_close",
+      "trade_volume",
+      "actual_temp",
+      "result"
+    ],
+    "semantic_rows_compared": 14847431
+  },
+  "legacy_prefix_compatibility": {
+    "duplicate_market_mappings": 0,
+    "incorrect_six_contract_ladders": 0,
+    "indexed_2026_event_entries_checked": 4612,
+    "legacy_alias_event_entries_before_2026": 3389,
+    "market_present_station_dates": 4479,
+    "mixed_2026_ticker_generations": 0,
+    "station_date_collisions": 0,
+    "unique_2026_market_tickers": 26874,
+    "unique_2026_station_date_mappings": 4479
+  },
+  "previously_excluded_30": {
+    "accepted_from_previously_unresolved": 26,
+    "new_terminal_status_counts": {
+      "accepted": 26,
+      "malformed_or_conflicting_result_state": 4
+    },
+    "register": {
+      "bytes": 2495,
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\PRIOR_EXCLUDED_30_STATUS.csv",
+      "sha256": "7658f81799a9c4956ced79aa17d57a8f826eeb5415bd8ba15a2dcb48db36477d"
+    },
+    "rows": 30,
+    "still_malformed_nonbinary": 4
+  },
+  "raw_row_accounting": {
+    "accounting_equation": "14847431 + 4785510 = 19632941; raw API 4789324 = unique 4785510 + exact duplicate 3814",
+    "acquired_api_rows": 4789324,
+    "conflicting_duplicate_rows": 0,
+    "events_with_pagination_duplicates": 1049,
+    "exact_pagination_duplicate_rows": 3814,
+    "expanded_rows": 19632941,
+    "legacy_rows": 14847431,
+    "normalized_rows": 19632941,
+    "per_series_exact_duplicates": {
+      "KXHIGHAUS": 240,
+      "KXHIGHCHI": 228,
+      "KXHIGHDEN": 176,
+      "KXHIGHLAX": 173,
+      "KXHIGHMIA": 214,
+      "KXHIGHNY": 245,
+      "KXHIGHPHIL": 206,
+      "KXHIGHTATL": 219,
+      "KXHIGHTBOS": 181,
+      "KXHIGHTDAL": 201,
+      "KXHIGHTDC": 187,
+      "KXHIGHTHOU": 189,
+      "KXHIGHTLV": 189,
+      "KXHIGHTMIN": 175,
+      "KXHIGHTNOLA": 153,
+      "KXHIGHTOKC": 191,
+      "KXHIGHTPHX": 211,
+      "KXHIGHTSEA": 229,
+      "KXHIGHTSFO": 207
+    },
+    "per_series_raw": {
+      "KXHIGHAUS": 265579,
+      "KXHIGHCHI": 295282,
+      "KXHIGHDEN": 243386,
+      "KXHIGHLAX": 301112,
+      "KXHIGHMIA": 267661,
+      "KXHIGHNY": 283848,
+      "KXHIGHPHIL": 240127,
+      "KXHIGHTATL": 250935,
+      "KXHIGHTBOS": 226381,
+      "KXHIGHTDAL": 248601,
+      "KXHIGHTDC": 232622,
+      "KXHIGHTHOU": 246636,
+      "KXHIGHTLV": 222452,
+      "KXHIGHTMIN": 232560,
+      "KXHIGHTNOLA": 204752,
+      "KXHIGHTOKC": 224280,
+      "KXHIGHTPHX": 261412,
+      "KXHIGHTSEA": 274144,
+      "KXHIGHTSFO": 267554
+    },
+    "per_series_unique": {
+      "KXHIGHAUS": 265339,
+      "KXHIGHCHI": 295054,
+      "KXHIGHDEN": 243210,
+      "KXHIGHLAX": 300939,
+      "KXHIGHMIA": 267447,
+      "KXHIGHNY": 283603,
+      "KXHIGHPHIL": 239921,
+      "KXHIGHTATL": 250716,
+      "KXHIGHTBOS": 226200,
+      "KXHIGHTDAL": 248400,
+      "KXHIGHTDC": 232435,
+      "KXHIGHTHOU": 246447,
+      "KXHIGHTLV": 222263,
+      "KXHIGHTMIN": 232385,
+      "KXHIGHTNOLA": 204599,
+      "KXHIGHTOKC": 224089,
+      "KXHIGHTPHX": 261201,
+      "KXHIGHTSEA": 273915,
+      "KXHIGHTSFO": 267347
+    },
+    "unique_materialized_api_rows": 4785510
+  },
+  "schema_version": 1,
+  "settlement_mapping": {
+    "accepted_terminals_verified": 4475,
+    "expiration_bracket_contract_checks": 26382,
+    "genuine_no_market_absent_from_coverage": true,
+    "malformed_nonbinary_terminals_verified_non_evaluable": 4
+  },
+  "timestamp_and_causal_semantics": {
+    "all_api_only_candles_map_to_declared_station_local_event_date": true,
+    "all_end_period_ts_minute_aligned": true,
+    "api_only_local_date_mismatch_rows": 0,
+    "api_only_rows": 4785510,
+    "candle_ts_utc_equals_end_period_ts": true,
+    "causal_evaluable_decision_buckets": 429600,
+    "future_quotes_used": 0,
+    "independent_causal_totals": {
+      "causal_6c_age_le_0m_buckets": 95725,
+      "causal_6c_age_le_10m_buckets": 224097,
+      "causal_6c_age_le_15m_buckets": 254098,
+      "causal_6c_age_le_1m_buckets": 122511,
+      "causal_6c_age_le_2m_buckets": 140776,
+      "causal_6c_age_le_30m_buckets": 303055,
+      "causal_6c_age_le_5m_buckets": 182011,
+      "causal_6c_age_le_60m_buckets": 349936
+    },
+    "legacy_local_date_mismatch_rows": 123159,
+    "legacy_local_date_offsets_event_minus_candle_days": {
+      "-1": 116997,
+      "1": 6162
+    },
+    "legacy_local_date_semantics": "Preserved legacy market rows may contain adjacent-day trading candles around the settlement date; this is retained source history, not reassigned to another event date.",
+    "legacy_rows": 14847431,
+    "rows_checked": 19632941
+  },
+  "verdict": "PASS"
+}

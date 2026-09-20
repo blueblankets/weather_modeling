@@ -1,0 +1,230 @@
+{
+  "collection": {
+    "expected_targets": 4826,
+    "missing_or_unexamined": [],
+    "terminal_status_counts": {
+      "accepted": 4475,
+      "genuine_no_market": 347,
+      "malformed_or_conflicting_result_state": 4
+    },
+    "terminal_targets": 4826
+  },
+  "errors": [],
+  "expanded_coverage": {
+    "all_raw_station_dates_six_contract_complete": true,
+    "by_station": {
+      "KATL": {
+        "evaluable_first": "2026-02-04",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 219,
+        "raw_first": "2026-02-04",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 219
+      },
+      "KAUS": {
+        "evaluable_first": "2026-01-01",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 253,
+        "raw_first": "2026-01-01",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 253
+      },
+      "KBOS": {
+        "evaluable_first": "2026-02-05",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 218,
+        "raw_first": "2026-02-05",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 218
+      },
+      "KDCA": {
+        "evaluable_first": "2026-01-14",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 234,
+        "raw_first": "2026-01-14",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 237
+      },
+      "KDEN": {
+        "evaluable_first": "2026-01-01",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 253,
+        "raw_first": "2026-01-01",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 253
+      },
+      "KDFW": {
+        "evaluable_first": "2026-02-11",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 212,
+        "raw_first": "2026-02-11",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 212
+      },
+      "KHOU": {
+        "evaluable_first": "2026-02-11",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 212,
+        "raw_first": "2026-02-11",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 212
+      },
+      "KLAS": {
+        "evaluable_first": "2026-01-14",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 240,
+        "raw_first": "2026-01-14",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 240
+      },
+      "KLAX": {
+        "evaluable_first": "2026-01-01",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 253,
+        "raw_first": "2026-01-01",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 253
+      },
+      "KMDW": {
+        "evaluable_first": "2026-01-01",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 253,
+        "raw_first": "2026-01-01",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 253
+      },
+      "KMIA": {
+        "evaluable_first": "2026-01-01",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 252,
+        "raw_first": "2026-01-01",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 253
+      },
+      "KMSP": {
+        "evaluable_first": "2026-02-04",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 219,
+        "raw_first": "2026-02-04",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 219
+      },
+      "KMSY": {
+        "evaluable_first": "2026-01-14",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 240,
+        "raw_first": "2026-01-14",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 240
+      },
+      "KNYC": {
+        "evaluable_first": "2026-01-01",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 253,
+        "raw_first": "2026-01-01",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 253
+      },
+      "KOKC": {
+        "evaluable_first": "2026-02-11",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 212,
+        "raw_first": "2026-02-11",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 212
+      },
+      "KPHL": {
+        "evaluable_first": "2026-01-01",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 253,
+        "raw_first": "2026-01-01",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 253
+      },
+      "KPHX": {
+        "evaluable_first": "2026-02-04",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 219,
+        "raw_first": "2026-02-04",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 219
+      },
+      "KSEA": {
+        "evaluable_first": "2026-01-14",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 240,
+        "raw_first": "2026-01-14",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 240
+      },
+      "KSFO": {
+        "evaluable_first": "2026-01-14",
+        "evaluable_last": "2026-09-11",
+        "evaluable_station_dates": 240,
+        "raw_first": "2026-01-14",
+        "raw_last": "2026-09-11",
+        "raw_station_dates": 240
+      }
+    },
+    "evaluable_calendar_dates": 253,
+    "evaluable_station_dates": 4475,
+    "raw_calendar_dates": 253,
+    "raw_station_dates": 4479,
+    "station_count": 19
+  },
+  "inputs": {
+    "collection_manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\COLLECTION_MANIFEST.json",
+    "collection_manifest_sha256": "80d82f0b41ed9bc2efd08ac0843a15e00303c7e6173fc614fa24d05ecf49c2e1",
+    "collection_terminal_ledger_integrity": {
+      "end_date": "2026-09-11",
+      "expected_target_count": 4826,
+      "manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\COLLECTION_MANIFEST.json",
+      "manifest_sha256": "80d82f0b41ed9bc2efd08ac0843a15e00303c7e6173fc614fa24d05ecf49c2e1",
+      "start_date": "2026-01-01",
+      "terminal_ledger_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_backfill_v1\\terminal_ledger.jsonl",
+      "terminal_ledger_sha256": "ae3fee50626a4fb094da892e7ee20ce1d43f4fbe4c96007ff93bf7b5feb41aee",
+      "terminal_rows": 4826,
+      "terminal_status_counts": {
+        "accepted": 4475,
+        "genuine_no_market": 347,
+        "malformed_or_conflicting_result_state": 4
+      },
+      "verified": true
+    },
+    "coverage_csv_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\COVERAGE_BY_STATION_DATE.csv",
+    "coverage_csv_sha256": "9f0fe3cc7a353c7e7b19d34445d79472df76d778db12b5e76ee0284eed419cdf",
+    "expanded_source_manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\kalshi_weather_calendar_expanded_v1\\EXPANDED_SOURCE_MANIFEST.json",
+    "expanded_source_manifest_sha256": "64e46f214736d1eb4ec9a3d92f27104d1ed71ef0040486fa481dc3e6663efffe",
+    "source_chain": {
+      "expanded_source_manifest_sha256": "64e46f214736d1eb4ec9a3d92f27104d1ed71ef0040486fa481dc3e6663efffe",
+      "expanded_source_series_count": 19,
+      "normalized_dataset_manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\NORMALIZED_DATASET_MANIFEST.json",
+      "normalized_dataset_manifest_sha256": "e144eb7860e47fb4ab2fa05d7d3612953b28706b315634fcfca92d9c1d00ad5a",
+      "series_tickers": [
+        "KXHIGHAUS",
+        "KXHIGHCHI",
+        "KXHIGHDEN",
+        "KXHIGHLAX",
+        "KXHIGHMIA",
+        "KXHIGHNY",
+        "KXHIGHPHIL",
+        "KXHIGHTATL",
+        "KXHIGHTBOS",
+        "KXHIGHTDAL",
+        "KXHIGHTDC",
+        "KXHIGHTHOU",
+        "KXHIGHTLV",
+        "KXHIGHTMIN",
+        "KXHIGHTNOLA",
+        "KXHIGHTOKC",
+        "KXHIGHTPHX",
+        "KXHIGHTSEA",
+        "KXHIGHTSFO"
+      ],
+      "source_inventory_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-calendar-coverage-expansion-v1\\reports\\research\\kalshi_calendar_coverage_expansion_v2\\SOURCE_INVENTORY.json",
+      "source_inventory_sha256": "163a1ff1c76d33cd4a9824557afb85f82d94cd38b15bf34d091711bf81bbe6ed"
+    }
+  },
+  "schema_version": 1,
+  "verdict": "PASS"
+}

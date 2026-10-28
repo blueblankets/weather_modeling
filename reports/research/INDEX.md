@@ -19,7 +19,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `intraday_probability_residual_innovation_v2/` | exact 05:00, July-August 2026 | Universal HRRR residual not promoted; station diagnostics exploratory | branch `8b192fb` |
 | `intraday_settlement_window_alignment_v1/` | eight-station observation/forecast/label window semantics and corrected V5 reruns | Fixed-LST membership accepted; main V5 gates pass with small score changes; NBM and Innovation V2 remain source-limited | main |
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
-| `aviation_neighbor_metar_v1/` | eight C1+B targets and 63 frozen neighboring stations | Public AWC METAR collection feasible; 24-hour prospective capture active; no model score or market result yet | branch `codex/aviation-neighbor-metar-v1-repo` |
+| `aviation_neighbor_metar_v1/` | eight C1+B targets and 63 frozen neighboring stations | Public AWC METAR collection feasible; 0/42,657 exact historical parent keys overlap its current 30-day window; prospective capture active; no model score or market result yet | branch `codex/aviation-neighbor-metar-v1-repo` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 

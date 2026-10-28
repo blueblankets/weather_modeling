@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `station_residual_partial_pooling_v1/` | synchronized five-block 2026 weather screen, 55,219 decisions and eight stations | pooled-center CRPS passes the aggregate threshold, but KATL/KDEN/KPHX breach station safeguards; Kalshi comparison pending | branch `codex/station-residual-partial-pooling-v1` |
 
 ## Index update rule
 

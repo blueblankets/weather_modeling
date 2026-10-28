@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "experiment_id": "goes_lst_skin_air_gradient_v1",
+  "status": "PREDECLARED_NO_CANDIDATE_SCORE",
+  "protocol_path": "reports/research/goes_lst_skin_air_gradient_v1/PREDECLARATION.md",
+  "source_register_path": "reports/research/goes_lst_skin_air_gradient_v1/SOURCE_REGISTER.md",
+  "candidate_fit_and_prediction_path": "scripts/research/goes_lst_skin_air_gradient_v1.py",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "reference_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "test_split": {
+    "train_before": "2026-05-01",
+    "test_start": "2026-05-01",
+    "test_end": "2026-06-29"
+  },
+  "limits": {
+    "candidate_count": 1,
+    "ridge_penalty": 1.0,
+    "correction_cap_degF": 3.0,
+    "max_scan_age_minutes": 90,
+    "air_match_tolerance_minutes": 10,
+    "min_feature_coverage_each_split": 0.25,
+    "min_valid_station_dates_per_station": 20
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261028
+  },
+  "evaluation_path": "scripts/research/evaluate_goes_lst_skin_air_gradient_v1.py",
+  "candidate_code_sha256": "71202461a8e220b28c6085cac0fe74c526ddf18f013e6a6026877b8fa8ea0ce6",
+  "evaluation_code_sha256": "71370d8f6f13be59848ecf77ef71b42cb3567ee68bef8b915e6547bb173f5683"
+}

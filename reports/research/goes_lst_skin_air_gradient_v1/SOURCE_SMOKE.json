@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_FEASIBILITY_ONLY_NO_CANDIDATE_SCORE",
+  "experiment_id": "goes_lst_skin_air_gradient_v1",
+  "sample": {
+    "bucket": "noaa-goes18",
+    "object_key": "ABI-L2-LSTC/2026/135/16/OR_ABI-L2-LSTC-M6_G18_s20261351601177_e20261351603550_c20261351607081.nc",
+    "last_modified_utc": "2026-05-15T16:07:15.000Z",
+    "size_bytes": 1266298,
+    "etag": "2ab82e672f6d479bd4bdf49beb21a62f",
+    "downloaded_sha256": "6545d0b2a66915d9af474d319a69c0056e781e50d7dfa12bb1f0d4fa88a7aa7f",
+    "dimensions": {"y": 1500, "x": 2500},
+    "product": "GOES-18 ABI-L2-LSTC M6 CONUS",
+    "sample_pixel": {
+      "station": "KPHX",
+      "grid_index_y": 623,
+      "grid_index_x": 2320,
+      "lst_kelvin": 311.2174987792969,
+      "dqf": 0,
+      "pqi": 5120
+    }
+  },
+  "scope_note": "One target-window file confirms public retrieval, NetCDF parsing, and one valid station pixel only. No study-wide coverage or model score is implied. Raw smoke file was deleted after inspection."
+}

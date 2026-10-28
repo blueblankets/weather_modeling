@@ -1,0 +1,45 @@
+{
+  "experiment_id": "goes_lst_skin_air_gradient_v1",
+  "owner": "Cumulus",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "branch": "codex/goes-lst-skin-air-v1",
+  "hypothesis": "A single ridge-shrunk correction using current GOES-18 LST minus nearby ASOS air temperature improves C1+B daily-high bracket probabilities on fixed held-out dates.",
+  "candidate_family": "single standardized GOES-18 LST-minus-ASOS gradient coefficient; location-only correction, fixed C1+B scale, baseline fallback when missing",
+  "new_information": "NOAA GOES-18 ABI-L2-LSTC M6 land-surface skin temperature paired with accepted Stage-1 ASOS temperature_2m observations",
+  "allowed_datasets": [
+    "Frozen C1+B B OOF predictions: reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz, SHA-256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "Stage-1 observation records bound by data/processed/full_history_causal_training_panel_v1/PANEL_MANIFEST.json, SHA-256 3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "NOAA public GOES-18 ABI-L2-LSTC M6 objects whose scans and current S3 LastModified are available by the decision",
+    "Market benchmark decomposition rows at SHA-256 0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77, evaluation-only after candidate output freeze"
+  ],
+  "uses_market_prices": true,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "GOES scan end and current S3 LastModified must be <= decision and scan age <=90 minutes; LST valid, DQF=0, geometric satellite zenith <=70 degrees; nearest accepted Stage-1 ASOS temperature_2m within +/-10 minutes of scan end with observation and assumed-availability timestamps <= decision. Historical ASOS availability is explicitly uncertified (+15 minute archive assumption), so results are retrospective proxy only.",
+  "training_interval": "Event local dates 2026-02-03 through 2026-04-30; only fixed C1+B OOF training keys with valid paired GOES/ASOS feature. Outer test dates 2026-05-01 through 2026-06-29.",
+  "development_folds": [
+    "One fixed chronological split: train event_local_date < 2026-05-01; held-out test event_local_date >= 2026-05-01. No tuning or alternate split."
+  ],
+  "primary_metric": "Candidate minus frozen C1+B exact D011 bracket RPS on the exact matched held-out market keys; mean within station-date then equal station weighting; 10,000-resample station-stratified event-date bootstrap.",
+  "baseline": "Frozen C1+B B OOF candidate_location_f and candidate_scale_f, 42,657 rows. Fit target is training weather-proxy label_max_temp_f only. Held-out candidate outputs are committed before held-out labels or market columns are opened. Market midpoint is evaluation-only.",
+  "safety_checks": [
+    "Verify all frozen source hashes and exact 42,657 unique prediction keys.",
+    "Preserve all fixed training/test keys; never drop rows based on GOES feature availability.",
+    "Require >=80% of market keys on the exact held-out dates to match the frozen baseline; key-only coverage preflight is 97.89%.",
+    "Require >=25% valid GOES/ASOS feature rows in both splits and >=20 valid station-dates in at least six stations per split.",
+    "Require DQF=0, valid packed LST range, scan-end and S3 LastModified as-of checks, and geometric satellite zenith <=70 degrees.",
+    "Use equal-station/equal-station-date training weights; one fixed ridge penalty of 1.0 and a fixed +/-3 F correction cap.",
+    "No market prices, probabilities, or outcomes in feature fitting or candidate selection; one candidate only.",
+    "No trade decisions, execution or P&L claims; all evaluation results are development-only and require fresh confirmation."
+  ],
+  "stop_conditions": [
+    "Any source identity or data hash mismatch, invalid scan/availability timestamp, duplicate or missing frozen reference key, or split-count mismatch.",
+    "Market key coverage below 80% on the fixed held-out dates.",
+    "Train or test valid feature coverage below 25%, or fewer than 20 valid station-dates in at least six stations in either split.",
+    "Any evidence that held-out outcomes or market quote/probability columns were accessed before candidate output commit.",
+    "Candidate fails the fixed improvement gates; record NO_ADVANCE and do not tune on these dates."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "informational_weather_bracket_probabilities_no_trade"
+}

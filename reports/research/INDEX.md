@@ -28,3 +28,4 @@ Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or
 `NEXT_ACTIONS.md`. Keep detailed methods, metrics, hashes, and limitations in
 the experiment directory. Never replace a negative report merely because a new
 experiment supersedes its decision.
+| goes_lst_skin_air_gradient_v1/ | GOES-18 LST minus airport ASOS air temperature; fixed C1+B spring-2026 held-out screen | Source feasibility passed; observation receipt time remains assumed and no candidate score exists | branch codex/goes-lst-skin-air-v1 |

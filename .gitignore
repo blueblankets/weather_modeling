@@ -56,3 +56,4 @@ Thumbs.db
 data/intraday_weather_model_backfill/
 data/market_making/mm_sim_huge/
 data/market_candles/
+data/local/goes_lst_skin_air_gradient_v1/

@@ -225,3 +225,8 @@ source to make the run pass.
 The identity repair and focused tests are committed and pushed at `32ac07a` on `codex/nbm-native-feature-identity-repair-v1`, based on the synchronized `main` commit `392209f`. The rebound manifest was regenerated from the retained inputs and matched its prevalidated SHA-256 exactly. The two focused test files pass (18 tests). All five non-scoring evaluator checks passed on 360 schedule rows, 25,929 forecast rows, and 360 LCD targets. No assembly, model fitting, scoring, or market-data read occurred during pre-score validation. The machine-readable record is `PRE_SCORE_VALIDATION.json`.
 
 The only authorized next evaluation is the one frozen NBM v4.1 rolling-Ridge score. The config, evaluator, source records, labels, dates, gates, and search count remain unchanged.
+
+
+## One-shot evaluation outcome
+
+The single predeclared evaluator run completed and returned `passed: false`. The pooled rolling-Ridge MAE improved by 0.07436°F, but only KDEN improved among three stations and the source-lineage gate failed. The diagnostic fixed blend was worse. See `REPORT.md` and `scored_evaluator_output/summary.json`; the frozen global NBM decision is REJECT.

@@ -1,0 +1,16 @@
+station,target_date,decision_time_utc,reason
+KATL,2023-05-14,2023-05-14T04:00:00Z,gfs_025:grib_url_mismatch|gfs_025:idx_url_mismatch|gfs_025:invalid_source_certificate:Invalid isoformat string: 'nan'
+KDEN,2023-05-14,2023-05-14T06:00:00Z,incomplete_date_mask
+KLAX,2023-05-14,2023-05-14T07:00:00Z,incomplete_date_mask
+KATL,2023-05-23,2023-05-23T04:00:00Z,gfs_025:grib_url_mismatch|gfs_025:idx_url_mismatch|gfs_025:invalid_source_certificate:Invalid isoformat string: 'nan'|hrrr_conus:grib_url_mismatch|hrrr_conus:idx_url_mismatch|hrrr_conus:invalid_source_certificate:Invalid isoformat string: 'nan'
+KDEN,2023-05-23,2023-05-23T06:00:00Z,hrrr_conus:grib_url_mismatch|hrrr_conus:idx_url_mismatch|hrrr_conus:invalid_source_certificate:Invalid isoformat string: 'nan'
+KLAX,2023-05-23,2023-05-23T07:00:00Z,hrrr_conus:grib_url_mismatch|hrrr_conus:idx_url_mismatch|hrrr_conus:invalid_source_certificate:Invalid isoformat string: 'nan'
+KATL,2023-06-02,2023-06-02T04:00:00Z,gfs_025:grib_url_mismatch|gfs_025:idx_url_mismatch|gfs_025:invalid_source_certificate:Invalid isoformat string: 'nan'
+KDEN,2023-06-02,2023-06-02T06:00:00Z,incomplete_date_mask
+KLAX,2023-06-02,2023-06-02T07:00:00Z,incomplete_date_mask
+KATL,2023-06-26,2023-06-26T04:00:00Z,gfs_025:grib_url_mismatch|gfs_025:idx_url_mismatch|gfs_025:invalid_source_certificate:Invalid isoformat string: 'nan'
+KDEN,2023-06-26,2023-06-26T06:00:00Z,incomplete_date_mask
+KLAX,2023-06-26,2023-06-26T07:00:00Z,incomplete_date_mask
+KATL,2023-10-02,2023-10-02T04:00:00Z,gfs_025:grib_url_mismatch|gfs_025:idx_url_mismatch|gfs_025:invalid_source_certificate:Invalid isoformat string: 'nan'
+KDEN,2023-10-02,2023-10-02T06:00:00Z,incomplete_date_mask
+KLAX,2023-10-02,2023-10-02T07:00:00Z,incomplete_date_mask

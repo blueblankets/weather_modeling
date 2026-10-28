@@ -1,0 +1,55 @@
+{
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "branch": "codex/nbm-native-feature-identity-repair-v1",
+  "evaluator_passed": false,
+  "experiment_id": "nbm_native_feature_v1",
+  "input_hashes_sha256": {
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\google_cloud\\kalshi-weather-research-noaa-native-20260712\\nbm-native-feature-v1\\attempts\\20260730T072608Z-nbm-native-feature-v1-1\\results\\data\\comparators\\noaa-native-comparators.terminal.jsonl": "4f004536ab5e3d9b8b7ecfd6ab5bc181b0391d1aba4cd4c15622826935fb819d",
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\google_cloud\\kalshi-weather-research-noaa-native-20260712\\nbm-native-feature-v1\\attempts\\20260730T072608Z-nbm-native-feature-v1-1\\results\\data\\nbm-native-feature-v1.merged.jsonl": "a93c85337f525c8b43ca5836006deeac0eb3510a24d35953ef3a9dcbd686a001",
+    "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\external\\google_cloud\\kalshi-weather-research-noaa-native-20260712\\nbm-native-feature-v1\\attempts\\20260730T072608Z-nbm-native-feature-v1-1\\results\\data\\ncei-lcd\\ncei_lcd_daily_max_targets.jsonl": "1e9ac60b9e13d3b4742a75b7ccb37c56365484da322b12922511e7afb42d1cf4",
+    "reports\\research\\nbm_native_feature_identity_repair_v1\\source-recheck-manifest.rebound.json": "18295cd30758bc265f2ea0386bf787294abe2242feec64d93bd3d51ba4e0858c"
+  },
+  "market_data_used": false,
+  "outputs": {
+    "analysis_report.md": {
+      "bytes": 2984,
+      "sha256": "25b195f64b8b350074b3441bed696dd2258cf9ad65fee8a5b205ca21567a660e"
+    },
+    "exclusions.csv": {
+      "bytes": 1755,
+      "sha256": "a5a01d706a3f71a807cb3dc81a4f777c72b8871ecf44ccf71bf80ef772834b5e"
+    },
+    "paired_rows.csv": {
+      "bytes": 53313,
+      "sha256": "94326d6d2630413f4071d877871e4725ebfdd632034abc17e7f122397b040846"
+    },
+    "rolling_ridge_rows.csv": {
+      "bytes": 1569747,
+      "sha256": "1c066df94de4bec48588a7900b311b0fc4d60bcbf80c917172fcf9281ffe5659"
+    },
+    "summary.json": {
+      "bytes": 13607,
+      "sha256": "31c71bf642b4d7be7fc12ab3be5781312e53cb5d2c364dcdbb6c32ecc07362bf"
+    }
+  },
+  "pre_score_commits": [
+    "32ac07a",
+    "c859f7a"
+  ],
+  "pre_score_validation_sha256": "bbd357543ea0ef00e6323f6c9282bdd9e1d67710fad460e7e467fe2e36dbc305",
+  "repair_id": "nbm_native_feature_identity_repair_v1",
+  "schema_version": 1,
+  "status": "REJECT",
+  "successful_scoring_invocations": 1,
+  "verified_lock_hashes_sha256": {
+    "configs\\nbm_native_feature_v1.json": "84882a46c356303a68c79de9b78acb0ca736d36c3342e981cf491ae2f90cb9f7",
+    "reports/research/nbm_native_feature/RESEARCH_DESIGN.md": "01eb6b294205d95098331bcc4cd3c3f9d63f7310cfea77bfeac4fba580973af4",
+    "scripts/research/collect_nbm_native_t24.py": "d56d2bdd13a818e77ccd454fb3280dc9d62afd79e3a8328d7a26200fc40fb11e",
+    "scripts/research/collect_ncei_lcd_daily_max.py": "960ae3fbbc8adddc06a16abbca5df4e7df871bce69a29385664080fc43ffb199",
+    "scripts/research/collect_noaa_native_feature_comparators.py": "ce7b9bfa2e4730ed934225a1aea5b3a797f31b88f3a7c1126d347d14a9c400d5",
+    "scripts/research/evaluate_nbm_native_feature.py": "4e31be1d43491ed2843cadeae8252373a0ef2d12ec702e673bccc42fbb44f55b",
+    "scripts/research/gcp_nbm_native_feature_v1_startup.sh": "6ab2da361fd66e0d0ef5147b0d2974def8b0539234a3100fe41ed8e685af85bd",
+    "scripts/research/generate_nbm_native_feature_panel.py": "bed4eae6f219cafeb3a85d60b2441cc40073c79e044c3ca50a0129b68b44f4f6",
+    "scripts/research/recheck_nbm_feature_sources.py": "0c2642ad4bfe1074c1556d10ed6b3eb972797d45acc6368b976f12e01f41f900"
+  }
+}

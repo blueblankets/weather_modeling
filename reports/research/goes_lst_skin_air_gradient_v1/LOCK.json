@@ -26,6 +26,6 @@
     "seed": 20261028
   },
   "evaluation_path": "scripts/research/evaluate_goes_lst_skin_air_gradient_v1.py",
-  "candidate_code_sha256": "f2cca9e5618a6c380e9068a468fa10d030026f847ea418c019056deb3b1c3962",
+  "candidate_code_sha256": "263fe975617cc4c3e05dbdd07cb46d3dfd5aadbdcf4cd664555345729f373a72",
   "evaluation_code_sha256": "71370d8f6f13be59848ecf77ef71b42cb3567ee68bef8b915e6547bb173f5683"
 }

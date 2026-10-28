@@ -674,10 +674,8 @@ def market_keys(path: Path, dates: set[str]) -> set[tuple[str, str, str]]:
         raise StudyError("frozen market artifact hash mismatch")
     out = set()
     with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        if not {"station", "event_local_date", "decision_time_utc"} <= set(reader.fieldnames or []):
-            raise StudyError("market data lacks key columns")
-        for row in reader:
+        key_fields = ["station", "event_local_date", "decision_time_utc"]
+        for row in projected_csv_rows(csv.reader(f), key_fields):
             if row["event_local_date"] in dates:
                 out.add(rowkey(row))
     return out

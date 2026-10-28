@@ -23,6 +23,25 @@ def workspace_temp():
 
 
 class GoesStudyTests(unittest.TestCase):
+    def test_market_key_projection_never_indexes_price_or_outcome(self):
+        header = ["station", "event_local_date", "decision_time_utc", "market_probabilities", "winner_index"]
+
+        class GuardedRow:
+            def __init__(self, values):
+                self.values = values
+
+            def __getitem__(self, index):
+                if index >= 3:
+                    raise AssertionError("market value field was indexed")
+                return self.values[index]
+
+        rows = list(goes.projected_csv_rows(
+            iter([header, GuardedRow(["KPHX", "2026-05-01", "2026-05-01T16:00:00Z", "0.1|...", "3"])]),
+            ["station", "event_local_date", "decision_time_utc"],
+        ))
+        self.assertEqual(rows[0]["station"], "KPHX")
+        self.assertEqual(set(rows[0]), {"station", "event_local_date", "decision_time_utc"})
+
     def test_nearest_grid_pixel_marks_outside_coordinates_invalid(self):
         ix, iy, distance, inside = goes.nearest_grid_pixel([0.0, 1.0, 2.0], [2.0, 1.0, 0.0], 3.0, 1.0)
         self.assertEqual((ix, iy), (2, 1))

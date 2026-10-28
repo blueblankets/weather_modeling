@@ -13,8 +13,11 @@ import json
 import math
 import os
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO_ROOT = ROOT.parent.parent
@@ -23,6 +26,7 @@ EXPERIMENT_DIR = ROOT / "reports/research" / EXPERIMENT
 FORECAST_PATH = EXPERIMENT_DIR / "forecasts/forecasts.csv.gz"
 FORECAST_MANIFEST_PATH = EXPERIMENT_DIR / "forecasts/forecast_manifest.json"
 WEATHER_SCORE_PATH = EXPERIMENT_DIR / "weather_scored/weather_scores.json"
+CONFIG_PATH = EXPERIMENT_DIR / "config.json"
 BENCHMARK_PATH = ROOT / "reports/research/weather_vs_kalshi_authoritative_benchmark_v1/BENCHMARK.json"
 DEFAULT_MARKET_ROWS = (
     REPO_ROOT
@@ -104,6 +108,7 @@ def run(market_rows_path: Path) -> dict[str, Any]:
     forecast_manifest = json.loads(FORECAST_MANIFEST_PATH.read_text(encoding="utf-8"))
     weather_score = json.loads(WEATHER_SCORE_PATH.read_text(encoding="utf-8"))
     benchmark = json.loads(BENCHMARK_PATH.read_text(encoding="utf-8"))
+    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     if forecast_manifest.get("status") != "FORECASTS_LOCKED_NO_TEST_SCORE":
         raise PreflightError("forecast artifact is not the frozen no-score release")
     if weather_score.get("status") != "WEATHER_SCORED_MARKET_NOT_EVALUATED":
@@ -186,6 +191,40 @@ def run(market_rows_path: Path) -> dict[str, Any]:
         raise PreflightError("paired-key accounting mismatch")
     if not shared:
         raise PreflightError("no eligible quote-available market rows match locked forecasts")
+
+    calendars: list[list[str]] = []
+    for fold in config["folds"]:
+        start, end = map(date.fromisoformat, fold["test_dates"])
+        days = []
+        while start <= end:
+            days.append(start.isoformat())
+            start += timedelta(days=1)
+        if len(days) != 30:
+            raise PreflightError("market bootstrap fold does not contain 30 calendar dates")
+        calendars.append(days)
+    date_folds = {day: index for index, days in enumerate(calendars) for day in days}
+    matched_dates_by_fold: dict[str, list[set[str]]] = {
+        station: [set() for _ in calendars] for station in STATIONS
+    }
+    for station, event_date, _ in shared:
+        if event_date not in date_folds:
+            raise PreflightError(f"paired quote key falls outside the frozen test blocks: {event_date}")
+        matched_dates_by_fold[station][date_folds[event_date]].add(event_date)
+
+    rng = np.random.default_rng(20261028)
+    invalid_bootstrap_draws = 0
+    for _ in range(10_000):
+        sampled = [rng.integers(0, 30, size=30) for _ in calendars]
+        station_empty = False
+        for station in STATIONS:
+            present = any(
+                any(calendars[fold_index][day_index] in matched_dates_by_fold[station][fold_index] for day_index in indices)
+                for fold_index, indices in enumerate(sampled)
+            )
+            if not present:
+                station_empty = True
+                break
+        invalid_bootstrap_draws += int(station_empty)
     by_station = {
         station: {
             "quote_panel_rows": int(market_counts[station]),
@@ -220,6 +259,15 @@ def run(market_rows_path: Path) -> dict[str, Any]:
         "quote_available_paired_key_sha256": key_digest(shared),
         "quote_available_paired_decisions_by_station": {station: int(matched_counts[station]) for station in STATIONS},
         "quote_available_paired_station_dates_by_station": {station: len(matched_dates[station]) for station in STATIONS},
+        "quote_available_paired_station_dates_by_fold": {
+            str(index + 1): {station: len(matched_dates_by_fold[station][index]) for station in STATIONS}
+            for index in range(len(calendars))
+        },
+        "bootstrap_coverage_simulation": {
+            "resamples": 10_000,
+            "seed": 20261028,
+            "draws_with_any_empty_station": invalid_bootstrap_draws,
+        },
         "by_station": by_station,
         "selected_quote_epochs_checked": quote_epochs_checked,
         "completion_delay_seconds_min": min(completion_delays),

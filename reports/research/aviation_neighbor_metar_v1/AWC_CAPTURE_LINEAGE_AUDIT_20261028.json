@@ -125,6 +125,61 @@
     "latest_cycle_request_count": 4,
     "latest_cycle_retryable_errors": 0
   },
+  "follow_up_snapshot": {
+    "snapshot_cycle_id": "5977425",
+    "cycle_started_at_utc": "2026-10-28T22:49:59.795Z",
+    "cycle_finished_at_utc": "2026-10-28T22:50:03.889Z",
+    "cycle_request_count": 4,
+    "cycle_http_status_counts": {
+      "200": 4
+    },
+    "cycle_retryable_errors": 0,
+    "new_first_seen_rows": 5,
+    "local_capture_ledger": {
+      "sha256": "92bddbffaefae586ffc40c8d032fdf2fd69f12c9222853c11833813ebe5e9f59",
+      "bytes": 631461,
+      "last_write_time_utc": "2026-10-28T22:50:03.885341Z",
+      "stable_during_read": true,
+      "valid_json_lines": 678,
+      "invalid_json_lines": 0,
+      "unique_report_keys": 678,
+      "duplicate_report_keys": 0,
+      "pre_manifest_rows": 367,
+      "post_manifest_rows": 311,
+      "post_manifest_unique_stations": 65,
+      "post_manifest_target_stations": 8,
+      "post_manifest_raw_time_mismatches": 0,
+      "new_rows_matching_successful_response_hashes": 5,
+      "new_rows_captured_after_source_receipt": 5
+    },
+    "poll_event_ledger": {
+      "sha256": "f0177ed515f681250cf4ac8e2d6a6074539726b743cadd33730abb018717e291",
+      "bytes": 81419,
+      "last_write_time_utc": "2026-10-28T22:50:03.869542Z",
+      "stable_during_read": true,
+      "valid_json_lines": 87,
+      "invalid_json_lines": 0,
+      "unique_event_ids": 87,
+      "http_status_counts": {
+        "200": 86,
+        "400": 1
+      },
+      "completed_cycles": 20
+    },
+    "collector_stdout": {
+      "sha256": "f687658def2fe63cc35aa9b7cc8ac6c3d33bfbe29116235bc6839964adc399d9",
+      "bytes": 9377,
+      "last_write_time_utc": "2026-10-28T22:50:03.888557Z",
+      "stable_during_read": true,
+      "latest_cycle_id": "5977425",
+      "latest_cycle_started_at_utc": "2026-10-28T22:49:59.795Z",
+      "latest_cycle_finished_at_utc": "2026-10-28T22:50:03.889Z",
+      "latest_cycle_request_count": 4,
+      "latest_cycle_retryable_errors": 0
+    },
+    "process_visible_to_audit_shell": false,
+    "interpretation_limit": "Output advanced, but PID 7632 was not visible; neither current process liveness nor termination is asserted, and the 24-hour session is incomplete."
+  },
   "interpretation_limits": [
     "The 367 pre-manifest records have earlier local capture times and successful-response hash references, but they are not attributable to the 24-hour manifest session without a separate smoke-run provenance binding.",
     "The manifest session has not completed its 24-hour duration. A successful recent output cycle does not make the 24-hour run complete.",

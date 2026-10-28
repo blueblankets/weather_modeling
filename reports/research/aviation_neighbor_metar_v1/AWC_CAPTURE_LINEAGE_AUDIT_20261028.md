@@ -27,6 +27,24 @@ poll ledger otherwise has 79 valid events: 78 HTTP 200 responses and one HTTP
 400 that was followed by a successful repeat of the same group. These gaps
 still need to be resolved in the owner's continuity and restart audit.
 
+## Incremental follow-up — 22:50:03 UTC
+
+A later read-only check found cycle `5977425`, finished at 22:50:03.889 UTC,
+with four successful requests, no retryable errors, and five new first-seen
+reports. The cumulative ledger then held 678 unique report keys: 367 before the
+manifest start and 311 at or after it, still across 65 post-manifest stations
+and all eight targets. All five new rows referenced successful response hashes
+from that cycle and were locally captured after source receipt. All 311
+post-manifest rows matched raw METAR coded UTC time to API `obsTime`.
+
+The poll ledger then had 87 valid events across 20 cycles: 86 HTTP 200 responses
+and one HTTP 400 followed by a successful same-group retry. The earlier two
+long polling gaps remain. PID `7632` remained invisible to this shell and the
+24-hour duration is not complete. This follow-up does not resolve the
+pre-manifest provenance, historical source-availability, station-gap, or
+earlier long polling-gap questions. Stable file identities for this follow-up
+are recorded in the JSON companion.
+
 ## Integrity and timestamp checks
 
 At this snapshot:

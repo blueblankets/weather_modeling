@@ -20,6 +20,27 @@ available for the frozen graph or that they preserve original receipt times.
 No account request, archive download, feature construction, score, or market
 comparison was performed.
 
+## First-ingest archive claim and unresolved interface
+
+The MADIS meteorological-surface overview adds an important qualification: it
+says reports arriving more than two hours after observation time are processed
+in daily recovery, and that users can retrieve a dataset from the time it was
+first ingested by MADIS. The public surface viewer, however, labels
+receipt-time filtering as real-time only and requires nominal time `0` for that
+filter. Its historical mode selects by nominal time, and its documented output
+columns contain observation time but no receipt/first-ingest timestamp. The
+MADIS API overview likewise documents selecting datasets by nominal year/day/
+hour, but does not explain a historical first-ingest query.
+
+These statements leave a potentially useful archive capability that still
+needs a small, direct verification. The documentation does not establish that
+a saved METAR can be queried as-of a past ingest time, that its original
+ingest timestamp is returned, or that daily recovery revisions can be
+distinguished from the first version. Until those details are demonstrated
+against an authorized sample, historical first-availability remains
+unresolved and the source must not be scored as if its record timestamps were
+availability times.
+
 ## Timing implications
 
 MADIS says observations arrive asynchronously and its current and previous
@@ -46,7 +67,10 @@ development interval until that check answers the timing question.
 ## Sources
 
 - [MADIS METAR data and processing schedule](https://madis.ncep.noaa.gov/madis_metar.shtml)
+- [MADIS meteorological-surface schedule and first-ingest archive statement](https://madis.ncep.noaa.gov/madis_sfc.shtml)
 - [MADIS saved-real-time database description](https://madis.ncep.noaa.gov/madis_database.shtml)
 - [MADIS METAR variables and fields](https://madis.ncep.noaa.gov/sfc_metar_variable_list.shtml)
 - [MADIS public surface viewer](https://madis-data.ncep.noaa.gov/public/sfcdumpguest.html)
+- [MADIS surface viewer help and receipt-time filter constraints](https://madis-data.ncep.noaa.gov/sfcdump_help.html)
+- [MADIS API system description](https://madis-data.ncep.noaa.gov/madis_api_descrip.shtml)
 - [MADIS data access application](https://madis.ncep.noaa.gov/data_application.shtml)

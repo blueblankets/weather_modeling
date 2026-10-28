@@ -81,7 +81,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
-| Aviation neighbor METAR V1 | `codex/aviation-neighbor-metar-v1-repo` in repo-local `.worktrees/` | **ACTIVE DEVELOPMENT ONLY** — public-source feasibility passed; AWC-only history has 0/42,657 exact parent-key overlap; 24-hour prospective capture underway; no score or market evaluation |
+| Aviation neighbor METAR V1 | Owner branch `codex/aviation-neighbor-metar-v1-repo`; supplemental audit branch `codex/aviation-neighbor-metar-v1` | **ACTIVE DEVELOPMENT ONLY** — AWC-only history has 0/42,657 exact parent-key overlap; 24-hour prospective capture is underway. GHCNh coverage audit found exact ICAO source IDs for 61/71 graph stations; eight annual files returned 404, one had no target-element values, and K1YT remains unmatched. No candidate score or market evaluation; archive rows lack local first-capture evidence. |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -111,9 +111,13 @@ merged into `main` as of this status date.
 Recover the 32 source records needed for the complete Innovation V2 ledger,
 repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
-The neighbor METAR branch must finish its live-capture and source-integrity gates,
-then establish a permissible retrospective development-source path before any
-feature scoring; AWC-only history overlaps none of the frozen development keys.
-Its fresh confirmation requires 75 complete dates.
+The neighbor METAR owner branch must finish its live-capture and source-integrity
+gates. A supplemental GHCNh audit found 61/71 graph IDs with exact ICAO source
+identity, eight missing 2026 station files, one station file without target
+variables, and K1YT unmatched. The archived observations still lack local
+first-capture evidence, so a permitted development-time availability rule and
+source/QC selection must be resolved before any feature score; otherwise record
+`NO_SCORE`. AWC-only history overlaps none of the frozen development keys. Fresh
+confirmation still requires 75 complete dates.
 The ASOS five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.

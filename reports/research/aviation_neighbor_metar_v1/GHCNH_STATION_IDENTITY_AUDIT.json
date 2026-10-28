@@ -1,0 +1,2706 @@
+{
+  "generated_at_utc": "2026-10-28T21:40:36Z",
+  "graph": {
+    "path": "reports\\research\\aviation_neighbor_metar_v1\\station_graph.json",
+    "sha256": "6453789bc0c06776e21e05cc638920b5690763b85675b9f70b9612e95e014686",
+    "site_count": 71,
+    "station_id_count_in_graph": 71
+  },
+  "inventory": {
+    "parsed_station_rows": 38870,
+    "rows_with_network_I_ids": 436,
+    "unique_station_ids": 38870
+  },
+  "matches": [
+    {
+      "graph_name": "Port Townsend/Jefferson Cnty",
+      "icao": "K0S9",
+      "latitude": 48.05537,
+      "longitude": -122.8115,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.187,
+          "latitude": 48.0538,
+          "longitude": -122.8106,
+          "name": "JEFFERSON CO INTL",
+          "station_id": "USI0000K0S9"
+        },
+        {
+          "distance_km": 7.446,
+          "latitude": 48.112,
+          "longitude": -122.758,
+          "name": "PORT TOWNSEND",
+          "station_id": "USL000PTWW1"
+        },
+        {
+          "distance_km": 22.286,
+          "latitude": 48.2167,
+          "longitude": -122.6333,
+          "name": "COUPEVILLE NOLF",
+          "station_id": "USW00094297"
+        }
+      ],
+      "network_I_exact_id_candidates": [
+        {
+          "distance_km": 0.187,
+          "latitude": 48.0538,
+          "longitude": -122.8106,
+          "name": "JEFFERSON CO INTL",
+          "station_id": "USI0000K0S9"
+        }
+      ],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "network_I_exact_id_coordinate_review",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "Reserve/Port of South Louisiana Exec",
+      "icao": "K1L0",
+      "latitude": 30.087,
+      "longitude": -90.583,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.038,
+          "latitude": 30.087,
+          "longitude": -90.5826,
+          "name": "SAINT JOHN THE BAPTIST PARISH",
+          "station_id": "USI0000K1L0"
+        },
+        {
+          "distance_km": 0.059,
+          "latitude": 30.0875,
+          "longitude": -90.5828,
+          "name": "PORT OF SOUTH LOUISIANA EXECUT",
+          "station_id": "USI0000KAPS"
+        },
+        {
+          "distance_km": 15.632,
+          "latitude": 30.106,
+          "longitude": -90.422,
+          "name": "FRENIER LANDING",
+          "station_id": "USL000FREL1"
+        }
+      ],
+      "network_I_exact_id_candidates": [
+        {
+          "distance_km": 0.038,
+          "latitude": 30.087,
+          "longitude": -90.5826,
+          "name": "SAINT JOHN THE BAPTIST PARISH",
+          "station_id": "USI0000K1L0"
+        }
+      ],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "network_I_exact_id_coordinate_review",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "Yagabond",
+      "icao": "K1YT",
+      "latitude": 46.668,
+      "longitude": -120.457,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 13.019,
+          "latitude": 46.5639,
+          "longitude": -120.535,
+          "name": "YAKIMA AP",
+          "station_id": "USW00024243"
+        },
+        {
+          "distance_km": 32.767,
+          "latitude": 46.8667,
+          "longitude": -120.7747,
+          "name": "NACHES 10 NW",
+          "station_id": "USC00455731"
+        },
+        {
+          "distance_km": 37.195,
+          "latitude": 47.0,
+          "longitude": -120.5167,
+          "name": "ELLENSBURG",
+          "station_id": "USC00452505"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "unmatched_over_2km",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "LaGrange/Fayette Rgnl",
+      "icao": "K3T5",
+      "latitude": 29.90637,
+      "longitude": -96.94778,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.267,
+          "latitude": 29.9078,
+          "longitude": -96.95,
+          "name": "FAYETTE RGNL AP",
+          "station_id": "USW00012978"
+        },
+        {
+          "distance_km": 29.39,
+          "latitude": 30.1692,
+          "longitude": -96.98,
+          "name": "GIDDINGS LEE CO AP",
+          "station_id": "USW00053979"
+        },
+        {
+          "distance_km": 51.072,
+          "latitude": 29.6411,
+          "longitude": -96.5158,
+          "name": "ROBERT R WELLS JR",
+          "station_id": "USI0000K66R"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "New Orleans/Superdome",
+      "icao": "K7N0",
+      "latitude": 29.953,
+      "longitude": -90.083,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.029,
+          "latitude": 29.9528,
+          "longitude": -90.0828,
+          "name": "NEW ORLEANS SUPERDOME HELIPORT",
+          "station_id": "USW00000483"
+        },
+        {
+          "distance_km": 1.296,
+          "latitude": 29.95,
+          "longitude": -90.07,
+          "name": "NEWORLEANS",
+          "station_id": "USP166659-2"
+        },
+        {
+          "distance_km": 1.296,
+          "latitude": 29.95,
+          "longitude": -90.07,
+          "name": "NEWORLEANS",
+          "station_id": "USP166666-1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "Ak-Chin Rgnl",
+      "icao": "KA39",
+      "latitude": 32.98753,
+      "longitude": -111.92165,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.474,
+          "latitude": 32.9917,
+          "longitude": -111.9206,
+          "name": "PHOENIX RGNL",
+          "station_id": "USI0000KA39"
+        },
+        {
+          "distance_km": 15.045,
+          "latitude": 32.95,
+          "longitude": -111.7667,
+          "name": "CASA GRANDE MUNI AP",
+          "station_id": "USW00003914"
+        },
+        {
+          "distance_km": 32.888,
+          "latitude": 33.2689,
+          "longitude": -111.8128,
+          "name": "CHANDLER MUNI AP",
+          "station_id": "USW00053128"
+        }
+      ],
+      "network_I_exact_id_candidates": [
+        {
+          "distance_km": 0.474,
+          "latitude": 32.9917,
+          "longitude": -111.9206,
+          "name": "PHOENIX RGNL",
+          "station_id": "USI0000KA39"
+        }
+      ],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "network_I_exact_id_coordinate_review",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Akron/Plains Rgnl",
+      "icao": "KAKO",
+      "latitude": 40.17429,
+      "longitude": -103.21459,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.015,
+          "latitude": 40.1744,
+          "longitude": -103.2147,
+          "name": "AKRON WASHINGTON CO AP",
+          "station_id": "USW00024015"
+        },
+        {
+          "distance_km": 6.543,
+          "latitude": 40.1551,
+          "longitude": -103.1418,
+          "name": "AKRON 4 E",
+          "station_id": "USC00050109"
+        },
+        {
+          "distance_km": 6.555,
+          "latitude": 40.155,
+          "longitude": -103.1417,
+          "name": "AKRON A 4 E",
+          "station_id": "USW00094092"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Slidell Arpt",
+      "icao": "KASD",
+      "latitude": 30.34356,
+      "longitude": -89.82237,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.013,
+          "latitude": 30.3436,
+          "longitude": -89.8225,
+          "name": "SLIDELL AP",
+          "station_id": "USW00053865"
+        },
+        {
+          "distance_km": 11.696,
+          "latitude": 30.25,
+          "longitude": -89.7667,
+          "name": "SLIDELL WSFO",
+          "station_id": "USC00168539"
+        },
+        {
+          "distance_km": 22.926,
+          "latitude": 30.4875,
+          "longitude": -89.6512,
+          "name": "PICAYUNE MUNI",
+          "station_id": "USI0000KMJD"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "Atlanta/Hartsfield-Jackson Intl",
+      "icao": "KATL",
+      "latitude": 33.62972,
+      "longitude": -84.44223,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.004,
+          "latitude": 33.6297,
+          "longitude": -84.4422,
+          "name": "ATLANTA HARTSFIELD-JACKSON INT",
+          "station_id": "USW00013874"
+        },
+        {
+          "distance_km": 13.376,
+          "latitude": 33.75,
+          "longitude": -84.44,
+          "name": "GA_ATLANTA",
+          "station_id": "USP090442-1"
+        },
+        {
+          "distance_km": 14.443,
+          "latitude": 33.75,
+          "longitude": -84.3833,
+          "name": "ATLANTA WB CITY",
+          "station_id": "USW00093847"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "Austin/Camp Mabry",
+      "icao": "KATT",
+      "latitude": 30.32077,
+      "longitude": -97.76043,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.013,
+          "latitude": 30.3208,
+          "longitude": -97.7603,
+          "name": "AUSTIN-CAMP MABRY",
+          "station_id": "USW00013958"
+        },
+        {
+          "distance_km": 4.914,
+          "latitude": 30.2833,
+          "longitude": -97.7333,
+          "name": "AUSTIN",
+          "station_id": "USW00093923"
+        },
+        {
+          "distance_km": 17.147,
+          "latitude": 30.1831,
+          "longitude": -97.68,
+          "name": "AUSTIN BERGSTROM INTL AP",
+          "station_id": "USW00013904"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "Audubon Park",
+      "icao": "KAUD",
+      "latitude": 29.93,
+      "longitude": -90.13,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.668,
+          "latitude": 29.933,
+          "longitude": -90.136,
+          "name": "CARROLLTON",
+          "station_id": "USL000CARL1"
+        },
+        {
+          "distance_km": 1.479,
+          "latitude": 29.9167,
+          "longitude": -90.1303,
+          "name": "NEW ORLEANS AUDUBON",
+          "station_id": "USW00012930"
+        },
+        {
+          "distance_km": 5.207,
+          "latitude": 29.9528,
+          "longitude": -90.0828,
+          "name": "NEW ORLEANS SUPERDOME HELIPORT",
+          "station_id": "USW00000483"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "Austin/Bergstrom Intl",
+      "icao": "KAUS",
+      "latitude": 30.1831,
+      "longitude": -97.68063,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.061,
+          "latitude": 30.1831,
+          "longitude": -97.68,
+          "name": "AUSTIN BERGSTROM INTL AP",
+          "station_id": "USW00013904"
+        },
+        {
+          "distance_km": 12.237,
+          "latitude": 30.2833,
+          "longitude": -97.7333,
+          "name": "AUSTIN",
+          "station_id": "USW00093923"
+        },
+        {
+          "distance_km": 17.117,
+          "latitude": 30.3208,
+          "longitude": -97.7603,
+          "name": "AUSTIN-CAMP MABRY",
+          "station_id": "USW00013958"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "Bedford/Hanscom Fld",
+      "icao": "KBED",
+      "latitude": 42.46812,
+      "longitude": -71.29463,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.006,
+          "latitude": 42.4681,
+          "longitude": -71.2947,
+          "name": "BEDFORD HANSCOM FLD",
+          "station_id": "USW00014702"
+        },
+        {
+          "distance_km": 6.162,
+          "latitude": 42.483,
+          "longitude": -71.367,
+          "name": "CONCORD",
+          "station_id": "USU00001170"
+        },
+        {
+          "distance_km": 14.163,
+          "latitude": 42.371,
+          "longitude": -71.183,
+          "name": "WATERTON",
+          "station_id": "USU00001189"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KBOS"
+      ]
+    },
+    {
+      "graph_name": "Seattle/Boeing Fld",
+      "icao": "KBFI",
+      "latitude": 47.54554,
+      "longitude": -122.31475,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.008,
+          "latitude": 47.5456,
+          "longitude": -122.3147,
+          "name": "SEATTLE BOEING FLD",
+          "station_id": "USW00024234"
+        },
+        {
+          "distance_km": 6.838,
+          "latitude": 47.605,
+          "longitude": -122.338,
+          "name": "SEATTLE",
+          "station_id": "USL000EBSW1"
+        },
+        {
+          "distance_km": 9.4,
+          "latitude": 47.495,
+          "longitude": -122.2144,
+          "name": "RENTON MUNI AP",
+          "station_id": "USW00094248"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "Rocky Mtn Metro",
+      "icao": "KBJC",
+      "latitude": 39.90085,
+      "longitude": -105.1042,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 1.07,
+          "latitude": 39.9,
+          "longitude": -105.1167,
+          "name": "BROOMFIELD JEFFERSON CO AP",
+          "station_id": "USW00003065"
+        },
+        {
+          "distance_km": 13.706,
+          "latitude": 40.0169,
+          "longitude": -105.05,
+          "name": "ERIE MUNI AP",
+          "station_id": "USW00000161"
+        },
+        {
+          "distance_km": 17.564,
+          "latitude": 40.0331,
+          "longitude": -105.2169,
+          "name": "BOULDER MUNI AP",
+          "station_id": "USW00000160"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Buckley SFB",
+      "icao": "KBKF",
+      "latitude": 39.713,
+      "longitude": -104.758,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.798,
+          "latitude": 39.7167,
+          "longitude": -104.75,
+          "name": "AURORA BUCKLEY FLD ANGB",
+          "station_id": "USW00023036"
+        },
+        {
+          "distance_km": 1.599,
+          "latitude": 39.7,
+          "longitude": -104.75,
+          "name": "DENVER NAS",
+          "station_id": "USW00093032"
+        },
+        {
+          "distance_km": 11.289,
+          "latitude": 39.7675,
+          "longitude": -104.8694,
+          "name": "DENVER-CENTRAL PARK",
+          "station_id": "USW00023062"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Boston/Logan Intl",
+      "icao": "KBOS",
+      "latitude": 42.36057,
+      "longitude": -71.00974,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.005,
+          "latitude": 42.3606,
+          "longitude": -71.0097,
+          "name": "BOSTON",
+          "station_id": "USW00014739"
+        },
+        {
+          "distance_km": 3.511,
+          "latitude": 42.35,
+          "longitude": -71.05,
+          "name": "BOSTON",
+          "station_id": "USL000BHBM3"
+        },
+        {
+          "distance_km": 4.13,
+          "latitude": 42.36,
+          "longitude": -71.06,
+          "name": "BOSTON",
+          "station_id": "USP190775-1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "Baton Rouge/Ryan Fld",
+      "icao": "KBTR",
+      "latitude": 30.53783,
+      "longitude": -91.14679,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.011,
+          "latitude": 30.5378,
+          "longitude": -91.1469,
+          "name": "BATON ROUGE METRO AP",
+          "station_id": "USW00013970"
+        },
+        {
+          "distance_km": 19.384,
+          "latitude": 30.3644,
+          "longitude": -91.1672,
+          "name": "LSU BEN-HUR FARM",
+          "station_id": "USC00165620"
+        },
+        {
+          "distance_km": 35.267,
+          "latitude": 30.8177,
+          "longitude": -90.9733,
+          "name": "CLINTON 5 SE",
+          "station_id": "USC00161899"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "Burbank/Bob Hope Arpt",
+      "icao": "KBUR",
+      "latitude": 34.19964,
+      "longitude": -118.36545,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.015,
+          "latitude": 34.1997,
+          "longitude": -118.3656,
+          "name": "BURBANK GLENDALE PASADENA AP",
+          "station_id": "USW00023152"
+        },
+        {
+          "distance_km": 2.163,
+          "latitude": 34.1866,
+          "longitude": -118.348,
+          "name": "BURBANK VALLEY PUMP PLANT",
+          "station_id": "USC00041194"
+        },
+        {
+          "distance_km": 7.951,
+          "latitude": 34.2592,
+          "longitude": -118.4133,
+          "name": "LOS ANGELES WHITEMAN AP",
+          "station_id": "USW00053130"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KLAX"
+      ]
+    },
+    {
+      "graph_name": "Beverly Muni",
+      "icao": "KBVY",
+      "latitude": 42.5841,
+      "longitude": -70.9153,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.011,
+          "latitude": 42.5842,
+          "longitude": -70.9153,
+          "name": "BEVERLY MUNI AP",
+          "station_id": "USW00054733"
+        },
+        {
+          "distance_km": 12.178,
+          "latitude": 42.679,
+          "longitude": -70.841,
+          "name": "IPSWICH",
+          "station_id": "USU00001172"
+        },
+        {
+          "distance_km": 19.914,
+          "latitude": 42.658,
+          "longitude": -71.137,
+          "name": "ANDOVER",
+          "station_id": "USU00001164"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KBOS"
+      ]
+    },
+    {
+      "graph_name": "Brunswick Exec",
+      "icao": "KBXM",
+      "latitude": 43.88479,
+      "longitude": -69.93538,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 1.699,
+          "latitude": 43.9,
+          "longitude": -69.9333,
+          "name": "BRUNSWICK NAS",
+          "station_id": "USW00014611"
+        },
+        {
+          "distance_km": 4.253,
+          "latitude": 43.917,
+          "longitude": -69.964,
+          "name": "BRUNSWICK",
+          "station_id": "USU00001167"
+        },
+        {
+          "distance_km": 19.979,
+          "latitude": 43.9639,
+          "longitude": -69.7114,
+          "name": "WISCASSET AP",
+          "station_id": "USW00094623"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KBOS"
+      ]
+    },
+    {
+      "graph_name": "Newnan/Coweta Cnty",
+      "icao": "KCCO",
+      "latitude": 33.3107,
+      "longitude": -84.77132,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.164,
+          "latitude": 33.3119,
+          "longitude": -84.7703,
+          "name": "NEWNAN COWETA CO AP",
+          "station_id": "USW00053884"
+        },
+        {
+          "distance_km": 19.978,
+          "latitude": 33.3636,
+          "longitude": -84.5658,
+          "name": "ATLANTA",
+          "station_id": "USW00053819"
+        },
+        {
+          "distance_km": 41.836,
+          "latitude": 33.3899,
+          "longitude": -84.331,
+          "name": "HENRY CO ARPT  HAMPTON",
+          "station_id": "USI0000KHMP"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Denver/Colorado Air and Space Port",
+      "icao": "KCFO",
+      "latitude": 39.79476,
+      "longitude": -104.54048,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 1.202,
+          "latitude": 39.7842,
+          "longitude": -104.5375,
+          "name": "FRONT RANGE AP",
+          "station_id": "USW00000450"
+        },
+        {
+          "distance_km": 11.439,
+          "latitude": 39.8467,
+          "longitude": -104.6561,
+          "name": "DENVER INTL AP",
+          "station_id": "USW00003017"
+        },
+        {
+          "distance_km": 19.903,
+          "latitude": 39.7167,
+          "longitude": -104.75,
+          "name": "AURORA BUCKLEY FLD ANGB",
+          "station_id": "USW00023036"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Chandler Muni",
+      "icao": "KCHD",
+      "latitude": 33.26688,
+      "longitude": -111.8086,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.45,
+          "latitude": 33.2689,
+          "longitude": -111.8128,
+          "name": "CHANDLER MUNI AP",
+          "station_id": "USW00053128"
+        },
+        {
+          "distance_km": 13.121,
+          "latitude": 33.2892,
+          "longitude": -111.67,
+          "name": "PHOENIX",
+          "station_id": "USW00023104"
+        },
+        {
+          "distance_km": 23.564,
+          "latitude": 33.4658,
+          "longitude": -111.7211,
+          "name": "MESA FALCON FLD",
+          "station_id": "USW00003185"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Carrollton/W Georgia Rgnl",
+      "icao": "KCTJ",
+      "latitude": 33.63126,
+      "longitude": -85.15382,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.409,
+          "latitude": 33.6331,
+          "longitude": -85.15,
+          "name": "WEST GEORGIA RGNL AP",
+          "station_id": "USW00000249"
+        },
+        {
+          "distance_km": 36.884,
+          "latitude": 33.9119,
+          "longitude": -84.9411,
+          "name": "PAULDING NORTHWEST ATLANTA AP",
+          "station_id": "USW00000252"
+        },
+        {
+          "distance_km": 50.264,
+          "latitude": 33.3119,
+          "longitude": -84.7703,
+          "name": "NEWNAN COWETA CO AP",
+          "station_id": "USW00053884"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Covington Muni",
+      "icao": "KCVC",
+      "latitude": 33.63122,
+      "longitude": -83.8482,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.285,
+          "latitude": 33.6333,
+          "longitude": -83.85,
+          "name": "ATLANTA (COVINGTON MUNI",
+          "station_id": "USI0000KCVC"
+        },
+        {
+          "distance_km": 22.112,
+          "latitude": 33.7824,
+          "longitude": -83.6929,
+          "name": "MONROE WALTON CO",
+          "station_id": "USI0000KD73"
+        },
+        {
+          "distance_km": 34.609,
+          "latitude": 33.32,
+          "longitude": -83.8436,
+          "name": "JACKSON DAM",
+          "station_id": "USC00094623"
+        }
+      ],
+      "network_I_exact_id_candidates": [
+        {
+          "distance_km": 0.285,
+          "latitude": 33.6333,
+          "longitude": -83.85,
+          "name": "ATLANTA (COVINGTON MUNI",
+          "station_id": "USI0000KCVC"
+        }
+      ],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "network_I_exact_id_coordinate_review",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Denver Intl",
+      "icao": "KDEN",
+      "latitude": 39.84657,
+      "longitude": -104.65623,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.018,
+          "latitude": 39.8467,
+          "longitude": -104.6561,
+          "name": "DENVER INTL AP",
+          "station_id": "USW00003017"
+        },
+        {
+          "distance_km": 12.285,
+          "latitude": 39.7842,
+          "longitude": -104.5375,
+          "name": "FRONT RANGE AP",
+          "station_id": "USW00000450"
+        },
+        {
+          "distance_km": 16.515,
+          "latitude": 39.7167,
+          "longitude": -104.75,
+          "name": "AURORA BUCKLEY FLD ANGB",
+          "station_id": "USW00023036"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "Austin/Executive Arpt",
+      "icao": "KEDC",
+      "latitude": 30.39263,
+      "longitude": -97.56215,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.526,
+          "latitude": 30.395,
+          "longitude": -97.5669,
+          "name": "AUSTIN EXECUTIVE AP",
+          "station_id": "USW00000230"
+        },
+        {
+          "distance_km": 20.435,
+          "latitude": 30.2833,
+          "longitude": -97.7333,
+          "name": "AUSTIN",
+          "station_id": "USW00093923"
+        },
+        {
+          "distance_km": 20.622,
+          "latitude": 30.3208,
+          "longitude": -97.7603,
+          "name": "AUSTIN-CAMP MABRY",
+          "station_id": "USW00013958"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "Erie Muni",
+      "icao": "KEIK",
+      "latitude": 40.01168,
+      "longitude": -105.05034,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.581,
+          "latitude": 40.0169,
+          "longitude": -105.05,
+          "name": "ERIE MUNI AP",
+          "station_id": "USW00000161"
+        },
+        {
+          "distance_km": 13.646,
+          "latitude": 39.9,
+          "longitude": -105.1167,
+          "name": "BROOMFIELD JEFFERSON CO AP",
+          "station_id": "USW00003065"
+        },
+        {
+          "distance_km": 14.382,
+          "latitude": 40.0331,
+          "longitude": -105.2169,
+          "name": "BOULDER MUNI AP",
+          "station_id": "USW00000160"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Mesa/Falcon Fld",
+      "icao": "KFFZ",
+      "latitude": 33.46587,
+      "longitude": -111.72123,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.014,
+          "latitude": 33.4658,
+          "longitude": -111.7211,
+          "name": "MESA FALCON FLD",
+          "station_id": "USW00003185"
+        },
+        {
+          "distance_km": 20.213,
+          "latitude": 33.2892,
+          "longitude": -111.67,
+          "name": "PHOENIX",
+          "station_id": "USW00023104"
+        },
+        {
+          "distance_km": 23.495,
+          "latitude": 33.2689,
+          "longitude": -111.8128,
+          "name": "CHANDLER MUNI AP",
+          "station_id": "USW00053128"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Los Angeles Downtown",
+      "icao": "KFHM",
+      "latitude": 34.0677,
+      "longitude": -118.2417,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.87,
+          "latitude": 34.06,
+          "longitude": -118.24,
+          "name": "LOSANGELES",
+          "station_id": "USP045115-2"
+        },
+        {
+          "distance_km": 1.974,
+          "latitude": 34.05,
+          "longitude": -118.24,
+          "name": "LOSANGELES",
+          "station_id": "USP045115-1"
+        },
+        {
+          "distance_km": 6.69,
+          "latitude": 34.0236,
+          "longitude": -118.2911,
+          "name": "LOS ANGELES DOWNTOWN/USC",
+          "station_id": "USW00093134"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KLAX"
+      ]
+    },
+    {
+      "graph_name": "Fitchburg Muni",
+      "icao": "KFIT",
+      "latitude": 42.55494,
+      "longitude": -71.75699,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.01,
+          "latitude": 42.555,
+          "longitude": -71.7569,
+          "name": "FITCHBURG MUNI AP",
+          "station_id": "USW00004780"
+        },
+        {
+          "distance_km": 12.924,
+          "latitude": 42.5667,
+          "longitude": -71.6,
+          "name": "AYER",
+          "station_id": "USW00014781"
+        },
+        {
+          "distance_km": 13.815,
+          "latitude": 42.47,
+          "longitude": -71.88,
+          "name": "PRINCETON",
+          "station_id": "USP196644-1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KBOS"
+      ]
+    },
+    {
+      "graph_name": "Fort Morgan Muni",
+      "icao": "KFMM",
+      "latitude": 40.33148,
+      "longitude": -103.80702,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.622,
+          "latitude": 40.3331,
+          "longitude": -103.8,
+          "name": "FORT MORGAN MUNI AP",
+          "station_id": "USW00000162"
+        },
+        {
+          "distance_km": 45.244,
+          "latitude": 39.9839,
+          "longitude": -104.0838,
+          "name": "HOYT",
+          "station_id": "USC00054155"
+        },
+        {
+          "distance_km": 53.215,
+          "latitude": 40.1744,
+          "longitude": -103.2147,
+          "name": "AKRON WASHINGTON CO AP",
+          "station_id": "USW00024015"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Atlanta/Fulton Cnty",
+      "icao": "KFTY",
+      "latitude": 33.77759,
+      "longitude": -84.52465,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.011,
+          "latitude": 33.7775,
+          "longitude": -84.5247,
+          "name": "ATLANTA FULTON CO AP",
+          "station_id": "USW00003888"
+        },
+        {
+          "distance_km": 8.405,
+          "latitude": 33.75,
+          "longitude": -84.44,
+          "name": "GA_ATLANTA",
+          "station_id": "USP090442-1"
+        },
+        {
+          "distance_km": 13.422,
+          "latitude": 33.75,
+          "longitude": -84.3833,
+          "name": "ATLANTA WB CITY",
+          "station_id": "USW00093847"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Galliano/Miller Arpt",
+      "icao": "KGAO",
+      "latitude": 29.43519,
+      "longitude": -90.2599,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 1.064,
+          "latitude": 29.4447,
+          "longitude": -90.2611,
+          "name": "GALLIANO S LAFOURCHE AP",
+          "station_id": "USW00012993"
+        },
+        {
+          "distance_km": 32.438,
+          "latitude": 29.1919,
+          "longitude": -90.0753,
+          "name": "GRAND ISLE SEAPLANE BASE",
+          "station_id": "USW00012990"
+        },
+        {
+          "distance_km": 35.143,
+          "latitude": 29.25,
+          "longitude": -89.9661,
+          "name": "GRAND ISLE SAWRS",
+          "station_id": "USW00000432"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "Glendale Muni",
+      "icao": "KGEU",
+      "latitude": 33.528,
+      "longitude": -112.293,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.206,
+          "latitude": 33.5272,
+          "longitude": -112.295,
+          "name": "GLENDALE MUNI AP",
+          "station_id": "USW00053126"
+        },
+        {
+          "distance_km": 7.256,
+          "latitude": 33.55,
+          "longitude": -112.3667,
+          "name": "PHOENIX LUKE AFB",
+          "station_id": "USW00023111"
+        },
+        {
+          "distance_km": 12.554,
+          "latitude": 33.4333,
+          "longitude": -112.3667,
+          "name": "PHOENIX LITCHFIELD NAF",
+          "station_id": "USW00093105"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Marshfield Muni",
+      "icao": "KGHG",
+      "latitude": 42.09607,
+      "longitude": -70.67692,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.462,
+          "latitude": 42.0983,
+          "longitude": -70.6722,
+          "name": "MARSHFIELD MUNI AP",
+          "station_id": "USW00064774"
+        },
+        {
+          "distance_km": 21.265,
+          "latitude": 41.9086,
+          "longitude": -70.7278,
+          "name": "PLYMOUTH MUNI AP",
+          "station_id": "USW00054769"
+        },
+        {
+          "distance_km": 21.979,
+          "latitude": 42.15,
+          "longitude": -70.9333,
+          "name": "SOUTH WEYMOUTH NAS",
+          "station_id": "USW00014790"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KBOS"
+      ]
+    },
+    {
+      "graph_name": "Georgetown Muni",
+      "icao": "KGTU",
+      "latitude": 30.68088,
+      "longitude": -97.67667,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.321,
+          "latitude": 30.6792,
+          "longitude": -97.6794,
+          "name": "GEORGETOWN MUNI AP",
+          "station_id": "USW00053942"
+        },
+        {
+          "distance_km": 4.251,
+          "latitude": 30.6763,
+          "longitude": -97.7208,
+          "name": "GEORGETOWN LAKE",
+          "station_id": "USC00413507"
+        },
+        {
+          "distance_km": 25.391,
+          "latitude": 30.5725,
+          "longitude": -97.4431,
+          "name": "TAYLOR MUNI AP",
+          "station_id": "USW00063904"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "Gila Bend",
+      "icao": "KGXF",
+      "latitude": 32.885,
+      "longitude": -112.721,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.444,
+          "latitude": 32.8833,
+          "longitude": -112.7167,
+          "name": "GILA BEND AAF",
+          "station_id": "USW00003148"
+        },
+        {
+          "distance_km": 0.444,
+          "latitude": 32.8833,
+          "longitude": -112.7167,
+          "name": "GILA BEND FAA AP",
+          "station_id": "USW00023168"
+        },
+        {
+          "distance_km": 10.102,
+          "latitude": 32.965,
+          "longitude": -112.6697,
+          "name": "GILA BEND 3 ENE",
+          "station_id": "USW00053176"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Greeley/Weld Cnty Arpt",
+      "icao": "KGXY",
+      "latitude": 40.43447,
+      "longitude": -104.62964,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.229,
+          "latitude": 40.4356,
+          "longitude": -104.6319,
+          "name": "GREELEY WELD CO AP",
+          "station_id": "USW00024051"
+        },
+        {
+          "distance_km": 6.889,
+          "latitude": 40.4022,
+          "longitude": -104.6991,
+          "name": "GREELEY UNC",
+          "station_id": "USC00053553"
+        },
+        {
+          "distance_km": 32.338,
+          "latitude": 40.4517,
+          "longitude": -105.0111,
+          "name": "FT COLLINS LOVELAND MUNI AP",
+          "station_id": "USW00094062"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Giddings/Lee Cnty",
+      "icao": "KGYB",
+      "latitude": 30.17144,
+      "longitude": -96.97847,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.289,
+          "latitude": 30.1692,
+          "longitude": -96.98,
+          "name": "GIDDINGS LEE CO AP",
+          "station_id": "USW00053979"
+        },
+        {
+          "distance_km": 25.032,
+          "latitude": 30.3558,
+          "longitude": -96.8289,
+          "name": "DIME BOX",
+          "station_id": "USC00412462"
+        },
+        {
+          "distance_km": 26.352,
+          "latitude": 30.4065,
+          "longitude": -97.0134,
+          "name": "LEXINGTON",
+          "station_id": "USC00415193"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "Phoenix/Goodyear Muni",
+      "icao": "KGYR",
+      "latitude": 33.428,
+      "longitude": -112.368,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.602,
+          "latitude": 33.4333,
+          "longitude": -112.3667,
+          "name": "PHOENIX LITCHFIELD NAF",
+          "station_id": "USW00093105"
+        },
+        {
+          "distance_km": 1.896,
+          "latitude": 33.4167,
+          "longitude": -112.3833,
+          "name": "PHOENIX GOODYEAR AP",
+          "station_id": "USW00003186"
+        },
+        {
+          "distance_km": 12.943,
+          "latitude": 33.5272,
+          "longitude": -112.295,
+          "name": "GLENDALE MUNI AP",
+          "station_id": "USW00053126"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Hammond/Northshore Rgnl",
+      "icao": "KHDC",
+      "latitude": 30.52368,
+      "longitude": -90.41765,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.321,
+          "latitude": 30.5208,
+          "longitude": -90.4175,
+          "name": "HAMMOND MUNI AP",
+          "station_id": "USW00003908"
+        },
+        {
+          "distance_km": 4.506,
+          "latitude": 30.503,
+          "longitude": -90.3772,
+          "name": "HAMMOND 5 E",
+          "station_id": "USC00164030"
+        },
+        {
+          "distance_km": 46.446,
+          "latitude": 30.106,
+          "longitude": -90.422,
+          "name": "FRENIER LANDING",
+          "station_id": "USL000FREL1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "Hawthorne Muni",
+      "icao": "KHHR",
+      "latitude": 33.92352,
+      "longitude": -118.33291,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.013,
+          "latitude": 33.9236,
+          "longitude": -118.3328,
+          "name": "HAWTHORNE MUNI AP",
+          "station_id": "USW00003167"
+        },
+        {
+          "distance_km": 5.221,
+          "latitude": 33.9381,
+          "longitude": -118.3867,
+          "name": "LOS ANGELES INTL AP",
+          "station_id": "USW00023174"
+        },
+        {
+          "distance_km": 11.777,
+          "latitude": 34.0236,
+          "longitude": -118.2911,
+          "name": "LOS ANGELES DOWNTOWN/USC",
+          "station_id": "USW00093134"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KLAX"
+      ]
+    },
+    {
+      "graph_name": "Hampton/Henry Cnty",
+      "icao": "KHMP",
+      "latitude": 33.39158,
+      "longitude": -84.33123,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.188,
+          "latitude": 33.3899,
+          "longitude": -84.331,
+          "name": "HENRY CO ARPT  HAMPTON",
+          "station_id": "USI0000KHMP"
+        },
+        {
+          "distance_km": 19.043,
+          "latitude": 33.2269,
+          "longitude": -84.275,
+          "name": "GRIFFIN SPAULDING COUNTY AP",
+          "station_id": "USW00000339"
+        },
+        {
+          "distance_km": 22.002,
+          "latitude": 33.3636,
+          "longitude": -84.5658,
+          "name": "ATLANTA",
+          "station_id": "USW00053819"
+        }
+      ],
+      "network_I_exact_id_candidates": [
+        {
+          "distance_km": 0.188,
+          "latitude": 33.3899,
+          "longitude": -84.331,
+          "name": "HENRY CO ARPT  HAMPTON",
+          "station_id": "USI0000KHMP"
+        }
+      ],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "network_I_exact_id_coordinate_review",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Houma/Terrebonne Arpt",
+      "icao": "KHUM",
+      "latitude": 29.56338,
+      "longitude": -90.66286,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.417,
+          "latitude": 29.5664,
+          "longitude": -90.6603,
+          "name": "HOUMA TERREBONNE AP",
+          "station_id": "USW00012927"
+        },
+        {
+          "distance_km": 23.866,
+          "latitude": 29.7547,
+          "longitude": -90.7748,
+          "name": "THIBODAUX 4 SE",
+          "station_id": "USC00169013"
+        },
+        {
+          "distance_km": 32.84,
+          "latitude": 29.77,
+          "longitude": -90.42,
+          "name": "BAYOU GAUCHE",
+          "station_id": "USL000BYGL1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KMSY"
+      ]
+    },
+    {
+      "graph_name": "San Marcos Muni",
+      "icao": "KHYI",
+      "latitude": 29.89584,
+      "longitude": -97.86644,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.594,
+          "latitude": 29.8908,
+          "longitude": -97.8644,
+          "name": "SAN MARCOS MUNI AP",
+          "station_id": "USW00012979"
+        },
+        {
+          "distance_km": 25.801,
+          "latitude": 30.0016,
+          "longitude": -98.1048,
+          "name": "WIMBERLEY 1 NW",
+          "station_id": "USC00419815"
+        },
+        {
+          "distance_km": 26.437,
+          "latitude": 29.7042,
+          "longitude": -98.0286,
+          "name": "AUSTIN SAN ANTONIO",
+          "station_id": "USW00012971"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "Los Angeles Intl",
+      "icao": "KLAX",
+      "latitude": 33.93817,
+      "longitude": -118.3866,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.012,
+          "latitude": 33.9381,
+          "longitude": -118.3867,
+          "name": "LOS ANGELES INTL AP",
+          "station_id": "USW00023174"
+        },
+        {
+          "distance_km": 5.221,
+          "latitude": 33.9236,
+          "longitude": -118.3328,
+          "name": "HAWTHORNE MUNI AP",
+          "station_id": "USW00003167"
+        },
+        {
+          "distance_km": 10.782,
+          "latitude": 34.0211,
+          "longitude": -118.4472,
+          "name": "SANTA MONICA MUNI AP",
+          "station_id": "USW00093197"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "Long Beach Arpt",
+      "icao": "KLGB",
+      "latitude": 33.81177,
+      "longitude": -118.14717,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.008,
+          "latitude": 33.8117,
+          "longitude": -118.1472,
+          "name": "LONG BEACH DAUGHERTY AP",
+          "station_id": "USW00023129"
+        },
+        {
+          "distance_km": 9.13,
+          "latitude": 33.79,
+          "longitude": -118.0519,
+          "name": "LOS ALAMITOS AAF",
+          "station_id": "USW00053141"
+        },
+        {
+          "distance_km": 9.466,
+          "latitude": 33.733,
+          "longitude": -118.186,
+          "name": "LONG BEACH PIER J",
+          "station_id": "USL000PRJC1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KLAX"
+      ]
+    },
+    {
+      "graph_name": "Marietta/Dobbins AFB",
+      "icao": "KMGE",
+      "latitude": 33.91892,
+      "longitude": -84.52665,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.951,
+          "latitude": 33.9167,
+          "longitude": -84.5167,
+          "name": "MARIETTA DOBBINS AFB",
+          "station_id": "USW00013864"
+        },
+        {
+          "distance_km": 12.398,
+          "latitude": 34.0131,
+          "longitude": -84.5986,
+          "name": "MARIETTA COBB CO AP",
+          "station_id": "USW00063813"
+        },
+        {
+          "distance_km": 15.726,
+          "latitude": 33.7775,
+          "longitude": -84.5247,
+          "name": "ATLANTA FULTON CO AP",
+          "station_id": "USW00003888"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Milledgeville/Baldwin Cnty",
+      "icao": "KMLJ",
+      "latitude": 33.153,
+      "longitude": -83.242,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.187,
+          "latitude": 33.1542,
+          "longitude": -83.2406,
+          "name": "MILLEDGEVILLE BALDWIN CO AP",
+          "station_id": "USW00063886"
+        },
+        {
+          "distance_km": 42.956,
+          "latitude": 32.9667,
+          "longitude": -82.8382,
+          "name": "KAOLIN FLD",
+          "station_id": "USI0000KOKZ"
+        },
+        {
+          "distance_km": 46.699,
+          "latitude": 32.8333,
+          "longitude": -83.5667,
+          "name": "MACON WB AP",
+          "station_id": "USW00013892"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Mountain Pass Arpt",
+      "icao": "KMNH",
+      "latitude": 39.22316,
+      "longitude": -104.64226,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 1.054,
+          "latitude": 39.2167,
+          "longitude": -104.6333,
+          "name": "MONUMENT PASS",
+          "station_id": "USW00003040"
+        },
+        {
+          "distance_km": 8.306,
+          "latitude": 39.2166,
+          "longitude": -104.7383,
+          "name": "GREENLAND 6 NE",
+          "station_id": "USC00053584"
+        },
+        {
+          "distance_km": 15.159,
+          "latitude": 39.1044,
+          "longitude": -104.7286,
+          "name": "GREENLAND 9 SE",
+          "station_id": "USC00053579"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KDEN"
+      ]
+    },
+    {
+      "graph_name": "Milton/Blue Hills Observatory",
+      "icao": "KMQE",
+      "latitude": 42.212,
+      "longitude": -71.114,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.04,
+          "latitude": 42.2122,
+          "longitude": -71.1136,
+          "name": "BLUE HILL LCD",
+          "station_id": "USW00014753"
+        },
+        {
+          "distance_km": 5.409,
+          "latitude": 42.1911,
+          "longitude": -71.1733,
+          "name": "NORWOOD MEM AP",
+          "station_id": "USW00054704"
+        },
+        {
+          "distance_km": 9.007,
+          "latitude": 42.2667,
+          "longitude": -71.0333,
+          "name": "SQUANTUM NAS",
+          "station_id": "USW00014789"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KBOS"
+      ]
+    },
+    {
+      "graph_name": "New Orleans/Armstrong Intl",
+      "icao": "KMSY",
+      "latitude": 29.99739,
+      "longitude": -90.27773,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.014,
+          "latitude": 29.9975,
+          "longitude": -90.2778,
+          "name": "NEW ORLEANS AP",
+          "station_id": "USW00012916"
+        },
+        {
+          "distance_km": 10.636,
+          "latitude": 30.05,
+          "longitude": -90.37,
+          "name": "BAYOU LABRANCH",
+          "station_id": "USL000LABL1"
+        },
+        {
+          "distance_km": 15.417,
+          "latitude": 29.933,
+          "longitude": -90.136,
+          "name": "CARROLLTON",
+          "station_id": "USL000CARL1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "San Nicholas Island Arpt",
+      "icao": "KNSI",
+      "latitude": 33.23375,
+      "longitude": -119.4559,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.019,
+          "latitude": 33.2339,
+          "longitude": -119.4558,
+          "name": "SAN NICOLAS IS",
+          "station_id": "USW00093116"
+        },
+        {
+          "distance_km": 84.129,
+          "latitude": 33.0233,
+          "longitude": -118.5881,
+          "name": "SAN CLEMENTE IS NAAS",
+          "station_id": "USW00093117"
+        },
+        {
+          "distance_km": 98.612,
+          "latitude": 33.4042,
+          "longitude": -118.4144,
+          "name": "AVALON CATALINA AP",
+          "station_id": "USW00023191"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KLAX"
+      ]
+    },
+    {
+      "graph_name": "Pt Mugu ",
+      "icao": "KNTD",
+      "latitude": 34.124,
+      "longitude": -119.123,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.029,
+          "latitude": 34.1242,
+          "longitude": -119.1228,
+          "name": "PT MUGU NF",
+          "station_id": "USW00093111"
+        },
+        {
+          "distance_km": 10.253,
+          "latitude": 34.2114,
+          "longitude": -119.0875,
+          "name": "CAMARILLO AP",
+          "station_id": "USW00023136"
+        },
+        {
+          "distance_km": 11.28,
+          "latitude": 34.2,
+          "longitude": -119.2042,
+          "name": "OXNARD VENTURA CO AP",
+          "station_id": "USW00093110"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KLAX"
+      ]
+    },
+    {
+      "graph_name": "South Weymouth",
+      "icao": "KNZW",
+      "latitude": 42.15,
+      "longitude": -70.93,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.272,
+          "latitude": 42.15,
+          "longitude": -70.9333,
+          "name": "SOUTH WEYMOUTH NAS",
+          "station_id": "USW00014790"
+        },
+        {
+          "distance_km": 15.517,
+          "latitude": 42.2667,
+          "longitude": -71.0333,
+          "name": "SQUANTUM NAS",
+          "station_id": "USW00014789"
+        },
+        {
+          "distance_km": 16.634,
+          "latitude": 42.2122,
+          "longitude": -71.1136,
+          "name": "BLUE HILL LCD",
+          "station_id": "USW00014753"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KBOS"
+      ]
+    },
+    {
+      "graph_name": "Payson Arpt",
+      "icao": "KPAN",
+      "latitude": 34.25513,
+      "longitude": -111.33792,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.216,
+          "latitude": 34.2569,
+          "longitude": -111.3389,
+          "name": "PAYSON AP",
+          "station_id": "USW00000374"
+        },
+        {
+          "distance_km": 36.883,
+          "latitude": 34.5667,
+          "longitude": -111.2,
+          "name": "FLAGSTAFF(NEXRAD)",
+          "station_id": "USI0000KFSX"
+        },
+        {
+          "distance_km": 50.034,
+          "latitude": 34.5397,
+          "longitude": -110.9155,
+          "name": "CHEVELON RANGER STATION",
+          "station_id": "USC00021574"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Atlanta/Dekalb-Peachtree Arpt",
+      "icao": "KPDK",
+      "latitude": 33.87835,
+      "longitude": -84.29801,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.01,
+          "latitude": 33.8783,
+          "longitude": -84.2981,
+          "name": "ATLANTA DEKALB PEACHTREE AP",
+          "station_id": "USW00053863"
+        },
+        {
+          "distance_km": 1.308,
+          "latitude": 33.8667,
+          "longitude": -84.3,
+          "name": "ATLANTA NAS",
+          "station_id": "USW00093830"
+        },
+        {
+          "distance_km": 16.303,
+          "latitude": 33.75,
+          "longitude": -84.3833,
+          "name": "ATLANTA WB CITY",
+          "station_id": "USW00093847"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KATL"
+      ]
+    },
+    {
+      "graph_name": "Phoenix/Sky Harbor Intl",
+      "icao": "KPHX",
+      "latitude": 33.42779,
+      "longitude": -112.00366,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.006,
+          "latitude": 33.4278,
+          "longitude": -112.0036,
+          "name": "PHOENIX AP",
+          "station_id": "USW00023183"
+        },
+        {
+          "distance_km": 7.683,
+          "latitude": 33.4489,
+          "longitude": -112.0825,
+          "name": "PHOENIX CITY",
+          "station_id": "USW00093140"
+        },
+        {
+          "distance_km": 11.618,
+          "latitude": 33.3472,
+          "longitude": -112.0833,
+          "name": "PHOENIX 7 S",
+          "station_id": "USW00053156"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "Bremerton Arpt",
+      "icao": "KPWT",
+      "latitude": 47.49416,
+      "longitude": -122.7594,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 1.326,
+          "latitude": 47.4833,
+          "longitude": -122.7667,
+          "name": "BREMERTON",
+          "station_id": "USW00094263"
+        },
+        {
+          "distance_km": 24.982,
+          "latitude": 47.717,
+          "longitude": -122.717,
+          "name": "BANGOR (NPMOF COMP)",
+          "station_id": "USA00727944"
+        },
+        {
+          "distance_km": 28.735,
+          "latitude": 47.2675,
+          "longitude": -122.5761,
+          "name": "TACOMA NARROWS AP",
+          "station_id": "USW00094274"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "Renton Muni",
+      "icao": "KRNT",
+      "latitude": 47.49512,
+      "longitude": -122.21443,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.014,
+          "latitude": 47.495,
+          "longitude": -122.2144,
+          "name": "RENTON MUNI AP",
+          "station_id": "USW00094248"
+        },
+        {
+          "distance_km": 9.375,
+          "latitude": 47.4447,
+          "longitude": -122.3144,
+          "name": "SEATTLE TACOMA AP",
+          "station_id": "USW00024233"
+        },
+        {
+          "distance_km": 9.392,
+          "latitude": 47.5456,
+          "longitude": -122.3147,
+          "name": "SEATTLE BOEING FLD",
+          "station_id": "USW00024234"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "Scottsdale Muni",
+      "icao": "KSDL",
+      "latitude": 33.61235,
+      "longitude": -111.92317,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.023,
+          "latitude": 33.6122,
+          "longitude": -111.923,
+          "name": "SCOTTSDALE MUNI AP",
+          "station_id": "USW00003192"
+        },
+        {
+          "distance_km": 15.816,
+          "latitude": 33.6903,
+          "longitude": -112.0661,
+          "name": "PHOENIX DEER VALLEY MUNI AP",
+          "station_id": "USW00003184"
+        },
+        {
+          "distance_km": 21.834,
+          "latitude": 33.4278,
+          "longitude": -112.0036,
+          "name": "PHOENIX AP",
+          "station_id": "USW00023183"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KPHX"
+      ]
+    },
+    {
+      "graph_name": "Seattle-Tacoma Intl",
+      "icao": "KSEA",
+      "latitude": 47.44467,
+      "longitude": -122.31442,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.004,
+          "latitude": 47.4447,
+          "longitude": -122.3144,
+          "name": "SEATTLE TACOMA AP",
+          "station_id": "USW00024233"
+        },
+        {
+          "distance_km": 9.372,
+          "latitude": 47.495,
+          "longitude": -122.2144,
+          "name": "RENTON MUNI AP",
+          "station_id": "USW00094248"
+        },
+        {
+          "distance_km": 11.223,
+          "latitude": 47.5456,
+          "longitude": -122.3147,
+          "name": "SEATTLE BOEING FLD",
+          "station_id": "USW00024234"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "target"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": []
+    },
+    {
+      "graph_name": "Seguin/Randolph AUX",
+      "icao": "KSEQ",
+      "latitude": 29.566,
+      "longitude": -97.908,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.037,
+          "latitude": 29.5658,
+          "longitude": -97.9083,
+          "name": "RANDOLPH AFB AUX",
+          "station_id": "USI0000KSEQ"
+        },
+        {
+          "distance_km": 19.288,
+          "latitude": 29.7042,
+          "longitude": -98.0286,
+          "name": "AUSTIN SAN ANTONIO",
+          "station_id": "USW00012971"
+        },
+        {
+          "distance_km": 34.464,
+          "latitude": 29.5325,
+          "longitude": -98.2622,
+          "name": "RANDOLPH AFB",
+          "station_id": "USW00012911"
+        }
+      ],
+      "network_I_exact_id_candidates": [
+        {
+          "distance_km": 0.037,
+          "latitude": 29.5658,
+          "longitude": -97.9083,
+          "name": "RANDOLPH AFB AUX",
+          "station_id": "USI0000KSEQ"
+        }
+      ],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "network_I_exact_id_coordinate_review",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "Santa Monica Muni",
+      "icao": "KSMO",
+      "latitude": 34.02099,
+      "longitude": -118.44713,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.014,
+          "latitude": 34.0211,
+          "longitude": -118.4472,
+          "name": "SANTA MONICA MUNI AP",
+          "station_id": "USW00093197"
+        },
+        {
+          "distance_km": 5.083,
+          "latitude": 34.008,
+          "longitude": -118.5,
+          "name": "SANTA MONICA PIER",
+          "station_id": "USL000ICAC1"
+        },
+        {
+          "distance_km": 10.77,
+          "latitude": 33.9381,
+          "longitude": -118.3867,
+          "name": "LOS ANGELES INTL AP",
+          "station_id": "USW00023174"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KLAX"
+      ]
+    },
+    {
+      "graph_name": "Stampede Pass",
+      "icao": "KSMP",
+      "latitude": 47.27643,
+      "longitude": -121.33826,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.085,
+          "latitude": 47.2767,
+          "longitude": -121.3372,
+          "name": "STAMPEDE PASS",
+          "station_id": "USW00024237"
+        },
+        {
+          "distance_km": 12.04,
+          "latitude": 47.2422,
+          "longitude": -121.1869,
+          "name": "EASTON",
+          "station_id": "USC00452384"
+        },
+        {
+          "distance_km": 54.49,
+          "latitude": 47.7372,
+          "longitude": -121.0913,
+          "name": "STEVENS PASS",
+          "station_id": "USC00458089"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "Fredericksburg/Gillespie Cnty",
+      "icao": "KT82",
+      "latitude": 30.23896,
+      "longitude": -98.90403,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.728,
+          "latitude": 30.2433,
+          "longitude": -98.9097,
+          "name": "FREDERICKSBURG GILLESPIE CO AP",
+          "station_id": "USW00093947"
+        },
+        {
+          "distance_km": 13.718,
+          "latitude": 30.14,
+          "longitude": -98.8188,
+          "name": "BANKERSMITH",
+          "station_id": "USC00410509"
+        },
+        {
+          "distance_km": 17.411,
+          "latitude": 30.1196,
+          "longitude": -98.7868,
+          "name": "BANKERSMITH 2SE",
+          "station_id": "USC00410510"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KAUS"
+      ]
+    },
+    {
+      "graph_name": "Tacoma/McChord AFB",
+      "icao": "KTCM",
+      "latitude": 47.149,
+      "longitude": -122.475,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.637,
+          "latitude": 47.15,
+          "longitude": -122.4833,
+          "name": "TACOMA MCCHORD AFB",
+          "station_id": "USW00024207"
+        },
+        {
+          "distance_km": 10.979,
+          "latitude": 47.0833,
+          "longitude": -122.5833,
+          "name": "GRAY AAF",
+          "station_id": "USW00024201"
+        },
+        {
+          "distance_km": 11.664,
+          "latitude": 47.25,
+          "longitude": -122.4333,
+          "name": "TACOMA CITY HALL",
+          "station_id": "USW00024239"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "coordinate_review_0_5_to_2km",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "Tacoma Narrows Arpt",
+      "icao": "KTIW",
+      "latitude": 47.26744,
+      "longitude": -122.57624,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.012,
+          "latitude": 47.2675,
+          "longitude": -122.5761,
+          "name": "TACOMA NARROWS AP",
+          "station_id": "USW00094274"
+        },
+        {
+          "distance_km": 10.96,
+          "latitude": 47.25,
+          "longitude": -122.4333,
+          "name": "TACOMA CITY HALL",
+          "station_id": "USW00024239"
+        },
+        {
+          "distance_km": 11.977,
+          "latitude": 47.276,
+          "longitude": -122.418,
+          "name": "TACOMA MET",
+          "station_id": "USL000TCMW1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KSEA"
+      ]
+    },
+    {
+      "graph_name": "Torrance Muni",
+      "icao": "KTOA",
+      "latitude": 33.803,
+      "longitude": -118.336,
+      "nearest_coordinate_candidates": [
+        {
+          "distance_km": 0.343,
+          "latitude": 33.8033,
+          "longitude": -118.3397,
+          "name": "TORRANCE",
+          "station_id": "USW00003174"
+        },
+        {
+          "distance_km": 0.564,
+          "latitude": 33.8017,
+          "longitude": -118.3419,
+          "name": "TORRANCE AP",
+          "station_id": "USW00003122"
+        },
+        {
+          "distance_km": 8.77,
+          "latitude": 33.748,
+          "longitude": -118.268,
+          "name": "LOS ANGELES PIER F",
+          "station_id": "USL000PFXC1"
+        }
+      ],
+      "network_I_exact_id_candidates": [],
+      "roles": [
+        "neighbor"
+      ],
+      "status": "nearest_coordinate_within_0_5km_candidate",
+      "targets": [
+        "KLAX"
+      ]
+    }
+  ],
+  "method": {
+    "coordinate_candidate_threshold_km": 0.5,
+    "documented_format_conflict": "The linked official PDF documentation describes ICAO in columns 87-90, but that layout does not match the downloaded station-list text. This audit follows the captured bytes and does not infer an ICAO field.",
+    "exact_identity_rule": "For network-I station IDs only, the last four station-ID characters are treated as the ICAO identifier; other records are coordinate-ranked candidates.",
+    "fallback_policy": "Nearest coordinates are reported as review candidates only; never auto-substituted.",
+    "manual_review_band_km": [
+      0.5,
+      2.0
+    ],
+    "official_documentation_url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf",
+    "source_format": "The captured station-list text has 88-character records ending in a country code in columns 87-88; these bytes contain no dedicated ICAO field."
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": 3459429,
+    "content_type": "application/octet-stream",
+    "etag": "\"91d2ad780d97721aedee591367c00a05\"",
+    "http_status": 200,
+    "last_modified": "Wed, 21 Oct 2026 08:51:08 GMT",
+    "local_cache_path": "data\\external\\ghcnh_station_list_ff451fafc8f25156.txt",
+    "request_started_at_utc": "2026-10-28T21:40:29Z",
+    "retrieved_at_utc": "2026-10-28T21:40:30Z",
+    "sha256": "ff451fafc8f251560029e9ed31ebf0f4d12a2ddd492516c0b166c3744cad182a",
+    "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.txt"
+  },
+  "status_counts": {
+    "coordinate_review_0_5_to_2km": 17,
+    "nearest_coordinate_within_0_5km_candidate": 47,
+    "network_I_exact_id_coordinate_review": 6,
+    "unmatched_over_2km": 1
+  }
+}

@@ -1,0 +1,1500 @@
+{
+  "download_status_counts": {
+    "verified": 62
+  },
+  "generated_at_utc": "2026-10-28T21:44:03Z",
+  "preflight_sha256": "b214d8a0bbd47e1018c92779a5ce2cdbb0eb2592fdd6d35d2bfebe4c8eb3fbd8",
+  "raw_data_is_ignored_by_git": true,
+  "raw_storage_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026",
+  "schema_version": 1,
+  "station_files": [
+    {
+      "bytes": 802720,
+      "candidate_name": "JEFFERSON CO INTL",
+      "content_length_bytes": 802720,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:56Z",
+      "etag": "\"13dbdc6cd70d844571921e34d4dbfb0b\"",
+      "get_etag": "\"13dbdc6cd70d844571921e34d4dbfb0b\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:01:46 GMT",
+      "graph_ids": [
+        "K0S9"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "network_I_exact_id_coordinate_review"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:01:46 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USI0000K0S9_2026.parquet",
+      "sha256": "1947edbc74bcc6f1b5d0c0e0beee01bc11f13522abbb5ffa6e530bcb01ee6eb7",
+      "station_id": "USI0000K0S9",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USI0000K0S9_2026.parquet"
+    },
+    {
+      "bytes": 716332,
+      "candidate_name": "PHOENIX RGNL",
+      "content_length_bytes": 716332,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:56Z",
+      "etag": "\"3349dd2b978dd7b484cac41c169b400f\"",
+      "get_etag": "\"3349dd2b978dd7b484cac41c169b400f\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:02:37 GMT",
+      "graph_ids": [
+        "KA39"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "network_I_exact_id_coordinate_review"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:02:37 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USI0000KA39_2026.parquet",
+      "sha256": "fecaa46b82ee8bf0607d9062fbe5df81b064da87f33e3d6f185df4012ddbbd0e",
+      "station_id": "USI0000KA39",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USI0000KA39_2026.parquet"
+    },
+    {
+      "bytes": 789268,
+      "candidate_name": "ATLANTA (COVINGTON MUNI",
+      "content_length_bytes": 789268,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:56Z",
+      "etag": "\"2248d51b1d6677003cab684f325e8db7\"",
+      "get_etag": "\"2248d51b1d6677003cab684f325e8db7\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:02:23 GMT",
+      "graph_ids": [
+        "KCVC"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "network_I_exact_id_coordinate_review"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:02:23 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USI0000KCVC_2026.parquet",
+      "sha256": "d3aa91178f0fb637e228ce51c1e3bbe6144e05c22c2602dc20fd45a8a33fa538",
+      "station_id": "USI0000KCVC",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USI0000KCVC_2026.parquet"
+    },
+    {
+      "bytes": 937970,
+      "candidate_name": "HENRY CO ARPT  HAMPTON",
+      "content_length_bytes": 937970,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:56Z",
+      "etag": "\"56a1d896c737a3b11cff1444f256f496\"",
+      "get_etag": "\"56a1d896c737a3b11cff1444f256f496\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:03:03 GMT",
+      "graph_ids": [
+        "KHMP"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "network_I_exact_id_coordinate_review"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:03:03 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USI0000KHMP_2026.parquet",
+      "sha256": "3ec4c0fba8e4fe6ca3bb29b7165067e71956bf0323abc28e09dd2f722a5405bc",
+      "station_id": "USI0000KHMP",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USI0000KHMP_2026.parquet"
+    },
+    {
+      "bytes": 880932,
+      "candidate_name": "RANDOLPH AFB AUX",
+      "content_length_bytes": 880932,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"5a9d7d0986b23bc9a2c0b1a28ff8e04e\"",
+      "get_etag": "\"5a9d7d0986b23bc9a2c0b1a28ff8e04e\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:03:30 GMT",
+      "graph_ids": [
+        "KSEQ"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "network_I_exact_id_coordinate_review"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:03:30 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USI0000KSEQ_2026.parquet",
+      "sha256": "c09caf1e5f9d110cd952f18c942f60d08d55b28fb7ad75547b4a3fe8c85ebf6f",
+      "station_id": "USI0000KSEQ",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USI0000KSEQ_2026.parquet"
+    },
+    {
+      "bytes": 108486,
+      "candidate_name": "CARROLLTON",
+      "content_length_bytes": 108486,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:56Z",
+      "etag": "\"a45a867c514d5052e43654d64518ac23\"",
+      "get_etag": "\"a45a867c514d5052e43654d64518ac23\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:03:54 GMT",
+      "graph_ids": [
+        "KAUD"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:03:54 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USL000CARL1_2026.parquet",
+      "sha256": "c10c46541b7118f4c183f8dee0d4bd5332ec9fe23157ea224338328a804681ec",
+      "station_id": "USL000CARL1",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USL000CARL1_2026.parquet"
+    },
+    {
+      "bytes": 1002842,
+      "candidate_name": "ERIE MUNI AP",
+      "content_length_bytes": 1002842,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"cb6450e6343df5fc954890b7b3c988c9\"",
+      "get_etag": "\"cb6450e6343df5fc954890b7b3c988c9\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:04:45 GMT",
+      "graph_ids": [
+        "KEIK"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:04:45 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00000161_2026.parquet",
+      "sha256": "d6c9bcf72da3d4a2aac5d940acadba5e7dd7985889919ceb8de23b5bf45d49d8",
+      "station_id": "USW00000161",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00000161_2026.parquet"
+    },
+    {
+      "bytes": 792447,
+      "candidate_name": "FORT MORGAN MUNI AP",
+      "content_length_bytes": 792447,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"674fa8706a88444a4a7a2b5ca760f209\"",
+      "get_etag": "\"674fa8706a88444a4a7a2b5ca760f209\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:04:45 GMT",
+      "graph_ids": [
+        "KFMM"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:04:45 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00000162_2026.parquet",
+      "sha256": "92e076018c79a75b3ae2513f774ca9dd29beab25a992cee05dbc99a8d820f4a2",
+      "station_id": "USW00000162",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00000162_2026.parquet"
+    },
+    {
+      "bytes": 753289,
+      "candidate_name": "AUSTIN EXECUTIVE AP",
+      "content_length_bytes": 753289,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"8997e70f937171d5b5e0bb6a6645c2c4\"",
+      "get_etag": "\"8997e70f937171d5b5e0bb6a6645c2c4\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:05:01 GMT",
+      "graph_ids": [
+        "KEDC"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:05:01 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00000230_2026.parquet",
+      "sha256": "4b221100295a217a3e01c17aa424754b333f9db84ede0eea714c2d1dc94d1f58",
+      "station_id": "USW00000230",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00000230_2026.parquet"
+    },
+    {
+      "bytes": 885114,
+      "candidate_name": "WEST GEORGIA RGNL AP",
+      "content_length_bytes": 885114,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"2f438064671421f823de0365aee63f74\"",
+      "get_etag": "\"2f438064671421f823de0365aee63f74\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:05:13 GMT",
+      "graph_ids": [
+        "KCTJ"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:05:13 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00000249_2026.parquet",
+      "sha256": "adceb56a292e3a5a0f1a2a3e706dbd0566897db6c48c306b3f0d2d27de786fe8",
+      "station_id": "USW00000249",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00000249_2026.parquet"
+    },
+    {
+      "bytes": 754524,
+      "candidate_name": "PAYSON AP",
+      "content_length_bytes": 754524,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"d96a30e296af5eeb16d7f18f5a8db040\"",
+      "get_etag": "\"d96a30e296af5eeb16d7f18f5a8db040\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:05:54 GMT",
+      "graph_ids": [
+        "KPAN"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:05:54 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00000374_2026.parquet",
+      "sha256": "86daf418b5c11057dbe607b488e936628167bdd53ff9cd483d550f487648399e",
+      "station_id": "USW00000374",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00000374_2026.parquet"
+    },
+    {
+      "bytes": 521318,
+      "candidate_name": "FRONT RANGE AP",
+      "content_length_bytes": 521318,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"ae9bf98a7e07278370e36c7cd1379008\"",
+      "get_etag": "\"ae9bf98a7e07278370e36c7cd1379008\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:05:17 GMT",
+      "graph_ids": [
+        "KCFO"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:05:17 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00000450_2026.parquet",
+      "sha256": "57d04e46ffcfe096d292a8faf63423f08ea0e4608312f26014086976a7a66a33",
+      "station_id": "USW00000450",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00000450_2026.parquet"
+    },
+    {
+      "bytes": 1480376,
+      "candidate_name": "DENVER INTL AP",
+      "content_length_bytes": 1480376,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"2afa6c4075c1314e2bb3b2f00071c0ae\"",
+      "get_etag": "\"2afa6c4075c1314e2bb3b2f00071c0ae\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:06:42 GMT",
+      "graph_ids": [
+        "KDEN"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:39Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:06:42 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003017_2026.parquet",
+      "sha256": "322067952ff8706cc8daa4460a1707d3dd02ab476b544dad83d4d379d67fd33e",
+      "station_id": "USW00003017",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003017_2026.parquet"
+    },
+    {
+      "bytes": 768967,
+      "candidate_name": "MONUMENT PASS",
+      "content_length_bytes": 768967,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"cd061269038bca1faafef4137ab30e30\"",
+      "get_etag": "\"cd061269038bca1faafef4137ab30e30\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:06:11 GMT",
+      "graph_ids": [
+        "KMNH"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:06:11 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003040_2026.parquet",
+      "sha256": "692b0fed68b5b196a2f6b08e0dc0344914380aa7f5849ec2c3f9925290d29243",
+      "station_id": "USW00003040",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003040_2026.parquet"
+    },
+    {
+      "bytes": 546930,
+      "candidate_name": "BROOMFIELD JEFFERSON CO AP",
+      "content_length_bytes": 546930,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"a62c55ea5ba63c4139ea536a7ea931ae\"",
+      "get_etag": "\"a62c55ea5ba63c4139ea536a7ea931ae\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:05:58 GMT",
+      "graph_ids": [
+        "KBJC"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:05:58 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003065_2026.parquet",
+      "sha256": "0bfcb552bc6592270e5d52adc12f5c28c5a2674d3bd5fc5f0c81388a5144abb8",
+      "station_id": "USW00003065",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003065_2026.parquet"
+    },
+    {
+      "bytes": 1114069,
+      "candidate_name": "HAWTHORNE MUNI AP",
+      "content_length_bytes": 1114069,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:57Z",
+      "etag": "\"36f2eecfbe94c5388f07dd9d50950a27\"",
+      "get_etag": "\"36f2eecfbe94c5388f07dd9d50950a27\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:07:05 GMT",
+      "graph_ids": [
+        "KHHR"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:07:05 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003167_2026.parquet",
+      "sha256": "c6da5e2713a12b14775abcac78a1a5f907603e4a893ea7a96305b9a07ded88a0",
+      "station_id": "USW00003167",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003167_2026.parquet"
+    },
+    {
+      "bytes": 392658,
+      "candidate_name": "TORRANCE",
+      "content_length_bytes": 392658,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"6d604036764fab6f0124ccfe4f7495bd\"",
+      "get_etag": "\"6d604036764fab6f0124ccfe4f7495bd\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:07:00 GMT",
+      "graph_ids": [
+        "KTOA"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:07:00 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003174_2026.parquet",
+      "sha256": "f2c88940a5bb48e2564b718eaf072f0caf3f03f6521ab61dbbdec251d719c0ff",
+      "station_id": "USW00003174",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003174_2026.parquet"
+    },
+    {
+      "bytes": 770520,
+      "candidate_name": "MESA FALCON FLD",
+      "content_length_bytes": 770520,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"3665753ed031a2b74c058cc37026c94d\"",
+      "get_etag": "\"3665753ed031a2b74c058cc37026c94d\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:07:19 GMT",
+      "graph_ids": [
+        "KFFZ"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:07:19 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003185_2026.parquet",
+      "sha256": "774e76af635697d197f5b41172716215d9f4752557b730c4686738eaa84ed415",
+      "station_id": "USW00003185",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003185_2026.parquet"
+    },
+    {
+      "bytes": 865258,
+      "candidate_name": "SCOTTSDALE MUNI AP",
+      "content_length_bytes": 865258,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"532de9f178244b8acbe0a392932f19b7\"",
+      "get_etag": "\"532de9f178244b8acbe0a392932f19b7\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:07:22 GMT",
+      "graph_ids": [
+        "KSDL"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:07:22 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003192_2026.parquet",
+      "sha256": "df5489a3cbe36543469cd73f0744c5f0471f8f5efc2d9ae1a410eff9af749d20",
+      "station_id": "USW00003192",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003192_2026.parquet"
+    },
+    {
+      "bytes": 1232545,
+      "candidate_name": "ATLANTA FULTON CO AP",
+      "content_length_bytes": 1232545,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"1d9bac6e5931aa10bcd6f463c5f954db\"",
+      "get_etag": "\"1d9bac6e5931aa10bcd6f463c5f954db\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:08:18 GMT",
+      "graph_ids": [
+        "KFTY"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:08:18 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003888_2026.parquet",
+      "sha256": "2ba2c27cee5669c386ead90959ab998ba10b5d898b6a680ebb8eb000842f0424",
+      "station_id": "USW00003888",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003888_2026.parquet"
+    },
+    {
+      "bytes": 922270,
+      "candidate_name": "HAMMOND MUNI AP",
+      "content_length_bytes": 922270,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"893a73ecb59c4707dc2014c799edbc82\"",
+      "get_etag": "\"893a73ecb59c4707dc2014c799edbc82\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:08:24 GMT",
+      "graph_ids": [
+        "KHDC"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:08:24 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00003908_2026.parquet",
+      "sha256": "5261c06a4097c4c0bae0ad64c0999ee926679d3f5ade462baf72c991bc937781",
+      "station_id": "USW00003908",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00003908_2026.parquet"
+    },
+    {
+      "bytes": 1293712,
+      "candidate_name": "FITCHBURG MUNI AP",
+      "content_length_bytes": 1293712,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"f15b66dc6cfa53394e033766461616d6\"",
+      "get_etag": "\"f15b66dc6cfa53394e033766461616d6\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:09:47 GMT",
+      "graph_ids": [
+        "KFIT"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:09:47 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00004780_2026.parquet",
+      "sha256": "786a92da778c1f49809ba823059caeb80a0a2d83da0dca1145d50b946408a71f",
+      "station_id": "USW00004780",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00004780_2026.parquet"
+    },
+    {
+      "bytes": 1556629,
+      "candidate_name": "NEW ORLEANS AP",
+      "content_length_bytes": 1556629,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"5f6a44100dcd6dff9a3d9a63b2e0705f\"",
+      "get_etag": "\"5f6a44100dcd6dff9a3d9a63b2e0705f\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:11:29 GMT",
+      "graph_ids": [
+        "KMSY"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:11:29 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00012916_2026.parquet",
+      "sha256": "3844c1c6f14522750a30ba6156c76a79e46f49c581bd8e0e5c14bd13e954e089",
+      "station_id": "USW00012916",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00012916_2026.parquet"
+    },
+    {
+      "bytes": 270588,
+      "candidate_name": "HOUMA TERREBONNE AP",
+      "content_length_bytes": 270588,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:58Z",
+      "etag": "\"0edf5b936eff5dd32b904e151671cb34\"",
+      "get_etag": "\"0edf5b936eff5dd32b904e151671cb34\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:11:52 GMT",
+      "graph_ids": [
+        "KHUM"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:11:52 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00012927_2026.parquet",
+      "sha256": "9e208d5eee82678d5fb076ad91b78b797ba5726731950d4d41ea9222d131ac6b",
+      "station_id": "USW00012927",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00012927_2026.parquet"
+    },
+    {
+      "bytes": 1005677,
+      "candidate_name": "FAYETTE RGNL AP",
+      "content_length_bytes": 1005677,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"850e776d23d72be748046de1cc35a30d\"",
+      "get_etag": "\"850e776d23d72be748046de1cc35a30d\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:11:12 GMT",
+      "graph_ids": [
+        "K3T5"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:11:12 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00012978_2026.parquet",
+      "sha256": "414804e55738acac2a72e8f95c1a54bd1eb15a9f4ebde7ddc5954adf81459cd6",
+      "station_id": "USW00012978",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00012978_2026.parquet"
+    },
+    {
+      "bytes": 622699,
+      "candidate_name": "SAN MARCOS MUNI AP",
+      "content_length_bytes": 622699,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"e4fe73cdb460f89f1a3c0ed27fd301b4\"",
+      "get_etag": "\"e4fe73cdb460f89f1a3c0ed27fd301b4\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:12:14 GMT",
+      "graph_ids": [
+        "KHYI"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:12:14 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00012979_2026.parquet",
+      "sha256": "112363a56f388773bee650c6a16cb16fb872258a2c91556da6418d997b12deaa",
+      "station_id": "USW00012979",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00012979_2026.parquet"
+    },
+    {
+      "bytes": 938392,
+      "candidate_name": "GALLIANO S LAFOURCHE AP",
+      "content_length_bytes": 938392,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"5cc3faa90de1c79b5db2fdd47ae6b380\"",
+      "get_etag": "\"5cc3faa90de1c79b5db2fdd47ae6b380\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:12:19 GMT",
+      "graph_ids": [
+        "KGAO"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:12:19 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00012993_2026.parquet",
+      "sha256": "4fe9c4f1c4706318f361940b1d41b37fb65874d0cbfd82e4ca7c232b04fedc86",
+      "station_id": "USW00012993",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00012993_2026.parquet"
+    },
+    {
+      "bytes": 661406,
+      "candidate_name": "MARIETTA DOBBINS AFB",
+      "content_length_bytes": 661406,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"e29dbc6539122060f440f3ade388b267\"",
+      "get_etag": "\"e29dbc6539122060f440f3ade388b267\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:12:58 GMT",
+      "graph_ids": [
+        "KMGE"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:12:58 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00013864_2026.parquet",
+      "sha256": "914e9b748f13b44e04c5b7aa4a1e212c5dbabf5bb7f28d02c69c2cf8827499b3",
+      "station_id": "USW00013864",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00013864_2026.parquet"
+    },
+    {
+      "bytes": 1516583,
+      "candidate_name": "ATLANTA HARTSFIELD-JACKSON INT",
+      "content_length_bytes": 1516583,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"9a308c3382a33b63b1037f55a7460a70\"",
+      "get_etag": "\"9a308c3382a33b63b1037f55a7460a70\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:13:28 GMT",
+      "graph_ids": [
+        "KATL"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:13:28 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00013874_2026.parquet",
+      "sha256": "a5767a2c4c6a12e6a033e87876cf7841a272108dd4f0500be03b0ac9ca31005b",
+      "station_id": "USW00013874",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00013874_2026.parquet"
+    },
+    {
+      "bytes": 1186860,
+      "candidate_name": "AUSTIN BERGSTROM INTL AP",
+      "content_length_bytes": 1186860,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"7caeac9705e44f710a348266c26185be\"",
+      "get_etag": "\"7caeac9705e44f710a348266c26185be\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:13:42 GMT",
+      "graph_ids": [
+        "KAUS"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:13:42 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00013904_2026.parquet",
+      "sha256": "807cd54dbb11838184a7ad5a6fc9c20ea8d334cb57b27f33fbd13dca3b2df2be",
+      "station_id": "USW00013904",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00013904_2026.parquet"
+    },
+    {
+      "bytes": 1163881,
+      "candidate_name": "AUSTIN-CAMP MABRY",
+      "content_length_bytes": 1163881,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"353bbcac873bb4a4e6455f25c2226925\"",
+      "get_etag": "\"353bbcac873bb4a4e6455f25c2226925\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:14:10 GMT",
+      "graph_ids": [
+        "KATT"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:14:10 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00013958_2026.parquet",
+      "sha256": "826beeb8324ca524363c16d4e233a5cfad75c6766f3b18e123472f51e9dbdc45",
+      "station_id": "USW00013958",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00013958_2026.parquet"
+    },
+    {
+      "bytes": 1095284,
+      "candidate_name": "BATON ROUGE METRO AP",
+      "content_length_bytes": 1095284,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"004c4703432c17b2bbf4e63a7924840a\"",
+      "get_etag": "\"004c4703432c17b2bbf4e63a7924840a\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:14:35 GMT",
+      "graph_ids": [
+        "KBTR"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:14:35 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00013970_2026.parquet",
+      "sha256": "b306fbe43c2e36ee5b4ab0295d3744e60ce5032d2eadf7dc85f9540e86c1b777",
+      "station_id": "USW00013970",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00013970_2026.parquet"
+    },
+    {
+      "bytes": 1166235,
+      "candidate_name": "BEDFORD HANSCOM FLD",
+      "content_length_bytes": 1166235,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"77933fd8ad66d679b38d4c57df67b958\"",
+      "get_etag": "\"77933fd8ad66d679b38d4c57df67b958\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:14:28 GMT",
+      "graph_ids": [
+        "KBED"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:14:28 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00014702_2026.parquet",
+      "sha256": "5adc45dadec3cefc8e1dd996fad85f65ed042b8d8eacec63c8099cfec6eaa790",
+      "station_id": "USW00014702",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00014702_2026.parquet"
+    },
+    {
+      "bytes": 1526974,
+      "candidate_name": "BOSTON",
+      "content_length_bytes": 1526974,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"58c9f7d0f1b2d53ebf060a512b1c36c5\"",
+      "get_etag": "\"58c9f7d0f1b2d53ebf060a512b1c36c5\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:14:06 GMT",
+      "graph_ids": [
+        "KBOS"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:14:06 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00014739_2026.parquet",
+      "sha256": "4ff80264100d46213c7e817828244883d4549f61d7ec7067c37e9db566ef2ce2",
+      "station_id": "USW00014739",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00014739_2026.parquet"
+    },
+    {
+      "bytes": 579464,
+      "candidate_name": "AURORA BUCKLEY FLD ANGB",
+      "content_length_bytes": 579464,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"b3444dea9e8f0f4a2173f69427b62d47\"",
+      "get_etag": "\"b3444dea9e8f0f4a2173f69427b62d47\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:17:17 GMT",
+      "graph_ids": [
+        "KBKF"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:17:17 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00023036_2026.parquet",
+      "sha256": "a11f0cb271cf7f3b20a4dc527b8769aaf1d9ce94f5c5b3c8ac7f2d54ea5c405b",
+      "station_id": "USW00023036",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00023036_2026.parquet"
+    },
+    {
+      "bytes": 1288948,
+      "candidate_name": "LONG BEACH DAUGHERTY AP",
+      "content_length_bytes": 1288948,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:43:59Z",
+      "etag": "\"caf70527c146e97e8a38a9383601b6fd\"",
+      "get_etag": "\"caf70527c146e97e8a38a9383601b6fd\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:17:24 GMT",
+      "graph_ids": [
+        "KLGB"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:17:24 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00023129_2026.parquet",
+      "sha256": "2ad7c1ab0cbeef33578c0f7b3dd34f12b77a8a8a075dde6053c404902ebb2cd8",
+      "station_id": "USW00023129",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00023129_2026.parquet"
+    },
+    {
+      "bytes": 994852,
+      "candidate_name": "BURBANK GLENDALE PASADENA AP",
+      "content_length_bytes": 994852,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"3d36f88bcf40abb466a070fcd0af91f3\"",
+      "get_etag": "\"3d36f88bcf40abb466a070fcd0af91f3\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:16:46 GMT",
+      "graph_ids": [
+        "KBUR"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:16:46 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00023152_2026.parquet",
+      "sha256": "df55b11a7660fd3eec0e5764b7876dce5cbf3def2246473482485360a873d52a",
+      "station_id": "USW00023152",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00023152_2026.parquet"
+    },
+    {
+      "bytes": 1273603,
+      "candidate_name": "LOS ANGELES INTL AP",
+      "content_length_bytes": 1273603,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"4559c47b636f3130621a3af586a5ca5c\"",
+      "get_etag": "\"4559c47b636f3130621a3af586a5ca5c\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:17:22 GMT",
+      "graph_ids": [
+        "KLAX"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:17:22 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00023174_2026.parquet",
+      "sha256": "f095bfcc057667b891b1c272e0c056b6b3f7269db7079ec1a3373b3063885adc",
+      "station_id": "USW00023174",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00023174_2026.parquet"
+    },
+    {
+      "bytes": 1217430,
+      "candidate_name": "PHOENIX AP",
+      "content_length_bytes": 1217430,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"8d7eabb7969ea31b2b4a3af5de482d4a\"",
+      "get_etag": "\"8d7eabb7969ea31b2b4a3af5de482d4a\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:17:51 GMT",
+      "graph_ids": [
+        "KPHX"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:17:51 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00023183_2026.parquet",
+      "sha256": "f174f2f0ae1c0edc9864c36f0d8b2c13c43ccc14f5b701ea8364abdf286257b9",
+      "station_id": "USW00023183",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00023183_2026.parquet"
+    },
+    {
+      "bytes": 1080078,
+      "candidate_name": "AKRON WASHINGTON CO AP",
+      "content_length_bytes": 1080078,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"1ac3ada42b03f36b7f9d7eb3ccec889b\"",
+      "get_etag": "\"1ac3ada42b03f36b7f9d7eb3ccec889b\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:18:55 GMT",
+      "graph_ids": [
+        "KAKO"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:40Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:18:55 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00024015_2026.parquet",
+      "sha256": "a14e818ab0566190f286a5e14335dda765a2461dc19c4dfa688ae4411dbe68c6",
+      "station_id": "USW00024015",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00024015_2026.parquet"
+    },
+    {
+      "bytes": 499768,
+      "candidate_name": "GREELEY WELD CO AP",
+      "content_length_bytes": 499768,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"0428bebcaf150402ff0a7659a03bcf60\"",
+      "get_etag": "\"0428bebcaf150402ff0a7659a03bcf60\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:18:18 GMT",
+      "graph_ids": [
+        "KGXY"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:18:18 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00024051_2026.parquet",
+      "sha256": "567e332614d663fa39da3180c3abac6f1887e7dc02b7781c1635d197f344483a",
+      "station_id": "USW00024051",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00024051_2026.parquet"
+    },
+    {
+      "bytes": 860720,
+      "candidate_name": "TACOMA MCCHORD AFB",
+      "content_length_bytes": 860720,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"da70f24ea72b41b793b6986d4c40d8d8\"",
+      "get_etag": "\"da70f24ea72b41b793b6986d4c40d8d8\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:20:04 GMT",
+      "graph_ids": [
+        "KTCM"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:20:04 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00024207_2026.parquet",
+      "sha256": "0bb76e25d62188cbd2b1dc8b661e55c6eaa208607c849be84d4dd682683f4feb",
+      "station_id": "USW00024207",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00024207_2026.parquet"
+    },
+    {
+      "bytes": 1607795,
+      "candidate_name": "SEATTLE TACOMA AP",
+      "content_length_bytes": 1607795,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"c49f462d0d6e52b9403cf27d3d090149\"",
+      "get_etag": "\"c49f462d0d6e52b9403cf27d3d090149\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:19:47 GMT",
+      "graph_ids": [
+        "KSEA"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:19:47 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00024233_2026.parquet",
+      "sha256": "31243d707381a6be62dec7f3b657c48c816580d5c93cb9b296b07b8ce34e10b9",
+      "station_id": "USW00024233",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00024233_2026.parquet"
+    },
+    {
+      "bytes": 1099305,
+      "candidate_name": "SEATTLE BOEING FLD",
+      "content_length_bytes": 1099305,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"479b6e61d5cccaac1b7b87bbe2fccc49\"",
+      "get_etag": "\"479b6e61d5cccaac1b7b87bbe2fccc49\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:19:37 GMT",
+      "graph_ids": [
+        "KBFI"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:19:37 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00024234_2026.parquet",
+      "sha256": "58b9f3a32bd1c975587e4a1cd2b9ebb916f2d66d755a57cc1fe4a314e2ff966f",
+      "station_id": "USW00024234",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00024234_2026.parquet"
+    },
+    {
+      "bytes": 906757,
+      "candidate_name": "STAMPEDE PASS",
+      "content_length_bytes": 906757,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"e2b152e81ef9334f1d48bbde5359245b\"",
+      "get_etag": "\"e2b152e81ef9334f1d48bbde5359245b\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:19:17 GMT",
+      "graph_ids": [
+        "KSMP"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:19:17 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00024237_2026.parquet",
+      "sha256": "e854d8ecd90203ed6de1b6f4d707d06bd96d8d9560411771b9361925f8558f31",
+      "station_id": "USW00024237",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00024237_2026.parquet"
+    },
+    {
+      "bytes": 236039,
+      "candidate_name": "GLENDALE MUNI AP",
+      "content_length_bytes": 236039,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:00Z",
+      "etag": "\"c6500400ee0e8eb1bf7d28c9c86174b4\"",
+      "get_etag": "\"c6500400ee0e8eb1bf7d28c9c86174b4\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:21:33 GMT",
+      "graph_ids": [
+        "KGEU"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:21:33 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00053126_2026.parquet",
+      "sha256": "cfac5df3b0394f75063c442817751bcc2e2d4a2fc85499b4fc3b510fc4436957",
+      "station_id": "USW00053126",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00053126_2026.parquet"
+    },
+    {
+      "bytes": 547678,
+      "candidate_name": "CHANDLER MUNI AP",
+      "content_length_bytes": 547678,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:01Z",
+      "etag": "\"d7241449b056214c21a038325e7d3842\"",
+      "get_etag": "\"d7241449b056214c21a038325e7d3842\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:21:37 GMT",
+      "graph_ids": [
+        "KCHD"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:21:37 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00053128_2026.parquet",
+      "sha256": "9111bcd15278039e3aac0b97ea66f839eb39b23fc593c5744bffddc603cee80a",
+      "station_id": "USW00053128",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00053128_2026.parquet"
+    },
+    {
+      "bytes": 1275252,
+      "candidate_name": "ATLANTA DEKALB PEACHTREE AP",
+      "content_length_bytes": 1275252,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:01Z",
+      "etag": "\"da60b56179bf279235ebba05621bac52\"",
+      "get_etag": "\"da60b56179bf279235ebba05621bac52\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:21:45 GMT",
+      "graph_ids": [
+        "KPDK"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:21:45 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00053863_2026.parquet",
+      "sha256": "8708f09b95cc73f60aeab0dcd38eb9ae54343c74d2436247838e494d2fb416de",
+      "station_id": "USW00053863",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00053863_2026.parquet"
+    },
+    {
+      "bytes": 1285020,
+      "candidate_name": "SLIDELL AP",
+      "content_length_bytes": 1285020,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:01Z",
+      "etag": "\"a102c97b365d29ae1e2b841328741768\"",
+      "get_etag": "\"a102c97b365d29ae1e2b841328741768\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:22:12 GMT",
+      "graph_ids": [
+        "KASD"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:22:12 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00053865_2026.parquet",
+      "sha256": "874e0f3c3ff9e73d28dcca20e7f40a0c54dc44f554b3c00b0e4b80a0a9c71794",
+      "station_id": "USW00053865",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00053865_2026.parquet"
+    },
+    {
+      "bytes": 900402,
+      "candidate_name": "NEWNAN COWETA CO AP",
+      "content_length_bytes": 900402,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:01Z",
+      "etag": "\"69e336bd9d3f523c5640d784dad44e7d\"",
+      "get_etag": "\"69e336bd9d3f523c5640d784dad44e7d\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:22:14 GMT",
+      "graph_ids": [
+        "KCCO"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:22:14 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00053884_2026.parquet",
+      "sha256": "7fe3a792feb7c2b7302fd46351edf0e08e9519f3cc9488b583ebd5adb2416ec6",
+      "station_id": "USW00053884",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00053884_2026.parquet"
+    },
+    {
+      "bytes": 604893,
+      "candidate_name": "GEORGETOWN MUNI AP",
+      "content_length_bytes": 604893,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:01Z",
+      "etag": "\"0c29d8eaf314129f2d03e50b29ec7b76\"",
+      "get_etag": "\"0c29d8eaf314129f2d03e50b29ec7b76\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:22:43 GMT",
+      "graph_ids": [
+        "KGTU"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:22:43 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00053942_2026.parquet",
+      "sha256": "4fec1f629af8127f5109da75d0e42635c9579a9f5a2b9a322e6bbb18c39c43c0",
+      "station_id": "USW00053942",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00053942_2026.parquet"
+    },
+    {
+      "bytes": 948610,
+      "candidate_name": "GIDDINGS LEE CO AP",
+      "content_length_bytes": 948610,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"e2078eba7500f3ba83a257eb3567f8ee\"",
+      "get_etag": "\"e2078eba7500f3ba83a257eb3567f8ee\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:23:02 GMT",
+      "graph_ids": [
+        "KGYB"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:23:02 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00053979_2026.parquet",
+      "sha256": "0365d25acb7030470ec5c1b621e53c62f53ffa21578047c2ec874142c9dea5c4",
+      "station_id": "USW00053979",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00053979_2026.parquet"
+    },
+    {
+      "bytes": 1252463,
+      "candidate_name": "BEVERLY MUNI AP",
+      "content_length_bytes": 1252463,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"bc15182370b220f8be60d086274fc5a7\"",
+      "get_etag": "\"bc15182370b220f8be60d086274fc5a7\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:23:30 GMT",
+      "graph_ids": [
+        "KBVY"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:23:30 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00054733_2026.parquet",
+      "sha256": "cf359ba637c59077cf96eeafe286989bd9b92a63bdd239cb6315f26e43de161c",
+      "station_id": "USW00054733",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00054733_2026.parquet"
+    },
+    {
+      "bytes": 788595,
+      "candidate_name": "MILLEDGEVILLE BALDWIN CO AP",
+      "content_length_bytes": 788595,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"548f236dce9c64ee57bf882bdcf2d04c\"",
+      "get_etag": "\"548f236dce9c64ee57bf882bdcf2d04c\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:25:28 GMT",
+      "graph_ids": [
+        "KMLJ"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:25:28 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00063886_2026.parquet",
+      "sha256": "d1404241146cb63f4b542a64cdcb3a2509c2e40860fa86c01eb6e43ca881421b",
+      "station_id": "USW00063886",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00063886_2026.parquet"
+    },
+    {
+      "bytes": 874833,
+      "candidate_name": "MARSHFIELD MUNI AP",
+      "content_length_bytes": 874833,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"897c118042b4b4f7394de8afac4c975c\"",
+      "get_etag": "\"897c118042b4b4f7394de8afac4c975c\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:26:07 GMT",
+      "graph_ids": [
+        "KGHG"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:26:07 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00064774_2026.parquet",
+      "sha256": "56b0ef00c2f15c521d7253586c7c62904958775e4763da984efd7627219c7e3d",
+      "station_id": "USW00064774",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00064774_2026.parquet"
+    },
+    {
+      "bytes": 1160936,
+      "candidate_name": "PT MUGU NF",
+      "content_length_bytes": 1160936,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"59ad74a64c80ae0356c7e96fe03cbe96\"",
+      "get_etag": "\"59ad74a64c80ae0356c7e96fe03cbe96\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:26:32 GMT",
+      "graph_ids": [
+        "KNTD"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:26:32 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00093111_2026.parquet",
+      "sha256": "5bb61da2fb776e72eace8e9aa190566e891d802e4809f465dc9a35fab56ce4ed",
+      "station_id": "USW00093111",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00093111_2026.parquet"
+    },
+    {
+      "bytes": 495039,
+      "candidate_name": "SAN NICOLAS IS",
+      "content_length_bytes": 495039,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"6b1d74d54b6385962c9980215fcf1105\"",
+      "get_etag": "\"6b1d74d54b6385962c9980215fcf1105\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:26:30 GMT",
+      "graph_ids": [
+        "KNSI"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:26:30 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00093116_2026.parquet",
+      "sha256": "5cf51cdaa8316df376f66f68baed4e6b1fbacc966eb602e081fea799c7f0a594",
+      "station_id": "USW00093116",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00093116_2026.parquet"
+    },
+    {
+      "bytes": 1076338,
+      "candidate_name": "SANTA MONICA MUNI AP",
+      "content_length_bytes": 1076338,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"ec6ab0c2248bffbc2fa0adc09e32a4a5\"",
+      "get_etag": "\"ec6ab0c2248bffbc2fa0adc09e32a4a5\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:26:57 GMT",
+      "graph_ids": [
+        "KSMO"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:26:57 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00093197_2026.parquet",
+      "sha256": "669c1bccfc91ffe00494d017796fe36b53bb2fd40e136eef603f408f621b0170",
+      "station_id": "USW00093197",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00093197_2026.parquet"
+    },
+    {
+      "bytes": 822342,
+      "candidate_name": "FREDERICKSBURG GILLESPIE CO AP",
+      "content_length_bytes": 822342,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"c0bcbe7b3b4315f710fed23d6bc33313\"",
+      "get_etag": "\"c0bcbe7b3b4315f710fed23d6bc33313\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:28:19 GMT",
+      "graph_ids": [
+        "KT82"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:28:19 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00093947_2026.parquet",
+      "sha256": "efac94b95eb3c3e679c57b7e52ba649f3aed5651d7b96421f6b4f3469a6b8084",
+      "station_id": "USW00093947",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00093947_2026.parquet"
+    },
+    {
+      "bytes": 1118402,
+      "candidate_name": "RENTON MUNI AP",
+      "content_length_bytes": 1118402,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:03Z",
+      "etag": "\"ae412b3ccd098445a91d28296ab84c36\"",
+      "get_etag": "\"ae412b3ccd098445a91d28296ab84c36\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:29:42 GMT",
+      "graph_ids": [
+        "KRNT"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:29:42 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00094248_2026.parquet",
+      "sha256": "32a783214a37c31e890298d5d93163faa675475485410e87ef09c68ab696cc4d",
+      "station_id": "USW00094248",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00094248_2026.parquet"
+    },
+    {
+      "bytes": 640102,
+      "candidate_name": "BREMERTON",
+      "content_length_bytes": 640102,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"5089ec2fc0d82a4333881f727ebc7e0f\"",
+      "get_etag": "\"5089ec2fc0d82a4333881f727ebc7e0f\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:29:41 GMT",
+      "graph_ids": [
+        "KPWT"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:41Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "coordinate_review_0_5_to_2km"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:29:41 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00094263_2026.parquet",
+      "sha256": "40fa89194b4d9b6e8fbbd40e097c65ac53d428dc17e6f5a97a1dd660f922ec58",
+      "station_id": "USW00094263",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00094263_2026.parquet"
+    },
+    {
+      "bytes": 1288065,
+      "candidate_name": "TACOMA NARROWS AP",
+      "content_length_bytes": 1288065,
+      "content_type": "application/octet-stream",
+      "download_status": "verified",
+      "downloaded_at_utc": "2026-10-28T21:44:02Z",
+      "etag": "\"cdc241cac786c3c8a9de14405cafd2f6\"",
+      "get_etag": "\"cdc241cac786c3c8a9de14405cafd2f6\"",
+      "get_last_modified": "Tue, 27 Oct 2026 22:29:52 GMT",
+      "graph_ids": [
+        "KTIW"
+      ],
+      "head_retrieved_at_utc": "2026-10-28T21:43:42Z",
+      "head_status": 200,
+      "identity_statuses": [
+        "nearest_coordinate_within_0_5km_candidate"
+      ],
+      "last_modified": "Tue, 27 Oct 2026 22:29:52 GMT",
+      "local_path": "data\\external\\aviation_neighbor_metar_v1\\ghcnh\\2026\\GHCNh_USW00094274_2026.parquet",
+      "sha256": "58d7c7889fb6cf8af6d14eefa91c3cf46cd01ab9f07f13b8cb6f6e62a5f1d9a8",
+      "station_id": "USW00094274",
+      "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/parquet/GHCNh_USW00094274_2026.parquet"
+    }
+  ]
+}

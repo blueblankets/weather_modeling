@@ -1,0 +1,34 @@
+{
+  "experiment_id": "replace-with-new-experiment-id",
+  "owner": "replace-with-agent-id",
+  "base_commit": "replace-with-full-baseline-commit-sha",
+  "branch": "codex/replace-with-unique-branch",
+  "hypothesis": "Explain a falsifiable gain in causal Kalshi contract probabilities",
+  "candidate_family": "Exact feature and model family; do not change after scoring",
+  "new_information": "Why these inputs add information beyond the frozen comparator",
+  "allowed_datasets": [
+    "Exact source version and input manifest identity, including reacquisition route"
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "Specify availability receipts/cutoffs per decision time; no future information",
+  "training_interval": "Define dates, station coverage, embargo, and calibration boundary",
+  "development_folds": [
+    "Visible station-date-fold identity/version; freeze date/time grouping"
+  ],
+  "primary_metric": "Declared metric, contrast, aggregation, and uncertainty method",
+  "baseline": "Frozen baseline code/data identities and score",
+  "safety_checks": [
+    "Declare station and weather-regime regressions that trigger rejection",
+    "Translate distributions into Kalshi settlement-contract probabilities",
+    "For any trading claim: aged executable bid/ask, spread, fees, latency, fill assumptions"
+  ],
+  "stop_conditions": [
+    "Declare reject/inconclusive/advance gates before seeing development scores",
+    "Stop at the preregistered hyperparameter and holdout submission budgets"
+  ],
+  "search_limit": 5,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

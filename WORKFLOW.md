@@ -45,6 +45,53 @@ commit, and hash-bound artifact paths. The database is live coordination, **not
 evidence**; exported Markdown snapshots can be committed for history. Do not
 put passwords, labels, private evaluator paths, or credentials in messages.
 
+Quick start (run from the repository or your new worktree):
+
+This example assumes the infrastructure branch has been independently reviewed
+and integrated into the starting commit. **Until then, `origin/main` does not
+contain these tools**; do not launch agents from that base or merge this branch
+without owner review.
+
+```powershell
+python scripts/coordination/board.py init
+python scripts/coordination/board.py list
+python scripts/coordination/board.py create "Specific causal hypothesis"
+python scripts/coordination/board.py claim 1 my-agent-id
+# From the main repository directory; use a unique branch and folder:
+git worktree add -b codex/my-experiment .worktrees/my-experiment origin/main
+```
+
+In the new worktree, copy `configs/coordination/experiment_template.json`
+into `experiments/registry/<unique-id>.json` and replace all example values.
+Set the exact branch/base commit, dataset identities, visible folds, metric,
+safety gates, search limit and sealed submission budget. Commit it before
+running any development score, then run:
+
+```powershell
+python scripts/coordination/experiments.py validate my-experiment-id
+python scripts/coordination/experiments.py freeze my-experiment-id
+```
+
+After implementing and committing candidate code and its code/config/data
+manifests (which must include stable SHA-256 input and reacquisition records),
+create a standalone candidate manifest:
+
+```powershell
+python scripts/coordination/experiments.py prepare my-experiment-id --prediction-interface kalshi-contract-probabilities --prediction-version v1 --code-manifest path/to/committed-code-manifest.json --config-manifest path/to/committed-config-manifest.json --data-manifest path/to/committed-data-manifest.json
+```
+
+The command returns a manifest path under the **shared Git common directory**,
+outside version control. A locally authorized mock evaluator can activate an
+opaque version with `python scripts/coordination/experiments.py evaluator
+activate promotion_v1`, then run `python
+scripts/coordination/experiments.py mock-evaluate my-experiment-id
+<candidate-manifest-path>`. The result is a synthetic bounded aggregate, **not
+a scientific model score**. For a real holdout, transfer the manifest to a
+separately authenticated evaluator that owns sealed credentials and server-side
+budget/version state; do not give workers access to that execution environment.
+Use the board's `status`, `message`, `attach`, and `export` commands to
+report progress and archive a snapshot.
+
 **Experiment owner lifecycle:** check `AGENTS.md`, status, and board; claim a
 task; create an independent `codex/...` branch/worktree; write a complete
 predeclaration under `experiments/registry/<experiment_id>.json`; validate and
@@ -76,7 +123,11 @@ reconstructive artifacts. A locally executed mock only checks interface
 behavior: it is **not** sealed. A real holdout must be hosted in a genuinely
 private GCS bucket or protected CI job using credentials unavailable to
 workers. Provisioning paid cloud resources requires explicit authorization and
-a hard cost ceiling; none are configured by this branch.
+a hard cost ceiling; none are configured by this branch. **Default additional
+cloud budget: $0.** Before any paid job, the owner must explicitly approve
+the project/account, resource type, maximum dollars per run, aggregate budget,
+timeout and cleanup plan. Stop rather than exceed a cap. Cloud jobs and
+privileged credentials are not part of this local infrastructure.
 
 **Rotation:** the evaluator-only version registry maintains active/retired
 versions such as `promotion_v1`, `promotion_v2`; historical identities and
@@ -87,6 +138,10 @@ performance and matches target stations, local decision clocks, seasons,
 weather regimes, and contract types. Do not tune replacement selection against
 current candidate scores. Rotate on meaningful exposure/periodic review;
 exposed versions stay recorded and cannot be repackaged as fresh confirmation.
+For local contract testing only, use `python scripts/coordination/experiments.py
+evaluator retire promotion_v1` followed by `python
+scripts/coordination/experiments.py evaluator activate promotion_v2`. The
+real version registry and its labels must be secured outside worker access.
 
 **Audit:** an independent agent or project owner reproduces key evidence from
 locked commits and artifact manifests and reviews causal timing, data identity,

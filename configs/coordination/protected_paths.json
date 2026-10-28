@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "protected_globs": [
+    "data/**/manifest*.json",
+    "data/**/*MANIFEST*.json",
+    "configs/intraday_settlement_window_rules_v1.json",
+    "configs/intraday_dual_target_labels_v1.json",
+    "configs/intraday_kalshi_settlement_rule_audit_v1.json",
+    "configs/intraday_probability_model_v5_*.json",
+    "configs/kalshi_klax_model_contract_evaluator_v*.json",
+    "reports/research/intraday_dual_target_labels_v1/MANIFEST_V1.json",
+    "reports/research/full_history_c1_baseline_v1/scored/folds.json",
+    "reports/research/full_history_c1_baseline_v1/scored/manifest.json",
+    "reports/research/full_history_feature_mechanisms_v1/scored/**",
+    "reports/research/intraday_probability_model_v5_*/folds.json",
+    "reports/research/weather_vs_kalshi_authoritative_benchmark_v1/BENCHMARK.json",
+    "scripts/evaluation/**",
+    "scripts/research/evaluate_full_history_c1_*.py",
+    "scripts/research/evaluate_kalshi_klax_model_contract_v*.py",
+    "scripts/research/kalshi_klax_model_contract_evaluator_v*_core.py",
+    "src/kalshi_weather_agent/evaluation/**",
+    "scripts/coordination/experiments.py",
+    "configs/coordination/protected_paths.json",
+    "experiments/registry/**"
+  ]
+}

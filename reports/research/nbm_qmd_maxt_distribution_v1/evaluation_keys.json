@@ -1,0 +1,1744 @@
+{
+  "experiment_id": "nbm_qmd_maxt_distribution_v1",
+  "row_count": 245,
+  "rows": [
+    {
+      "decision_epoch": 1769864400,
+      "decision_time_utc": "2026-01-31T13:00:00Z",
+      "event_local_date": "2026-01-31",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1769950800,
+      "decision_time_utc": "2026-02-01T13:00:00Z",
+      "event_local_date": "2026-02-01",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770037200,
+      "decision_time_utc": "2026-02-02T13:00:00Z",
+      "event_local_date": "2026-02-02",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770123600,
+      "decision_time_utc": "2026-02-03T13:00:00Z",
+      "event_local_date": "2026-02-03",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770210000,
+      "decision_time_utc": "2026-02-04T13:00:00Z",
+      "event_local_date": "2026-02-04",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770296400,
+      "decision_time_utc": "2026-02-05T13:00:00Z",
+      "event_local_date": "2026-02-05",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770382800,
+      "decision_time_utc": "2026-02-06T13:00:00Z",
+      "event_local_date": "2026-02-06",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770469200,
+      "decision_time_utc": "2026-02-07T13:00:00Z",
+      "event_local_date": "2026-02-07",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770555600,
+      "decision_time_utc": "2026-02-08T13:00:00Z",
+      "event_local_date": "2026-02-08",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770642000,
+      "decision_time_utc": "2026-02-09T13:00:00Z",
+      "event_local_date": "2026-02-09",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770728400,
+      "decision_time_utc": "2026-02-10T13:00:00Z",
+      "event_local_date": "2026-02-10",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770814800,
+      "decision_time_utc": "2026-02-11T13:00:00Z",
+      "event_local_date": "2026-02-11",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770890400,
+      "decision_time_utc": "2026-02-12T10:00:00Z",
+      "event_local_date": "2026-02-12",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1770901200,
+      "decision_time_utc": "2026-02-12T13:00:00Z",
+      "event_local_date": "2026-02-12",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1770976800,
+      "decision_time_utc": "2026-02-13T10:00:00Z",
+      "event_local_date": "2026-02-13",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1770984000,
+      "decision_time_utc": "2026-02-13T12:00:00Z",
+      "event_local_date": "2026-02-13",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1770987600,
+      "decision_time_utc": "2026-02-13T13:00:00Z",
+      "event_local_date": "2026-02-13",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771063200,
+      "decision_time_utc": "2026-02-14T10:00:00Z",
+      "event_local_date": "2026-02-14",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1771070400,
+      "decision_time_utc": "2026-02-14T12:00:00Z",
+      "event_local_date": "2026-02-14",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771074000,
+      "decision_time_utc": "2026-02-14T13:00:00Z",
+      "event_local_date": "2026-02-14",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1771149600,
+      "decision_time_utc": "2026-02-15T10:00:00Z",
+      "event_local_date": "2026-02-15",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1771156800,
+      "decision_time_utc": "2026-02-15T12:00:00Z",
+      "event_local_date": "2026-02-15",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771160400,
+      "decision_time_utc": "2026-02-15T13:00:00Z",
+      "event_local_date": "2026-02-15",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771160400,
+      "decision_time_utc": "2026-02-15T13:00:00Z",
+      "event_local_date": "2026-02-15",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1771236000,
+      "decision_time_utc": "2026-02-16T10:00:00Z",
+      "event_local_date": "2026-02-16",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1771243200,
+      "decision_time_utc": "2026-02-16T12:00:00Z",
+      "event_local_date": "2026-02-16",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771246800,
+      "decision_time_utc": "2026-02-16T13:00:00Z",
+      "event_local_date": "2026-02-16",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771246800,
+      "decision_time_utc": "2026-02-16T13:00:00Z",
+      "event_local_date": "2026-02-16",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1771329600,
+      "decision_time_utc": "2026-02-17T12:00:00Z",
+      "event_local_date": "2026-02-17",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771333200,
+      "decision_time_utc": "2026-02-17T13:00:00Z",
+      "event_local_date": "2026-02-17",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771408800,
+      "decision_time_utc": "2026-02-18T10:00:00Z",
+      "event_local_date": "2026-02-18",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1771408800,
+      "decision_time_utc": "2026-02-18T10:00:00Z",
+      "event_local_date": "2026-02-18",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1771416000,
+      "decision_time_utc": "2026-02-18T12:00:00Z",
+      "event_local_date": "2026-02-18",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771419600,
+      "decision_time_utc": "2026-02-18T13:00:00Z",
+      "event_local_date": "2026-02-18",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771412400,
+      "decision_time_utc": "2026-02-18T11:00:00Z",
+      "event_local_date": "2026-02-18",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1771419600,
+      "decision_time_utc": "2026-02-18T13:00:00Z",
+      "event_local_date": "2026-02-18",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1771495200,
+      "decision_time_utc": "2026-02-19T10:00:00Z",
+      "event_local_date": "2026-02-19",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1771495200,
+      "decision_time_utc": "2026-02-19T10:00:00Z",
+      "event_local_date": "2026-02-19",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1771502400,
+      "decision_time_utc": "2026-02-19T12:00:00Z",
+      "event_local_date": "2026-02-19",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771506000,
+      "decision_time_utc": "2026-02-19T13:00:00Z",
+      "event_local_date": "2026-02-19",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771498800,
+      "decision_time_utc": "2026-02-19T11:00:00Z",
+      "event_local_date": "2026-02-19",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1771506000,
+      "decision_time_utc": "2026-02-19T13:00:00Z",
+      "event_local_date": "2026-02-19",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1771581600,
+      "decision_time_utc": "2026-02-20T10:00:00Z",
+      "event_local_date": "2026-02-20",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1771592400,
+      "decision_time_utc": "2026-02-20T13:00:00Z",
+      "event_local_date": "2026-02-20",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771585200,
+      "decision_time_utc": "2026-02-20T11:00:00Z",
+      "event_local_date": "2026-02-20",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1771678800,
+      "decision_time_utc": "2026-02-21T13:00:00Z",
+      "event_local_date": "2026-02-21",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771765200,
+      "decision_time_utc": "2026-02-22T13:00:00Z",
+      "event_local_date": "2026-02-22",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771848000,
+      "decision_time_utc": "2026-02-23T12:00:00Z",
+      "event_local_date": "2026-02-23",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771851600,
+      "decision_time_utc": "2026-02-23T13:00:00Z",
+      "event_local_date": "2026-02-23",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771927200,
+      "decision_time_utc": "2026-02-24T10:00:00Z",
+      "event_local_date": "2026-02-24",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1771927200,
+      "decision_time_utc": "2026-02-24T10:00:00Z",
+      "event_local_date": "2026-02-24",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1771934400,
+      "decision_time_utc": "2026-02-24T12:00:00Z",
+      "event_local_date": "2026-02-24",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1771938000,
+      "decision_time_utc": "2026-02-24T13:00:00Z",
+      "event_local_date": "2026-02-24",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1771930800,
+      "decision_time_utc": "2026-02-24T11:00:00Z",
+      "event_local_date": "2026-02-24",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1771938000,
+      "decision_time_utc": "2026-02-24T13:00:00Z",
+      "event_local_date": "2026-02-24",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772013600,
+      "decision_time_utc": "2026-02-25T10:00:00Z",
+      "event_local_date": "2026-02-25",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772013600,
+      "decision_time_utc": "2026-02-25T10:00:00Z",
+      "event_local_date": "2026-02-25",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772020800,
+      "decision_time_utc": "2026-02-25T12:00:00Z",
+      "event_local_date": "2026-02-25",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772024400,
+      "decision_time_utc": "2026-02-25T13:00:00Z",
+      "event_local_date": "2026-02-25",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772024400,
+      "decision_time_utc": "2026-02-25T13:00:00Z",
+      "event_local_date": "2026-02-25",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772100000,
+      "decision_time_utc": "2026-02-26T10:00:00Z",
+      "event_local_date": "2026-02-26",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772100000,
+      "decision_time_utc": "2026-02-26T10:00:00Z",
+      "event_local_date": "2026-02-26",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772107200,
+      "decision_time_utc": "2026-02-26T12:00:00Z",
+      "event_local_date": "2026-02-26",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772110800,
+      "decision_time_utc": "2026-02-26T13:00:00Z",
+      "event_local_date": "2026-02-26",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772186400,
+      "decision_time_utc": "2026-02-27T10:00:00Z",
+      "event_local_date": "2026-02-27",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772186400,
+      "decision_time_utc": "2026-02-27T10:00:00Z",
+      "event_local_date": "2026-02-27",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772193600,
+      "decision_time_utc": "2026-02-27T12:00:00Z",
+      "event_local_date": "2026-02-27",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772197200,
+      "decision_time_utc": "2026-02-27T13:00:00Z",
+      "event_local_date": "2026-02-27",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772190000,
+      "decision_time_utc": "2026-02-27T11:00:00Z",
+      "event_local_date": "2026-02-27",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1772197200,
+      "decision_time_utc": "2026-02-27T13:00:00Z",
+      "event_local_date": "2026-02-27",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772272800,
+      "decision_time_utc": "2026-02-28T10:00:00Z",
+      "event_local_date": "2026-02-28",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772276400,
+      "decision_time_utc": "2026-02-28T11:00:00Z",
+      "event_local_date": "2026-02-28",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1772283600,
+      "decision_time_utc": "2026-02-28T13:00:00Z",
+      "event_local_date": "2026-02-28",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772359200,
+      "decision_time_utc": "2026-03-01T10:00:00Z",
+      "event_local_date": "2026-03-01",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772359200,
+      "decision_time_utc": "2026-03-01T10:00:00Z",
+      "event_local_date": "2026-03-01",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772366400,
+      "decision_time_utc": "2026-03-01T12:00:00Z",
+      "event_local_date": "2026-03-01",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772370000,
+      "decision_time_utc": "2026-03-01T13:00:00Z",
+      "event_local_date": "2026-03-01",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772362800,
+      "decision_time_utc": "2026-03-01T11:00:00Z",
+      "event_local_date": "2026-03-01",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1772370000,
+      "decision_time_utc": "2026-03-01T13:00:00Z",
+      "event_local_date": "2026-03-01",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772445600,
+      "decision_time_utc": "2026-03-02T10:00:00Z",
+      "event_local_date": "2026-03-02",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772445600,
+      "decision_time_utc": "2026-03-02T10:00:00Z",
+      "event_local_date": "2026-03-02",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772452800,
+      "decision_time_utc": "2026-03-02T12:00:00Z",
+      "event_local_date": "2026-03-02",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772456400,
+      "decision_time_utc": "2026-03-02T13:00:00Z",
+      "event_local_date": "2026-03-02",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772449200,
+      "decision_time_utc": "2026-03-02T11:00:00Z",
+      "event_local_date": "2026-03-02",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1772456400,
+      "decision_time_utc": "2026-03-02T13:00:00Z",
+      "event_local_date": "2026-03-02",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772532000,
+      "decision_time_utc": "2026-03-03T10:00:00Z",
+      "event_local_date": "2026-03-03",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772539200,
+      "decision_time_utc": "2026-03-03T12:00:00Z",
+      "event_local_date": "2026-03-03",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772542800,
+      "decision_time_utc": "2026-03-03T13:00:00Z",
+      "event_local_date": "2026-03-03",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772535600,
+      "decision_time_utc": "2026-03-03T11:00:00Z",
+      "event_local_date": "2026-03-03",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1772542800,
+      "decision_time_utc": "2026-03-03T13:00:00Z",
+      "event_local_date": "2026-03-03",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772618400,
+      "decision_time_utc": "2026-03-04T10:00:00Z",
+      "event_local_date": "2026-03-04",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772618400,
+      "decision_time_utc": "2026-03-04T10:00:00Z",
+      "event_local_date": "2026-03-04",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772625600,
+      "decision_time_utc": "2026-03-04T12:00:00Z",
+      "event_local_date": "2026-03-04",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772629200,
+      "decision_time_utc": "2026-03-04T13:00:00Z",
+      "event_local_date": "2026-03-04",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772622000,
+      "decision_time_utc": "2026-03-04T11:00:00Z",
+      "event_local_date": "2026-03-04",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1772629200,
+      "decision_time_utc": "2026-03-04T13:00:00Z",
+      "event_local_date": "2026-03-04",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772704800,
+      "decision_time_utc": "2026-03-05T10:00:00Z",
+      "event_local_date": "2026-03-05",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772704800,
+      "decision_time_utc": "2026-03-05T10:00:00Z",
+      "event_local_date": "2026-03-05",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772712000,
+      "decision_time_utc": "2026-03-05T12:00:00Z",
+      "event_local_date": "2026-03-05",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772715600,
+      "decision_time_utc": "2026-03-05T13:00:00Z",
+      "event_local_date": "2026-03-05",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772708400,
+      "decision_time_utc": "2026-03-05T11:00:00Z",
+      "event_local_date": "2026-03-05",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1772715600,
+      "decision_time_utc": "2026-03-05T13:00:00Z",
+      "event_local_date": "2026-03-05",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772791200,
+      "decision_time_utc": "2026-03-06T10:00:00Z",
+      "event_local_date": "2026-03-06",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772791200,
+      "decision_time_utc": "2026-03-06T10:00:00Z",
+      "event_local_date": "2026-03-06",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772798400,
+      "decision_time_utc": "2026-03-06T12:00:00Z",
+      "event_local_date": "2026-03-06",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772802000,
+      "decision_time_utc": "2026-03-06T13:00:00Z",
+      "event_local_date": "2026-03-06",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772802000,
+      "decision_time_utc": "2026-03-06T13:00:00Z",
+      "event_local_date": "2026-03-06",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772877600,
+      "decision_time_utc": "2026-03-07T10:00:00Z",
+      "event_local_date": "2026-03-07",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772877600,
+      "decision_time_utc": "2026-03-07T10:00:00Z",
+      "event_local_date": "2026-03-07",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772884800,
+      "decision_time_utc": "2026-03-07T12:00:00Z",
+      "event_local_date": "2026-03-07",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772888400,
+      "decision_time_utc": "2026-03-07T13:00:00Z",
+      "event_local_date": "2026-03-07",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772884800,
+      "decision_time_utc": "2026-03-07T12:00:00Z",
+      "event_local_date": "2026-03-07",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1772888400,
+      "decision_time_utc": "2026-03-07T13:00:00Z",
+      "event_local_date": "2026-03-07",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1772960400,
+      "decision_time_utc": "2026-03-08T09:00:00Z",
+      "event_local_date": "2026-03-08",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1772960400,
+      "decision_time_utc": "2026-03-08T09:00:00Z",
+      "event_local_date": "2026-03-08",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1772967600,
+      "decision_time_utc": "2026-03-08T11:00:00Z",
+      "event_local_date": "2026-03-08",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1772971200,
+      "decision_time_utc": "2026-03-08T12:00:00Z",
+      "event_local_date": "2026-03-08",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1772971200,
+      "decision_time_utc": "2026-03-08T12:00:00Z",
+      "event_local_date": "2026-03-08",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773046800,
+      "decision_time_utc": "2026-03-09T09:00:00Z",
+      "event_local_date": "2026-03-09",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773050400,
+      "decision_time_utc": "2026-03-09T10:00:00Z",
+      "event_local_date": "2026-03-09",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773046800,
+      "decision_time_utc": "2026-03-09T09:00:00Z",
+      "event_local_date": "2026-03-09",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1773054000,
+      "decision_time_utc": "2026-03-09T11:00:00Z",
+      "event_local_date": "2026-03-09",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773057600,
+      "decision_time_utc": "2026-03-09T12:00:00Z",
+      "event_local_date": "2026-03-09",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773057600,
+      "decision_time_utc": "2026-03-09T12:00:00Z",
+      "event_local_date": "2026-03-09",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1773057600,
+      "decision_time_utc": "2026-03-09T12:00:00Z",
+      "event_local_date": "2026-03-09",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773133200,
+      "decision_time_utc": "2026-03-10T09:00:00Z",
+      "event_local_date": "2026-03-10",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773136800,
+      "decision_time_utc": "2026-03-10T10:00:00Z",
+      "event_local_date": "2026-03-10",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773133200,
+      "decision_time_utc": "2026-03-10T09:00:00Z",
+      "event_local_date": "2026-03-10",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1773140400,
+      "decision_time_utc": "2026-03-10T11:00:00Z",
+      "event_local_date": "2026-03-10",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773144000,
+      "decision_time_utc": "2026-03-10T12:00:00Z",
+      "event_local_date": "2026-03-10",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773136800,
+      "decision_time_utc": "2026-03-10T10:00:00Z",
+      "event_local_date": "2026-03-10",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1773144000,
+      "decision_time_utc": "2026-03-10T12:00:00Z",
+      "event_local_date": "2026-03-10",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773219600,
+      "decision_time_utc": "2026-03-11T09:00:00Z",
+      "event_local_date": "2026-03-11",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773219600,
+      "decision_time_utc": "2026-03-11T09:00:00Z",
+      "event_local_date": "2026-03-11",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1773226800,
+      "decision_time_utc": "2026-03-11T11:00:00Z",
+      "event_local_date": "2026-03-11",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773230400,
+      "decision_time_utc": "2026-03-11T12:00:00Z",
+      "event_local_date": "2026-03-11",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773230400,
+      "decision_time_utc": "2026-03-11T12:00:00Z",
+      "event_local_date": "2026-03-11",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1773230400,
+      "decision_time_utc": "2026-03-11T12:00:00Z",
+      "event_local_date": "2026-03-11",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773306000,
+      "decision_time_utc": "2026-03-12T09:00:00Z",
+      "event_local_date": "2026-03-12",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773309600,
+      "decision_time_utc": "2026-03-12T10:00:00Z",
+      "event_local_date": "2026-03-12",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773306000,
+      "decision_time_utc": "2026-03-12T09:00:00Z",
+      "event_local_date": "2026-03-12",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1773313200,
+      "decision_time_utc": "2026-03-12T11:00:00Z",
+      "event_local_date": "2026-03-12",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773316800,
+      "decision_time_utc": "2026-03-12T12:00:00Z",
+      "event_local_date": "2026-03-12",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773316800,
+      "decision_time_utc": "2026-03-12T12:00:00Z",
+      "event_local_date": "2026-03-12",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773392400,
+      "decision_time_utc": "2026-03-13T09:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773396000,
+      "decision_time_utc": "2026-03-13T10:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773392400,
+      "decision_time_utc": "2026-03-13T09:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1773399600,
+      "decision_time_utc": "2026-03-13T11:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773403200,
+      "decision_time_utc": "2026-03-13T12:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773396000,
+      "decision_time_utc": "2026-03-13T10:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1773403200,
+      "decision_time_utc": "2026-03-13T12:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1773403200,
+      "decision_time_utc": "2026-03-13T12:00:00Z",
+      "event_local_date": "2026-03-13",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773478800,
+      "decision_time_utc": "2026-03-14T09:00:00Z",
+      "event_local_date": "2026-03-14",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773482400,
+      "decision_time_utc": "2026-03-14T10:00:00Z",
+      "event_local_date": "2026-03-14",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773486000,
+      "decision_time_utc": "2026-03-14T11:00:00Z",
+      "event_local_date": "2026-03-14",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773489600,
+      "decision_time_utc": "2026-03-14T12:00:00Z",
+      "event_local_date": "2026-03-14",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773489600,
+      "decision_time_utc": "2026-03-14T12:00:00Z",
+      "event_local_date": "2026-03-14",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1773489600,
+      "decision_time_utc": "2026-03-14T12:00:00Z",
+      "event_local_date": "2026-03-14",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773565200,
+      "decision_time_utc": "2026-03-15T09:00:00Z",
+      "event_local_date": "2026-03-15",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773568800,
+      "decision_time_utc": "2026-03-15T10:00:00Z",
+      "event_local_date": "2026-03-15",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773572400,
+      "decision_time_utc": "2026-03-15T11:00:00Z",
+      "event_local_date": "2026-03-15",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773576000,
+      "decision_time_utc": "2026-03-15T12:00:00Z",
+      "event_local_date": "2026-03-15",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773568800,
+      "decision_time_utc": "2026-03-15T10:00:00Z",
+      "event_local_date": "2026-03-15",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1773576000,
+      "decision_time_utc": "2026-03-15T12:00:00Z",
+      "event_local_date": "2026-03-15",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1773576000,
+      "decision_time_utc": "2026-03-15T12:00:00Z",
+      "event_local_date": "2026-03-15",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773651600,
+      "decision_time_utc": "2026-03-16T09:00:00Z",
+      "event_local_date": "2026-03-16",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773655200,
+      "decision_time_utc": "2026-03-16T10:00:00Z",
+      "event_local_date": "2026-03-16",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773658800,
+      "decision_time_utc": "2026-03-16T11:00:00Z",
+      "event_local_date": "2026-03-16",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773662400,
+      "decision_time_utc": "2026-03-16T12:00:00Z",
+      "event_local_date": "2026-03-16",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773655200,
+      "decision_time_utc": "2026-03-16T10:00:00Z",
+      "event_local_date": "2026-03-16",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1773662400,
+      "decision_time_utc": "2026-03-16T12:00:00Z",
+      "event_local_date": "2026-03-16",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1773738000,
+      "decision_time_utc": "2026-03-17T09:00:00Z",
+      "event_local_date": "2026-03-17",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773741600,
+      "decision_time_utc": "2026-03-17T10:00:00Z",
+      "event_local_date": "2026-03-17",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773738000,
+      "decision_time_utc": "2026-03-17T09:00:00Z",
+      "event_local_date": "2026-03-17",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1773745200,
+      "decision_time_utc": "2026-03-17T11:00:00Z",
+      "event_local_date": "2026-03-17",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773748800,
+      "decision_time_utc": "2026-03-17T12:00:00Z",
+      "event_local_date": "2026-03-17",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773741600,
+      "decision_time_utc": "2026-03-17T10:00:00Z",
+      "event_local_date": "2026-03-17",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1773748800,
+      "decision_time_utc": "2026-03-17T12:00:00Z",
+      "event_local_date": "2026-03-17",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773831600,
+      "decision_time_utc": "2026-03-18T11:00:00Z",
+      "event_local_date": "2026-03-18",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773835200,
+      "decision_time_utc": "2026-03-18T12:00:00Z",
+      "event_local_date": "2026-03-18",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773828000,
+      "decision_time_utc": "2026-03-18T10:00:00Z",
+      "event_local_date": "2026-03-18",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1773835200,
+      "decision_time_utc": "2026-03-18T12:00:00Z",
+      "event_local_date": "2026-03-18",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1773910800,
+      "decision_time_utc": "2026-03-19T09:00:00Z",
+      "event_local_date": "2026-03-19",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773914400,
+      "decision_time_utc": "2026-03-19T10:00:00Z",
+      "event_local_date": "2026-03-19",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1773910800,
+      "decision_time_utc": "2026-03-19T09:00:00Z",
+      "event_local_date": "2026-03-19",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1773918000,
+      "decision_time_utc": "2026-03-19T11:00:00Z",
+      "event_local_date": "2026-03-19",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1773921600,
+      "decision_time_utc": "2026-03-19T12:00:00Z",
+      "event_local_date": "2026-03-19",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1773921600,
+      "decision_time_utc": "2026-03-19T12:00:00Z",
+      "event_local_date": "2026-03-19",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1773997200,
+      "decision_time_utc": "2026-03-20T09:00:00Z",
+      "event_local_date": "2026-03-20",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1773997200,
+      "decision_time_utc": "2026-03-20T09:00:00Z",
+      "event_local_date": "2026-03-20",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1774004400,
+      "decision_time_utc": "2026-03-20T11:00:00Z",
+      "event_local_date": "2026-03-20",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774008000,
+      "decision_time_utc": "2026-03-20T12:00:00Z",
+      "event_local_date": "2026-03-20",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774087200,
+      "decision_time_utc": "2026-03-21T10:00:00Z",
+      "event_local_date": "2026-03-21",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1774090800,
+      "decision_time_utc": "2026-03-21T11:00:00Z",
+      "event_local_date": "2026-03-21",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774094400,
+      "decision_time_utc": "2026-03-21T12:00:00Z",
+      "event_local_date": "2026-03-21",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774094400,
+      "decision_time_utc": "2026-03-21T12:00:00Z",
+      "event_local_date": "2026-03-21",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1774177200,
+      "decision_time_utc": "2026-03-22T11:00:00Z",
+      "event_local_date": "2026-03-22",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774180800,
+      "decision_time_utc": "2026-03-22T12:00:00Z",
+      "event_local_date": "2026-03-22",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774180800,
+      "decision_time_utc": "2026-03-22T12:00:00Z",
+      "event_local_date": "2026-03-22",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1774256400,
+      "decision_time_utc": "2026-03-23T09:00:00Z",
+      "event_local_date": "2026-03-23",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1774263600,
+      "decision_time_utc": "2026-03-23T11:00:00Z",
+      "event_local_date": "2026-03-23",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774267200,
+      "decision_time_utc": "2026-03-23T12:00:00Z",
+      "event_local_date": "2026-03-23",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774260000,
+      "decision_time_utc": "2026-03-23T10:00:00Z",
+      "event_local_date": "2026-03-23",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1774267200,
+      "decision_time_utc": "2026-03-23T12:00:00Z",
+      "event_local_date": "2026-03-23",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1774346400,
+      "decision_time_utc": "2026-03-24T10:00:00Z",
+      "event_local_date": "2026-03-24",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1774350000,
+      "decision_time_utc": "2026-03-24T11:00:00Z",
+      "event_local_date": "2026-03-24",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774353600,
+      "decision_time_utc": "2026-03-24T12:00:00Z",
+      "event_local_date": "2026-03-24",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774353600,
+      "decision_time_utc": "2026-03-24T12:00:00Z",
+      "event_local_date": "2026-03-24",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1774436400,
+      "decision_time_utc": "2026-03-25T11:00:00Z",
+      "event_local_date": "2026-03-25",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774440000,
+      "decision_time_utc": "2026-03-25T12:00:00Z",
+      "event_local_date": "2026-03-25",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774515600,
+      "decision_time_utc": "2026-03-26T09:00:00Z",
+      "event_local_date": "2026-03-26",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1774519200,
+      "decision_time_utc": "2026-03-26T10:00:00Z",
+      "event_local_date": "2026-03-26",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1774515600,
+      "decision_time_utc": "2026-03-26T09:00:00Z",
+      "event_local_date": "2026-03-26",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1774522800,
+      "decision_time_utc": "2026-03-26T11:00:00Z",
+      "event_local_date": "2026-03-26",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774526400,
+      "decision_time_utc": "2026-03-26T12:00:00Z",
+      "event_local_date": "2026-03-26",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774519200,
+      "decision_time_utc": "2026-03-26T10:00:00Z",
+      "event_local_date": "2026-03-26",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1774526400,
+      "decision_time_utc": "2026-03-26T12:00:00Z",
+      "event_local_date": "2026-03-26",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1774609200,
+      "decision_time_utc": "2026-03-27T11:00:00Z",
+      "event_local_date": "2026-03-27",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774612800,
+      "decision_time_utc": "2026-03-27T12:00:00Z",
+      "event_local_date": "2026-03-27",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774605600,
+      "decision_time_utc": "2026-03-27T10:00:00Z",
+      "event_local_date": "2026-03-27",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1774612800,
+      "decision_time_utc": "2026-03-27T12:00:00Z",
+      "event_local_date": "2026-03-27",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1774688400,
+      "decision_time_utc": "2026-03-28T09:00:00Z",
+      "event_local_date": "2026-03-28",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1774692000,
+      "decision_time_utc": "2026-03-28T10:00:00Z",
+      "event_local_date": "2026-03-28",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1774695600,
+      "decision_time_utc": "2026-03-28T11:00:00Z",
+      "event_local_date": "2026-03-28",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774699200,
+      "decision_time_utc": "2026-03-28T12:00:00Z",
+      "event_local_date": "2026-03-28",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774692000,
+      "decision_time_utc": "2026-03-28T10:00:00Z",
+      "event_local_date": "2026-03-28",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1774699200,
+      "decision_time_utc": "2026-03-28T12:00:00Z",
+      "event_local_date": "2026-03-28",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1774774800,
+      "decision_time_utc": "2026-03-29T09:00:00Z",
+      "event_local_date": "2026-03-29",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1774778400,
+      "decision_time_utc": "2026-03-29T10:00:00Z",
+      "event_local_date": "2026-03-29",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1774782000,
+      "decision_time_utc": "2026-03-29T11:00:00Z",
+      "event_local_date": "2026-03-29",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774785600,
+      "decision_time_utc": "2026-03-29T12:00:00Z",
+      "event_local_date": "2026-03-29",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774785600,
+      "decision_time_utc": "2026-03-29T12:00:00Z",
+      "event_local_date": "2026-03-29",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1774785600,
+      "decision_time_utc": "2026-03-29T12:00:00Z",
+      "event_local_date": "2026-03-29",
+      "local_time": "05:00",
+      "station": "KSEA"
+    },
+    {
+      "decision_epoch": 1774861200,
+      "decision_time_utc": "2026-03-30T09:00:00Z",
+      "event_local_date": "2026-03-30",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1774864800,
+      "decision_time_utc": "2026-03-30T10:00:00Z",
+      "event_local_date": "2026-03-30",
+      "local_time": "05:00",
+      "station": "KAUS"
+    },
+    {
+      "decision_epoch": 1774861200,
+      "decision_time_utc": "2026-03-30T09:00:00Z",
+      "event_local_date": "2026-03-30",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1774868400,
+      "decision_time_utc": "2026-03-30T11:00:00Z",
+      "event_local_date": "2026-03-30",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774872000,
+      "decision_time_utc": "2026-03-30T12:00:00Z",
+      "event_local_date": "2026-03-30",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774864800,
+      "decision_time_utc": "2026-03-30T10:00:00Z",
+      "event_local_date": "2026-03-30",
+      "local_time": "05:00",
+      "station": "KMSY"
+    },
+    {
+      "decision_epoch": 1774872000,
+      "decision_time_utc": "2026-03-30T12:00:00Z",
+      "event_local_date": "2026-03-30",
+      "local_time": "05:00",
+      "station": "KPHX"
+    },
+    {
+      "decision_epoch": 1774947600,
+      "decision_time_utc": "2026-03-31T09:00:00Z",
+      "event_local_date": "2026-03-31",
+      "local_time": "05:00",
+      "station": "KATL"
+    },
+    {
+      "decision_epoch": 1774947600,
+      "decision_time_utc": "2026-03-31T09:00:00Z",
+      "event_local_date": "2026-03-31",
+      "local_time": "05:00",
+      "station": "KBOS"
+    },
+    {
+      "decision_epoch": 1774954800,
+      "decision_time_utc": "2026-03-31T11:00:00Z",
+      "event_local_date": "2026-03-31",
+      "local_time": "05:00",
+      "station": "KDEN"
+    },
+    {
+      "decision_epoch": 1774958400,
+      "decision_time_utc": "2026-03-31T12:00:00Z",
+      "event_local_date": "2026-03-31",
+      "local_time": "05:00",
+      "station": "KLAX"
+    },
+    {
+      "decision_epoch": 1774958400,
+      "decision_time_utc": "2026-03-31T12:00:00Z",
+      "event_local_date": "2026-03-31",
+      "local_time": "05:00",
+      "station": "KPHX"
+    }
+  ],
+  "schema_version": 1,
+  "selection": {
+    "columns_read": [
+      "station",
+      "event_local_date",
+      "decision_epoch"
+    ],
+    "end_event_local_date": "2026-03-31",
+    "local_time": "05:00",
+    "start_event_local_date": "2026-01-31",
+    "stations": {
+      "KATL": "America/New_York",
+      "KAUS": "America/Chicago",
+      "KBOS": "America/New_York",
+      "KDEN": "America/Denver",
+      "KLAX": "America/Los_Angeles",
+      "KMSY": "America/Chicago",
+      "KPHX": "America/Phoenix",
+      "KSEA": "America/Los_Angeles"
+    }
+  },
+  "source_artifact_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+  "unique_event_dates": 60
+}

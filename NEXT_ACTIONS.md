@@ -11,7 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
-| 2 | Aviation neighbor METAR V1 | `codex/aviation-neighbor-metar-v1-repo` in repo-local `.worktrees/` | complete the 24-hour live run; audit source integrity and resume behavior; establish a permissible archived development-source path because AWC has 0/42,657 exact parent-key overlap; then build and score only under the frozen gate; retain the 75-date prospective confirmation if development passes |
+| 2 | Aviation neighbor METAR V1 | `codex/aviation-neighbor-metar-v1-repo` in repo-local `.worktrees/` | complete the 24-hour live run; audit source integrity and resume behavior; match the frozen ICAO graph to an allowed NCEI GHCNh development source because AWC has 0/42,657 exact parent-key overlap; then build and score only under the frozen gate; retain the 75-date prospective confirmation if development passes |
 
 ## Authorized controlled model experiment
 
@@ -76,7 +76,7 @@ in research reports and the archive.
 ## Aviation neighbor METAR V1 queue
 
 1. Allow the bounded 24-hour capture to finish. Audit source hashes, station coverage, response limits, duplicate handling, restart/resume, and measured storage; keep the ignored raw data local.
-2. Audit the retrospective development-source path against the frozen C1+B keys. AWC's 30-day history currently overlaps 0 of 42,657 parent keys. Determine whether an archived source can provide the frozen fields under an allowed development-only availability mapping; otherwise record `NO_SCORE` or amend the predeclaration before any candidate score.
+2. Audit the retrospective development-source path against the frozen C1+B keys. AWC's 30-day history currently overlaps 0 of 42,657 parent keys. Match the frozen ICAO graph to NCEI GHCNh and audit per-station/element coverage, flags, and available timing metadata; use it for development/coverage only under the predeclaration, otherwise record `NO_SCORE` or amend before any candidate score.
 3. Build the three predeclared neighbor features against the frozen station graph. Require exact row-key parity with C1+B, preserve missingness, and impute only inside training folds.
 4. Run the all-eight-station development gate on the same keys and folds as C1+B. Report station-level results and confidence intervals. Do not add market data to weather fitting or scoring.
 5. If the candidate passes development, keep prospective collection active for 75 complete dates within the frozen 90-day confirmation window. Retrospective archive records without audited first-availability lineage cannot substitute for this confirmation.

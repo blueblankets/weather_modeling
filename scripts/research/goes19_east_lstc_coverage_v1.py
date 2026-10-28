@@ -362,12 +362,14 @@ def _valid_local(item: dict[str, Any], store: Path, verified: dict[str, dict[str
     return path
 
 
-def download_one(item: dict[str, Any], store: Path, ledger_path: Path, opener=None) -> Path:
+def download_one(item: dict[str, Any], store: Path, ledger_path: Path, opener=None,
+                 verified: dict[str, dict[str, Any]] | None = None) -> Path:
     store.mkdir(parents=True, exist_ok=True)
-    verified = latest_verified(ledger_path)
+    verified = verified if verified is not None else latest_verified(ledger_path)
     existing = _valid_local(item, store, verified, ledger_path)
     if existing:
         return existing
+    verified.pop(item["key"], None)
     opener = opener or urllib.request.urlopen
     target = object_path(store, item["key"])
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -405,10 +407,12 @@ def download_one(item: dict[str, Any], store: Path, ledger_path: Path, opener=No
                 raise StudyError(f"download size mismatch for {item['key']}: {size} != {expected_size}")
             sha = hasher.hexdigest()
             os.replace(tmp, target)
-            append_event(ledger_path, {
+            event = {
                 "time_utc": iso(dt.datetime.now(dt.timezone.utc)), "key": item["key"],
                 "state": "verified", "size_bytes": size, "etag": expected_etag, "sha256": sha,
-            })
+            }
+            append_event(ledger_path, event)
+            verified[item["key"]] = event
             return target
         except urllib.error.HTTPError as exc:
             last = exc
@@ -445,12 +449,14 @@ def collect(catalog_path: Path, store: Path, limit: int | None = None) -> dict[s
         raise StudyError(f"download cap exceeded: files={len(objects)} bytes={total_bytes}")
     ledger_path = store / "download_ledger.jsonl"
     with file_lock(store / "collector.lock"):
+        verified = latest_verified(ledger_path)
         for index, item in enumerate(objects):
             if limit is not None and index >= limit:
                 break
-            cached = _valid_local(item, store, latest_verified(ledger_path), ledger_path) is not None
-            download_one(item, store, ledger_path)
-            if not cached:
+            cached_path = _valid_local(item, store, verified, ledger_path)
+            if cached_path is None:
+                verified.pop(item["key"], None)
+                download_one(item, store, ledger_path, verified=verified)
                 time.sleep(1.0)
     verified = latest_verified(ledger_path)
     completed = sum(_valid_local(item, store, verified, ledger_path) is not None for item in objects)

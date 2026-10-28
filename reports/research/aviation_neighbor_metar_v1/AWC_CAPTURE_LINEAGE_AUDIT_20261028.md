@@ -2,7 +2,7 @@
 
 Status: **READ-ONLY IN-PROGRESS CAPTURE SNAPSHOT**
 
-Initial audit snapshot: **2026-10-28 22:39:55 UTC** · Latest read-only follow-up: **22:55:37 UTC**, cycle `5977427`
+Initial audit snapshot: **2026-10-28 22:39:55 UTC** · Latest read-only follow-up: **23:01:07 UTC**, cycle `5977428`
 
 ## Finding
 
@@ -68,6 +68,29 @@ show a missed scheduled poll. This interpretation does not resolve the two
 earlier long polling gaps. The response and ledger identities are recorded in
 the JSON companion. PID `7632` remains unverified, and the 24-hour run remains
 incomplete.
+
+## Incremental follow-up — 23:01:07 UTC
+
+The next read-only check found cycle `5977428`, started at 23:00:37.143 UTC and
+finished at 23:01:07.521 UTC. It made five requests: three initial groups
+succeeded, the fourth returned HTTP 504, and the retry of that same group
+succeeded with HTTP 200. The cycle recorded one retryable error, four
+successful immutable response snapshots, and 50 new first-seen rows. The
+cumulative ledger held 741 unique keys: 367 pre-manifest and 374
+post-manifest, across 65 stations and all eight targets. All 50 new rows
+matched successful response hashes and were locally captured after source
+receipt; all 374 post-manifest raw coded times matched API `obsTime` at UTC
+day/hour/minute resolution.
+
+The poll ledger held 96 valid events across 22 cycles: 94 HTTP 200, one HTTP
+400, and one HTTP 504. The 504 was on group 3, attempt 1; attempt 2 of that
+same group returned HTTP 200 and 65 records. This is evidence that the
+collector retried this transient timeout successfully, but it does not by
+itself establish forced-interruption resume or completion of the 24-hour run.
+Both earlier long polling gaps remain unresolved. Ledger hashes are recorded
+in the JSON companion. The stdout log reflected cycle `5977428`, but its
+writer-held file could not be hashed during this check. No process liveness or
+termination claim is made.
 
 ## Integrity and timestamp checks
 

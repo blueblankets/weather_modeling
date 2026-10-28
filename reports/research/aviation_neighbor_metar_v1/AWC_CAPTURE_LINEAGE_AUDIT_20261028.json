@@ -180,7 +180,7 @@
     "process_visible_to_audit_shell": false,
     "interpretation_limit": "Output advanced, but PID 7632 was not visible; neither current process liveness nor termination is asserted, and the 24-hour session is incomplete."
   },
-  "latest_follow_up_snapshot": {
+  "follow_up_snapshot_2255": {
     "snapshot_cycle_id": "5977427",
     "cycle_started_at_utc": "2026-10-28T22:55:03.890Z",
     "cycle_finished_at_utc": "2026-10-28T22:55:37.142Z",
@@ -247,12 +247,76 @@
     "cycle_id_gap_interpretation": "The owner collector computes cycle_id as int(utc_now().timestamp()) // args.interval_seconds with interval_seconds=300. The 5977425 cycle started just before a five-minute epoch boundary and 5977427 started just after the following boundary; their finish-to-start interval is 300.001 seconds. The absent numeric bucket 5977426 is therefore consistent with the observed schedule, not evidence of a missed scheduled poll.",
     "interpretation_limit": "The output advanced through cycle 5977427, but PID 7632 was not visible; neither current process liveness nor termination is asserted, and the 24-hour session is incomplete."
   },
+  "latest_follow_up_snapshot": {
+    "snapshot_cycle_id": "5977428",
+    "cycle_started_at_utc": "2026-10-28T23:00:37.143Z",
+    "cycle_finished_at_utc": "2026-10-28T23:01:07.521Z",
+    "cycle_request_count": 5,
+    "cycle_http_status_counts": {
+      "200": 4,
+      "504": 1
+    },
+    "cycle_retryable_errors": 1,
+    "retry_recovered_same_group": true,
+    "retried_group_index": 3,
+    "successful_retry_record_count_including_overlap": 65,
+    "successful_immutable_response_snapshots": 4,
+    "new_first_seen_rows": 50,
+    "local_capture_ledger": {
+      "sha256": "74c6d4d82a255ab171c7b3f14cbc4442870f3f4f0fd1f45b1dd2b8850146349f",
+      "bytes": 690196,
+      "last_write_time_utc": "2026-10-28T23:01:07.513834Z",
+      "stable_during_read": true,
+      "valid_json_lines": 741,
+      "invalid_json_lines": 0,
+      "unique_report_keys": 741,
+      "duplicate_report_keys": 0,
+      "pre_manifest_rows": 367,
+      "post_manifest_rows": 374,
+      "post_manifest_unique_stations": 65,
+      "post_manifest_target_station_count": 8,
+      "post_manifest_raw_time_mismatches": 0,
+      "new_rows_matching_successful_response_hashes": 50,
+      "new_rows_captured_after_source_receipt": 50
+    },
+    "poll_event_ledger": {
+      "sha256": "9bce1082a8a67b5c13563e59017d81917d5beb30a5807037b191c256d3529226",
+      "bytes": 89893,
+      "last_write_time_utc": "2026-10-28T23:01:07.474599Z",
+      "stable_during_read": true,
+      "valid_json_lines": 96,
+      "invalid_json_lines": 0,
+      "unique_event_ids": 96,
+      "http_status_counts": {
+        "200": 94,
+        "400": 1,
+        "504": 1
+      },
+      "completed_cycles": 22,
+      "cycle_5977428_group_3_attempt_1_status": 504,
+      "cycle_5977428_group_3_attempt_2_status": 200
+    },
+    "collector_stdout": {
+      "sha256": null,
+      "bytes": 10365,
+      "last_write_time_utc": "2026-10-28T23:01:07.513834Z",
+      "stable_at_stat_check": true,
+      "latest_cycle_id": "5977428",
+      "latest_cycle_started_at_utc": "2026-10-28T23:00:37.143Z",
+      "latest_cycle_finished_at_utc": "2026-10-28T23:01:07.521Z",
+      "latest_cycle_request_count": 5,
+      "latest_cycle_retryable_errors": 1,
+      "hash_unavailable_reason": "The read-only hash attempt was denied while the owner process held the file; the log tail was readable."
+    },
+    "process_liveness_or_termination_asserted": false,
+    "interpretation_limit": "One HTTP 504 was successfully retried for the same group, but this does not establish forced-interruption resume, process liveness, or completion of the 24-hour session."
+  },
   "interpretation_limits": [
     "The 367 pre-manifest records have earlier local capture times and successful-response hash references, but they are not attributable to the 24-hour manifest session without a separate smoke-run provenance binding.",
     "The manifest session has not completed its 24-hour duration. A successful recent output cycle does not make the 24-hour run complete.",
-    "PID 7632 was not visible to the audit shell; the output files advanced through cycle 5977427, so neither current process liveness nor termination is asserted.",
-    "The 10 pre-manifest raw coded time versus API obsTime mismatches are excluded from the manifest-session subset; all 324 post-manifest rows matched at the UTC day/hour/minute level in the latest snapshot.",
+    "The 10 pre-manifest raw coded time versus API obsTime mismatches are excluded from the manifest-session subset; all 374 post-manifest rows matched at the UTC day/hour/minute level in the latest snapshot.",
     "The numeric cycle ID gap from 5977425 to 5977427 spans one epoch bucket; the recorded start cadence was five minutes and does not establish an additional missed poll.",
+    "Cycle 5977428 recovered one HTTP 504 through a same-group retry; that is not evidence of forced-interruption resume or full-run completion.",
     "One AWC source receiptTime precedes obsTime. Local first capture remains a separate timestamp and is not replaced by source receipt time.",
     "The capture audit does not establish complete feature availability at every decision, restart/resume acceptance, or model and market value."
   ]

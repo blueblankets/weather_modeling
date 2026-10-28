@@ -64,6 +64,30 @@ graph coordinates:
 | KLAX | USW00023174 | KMSY | USW00012916 |
 | KPHX | USW00023183 | KSEA | USW00024233 |
 
+## Neighbor archive presence by target
+
+The source-ID audit also permits a scoped presence count over each frozen
+target's neighbor list. The numerator is the number of graph neighbors with at
+least one exact ICAO source-station observation in the 2026 UTC audit window;
+the denominator is the frozen neighbor count for that target. This is not a
+complete-case or per-decision coverage rate.
+
+| Target | Exact-source neighbors | Neighbors without confirmed data in this archive | Reason |
+|---|---:|---|---|
+| KATL | 8/8 | — | — |
+| KAUS | 8/8 | — | — |
+| KBOS | 4/7 | KBXM, KMQE, KNZW | 2026 files returned 404 |
+| KDEN | 8/8 | — | — |
+| KLAX | 7/8 | KFHM | 2026 file returned 404 |
+| KMSY | 5/8 | K1L0, K7N0, KAUD | K1L0/K7N0 returned 404; KAUD had no target-element rows |
+| KPHX | 6/8 | KGXF, KGYR | 2026 files returned 404 |
+| KSEA | 7/8 | K1YT | No credible GHCNh identity candidate; no substitute used |
+
+All eight target airports themselves have exact source-station IDs. Every
+target therefore has multiple neighbors represented in this archive, but the
+per-decision feature coverage, source/QC acceptance, and first-availability
+rule remain unresolved.
+
 ## 2026 archive preflight and raw coverage
 
 The preflight checked 70 candidate station-year objects with at most four

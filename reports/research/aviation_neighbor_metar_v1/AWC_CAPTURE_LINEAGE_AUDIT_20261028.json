@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "experiment_id": "aviation_neighbor_metar_v1",
+  "audit_scope": "Read-only lineage and integrity snapshot of the owner worktree's in-progress AWC METAR capture. No feature construction, weather scoring, market data, or trading analysis.",
+  "snapshot_cycle_id": "5977423",
+  "snapshot_cycle_finished_at_utc": "2026-10-28T22:39:55.832Z",
+  "manifest": {
+    "process_id": 7632,
+    "started_at_utc": "2026-10-28T20:42:13.7955871Z",
+    "duration_hours": 24,
+    "interval_seconds": 300,
+    "graph_sha256": "6453789bc0c06776e21e05cc638920b5690763b85675b9f70b9612e95e014686",
+    "process_visible_to_audit_shell_at_2026_10_28_2239_utc": false
+  },
+  "local_capture_ledger": {
+    "path": "data/external/aviation_neighbor_metar_v1/first_seen_observations.jsonl",
+    "sha256": "482f4cc57caa1547e610e5794755af4916870741147fd267a196c42faac19f6b",
+    "bytes": 613207,
+    "last_write_time_utc": "2026-10-28T22:39:54.363468Z",
+    "stable_during_read": true,
+    "valid_json_lines": 658,
+    "invalid_json_lines": 0,
+    "unique_report_keys": 658,
+    "duplicate_report_keys": 0,
+    "unique_graph_stations_all_rows": 66,
+    "graph_stations_without_any_ledger_row": [
+      "K1L0",
+      "K7N0",
+      "KAUD",
+      "KMQE",
+      "KNZW"
+    ],
+    "rows_first_captured_before_manifest_start": 367,
+    "pre_manifest_capture_start_utc": "2026-10-28T20:39:13.552Z",
+    "pre_manifest_capture_end_utc": "2026-10-28T20:40:43.546Z",
+    "rows_first_captured_at_or_after_manifest_start": 291,
+    "unique_graph_stations_at_or_after_manifest_start": 65,
+    "post_manifest_stations_without_a_ledger_row": [
+      "K1L0",
+      "K7N0",
+      "KAUD",
+      "KCFO",
+      "KMQE",
+      "KNZW"
+    ],
+    "target_stations_with_post_manifest_rows": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ],
+    "post_manifest_target_station_count": 8,
+    "rows_with_local_capture_before_source_receipt": 0,
+    "rows_with_source_receipt_before_obs_time": 1,
+    "post_manifest_source_receipt_minus_obs_time_seconds": {
+      "p50": 245.5,
+      "p95": 499.8,
+      "max": 2345.9
+    },
+    "post_manifest_local_capture_minus_source_receipt_seconds": {
+      "p50": 185.9,
+      "p95": 1353.0,
+      "max": 1365.1
+    },
+    "api_report_time_minus_obs_time_seconds_all_rows": {
+      "min": 0.0,
+      "max": 900.0
+    },
+    "raw_coded_time_vs_obs_time_mismatches": {
+      "pre_manifest_rows": 10,
+      "post_manifest_rows": 0,
+      "pre_manifest_station_ids": [
+        "K1YT",
+        "KBKF",
+        "KGXF",
+        "KMGE",
+        "KSEQ",
+        "KTCM"
+      ]
+    },
+    "source_response_hash_without_successful_poll_event": 0
+  },
+  "poll_event_ledger": {
+    "path": "data/external/aviation_neighbor_metar_v1/poll_events.jsonl",
+    "sha256": "042375acdd0efa33daa044749eb0da8f3926604f2029050e4143c32279060a79",
+    "bytes": 73943,
+    "last_write_time_utc": "2026-10-28T22:39:55.818057Z",
+    "stable_during_read": true,
+    "valid_json_lines": 79,
+    "invalid_json_lines": 0,
+    "unique_event_ids": 79,
+    "http_status_counts": {
+      "200": 78,
+      "400": 1
+    },
+    "http_400_recovered_by_same_group_success": true,
+    "completed_cycles": 18,
+    "inter_cycle_gaps_over_600_seconds": [
+      {
+        "from_cycle_id": "5977403",
+        "to_cycle_id": "5977407",
+        "elapsed_seconds": 1273.4
+      },
+      {
+        "from_cycle_id": "5977414",
+        "to_cycle_id": "5977419",
+        "elapsed_seconds": 1470.1
+      }
+    ]
+  },
+  "collector_stdout": {
+    "path": "data/external/aviation_neighbor_metar_v1/collector_20261028_2040.stdout.log",
+    "sha256": "3c1ad7c7f438421cf16c4e58ab6942328eb8311a42a253ba7468f512f1f1076c",
+    "bytes": 8390,
+    "last_write_time_utc": "2026-10-28T22:39:55.833709Z",
+    "stable_during_read": true,
+    "latest_cycle_id": "5977423",
+    "latest_cycle_started_at_utc": "2026-10-28T22:39:51.194Z",
+    "latest_cycle_finished_at_utc": "2026-10-28T22:39:55.832Z",
+    "latest_cycle_group_count": 4,
+    "latest_cycle_request_count": 4,
+    "latest_cycle_retryable_errors": 0
+  },
+  "interpretation_limits": [
+    "The 367 pre-manifest records have earlier local capture times and successful-response hash references, but they are not attributable to the 24-hour manifest session without a separate smoke-run provenance binding.",
+    "The manifest session has not completed its 24-hour duration. A successful recent output cycle does not make the 24-hour run complete.",
+    "PID 7632 was not visible to the audit shell; the output files advanced through cycle 5977423, so neither current process liveness nor termination is asserted.",
+    "The 10 pre-manifest raw coded time versus API obsTime mismatches are excluded from the manifest-session subset; all 291 post-manifest rows matched at the UTC day/hour/minute level in this snapshot.",
+    "One AWC source receiptTime precedes obsTime. Local first capture remains a separate timestamp and is not replaced by source receipt time.",
+    "The capture audit does not establish complete feature availability at every decision, restart/resume acceptance, or model and market value."
+  ]
+}

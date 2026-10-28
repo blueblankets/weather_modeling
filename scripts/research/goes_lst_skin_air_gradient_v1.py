@@ -111,20 +111,51 @@ def rowkey(row: dict[str, str]) -> tuple[str, str, str]:
     return row["station"], row["event_local_date"], row["decision_time_utc"]
 
 
-def read_reference(include_labels: bool = False) -> list[dict[str, str]]:
+def projected_csv_rows(reader, fields: list[str]):
+    try:
+        header = next(reader)
+    except StopIteration as exc:
+        raise StudyError("empty frozen prediction artifact") from exc
+    missing = set(fields) - set(header)
+    if missing:
+        raise StudyError(f"missing reference columns: {sorted(missing)}")
+    indices = {name: header.index(name) for name in fields}
+    for values in reader:
+        yield {name: values[index] for name, index in indices.items()}
+
+
+def partition_fit_rows(reader) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Project baseline columns; index the weather label only for training dates."""
+    try:
+        header = next(reader)
+    except StopIteration as exc:
+        raise StudyError("empty frozen prediction artifact") from exc
+    fields = ["station", "event_local_date", "decision_time_utc",
+              "candidate_location_f", "candidate_scale_f"]
+    missing = set(fields + ["label_max_temp_f"]) - set(header)
+    if missing:
+        raise StudyError(f"missing fit reference columns: {sorted(missing)}")
+    indices = {name: header.index(name) for name in fields}
+    label_index = header.index("label_max_temp_f")
+    training, testing = [], []
+    for values in reader:
+        row = {name: values[index] for name, index in indices.items()}
+        if row["event_local_date"] < TRAIN_BEFORE:
+            row["label_max_temp_f"] = values[label_index]
+            training.append(row)
+        else:
+            testing.append(row)
+    return training, testing
+
+
+def read_reference() -> list[dict[str, str]]:
     path = ROOT / PRED_REL
     if digest(path) != PRED_SHA:
         raise StudyError("frozen C1+B prediction hash mismatch")
-    required = {"station", "event_local_date", "decision_time_utc",
-                "candidate_location_f", "candidate_scale_f"}
-    if include_labels:
-        required.add("label_max_temp_f")
+    required = ["station", "event_local_date", "decision_time_utc",
+                "candidate_location_f", "candidate_scale_f"]
     with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        missing = required - set(reader.fieldnames or [])
-        if missing:
-            raise StudyError(f"missing reference columns: {sorted(missing)}")
-        rows = [{name: raw[name] for name in required} for raw in reader]
+        rows = list(projected_csv_rows(csv.reader(f), required))
     keys = {rowkey(row) for row in rows}
     if len(rows) != 42657 or len(keys) != 42657:
         raise StudyError("reference row/key count mismatch")
@@ -731,20 +762,9 @@ def fit_predict(features_path: Path, preflight_path: Path, output_dir: Path) -> 
     if lock.get("candidate_code_sha256") != builder_sha or lock.get("evaluation_code_sha256") != evaluator_sha:
         raise StudyError("candidate/evaluation code does not match frozen lock")
     features = load_features(features_path)
-    # Read the training label only after the fixed date predicate; test labels are never copied.
-    training, testing = [], []
+    # Select baseline columns for every row; index the label column only on train dates.
     with gzip.open(ROOT / PRED_REL, "rt", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        for raw in reader:
-            row = {name: raw[name] for name in (
-                "station", "event_local_date", "decision_time_utc",
-                "candidate_location_f", "candidate_scale_f",
-            )}
-            if row["event_local_date"] < TRAIN_BEFORE:
-                row["label_max_temp_f"] = raw["label_max_temp_f"]
-                training.append(row)
-            else:
-                testing.append(row)
+        training, testing = partition_fit_rows(csv.reader(f))
     if len(training) != 24084 or len(testing) != 18573:
         raise StudyError("fixed training/test counts changed")
     if set(features) != {rowkey(r) for r in training + testing}:

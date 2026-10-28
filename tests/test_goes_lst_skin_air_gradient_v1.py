@@ -22,6 +22,27 @@ def workspace_temp():
 
 
 class GoesStudyTests(unittest.TestCase):
+    def test_prediction_projection_never_indexes_test_label(self):
+        header = ["station", "event_local_date", "decision_time_utc",
+                  "candidate_location_f", "candidate_scale_f", "label_max_temp_f"]
+
+        class GuardedRow:
+            def __init__(self, values, blocked_index=None):
+                self.values = values
+                self.blocked_index = blocked_index
+
+            def __getitem__(self, index):
+                if index == self.blocked_index:
+                    raise AssertionError("held-out label was indexed")
+                return self.values[index]
+
+        training = GuardedRow(["KPHX", "2026-04-30", "2026-04-30T16:00:00Z", "75", "2", "80"])
+        testing = GuardedRow(["KPHX", "2026-05-01", "2026-05-01T16:00:00Z", "76", "2", "81"], 5)
+        train, test = goes.partition_fit_rows(iter([header, training, testing]))
+        self.assertEqual(train[0]["label_max_temp_f"], "80")
+        self.assertNotIn("label_max_temp_f", test[0])
+        self.assertEqual(test[0]["candidate_location_f"], "76")
+
     def test_scan_end_filename_timestamp(self):
         value = goes.parse_scan_end(
             "ABI-L2-LSTC/2026/135/16/OR_ABI-L2-LSTC-M6_G18_s20261351601177_e20261351603550_c20261351607081.nc"

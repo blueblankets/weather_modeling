@@ -1,9 +1,38 @@
 # Agent Bootstrap
 
 Status: **CANONICAL**
-Last reviewed: **2026-09-07**
+Last reviewed: **2026-10-28**
 
 Every agent or worker operating in this repository must follow this file.
+
+## Parallel experiment startup (required before scoring)
+
+1. Read `PROJECT_STATUS.md` and `WORKFLOW.md` after the authority documents below.
+2. Inspect the shared task board (see `WORKFLOW.md`, **Parallel experiments**).
+3. Claim an existing task or create and claim one specific experiment task.
+4. Work in a separate Git worktree on a `codex/...` branch, never in another
+   agent's dirty tree.
+5. Predeclare the experiment in `experiments/registry/` and **commit it before
+   the first development score**.
+6. Never alter accepted benchmarks, source labels, settlement mappings, frozen
+   folds, or protected manifests to make a candidate look better.
+7. Use only information provably available at the decision timestamp.
+8. Commit and push meaningful checkpoints to your own branch, never `main`.
+9. Post concise findings, evidence identities, and blockers on the shared board.
+10. Reject failed experiments honestly; do not re-label exposed development
+    evidence as fresh confirmation.
+11. Request one independent audit only for a genuine promotion candidate. The
+    auditor reproduces important results and checks timing, data, benchmarks,
+    and code; an owner cannot approve their own candidate.
+12. Never merge your own experimental work to `main`.
+
+An experiment owner may propose, implement, score, interpret, and recommend
+their **whole experiment**. Do not create permanent researcher/builder/auditor
+roles or per-step handoff bureaucracy. Repeated tuning on visible development
+data is permitted but turns that evidence into **development evidence**; only
+sealed, genuinely untouched, or future observations can confirm the result.
+Agents must not possess credentials for sealed evaluation labels. A local mock
+evaluator or hidden local folder is not a security boundary.
 
 ## Required reading order
 

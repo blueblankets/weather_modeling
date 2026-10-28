@@ -24,6 +24,12 @@ The documentation lifecycle and conflict rules are in
 [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md). Important research evidence is
 indexed in [`reports/research/INDEX.md`](reports/research/INDEX.md).
 
+For independent parallel experiments, start with the **Parallel experiment
+startup** section in `AGENTS.md` and the **Parallel experiments** section in
+`WORKFLOW.md`. The stdlib coordination CLIs live under
+`scripts/coordination/`. Local evaluator output is mock plumbing only, not
+evidence from an inaccessible holdout.
+
 ## Current headline
 
 The full-history V6 forecast adapter is complete, but the project does not yet

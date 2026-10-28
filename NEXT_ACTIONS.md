@@ -6,6 +6,18 @@ As of: **2026-09-11**
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
 
+## Experiment coordination integration (not a research experiment)
+
+The `codex/multi-agent-experiment-safety-v1` branch introduces a local agent
+board and candidate/evaluator contract; it has not modified the accepted model
+or authorized trading. The project owner must independently review the branch
+and, before any **genuinely sealed** evaluation, provision an isolated CI or
+private GCS evaluator whose credentials, labels, rows, fold dates, storage
+location, and hidden data are inaccessible to experiment workers. Configure a
+strict cloud-cost ceiling and evaluator-only submission/version ledger; audit
+the full boundary and submission budget in that private environment. Until
+then, local mock results are plumbing tests, never promotion evidence.
+
 ## Active workers
 
 | Priority | Task | Branch | Completion condition |

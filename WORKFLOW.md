@@ -1,7 +1,7 @@
 # Weather Markets Pipeline
 
 Status: **CANONICAL PIPELINE AND GATES**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-10-28**
 
 This file describes how work moves from sources to a production decision. It is
 not the chronological experiment log and does not own current task priority.
@@ -24,6 +24,75 @@ immutable weather sources
 Weather-model development and market-policy evaluation remain separate. Market
 prices may benchmark or price frozen weather predictions; they may not leak into
 weather-feature fitting unless a separately declared market model is being built.
+
+## Parallel experiments and promotion boundary
+
+These are **coordination gates**, not another research silo. All experiments
+target better causal decisions and potential trading value for Kalshi **daily**
+weather contracts. Each experiment records `uses_market_prices`,
+`produces_market_probabilities`, and `produces_trade_decisions`. Even a
+weather-only candidate must be converted to settlement-aligned Kalshi contract
+probabilities and assessed for market usefulness. Market inputs must have
+point-in-time provenance; a predictive metric and executable trade PnL are
+separate claims. For trade claims bind quote age, bid/ask, fees, spread,
+availability, latency, and fill assumptions.
+
+**Coordination:** `scripts/coordination/board.py` uses SQLite WAL and atomic
+claims, with its database under the shared Git common directory rather than a
+worktree. Run `python scripts/coordination/board.py --help` for the board CLI.
+Each task references the owning branch, base commit, experiment ID, resulting
+commit, and hash-bound artifact paths. The database is live coordination, **not
+evidence**; exported Markdown snapshots can be committed for history. Do not
+put passwords, labels, private evaluator paths, or credentials in messages.
+
+**Experiment owner lifecycle:** check `AGENTS.md`, status, and board; claim a
+task; create an independent `codex/...` branch/worktree; write a complete
+predeclaration under `experiments/registry/<experiment_id>.json`; validate and
+commit it before the first score; implement and tune on explicitly visible
+development folds; record every result with commit and manifest identity;
+reject honestly or request one independent promotion audit. Different model
+families and stations can require different frozen safety gates, but each gate
+and stopping rule must be declared *in advance*. Once scored, the original
+predeclaration cannot be edited. Material changes require a **new** experiment
+ID, not a rewritten historical registration.
+
+**Protected inputs:** canonical native data, settlement/label mappings,
+accepted manifests, benchmark/evaluator code, and frozen evaluation folds are
+read-only to experiment owners. Derivatives must have new destinations, exact
+input hashes, and reacquisition instructions for large external objects. The
+local submitter blocks dirty Git trees, uncommitted registrations, changed
+protected files, registrations altered after scoring, and spent submission
+budgets. These are workflow checks, **not** adversarial security. Local agents
+can change local files and therefore must not be granted sealed credentials.
+
+**Sealed confirmation:** `scripts/coordination/experiments.py` defines the
+candidate-manifest and mock evaluator contracts. The worker submits only
+committed code/config/data identities and an evaluation version identifier;
+the separately authorized evaluator independently rebuilds the candidate from
+that commit, verifies its benchmark and data identities, enforces the submission
+budget, and returns *bounded aggregate statistics only*. Never return dates,
+individual predictions, row errors, raw labels, hidden fold boundaries, or
+reconstructive artifacts. A locally executed mock only checks interface
+behavior: it is **not** sealed. A real holdout must be hosted in a genuinely
+private GCS bucket or protected CI job using credentials unavailable to
+workers. Provisioning paid cloud resources requires explicit authorization and
+a hard cost ceiling; none are configured by this branch.
+
+**Rotation:** the evaluator-only version registry maintains active/retired
+versions such as `promotion_v1`, `promotion_v2`; historical identities and
+first-exposure timestamps persist. Workers see only an opaque version and
+input/output schema, never hidden dates, labels, rows, or storage locations.
+The authorized owner selects replacement folds before viewing candidate
+performance and matches target stations, local decision clocks, seasons,
+weather regimes, and contract types. Do not tune replacement selection against
+current candidate scores. Rotate on meaningful exposure/periodic review;
+exposed versions stay recorded and cannot be repackaged as fresh confirmation.
+
+**Audit:** an independent agent or project owner reproduces key evidence from
+locked commits and artifact manifests and reviews causal timing, data identity,
+benchmark integrity, changed code, and station/regime regressions before any
+accepted result can be promoted. The experiment owner may develop and reject
+unassisted; no routine handoff is required. No worker may merge to `main`.
 
 ## Stage ledger
 

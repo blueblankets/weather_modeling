@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-10-28**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -20,6 +20,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
+| D013 | Parallel experiment owners can complete their full research cycle on isolated `codex/...` branches, but cannot self-promote; confirmation requires an independent audit and genuinely inaccessible sealed/future evidence. | Proposed governance on isolated branch 2026-10-28; **not merged** | `WORKFLOW.md` defines a shared SQLite board, precommitted registry, protection checks, evaluator-only rotation, and a mock-only integration surface. A local mock is not a secure holdout. |
 
 ## Reversal procedure
 

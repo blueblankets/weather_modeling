@@ -7,6 +7,19 @@ Integrated baseline: documentation authority and fixed-LST settlement-window rep
 This file answers what is true now. Branch results are labeled separately from
 work integrated into `main`.
 
+## Parallel experimentation infrastructure (branch, not integrated)
+
+As of 2026-10-28, `codex/multi-agent-experiment-safety-v1` adds a lightweight
+local SQLite task board, machine-readable experiment preregistration, protected
+input/candidate checks, and a **mock-only** sealed-evaluator contract with
+version rotation. The project-science snapshot below remains dated 2026-09-11;
+this infrastructure changes no model, label, benchmark, historical claim, or
+live trading permission. See `WORKFLOW.md` for the startup and audit gates.
+The board is coordination rather than evidence, and a real sealed holdout is
+**not provisioned**. A separately authorized, credential-isolated GCS/CI
+evaluator is the outstanding integration dependency; no paid deployment was
+initiated.
+
 ## Objective
 
 Build a point-in-time, settlement-aligned intraday probability distribution for

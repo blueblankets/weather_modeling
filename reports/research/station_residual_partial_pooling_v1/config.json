@@ -1,0 +1,236 @@
+{
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "blinding_order": [
+    "commit registration, source register, brief, and preflight",
+    "implement and commit code",
+    "generate and commit out-of-fold forecasts without test-score output",
+    "score weather outcomes in a separate run",
+    "only after weather scoring is locked, join historical market quotes and score bracket RPS"
+  ],
+  "branch": "codex/station-residual-partial-pooling-v1",
+  "calibration_policy": {
+    "all_label_availability_gates_pass": true,
+    "amendment_reason": "30-day metadata/eligibility-only preflight gave 8 KATL and 7 KAUS calibration dates in fold 4; 60-day preflight minimum is 33 dates per station-fold",
+    "days": 60,
+    "embargo_days_before_test": 2
+  },
+  "candidate": {
+    "common_intercept_penalty": 0,
+    "common_slope_alpha_grid": [
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ],
+    "distribution": "unchanged C1 logistic survival on 40F..110F, 1F grid; station scale selected by comparator",
+    "location": "max(max_temp_so_far_f,operator_base+clipped_residual)",
+    "model": "global intercept + shared 25 slopes + station intercept and slope deviations",
+    "objective": "sum_i w_i*(residual_i-mu-x_i*beta-delta_station-x_i*gamma_station)^2 + alpha*||beta||^2 + alpha*lambda*sum_station(delta_station^2+||gamma_station||^2)",
+    "residual_clip_f": [
+      -8,
+      8
+    ],
+    "station_deviation_penalty_ratio_grid": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "tie_break": "min calibration CRPS, then largest alpha, then smallest deviation ratio",
+    "training_weight": "D_bar/(D_station*n_station_date_rows), where D_bar is mean eligible training dates per station",
+    "tuning_score": "equal mean over station CRPS, with each station-date first averaged over decisions"
+  },
+  "comparator": {
+    "alpha_grid": [
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ],
+    "candidate_uses_same_per_station_fold_scale": true,
+    "fit": "existing station-specific date-weighted V5 residual ridge",
+    "name": "synchronized_local_c1",
+    "scale_grid_end_f": 12.0,
+    "scale_grid_start_f": 0.75,
+    "scale_grid_step_f": 0.25,
+    "select_alpha_and_scale_on_calibration": true
+  },
+  "experiment_id": "station_residual_partial_pooling_v1",
+  "features": [
+    "hrrr_minus_operator_base_f",
+    "gfs_minus_operator_base_f",
+    "gefs_mean_minus_operator_base_f",
+    "gefs_std_max_f",
+    "current_minus_max_f",
+    "mins_since_max_temp",
+    "near_max_count_1f",
+    "near_max_duration_mins",
+    "temp_slope_30m",
+    "temp_slope_60m",
+    "current_minus_dewpoint_f",
+    "hrrr_supp_wind_speed_ms",
+    "hrrr_supp_cloud_pct",
+    "model_disagreement_std_f",
+    "solar_elevation_deg",
+    "local_hour_sin",
+    "local_hour_cos",
+    "is_missing_hrrr",
+    "is_missing_hrrr_supp",
+    "is_missing_gfs",
+    "is_missing_gefs",
+    "lav_remaining_max_minus_operator_base_f",
+    "lav_first_remaining_minus_current_temp_f",
+    "lav_forecast_age_minutes",
+    "is_missing_lav"
+  ],
+  "folds": [
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2025-11-30",
+        "2026-01-28"
+      ],
+      "eligible_test_rows": 10354,
+      "embargo_dates": [
+        "2026-01-29",
+        "2026-01-30"
+      ],
+      "fold_id": 1,
+      "test_dates": [
+        "2026-01-31",
+        "2026-03-01"
+      ],
+      "training_end_exclusive": "2025-11-30"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2025-12-30",
+        "2026-02-27"
+      ],
+      "eligible_test_rows": 11870,
+      "embargo_dates": [
+        "2026-02-28",
+        "2026-03-01"
+      ],
+      "fold_id": 2,
+      "test_dates": [
+        "2026-03-02",
+        "2026-03-31"
+      ],
+      "training_end_exclusive": "2025-12-30"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2026-01-29",
+        "2026-03-29"
+      ],
+      "eligible_test_rows": 8751,
+      "embargo_dates": [
+        "2026-03-30",
+        "2026-03-31"
+      ],
+      "fold_id": 3,
+      "test_dates": [
+        "2026-04-01",
+        "2026-04-30"
+      ],
+      "training_end_exclusive": "2026-01-29"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2026-02-28",
+        "2026-04-28"
+      ],
+      "eligible_test_rows": 12190,
+      "embargo_dates": [
+        "2026-04-29",
+        "2026-04-30"
+      ],
+      "fold_id": 4,
+      "test_dates": [
+        "2026-05-01",
+        "2026-05-30"
+      ],
+      "training_end_exclusive": "2026-02-28"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2026-03-30",
+        "2026-05-28"
+      ],
+      "eligible_test_rows": 12054,
+      "embargo_dates": [
+        "2026-05-29",
+        "2026-05-30"
+      ],
+      "fold_id": 5,
+      "test_dates": [
+        "2026-05-31",
+        "2026-06-29"
+      ],
+      "training_end_exclusive": "2026-03-30"
+    }
+  ],
+  "gates": {
+    "kmsy_crps_worsening_f": 0.01,
+    "lower_upper_tail_brier_delta_max": 0.005,
+    "market_claim": "candidate RPS minus normalized Kalshi midpoint RPS < 0 with paired event-date bootstrap 95% upper bound < 0",
+    "market_comparison_after_forecast_artifact_commit": true,
+    "max_station_crps_worsening_f": 0.02,
+    "promotion_authorized": false,
+    "trading_authorized": false,
+    "weather_ci95_upper_max_f": 0,
+    "weather_mean_crps_delta_max_f": -0.01
+  },
+  "history_policy": {
+    "before_overlap": "all model-eligible Stage-1 rows",
+    "on_or_after_overlap": "accepted +30m / Stage-1 eligible intersection",
+    "pre_overlap_start_date": "2025-09-01",
+    "training": "all eligible dates strictly earlier than calibration start"
+  },
+  "inputs": {
+    "accepted_features_path": "../../.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/features.csv.gz",
+    "accepted_features_sha256": "64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad",
+    "accepted_folds_path": "../../.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/folds.json",
+    "accepted_folds_sha256": "481c90fac908dec40313777d9b0b47c207bb1c968b268179637ef9aed9e9ddb3",
+    "accepted_lag_minutes": 30,
+    "accepted_test_keys": 56929,
+    "baseline_config_path": "reports/research/full_history_c1_baseline_v1/config.json",
+    "baseline_config_sha256": "2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26",
+    "eligibility_preflight_hash_policy": "SHA-256 of UTF-8 JSON with CRLF normalized to LF, matching the committed artifact content",
+    "eligibility_preflight_path": "reports/research/station_residual_partial_pooling_v1/ELIGIBILITY_PREFLIGHT.json",
+    "eligibility_preflight_sha256": "a9e5f22b31d8371c1f95bee6c364aaf5e4c40c7eabb55e68702f837395368a90",
+    "eligible_test_decisions": 55219,
+    "labels": "ACIS daily maximum proxy; not settlement-exact Kalshi outcome",
+    "stage1_manifest_path": "../../data/processed/full_history_causal_training_panel_v1/PANEL_MANIFEST.json",
+    "stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "objective": "Evaluate shared plus penalized station-specific C1 residual-center coefficients against a synchronized refit of local C1; no market feature or trade.",
+  "researcher": "Celdren Varr",
+  "schema_version": 1,
+  "scoring": {
+    "aggregation": "row CRPS to station-date mean, date mean within station, equal station average",
+    "bootstrap": "10,000 paired draws; sample 30 dates with replacement in each of 5 folds; same draws across stations and arms",
+    "bootstrap_seed": 20261028,
+    "confidence_interval": "percentile 95 percent",
+    "primary": "paired candidate-minus-synchronized-C1 CRPS in degrees F"
+  },
+  "status": "PREDECLARED_BEFORE_IMPLEMENTATION"
+}

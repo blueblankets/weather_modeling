@@ -1,0 +1,568 @@
+{
+  "calibration_window_amendment": "Before any model fit or candidate scoring, the initial 30-day calibration preflight showed only 8 KATL and 7 KAUS eligible dates in fold 4. All folds were changed uniformly to 60 calibration days, retaining the two-day embargo; this metadata-only amendment improves selection sample coverage.",
+  "candidate_fit_or_score_performed": false,
+  "eligibility_policy": "exact accepted C1 core eligibility and full-history overlap rule; eligibility is used only to count eligible rows; no target outcomes or scores are emitted",
+  "experiment_id": "station_residual_partial_pooling_v1",
+  "feature_sha256": "64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad",
+  "folds_sha256": "481c90fac908dec40313777d9b0b47c207bb1c968b268179637ef9aed9e9ddb3",
+  "input_key_coverage": {
+    "lag_minutes": 30,
+    "test_window_accepted_keys": 56929,
+    "test_window_dates": [
+      "2026-01-31",
+      "2026-06-29"
+    ],
+    "total_accepted_keys": 111577,
+    "unique_test_window_keys": 56929
+  },
+  "market_data_read": false,
+  "schema_version": 1,
+  "source_config_sha256": "2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26",
+  "stage1_panel_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+  "status": "PREFLIGHT_ONLY_NO_MODEL_FIT_NO_SCORING",
+  "test_blocks": [
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2025-11-30",
+        "2026-01-28"
+      ],
+      "counts": {
+        "calibration": {
+          "eligible_rows": {
+            "KATL": 3201,
+            "KAUS": 2178,
+            "KBOS": 2422,
+            "KDEN": 3170,
+            "KLAX": 2358,
+            "KMSY": 2887,
+            "KPHX": 2391,
+            "KSEA": 2921
+          },
+          "eligible_station_dates": {
+            "KATL": 57,
+            "KAUS": 53,
+            "KBOS": 54,
+            "KDEN": 57,
+            "KLAX": 44,
+            "KMSY": 57,
+            "KPHX": 51,
+            "KSEA": 55
+          }
+        },
+        "embargo": {
+          "eligible_rows": {
+            "KATL": 114,
+            "KBOS": 110,
+            "KDEN": 114,
+            "KLAX": 114,
+            "KMSY": 109,
+            "KPHX": 52,
+            "KSEA": 112
+          },
+          "eligible_station_dates": {
+            "KATL": 2,
+            "KBOS": 2,
+            "KDEN": 2,
+            "KLAX": 2,
+            "KMSY": 2,
+            "KPHX": 1,
+            "KSEA": 2
+          }
+        },
+        "test": {
+          "eligible_rows": {
+            "KATL": 1482,
+            "KAUS": 1293,
+            "KBOS": 1204,
+            "KDEN": 1472,
+            "KLAX": 881,
+            "KMSY": 1481,
+            "KPHX": 1089,
+            "KSEA": 1452
+          },
+          "eligible_station_dates": {
+            "KATL": 28,
+            "KAUS": 24,
+            "KBOS": 26,
+            "KDEN": 26,
+            "KLAX": 17,
+            "KMSY": 28,
+            "KPHX": 23,
+            "KSEA": 27
+          }
+        },
+        "training": {
+          "eligible_rows": {
+            "KATL": 135899,
+            "KAUS": 135007,
+            "KBOS": 140682,
+            "KDEN": 132690,
+            "KLAX": 137507,
+            "KMSY": 138185,
+            "KPHX": 136160,
+            "KSEA": 136771
+          },
+          "eligible_station_dates": {
+            "KATL": 2413,
+            "KAUS": 2435,
+            "KBOS": 2502,
+            "KDEN": 2356,
+            "KLAX": 2440,
+            "KMSY": 2454,
+            "KPHX": 2435,
+            "KSEA": 2426
+          }
+        }
+      },
+      "embargo_dates": [
+        "2026-01-29",
+        "2026-01-30"
+      ],
+      "first_test_decision_utc": "2026-01-31T10:00:00+00:00",
+      "fold_id": 1,
+      "latest_train_or_calibration_label_available_at_utc": "2026-01-30T08:00:00+00:00",
+      "test_dates": [
+        "2026-01-31",
+        "2026-03-01"
+      ],
+      "training_cutoff_exclusive": "2025-11-30"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2025-12-30",
+        "2026-02-27"
+      ],
+      "counts": {
+        "calibration": {
+          "eligible_rows": {
+            "KATL": 3219,
+            "KAUS": 2337,
+            "KBOS": 2534,
+            "KDEN": 3200,
+            "KLAX": 1933,
+            "KMSY": 3043,
+            "KPHX": 2345,
+            "KSEA": 3079
+          },
+          "eligible_station_dates": {
+            "KATL": 58,
+            "KAUS": 49,
+            "KBOS": 54,
+            "KDEN": 57,
+            "KLAX": 36,
+            "KMSY": 58,
+            "KPHX": 51,
+            "KSEA": 57
+          }
+        },
+        "embargo": {
+          "eligible_rows": {
+            "KATL": 69,
+            "KAUS": 83,
+            "KBOS": 42,
+            "KDEN": 57,
+            "KLAX": 114,
+            "KMSY": 65,
+            "KPHX": 52,
+            "KSEA": 60
+          },
+          "eligible_station_dates": {
+            "KATL": 2,
+            "KAUS": 2,
+            "KBOS": 2,
+            "KDEN": 1,
+            "KLAX": 2,
+            "KMSY": 2,
+            "KPHX": 1,
+            "KSEA": 2
+          }
+        },
+        "test": {
+          "eligible_rows": {
+            "KATL": 1682,
+            "KAUS": 1426,
+            "KBOS": 1293,
+            "KDEN": 1685,
+            "KLAX": 1539,
+            "KMSY": 1443,
+            "KPHX": 1260,
+            "KSEA": 1542
+          },
+          "eligible_station_dates": {
+            "KATL": 30,
+            "KAUS": 27,
+            "KBOS": 28,
+            "KDEN": 30,
+            "KLAX": 27,
+            "KMSY": 30,
+            "KPHX": 25,
+            "KSEA": 30
+          }
+        },
+        "training": {
+          "eligible_rows": {
+            "KATL": 137408,
+            "KAUS": 136058,
+            "KBOS": 141842,
+            "KDEN": 134189,
+            "KLAX": 138813,
+            "KMSY": 139554,
+            "KPHX": 137295,
+            "KSEA": 138117
+          },
+          "eligible_station_dates": {
+            "KATL": 2440,
+            "KAUS": 2461,
+            "KBOS": 2528,
+            "KDEN": 2383,
+            "KLAX": 2465,
+            "KMSY": 2481,
+            "KPHX": 2458,
+            "KSEA": 2451
+          }
+        }
+      },
+      "embargo_dates": [
+        "2026-02-28",
+        "2026-03-01"
+      ],
+      "first_test_decision_utc": "2026-03-02T10:00:00+00:00",
+      "fold_id": 2,
+      "latest_train_or_calibration_label_available_at_utc": "2026-03-01T08:00:00+00:00",
+      "test_dates": [
+        "2026-03-02",
+        "2026-03-31"
+      ],
+      "training_cutoff_exclusive": "2025-12-30"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2026-01-29",
+        "2026-03-29"
+      ],
+      "counts": {
+        "calibration": {
+          "eligible_rows": {
+            "KATL": 3183,
+            "KAUS": 2662,
+            "KBOS": 2498,
+            "KDEN": 3157,
+            "KLAX": 2477,
+            "KMSY": 2919,
+            "KPHX": 2287,
+            "KSEA": 3040
+          },
+          "eligible_station_dates": {
+            "KATL": 58,
+            "KAUS": 50,
+            "KBOS": 54,
+            "KDEN": 56,
+            "KLAX": 45,
+            "KMSY": 58,
+            "KPHX": 47,
+            "KSEA": 57
+          }
+        },
+        "embargo": {
+          "eligible_rows": {
+            "KATL": 95,
+            "KAUS": 57,
+            "KBOS": 109,
+            "KDEN": 114,
+            "KLAX": 57,
+            "KMSY": 114,
+            "KPHX": 114,
+            "KSEA": 66
+          },
+          "eligible_station_dates": {
+            "KATL": 2,
+            "KAUS": 1,
+            "KBOS": 2,
+            "KDEN": 2,
+            "KLAX": 1,
+            "KMSY": 2,
+            "KPHX": 2,
+            "KSEA": 2
+          }
+        },
+        "test": {
+          "eligible_rows": {
+            "KATL": 435,
+            "KAUS": 336,
+            "KBOS": 1553,
+            "KDEN": 1581,
+            "KLAX": 1396,
+            "KMSY": 781,
+            "KPHX": 1150,
+            "KSEA": 1519
+          },
+          "eligible_station_dates": {
+            "KATL": 8,
+            "KAUS": 7,
+            "KBOS": 30,
+            "KDEN": 29,
+            "KLAX": 26,
+            "KMSY": 15,
+            "KPHX": 25,
+            "KSEA": 29
+          }
+        },
+        "training": {
+          "eligible_rows": {
+            "KATL": 139100,
+            "KAUS": 137185,
+            "KBOS": 143104,
+            "KDEN": 135860,
+            "KLAX": 139865,
+            "KMSY": 141072,
+            "KPHX": 138551,
+            "KSEA": 139692
+          },
+          "eligible_station_dates": {
+            "KATL": 2470,
+            "KAUS": 2488,
+            "KBOS": 2556,
+            "KDEN": 2413,
+            "KLAX": 2484,
+            "KMSY": 2511,
+            "KPHX": 2486,
+            "KSEA": 2481
+          }
+        }
+      },
+      "embargo_dates": [
+        "2026-03-30",
+        "2026-03-31"
+      ],
+      "first_test_decision_utc": "2026-04-01T09:00:00+00:00",
+      "fold_id": 3,
+      "latest_train_or_calibration_label_available_at_utc": "2026-03-31T07:00:00+00:00",
+      "test_dates": [
+        "2026-04-01",
+        "2026-04-30"
+      ],
+      "training_cutoff_exclusive": "2026-01-29"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2026-02-28",
+        "2026-04-28"
+      ],
+      "counts": {
+        "calibration": {
+          "eligible_rows": {
+            "KATL": 2076,
+            "KAUS": 1765,
+            "KBOS": 2779,
+            "KDEN": 3213,
+            "KLAX": 2992,
+            "KMSY": 2175,
+            "KPHX": 2410,
+            "KSEA": 3007
+          },
+          "eligible_station_dates": {
+            "KATL": 38,
+            "KAUS": 34,
+            "KBOS": 58,
+            "KDEN": 58,
+            "KLAX": 54,
+            "KMSY": 45,
+            "KPHX": 50,
+            "KSEA": 59
+          }
+        },
+        "embargo": {
+          "eligible_rows": {
+            "KATL": 110,
+            "KAUS": 80,
+            "KBOS": 109,
+            "KDEN": 110,
+            "KLAX": 57,
+            "KMSY": 114,
+            "KPHX": 52,
+            "KSEA": 114
+          },
+          "eligible_station_dates": {
+            "KATL": 2,
+            "KAUS": 2,
+            "KBOS": 2,
+            "KDEN": 2,
+            "KLAX": 1,
+            "KMSY": 2,
+            "KPHX": 1,
+            "KSEA": 2
+          }
+        },
+        "test": {
+          "eligible_rows": {
+            "KATL": 1703,
+            "KAUS": 1390,
+            "KBOS": 1615,
+            "KDEN": 1491,
+            "KLAX": 1453,
+            "KMSY": 1605,
+            "KPHX": 1307,
+            "KSEA": 1626
+          },
+          "eligible_station_dates": {
+            "KATL": 30,
+            "KAUS": 27,
+            "KBOS": 30,
+            "KDEN": 30,
+            "KLAX": 26,
+            "KMSY": 30,
+            "KPHX": 28,
+            "KSEA": 30
+          }
+        },
+        "training": {
+          "eligible_rows": {
+            "KATL": 140627,
+            "KAUS": 138395,
+            "KBOS": 144376,
+            "KDEN": 137389,
+            "KLAX": 140746,
+            "KMSY": 142597,
+            "KPHX": 139640,
+            "KSEA": 141196
+          },
+          "eligible_station_dates": {
+            "KATL": 2498,
+            "KAUS": 2510,
+            "KBOS": 2582,
+            "KDEN": 2440,
+            "KLAX": 2501,
+            "KMSY": 2539,
+            "KPHX": 2509,
+            "KSEA": 2508
+          }
+        }
+      },
+      "embargo_dates": [
+        "2026-04-29",
+        "2026-04-30"
+      ],
+      "first_test_decision_utc": "2026-05-01T09:00:00+00:00",
+      "fold_id": 4,
+      "latest_train_or_calibration_label_available_at_utc": "2026-04-30T07:00:00+00:00",
+      "test_dates": [
+        "2026-05-01",
+        "2026-05-30"
+      ],
+      "training_cutoff_exclusive": "2026-02-28"
+    },
+    {
+      "availability_gate_pass": true,
+      "calibration_dates": [
+        "2026-03-30",
+        "2026-05-28"
+      ],
+      "counts": {
+        "calibration": {
+          "eligible_rows": {
+            "KATL": 2119,
+            "KAUS": 1695,
+            "KBOS": 3163,
+            "KDEN": 3072,
+            "KLAX": 2792,
+            "KMSY": 2386,
+            "KPHX": 2466,
+            "KSEA": 3097
+          },
+          "eligible_station_dates": {
+            "KATL": 38,
+            "KAUS": 33,
+            "KBOS": 60,
+            "KDEN": 59,
+            "KLAX": 51,
+            "KMSY": 45,
+            "KPHX": 53,
+            "KSEA": 59
+          }
+        },
+        "embargo": {
+          "eligible_rows": {
+            "KATL": 114,
+            "KAUS": 88,
+            "KBOS": 114,
+            "KDEN": 114,
+            "KLAX": 114,
+            "KMSY": 114,
+            "KPHX": 105,
+            "KSEA": 114
+          },
+          "eligible_station_dates": {
+            "KATL": 2,
+            "KAUS": 2,
+            "KBOS": 2,
+            "KDEN": 2,
+            "KLAX": 2,
+            "KMSY": 2,
+            "KPHX": 2,
+            "KSEA": 2
+          }
+        },
+        "test": {
+          "eligible_rows": {
+            "KATL": 1622,
+            "KAUS": 1389,
+            "KBOS": 1532,
+            "KDEN": 1513,
+            "KLAX": 1566,
+            "KMSY": 1489,
+            "KPHX": 1364,
+            "KSEA": 1579
+          },
+          "eligible_station_dates": {
+            "KATL": 29,
+            "KAUS": 30,
+            "KBOS": 29,
+            "KDEN": 28,
+            "KLAX": 28,
+            "KMSY": 29,
+            "KPHX": 29,
+            "KSEA": 29
+          }
+        },
+        "training": {
+          "eligible_rows": {
+            "KATL": 142283,
+            "KAUS": 139847,
+            "KBOS": 145602,
+            "KDEN": 139017,
+            "KLAX": 142342,
+            "KMSY": 143991,
+            "KPHX": 140838,
+            "KSEA": 142732
+          },
+          "eligible_station_dates": {
+            "KATL": 2528,
+            "KAUS": 2538,
+            "KBOS": 2610,
+            "KDEN": 2469,
+            "KLAX": 2529,
+            "KMSY": 2569,
+            "KPHX": 2533,
+            "KSEA": 2538
+          }
+        }
+      },
+      "embargo_dates": [
+        "2026-05-29",
+        "2026-05-30"
+      ],
+      "first_test_decision_utc": "2026-05-31T09:00:00+00:00",
+      "fold_id": 5,
+      "latest_train_or_calibration_label_available_at_utc": "2026-05-30T07:00:00+00:00",
+      "test_dates": [
+        "2026-05-31",
+        "2026-06-29"
+      ],
+      "training_cutoff_exclusive": "2026-03-30"
+    }
+  ]
+}

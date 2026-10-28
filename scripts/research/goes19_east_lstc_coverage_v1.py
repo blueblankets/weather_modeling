@@ -726,6 +726,11 @@ def extract_coverage(catalog_path: Path, store: Path, output: Path) -> dict[str,
     fields = list(rows[0])
     atomic_csv(output, fields, rows)
     summary = summarize_coverage(rows)
+    station_date_rows = [item for split in ("train", "test") for item in summary["by_split"][split]["station_date_rows"]]
+    station_date_path = output.with_name("coverage_by_station_date.csv")
+    atomic_csv(station_date_path,
+               ["split", "station", "event_local_date", "total_rows", "valid_rows", "valid_row_fraction"],
+               station_date_rows)
     report = {
         "schema_version": 1,
         "experiment_id": EXP,
@@ -741,6 +746,7 @@ def extract_coverage(catalog_path: Path, store: Path, output: Path) -> dict[str,
         "download_ledger_sha256": digest(ledger_path) if ledger_path.is_file() else None,
         "feature_rows": len(rows),
         "feature_csv_sha256": digest(output),
+        "station_date_coverage_csv_sha256": digest(station_date_path),
         "source_object_count": len(files),
         "source_object_sha256": {key: files[key]["sha256"] for key in sorted(files)},
         "source_object_metadata": object_metadata,
@@ -766,8 +772,19 @@ def summarize_coverage(rows: list[dict[str, Any]]) -> dict[str, Any]:
         group = [row for row in rows if row["split"] == split]
         valid = [row for row in group if row["feature_valid"] == "1"]
         valid_dates: dict[str, set[str]] = defaultdict(set)
+        station_date_counts: dict[tuple[str, str], list[int]] = defaultdict(lambda: [0, 0])
         for row in valid:
             valid_dates[row["station"]].add(row["event_local_date"])
+        for row in group:
+            counts = station_date_counts[(row["station"], row["event_local_date"])]
+            counts[0] += 1
+            counts[1] += row["feature_valid"] == "1"
+        station_date_rows = [
+            {"split": split, "station": station, "event_local_date": event_date,
+             "total_rows": counts[0], "valid_rows": counts[1],
+             "valid_row_fraction": counts[1] / max(1, counts[0])}
+            for (station, event_date), counts in sorted(station_date_counts.items())
+        ]
         per_station = {
             station: {
                 "total_rows": sum(row["station"] == station for row in group),
@@ -784,6 +801,7 @@ def summarize_coverage(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "total_rows": len(group), "valid_rows": len(valid), "valid_row_fraction": fraction,
             "stations_with_at_least_20_valid_station_dates": station_count,
             "per_station": per_station,
+            "station_date_rows": station_date_rows,
             "pass": fraction >= MIN_COVERAGE and station_count >= MIN_STATIONS,
         }
     return {"pass": all(summaries[split]["pass"] for split in summaries), "by_split": summaries,

@@ -73,6 +73,9 @@ class Goes19CoverageTests(unittest.TestCase):
         self.assertTrue(summary["pass"])
         self.assertEqual(summary["by_split"]["train"]["stations_with_at_least_20_valid_station_dates"], 6)
         self.assertEqual(summary["by_split"]["test"]["valid_row_fraction"], 0.75)
+        self.assertEqual(len(summary["by_split"]["train"]["station_date_rows"]), 160)
+        self.assertEqual(len(summary["by_split"]["test"]["station_date_rows"]), 160)
+        self.assertEqual(summary["by_split"]["test"]["station_date_rows"][0]["total_rows"], 1)
 
     def test_collector_skips_verified_file_and_repairs_corruption(self):
         body = b"small NetCDF placeholder"

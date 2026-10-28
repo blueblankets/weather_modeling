@@ -23,6 +23,13 @@ def workspace_temp():
 
 
 class GoesStudyTests(unittest.TestCase):
+    def test_nearest_grid_pixel_marks_outside_coordinates_invalid(self):
+        ix, iy, distance, inside = goes.nearest_grid_pixel([0.0, 1.0, 2.0], [2.0, 1.0, 0.0], 3.0, 1.0)
+        self.assertEqual((ix, iy), (2, 1))
+        self.assertAlmostEqual(distance, 1.0)
+        self.assertFalse(inside)
+        self.assertTrue(goes.nearest_grid_pixel([0.0, 1.0, 2.0], [2.0, 1.0, 0.0], 1.1, 0.9)[3])
+
     def test_panel_root_resolution_requires_frozen_manifest_hash(self):
         with workspace_temp() as directory:
             repo = Path(directory)

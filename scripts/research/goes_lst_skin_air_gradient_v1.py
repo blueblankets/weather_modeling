@@ -467,6 +467,15 @@ def view_zenith(lat: float, lon: float, lon0: float, height: float, a: float, b:
     return math.degrees(math.acos(max(-1.0, min(1.0, cosine))))
 
 
+def nearest_grid_pixel(xs, ys, tx: float, ty: float) -> tuple[int, int, float, bool]:
+    ix = min(range(len(xs)), key=lambda index: abs(float(xs[index]) - tx))
+    iy = min(range(len(ys)), key=lambda index: abs(float(ys[index]) - ty))
+    distance = math.hypot(float(xs[ix]) - tx, float(ys[iy]) - ty)
+    inside = min(float(value) for value in xs) <= tx <= max(float(value) for value in xs) \
+        and min(float(value) for value in ys) <= ty <= max(float(value) for value in ys)
+    return ix, iy, distance, inside
+
+
 def station_pixels(sample: Path, stations: dict[str, Any]) -> dict[str, dict[str, Any]]:
     import netCDF4
     import numpy as np
@@ -489,10 +498,10 @@ def station_pixels(sample: Path, stations: dict[str, Any]) -> dict[str, dict[str
     for station, item in stations.items():
         lat, lon = float(item["lat"]), float(item["lon"])
         tx, ty = transformer.transform(lon, lat)
-        ix, iy = int(np.argmin(np.abs(xs - tx))), int(np.argmin(np.abs(ys - ty)))
-        dist = math.hypot(float(xs[ix] - tx), float(ys[iy] - ty))
+        ix, iy, dist, inside = nearest_grid_pixel(xs, ys, tx, ty)
         out[station] = {
             "x_index": ix, "y_index": iy, "pixel_distance_m": dist,
+            "inside_image_grid": inside,
             "satellite_zenith_deg": view_zenith(lat, lon, lon0, h, a, b),
         }
     return out
@@ -510,6 +519,11 @@ def lst_values(path: Path, pixels: dict[str, dict[str, Any]]) -> dict[str, dict[
         low, high = [int(v) for v in var.getncattr("valid_range")]
         out = {}
         for station, pixel in pixels.items():
+            if not pixel.get("inside_image_grid", True):
+                out[station] = {
+                    "valid": False, "raw": "", "kelvin": math.nan, "dqf": "", "pqi": "",
+                }
+                continue
             iy, ix = int(pixel["y_index"]), int(pixel["x_index"])
             raw, quality = int(var[iy, ix]), int(dqf[iy, ix])
             valid = raw != fill and low <= raw <= high and quality == 0
@@ -599,7 +613,9 @@ def extract_features(catalog_path: Path, store: Path, output: Path) -> None:
             "s3_lastmodified_utc": item["last_modified_utc"],
             "scan_age_minutes": age, "dqf": px["dqf"], "pqi": px["pqi"], "lst_raw": px["raw"],
         })
-        if end > decision or modified > decision or not 0 <= age <= MAX_AGE:
+        if not pixel["inside_image_grid"]:
+            row["missing_reason"] = "station_outside_conus_image_grid"
+        elif end > decision or modified > decision or not 0 <= age <= MAX_AGE:
             row["missing_reason"] = "asof_or_age_check_failed"
         elif pixel["satellite_zenith_deg"] > 70:
             row["missing_reason"] = "satellite_zenith_over_70"

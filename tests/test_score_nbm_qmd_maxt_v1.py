@@ -57,12 +57,12 @@ def inputs(tmp_path):
     row = {
         "station": KEY[0], "event_local_date": KEY[1], "decision_epoch": KEY[2],
         "c1_location_f": "45", "c1_scale_f": "2", "settlement_temperature_f": "45",
-        "winner_index": str(winner_index), "contract_strike_types": json.dumps([x["kind"] for x in CONTRACTS]),
-        "contract_floor_strikes": json.dumps([x["floor"] for x in CONTRACTS]),
-        "contract_cap_strikes": json.dumps([x["cap"] for x in CONTRACTS]),
-        "c1_fixed_probabilities": json.dumps(c1_probability),
+        "winner_index": str(winner_index), "contract_strike_types": "|".join(x["kind"] for x in CONTRACTS),
+        "contract_floor_strikes": "|".join("" if x["floor"] is None else str(x["floor"]) for x in CONTRACTS),
+        "contract_cap_strikes": "|".join("" if x["cap"] is None else str(x["cap"]) for x in CONTRACTS),
+        "c1_fixed_probabilities": "|".join(format(value, ".17g") for value in c1_probability),
         "c1_fixed_rps": str(distribution.ranked_probability_score(c1_probability, winner_index)),
-        "market_probabilities": json.dumps(market_probability),
+        "market_probabilities": "|".join(format(value, ".17g") for value in market_probability),
         "market_rps": str(distribution.ranked_probability_score(market_probability, winner_index)),
         "forbidden_extra": "not parsed by staged scorers",
     }

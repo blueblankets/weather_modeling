@@ -68,9 +68,8 @@ def git_state() -> tuple[str, bool, str | None]:
 
 def decode_vector(raw: str, *, field: str) -> list[float]:
     try:
-        value = json.loads(raw)
-        vector = [float(item) for item in value]
-    except (TypeError, ValueError, json.JSONDecodeError) as exc:
+        vector = [float(item) for item in raw.split("|")]
+    except (AttributeError, TypeError, ValueError) as exc:
         raise MarketScoreError(f"cannot decode {field}") from exc
     if any(not math.isfinite(item) for item in vector):
         raise MarketScoreError(f"non-finite values in {field}")
@@ -78,11 +77,10 @@ def decode_vector(raw: str, *, field: str) -> list[float]:
 
 
 def decode_strikes(raw: str, *, field: str) -> list[Any]:
-    try:
-        value = json.loads(raw)
-    except (TypeError, ValueError, json.JSONDecodeError) as exc:
-        raise MarketScoreError(f"cannot decode {field}") from exc
-    if not isinstance(value, list) or len(value) != 6:
+    if not isinstance(raw, str):
+        raise MarketScoreError(f"cannot decode {field}")
+    value = raw.split("|")
+    if len(value) != 6:
         raise MarketScoreError(f"{field} must contain six ordered strikes")
     return value
 

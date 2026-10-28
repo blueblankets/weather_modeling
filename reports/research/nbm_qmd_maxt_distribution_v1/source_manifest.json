@@ -1,0 +1,2661 @@
+{
+  "config_sha256": "7a23fb6228ce19f902f4b42af899be75046cb8dde75fefada3e7ded66c45bf90",
+  "experiment_id": "nbm_qmd_maxt_distribution_v1",
+  "key_file_sha256": "553acfbcb6ba56d0001aaf0edf4151a04c8c8e8f1a9a09018c37ad69f5c30d55",
+  "objects": {
+    "2026-01-31": {
+      "compressed_sha256": "67bfc37380826babb13862122e54ff927923d7eb0c27e46fe061a28981adf3db",
+      "content_length": 34806674,
+      "etag": "\"4aae8378386fa15e864e73457528bea7\"",
+      "event_local_date": "2026-01-31",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-01-31T08:04:14Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "b9270202220a392fd2829dc5bbc4a468c60c5d084bfbbd3e983bec290961c465",
+      "retrieved_at": "2026-10-28T20:56:55.939074Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 79.0,
+          "TXNP2": 80.0,
+          "TXNP5": 83.0,
+          "TXNP7": 85.0,
+          "TXNP9": 85.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260131/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-01": {
+      "compressed_sha256": "37df7a4f544a5764fbd112d69b33bb88114f21551ea1ef5994f7ae8b55bd9687",
+      "content_length": 34806674,
+      "etag": "\"653673e5913d3ba12f7c7b725b7bde30\"",
+      "event_local_date": "2026-02-01",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-01T08:06:35Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "69f7a6cca2f2ea25eb6e0a3aa63e76cb4246f8e301e6dcf7ddbc8283c22bff38",
+      "retrieved_at": "2026-10-28T20:57:00.670381Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 76.0,
+          "TXNP2": 77.0,
+          "TXNP5": 79.0,
+          "TXNP7": 81.0,
+          "TXNP9": 83.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260201/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-02": {
+      "compressed_sha256": "2f770f88069ff2a8d86fc2cae0b13bb38e4997d44cf3c18713b8f2db856e826b",
+      "content_length": 34806674,
+      "etag": "\"45b0c8b0cc8d45b2839d7f3e22c228fc\"",
+      "event_local_date": "2026-02-02",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-02T08:07:33Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "41245137b7a8f80be68b0e3992da8b90fb6e893de85153f4170f2ca8e1d9f50e",
+      "retrieved_at": "2026-10-28T20:57:06.944167Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 71.0,
+          "TXNP2": 72.0,
+          "TXNP5": 73.0,
+          "TXNP7": 76.0,
+          "TXNP9": 77.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260202/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-03": {
+      "compressed_sha256": "1a427186cd748530f103ef5e081e69c378528e89118eff1d68237e6b89fbb715",
+      "content_length": 34806674,
+      "etag": "\"5efa9b5dee2be1bb90e9616b3a54d566\"",
+      "event_local_date": "2026-02-03",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-03T08:04:12Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "00ec3fb384b6c1cd5263bb2ec5aad8f1f00d541cca1464e0aa84bbba81022f5a",
+      "retrieved_at": "2026-10-28T20:57:11.965070Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 75.0,
+          "TXNP2": 78.0,
+          "TXNP5": 79.0,
+          "TXNP7": 81.0,
+          "TXNP9": 82.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260203/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-04": {
+      "compressed_sha256": "aae911db8bf03bcd99a0b7224be790b02f6428e2781ca5eae260a0539d856c2c",
+      "content_length": 34806674,
+      "etag": "\"6933c30cbb58eec04da522de1a5512c1\"",
+      "event_local_date": "2026-02-04",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-04T08:07:14Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "47f26e229ed89e1d37734ba262929e37b99fa9a5f0778bd1702ea0cf77b609ff",
+      "retrieved_at": "2026-10-28T20:57:16.283505Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 83.0,
+          "TXNP2": 84.0,
+          "TXNP5": 85.0,
+          "TXNP7": 87.0,
+          "TXNP9": 88.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260204/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-05": {
+      "compressed_sha256": "cf33d4737ef134a894b061e8b2b38cec5a392de78d9b529f4f9fcc7fc5573e65",
+      "content_length": 34806674,
+      "etag": "\"d00db2357a9c9fe5f01d7ea77804af9c\"",
+      "event_local_date": "2026-02-05",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-05T08:05:57Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "b2484dc5167a4e8696a7346b401407ac7fb43b0e2e10bc423da922275381abcf",
+      "retrieved_at": "2026-10-28T20:57:22.091694Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 76.0,
+          "TXNP2": 77.0,
+          "TXNP5": 79.0,
+          "TXNP7": 81.0,
+          "TXNP9": 83.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260205/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-06": {
+      "compressed_sha256": "b17100517dcf544b8e005f0aa4f102f8f9338f56b974e2e542af5384322439ee",
+      "content_length": 34806674,
+      "etag": "\"5252671c7d3288e0ff8afa7235141427\"",
+      "event_local_date": "2026-02-06",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-06T08:04:32Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "d5a356f77e87a5618a5f7292c4a8009e2463f95053aa07b06b4c09cd974ce1e7",
+      "retrieved_at": "2026-10-28T20:57:27.469215Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 66.0,
+          "TXNP2": 68.0,
+          "TXNP5": 69.0,
+          "TXNP7": 70.0,
+          "TXNP9": 71.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260206/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-07": {
+      "compressed_sha256": "95be4f2f844d0024e4cb79e3a408e1752061b397526703b6e2af9de931e7e5bb",
+      "content_length": 34806674,
+      "etag": "\"c0ef7e56d8fa3968ccd3286ff4a5cc8a\"",
+      "event_local_date": "2026-02-07",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-07T08:04:25Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "c48a90d1ee0e1e5eaf1b0386d8688f4f710c25b5b7291724fcf068b615907c15",
+      "retrieved_at": "2026-10-28T20:57:33.106732Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 69.0,
+          "TXNP2": 71.0,
+          "TXNP5": 73.0,
+          "TXNP7": 75.0,
+          "TXNP9": 77.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260207/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-08": {
+      "compressed_sha256": "f3c2cd8574148c9a56dadf77291a719d53cd59d9d2546e74e1b83e73a66424d8",
+      "content_length": 34806674,
+      "etag": "\"85b5c62e25e7866e4ebdc7c6e1927358\"",
+      "event_local_date": "2026-02-08",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-08T08:03:50Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "24454a1b59c8793bad1fee675dadbae5b192b2a8ea6ae08fbf03efa0ed486c67",
+      "retrieved_at": "2026-10-28T20:57:38.275209Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 77.0,
+          "TXNP2": 79.0,
+          "TXNP5": 80.0,
+          "TXNP7": 82.0,
+          "TXNP9": 83.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260208/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-09": {
+      "compressed_sha256": "86d365ff1328bd820886e37d33f2d62fed0119d311be03e592c62195dd0fb8c9",
+      "content_length": 34806674,
+      "etag": "\"c02137ab7a47347881d84c3de17a3d4b\"",
+      "event_local_date": "2026-02-09",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-09T08:03:19Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "1860c3d562a689881232dc3fa863dfc592f084c2a49158c3e7c0b95e1b4c5769",
+      "retrieved_at": "2026-10-28T20:57:44.048599Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 75.0,
+          "TXNP2": 76.0,
+          "TXNP5": 77.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260209/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-10": {
+      "compressed_sha256": "a5ff7e34e05618e8cbe761c39938b345786077867fc0ea3099fbfdc446b11c85",
+      "content_length": 34806674,
+      "etag": "\"ddf572caa2d8646890654f9c8b06a5ce\"",
+      "event_local_date": "2026-02-10",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-10T08:05:59Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "ae98f9e61d18cb8db74d015992f9cb4506ecb116888554b0a6370ef107042aa9",
+      "retrieved_at": "2026-10-28T20:57:49.688395Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 62.0,
+          "TXNP2": 63.0,
+          "TXNP5": 65.0,
+          "TXNP7": 66.0,
+          "TXNP9": 67.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260210/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-11": {
+      "compressed_sha256": "2b84c2330ffc18be3e76376f05904a14fb462db8abb0c47c56bae2c00c53f96f",
+      "content_length": 34806674,
+      "etag": "\"770812dd40fae4c4711801e53cb0a764\"",
+      "event_local_date": "2026-02-11",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-11T08:10:56Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "881ed0b5f170863d681e9c0c031374ff25ea9dc1d7b513bd1131a82b531e5427",
+      "retrieved_at": "2026-10-28T20:57:56.077709Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 60.0,
+          "TXNP2": 60.0,
+          "TXNP5": 62.0,
+          "TXNP7": 63.0,
+          "TXNP9": 64.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260211/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-12": {
+      "compressed_sha256": "30e1d3b40c1c4689fc39813bb11e590cf5fe0c81aaa547c46d6caf8f88c1dbd7",
+      "content_length": 34806674,
+      "etag": "\"84ed447840f6005e86c623b1e085f5d6\"",
+      "event_local_date": "2026-02-12",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-12T08:07:45Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "a3f640c944ecbd284b3a6d26e895517f0dbe3566a1e7aefe7c0b3d08639fe3ef",
+      "retrieved_at": "2026-10-28T20:58:01.824750Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 61.0,
+          "TXNP2": 62.0,
+          "TXNP5": 64.0,
+          "TXNP7": 65.0,
+          "TXNP9": 66.0
+        },
+        "KLAX": {
+          "TXNP1": 61.0,
+          "TXNP2": 62.0,
+          "TXNP5": 64.0,
+          "TXNP7": 65.0,
+          "TXNP9": 66.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260212/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-13": {
+      "compressed_sha256": "c57e5dc078847c88c61f24e4d7b2b7e0a53bc6b679b0d5d5872b890d6624146d",
+      "content_length": 34806674,
+      "etag": "\"f17726aea752c43a3c43186507bde240\"",
+      "event_local_date": "2026-02-13",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-13T08:06:29Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "39c73aca61d584ae23876e32bec375f1cecea27286c80e39d63456af3f88f841",
+      "retrieved_at": "2026-10-28T20:58:07.770817Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 59.0,
+          "TXNP2": 61.0,
+          "TXNP5": 62.0,
+          "TXNP7": 63.0,
+          "TXNP9": 64.0
+        },
+        "KDEN": {
+          "TXNP1": 55.0,
+          "TXNP2": 56.0,
+          "TXNP5": 58.0,
+          "TXNP7": 59.0,
+          "TXNP9": 60.0
+        },
+        "KLAX": {
+          "TXNP1": 65.0,
+          "TXNP2": 67.0,
+          "TXNP5": 69.0,
+          "TXNP7": 70.0,
+          "TXNP9": 72.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260213/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-14": {
+      "compressed_sha256": "5abdf98047515b4f5fd19d47fe5f7ddd2ba0112c6821cb3d47badacebe24976d",
+      "content_length": 34806674,
+      "etag": "\"75b500b7d7c6872316813ec6d27badb1\"",
+      "event_local_date": "2026-02-14",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-14T08:05:47Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "a796ed3913a224a5a3b03fbd580be2048b2cdf7c3951d924134dca1a5d83ddf8",
+      "retrieved_at": "2026-10-28T20:58:13.697335Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 60.0,
+          "TXNP2": 62.0,
+          "TXNP5": 63.0,
+          "TXNP7": 65.0,
+          "TXNP9": 66.0
+        },
+        "KDEN": {
+          "TXNP1": 55.0,
+          "TXNP2": 57.0,
+          "TXNP5": 58.0,
+          "TXNP7": 60.0,
+          "TXNP9": 60.0
+        },
+        "KSEA": {
+          "TXNP1": 45.0,
+          "TXNP2": 46.0,
+          "TXNP5": 47.0,
+          "TXNP7": 48.0,
+          "TXNP9": 49.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260214/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-15": {
+      "compressed_sha256": "78262514dc3f6b74825eee32e12c220b02284f95cf3d04af05861642e9394d46",
+      "content_length": 34806674,
+      "etag": "\"d95c26c882285aae05d465a421489203\"",
+      "event_local_date": "2026-02-15",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-15T08:08:49Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "7bbc6b823f476f04b8c2fcbfbbd46c940e62218b6c737230b1d8ed89eb64b0de",
+      "retrieved_at": "2026-10-28T20:58:19.846609Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 60.0,
+          "TXNP2": 63.0,
+          "TXNP5": 64.0,
+          "TXNP7": 67.0,
+          "TXNP9": 69.0
+        },
+        "KDEN": {
+          "TXNP1": 63.0,
+          "TXNP2": 65.0,
+          "TXNP5": 67.0,
+          "TXNP7": 69.0,
+          "TXNP9": 70.0
+        },
+        "KLAX": {
+          "TXNP1": 58.0,
+          "TXNP2": 60.0,
+          "TXNP5": 62.0,
+          "TXNP7": 63.0,
+          "TXNP9": 64.0
+        },
+        "KSEA": {
+          "TXNP1": 45.0,
+          "TXNP2": 46.0,
+          "TXNP5": 47.0,
+          "TXNP7": 47.0,
+          "TXNP9": 48.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260215/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-16": {
+      "compressed_sha256": "d9e1b7f9ff93bf3811d5ef0ef938cec8bd21779c0bf120d662306b2a09aac862",
+      "content_length": 34806674,
+      "etag": "\"c4633d12d1a36c9556c358c037561b86\"",
+      "event_local_date": "2026-02-16",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-16T08:09:45Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "0bea7e344e82aa25c8152bf980fd8c6b2f43ba2e29cc83abaace47884878aa2e",
+      "retrieved_at": "2026-10-28T20:58:25.488912Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 61.0,
+          "TXNP2": 64.0,
+          "TXNP5": 68.0,
+          "TXNP7": 69.0,
+          "TXNP9": 70.0
+        },
+        "KDEN": {
+          "TXNP1": 67.0,
+          "TXNP2": 68.0,
+          "TXNP5": 71.0,
+          "TXNP7": 72.0,
+          "TXNP9": 73.0
+        },
+        "KLAX": {
+          "TXNP1": 56.0,
+          "TXNP2": 56.0,
+          "TXNP5": 58.0,
+          "TXNP7": 59.0,
+          "TXNP9": 60.0
+        },
+        "KSEA": {
+          "TXNP1": 41.0,
+          "TXNP2": 42.0,
+          "TXNP5": 43.0,
+          "TXNP7": 45.0,
+          "TXNP9": 46.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260216/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-17": {
+      "compressed_sha256": "86a436f22aa556617e985fc12ae0e59923943fcd7902ccc3f8884561e57af8c8",
+      "content_length": 34806674,
+      "etag": "\"027c59782c0388b3e831c00d4a3c1d1c\"",
+      "event_local_date": "2026-02-17",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-17T08:05:24Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "521d482f4d1a4f1844784bfd763c12514cbcabfb05d11c3e308ad0db7c93e7b7",
+      "retrieved_at": "2026-10-28T20:58:31.246094Z",
+      "stations": {
+        "KDEN": {
+          "TXNP1": 52.0,
+          "TXNP2": 54.0,
+          "TXNP5": 56.0,
+          "TXNP7": 58.0,
+          "TXNP9": 59.0
+        },
+        "KLAX": {
+          "TXNP1": 56.0,
+          "TXNP2": 57.0,
+          "TXNP5": 58.0,
+          "TXNP7": 58.0,
+          "TXNP9": 60.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260217/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-18": {
+      "compressed_sha256": "504e364636968b063848b4a5f735e72041ad5e755d51711af0f1ec18c923ceaf",
+      "content_length": 34806674,
+      "etag": "\"ef9932c07fa6abdaad4a3918d33adb2f\"",
+      "event_local_date": "2026-02-18",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-18T08:07:34Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "4ed6b4dbbce41b134dea6e6e0136006f6e9399aa4652c8c29fd79f3a4d7eeed2",
+      "retrieved_at": "2026-10-28T20:58:36.889281Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 66.0,
+          "TXNP2": 68.0,
+          "TXNP5": 70.0,
+          "TXNP7": 72.0,
+          "TXNP9": 73.0
+        },
+        "KBOS": {
+          "TXNP1": 37.0,
+          "TXNP2": 38.0,
+          "TXNP5": 40.0,
+          "TXNP7": 41.0,
+          "TXNP9": 42.0
+        },
+        "KDEN": {
+          "TXNP1": 52.0,
+          "TXNP2": 54.0,
+          "TXNP5": 55.0,
+          "TXNP7": 57.0,
+          "TXNP9": 58.0
+        },
+        "KLAX": {
+          "TXNP1": 53.0,
+          "TXNP2": 54.0,
+          "TXNP5": 55.0,
+          "TXNP7": 56.0,
+          "TXNP9": 57.0
+        },
+        "KMSY": {
+          "TXNP1": 77.0,
+          "TXNP2": 78.0,
+          "TXNP5": 80.0,
+          "TXNP7": 81.0,
+          "TXNP9": 81.0
+        },
+        "KSEA": {
+          "TXNP1": 40.0,
+          "TXNP2": 42.0,
+          "TXNP5": 43.0,
+          "TXNP7": 44.0,
+          "TXNP9": 45.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260218/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-19": {
+      "compressed_sha256": "8927e511d8f5425b62b98463dc1859b23510e1bb8d08db287f118cf4086b6b72",
+      "content_length": 34806674,
+      "etag": "\"2b128fa1b071eb43b13e8b9346bc0963\"",
+      "event_local_date": "2026-02-19",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-19T08:07:01Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "1c2b586066fe8de2385d14df7a1a801244a60947d94f21ca69807b81460a0efc",
+      "retrieved_at": "2026-10-28T20:58:42.602792Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 74.0,
+          "TXNP2": 76.0,
+          "TXNP5": 77.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        },
+        "KBOS": {
+          "TXNP1": 34.0,
+          "TXNP2": 36.0,
+          "TXNP5": 37.0,
+          "TXNP7": 38.0,
+          "TXNP9": 38.0
+        },
+        "KDEN": {
+          "TXNP1": 34.0,
+          "TXNP2": 35.0,
+          "TXNP5": 37.0,
+          "TXNP7": 39.0,
+          "TXNP9": 41.0
+        },
+        "KLAX": {
+          "TXNP1": 54.0,
+          "TXNP2": 55.0,
+          "TXNP5": 56.0,
+          "TXNP7": 57.0,
+          "TXNP9": 58.0
+        },
+        "KMSY": {
+          "TXNP1": 80.0,
+          "TXNP2": 82.0,
+          "TXNP5": 83.0,
+          "TXNP7": 84.0,
+          "TXNP9": 85.0
+        },
+        "KSEA": {
+          "TXNP1": 35.0,
+          "TXNP2": 37.0,
+          "TXNP5": 39.0,
+          "TXNP7": 40.0,
+          "TXNP9": 42.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260219/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-20": {
+      "compressed_sha256": "d4aa478effe5d7de59c445105d4ee633d3ea6b75baa017544631b6748624324b",
+      "content_length": 34806674,
+      "etag": "\"42bc929233b15f514c71c3e1316a2281\"",
+      "event_local_date": "2026-02-20",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-20T08:08:08Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "9565c8085fca3098b376dbfb50c34bc60346b50c443f58f7c28a3301a9f49b9b",
+      "retrieved_at": "2026-10-28T20:58:47.583510Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 73.0,
+          "TXNP2": 75.0,
+          "TXNP5": 76.0,
+          "TXNP7": 77.0,
+          "TXNP9": 79.0
+        },
+        "KLAX": {
+          "TXNP1": 53.0,
+          "TXNP2": 54.0,
+          "TXNP5": 55.0,
+          "TXNP7": 57.0,
+          "TXNP9": 58.0
+        },
+        "KMSY": {
+          "TXNP1": 78.0,
+          "TXNP2": 81.0,
+          "TXNP5": 84.0,
+          "TXNP7": 85.0,
+          "TXNP9": 85.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260220/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-22": {
+      "compressed_sha256": "f07a509008f8bed2fb2959e90752d51462ac1e75293e4ff9649b9632b70c0336",
+      "content_length": 34806674,
+      "etag": "\"6311dd810734bfc61abbb530d1bdf674\"",
+      "event_local_date": "2026-02-22",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-22T08:04:27Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "59d7ebb418eeb38a3e343cf8035bad7e1038e150e16be27d094f4429ee53c853",
+      "retrieved_at": "2026-10-28T21:15:19.393377Z",
+      "stations": {
+        "KLAX": {
+          "TXNP1": 68.0,
+          "TXNP2": 69.0,
+          "TXNP5": 71.0,
+          "TXNP7": 73.0,
+          "TXNP9": 75.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260222/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-23": {
+      "compressed_sha256": "09fea1d926bf7af3a0216dffa36d30dfe2a204cd13e39b9d1f83a0e4e2813266",
+      "content_length": 34806674,
+      "etag": "\"65a7fb5d0fbb54b35d160d64919902ca\"",
+      "event_local_date": "2026-02-23",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-23T08:02:40Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "8bca92582bd41c09949875aa0ea2dab6a5bba16e761dee90eb9a967aafada500",
+      "retrieved_at": "2026-10-28T21:15:27.670156Z",
+      "stations": {
+        "KDEN": {
+          "TXNP1": 64.0,
+          "TXNP2": 65.0,
+          "TXNP5": 66.0,
+          "TXNP7": 67.0,
+          "TXNP9": 68.0
+        },
+        "KLAX": {
+          "TXNP1": 75.0,
+          "TXNP2": 76.0,
+          "TXNP5": 77.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260223/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-24": {
+      "compressed_sha256": "234325fa4468f54aedb75d1df8d0c490792c534930e5f05ed4c1bbf51b1d8661",
+      "content_length": 34806674,
+      "etag": "\"4fa7256060b4ed1431d70c2e90389285\"",
+      "event_local_date": "2026-02-24",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-24T08:02:57Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "42e8f37161033725bb2b2996f818897a5496df050fcf10cfd5fda35a26e9d289",
+      "retrieved_at": "2026-10-28T21:15:32.322240Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 50.0,
+          "TXNP2": 52.0,
+          "TXNP5": 54.0,
+          "TXNP7": 54.0,
+          "TXNP9": 56.0
+        },
+        "KBOS": {
+          "TXNP1": 28.0,
+          "TXNP2": 29.0,
+          "TXNP5": 30.0,
+          "TXNP7": 31.0,
+          "TXNP9": 32.0
+        },
+        "KDEN": {
+          "TXNP1": 69.0,
+          "TXNP2": 71.0,
+          "TXNP5": 72.0,
+          "TXNP7": 74.0,
+          "TXNP9": 75.0
+        },
+        "KLAX": {
+          "TXNP1": 72.0,
+          "TXNP2": 73.0,
+          "TXNP5": 75.0,
+          "TXNP7": 76.0,
+          "TXNP9": 77.0
+        },
+        "KMSY": {
+          "TXNP1": 62.0,
+          "TXNP2": 62.0,
+          "TXNP5": 65.0,
+          "TXNP7": 66.0,
+          "TXNP9": 68.0
+        },
+        "KSEA": {
+          "TXNP1": 43.0,
+          "TXNP2": 45.0,
+          "TXNP5": 47.0,
+          "TXNP7": 48.0,
+          "TXNP9": 49.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260224/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-25": {
+      "compressed_sha256": "4ca6f55a26c42c3631ffc66f182002379bda6d30f727de641d566c69027f61d7",
+      "content_length": 34806674,
+      "etag": "\"44e8a3d8129ea2e7fa0048f75b4ceb45\"",
+      "event_local_date": "2026-02-25",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-25T08:02:41Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "1addebbc27bbe0aebd22f1dd6bd0068fae18ae2be1b9a079670892a23d0ba8c6",
+      "retrieved_at": "2026-10-28T21:15:37.771833Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 60.0,
+          "TXNP2": 62.0,
+          "TXNP5": 64.0,
+          "TXNP7": 66.0,
+          "TXNP9": 68.0
+        },
+        "KBOS": {
+          "TXNP1": 36.0,
+          "TXNP2": 37.0,
+          "TXNP5": 38.0,
+          "TXNP7": 39.0,
+          "TXNP9": 39.0
+        },
+        "KDEN": {
+          "TXNP1": 67.0,
+          "TXNP2": 68.0,
+          "TXNP5": 70.0,
+          "TXNP7": 71.0,
+          "TXNP9": 72.0
+        },
+        "KLAX": {
+          "TXNP1": 72.0,
+          "TXNP2": 73.0,
+          "TXNP5": 74.0,
+          "TXNP7": 76.0,
+          "TXNP9": 77.0
+        },
+        "KSEA": {
+          "TXNP1": 47.0,
+          "TXNP2": 49.0,
+          "TXNP5": 51.0,
+          "TXNP7": 51.0,
+          "TXNP9": 52.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260225/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-26": {
+      "compressed_sha256": "31b00da6aa2b3f3fa457936aead3f2f51a8ab95b6661b740b1639cfc0e11cdce",
+      "content_length": 34806674,
+      "etag": "\"ffd030ecd03e51e727d17a96212f432e\"",
+      "event_local_date": "2026-02-26",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-26T08:03:12Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "3a2a0b8b203d12831a5f6d4bca56feb0c4b5bb616a8039263ec708d8ab6dfbad",
+      "retrieved_at": "2026-10-28T21:15:42.901265Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 63.0,
+          "TXNP2": 64.0,
+          "TXNP5": 66.0,
+          "TXNP7": 67.0,
+          "TXNP9": 70.0
+        },
+        "KBOS": {
+          "TXNP1": 33.0,
+          "TXNP2": 35.0,
+          "TXNP5": 37.0,
+          "TXNP7": 39.0,
+          "TXNP9": 40.0
+        },
+        "KDEN": {
+          "TXNP1": 60.0,
+          "TXNP2": 62.0,
+          "TXNP5": 63.0,
+          "TXNP7": 64.0,
+          "TXNP9": 65.0
+        },
+        "KLAX": {
+          "TXNP1": 75.0,
+          "TXNP2": 78.0,
+          "TXNP5": 81.0,
+          "TXNP7": 84.0,
+          "TXNP9": 86.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260226/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-27": {
+      "compressed_sha256": "04c94e91fd2bd867561a70d4fcd40c4d5cd94fdfc9bed2c1eaf40a2323642852",
+      "content_length": 34806674,
+      "etag": "\"f94a96c751f3acebc82643515a25d9d5\"",
+      "event_local_date": "2026-02-27",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-27T08:04:37Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "cce407f8877295d9e611591819757fef57301fadc5d5958bc43007bab1d54db0",
+      "retrieved_at": "2026-10-28T21:15:48.129473Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 64.0,
+          "TXNP2": 66.0,
+          "TXNP5": 70.0,
+          "TXNP7": 72.0,
+          "TXNP9": 73.0
+        },
+        "KBOS": {
+          "TXNP1": 35.0,
+          "TXNP2": 35.0,
+          "TXNP5": 36.0,
+          "TXNP7": 38.0,
+          "TXNP9": 39.0
+        },
+        "KDEN": {
+          "TXNP1": 64.0,
+          "TXNP2": 67.0,
+          "TXNP5": 68.0,
+          "TXNP7": 70.0,
+          "TXNP9": 70.0
+        },
+        "KLAX": {
+          "TXNP1": 85.0,
+          "TXNP2": 86.0,
+          "TXNP5": 88.0,
+          "TXNP7": 89.0,
+          "TXNP9": 91.0
+        },
+        "KMSY": {
+          "TXNP1": 75.0,
+          "TXNP2": 76.0,
+          "TXNP5": 78.0,
+          "TXNP7": 79.0,
+          "TXNP9": 81.0
+        },
+        "KSEA": {
+          "TXNP1": 48.0,
+          "TXNP2": 52.0,
+          "TXNP5": 53.0,
+          "TXNP7": 54.0,
+          "TXNP9": 54.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260227/07/text/blend_nbptx.t07z"
+    },
+    "2026-02-28": {
+      "compressed_sha256": "f021406e5f2a28446a05064cc094036f1ca40eab355fcc167b6a6ed980de842e",
+      "content_length": 34806674,
+      "etag": "\"c95043f8fb232bf3487590af53ab3d94\"",
+      "event_local_date": "2026-02-28",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-02-28T08:03:57Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "5554306ff2e9858bf5928b1e70c4492e723b1ce38094477dab8a71514af4b85b",
+      "retrieved_at": "2026-10-28T21:15:52.952386Z",
+      "stations": {
+        "KBOS": {
+          "TXNP1": 40.0,
+          "TXNP2": 42.0,
+          "TXNP5": 44.0,
+          "TXNP7": 44.0,
+          "TXNP9": 45.0
+        },
+        "KMSY": {
+          "TXNP1": 74.0,
+          "TXNP2": 75.0,
+          "TXNP5": 76.0,
+          "TXNP7": 77.0,
+          "TXNP9": 78.0
+        },
+        "KSEA": {
+          "TXNP1": 49.0,
+          "TXNP2": 50.0,
+          "TXNP5": 51.0,
+          "TXNP7": 53.0,
+          "TXNP9": 54.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260228/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-01": {
+      "compressed_sha256": "267c9adda4d99199c41506fbe5eacf7bc2bcc76be58f99146577a13edca1d945",
+      "content_length": 34806674,
+      "etag": "\"aee3a86ca01026f33b66b82d99b5a741\"",
+      "event_local_date": "2026-03-01",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-01T08:03:16Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "db1e8d6f3a6bf86e3a6951f6e14d64d02d3b8b03fdc9b998f03e84404c7ab4e7",
+      "retrieved_at": "2026-10-28T21:15:58.198706Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 72.0,
+          "TXNP2": 74.0,
+          "TXNP5": 76.0,
+          "TXNP7": 77.0,
+          "TXNP9": 77.0
+        },
+        "KBOS": {
+          "TXNP1": 30.0,
+          "TXNP2": 32.0,
+          "TXNP5": 34.0,
+          "TXNP7": 35.0,
+          "TXNP9": 36.0
+        },
+        "KDEN": {
+          "TXNP1": 64.0,
+          "TXNP2": 65.0,
+          "TXNP5": 67.0,
+          "TXNP7": 69.0,
+          "TXNP9": 70.0
+        },
+        "KLAX": {
+          "TXNP1": 73.0,
+          "TXNP2": 77.0,
+          "TXNP5": 79.0,
+          "TXNP7": 80.0,
+          "TXNP9": 81.0
+        },
+        "KMSY": {
+          "TXNP1": 75.0,
+          "TXNP2": 75.0,
+          "TXNP5": 76.0,
+          "TXNP7": 77.0,
+          "TXNP9": 78.0
+        },
+        "KSEA": {
+          "TXNP1": 53.0,
+          "TXNP2": 54.0,
+          "TXNP5": 55.0,
+          "TXNP7": 56.0,
+          "TXNP9": 57.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260301/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-02": {
+      "compressed_sha256": "d91ce148304a68cffa634a67d4ab9a68efa5d0e7c82254663a25e259025acf63",
+      "content_length": 34806674,
+      "etag": "\"2f9a8228d2599bea554295cebf1e90c6\"",
+      "event_local_date": "2026-03-02",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-02T08:04:14Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "eff5077be877612aec8264fc38ec4de3e5a2fc244114601d9df79c2d082f6dc3",
+      "retrieved_at": "2026-10-28T21:16:03.400026Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 65.0,
+          "TXNP2": 68.0,
+          "TXNP5": 72.0,
+          "TXNP7": 75.0,
+          "TXNP9": 76.0
+        },
+        "KBOS": {
+          "TXNP1": 22.0,
+          "TXNP2": 23.0,
+          "TXNP5": 25.0,
+          "TXNP7": 27.0,
+          "TXNP9": 28.0
+        },
+        "KDEN": {
+          "TXNP1": 71.0,
+          "TXNP2": 73.0,
+          "TXNP5": 75.0,
+          "TXNP7": 77.0,
+          "TXNP9": 78.0
+        },
+        "KLAX": {
+          "TXNP1": 68.0,
+          "TXNP2": 70.0,
+          "TXNP5": 71.0,
+          "TXNP7": 72.0,
+          "TXNP9": 73.0
+        },
+        "KMSY": {
+          "TXNP1": 76.0,
+          "TXNP2": 77.0,
+          "TXNP5": 78.0,
+          "TXNP7": 79.0,
+          "TXNP9": 81.0
+        },
+        "KSEA": {
+          "TXNP1": 56.0,
+          "TXNP2": 57.0,
+          "TXNP5": 58.0,
+          "TXNP7": 59.0,
+          "TXNP9": 59.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260302/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-03": {
+      "compressed_sha256": "cad96b6e6863ba531f739774d238d12d293c3d0b5562d5bf40d85c724c759a2c",
+      "content_length": 34806674,
+      "etag": "\"06b984c96e22ae519ba82fee5d4c5406\"",
+      "event_local_date": "2026-03-03",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-03T08:03:38Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "9b2da2ba54f296b1631df82893e42861482118ddd6fb97eb172af986df83b736",
+      "retrieved_at": "2026-10-28T21:16:08.616646Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 63.0,
+          "TXNP2": 66.0,
+          "TXNP5": 69.0,
+          "TXNP7": 72.0,
+          "TXNP9": 74.0
+        },
+        "KDEN": {
+          "TXNP1": 46.0,
+          "TXNP2": 48.0,
+          "TXNP5": 51.0,
+          "TXNP7": 55.0,
+          "TXNP9": 58.0
+        },
+        "KLAX": {
+          "TXNP1": 69.0,
+          "TXNP2": 70.0,
+          "TXNP5": 71.0,
+          "TXNP7": 72.0,
+          "TXNP9": 75.0
+        },
+        "KMSY": {
+          "TXNP1": 79.0,
+          "TXNP2": 80.0,
+          "TXNP5": 81.0,
+          "TXNP7": 82.0,
+          "TXNP9": 83.0
+        },
+        "KSEA": {
+          "TXNP1": 51.0,
+          "TXNP2": 52.0,
+          "TXNP5": 53.0,
+          "TXNP7": 55.0,
+          "TXNP9": 56.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260303/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-04": {
+      "compressed_sha256": "2666034b84e66004a161edbc16452884e1c0a7f42c29a643422795fa442bee0b",
+      "content_length": 34806674,
+      "etag": "\"1bef90a14e53e929bbba3f925a593006\"",
+      "event_local_date": "2026-03-04",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-04T08:04:05Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "9bc560a0ba3587491dd6a55a404b8fcfcfb77368d0ab2d3d05ff462c68924767",
+      "retrieved_at": "2026-10-28T21:16:14.756085Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 75.0,
+          "TXNP2": 76.0,
+          "TXNP5": 77.0,
+          "TXNP7": 79.0,
+          "TXNP9": 80.0
+        },
+        "KBOS": {
+          "TXNP1": 39.0,
+          "TXNP2": 40.0,
+          "TXNP5": 44.0,
+          "TXNP7": 48.0,
+          "TXNP9": 49.0
+        },
+        "KDEN": {
+          "TXNP1": 61.0,
+          "TXNP2": 62.0,
+          "TXNP5": 64.0,
+          "TXNP7": 66.0,
+          "TXNP9": 66.0
+        },
+        "KLAX": {
+          "TXNP1": 67.0,
+          "TXNP2": 69.0,
+          "TXNP5": 70.0,
+          "TXNP7": 72.0,
+          "TXNP9": 73.0
+        },
+        "KMSY": {
+          "TXNP1": 79.0,
+          "TXNP2": 81.0,
+          "TXNP5": 82.0,
+          "TXNP7": 83.0,
+          "TXNP9": 84.0
+        },
+        "KSEA": {
+          "TXNP1": 50.0,
+          "TXNP2": 51.0,
+          "TXNP5": 53.0,
+          "TXNP7": 54.0,
+          "TXNP9": 55.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260304/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-05": {
+      "compressed_sha256": "af2043ca896e8c268153c9a8b657dc4c01873493be24c345c974aa25b21ea564",
+      "content_length": 34806674,
+      "etag": "\"f741a156fb65fa480558e016dce7d7b8\"",
+      "event_local_date": "2026-03-05",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-05T08:02:36Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "a101b075943d56b4244ececab9c4d6695fca070b1a36a2f976b69aba3b00abc5",
+      "retrieved_at": "2026-10-28T21:16:20.236142Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 78.0,
+          "TXNP2": 79.0,
+          "TXNP5": 80.0,
+          "TXNP7": 82.0,
+          "TXNP9": 83.0
+        },
+        "KBOS": {
+          "TXNP1": 38.0,
+          "TXNP2": 39.0,
+          "TXNP5": 41.0,
+          "TXNP7": 42.0,
+          "TXNP9": 43.0
+        },
+        "KDEN": {
+          "TXNP1": 68.0,
+          "TXNP2": 69.0,
+          "TXNP5": 71.0,
+          "TXNP7": 72.0,
+          "TXNP9": 73.0
+        },
+        "KLAX": {
+          "TXNP1": 72.0,
+          "TXNP2": 73.0,
+          "TXNP5": 75.0,
+          "TXNP7": 77.0,
+          "TXNP9": 79.0
+        },
+        "KMSY": {
+          "TXNP1": 79.0,
+          "TXNP2": 81.0,
+          "TXNP5": 82.0,
+          "TXNP7": 83.0,
+          "TXNP9": 84.0
+        },
+        "KSEA": {
+          "TXNP1": 49.0,
+          "TXNP2": 50.0,
+          "TXNP5": 51.0,
+          "TXNP7": 53.0,
+          "TXNP9": 53.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260305/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-06": {
+      "compressed_sha256": "0206c6c942bc6b3e6481d9d2dca5b2de08b2f978b3073c9874a987184439ef6c",
+      "content_length": 34806674,
+      "etag": "\"3467f6c85a837b7ef41149d9dab1da15\"",
+      "event_local_date": "2026-03-06",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-06T08:00:55Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "4ed2600bdec7877ff159c0fbf2fe3765625d0c8af58dc644f69a83e2d4d29f63",
+      "retrieved_at": "2026-10-28T21:16:25.112247Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 80.0,
+          "TXNP2": 81.0,
+          "TXNP5": 83.0,
+          "TXNP7": 83.0,
+          "TXNP9": 84.0
+        },
+        "KBOS": {
+          "TXNP1": 36.0,
+          "TXNP2": 38.0,
+          "TXNP5": 38.0,
+          "TXNP7": 39.0,
+          "TXNP9": 40.0
+        },
+        "KDEN": {
+          "TXNP1": 34.0,
+          "TXNP2": 35.0,
+          "TXNP5": 37.0,
+          "TXNP7": 38.0,
+          "TXNP9": 40.0
+        },
+        "KLAX": {
+          "TXNP1": 73.0,
+          "TXNP2": 74.0,
+          "TXNP5": 75.0,
+          "TXNP7": 76.0,
+          "TXNP9": 77.0
+        },
+        "KSEA": {
+          "TXNP1": 48.0,
+          "TXNP2": 49.0,
+          "TXNP5": 50.0,
+          "TXNP7": 51.0,
+          "TXNP9": 52.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260306/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-07": {
+      "compressed_sha256": "74331f3ad1b6fa6037d95807f7ad6877f33c6f9dd2975a47b5983088a4d56187",
+      "content_length": 34806674,
+      "etag": "\"ba00611b260d2002d7a1bc994f1ded44\"",
+      "event_local_date": "2026-03-07",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-07T08:02:01Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "8fd47e57c944b568031cec23d6adc189c73ef910273df26d0969678793b6669e",
+      "retrieved_at": "2026-10-28T21:16:30.354208Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 79.0,
+          "TXNP2": 81.0,
+          "TXNP5": 82.0,
+          "TXNP7": 83.0,
+          "TXNP9": 84.0
+        },
+        "KBOS": {
+          "TXNP1": 43.0,
+          "TXNP2": 46.0,
+          "TXNP5": 47.0,
+          "TXNP7": 49.0,
+          "TXNP9": 54.0
+        },
+        "KDEN": {
+          "TXNP1": 42.0,
+          "TXNP2": 44.0,
+          "TXNP5": 45.0,
+          "TXNP7": 49.0,
+          "TXNP9": 52.0
+        },
+        "KLAX": {
+          "TXNP1": 76.0,
+          "TXNP2": 76.0,
+          "TXNP5": 78.0,
+          "TXNP7": 80.0,
+          "TXNP9": 81.0
+        },
+        "KPHX": {
+          "TXNP1": 78.0,
+          "TXNP2": 79.0,
+          "TXNP5": 80.0,
+          "TXNP7": 81.0,
+          "TXNP9": 82.0
+        },
+        "KSEA": {
+          "TXNP1": 52.0,
+          "TXNP2": 53.0,
+          "TXNP5": 54.0,
+          "TXNP7": 56.0,
+          "TXNP9": 57.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260307/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-08": {
+      "compressed_sha256": "75100cb97cdc3ceaafd4ca8cdf3026b43d596559b7941bd0512952fdde2c0a83",
+      "content_length": 34806674,
+      "etag": "\"f3bfc7a11e50f13e9446366aa52a6fb1\"",
+      "event_local_date": "2026-03-08",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-08T08:02:53Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "a76dbe74870b704047c11a85c110ca9b20a605e1eba34949ac273c90ff2e44d6",
+      "retrieved_at": "2026-10-28T21:16:34.805450Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 69.0,
+          "TXNP2": 70.0,
+          "TXNP5": 72.0,
+          "TXNP7": 74.0,
+          "TXNP9": 76.0
+        },
+        "KBOS": {
+          "TXNP1": 44.0,
+          "TXNP2": 52.0,
+          "TXNP5": 55.0,
+          "TXNP7": 59.0,
+          "TXNP9": 62.0
+        },
+        "KDEN": {
+          "TXNP1": 55.0,
+          "TXNP2": 59.0,
+          "TXNP5": 62.0,
+          "TXNP7": 65.0,
+          "TXNP9": 68.0
+        },
+        "KLAX": {
+          "TXNP1": 84.0,
+          "TXNP2": 84.0,
+          "TXNP5": 87.0,
+          "TXNP7": 90.0,
+          "TXNP9": 91.0
+        },
+        "KSEA": {
+          "TXNP1": 50.0,
+          "TXNP2": 51.0,
+          "TXNP5": 53.0,
+          "TXNP7": 54.0,
+          "TXNP9": 55.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260308/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-09": {
+      "compressed_sha256": "5f250ad62a580cf76688fac9529ce7adb73daf3b258060d49b03e4bc0b51e9c6",
+      "content_length": 34806674,
+      "etag": "\"78f3b6d0bd66a0c2bf32f1f338bf8e3c\"",
+      "event_local_date": "2026-03-09",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-09T08:01:20Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "cbf0ef13e64094e483b23ad32b6776dd5be58c70de67ae59d18bd8b6f2158cd5",
+      "retrieved_at": "2026-10-28T21:16:39.024250Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 74.0,
+          "TXNP2": 77.0,
+          "TXNP5": 79.0,
+          "TXNP7": 81.0,
+          "TXNP9": 82.0
+        },
+        "KAUS": {
+          "TXNP1": 79.0,
+          "TXNP2": 82.0,
+          "TXNP5": 85.0,
+          "TXNP7": 86.0,
+          "TXNP9": 87.0
+        },
+        "KBOS": {
+          "TXNP1": 45.0,
+          "TXNP2": 52.0,
+          "TXNP5": 58.0,
+          "TXNP7": 60.0,
+          "TXNP9": 64.0
+        },
+        "KDEN": {
+          "TXNP1": 68.0,
+          "TXNP2": 71.0,
+          "TXNP5": 72.0,
+          "TXNP7": 73.0,
+          "TXNP9": 74.0
+        },
+        "KLAX": {
+          "TXNP1": 67.0,
+          "TXNP2": 68.0,
+          "TXNP5": 70.0,
+          "TXNP7": 71.0,
+          "TXNP9": 72.0
+        },
+        "KPHX": {
+          "TXNP1": 80.0,
+          "TXNP2": 81.0,
+          "TXNP5": 83.0,
+          "TXNP7": 84.0,
+          "TXNP9": 85.0
+        },
+        "KSEA": {
+          "TXNP1": 43.0,
+          "TXNP2": 45.0,
+          "TXNP5": 46.0,
+          "TXNP7": 47.0,
+          "TXNP9": 48.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260309/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-10": {
+      "compressed_sha256": "46d716c20224d91be626ce61914aba0461005dc905fce5c1be9707ac372444fb",
+      "content_length": 34806674,
+      "etag": "\"34baa1087cfe9d6403e99aa43a26b929\"",
+      "event_local_date": "2026-03-10",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-10T08:04:10Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "aedcb4c40ba09633665a4ef5f0cd119d409d09c6998cdfef5fe8e747b5afc8c5",
+      "retrieved_at": "2026-10-28T21:16:43.367873Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 76.0,
+          "TXNP2": 78.0,
+          "TXNP5": 80.0,
+          "TXNP7": 82.0,
+          "TXNP9": 84.0
+        },
+        "KAUS": {
+          "TXNP1": 80.0,
+          "TXNP2": 82.0,
+          "TXNP5": 85.0,
+          "TXNP7": 87.0,
+          "TXNP9": 88.0
+        },
+        "KBOS": {
+          "TXNP1": 48.0,
+          "TXNP2": 55.0,
+          "TXNP5": 64.0,
+          "TXNP7": 68.0,
+          "TXNP9": 72.0
+        },
+        "KDEN": {
+          "TXNP1": 70.0,
+          "TXNP2": 71.0,
+          "TXNP5": 73.0,
+          "TXNP7": 74.0,
+          "TXNP9": 75.0
+        },
+        "KLAX": {
+          "TXNP1": 64.0,
+          "TXNP2": 65.0,
+          "TXNP5": 67.0,
+          "TXNP7": 68.0,
+          "TXNP9": 70.0
+        },
+        "KMSY": {
+          "TXNP1": 83.0,
+          "TXNP2": 84.0,
+          "TXNP5": 85.0,
+          "TXNP7": 86.0,
+          "TXNP9": 87.0
+        },
+        "KSEA": {
+          "TXNP1": 43.0,
+          "TXNP2": 44.0,
+          "TXNP5": 45.0,
+          "TXNP7": 46.0,
+          "TXNP9": 47.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260310/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-11": {
+      "compressed_sha256": "e92ad861fb82cfcbc50408b33f0e1f9ed98bcc0017fdb211c73043d8c48f4028",
+      "content_length": 34806674,
+      "etag": "\"f8dfdb8ed103763b69c80dc19322c13e\"",
+      "event_local_date": "2026-03-11",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-11T08:01:38Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "ef389c81868102947b1f4db83b2daced1621ba4391a43549556e1b051a950259",
+      "retrieved_at": "2026-10-28T21:16:47.580763Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 79.0,
+          "TXNP2": 81.0,
+          "TXNP5": 82.0,
+          "TXNP7": 83.0,
+          "TXNP9": 84.0
+        },
+        "KBOS": {
+          "TXNP1": 53.0,
+          "TXNP2": 56.0,
+          "TXNP5": 58.0,
+          "TXNP7": 60.0,
+          "TXNP9": 63.0
+        },
+        "KDEN": {
+          "TXNP1": 45.0,
+          "TXNP2": 47.0,
+          "TXNP5": 50.0,
+          "TXNP7": 52.0,
+          "TXNP9": 54.0
+        },
+        "KLAX": {
+          "TXNP1": 69.0,
+          "TXNP2": 71.0,
+          "TXNP5": 73.0,
+          "TXNP7": 75.0,
+          "TXNP9": 77.0
+        },
+        "KPHX": {
+          "TXNP1": 83.0,
+          "TXNP2": 84.0,
+          "TXNP5": 84.0,
+          "TXNP7": 85.0,
+          "TXNP9": 86.0
+        },
+        "KSEA": {
+          "TXNP1": 49.0,
+          "TXNP2": 50.0,
+          "TXNP5": 51.0,
+          "TXNP7": 52.0,
+          "TXNP9": 54.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260311/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-12": {
+      "compressed_sha256": "552b014b7579d2cd00a1ef800efe0f14e1446a7709ee59b5ddde0af84edf3dd1",
+      "content_length": 34806674,
+      "etag": "\"3af312acfe282501d3b22e40e63ebab3\"",
+      "event_local_date": "2026-03-12",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-12T08:04:24Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "7f4fc3a4f875add457f598f3c632a63c95d7a1c2ce1c722d3489703cfd748cd8",
+      "retrieved_at": "2026-10-28T21:16:52.000230Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 52.0,
+          "TXNP2": 55.0,
+          "TXNP5": 58.0,
+          "TXNP7": 60.0,
+          "TXNP9": 61.0
+        },
+        "KAUS": {
+          "TXNP1": 60.0,
+          "TXNP2": 63.0,
+          "TXNP5": 67.0,
+          "TXNP7": 68.0,
+          "TXNP9": 69.0
+        },
+        "KBOS": {
+          "TXNP1": 47.0,
+          "TXNP2": 50.0,
+          "TXNP5": 54.0,
+          "TXNP7": 59.0,
+          "TXNP9": 61.0
+        },
+        "KDEN": {
+          "TXNP1": 67.0,
+          "TXNP2": 68.0,
+          "TXNP5": 69.0,
+          "TXNP7": 70.0,
+          "TXNP9": 71.0
+        },
+        "KLAX": {
+          "TXNP1": 84.0,
+          "TXNP2": 86.0,
+          "TXNP5": 88.0,
+          "TXNP7": 90.0,
+          "TXNP9": 91.0
+        },
+        "KSEA": {
+          "TXNP1": 43.0,
+          "TXNP2": 44.0,
+          "TXNP5": 44.0,
+          "TXNP7": 45.0,
+          "TXNP9": 46.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260312/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-13": {
+      "compressed_sha256": "d237dc60938d8f51f10b9cb7ae2d9e6398625489f5d8a4e845bf2abf62afaedd",
+      "content_length": 34806674,
+      "etag": "\"9de3ebadca0b84e27d7e224b376cf2dc\"",
+      "event_local_date": "2026-03-13",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-13T08:04:16Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "027906e815304f82ee30895b6e458f14a88ad27737bc72994aa3b4659da053a1",
+      "retrieved_at": "2026-10-28T21:16:55.977077Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 62.0,
+          "TXNP2": 64.0,
+          "TXNP5": 67.0,
+          "TXNP7": 69.0,
+          "TXNP9": 70.0
+        },
+        "KAUS": {
+          "TXNP1": 76.0,
+          "TXNP2": 78.0,
+          "TXNP5": 79.0,
+          "TXNP7": 81.0,
+          "TXNP9": 83.0
+        },
+        "KBOS": {
+          "TXNP1": 42.0,
+          "TXNP2": 43.0,
+          "TXNP5": 44.0,
+          "TXNP7": 45.0,
+          "TXNP9": 45.0
+        },
+        "KDEN": {
+          "TXNP1": 69.0,
+          "TXNP2": 70.0,
+          "TXNP5": 72.0,
+          "TXNP7": 73.0,
+          "TXNP9": 74.0
+        },
+        "KLAX": {
+          "TXNP1": 85.0,
+          "TXNP2": 86.0,
+          "TXNP5": 88.0,
+          "TXNP7": 90.0,
+          "TXNP9": 91.0
+        },
+        "KMSY": {
+          "TXNP1": 72.0,
+          "TXNP2": 73.0,
+          "TXNP5": 74.0,
+          "TXNP7": 75.0,
+          "TXNP9": 76.0
+        },
+        "KPHX": {
+          "TXNP1": 92.0,
+          "TXNP2": 92.0,
+          "TXNP5": 92.0,
+          "TXNP7": 93.0,
+          "TXNP9": 94.0
+        },
+        "KSEA": {
+          "TXNP1": 38.0,
+          "TXNP2": 40.0,
+          "TXNP5": 42.0,
+          "TXNP7": 43.0,
+          "TXNP9": 43.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260313/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-14": {
+      "compressed_sha256": "f1bd23f96f51dc5bb36a8c878a67f078197a7727f9419623ab308524e422fb0e",
+      "content_length": 34806674,
+      "etag": "\"26f4a3edde756c80cb6ac242de479338\"",
+      "event_local_date": "2026-03-14",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-14T08:05:45Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "3b2bac2045285c7a918a56b03c881e77e6b45817084c75a4fb8a9b830d7e1542",
+      "retrieved_at": "2026-10-28T21:17:00.063552Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 74.0,
+          "TXNP2": 76.0,
+          "TXNP5": 76.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        },
+        "KAUS": {
+          "TXNP1": 82.0,
+          "TXNP2": 84.0,
+          "TXNP5": 85.0,
+          "TXNP7": 87.0,
+          "TXNP9": 89.0
+        },
+        "KDEN": {
+          "TXNP1": 74.0,
+          "TXNP2": 75.0,
+          "TXNP5": 76.0,
+          "TXNP7": 77.0,
+          "TXNP9": 78.0
+        },
+        "KLAX": {
+          "TXNP1": 76.0,
+          "TXNP2": 78.0,
+          "TXNP5": 79.0,
+          "TXNP7": 81.0,
+          "TXNP9": 81.0
+        },
+        "KPHX": {
+          "TXNP1": 90.0,
+          "TXNP2": 91.0,
+          "TXNP5": 91.0,
+          "TXNP7": 92.0,
+          "TXNP9": 94.0
+        },
+        "KSEA": {
+          "TXNP1": 43.0,
+          "TXNP2": 44.0,
+          "TXNP5": 46.0,
+          "TXNP7": 47.0,
+          "TXNP9": 48.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260314/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-15": {
+      "compressed_sha256": "fcd82a93c50b1ee8e9ca24e3cb46c4995daa1be75925246121c9501d27c5c559",
+      "content_length": 34806674,
+      "etag": "\"2ea9d705105496b5bc961ddf7b148318\"",
+      "event_local_date": "2026-03-15",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-15T08:04:29Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "dc5e73866057322c4751d73eb3eb87ce8bed7836d28e7b6902182f8d44cbbf69",
+      "retrieved_at": "2026-10-28T21:17:04.306697Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 71.0,
+          "TXNP2": 73.0,
+          "TXNP5": 75.0,
+          "TXNP7": 77.0,
+          "TXNP9": 78.0
+        },
+        "KAUS": {
+          "TXNP1": 91.0,
+          "TXNP2": 94.0,
+          "TXNP5": 97.0,
+          "TXNP7": 99.0,
+          "TXNP9": 100.0
+        },
+        "KDEN": {
+          "TXNP1": 28.0,
+          "TXNP2": 29.0,
+          "TXNP5": 32.0,
+          "TXNP7": 34.0,
+          "TXNP9": 36.0
+        },
+        "KLAX": {
+          "TXNP1": 74.0,
+          "TXNP2": 78.0,
+          "TXNP5": 79.0,
+          "TXNP7": 80.0,
+          "TXNP9": 83.0
+        },
+        "KMSY": {
+          "TXNP1": 81.0,
+          "TXNP2": 82.0,
+          "TXNP5": 83.0,
+          "TXNP7": 85.0,
+          "TXNP9": 86.0
+        },
+        "KPHX": {
+          "TXNP1": 89.0,
+          "TXNP2": 90.0,
+          "TXNP5": 91.0,
+          "TXNP7": 92.0,
+          "TXNP9": 93.0
+        },
+        "KSEA": {
+          "TXNP1": 45.0,
+          "TXNP2": 46.0,
+          "TXNP5": 48.0,
+          "TXNP7": 49.0,
+          "TXNP9": 51.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260315/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-16": {
+      "compressed_sha256": "a7dcf61d8be025ee88409d2d6e9bebd2b46171cc77bc365d887d2a0f44858788",
+      "content_length": 34806674,
+      "etag": "\"b525bc9754998fdca21d5236848c6a7c\"",
+      "event_local_date": "2026-03-16",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-16T08:04:25Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "6150cc6df930eb39144006524ee118c504d4f54830a76708eebd8895b5e8b884",
+      "retrieved_at": "2026-10-28T21:17:08.670550Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 49.0,
+          "TXNP2": 51.0,
+          "TXNP5": 56.0,
+          "TXNP7": 62.0,
+          "TXNP9": 65.0
+        },
+        "KAUS": {
+          "TXNP1": 53.0,
+          "TXNP2": 55.0,
+          "TXNP5": 56.0,
+          "TXNP7": 57.0,
+          "TXNP9": 59.0
+        },
+        "KDEN": {
+          "TXNP1": 45.0,
+          "TXNP2": 46.0,
+          "TXNP5": 48.0,
+          "TXNP7": 50.0,
+          "TXNP9": 52.0
+        },
+        "KLAX": {
+          "TXNP1": 79.0,
+          "TXNP2": 81.0,
+          "TXNP5": 83.0,
+          "TXNP7": 85.0,
+          "TXNP9": 87.0
+        },
+        "KMSY": {
+          "TXNP1": 52.0,
+          "TXNP2": 54.0,
+          "TXNP5": 56.0,
+          "TXNP7": 57.0,
+          "TXNP9": 58.0
+        },
+        "KPHX": {
+          "TXNP1": 88.0,
+          "TXNP2": 91.0,
+          "TXNP5": 92.0,
+          "TXNP7": 93.0,
+          "TXNP9": 93.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260316/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-17": {
+      "compressed_sha256": "ee0779e7ccf111ef8cde3451764b7d624ce8cce81a1848dfca899e3a52d665f6",
+      "content_length": 34806674,
+      "etag": "\"007522510d4b6ccb51840a26259e59c4\"",
+      "event_local_date": "2026-03-17",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-17T08:05:56Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "7b97388b2d0a1e26e0d3b0518acf098b3313a27a0f71d9b112a69ee7e838ff28",
+      "retrieved_at": "2026-10-28T21:17:12.627294Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 44.0,
+          "TXNP2": 46.0,
+          "TXNP5": 47.0,
+          "TXNP7": 48.0,
+          "TXNP9": 49.0
+        },
+        "KAUS": {
+          "TXNP1": 63.0,
+          "TXNP2": 65.0,
+          "TXNP5": 66.0,
+          "TXNP7": 68.0,
+          "TXNP9": 69.0
+        },
+        "KBOS": {
+          "TXNP1": 41.0,
+          "TXNP2": 43.0,
+          "TXNP5": 45.0,
+          "TXNP7": 47.0,
+          "TXNP9": 49.0
+        },
+        "KDEN": {
+          "TXNP1": 67.0,
+          "TXNP2": 69.0,
+          "TXNP5": 71.0,
+          "TXNP7": 73.0,
+          "TXNP9": 74.0
+        },
+        "KLAX": {
+          "TXNP1": 87.0,
+          "TXNP2": 90.0,
+          "TXNP5": 92.0,
+          "TXNP7": 94.0,
+          "TXNP9": 95.0
+        },
+        "KMSY": {
+          "TXNP1": 52.0,
+          "TXNP2": 54.0,
+          "TXNP5": 55.0,
+          "TXNP7": 56.0,
+          "TXNP9": 57.0
+        },
+        "KSEA": {
+          "TXNP1": 51.0,
+          "TXNP2": 52.0,
+          "TXNP5": 53.0,
+          "TXNP7": 55.0,
+          "TXNP9": 57.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260317/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-18": {
+      "compressed_sha256": "c3d62912974757ad9213b6897740e700ab22283ffd2c6fb63dd05f2ed140686d",
+      "content_length": 34806674,
+      "etag": "\"0c0facfe596fe201613cf63c76f0f88b\"",
+      "event_local_date": "2026-03-18",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-18T07:59:32Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "861815bd83288c5abcc204fdc984ccf483888decc2f96bc72303706889ddb1e9",
+      "retrieved_at": "2026-10-28T21:17:16.404331Z",
+      "stations": {
+        "KDEN": {
+          "TXNP1": 77.0,
+          "TXNP2": 79.0,
+          "TXNP5": 80.0,
+          "TXNP7": 81.0,
+          "TXNP9": 82.0
+        },
+        "KLAX": {
+          "TXNP1": 83.0,
+          "TXNP2": 86.0,
+          "TXNP5": 89.0,
+          "TXNP7": 91.0,
+          "TXNP9": 92.0
+        },
+        "KMSY": {
+          "TXNP1": 63.0,
+          "TXNP2": 64.0,
+          "TXNP5": 66.0,
+          "TXNP7": 67.0,
+          "TXNP9": 69.0
+        },
+        "KPHX": {
+          "TXNP1": 100.0,
+          "TXNP2": 100.0,
+          "TXNP5": 101.0,
+          "TXNP7": 101.0,
+          "TXNP9": 102.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260318/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-19": {
+      "compressed_sha256": "8092f1baab7b9abec13dfa2934a172debd6f58e37d50a220709f6268bc02f880",
+      "content_length": 34806674,
+      "etag": "\"326fcfb24ba0d928aa8976946686279e\"",
+      "event_local_date": "2026-03-19",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-19T08:06:13Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "6883cfbd7ee9ca760fc2cd0c5d97effd603b65f6a43714e28560573973272788",
+      "retrieved_at": "2026-10-28T21:17:20.556991Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 67.0,
+          "TXNP2": 68.0,
+          "TXNP5": 69.0,
+          "TXNP7": 70.0,
+          "TXNP9": 71.0
+        },
+        "KAUS": {
+          "TXNP1": 84.0,
+          "TXNP2": 85.0,
+          "TXNP5": 87.0,
+          "TXNP7": 88.0,
+          "TXNP9": 89.0
+        },
+        "KBOS": {
+          "TXNP1": 42.0,
+          "TXNP2": 43.0,
+          "TXNP5": 44.0,
+          "TXNP7": 45.0,
+          "TXNP9": 46.0
+        },
+        "KDEN": {
+          "TXNP1": 81.0,
+          "TXNP2": 83.0,
+          "TXNP5": 84.0,
+          "TXNP7": 85.0,
+          "TXNP9": 86.0
+        },
+        "KLAX": {
+          "TXNP1": 82.0,
+          "TXNP2": 85.0,
+          "TXNP5": 88.0,
+          "TXNP7": 89.0,
+          "TXNP9": 90.0
+        },
+        "KSEA": {
+          "TXNP1": 54.0,
+          "TXNP2": 54.0,
+          "TXNP5": 56.0,
+          "TXNP7": 57.0,
+          "TXNP9": 59.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260319/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-20": {
+      "compressed_sha256": "3f6c0ef28b0519b9cb35cd967edbff987b5388c8a7ab14bb56591374b01400e4",
+      "content_length": 34806674,
+      "etag": "\"9c554ca7e69dfcadeb59bad9fc70dec9\"",
+      "event_local_date": "2026-03-20",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-20T08:01:24Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "2fa0e1aed5ff307b8b77d00a3df56c32a227374d8d997133577f52d1323033c4",
+      "retrieved_at": "2026-10-28T21:17:24.375560Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 74.0,
+          "TXNP2": 76.0,
+          "TXNP5": 76.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        },
+        "KBOS": {
+          "TXNP1": 52.0,
+          "TXNP2": 53.0,
+          "TXNP5": 55.0,
+          "TXNP7": 56.0,
+          "TXNP9": 58.0
+        },
+        "KDEN": {
+          "TXNP1": 82.0,
+          "TXNP2": 84.0,
+          "TXNP5": 85.0,
+          "TXNP7": 86.0,
+          "TXNP9": 87.0
+        },
+        "KLAX": {
+          "TXNP1": 80.0,
+          "TXNP2": 84.0,
+          "TXNP5": 87.0,
+          "TXNP7": 88.0,
+          "TXNP9": 90.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260320/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-21": {
+      "compressed_sha256": "34ba4df4f1d0f16e375df1026fd28c27a618100cad2a2de5ccd75fe50fcac197",
+      "content_length": 34806674,
+      "etag": "\"c330d4c8dfd34106ce9404c9ae01331b\"",
+      "event_local_date": "2026-03-21",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-21T08:02:28Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "25387209982267fe16c8b6788e61d34a1e1f9c85a2751b5baaaab81823253cc6",
+      "retrieved_at": "2026-10-28T21:17:28.370837Z",
+      "stations": {
+        "KAUS": {
+          "TXNP1": 91.0,
+          "TXNP2": 92.0,
+          "TXNP5": 94.0,
+          "TXNP7": 95.0,
+          "TXNP9": 96.0
+        },
+        "KDEN": {
+          "TXNP1": 88.0,
+          "TXNP2": 89.0,
+          "TXNP5": 91.0,
+          "TXNP7": 91.0,
+          "TXNP9": 92.0
+        },
+        "KLAX": {
+          "TXNP1": 74.0,
+          "TXNP2": 78.0,
+          "TXNP5": 81.0,
+          "TXNP7": 82.0,
+          "TXNP9": 83.0
+        },
+        "KPHX": {
+          "TXNP1": 103.0,
+          "TXNP2": 104.0,
+          "TXNP5": 104.0,
+          "TXNP7": 105.0,
+          "TXNP9": 106.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260321/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-22": {
+      "compressed_sha256": "e66f113d6a66377dc25ab36769643c3cb3b7644901730e53c2366f833bc4df57",
+      "content_length": 34806674,
+      "etag": "\"6f4137e7eefeb0e958d800e133f13f5f\"",
+      "event_local_date": "2026-03-22",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-22T08:09:02Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "3c283b82613266d5013818be9d0699500a0ef9ce05af83d283afe79fa1f5d110",
+      "retrieved_at": "2026-10-28T21:17:32.497788Z",
+      "stations": {
+        "KDEN": {
+          "TXNP1": 62.0,
+          "TXNP2": 64.0,
+          "TXNP5": 66.0,
+          "TXNP7": 68.0,
+          "TXNP9": 70.0
+        },
+        "KLAX": {
+          "TXNP1": 73.0,
+          "TXNP2": 75.0,
+          "TXNP5": 77.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        },
+        "KSEA": {
+          "TXNP1": 49.0,
+          "TXNP2": 51.0,
+          "TXNP5": 52.0,
+          "TXNP7": 53.0,
+          "TXNP9": 55.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260322/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-23": {
+      "compressed_sha256": "baa5566235098e8c46f975a6f89085774bbcc3b7cceb97790c51d3e6e5d6c06c",
+      "content_length": 34806674,
+      "etag": "\"aeeca1dc54e31a5fdc2322cb09cee0e3\"",
+      "event_local_date": "2026-03-23",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-23T08:03:22Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "6041c815db88b0209273c8e40c8595ce797c04c5f05a1667fade9ba3f79f5459",
+      "retrieved_at": "2026-10-28T21:17:38.093553Z",
+      "stations": {
+        "KBOS": {
+          "TXNP1": 37.0,
+          "TXNP2": 38.0,
+          "TXNP5": 40.0,
+          "TXNP7": 41.0,
+          "TXNP9": 43.0
+        },
+        "KDEN": {
+          "TXNP1": 71.0,
+          "TXNP2": 73.0,
+          "TXNP5": 75.0,
+          "TXNP7": 77.0,
+          "TXNP9": 79.0
+        },
+        "KLAX": {
+          "TXNP1": 73.0,
+          "TXNP2": 75.0,
+          "TXNP5": 78.0,
+          "TXNP7": 79.0,
+          "TXNP9": 80.0
+        },
+        "KMSY": {
+          "TXNP1": 80.0,
+          "TXNP2": 82.0,
+          "TXNP5": 83.0,
+          "TXNP7": 84.0,
+          "TXNP9": 85.0
+        },
+        "KSEA": {
+          "TXNP1": 50.0,
+          "TXNP2": 51.0,
+          "TXNP5": 52.0,
+          "TXNP7": 53.0,
+          "TXNP9": 54.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260323/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-24": {
+      "compressed_sha256": "6a9810644500900b16f992ebca8503d19e71444404539429b8b655704543aa3b",
+      "content_length": 34806674,
+      "etag": "\"e1e19c99104749e1783f20b76dd6ddc3\"",
+      "event_local_date": "2026-03-24",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-24T08:08:32Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "c773e7a67c504c221c49cc3c00f8a4a8146c7a7de2d623e2fe4ed15ebe28b87f",
+      "retrieved_at": "2026-10-28T21:17:41.996363Z",
+      "stations": {
+        "KAUS": {
+          "TXNP1": 85.0,
+          "TXNP2": 87.0,
+          "TXNP5": 89.0,
+          "TXNP7": 90.0,
+          "TXNP9": 91.0
+        },
+        "KDEN": {
+          "TXNP1": 81.0,
+          "TXNP2": 82.0,
+          "TXNP5": 84.0,
+          "TXNP7": 85.0,
+          "TXNP9": 86.0
+        },
+        "KLAX": {
+          "TXNP1": 72.0,
+          "TXNP2": 74.0,
+          "TXNP5": 77.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        },
+        "KSEA": {
+          "TXNP1": 51.0,
+          "TXNP2": 52.0,
+          "TXNP5": 53.0,
+          "TXNP7": 55.0,
+          "TXNP9": 56.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260324/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-25": {
+      "compressed_sha256": "43566d2bf1c15473a89056331a1cdb84eb32df32994cdb04f1af95bc49f73e5a",
+      "content_length": 34806674,
+      "etag": "\"40b06a9e06ea1de49d750e204f6858ec\"",
+      "event_local_date": "2026-03-25",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-25T08:00:27Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "0e18888bb7c54acdfb704ef4bd831d79fbe30167841ac1e6ff8efda6d43acf73",
+      "retrieved_at": "2026-10-28T21:17:45.947833Z",
+      "stations": {
+        "KDEN": {
+          "TXNP1": 88.0,
+          "TXNP2": 89.0,
+          "TXNP5": 90.0,
+          "TXNP7": 91.0,
+          "TXNP9": 92.0
+        },
+        "KLAX": {
+          "TXNP1": 70.0,
+          "TXNP2": 74.0,
+          "TXNP5": 77.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260325/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-26": {
+      "compressed_sha256": "4c25194af712a5d0e1aa4c1765511d6785ca586c4588158d7fe8bd55602e1412",
+      "content_length": 34806674,
+      "etag": "\"6ee9858511b965db29214b9f2d38eecb\"",
+      "event_local_date": "2026-03-26",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-26T08:03:24Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "65bb1e833223107cfa9caf9ce6431849eba85d306b106a350ae3b1d5f5d223ef",
+      "retrieved_at": "2026-10-28T21:17:49.997313Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 79.0,
+          "TXNP2": 80.0,
+          "TXNP5": 82.0,
+          "TXNP7": 84.0,
+          "TXNP9": 85.0
+        },
+        "KAUS": {
+          "TXNP1": 87.0,
+          "TXNP2": 89.0,
+          "TXNP5": 91.0,
+          "TXNP7": 92.0,
+          "TXNP9": 93.0
+        },
+        "KBOS": {
+          "TXNP1": 62.0,
+          "TXNP2": 64.0,
+          "TXNP5": 66.0,
+          "TXNP7": 69.0,
+          "TXNP9": 70.0
+        },
+        "KDEN": {
+          "TXNP1": 75.0,
+          "TXNP2": 80.0,
+          "TXNP5": 83.0,
+          "TXNP7": 86.0,
+          "TXNP9": 88.0
+        },
+        "KLAX": {
+          "TXNP1": 72.0,
+          "TXNP2": 75.0,
+          "TXNP5": 78.0,
+          "TXNP7": 80.0,
+          "TXNP9": 82.0
+        },
+        "KMSY": {
+          "TXNP1": 80.0,
+          "TXNP2": 81.0,
+          "TXNP5": 83.0,
+          "TXNP7": 84.0,
+          "TXNP9": 86.0
+        },
+        "KSEA": {
+          "TXNP1": 50.0,
+          "TXNP2": 51.0,
+          "TXNP5": 52.0,
+          "TXNP7": 53.0,
+          "TXNP9": 54.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260326/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-27": {
+      "compressed_sha256": "e9ed9fddc20c1a43b39f8b5f85002b9346f443ca983134d32c988593aaa0f32d",
+      "content_length": 34806674,
+      "etag": "\"71b8a19a5eef3cc2e06f36ceb665724d\"",
+      "event_local_date": "2026-03-27",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-27T08:03:31Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "e0dd7222ea3172d3e254a84bbc390b1c4f23391fe471b46fec5eadde241adea9",
+      "retrieved_at": "2026-10-28T21:17:54.073477Z",
+      "stations": {
+        "KDEN": {
+          "TXNP1": 53.0,
+          "TXNP2": 55.0,
+          "TXNP5": 56.0,
+          "TXNP7": 58.0,
+          "TXNP9": 60.0
+        },
+        "KLAX": {
+          "TXNP1": 72.0,
+          "TXNP2": 75.0,
+          "TXNP5": 77.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        },
+        "KMSY": {
+          "TXNP1": 82.0,
+          "TXNP2": 84.0,
+          "TXNP5": 85.0,
+          "TXNP7": 86.0,
+          "TXNP9": 87.0
+        },
+        "KSEA": {
+          "TXNP1": 54.0,
+          "TXNP2": 55.0,
+          "TXNP5": 56.0,
+          "TXNP7": 57.0,
+          "TXNP9": 57.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260327/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-28": {
+      "compressed_sha256": "0154376496339e128c2c23f633fea9a222c265e9f510efc9dbf00b3650d5106b",
+      "content_length": 34806674,
+      "etag": "\"f81f5fe96f9b7dfb4408516735663ac5\"",
+      "event_local_date": "2026-03-28",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-28T08:04:28Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "6b1a95ca52237760784746b179fd331a9b4254975a9a1fae9a9772cc000634e8",
+      "retrieved_at": "2026-10-28T21:17:58.319285Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 65.0,
+          "TXNP2": 67.0,
+          "TXNP5": 69.0,
+          "TXNP7": 70.0,
+          "TXNP9": 72.0
+        },
+        "KAUS": {
+          "TXNP1": 67.0,
+          "TXNP2": 71.0,
+          "TXNP5": 74.0,
+          "TXNP7": 77.0,
+          "TXNP9": 79.0
+        },
+        "KDEN": {
+          "TXNP1": 80.0,
+          "TXNP2": 81.0,
+          "TXNP5": 81.0,
+          "TXNP7": 82.0,
+          "TXNP9": 83.0
+        },
+        "KLAX": {
+          "TXNP1": 73.0,
+          "TXNP2": 77.0,
+          "TXNP5": 78.0,
+          "TXNP7": 80.0,
+          "TXNP9": 81.0
+        },
+        "KMSY": {
+          "TXNP1": 72.0,
+          "TXNP2": 73.0,
+          "TXNP5": 74.0,
+          "TXNP7": 76.0,
+          "TXNP9": 77.0
+        },
+        "KSEA": {
+          "TXNP1": 52.0,
+          "TXNP2": 54.0,
+          "TXNP5": 55.0,
+          "TXNP7": 56.0,
+          "TXNP9": 58.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260328/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-29": {
+      "compressed_sha256": "f9c27735b70d34f926b0df6e8eacd47f20cd1788868b0ee19dda340d3d3e9893",
+      "content_length": 34806674,
+      "etag": "\"a71f5e85b539ca021d0d2b1ca61915a0\"",
+      "event_local_date": "2026-03-29",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-29T08:05:25Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "b9a4efff4ea96f20753bddbae3ec61ac2644c978498b7dde5fa222864d31292d",
+      "retrieved_at": "2026-10-28T21:18:02.105020Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 61.0,
+          "TXNP2": 65.0,
+          "TXNP5": 69.0,
+          "TXNP7": 71.0,
+          "TXNP9": 73.0
+        },
+        "KAUS": {
+          "TXNP1": 83.0,
+          "TXNP2": 85.0,
+          "TXNP5": 86.0,
+          "TXNP7": 87.0,
+          "TXNP9": 88.0
+        },
+        "KDEN": {
+          "TXNP1": 78.0,
+          "TXNP2": 79.0,
+          "TXNP5": 80.0,
+          "TXNP7": 81.0,
+          "TXNP9": 82.0
+        },
+        "KLAX": {
+          "TXNP1": 75.0,
+          "TXNP2": 78.0,
+          "TXNP5": 80.0,
+          "TXNP7": 81.0,
+          "TXNP9": 82.0
+        },
+        "KPHX": {
+          "TXNP1": 95.0,
+          "TXNP2": 97.0,
+          "TXNP5": 98.0,
+          "TXNP7": 99.0,
+          "TXNP9": 100.0
+        },
+        "KSEA": {
+          "TXNP1": 45.0,
+          "TXNP2": 47.0,
+          "TXNP5": 48.0,
+          "TXNP7": 50.0,
+          "TXNP9": 51.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260329/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-30": {
+      "compressed_sha256": "ca889e11f4ebd8a5f17eb908e8d8ec2fee4a8699585d7c0fc79baa33792fa739",
+      "content_length": 34806674,
+      "etag": "\"f2a22bd379a119bab924503c7710d431\"",
+      "event_local_date": "2026-03-30",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-30T08:04:23Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "5dfb7d53dcd81468d3e7b412928b667ba9162f700c339798e7ca8512c8d8aff0",
+      "retrieved_at": "2026-10-28T21:18:05.930981Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 73.0,
+          "TXNP2": 75.0,
+          "TXNP5": 76.0,
+          "TXNP7": 78.0,
+          "TXNP9": 79.0
+        },
+        "KAUS": {
+          "TXNP1": 87.0,
+          "TXNP2": 88.0,
+          "TXNP5": 88.0,
+          "TXNP7": 89.0,
+          "TXNP9": 90.0
+        },
+        "KBOS": {
+          "TXNP1": 62.0,
+          "TXNP2": 64.0,
+          "TXNP5": 65.0,
+          "TXNP7": 67.0,
+          "TXNP9": 69.0
+        },
+        "KDEN": {
+          "TXNP1": 79.0,
+          "TXNP2": 80.0,
+          "TXNP5": 81.0,
+          "TXNP7": 81.0,
+          "TXNP9": 83.0
+        },
+        "KLAX": {
+          "TXNP1": 72.0,
+          "TXNP2": 73.0,
+          "TXNP5": 75.0,
+          "TXNP7": 76.0,
+          "TXNP9": 77.0
+        },
+        "KMSY": {
+          "TXNP1": 79.0,
+          "TXNP2": 80.0,
+          "TXNP5": 81.0,
+          "TXNP7": 82.0,
+          "TXNP9": 83.0
+        },
+        "KPHX": {
+          "TXNP1": 95.0,
+          "TXNP2": 96.0,
+          "TXNP5": 96.0,
+          "TXNP7": 98.0,
+          "TXNP9": 99.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260330/07/text/blend_nbptx.t07z"
+    },
+    "2026-03-31": {
+      "compressed_sha256": "a66230f52cce26181a5a999a18b3414f16e33d6b41936e05f9161059217e25a7",
+      "content_length": 34806674,
+      "etag": "\"948cd08ce34d5b15d244ac22256eca34\"",
+      "event_local_date": "2026-03-31",
+      "fhr": 17,
+      "http_status": 200,
+      "last_modified": "2026-03-31T08:01:07Z",
+      "parser_version": "nbm-nbp-maxt-v1",
+      "raw_bytes": 34806674,
+      "raw_sha256": "85bf534338c027a545ea29c017e331d801d48669de52faa87302d0c6b0e6e6bf",
+      "retrieved_at": "2026-10-28T21:18:09.960928Z",
+      "stations": {
+        "KATL": {
+          "TXNP1": 81.0,
+          "TXNP2": 82.0,
+          "TXNP5": 82.0,
+          "TXNP7": 83.0,
+          "TXNP9": 84.0
+        },
+        "KBOS": {
+          "TXNP1": 61.0,
+          "TXNP2": 65.0,
+          "TXNP5": 69.0,
+          "TXNP7": 71.0,
+          "TXNP9": 74.0
+        },
+        "KDEN": {
+          "TXNP1": 57.0,
+          "TXNP2": 60.0,
+          "TXNP5": 63.0,
+          "TXNP7": 66.0,
+          "TXNP9": 69.0
+        },
+        "KLAX": {
+          "TXNP1": 67.0,
+          "TXNP2": 68.0,
+          "TXNP5": 69.0,
+          "TXNP7": 71.0,
+          "TXNP9": 72.0
+        },
+        "KPHX": {
+          "TXNP1": 92.0,
+          "TXNP2": 93.0,
+          "TXNP5": 94.0,
+          "TXNP7": 96.0,
+          "TXNP9": 97.0
+        }
+      },
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260331/07/text/blend_nbptx.t07z"
+    }
+  },
+  "parser_version": "nbm-nbp-maxt-v1",
+  "schema_version": 1
+}

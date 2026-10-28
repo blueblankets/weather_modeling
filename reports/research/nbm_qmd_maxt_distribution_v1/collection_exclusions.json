@@ -1,0 +1,22 @@
+{
+  "excluded_objects": [
+    {
+      "affected_keys": [
+        {
+          "decision_epoch": 1771678800,
+          "station": "KLAX"
+        }
+      ],
+      "available_after_15m_margin": "2026-02-21T14:26:30Z",
+      "content_length": 34806674,
+      "etag": "\"ab6152d9e84df887b75578fffae618de\"",
+      "event_local_date": "2026-02-21",
+      "http_status": 200,
+      "last_modified": "2026-02-21T14:11:30Z",
+      "latest_decision_utc": "2026-02-21T13:00:00Z",
+      "minutes_late": 86.5,
+      "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20260221/07/text/blend_nbptx.t07z"
+    }
+  ],
+  "schema_version": 1
+}

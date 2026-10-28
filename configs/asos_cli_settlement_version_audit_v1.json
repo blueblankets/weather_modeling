@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment_id": "asos_cli_settlement_version_audit_v1",
+  "market_evidence": {
+    "path": "../../data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/market_candles/geographic_holdout_v2/geographic_holdout_v2_evidence.raw.jsonl",
+    "bytes": 108694257,
+    "sha256": "0c9e60a1cac83200e91f74fad58fb0c47bca45e80ffc23d9fc23d94919d717ae",
+    "manifest_path": "../../data/external/google_cloud/kalshi-weather-research-noaa-native-20260712/geographic-rich-native-v2/attempts/20260730T072558Z-geo-rich-native-v2-1/results/data/market_candles/geographic_holdout_v2/geographic_holdout_v2_manifest.json",
+    "manifest_sha256": "65d49c2823cd1184d9c2b11e46a8a99b294736699cd587811733f83c617db59b"
+  },
+  "prior_rule_audit_config": "configs/intraday_kalshi_settlement_rule_audit_v1.json",
+  "prior_rule_audit_path": "reports/research/intraday_kalshi_settlement_rule_audit_v1/AUDIT_V1.json",
+  "prior_verified_revision_case": "reports/research/intraday_kalshi_settlement_rule_audit_v1/KLAX_2026-01-04_CLI_TIMELINE_V1.json",
+  "station_series": {
+    "KATL": "KXHIGHTATL",
+    "KAUS": "KXHIGHAUS",
+    "KBOS": "KXHIGHTBOS",
+    "KDEN": "KXHIGHDEN",
+    "KLAX": "KXHIGHLAX",
+    "KMSY": "KXHIGHTNOLA",
+    "KPHX": "KXHIGHTPHX",
+    "KSEA": "KXHIGHTSEA"
+  },
+  "population": {
+    "events": 1152,
+    "events_with_expiration_value": 1132,
+    "events_without_expiration_value": 20,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "event_date_end": "2026-06-30"
+  },
+  "archive": {
+    "provider": "Iowa Environmental Mesonet NWS text product archive",
+    "discovery_endpoint": "https://mesonet.agron.iastate.edu/json/cli_audit.py",
+    "raw_product_endpoint_template": "https://mesonet.agron.iastate.edu/api/1/nwstext/{product_id}",
+    "nws_source_products": ["CLI", "DSM", "CF6"],
+    "raw_bytes_required": true,
+    "maximum_concurrent_requests": 1,
+    "minimum_inter_request_seconds": 1.0,
+    "no_assumption_of_kalshi_receipt_time": true
+  },
+  "comparison": {
+    "market_timestamp_field": "settlement_ts",
+    "market_value_field": "expiration_value",
+    "compare_product_versions": [
+      "first_full_day_cli",
+      "latest_cli_issued_at_or_before_settlement_ts",
+      "each_post_settlement_cli_correction",
+      "later_certified_climate_record_when_station_identity_is_exact"
+    ],
+    "no_model_score": true,
+    "no_trade_decisions": true
+  }
+}

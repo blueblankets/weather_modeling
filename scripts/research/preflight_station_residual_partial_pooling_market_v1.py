@@ -60,7 +60,7 @@ def parse_ints(value: str) -> list[int | None]:
     return [None if item == "" else int(item) for item in value.split("|")]
 
 
-def validate_contracts(row: dict[str, str]) -> None:
+def validate_contracts(row: dict[str, str]) -> list[int]:
     kinds = row["contract_strike_types"].split("|")
     floors = parse_ints(row["contract_floor_strikes"])
     caps = parse_ints(row["contract_cap_strikes"])
@@ -71,9 +71,8 @@ def validate_contracts(row: dict[str, str]) -> None:
         raise PreflightError("contract strike types differ from the accepted six-bracket schema")
     if floors[0] is not None or caps[0] is None or floors[-1] is None or caps[-1] is not None:
         raise PreflightError("lower/upper open-tail strike shape is invalid")
-    if not GRID_MIN <= caps[0] <= GRID_MAX:
-        raise PreflightError("lower-tail boundary is outside the locked survival grid")
     previous_cap = caps[0]
+    thresholds = [caps[0]]
     for index in range(1, 5):
         floor, cap = floors[index], caps[index]
         if floor is None or cap is None or cap != floor + 1:
@@ -81,11 +80,12 @@ def validate_contracts(row: dict[str, str]) -> None:
         expected_floor = previous_cap if index == 1 else previous_cap + 1
         if floor != expected_floor:
             raise PreflightError("interior contracts are not contiguous")
-        if not GRID_MIN <= floor <= cap + 1 <= GRID_MAX:
-            raise PreflightError("interior threshold is outside the locked survival grid")
+        thresholds.extend((floor, cap + 1))
         previous_cap = cap
-    if floors[-1] != previous_cap or not GRID_MIN <= floors[-1] + 1 <= GRID_MAX:
-        raise PreflightError("upper-tail boundary is invalid or outside the locked survival grid")
+    if floors[-1] != previous_cap:
+        raise PreflightError("upper-tail boundary is invalid")
+    thresholds.append(floors[-1] + 1)
+    return thresholds
 
 
 def validate_market_vector(value: str) -> None:
@@ -141,6 +141,8 @@ def run(market_rows_path: Path) -> dict[str, Any]:
     quote_epochs_checked = 0
     market_counts = Counter()
     matched_counts = Counter()
+    boundary_values: set[int] = set()
+    rows_with_out_of_grid_boundaries = 0
     with gzip.open(market_rows_path, "rt", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
         required = {
@@ -156,7 +158,9 @@ def run(market_rows_path: Path) -> dict[str, Any]:
                 raise PreflightError(f"invalid station or duplicate market key {key}")
             market_keys.add(key)
             market_counts[row["station"]] += 1
-            validate_contracts(row)
+            boundaries = validate_contracts(row)
+            boundary_values.update(boundaries)
+            rows_with_out_of_grid_boundaries += int(any(k < GRID_MIN or k > GRID_MAX for k in boundaries))
             validate_market_vector(row["market_probabilities"])
             decision_epoch = int(row["decision_epoch"])
             completion_epoch = int(row["market_completion_epoch"])
@@ -217,7 +221,11 @@ def run(market_rows_path: Path) -> dict[str, Any]:
         "completion_delay_seconds_max": max(completion_delays),
         "contract_definitions_checked": len(market_keys),
         "all_six_normalized_midpoint_vectors_valid": True,
-        "all_contract_thresholds_inside_locked_40_110f_survival_grid": True,
+        "contract_threshold_min_f": min(boundary_values),
+        "contract_threshold_max_f": max(boundary_values),
+        "distinct_contract_thresholds_outside_40_110f_crps_grid": sorted(k for k in boundary_values if k < GRID_MIN or k > GRID_MAX),
+        "quote_rows_with_contract_boundaries_outside_40_110f_crps_grid": rows_with_out_of_grid_boundaries,
+        "bracket_mapping_uses_frozen_parametric_logistic_at_contract_thresholds": True,
         "quote_rule": "reuse audited corrected normalized BBO midpoints; every selected contract quote is between decision time and 15 minutes after it",
         "key_rule": "exact (station, event_local_date, decision_time_utc) intersection; no nearest-key rematching or quote imputation",
         "mapping_rule": "lower 1-S(c); inclusive interior S(f)-S(c+1); upper S(f+1)",

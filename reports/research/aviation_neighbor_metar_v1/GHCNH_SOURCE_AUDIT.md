@@ -121,6 +121,47 @@ quality-code fields that are often blank. No code was treated as an acceptance
 filter in this audit; source-specific QC and any permitted report/source
 selection still need to be resolved before a candidate score.
 
+### Source/QC cross-tab for a conservative archive candidate
+
+The joint counts cross-tab exact ICAO source ID, source code, report type, and
+quality code. NCEI's LCDv2 documentation maps source code 223 to USAF SWO. For
+GHCNh's legacy source family that includes 223, the GHCNh documentation defines
+quality code `1` as Good, `2` as Suspect, and `4` as Calculated. I did not find a
+source-413-specific quality-code mapping in the GHCNh documentation reviewed
+here; its blank quality codes and the observed code `3` therefore remain
+uninterpreted and are not treated as passed QC.
+
+| Element | Source 223 QC 1 | Source 223 QC 2 | Source 223 QC 4 | Source 223 QC blank | Source 413 QC blank | Source 413 QC 3 |
+|---|---:|---:|---:|---:|---:|---:|
+| Temperature | 131,835 | 445 | 55 | 0 | 234,622 | 1 |
+| Dew point | 131,733 | 458 | 55 | 0 | 234,618 | 0 |
+| Wind direction | 93,415 | 0 | 0 | 35,043 | 216,042 | 1 |
+| Wind speed | 128,454 | 1 | 3 | 0 | 232,050 | 0 |
+
+The exact-source `FM15`/`FM16`, source-223, quality-1 subset has at least one
+archive row at every element for the following frozen-neighbor counts:
+
+| Target | Temperature | Dew point | Wind direction | Wind speed |
+|---|---:|---:|---:|---:|
+| KATL | 8/8 | 8/8 | 8/8 | 8/8 |
+| KAUS | 8/8 | 8/8 | 7/8 | 7/8 |
+| KBOS | 4/7 | 4/7 | 4/7 | 4/7 |
+| KDEN | 8/8 | 8/8 | 8/8 | 8/8 |
+| KLAX | 7/8 | 7/8 | 7/8 | 7/8 |
+| KMSY | 5/8 | 5/8 | 5/8 | 5/8 |
+| KPHX | 6/8 | 6/8 | 6/8 | 6/8 |
+| KSEA | 7/8 | 7/8 | 7/8 | 7/8 |
+
+Denominators are selected neighbor stations in the frozen graph; KBOS has
+seven selected stations and one empty sector.
+
+This is a promising conservative **archive-presence candidate** for the owner
+to consider freezing. It is not an adopted source/QC policy or complete-case
+coverage: it counts any matching row in a broad UTC window, without duplicate
+resolution, fixed-LST event-day mapping, local first-capture time, or
+per-decision availability. It does not authorize feature construction or
+scoring.
+
 All eight target files have exact ICAO-source observations in the window. The
 exact-source FM15/FM16 counts by target are in
 `GHCNH_DEV_WINDOW_COVERAGE.json`; the complete per-station and per-element
@@ -168,4 +209,5 @@ its ETag is `"91d2ad780d97721aedee591367c00a05"`, and Last-Modified is
 
 - [NCEI GHCNh product page](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly)
 - [NCEI GHCNh documentation](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf)
+- [NCEI LCDv2 documentation](https://www.ncei.noaa.gov/oa/local-climatological-data/v2/doc/lcdv2_DOCUMENTATION.pdf)
 - [NCEI TMY technical appendix with station IDs and coordinates](https://www.ncei.noaa.gov/sites/default/files/2025-11/TMY%20Appendix%20to%20User%20Guide%20-%2010.30.25.pdf)

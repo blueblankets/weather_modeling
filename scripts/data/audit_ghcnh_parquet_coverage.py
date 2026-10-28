@@ -311,6 +311,28 @@ def run_coverage_audit(root: Path) -> dict[str, Any]:
                     stat[f"exact_icao_fm15_fm16_{suffix}_counts"] = {
                         str(key): int(value) for key, value in counts.items()
                     }
+                source_column = f"{element}_Source_Station_ID"
+                source_code_column = f"{element}_Source_Code"
+                quality_code_column = f"{element}_Quality_Code"
+                joint_columns = [source_column, source_code_column, report_column, quality_code_column]
+                if all(column in window.columns for column in joint_columns):
+                    joint = (
+                        window.loc[aviation_mask, joint_columns]
+                        .fillna("<NULL>")
+                        .astype(str)
+                        .value_counts()
+                        .sort_index()
+                    )
+                    stat["exact_icao_fm15_fm16_source_quality_report_counts"] = [
+                        {
+                            "source_station_id": str(source_station_id),
+                            "source_code": str(source_code),
+                            "report_type": str(report_type),
+                            "quality_code": str(quality_code),
+                            "rows": int(count),
+                        }
+                        for (source_station_id, source_code, report_type, quality_code), count in joint.items()
+                    ]
             element_stats[element] = stat
         rows.append(
             {
@@ -375,7 +397,7 @@ def run_coverage_audit(root: Path) -> dict[str, Any]:
         "source_identity_crosscheck_status_counts": crosscheck_counts,
         "source_identity_crosscheck": identity_crosscheck,
         "stations": rows,
-        "interpretation": "Raw archive coverage diagnostics over UTC calendar dates only, not frozen event-local dates. Exact ICAO source-station IDs and FM15/FM16 report-type counts are reported as aviation-record coverage; no source QC filter, local first-capture, feature, model, label, or market filters were applied. This does not establish point-in-time availability or candidate score eligibility.",
+        "interpretation": "Raw archive coverage diagnostics over UTC calendar dates only, not frozen event-local dates. Exact ICAO source-station IDs, FM15/FM16 report-type counts, and joint source-code/quality-code/report-type counts are reported as aviation-record coverage; no source QC filter, local first-capture, feature, model, label, or market filters were applied. This does not establish point-in-time availability or candidate score eligibility.",
     }
 
 

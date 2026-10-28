@@ -81,7 +81,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
-| Aviation neighbor METAR V1 | Owner branch `codex/aviation-neighbor-metar-v1-repo`; supplemental audit branch `codex/aviation-neighbor-metar-v1` | **ACTIVE DEVELOPMENT ONLY** — AWC-only history has 0/42,657 exact parent-key overlap; 24-hour prospective capture is underway. GHCNh confirms exact ICAO source IDs for 61/71 graph stations; eight annual files returned 404, one lacked target elements, and K1YT remains unmatched. MADIS is a possible saved-real-time METAR archive to inspect, but its documented archive schema does not establish historical receipt times. No candidate score or market evaluation; see both source audits for timing gates. |
+| Aviation neighbor METAR V1 | Owner branch `codex/aviation-neighbor-metar-v1-repo`; supplemental audit branch `codex/aviation-neighbor-metar-v1` | **ACTIVE DEVELOPMENT ONLY** — AWC-only history has 0/42,657 exact parent-key overlap. GHCNh confirms exact ICAO source IDs for 61/71 graph stations; eight annual files returned 404, one lacked target elements, and K1YT remains unmatched. A conservative archive-presence candidate is exact ICAO FM15/FM16, source 223, quality 1 (documented as USAF SWO / Good); every target has at least 4 qualifying neighbors represented for each element, but this is not yet owner-frozen and has no per-decision or first-capture timing. MADIS may offer an archive path, but documented fields do not establish historical receipt times. A read-only check at 22:18 UTC found the owner's 24-hour capture state ambiguous (stale output and a held lock); completion is unverified. No candidate score or market evaluation. |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -111,13 +111,16 @@ merged into `main` as of this status date.
 Recover the 32 source records needed for the complete Innovation V2 ledger,
 repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
-The neighbor METAR owner branch must finish its live-capture and source-integrity
-gates. A supplemental GHCNh audit found 61/71 graph IDs with exact ICAO source
-identity, eight missing 2026 station files, one station file without target
-variables, and K1YT unmatched. The archived observations still lack local
-first-capture evidence, so a permitted development-time availability rule and
-source/QC selection must be resolved before any feature score; otherwise record
-`NO_SCORE`. AWC-only history overlaps none of the frozen development keys. Fresh
-confirmation still requires 75 complete dates.
+The neighbor METAR owner branch must verify and finish its live-capture and
+source-integrity gates; the last read-only check found stale capture output with
+a held lock, so run completion is ambiguous. A supplemental GHCNh audit found
+61/71 graph IDs with exact ICAO source identity, eight missing 2026 station
+files, one station file without target variables, and K1YT unmatched. Exact
+ICAO FM15/FM16 source-223 quality-1 rows offer a documented conservative
+archive-presence candidate, but the owner must freeze source/QC selection and
+resolve a permitted development-time availability rule before any feature
+score; archived rows still lack local first-capture evidence. Otherwise record
+`NO_SCORE`. AWC-only history overlaps none of the frozen development keys.
+Fresh confirmation still requires 75 complete dates.
 The ASOS five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.

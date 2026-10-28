@@ -81,7 +81,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
-| Aviation neighbor METAR V1 | Owner branch `codex/aviation-neighbor-metar-v1-repo`; supplemental audit branch `codex/aviation-neighbor-metar-v1` | **ACTIVE DEVELOPMENT ONLY** — AWC-only history has 0/42,657 exact parent-key overlap; 24-hour prospective capture is underway. GHCNh coverage audit found exact ICAO source IDs for 61/71 graph stations; eight annual files returned 404, one had no target-element values, and K1YT remains unmatched. No candidate score or market evaluation; archive rows lack local first-capture evidence. |
+| Aviation neighbor METAR V1 | Owner branch `codex/aviation-neighbor-metar-v1-repo`; supplemental audit branch `codex/aviation-neighbor-metar-v1` | **ACTIVE DEVELOPMENT ONLY** — AWC-only history has 0/42,657 exact parent-key overlap; 24-hour prospective capture is underway. GHCNh confirms exact ICAO source IDs for 61/71 graph stations; eight annual files returned 404, one lacked target elements, and K1YT remains unmatched. MADIS is a possible saved-real-time METAR archive to inspect, but its documented archive schema does not establish historical receipt times. No candidate score or market evaluation; see both source audits for timing gates. |
 
 ## Completed isolated work awaiting audit or integration
 

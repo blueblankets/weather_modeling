@@ -41,6 +41,14 @@ against an authorized sample, historical first-availability remains
 unresolved and the source must not be scored as if its record timestamps were
 availability times.
 
+The official v4.7 release notes describe receipt-time filtering as a
+real-time-data feature, while the package README describes archive access as
+available to registered MADIS users by request. These materials strengthen the
+conclusion that the public viewer/API documentation does not provide a
+historical as-of query. The surface overview's first-ingest statement remains
+an unresolved archive capability, not evidence that historical receipt times
+are exposed to this experiment.
+
 ## Timing implications
 
 MADIS says observations arrive asynchronously and its current and previous
@@ -58,11 +66,14 @@ record `NO_SCORE` unless it freezes another defensible development mapping.
 
 ## Suggested bounded next check
 
-If the owner chooses to pursue MADIS, request access to the saved-real-time
-METAR archive and inspect a small sample covering the eight target airports
-and a few frozen neighbors. First verify which timestamps survive in archived
-records and how late-recovery rows are represented. Do not download the full
-development interval until that check answers the timing question.
+If the experiment owner already has authorized MADIS archive access, inspect a
+small sample covering the eight target airports and a few frozen neighbors.
+Verify whether the sample can be queried at an earlier ingest cutoff, which
+timestamps survive in archived records, and how late-recovery rows are
+represented. Without that access and evidence, MADIS is not ready for
+retrospective point-in-time development and the existing `NO_SCORE` gate
+applies. Do not request new access or download the full development interval as
+part of this feasibility audit.
 
 ## Sources
 
@@ -73,4 +84,6 @@ development interval until that check answers the timing question.
 - [MADIS public surface viewer](https://madis-data.ncep.noaa.gov/public/sfcdumpguest.html)
 - [MADIS surface viewer help and receipt-time filter constraints](https://madis-data.ncep.noaa.gov/sfcdump_help.html)
 - [MADIS API system description](https://madis-data.ncep.noaa.gov/madis_api_descrip.shtml)
+- [MADIS v4.7 release notes](https://madis-data.ncep.noaa.gov/doc/RELEASE_NOTES)
+- [MADIS v4.7 package README and archive access requirements](https://madis-data.ncep.noaa.gov/doc/README)
 - [MADIS data access application](https://madis.ncep.noaa.gov/data_application.shtml)

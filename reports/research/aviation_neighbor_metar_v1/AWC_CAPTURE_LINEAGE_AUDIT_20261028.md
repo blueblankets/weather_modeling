@@ -2,7 +2,7 @@
 
 Status: **READ-ONLY IN-PROGRESS CAPTURE SNAPSHOT**
 
-Audit snapshot: **2026-10-28 22:39:55 UTC** · Latest cycle: `5977423`
+Initial audit snapshot: **2026-10-28 22:39:55 UTC** · Latest read-only follow-up: **22:55:37 UTC**, cycle `5977427`
 
 ## Finding
 
@@ -45,9 +45,33 @@ pre-manifest provenance, historical source-availability, station-gap, or
 earlier long polling-gap questions. Stable file identities for this follow-up
 are recorded in the JSON companion.
 
+## Incremental follow-up — 22:55:37 UTC
+
+A read-only recheck found cycle `5977427`, started at 22:55:03.890 UTC and
+finished at 22:55:37.142 UTC. Its four requests all returned HTTP 200 with no
+retryable errors, yielding 13 new first-seen rows and four immutable response
+snapshots. The cumulative ledger held 691 unique report keys: 367 captured
+before the manifest start and 324 at or after it. The post-manifest subset
+spanned 65 stations and all eight targets. All 13 new rows referenced
+successful response hashes and were captured after source receipt; all 324
+post-manifest raw coded times matched API `obsTime` at UTC day/hour/minute
+resolution.
+
+The poll ledger held 91 valid events across 21 cycles: 90 HTTP 200 responses
+and one HTTP 400 followed by a successful same-group retry. Numeric cycle ID
+`5977426` is absent between `5977425` and `5977427`, but the measured start-to-
+start cadence remained five minutes. The collector computes each ID as the
+five-minute UTC epoch bucket at cycle start (`int(utc_now().timestamp()) //
+interval_seconds`). Cycle `5977425` began just before a bucket boundary, while
+`5977427` began just after the next one; the absent bucket therefore does not
+show a missed scheduled poll. This interpretation does not resolve the two
+earlier long polling gaps. The response and ledger identities are recorded in
+the JSON companion. PID `7632` remains unverified, and the 24-hour run remains
+incomplete.
+
 ## Integrity and timestamp checks
 
-At this snapshot:
+At the initial 22:39:55 UTC snapshot:
 
 - Both JSONL ledgers parsed with no invalid lines or duplicate report keys.
 - Every first-seen report's source-response hash matched a successful poll
@@ -76,12 +100,13 @@ was removed, and no collector was restarted.
 
 ## Limits and next dependency
 
-This is a capture-lineage audit only. It does not establish complete neighbor
-feature coverage at each decision, satisfy the 75-date confirmation gate, or
-show weather skill or executable Kalshi value. The owner must bind the earlier
-smoke-run records separately, explain the two long gaps, and complete the full
-24-hour integrity/resume audit before this capture is accepted. The raw METAR
-time used for modeling must pass consistency checks against API `obsTime`.
+This is a capture-lineage audit only. The latest follow-up does not establish
+complete neighbor feature coverage at each decision, satisfy the 75-date
+confirmation gate, or show weather skill or executable Kalshi value. The owner
+must bind the earlier smoke-run records separately, explain the two long gaps,
+and complete the full 24-hour integrity/resume audit before this capture is
+accepted. The raw METAR time used for modeling must pass consistency checks
+against API `obsTime`.
 
 ## Sources
 

@@ -180,11 +180,79 @@
     "process_visible_to_audit_shell": false,
     "interpretation_limit": "Output advanced, but PID 7632 was not visible; neither current process liveness nor termination is asserted, and the 24-hour session is incomplete."
   },
+  "latest_follow_up_snapshot": {
+    "snapshot_cycle_id": "5977427",
+    "cycle_started_at_utc": "2026-10-28T22:55:03.890Z",
+    "cycle_finished_at_utc": "2026-10-28T22:55:37.142Z",
+    "cycle_request_count": 4,
+    "cycle_http_status_counts": {
+      "200": 4
+    },
+    "cycle_retryable_errors": 0,
+    "new_first_seen_rows": 13,
+    "new_immutable_response_snapshots": 4,
+    "local_capture_ledger": {
+      "sha256": "cf78123e3e69e3a04aa16b41f580cde515072165a118ca90e754757cf5b5ab92",
+      "bytes": 643525,
+      "last_write_time_utc": "2026-10-28T22:55:37.138701Z",
+      "stable_during_read": true,
+      "valid_json_lines": 691,
+      "invalid_json_lines": 0,
+      "unique_report_keys": 691,
+      "duplicate_report_keys": 0,
+      "pre_manifest_rows": 367,
+      "post_manifest_rows": 324,
+      "post_manifest_unique_stations": 65,
+      "post_manifest_target_station_ids": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ],
+      "post_manifest_raw_time_mismatches": 0,
+      "new_rows_matching_successful_response_hashes": 13,
+      "new_rows_captured_after_source_receipt": 13
+    },
+    "poll_event_ledger": {
+      "sha256": "ad8bfc3c242b787c14afac1bc33435091e9ae34b780d3c0e9dd946b8a36b8d4d",
+      "bytes": 85157,
+      "last_write_time_utc": "2026-10-28T22:55:37.118593Z",
+      "stable_during_read": true,
+      "valid_json_lines": 91,
+      "invalid_json_lines": 0,
+      "unique_event_ids": 91,
+      "http_status_counts": {
+        "200": 90,
+        "400": 1
+      },
+      "completed_cycles": 21,
+      "cycle_5977426_present": false
+    },
+    "collector_stdout": {
+      "sha256": "c154699bd02fa5c7c0ad037bca277bb923ed36b7be58bf436fb0ef1b90410e1e",
+      "bytes": 9871,
+      "last_write_time_utc": "2026-10-28T22:55:37.140710Z",
+      "stable_at_snapshot": true,
+      "latest_cycle_id": "5977427",
+      "latest_cycle_started_at_utc": "2026-10-28T22:55:03.890Z",
+      "latest_cycle_finished_at_utc": "2026-10-28T22:55:37.142Z",
+      "latest_cycle_request_count": 4,
+      "latest_cycle_retryable_errors": 0
+    },
+    "process_visible_to_audit_shell": false,
+    "cycle_id_gap_interpretation": "The owner collector computes cycle_id as int(utc_now().timestamp()) // args.interval_seconds with interval_seconds=300. The 5977425 cycle started just before a five-minute epoch boundary and 5977427 started just after the following boundary; their finish-to-start interval is 300.001 seconds. The absent numeric bucket 5977426 is therefore consistent with the observed schedule, not evidence of a missed scheduled poll.",
+    "interpretation_limit": "The output advanced through cycle 5977427, but PID 7632 was not visible; neither current process liveness nor termination is asserted, and the 24-hour session is incomplete."
+  },
   "interpretation_limits": [
     "The 367 pre-manifest records have earlier local capture times and successful-response hash references, but they are not attributable to the 24-hour manifest session without a separate smoke-run provenance binding.",
     "The manifest session has not completed its 24-hour duration. A successful recent output cycle does not make the 24-hour run complete.",
-    "PID 7632 was not visible to the audit shell; the output files advanced through cycle 5977423, so neither current process liveness nor termination is asserted.",
-    "The 10 pre-manifest raw coded time versus API obsTime mismatches are excluded from the manifest-session subset; all 291 post-manifest rows matched at the UTC day/hour/minute level in this snapshot.",
+    "PID 7632 was not visible to the audit shell; the output files advanced through cycle 5977427, so neither current process liveness nor termination is asserted.",
+    "The 10 pre-manifest raw coded time versus API obsTime mismatches are excluded from the manifest-session subset; all 324 post-manifest rows matched at the UTC day/hour/minute level in the latest snapshot.",
+    "The numeric cycle ID gap from 5977425 to 5977427 spans one epoch bucket; the recorded start cadence was five minutes and does not establish an additional missed poll.",
     "One AWC source receiptTime precedes obsTime. Local first capture remains a separate timestamp and is not replaced by source receipt time.",
     "The capture audit does not establish complete feature availability at every decision, restart/resume acceptance, or model and market value."
   ]

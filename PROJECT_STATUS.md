@@ -81,7 +81,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
-| Aviation neighbor METAR V1 | Owner branch `codex/aviation-neighbor-metar-v1-repo`; supplemental audit branch `codex/aviation-neighbor-metar-v1` | **ACTIVE DEVELOPMENT ONLY** — AWC-only history has 0/42,657 exact parent-key overlap. GHCNh confirms exact ICAO source IDs for 61/71 graph stations; eight annual files returned 404, one lacked target elements, and K1YT remains unmatched. A conservative archive-presence candidate is exact ICAO FM15/FM16, source 223, quality 1 (documented as USAF SWO / Good); every target has at least 4 qualifying neighbors represented for each element, but it is not yet owner-frozen and has no historical first-capture timing. Read-only capture output advanced through cycle 5977425 at 22:50:03Z; PID 7632 remains unverified and the 24-hour session is incomplete. The 678-row ledger has 367 pre-manifest and 311 post-manifest rows across 65 stations; the 10 raw-time/API-time mismatches remain confined to pre-manifest rows. Two earlier long polling gaps remain under owner audit. No candidate score or market evaluation. |
+| Aviation neighbor METAR V1 | Owner branch `codex/aviation-neighbor-metar-v1-repo`; supplemental audit branch `codex/aviation-neighbor-metar-v1` | **ACTIVE DEVELOPMENT ONLY** — AWC-only history has 0/42,657 exact parent-key overlap. GHCNh confirms exact ICAO source IDs for 61/71 graph stations; eight annual files returned 404, one lacked target elements, and K1YT remains unmatched. A conservative archive-presence candidate is exact ICAO FM15/FM16, source 223, quality 1 (documented as USAF SWO / Good); every target has at least 4 qualifying neighbors represented for each element, but it is not yet owner-frozen and has no historical first-capture timing. Read-only capture output advanced through cycle 5977427 at 22:55:37Z; PID 7632 remains unverified and the 24-hour session is incomplete. The 691-row ledger has 367 pre-manifest and 324 post-manifest rows across 65 stations; all eight targets appear, and all 324 post-manifest raw coded times match API `obsTime`. Six graph stations remain unrepresented and two earlier long polling gaps remain under owner audit. The skipped numeric ID 5977426 is consistent with the collector's five-minute epoch-bucket ID formula, not evidence of a missed scheduled poll. Public MADIS documentation does not establish historical first-availability; inspect only with already-authorized archive access. No candidate score or market evaluation. |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -113,13 +113,15 @@ repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
 The neighbor METAR owner branch must complete the 24-hour capture and its
 integrity/resume audit. The latest read-only follow-up showed output through
-cycle 5977425 at 22:50:03Z, but the recorded PID was not visible in this shell.
-Of 678 unique capture-ledger rows, 367 predate the 20:42:13Z session manifest;
-keep those smoke-run rows separate unless their provenance is bound. The 311
+cycle 5977427 at 22:55:37Z, but the recorded PID was not visible in this shell.
+Of 691 unique capture-ledger rows, 367 predate the 20:42:13Z session manifest;
+keep those smoke-run rows separate unless their provenance is bound. The 324
 post-manifest rows span 65 stations and all eight targets, but six graph
-stations are not yet represented, and two polling gaps exceed 20 minutes. Ten
-raw METAR time versus API `obsTime` mismatches occur only in the pre-manifest
-subset. See `aviation_neighbor_metar_v1/AWC_CAPTURE_LINEAGE_AUDIT_20261028.md`.
+stations are not yet represented, and two earlier polling gaps exceed 20
+minutes. The 10 raw METAR time versus API `obsTime` mismatches remain confined
+to the pre-manifest subset. The 5977425-to-5977427 ID gap is consistent with
+the collector's five-minute epoch buckets and a five-minute observed polling
+cadence. See `aviation_neighbor_metar_v1/AWC_CAPTURE_LINEAGE_AUDIT_20261028.md`.
 
 A supplemental GHCNh audit found 61/71 graph IDs with exact ICAO source
 identity, eight missing 2026 station files, one station file without target
@@ -129,9 +131,11 @@ freeze source/QC selection and resolve a permitted development-time availability
 rule before any feature score. Otherwise record `NO_SCORE`. AWC-only history
 overlaps none of the frozen development keys. Fresh confirmation still requires
 75 complete dates. MADIS documentation says a saved dataset can be retrieved
-from its first-ingest time, but the public viewer limits receipt-time filtering
-to real-time queries and its documented archive output has no receipt-time
-field. Historical first-availability remains unresolved pending direct sample
-verification.
+from its first-ingest time, but the v4.7 release notes describe receipt-time
+filtering as real-time only, the documented archive output has no receipt-time
+field, and archive access is by request for registered users. Historical
+first-availability remains unresolved; inspect a small sample only if the
+experiment owner already has authorized archive access. Otherwise retain
+`NO_SCORE` for retrospective development.
 The ASOS five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.

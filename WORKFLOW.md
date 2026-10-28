@@ -102,6 +102,10 @@ families and stations can require different frozen safety gates, but each gate
 and stopping rule must be declared *in advance*. Once scored, the original
 predeclaration cannot be edited. Material changes require a **new** experiment
 ID, not a rewritten historical registration.
+The local mock submitter conservatively caps requests by both the sealed
+submission budget and the declared search limit, but cannot count arbitrary
+development model fits performed outside this CLI; owners must log and obey
+their full visible-development search limit separately.
 
 **Protected inputs:** canonical native data, settlement/label mappings,
 accepted manifests, benchmark/evaluator code, and frozen evaluation folds are

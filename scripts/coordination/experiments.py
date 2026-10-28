@@ -484,6 +484,8 @@ def score(root: Path, experiment_id: str, candidate_path: Path) -> dict[str, Any
         if entry and entry["declaration_sha256"] != declaration_hash:
             raise ExperimentError("preregistration changed after first sealed score")
         request_count = int(entry["request_count"] if entry else 0)
+        if request_count >= declaration["search_limit"]:
+            raise ExperimentError("search/scoring attempt budget exhausted")
         if request_count >= declaration["sealed_submission_budget"]:
             raise ExperimentError("sealed submission budget exhausted")
         request_number = request_count + 1

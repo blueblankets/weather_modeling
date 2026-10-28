@@ -35,7 +35,9 @@ def commit_all(root: Path, message: str) -> str:
     return run(root, "rev-parse", "HEAD")
 
 
-def declaration(experiment_id: str, base: str, budget: int = 2) -> dict[str, object]:
+def declaration(
+    experiment_id: str, base: str, budget: int = 2, search_limit: int = 3
+) -> dict[str, object]:
     return {
         "experiment_id": experiment_id,
         "owner": "test-owner",
@@ -55,13 +57,15 @@ def declaration(experiment_id: str, base: str, budget: int = 2) -> dict[str, obj
         "baseline": "frozen-test-baseline",
         "safety_checks": ["causal availability"],
         "stop_conditions": ["budget exhausted"],
-        "search_limit": 3,
+        "search_limit": search_limit,
         "sealed_submission_budget": budget,
         "output_type": "weather_probabilities",
     }
 
 
-def make_repo(tmp_path: Path, budget: int = 2) -> tuple[Path, Path, str, dict[str, list[str]]]:
+def make_repo(
+    tmp_path: Path, budget: int = 2, search_limit: int = 3
+) -> tuple[Path, Path, str, dict[str, list[str]]]:
     root = tmp_path / "repo"
     root.mkdir()
     run(root, "init", "-b", "codex/experiment")
@@ -82,7 +86,10 @@ def make_repo(tmp_path: Path, budget: int = 2) -> tuple[Path, Path, str, dict[st
     base = commit_all(root, "base")
 
     exp_id = "exp-test-v1"
-    write_json(root / f"experiments/registry/{exp_id}.json", declaration(exp_id, base, budget))
+    write_json(
+        root / f"experiments/registry/{exp_id}.json",
+        declaration(exp_id, base, budget, search_limit),
+    )
     manifests = {}
     for kind in E.MANIFEST_KINDS:
         path = root / f"artifacts/{kind}.manifest.json"
@@ -138,6 +145,19 @@ def test_submit_records_bounded_aggregate_and_budget(tmp_path: Path) -> None:
     assert submission["git_status_clean"] is True
     assert submission["prediction_interface"] == "weather-probabilities"
     assert submission["eval_request_count"] == 2
+
+
+def test_search_limit_caps_scoring_even_with_larger_sealed_budget(tmp_path: Path) -> None:
+    root, candidate, exp_id, paths = make_repo(tmp_path, budget=5, search_limit=1)
+    E.activate_evaluator(root, "mock-v1")
+    E.score(root, exp_id, candidate)
+    second_candidate = Path(
+        E.prepare_candidate(root, exp_id, "weather-probabilities", "v1", paths)[
+            "candidate_manifest"
+        ]
+    )
+    with pytest.raises(E.ExperimentError, match="search/scoring attempt budget exhausted"):
+        E.score(root, exp_id, second_candidate)
 
 
 def test_dirty_submission_fails_closed(tmp_path: Path) -> None:

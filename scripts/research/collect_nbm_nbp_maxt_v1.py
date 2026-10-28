@@ -519,6 +519,17 @@ def collect(
                         if response.status != 200:
                             raise CollectionError(f"unexpected HEAD status {response.status}: {url}")
                         metadata = _metadata(response.headers, url)
+                    append_ledger(ledger_path, {
+                        "time": utc_iso(now()),
+                        "event_local_date": event_date,
+                        "status": "preflight",
+                        "url": url,
+                        "http_status": 200,
+                        "last_modified": utc_iso(metadata.last_modified),
+                        "etag": metadata.etag,
+                        "content_length": metadata.content_length,
+                        "availability_after_margin": utc_iso(metadata.last_modified + latency),
+                    })
                     _check_availability(metadata, grouped[event_date], latency)
                     fd, temp_name = tempfile.mkstemp(prefix=target_path.name + ".", suffix=".raw.partial", dir=raw_dir)
                     os.close(fd)

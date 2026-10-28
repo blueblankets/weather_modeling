@@ -203,6 +203,10 @@ def test_source_timing_and_get_identity_are_fail_closed(tmp_path):
     )
     assert result["failed"] == 1
     assert [method for _, method, _ in calls] == ["HEAD"]
+    ledger = (output_root / "ledger.jsonl").read_text(encoding="utf-8")
+    preflight = next(json.loads(line) for line in ledger.splitlines() if json.loads(line)["status"] == "preflight")
+    assert preflight["etag"] == '"fixture"'
+    assert preflight["content_length"] == len(body)
 
     config_path, keys_path, body, headers = fixture_inputs(tmp_path / "identity")
     changed = dict(headers, **{"ETag": '"changed"'})

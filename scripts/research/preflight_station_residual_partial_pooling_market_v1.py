@@ -141,6 +141,7 @@ def run(market_rows_path: Path) -> dict[str, Any]:
     quote_epochs_checked = 0
     market_counts = Counter()
     matched_counts = Counter()
+    matched_dates: dict[str, set[str]] = {station: set() for station in STATIONS}
     boundary_values: set[int] = set()
     rows_with_out_of_grid_boundaries = 0
     with gzip.open(market_rows_path, "rt", encoding="utf-8", newline="") as handle:
@@ -173,6 +174,7 @@ def run(market_rows_path: Path) -> dict[str, Any]:
             quote_epochs_checked += len(epochs)
             if key in forecast_keys:
                 matched_counts[row["station"]] += 1
+                matched_dates[row["station"]].add(row["event_local_date"])
 
     expected_population = benchmark["population"]
     if len(market_keys) != int(expected_population["decisions"]):
@@ -215,6 +217,9 @@ def run(market_rows_path: Path) -> dict[str, Any]:
         "quote_panel_rows_without_forecast": len(market_keys - forecast_keys),
         "forecast_keys_without_quote_panel": len(forecast_keys - market_keys),
         "quote_available_paired_station_dates": len(station_date_keys),
+        "quote_available_paired_key_sha256": key_digest(shared),
+        "quote_available_paired_decisions_by_station": {station: int(matched_counts[station]) for station in STATIONS},
+        "quote_available_paired_station_dates_by_station": {station: len(matched_dates[station]) for station in STATIONS},
         "by_station": by_station,
         "selected_quote_epochs_checked": quote_epochs_checked,
         "completion_delay_seconds_min": min(completion_delays),

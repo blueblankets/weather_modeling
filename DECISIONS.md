@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-10-28**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -20,6 +20,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
+| D013 | NBM v4.3 NBP daily-MaxT quantiles are not adopted as a probabilistic add-on to C1 for the registered exposed exact-05 scope. | Frozen screen failed 2026-10-28 | `nbm_qmd_maxt_distribution_v1/REPORT.md`: on 244/245 keys, equal-date CRPS worsened by 0.6017°F (95% interval +0.3746 to +0.8623°F), all station/fold differences were worse, and bracket RPS worsened by 0.06347 versus the market midpoint (95% interval +0.04757 to +0.08072; +0.002 limit). This is limited to the frozen stations, dates, 05:00 decisions, product version, and target mapping; it does not establish an NBM-wide result. |
 
 ## Reversal procedure
 

@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-28**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -80,6 +80,10 @@ in research reports and the archive.
 - Do not reuse the shifted weather-bracket formulas `1-S(c-1)`,
   `S(f-1)-S(c)`, and `S(f)`.
 - Do not adopt NBM globally or at KDEN from the exposed development result.
+- Do not promote the registered NBM v4.3 NBP direct-quantile distribution from
+  its exposed exact-05 screen; it failed both CRPS and market-RPS gates. Any
+  materially different product version, station/decision scope, or target needs
+  its own predeclared evaluation.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result

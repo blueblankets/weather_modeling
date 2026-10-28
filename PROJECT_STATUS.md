@@ -1,8 +1,9 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
-Integrated baseline: documentation authority and fixed-LST settlement-window repair
+Integrated baseline as of: **2026-09-11**
+Branch evidence reviewed through: **2026-10-28**
+Integrated revision: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
 work integrated into `main`.
@@ -71,9 +72,17 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- `codex/research-cycle-20261028` at `b7e79a7`:
+  the registered NBM v4.3 NBP daily-MaxT quantile distribution failed its
+  exposed exact-05 development screen. Candidate-minus-C1 equal-date CRPS was
+  +0.6017°F (95% interval +0.3746 to +0.8623°F), all eight station and all
+  four temporal-fold differences were worse, and candidate-minus-market RPS
+  was +0.06347 (95% interval +0.04757 to +0.08072) against a +0.002 limit.
+  This is a branch result, not an NBM-wide conclusion or promotion. See
+  `reports/research/nbm_qmd_maxt_distribution_v1/REPORT.md`.
 
-These conclusions are valid only for their frozen scopes. Neither branch is
-merged into `main` as of this status date.
+These conclusions are valid only for their frozen scopes. None of these branch
+results is merged into `main`.
 
 ## Active work
 
@@ -84,10 +93,11 @@ merged into `main` as of this status date.
 
 ## Completed isolated work awaiting audit or integration
 
-| Branch | Head | Decision state |
+| Branch | Evidence commit | Decision state |
 |---|---|---|
 | `codex/settlement-running-lower-bound-audit-v1` | `f6de1e2` | audited; integrate negative result |
 | `codex/residual-innovation-fresh-confirmation-v2` | `8b192fb` | audited; do not promote universal exact-05 residual |
+| `codex/research-cycle-20261028` | `b7e79a7` | audited screen rejected; no NBM v4.3 NBP distribution adoption |
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |

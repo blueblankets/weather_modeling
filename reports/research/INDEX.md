@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-09-11**
+As of: **2026-10-28**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `goes_lst_skin_air_gradient_v1/` | GOES-18 LST skin-air feature, fixed eight-station spring-2026 screen | STOP before fit: feature coverage 10.3% train / 13.7% test and only 2/8 stations clear the coverage gate; market-key coverage 97.89%; no score | branch `codex/goes-lst-skin-air-v1` |
 
 ## Index update rule
 
@@ -28,4 +29,3 @@ Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or
 `NEXT_ACTIONS.md`. Keep detailed methods, metrics, hashes, and limitations in
 the experiment directory. Never replace a negative report merely because a new
 experiment supersedes its decision.
-| goes_lst_skin_air_gradient_v1/ | GOES-18 LST minus airport ASOS air temperature; fixed C1+B spring-2026 held-out screen | Source feasibility passed; observation receipt time remains assumed and no candidate score exists | branch codex/goes-lst-skin-air-v1 |

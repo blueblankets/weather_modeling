@@ -3,7 +3,7 @@
 **Owner:** Cumulus
 **Experiment ID:** goes_lst_skin_air_gradient_v1
 **Branch:** codex/goes-lst-skin-air-v1
-**Status:** Source feasibility passed; predeclared, not yet scored.
+**Status:** STOP before fit; the preregistered feature-coverage gate failed; no candidate score exists.
 
 ## Research question
 
@@ -29,3 +29,9 @@ Define g = LST°F − T_air°F. On dates before 2026-05-01 only, standardize g u
 The primary held-out metric is candidate-minus-reference exact bracket RPS on the 12,276 matched market keys, with the frozen D011 inclusive bracket mapping, equal station weights, and mean within station-date. The primary improvement gate is a difference at or below −0.001 RPS with a 95% station-stratified event-date bootstrap interval whose upper endpoint is below zero. A market-beating interpretation additionally requires candidate-minus-normalized-midpoint RPS to have a 95% interval upper endpoint below zero. Weather-proxy CRPS versus C1+B on all test OOF keys is secondary. The success gates and one-pass limits are fixed in PREDECLARATION.md.
 
 No market prices or outcomes may be used to fit or select the coefficient. The test candidate output must be frozen before the held-out weather labels or market probability/outcome columns are opened. Beating normalized midpoints is an informational score result only; it is not a fill, fee, or profitability claim. The dates are exposed and require fresh confirmation before any promotion.
+
+## Preflight outcome
+
+The full source extraction preserved all 42,657 frozen reference keys, but the declared GOES-18 source did not meet its preregistered coverage floor. Training had 2,488 valid feature rows of 24,084 (10.33%); held-out had 2,544 of 18,573 (13.70%). Only KLAX and KPHX had at least 20 valid station-dates in each split (KLAX 57/46; KPHX 38/43 train/test). The required gate was at least 25% feature coverage in each split and at least six stations with 20 valid station-dates; both split checks failed.
+
+Four airports (KATL, KAUS, KBOS, KMSY) project outside the inspected GOES-18 LST-C CONUS image grid. KDEN and KSEA fall within the grid, but every selected scan at those stations failed the combined valid-range/DQF=0 test. The 97.89% exact market-key check passed using keys only; no price, market probability, or outcome columns were accessed. Since the coverage gate stopped the experiment, no coefficient was fit and no weather-proxy or bracket score was computed. See STOP_REPORT.md and PREFLIGHT.json for the frozen counts and detailed limits.

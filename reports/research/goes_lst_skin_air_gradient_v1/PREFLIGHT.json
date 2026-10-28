@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "feature_hash": true,
+    "frozen_split_counts": true,
+    "market_key_coverage": true,
+    "reference_count_and_unique_keys": true,
+    "test_feature_gate": false,
+    "train_feature_gate": false
+  },
+  "experiment_id": "goes_lst_skin_air_gradient_v1",
+  "feature_sha256": "5d8c35703a8b080f3ae55cf2c0fb48d16c6219c4a72239a78dc2a8c336452acc",
+  "market_key_coverage": 0.9789473684210527,
+  "market_rows_on_heldout_dates": 12540,
+  "market_scope": "key columns only; price, probability, and outcome columns not accessed",
+  "matched_market_keys": 12276,
+  "schema_version": 1,
+  "splits": {
+    "test": {
+      "coverage": 0.13697302535939268,
+      "dates": 59,
+      "rows": 18573,
+      "stations_with_at_least_20_valid_station_dates": 2,
+      "valid_rows": 2544,
+      "valid_station_dates_by_station": {
+        "KLAX": 46,
+        "KPHX": 43
+      }
+    },
+    "train": {
+      "coverage": 0.10330509882079389,
+      "dates": 82,
+      "rows": 24084,
+      "stations_with_at_least_20_valid_station_dates": 2,
+      "valid_rows": 2488,
+      "valid_station_dates_by_station": {
+        "KLAX": 57,
+        "KPHX": 38
+      }
+    }
+  },
+  "status": "STOP",
+  "unmatched_market_keys_by_station": {
+    "KLAX": 264
+  }
+}

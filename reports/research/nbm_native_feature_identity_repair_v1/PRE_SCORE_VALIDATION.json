@@ -1,0 +1,42 @@
+{
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "branch": "codex/nbm-native-feature-identity-repair-v1",
+  "checks": {
+    "load_forecasts": true,
+    "load_targets": true,
+    "rebound_manifest_matches_prevalidated_sha256": true,
+    "retained_forecast_bytes_match_source_recheck": true,
+    "validate_input_lineage": true,
+    "validate_source_recheck_manifest": true,
+    "verify_policy": true
+  },
+  "code_commit_before_score": "32ac07a",
+  "experiment_id": "nbm_native_feature_v1",
+  "forecast_file_count": 2,
+  "market_data_used": false,
+  "repair_id": "nbm_native_feature_identity_repair_v1",
+  "rows": {
+    "forecast": 25929,
+    "schedule": 360,
+    "targets": 360
+  },
+  "schema_version": 1,
+  "scoring_functions_called": false,
+  "scoring_started": false,
+  "sha256": {
+    "comparator_jsonl": "4f004536ab5e3d9b8b7ecfd6ab5bc181b0391d1aba4cd4c15622826935fb819d",
+    "design": "01eb6b294205d95098331bcc4cd3c3f9d63f7310cfea77bfeac4fba580973af4",
+    "evaluator": "4e31be1d43491ed2843cadeae8252373a0ef2d12ec702e673bccc42fbb44f55b",
+    "lcd_targets": "1e9ac60b9e13d3b4742a75b7ccb37c56365484da322b12922511e7afb42d1cf4",
+    "nbm_forecast_jsonl": "a93c85337f525c8b43ca5836006deeac0eb3510a24d35953ef3a9dcbd686a001",
+    "policy": "84882a46c356303a68c79de9b78acb0ca736d36c3342e981cf491ae2f90cb9f7",
+    "rebound_manifest": "18295cd30758bc265f2ea0386bf787294abe2242feec64d93bd3d51ba4e0858c",
+    "source_recheck_manifest": "9f8595c01467aa350137a0971c6c7b841afa258d295f976224df9f1d9ae4d897"
+  },
+  "status": "PASS_PRE_SCORE_VALIDATION",
+  "tests": {
+    "command": "python -m pytest tests/test_rebind_nbm_source_recheck_manifest.py tests/test_evaluate_nbm_native_feature.py -q -p no:cacheprovider",
+    "passed": 18
+  },
+  "validated_at_utc": "2026-10-28T20:12:20.044405+00:00"
+}

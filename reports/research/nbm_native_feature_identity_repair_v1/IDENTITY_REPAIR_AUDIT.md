@@ -218,3 +218,10 @@ Do not run that scoring command if any retained forecast hash, target hash,
 config hash, evaluator hash, or regenerated rebound-manifest proof differs from
 the values above. Do not recollect or substitute another NBM/comparator/LCD
 source to make the run pass.
+
+
+## Pre-score revalidation on 2026-10-28
+
+The identity repair and focused tests are committed and pushed at `32ac07a` on `codex/nbm-native-feature-identity-repair-v1`, based on the synchronized `main` commit `392209f`. The rebound manifest was regenerated from the retained inputs and matched its prevalidated SHA-256 exactly. The two focused test files pass (18 tests). All five non-scoring evaluator checks passed on 360 schedule rows, 25,929 forecast rows, and 360 LCD targets. No assembly, model fitting, scoring, or market-data read occurred during pre-score validation. The machine-readable record is `PRE_SCORE_VALIDATION.json`.
+
+The only authorized next evaluation is the one frozen NBM v4.1 rolling-Ridge score. The config, evaluator, source records, labels, dates, gates, and search count remain unchanged.

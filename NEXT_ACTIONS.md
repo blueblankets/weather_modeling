@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-28**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -11,6 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 2 | Aviation neighbor METAR V1 | `codex/aviation-neighbor-metar-v1-repo` in repo-local `.worktrees/` | complete the 24-hour live run and integrity/resume audit; build an exact-key feature sidecar; score only under the frozen all-station gate; continue prospective collection for 75-date confirmation if development passes |
 
 ## Authorized controlled model experiment
 
@@ -71,6 +72,14 @@ in research reports and the archive.
 9. **Compare frozen weather distributions with Kalshi.**
    Begin only after the weather model, settlement operator, and evaluation dates
    are frozen. Use executable prices and preserve a prospective holdout.
+
+## Aviation neighbor METAR V1 queue
+
+1. Allow the bounded 24-hour capture to finish. Audit source hashes, station coverage, response limits, duplicate handling, restart/resume, and measured storage; keep the ignored raw data local.
+2. Build the three predeclared neighbor features against the frozen station graph. Require exact row-key parity with C1+B, preserve missingness, and impute only inside training folds.
+3. Run the all-eight-station development gate on the same keys and folds as C1+B. Report station-level results and confidence intervals. Do not add market data to weather fitting or scoring.
+4. If the candidate passes development, keep prospective collection active for 75 complete dates within the frozen 90-day confirmation window. Retrospective NCEI or AWC records without audited first-availability lineage cannot substitute for this confirmation.
+5. Compare with executable Kalshi prices only after the weather candidate and confirmation set are frozen.
 
 ## Do not start or repeat
 

@@ -1,0 +1,2 @@
+# Preserve the frozen predeclaration bytes bound by STATION_GRAPH_MANIFEST.json.
+PREDECLARATION.md -text whitespace=-blank-at-eol

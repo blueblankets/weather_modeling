@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-10-28**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -81,6 +81,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
+| Aviation neighbor METAR V1 | `codex/aviation-neighbor-metar-v1-repo` in repo-local `.worktrees/` | **ACTIVE DEVELOPMENT ONLY** — public-source feasibility passed; frozen graph and 24-hour prospective capture underway; no model score or market evaluation |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -110,5 +111,7 @@ merged into `main` as of this status date.
 Recover the 32 source records needed for the complete Innovation V2 ledger,
 repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
+The neighbor METAR branch must finish its live-capture and source-integrity gates
+before any feature scoring; its fresh confirmation requires 75 complete dates.
 The ASOS five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.

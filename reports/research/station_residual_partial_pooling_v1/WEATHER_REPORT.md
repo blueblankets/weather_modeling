@@ -1,6 +1,6 @@
 # Station Residual Partial Pooling v1 — Weather Score
 
-- **Status:** weather score locked; Kalshi market comparison not yet evaluated
+- **Status:** weather score locked; final paired market comparison is in `REPORT.md`
 - **Experiment:** `station_residual_partial_pooling_v1`
 - **Branch:** `codex/station-residual-partial-pooling-v1`
 - **Forecast lock:** commit `1b38f2c`

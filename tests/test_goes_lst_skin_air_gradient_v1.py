@@ -1,4 +1,5 @@
 import datetime as dt
+import hashlib
 import io
 import tempfile
 import unittest
@@ -22,6 +23,19 @@ def workspace_temp():
 
 
 class GoesStudyTests(unittest.TestCase):
+    def test_panel_root_resolution_requires_frozen_manifest_hash(self):
+        with workspace_temp() as directory:
+            repo = Path(directory)
+            nested = repo / ".worktrees" / "study"
+            nested.mkdir(parents=True)
+            panel = repo / "data/processed/full_history_causal_training_panel_v1"
+            panel.mkdir(parents=True)
+            manifest = panel / "PANEL_MANIFEST.json"
+            manifest.write_bytes(b"frozen panel identity")
+            expected = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            with patch.object(goes, "ROOT", nested), patch.object(goes, "PANEL_SHA", expected):
+                self.assertEqual(goes.locate_panel_root(), panel)
+
     def test_prediction_projection_never_indexes_test_label(self):
         header = ["station", "event_local_date", "decision_time_utc",
                   "candidate_location_f", "candidate_scale_f", "label_max_temp_f"]

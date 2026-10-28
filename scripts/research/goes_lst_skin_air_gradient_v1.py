@@ -521,6 +521,16 @@ def lst_values(path: Path, pixels: dict[str, dict[str, Any]]) -> dict[str, dict[
         return out
 
 
+def locate_panel_root() -> Path:
+    panel_rel = Path("data/processed/full_history_causal_training_panel_v1")
+    for parent in (ROOT, *ROOT.parents):
+        candidate = parent / panel_rel
+        manifest = candidate / "PANEL_MANIFEST.json"
+        if manifest.is_file() and digest(manifest) == PANEL_SHA:
+            return candidate
+    raise StudyError("frozen Stage-1 panel manifest not found on repository parent chain")
+
+
 def extract_features(catalog_path: Path, store: Path, output: Path) -> None:
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     if catalog.get("experiment_id") != EXP:
@@ -529,10 +539,7 @@ def extract_features(catalog_path: Path, store: Path, output: Path) -> None:
     station_path = ROOT / STATION_REL
     if digest(bconfig_path) != BCONFIG_SHA or digest(station_path) != STATION_SHA:
         raise StudyError("frozen model or station config changed")
-    bconfig = json.loads(bconfig_path.read_text(encoding="utf-8"))
-    panel_root = Path(bconfig["stage1_panel_root"])
-    if digest(panel_root / "PANEL_MANIFEST.json") != PANEL_SHA:
-        raise StudyError("Stage-1 panel manifest hash mismatch")
+    panel_root = locate_panel_root()
     all_stations = json.loads(station_path.read_text(encoding="utf-8"))["stations"]
     reference_rows = read_reference()
     target_stations = sorted({row["station"] for row in reference_rows})

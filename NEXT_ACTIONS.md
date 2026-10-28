@@ -50,10 +50,15 @@ in research reports and the archive.
    corrected current-run residual feature. The narrow retrospective gate reversal
    on exposed dates is not promotion evidence.
 
-5. **Resolve the ASOS five-minute operator limitation.**
-   Bind the one-minute Page-2, running five-minute climate-extremum, final CLI,
-   and payout revision semantics before certifying any hard lower bound or exact
-   settlement label.
+5. **Resolve station-specific ASOS reconstruction and payout revisions.**
+   General NWS guidance now defines the daily CLI high as the maximum of
+   minute-updated rolling five-minute averages over 00:00–23:59 LST. Compare
+   Page-2 inputs and a reproducible rolling-average reconstruction with DSM/CLI
+   versions for each settlement station; audit QC and post-settlement revision
+   handling against captured payouts. Page-2 archive presence alone does not
+   prove first availability. Do not certify a hard lower bound or exact label
+   before those station-specific checks pass. See
+   `reports/research/asos_daily_high_operator_audit_v1/REPORT.md`.
 
 6. **Complete the selected additional-forecast tranche.**
    Preserve official source identities and gaps. Add new model families to the

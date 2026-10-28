@@ -32,7 +32,7 @@ weather-feature fitting unless a separately declared market model is being built
 | 0. Source inventory | Identify exact products, versions, coverage, licenses, and availability semantics | Existing core families inventoried; additional LAV/MOS work active |
 | 1. Immutable bronze | Capture exact source bytes/byte ranges and identities with explicit gaps | Core evidence substantially recovered; source-specific gaps remain explicit |
 | 2. Point-in-time adapter | Normalize forecasts while preserving cycle, valid time, availability, source, and output identity | V6 full history complete for 2018-07 through 2026-06 |
-| 3. Settlement contract | Define station-specific settlement source, climate day, operator, rounding, QC, and revision semantics | Fixed-LST day membership accepted; measurement-operator and revision gaps remain |
+| 3. Settlement contract | Define station-specific settlement source, climate day, operator, rounding, QC, and revision semantics | Fixed-LST membership and general ASOS operator documented; station-specific Page-2/DSM/CLI parity, QC, and payout-revision gaps remain |
 | 4. Causal intraday panel | Join only information available at each decision and aggregate over the correct settlement window | Corrected eight-station V5 panels validated; use the versioned corrected index |
 | 5. Weather comparator | Fit/calibrate a compact weather-only distribution under walk-forward isolation | V5 is retrospective comparator only |
 | 6. Incremental information | Test forecast diversity, ensemble shape, residual evolution, spatial context, and station-aware effects | NBM global gate failed; exact-05 residual not promoted; additional sources active |
@@ -95,6 +95,14 @@ exclusive end, and a fixed 24-hour duration. Decision clocks remain civil local
 time. Apply the versioned fixed-offset rules in
 `configs/intraday_settlement_window_rules_v1.json`; do not apply civil-time DST
 offsets to settlement membership or fixed-LST offsets to the decision schedule.
+
+For ASOS-based CLI daily highs, NWS guidance describes a maximum over rolling
+five-minute-average temperatures updated once each minute, for the 00:00–23:59
+LST climate day. Raw one-minute archive values, rounded five-minute METAR
+temperatures, and the midnight-LST `4s` remark are not exact substitutes for
+the later DSM/CLI high. Bind station-specific archive reconstruction, QC, and
+revision behavior before using an observation-derived value as an exact label
+or hard probability bound.
 
 An observation-derived value may be a soft feature under an empirically useful
 definition. It may be a hard probability constraint only when it is proven to

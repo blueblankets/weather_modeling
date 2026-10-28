@@ -24,7 +24,7 @@ yet.
 | Raw/native forecasts | GFS, GEFS, HRRR, HRRR supplemental, RAP, and NBM evidence exist at differing coverage levels. Gaps remain explicit. |
 | Canonical forecast adapter | V6 completed and independently verified 96 months from 2018-07 through 2026-06. Reuse it; do not regenerate it for ordinary feature work. |
 | Local cloud mirror | 201,745 canonical non-script objects; 13,686,309,628 bytes (12.75 GiB). |
-| Observations and labels | Settlement-day membership is fixed Local Standard Time. ACIS remains a proxy; exact measurement-operator and revision semantics remain unresolved. |
+| Observations and labels | Settlement-day membership is fixed Local Standard Time. NWS documentation defines the general ASOS daily-high operator as the maximum minute-updated rolling five-minute average. ACIS remains a proxy; station-specific archive parity, CLI QC/revision, and exact Kalshi payout semantics remain unresolved. |
 | Intraday panel | Corrected eight-station V5 panels use fixed-LST valid-time membership and retain 57 civil-local decisions per day from 05:00 through 19:00. |
 | Operational cadence | Intended live inference is event-driven after an accepted observation, newly available forecast run, or other material input update. This is not implemented as the canonical training/evaluation surface yet. |
 | Weather comparator | V5 operator-residual plus conditional-width work is the current retrospective comparator, not a production model. |
@@ -139,5 +139,9 @@ field, and archive access is by request for registered users. Historical
 first-availability remains unresolved; inspect a small sample only if the
 experiment owner already has authorized archive access. Otherwise retain
 `NO_SCORE` for retrospective development.
-The ASOS five-minute operator limitation remains a separate settlement gate. See
+NWS documentation now establishes the general ASOS daily-high operator, but
+does not make raw one-minute records, rounded five-minute METARs, or midnight
+`4s` remarks exact substitutes for the CLI high. Station-specific reconstruction,
+QC/revision, and payout binding remain open; see
+`reports/research/asos_daily_high_operator_audit_v1/REPORT.md` and
 `NEXT_ACTIONS.md`.

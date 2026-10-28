@@ -1,0 +1,43 @@
+{
+  "experiment_id": "goes19_east_lstc_coverage_v1",
+  "owner": "Researcher 3",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "branch": "codex/goes19-east-lstc-coverage-v1",
+  "hypothesis": "GOES-19 East-view ABI LST-C can add valid station-level skin-air observations on the frozen C1+B decision grid where GOES-18 West-view LST-C failed geographic or retrieval coverage, because the target airports are viewed from a substantially different longitude.",
+  "candidate_family": "Coverage-only feasibility screen of GOES-19 ABI-L2-LSTC Mode 6 CONUS nearest-pixel LST minus accepted nearby Stage-1 ASOS 2-m temperature. No fitted correction, candidate probabilities, or score.",
+  "new_information": "Hourly clear-sky land-surface skin temperature from the East-view satellite, paired with causally eligible airport air temperature, may reveal local surface heating state that the frozen C1+B model does not contain and may restore source coverage for eastern and central stations.",
+  "allowed_datasets": [
+    "Frozen C1+B predictions: reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz; SHA-256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c; key columns and candidate center/scale identity only",
+    "Frozen B manifest: reports/research/full_history_feature_mechanisms_v1/scored/B/manifest.json; SHA-256 b651294a6e1419d5ab540318df4844b778a8b08d30d9e3d0c32178ddcf9fd292",
+    "Frozen B folds: reports/research/full_history_feature_mechanisms_v1/scored/B/folds.json; SHA-256 d94869495c355d1e736d022aead51bb009be9d7df72e0e030e06c87779a69211",
+    "Canonical Stage-1 panel manifest: data/processed/full_history_causal_training_panel_v1/PANEL_MANIFEST.json; SHA-256 3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325; read only station observations and availability fields",
+    "Station coordinate catalog: configs/geographic_rich_native_transfer_v1.json; SHA-256 3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c",
+    "Public NOAA GOES-19 ABI-L2-LSTC Mode 6 CONUS NetCDF objects from bucket noaa-goes19; exact object keys, ETags, sizes, LastModified values, and hashes to be recorded in the frozen source catalog"
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": false,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "For each fixed decision key, select the latest GOES-19 LST-C scan with scan-end <= decision, currently observed S3 LastModified <= decision, and scan age 0-90 minutes. Require airport coordinate inside the product grid, computed satellite zenith <=70 degrees, raw LST within that exact file's valid_range and not fill, and DQF=0. Pair with the nearest accepted Stage-1 temperature_2m observation within +/-10 minutes of scan end; observation and declared assumed availability must be <= decision. Historical Stage-1 ASOS availability is assumed +15 minutes and uncertified. Current S3 LastModified is not a historical version ledger. GOES-19 LST is currently listed by NOAA as provisional. These are explicit retrospective assumptions; this screen cannot establish receipt-time-certified causal availability.",
+  "training_interval": "Frozen C1+B key population dated 2026-02-03 through 2026-06-29. Split remains fixed: event dates before 2026-05-01 for the 24,084-row training coverage partition and 2026-05-01 through 2026-06-29 for the 18,573-row held-out coverage partition. No labels are read or fit.",
+  "development_folds": [
+    "Exact frozen C1+B decision keys and original 28-fold OOF release; 42,657 unique station/date/decision keys over 8 stations and 141 dates. Only source coverage is materialized."
+  ],
+  "primary_metric": "Source feasibility only: valid GOES-19-plus-ASOS feature rows / all frozen keys in each split, plus the count of stations with at least 20 valid station-dates in each split. Pass requires >=25% valid rows in both splits and >=20 valid station-dates in at least 6 of 8 stations in each split.",
+  "baseline": "Coverage comparison is against the frozen GOES-18 source-stop report (experiment goes_lst_skin_air_gradient_v1, report commit 95697f5): 10.33% train and 13.70% test row coverage; only KLAX and KPHX reached 20 valid station-dates. This is a source-coverage comparison, not model performance.",
+  "safety_checks": [
+    "Verify all 42,657 unique keys match the frozen B prediction key set exactly; never alter the row population based on source availability.",
+    "Report coverage by split, station, and station-date; preserve missing rows and a reason code.",
+    "Bind NOAA product, platform, mode, object keys, object sizes, ETags, SHA-256, NetCDF parser version, grid projection, and exact quality metadata.",
+    "Check raw fill/range and DQF using each GOES-19 file metadata; report PQI and computed satellite viewing zenith.",
+    "Do not read weather labels, market prices, payouts, contract outcomes, or settlement result columns."
+  ],
+  "stop_conditions": [
+    "Stop before any model fit or score if product identity, frozen input hashes, row/key parity, object integrity, source timing, or parser checks fail.",
+    "Reject coverage feasibility if either split is below 25% valid rows or fewer than 6 of 8 stations have at least 20 valid station-dates in either split.",
+    "No model performance conclusion is permitted in this experiment. A passing screen requires a separate predeclared candidate study and a source-availability plan.",
+    "Do not change platform, source family, view-angle gate, age gate, split, or coverage thresholds after seeing coverage."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 0,
+  "output_type": "source_coverage"
+}

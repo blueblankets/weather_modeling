@@ -56,3 +56,4 @@ Thumbs.db
 data/intraday_weather_model_backfill/
 data/market_making/mm_sim_huge/
 data/market_candles/
+data/local/goes19_east_lstc_coverage_v1/

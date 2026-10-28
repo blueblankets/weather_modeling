@@ -79,7 +79,7 @@ in research reports and the archive.
 - Do not use the legacy Open-Meteo rolling ridge as a causal benchmark.
 - Do not reuse the shifted weather-bracket formulas `1-S(c-1)`,
   `S(f-1)-S(c)`, and `S(f)`.
-- Do not adopt NBM globally or at KDEN from the exposed development result.
+- Do not repeat the global NBM v4.1 screen on exposed dates or adopt a KDEN override from its one-station gain; the source-lineage and two-station gates failed.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result

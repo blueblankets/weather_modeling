@@ -91,6 +91,7 @@ merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
+| `codex/nbm-native-feature-identity-repair-v1` | `71f1f42` | NBM v4.1 rolling-Ridge screen rejected globally; only KDEN improved and source-lineage gate failed; no market test |
 
 ## Important limitations
 

@@ -277,3 +277,32 @@ receipt at 12:28:50.399 LST preceded the interval start by about 70 seconds.
 This is source-content and receipt evidence only, not first-public-availability
 proof or a forecast-skill result. No labels, market prices, or scores were
 read.
+
+## Capture refresh through 19:11Z
+
+After the `17:33:51.808Z` poll, the collector recorded no poll until
+`19:11:07.693Z`, a 97-minute 16-second gap. That poll listed 38 current-day
+keys and recovered three issues. Their first local GET receipts are preserved
+at the actual times: issue `17:46Z` at `19:11:08.366Z`, issue `18:16Z` at
+`19:11:09.388Z`, and issue `18:46Z` at `19:11:10.273Z`. No archive timestamp or
+issue time is used to backdate those receipts. The collector's full parser/hash
+audit then passed all 38 objects / 118,778,460 bytes, with zero missed as-of
+keys, zero finalized UTC dates, and 91 ledger entries (tail SHA-256
+`b1d615b7d01553608b28b1d2d757991cc75aaafe655d20f478e8af1659f61644`).
+
+The refreshed snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T191110Z.jsonl`
+verified all 38 raw-object hashes and emitted 912 rows: 114 per station and
+304 per fixed-LST date for October 29–31. All rows have local receipts and
+unambiguous dates; none ends at local-standard midnight or spans dates.
+Snapshot SHA-256:
+`db216ac1bcc74b9c8a3a0a91030346264087a46ed383cf483cbdc78b6bab3135`.
+
+Across 37 adjacent issue transitions, 776 comparable station-band values were
+checked; 21 changed across five transitions. In the latest transition
+(`18:16Z` to `18:46Z`), 8 of 16 comparable values changed. For KATL, the newest
+band-1 interval is 14:00–19:00 LST (five hours); its `19:11:10.273Z` local GET
+receipt was about 11 minutes 10 seconds after the interval began. These remain
+source-content and receipt-timing observations only. The poll gap is a capture
+gap, not proof of source unavailability or original publication time. No
+labels, market prices, or forecast/trading scores were read.

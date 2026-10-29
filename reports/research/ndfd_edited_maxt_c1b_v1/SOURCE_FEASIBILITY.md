@@ -516,3 +516,21 @@ the local receipt preceded its 12:30 interval start by about 70 seconds.
 See `INTERVAL_ALIGNMENT_AUDIT.md` for the output hash and row-level semantics.
 These observations do not clear the event-rule/outcome binding gate and are
 not forecast or market scores.
+
+### NDFD capture refresh — 2026-10-29 19:11Z
+
+The poll at `19:11:07.693Z` followed the prior poll at `17:33:51.808Z` with no
+intervening poll entries, a 97-minute 16-second gap. It listed 38 keys and
+recovered three issues issued at 17:46Z, 18:16Z, and 18:46Z. Each first local
+GET receipt is recorded at 19:11:08–19:11:10Z; no availability is backdated.
+The full parser/hash audit passed for 38 objects / 118,778,460 bytes and 91
+ledger entries, with zero missed as-of keys and zero finalized UTC dates.
+
+The 19:11:10Z alignment snapshot reverified the 38 raw hashes and maps 912
+station-band rows across October 29–31. Twenty-one of 776 comparable values
+changed across five adjacent transitions; the latest issue transition changed
+8 of 16 comparable cells. KATL's latest same-day MaxT interval is 14:00–19:00
+LST, and its local GET receipt came about 11 minutes after interval start.
+Details and the snapshot hash are in `INTERVAL_ALIGNMENT_AUDIT.md`. This does
+not establish first-public-availability or forecast skill, and it clears none
+of the settlement/source binding gates.

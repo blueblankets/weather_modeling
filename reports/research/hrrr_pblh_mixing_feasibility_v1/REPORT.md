@@ -49,7 +49,14 @@ and ends one byte before the next field. All four returned HTTP 206; ranges were
 was observed. The 11,759,902 sampled GRIB bytes are under the ignored
 `data/external/hrrr_pblh_mixing_feasibility_v1/raw/` directory. The
 hash-bound details and exact URLs/ranges are in `SAMPLE_MANIFEST.json` (SHA-256
-`ea28ca30414936adbcc1680a0b351c12c2a3e0d7ea837007717b30d23ba18caf`).
+`abbfd9adb68d2037c077534434a3ae8d16a909ffc0b7ecf453c55a40281c8b45`).
+
+The original manifest URLs incorrectly repeated the date in each filename.
+After correcting them to NOAA's archived `hrrr.t03z...` naming, all four
+index-file SHA-256 values, HPBL offsets, and next-message boundaries matched
+the manifest. Re-fetching each byte range returned HTTP 206 and reproduced the
+saved raw-file hash. HEAD lengths were 114,821,868; 140,704,247; 142,332,866;
+and 142,703,129 bytes, respectively. No raw sample content changed.
 
 | Sample | Cycle / lead | Decoded field | Grid values | KDEN nearest HPBL |
 |---|---|---|---:|---:|

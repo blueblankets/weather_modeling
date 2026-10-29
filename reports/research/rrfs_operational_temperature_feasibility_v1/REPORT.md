@@ -34,9 +34,11 @@ The current controlling notice is NWS Service Change Notice 26-48, updated
 real-time parallel feed has been available since 2026-08-12 at
 https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/. Its post-
 implementation location is /rrfs/prod/. Therefore the feed sampled here is
-**pre-implementation parallel data**, not operational output. Recheck the date
-and exact production path at transition; implementation can move for a
-Critical Weather Day or significant weather.
+**pre-implementation parallel data**, not operational output. The date is a
+scheduled target: if a Critical Weather Day, Enhanced Caution Event, or
+significant weather is occurring or anticipated, NWS says implementation moves
+to 1200 UTC on the next weekday with neither a CWD nor significant weather.
+Recheck the actual date and exact production path at transition.
 
 The notice specifies hourly 3-km deterministic RRFS forecasts, with the
 longer 84-hour runs at 00/06/12/18 UTC. Its deterministic 2-D CONUS filename
@@ -53,6 +55,9 @@ Primary documentation:
 
 - NWS SCN 26-48, updated October 15, 2026:
   https://www.weather.gov/media/notification/pdf_2026/scn26-048_Updated_RRFS_and_REFS_Implementation.aaf.pdf
+  The current text version records the Nov 3 target, the 12Z next-eligible-weekday
+  contingency, and the `/rrfs/prod/` post-implementation root:
+  https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=WSH&product=PNS&site=EWX&version=1
 - NCEP/EMC RRFS product inventory (preliminary):
   https://www.nco.ncep.noaa.gov/pmb/products/rrfs/
 - NOAA Technical Memorandum OAR GSL-76:

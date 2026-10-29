@@ -26,6 +26,10 @@ grib = [
   "eccodes",
   "xarray",
 ]
+ndfd = [
+  "pyproj",
+  "rasterio",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-10-29**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -80,6 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source identity and eight-station GRIB decode pass; source-only 75-event-local-date capture is being instrumented; no predictive or market score |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -112,3 +113,13 @@ repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
 The ASOS five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.
+
+## New source feasibility result
+
+On `codex/ndfd-edited-maxt-c1b-v1`, one public NDFD `YGUZ98_KWBN_` MaxT GRIB
+object decoded successfully on the frozen C1+B station points. The source is
+feasible for prospective, receipt-timestamped capture as a candidate additive
+feature. Archive `LastModified` does not establish first availability, daytime
+MaxT is not equated with the fixed-LST settlement maximum, and no weather or
+Kalshi performance result follows from this source check. See
+`reports/research/ndfd_edited_maxt_c1b_v1/`.

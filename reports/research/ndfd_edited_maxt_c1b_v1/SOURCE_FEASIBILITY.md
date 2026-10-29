@@ -1,0 +1,98 @@
+# NDFD Edited Maximum Temperature Source Feasibility
+
+Status: **SOURCE FEASIBILITY PASS; PREDICTIVE VALUE NOT TESTED**  
+Experiment: `ndfd_edited_maxt_c1b_v1`  
+Scope: frozen eight-station C1+B target set; source inspection and one live
+archive-object decode; no labels, market data, or model scores.
+
+## Research question
+
+Can the NWS National Digital Forecast Database (NDFD) forecaster-edited daytime
+maximum-temperature grids provide a station-scale, causally captured input for
+a later fixed-LST settlement-aligned forecast experiment?
+
+**Finding:** yes for source and parser feasibility. The sample contains an
+operational MaxT GRIB grid and valid values at all eight frozen target points.
+It is only a candidate additive feature. The available archive does not prove
+when a particular revision first became available, and daytime MaxT is not
+assumed to equal the settlement-day climate maximum. No forecast accuracy or
+Kalshi edge has been measured.
+
+## Source identity
+
+The source is the public `noaa-ndfd-pds` S3 bucket, `us-east-1`, under
+`wmo/maxt/YYYY/MM/DD/`; the selected product key prefix is `YGUZ98_KWBN_`.
+NCEI describes NDFD as WFO forecasts and NCEP gridded model data enhanced by
+WFO staff, and identifies the AWS archive as available from April 16, 2020 to
+present. The AWS registry describes a seamless WFO/NCEP forecast mosaic, notes
+that the WMO copy is organized by WMO element, and says updates can occur as
+often as every half hour. An NCEI archive record independently identifies a
+`YGUZ98_KWBN` object as Daytime Maximum Temperature.
+
+- [NCEI NDFD source and archive description](https://www.ncei.noaa.gov/products/weather-climate-models/national-digital-forecast-database)
+- [NOAA NDFD AWS Open Data Registry](https://registry.opendata.aws/noaa-ndfd/)
+- [NCEI example archive record for YGUZ98_KWBN](https://www.ncei.noaa.gov/thredds/catalog/model-ndfd-file_kwbn-old/201812/20181230/catalog.html?dataset=NDFD_kwbn-old%2F201812%2F20181230%2FYGUZ98_KWBN_201812301117)
+- [Sample public S3 object](https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/wmo/maxt/2026/10/28/YGUZ98_KWBN_202610282346)
+
+## Observed object and decode
+
+The public listing for `wmo/maxt/2026/10/28/` contained 226 MaxT objects; 48
+matched the selected `YGUZ98_KWBN_` key prefix and occupied 154,850,415 bytes.
+This is one observed day, not a guaranteed daily rate. A 75-day projection at
+that observed volume is 11,613,781,125 bytes (about 10.8 GiB); the collection
+uses a 20,000,000,000-byte hard cap.
+
+One `YGUZ98_KWBN_202610282346` object was retrieved as a feasibility sample:
+
+| Evidence | Value |
+|---|---|
+| Object size | 3,130,551 bytes |
+| SHA-256 | `aef155b18c8299eb3149f6f6efb08f2063c7a26a33183437239b640e92ab80bb` |
+| WMO header | `YGUZ98 KWBN 282346` |
+| Key issue time | 2026-10-28 23:46 UTC; agrees with WMO day/hour/minute |
+| GRIB forecast reference time | 2026-10-29 00:00 UTC |
+| Decoded MaxT bands | 3, with valid times on Oct 30, Oct 31, and Nov 1 UTC |
+| Grid | 2145 × 1377 Lambert conformal CONUS grid |
+| Frozen target points | All 8 mapped to valid MaxT values |
+| Nearest cell-center distance | 0.37–1.40 km across the eight stations |
+
+The source key and WMO issue time identify a forecast revision, not its first
+availability. The sample was fetched after its archival timestamp. It is not
+point-in-time evidence for any past decision.
+
+## Causality and target alignment
+
+The collector will use its own successful S3 GET response-receipt timestamp as
+the earliest locally observed availability time. S3 `LastModified` is kept as
+archive metadata only. Historical NCEI or S3 objects can help characterize
+forecast content, but their archive timestamps do not establish a real-time
+first-availability cutoff.
+
+NDFD MaxT is a daytime maximum forecast element. Its forecast valid-time and
+interval metadata must be mapped to the frozen event-local fixed-LST settlement
+day before using a value. The GRIB raw bytes are retained so the interval can be
+re-audited; the collection does not reinterpret a MaxT band as the observed
+settlement label or as a hard lower bound. NOAA describes the product family as
+forecasts from WFOs and NCEP, with WFO enhancement; the exact editing operation
+and timing for an individual value are not exposed by this sample decode.
+
+## Decision
+
+Proceed with **source-only prospective capture** for the frozen C1+B station
+set. Do not score forecasts or compare with Kalshi prices in this task. A later
+experiment must be preregistered after the 75-date capture and the task #12
+station settlement-source/payout binding are ready. That experiment must freeze
+the valid-period-to-event-date mapping, local-receipt as-of rule, row eligibility,
+weather baseline, market prices, and evaluation holdout before scoring.
+
+## Limitations
+
+- One sampled issue is source feasibility, not a seasonal or station-general
+  performance result.
+- The sample was obtained from the archive, not captured at first availability.
+- No end-to-end station-label join, weather score, price comparison, or trade
+  simulation was performed.
+- 75-day volume is extrapolated from one observed UTC date and protected by the
+  configured hard cap.
+- Any modified NOAA data use must retain NOAA attribution and must not imply
+  NOAA endorsement.

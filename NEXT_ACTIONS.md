@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-29**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -11,6 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 2 | NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | source-only capture of 75 complete event-local dates, verified object/ledger audit, and report of coverage gaps and measured storage; no model score in the collection task |
 
 ## Authorized controlled model experiment
 
@@ -71,6 +72,12 @@ in research reports and the archive.
 9. **Compare frozen weather distributions with Kalshi.**
    Begin only after the weather model, settlement operator, and evaluation dates
    are frozen. Use executable prices and preserve a prospective holdout.
+
+10. **Complete the NDFD source-only capture, then preregister its feature test.**
+    Use local successful-GET receipts for as-of eligibility; never substitute
+    archive `LastModified`. Require the task #12 station settlement-source and
+    payout binding, and freeze MaxT interval-to-fixed-LST-date mapping, row
+    eligibility, baseline, price definition, and holdout before scoring.
 
 ## Do not start or repeat
 

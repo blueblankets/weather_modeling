@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ndfd_edited_maxt_c1b_v1",
+  "status": "SOURCE_FEASIBILITY_AND_PROSPECTIVE_CAPTURE",
+  "source": {
+    "bucket": "noaa-ndfd-pds",
+    "region": "us-east-1",
+    "base_url": "https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com",
+    "object_prefix": "wmo/maxt",
+    "product_key_prefix": "YGUZ98_KWBN_",
+    "product_name": "NDFD Daytime Maximum Temperature",
+    "encoding": "GRIB2 with WMO headers",
+    "wmo_header": "YGUZ98 KWBN",
+    "last_modified_is_first_availability": false
+  },
+  "station_identity": {
+    "source_commit": "923eafc",
+    "source_path": "reports/research/aviation_neighbor_metar_v1/station_graph.json",
+    "source_sha256": "6453789bc0c06776e21e05cc638920b5690763b85675b9f70b9612e95e014686",
+    "station_coordinates_sha256": "fe9fde09256a8e8761d3e8b03b454f92fae90196c5ec7e17344934b830fd701c",
+    "selection": "the frozen C1+B target ICAO coordinates in the committed station graph",
+    "grid_mapping": "nearest pixel center in the NDFD GRIB native projection"
+  },
+  "collection": {
+    "window_policy": "75 complete event-local dates beginning after the first locally captured session start, across all eight station time zones",
+    "poll_interval_seconds": 300,
+    "object_gap_seconds": 0.25,
+    "max_retries": 5,
+    "max_concurrent_downloads": 1,
+    "max_total_bytes": 20000000000,
+    "raw_root": "data/raw/ndfd_edited_maxt_c1b_v1/objects",
+    "ledger_path": "data/raw/ndfd_edited_maxt_c1b_v1/collector_ledger.jsonl",
+    "lock_path": "data/raw/ndfd_edited_maxt_c1b_v1/collector.lock",
+    "daily_prefixes": "current UTC date only; missed dates are recorded as gaps and never backfilled as first-capture evidence"
+  },
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "stations": {
+    "KATL": {"lat": 33.62972, "lon": -84.44223},
+    "KAUS": {"lat": 30.18310, "lon": -97.68063},
+    "KBOS": {"lat": 42.36057, "lon": -71.00974},
+    "KDEN": {"lat": 39.84657, "lon": -104.65623},
+    "KLAX": {"lat": 33.93817, "lon": -118.38660},
+    "KMSY": {"lat": 29.99739, "lon": -90.27773},
+    "KPHX": {"lat": 33.42779, "lon": -112.00366},
+    "KSEA": {"lat": 47.44467, "lon": -122.31442}
+  }
+}

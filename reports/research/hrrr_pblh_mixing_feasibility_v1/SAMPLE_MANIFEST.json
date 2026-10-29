@@ -1,0 +1,414 @@
+{
+  "ecCodes_api_version": "2.47.0",
+  "experiment_id": "hrrr_pblh_mixing_feasibility_v1",
+  "grid_map_config_sha256": "34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f",
+  "latest_sample_retrieved_at_utc": "2026-10-29T04:43:36.472080+00:00",
+  "samples": [
+    {
+      "byte_range_end_inclusive": 98908716,
+      "byte_range_start": 95906775,
+      "era": "HRRRv3-era sample; HRRRv3 implementation date 2018-07-12",
+      "finite_grid_values": 1905141,
+      "forecast_hour": 1,
+      "grib_metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20180720,
+        "dataTime": 300,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m"
+      },
+      "grib_object_bytes": 114821868,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20180720/conus/hrrr.20180720.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 4623.137481689453,
+      "grid_min_m": 17.262481689453125,
+      "grid_value_count": 1905141,
+      "index_bytes": 8699,
+      "index_file_retained": false,
+      "index_hpbl_line": "134:95906775:d=2018072003:HPBL:surface:1 hour fcst:",
+      "index_next_line_offset": 98908717,
+      "index_sha256": "a3ed7875e7dc6f0482cf05291da3c53a1e9a3cfaf7cf86f8b393a23ff525bd52",
+      "index_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20180720/conus/hrrr.20180720.t03z.wrfsfcf01.grib2.idx",
+      "model_cycle": "03Z",
+      "range_bytes": 3001942,
+      "range_file_mtime_utc": "2026-10-29T04:38:01.325054+00:00",
+      "range_http_status": 206,
+      "range_path": "data\\external\\hrrr_pblh_mixing_feasibility_v1\\raw\\hrrr.20180720.t03z.f01.hpbl.grib2",
+      "range_sha256": "5bf5c0b7ce068ffeb0ea55717e89d5b661561ee97d2134c910907784ac4f1b06",
+      "station_points": {
+        "KATL": {
+          "distance_km": 1.790536,
+          "grid_lat": 33.62671858,
+          "grid_lon": -84.41810671,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 475.637482
+        },
+        "KAUS": {
+          "distance_km": 1.182044,
+          "grid_lat": 30.18916214,
+          "grid_lon": -97.69073181,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 202.637482
+        },
+        "KBOS": {
+          "distance_km": 1.636571,
+          "grid_lat": 42.35737707,
+          "grid_lon": -71.02611907,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 73.199982
+        },
+        "KDEN": {
+          "distance_km": 1.14662,
+          "grid_lat": 39.84692843,
+          "grid_lon": -104.67983844,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 31.137482
+        },
+        "KLAX": {
+          "distance_km": 0.6848,
+          "grid_lat": 33.94554698,
+          "grid_lon": -118.4016489,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 358.512482
+        },
+        "KMSY": {
+          "distance_km": 0.767685,
+          "grid_lat": 29.99793368,
+          "grid_lon": -90.28567677,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 56.324982
+        },
+        "KPHX": {
+          "distance_km": 1.895806,
+          "grid_lat": 33.44457543,
+          "grid_lon": -112.0278117,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 1149.262482
+        },
+        "KSEA": {
+          "distance_km": 1.12124,
+          "grid_lat": 47.46027897,
+          "grid_lon": -122.30923172,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 929.387482
+        }
+      }
+    },
+    {
+      "byte_range_end_inclusive": 118658819,
+      "byte_range_start": 115788830,
+      "era": "HRRRv4-era sample; HRRRv4 implementation date 2020-12-02",
+      "finite_grid_values": 1905141,
+      "forecast_hour": 1,
+      "grib_metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20201203,
+        "dataTime": 300,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m"
+      },
+      "grib_object_bytes": 140704247,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20201203/conus/hrrr.20201203.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 2254.1371898651123,
+      "grid_min_m": 16.574689865112305,
+      "grid_value_count": 1905141,
+      "index_bytes": 10264,
+      "index_file_retained": false,
+      "index_hpbl_line": "150:115788830:d=2020120303:HPBL:surface:1 hour fcst:",
+      "index_next_line_offset": 118658820,
+      "index_sha256": "49b8bd27909d38593c47f1899b4ba080c568ce1114712683413875bb829359ce",
+      "index_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20201203/conus/hrrr.20201203.t03z.wrfsfcf01.grib2.idx",
+      "model_cycle": "03Z",
+      "range_bytes": 2869990,
+      "range_file_mtime_utc": "2026-10-29T04:38:02.923572+00:00",
+      "range_http_status": 206,
+      "range_path": "data\\external\\hrrr_pblh_mixing_feasibility_v1\\raw\\hrrr.20201203.t03z.f01.hpbl.grib2",
+      "range_sha256": "8f9f9839786e079ee44df994cfc2d8f951ddab79e6aeeeb4260d6d2ab7febedb",
+      "station_points": {
+        "KATL": {
+          "distance_km": 1.790536,
+          "grid_lat": 33.62671858,
+          "grid_lon": -84.41810671,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 33.38719
+        },
+        "KAUS": {
+          "distance_km": 1.182044,
+          "grid_lat": 30.18916214,
+          "grid_lon": -97.69073181,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 713.13719
+        },
+        "KBOS": {
+          "distance_km": 1.636571,
+          "grid_lat": 42.35737707,
+          "grid_lon": -71.02611907,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 1421.69969
+        },
+        "KDEN": {
+          "distance_km": 1.14662,
+          "grid_lat": 39.84692843,
+          "grid_lon": -104.67983844,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 373.19969
+        },
+        "KLAX": {
+          "distance_km": 0.6848,
+          "grid_lat": 33.94554698,
+          "grid_lon": -118.4016489,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 23.13719
+        },
+        "KMSY": {
+          "distance_km": 0.767685,
+          "grid_lat": 29.99793368,
+          "grid_lon": -90.28567677,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 313.69969
+        },
+        "KPHX": {
+          "distance_km": 1.895806,
+          "grid_lat": 33.44457543,
+          "grid_lon": -112.0278117,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 443.44969
+        },
+        "KSEA": {
+          "distance_km": 1.12124,
+          "grid_lat": 47.46027897,
+          "grid_lon": -122.30923172,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 73.94969
+        }
+      }
+    },
+    {
+      "byte_range_end_inclusive": 116607290,
+      "byte_range_start": 113646127,
+      "era": "2026 operational archive sample; exact NCEP version label not inferred",
+      "finite_grid_values": 1905141,
+      "forecast_hour": 1,
+      "grib_metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20260916,
+        "dataTime": 300,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m"
+      },
+      "grib_object_bytes": null,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20260916/conus/hrrr.20260916.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 2841.3121643066406,
+      "grid_min_m": 19.937164306640625,
+      "grid_value_count": 1905141,
+      "index_bytes": 10169,
+      "index_file_retained": false,
+      "index_hpbl_line": "150:113646127:d=2026091603:HPBL:surface:1 hour fcst:",
+      "index_next_line_offset": 116607291,
+      "index_sha256": "472bda4c324254e9fcb89d479367fa111a94863ba6f9c9adfeb43faab88eec69",
+      "index_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20260916/conus/hrrr.20260916.t03z.wrfsfcf01.grib2.idx",
+      "model_cycle": "03Z",
+      "range_bytes": 2961164,
+      "range_file_mtime_utc": "2026-10-29T04:36:37.999459+00:00",
+      "range_http_status": 206,
+      "range_path": "data\\external\\hrrr_pblh_mixing_feasibility_v1\\raw\\hrrr.20260916.t03z.f01.hpbl.grib2",
+      "range_sha256": "92553e0f2e2537292f7a83120b8f6a7ad399a25004661cb75fce8c60c4dbc7f5",
+      "station_points": {
+        "KATL": {
+          "distance_km": 1.790536,
+          "grid_lat": 33.62671858,
+          "grid_lon": -84.41810671,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 465.687164
+        },
+        "KAUS": {
+          "distance_km": 1.182044,
+          "grid_lat": 30.18916214,
+          "grid_lon": -97.69073181,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 401.499664
+        },
+        "KBOS": {
+          "distance_km": 1.636571,
+          "grid_lat": 42.35737707,
+          "grid_lon": -71.02611907,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 121.187164
+        },
+        "KDEN": {
+          "distance_km": 1.14662,
+          "grid_lat": 39.84692843,
+          "grid_lon": -104.67983844,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 411.062164
+        },
+        "KLAX": {
+          "distance_km": 0.6848,
+          "grid_lat": 33.94554698,
+          "grid_lon": -118.4016489,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 638.749664
+        },
+        "KMSY": {
+          "distance_km": 0.767685,
+          "grid_lat": 29.99793368,
+          "grid_lon": -90.28567677,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 345.062164
+        },
+        "KPHX": {
+          "distance_km": 1.895806,
+          "grid_lat": 33.44457543,
+          "grid_lon": -112.0278117,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 2148.812164
+        },
+        "KSEA": {
+          "distance_km": 1.12124,
+          "grid_lat": 47.46027897,
+          "grid_lon": -122.30923172,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 451.624664
+        }
+      }
+    },
+    {
+      "availability_caveat": "Local successful GET proves only that the range could be retrieved at that timestamp. It does not prove first public availability; the forecast valid time (04Z) precedes local receipt (04:43Z).",
+      "byte_range_end_inclusive": 117538025,
+      "byte_range_start": 114611220,
+      "data_local_successful_get_utc": "2026-10-29T04:43:36.472080+00:00",
+      "era": "2026-10-29 live operational archive sample; exact NCEP version label not inferred",
+      "finite_grid_values": 1905141,
+      "forecast_hour": 1,
+      "grib_metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20261029,
+        "dataTime": 300,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m"
+      },
+      "grib_object_bytes": 142703129,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261029/conus/hrrr.20261029.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 3360.42169380188,
+      "grid_min_m": 18.234193801879883,
+      "grid_value_count": 1905141,
+      "index_bytes": 10170,
+      "index_file_retained": false,
+      "index_hpbl_line": "150:114611220:d=2026102903:HPBL:surface:1 hour fcst:",
+      "index_local_successful_get_utc": "2026-10-29T04:43:36.303564+00:00",
+      "index_next_line_offset": 117538026,
+      "index_sha256": "ad0afbf89035041db10d4a45a4880227d9f24a9c358f47d92a9767748fc59856",
+      "index_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261029/conus/hrrr.20261029.t03z.wrfsfcf01.grib2.idx",
+      "model_cycle": "03Z",
+      "range_bytes": 2926806,
+      "range_content_range": "bytes 114611220-117538025/142703129",
+      "range_file_mtime_utc": "2026-10-29T04:43:36.816537+00:00",
+      "range_http_status": 206,
+      "range_path": "data\\external\\hrrr_pblh_mixing_feasibility_v1\\raw\\hrrr.20261029.t03z.f01.hpbl.grib2",
+      "range_sha256": "a8d9c207129056d1c7dc979ff4e9c4c3d488798c04ce591de61c98bb220aba24",
+      "station_points": {
+        "KATL": {
+          "distance_km": 1.790536,
+          "grid_lat": 33.62671858,
+          "grid_lon": -84.41810671,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 145.921694
+        },
+        "KAUS": {
+          "distance_km": 1.182044,
+          "grid_lat": 30.18916214,
+          "grid_lon": -97.69073181,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 352.859194
+        },
+        "KBOS": {
+          "distance_km": 1.636571,
+          "grid_lat": 42.35737707,
+          "grid_lon": -71.02611907,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 126.421694
+        },
+        "KDEN": {
+          "distance_km": 1.14662,
+          "grid_lat": 39.84692843,
+          "grid_lon": -104.67983844,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 90.671694
+        },
+        "KLAX": {
+          "distance_km": 0.6848,
+          "grid_lat": 33.94554698,
+          "grid_lon": -118.4016489,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 829.984194
+        },
+        "KMSY": {
+          "distance_km": 0.767685,
+          "grid_lat": 29.99793368,
+          "grid_lon": -90.28567677,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 26.046694
+        },
+        "KPHX": {
+          "distance_km": 1.895806,
+          "grid_lat": 33.44457543,
+          "grid_lon": -112.0278117,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 974.921694
+        },
+        "KSEA": {
+          "distance_km": 1.12124,
+          "grid_lat": 47.46027897,
+          "grid_lon": -122.30923172,
+          "matches_existing_hrrr_grid_map": true,
+          "value_m": 250.671694
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source": "NOAA HRRR public NODD S3 archive",
+  "station_config_sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c",
+  "stations": [
+    "KATL",
+    "KAUS",
+    "KBOS",
+    "KDEN",
+    "KLAX",
+    "KMSY",
+    "KPHX",
+    "KSEA"
+  ],
+  "total_sample_bytes": 11759902
+}

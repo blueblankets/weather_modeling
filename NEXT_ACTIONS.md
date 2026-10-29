@@ -11,6 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 2 | HRRR PBLH source feasibility | `codex/hrrr-pblh-mixing-feasibility-v1` | key-only cycle/lead coverage and byte estimate; establish receipt-time availability before a separate frozen one-feature score |
 
 ## Authorized controlled model experiment
 

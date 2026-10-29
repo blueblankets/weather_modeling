@@ -60,6 +60,22 @@ The source key and WMO issue time identify a forecast revision, not its first
 availability. The sample was fetched after its archival timestamp. It is not
 point-in-time evidence for any past decision.
 
+## Prospective capture startup
+
+The 75-date local-receipt session started at `2026-10-29T03:32:02.112Z`.
+Its first local date is October 29, 2026; the planned session end is
+`2027-01-12T08:00:00Z`. The first listing yielded seven revisions (key times
+00:16Z through 03:06Z), totaling 21,912,499 bytes. Their GET receipt times
+started at `03:32:03.658Z`. All seven passed the parser and SHA-256 ledger audit;
+the immediate repeated poll downloaded zero objects, confirming local resume
+does not redownload verified bytes. A later scheduled poll at `03:38:06.532Z`
+completed without errors and still found seven keys. The long-running collector
+holds its process lock and will continue the five-minute polling schedule.
+
+These initial revisions were already present in the public archive before the
+local collector began. Their local receipt times can establish local observation
+for later decisions, but are not evidence of original source availability.
+
 ## Causality and target alignment
 
 The collector will use its own successful S3 GET response-receipt timestamp as

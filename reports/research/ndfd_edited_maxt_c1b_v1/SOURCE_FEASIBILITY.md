@@ -314,6 +314,18 @@ which window, operator, or revision supplied a Kalshi payout. Do not use either
 API product as a substitute settlement label. The event-specific TWC method,
 location, and revision path remain open.
 
+The Weather Company's general [Kalshi portal](https://weather.com/kalshi)
+describes its weather data as airport METAR observations relayed through TWC
+(observations, not forecasts). This is a page-level source description, not a
+binding of any event's exact airport, climate date, daily-maximum operator,
+quality controls, or revision sequence. TWC's official [Time-Series
+Observations documentation](https://developer.weather.com/docs/openapi/time-series-observations-current-hours-past-24-0-0)
+likewise describes a recent site-observation feed whose record count varies by
+station and reporting cadence; it is not documented as an immutable event
+outcome or revision archive. This reinforces the need to bind the exact
+contract-named point and final record rather than infer equivalence from a
+provider's general product descriptions.
+
 ## Decision
 
 Proceed with **source-only prospective capture** for the frozen C1+B station

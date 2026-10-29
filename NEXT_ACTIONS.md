@@ -89,8 +89,12 @@ in research reports and the archive.
     TWC, and directs users to the specific rules. Do not generalize any source
     claim across event dates; capture the exact rule/version for the target
     ticker before label construction.
-    When a rule names TWC, bind the exact TWC observation point and outcome
-    record; when it names NWS, bind the exact CLI/DSM operator and version.
+    When a rule names TWC, bind the exact TWC observation point, climate date,
+    daily-max operator, and outcome/revision record; when it names NWS, bind
+    the exact CLI/DSM operator and version. TWC's public Kalshi portal
+    describes airport METAR observations relayed through TWC, while its
+    separate CoD historical summary uses a 07:00–07:00 local day. Do not treat
+    that general API summary as the exact event outcome without rule evidence.
     Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,
     baseline, price definition, and holdout before scoring.
 

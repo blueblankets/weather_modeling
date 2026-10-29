@@ -148,7 +148,11 @@ Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight
 calendar-day forecast highs, and 07:00–07:00 local historical summaries). It
 does not document the event-specific `weather.com/kalshi` settlement record;
-none of those API products is a substitute label for these contracts.
+none of those API products is a substitute label for these contracts. The
+Weather Company portal generally describes its values as airport METAR
+observations relayed through TWC, but that does not bind a contract's exact
+airport, daily operator, quality controls, or revision record. Those event-
+specific items remain open.
 
 The NDFD capture audit was strengthened on its active branch after review found
 that the previous full-reparse path checked grid identity but not the complete

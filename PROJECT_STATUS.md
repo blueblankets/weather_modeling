@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| HRRR PBLH source feasibility | `codex/hrrr-pblh-mixing-feasibility-v1` | **ACTIVE** — source samples pass; first availability and full key coverage remain open; no model score |
+| HRRR PBLH source feasibility | `codex/hrrr-pblh-mixing-feasibility-v1` | **ACTIVE** — source samples and bounded 57-point V5 key schedule pass (137,712 decisions; 5,436 unique hourly-record storage scenario at ~14.9 GiB); source gaps, first availability, and the event-driven C1+B target schedule remain open; no new model score |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration

@@ -66,6 +66,35 @@ points within 1e-5 degrees. Station-to-cell distances were 0.685–1.896 km, and
 all 32 station-sample values were finite. The source/config identities are
 recorded in the sample manifest.
 
+## Key-only V5 panel schedule and storage screen
+
+The bounded historical schedule was read from the eight hash-bound
+`intraday_probability_observation_qc_v1` panels used upstream of the V5
+operator-residual training views. Each panel build manifest declares 302 event
+dates and 57 decisions per date. The audit verified each panel file against its
+recorded SHA-256 and projected only `station`, `event_local_date`, and
+`decision_time_utc`; the three threshold rows were collapsed to one decision
+key. It did not inspect label values.
+
+| Scope | Unique keys | Station-dates | Decisions per station-date | Local schedule |
+|---|---:|---:|---:|---|
+| Eight V5 observation-QC panels, 2025-09-01–2026-06-29 | 137,712 | 2,416 | 57 for every group | 05:00–19:00 every 15 minutes |
+
+No duplicate keys remained after collapsing the three threshold rows.
+Reproducible source file hashes,
+per-station counts, and the storage calculation are in `PANEL_KEYS_AUDIT.json`
+(SHA-256 `c6491cbfb113f9321b0d0cf6ca7d783f81b657b9d8ec443ebefb57289d5cf4b2`).
+
+For a storage-only scenario, each decision is mapped to the HRRR `f01` HPBL
+message whose valid time is the decision's UTC hour after flooring to the hour;
+the model cycle is one hour earlier. Sharing each CONUS message across all
+stations yields 5,436 unique UTC-hour records for this schedule. At the mean
+2,939,975.5-byte range size observed in the four source samples, that is an
+estimated 15,981,706,818 bytes (14.884 GiB). This is an explicit counting
+assumption for sizing, not a frozen feature rule or a causal-availability
+claim. It also does not represent the full-history C1+B fit universe or the
+event-driven prospective shadow input schedule.
+
 ## Timing, coverage, and storage limits
 
 Historical archive retrieval in this screen does not establish original public
@@ -76,16 +105,18 @@ availability at the 04:00 decision. Do not use S3 `Last-Modified` as proof of
 first availability. A future feature may only enter after its recorded receipt
 (or another conservative, validated availability rule).
 
-The sample spans two named implementation eras and one current archive date;
-it does not establish full cycle/date coverage, all version-change behavior,
-missingness rates, or target-date availability. We have not materialized any
-model rows or started a long collector.
+The four samples do not establish field coverage for the 5,436 scheduled
+records, all version-change behavior, missingness by station-date, or target
+decision availability. The 14.884-GiB estimate applies only to the stated
+bounded V5 panel and floor-hour `f01` mapping; a different lead rule or the
+full-history C1+B population changes the requirement. The C1+B prospective
+schema in the checked-in base revision contains identity keys but no fixed
+intraday cadence, and its checked-in ledger contains only the freeze entry.
+The V5 retrospective schedule must not be presented as the prospective
+event-driven schedule.
 
-At the first bounded data check, C: had 337,181,405,184 bytes free. Each unique
-cycle/lead HPBL message cost about 2.9 MB in these samples, so 1,000 unique
-messages would be about 2.9 GB. The full experiment key count is not yet known;
-size must be recalculated from the exact selected cycle/lead schedule before
-any collection beyond a smoke sample.
+No model rows were materialized and no long collector was started. The four
+source samples are the only HRRR data collected for this task.
 
 ## Verdict and next gates
 
@@ -97,11 +128,11 @@ historical scoring, or a Kalshi edge.
 
 Before any score:
 
-1. Key-only join the exact frozen development decision schedule to unique HRRR
-   cycle/lead outputs, report gaps by station-date and model-era, and estimate
-   total bytes.
-2. Establish a receipt-time capture or another conservative availability rule
-   that is earlier than intended decisions; the current live sample arrived
+1. Reconcile the exact C1+B candidate evaluation schedule with the bounded V5
+   key schedule, then verify HPBL field presence and gaps for the selected
+   cycle/lead mapping. The current 5,436-record count is a storage scenario.
+2. Establish receipt-time capture or another conservative availability rule
+   before the intended event-driven inputs; the current live sample arrived
    after its valid hour.
 3. Freeze and commit a separate one-scalar candidate registration before
    opening labels or producing a score. Keep the C1+B baseline, rows, folds,

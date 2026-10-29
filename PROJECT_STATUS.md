@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-10-28**
+As of: **2026-10-29**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -24,7 +24,7 @@ yet.
 | Raw/native forecasts | GFS, GEFS, HRRR, HRRR supplemental, RAP, and NBM evidence exist at differing coverage levels. Gaps remain explicit. |
 | Canonical forecast adapter | V6 completed and independently verified 96 months from 2018-07 through 2026-06. Reuse it; do not regenerate it for ordinary feature work. |
 | Local cloud mirror | 201,745 canonical non-script objects; 13,686,309,628 bytes (12.75 GiB). |
-| Observations and labels | Settlement-day membership is fixed Local Standard Time. ACIS remains a proxy; exact measurement-operator and revision semantics remain unresolved. |
+| Observations and labels | Settlement-day membership is fixed Local Standard Time. NWS documents the public ASOS daily maximum as a rolling five-minute average updated each minute; ACIS remains a proxy, and exact event rule, product/version, revision, and exchange-receipt semantics remain unresolved. |
 | Intraday panel | Corrected eight-station V5 panels use fixed-LST valid-time membership and retain 57 civil-local decisions per day from 05:00 through 19:00. |
 | Operational cadence | Intended live inference is event-driven after an accepted observation, newly available forecast run, or other material input update. This is not implemented as the canonical training/evaluation surface yet. |
 | Weather comparator | V5 operator-residual plus conditional-width work is the current retrospective comparator, not a production model. |
@@ -81,7 +81,11 @@ yet.
   explained by an 88°F CCA issued before the recorded settlement; a later
   KLAX CCA changed 63°F to 62°F after settlement. Captured rules lack exact
   CLI/version binding at KAUS, KDEN, and KLAX, and exchange-side receipt or
-  adjudication telemetry is unavailable. This is exposed historical source
+  adjudication telemetry is unavailable. NWS documentation establishes the
+  general ASOS daily maximum as a rolling five-minute average updated each
+  minute; raw one-minute archive maxima and
+  rounded five-minute METAR values are not automatic substitutes. The exact
+  Page-2 field still needs identity binding. This is exposed historical source
   evidence, not model or market-edge evidence.
   See the branch report and machine-readable reconciliation.
 
@@ -108,10 +112,14 @@ results remain separate from `main` as of this status date.
 
 ## Important limitations
 
-- Fixed-LST membership repairs the climate-day boundary but does not resolve the
-  one-minute Page-2 versus five-minute ASOS climate-extremum operator.
-- The raw one-minute Page-2 maximum and final CLI/settlement maximum use
-  different operators and revision semantics.
+- The public ASOS daily-maximum operator is documented as the rolling
+  five-minute average updated each minute over the fixed-LST day. The exact
+  Page-2 field must be identified before its maximum can be treated as a label;
+  raw one-minute maxima and rounded five-minute METAR values are not automatic
+  substitutes for CLI/DSM.
+- Event-specific source/version rules and exchange-side receipt/adjudication
+  remain unresolved at KAUS, KDEN, and KLAX; archived corrections can change
+  public CLI values after settlement.
 - ACIS remains a useful weather proxy but is not universally identical to the
   exact contract settlement source/version.
 - Captured payouts and `settlement_ts` are historical API evidence, not

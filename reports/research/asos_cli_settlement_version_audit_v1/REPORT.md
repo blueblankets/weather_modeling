@@ -156,6 +156,26 @@ No CSV or related DSM/CF6/ACIS value was substituted for CLI. A later certified
 record, if recovered, would still be separate evidence from the historical
 version available at market settlement.
 
+## ASOS daily-maximum operator clarification
+
+The public ASOS operator is now explicit in the NWS documentation. The ASOS
+User's Guide describes one-minute temperature averages feeding a rolling
+five-minute average that is updated each minute; the current NWS climate FAQ
+says the daily high/low uses those rolling averages, not the archived raw
+one-minute values. NWS ASOS documentation defines the DSM calendar day as
+00:00–23:59 Local Standard Time. Rounded five-minute METAR temperatures may
+also differ from the internal temperature values used for the climate extrema.
+See the [NWS ASOS User's Guide (March 1998), pp. 18–19](https://www.weather.gov/media/asos/aum-toc.pdf),
+[NWS climate FAQ](https://www.weather.gov/lot/weather_observations_faq), and
+[NWS ASOS Information Reporting](https://www.weather.gov/asos/InformationReporting.html).
+
+This resolves the general public ASOS measurement-operator description. It
+does not prove that a particular one-minute archive field is the rolling
+five-minute value, identify the exact product/version seen by Kalshi, or bind
+the historical exchange receipt/adjudication. Do not use a raw one-minute
+Page-2 maximum or converted five-minute METAR maximum as an exact CLI/DSM label
+without verifying its field and the event's rule.
+
 ## Conclusion and next evidence
 
 The captured payouts agree with the latest publicly archived CLI version
@@ -164,17 +184,19 @@ The first full-day CLI still differs from the KMSY payout by 1°F, and the
 hash-matched 88°F correction was issued before settlement. The later KLAX and
 KSEA corrections show why payout labels cannot be replaced with later archive
 values. Exact settlement-label promotion remains blocked because captured rules
-at KAUS, KDEN, and KLAX do not bind the exact CLI code/version, and no
-exchange-side receipt or adjudication telemetry is available. The distinct
-one-minute Page-2 versus five-minute CLI operator question also remains open.
+at KAUS, KDEN, and KLAX do not bind the exact CLI code/version, and no exchange-side receipt or adjudication telemetry is available. The
+general ASOS operator is clarified below. The exact Page-2 field and exchange-
+consulted version remain unbound.
 
-Keep this outcome as **PARTIAL / NO-GO**. Before using these labels for model
-confirmation, recover exchange-side version/receipt or adjudication evidence
-and bind source/version rules for KAUS, KDEN, and KLAX. The public CCA
-transmission chronology is now resolved for all four correction products.
-This exposed historical analysis does not demonstrate that any weather model
-beats Kalshi. Prospective evaluation still requires frozen forecasts and
-executable market prices on untouched dates.
+Keep this outcome as **PARTIAL / NO-GO**. The general public ASOS operator is
+now documented, but exact label promotion still requires binding the captured
+event rule and exact product/version for KAUS, KDEN, and KLAX, plus exchange-
+side receipt or adjudication evidence. The specific Page-2 field must also be
+verified before treating its maximum as a settlement label. The public CCA
+transmission chronology is resolved for all four correction products. This
+exposed historical analysis does not demonstrate that any weather model beats
+Kalshi. Prospective evaluation still requires frozen forecasts and executable
+market prices on untouched dates.
 
 ## Artifacts
 

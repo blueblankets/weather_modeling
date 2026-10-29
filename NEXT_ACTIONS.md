@@ -49,14 +49,13 @@ in research reports and the archive.
    corrected current-run residual feature. The narrow retrospective gate reversal
    on exposed dates is not promotion evidence.
 
-5. **Close the ASOS settlement-source/version gate.**
-   The historical CLI audit is PARTIAL / NO-GO: public CCA transmission times
-   are resolved, but captured rules do not explicitly bind a CLI code plus
-   latest revision instruction at KAUS, KDEN, and KLAX. Recover exchange-side
-   receipt/adjudication or equivalent source evidence, and bind those rules
-   before certifying exact settlement labels. Separately resolve the one-minute
-   Page-2 versus rolling five-minute climate-extremum operator before using any
-   hard lower bound.
+5. **Close the remaining ASOS settlement-source/version gate.**
+   The public ASOS operator is documented: the daily maximum uses rolling
+   five-minute averages updated each minute over the fixed-LST day. Verify the
+   exact Page-2 field, then bind the event rule, CLI product/version, and
+   exchange-side receipt or adjudication for KAUS, KDEN, and KLAX before
+   certifying exact settlement labels. Do not substitute raw one-minute or
+   rounded five-minute METAR maxima.
 
 6. **Complete the selected additional-forecast tranche.**
    Preserve official source identities and gaps. Add new model families to the

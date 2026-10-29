@@ -248,3 +248,32 @@ preceding issue's receipt arrived 21 minutes 45 seconds after its interval
 start. These captured cases show why availability and valid-time bounds must
 be kept separate. This remains source-content evidence only; the #12 settlement
 gate remains open and no scoring was performed.
+
+## Capture refresh through 17:28Z
+
+The 17:28:49Z poll found one new key, issue
+`YGUZ98_KWBN_202610291716`; the successful NDFD object GET completed at
+`2026-10-29T17:28:50.399Z`. Its raw SHA-256 is
+`6b7c55ceb621626c54ae77f444da9b5e36f175fea0b6dc093982f692a5ee8818`.
+The ledger now has 86 entries (tail SHA-256
+`5303aeb4f0769dc4e18f67169df199aca1a04553bf024c253550b628903bcbce`). The
+latest poll listed 35 product keys and recorded the new object as ready. The
+last full listing audit remains the 17:00Z audit of 34 objects; this refresh
+does not claim a new full missed-key/finalized-date reconciliation.
+
+The refreshed snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T172851Z.jsonl`
+verified all 35 locally stored raw-object hashes (109,402,270 bytes) and
+emitted 840 rows: 105 per station and 280 per fixed-LST date for October
+29–31. Every row has a local receipt and one unambiguous event date; no row
+ends at fixed-LST midnight or spans dates. Snapshot SHA-256:
+`6310afe5f3b81db32c8af7371d6626bd66acef8452e30d2ef009e5c5ad8092d6`.
+
+Across 34 adjacent issue transitions, 728 comparable station-band values were
+checked; 10 changed, still only in the same two earlier transitions. The new
+issue added comparable rows without changing any overlapping station-band
+value. Its KATL band-1 interval is 12:30–19:00 LST (6.5 hours); local GET
+receipt at 12:28:50.399 LST preceded the interval start by about 70 seconds.
+This is source-content and receipt evidence only, not first-public-availability
+proof or a forecast-skill result. No labels, market prices, or scores were
+read.

@@ -81,10 +81,14 @@ in research reports and the archive.
     settlement source, outcome record, measurement method, and revision path.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text
-    was not retrieved. Kalshi's July 22, 2026 general Help article says daily
+    was not retrieved. A metadata-only snapshot on October 29 named TWC for
+    all eight October 30 target events; the October 31 metadata requests
+    returned HTTP 404 at capture time, so those sources remained unbound.
+    Kalshi's July 22, 2026 general Help article says daily
     highs/lows use the final NWS Daily Climate Report, while hourly markets use
-    TWC, and directs users to the specific rules. Do not generalize the October
-    29 TWC evidence or the general NWS guidance to a different event/date.
+    TWC, and directs users to the specific rules. Do not generalize any source
+    claim across event dates; capture the exact rule/version for the target
+    ticker before label construction.
     When a rule names TWC, bind the exact TWC observation point and outcome
     record; when it names NWS, bind the exact CLI/DSM operator and version.
     Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,

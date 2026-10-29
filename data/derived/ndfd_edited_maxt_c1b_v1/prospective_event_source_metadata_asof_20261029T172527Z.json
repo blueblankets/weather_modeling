@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-10-29T17:25:34Z",
+  "source": "Kalshi public event metadata endpoint",
+  "endpoint_template": "https://external-api.kalshi.com/trade-api/v2/events/{event_ticker}/metadata",
+  "scope": "event settlement source metadata only; no quotes, payouts, or outcome temperatures requested",
+  "events": [
+    {
+      "event_ticker": "KXHIGHTATL-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTATL-26OCT30.json",
+      "response_body_sha256": "2f4eabd9707051eb396d621c59fc196748a3a1ade753dcddd16d617605c13700",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:27Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHAUS-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHAUS-26OCT30.json",
+      "response_body_sha256": "082439094893f009bfc9e9e2c244ccd720c28108bd4dbfe18609a15cd448626d",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:28Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTBOS-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTBOS-26OCT30.json",
+      "response_body_sha256": "9113cad382c712c5f561189fb1e9235d3223fccbb6113ee95ebd507a0e495e6c",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:28Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHDEN-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHDEN-26OCT30.json",
+      "response_body_sha256": "2e9dbcc483691c608fe8be826a4641f288691374259214909db1872f176ce787",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:29Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHLAX-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHLAX-26OCT30.json",
+      "response_body_sha256": "0dfdeaaf3fc136461730de183dc8efd6f999bbe8a16db2407272440ae850d26d",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:29Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTNOLA-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTNOLA-26OCT30.json",
+      "response_body_sha256": "73eea7a1954f2b7c1cbda1f8489293107a7c07d23ff395ed7e83ebea06f4e964",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:30Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTPHX-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTPHX-26OCT30.json",
+      "response_body_sha256": "e06a4162c5cc3a34ceeeb93e453ec1f24b73be3fc731f342d4f5ddbbf0a6c424",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:30Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTSEA-26OCT30",
+      "http_status": 200,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTSEA-26OCT30.json",
+      "response_body_sha256": "83dc3ec03617d29432dc00647ddac8dcd3d6ce5d0c933999ffcbb5b73775fe33",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:30Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTATL-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTATL-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:31Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHAUS-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHAUS-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:31Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTBOS-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTBOS-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:32Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHDEN-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHDEN-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:32Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHLAX-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHLAX-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:32Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTNOLA-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTNOLA-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:33Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTPHX-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTPHX-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:33Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    },
+    {
+      "event_ticker": "KXHIGHTSEA-26OCT31",
+      "http_status": 404,
+      "response_body_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/KXHIGHTSEA-26OCT31.json",
+      "response_body_sha256": "dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1",
+      "settlement_sources": null,
+      "quote_fields_requested": false,
+      "request_started_at_utc": "2026-10-29T17:25:33Z",
+      "response_received_by_batch_complete_at_utc": "2026-10-29T17:25:34Z"
+    }
+  ],
+  "timestamp_semantics": "Per-event request_started_at_utc is recorded before GET; each response was received no later than captured_at_utc after all requests completed."
+}

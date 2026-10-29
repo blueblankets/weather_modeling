@@ -455,3 +455,52 @@ tail SHA-256 is
 receipts retain their recorded times; no archive timestamp or issue time is
 used to backdate availability. This sleep gap is a prospective capture gap,
 not a model result or evidence of source unavailability.
+
+### Prospective event-source metadata snapshot — 2026-10-29 17:25Z
+
+To refine the settlement-source gate without opening quote or outcome feeds, I
+queried only Kalshi's public event-metadata endpoint for the eight exact
+October 30 high-temperature event tickers and the corresponding October 31
+tickers. The endpoint returned HTTP 200 and named **The Weather Company** for
+all eight October 30 events. All eight October 31 event-metadata requests
+returned HTTP 404 at this capture time; this only records that those exact
+metadata records were not available then and does not predict whether or when
+the events will be listed.
+
+The decoded response bodies are preserved locally under
+`data/raw/kalshi_event_metadata_ndfd_v1/20261029T172527Z/` (16 files; 9,628
+bytes; this raw-data path is excluded by `.gitignore`). The manifest
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261029T172527Z.json`
+binds each requested ticker, HTTP status, response-body SHA-256, named source,
+request-start time, and the batch-completion time. Manifest SHA-256:
+`79d6baff1ca94720239ea65dbe189a29ce9c93ca3afeb2a49d1e42ecb443b2d5`.
+Only event source metadata was requested; no quotes, payouts, or outcome
+temperatures were requested or used.
+
+This advances the exact-date source-name inventory for October 30, but it does
+not return full rule text, a station/location code, the TWC outcome record,
+methodology, version history, or exchange-side payout binding. The official
+[Kalshi Help Center weather article dated 2026-07-22](https://help.kalshi.com/en/articles/13823837-weather-markets)
+describes NWS Climate Reports as the daily high/low source and TWC as the
+hourly source, while directing traders to each contract's specific rules.
+Therefore the exact event rules remain controlling and must be captured for
+each scored date. October 30 metadata alone does not satisfy the settlement or
+no-score gate; October 31 remains unbound.
+
+### NDFD capture refresh — 2026-10-29 17:28Z
+
+The 17:28:49Z poll listed 35 product keys and received the 17:16Z issue at
+`17:28:50.399Z`. The capture now contains 35 raw objects / 109,402,270 bytes
+and 86 ledger entries. The previous full listing audit, at 17:00Z, passed on
+34 objects with zero missed keys or finalized UTC dates; the latest poll found
+one additional ready key, but a new full listing audit has not been run.
+
+The companion alignment refresh reverified every local raw-object hash and
+emitted 840 rows (105 per station, 280 per fixed-LST date for October 29–31).
+It found no new adjacent-value changes in the latest issue: 10 of 728
+comparable values changed across the capture, in the same two earlier
+transitions. For KATL, the latest current-day interval is 12:30–19:00 LST;
+the local receipt preceded its 12:30 interval start by about 70 seconds.
+See `INTERVAL_ALIGNMENT_AUDIT.md` for the output hash and row-level semantics.
+These observations do not clear the event-rule/outcome binding gate and are
+not forecast or market scores.

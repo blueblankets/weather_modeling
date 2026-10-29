@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture started `2026-10-29T03:32Z`; latest issue `YGUZ98_KWBN_202610291646` received at `16:56:46Z`; 34 objects / 106.28 MB pass full parser/hash audit (81 ledger entries, zero missed keys/finalized dates). Windows sleep delayed capture from 12:08Z to 14:31Z; all local receipts retain actual post-wake times. Alignment maps 816 station-band rows to Oct 29–31 fixed-LST dates; current-day MaxT intervals contract from 12 to 7 hours as issues arrive later. Ten of 712 comparable adjacent values changed across two transitions; the latest issue introduced no further overlap changes. Exact TWC measurement/revision semantics and task #12 settlement-source/version binding remain open; Oct 29 is price-exposed and excluded from future price holdouts; no predictive score. See `reports/research/ndfd_edited_maxt_c1b_v1/INTERVAL_ALIGNMENT_AUDIT.md`. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture started `2026-10-29T03:32Z`; issue `YGUZ98_KWBN_202610291716` was locally received at `17:28:50Z`. Capture has 35 objects / 109.40 MB and 86 ledger entries; the refreshed alignment snapshot reverified all 35 raw-object hashes. The last full listing audit at 17:00Z passed for 34 objects / 81 entries with zero missed keys or finalized UTC dates; the subsequent 17:28Z poll found one new key. Alignment maps 840 station-band rows to Oct 29–31 (280 per date); 10 of 728 comparable adjacent values changed in two earlier transitions, with no additional value change in the latest issue. The latest KATL current-day interval is 12:30–19:00 LST (6.5h); receipt preceded its interval start by about 70 seconds. Exact event rules, TWC measurement/revision semantics, and settlement binding remain open; Oct 29 is price-exposed and excluded from future price holdouts; no predictive score. See `reports/research/ndfd_edited_maxt_c1b_v1/INTERVAL_ALIGNMENT_AUDIT.md`. |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -137,8 +137,12 @@ TWC; it also directs users to each contract's specific rules. This guidance is
 not sufficient to override the October 29 event-level TWC evidence or to infer
 the source for a future date. Capture the full rule text/version for each exact
 event and bind its named station, source, outcome record, measurement method,
-and revision path before labels or scoring. Task #12's rejected historical CLI
-audit remains bound only to its frozen event set.
+and revision path before labels or scoring. A public event-metadata snapshot at
+2026-10-29T17:25Z named TWC for all eight October 30 target events; the eight
+October 31 metadata requests returned 404 then, so those sources remain
+unbound. Metadata alone does not bind the station point or outcome revision
+policy. Task #12's rejected historical CLI audit remains bound only to its
+frozen event set.
 
 Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight

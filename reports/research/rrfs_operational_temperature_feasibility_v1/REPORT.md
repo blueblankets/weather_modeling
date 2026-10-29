@@ -21,6 +21,11 @@ A direct RRFS near-surface temperature forecast is a more direct candidate
 mechanism than the HRRR planetary-boundary-layer-height feature under task #18.
 However, C1+B already includes HRRR, GFS, GEFS, observation, and LAV terms, so
 RRFS may be redundant. This source screen cannot resolve incremental skill.
+The exact frozen schema, `full_history_c1_b_shadow_v1_model_space_input`
+(SHA-256 `b856bd4b2471bc9a563bee04567d1cefb8b43a9d9204953a8791dc3812c4ec8c`),
+has 29 ordered feature columns and no RRFS field. RRFS would be a new candidate
+column, not an adopted model feature; source-family novelty alone does not prove
+incremental information.
 
 ## Operational status and product identity
 

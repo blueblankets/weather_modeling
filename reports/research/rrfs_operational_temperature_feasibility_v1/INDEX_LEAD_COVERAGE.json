@@ -1,0 +1,308 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "feed_status": "pre-implementation parallel",
+  "cycle_utc": "2026-10-29T00:00:00Z",
+  "product": "2dfld.3km.conus",
+  "field": "TMP:2 m above ground",
+  "forecast_leads_included": [
+    1,
+    18
+  ],
+  "expected_lead_count": 18,
+  "indexed_field_lead_count": 18,
+  "field_range_bytes_total": 30696687,
+  "field_range_bytes_min": 1682089,
+  "field_range_bytes_median": 1706167.5,
+  "field_range_bytes_max": 1724973,
+  "index_records": [
+    {
+      "forecast_lead_hour": 1,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:45.168504+00:00",
+      "response_completed_utc": "2026-10-29T06:19:45.400146+00:00",
+      "index_bytes": 20961,
+      "index_sha256": "0bee46a49a202910516deda152f6f98cfe23d6ae4d0a981a3e6f3d83c2660882",
+      "field_index_line": "74:74894380:d=2026102900:TMP:2 m above ground:1 hour fcst:",
+      "byte_range_inclusive": [
+        74894380,
+        76576468
+      ],
+      "field_range_bytes": 1682089,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 01:55:19 GMT"
+    },
+    {
+      "forecast_lead_hour": 2,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:45.400503+00:00",
+      "response_completed_utc": "2026-10-29T06:19:45.539327+00:00",
+      "index_bytes": 21018,
+      "index_sha256": "69bc916117aa513eaa26ca5f2a1082980acf0d3b8714272ab8f8ce9ac1e90ede",
+      "field_index_line": "74:74877879:d=2026102900:TMP:2 m above ground:2 hour fcst:",
+      "byte_range_inclusive": [
+        74877879,
+        76565043
+      ],
+      "field_range_bytes": 1687165,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 01:56:30 GMT"
+    },
+    {
+      "forecast_lead_hour": 3,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f003.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:45.539577+00:00",
+      "response_completed_utc": "2026-10-29T06:19:45.682178+00:00",
+      "index_bytes": 21021,
+      "index_sha256": "caf6565f7d7234177935a7384a0d80c3d97f581633c5025dad5e29e396b6b4af",
+      "field_index_line": "74:75298638:d=2026102900:TMP:2 m above ground:3 hour fcst:",
+      "byte_range_inclusive": [
+        75298638,
+        76992838
+      ],
+      "field_range_bytes": 1694201,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 01:57:57 GMT"
+    },
+    {
+      "forecast_lead_hour": 4,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f004.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:45.682440+00:00",
+      "response_completed_utc": "2026-10-29T06:19:45.832510+00:00",
+      "index_bytes": 21025,
+      "index_sha256": "641985a3d00dd85904da4fb02ee1c6be82717ededbfe93859bfb3398ab69e08a",
+      "field_index_line": "74:75361906:d=2026102900:TMP:2 m above ground:4 hour fcst:",
+      "byte_range_inclusive": [
+        75361906,
+        77067445
+      ],
+      "field_range_bytes": 1705540,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 01:59:30 GMT"
+    },
+    {
+      "forecast_lead_hour": 5,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f005.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:45.832746+00:00",
+      "response_completed_utc": "2026-10-29T06:19:45.955097+00:00",
+      "index_bytes": 21022,
+      "index_sha256": "4b3550e3d092826e49912e55bce23912f97f4f47b05bd2593e52379189e09a64",
+      "field_index_line": "74:75157383:d=2026102900:TMP:2 m above ground:5 hour fcst:",
+      "byte_range_inclusive": [
+        75157383,
+        76866338
+      ],
+      "field_range_bytes": 1708956,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:00:44 GMT"
+    },
+    {
+      "forecast_lead_hour": 6,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f006.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:45.955301+00:00",
+      "response_completed_utc": "2026-10-29T06:19:46.091563+00:00",
+      "index_bytes": 21022,
+      "index_sha256": "960d4b8cdb8f7dcb149c2e7f6b9e1fad8170a9c11f8869de3549693ff9103d61",
+      "field_index_line": "74:75049160:d=2026102900:TMP:2 m above ground:6 hour fcst:",
+      "byte_range_inclusive": [
+        75049160,
+        76759947
+      ],
+      "field_range_bytes": 1710788,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:03:03 GMT"
+    },
+    {
+      "forecast_lead_hour": 7,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f007.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:46.091773+00:00",
+      "response_completed_utc": "2026-10-29T06:19:46.215181+00:00",
+      "index_bytes": 21022,
+      "index_sha256": "08bd4b8f0026c6c928f96dd9a49df52078e3dff1e1a69e2ee21ca9ace7875048",
+      "field_index_line": "74:75120756:d=2026102900:TMP:2 m above ground:7 hour fcst:",
+      "byte_range_inclusive": [
+        75120756,
+        76834956
+      ],
+      "field_range_bytes": 1714201,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:04:41 GMT"
+    },
+    {
+      "forecast_lead_hour": 8,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f008.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:46.215360+00:00",
+      "response_completed_utc": "2026-10-29T06:19:46.386633+00:00",
+      "index_bytes": 21022,
+      "index_sha256": "1b497417817f4ea112a29c21380e7d930d22d755132b7d1658e516a444364aca",
+      "field_index_line": "74:75099991:d=2026102900:TMP:2 m above ground:8 hour fcst:",
+      "byte_range_inclusive": [
+        75099991,
+        76816999
+      ],
+      "field_range_bytes": 1717009,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:06:29 GMT"
+    },
+    {
+      "forecast_lead_hour": 9,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f009.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:46.386895+00:00",
+      "response_completed_utc": "2026-10-29T06:19:46.568131+00:00",
+      "index_bytes": 21022,
+      "index_sha256": "0abc403682ec1448e80e091eaa4465d76afc3264c9f33d8c015920be9a5352e9",
+      "field_index_line": "74:75109529:d=2026102900:TMP:2 m above ground:9 hour fcst:",
+      "byte_range_inclusive": [
+        75109529,
+        76828295
+      ],
+      "field_range_bytes": 1718767,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:08:20 GMT"
+    },
+    {
+      "forecast_lead_hour": 10,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f010.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:46.568262+00:00",
+      "response_completed_utc": "2026-10-29T06:19:46.668407+00:00",
+      "index_bytes": 21342,
+      "index_sha256": "ad8beea9e93c9290e3fc6e83de37a89f4f5de8ab425b04d84896bb603132998d",
+      "field_index_line": "74:75079819:d=2026102900:TMP:2 m above ground:10 hour fcst:",
+      "byte_range_inclusive": [
+        75079819,
+        76802047
+      ],
+      "field_range_bytes": 1722229,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:09:14 GMT"
+    },
+    {
+      "forecast_lead_hour": 11,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f011.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:46.668535+00:00",
+      "response_completed_utc": "2026-10-29T06:19:46.796317+00:00",
+      "index_bytes": 21390,
+      "index_sha256": "25275476b13091157ea802ca25dc3770f45fedda8dc7866d4c467868bfbd9247",
+      "field_index_line": "74:75274884:d=2026102900:TMP:2 m above ground:11 hour fcst:",
+      "byte_range_inclusive": [
+        75274884,
+        76998419
+      ],
+      "field_range_bytes": 1723536,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:10:20 GMT"
+    },
+    {
+      "forecast_lead_hour": 12,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f012.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:46.796488+00:00",
+      "response_completed_utc": "2026-10-29T06:19:46.919767+00:00",
+      "index_bytes": 21387,
+      "index_sha256": "56d922d31dc7dd98b65bd63545ad17c8b6c47b9c2248f04fb4c869e4c4b39de3",
+      "field_index_line": "74:75340943:d=2026102900:TMP:2 m above ground:12 hour fcst:",
+      "byte_range_inclusive": [
+        75340943,
+        77065915
+      ],
+      "field_range_bytes": 1724973,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:11:31 GMT"
+    },
+    {
+      "forecast_lead_hour": 13,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f013.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:46.919973+00:00",
+      "response_completed_utc": "2026-10-29T06:19:47.060160+00:00",
+      "index_bytes": 21392,
+      "index_sha256": "028d83710c6e0e75ac0a5899bba14799c9155459cc27cc9a2e5c9bce01144bbc",
+      "field_index_line": "74:75287297:d=2026102900:TMP:2 m above ground:13 hour fcst:",
+      "byte_range_inclusive": [
+        75287297,
+        76994091
+      ],
+      "field_range_bytes": 1706795,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:12:59 GMT"
+    },
+    {
+      "forecast_lead_hour": 14,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f014.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:47.060302+00:00",
+      "response_completed_utc": "2026-10-29T06:19:47.192494+00:00",
+      "index_bytes": 21388,
+      "index_sha256": "b38ac277a378690a119fcc533d67f250753b3cb91b73a0512a832e43a8f0ce36",
+      "field_index_line": "74:74651940:d=2026102900:TMP:2 m above ground:14 hour fcst:",
+      "byte_range_inclusive": [
+        74651940,
+        76355671
+      ],
+      "field_range_bytes": 1703732,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:14:41 GMT"
+    },
+    {
+      "forecast_lead_hour": 15,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f015.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:47.192616+00:00",
+      "response_completed_utc": "2026-10-29T06:19:47.368772+00:00",
+      "index_bytes": 21387,
+      "index_sha256": "9355334ddefd070dfbbf15768d2a3abe9d6bb42dcab4773a08c4b6bed05e0bff",
+      "field_index_line": "74:74570702:d=2026102900:TMP:2 m above ground:15 hour fcst:",
+      "byte_range_inclusive": [
+        74570702,
+        76267968
+      ],
+      "field_range_bytes": 1697267,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:15:46 GMT"
+    },
+    {
+      "forecast_lead_hour": 16,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f016.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:47.368993+00:00",
+      "response_completed_utc": "2026-10-29T06:19:47.577908+00:00",
+      "index_bytes": 21386,
+      "index_sha256": "624903b1691e5aa2c6f04dfbcadaa96b3e6a471f7b3eed78420f4fbea37d70bd",
+      "field_index_line": "74:74054824:d=2026102900:TMP:2 m above ground:16 hour fcst:",
+      "byte_range_inclusive": [
+        74054824,
+        75744457
+      ],
+      "field_range_bytes": 1689634,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:17:34 GMT"
+    },
+    {
+      "forecast_lead_hour": 17,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f017.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:47.578113+00:00",
+      "response_completed_utc": "2026-10-29T06:19:47.735555+00:00",
+      "index_bytes": 21388,
+      "index_sha256": "9df894d02fed955c4172c9eb9ec221bfd0ef1158b102b396dc405860347fd4f5",
+      "field_index_line": "74:74580830:d=2026102900:TMP:2 m above ground:17 hour fcst:",
+      "byte_range_inclusive": [
+        74580830,
+        76272498
+      ],
+      "field_range_bytes": 1691669,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:19:12 GMT"
+    },
+    {
+      "forecast_lead_hour": 18,
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f018.conus.grib2.idx",
+      "http_status": 200,
+      "request_started_utc": "2026-10-29T06:19:47.735792+00:00",
+      "response_completed_utc": "2026-10-29T06:19:47.862503+00:00",
+      "index_bytes": 21392,
+      "index_sha256": "f3ca1f0faae2a6aebffd4cd0459a9bd881de1b5d9fede1c5be3de1fce72fb5b2",
+      "field_index_line": "74:75508837:d=2026102900:TMP:2 m above ground:18 hour fcst:",
+      "byte_range_inclusive": [
+        75508837,
+        77206972
+      ],
+      "field_range_bytes": 1698136,
+      "index_last_modified_metadata_only": "Thu, 29 Oct 2026 02:20:20 GMT"
+    }
+  ],
+  "interpretation_limit": "One completed pre-implementation parallel-feed cycle's field-range sizing screen. It is not a production storage forecast, availability certificate, or model-value result."
+}

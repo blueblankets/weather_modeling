@@ -70,9 +70,18 @@ One already completed 2026-10-29 00Z, f01 file was retrieved from the NOMADS
 
 The forecast is valid at 01:00Z; local retrieval was about five hours later. The
 index object's Last-Modified value (01:55:19Z) is metadata only and is not
-treated as first-public availability. This manual retrieval proves that the
-parallel endpoint served the field at 06:12Z; it says nothing about when it first
-became available or whether it was available at a C1+B decision.
+treated as first-public availability.
+
+A metadata-only screen fetched the 00Z cycle's indexes for leads f01–f18. All
+18 returned HTTP 200 and each contained one matching 2-m temperature field.
+Those indexed ranges total 30,696,687 bytes (29.28 MiB), with a per-field range
+median of 1,706,167.5 bytes (min 1,682,089; max 1,724,973). This sizes one
+completed parallel-feed cycle's extracted 2-m field only; it does not estimate
+a full event-driven collector or the future production feed. Per-index hashes,
+field offsets, and local request times are in INDEX_LEAD_COVERAGE.json. This
+manual retrieval proves that the parallel endpoint served the field at 06:12Z;
+it says nothing about when it first became available or whether it was
+available at a C1+B decision.
 
 SOURCE_SMOKE.json records the request and byte-range identity.
 DECODE_AUDIT.json binds the decoded message to the frozen eight-station

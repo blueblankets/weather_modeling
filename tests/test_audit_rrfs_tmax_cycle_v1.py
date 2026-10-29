@@ -30,6 +30,14 @@ INDEX = "\n".join(
         "81:350:d=2026102900:RH:2 m above ground:1 hour fcst:",
     ]
 )
+LONG_LEAD_INDEX = "\n".join(
+    [
+        "85:500:d=2026102900:TMAX:2 m above ground:28-29 hour max fcst:",
+        "86:650:d=2026102900:TMAX:2 m above ground:31-32 hour max fcst:",
+        "87:800:d=2026102900:TMAX:2 m above ground:83-84 hour max fcst:",
+        "88:900:d=2026102900:RH:2 m above ground:84 hour fcst:",
+    ]
+)
 
 
 def valid_metadata() -> dict[str, Any]:
@@ -81,10 +89,41 @@ def test_source_urls_bind_cycle_feed_and_lead() -> None:
     assert prod_urls["nomads"].endswith(
         "/rrfs/prod/rrfs/v1.0/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
     )
+    assert rrfs.source_urls(CYCLE, 29, "para")["nomads"].endswith(
+        "rrfs.t00z.2dfld.3km.f029.conus.grib2"
+    )
+    assert rrfs.source_urls(CYCLE, 84, "para")["nomads"].endswith(
+        "rrfs.t00z.2dfld.3km.f084.conus.grib2"
+    )
     with pytest.raises(rrfs.AuditError, match="lead hour"):
-        rrfs.source_urls(CYCLE, 19, "para")
+        rrfs.source_urls(CYCLE, 85, "para")
+    short_cycle = datetime(2026, 10, 29, 3, tzinfo=timezone.utc)
+    with pytest.raises(rrfs.AuditError, match="lead hour"):
+        rrfs.source_urls(short_cycle, 19, "para")
     with pytest.raises(rrfs.AuditError, match="unsupported RRFS feed"):
         rrfs.source_urls(CYCLE, 1, "unknown")
+
+
+def test_explicit_lead_hours_are_sorted_unique_and_cycle_bounded() -> None:
+    assert rrfs.normalize_lead_hours(CYCLE, [32, 29, 31, 30]) == [29, 30, 31, 32]
+    assert rrfs.normalize_lead_hours(CYCLE, None) == list(range(1, 19))
+    with pytest.raises(rrfs.AuditError, match="at least one"):
+        rrfs.normalize_lead_hours(CYCLE, [])
+    with pytest.raises(rrfs.AuditError, match="duplicates"):
+        rrfs.normalize_lead_hours(CYCLE, [29, 29])
+    with pytest.raises(rrfs.AuditError, match="lead hours must be in"):
+        rrfs.normalize_lead_hours(CYCLE, [85])
+    short_cycle = datetime(2026, 10, 29, 3, tzinfo=timezone.utc)
+    with pytest.raises(rrfs.AuditError, match="lead hours must be in"):
+        rrfs.normalize_lead_hours(short_cycle, [19])
+
+
+def test_custom_lead_output_path_cannot_overwrite_default_audit() -> None:
+    default = rrfs.audit_output_path(CYCLE, "para", None)
+    custom = rrfs.audit_output_path(CYCLE, "para", [32, 29])
+    assert default.name == "TMAX_CYCLE_AUDIT_20261029T00Z_para.json"
+    assert custom.name == "TMAX_CYCLE_AUDIT_20261029T00Z_para_f029-f032.json"
+    assert default != custom
 
 
 def test_single_endpoint_manifest_does_not_claim_mirror_parity() -> None:
@@ -120,6 +159,15 @@ def test_select_exact_hourly_tmax_record_and_next_offset() -> None:
     assert (second.start, second.end, second.byte_count) == (200, 349, 150)
     assert "0-1 hour max fcst" in first.line
     assert "1-2 hour max fcst" in second.line
+
+
+def test_select_late_hourly_tmax_records_through_long_cycle_horizon() -> None:
+    eastern_end = rrfs.parse_tmax_index_record(LONG_LEAD_INDEX, CYCLE, 29)
+    pacific_end = rrfs.parse_tmax_index_record(LONG_LEAD_INDEX, CYCLE, 32)
+    long_horizon = rrfs.parse_tmax_index_record(LONG_LEAD_INDEX, CYCLE, 84)
+    assert (eastern_end.start, eastern_end.end) == (500, 649)
+    assert (pacific_end.start, pacific_end.end) == (650, 799)
+    assert (long_horizon.start, long_horizon.end) == (800, 899)
 
 
 def test_index_selection_fails_closed_on_duplicate_or_wrong_cycle() -> None:
@@ -203,3 +251,17 @@ def test_message_identity_and_kelvin_conversion() -> None:
     with pytest.raises(rrfs.AuditError, match="identity mismatch"):
         rrfs.validate_message_metadata(wrong_period, CYCLE, 1)
     assert rrfs.kelvin_to_fahrenheit(273.15) == 32.0
+
+
+def test_message_identity_validates_high_lead_across_utc_date_boundary() -> None:
+    metadata = valid_metadata()
+    metadata.update(
+        {
+            "start_step": 28,
+            "end_step": 29,
+            "step_range": "28-29",
+            "validity_date": 20261030,
+            "validity_time": 500,
+        }
+    )
+    rrfs.validate_message_metadata(metadata, CYCLE, 29)

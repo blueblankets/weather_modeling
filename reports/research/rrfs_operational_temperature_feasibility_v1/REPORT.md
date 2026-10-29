@@ -152,6 +152,39 @@ post-implementation receipt. Neither version establishes historical
 first-public availability. No outcomes, labels, market prices, prediction
 scores, or skill analysis are included.
 
+### Extended 00Z TMAX window coverage through f032
+
+The 2026-10-29 00Z `/para/` capture was extended to close the gap after f018.
+The original f01-f18 manifest above, a new f19-f28 manifest, and a new f29-f32
+manifest together cover every lead f01-f32 exactly once. All 32 messages decode
+as the expected consecutive one-hour 2-m TMAX periods, all grid values are
+finite, and all eight frozen C1+B station points match the existing grid map.
+For every lead, the exact indexed NOMADS and public S3 payloads are byte
+identical. The two new manifests report 16,643,892 bytes per endpoint for
+f19-f28 and 6,601,397 bytes per endpoint for f29-f32. Across f01-f32, each
+endpoint supplied 53,474,931 payload bytes (106,949,862 bytes combined).
+
+This lead span also contains the complete fixed-local-standard-time date
+window for the frozen station groups on 2026-10-29, using the offsets in
+`configs/intraday_settlement_window_rules_v1.json`: KATL/KBOS use f006-f029,
+KAUS/KMSY f007-f030, KDEN/KPHX f008-f031, and KLAX/KSEA f009-f032. These ranges
+are 24 consecutive hourly maxima per group. This establishes bounded source
+coverage for that one 00Z pre-implementation parallel cycle; it does not
+establish that the fields were public before any eligible decision, that this
+fixed-LST date is the canonical live decision schedule, or that the source
+adds forecast skill.
+
+The added manifests are:
+
+- `TMAX_CYCLE_AUDIT_20261029T00Z_para_f019-f020-f021-f022-f023-f024-f025-f026-f027-f028.json`, SHA-256 `546410a209aaff409589cbeaf8e309e5bf9637d080638d6a25c901f824178484`.
+- `TMAX_CYCLE_AUDIT_20261029T00Z_para_f029-f030-f031-f032.json`, SHA-256 `3f4284632658db28d6a958b47bd75267e0c327933eddca5ae9dc8895a729c9ba`.
+
+The audit utility now accepts explicit lead lists and supports leads through
+f084 for 00/06/12/18Z cycles, while retaining f01-f18 as its default and
+preventing custom lead audits from overwriting that default manifest. The two
+extended manifests were produced by script SHA-256
+`abf62f6c0f0f8f28ddeb502e16dac8ada2d5c598a6cd69d2de1f9b270125b4f6`.
+
 `SOURCE_SMOKE.json` and `S3_MIRROR_PARITY.json` record the original TMP request
 and mirror check. `TMAX_FIELD_SMOKE.json` records the first TMAX payload smoke;
 `TMAX_INDEX_COVERAGE.json` records the metadata screen; the new full-cycle
@@ -205,9 +238,10 @@ decision, or behavior of the future `/prod/` feed.
 
 ## Verdict and gates
 
-**The pre-implementation source sample passes field identity, decode, and
-existing HRRR grid checks for both instantaneous TMP and native hourly-maximum
-TMAX. Model value and decision-time availability remain open.**
+**The pre-implementation source captures pass field identity, decode, and
+existing HRRR grid checks for instantaneous TMP and native hourly-maximum
+TMAX, including contiguous f01-f32 TMAX coverage in one 00Z parallel cycle.
+Model value and decision-time availability remain open.**
 
 **Recommendation:** retain RRFS as a candidate for a separately predeclared,
 one-feature prospective test, but do not score it yet. First observe the

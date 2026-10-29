@@ -26,6 +26,10 @@ MAX_INDEX_BYTES = 2 * 1024 * 1024
 REPO_ROOT = Path(__file__).resolve().parents[2]
 REPORT_DIR = REPO_ROOT / "reports" / "research" / "rrfs_operational_temperature_feasibility_v1"
 RAW_ROOT = REPO_ROOT / "data" / "external" / "rrfs_operational_temperature_feasibility_v1" / "raw"
+DEFAULT_LEAD_HOURS = tuple(range(1, 19))
+LONG_CYCLE_HOURS = frozenset({0, 6, 12, 18})
+LONG_CYCLE_MAX_LEAD = 84
+SHORT_CYCLE_MAX_LEAD = 18
 GRID_MAP_PATH = REPO_ROOT / "configs" / "hrrr_zarr_grid_map_v1.json"
 REFERENCE_DECODE_PATH = REPORT_DIR / "TMAX_DECODE_AUDIT.json"
 REFERENCE_TMP_AUDIT_PATH = REPORT_DIR / "DECODE_AUDIT.json"
@@ -87,8 +91,11 @@ def parse_cycle(value: str) -> datetime:
 def source_urls(cycle: datetime, lead_hour: int, feed: str) -> dict[str, str]:
     if feed not in {"para", "prod"}:
         raise AuditError(f"unsupported RRFS feed: {feed!r}")
-    if not 1 <= lead_hour <= 18:
-        raise AuditError(f"lead hour must be in [1, 18], got {lead_hour}")
+    max_lead = LONG_CYCLE_MAX_LEAD if cycle.hour in LONG_CYCLE_HOURS else SHORT_CYCLE_MAX_LEAD
+    if not 1 <= lead_hour <= max_lead:
+        raise AuditError(
+            f"lead hour must be in [1, {max_lead}] for the {cycle:%H}Z cycle, got {lead_hour}"
+        )
     folder = f"rrfs.{cycle:%Y%m%d}/{cycle:%H}/"
     filename = (
         f"rrfs.t{cycle:%H}z.2dfld.3km.f{lead_hour:03d}.conus.grib2"
@@ -109,6 +116,46 @@ def source_urls(cycle: datetime, lead_hour: int, feed: str) -> dict[str, str]:
         f"prod/rrfs/v1.0/{folder}{filename}"
     )
     return {"nomads": nomads}
+
+
+def normalize_lead_hours(
+    cycle: datetime,
+    lead_hours: list[int] | None,
+) -> list[int]:
+    selected = list(DEFAULT_LEAD_HOURS if lead_hours is None else lead_hours)
+    if not selected:
+        raise AuditError("at least one lead hour is required")
+    if any(type(lead) is not int for lead in selected):
+        raise AuditError("lead hours must be integers")
+    if len(set(selected)) != len(selected):
+        raise AuditError("lead hours must not contain duplicates")
+    selected.sort()
+    max_lead = LONG_CYCLE_MAX_LEAD if cycle.hour in LONG_CYCLE_HOURS else SHORT_CYCLE_MAX_LEAD
+    invalid = [lead for lead in selected if not 1 <= lead <= max_lead]
+    if invalid:
+        raise AuditError(
+            f"lead hours must be in [1, {max_lead}] for the {cycle:%H}Z cycle; invalid={invalid}"
+        )
+    return selected
+
+
+def lead_hours_tag(lead_hours: list[int]) -> str:
+    return "-".join(f"f{lead:03d}" for lead in lead_hours)
+
+
+def audit_output_path(
+    cycle: datetime,
+    feed: str,
+    lead_hours: list[int] | None,
+) -> Path:
+    selected = normalize_lead_hours(cycle, lead_hours)
+    suffix = (
+        ""
+        if tuple(selected) == DEFAULT_LEAD_HOURS
+        else f"_{lead_hours_tag(selected)}"
+    )
+    cycle_tag = cycle.strftime("%Y%m%dT%HZ")
+    return REPORT_DIR / f"TMAX_CYCLE_AUDIT_{cycle_tag}_{feed}{suffix}.json"
 
 
 def _request_bytes(
@@ -470,7 +517,12 @@ def summarize_endpoint_payloads(
     return decode_endpoint, parity_checked
 
 
-def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
+def audit_cycle(
+    cycle: datetime,
+    feed: str,
+    lead_hours: list[int] | None = None,
+) -> dict[str, Any]:
+    selected_leads = normalize_lead_hours(cycle, lead_hours)
     script_identity = audit_script_identity()
     grid_map_bytes = GRID_MAP_PATH.read_bytes()
     grid_map_sha256 = hashlib.sha256(grid_map_bytes).hexdigest()
@@ -488,7 +540,7 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
     raw_dir = RAW_ROOT / f"tmax_cycle_{cycle_tag}_{feed}"
     records: list[dict[str, Any]] = []
     endpoint_payload_bytes: dict[str, int] = {}
-    for lead_hour in range(1, 19):
+    for lead_hour in selected_leads:
         urls = source_urls(cycle, lead_hour, feed)
         endpoint_records: dict[str, Any] = {}
         endpoint_payloads: dict[str, bytes] = {}
@@ -537,9 +589,14 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
                 "endpoints": endpoint_records,
             }
         )
+    lead_suffix = (
+        ""
+        if tuple(selected_leads) == DEFAULT_LEAD_HOURS
+        else f"_{lead_hours_tag(selected_leads)}"
+    )
     return {
         "experiment_id": "rrfs_operational_temperature_feasibility_v1",
-        "audit_id": f"rrfs_tmax_cycle_audit_{cycle_tag.lower()}_{feed}",
+        "audit_id": f"rrfs_tmax_cycle_audit_{cycle_tag.lower()}_{feed}{lead_suffix}",
         "audit_script_path": script_identity["path"],
         "audit_script_sha256": script_identity["sha256"],
         "cycle_utc": cycle.isoformat().replace("+00:00", "Z"),
@@ -552,9 +609,9 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
         "endpoints_audited": sorted(endpoint_payload_bytes),
         "product": "RRFS deterministic 2dfld.3km CONUS",
         "field": "TMAX:2 m above ground, one-hour maximum",
-        "lead_hours": list(range(1, 19)),
+        "lead_hours": selected_leads,
         "lead_record_count": len(records),
-        "all_expected_periods_decoded": len(records) == 18,
+        "all_expected_periods_decoded": len(records) == len(selected_leads),
         "all_cross_endpoint_payloads_byte_identical": (
             all(row["payloads_byte_identical"] is True for row in records)
             if len(endpoint_payload_bytes) > 1
@@ -599,6 +656,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default="para",
         help="para audits the pre-implementation mirror pair; prod uses the documented single NOMADS production path",
     )
+    parser.add_argument(
+        "--lead-hours",
+        type=int,
+        nargs="+",
+        default=None,
+        help=(
+            "optional explicit forecast leads; defaults to f01-f18. "
+            "00/06/12/18Z cycles allow through f084; other cycles through f018"
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -606,9 +673,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         cycle = parse_cycle(args.cycle_utc)
-        result = audit_cycle(cycle, args.feed)
-        tag = cycle.strftime("%Y%m%dT%HZ")
-        output = REPORT_DIR / f"TMAX_CYCLE_AUDIT_{tag}_{args.feed}.json"
+        result = audit_cycle(cycle, args.feed, args.lead_hours)
+        output = audit_output_path(cycle, args.feed, result["lead_hours"])
         atomic_write_json(output, result)
         print(
             f"PASS: {result['lead_record_count']} hourly TMAX fields, "

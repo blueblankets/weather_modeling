@@ -1,0 +1,2267 @@
+{
+  "all_cross_endpoint_payloads_byte_identical": true,
+  "all_eight_frozen_station_points_match": true,
+  "all_expected_periods_decoded": true,
+  "all_grid_values_finite": true,
+  "audit_id": "rrfs_tmax_cycle_audit_20261029t00z_para_f019-f020-f021-f022-f023-f024-f025-f026-f027-f028",
+  "audit_script_path": "scripts/research/audit_rrfs_tmax_cycle_v1.py",
+  "audit_script_sha256": "abf62f6c0f0f8f28ddeb502e16dac8ada2d5c598a6cd69d2de1f9b270125b4f6",
+  "c1b_schema_sha256": "b856bd4b2471bc9a563bee04567d1cefb8b43a9d9204953a8791dc3812c4ec8c",
+  "cycle_utc": "2026-10-29T00:00:00Z",
+  "ecCodes_api_version": "2.50.0",
+  "endpoint_payload_bytes": {
+    "nomads": 16643892,
+    "s3": 16643892
+  },
+  "endpoints_audited": [
+    "nomads",
+    "s3"
+  ],
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "feed_status": "pre-implementation parallel; not operational",
+  "field": "TMAX:2 m above ground, one-hour maximum",
+  "grid_map_path": "configs/hrrr_zarr_grid_map_v1.json",
+  "grid_map_sha256": "34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f",
+  "interpretation_limit": "Source-field, mirror-parity, step-window, full-grid finite-value, and grid-map checks only; no labels, outcomes, market prices, predictions, scores, or skill analysis.",
+  "lead_hours": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "lead_record_count": 10,
+  "nomads_feed": "para",
+  "numpy_version": "2.5.4",
+  "product": "RRFS deterministic 2dfld.3km CONUS",
+  "records": [
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 19,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 18,
+          "statistical_processing": 2,
+          "step_range": "18-19",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261029,
+          "validity_time": 1900
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 72.626035,
+            "temperature_k": 295.72002
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 76.190035,
+            "temperature_k": 297.70002
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 66.344035,
+            "temperature_k": 292.23002
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 61.772035,
+            "temperature_k": 289.69002
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 70.898035,
+            "temperature_k": 294.76002
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 77.432035,
+            "temperature_k": 298.39002
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 80.438035,
+            "temperature_k": 300.06002
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 51.764035,
+            "temperature_k": 284.13002
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            83475448,
+            85161083
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1685636,
+          "field_line": "79:83475448:d=2026102900:TMAX:2 m above ground:18-19 hour max fcst:",
+          "full_object_bytes_from_content_range": 368485542,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21393",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:17:00 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:28:39.274343Z",
+            "response_bytes": 21393,
+            "response_completed_utc": "2026-10-29T19:28:39.464085Z",
+            "response_sha256": "590af7a984afdf7668a78b40a9a23872bd9afdee2791d0f9c5ce271f041394bb",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2.idx"
+          },
+          "payload_sha256": "39d407a89b94455f07a062f74db949a68fd73ae0264297c9050a041fc4e97ede",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1685636",
+              "Content-Range": "bytes 83475448-85161083/368485542",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:17:04 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:28:39.865575Z",
+            "response_bytes": 1685636,
+            "response_completed_utc": "2026-10-29T19:28:40.395327Z",
+            "response_sha256": "39d407a89b94455f07a062f74db949a68fd73ae0264297c9050a041fc4e97ede",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f019.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            83475448,
+            85161083
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1685636,
+          "field_line": "79:83475448:d=2026102900:TMAX:2 m above ground:18-19 hour max fcst:",
+          "full_object_bytes_from_content_range": 368485542,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22466",
+              "Content-Range": "",
+              "ETag": "\"960b255768858130f369e5454a2eabd4\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:18:47 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:28:37.577631Z",
+            "response_bytes": 22466,
+            "response_completed_utc": "2026-10-29T19:28:37.829073Z",
+            "response_sha256": "b6f0bade218853d99c7780136534c00c9a68a59533b22f19004710664b0af538",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2.idx"
+          },
+          "payload_sha256": "39d407a89b94455f07a062f74db949a68fd73ae0264297c9050a041fc4e97ede",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1685636",
+              "Content-Range": "bytes 83475448-85161083/368485542",
+              "ETag": "\"da2161f569f3a102a23a2db521593a2c-8\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:18:38 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:28:38.230857Z",
+            "response_bytes": 1685636,
+            "response_completed_utc": "2026-10-29T19:28:38.829798Z",
+            "response_sha256": "39d407a89b94455f07a062f74db949a68fd73ae0264297c9050a041fc4e97ede",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f019.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f019.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-29T18:00:00Z",
+        "2026-10-29T19:00:00Z"
+      ],
+      "lead_hour": 19,
+      "payload_sha256": "39d407a89b94455f07a062f74db949a68fd73ae0264297c9050a041fc4e97ede",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-29T19:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 20,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 19,
+          "statistical_processing": 2,
+          "step_range": "19-20",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261029,
+          "validity_time": 2000
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 73.255965,
+            "temperature_k": 296.06998
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 77.269965,
+            "temperature_k": 298.29998
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 66.361965,
+            "temperature_k": 292.23998
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 64.039965,
+            "temperature_k": 290.94998
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 71.329965,
+            "temperature_k": 294.99998
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 78.493965,
+            "temperature_k": 298.97998
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 83.047965,
+            "temperature_k": 301.50998
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 53.077965,
+            "temperature_k": 284.85998
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            83726966,
+            85403767
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1676802,
+          "field_line": "79:83726966:d=2026102900:TMAX:2 m above ground:19-20 hour max fcst:",
+          "full_object_bytes_from_content_range": 369681076,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21393",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:18:07 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:28:54.109787Z",
+            "response_bytes": 21393,
+            "response_completed_utc": "2026-10-29T19:28:54.304564Z",
+            "response_sha256": "30f069cf4a0613d93a976065a56ff8542faa3f231507ae4f642b0d33538404bf",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2.idx"
+          },
+          "payload_sha256": "13b2d2f443b57957db63f4744a308ca7ab1c5f5379b4f6ea1272c2c650c0d1a4",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1676802",
+              "Content-Range": "bytes 83726966-85403767/369681076",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:18:08 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:28:54.706172Z",
+            "response_bytes": 1676802,
+            "response_completed_utc": "2026-10-29T19:28:55.103980Z",
+            "response_sha256": "13b2d2f443b57957db63f4744a308ca7ab1c5f5379b4f6ea1272c2c650c0d1a4",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f020.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            83726966,
+            85403767
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1676802,
+          "field_line": "79:83726966:d=2026102900:TMAX:2 m above ground:19-20 hour max fcst:",
+          "full_object_bytes_from_content_range": 369681076,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22466",
+              "Content-Range": "",
+              "ETag": "\"80f6d4f40cffbd9b5984d0d80c8a124f\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:20:08 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:28:52.383831Z",
+            "response_bytes": 22466,
+            "response_completed_utc": "2026-10-29T19:28:52.604417Z",
+            "response_sha256": "b3f99fd85cf30e0d6f405e08bd6bd47f8c4d2d68946fa615a6c233c85a3a4816",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2.idx"
+          },
+          "payload_sha256": "13b2d2f443b57957db63f4744a308ca7ab1c5f5379b4f6ea1272c2c650c0d1a4",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1676802",
+              "Content-Range": "bytes 83726966-85403767/369681076",
+              "ETag": "\"a234ead4ce35f6a669e40531841b5323-8\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:19:58 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:28:53.006977Z",
+            "response_bytes": 1676802,
+            "response_completed_utc": "2026-10-29T19:28:53.665323Z",
+            "response_sha256": "13b2d2f443b57957db63f4744a308ca7ab1c5f5379b4f6ea1272c2c650c0d1a4",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f020.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f020.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-29T19:00:00Z",
+        "2026-10-29T20:00:00Z"
+      ],
+      "lead_hour": 20,
+      "payload_sha256": "13b2d2f443b57957db63f4744a308ca7ab1c5f5379b4f6ea1272c2c650c0d1a4",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-29T20:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 21,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 20,
+          "statistical_processing": 2,
+          "step_range": "20-21",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261029,
+          "validity_time": 2100
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 73.291965,
+            "temperature_k": 296.08998
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 78.115965,
+            "temperature_k": 298.76998
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 65.821965,
+            "temperature_k": 291.93998
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 65.425965,
+            "temperature_k": 291.71998
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 71.527965,
+            "temperature_k": 295.10998
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 78.619965,
+            "temperature_k": 299.04998
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 84.181965,
+            "temperature_k": 302.13998
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 53.689965,
+            "temperature_k": 285.19998
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            83978333,
+            85657363
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1679031,
+          "field_line": "79:83978333:d=2026102900:TMAX:2 m above ground:20-21 hour max fcst:",
+          "full_object_bytes_from_content_range": 369583678,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21393",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:18:51 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:07.807412Z",
+            "response_bytes": 21393,
+            "response_completed_utc": "2026-10-29T19:29:07.990556Z",
+            "response_sha256": "fb1ca974cf0af99f1b71df45bae07d4ea980b53fcb3a495e069f01be2caa2c9b",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2.idx"
+          },
+          "payload_sha256": "f7b8000263cbcdf7fe8913831bd88da9594f714b7ec52b05857ef74f091598ce",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1679031",
+              "Content-Range": "bytes 83978333-85657363/369583678",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:18:54 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:08.392397Z",
+            "response_bytes": 1679031,
+            "response_completed_utc": "2026-10-29T19:29:10.451984Z",
+            "response_sha256": "f7b8000263cbcdf7fe8913831bd88da9594f714b7ec52b05857ef74f091598ce",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f021.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            83978333,
+            85657363
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1679031,
+          "field_line": "79:83978333:d=2026102900:TMAX:2 m above ground:20-21 hour max fcst:",
+          "full_object_bytes_from_content_range": 369583678,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22466",
+              "Content-Range": "",
+              "ETag": "\"d930066d818e64fbbe3aa9c24ba90b72\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:20:14 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:06.176234Z",
+            "response_bytes": 22466,
+            "response_completed_utc": "2026-10-29T19:29:06.382219Z",
+            "response_sha256": "d735fbdd1e55e5582476136afd7fe06d33f1097b4d6844b86b7e01441bcde6c1",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2.idx"
+          },
+          "payload_sha256": "f7b8000263cbcdf7fe8913831bd88da9594f714b7ec52b05857ef74f091598ce",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1679031",
+              "Content-Range": "bytes 83978333-85657363/369583678",
+              "ETag": "\"cb476da8993b40a5899e2140740fa9c3-8\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:20:05 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:06.783629Z",
+            "response_bytes": 1679031,
+            "response_completed_utc": "2026-10-29T19:29:07.384009Z",
+            "response_sha256": "f7b8000263cbcdf7fe8913831bd88da9594f714b7ec52b05857ef74f091598ce",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f021.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f021.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-29T20:00:00Z",
+        "2026-10-29T21:00:00Z"
+      ],
+      "lead_hour": 21,
+      "payload_sha256": "f7b8000263cbcdf7fe8913831bd88da9594f714b7ec52b05857ef74f091598ce",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-29T21:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 22,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 21,
+          "statistical_processing": 2,
+          "step_range": "21-22",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261029,
+          "validity_time": 2200
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 73.022,
+            "temperature_k": 295.94
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 78.098,
+            "temperature_k": 298.76
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 62.798,
+            "temperature_k": 290.26
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 65.822,
+            "temperature_k": 291.94
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 71.564,
+            "temperature_k": 295.13
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 78.188,
+            "temperature_k": 298.81
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 84.758,
+            "temperature_k": 302.46
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 54.572,
+            "temperature_k": 285.69
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            84270283,
+            85942190
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1671908,
+          "field_line": "79:84270283:d=2026102900:TMAX:2 m above ground:21-22 hour max fcst:",
+          "full_object_bytes_from_content_range": 368408701,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21393",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:19:53 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:23.386021Z",
+            "response_bytes": 21393,
+            "response_completed_utc": "2026-10-29T19:29:23.551876Z",
+            "response_sha256": "1750d55db524b0fb2a6bb56885bbb3a709a2ceb719e4d11ed579af7547055e9a",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2.idx"
+          },
+          "payload_sha256": "575b503353be7522ac98bdc960c86c0c4c25af7ce32e90aba1cc8d7178c21347",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1671908",
+              "Content-Range": "bytes 84270283-85942190/368408701",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:19:47 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:23.953604Z",
+            "response_bytes": 1671908,
+            "response_completed_utc": "2026-10-29T19:29:24.299680Z",
+            "response_sha256": "575b503353be7522ac98bdc960c86c0c4c25af7ce32e90aba1cc8d7178c21347",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f022.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            84270283,
+            85942190
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1671908,
+          "field_line": "79:84270283:d=2026102900:TMAX:2 m above ground:21-22 hour max fcst:",
+          "full_object_bytes_from_content_range": 368408701,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22466",
+              "Content-Range": "",
+              "ETag": "\"991053dfd3837002d73a37cda49a9391\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:21:40 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:21.773533Z",
+            "response_bytes": 22466,
+            "response_completed_utc": "2026-10-29T19:29:21.980997Z",
+            "response_sha256": "6090cc51d3c01923f725a0911473424ca2f327103d8093a90c415330902c3032",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2.idx"
+          },
+          "payload_sha256": "575b503353be7522ac98bdc960c86c0c4c25af7ce32e90aba1cc8d7178c21347",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1671908",
+              "Content-Range": "bytes 84270283-85942190/368408701",
+              "ETag": "\"35275209ff760b265df0b0b9419eb666-8\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:21:31 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:22.384984Z",
+            "response_bytes": 1671908,
+            "response_completed_utc": "2026-10-29T19:29:22.955380Z",
+            "response_sha256": "575b503353be7522ac98bdc960c86c0c4c25af7ce32e90aba1cc8d7178c21347",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f022.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f022.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-29T21:00:00Z",
+        "2026-10-29T22:00:00Z"
+      ],
+      "lead_hour": 22,
+      "payload_sha256": "575b503353be7522ac98bdc960c86c0c4c25af7ce32e90aba1cc8d7178c21347",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-29T22:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 23,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 22,
+          "statistical_processing": 2,
+          "step_range": "22-23",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261029,
+          "validity_time": 2300
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 71.06,
+            "temperature_k": 294.85
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 77.738,
+            "temperature_k": 298.56
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 58.676,
+            "temperature_k": 287.97
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 65.462,
+            "temperature_k": 291.74
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 71.402,
+            "temperature_k": 295.04
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 76.946,
+            "temperature_k": 298.12
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 85.19,
+            "temperature_k": 302.7
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 54.626,
+            "temperature_k": 285.72
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            84192951,
+            85870497
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1677547,
+          "field_line": "79:84192951:d=2026102900:TMAX:2 m above ground:22-23 hour max fcst:",
+          "full_object_bytes_from_content_range": 358056137,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21389",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:20:48 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:36.937023Z",
+            "response_bytes": 21389,
+            "response_completed_utc": "2026-10-29T19:29:37.108645Z",
+            "response_sha256": "c52c5e8b1819a83fb249d06617342e11c04c6df1607c0d611b5a7b3bd457796c",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2.idx"
+          },
+          "payload_sha256": "cc0d8e0be82eba1e2d84a8819a39c248a456af41f4e9849b7fcdf63c0301364a",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1677547",
+              "Content-Range": "bytes 84192951-85870497/358056137",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:20:56 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:37.510509Z",
+            "response_bytes": 1677547,
+            "response_completed_utc": "2026-10-29T19:29:37.980841Z",
+            "response_sha256": "cc0d8e0be82eba1e2d84a8819a39c248a456af41f4e9849b7fcdf63c0301364a",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f023.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            84192951,
+            85870497
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1677547,
+          "field_line": "79:84192951:d=2026102900:TMAX:2 m above ground:22-23 hour max fcst:",
+          "full_object_bytes_from_content_range": 358056137,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22462",
+              "Content-Range": "",
+              "ETag": "\"92a4cb6f7f534f7e3dfa8704d875ca82\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:23:55 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:35.315978Z",
+            "response_bytes": 22462,
+            "response_completed_utc": "2026-10-29T19:29:35.575187Z",
+            "response_sha256": "00b2a10900714bc9ab289aee09f988596866297e1df56f5fe2cbddc0b9c3bae1",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2.idx"
+          },
+          "payload_sha256": "cc0d8e0be82eba1e2d84a8819a39c248a456af41f4e9849b7fcdf63c0301364a",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1677547",
+              "Content-Range": "bytes 84192951-85870497/358056137",
+              "ETag": "\"0362305ad5f5c6775554da5f9ef55f77-7\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:23:47 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:35.978995Z",
+            "response_bytes": 1677547,
+            "response_completed_utc": "2026-10-29T19:29:36.511140Z",
+            "response_sha256": "cc0d8e0be82eba1e2d84a8819a39c248a456af41f4e9849b7fcdf63c0301364a",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f023.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f023.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-29T22:00:00Z",
+        "2026-10-29T23:00:00Z"
+      ],
+      "lead_hour": 23,
+      "payload_sha256": "cc0d8e0be82eba1e2d84a8819a39c248a456af41f4e9849b7fcdf63c0301364a",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-29T23:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 24,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 23,
+          "statistical_processing": 2,
+          "step_range": "23-24",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261030,
+          "validity_time": 0
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 66.866035,
+            "temperature_k": 292.52002
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 76.550035,
+            "temperature_k": 297.90002
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 56.174035,
+            "temperature_k": 286.58002
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 63.248035,
+            "temperature_k": 290.51002
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 70.520035,
+            "temperature_k": 294.55002
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 75.038035,
+            "temperature_k": 297.06002
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 85.046035,
+            "temperature_k": 302.62002
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 54.320035,
+            "temperature_k": 285.55002
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            84111306,
+            85783869
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1672564,
+          "field_line": "79:84111306:d=2026102900:TMAX:2 m above ground:23-24 hour max fcst:",
+          "full_object_bytes_from_content_range": 355880629,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21371",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:21:42 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:50.200493Z",
+            "response_bytes": 21371,
+            "response_completed_utc": "2026-10-29T19:29:50.336340Z",
+            "response_sha256": "49257e72fe9b52abe575ce5c87588fa73dbb802dee3e1972635b47bcf73bda34",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2.idx"
+          },
+          "payload_sha256": "22c9b07b0b9719530511853d75786ba3a176569175a6d42c41e07fb64819a5d0",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1672564",
+              "Content-Range": "bytes 84111306-85783869/355880629",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:21:46 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:50.737721Z",
+            "response_bytes": 1672564,
+            "response_completed_utc": "2026-10-29T19:29:51.644927Z",
+            "response_sha256": "22c9b07b0b9719530511853d75786ba3a176569175a6d42c41e07fb64819a5d0",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f024.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            84111306,
+            85783869
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1672564,
+          "field_line": "79:84111306:d=2026102900:TMAX:2 m above ground:23-24 hour max fcst:",
+          "full_object_bytes_from_content_range": 355880629,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22444",
+              "Content-Range": "",
+              "ETag": "\"7b08101ae45e7224cec05c4def942371\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:23:25 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:29:48.577472Z",
+            "response_bytes": 22444,
+            "response_completed_utc": "2026-10-29T19:29:48.789865Z",
+            "response_sha256": "0c84a229bb587a2960ac30d10ed6f13f1b3b661de4e9297cc0a1d4990c075fef",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2.idx"
+          },
+          "payload_sha256": "22c9b07b0b9719530511853d75786ba3a176569175a6d42c41e07fb64819a5d0",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1672564",
+              "Content-Range": "bytes 84111306-85783869/355880629",
+              "ETag": "\"225686ad55e44bf9ea00127d36003d72-7\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:23:17 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:29:49.191233Z",
+            "response_bytes": 1672564,
+            "response_completed_utc": "2026-10-29T19:29:49.778146Z",
+            "response_sha256": "22c9b07b0b9719530511853d75786ba3a176569175a6d42c41e07fb64819a5d0",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f024.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f024.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-29T23:00:00Z",
+        "2026-10-30T00:00:00Z"
+      ],
+      "lead_hour": 24,
+      "payload_sha256": "22c9b07b0b9719530511853d75786ba3a176569175a6d42c41e07fb64819a5d0",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-30T00:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 25,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 24,
+          "statistical_processing": 2,
+          "step_range": "24-25",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261030,
+          "validity_time": 100
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 64.472,
+            "temperature_k": 291.19
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 74.822,
+            "temperature_k": 296.94
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 55.184,
+            "temperature_k": 286.03
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 57.578,
+            "temperature_k": 287.36
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 68.684,
+            "temperature_k": 293.53
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 71.69,
+            "temperature_k": 295.2
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 82.886,
+            "temperature_k": 301.42
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 49.658,
+            "temperature_k": 282.96
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            83979136,
+            85633643
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1654508,
+          "field_line": "79:83979136:d=2026102900:TMAX:2 m above ground:24-25 hour max fcst:",
+          "full_object_bytes_from_content_range": 351964256,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21389",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:23:16 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:04.532113Z",
+            "response_bytes": 21389,
+            "response_completed_utc": "2026-10-29T19:30:04.923006Z",
+            "response_sha256": "bda37a262b4c8fc59624b31958e907dbc51670d45881d271e93dfbb83826b9c1",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2.idx"
+          },
+          "payload_sha256": "488fd1210a31c376735372fe7fbc615cfa5132d4f7f1969d9422a80cfd541780",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1654508",
+              "Content-Range": "bytes 83979136-85633643/351964256",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:23:00 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:05.324345Z",
+            "response_bytes": 1654508,
+            "response_completed_utc": "2026-10-29T19:30:05.829278Z",
+            "response_sha256": "488fd1210a31c376735372fe7fbc615cfa5132d4f7f1969d9422a80cfd541780",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f025.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            83979136,
+            85633643
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1654508,
+          "field_line": "79:83979136:d=2026102900:TMAX:2 m above ground:24-25 hour max fcst:",
+          "full_object_bytes_from_content_range": 351964256,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22462",
+              "Content-Range": "",
+              "ETag": "\"41e4577a1176493a79e5eba3cfc6f50f\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:24:43 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:02.836169Z",
+            "response_bytes": 22462,
+            "response_completed_utc": "2026-10-29T19:30:03.057198Z",
+            "response_sha256": "1413ead66c7b0610bc6b6c6b295b7c8f6bc904021d0fafbc9c7a55f74c520bf6",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2.idx"
+          },
+          "payload_sha256": "488fd1210a31c376735372fe7fbc615cfa5132d4f7f1969d9422a80cfd541780",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1654508",
+              "Content-Range": "bytes 83979136-85633643/351964256",
+              "ETag": "\"d3b8a01ddaf1e5e0200e9db6c0679107-7\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:24:35 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:03.458696Z",
+            "response_bytes": 1654508,
+            "response_completed_utc": "2026-10-29T19:30:04.101155Z",
+            "response_sha256": "488fd1210a31c376735372fe7fbc615cfa5132d4f7f1969d9422a80cfd541780",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f025.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f025.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-30T00:00:00Z",
+        "2026-10-30T01:00:00Z"
+      ],
+      "lead_hour": 25,
+      "payload_sha256": "488fd1210a31c376735372fe7fbc615cfa5132d4f7f1969d9422a80cfd541780",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-30T01:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 26,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 25,
+          "statistical_processing": 2,
+          "step_range": "25-26",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261030,
+          "validity_time": 200
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 62.942,
+            "temperature_k": 290.34
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 73.31,
+            "temperature_k": 296.1
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 54.59,
+            "temperature_k": 285.7
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 53.78,
+            "temperature_k": 285.25
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 66.92,
+            "temperature_k": 292.55
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 69.566,
+            "temperature_k": 294.02
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 78.35,
+            "temperature_k": 298.9
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 47.462,
+            "temperature_k": 281.74
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            84050342,
+            85696355
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1646014,
+          "field_line": "79:84050342:d=2026102900:TMAX:2 m above ground:25-26 hour max fcst:",
+          "full_object_bytes_from_content_range": 354099712,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21392",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:24:10 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:17.765133Z",
+            "response_bytes": 21392,
+            "response_completed_utc": "2026-10-29T19:30:17.885003Z",
+            "response_sha256": "f7a97a54f61a1bfe97b7b766146f9d970a5b3f42a6b3f2501009316aafb14ddd",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2.idx"
+          },
+          "payload_sha256": "d759238537b7a0923565e05e9478ff2c75321f5f5720e82a3c3a3203eb4e6bf6",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1646014",
+              "Content-Range": "bytes 84050342-85696355/354099712",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:24:06 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:18.286345Z",
+            "response_bytes": 1646014,
+            "response_completed_utc": "2026-10-29T19:30:18.596536Z",
+            "response_sha256": "d759238537b7a0923565e05e9478ff2c75321f5f5720e82a3c3a3203eb4e6bf6",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f026.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            84050342,
+            85696355
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1646014,
+          "field_line": "79:84050342:d=2026102900:TMAX:2 m above ground:25-26 hour max fcst:",
+          "full_object_bytes_from_content_range": 354099712,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22465",
+              "Content-Range": "",
+              "ETag": "\"2a33623ebf281f0827728370e1f2373d\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:26:46 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:16.174992Z",
+            "response_bytes": 22465,
+            "response_completed_utc": "2026-10-29T19:30:16.380108Z",
+            "response_sha256": "620387af7da7d8bd94b4fed1d8b9f449c17ff6acb9a79182b2427e3f70c4bd46",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2.idx"
+          },
+          "payload_sha256": "d759238537b7a0923565e05e9478ff2c75321f5f5720e82a3c3a3203eb4e6bf6",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1646014",
+              "Content-Range": "bytes 84050342-85696355/354099712",
+              "ETag": "\"1299af0567473ebacc056cc876298449-7\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:26:38 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:16.781280Z",
+            "response_bytes": 1646014,
+            "response_completed_utc": "2026-10-29T19:30:17.352036Z",
+            "response_sha256": "d759238537b7a0923565e05e9478ff2c75321f5f5720e82a3c3a3203eb4e6bf6",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f026.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f026.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-30T01:00:00Z",
+        "2026-10-30T02:00:00Z"
+      ],
+      "lead_hour": 26,
+      "payload_sha256": "d759238537b7a0923565e05e9478ff2c75321f5f5720e82a3c3a3203eb4e6bf6",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-30T02:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 27,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 26,
+          "statistical_processing": 2,
+          "step_range": "26-27",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261030,
+          "validity_time": 300
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 62.096,
+            "temperature_k": 289.87
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 72.356,
+            "temperature_k": 295.57
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 53.744,
+            "temperature_k": 285.23
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 51.818,
+            "temperature_k": 284.16
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 66.362,
+            "temperature_k": 292.24
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 68.27,
+            "temperature_k": 293.3
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 74.966,
+            "temperature_k": 297.02
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 47.408,
+            "temperature_k": 281.71
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            84248111,
+            85886482
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1638372,
+          "field_line": "79:84248111:d=2026102900:TMAX:2 m above ground:26-27 hour max fcst:",
+          "full_object_bytes_from_content_range": 352008995,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21389",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:24:50 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:29.396149Z",
+            "response_bytes": 21389,
+            "response_completed_utc": "2026-10-29T19:30:29.546696Z",
+            "response_sha256": "574967ca2e70e04a39d962bd32939b57f8d5820f663ff960252ae76711aaffc2",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2.idx"
+          },
+          "payload_sha256": "7abc5a7064cd8ffeb04a616c37e642aa498b848948e7ccfe157650088ffb0314",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1638372",
+              "Content-Range": "bytes 84248111-85886482/352008995",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:24:56 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:29.947638Z",
+            "response_bytes": 1638372,
+            "response_completed_utc": "2026-10-29T19:30:30.345830Z",
+            "response_sha256": "7abc5a7064cd8ffeb04a616c37e642aa498b848948e7ccfe157650088ffb0314",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f027.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            84248111,
+            85886482
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1638372,
+          "field_line": "79:84248111:d=2026102900:TMAX:2 m above ground:26-27 hour max fcst:",
+          "full_object_bytes_from_content_range": 352008995,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22462",
+              "Content-Range": "",
+              "ETag": "\"9d48840d9424d1f04f5df88dfa6aeb92\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:26:43 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:27.707227Z",
+            "response_bytes": 22462,
+            "response_completed_utc": "2026-10-29T19:30:28.009591Z",
+            "response_sha256": "2d99be6164e63c8048ea4c7e02bc87926fb8452d3d23cc8e1f35940aba662625",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2.idx"
+          },
+          "payload_sha256": "7abc5a7064cd8ffeb04a616c37e642aa498b848948e7ccfe157650088ffb0314",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1638372",
+              "Content-Range": "bytes 84248111-85886482/352008995",
+              "ETag": "\"064b40db6036ac0ef23a5ecc027b0025-7\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:26:35 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:28.410683Z",
+            "response_bytes": 1638372,
+            "response_completed_utc": "2026-10-29T19:30:28.981626Z",
+            "response_sha256": "7abc5a7064cd8ffeb04a616c37e642aa498b848948e7ccfe157650088ffb0314",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f027.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f027.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-30T02:00:00Z",
+        "2026-10-30T03:00:00Z"
+      ],
+      "lead_hour": 27,
+      "payload_sha256": "7abc5a7064cd8ffeb04a616c37e642aa498b848948e7ccfe157650088ffb0314",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-30T03:00:00Z"
+    },
+    {
+      "decode": {
+        "finite_grid_value_count": 1905141,
+        "grid_value_count": 1905141,
+        "metadata": {
+          "data_date": 20261029,
+          "data_time": 0,
+          "end_step": 28,
+          "grid_type": "lambert",
+          "level": 2,
+          "ni": 1799,
+          "nj": 1059,
+          "number_of_data_points": 1905141,
+          "short_name": "tmax",
+          "start_step": 27,
+          "statistical_processing": 2,
+          "step_range": "27-28",
+          "step_type": "max",
+          "type_of_level": "heightAboveGround",
+          "units": "K",
+          "validity_date": 20261030,
+          "validity_time": 400
+        },
+        "station_grid_points": {
+          "KATL": {
+            "grid_index": 679526,
+            "grid_latitude": 33.62671858217279,
+            "grid_longitude_normalized": -84.41810670968249,
+            "grid_x": 1303,
+            "grid_y": 377,
+            "temperature_f": 61.268,
+            "temperature_k": 289.41
+          },
+          "KAUS": {
+            "grid_index": 396673,
+            "grid_latitude": 30.18916214389748,
+            "grid_longitude_normalized": -97.6907318084385,
+            "grid_x": 893,
+            "grid_y": 220,
+            "temperature_f": 71.636,
+            "temperature_k": 295.17
+          },
+          "KBOS": {
+            "grid_index": 1397640,
+            "grid_latitude": 42.3573770676665,
+            "grid_longitude_normalized": -71.02611906987818,
+            "grid_x": 1616,
+            "grid_y": 776,
+            "temperature_f": 53.348,
+            "temperature_k": 285.01
+          },
+          "KDEN": {
+            "grid_index": 1056708,
+            "grid_latitude": 39.84692842642,
+            "grid_longitude_normalized": -104.67983843789295,
+            "grid_x": 695,
+            "grid_y": 587,
+            "temperature_f": 50.738,
+            "temperature_k": 283.56
+          },
+          "KLAX": {
+            "grid_index": 779227,
+            "grid_latitude": 33.94554697556787,
+            "grid_longitude_normalized": -118.40164890245538,
+            "grid_x": 260,
+            "grid_y": 433,
+            "temperature_f": 66.308,
+            "temperature_k": 292.21
+          },
+          "KMSY": {
+            "grid_index": 400511,
+            "grid_latitude": 29.997933684198316,
+            "grid_longitude_normalized": -90.28567677216779,
+            "grid_x": 1133,
+            "grid_y": 222,
+            "temperature_f": 67.532,
+            "temperature_k": 292.89
+          },
+          "KPHX": {
+            "grid_index": 678673,
+            "grid_latitude": 33.444575434698905,
+            "grid_longitude_normalized": -112.02781169934818,
+            "grid_x": 450,
+            "grid_y": 377,
+            "temperature_f": 72.572,
+            "temperature_k": 295.69
+          },
+          "KSEA": {
+            "grid_index": 1703930,
+            "grid_latitude": 47.46027896706885,
+            "grid_longitude_normalized": -122.30923171729336,
+            "grid_x": 277,
+            "grid_y": 947,
+            "temperature_f": 46.922,
+            "temperature_k": 281.44
+          }
+        }
+      },
+      "decoded_from_endpoint": "s3 (parity checked)",
+      "endpoints": {
+        "nomads": {
+          "byte_range_inclusive": [
+            84134056,
+            85775565
+          ],
+          "endpoint": "nomads",
+          "field_bytes": 1641510,
+          "field_line": "79:84134056:d=2026102900:TMAX:2 m above ground:27-28 hour max fcst:",
+          "full_object_bytes_from_content_range": 352994090,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "21388",
+              "Content-Range": "",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:25:45 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:42.601080Z",
+            "response_bytes": 21388,
+            "response_completed_utc": "2026-10-29T19:30:42.716366Z",
+            "response_sha256": "ce0be4145a6d38b7df0bd9c4bdb33b219da9c99124f41d9ba6d06a24345d8e6a",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2.idx"
+          },
+          "payload_sha256": "7d8548ab779433a87cd74800710669fe5c7dcd233e78002b0985dfae5ec2f4db",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1641510",
+              "Content-Range": "bytes 84134056-85775565/352994090",
+              "ETag": "",
+              "Last-Modified": "Thu, 29 Oct 2026 02:25:49 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:43.118211Z",
+            "response_bytes": 1641510,
+            "response_completed_utc": "2026-10-29T19:30:43.411632Z",
+            "response_sha256": "7d8548ab779433a87cd74800710669fe5c7dcd233e78002b0985dfae5ec2f4db",
+            "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/nomads_f028.grib2"
+        },
+        "s3": {
+          "byte_range_inclusive": [
+            84134056,
+            85775565
+          ],
+          "endpoint": "s3",
+          "field_bytes": 1641510,
+          "field_line": "79:84134056:d=2026102900:TMAX:2 m above ground:27-28 hour max fcst:",
+          "full_object_bytes_from_content_range": 352994090,
+          "index": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 200
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2.idx",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "22461",
+              "Content-Range": "",
+              "ETag": "\"9ebdb0b97ca6781f4bb31fd048dbf869\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:28:35 GMT"
+            },
+            "http_status": 200,
+            "request_started_utc": "2026-10-29T19:30:40.951016Z",
+            "response_bytes": 22461,
+            "response_completed_utc": "2026-10-29T19:30:41.206602Z",
+            "response_sha256": "54421be4983ed4db27b95dc5c74dc8f0df4654c77323970f4df138f683fa2592",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2.idx"
+          },
+          "payload_sha256": "7d8548ab779433a87cd74800710669fe5c7dcd233e78002b0985dfae5ec2f4db",
+          "range": {
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": 206
+              }
+            ],
+            "final_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2",
+            "headers": {
+              "Accept-Ranges": "bytes",
+              "Content-Length": "1641510",
+              "Content-Range": "bytes 84134056-85775565/352994090",
+              "ETag": "\"948c44fa6135fa17fa9c27a3f9852f93-7\"",
+              "Last-Modified": "Thu, 29 Oct 2026 02:28:26 GMT"
+            },
+            "http_status": 206,
+            "request_started_utc": "2026-10-29T19:30:41.608419Z",
+            "response_bytes": 1641510,
+            "response_completed_utc": "2026-10-29T19:30:42.177371Z",
+            "response_sha256": "7d8548ab779433a87cd74800710669fe5c7dcd233e78002b0985dfae5ec2f4db",
+            "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f028.conus.grib2"
+          },
+          "raw_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/s3_f028.grib2"
+        }
+      },
+      "expected_window_utc": [
+        "2026-10-30T03:00:00Z",
+        "2026-10-30T04:00:00Z"
+      ],
+      "lead_hour": 28,
+      "payload_sha256": "7d8548ab779433a87cd74800710669fe5c7dcd233e78002b0985dfae5ec2f4db",
+      "payloads_byte_identical": true,
+      "valid_time_utc": "2026-10-30T04:00:00Z"
+    }
+  ],
+  "retrieved_utc": "2026-10-29T19:30:53.050089Z",
+  "source_availability_limit": "Local request receipts do not establish first-public availability or historical causal availability. A successful /prod/ request also does not by itself verify that NWS has declared the operational transition complete.",
+  "total_payload_bytes": 33287784
+}

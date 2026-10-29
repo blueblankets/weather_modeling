@@ -11,7 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
-| 2 | RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | finish one bounded parallel-feed receipt record; run the production-mode audit to verify live path/field identity at the NWS transition (scheduled 2026-11-03, or 12Z next eligible weekday if deferred for a CWD/ECE/significant weather); do not score before the C1+B event schedule and a separate one-feature predeclaration are fixed |
+| 2 | RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | preserve the completed 2026-10-29 00Z pre-implementation parallel TMAX audit covering f01-f32 (fixed-LST date coverage is source-space only); at the NWS transition, verify the live `/prod/rrfs/v1.0/` path and field identity (scheduled 2026-11-03, or 12Z next eligible weekday if deferred for a CWD/ECE/significant weather), then establish an accepted-input receipt before eligible event-driven decisions; do not score before the C1+B event schedule and a separate one-feature predeclaration are fixed |
 
 ## Authorized controlled model experiment
 

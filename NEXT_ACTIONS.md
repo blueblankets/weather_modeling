@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-29**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -11,6 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 2 | RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | finish one bounded parallel-feed receipt record; verify production path/identity after the current 2026-11-03 NWS target date; do not score before the C1+B event schedule and a separate one-feature predeclaration are fixed |
 
 ## Authorized controlled model experiment
 

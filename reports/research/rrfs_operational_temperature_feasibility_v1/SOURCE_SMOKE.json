@@ -1,0 +1,29 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "feed_status": "pre-implementation parallel; official implementation is scheduled for 2026-11-03",
+  "source": "NCEP NOMADS RRFS parallel feed",
+  "cycle_utc": "2026-10-29T00:00:00Z",
+  "forecast_lead_hour": 1,
+  "valid_time_utc": "2026-10-29T01:00:00Z",
+  "file_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2",
+  "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx",
+  "index_http_status": 200,
+  "index_request_started_utc": "2026-10-29T06:12:25.444426+00:00",
+  "index_response_completed_utc": "2026-10-29T06:12:25.663991+00:00",
+  "index_bytes": 20961,
+  "index_sha256": "0bee46a49a202910516deda152f6f98cfe23d6ae4d0a981a3e6f3d83c2660882",
+  "index_last_modified_metadata_only": "Thu, 29 Oct 2026 01:55:19 GMT",
+  "field_index_line": "74:74894380:d=2026102900:TMP:2 m above ground:1 hour fcst:",
+  "field_byte_range_inclusive": [
+    74894380,
+    76576468
+  ],
+  "range_http_status": 206,
+  "range_request_started_utc": "2026-10-29T06:12:25.664320+00:00",
+  "range_response_completed_utc": "2026-10-29T06:12:25.962771+00:00",
+  "range_content_range": "bytes 74894380-76576468/341604115",
+  "range_bytes": 1682089,
+  "range_sha256": "6d21e2ab09e2c65fd680f1f7073c1770e4b38e853829023e554c9dbee39203ac",
+  "raw_path": "data\\external\\rrfs_operational_temperature_feasibility_v1\\raw\\rrfs.20261029.t00z.f001.2m_temperature.grib2",
+  "interpretation_limit": "One manual retrieval of an already completed pre-implementation parallel cycle; local receipt is not first-public availability and is not evidence of operational-feed timing."
+}

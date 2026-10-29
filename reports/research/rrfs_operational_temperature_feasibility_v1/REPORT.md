@@ -1,0 +1,128 @@
+# RRFSv1 Temperature Source Feasibility
+
+Status: **PRE-IMPLEMENTATION SOURCE SAMPLE PASS; DECISION-TIME AVAILABILITY OPEN**
+Evaluation date: **2026-10-29**
+Task: **#20**
+Branch: codex/rrfs-operational-temperature-feasibility-v1
+Base: 392209f8e69b4a2e01093180af1d79dc76b13c3c
+
+## Question and scope
+
+Can the NOAA/NCEP Rapid Refresh Forecast System (RRFS) supply a distinct,
+causally available 2-m temperature forecast input for the frozen eight-station
+C1+B daily-high model?
+
+This phase verifies source identity, product/field, valid time, grid mapping,
+payload decoding, and receipt evidence. It does not read labels, outcomes,
+settlement records, market data, payouts, or score model predictions. It does
+not change the C1+B comparator, run a long archive, or establish value.
+
+A direct RRFS near-surface temperature forecast is a more direct candidate
+mechanism than the HRRR planetary-boundary-layer-height feature under task #18.
+However, C1+B already includes HRRR, GFS, GEFS, observation, and LAV terms, so
+RRFS may be redundant. This source screen cannot resolve incremental skill.
+
+## Operational status and product identity
+
+The current controlling notice is NWS Service Change Notice 26-48, updated
+2026-10-15. It schedules RRFS/REFS production for **2026-11-03** and says the
+real-time parallel feed has been available since 2026-08-12 at
+https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/. Its post-
+implementation location is /rrfs/prod/. Therefore the feed sampled here is
+**pre-implementation parallel data**, not operational output. Recheck the date
+and exact production path at transition; implementation can move for a
+Critical Weather Day or significant weather.
+
+The notice specifies hourly 3-km deterministic RRFS forecasts, with the
+longer 84-hour runs at 00/06/12/18 UTC. Its deterministic 2-D CONUS filename
+pattern is rrfs.tCCz.2dfld.3km.fFFF.conus.grib2; NCEP's product inventory
+describes this listing as preliminary and warns that actual parameters can
+differ. The captured .idx itself identifies the field, and the decoded GRIB
+message binds its units and valid time.
+
+NOAA technical documentation distinguishes RRFS's FV3 dynamics from HRRR's
+WRF-ARW system. That makes RRFS a potentially distinct source family, not
+evidence of incremental forecast skill.
+
+Primary documentation:
+
+- NWS SCN 26-48, updated October 15, 2026:
+  https://www.weather.gov/media/notification/pdf_2026/scn26-048_Updated_RRFS_and_REFS_Implementation.aaf.pdf
+- NCEP/EMC RRFS product inventory (preliminary):
+  https://www.nco.ncep.noaa.gov/pmb/products/rrfs/
+- NOAA Technical Memorandum OAR GSL-76:
+  https://repository.library.noaa.gov/view/noaa/72271
+
+## Bounded real-source sample
+
+One already completed 2026-10-29 00Z, f01 file was retrieved from the NOMADS
+**parallel** feed:
+
+- Index: https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx
+- Data file: https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2
+- Index request started/completed: 06:12:25.444Z / 06:12:25.664Z
+- Index size and SHA-256: 20,961 bytes; 0bee46a49a202910516deda152f6f98cfe23d6ae4d0a981a3e6f3d83c2660882
+- Index line: 74:74894380:d=2026102900:TMP:2 m above ground:1 hour fcst:
+- Field byte range: 74,894,380–76,576,468 inclusive (1,682,089 bytes)
+- Range response: HTTP 206, completed at 06:12:25.963Z
+- Range SHA-256: 6d21e2ab09e2c65fd680f1f7073c1770e4b38e853829023e554c9dbee39203ac
+- Full object size from Content-Range: 341,604,115 bytes
+
+The forecast is valid at 01:00Z; local retrieval was about five hours later. The
+index object's Last-Modified value (01:55:19Z) is metadata only and is not
+treated as first-public availability. This manual retrieval proves that the
+parallel endpoint served the field at 06:12Z; it says nothing about when it first
+became available or whether it was available at a C1+B decision.
+
+SOURCE_SMOKE.json records the request and byte-range identity.
+DECODE_AUDIT.json binds the decoded message to the frozen eight-station
+C1+B input schema and existing HRRR grid map. The ignored raw field sample is
+under data/external/rrfs_operational_temperature_feasibility_v1/raw/.
+
+## Decode and station-grid check
+
+ecCodes 2.50.0 decoded the message as:
+
+- short name 2t, name 2 metre temperature, units K;
+- 2 m above ground, instantaneous, forecast lead 1 hour;
+- data date/time 2026-10-29 00Z, validity 2026-10-29 01Z;
+- Lambert grid, 1,799 × 1,059 points.
+
+All 1,905,141 grid values were finite. At all eight C1+B stations, the RRFS
+coordinates at the existing grid-map indices matched the corresponding
+configured HRRR 3-km grid points within 1e-5 degrees, and each decoded
+temperature was finite. This confirms the coordinate mesh for this one field;
+it is not a separate station-location or settlement-source audit.
+
+## Receipt-time follow-up
+
+A one-cycle monitor is running against the parallel-feed 2026-10-29 06Z f01
+index. Its first successful local index and payload receipts, if observed, will
+bound this monitor's own retrieval interval only. They will not certify the
+future /prod/ feed or a general publication-latency rule.
+
+## Verdict and gates
+
+**The pre-implementation source sample passes product, field, decode, and
+existing-grid-map checks. Model value and decision-time availability remain
+open.**
+
+Before any score:
+
+1. Observe the actual production transition and bind the post-implementation
+   object path, product identity, and field metadata. Do not treat parallel
+   files as operational production evidence.
+2. Obtain a production-shaped receipt record tied to a defined eligible
+   decision event. This sample was retrieved hours after its valid time.
+3. Define the C1+B event-driven input schedule and producer. The frozen shadow
+   schema has identity keys and feature columns but no fixed event schedule; the
+   shadow ledger still has only its freeze entry.
+4. Predeclare one RRFS-derived scalar against the unchanged frozen C1+B rows,
+   target, folds, and station-date uncertainty before opening evaluation labels.
+   No candidate score is authorized by this source screen.
+5. Keep exact settlement-source and revision gates open for any later market
+   comparison. Source feasibility is not weather skill, executable edge, or
+   trading profit.
+
+No model scores, Kalshi prices, outcomes, labels, or settlement values were
+used.

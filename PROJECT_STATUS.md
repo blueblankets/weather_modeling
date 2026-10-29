@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-10-29**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -80,6 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
+| RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | **ACTIVE, SOURCE-ONLY** — one 2026-10-29 pre-implementation parallel 00Z/f01 2-m temperature field decoded; all eight C1+B grid points match the existing HRRR grid map; current NWS SCN schedules production for 2026-11-03; a parallel-feed receipt monitor is running; no score or value claim |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -100,6 +101,9 @@ merged into `main` as of this status date.
   different operators and revision semantics.
 - ACIS remains a useful weather proxy but is not universally identical to the
   exact contract settlement source/version.
+- RRFSv1 output is still pre-implementation parallel data as of 2026-10-29;
+  the current NWS notice schedules production for 2026-11-03. Do not treat the
+  parallel endpoint or its receipt timing as production evidence.
 - Existing intraday panels sample every 15 minutes. They do not yet materialize
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New

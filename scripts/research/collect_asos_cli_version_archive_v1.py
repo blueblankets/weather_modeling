@@ -43,7 +43,7 @@ SUMMARY_DATE_RE = re.compile(
     r"CLIMATE SUMMARY FOR\s+([A-Z]+)\s+(\d{1,2})\s+(\d{4})", re.IGNORECASE
 )
 MAXIMUM_RE = re.compile(
-    r"^\s*MAXIMUM\s+(MM|-?\d+)(?:\s+(\d{1,2}:\d{2}\s*[AP]M|MM))?(?=\s|$)",
+    r"^\s*MAXIMUM\s+(MM|-?\d+)(?:R)?(?:\s+(\d{1,2}:\d{2}\s*[AP]M|MM))?(?=\s|$)",
     re.MULTILINE,
 )
 MONTHS = {
@@ -187,6 +187,10 @@ def parse_member(
 
     daily_high_f: int | None = None
     maximum_time: str | None = None
+    preliminary_match = re.search(
+        r"(?im)^\s*(?:VALID\s+TODAY\s+AS\s+OF|VALID\s+AS\s+OF)\s+[^\r\n]+",
+        text,
+    )
     temperature_section = re.search(
         r"TEMPERATURE\s*\(F\)(.*?)(?:\n\s*PRECIPITATION\s*\(IN\)|\Z)",
         text,
@@ -254,6 +258,9 @@ def parse_member(
         "event_date": event_date,
         "daily_high_f": daily_high_f if group == "CLI" else None,
         "maximum_time_local": maximum_time if group == "CLI" else None,
+        "is_preliminary_cli": bool(preliminary_match) if group == "CLI" else None,
+        "preliminary_marker_text": preliminary_match.group(0).strip() if preliminary_match else None,
+        "is_corrected_product": bool(correction or re.search(r"(?im)^\s*CORRECTED\s*$", text)),
         "issue_timestamp_utc": issue_timestamp,
         "issue_timestamp_exact": issue_timestamp is not None,
         "issue_timestamp_inferred_utc": issue_timestamp_inferred,
@@ -443,6 +450,30 @@ def collect(args: argparse.Namespace) -> int:
                     and prior.get("request_url") == url
                     and archive_record_valid(target, prior)
                 ):
+                    refreshed_products = [
+                        dict(
+                            parse_member(
+                                item["info"],
+                                item["raw"],
+                                station,
+                                group,
+                                center,
+                                pil,
+                            ),
+                            archive_range=[start, end],
+                        )
+                        for item in validate_zip(target.read_bytes())
+                    ]
+                    manifest["products"] = [
+                        item
+                        for item in manifest.get("products", [])
+                        if not (
+                            item.get("station") == station
+                            and item.get("requested_group") == group
+                            and item.get("archive_range") == [start, end]
+                        )
+                    ] + refreshed_products
+                    write_atomic(manifest_path, canonical_json_bytes(manifest))
                     print(f"SKIP verified {station} {group} {prior['archive_bytes']} bytes")
                     continue
 

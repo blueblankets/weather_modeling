@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-10-28**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -20,6 +20,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
+| D013 | Do not use IEM `cli_audit.utc_valid` as a CCA correction's transmission time, and do not overwrite a captured payout with a later corrected CLI value. | Accepted 2026-10-28 | The four saved target CCA chronologies show `utc_valid` bound to the base product's valid time; only a separately hash-bound receipt establishes the KLAX correction time. Keep other correction orders unresolved. Treat market `settlement_ts` as a captured API field, not exchange receipt/adjudication telemetry. Evidence: `asos_cli_settlement_version_audit_v1/REPORT.md`. |
 
 ## Reversal procedure
 

@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-10-28**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -71,9 +71,18 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- `codex/asos-cli-version-audit-v1`: historical CLI/payout version audit is
+  **PARTIAL / NO-GO** for exact label promotion. Among 1,132 captured payouts,
+  1,129 latest-at-recorded-settlement comparisons are timestamp-resolved and
+  match; three CCA correction orders remain unresolved. One exact later KLAX
+  correction changes 63°F to 62°F after the recorded settlement field, while
+  the KMSY 87°F full-day CLI / 88°F payout discrepancy has an unresolved 88°F
+  CCA. Captured rules lack exact CLI/version binding at KAUS, KDEN, and KLAX.
+  This is exposed historical source evidence, not model or market-edge evidence.
+  See the branch report and machine-readable reconciliation.
 
-These conclusions are valid only for their frozen scopes. Neither branch is
-merged into `main` as of this status date.
+These conclusions are valid only for their frozen scopes. The cited branch
+results remain separate from `main` as of this status date.
 
 ## Active work
 
@@ -91,6 +100,7 @@ merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
+| `codex/asos-cli-version-audit-v1` | branch result | partial/no-go; exact settlement label pathway remains unbound |
 
 ## Important limitations
 
@@ -100,6 +110,9 @@ merged into `main` as of this status date.
   different operators and revision semantics.
 - ACIS remains a useful weather proxy but is not universally identical to the
   exact contract settlement source/version.
+- Captured payouts and `settlement_ts` are historical API evidence, not
+  exchange-side adjudication/receipt telemetry. The CLI version audit does not
+  close station-specific source rules or all correction issue times.
 - Existing intraday panels sample every 15 minutes. They do not yet materialize
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New
@@ -110,5 +123,5 @@ merged into `main` as of this status date.
 Recover the 32 source records needed for the complete Innovation V2 ledger,
 repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
-The ASOS five-minute operator limitation remains a separate settlement gate. See
-`NEXT_ACTIONS.md`.
+Close the ASOS CLI source/version and five-minute operator limitations before
+certifying exact settlement labels. See `NEXT_ACTIONS.md`.

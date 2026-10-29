@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-28**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -49,10 +49,14 @@ in research reports and the archive.
    corrected current-run residual feature. The narrow retrospective gate reversal
    on exposed dates is not promotion evidence.
 
-5. **Resolve the ASOS five-minute operator limitation.**
-   Bind the one-minute Page-2, running five-minute climate-extremum, final CLI,
-   and payout revision semantics before certifying any hard lower bound or exact
-   settlement label.
+5. **Close the ASOS settlement-source/version gate.**
+   The historical CLI audit is PARTIAL / NO-GO: three CCA correction orders are
+   unresolved, and captured rules do not explicitly bind a CLI code plus latest
+   revision instruction at KAUS, KDEN, and KLAX. Recover exchange-side receipt /
+   adjudication or equivalent source evidence, and bind those rules before
+   certifying exact settlement labels. Separately resolve the one-minute
+   Page-2 versus rolling five-minute climate-extremum operator before using any
+   hard lower bound.
 
 6. **Complete the selected additional-forecast tranche.**
    Preserve official source identities and gaps. Add new model families to the

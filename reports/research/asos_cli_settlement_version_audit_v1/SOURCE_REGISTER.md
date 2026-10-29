@@ -10,7 +10,9 @@
 | S6 | Iowa Environmental Mesonet, [NWS Text Archives](https://mesonet2.agron.iastate.edu/nws/text.php), [NWS Text Product Archive dataset notes](https://mesonet3.agron.iastate.edu/info/datasets/), and [`nwstext` API](https://mesonet.agron.iastate.edu/api/1/nwstext/) | Discovery and retrieval of archived raw NWS text products by product ID | IEM states the archive is sourced from NOAAPort, with some historical backfill from NCEI and UW; completeness is not guaranteed. Preserve IEM retrieval metadata and raw hashes; do not represent archive presence/absence as proof of Kalshi receipt. |
 | S7 | IEM, [`cli_audit.py` documentation](https://www.mesonet.agron.iastate.edu/json/cli_audit.py?help=) | Discovery of a CLI/DSM/METAR/CF6 chronology for a station-date | IEM's reconstructed event sequence is discovery evidence, not authoritative settlement value. Verify consequential rows against raw product bytes and source IDs. |
 | S8 | NCEI, [Local Climatological Data](https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data) | Later certified climate record when an exact airport/station and report period can be bound | NCEI's final data are not necessarily the version used for a historical market payout; keep distinct from CLI-at-settlement. |
-| S9 | IEM AFOS `retrieve.py` ZIP archive, with per-member raw bytes and hashes under the external collection directory | Bulk retrieval of target-station CLI histories and separate DSM/CF6 corroboration | ZIP names can repeat for revisions; bind members by content hash, WMO header, correction marker, and archive timestamp. Archive completeness is not guaranteed. DSM centers were corrected under `COLLECTION_PLAN_AMENDMENT_1.md`. |
+| S9 | IEM AFOS `retrieve.py` ZIP archive, with per-member raw bytes and hashes under the external collection directory | Bulk retrieval of target-station CLI histories and separate DSM/CF6 corroboration | ZIP names can repeat for revisions; bind members by content hash, WMO header, correction marker, and archive timestamp. Five non-correction CLI records have WMO/archive timestamp disagreement; inspect the source body and retain the flag. Archive completeness is not guaranteed. DSM centers were corrected under `COLLECTION_PLAN_AMENDMENT_1.md`. |
+| S10 | IEM, [NWS Text Archives](https://mesonet2.agron.iastate.edu/nws/text.php) and [CLI ZIP example](https://mesonet.agron.iastate.edu/wx/afos/p.php?e=200907230634&pil=CLIAMW) | Meaning of IEM product identifier timestamp and product timestamp in archive ZIP filenames | The IEM timestamp is UTC, but it remains an archive product identity and may disagree with a product's WMO header. Five frozen records were manually checked against the product-body local issuance line. |
+| S11 | IEM [`cli_audit.py` API](https://www.mesonet.agron.iastate.edu/json/cli_audit.py?help=), saved event-specific JSON snapshots in the external collection directory | Correction chronology discovery for KAUS 2026-05-22, KLAX 2026-01-04, KMSY 2026-05-19, and KSEA 2026-04-02 | Raw response SHA-256 values: KAUS `704a4e9357200827db4f8bb0162a61726c6d2b74e2a352fb6c28d9cd42e6c9ac`; KLAX `34317f88a6bb4cc863ddf7902c58de52cfdde03786284774ed9212bd6b033f67`; KMSY `79435c6cbc93171a2a32a0fec4f8e07dc05280c8d42ef46eb51f9b234c7d23bd`; KSEA `ece77dc4328f5343a5b4a197f128cc37279dfb7ea86651d3f289c1fe8a4e6772`. For CCA rows, `utc_valid` matched the base product's valid time and was not used as correction issue time. |
 
 ## Technical source findings already verified
 
@@ -30,6 +32,21 @@
 - IEM's CLI audit endpoint exposes chronology for METAR, DSM, CLI, and CF6
   values, but the audit's output is a derived view. Raw source product identity
   and bytes must be retained for conclusions.
+- IEM documents its product identifier timestamp as UTC and describes the ZIP
+  filename timestamp as the product timestamp. Five non-correction CLI records
+  disagree with their WMO header transmission time; in each, the report-body
+  local issuance line converts to the IEM timestamp to the minute. These remain
+  visible QA anomalies. For KPHX 2026-06-20, two distinct products share an IEM
+  timestamp, but a later CLI before the recorded settlement resolves the
+  latest-at-settlement value.
+- The four saved `cli_audit.py` chronology snapshots do not establish the CCA
+  transmission date. Their `utc_valid` field refers to the base product's
+  valid time in these cases. Exact issue time remains unresolved for KAUS,
+  KMSY, and KSEA; the KLAX correction uses the separate hash-bound receipt
+  timeline.
+- NCEI states that only PDF summaries of LCD data can be certified. No
+  exact-station certified PDF was in the frozen inputs, so no machine-readable
+  LCD download was represented as a certified record.
 - Live one-date IEM CLI audit responses exposed `CLIAUS`/KEWX and
   `CLIDEN`/KBOU for the two stations whose captured market rule text did not
   provide those links. These mappings are discovery evidence; target ZIP

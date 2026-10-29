@@ -88,3 +88,44 @@ def test_hash_only_audit_is_explicit_and_skips_parser(
     assert result["status"] == "PASS"
     assert result["audit_mode"] == "hash_only"
     assert result["reparsed_verified_objects"] == 0
+
+
+def test_windows_missing_lock_pid_is_stale_after_confirmed_process_table_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lock_path = tmp_path / "collector.lock"
+    lock_path.write_text('{"pid": 5548, "process_start_token": "old"}', encoding="utf-8")
+    pid_checks = iter([False, False])
+    monkeypatch.setattr(ndfd.os, "name", "nt")
+    monkeypatch.setattr(ndfd, "_windows_pid_exists", lambda pid: next(pid_checks))
+    monkeypatch.setattr(
+        ndfd,
+        "_windows_process_info",
+        lambda pid: (False, None, 5) if pid == 5548 else (True, "current", 0),
+    )
+
+    with ndfd.ProcessLock(lock_path):
+        assert '"pid":' in lock_path.read_text(encoding="utf-8")
+        assert '"process_start_token":"current"' in lock_path.read_text(encoding="utf-8")
+
+    assert not lock_path.exists()
+
+
+def test_windows_access_denied_pid_remains_live_if_recheck_finds_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    pid_checks = iter([False, True])
+    monkeypatch.setattr(ndfd, "_windows_pid_exists", lambda pid: next(pid_checks))
+    monkeypatch.setattr(ndfd, "_windows_process_info", lambda pid: (False, None, 5))
+
+    assert ndfd._windows_process_status(5548) == (True, None)
+
+
+def test_windows_access_denied_is_conservative_if_process_table_is_unavailable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    pid_checks = iter([False, None])
+    monkeypatch.setattr(ndfd, "_windows_pid_exists", lambda pid: next(pid_checks))
+    monkeypatch.setattr(ndfd, "_windows_process_info", lambda pid: (False, None, 5))
+
+    assert ndfd._windows_process_status(5548) == (True, None)

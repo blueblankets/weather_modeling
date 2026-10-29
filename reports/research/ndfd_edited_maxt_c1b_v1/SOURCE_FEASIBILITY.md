@@ -31,6 +31,8 @@ often as every half hour. An NCEI archive record independently identifies a
 
 - [NCEI NDFD source and archive description](https://www.ncei.noaa.gov/products/weather-climate-models/national-digital-forecast-database)
 - [NOAA NDFD AWS Open Data Registry](https://registry.opendata.aws/noaa-ndfd/)
+- [NWS NDFD product valid-time metadata](https://www.weather.gov/gis/NDFD_metadata.html)
+- [NCEP GRIB2 Product Definition Template 4.8](https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/grib2_temp4-8.shtml)
 - [NCEI example archive record for YGUZ98_KWBN](https://www.ncei.noaa.gov/thredds/catalog/model-ndfd-file_kwbn-old/201812/20181230/catalog.html?dataset=NDFD_kwbn-old%2F201812%2F20181230%2FYGUZ98_KWBN_201812301117)
 - [Sample public S3 object](https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/wmo/maxt/2026/10/28/YGUZ98_KWBN_202610282346)
 
@@ -59,6 +61,21 @@ One `YGUZ98_KWBN_202610282346` object was retrieved as a feasibility sample:
 The source key and WMO issue time identify a forecast revision, not its first
 availability. The sample was fetched after its archival timestamp. It is not
 point-in-time evidence for any past decision.
+
+The sample's GRIB fields use statistical-processing template 4.8. NCEP's GRIB
+definition says the reference time plus forecast time marks the beginning of the
+overall interval; the template separately carries the interval end and range
+length. In this object, band 1 starts at `2026-10-29T12:00Z`, ends at
+`2026-10-30T00:00Z`, and represents a 12-hour maximum. Bands 2 and 3 repeat that
+12-hour interval on subsequent UTC dates. NWS's NDFD metadata lists the MaxT
+product as valid at 00Z daily, consistent with these endpoint tags.
+
+For the Oct 29 target date, that first NDFD window is 07:00–19:00 fixed LST at
+KATL/KBOS, 06:00–18:00 at KAUS/KMSY, 05:00–17:00 at KDEN/KPHX, and 04:00–16:00
+at KLAX/KSEA. It covers the main daytime period but not each station's complete
+24-hour fixed-LST settlement window. The parser records forecast reference
+time, forecast lead seconds, and valid-time endpoint, which jointly preserve
+the interval bounds needed for a later feature mapping.
 
 ## Prospective capture startup
 

@@ -393,3 +393,43 @@ from receipt to interval end ranges from 4.143740 to 20.465651 hours, with a
 9.467715-hour median. This remains one price-exposed date and a source-timing
 diagnostic only. Local GET receipt does not prove first-public availability;
 no labels, market prices, or forecast/trading scores were read.
+
+## Capture refresh through 20:21Z
+
+Poll 106 listed 41 keys and discovered
+`YGUZ98_KWBN_202610292016` (3,124,301 bytes; raw SHA-256
+`ccf909e8f9f0dd3145e120965847f3bc6aeaece2e95d5bae2b44e0b676714361`). Its WMO
+issue time is `2026-10-29T20:16:00Z`; the successful local GET receipt was
+`20:21:30.075Z` and parsing completed at `20:21:30.751Z`. Bucket
+`LastModified` remains archival metadata, not availability evidence.
+
+The updated alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T202130Z.jsonl`
+reverified all 41 raw-object hashes and emits 984 rows (123 per station; 328
+per fixed-LST date for October 29–31). Its SHA-256 is
+`cbaa64ef692a2b06d303882823f23dddbec288e44f6637bbed7c07ffb98964a4`. A full
+parser/hash audit passed all 41 objects / 128,148,652 bytes and all captured
+payloads across 108 ledger entries; the ledger tail is
+`d0410718b9091a9a16d83d07d1e6e3db04ee9c85f6893014a9be938252e484f6`. There
+were zero missed as-of keys and zero finalized UTC dates.
+
+Across 40 adjacent issue transitions, 824 exact station-band intervals were
+comparable and 21 values changed across the same five transitions. The new
+issue had zero changes among its 16 intervals exactly matching the prior
+issue; its same-day band-1 interval advanced by 30 minutes, so that band is not
+an exact-interval comparison. The new band-1 intervals are 15:30–19:00 LST at
+KATL/KBOS, 14:30–18:00 at KAUS/KMSY, 13:30–17:00 at KDEN/KPHX, and 12:30–16:00
+at KLAX/KSEA. The successful local receipt preceded each start by 8 minutes 30
+seconds. The most recent transition with a changed value remains 18:16Z to
+18:46Z, with 8 of 16 comparable values changed. This remains source-volatility
+evidence only.
+
+The updated Oct 29 receipt-timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261029T202130Z.json`
+(SHA-256 `4ae4c60df6e38940577c151817f167164ce38dd49cb25e7ad7f7115223f94ffc`)
+covers 328 station-issue rows: 144 receipts before interval start, 184 during,
+and none at or after interval end. Time from receipt to interval end ranges
+from 3.641646 to 20.465651 hours, with a 9.467596-hour median. This is one
+price-exposed date and a source-timing diagnostic only; local receipt does not
+prove first-public availability. No labels, market prices, or forecast/trading
+scores were read.

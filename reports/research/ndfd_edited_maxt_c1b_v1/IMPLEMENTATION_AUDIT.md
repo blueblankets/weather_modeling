@@ -59,3 +59,13 @@ entries. The ledger tail SHA-256 is
 `2c922bda99c724d618ee14d9661c1dfea7f1b751119365aebadfa822c0252fff`; the audit
 reported zero missed as-of keys and zero finalized UTC dates. No labels or
 market data were read, and no forecasts were scored.
+
+## Full parser re-audit after poll 106 — 2026-10-29
+
+The new issue `YGUZ98_KWBN_202610292016` was locally received at
+`20:21:30.075Z`. The full audit then passed 41 objects / 128,148,652 bytes,
+with 41 parser-verified payloads across 108 ledger entries. The latest ledger
+tail hash is
+`d0410718b9091a9a16d83d07d1e6e3db04ee9c85f6893014a9be938252e484f6`; no
+as-of keys were missed and no UTC dates were finalized. No labels, prices, or
+model scores were used.

@@ -78,9 +78,12 @@ in research reports and the archive.
     archive `LastModified`. Keep the task #12 historical CLI settlement audit
     bound to its frozen events. For prospective contracts, bind the event-level
     station, settlement source, rule version, and TWC observation point
-    independently; current daily-high event rules name The Weather Company for
-    seven of eight target cities, while Boston's October 29 rule remains
-    unverified. Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,
+    independently; official October 29 event metadata names The Weather
+    Company for all eight target cities, including Boston. Boston's full rule
+    location text remains unverified. The TWC portal crosswalk maps the seven
+    inspected event aliases to target airport IDs; bind the event-specific TWC
+    outcome record, methodology, and revision path before scoring.
+    Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,
     baseline, price definition, and holdout before scoring.
 
 ## Do not start or repeat

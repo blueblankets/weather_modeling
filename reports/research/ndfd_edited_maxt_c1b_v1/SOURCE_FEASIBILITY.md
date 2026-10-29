@@ -138,37 +138,79 @@ and timing for an individual value are not exposed by this sample decode.
 
 ## Current market settlement-source evidence
 
-On 2026-10-29, official Kalshi daily-high event pages for seven of the eight
-frozen target cities named The Weather Company as the source for the maximum at
-the listed CLI location. The pages identify the following event/location
-pairs:
+On 2026-10-29, the official Kalshi event-metadata endpoint was queried for
+each of the eight frozen-target daily-high event tickers. Every response's
+`settlement_sources` list named The Weather Company and linked to
+`https://weather.com/kalshi`. The event-specific metadata responses are linked
+below; the endpoint schema is documented in the [Kalshi API reference](https://docs.kalshi.com/api-reference/events/get-event-metadata).
 
-| Frozen target | Event | Rule location | Official event rules |
-|---|---|---|---|
-| KATL | `KXHIGHTATL-26OCT29` | CLIATL | [Atlanta](https://kalshi.com/markets/kxhightatl/atlanta-max-temperature/kxhightatl-26oct29) |
-| KAUS | `KXHIGHAUS-26OCT29` | CLIAUS | [Austin](https://kalshi.com/markets/kxhighaus/highest-temperature-in-austin/kxhighaus-26oct29) |
-| KBOS | Oct 29 page not verified | CLIBOS | [Oct 28 Boston rules](https://kalshi.com/markets/kxhightbos/boston-maximum-daily-temperature/kxhightbos-26oct28) name TWC; this is not proof for Oct 29 |
-| KDEN | `KXHIGHDEN-26OCT29` | CLIDEN | [Denver](https://kalshi.com/markets/kxhighden/highest-temperature-in-denver/kxhighden-26oct29) |
-| KLAX | `KXHIGHLAX-26OCT29` | CLILAX | [Los Angeles](https://kalshi.com/markets/kxhighlax/highest-temperature-in-los-angeles/kxhighlax-26oct29) |
-| KMSY | `KXHIGHTNOLA-26OCT29` | CLIMSY | [New Orleans](https://kalshi.com/markets/kxhightnola/new-orleans-max-temp-daily/kxhightnola-26oct29) |
-| KPHX | `KXHIGHTPHX-26OCT29` | CLIPHX | [Phoenix](https://kalshi.com/markets/kxhightphx/phoenix-high-temperature-daily/kxhightphx-26oct29) |
-| KSEA | `KXHIGHTSEA-26OCT29` | CLISEA | [Seattle](https://kalshi.com/markets/kxhightsea/seattle-maximum-temperature-daily/kxhightsea-26oct29) |
+| Frozen target | Event ticker | Settlement-source metadata |
+|---|---|---|
+| KATL | `KXHIGHTATL-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTATL-26OCT29/metadata) |
+| KAUS | `KXHIGHAUS-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHAUS-26OCT29/metadata) |
+| KBOS | `KXHIGHTBOS-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTBOS-26OCT29/metadata) |
+| KDEN | `KXHIGHDEN-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHDEN-26OCT29/metadata) |
+| KLAX | `KXHIGHLAX-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHLAX-26OCT29/metadata) |
+| KMSY | `KXHIGHTNOLA-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTNOLA-26OCT29/metadata) |
+| KPHX | `KXHIGHTPHX-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTPHX-26OCT29/metadata) |
+| KSEA | `KXHIGHTSEA-26OCT29` | [The Weather Company](https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTSEA-26OCT29/metadata) |
 
-The [New York City daily-high event](https://kalshi.com/markets/kxhighny/highest-temperature-in-nyc/kxhighny-26oct29)
-(`KXHIGHNY-26OCT29`, `CLINYC`) also names The Weather Company, but NYC is not
-one of the frozen NDFD targets. These observations establish current event-rule
-text only; they do not bind other dates or historical events. Kalshi's [July 22, 2026
-weather-market help article](https://help.kalshi.com/en/articles/13823837-weather-markets)
-describes NWS Daily Climate Reports for daily temperature markets, while its
-[August 27, 2026 partnership announcement](https://news.kalshi.com/p/kalshi-weather-company-partnership)
-describes The Weather Company as the trusted source for weather-market
-outcomes. Treat the contract's event-specific rules as the source contract;
-the October 29 Boston contract and each exact outcome record still need binding
-before a prospective score. The event's CLI code also does not by itself prove
-that the TWC observation point matches the frozen NDFD airport grid point.
-The historical CLI audit and a future TWC-based label series must remain
-separate by event identity and rule version. This check used contract-rule text
-only; it did not compare quotes, labels, or model forecasts.
+The metadata establishes the settlement-source name for all eight October 29
+events, including Boston, but does not return the full rule text. The earlier
+page inspection captured the CLI aliases and explicit TWC wording for seven
+cities; the TWC portal crosswalk below maps those aliases to matching airport
+station IDs. Boston's October 29 rule location text remains unverified; do
+not infer CLIBOS from a different Boston date.
+
+The [TWC Kalshi portal](https://weather.com/kalshi) is labeled Official
+Climate Reports and describes verified observations from official government
+climate stations. The [TWC partnership announcement](https://www.weathercompany.com/news/kalshi-and-twco-partner/)
+says its methodology may use one official station or multiple observation
+sources. The crosswalk below binds the station identity for the seven
+inspected CLI event rules; it does not bind the full measurement operator,
+units, rounding, or revision path. Boston's event-specific location code,
+each event's rule version, and the exact TWC outcome record remain open.
+
+Kalshi's [July 22, 2026 general weather-market article](https://help.kalshi.com/en/articles/13823837-weather-markets)
+still describes daily temperature settlement using NWS Daily Climate Reports.
+That general article conflicts with the event-metadata source returned for
+these current events; retain the per-event scope and do not carry the current
+TWC metadata backward to historical CLI labels or forward to other dates.
+The historical CLI audit and any TWC-based label series must remain separate
+by event identity and rule version. The metadata requests contained no
+market-pricing fields; no quotes, labels, or model forecasts were compared.
+
+### TWC station crosswalk and label endpoint feasibility
+
+The TWC portal's public primary-climate endpoint is linked from
+[weather.com/kalshi](https://weather.com/kalshi):
+[weather.com/kalshi/api/climate/primary](https://weather.com/kalshi/api/climate/primary).
+A station-catalog read on 2026-10-29 returned these identities:
+
+| Frozen target | TWC station ID | ICAO | TWC CLI ID | Time zone |
+|---|---|---|---|---|
+| KATL | katl | KATL | ATL | America/New_York |
+| KAUS | kaus | KAUS | AUS | America/Chicago |
+| KBOS | kbos | KBOS | BOS | America/New_York |
+| KDEN | kden | KDEN | DEN | America/Denver |
+| KLAX | klax | KLAX | LAX | America/Los_Angeles |
+| KMSY | kmsy | KMSY | MSY | America/Chicago |
+| KPHX | kphx | KPHX | PHX | America/Phoenix |
+| KSEA | ksea | KSEA | SEA | America/Los_Angeles |
+
+The seven October 29 event pages whose rule text was inspected name CLI aliases
+that match this TWC catalog and map to the corresponding frozen airport IDs.
+Boston's event metadata names TWC, but its October 29 rule location text was
+not retrieved; the KBOS/BOS catalog row alone does not prove that the event
+uses that location.
+
+The portal returned date 2026-10-28 with no reports for the eight targets at
+the retrieval time. A query for 2026-10-27 returned official report status for
+all eight. The record schema exposes maxTemp, isOfficial, and issueTime; no
+temperature values were extracted or used. These retrospective portal states
+do not establish first availability. issueTime also does not replace a local
+receipt clock. A future outcome capture would need its own receipt and
+revision log.
 
 ## Decision
 

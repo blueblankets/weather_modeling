@@ -63,7 +63,7 @@ Primary source notices:
 
 ## Prospective capture plan
 
-The source and size gates passed, so a prospective source-only capture can run for 1,800 hourly cycles from 2026-10-29T17:00Z through 2027-01-12T17:00Z (end exclusive). Each cycle is accepted only after f21 is listed and the full f00-f21 index set validates; missing cycles retry until the six-hour expiry, then remain explicit in the ledger. A sustained 24-cycle gap pauses the process. The process uses no paid service and writes under ignored `data/raw/`.
+The source and size gates passed, and the prospective source-only capture launched at 2026-10-29T17:31:17Z for 1,800 hourly cycles from 2026-10-29T17:00Z through 2027-01-12T17:00Z (end exclusive). The first poll at 17:31:18Z found no f21 index for the 17Z cycle (HTTP 404), recorded `waiting_source_not_listed`, and left the cycle pending; no cycle had finalized by 17:33Z. The runner still held its single-instance lock when checked at 17:33Z, so retry remained active. This single miss does not establish a source outage. Each cycle is accepted only after f21 is listed and the full f00-f21 index set validates; missing cycles retry until the six-hour expiry, then remain explicit in the ledger. A sustained 24-cycle gap pauses the process. The process uses no paid service and writes under ignored `data/raw/`.
 
 The future candidate, if separately registered after event-producer and settlement gates pass, is:
 

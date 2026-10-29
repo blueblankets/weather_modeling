@@ -231,6 +231,68 @@ what `incomplete` means. These filings govern hourly Weather Index contracts;
 they do not determine the settlement rules for the daily-high markets under
 study.
 
+## Daytime detailed-member checkpoint (capture cycle 236)
+
+A daytime API response batch completed at 2026-10-29T20:36:24Z (16:36 EDT
+Boston; 13:36 PDT Puget Sound and Los Angeles). All three city requests returned
+HTTP 200 and were accepted by the collector. The exact raw object hashes matched
+the append-only request ledger.
+
+| City | Returned points | Member rows | Non-null `temp_f` | Raw status | Distinct member codes | Source label |
+|---|---:|---:|---:|---|---|---|
+| Greater Boston | 2 | 8 | 8 | `incomplete` (2/2) | `pending` | `hf_asos` |
+| Puget Sound | 2 | 10 | 10 | `incomplete` (2/2) | `pending` | `hf_asos` |
+| LA Coastal | 2 | 10 | 10 | `incomplete` (2/2) | `pending` | `hf_asos` |
+
+Across the six points, the response point fields were only `stations`, `status`,
+and `t`: no numeric city `v`, `contributors`, or `receipt_basis` was present.
+All 28 returned member rows had `temp_f`, `station_id`, `source`, `code`, and
+`received_at_ms`. `obs_time_ms` and `primary_code` were absent from every member
+row, despite both appearing in the current API response schema. The current API
+description calls detailed readings a pre-incorporation member breakdown and
+lists these station fields, but it does not define the live `pending` code. See
+the [official Get Weather Index schema](https://docs.kalshi.com/api-reference/live-data/get-weather-index).
+
+| City | Response bytes | Raw object SHA-256 |
+|---|---:|---|
+| Greater Boston | 1,067 | `5a533beba2bbc0de6fbe4c552f2794c917b6a9b52554ddc4a471f9674fc5366f` |
+| Puget Sound | 1,279 | `3512bbacd24bfa3c7ff4fa69c4c067bba873ebc56bdbeba8dd9766fb3e814fff` |
+| LA Coastal | 1,277 | `a6312894bc309455509a8fda7ad211279bec0383a053ad1af281ff07f4b83c19` |
+
+The hash-bound summary is
+[DAYLIGHT_MEMBER_CAPTURE_CYCLE236.json](DAYLIGHT_MEMBER_CAPTURE_CYCLE236.json),
+SHA-256 `d0a3a85f54481d23a902bed2f3f30515a5cb9486b334069282cd5960ef274598`.
+This is direct evidence that detailed member temperatures were returned in a
+daytime sample; it does not validate the city index as a canonical observation
+or establish model value. The point timestamp `t` and member
+`received_at_ms` are retained, but observation time is not present. Until source
+clock semantics are established, any future feature must use the local complete
+response-receipt time as its conservative availability time and preserve the
+reported source receipt separately.
+
+### Later integrity and cadence checkpoints
+
+The full capture audit at 2026-10-29T20:37Z passed with zero errors: 237 cycle
+summaries, 724 index attempts, 712 verified response bodies, 704 unique objects
+(1,138,518 bytes), and 15 retryable attempts. Across cities it found 1,890
+returned points, all `incomplete`; no numeric city index value,
+`contributors`, or `receipt_basis` was populated. It verified 8,853 member rows
+with `temp_f`, `station_id`, `source`, `code`, and `received_at_ms`; all member
+codes were `pending`. The member source-receipt to local-response differences
+ranged from -0.289 to 163.381 seconds, including one source timestamp later
+than the local response clock. These clocks are not interchangeable and do not
+prove first-public availability. Audit:
+[CAPTURE_INTEGRITY_PROGRESS_20261029T2037Z.json](CAPTURE_INTEGRITY_PROGRESS_20261029T2037Z.json),
+SHA-256 `4573229382baa652e247d3953641a7e05c08c2802131431eae20f282a01d5155`.
+
+A separate ledger cadence audit through cycle 239 found seven gaps greater than
+90 seconds between cycle starts, with the largest gap 19,218 seconds (5 h 20 m
+18 s). The cause is not established. Thus the integrity pass proves the
+captured objects are internally consistent; it does not prove continuous
+minute-by-minute coverage. See
+[CAPTURE_CADENCE_AUDIT_20261029T2039Z.json](CAPTURE_CADENCE_AUDIT_20261029T2039Z.json),
+SHA-256 `70bbfba457e12404c9b0badc3e237cfdededfda82d15f5d8e015c4e431d43ab0`.
+
 ## Verdict and next gate
 
 Public access, calibration retrieval, raw identity capture, restart behavior,
@@ -243,12 +305,18 @@ behavior, and the three filed status vocabularies adds a source-contract issue.
 Source usability is therefore **inconclusive**; no model ablation is
 authorized by this result.
 
-Keep the bounded prospective capture running and audit from the ledger.
-Reassess status/value availability during daytime windows. Compare station IDs
-and separate source-receipt/local-capture clocks against task #5 only from
-committed, identity-bound evidence. Stop before modeling if usable index values
-and timestamp semantics remain unavailable. Any future model test requires
-its own frozen registration and settlement/source gate.
+Keep the bounded prospective capture running, but treat the seven observed
+start-time gaps as uncovered intervals; the integrity pass does not recover
+missing prospective receipts. Continue checking whether accepted city-index
+values and statuses appear across additional daytime windows.
+
+Compare exact member-station identities and timestamped readings with the
+active task #5 AWC feed only from committed, identity-bound evidence; do not
+change or score task #5's frozen feature plan. Keep city-index modeling stopped.
+A separate member-temperature feature remains a hypothesis until its
+observation/receipt semantics, quality codes, and incremental station coverage
+are bound. It needs its own frozen registration before any score, and the daily-
+high settlement/source gate still applies.
 
 ## Reproduction
 

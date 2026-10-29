@@ -1,0 +1,170 @@
+{
+  "artifact_id": "kalshi_weather_index_daylight_member_snapshot_v1",
+  "experiment_id": "kalshi_weather_index_station_blend_feasibility_v1",
+  "capture_cycle": 236,
+  "cycle_started_at_utc": "2026-10-29T20:36:24.094Z",
+  "cycle_finished_at_utc": "2026-10-29T20:36:24.573Z",
+  "cycle_request_count": 3,
+  "cycle_status_counts": {
+    "accepted": 3
+  },
+  "interpretation": "Daytime detailed-response source checkpoint. All three accepted HTTP 200 payloads have hash-verified member temperatures but point status incomplete; no numeric city index value was present.",
+  "local_time_context": "2026-10-29T20:36Z is 16:36 EDT in Boston and 13:36 PDT in Puget Sound/Los Angeles.",
+  "endpoint_documentation": "https://docs.kalshi.com/api-reference/live-data/get-weather-index",
+  "responses": [
+    {
+      "city": "greater-boston",
+      "request_started_at_utc": "2026-10-29T20:36:24.094Z",
+      "response_received_at_utc": "2026-10-29T20:36:24.27Z",
+      "http_status": 200,
+      "response_bytes": 1067,
+      "raw_object_path": "objects/index/greater-boston/5a/5a533beba2bbc0de6fbe4c552f2794c917b6a9b52554ddc4a471f9674fc5366f.json",
+      "sha256": "5a533beba2bbc0de6fbe4c552f2794c917b6a9b52554ddc4a471f9674fc5366f",
+      "local_file_hash_match": true,
+      "point_count": 2,
+      "point_timestamps_ms": [
+        1793305920000,
+        1793305980000
+      ],
+      "point_status_counts": {
+        "incomplete": 2
+      },
+      "point_fields": [
+        "stations",
+        "status",
+        "t"
+      ],
+      "non_null_index_v_count": 0,
+      "non_null_contributors_count": 0,
+      "non_null_receipt_basis_count": 0,
+      "station_row_count": 8,
+      "station_ids": [
+        "KBOS1M",
+        "KORH1M",
+        "KOWD1M",
+        "KTAN1M"
+      ],
+      "non_null_temp_f_count": 8,
+      "code_values": [
+        "pending"
+      ],
+      "source_values": [
+        "hf_asos"
+      ],
+      "member_fields": [
+        "code",
+        "received_at_ms",
+        "source",
+        "station_id",
+        "temp_f"
+      ],
+      "obs_time_ms_present_count": 0,
+      "primary_code_present_count": 0
+    },
+    {
+      "city": "la-coastal",
+      "request_started_at_utc": "2026-10-29T20:36:24.434Z",
+      "response_received_at_utc": "2026-10-29T20:36:24.553Z",
+      "http_status": 200,
+      "response_bytes": 1277,
+      "raw_object_path": "objects/index/la-coastal/a6/a6312894bc309455509a8fda7ad211279bec0383a053ad1af281ff07f4b83c19.json",
+      "sha256": "a6312894bc309455509a8fda7ad211279bec0383a053ad1af281ff07f4b83c19",
+      "local_file_hash_match": true,
+      "point_count": 2,
+      "point_timestamps_ms": [
+        1793305920000,
+        1793305980000
+      ],
+      "point_status_counts": {
+        "incomplete": 2
+      },
+      "point_fields": [
+        "stations",
+        "status",
+        "t"
+      ],
+      "non_null_index_v_count": 0,
+      "non_null_contributors_count": 0,
+      "non_null_receipt_basis_count": 0,
+      "station_row_count": 10,
+      "station_ids": [
+        "KHHR1M",
+        "KLAX1M",
+        "KLGB1M",
+        "KSMO1M",
+        "KSNA1M"
+      ],
+      "non_null_temp_f_count": 10,
+      "code_values": [
+        "pending"
+      ],
+      "source_values": [
+        "hf_asos"
+      ],
+      "member_fields": [
+        "code",
+        "received_at_ms",
+        "source",
+        "station_id",
+        "temp_f"
+      ],
+      "obs_time_ms_present_count": 0,
+      "primary_code_present_count": 0
+    },
+    {
+      "city": "puget-sound",
+      "request_started_at_utc": "2026-10-29T20:36:24.293Z",
+      "response_received_at_utc": "2026-10-29T20:36:24.408Z",
+      "http_status": 200,
+      "response_bytes": 1279,
+      "raw_object_path": "objects/index/puget-sound/35/3512bbacd24bfa3c7ff4fa69c4c067bba873ebc56bdbeba8dd9766fb3e814fff.json",
+      "sha256": "3512bbacd24bfa3c7ff4fa69c4c067bba873ebc56bdbeba8dd9766fb3e814fff",
+      "local_file_hash_match": true,
+      "point_count": 2,
+      "point_timestamps_ms": [
+        1793305920000,
+        1793305980000
+      ],
+      "point_status_counts": {
+        "incomplete": 2
+      },
+      "point_fields": [
+        "stations",
+        "status",
+        "t"
+      ],
+      "non_null_index_v_count": 0,
+      "non_null_contributors_count": 0,
+      "non_null_receipt_basis_count": 0,
+      "station_row_count": 10,
+      "station_ids": [
+        "KBFI1M",
+        "KOLM1M",
+        "KPAE1M",
+        "KSEA1M",
+        "KTIW1M"
+      ],
+      "non_null_temp_f_count": 10,
+      "code_values": [
+        "pending"
+      ],
+      "source_values": [
+        "hf_asos"
+      ],
+      "member_fields": [
+        "code",
+        "received_at_ms",
+        "source",
+        "station_id",
+        "temp_f"
+      ],
+      "obs_time_ms_present_count": 0,
+      "primary_code_present_count": 0
+    }
+  ],
+  "limitations": [
+    "Point/member timing semantics are not inferred from field names. Use local response receipt as the conservative availability time.",
+    "The live member payloads omit obs_time_ms and primary_code despite those fields appearing in the current response schema.",
+    "No labels, payouts, market prices, model scores, or model-value claims are included."
+  ]
+}

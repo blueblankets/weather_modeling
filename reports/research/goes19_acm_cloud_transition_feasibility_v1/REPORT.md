@@ -107,6 +107,43 @@ Reproduce it with `python scripts/research/audit_goes19_acm_station_coverage_v1.
 The audit CLI accepts multiple positive odd widths and requires the 5×5
 reference window. Its focused suite now has eight passing tests.
 
+### Decoded probability and exact 15-minute source changes (as of 2026-10-29T05:28:30Z)
+
+I extended the same read-only audit to decode the packed `Cloud_Probabilities`
+values manually using each file's `scale_factor` and `add_offset`, with NetCDF
+auto-mask/scale disabled. The audit fails if a non-fill value decodes outside
+[0, 1]. It rehashed and parsed all 24 accepted objects (121,501,378 bytes),
+covering 03:26:17.2Z–05:21:17.2Z with 23 exact five-minute intervals. Every
+5×5, 11×11, and 21×21 diagnostic window remained 100% joint-good. Each station
+has 21 exact scan-start pairs separated by 15 minutes. The table gives the
+mean absolute change in the station-window mean probability; values are
+descriptive source diagnostics from this short nighttime sample:
+
+| Station | 5×5 | 21×21 |
+|---|---:|---:|
+| KATL | 0.004 | 0.021 |
+| KAUS | 0.068 | 0.053 |
+| KBOS | 0.106 | 0.076 |
+| KDEN | 0.136 | 0.072 |
+| KLAX | 0.011 | 0.012 |
+| KMSY | 0.004 | 0.003 |
+| KPHX | 0.012 | 0.008 |
+| KSEA | 0.082 | 0.052 |
+
+Wider-window changes are mixed: the mean absolute change is smaller for five
+stations, slightly larger for KATL, and nearly unchanged for KLAX. The largest
+observed 5×5 absolute 15-minute changes were 0.537 at KDEN, 0.421 at KSEA, and
+0.417 at KBOS. This shows short-sample spatial and temporal variation; it does
+not identify a useful footprint or forecast information. Each pair records
+both completed local GET receipts and their maximum as `local_pair_available_at_utc`;
+that is when this collector had both objects, not evidence of first public
+availability. No feature was selected and no score or market data were used.
+
+The versioned output is
+[CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029052825.json](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029052825.json),
+SHA-256 `31cb398ffb7f16a5c0c1198fdbc557b0ff1570aba5c4d42cafd93817878e90ee`.
+Reproduce it with `python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --station-geometry reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json --window-sizes 5 11 21 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029052825.json`.
+
 ## Overlap check
 
 This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests observed cloud state and cloud clearing rather than surface-temperature retrievals. It is also distinct from neighboring-METAR innovations (#5), NDFD guidance (#13), and the residual-shape head (#15).

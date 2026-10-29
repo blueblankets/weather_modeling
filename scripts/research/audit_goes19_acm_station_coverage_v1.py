@@ -13,7 +13,7 @@ import json
 import os
 import tempfile
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -59,14 +59,29 @@ def quality_counts(
     dqf: np.ndarray,
     *,
     probability_fill: int = FILL_PROBABILITY,
+    probability_scale: float = 1.0,
+    probability_offset: float = 0.0,
 ) -> dict[str, Any]:
-    """Count non-fill and DQF-good pixels without auto-scaling packed values."""
+    """Count valid pixels and summarize decoded probability without masking."""
     if acm.shape != cloud_probability_raw.shape or acm.shape != dqf.shape:
         raise CoverageAuditError("station_crop_shapes_differ")
+    if not np.isfinite(probability_scale) or probability_scale <= 0:
+        raise CoverageAuditError("cloud_probability_scale_invalid")
+    if not np.isfinite(probability_offset):
+        raise CoverageAuditError("cloud_probability_offset_invalid")
     class_valid = np.isin(acm, ACM_CLASSES)
     probability_valid = cloud_probability_raw != probability_fill
     dqf_good = dqf == 0
     joint_good = class_valid & probability_valid & dqf_good
+    decoded_probability = (
+        cloud_probability_raw.astype(np.float64) * probability_scale + probability_offset
+    )[joint_good]
+    if decoded_probability.size and (
+        not np.isfinite(decoded_probability).all()
+        or np.any(decoded_probability < 0.0)
+        or np.any(decoded_probability > 1.0)
+    ):
+        raise CoverageAuditError("decoded_cloud_probability_outside_unit_interval")
     class_counts = {
         str(value): int(np.count_nonzero(joint_good & (acm == value)))
         for value in ACM_CLASSES
@@ -83,6 +98,27 @@ def quality_counts(
         "joint_good_pixels": int(np.count_nonzero(joint_good)),
         "acm_class_counts_among_joint_good": class_counts,
         "dqf_value_counts": dqf_counts,
+        "cloud_probability_mean": (
+            float(np.mean(decoded_probability)) if decoded_probability.size else None
+        ),
+        "cloud_probability_std": (
+            float(np.std(decoded_probability)) if decoded_probability.size else None
+        ),
+        "cloud_probability_min": (
+            float(np.min(decoded_probability)) if decoded_probability.size else None
+        ),
+        "cloud_probability_max": (
+            float(np.max(decoded_probability)) if decoded_probability.size else None
+        ),
+        "cloud_probability_p10": (
+            float(np.percentile(decoded_probability, 10)) if decoded_probability.size else None
+        ),
+        "cloud_probability_p50": (
+            float(np.percentile(decoded_probability, 50)) if decoded_probability.size else None
+        ),
+        "cloud_probability_p90": (
+            float(np.percentile(decoded_probability, 90)) if decoded_probability.size else None
+        ),
     }
 
 
@@ -242,6 +278,10 @@ def audit_capture(
                 "scans_with_all_pixels_joint_good": 0,
                 "acm_class_counts_among_joint_good": {str(value): 0 for value in ACM_CLASSES},
                 "dqf_value_counts": Counter(),
+                "cloud_probability_sum": 0.0,
+                "cloud_probability_sum_squares": 0.0,
+                "cloud_probability_min": 1.0,
+                "cloud_probability_max": 0.0,
                 "minimum_joint_good_pixels": window_size * window_size,
                 "maximum_joint_good_pixels": 0,
             }
@@ -272,6 +312,12 @@ def audit_capture(
                 if name not in dataset.variables:
                     raise CoverageAuditError(f"required_variable_missing:{name}")
                 dataset.variables[name].set_auto_maskandscale(False)
+            probability_variable = dataset.variables["Cloud_Probabilities"]
+            probability_scale = float(getattr(probability_variable, "scale_factor", 0.0))
+            probability_offset = float(getattr(probability_variable, "add_offset", 0.0))
+            probability_fill = int(getattr(probability_variable, "_FillValue", -1))
+            if probability_fill != FILL_PROBABILITY:
+                raise CoverageAuditError("cloud_probability_fill_value_changed")
             mapping, grid_shape = station_pixels(dataset, stations, window_sizes)
             if previous_shape is not None and grid_shape != previous_shape:
                 raise CoverageAuditError("grid_shape_changed_within_snapshot")
@@ -289,6 +335,9 @@ def audit_capture(
                         np.asarray(dataset.variables["ACM"][y0:y1, x0:x1]),
                         np.asarray(dataset.variables["Cloud_Probabilities"][y0:y1, x0:x1]),
                         np.asarray(dataset.variables["DQF"][y0:y1, x0:x1]),
+                        probability_fill=probability_fill,
+                        probability_scale=probability_scale,
+                        probability_offset=probability_offset,
                     )
                     total = station_totals_by_window[str(window_size)][station_id]
                     total["files_seen"] += 1
@@ -311,6 +360,21 @@ def audit_capture(
                     for key, count in counts["acm_class_counts_among_joint_good"].items():
                         total["acm_class_counts_among_joint_good"][key] += count
                     total["dqf_value_counts"].update(counts["dqf_value_counts"])
+                    if counts["cloud_probability_mean"] is not None:
+                        valid_count = counts["joint_good_pixels"]
+                        total["cloud_probability_sum"] += (
+                            counts["cloud_probability_mean"] * valid_count
+                        )
+                        total["cloud_probability_sum_squares"] += (
+                            counts["cloud_probability_std"] ** 2
+                            + counts["cloud_probability_mean"] ** 2
+                        ) * valid_count
+                        total["cloud_probability_min"] = min(
+                            total["cloud_probability_min"], counts["cloud_probability_min"]
+                        )
+                        total["cloud_probability_max"] = max(
+                            total["cloud_probability_max"], counts["cloud_probability_max"]
+                        )
                     window_counts[str(window_size)] = {
                         "window_bounds_yx": [y0, y1, x0, x1],
                         **counts,
@@ -325,6 +389,8 @@ def audit_capture(
                 "scan_start_utc": record["scan_start_utc"],
                 "scan_end_utc": record["scan_end_utc"],
                 "retrieved_at_utc": record["retrieved_at_utc"],
+                "cloud_probability_scale_factor": probability_scale,
+                "cloud_probability_add_offset": probability_offset,
                 "stations": per_station,
             }
         )
@@ -343,10 +409,83 @@ def audit_capture(
                 else None
             )
             total["dqf_value_counts"] = dict(sorted(total["dqf_value_counts"].items()))
+            valid_count = total["joint_good_pixels"]
+            if valid_count:
+                mean = total["cloud_probability_sum"] / valid_count
+                second_moment = total["cloud_probability_sum_squares"] / valid_count
+                total["cloud_probability_mean"] = mean
+                total["cloud_probability_std"] = max(0.0, second_moment - mean**2) ** 0.5
+            else:
+                total["cloud_probability_mean"] = None
+                total["cloud_probability_std"] = None
+                total["cloud_probability_min"] = None
+                total["cloud_probability_max"] = None
+            del total["cloud_probability_sum"]
+            del total["cloud_probability_sum_squares"]
     window_summaries = {
         window_size: station_totals_by_window[window_size]
         for window_size in sorted(station_totals_by_window, key=int)
     }
+    dynamics_by_window: dict[str, dict[str, dict[str, Any]]] = {}
+    time_index = {
+        datetime.fromisoformat(row["scan_start_utc"].replace("Z", "+00:00")): row
+        for row in ordered_scans
+    }
+    for window_size in sorted(window_summaries, key=int):
+        station_dynamics: dict[str, dict[str, Any]] = {}
+        for station in stations:
+            station_id = str(station["station"])
+            station_rows: dict[datetime, dict[str, Any]] = {}
+            for scan_time, scan in time_index.items():
+                station_row = next(
+                    item for item in scan["stations"] if item["station"] == station_id
+                )
+                station_rows[scan_time] = station_row["windows"][window_size]
+            changes: list[dict[str, Any]] = []
+            for current_time, current_row in station_rows.items():
+                previous_time = current_time - timedelta(minutes=15)
+                if previous_time not in station_rows:
+                    continue
+                previous_row = station_rows[previous_time]
+                if (
+                    current_row["cloud_probability_mean"] is None
+                    or previous_row["cloud_probability_mean"] is None
+                ):
+                    continue
+                previous_receipt = datetime.fromisoformat(
+                    time_index[previous_time]["retrieved_at_utc"].replace("Z", "+00:00")
+                )
+                current_receipt = datetime.fromisoformat(
+                    time_index[current_time]["retrieved_at_utc"].replace("Z", "+00:00")
+                )
+                pair_available_at = max(previous_receipt, current_receipt)
+                changes.append(
+                    {
+                        "scan_start_utc": current_time.isoformat().replace("+00:00", "Z"),
+                        "previous_scan_retrieved_at_utc": time_index[previous_time][
+                            "retrieved_at_utc"
+                        ],
+                        "current_scan_retrieved_at_utc": time_index[current_time][
+                            "retrieved_at_utc"
+                        ],
+                        "local_pair_available_at_utc": pair_available_at.isoformat().replace(
+                            "+00:00", "Z"
+                        ),
+                        "difference_current_minus_15m": (
+                            current_row["cloud_probability_mean"]
+                            - previous_row["cloud_probability_mean"]
+                        ),
+                    }
+                )
+            values = [row["difference_current_minus_15m"] for row in changes]
+            station_dynamics[station_id] = {
+                "exact_15m_pair_count": len(values),
+                "mean_signed_15m_change": float(np.mean(values)) if values else None,
+                "mean_absolute_15m_change": float(np.mean(np.abs(values))) if values else None,
+                "maximum_absolute_15m_change": float(np.max(np.abs(values))) if values else None,
+                "pairs": changes,
+            }
+        dynamics_by_window[window_size] = station_dynamics
 
     return {
         "schema_version": 1,
@@ -373,6 +512,7 @@ def audit_capture(
         "scan_interval_seconds_counts": dict(sorted(interval_counts.items())),
         "station_summaries": window_summaries[str(WINDOW_SIZE)],
         "station_summaries_by_window": window_summaries,
+        "exact_15m_cloud_probability_change_diagnostics": dynamics_by_window,
         "objects": ordered_scans,
         "interpretation_limit": "Coverage applies only to this captured source snapshot and diagnostic window. It does not select a feature, establish first public availability, or show predictive or trading value.",
     }
@@ -426,6 +566,9 @@ def main() -> int:
                 "scan_interval_seconds_counts": result["scan_interval_seconds_counts"],
                 "station_summaries": result["station_summaries"],
                 "station_summaries_by_window": result["station_summaries_by_window"],
+                "exact_15m_cloud_probability_change_diagnostics": result[
+                    "exact_15m_cloud_probability_change_diagnostics"
+                ],
                 "output": str(args.output),
             },
             sort_keys=True,

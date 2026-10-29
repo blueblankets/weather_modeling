@@ -19,10 +19,10 @@ from scripts.research.audit_goes19_acm_station_coverage_v1 import (
 class StationCoverageAuditTests(unittest.TestCase):
     def test_quality_counts_require_good_dqf_valid_acm_and_nonfill_probability(self) -> None:
         acm = np.array([[0, 1], [2, 255]], dtype=np.uint8)
-        probability = np.array([[10, 20], [30, 65535]], dtype=np.uint16)
+        probability = np.array([[0, 32768], [65534, 65535]], dtype=np.uint16)
         dqf = np.array([[0, 0], [6, 0]], dtype=np.uint8)
 
-        result = quality_counts(acm, probability, dqf)
+        result = quality_counts(acm, probability, dqf, probability_scale=1.0 / 65535.0)
 
         self.assertEqual(result["expected_pixels"], 4)
         self.assertEqual(result["dqf_good_pixels"], 3)
@@ -31,6 +31,9 @@ class StationCoverageAuditTests(unittest.TestCase):
         self.assertEqual(result["joint_good_pixels"], 2)
         self.assertEqual(result["acm_class_counts_among_joint_good"], {"0": 1, "1": 1, "2": 0, "3": 0})
         self.assertEqual(result["dqf_value_counts"], {"0": 3, "6": 1})
+        self.assertAlmostEqual(result["cloud_probability_mean"], 0.25, places=3)
+        self.assertGreaterEqual(result["cloud_probability_min"], 0.0)
+        self.assertLessEqual(result["cloud_probability_max"], 1.0)
 
     def test_quality_counts_reject_different_crop_shapes(self) -> None:
         with self.assertRaisesRegex(CoverageAuditError, "station_crop_shapes_differ"):

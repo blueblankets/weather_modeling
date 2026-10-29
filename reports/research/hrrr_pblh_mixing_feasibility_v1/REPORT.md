@@ -102,6 +102,18 @@ assumption for sizing, not a frozen feature rule or a causal-availability
 claim. It also does not represent the full-history C1+B fit universe or the
 event-driven prospective shadow input schedule.
 
+A metadata-only audit then fetched the 5,436 corresponding `.idx` files using
+the corrected NOAA filename pattern. All 5,436 returned HTTP 200 and contained
+one `HPBL:surface:1 hour fcst` entry with the expected cycle identity; no index
+or field-entry gaps were found for this mapping. The indexed GRIB ranges sum to
+15,869,618,109 bytes (14.780 GiB; min 2,769,167, median 2,912,776.5, max
+3,096,927 bytes). This exact index-based size supersedes the sample-average
+estimate above. The full index records and request receipts are in
+`SOURCE_INDEX_COVERAGE.json` (SHA-256
+`a96e9af9a4a65e0c37596ef5126e9658ab2afba13bc44ecaf44f89ff424b8cfa`); the
+reproducible index-audit script is `scripts/research/audit_hrrr_pblh_index_coverage_v1.py`
+(SHA-256 `8561f447c996f1e58985c571ff92350d7bed68169801d0daafbd2d2141062a10`).
+
 ## Timing, coverage, and storage limits
 
 Historical archive retrieval in this screen does not establish original public
@@ -112,32 +124,33 @@ availability at the 04:00 decision. Do not use S3 `Last-Modified` as proof of
 first availability. A future feature may only enter after its recorded receipt
 (or another conservative, validated availability rule).
 
-The four samples do not establish field coverage for the 5,436 scheduled
-records, all version-change behavior, missingness by station-date, or target
-decision availability. The 14.884-GiB estimate applies only to the stated
-bounded V5 panel and floor-hour `f01` mapping; a different lead rule or the
-full-history C1+B population changes the requirement. The C1+B prospective
-schema in the checked-in base revision contains identity keys but no fixed
-intraday cadence, and its checked-in ledger contains only the freeze entry.
-The V5 retrospective schedule must not be presented as the prospective
-event-driven schedule.
+The index scan establishes field-entry coverage only; it did not fetch or
+decode all 5,436 GRIB ranges, so finite-value validation still applies only to
+the four parsed samples. It also does not prove historical first availability,
+availability by decision, or all version-change behavior. The exact 14.780-GiB
+range total applies only to the bounded V5 panel and floor-hour `f01` mapping;
+a different lead rule or the full-history C1+B population changes the
+requirement. The C1+B prospective schema in the checked-in base revision
+contains identity keys but no fixed intraday cadence, and its checked-in ledger
+contains only the freeze entry. The V5 retrospective schedule must not be
+presented as the prospective event-driven schedule.
 
-No model rows were materialized and no long collector was started. The four
-source samples are the only HRRR data collected for this task.
+No model rows were materialized and no long GRIB collector was started. Only
+four GRIB ranges and the 5,436 small `.idx` metadata files were collected.
 
 ## Verdict and next gates
 
-**Source sample feasibility: PASS. Model feasibility: OPEN.** The required
-field exists in public HRRR surface forecast outputs in the sampled periods,
-decodes consistently with meter units, and maps to all eight target grid
-points. This does not show incremental model value, causal availability for
-historical scoring, or a Kalshi edge.
+**Source sample and index feasibility: PASS. Model feasibility: OPEN.** The
+required field decodes in four public HRRR samples, maps to all eight target
+grid points, and is listed for all 5,436 records in the bounded V5 schedule
+under the stated mapping. This does not show incremental model value, causal
+availability for historical scoring, or a Kalshi edge.
 
 Before any score:
 
 1. Reconcile the exact C1+B candidate evaluation schedule with the bounded V5
-   key schedule, then verify HPBL field presence and gaps for the selected
-   cycle/lead mapping. The current 5,436-record count is a storage scenario.
+   key schedule. If its keys or cycle/lead mapping differ, repeat this index
+   audit for that exact scope before scoring.
 2. Establish receipt-time capture or another conservative availability rule
    before the intended event-driven inputs; the current live sample arrived
    after its valid hour.

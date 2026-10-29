@@ -85,16 +85,16 @@ Its first local date is October 29, 2026; the planned session end is
 00:16Z through 03:06Z), totaling 21,912,499 bytes. Their GET receipt times
 started at `03:32:03.658Z`. All seven passed the parser and SHA-256 ledger audit;
 the immediate repeated poll downloaded zero objects, confirming local resume
-does not redownload verified bytes. A later scheduled poll at `03:38:06.532Z`
-  completed without errors and still found seven keys. The `03:43:07.463Z` poll
-  also completed cleanly and found seven keys. At `03:48:08.439Z`, the poll
-  again completed without errors and found seven keys. At `03:53:09.055Z`, it
-  found and captured `YGUZ98_KWBN_202610290346`, issued at `03:46Z`; its local GET
-  receipt was `03:53:09.607Z`. The ledger then held 16 entries and its
-  no-reparse integrity audit passed: eight unique ready objects and 25,043,053
-  verified bytes, with zero missed keys and no retryable, terminal, or stop
-  events. A privileged process check confirmed the collector still running
-  under its lock after that poll.
+does not redownload verified bytes. Scheduled polls at `03:38:06.532Z`,
+`03:43:07.463Z`, and `03:48:08.439Z` completed without errors and still found
+seven keys. At `03:53:09.055Z`, the poll found and captured
+`YGUZ98_KWBN_202610290346`, issued at `03:46Z`; its local GET receipt was
+`03:53:09.607Z`. The ledger then held 16 entries. Subsequent polls at
+`03:58:12.801Z` and `04:03:13.450Z` found no new keys. The full parse and
+integrity audit after the latter poll passed with 18 ledger entries, eight
+unique ready objects, 25,043,053 verified bytes, zero missed keys, and no
+retryable, terminal, or stop events. A privileged process check confirmed the
+collector still running under its lock.
 
 For the first captured event date (October 29), fixed-LST midnight is 05Z for
 KATL/KBOS, 06Z for KAUS/KMSY, 07Z for KDEN/KPHX, and 08Z for KLAX/KSEA. The
@@ -105,6 +105,14 @@ starting snapshot, not the source's original publication time.
 These initial revisions were already present in the public archive before the
 local collector began. Their local receipt times can establish local observation
 for later decisions, but are not evidence of original source availability.
+
+Across the eight retrieved issue files (issue times `00:16Z` through `03:46Z`),
+the first 12-hour MaxT band was unchanged at 0.1°F display precision at all
+eight stations: KATL 76.0°F, KAUS 80.0°F, KBOS 65.9°F, KDEN 63.9°F, KLAX
+71.0°F, KMSY 79.1°F, KPHX 87.0°F, and KSEA 53.0°F. The seven older files were
+retrieved together during startup; only the `03:46Z` issue was captured in a
+later poll. This is a narrow source-content observation, not a prospective
+revision cadence result, forecast-accuracy result, or evidence of market edge.
 
 ## Causality and target alignment
 

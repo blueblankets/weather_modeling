@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture running since `2026-10-29T03:32Z`; eight objects (25.0 MB) verified through `03:53Z`; no predictive or market score |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture running since `2026-10-29T03:32Z`; eight objects (25.0 MB) pass full audit through `04:03Z`; first-band values are unchanged across the eight retrieved issue files at 0.1°F display precision; no predictive or market score |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration

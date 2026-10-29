@@ -417,9 +417,11 @@ def _windows_pid_exists(pid: int) -> bool | None:
 def _pid_alive(pid: int) -> bool:
     if os.name == "nt":
         exists = _windows_pid_exists(pid)
+        alive, _token, error = _windows_process_info(pid)
+        if error == 5:
+            return True
         if exists is not None:
             return exists
-        alive, _token, error = _windows_process_info(pid)
         return alive or error == 5  # Access denied means the process exists but cannot be queried.
     try:
         os.kill(pid, 0)
@@ -453,7 +455,7 @@ class ProcessLock:
                 if process_exists is None:
                     alive = process_alive or error == 5
                 else:
-                    alive = process_exists
+                    alive = process_exists or error == 5
                 expected_token = existing.get("process_start_token")
                 if alive and expected_token and live_token and expected_token != live_token:
                     alive = False

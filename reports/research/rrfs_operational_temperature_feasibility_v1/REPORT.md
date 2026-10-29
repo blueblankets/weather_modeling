@@ -162,6 +162,13 @@ observe the production transition and show that a production-shaped capture
 arrives before eligible event-driven decisions. The current evidence justifies
 preparing that gate; it does not justify feature adoption or an edge claim.
 
+A natural single-feature hypothesis is an RRFS remaining-maximum 2-m
+temperature residual against the operator base, analogous to the existing
+`lav_remaining_max_minus_operator_base_f` input. The exact feature is not
+adopted here: the future preregistration must freeze eligible forecast cycles
+and valid hours, fixed-LST settlement-window membership, receipt cutoff, and
+missing-source handling against the event-driven schedule.
+
 Before any score:
 
 1. Observe the actual production transition and bind the post-implementation

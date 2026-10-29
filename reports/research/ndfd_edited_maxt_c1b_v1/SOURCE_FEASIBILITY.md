@@ -87,11 +87,14 @@ started at `03:32:03.658Z`. All seven passed the parser and SHA-256 ledger audit
 the immediate repeated poll downloaded zero objects, confirming local resume
 does not redownload verified bytes. A later scheduled poll at `03:38:06.532Z`
   completed without errors and still found seven keys. The `03:43:07.463Z` poll
-  also completed cleanly and found seven keys. At that point, the hash-chain
-  ledger held 13 entries and its no-reparse integrity audit passed: seven unique
-  ready objects, 21,912,499 verified bytes, zero missed keys, and no retryable,
-  terminal, or stop events. The long-running collector holds its process lock and
-  continues the five-minute polling schedule.
+  also completed cleanly and found seven keys. At `03:48:08.439Z`, the poll
+  again completed without errors and found seven keys. At `03:53:09.055Z`, it
+  found and captured `YGUZ98_KWBN_202610290346`, issued at `03:46Z`; its local GET
+  receipt was `03:53:09.607Z`. The ledger then held 16 entries and its
+  no-reparse integrity audit passed: eight unique ready objects and 25,043,053
+  verified bytes, with zero missed keys and no retryable, terminal, or stop
+  events. A privileged process check confirmed the collector still running
+  under its lock after that poll.
 
 These initial revisions were already present in the public archive before the
 local collector began. Their local receipt times can establish local observation

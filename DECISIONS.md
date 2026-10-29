@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-10-29**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -20,6 +20,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
+| D013 | For the NDFD `YGUZ98_KWBN` archive inventory, group issue dates by the exact 12-digit key timestamp; do not substitute the S3 folder date or `LastModified`. This is source-specific and does not establish first-public availability. | Accepted for NDFD source inventory 2026-10-29 | 108,094 exact keys cover all 2,267 requested embedded issue dates; 23 keys are filed one or two days after the embedded date. The sample key matches its WMO header. See `data/derived/ndfd_edited_maxt_c1b_v1/archive_key_coverage_asof_20261029.json` and `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md`; first-public timing and historical header validation remain open. |
 
 ## Reversal procedure
 

@@ -86,6 +86,40 @@ at KLAX/KSEA. It covers the main daytime period but not each station's complete
 time, forecast lead seconds, and valid-time endpoint, which jointly preserve
 the interval bounds needed for a later feature mapping.
 
+## Historical archive exact-key coverage
+
+A metadata-only S3 inventory scanned the selected `YGUZ98_KWBN_` WMO prefix
+for embedded issue dates `2020-04-16` through `2026-06-30`, matching the
+available overlap with the model-history period. The audit paginated 76
+month-folder prefixes (through July 2026 to include late-filed June issues)
+across 543 `ListObjectsV2` responses between `06:19:17.045Z` and
+`06:20:26.542Z` on 2026-10-29. It counted only exact timestamped
+forecast basenames; `.aux.xml` sidecars were separated, and no GRIB files were
+downloaded. Each listing response is bound by a SHA-256 in the inventory.
+
+Every one of the 2,267 requested embedded issue dates had at least one exact
+forecast key. The inventory contains 108,094 forecast objects totaling
+345,551,203,703 bytes; there were a median of 48 keys per issue date (mean
+47.68; range 17–51). The 17-key minimum occurred on the first requested
+embedded issue date, 2020-04-16. Fifteen `.aux.xml` sidecars were excluded; no
+other suffix or malformed target names occurred in the requested issue-date
+range. This inventory does not cover the pre-2020 S3 period.
+
+The embedded issue date differs from the S3 folder date for 23 forecast keys:
+20 are filed one day later and three are filed two days later. Coverage must
+therefore be grouped by the timestamp in the exact key, not by its containing
+folder. The key timestamp matched the decoded WMO header for the 2026 sample;
+this listing-only historical audit did not download files to verify every
+historical header. This proves archived key presence only. The multi-page
+snapshot is not atomic, and neither key time nor archive `LastModified` proves
+first-public availability. It also does not certify station-cell values or
+forecast skill for all historical objects.
+
+Inventory artifact:
+`data/derived/ndfd_edited_maxt_c1b_v1/archive_key_coverage_asof_20261029.json`
+(SHA-256 `7ec735c741a17d6d923c797bb94fc3d7ee44a285245cdd08e8c48ca5d2de90db`).
+Reproduce it with `python scripts/research/ndfd_archive_key_coverage_v1.py`.
+
 ## Prospective capture startup
 
 The 75-date local-receipt session started at `2026-10-29T03:32:02.112Z`.
@@ -347,3 +381,30 @@ keys, and zero finalized UTC dates; ledger tail SHA-256 is
 manual attempt to resume the scheduled run was rejected by its lock as already
 running under PID 5548. This checkpoint adds no new source values and no
 forecast or market evaluation.
+
+At `2026-10-29T06:13:35.595Z`, the collector received
+`YGUZ98_KWBN_202610290606` at local GET receipt
+`2026-10-29T06:13:34.938Z` (3,133,876 bytes; SHA-256
+`2aac02e811107c5710255478448341fd8cc9e634ee8d54b8cc3de3512bb5b200`). The
+06:18:36.757Z listing returned HTTP 200 with the same 13 keys. Full parser/hash
+reparse passed for 13 objects / 40,710,627 bytes, 50 ledger entries, zero
+missed keys, and zero finalized UTC dates; tail SHA-256
+`2b833896d9a525e0102d1221ea796b97b29644752f6479cb65de9a1343c19df1`.
+
+The updated alignment snapshot at the 06:13:34.938Z local receipt contains 312
+station-band rows (39 per station), all 12 hours and unambiguously assigned to
+October 29–31 fixed-LST dates. Across 12 adjacent issue transitions, 4 of 288
+matched values changed, all in the earlier 04:46Z-to-05:06Z transition. The
+new 06:06Z issue added no changes. Snapshot SHA-256:
+`93e1213f46ee436c6cff47d728ab327461c2f645a6bfc2860b35f86b1e513739` at
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T061335Z.jsonl`.
+This remains source-content and alignment evidence only; no labels, prices,
+forecast scores, or market-edge analysis were performed.
+
+At `2026-10-29T06:23:37.818Z`, a subsequent listing returned HTTP 200 with
+the same 13 keys and no new object. The full reparse after that poll passed for
+13 objects / 40,710,627 bytes, 51 ledger entries, zero missed keys, and zero
+finalized UTC dates; ledger tail SHA-256 is
+`05669d392799274be3972d4a4910935e18ffe15114b5874463991cf868a6b685`. The
+06:13:34.938Z alignment snapshot remains current because no later object was
+captured. This is continued source integrity evidence only.

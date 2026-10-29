@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture running since `2026-10-29T03:32Z`; issue `YGUZ98_KWBN_202610290546` was locally received at `05:53:30.514Z`; post-receipt full parser/hash reparse passed for 12 objects (37.58 MB), 44 ledger entries, zero missed keys, and zero finalized UTC dates; latest alignment audit maps all 288 station-band rows (12-hour intervals) to three fixed-LST dates; the 11-transition content audit found 4/264 changes, all in the 04:46Z-to-05:06Z transition, with no changes in the new 05:46Z issue; PID 5548 was confirmed live; Oct 29 event metadata names The Weather Company for all eight targets; seven event-rule CLI aliases match the TWC airport crosswalk, but Boston’s Oct 29 rule location and exact TWC measurement window/revision history remain unbound; web-search output exposed Oct 29 price snippets in-session, not copied to artifacts or analyzed, so the entire date is excluded from future price holdouts; no predictive score |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture started `2026-10-29T03:32Z`; latest issue `YGUZ98_KWBN_202610290606` received at `06:13:34.938Z`; 13 objects / 40.71 MB pass full parser/hash audit (51 ledger entries, zero missed keys/finalized dates; 06:23 poll found no new key); alignment maps 312 12-hour station-band rows to three fixed-LST dates; 4/288 adjacent values changed, all in the 04:46Z-to-05:06Z transition, with no changes in later 05:46Z or 06:06Z issues. Historical S3 inventory finds exact keys on all 2,267 issue dates from 2020-04-16 through 2026-06-30 (108,094 objects / 345.55 GB); 23 keys are filed under a later folder date than their embedded timestamp. Exact TWC measurement and revision semantics remain open; Oct 29 is price-exposed and excluded from future price holdouts; no predictive score. |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -155,3 +155,21 @@ A source-content comparison across 10 adjacent captured objects found four
 changed station-band values among 240 matched intervals; all were in the two
 later forecast bands between the 04:46Z and 05:06Z issues. This is content
 volatility evidence only, not evidence that NDFD improves the forecast.
+
+A listing-only historical inventory now covers every embedded issue date from
+2020-04-16 through 2026-06-30: 2,267/2,267 dates have at least one exact key
+(108,094 forecast objects; 345.55 GB). It also found 23 keys filed one or two
+days after their embedded issue date, so archive folder dates cannot define
+issue-date coverage. This establishes object presence in the archive, not
+first-public availability, historical cell validity, or forecast value. The
+full page-hash-bound inventory is in
+`data/derived/ndfd_edited_maxt_c1b_v1/archive_key_coverage_asof_20261029.json`;
+the detailed method and limitations are in the NDFD source-feasibility report.
+
+The latest local capture received issue `YGUZ98_KWBN_202610290606` at
+`06:13:34.938Z`. The 06:23:37.818Z poll found no new key; the subsequent full
+reparse passes for 13 objects / 40.71 MB and 51 ledger entries, with zero
+missed keys or finalized dates. A 12-transition content audit remains at four
+changed values, all between the
+04:46Z and 05:06Z issues. The 06:06Z issue added no value changes. This remains
+source-only evidence; the settlement-label and score gates are still closed.

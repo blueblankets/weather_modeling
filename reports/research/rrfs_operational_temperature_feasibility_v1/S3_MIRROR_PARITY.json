@@ -1,0 +1,79 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "status": "single-field mirror parity; no first-public availability claim",
+  "feed_status": "pre-implementation parallel",
+  "registry_url": "https://registry.opendata.aws/noaa-rrfs-ops/",
+  "bucket": "noaa-rrfs-ops-pds",
+  "registry_date_note": "Registry page displayed October 14, 2026; current NWS SCN 26-48 updated October 15 schedules production for November 3, 2026.",
+  "sample": {
+    "cycle_utc": "2026-10-29T00:00:00Z",
+    "forecast_lead_hour": 1,
+    "valid_time_utc": "2026-10-29T01:00:00Z",
+    "product": "2dfld.3km.conus",
+    "field": "TMP:2 m above ground",
+    "nomads_index": {
+      "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:12:25.444000+00:00",
+      "response_completed_utc": "2026-10-29T06:12:25.664000+00:00",
+      "http_status": 200,
+      "bytes": 20961,
+      "sha256": "0bee46a49a202910516deda152f6f98cfe23d6ae4d0a981a3e6f3d83c2660882",
+      "field_line": "74:74894380:d=2026102900:TMP:2 m above ground:1 hour fcst:"
+    },
+    "s3_index": {
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:25:19.935405+00:00",
+      "response_completed_utc": "2026-10-29T06:25:20.185689+00:00",
+      "http_status": 200,
+      "bytes": 22034,
+      "sha256": "50c214e7fcb5cb6a4642e911a9dddbf468cc23a8bbc0299405da82c82cb988de",
+      "field_line": "74:74894380:d=2026102900:TMP:2 m above ground:1 hour fcst:"
+    },
+    "shared_field_range_inclusive": [
+      74894380,
+      76576468
+    ],
+    "field_bytes": 1682089,
+    "nomads_field_sha256": "6d21e2ab09e2c65fd680f1f7073c1770e4b38e853829023e554c9dbee39203ac",
+    "s3_field_request_started_utc": "2026-10-29T06:25:59.362838+00:00",
+    "s3_field_response_completed_utc": "2026-10-29T06:25:59.916350+00:00",
+    "s3_field_http_status": 206,
+    "s3_content_range": "bytes 74894380-76576468/341604115",
+    "s3_field_bytes": 1682089,
+    "s3_field_sha256": "6d21e2ab09e2c65fd680f1f7073c1770e4b38e853829023e554c9dbee39203ac",
+    "byte_identical_field_payload": true,
+    "s3_object_size_bytes": 341604115,
+    "s3_object_last_modified_metadata_only": "Thu, 29 Oct 2026 01:56:58 GMT"
+  },
+  "s3_06z_prefix_snapshot": {
+    "prefix": "rrfs.20261029/06/",
+    "request_started_utc": "2026-10-29T06:26:20.331541+00:00",
+    "response_completed_utc": "2026-10-29T06:26:20.569623+00:00",
+    "http_status": 200,
+    "response_bytes": 265,
+    "key_count": 0,
+    "is_truncated": false,
+    "interpretation": "One point-in-time absence observation only; no first-public-time conclusion."
+  },
+  "retrieval_size_anomaly": {
+    "request_started_utc": "2026-10-29T06:25:32.840584+00:00",
+    "response_completed_utc": "2026-10-29T06:25:42.418882+00:00",
+    "malformed_range_inclusive": [
+      74894380,
+      74
+    ],
+    "http_status": 200,
+    "content_range": null,
+    "bytes_read": 341604115,
+    "sha256": "2ac9521000f5a0225c71ebf5d2b28f86d69a01fa20d83dc7ac771f743d01bffb",
+    "persisted_to_disk": false,
+    "cause": "The parser used the index message number (74) instead of the next byte offset, so the server ignored the invalid Range request and returned the full object. The corrected exact-range request returned HTTP 206.",
+    "follow_up": "No further full-object request planned."
+  },
+  "limits": [
+    "The two indexes have different sizes and hashes; only the indexed field message was shown to be byte-identical.",
+    "Last-Modified metadata is not first-public availability evidence.",
+    "A single empty-prefix listing does not show when the 06Z cycle will appear.",
+    "No labels, model scores, market prices, or settlement outcomes were used."
+  ]
+}

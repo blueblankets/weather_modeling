@@ -52,6 +52,13 @@ Primary documentation:
   https://www.nco.ncep.noaa.gov/pmb/products/rrfs/
 - NOAA Technical Memorandum OAR GSL-76:
   https://repository.library.noaa.gov/view/noaa/72271
+- NOAA Open Data registry entry for the public RRFS operations bucket:
+  https://registry.opendata.aws/noaa-rrfs-ops/
+
+The registry identifies S3 bucket `noaa-rrfs-ops-pds` and its object-notification
+topic, but its displayed scheduled date is still October 14. That date conflicts
+with the later October 15 NWS notice above; use the current Service Change Notice
+for the production date.
 
 ## Bounded real-source sample
 
@@ -72,6 +79,32 @@ The forecast is valid at 01:00Z; local retrieval was about five hours later. The
 index object's Last-Modified value (01:55:19Z) is metadata only and is not
 treated as first-public availability.
 
+### Public S3 mirror check
+
+The same 00Z/f01 CONUS object is available in the public bucket
+`noaa-rrfs-ops-pds`. Its 22,034-byte index was received at 06:25:32.840Z
+(SHA-256 `50c214e7fcb5cb6a4642e911a9dddbf468cc23a8bbc0299405da82c82cb988de`).
+The index file is not byte-identical to NOMADS' 20,961-byte index, but both
+identify the same field line and byte range. An S3 range request at
+06:25:59.362838Z returned HTTP 206 for bytes 74,894,380–76,576,468, exactly
+1,682,089 bytes, with the same SHA-256 as the NOMADS field payload. This
+confirms byte parity for this one message, not a general mirror or archive
+guarantee. The S3 object's 341,604,115-byte size and Last-Modified metadata
+(`Thu, 29 Oct 2026 01:56:58 GMT`) do not establish first-public availability.
+
+At 06:26:20.331541Z, a public S3 listing request for prefix
+`rrfs.20261029/06/` returned HTTP 200 with zero keys. This is one point-in-time
+absence observation; it does not establish when that cycle will appear. The
+NOMADS 06Z/f01 receipt monitor is separately recording repeated HTTP 403
+responses and will not treat them as proof of absence or availability.
+
+One initial S3 range-check request used an invalid end offset because the index
+record number was mistaken for the next byte offset. S3 returned HTTP 200 and
+the whole 341,604,115-byte object; it was read once into memory, not saved.
+After correcting the offset parser, the exact request returned HTTP 206 and the
+1,682,089-byte indexed field. This anomaly is preserved in
+S3_MIRROR_PARITY.json; no further full-object request is planned.
+
 A metadata-only screen fetched the 00Z cycle's indexes for leads f01–f18. All
 18 returned HTTP 200 and each contained one matching 2-m temperature field.
 Those indexed ranges total 30,696,687 bytes (29.28 MiB), with a per-field range
@@ -83,7 +116,9 @@ manual retrieval proves that the parallel endpoint served the field at 06:12Z;
 it says nothing about when it first became available or whether it was
 available at a C1+B decision.
 
-SOURCE_SMOKE.json records the request and byte-range identity.
+SOURCE_SMOKE.json records the NOMADS request and byte-range identity;
+S3_MIRROR_PARITY.json records the cross-endpoint parity check and bounded
+availability observation.
 DECODE_AUDIT.json binds the decoded message to the frozen eight-station
 C1+B input schema and existing HRRR grid map. The ignored raw field sample is
 under data/external/rrfs_operational_temperature_feasibility_v1/raw/.

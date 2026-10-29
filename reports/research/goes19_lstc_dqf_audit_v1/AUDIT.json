@@ -1,0 +1,265 @@
+{
+  "DQF_metadata": {
+    "consistent_across_all_nine_samples": true,
+    "dtype": "uint16",
+    "flag_masks": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "flag_meanings": "high_quality_retrieval_qf medium_quality_retrieval_qf low_quality_retrieval_qf no_retrieval_qf",
+    "flag_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_range": [
+      0,
+      3
+    ]
+  },
+  "audit_id": "goes19_lstc_dqf_audit_v1",
+  "coverage_csv_selected_objects_for_three_stations": 2135,
+  "coverage_csv_sha256": "f8faad7d238cb4f8e1d209ef5ca252e05db00d0885857b898a685933c46e6a11",
+  "limits": [
+    "The entire coverage CSV histogram is checked, but raw NetCDF values are independently re-read for nine representative rows, not every selected row.",
+    "No feature gate was changed, no model was fit or scored, and no label or market data was accessed.",
+    "Current S3 LastModified is not historical first-receipt proof."
+  ],
+  "representative_raw_source_checks": [
+    {
+      "DQF": 1,
+      "LST_raw": 32750,
+      "PQI": 3109,
+      "csv_pixel_xy": [
+        674,
+        381
+      ],
+      "decision_time_utc": "2026-02-13T12:00:00Z",
+      "event_local_date": "2026-02-13",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        674,
+        381
+      ],
+      "source_bytes": 2717795,
+      "source_key": "ABI-L2-LSTC/2026/044/11/OR_ABI-L2-LSTC-M6_G19_s20260441101180_e20260441103553_c20260441107120.nc",
+      "source_sha256": "8bccdc59a0e8375177fc0803b8c863851a06559a7228c63c680f231c2a59d88e",
+      "station": "KDEN"
+    },
+    {
+      "DQF": 2,
+      "LST_raw": 36327,
+      "PQI": 15366,
+      "csv_pixel_xy": [
+        674,
+        381
+      ],
+      "decision_time_utc": "2026-02-13T16:15:00Z",
+      "event_local_date": "2026-02-13",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        674,
+        381
+      ],
+      "source_bytes": 2678952,
+      "source_key": "ABI-L2-LSTC/2026/044/16/OR_ABI-L2-LSTC-M6_G19_s20260441601180_e20260441603554_c20260441607136.nc",
+      "source_sha256": "34ff854930f41368cf7f89c351f9fe9d6946fd5c71c2e7450c426291958a6e9a",
+      "station": "KDEN"
+    },
+    {
+      "DQF": 3,
+      "LST_raw": 65535,
+      "PQI": 7215,
+      "csv_pixel_xy": [
+        674,
+        381
+      ],
+      "decision_time_utc": "2026-02-13T18:15:00Z",
+      "event_local_date": "2026-02-13",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        674,
+        381
+      ],
+      "source_bytes": 2756549,
+      "source_key": "ABI-L2-LSTC/2026/044/18/OR_ABI-L2-LSTC-M6_G19_s20260441801181_e20260441803554_c20260441806552.nc",
+      "source_sha256": "aa05ad09dd51795df09174685a90c2cf8fbb35dd81ff685c964cebfd7a9984ac",
+      "station": "KDEN"
+    },
+    {
+      "DQF": 1,
+      "LST_raw": 38035,
+      "PQI": 3105,
+      "csv_pixel_xy": [
+        125,
+        644
+      ],
+      "decision_time_utc": "2026-02-03T13:00:00Z",
+      "event_local_date": "2026-02-03",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        125,
+        644
+      ],
+      "source_bytes": 2557697,
+      "source_key": "ABI-L2-LSTC/2026/034/12/OR_ABI-L2-LSTC-M6_G19_s20260341201171_e20260341203544_c20260341207096.nc",
+      "source_sha256": "ab574db71987d6b3b1a8fd09dac6841c191d92c77cc1ad1e539b7e1f51ba6536",
+      "station": "KLAX"
+    },
+    {
+      "DQF": 2,
+      "LST_raw": 37607,
+      "PQI": 3106,
+      "csv_pixel_xy": [
+        125,
+        644
+      ],
+      "decision_time_utc": "2026-02-03T15:15:00Z",
+      "event_local_date": "2026-02-03",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        125,
+        644
+      ],
+      "source_bytes": 2592421,
+      "source_key": "ABI-L2-LSTC/2026/034/15/OR_ABI-L2-LSTC-M6_G19_s20260341501171_e20260341503544_c20260341507046.nc",
+      "source_sha256": "1d5d37af745465c7e667c3bd8964287042e1f6f7dc727ad2a2348d60db7a0e3b",
+      "station": "KLAX"
+    },
+    {
+      "DQF": 3,
+      "LST_raw": 65535,
+      "PQI": 15407,
+      "csv_pixel_xy": [
+        125,
+        644
+      ],
+      "decision_time_utc": "2026-02-05T20:30:00Z",
+      "event_local_date": "2026-02-05",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        125,
+        644
+      ],
+      "source_bytes": 2738810,
+      "source_key": "ABI-L2-LSTC/2026/036/20/OR_ABI-L2-LSTC-M6_G19_s20260362001173_e20260362003546_c20260362007045.nc",
+      "source_sha256": "07123f5bc51220f926617ab2a3a8207032b4f0884f74ea5fa73c79ae6ff46f16",
+      "station": "KLAX"
+    },
+    {
+      "DQF": 1,
+      "LST_raw": 41828,
+      "PQI": 7173,
+      "csv_pixel_xy": [
+        309,
+        648
+      ],
+      "decision_time_utc": "2026-03-07T16:15:00Z",
+      "event_local_date": "2026-03-07",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        309,
+        648
+      ],
+      "source_bytes": 2667426,
+      "source_key": "ABI-L2-LSTC/2026/066/16/OR_ABI-L2-LSTC-M6_G19_s20260661601174_e20260661603547_c20260661607006.nc",
+      "source_sha256": "f686ad0e6fb2ac39d60965d8b55d9c100e3b423eb2c48f2cb5f8180059904fb0",
+      "station": "KPHX"
+    },
+    {
+      "DQF": 2,
+      "LST_raw": 37820,
+      "PQI": 15370,
+      "csv_pixel_xy": [
+        309,
+        648
+      ],
+      "decision_time_utc": "2026-03-07T15:15:00Z",
+      "event_local_date": "2026-03-07",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        309,
+        648
+      ],
+      "source_bytes": 2688124,
+      "source_key": "ABI-L2-LSTC/2026/066/15/OR_ABI-L2-LSTC-M6_G19_s20260661501174_e20260661503547_c20260661507150.nc",
+      "source_sha256": "1845609868e68b037e9c3576b4c149094cadf4bbfcdfb3f39d1a0a0319b300d8",
+      "station": "KPHX"
+    },
+    {
+      "DQF": 3,
+      "LST_raw": 65535,
+      "PQI": 3119,
+      "csv_pixel_xy": [
+        309,
+        648
+      ],
+      "decision_time_utc": "2026-03-07T12:00:00Z",
+      "event_local_date": "2026-03-07",
+      "frozen_DQF_and_range_predicate_matches": true,
+      "raw_values_match_coverage_csv": true,
+      "recomputed_pixel_xy": [
+        309,
+        648
+      ],
+      "source_bytes": 2643970,
+      "source_key": "ABI-L2-LSTC/2026/066/11/OR_ABI-L2-LSTC-M6_G19_s20260661101174_e20260661103547_c20260661106399.nc",
+      "source_sha256": "80b8c1575896f241f0b81795f19d81ef7adda59b14eeec714f987b5aa483a0ec",
+      "station": "KPHX"
+    }
+  ],
+  "representative_source_bytes_rehashed": 24041744,
+  "representative_source_objects_rehashed": 9,
+  "source_experiment_id": "goes19_east_lstc_coverage_v1",
+  "station_config_sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c",
+  "stations": {
+    "KDEN": {
+      "coverage_csv_DQF_0_rows": 0,
+      "coverage_csv_DQF_histogram": {
+        "1": 2540,
+        "2": 711,
+        "3": 3147
+      },
+      "coverage_csv_feature_valid_rows": 0,
+      "fixed_rows": 6485,
+      "no_selected_scan_rows": 87,
+      "selected_scan_rows": 6398
+    },
+    "KLAX": {
+      "coverage_csv_DQF_0_rows": 0,
+      "coverage_csv_DQF_histogram": {
+        "1": 3128,
+        "2": 2009,
+        "3": 1574
+      },
+      "coverage_csv_feature_valid_rows": 0,
+      "fixed_rows": 6835,
+      "no_selected_scan_rows": 124,
+      "selected_scan_rows": 6711
+    },
+    "KPHX": {
+      "coverage_csv_DQF_0_rows": 0,
+      "coverage_csv_DQF_histogram": {
+        "1": 2830,
+        "2": 576,
+        "3": 832
+      },
+      "coverage_csv_feature_valid_rows": 0,
+      "fixed_rows": 4325,
+      "no_selected_scan_rows": 87,
+      "selected_scan_rows": 4238
+    }
+  },
+  "verdict": "NO_PIXEL_OR_DQF_PARSING_DEFECT_FOUND_IN_THE_CHECKED_EVIDENCE; the frozen DQF=0 gate correctly selects high-quality retrievals. The coverage CSV has zero DQF=0 pixels at the three stations."
+}

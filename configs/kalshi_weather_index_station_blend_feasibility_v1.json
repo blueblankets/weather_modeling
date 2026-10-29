@@ -1,0 +1,31 @@
+{
+  "experiment_id": "kalshi_weather_index_station_blend_feasibility_v1",
+  "source_base_url": "https://external-api.kalshi.com/trade-api/v2/live_data/weather",
+  "cities": [
+    "greater-boston",
+    "puget-sound",
+    "la-coastal"
+  ],
+  "capture_start_utc": "2026-10-29T05:00:00Z",
+  "capture_stop_utc": "2026-11-13T08:00:00Z",
+  "target_fixed_lst_event_dates": {
+    "first": "2026-10-30",
+    "last": "2026-11-12"
+  },
+  "poll_interval_seconds": 60,
+  "overlap_seconds": 300,
+  "calibration_interval_seconds": 86400,
+  "max_stored_bytes": 500000000,
+  "max_response_bytes": 25000000,
+  "request_timeout_seconds": 25,
+  "retry_attempts": 4,
+  "retry_backoff_seconds": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "detailed": true,
+  "concurrency": 1,
+  "request_rate": "At most three city GETs per one-minute cycle; calibration GETs once per city per 24 hours"
+}

@@ -1,0 +1,150 @@
+# Kalshi Weather Index Station Blend Feasibility
+
+Status: **STARTUP AUDIT PASSED — LONG CAPTURE NOT YET STARTED**
+
+Evidence cutoff: **2026-10-29 05:09:04 UTC**
+
+Branch: codex/kalshi-weather-index-feasibility-v1  
+Base: 392209f8e69b4a2e01093180af1d79dc76b13c3c  
+Board task: #19  
+Experiment ID: kalshi_weather_index_station_blend_feasibility_v1
+
+## Question and value path
+
+Could Kalshi's public minute-resolution Weather Index add timely spatial
+temperature information to daily-high probabilities beyond the frozen C1+B
+inputs? The plausible source mechanism is a five-station calibrated blend,
+with per-member readings and quality fields, plus a published calibration
+timeline. It is not a weather forecast, and it is also the input behind Kalshi
+hourly temperature markets. The index may mostly repackage observations already
+available in public METAR feeds.
+
+This is source feasibility only. No weather model, settlement labels, Kalshi
+prices, payouts, quote data, or trades were evaluated. There is no skill,
+market-edge, or execution conclusion.
+
+## Source and capture design
+
+The collector uses the public endpoints documented by Kalshi:
+
+- [Get Weather Index](https://docs.kalshi.com/api-reference/live-data/get-weather-index)
+- [Get Weather Index Calibrations](https://docs.kalshi.com/api-reference/live-data/get-weather-index-calibrations)
+
+It captures greater-boston, puget-sound, and la-coastal sequentially. The
+registered plan is one detailed request per city per minute, with a five-minute
+inclusive overlap, plus the full calibration timeline at launch and daily
+thereafter. The configured capture window is 2026-10-29 05:00 UTC through
+2026-11-13 08:00 UTC; target fixed-LST event dates are 2026-10-30 through
+2026-11-12.
+Concurrency is one, retries are bounded, and the aggregate raw-object cap is
+500,000,000 bytes.
+
+Before collection, the C: drive had 336,903,585,792 bytes free. A prior
+seven-day detailed Boston query returned 5,396,215 bytes. Scaling a
+five-minute response window across 15 days, three cities, and one-minute
+polling gives a rough upper estimate below 200 MB; the cap is 500 MB. That
+estimate is provisional and will be replaced with the measured run size.
+
+The collector stores exact response bytes by SHA-256 and records the URL,
+request parameters, local request-start and response-receipt times, HTTP
+metadata, parser summary, and status in an append-only ledger. The manifest
+binds the configuration and producer hashes. Writes are atomic, each existing
+object is reverified before reuse, torn final ledger lines are quarantined, and
+a cross-process lock prevents concurrent writers.
+
+## Live startup and restart evidence
+
+The bounded production-shaped capture at
+2026-10-29 05:03:14–05:09:02 UTC made twelve accepted requests: three city
+index reads and three calibration reads in cycle 1, then three city index
+reads in each of cycles 2 and 3. All twelve returned HTTP 200 and parsed.
+Restarting for cycle 2 reused the same three index body hashes; neither restart
+repeated daily calibration reads. The updated collector added a durable
+prepare/recovery record before each object write. Cycle 3 resumed from the
+earlier producer version and continued under the new producer hash. The store
+now has nine unique objects and 36,184 bytes. The independent integrity audit
+passed:
+
+- 12 accepted request events and 12 verified response references;
+- 9 unique objects, all size/hash checks passing;
+- manifest/config hash agreement;
+- no unreferenced object files;
+- 3 durable cycles with both producer hashes registered in the manifest;
+- the later process resumed from cycle 2, and the earlier restart test resumed
+  from cycle 1.
+
+The exact startup audit and nine content identities are in
+CAPTURE_INTEGRITY_STARTUP.json. The capture is durably paused after cycle 3;
+the long-running process has not yet been launched. Resume this same directory
+after the pre-run checkpoint is committed and pushed. The collection directory
+is ignored raw data at data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture/.
+
+## Calibration and station coverage
+
+Each city's fetched calibration history contains five equal-weight stations.
+Across all 29 records (10 Boston, 10 Puget Sound, 9 Los Angeles), every
+station weight was 0.20; offsets and configuration versions are preserved in
+the raw calibration objects and startup audit. The newest observed version was
+published 2026-10-26.
+
+The member IDs were compared with the frozen AWC station graph in commit
+ec4b6080db957f5ab07dca7f877e3f958eba5849 (graph SHA-256
+6453789bc0c06776e21e05cc638920b5690763b85675b9f70b9612e95e014686). For this
+coverage comparison, the Weather Index station IDs were normalized by removing
+their trailing 1M product suffix to match the graph's ICAO identifiers. This
+is a name-based crosswalk; the documentation does not define that suffix
+mapping, so treat overlap counts as inferred pending a station-ID contract.
+
+| City | Weather Index calibration members | Members also in AWC graph | Members outside AWC graph |
+|---|---|---|---|
+| Greater Boston | KBOS1M, KBED1M, KOWD1M, KORH1M, KTAN1M | KBOS, KBED (2/5) | KOWD, KORH, KTAN |
+| Puget Sound | KSEA1M, KBFI1M, KPAE1M, KOLM1M, KTIW1M | KSEA, KBFI, KTIW (3/5) | KPAE, KOLM |
+| LA Coastal | KLAX1M, KHHR1M, KLGB1M, KSMO1M, KSNA1M | KLAX, KHHR, KLGB, KSMO (4/5) | KSNA |
+
+This establishes some constituent coverage beyond the current AWC graph, not
+independent meteorological information or predictive value. The active AWC
+capture and its worktree were not modified.
+
+## Timing and response behavior
+
+The three-cycle live sample returned six Boston points, six Seattle points, and
+six Los Angeles points including overlap. Every returned point had raw status
+incomplete. None had a non-null index value, contributor count, or
+receipt_basis. Member rows carried station IDs, source, temperature, receipt
+time, and code; every observed code value was pending. The meaning of these
+status/code values remains unresolved, and the sample is too short to establish
+daytime behavior. Kalshi's documentation says failed-quorum minutes are omitted
+from the series, so the observed incomplete points require clarification rather
+than an inferred interpretation.
+
+In the sample, station received_at_ms was present on all 86 observed member rows,
+while obs_time_ms and primary_code were absent. The difference between member
+received_at_ms and the local full-response-receipt time ranged from about 26 to
+111 seconds. This is a source-clock comparison only: it does not prove the
+first time the index or underlying reading was publicly available. Local
+response-receipt times are preserved separately. The raw response also retains
+source-level point timestamps and all missing fields verbatim.
+
+## Verdict and next gate
+
+Public access, calibration retrieval, raw identity capture, and restart
+behavior passed. Constituent coverage suggests a plausible mechanism for
+additional spatial information, particularly in Boston and Seattle. However,
+the short nighttime sample had no non-null index values, only incomplete
+statuses, pending member codes, and no observation-time field. Source usability
+is therefore **inconclusive**; no model ablation is authorized by this result.
+
+Resume the bounded prospective capture and run integrity checks from the
+ledger. Reassess status/value availability during daytime windows. Compare
+station IDs and separate source-receipt/local-capture clocks against task #5
+only from committed, identity-bound evidence. Stop before modeling if usable
+index values and timestamp semantics remain unavailable. Any future model
+test requires its own frozen registration and settlement/source gate.
+
+## Reproduction
+
+- Collector: scripts/research/collect_kalshi_weather_index_station_blend_feasibility_v1.py
+- Integrity audit: scripts/research/audit_kalshi_weather_index_station_blend_capture_v1.py
+- Config SHA-256: a3f2aea6f6945834bf6cd58f53d687e902d49f97fa311feabbebbe31b02904cb
+- Producer SHA-256 versions: 06b6ccea1e25083c94ac00155706a4686e63f2a5addae840609f15767a39d54b, ca097e378785bf39f980946e5aab12b3f3b3ea985036ec10fe2474a3812e3bb2
+- Startup audit: reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_STARTUP.json

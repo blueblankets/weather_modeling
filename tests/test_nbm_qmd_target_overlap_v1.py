@@ -5,7 +5,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "research"))
-from audit_nbm_qmd_target_overlap_v1 import build_audit, interval_relationship, parse_utc  # noqa: E402
+from audit_nbm_qmd_target_overlap_v1 import (  # noqa: E402
+    build_audit,
+    interval_relationship,
+    parse_utc,
+)
 
 
 class NbmQmdTargetOverlapAuditTests(unittest.TestCase):
@@ -33,6 +37,24 @@ class NbmQmdTargetOverlapAuditTests(unittest.TestCase):
         self.assertFalse(result["market_data_or_quotes_read"])
         self.assertFalse(result["predictions_or_scores_produced"])
 
+    def test_pinned_message_pdt410_timing_header_only(self):
+        result = build_audit(ROOT)
+        header = result["qmd_message_identity"]["pdt410_metadata"]
+        self.assertEqual(header["product_definition_template_number"], 10)
+        self.assertEqual(header["percentile_value"], 50)
+        self.assertEqual(header["reference_time_utc"], "2026-10-28T12:00:00Z")
+        self.assertEqual(header["forecast_time_value"], 0)
+        self.assertEqual(header["interval_start_utc"], "2026-10-28T12:00:00Z")
+        self.assertEqual(header["interval_end_utc"], "2026-10-29T06:00:00Z")
+        self.assertEqual(header["number_of_time_ranges"], 1)
+        self.assertEqual(header["statistical_processing_code"], 2)
+        self.assertEqual(header["statistical_processing"], "maximum")
+        self.assertEqual(header["time_range_length"], 18)
+        self.assertEqual(header["time_increment"], 0)
+        self.assertTrue(header["continuous_or_near_continuous_statistic"])
+        self.assertFalse(header["section5_data_representation_read"])
+        self.assertFalse(header["section7_forecast_values_read"])
+
     def test_adjacent_half_open_intervals_do_not_overlap(self):
         start = datetime(2026, 10, 28, 5, tzinfo=timezone.utc)
         end = datetime(2026, 10, 29, 5, tzinfo=timezone.utc)
@@ -44,7 +66,6 @@ class NbmQmdTargetOverlapAuditTests(unittest.TestCase):
         self.assertEqual(parse_utc("2026-10-28T12:00:00Z").hour, 12)
         with self.assertRaises(ValueError):
             parse_utc("2026-10-28T12:00:00")
-
 
 if __name__ == "__main__":
     unittest.main()

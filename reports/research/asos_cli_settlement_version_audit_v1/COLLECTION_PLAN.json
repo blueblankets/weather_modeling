@@ -2,6 +2,12 @@
   "schema_version": 1,
   "experiment_id": "asos_cli_settlement_version_audit_v1",
   "frozen_at_utc": "2026-10-29T02:40:09Z",
+  "amendment": {
+    "revision": 1,
+    "amended_at_utc": "2026-10-29T02:48:00Z",
+    "document": "COLLECTION_PLAN_AMENDMENT_1.md",
+    "reason": "IEM chronology samples exposed distinct WMO climate-center identifiers for DSM products; the initial request reused CLI WFO centers and returned no DSM products at seven stations."
+  },
   "scope": "retrieve raw archived NWS CLI, DSM, and CF6 products that can be joined to the 1,152 preregistered station-date events; preserve all available versions and do not score weather models",
   "event_population_source": "configs/intraday_kalshi_settlement_rule_audit_v1.json",
   "event_population": {
@@ -31,14 +37,14 @@
     "unavailable_product_group": "record empty/absent; do not substitute another report type"
   },
   "station_map": {
-    "KATL": {"series": "KXHIGHTATL", "airport_code": "ATL", "wfo_center": "KFFC", "expected_location_tokens": ["ATLANTA"]},
-    "KAUS": {"series": "KXHIGHAUS", "airport_code": "AUS", "wfo_center": "KEWX", "expected_location_tokens": ["AUSTIN", "BERGSTROM"]},
-    "KBOS": {"series": "KXHIGHTBOS", "airport_code": "BOS", "wfo_center": "KBOX", "expected_location_tokens": ["BOSTON", "LOGAN"]},
-    "KDEN": {"series": "KXHIGHDEN", "airport_code": "DEN", "wfo_center": "KBOU", "expected_location_tokens": ["DENVER"]},
-    "KLAX": {"series": "KXHIGHLAX", "airport_code": "LAX", "wfo_center": "KLOX", "expected_location_tokens": ["LOS ANGELES", "AIRPORT"]},
-    "KMSY": {"series": "KXHIGHTNOLA", "airport_code": "MSY", "wfo_center": "KLIX", "expected_location_tokens": ["NEW ORLEANS"]},
-    "KPHX": {"series": "KXHIGHTPHX", "airport_code": "PHX", "wfo_center": "KPSR", "expected_location_tokens": ["PHOENIX"]},
-    "KSEA": {"series": "KXHIGHTSEA", "airport_code": "SEA", "wfo_center": "KSEW", "expected_location_tokens": ["SEATTLE", "TACOMA"]}
+    "KATL": {"series": "KXHIGHTATL", "airport_code": "ATL", "wfo_center": "KFFC", "dsm_center": "KZTL", "expected_location_tokens": ["ATLANTA"]},
+    "KAUS": {"series": "KXHIGHAUS", "airport_code": "AUS", "wfo_center": "KEWX", "dsm_center": "KZHU", "expected_location_tokens": ["AUSTIN", "BERGSTROM"]},
+    "KBOS": {"series": "KXHIGHTBOS", "airport_code": "BOS", "wfo_center": "KBOX", "dsm_center": "KZBW", "expected_location_tokens": ["BOSTON", "LOGAN"]},
+    "KDEN": {"series": "KXHIGHDEN", "airport_code": "DEN", "wfo_center": "KBOU", "dsm_center": "KZDV", "expected_location_tokens": ["DENVER"]},
+    "KLAX": {"series": "KXHIGHLAX", "airport_code": "LAX", "wfo_center": "KLOX", "dsm_center": "KZLA", "expected_location_tokens": ["LOS ANGELES", "AIRPORT"]},
+    "KMSY": {"series": "KXHIGHTNOLA", "airport_code": "MSY", "wfo_center": "KLIX", "dsm_center": "KZHU", "expected_location_tokens": ["NEW ORLEANS"]},
+    "KPHX": {"series": "KXHIGHTPHX", "airport_code": "PHX", "wfo_center": "KPSR", "dsm_center": "KZAB", "expected_location_tokens": ["PHOENIX"]},
+    "KSEA": {"series": "KXHIGHTSEA", "airport_code": "SEA", "wfo_center": "KSEW", "dsm_center": "KZSE", "expected_location_tokens": ["SEATTLE", "TACOMA"]}
   },
   "storage": {
     "path_from_repository_root": "../../data/external/asos_cli_settlement_version_audit_v1",
@@ -54,6 +60,7 @@
     "daily_high_source": "CLI TEMPERATURE (F), YESTERDAY, MAXIMUM row",
     "event_date_source": "CLI CLIMATE SUMMARY FOR date in product body",
     "record_unknown_issue_month_or_year_as_unresolved": true,
-    "do_not_infer_kalshi_receipt_or_adjudication_from_product_issue_time": true
+    "do_not_infer_kalshi_receipt_or_adjudication_from_product_issue_time": true,
+    "dsm_center_source": "product centers decoded from IEM cli_audit high.events DSM product links; see COLLECTION_PLAN_AMENDMENT_1.md"
   }
 }

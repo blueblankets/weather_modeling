@@ -116,7 +116,14 @@ def archive_url(
     return endpoint + "?" + query
 
 
-def parse_member(info: zipfile.ZipInfo, raw: bytes, station: str, group: str) -> dict[str, Any]:
+def parse_member(
+    info: zipfile.ZipInfo,
+    raw: bytes,
+    station: str,
+    group: str,
+    request_center: str,
+    requested_pil: str,
+) -> dict[str, Any]:
     text = raw.decode("latin-1", errors="replace")
     head = raw[:1500]
     wmo_match = WMO_RE.search(head)
@@ -144,6 +151,8 @@ def parse_member(info: zipfile.ZipInfo, raw: bytes, station: str, group: str) ->
             identity_method = "reconstructed_archive_timestamp_plus_WMO_and_correction"
         else:
             identity_method = "reconstructed_archive_timestamp_plus_WMO"
+    elif archive_stamp and group == "DSM":
+        identity_method = "archive_timestamp_request_center_PIL_and_member_hash_no_WMO_header"
 
     event_date = None
     summary_match = SUMMARY_DATE_RE.search(text)
@@ -156,6 +165,25 @@ def parse_member(info: zipfile.ZipInfo, raw: bytes, station: str, group: str) ->
                 ).date().isoformat()
             except ValueError:
                 event_date = None
+    dsm_station_code = None
+    if event_date is None and group == "DSM":
+        dsm_date_match = re.search(
+            r"(?m)^\s*([A-Z0-9]{4})\s+DS(?:\s+\d{4})?\s+(\d{2})/(\d{2})\b",
+            text,
+        )
+        if dsm_date_match and archive_stamp:
+            dsm_station_code = dsm_date_match.group(1)
+            report_day, report_month = map(int, dsm_date_match.groups()[1:])
+            archive_year = int(archive_stamp[:4])
+            candidates = []
+            for year in (archive_year - 1, archive_year, archive_year + 1):
+                try:
+                    candidates.append(datetime(year, report_month, report_day).date())
+                except ValueError:
+                    continue
+            if candidates:
+                issue_day = datetime.strptime(archive_stamp, "%Y%m%d%H%M").date()
+                event_date = min(candidates, key=lambda candidate: abs((candidate - issue_day).days)).isoformat()
 
     daily_high_f: int | None = None
     maximum_time: str | None = None
@@ -200,13 +228,21 @@ def parse_member(info: zipfile.ZipInfo, raw: bytes, station: str, group: str) ->
             pass
 
     expected_group = group
+    member_hash = sha256(raw)
+    source_member_key = "|".join(
+        [archive_stamp or "", request_center, requested_pil, member_hash]
+    )
     return {
         "station": station,
         "requested_group": expected_group,
+        "request_center": request_center,
+        "archive_query_pil": requested_pil,
+        "dsm_station_code": dsm_station_code,
         "archive_member_name": info.filename,
         "archive_filename_timestamp": archive_stamp,
         "archive_member_bytes": len(raw),
-        "raw_member_sha256": sha256(raw),
+        "raw_member_sha256": member_hash,
+        "source_member_key": source_member_key,
         "wmo_header": wmo_header,
         "wmo_product_code": wmo_code,
         "wmo_center": wmo_center,
@@ -380,6 +416,15 @@ def collect(args: argparse.Namespace) -> int:
                 if group not in PRODUCT_PREFIXES:
                     raise ValueError(f"unsupported product group {group!r}")
                 pil = group + mapping["airport_code"]
+                center = mapping["dsm_center"] if group == "DSM" else mapping["wfo_center"]
+                url = archive_url(
+                    source["endpoint"],
+                    pil,
+                    center,
+                    start,
+                    end,
+                    int(source["limit"]),
+                )
                 key = (station, group)
                 target_dir = root / station / group
                 target = target_dir / f"{station}_{group}_{start[:10]}_{end[:10]}.zip"
@@ -393,24 +438,26 @@ def collect(args: argparse.Namespace) -> int:
                     ),
                     None,
                 )
-                if prior and archive_record_valid(target, prior):
+                if (
+                    prior
+                    and prior.get("request_url") == url
+                    and archive_record_valid(target, prior)
+                ):
                     print(f"SKIP verified {station} {group} {prior['archive_bytes']} bytes")
                     continue
 
                 if target.exists():
+                    if prior and prior.get("request_url") != url:
+                        suffix = "superseded"
+                    elif prior:
+                        suffix = "invalid"
+                    else:
+                        suffix = "orphan"
                     quarantine = target.with_name(
-                        target.name + f".invalid.{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+                        target.name + f".{suffix}.{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
                     )
                     os.replace(target, quarantine)
 
-                url = archive_url(
-                    source["endpoint"],
-                    pil,
-                    mapping["wfo_center"],
-                    start,
-                    end,
-                    int(source["limit"]),
-                )
                 interval = float(source["minimum_seconds_between_request_starts"])
                 wait = interval - (time.monotonic() - last_request_start)
                 if last_request_start and wait > 0:
@@ -436,6 +483,8 @@ def collect(args: argparse.Namespace) -> int:
                         item["raw"],
                         station,
                         group,
+                        center,
+                        pil,
                     )
                     for item in members
                 ]
@@ -446,7 +495,7 @@ def collect(args: argparse.Namespace) -> int:
                     "station": station,
                     "product_group": group,
                     "pil": pil,
-                    "wfo_center": mapping["wfo_center"],
+                    "request_center": center,
                     "start_utc": start,
                     "end_utc": end,
                     "request_url": url,

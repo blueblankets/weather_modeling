@@ -1,0 +1,167 @@
+from __future__ import annotations
+
+import importlib.util
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+MODULE_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "scripts"
+    / "research"
+    / "audit_rrfs_tmax_cycle_v1.py"
+)
+SPEC = importlib.util.spec_from_file_location("audit_rrfs_tmax_cycle_v1", MODULE_PATH)
+assert SPEC and SPEC.loader
+rrfs = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = rrfs
+SPEC.loader.exec_module(rrfs)
+
+CYCLE = datetime(2026, 10, 29, 0, tzinfo=timezone.utc)
+INDEX = "\n".join(
+    [
+        "1:0:d=2026102900:TMP:2 m above ground:1 hour fcst:",
+        "79:100:d=2026102900:TMAX:2 m above ground:0-1 hour max fcst:",
+        "80:200:d=2026102900:TMAX:2 m above ground:1-2 hour max fcst:",
+        "81:350:d=2026102900:RH:2 m above ground:1 hour fcst:",
+    ]
+)
+
+
+def valid_metadata() -> dict[str, Any]:
+    return {
+        "short_name": "tmax",
+        "type_of_level": "heightAboveGround",
+        "level": 2,
+        "units": "K",
+        "step_type": "max",
+        "start_step": 0,
+        "end_step": 1,
+        "step_range": "0-1",
+        "data_date": 20261029,
+        "data_time": 0,
+        "validity_date": 20261029,
+        "validity_time": 100,
+        "grid_type": "lambert",
+        "ni": 1799,
+        "nj": 1059,
+        "number_of_data_points": 1905141,
+        "statistical_processing": 2,
+    }
+
+
+def test_parse_cycle_requires_hour_aligned_utc() -> None:
+    assert rrfs.parse_cycle("2026-10-29T00:00:00Z") == CYCLE
+    with pytest.raises(rrfs.AuditError, match="UTC offset"):
+        rrfs.parse_cycle("2026-10-29T00:00:00")
+    with pytest.raises(rrfs.AuditError, match="aligned to the hour"):
+        rrfs.parse_cycle("2026-10-29T00:15:00Z")
+
+
+def test_source_urls_bind_cycle_feed_and_lead() -> None:
+    urls = rrfs.source_urls(CYCLE, 2, "para")
+    assert urls["nomads"].endswith(
+        "/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
+    )
+    assert urls["s3"].endswith(
+        "/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
+    )
+    with pytest.raises(rrfs.AuditError, match="lead hour"):
+        rrfs.source_urls(CYCLE, 19, "para")
+    with pytest.raises(rrfs.AuditError, match="only the pre-implementation para"):
+        rrfs.source_urls(CYCLE, 1, "prod")
+
+
+def test_select_exact_hourly_tmax_record_and_next_offset() -> None:
+    first = rrfs.parse_tmax_index_record(INDEX, CYCLE, 1)
+    second = rrfs.parse_tmax_index_record(INDEX, CYCLE, 2)
+    assert (first.start, first.end, first.byte_count) == (100, 199, 100)
+    assert (second.start, second.end, second.byte_count) == (200, 349, 150)
+    assert "0-1 hour max fcst" in first.line
+    assert "1-2 hour max fcst" in second.line
+
+
+def test_index_selection_fails_closed_on_duplicate_or_wrong_cycle() -> None:
+    duplicate = INDEX + "\n82:400:d=2026102900:TMAX:2 m above ground:0-1 hour max fcst:"
+    with pytest.raises(rrfs.AuditError, match="exactly one"):
+        rrfs.parse_tmax_index_record(duplicate, CYCLE, 1)
+    with pytest.raises(rrfs.AuditError, match="exactly one"):
+        rrfs.parse_tmax_index_record(INDEX, datetime(2026, 10, 29, 6, tzinfo=timezone.utc), 1)
+
+
+def test_range_guard_requires_partial_response_exact_range_and_length() -> None:
+    record = rrfs.IndexRecord("TMAX", 100, 109, 1)
+    assert rrfs.validate_range_response(
+        status=206,
+        content_range="bytes 100-109/1000",
+        payload=b"0123456789",
+        record=record,
+    ) == 1000
+    with pytest.raises(rrfs.AuditError, match="expected 206"):
+        rrfs.validate_range_response(
+            status=200,
+            content_range="",
+            payload=b"full object",
+            record=record,
+        )
+    with pytest.raises(rrfs.AuditError, match="does not match indexed range"):
+        rrfs.validate_range_response(
+            status=206,
+            content_range="bytes 99-108/1000",
+            payload=b"0123456789",
+            record=record,
+        )
+    with pytest.raises(rrfs.AuditError, match="payload length"):
+        rrfs.validate_range_response(
+            status=206,
+            content_range="bytes 100-109/1000",
+            payload=b"short",
+            record=record,
+        )
+
+
+def test_ignored_range_response_is_rejected_after_bounded_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    class FakeResponse:
+        status = 200
+        headers: dict[str, str] = {}
+
+        def __init__(self) -> None:
+            self.read_sizes: list[int] = []
+
+        def __enter__(self) -> FakeResponse:
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            return None
+
+        def geturl(self) -> str:
+            return "https://example.invalid/large.grib2"
+
+        def read(self, size: int) -> bytes:
+            self.read_sizes.append(size)
+            return b"x" * size
+
+    response = FakeResponse()
+    monkeypatch.setattr(rrfs, "urlopen", lambda *_args, **_kwargs: response)
+    with pytest.raises(rrfs.AuditError, match="expected 206"):
+        rrfs._request_bytes(
+            "https://example.invalid/large.grib2",
+            expected_status=206,
+            byte_range=(100, 109),
+            max_bytes=10,
+            throttle_seconds=0,
+            retries=0,
+        )
+    assert response.read_sizes == [1024]
+
+
+def test_message_identity_and_kelvin_conversion() -> None:
+    rrfs.validate_message_metadata(valid_metadata(), CYCLE, 1)
+    wrong_period = valid_metadata()
+    wrong_period["start_step"] = 1
+    with pytest.raises(rrfs.AuditError, match="identity mismatch"):
+        rrfs.validate_message_metadata(wrong_period, CYCLE, 1)
+    assert rrfs.kelvin_to_fahrenheit(273.15) == 32.0

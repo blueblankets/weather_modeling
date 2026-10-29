@@ -115,24 +115,36 @@ A metadata-only screen fetched the 00Z cycle's indexes for native `TMAX:2 m`
 fields at leads f01–f18. All 18 returned HTTP 200 and contained the expected
 consecutive one-hour maximum periods, from 0–1 through 17–18 hours. Their
 indexed ranges total 30,229,642 bytes (28.83 MiB), with a median of 1,677,730.5
-bytes (min 1,659,906; max 1,694,165). Only the f01 TMAX payload was fetched;
-the other 17 records are metadata-only. This sizes one completed
-pre-implementation parallel-feed cycle and does not estimate an event-driven
+bytes (min 1,659,906; max 1,694,165). The initial f01 smoke fetched one payload;
+the later full-cycle audit below fetched and decoded all 18. This sizes one
+pre-implementation parallel-feed cycle and does not estimate a full event-driven
 collector or the future production feed. Per-index identities and byte ranges
 are in `TMAX_INDEX_COVERAGE.json`.
 
-The 00Z/f01 TMAX field was fetched from NOMADS and public S3 using the indexed
-range; both returned 1,675,281 identical bytes (SHA-256
-`5d1660bd00434095251c18d67ee6cbe81df4f3ed808865222f1d791cfa772e5e`). As with
-the earlier TMP sample, this establishes parity for one field message only.
-The raw TMAX samples remain ignored under
-`data/external/rrfs_operational_temperature_feasibility_v1/raw/`.
+The full-cycle audit fetched every exact indexed TMAX range from both NOMADS and
+public S3. Each endpoint returned 18 HTTP 206 payloads totaling 30,229,642 bytes;
+all 18 cross-endpoint SHA-256 pairs matched, for 60,459,284 payload bytes total.
+The unique messages decoded as consecutive one-hour maximum periods (0–1 through
+17–18), valid at 01Z–18Z. For every lead, ecCodes verified the 2-m maximum-field
+identity, 1,799 × 1,059 grid, 1,905,141 finite values, and all eight frozen C1+B
+grid-map points. The manifest is
+`TMAX_CYCLE_AUDIT_20261029T00Z_para.json` (SHA-256
+`e34af4dd9b2e541b9418c9751eeed8c6cd04a7ab064d78f174da3d05db38fe65`). It records
+per-request times, index and range headers, hashes, decoded windows, and station
+values. Raw messages are ignored under
+`data/external/rrfs_operational_temperature_feasibility_v1/raw/tmax_cycle_20261029T00Z_para/`.
+The reusable range-safe audit is `scripts/research/audit_rrfs_tmax_cycle_v1.py`
+(SHA-256 `6e059d114e8dfdabc79502a9ce9e1d437ef5dbfb68b80fe90018d764cb4f0451`);
+its seven focused tests pass. This is one-cycle source validation only: it does not establish historical
+first-public availability or live `/prod/` behavior. No outcomes, labels, market
+prices, prediction scores, or skill analysis are included.
 
 `SOURCE_SMOKE.json` and `S3_MIRROR_PARITY.json` record the original TMP request
-and mirror check. `TMAX_FIELD_SMOKE.json` records the 00Z TMAX payload parity;
-`TMAX_INDEX_COVERAGE.json` records the 18-window metadata screen. The decode
-audits bind the TMP and TMAX messages to the frozen eight-station C1+B input
-schema and existing HRRR grid map.
+and mirror check. `TMAX_FIELD_SMOKE.json` records the first TMAX payload smoke;
+`TMAX_INDEX_COVERAGE.json` records the metadata screen; the new full-cycle
+manifest binds every decoded TMAX lead to both endpoint payloads. The decode
+audits bind these messages to the frozen eight-station C1+B schema and existing
+HRRR grid map.
 
 ## Decode and station-grid check
 

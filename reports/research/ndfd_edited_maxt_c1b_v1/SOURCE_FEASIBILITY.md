@@ -232,6 +232,21 @@ receipt clock. The inspected response did not expose immutable version IDs or
 a revision sequence; a future outcome capture would need its own receipt and
 revision log. The public portal/API read required no account.
 
+### Related TWC API windows do not bind event settlement
+
+Checked 2026-10-29 against the official TWC API documentation.
+
+The public [TWC Daily Forecast API documentation](https://developer.weather.com/docs/openapi/daily-forecast-3-0-0)
+defines its daytime `temperatureMax` as 07:00–19:00 local (12 hours) and its
+separate `calendarDayTemperatureMax` as midnight-to-midnight (24 hours). The
+public [TWC Current & Historical API documentation](https://developer.weather.com/docs/current-historical)
+defines its CoD-generated Historical Conditions Daily Summary as 07:00–07:00
+local. These are distinct forecast/history products; neither page documents
+the event-specific `weather.com/kalshi` climate-report endpoint or proves
+which window, operator, or revision supplied a Kalshi payout. Do not use either
+API product as a substitute settlement label. The event-specific TWC method,
+location, and revision path remain open.
+
 ## Decision
 
 Proceed with **source-only prospective capture** for the frozen C1+B station

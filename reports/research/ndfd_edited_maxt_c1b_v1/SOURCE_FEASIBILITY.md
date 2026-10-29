@@ -33,6 +33,7 @@ often as every half hour. An NCEI archive record independently identifies a
 - [NCEI NDFD source and archive description](https://www.ncei.noaa.gov/products/weather-climate-models/national-digital-forecast-database)
 - [NOAA NDFD AWS Open Data Registry](https://registry.opendata.aws/noaa-ndfd/)
 - [NWS NDFD product valid-time metadata](https://www.weather.gov/gis/NDFD_metadata.html)
+- [NWS Instruction 10-201, National Digital Forecast Database specifications](https://www.weather.gov/media/directives/010_pdfs/pd01002001curr.pdf)
 - [NCEP GRIB2 Product Definition Template 4.8](https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/grib2_temp4-8.shtml)
 - [NCEI example archive record for YGUZ98_KWBN](https://www.ncei.noaa.gov/thredds/catalog/model-ndfd-file_kwbn-old/201812/20181230/catalog.html?dataset=NDFD_kwbn-old%2F201812%2F20181230%2FYGUZ98_KWBN_201812301117)
 - [Sample public S3 object](https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/wmo/maxt/2026/10/28/YGUZ98_KWBN_202610282346)
@@ -62,6 +63,13 @@ One `YGUZ98_KWBN_202610282346` object was retrieved as a feasibility sample:
 The source key and WMO issue time identify a forecast revision, not its first
 availability. The sample was fetched after its archival timestamp. It is not
 point-in-time evidence for any past decision.
+
+The current NWS Instruction 10-201 defines CONUS daytime MaxT as the maximum
+temperature for 07:00–19:00 Local Standard Time and states that MaxT grids are
+valid over 12- or 13-hour periods. The sampled GRIB bands are 12 hours and their
+station-local endpoints match the daytime interval for the target stations.
+This confirms that the sampled value is a daytime component of the fixed-LST
+settlement day, not a 24-hour settlement maximum or a hard lower bound.
 
 The sample's GRIB fields use statistical-processing template 4.8. NCEP's GRIB
 definition says the reference time plus forecast time marks the beginning of the
@@ -330,3 +338,12 @@ SHA-256 is
 The source-content comparison found no parsed-value changes in this new issue
 relative to the preceding 05:06Z issue. PID 5548 remained live. These are
 capture-integrity and source-content observations only.
+
+At `2026-10-29T06:08:33.402Z`, the next listing returned HTTP 200 with the
+same 12 product keys and no new object. The full reparse audit passed for the
+same 12 verified objects / 37,576,751 bytes, 47 ledger entries, zero missed
+keys, and zero finalized UTC dates; ledger tail SHA-256 is
+`1c440c56a7af4671f36abeb3488a0e42bf83f9f7f01a5cf2bf9c8778c27ec1b0`. A
+manual attempt to resume the scheduled run was rejected by its lock as already
+running under PID 5548. This checkpoint adds no new source values and no
+forecast or market evaluation.

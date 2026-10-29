@@ -431,30 +431,15 @@ def _windows_pid_exists(pid: int) -> bool | None:
         kernel32.CloseHandle(snapshot)
 
 
-def _windows_process_status(pid: int) -> tuple[bool, str | None]:
-    """Return liveness and start identity, resolving stale process-table snapshots."""
-    exists = _windows_pid_exists(pid)
-    process_alive, token, error = _windows_process_info(pid)
-
-    # A process can exit between the process-table snapshot and OpenProcess, or
-    # a PID can be reused in that interval. Access denied alone must not revive a
-    # PID the process table says is absent; confirm that ambiguous case once.
-    if exists is False:
-        if process_alive:
-            exists = True
-        elif error == 5:
-            confirmed = _windows_pid_exists(pid)
-            exists = confirmed
-
-    if exists is None:
-        return process_alive or error == 5, token
-    return exists, token
-
-
 def _pid_alive(pid: int) -> bool:
     if os.name == "nt":
-        alive, _token = _windows_process_status(pid)
-        return alive
+        exists = _windows_pid_exists(pid)
+        alive, _token, error = _windows_process_info(pid)
+        if error == 5:
+            return True
+        if exists is not None:
+            return exists
+        return alive or error == 5  # Access denied means the process exists but cannot be queried.
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -482,7 +467,12 @@ class ProcessLock:
             except (OSError, ValueError, KeyError, json.JSONDecodeError):
                 raise RuntimeError(f"collector lock is unreadable; preserve and inspect {self.path}") from None
             if os.name == "nt":
-                alive, live_token = _windows_process_status(pid)
+                process_exists = _windows_pid_exists(pid)
+                process_alive, live_token, error = _windows_process_info(pid)
+                if process_exists is None:
+                    alive = process_alive or error == 5
+                else:
+                    alive = process_exists or error == 5
                 expected_token = existing.get("process_start_token")
                 if alive and expected_token and live_token and expected_token != live_token:
                     alive = False

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-10-28",
+  "method": "Bind each archived CCA body by product ID and raw-member SHA-256, then take the UTC issue date/time from its WMO transmission header. Preserve any disagreement with the body-local issuance line.",
+  "records": [
+    {
+      "evidence_id": "NWS-KAUS-2026-05-22-CCA",
+      "station": "KAUS",
+      "event_date": "2026-05-22",
+      "product_id": "202605230132-KEWX-CDUS44-CLIAUS-CCA",
+      "raw_member_sha256": "c6d4a4de1a30fc2c9729ae5d8a425318666ebc92f6411af71278f3a3ed713d14",
+      "wmo_header": "CDUS44 KEWX 230132 CCA",
+      "wmo_transmission_ddhhmm_utc": "230132",
+      "issue_timestamp_utc": "2026-05-23T01:32:00Z",
+      "body_issuance_local": "8:32 PM CDT Fri May 22 2026",
+      "body_issuance_timestamp_utc": "2026-05-23T01:32:00Z",
+      "source_url": "https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=AUS&product=CLI&site=OAX&version=2",
+      "source_type": "NWS product page displaying the archived raw CLI bulletin",
+      "settlement_ts": "2026-05-23T12:02:31.613292Z"
+    },
+    {
+      "evidence_id": "NWS-KMSY-2026-05-19-CCA",
+      "station": "KMSY",
+      "event_date": "2026-05-19",
+      "product_id": "202605200733-KLIX-CDUS44-CLIMSY-CCA",
+      "raw_member_sha256": "7730cae1e97d6beadd5100db29c84d99c9211709e340ddb3ce5382bea2bab94a",
+      "wmo_header": "CDUS44 KLIX 200738 CCA",
+      "wmo_transmission_ddhhmm_utc": "200738",
+      "issue_timestamp_utc": "2026-05-20T07:38:00Z",
+      "body_issuance_local": "2:33 AM CDT Wed May 20 2026",
+      "body_issuance_timestamp_utc": "2026-05-20T07:33:00Z",
+      "source_url": "https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=MSY&product=CLI&site=CHS&version=7",
+      "source_type": "NWS product page displaying the archived raw CLI bulletin",
+      "timestamp_note": "The WMO header is five minutes later than the body-local issuance line and IEM archive identifier. Use 07:38Z as the bulletin transmission time; both timestamps are well before the recorded payout settlement.",
+      "settlement_ts": "2026-05-21T19:31:05.096323Z"
+    },
+    {
+      "evidence_id": "NWS-KSEA-2026-04-02-CCA",
+      "station": "KSEA",
+      "event_date": "2026-04-02",
+      "product_id": "202604031626-KSEW-CDUS46-CLISEA-CCA",
+      "raw_member_sha256": "00ebb2ed24a76263e59bb805c8a78a971365a02460e86c5f3febe6b854370c78",
+      "wmo_header": "CDUS46 KSEW 031626 CCA",
+      "wmo_transmission_ddhhmm_utc": "031626",
+      "issue_timestamp_utc": "2026-04-03T16:26:00Z",
+      "body_issuance_local": "9:26 AM PDT Fri Apr 3 2026",
+      "body_issuance_timestamp_utc": "2026-04-03T16:26:00Z",
+      "source_url": "https://mesonet.agron.iastate.edu/wx/afos/p.php?bbb=CCA&e=202604031626&pil=CLISEA",
+      "source_type": "IEM archived raw NWS CLI bulletin; WMO header and product-local issuance line agree",
+      "settlement_ts": "2026-04-03T11:32:23.44122Z"
+    }
+  ]
+}

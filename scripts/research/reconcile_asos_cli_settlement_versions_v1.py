@@ -27,6 +27,13 @@ DEFAULT_PLAN = (
     / "COLLECTION_PLAN.json"
 )
 DEFAULT_AUDIT_CONFIG = REPO_ROOT / "configs" / "intraday_kalshi_settlement_rule_audit_v1.json"
+DEFAULT_CORRECTION_TIME_EVIDENCE = (
+    REPO_ROOT
+    / "reports"
+    / "research"
+    / "asos_cli_settlement_version_audit_v1"
+    / "CORRECTION_ISSUANCE_EVIDENCE.json"
+)
 EVENT_SUFFIX = re.compile(r"-(\d{2}[A-Z]{3}\d{2})$")
 CLI_CODE_RE = re.compile(r"\bCLI[A-Z]{3}\b")
 
@@ -204,12 +211,41 @@ def load_chronology(archive_root: Path, plan_sha: str) -> dict[tuple[str, str], 
     return result
 
 
+def load_correction_time_evidence(
+    path: Path,
+) -> tuple[dict[tuple[str, str], dict[str, Any]], dict[str, Any]]:
+    raw = path.read_bytes()
+    data = json.loads(raw)
+    records = data.get("records", [])
+    result: dict[tuple[str, str], dict[str, Any]] = {}
+    for record in records:
+        key = (record["product_id"], record["raw_member_sha256"])
+        if key in result:
+            raise ValueError(f"duplicate correction-time evidence key: {key[0]}")
+        if not record.get("source_url") or not record.get("wmo_header"):
+            raise ValueError(f"correction-time evidence lacks source/header: {key[0]}")
+        issue = parse_iso_utc(record.get("issue_timestamp_utc"))
+        if issue is None:
+            raise ValueError(f"correction-time evidence lacks exact timestamp: {key[0]}")
+        if issue.strftime("%d%H%M") != record.get("wmo_transmission_ddhhmm_utc"):
+            raise ValueError(f"correction-time evidence timestamp/header mismatch: {key[0]}")
+        result[key] = record
+    metadata = {
+        "path": str(path),
+        "sha256": digest_bytes(raw),
+        "record_count": len(records),
+        "source_urls": sorted({record["source_url"] for record in records}),
+    }
+    return result, metadata
+
+
 def read_archive_products(
     plan: dict[str, Any],
     plan_sha: str,
     audit_config: dict[str, Any],
     events: dict[tuple[str, str], dict[str, Any]],
     archive_root: Path,
+    correction_time_evidence: dict[tuple[str, str], dict[str, Any]],
 ) -> tuple[dict[tuple[str, str], list[dict[str, Any]]], dict[str, Any]]:
     manifest_path = archive_root / plan["storage"]["manifest"]
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -225,6 +261,7 @@ def read_archive_products(
     malformed_products = []
     cli_wmo_timestamp_mismatches = 0
     cli_wmo_timestamp_anomalies = []
+    used_correction_time_evidence: set[tuple[str, str]] = set()
 
     for item in manifest.get("products", []):
         archive_range = tuple(item.get("archive_range", []))
@@ -336,6 +373,34 @@ def read_archive_products(
                         parsed["issue_timestamp_utc"] = exact_klax["issue_timestamp_utc"]
                         parsed["issue_timestamp_exact"] = True
                         parsed["issue_timestamp_method"] = "preexisting_hash_bound_KLAX_revision_receipt"
+                    evidence_key = (
+                        parsed.get("product_id_candidate") or "",
+                        parsed.get("raw_member_sha256") or "",
+                    )
+                    correction_evidence = correction_time_evidence.get(evidence_key)
+                    if correction_evidence:
+                        if not parsed.get("correction_marker"):
+                            raise ValueError(
+                                f"correction-time evidence points to a non-CCA product: {evidence_key[0]}"
+                            )
+                        if (
+                            parsed.get("station") != correction_evidence["station"]
+                            or parsed.get("event_date") != correction_evidence["event_date"]
+                        ):
+                            raise ValueError(
+                                f"correction-time evidence station/date mismatch: {evidence_key[0]}"
+                            )
+                        if parsed.get("wmo_header") != correction_evidence["wmo_header"]:
+                            raise ValueError(f"correction-time evidence WMO header mismatch: {evidence_key[0]}")
+                        used_correction_time_evidence.add(evidence_key)
+                        parsed["issue_timestamp_utc"] = correction_evidence["issue_timestamp_utc"]
+                        parsed["issue_timestamp_exact"] = True
+                        parsed["issue_timestamp_method"] = "hash_bound_NWS_product_WMO_header"
+                        parsed["issue_time_evidence_source_url"] = correction_evidence["source_url"]
+                        parsed["issue_time_evidence_id"] = correction_evidence["evidence_id"]
+                        parsed["body_issuance_timestamp_utc"] = correction_evidence.get(
+                            "body_issuance_timestamp_utc"
+                        )
                     parsed["issue_time_resolution"] = (
                         "exact"
                         if parsed.get("issue_timestamp_exact")
@@ -349,6 +414,12 @@ def read_archive_products(
 
     if raw_member_keys != manifest_member_keys:
         raise ValueError("ZIP members do not exactly match the collection manifest hashes/identities")
+    unused_correction_evidence = set(correction_time_evidence) - used_correction_time_evidence
+    if unused_correction_evidence:
+        raise ValueError(
+            "correction-time evidence did not match an archived CCA member: "
+            + ", ".join(sorted(product_id for product_id, _ in unused_correction_evidence))
+        )
 
     for key, products in by_event.items():
         identities = [
@@ -471,6 +542,10 @@ def classify_event(
                 "same_key_value_changed": correction_value_changed,
                 "issue_timestamp_utc": product.get("issue_timestamp_utc"),
                 "issue_time_resolution": product.get("issue_time_resolution"),
+                "issue_timestamp_method": product.get("issue_timestamp_method"),
+                "issue_time_evidence_id": product.get("issue_time_evidence_id"),
+                "issue_time_evidence_source_url": product.get("issue_time_evidence_source_url"),
+                "body_issuance_timestamp_utc": product.get("body_issuance_timestamp_utc"),
                 "settlement_relation": relation,
             })
 
@@ -646,6 +721,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", default=str(DEFAULT_PLAN))
     parser.add_argument("--audit-config", default=str(DEFAULT_AUDIT_CONFIG))
+    parser.add_argument(
+        "--correction-time-evidence", default=str(DEFAULT_CORRECTION_TIME_EVIDENCE)
+    )
     parser.add_argument("--output-dir")
     args = parser.parse_args()
     plan_path = Path(args.plan).resolve()
@@ -653,6 +731,9 @@ def main() -> int:
     plan = json.loads(plan_raw)
     plan_sha = digest_bytes(plan_raw)
     audit_config = json.loads(Path(args.audit_config).read_text(encoding="utf-8"))
+    correction_time_evidence, correction_time_evidence_meta = (
+        load_correction_time_evidence(Path(args.correction_time_evidence).resolve())
+    )
     events, market_meta = read_jsonl_events(audit_config)
     archive_root = (
         Path(args.output_dir).resolve()
@@ -660,7 +741,7 @@ def main() -> int:
         else (REPO_ROOT / plan["storage"]["path_from_repository_root"]).resolve()
     )
     products, archive_meta = read_archive_products(
-        plan, plan_sha, audit_config, events, archive_root
+        plan, plan_sha, audit_config, events, archive_root, correction_time_evidence
     )
     chronology = load_chronology(archive_root, plan_sha)
     rows = []
@@ -774,6 +855,7 @@ def main() -> int:
         "plan_sha256": plan_sha,
         "market_evidence": market_meta,
         "archive_evidence": archive_meta,
+        "correction_issue_time_evidence": correction_time_evidence_meta,
         "chronology_events": len(chronology),
         "summary": outcomes,
         "by_station": by_station,
@@ -782,7 +864,7 @@ def main() -> int:
         "limitations": [
             "Kalshi settlement_ts is the recorded API field, not independently verified exchange adjudication or receipt telemetry.",
             "IEM cli_audit utc_valid is not treated as the transmission time of a later CCA correction.",
-            "Except for the previously hash-bound KLAX timeline, correction WMO headers do not establish the month/year; their order against settlement_ts remains unresolved.",
+            "Kalshi settlement_ts is not exchange-side receipt or adjudication telemetry; matching a public product transmission time does not prove which version Kalshi received or consulted.",
             "No exact-station NCEI certified climate rows were available in the frozen inputs; this audit does not substitute ACIS, DSM, or CF6 for them.",
             "The archive is an IEM copy and may be incomplete; no archive absence is evidence of Kalshi receipt or non-receipt.",
         ],

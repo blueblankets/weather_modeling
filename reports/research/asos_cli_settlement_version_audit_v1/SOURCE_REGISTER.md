@@ -13,6 +13,7 @@
 | S9 | IEM AFOS `retrieve.py` ZIP archive, with per-member raw bytes and hashes under the external collection directory | Bulk retrieval of target-station CLI histories and separate DSM/CF6 corroboration | ZIP names can repeat for revisions; bind members by content hash, WMO header, correction marker, and archive timestamp. Five non-correction CLI records have WMO/archive timestamp disagreement; inspect the source body and retain the flag. Archive completeness is not guaranteed. DSM centers were corrected under `COLLECTION_PLAN_AMENDMENT_1.md`. |
 | S10 | IEM, [NWS Text Archives](https://mesonet2.agron.iastate.edu/nws/text.php) and [CLI ZIP example](https://mesonet.agron.iastate.edu/wx/afos/p.php?e=200907230634&pil=CLIAMW) | Meaning of IEM product identifier timestamp and product timestamp in archive ZIP filenames | The IEM timestamp is UTC, but it remains an archive product identity and may disagree with a product's WMO header. Five frozen records were manually checked against the product-body local issuance line. |
 | S11 | IEM [`cli_audit.py` API](https://www.mesonet.agron.iastate.edu/json/cli_audit.py?help=), saved event-specific JSON snapshots in the external collection directory | Correction chronology discovery for KAUS 2026-05-22, KLAX 2026-01-04, KMSY 2026-05-19, and KSEA 2026-04-02 | Raw response SHA-256 values: KAUS `704a4e9357200827db4f8bb0162a61726c6d2b74e2a352fb6c28d9cd42e6c9ac`; KLAX `34317f88a6bb4cc863ddf7902c58de52cfdde03786284774ed9212bd6b033f67`; KMSY `79435c6cbc93171a2a32a0fec4f8e07dc05280c8d42ef46eb51f9b234c7d23bd`; KSEA `ece77dc4328f5343a5b4a197f128cc37279dfb7ea86651d3f289c1fe8a4e6772`. For CCA rows, `utc_valid` matched the base product's valid time and was not used as correction issue time. |
+| S12 | Hash-matched NWS public CLI product pages for [KAUS](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=AUS&product=CLI&site=OAX&version=2) and [KMSY](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=MSY&product=CLI&site=CHS&version=7), plus the IEM archived raw [KSEA CCA](https://mesonet.agron.iastate.edu/wx/afos/p.php?bbb=CCA&e=202604031626&pil=CLISEA) | Publicly establishes the WMO CCA transmission date/time for the three correction products whose chronology `utc_valid` contained only base-product time | Each bulletin is matched by product ID and raw member SHA-256 in `CORRECTION_ISSUANCE_EVIDENCE.json`. KMSY's WMO header is five minutes later than its body issuance line/archive ID; both precede settlement. Public availability does not prove Kalshi receipt or version selection. |
 
 ## Technical source findings already verified
 
@@ -41,9 +42,9 @@
   latest-at-settlement value.
 - The four saved `cli_audit.py` chronology snapshots do not establish the CCA
   transmission date. Their `utc_valid` field refers to the base product's
-  valid time in these cases. Exact issue time remains unresolved for KAUS,
-  KMSY, and KSEA; the KLAX correction uses the separate hash-bound receipt
-  timeline.
+  valid time in these cases. Follow-up hash-bound public product headers now
+  resolve the KAUS, KMSY, and KSEA issue times; the KLAX correction uses the
+  separate hash-bound receipt timeline. None establishes Kalshi receipt.
 - NCEI states that only PDF summaries of LCD data can be certified. No
   exact-station certified PDF was in the frozen inputs, so no machine-readable
   LCD download was represented as a certified record.

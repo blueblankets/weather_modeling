@@ -1,7 +1,7 @@
 # ASOS CLI Settlement-Version Audit v1
 
 - Experiment: `asos_cli_settlement_version_audit_v1`
-- Board task: #12 (preregistered owner: Researcher 2; researcher display name: Sirocco)
+- Board task: #12 (preregistered owner: Researcher 2)
 - Branch: `codex/asos-cli-version-audit-v1`
 - Scope: historical source/version reconciliation only; no weather-model score,
   market-edge estimate, trade simulation, or promotion claim
@@ -12,20 +12,21 @@
 Among 1,132 captured payouts, the first non-preliminary full-day CLI in the
 archive agrees with 1,131. The only mismatch is KMSY on 2026-05-19: the
 full-day CLI is 87°F and the captured payout is 88°F. A same-key CCA product
-also reports 88°F, but its absolute issue date is not established, so it cannot
-be placed before or after the captured settlement timestamp.
+reports 88°F. Its WMO transmission header places it before the recorded payout
+settlement, resolving the chronology question for this event.
 
-For 1,129 payout-bearing events, the latest eligible CLI could be ordered using
-an exact product timestamp and agrees with the payout in all 1,129. Three more
-events remain unresolved because the issue date of a CCA correction cannot be
-bound. The 1,129/1,129 result applies only to the timestamp-resolved subset; it
-does not close the full version pathway.
+After binding the three previously unresolved CCA headers to hash-matched NWS
+products, the latest eligible CLI can be ordered for all 1,132 payout-bearing
+events. It agrees with all 1,132 captured payouts. This remains a comparison
+against the recorded `settlement_ts` field and public archive products; it does
+not establish Kalshi's private receipt or the exact version consulted.
 
-Four CCA products occur in the event population. One exact, hash-bound KLAX
-correction was issued after the recorded settlement and changed 63°F to 62°F.
-The KMSY correction changed 87°F to 88°F but its order is unresolved. KAUS and
-KSEA also have unresolved correction order; KSEA's CCA remains 54°F. Do not
-replace the captured payout with a later archived value.
+Four CCA products occur in the event population: two were issued before or at
+the recorded settlement and two after it. The KLAX correction was issued after
+settlement and changed 63°F to 62°F. The KMSY correction changed 87°F to 88°F
+before settlement. The KAUS correction reports 88°F before settlement; the
+KSEA correction reports 54°F after settlement. Do not replace any captured
+payout with a later archived value.
 
 ## Frozen scope and inputs
 
@@ -52,13 +53,13 @@ archives remain outside Git.
 | Station | Events | Payouts | First full-day CLI matches | Latest exact-time matches | Latest time unresolved | Captured rule names CLI / says latest |
 |---|---:|---:|---:|---:|---:|---|
 | KATL | 147 | 147 | 147 | 147 | 0 | Yes / Yes |
-| KAUS | 91 | 91 | 91 | 90 | 1 | No / No |
+| KAUS | 91 | 91 | 91 | 91 | 0 | No / No |
 | KBOS | 146 | 146 | 146 | 146 | 0 | Yes / Yes |
 | KDEN | 181 | 171 | 171 | 171 | 0 | No / No |
 | KLAX | 181 | 171 | 171 | 171 | 0 | No / No |
-| KMSY | 91 | 91 | 90 | 90 | 1 | Yes / Yes |
+| KMSY | 91 | 91 | 90 | 91 | 0 | Yes / Yes |
 | KPHX | 147 | 147 | 147 | 147 | 0 | Yes / Yes |
-| KSEA | 168 | 168 | 168 | 167 | 1 | Yes / Yes |
+| KSEA | 168 | 168 | 168 | 168 | 0 | Yes / Yes |
 
 The 20 missing payouts are excluded only from agreement denominators, not from
 the event population. Captured rule text at KAUS, KDEN, and KLAX does not
@@ -73,13 +74,15 @@ received or consulted.
 |---|---|---:|
 | Preliminary CLI | 2026-05-19 21:50 | 88°F |
 | First full-day CLI, WMO `CDUS44 KLIX 200733` | 2026-05-20 07:33 | 87°F |
-| CCA, WMO `CDUS44 KLIX 200738 CCA` | Absolute date unresolved | 88°F |
+| CCA, WMO `CDUS44 KLIX 200738 CCA` | 2026-05-20 07:38 | 88°F |
 | Captured payout | Settlement field: 2026-05-21 19:31:05Z | 88°F |
 
-The CLI audit chronology exposes `utc_valid` as 2026-05-20 07:33Z for the CCA,
-the base product's valid time. It does not provide a correction transmission
-timestamp. Treating it as the correction issue time would manufacture an
-ordering result.
+The CCA was issued before the captured payout. Its WMO header gives 07:38Z;
+the body-local issuance line and IEM archive identifier give 07:33Z, a
+five-minute discrepancy. Both times precede the recorded settlement by more
+than a day, so the as-of classification is unchanged. The CLI audit chronology
+also exposes `utc_valid` as 07:33Z, which is the base product's valid time and
+is not used as the correction transmission time.
 
 ### KLAX 2026-01-04
 
@@ -90,6 +93,24 @@ to 2026-01-06 21:42Z, after that settlement field. This is direct evidence that
 a later revision can change the CLI value without changing the captured payout
 in this event. It does not show whether the market had additional private
 receipt or adjudication timing.
+
+### Three additional CCA transmission dates
+
+The archived CCA member hashes and product IDs were matched to public product
+pages. The NWS pages for KAUS and KMSY display the WMO header and local issuance
+line; the KSEA record is available in the IEM raw-product archive. The header
+dates resolve the three previously open chronology cases:
+
+| Station/event | CCA WMO header time (UTC) | Recorded settlement (UTC) | Order | CCA high |
+|---|---|---|---|---:|
+| KAUS, 2026-05-22 | 2026-05-23 01:32 | 2026-05-23 12:02:31 | Before | 88°F |
+| KMSY, 2026-05-19 | 2026-05-20 07:38 | 2026-05-21 19:31:05 | Before | 88°F |
+| KSEA, 2026-04-02 | 2026-04-03 16:26 | 2026-04-03 11:32:23 | After | 54°F |
+
+The product hashes, source URLs, body issuance timestamps, and the KMSY
+five-minute header/body discrepancy are recorded in
+`CORRECTION_ISSUANCE_EVIDENCE.json`. The resulting set of four CCA products has
+two pre-settlement and two post-settlement transmissions, with no unknown order.
 
 ## Product-time quality checks
 
@@ -120,11 +141,11 @@ hashes are in `RESULTS.json`.
 
 The IEM `cli_audit.py` chronology responses were saved and hash-bound for all
 four target CCA events. Their `utc_valid` fields match the underlying/base
-product time in these cases, not the CCA transmission time. The KLAX receipt
-timeline is the sole exact CCA issue-time evidence used here; the other three
-correction orders remain unresolved. NWS products and IEM archive timestamps
-are not proof of Kalshi receipt, exchange decision time, or the exact version
-consulted.
+product time in these cases, not the CCA transmission time. The CCA issue times
+are instead bound to hash-matched product headers, with the pre-existing KLAX
+receipt timeline retained for KLAX. NWS product timestamps and IEM archive
+records are not proof of Kalshi receipt, exchange decision time, or the exact
+version consulted.
 
 ## Certified climate data and source boundary
 
@@ -137,19 +158,23 @@ version available at market settlement.
 
 ## Conclusion and next evidence
 
-The captured payouts generally agree with available CLI values, but full
-station-level label provenance is not established. The KLAX case proves that
-an exact later correction can differ from the captured payout; KMSY shows that
-an unresolved correction can plausibly account for the only full-day mismatch.
-The rule gaps at KAUS, KDEN, and KLAX and unknown correction chronology at
-KAUS/KMSY/KSEA prevent promoting exact settlement labels across all stations.
+The captured payouts agree with the latest publicly archived CLI version
+ordered at or before the recorded settlement field for all payout-bearing rows.
+The first full-day CLI still differs from the KMSY payout by 1°F, and the
+hash-matched 88°F correction was issued before settlement. The later KLAX and
+KSEA corrections show why payout labels cannot be replaced with later archive
+values. Exact settlement-label promotion remains blocked because captured rules
+at KAUS, KDEN, and KLAX do not bind the exact CLI code/version, and no
+exchange-side receipt or adjudication telemetry is available. The distinct
+one-minute Page-2 versus five-minute CLI operator question also remains open.
 
 Keep this outcome as **PARTIAL / NO-GO**. Before using these labels for model
-confirmation, recover exchange-side version/receipt or adjudication evidence,
-close the three CCA transmission dates, and bind source/version rules for
-KAUS, KDEN, and KLAX. This exposed historical analysis does not demonstrate
-that any weather model beats Kalshi. Prospective evaluation still requires
-frozen forecasts and executable market prices on untouched dates.
+confirmation, recover exchange-side version/receipt or adjudication evidence
+and bind source/version rules for KAUS, KDEN, and KLAX. The public CCA
+transmission chronology is now resolved for all four correction products.
+This exposed historical analysis does not demonstrate that any weather model
+beats Kalshi. Prospective evaluation still requires frozen forecasts and
+executable market prices on untouched dates.
 
 ## Artifacts
 
@@ -159,6 +184,8 @@ frozen forecasts and executable market prices on untouched dates.
 - `EVENT_RECONCILIATION.csv` — all 1,152 event rows.
 - `RESULTS.json` — machine-readable summary, raw identities, corrections,
   source hashes, and archive QA.
+- `CORRECTION_ISSUANCE_EVIDENCE.json` — hash-bound public source evidence for
+  the three previously unresolved CCA transmission timestamps.
 - `COLLECTION_SMOKE.md` — source retrieval and restart smoke evidence.
 - Raw IEM ZIPs and chronology responses — external data path recorded in the
   collection manifest; not committed.

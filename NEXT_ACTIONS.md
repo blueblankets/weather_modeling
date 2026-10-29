@@ -50,11 +50,11 @@ in research reports and the archive.
    on exposed dates is not promotion evidence.
 
 5. **Close the ASOS settlement-source/version gate.**
-   The historical CLI audit is PARTIAL / NO-GO: three CCA correction orders are
-   unresolved, and captured rules do not explicitly bind a CLI code plus latest
-   revision instruction at KAUS, KDEN, and KLAX. Recover exchange-side receipt /
-   adjudication or equivalent source evidence, and bind those rules before
-   certifying exact settlement labels. Separately resolve the one-minute
+   The historical CLI audit is PARTIAL / NO-GO: public CCA transmission times
+   are resolved, but captured rules do not explicitly bind a CLI code plus
+   latest revision instruction at KAUS, KDEN, and KLAX. Recover exchange-side
+   receipt/adjudication or equivalent source evidence, and bind those rules
+   before certifying exact settlement labels. Separately resolve the one-minute
    Page-2 versus rolling five-minute climate-extremum operator before using any
    hard lower bound.
 

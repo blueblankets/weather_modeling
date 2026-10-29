@@ -73,12 +73,16 @@ yet.
   this formulation.
 - `codex/asos-cli-version-audit-v1`: historical CLI/payout version audit is
   **PARTIAL / NO-GO** for exact label promotion. Among 1,132 captured payouts,
-  1,129 latest-at-recorded-settlement comparisons are timestamp-resolved and
-  match; three CCA correction orders remain unresolved. One exact later KLAX
-  correction changes 63°F to 62°F after the recorded settlement field, while
-  the KMSY 87°F full-day CLI / 88°F payout discrepancy has an unresolved 88°F
-  CCA. Captured rules lack exact CLI/version binding at KAUS, KDEN, and KLAX.
-  This is exposed historical source evidence, not model or market-edge evidence.
+  the latest publicly archived CLI ordered against the recorded settlement
+  field matches all 1,132. The three formerly unresolved CCA transmission
+  dates are now resolved from hash-matched product headers. Across all four
+  CCA cases, two precede and two follow settlement. The KMSY 87°F full-day
+  CLI / 88°F payout discrepancy is
+  explained by an 88°F CCA issued before the recorded settlement; a later
+  KLAX CCA changed 63°F to 62°F after settlement. Captured rules lack exact
+  CLI/version binding at KAUS, KDEN, and KLAX, and exchange-side receipt or
+  adjudication telemetry is unavailable. This is exposed historical source
+  evidence, not model or market-edge evidence.
   See the branch report and machine-readable reconciliation.
 
 These conclusions are valid only for their frozen scopes. The cited branch
@@ -111,8 +115,9 @@ results remain separate from `main` as of this status date.
 - ACIS remains a useful weather proxy but is not universally identical to the
   exact contract settlement source/version.
 - Captured payouts and `settlement_ts` are historical API evidence, not
-  exchange-side adjudication/receipt telemetry. The CLI version audit does not
-  close station-specific source rules or all correction issue times.
+  exchange-side adjudication/receipt telemetry. The CLI version audit resolves
+  the public CCA transmission chronology but does not close station-specific
+  source rules or identify the exact version Kalshi received or consulted.
 - Existing intraday panels sample every 15 minutes. They do not yet materialize
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New

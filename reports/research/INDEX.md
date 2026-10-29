@@ -21,7 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
-| `asos_cli_settlement_version_audit_v1/` | 1,152 historical station-dates across eight stations; CLI archive versions versus 1,132 captured payouts | PARTIAL / NO-GO for exact label promotion: 1,129 latest-at-recorded-settlement matches among timestamp-resolved events; three CCA orders unresolved; rule/version binding gaps at KAUS, KDEN, and KLAX | branch `codex/asos-cli-version-audit-v1` |
+| `asos_cli_settlement_version_audit_v1/` | 1,152 historical station-dates across eight stations; CLI archive versions versus 1,132 captured payouts | PARTIAL / NO-GO for exact label promotion: all 1,132 latest-at-recorded-settlement comparisons match after binding all four CCA orders; exchange-side version and rule-binding gaps remain | branch `codex/asos-cli-version-audit-v1` |
 
 ## Index update rule
 

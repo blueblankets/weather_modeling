@@ -241,7 +241,10 @@ Snapshot SHA-256:
 Across 33 adjacent issue transitions, 712 comparable values were checked and
 10 changed (1.40%); they remain limited to the two previously identified
 transitions. The additional issue introduced no change in overlapping values.
-By band, 1/184, 3/264, and 6/264 comparable values changed. Its current-day
-KATL interval is seven hours, continuing the contraction as later same-day
-issues arrive. This is still source-content evidence only; the #12 settlement
+By band, 1/184, 3/264, and 6/264 comparable values changed. The latest
+current-day KATL interval is 12:00–19:00 LST (seven hours); its local receipt
+at 11:56:46 LST preceded the interval start by 3 minutes 14 seconds. The
+preceding issue's receipt arrived 21 minutes 45 seconds after its interval
+start. These captured cases show why availability and valid-time bounds must
+be kept separate. This remains source-content evidence only; the #12 settlement
 gate remains open and no scoring was performed.

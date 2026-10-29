@@ -57,6 +57,11 @@ in research reports and the archive.
 6. **Complete the selected additional-forecast tranche.**
    Preserve official source identities and gaps. Add new model families to the
    modeling table only after source and causal-availability gates pass.
+   RAP Grid-130 task #22 has passed its live source and full-cycle smoke and has
+   a bounded 75-day prospective capture plan. Verify the actual public feed
+   after the scheduled Nov 3 RRFS transition; keep model-value testing separate
+   until the event producer and station settlement gates pass and a new
+   experiment is registered.
 
 7. **Predeclare station-aware modeling.**
    Test partial pooling and station-by-source behavior without post-hoc feature

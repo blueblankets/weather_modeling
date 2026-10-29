@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source_catalog": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/asos-cli-version-audit-v1/configs/geographic_rich_native_transfer_v1.json",
+  "source_catalog_sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c",
+  "station_catalog_id": "rap_grid130_prospective_target_stations_v1",
+  "station_ids": [
+    "KATL",
+    "KAUS",
+    "KBOS",
+    "KDEN",
+    "KLAX",
+    "KMSY",
+    "KPHX",
+    "KSEA"
+  ],
+  "stations": {
+    "KATL": {
+      "lat": 33.6407,
+      "lon": -84.4277
+    },
+    "KAUS": {
+      "lat": 30.1831,
+      "lon": -97.68063
+    },
+    "KBOS": {
+      "lat": 42.3656,
+      "lon": -71.0096
+    },
+    "KDEN": {
+      "lat": 39.8561,
+      "lon": -104.6737
+    },
+    "KLAX": {
+      "lat": 33.9425,
+      "lon": -118.4081
+    },
+    "KMSY": {
+      "lat": 29.99739,
+      "lon": -90.27773
+    },
+    "KPHX": {
+      "lat": 33.4342,
+      "lon": -112.0116
+    },
+    "KSEA": {
+      "lat": 47.4502,
+      "lon": -122.3088
+    }
+  }
+}

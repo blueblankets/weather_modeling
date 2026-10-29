@@ -1,0 +1,80 @@
+{
+  "capture_scope": {
+    "cadence": "one UTC RAP cycle per hour",
+    "feature_candidate": "max of causally available RAP 2-m forecast temperatures within the remaining fixed-LST settlement window minus frozen C1 operator base",
+    "forecast_hours": "f00-f21 inclusive",
+    "labels_or_payouts_used": false,
+    "market_prices_used": false,
+    "model_scoring": false,
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "collection_id": "rap_grid130_prospective_capture_v1",
+  "forecast_lead_policy": {
+    "cycles_per_day": 24,
+    "standard_max_forecast_hour": 21
+  },
+  "network": {
+    "cycle_worker_count": 1,
+    "lead_worker_count": 2,
+    "max_consecutive_expired_cycles": 24,
+    "max_cycle_lag_hours": 6,
+    "min_request_interval_seconds": 0.5,
+    "poll_interval_seconds": 300,
+    "request_attempts": 3,
+    "request_timeout_seconds": 120,
+    "retry_backoff_seconds": 2.0
+  },
+  "quality_contract": {
+    "allowed_terminal_statuses": [
+      "ok",
+      "source_not_listed",
+      "source_request_failed",
+      "source_identity_invalid",
+      "source_payload_invalid",
+      "index_selection_failed",
+      "decode_failed"
+    ],
+    "forbidden_missing_tokens": [
+      "N/A",
+      "NA",
+      "NULL",
+      "NONE",
+      "UNKNOWN",
+      "-999",
+      "-9999"
+    ],
+    "max_compressed_run_bytes": 262144,
+    "permanent_terminal_statuses": [
+      "ok",
+      "source_not_listed"
+    ],
+    "raw_grib_range_hash_retention": true,
+    "raw_grib_retention": false,
+    "require_complete_lead_matrix": true,
+    "silent_imputation_allowed": false,
+    "station_substitution_allowed": false
+  },
+  "schema_version": 1,
+  "source": {
+    "archive": "NOAA RAP AWS Open Data archive",
+    "availability_certification": "per_lead_local_receipt_recorded_by_this_collector; first_public_time_not_certified",
+    "base_url": "https://noaa-rap-pds.s3.amazonaws.com",
+    "grid": "NCEP Grid 130",
+    "level": "2 m above ground",
+    "model_key": "rap",
+    "product": "awp130pgrb",
+    "timestamp_interpretation": "Archive Last-Modified identifies the currently served object, not a certified historical publication time.",
+    "units": "K",
+    "variable": "TMP"
+  },
+  "station_catalog_source": "configs/rap_grid130_prospective_stations_v1.json"
+}

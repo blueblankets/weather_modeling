@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -61,6 +62,12 @@ def test_parse_cycle_requires_hour_aligned_utc() -> None:
         rrfs.parse_cycle("2026-10-29T00:15:00Z")
 
 
+def test_audit_script_identity_is_content_bound() -> None:
+    identity = rrfs.audit_script_identity()
+    assert identity["path"] == "scripts/research/audit_rrfs_tmax_cycle_v1.py"
+    assert identity["sha256"] == hashlib.sha256(MODULE_PATH.read_bytes()).hexdigest()
+
+
 def test_source_urls_bind_cycle_feed_and_lead() -> None:
     urls = rrfs.source_urls(CYCLE, 2, "para")
     assert urls["nomads"].endswith(
@@ -69,10 +76,41 @@ def test_source_urls_bind_cycle_feed_and_lead() -> None:
     assert urls["s3"].endswith(
         "/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
     )
+    prod_urls = rrfs.source_urls(CYCLE, 2, "prod")
+    assert set(prod_urls) == {"nomads"}
+    assert prod_urls["nomads"].endswith(
+        "/rrfs/prod/rrfs/v1.0/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
+    )
     with pytest.raises(rrfs.AuditError, match="lead hour"):
         rrfs.source_urls(CYCLE, 19, "para")
-    with pytest.raises(rrfs.AuditError, match="only the pre-implementation para"):
-        rrfs.source_urls(CYCLE, 1, "prod")
+    with pytest.raises(rrfs.AuditError, match="unsupported RRFS feed"):
+        rrfs.source_urls(CYCLE, 1, "unknown")
+
+
+def test_single_endpoint_manifest_does_not_claim_mirror_parity() -> None:
+    endpoint, parity = rrfs.summarize_endpoint_payloads(
+        {"nomads": {"payload_sha256": "a" * 64}}
+    )
+    assert endpoint == "nomads"
+    assert parity is None
+
+
+def test_multiple_endpoint_payloads_must_match() -> None:
+    endpoint, parity = rrfs.summarize_endpoint_payloads(
+        {
+            "nomads": {"payload_sha256": "a" * 64},
+            "s3": {"payload_sha256": "a" * 64},
+        }
+    )
+    assert endpoint == "s3"
+    assert parity is True
+    with pytest.raises(rrfs.AuditError, match="payload parity failed"):
+        rrfs.summarize_endpoint_payloads(
+            {
+                "nomads": {"payload_sha256": "a" * 64},
+                "s3": {"payload_sha256": "b" * 64},
+            }
+        )
 
 
 def test_select_exact_hourly_tmax_record_and_next_offset() -> None:

@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 import numpy as np
 
 UTC = timezone.utc
-USER_AGENT = "weather-markets-rrfs-tmax-audit/1.0"
+USER_AGENT = "weather-markets-rrfs-tmax-audit/1.1"
 CONTENT_RANGE_RE = re.compile(r"bytes (\d+)-(\d+)/(\d+)")
 TRANSIENT_HTTP = {429, 500, 502, 503, 504}
 MAX_INDEX_BYTES = 2 * 1024 * 1024
@@ -63,6 +63,14 @@ def utc_now() -> str:
     return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
+def audit_script_identity() -> dict[str, str]:
+    script_path = Path(__file__).resolve()
+    return {
+        "path": script_path.relative_to(REPO_ROOT).as_posix(),
+        "sha256": hashlib.sha256(script_path.read_bytes()).hexdigest(),
+    }
+
+
 def parse_cycle(value: str) -> datetime:
     try:
         result = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -77,20 +85,30 @@ def parse_cycle(value: str) -> datetime:
 
 
 def source_urls(cycle: datetime, lead_hour: int, feed: str) -> dict[str, str]:
-    if feed != "para":
-        raise AuditError("this bounded audit supports only the pre-implementation para feed")
+    if feed not in {"para", "prod"}:
+        raise AuditError(f"unsupported RRFS feed: {feed!r}")
     if not 1 <= lead_hour <= 18:
         raise AuditError(f"lead hour must be in [1, 18], got {lead_hour}")
     folder = f"rrfs.{cycle:%Y%m%d}/{cycle:%H}/"
     filename = (
         f"rrfs.t{cycle:%H}z.2dfld.3km.f{lead_hour:03d}.conus.grib2"
     )
+    if feed == "para":
+        nomads = (
+            "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/"
+            f"para/{folder}{filename}"
+        )
+        s3 = f"https://noaa-rrfs-ops-pds.s3.amazonaws.com/{folder}{filename}"
+        return {"nomads": nomads, "s3": s3}
+
+    # SCN 26-48 lists /rrfs/prod/ as the post-implementation root and
+    # organizes deterministic products under rrfs/v1.0. Do not infer an S3
+    # production mirror from the separate pre-implementation bucket.
     nomads = (
         "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/"
-        f"{feed}/{folder}{filename}"
+        f"prod/rrfs/v1.0/{folder}{filename}"
     )
-    s3 = f"https://noaa-rrfs-ops-pds.s3.amazonaws.com/{folder}{filename}"
-    return {"nomads": nomads, "s3": s3}
+    return {"nomads": nomads}
 
 
 def _request_bytes(
@@ -438,7 +456,22 @@ def _audit_endpoint(
     return receipt, range_receipt.body
 
 
+def summarize_endpoint_payloads(
+    endpoint_records: dict[str, dict[str, Any]],
+) -> tuple[str, bool | None]:
+    if not endpoint_records:
+        raise AuditError("no source endpoint was audited")
+    hashes = {record["payload_sha256"] for record in endpoint_records.values()}
+    if len(hashes) != 1:
+        details = {name: record["payload_sha256"] for name, record in endpoint_records.items()}
+        raise AuditError(f"indexed payload parity failed: {details}")
+    decode_endpoint = "s3" if "s3" in endpoint_records else sorted(endpoint_records)[0]
+    parity_checked: bool | None = True if len(endpoint_records) > 1 else None
+    return decode_endpoint, parity_checked
+
+
 def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
+    script_identity = audit_script_identity()
     grid_map_bytes = GRID_MAP_PATH.read_bytes()
     grid_map_sha256 = hashlib.sha256(grid_map_bytes).hexdigest()
     grid_map = json.loads(grid_map_bytes)
@@ -454,12 +487,14 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
     cycle_tag = cycle.strftime("%Y%m%dT%HZ")
     raw_dir = RAW_ROOT / f"tmax_cycle_{cycle_tag}_{feed}"
     records: list[dict[str, Any]] = []
-    endpoint_payload_bytes = {"nomads": 0, "s3": 0}
+    endpoint_payload_bytes: dict[str, int] = {}
     for lead_hour in range(1, 19):
         urls = source_urls(cycle, lead_hour, feed)
         endpoint_records: dict[str, Any] = {}
         endpoint_payloads: dict[str, bytes] = {}
         for endpoint in ("s3", "nomads"):
+            if endpoint not in urls:
+                continue
             receipt, payload = _audit_endpoint(
                 endpoint=endpoint,
                 grib_url=urls[endpoint],
@@ -469,16 +504,13 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
             )
             endpoint_records[endpoint] = receipt
             endpoint_payloads[endpoint] = payload
-            endpoint_payload_bytes[endpoint] += len(payload)
-        s3_sha = endpoint_records["s3"]["payload_sha256"]
-        nomads_sha = endpoint_records["nomads"]["payload_sha256"]
-        if s3_sha != nomads_sha:
-            raise AuditError(
-                f"indexed payload parity failed for f{lead_hour:03d}: "
-                f"S3={s3_sha}, NOMADS={nomads_sha}"
+            endpoint_payload_bytes[endpoint] = (
+                endpoint_payload_bytes.get(endpoint, 0) + len(payload)
             )
+        decode_endpoint, parity_checked = summarize_endpoint_payloads(endpoint_records)
+        payload_sha = endpoint_records[decode_endpoint]["payload_sha256"]
         decoded = decode_tmax_field(
-            endpoint_payloads["s3"], cycle, lead_hour, grid_map, station_ids
+            endpoint_payloads[decode_endpoint], cycle, lead_hour, grid_map, station_ids
         )
         records.append(
             {
@@ -494,9 +526,13 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
                         "+00:00", "Z"
                     ),
                 ],
-                "payloads_byte_identical": True,
-                "payload_sha256": s3_sha,
-                "decoded_from_endpoint": "s3 (same hash as NOMADS)",
+                "payloads_byte_identical": parity_checked,
+                "payload_sha256": payload_sha,
+                "decoded_from_endpoint": (
+                    f"{decode_endpoint} (parity checked)"
+                    if parity_checked
+                    else f"{decode_endpoint} (only endpoint audited)"
+                ),
                 "decode": decoded,
                 "endpoints": endpoint_records,
             }
@@ -504,16 +540,25 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
     return {
         "experiment_id": "rrfs_operational_temperature_feasibility_v1",
         "audit_id": f"rrfs_tmax_cycle_audit_{cycle_tag.lower()}_{feed}",
+        "audit_script_path": script_identity["path"],
+        "audit_script_sha256": script_identity["sha256"],
         "cycle_utc": cycle.isoformat().replace("+00:00", "Z"),
-        "feed_status": "pre-implementation parallel; not operational",
+        "feed_status": (
+            "pre-implementation parallel; not operational"
+            if feed == "para"
+            else "post-implementation NOMADS path requested; independently verify actual NWS transition status"
+        ),
         "nomads_feed": feed,
+        "endpoints_audited": sorted(endpoint_payload_bytes),
         "product": "RRFS deterministic 2dfld.3km CONUS",
         "field": "TMAX:2 m above ground, one-hour maximum",
         "lead_hours": list(range(1, 19)),
         "lead_record_count": len(records),
         "all_expected_periods_decoded": len(records) == 18,
-        "all_cross_endpoint_payloads_byte_identical": all(
-            row["payloads_byte_identical"] for row in records
+        "all_cross_endpoint_payloads_byte_identical": (
+            all(row["payloads_byte_identical"] is True for row in records)
+            if len(endpoint_payload_bytes) > 1
+            else None
         ),
         "all_grid_values_finite": all(
             row["decode"]["finite_grid_value_count"] == row["decode"]["grid_value_count"]
@@ -531,8 +576,9 @@ def audit_cycle(cycle: datetime, feed: str) -> dict[str, Any]:
         "grid_map_sha256": grid_map_sha256,
         "c1b_schema_sha256": reference["c1b_schema_sha256"],
         "source_availability_limit": (
-            "Request-time retrieval from the parallel feed does not establish first-public "
-            "availability, historical causal availability, or operational production timing."
+            "Local request receipts do not establish first-public availability or historical "
+            "causal availability. A successful /prod/ request also does not by itself verify "
+            "that NWS has declared the operational transition complete."
         ),
         "interpretation_limit": (
             "Source-field, mirror-parity, step-window, full-grid finite-value, and grid-map "
@@ -549,9 +595,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--cycle-utc", required=True, help="hour-aligned ISO UTC cycle, e.g. 2026-10-29T00:00:00Z")
     parser.add_argument(
         "--feed",
-        choices=("para",),
+        choices=("para", "prod"),
         default="para",
-        help="the only audited feed is the pre-implementation parallel feed",
+        help="para audits the pre-implementation mirror pair; prod uses the documented single NOMADS production path",
     )
     return parser.parse_args(argv)
 
@@ -566,7 +612,8 @@ def main(argv: list[str] | None = None) -> int:
         atomic_write_json(output, result)
         print(
             f"PASS: {result['lead_record_count']} hourly TMAX fields, "
-            f"{result['total_payload_bytes']} payload bytes across both endpoints; "
+            f"{result['total_payload_bytes']} payload bytes across "
+            f"{len(result['endpoints_audited'])} endpoint(s); "
             f"manifest={output.relative_to(REPO_ROOT).as_posix()}"
         )
         return 0

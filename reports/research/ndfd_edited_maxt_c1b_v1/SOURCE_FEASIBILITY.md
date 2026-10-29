@@ -534,3 +534,31 @@ LST, and its local GET receipt came about 11 minutes after interval start.
 Details and the snapshot hash are in `INTERVAL_ALIGNMENT_AUDIT.md`. This does
 not establish first-public-availability or forecast skill, and it clears none
 of the settlement/source binding gates.
+
+The receipt-versus-interval diagnostic on the October 29 fixed-LST date has
+304 station-issue rows from 38 captured issues: 120 receipts before interval
+start, 184 during the interval, and none at or after interval end. Remaining
+interval time from receipt ranges from 4.81 to 20.47 hours (median 9.47). The
+summary artifact and SHA-256 are recorded in `INTERVAL_ALIGNMENT_AUDIT.md`.
+This single date is price-exposed; these counts inform feature timing only and
+are not a sample of forecast skill.
+
+### NDFD capture refresh — 2026-10-29 19:21Z
+
+The 19:21:13.926Z local GET received issue 19:16Z. The immutable alignment
+snapshot now covers 39 raw objects and 936 station-band rows (312 for each of
+Oct 29–31); its 94-entry ledger prefix ends at the ready-object record. The
+full audit, run after a later no-new-key poll, passes on 39 objects / 121,901,577
+bytes and 95 ledger entries, with zero missed as-of keys and zero finalized
+UTC dates. Across 38 adjacent issue transitions, 21 of 792 comparable values
+changed across five transitions; the 19:16Z issue added no further changes.
+The latest KATL same-day interval is 14:30–19:00 LST (4.5 hours), and its
+receipt preceded interval start by about nine minutes.
+
+For the price-exposed Oct 29 event-date slice, 128/312 receipts preceded
+interval start, 184 arrived during the interval, and none arrived at or after
+interval end. Remaining interval time ranges from 4.646132 to 20.465651 hours
+(median 9.467835). Snapshot identity, ledger hashes, and timing artifact are
+recorded in `INTERVAL_ALIGNMENT_AUDIT.md`. This is source feasibility and
+receipt-timing evidence only; no settlement binding, forecast score, or market
+edge is established.

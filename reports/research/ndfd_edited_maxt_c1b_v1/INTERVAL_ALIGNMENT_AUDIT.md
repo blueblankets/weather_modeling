@@ -306,3 +306,52 @@ receipt was about 11 minutes 10 seconds after the interval began. These remain
 source-content and receipt-timing observations only. The poll gap is a capture
 gap, not proof of source unavailability or original publication time. No
 labels, market prices, or forecast/trading scores were read.
+
+For the October 29 event-date slice, the 38 issues contribute 304 station-issue
+rows. Comparing each local GET receipt with its fixed-LST interval boundaries,
+120 receipts preceded interval start, 184 arrived during the interval, and
+none arrived at or after interval end. Time from receipt to interval end ranged
+from 4.813813 to 20.465651 hours, with median 9.467957 hours. The deterministic
+summary is
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261029T191110Z.json`
+(SHA-256 `16130e6a45682cff04888da3b13bde40d079458310664daca0501302ce9c48b8`).
+This is one price-exposed event date and a source-timing diagnostic only. It
+supports retaining interval age, elapsed fraction, local receipt, and missing
+coverage in a future feature map; it does not establish forecast skill or
+settlement probability value.
+
+## Capture refresh through 19:21Z
+
+The next captured issue was `YGUZ98_KWBN_202610291916`, first locally received
+at `2026-10-29T19:21:13.926Z`. The point-in-time alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T192114Z.jsonl`
+includes the 39th ready object and preserves the 94-entry ledger prefix ending
+at its `OBJECT_READY` entry (tail SHA-256
+`38cc98011584ae9fd42f431161da9bde0fb7c688a11742609c54e230f08121bb`). It
+reverified all 39 raw hashes and emitted 936 rows, 117 per station and 312 per
+fixed-LST date for October 29–31. Snapshot SHA-256:
+`743058d2dd6757fd0ee9a87edb7f1bad3c5fd05695f25ce272760a9c0f66249d`.
+
+The live ledger subsequently recorded a no-new-key poll (95 entries; tail
+SHA-256 `cfa6e1f965f62290722e1d574956edb7423b3d5df5d7a7c2bc00bf600552da1d`).
+The full parser/hash audit passes for 39 objects / 121,901,577 bytes, with zero
+missed as-of keys and zero finalized UTC dates. Across 38 adjacent issue
+transitions, 792 station-band values were comparable and 21 changed across
+five transitions. The 19:16Z issue introduced no new value changes; the latest
+transition with changes remains 18:16Z to 18:46Z, with 8 of 16 comparable
+values changed. The newest KATL same-day MaxT interval is 14:30–19:00 LST
+(4.5 hours); its local GET receipt preceded interval start by about nine
+minutes. These are source-content and receipt-timing observations only. No
+labels, market prices, or forecast/trading scores were read.
+
+The October 29 receipt-versus-interval diagnostic now covers 39 issues and 312
+station-issue rows: 128 receipts before interval start, 184 during the
+interval, and none at or after interval end. Remaining interval time from
+receipt ranges from 4.646132 to 20.465651 hours, with median 9.467835 hours.
+The deterministic artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261029T192114Z.json`
+(SHA-256
+`31c0f799d6f5bf2a2898aef1bf42bf747da404140b8d6e938dc5712bcad70d31`). The
+older 19:11Z timing artifact remains a valid historical snapshot. Neither
+diagnostic establishes first-public-availability, forecast skill, settlement
+probability value, or executable edge; October 29 remains price-exposed.

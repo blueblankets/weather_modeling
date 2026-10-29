@@ -6,6 +6,8 @@ does not create predictions, read labels, or access Kalshi data.
 from __future__ import annotations
 
 import argparse
+import ctypes
+import ctypes.wintypes
 import hashlib
 import json
 import math
@@ -324,7 +326,101 @@ class HashChainLedger:
         return entry
 
 
+def _windows_process_info(pid: int) -> tuple[bool, str | None, int]:
+    """Return process liveness, creation-time identity, and Win32 error code."""
+    if os.name != "nt":
+        return False, None, 0
+
+    class FileTime(ctypes.Structure):
+        _fields_ = [("low", ctypes.wintypes.DWORD), ("high", ctypes.wintypes.DWORD)]
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.OpenProcess.argtypes = [ctypes.wintypes.DWORD, ctypes.wintypes.BOOL, ctypes.wintypes.DWORD]
+    kernel32.OpenProcess.restype = ctypes.wintypes.HANDLE
+    kernel32.GetExitCodeProcess.argtypes = [ctypes.wintypes.HANDLE, ctypes.POINTER(ctypes.wintypes.DWORD)]
+    kernel32.GetExitCodeProcess.restype = ctypes.wintypes.BOOL
+    kernel32.GetProcessTimes.argtypes = [
+        ctypes.wintypes.HANDLE,
+        ctypes.POINTER(FileTime),
+        ctypes.POINTER(FileTime),
+        ctypes.POINTER(FileTime),
+        ctypes.POINTER(FileTime),
+    ]
+    kernel32.GetProcessTimes.restype = ctypes.wintypes.BOOL
+    kernel32.CloseHandle.argtypes = [ctypes.wintypes.HANDLE]
+    kernel32.CloseHandle.restype = ctypes.wintypes.BOOL
+
+    handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not handle:
+        return False, None, ctypes.get_last_error()
+    try:
+        exit_code = ctypes.wintypes.DWORD()
+        if not kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+            return False, None, ctypes.get_last_error()
+        if exit_code.value != 259:  # STILL_ACTIVE
+            return False, None, 0
+        created, exited, kernel, user = FileTime(), FileTime(), FileTime(), FileTime()
+        if not kernel32.GetProcessTimes(handle, ctypes.byref(created), ctypes.byref(exited), ctypes.byref(kernel), ctypes.byref(user)):
+            return True, None, ctypes.get_last_error()
+        token = f"{created.high:08x}{created.low:08x}"
+        return True, token, 0
+    finally:
+        kernel32.CloseHandle(handle)
+
+
+def _windows_pid_exists(pid: int) -> bool | None:
+    """Check the process table without opening another process handle."""
+    if os.name != "nt":
+        return None
+
+    class ProcessEntry32W(ctypes.Structure):
+        _fields_ = [
+            ("dwSize", ctypes.wintypes.DWORD),
+            ("cntUsage", ctypes.wintypes.DWORD),
+            ("th32ProcessID", ctypes.wintypes.DWORD),
+            ("th32DefaultHeapID", ctypes.c_size_t),
+            ("th32ModuleID", ctypes.wintypes.DWORD),
+            ("cntThreads", ctypes.wintypes.DWORD),
+            ("th32ParentProcessID", ctypes.wintypes.DWORD),
+            ("pcPriClassBase", ctypes.wintypes.LONG),
+            ("dwFlags", ctypes.wintypes.DWORD),
+            ("szExeFile", ctypes.wintypes.WCHAR * 260),
+        ]
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.CreateToolhelp32Snapshot.argtypes = [ctypes.wintypes.DWORD, ctypes.wintypes.DWORD]
+    kernel32.CreateToolhelp32Snapshot.restype = ctypes.wintypes.HANDLE
+    kernel32.Process32FirstW.argtypes = [ctypes.wintypes.HANDLE, ctypes.POINTER(ProcessEntry32W)]
+    kernel32.Process32FirstW.restype = ctypes.wintypes.BOOL
+    kernel32.Process32NextW.argtypes = [ctypes.wintypes.HANDLE, ctypes.POINTER(ProcessEntry32W)]
+    kernel32.Process32NextW.restype = ctypes.wintypes.BOOL
+    kernel32.CloseHandle.argtypes = [ctypes.wintypes.HANDLE]
+    kernel32.CloseHandle.restype = ctypes.wintypes.BOOL
+
+    snapshot = kernel32.CreateToolhelp32Snapshot(0x00000002, 0)  # TH32CS_SNAPPROCESS
+    if not snapshot or snapshot == ctypes.c_void_p(-1).value:
+        return None
+    try:
+        entry = ProcessEntry32W()
+        entry.dwSize = ctypes.sizeof(ProcessEntry32W)
+        if not kernel32.Process32FirstW(snapshot, ctypes.byref(entry)):
+            return None
+        while True:
+            if int(entry.th32ProcessID) == pid:
+                return True
+            if not kernel32.Process32NextW(snapshot, ctypes.byref(entry)):
+                return False
+    finally:
+        kernel32.CloseHandle(snapshot)
+
+
 def _pid_alive(pid: int) -> bool:
+    if os.name == "nt":
+        exists = _windows_pid_exists(pid)
+        if exists is not None:
+            return exists
+        alive, _token, error = _windows_process_info(pid)
+        return alive or error == 5  # Access denied means the process exists but cannot be queried.
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -351,11 +447,25 @@ class ProcessLock:
                 pid = int(existing["pid"])
             except (OSError, ValueError, KeyError, json.JSONDecodeError):
                 raise RuntimeError(f"collector lock is unreadable; preserve and inspect {self.path}") from None
-            if _pid_alive(pid):
+            if os.name == "nt":
+                process_exists = _windows_pid_exists(pid)
+                process_alive, live_token, error = _windows_process_info(pid)
+                if process_exists is None:
+                    alive = process_alive or error == 5
+                else:
+                    alive = process_exists
+                expected_token = existing.get("process_start_token")
+                if alive and expected_token and live_token and expected_token != live_token:
+                    alive = False
+            else:
+                alive = _pid_alive(pid)
+                live_token = None
+            if alive:
                 raise RuntimeError(f"collector already running under process id {pid}")
             self.path.unlink()
             self.fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        payload = canonical_bytes({"pid": os.getpid(), "started_utc": iso_utc()})
+        process_start_token = _windows_process_info(os.getpid())[1] if os.name == "nt" else None
+        payload = canonical_bytes({"pid": os.getpid(), "started_utc": iso_utc(), "process_start_token": process_start_token})
         os.write(self.fd, payload)
         os.fsync(self.fd)
         return self

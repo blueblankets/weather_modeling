@@ -86,8 +86,12 @@ Its first local date is October 29, 2026; the planned session end is
 started at `03:32:03.658Z`. All seven passed the parser and SHA-256 ledger audit;
 the immediate repeated poll downloaded zero objects, confirming local resume
 does not redownload verified bytes. A later scheduled poll at `03:38:06.532Z`
-completed without errors and still found seven keys. The long-running collector
-holds its process lock and will continue the five-minute polling schedule.
+  completed without errors and still found seven keys. The `03:43:07.463Z` poll
+  also completed cleanly and found seven keys. At that point, the hash-chain
+  ledger held 13 entries and its no-reparse integrity audit passed: seven unique
+  ready objects, 21,912,499 verified bytes, zero missed keys, and no retryable,
+  terminal, or stop events. The long-running collector holds its process lock and
+  continues the five-minute polling schedule.
 
 These initial revisions were already present in the public archive before the
 local collector began. Their local receipt times can establish local observation

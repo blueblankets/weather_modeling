@@ -617,3 +617,26 @@ Primary sources:
 - [TWC Historical Conditions Daily Summary documentation](https://developer.weather.com/docs/openapi/historical-conditions-daily-summary-3-0)
 - [TWC History on Demand Direct documentation](https://developer.weather.com/docs/openapi/history-on-demand-direct-3-0)
 - [Kalshi Weather Markets Help article](https://help.kalshi.com/en/articles/13823837-weather-markets)
+
+### Prospective event-source metadata recheck — 2026-10-29 19:37Z
+
+I repeated the public Kalshi event-metadata requests for the eight exact
+October 30 and eight October 31 daily-high tickers. All eight October 30
+responses returned HTTP 200 and named The Weather Company with the
+`https://weather.com/kalshi` source URL. All eight October 31 responses
+returned HTTP 404 at this capture time. The 404s mean only that these exact
+metadata records were unavailable at 19:37Z; recheck after listing and do not
+infer an eventual source from adjacent dates.
+
+The 16 sequential response bodies (including the 404 bodies) are preserved
+under the ignored raw-data path
+`data/raw/kalshi_event_metadata_ndfd_v1/20261029T193726Z/` (9,628 bytes).
+Manifest
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261029T193726Z.json`
+binds request/response timestamps, tickers, status, body size, SHA-256, and
+parsed settlement-source metadata; manifest SHA-256 is
+`765a6f1e572e40f3c796dde4ca5ab5ea9e94767efdffea01a0c76f21ef438904`. Only
+event metadata was requested; no rules text, quotes, payouts, outcome values,
+or forecasts were fetched. These responses establish a time-stamped source
+name for the Oct 30 events only; they do not clear full rule, point, outcome
+version, or exchange-adjudication gates.

@@ -184,3 +184,39 @@ issues introduced no additional changes in the overlapping station-band
 values. This remains source-content evidence only; there is no scoring or
 market comparison, and the task #12 settlement-source/version gate remains
 unresolved.
+
+## NDFD valid-period semantics and candidate use
+
+The NWS GRIB2 encoding notice states that, for MaxT, the GRIB reference time
+plus forecast-time lead defines the start of the valid interval; the encoded
+valid time is its end. The current NDFD definitions describe MaxT as a daytime
+maximum. An older archived NWS instruction defines daytime as 07:00–19:00
+local standard time and lists nominal 12–13 hour MaxT periods; that historical
+schedule is context, not a guarantee about a current object. The captured
+GRIB interval fields remain authoritative for each row.
+
+The object sequence demonstrates why the interval must be retained. In the
+first issue, the KATL band-1 interval is 07:00–19:00 LST (12 hours). In the
+latest issue, its GRIB reference time is 16:30Z with zero forecast lead, so
+the interval is 11:30–19:00 LST (7.5 hours); the local GET receipt followed
+the interval start by 21 minutes and 45 seconds. Thus, as same-day issues
+arrive later, the encoded daytime-maximum period contracts. Its value cannot
+be treated as a full fixed-LST settlement-day maximum or a hard lower bound.
+The receipt time and elapsed part of each valid interval also matter for
+event-driven use.
+
+A future candidate feature may combine the latest locally received NDFD
+interval maximum, its start/end and elapsed-duration metadata, and the
+accepted observation state (including a running maximum and neighboring-station
+innovations). This is a design hypothesis only. Each source must be available
+by the decision time, and NDFD interval metadata must remain explicit. The
+candidate is not adopted, implemented, or scored. The collection window must
+complete, the exact station/event settlement-source and version gate in task
+#12 must pass, and the feature selection must be preregistered before any
+forecast or market scoring.
+
+Primary references:
+
+- [NWS GRIB2 encoding change notice, effective 2018-10-30](https://www.weather.gov/media/notification/pdfs/scn18-84ndfd_grib2.pdf)
+- [NWS NDFD element definitions](https://graphical.weather.gov/supplementalpages/definitions.php)
+- [Archived NWS NDFD element instruction, 2017](https://www.weather.gov/media/directives/010_pdfs_archived/pd01002001d.pdf)

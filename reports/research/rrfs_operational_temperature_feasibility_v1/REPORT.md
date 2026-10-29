@@ -151,6 +151,12 @@ future /prod/ feed or a general publication-latency rule.
 existing-grid-map checks. Model value and decision-time availability remain
 open.**
 
+**Recommendation:** keep RRFS as a candidate for a separately predeclared,
+one-feature prospective test, but do not begin scored evaluation yet. First
+observe the production transition and show that a production-shaped capture
+arrives before eligible event-driven decisions. The current evidence justifies
+preparing that gate; it does not justify feature adoption or an edge claim.
+
 Before any score:
 
 1. Observe the actual production transition and bind the post-implementation

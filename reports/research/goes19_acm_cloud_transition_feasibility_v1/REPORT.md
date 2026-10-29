@@ -137,7 +137,11 @@ observed 5×5 absolute 15-minute changes were 0.537 at KDEN, 0.421 at KSEA, and
 not identify a useful footprint or forecast information. Each pair records
 both completed local GET receipts and their maximum as `local_pair_available_at_utc`;
 that is when this collector had both objects, not evidence of first public
-availability. No feature was selected and no score or market data were used.
+availability. The 12 scans beginning at or after the 04:24:45Z collector
+launch were received 49.775–106.330 seconds after scan end (median 80.847
+seconds). These are this collector's completed-GET lags; they do not establish
+when an object first became publicly available. No feature was selected and no
+score or market data were used.
 
 The versioned output is
 [CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029052825.json](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029052825.json),

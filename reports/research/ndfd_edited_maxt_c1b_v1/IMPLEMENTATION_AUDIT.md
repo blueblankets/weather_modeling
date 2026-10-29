@@ -49,3 +49,13 @@ for all 11 stored objects / 34,442,902 bytes, with zero missed keys and zero
 finalized dates. The same source-capture process (PID 5548) was still live at
 `05:21:21Z`. The running collector was not stopped or restarted, and no labels,
 market prices, or model scores were accessed.
+
+## Prospective integrity checkpoint — 2026-10-29 20:17Z
+
+Poll sequence 105 completed at `2026-10-29T20:16:28.405Z` with HTTP 200,
+40 listed product keys, and no newly discovered objects. The subsequent full
+parser/hash audit passed all 40 objects / 125,024,351 bytes across 106 ledger
+entries. The ledger tail SHA-256 is
+`2c922bda99c724d618ee14d9661c1dfea7f1b751119365aebadfa822c0252fff`; the audit
+reported zero missed as-of keys and zero finalized UTC dates. No labels or
+market data were read, and no forecasts were scored.

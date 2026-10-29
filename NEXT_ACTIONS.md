@@ -79,6 +79,10 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
+    The latest source checkpoint is poll 105 at 20:16:28Z (HTTP 200, 40 keys,
+    no new objects); the subsequent full parser/hash audit passed all 40 objects
+    / 125,024,351 bytes, with zero missed keys or finalized dates. This is
+    source-integrity evidence only, not a forecast score.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text
     was not retrieved. Metadata-only snapshots on October 29 named TWC for all

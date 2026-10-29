@@ -1,4 +1,4 @@
-# NDFD Fixed-LST Interval Alignment Audit
+# NDFD Fixed-LST Alignment and Captured Content Audit
 
 Date: 2026-10-29 05:31 UTC
 
@@ -37,7 +37,42 @@ as a settlement-safe bound.
 - Materialized records: 264 station-band rows, 33 per station; all intervals are 43,200 seconds (12 hours)
 - All 264 rows overlap exactly one unambiguous fixed-LST event date: 88 each for October 29, 30, and 31, 2026
 - No interval spans multiple event dates, ends exactly at fixed-LST midnight, or lacks a local GET receipt in this snapshot
-- Nine focused interval-alignment tests and the four existing collector-audit tests pass
+- The current mapper/update utility passes 12 focused tests and the collector-audit tests pass (16 total)
+
+## Captured issue-to-issue content changes
+
+The next source snapshot ends at ledger sequence 39 / 40 entries, tail SHA-256
+`4735e138e7abefa70be246a5155dd990b2604148ead2552c3462885eb912eac4`. Its
+05:38:28Z poll found no new key, so the same 11 objects and 34,442,902 bytes
+remain in the interval audit. The materializer checks object bytes and hashes,
+then compares only identical station, band, and valid-interval identities in
+successful local GET-receipt order.
+
+The 05:44Z re-run after poll sequence 40 (41 ledger entries, tail SHA-256
+`329783d8fdcf592f88751b8ac63eedb0f54b41e28387bd6647f9db7a042a9d3c`)
+rechecked the same 11 raw objects and returned the same 264 rows and update
+summary.
+
+Across 10 adjacent object comparisons, 240 station-band values were comparable.
+Four values changed (1.7%): band 1 had 0/80 changes, band 2 had 2/80, and band
+3 had 2/80. All four changes were in the 04:46Z-to-05:06Z issue transition:
+
+| Station | Band | Absolute change | Valid interval (UTC) |
+|---|---:|---:|---|
+| KMSY | 2 | 0.900000°F | 2026-10-30 12Z–2026-10-31 00Z |
+| KDEN | 2 | 1.080011°F | 2026-10-30 12Z–2026-10-31 00Z |
+| KBOS | 3 | 0.900000°F | 2026-10-31 12Z–2026-11-01 00Z |
+| KMSY | 3 | 1.979956°F | 2026-10-31 12Z–2026-11-01 00Z |
+
+The 04:46Z issue was locally received at 04:53:20.895Z; the 05:06Z issue was
+received at 05:13:24.622Z. These two snapshots were both captured after the
+prospective session began. The earlier 00:16Z–03:06Z archive objects were
+downloaded together during startup around 03:32Z; their local receipt times do
+not prove when those revisions first became available to a market participant.
+
+This describes forecast-content changes only. It does not establish accuracy,
+incremental value over C1+B, original source availability, settlement labels,
+or trading edge. The four changed values do not change the no-score gate.
 
 ## Interpretation and limits
 

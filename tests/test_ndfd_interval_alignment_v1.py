@@ -157,3 +157,76 @@ def test_output_is_atomic_idempotent_and_confined(tmp_path: Path, monkeypatch: p
     assert json.loads(first_bytes.splitlines()[0]) == {"record_type": "manifest"}
     with pytest.raises(ValueError, match="must stay under"):
         alignment._write_jsonl_atomic(tmp_path / "outside.jsonl", {}, [])
+
+
+def _update_row(
+    key: str,
+    receipt: str | None,
+    station: str,
+    value_f: float,
+    *,
+    band: int = 1,
+    interval_end: str = "2026-10-30T00:00:00.000Z",
+) -> dict:
+    return {
+        "source_object_key": key,
+        "successful_get_receipt_utc": receipt,
+        "wmo_issue_time_utc": "2026-10-29T00:00:00.000Z" if key.endswith("a") else "2026-10-29T00:30:00.000Z",
+        "station": station,
+        "band": band,
+        "interval_start_utc": "2026-10-29T12:00:00.000Z",
+        "interval_end_utc": interval_end,
+        "max_temperature_f": value_f,
+        "archive_last_modified_utc": "2026-10-29T23:59:59.000Z",
+    }
+
+
+def test_captured_update_summary_compares_same_interval_values_only() -> None:
+    rows = [
+        _update_row("object-a", "2026-10-29T00:01:00.000Z", "KATL", 75.0),
+        _update_row("object-a", "2026-10-29T00:01:00.000Z", "KDEN", 60.0),
+        _update_row("object-b", "2026-10-29T00:31:00.000Z", "KATL", 75.2),
+        _update_row("object-b", "2026-10-29T00:31:00.000Z", "KDEN", 60.0),
+        _update_row("object-c", "2026-10-29T01:01:00.000Z", "KATL", 75.4, interval_end="2026-10-31T00:00:00.000Z"),
+    ]
+
+    result = alignment.captured_update_summary(rows)
+
+    assert result["locally_received_object_count"] == 3
+    assert result["adjacent_object_transition_count"] == 2
+    assert result["comparable_station_band_values"] == 2
+    assert result["changed_station_band_values"] == 1
+    assert result["transitions_with_any_value_change"] == 1
+    assert result["transitions_without_comparable_values"] == 1
+    assert result["by_band"]["1"]["changed_cells"] == 1
+    assert result["last_transition_with_value_change"]["changed_cells"] == [{
+        "station": "KATL",
+        "band": 1,
+        "interval_start_utc": "2026-10-29T12:00:00.000Z",
+        "interval_end_utc": "2026-10-30T00:00:00.000Z",
+        "absolute_change_f": 0.2,
+    }]
+
+
+def test_captured_update_summary_does_not_fallback_to_archive_timestamp() -> None:
+    rows = [_update_row("object-a", None, "KATL", 75.0)]
+
+    result = alignment.captured_update_summary(rows)
+
+    assert result["locally_received_object_count"] == 0
+    assert result["adjacent_object_transition_count"] == 0
+    assert result["comparable_station_band_values"] == 0
+
+
+def test_captured_update_summary_orders_by_local_receipt_not_archive_time() -> None:
+    later_local = _update_row("object-a", "2026-10-29T00:31:00.000Z", "KATL", 76.0)
+    earlier_local = _update_row("object-b", "2026-10-29T00:01:00.000Z", "KATL", 75.0)
+    later_local["archive_last_modified_utc"] = "2026-10-29T00:01:00.000Z"
+    earlier_local["archive_last_modified_utc"] = "2026-10-29T00:59:00.000Z"
+
+    result = alignment.captured_update_summary([later_local, earlier_local])
+
+    change = result["last_transition_with_value_change"]
+    assert change["previous_object_key"] == "object-b"
+    assert change["current_object_key"] == "object-a"
+    assert change["previous_local_receipt_utc"] < change["current_local_receipt_utc"]

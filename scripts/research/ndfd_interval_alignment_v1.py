@@ -13,6 +13,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 import os
 import sys
 import tempfile
@@ -220,6 +221,123 @@ def materialize_rows(
     return rows
 
 
+def captured_update_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Describe value changes between locally observed, comparable objects.
+
+    This is a content-volatility diagnostic, not a forecast-skill measure.
+    Objects are ordered by successful local GET receipt; S3 LastModified is
+    never used to order or qualify a snapshot.
+    """
+    by_object: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        if row.get("successful_get_receipt_utc") is not None:
+            by_object.setdefault(row["source_object_key"], []).append(row)
+
+    objects: list[tuple[str, str, str | None, dict[tuple[str, int, str, str], float | None]]] = []
+    for key, object_rows in by_object.items():
+        receipt_values = {row["successful_get_receipt_utc"] for row in object_rows}
+        issue_values = {row.get("wmo_issue_time_utc") for row in object_rows}
+        if len(receipt_values) != 1 or len(issue_values) != 1:
+            raise ValueError(f"inconsistent issue/receipt identity within captured object: {key}")
+        measurements: dict[tuple[str, int, str, str], float | None] = {}
+        for row in object_rows:
+            identity = (
+                row["station"],
+                int(row["band"]),
+                row["interval_start_utc"],
+                row["interval_end_utc"],
+            )
+            if identity in measurements:
+                raise ValueError(f"duplicate station/band interval row in captured object: {key}")
+            value = row.get("max_temperature_f")
+            measurements[identity] = None if value is None else float(value)
+        objects.append((next(iter(receipt_values)), key, next(iter(issue_values)), measurements))
+
+    objects.sort(key=lambda item: (item[0], item[2] or "", item[1]))
+    transition_count = max(len(objects) - 1, 0)
+    total_compared = 0
+    total_changed = 0
+    changed_transition_count = 0
+    no_comparable_transition_count = 0
+    last_transition_with_value_change: dict[str, Any] | None = None
+    by_band: dict[int, dict[str, int]] = {}
+    for previous, current in zip(objects, objects[1:]):
+        prev_receipt, prev_key, prev_issue, prev_values = previous
+        curr_receipt, curr_key, curr_issue, curr_values = current
+        common = sorted(set(prev_values) & set(curr_values))
+        compared = 0
+        changed = 0
+        band_stats: dict[int, dict[str, int]] = {}
+        max_abs_delta: float | None = None
+        changed_cells: list[dict[str, Any]] = []
+        for identity in common:
+            left = prev_values[identity]
+            right = curr_values[identity]
+            if left is None or right is None:
+                continue
+            compared += 1
+            band_id = identity[1]
+            band_stats.setdefault(band_id, {"compared_cells": 0, "changed_cells": 0})
+            by_band.setdefault(band_id, {"compared_cells": 0, "changed_cells": 0})
+            band_stats[band_id]["compared_cells"] += 1
+            by_band[band_id]["compared_cells"] += 1
+            delta = abs(right - left)
+            max_abs_delta = delta if max_abs_delta is None else max(max_abs_delta, delta)
+            if not math.isclose(left, right, rel_tol=0.0, abs_tol=1e-9):
+                changed += 1
+                band_stats[band_id]["changed_cells"] += 1
+                by_band[band_id]["changed_cells"] += 1
+                changed_cells.append({
+                    "station": identity[0],
+                    "band": band_id,
+                    "interval_start_utc": identity[2],
+                    "interval_end_utc": identity[3],
+                    "absolute_change_f": round(delta, 6),
+                })
+        for band_id, stats in band_stats.items():
+            if stats["changed_cells"]:
+                stats["transitions_with_change"] = 1
+            else:
+                stats["transitions_with_change"] = 0
+            by_band[band_id]["transitions_with_change"] = (
+                by_band[band_id].get("transitions_with_change", 0)
+                + stats["transitions_with_change"]
+            )
+        total_compared += compared
+        total_changed += changed
+        changed_transition_count += int(changed > 0)
+        no_comparable_transition_count += int(compared == 0)
+        if changed:
+            last_transition_with_value_change = {
+                "previous_object_key": prev_key,
+                "current_object_key": curr_key,
+                "previous_issue_time_utc": prev_issue,
+                "current_issue_time_utc": curr_issue,
+                "previous_local_receipt_utc": prev_receipt,
+                "current_local_receipt_utc": curr_receipt,
+                "common_station_band_intervals": len(common),
+                "compared_station_band_values": compared,
+                "changed_station_band_values": changed,
+                "max_absolute_change_f": None if max_abs_delta is None else round(max_abs_delta, 6),
+                "changed_cells": changed_cells,
+            }
+
+    return {
+        "locally_received_object_count": len(objects),
+        "adjacent_object_transition_count": transition_count,
+        "comparable_station_band_values": total_compared,
+        "changed_station_band_values": total_changed,
+        "transitions_with_any_value_change": changed_transition_count,
+        "transitions_without_comparable_values": no_comparable_transition_count,
+        "by_band": {str(k): v for k, v in sorted(by_band.items())},
+        "last_transition_with_value_change": last_transition_with_value_change,
+        "interpretation": (
+            "source-content changes only; not forecast skill, causal issue-time availability, "
+            "or settlement evidence"
+        ),
+    }
+
+
 def load_snapshot(
     config_path: Path,
     repo_root: Path = ROOT,
@@ -277,6 +395,7 @@ def load_snapshot(
         "rows_with_unambiguous_event_date": sum(row["event_date_if_unambiguous"] is not None for row in rows),
         "labels_or_market_data_read": False,
         "forecast_or_trading_scores_created": False,
+        "captured_update_summary": captured_update_summary(rows),
     }
     return config, rows, summary
 

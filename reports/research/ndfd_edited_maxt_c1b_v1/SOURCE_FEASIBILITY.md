@@ -120,6 +120,15 @@ Their displayed band-1 values were unchanged at every target. This is a narrow
 source-content observation over two locally timed revisions, not a forecast-
 accuracy result or evidence of market edge.
 
+The collector continued under the original session after this initial audit.
+Its latest verified poll at `2026-10-29T04:38:18.557Z` listed nine product
+keys and found no new object. A hash-only audit at `04:41Z` passed with 26
+ledger entries, nine verified objects totaling 28,173,862 bytes, zero missed
+keys, and no finalized UTC date. A read-only process check at `04:41Z`
+confirmed collector PID 5548 was still running. The source-only session remains
+scheduled through `2027-01-12T08:00:00Z`; this checkpoint adds no label,
+forecast score, or market-price evidence.
+
 ## Causality and target alignment
 
 The collector will use its own successful S3 GET response-receipt timestamp as
@@ -209,8 +218,9 @@ the retrieval time. A query for 2026-10-27 returned official report status for
 all eight. The record schema exposes maxTemp, isOfficial, and issueTime; no
 temperature values were extracted or used. These retrospective portal states
 do not establish first availability. issueTime also does not replace a local
-receipt clock. A future outcome capture would need its own receipt and
-revision log.
+receipt clock. The inspected response did not expose immutable version IDs or
+a revision sequence; a future outcome capture would need its own receipt and
+revision log. The public portal/API read required no account.
 
 ## Decision
 

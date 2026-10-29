@@ -2,7 +2,7 @@
   "schema_version": 1,
   "experiment_id": "nbm_post_rrfs_transition_source_feasibility_v1",
   "board_task_id": 23,
-  "researcher": "Aureline",
+  "researcher": "Researcher 3",
   "researcher_role": "Researcher 3",
   "branch": "codex/nbm-post-rrfs-transition-source-v1",
   "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",

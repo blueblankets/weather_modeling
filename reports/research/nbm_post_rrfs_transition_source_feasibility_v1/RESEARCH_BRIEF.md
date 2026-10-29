@@ -1,6 +1,6 @@
 # Post-RRFS NBM Calibrated Maximum-Temperature Source Feasibility
 
-**Owner:** Aureline (Researcher 3)
+**Owner:** Researcher 3
 **Board task:** #23
 **Branch:** `codex/nbm-post-rrfs-transition-source-v1`
 **Base:** `392209f8e69b4a2e01093180af1d79dc76b13c3c`

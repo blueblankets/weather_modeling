@@ -1,0 +1,290 @@
+{
+  "board_task_id": 23,
+  "duplicate_quantile_levels": [],
+  "expected_0_to_100_by_5_ladder": true,
+  "experiment_id": "nbm_post_rrfs_transition_source_feasibility_v1",
+  "field": "TMP:2 m above ground:0-18 hour max fcst",
+  "forecast_grid_values_read": false,
+  "full_fixed_lst_24_hour_target_covered": false,
+  "index": {
+    "bytes": 24434,
+    "local_index_write_time_utc": "2026-10-29T19:53:25.152Z",
+    "parent_grib_etag": "512419fe93dec3e7773083a827399f4b",
+    "parent_grib_size_bytes": 622146216,
+    "parent_grib_url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20261028/12/qmd/blend.t12z.qmd.f018.co.grib2",
+    "path": "reports/research/nbm_post_rrfs_transition_source_feasibility_v1/source_smoke/blend.t12z.qmd.f018.co.grib2.idx",
+    "sha256": "e4aa79ccbe777e01ef4a3c47b629a1801aaaf354f408286eb3766187b87b7a73"
+  },
+  "lead_hours": 18,
+  "market_data_or_quotes_read": false,
+  "matching_message_count": 30,
+  "other_matching_messages": [
+    {
+      "byte_offset": 404631193,
+      "descriptor": "",
+      "index_line_number": 233,
+      "message_number": 233,
+      "reference_time": "2026102812"
+    }
+  ],
+  "quantile_level_count": 21,
+  "quantile_messages": [
+    {
+      "byte_offset": 357835564,
+      "descriptor": "0% level",
+      "index_line_number": 212,
+      "message_number": 212,
+      "percentile": 0,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 360095131,
+      "descriptor": "5% level",
+      "index_line_number": 213,
+      "message_number": 213,
+      "percentile": 5,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 362343276,
+      "descriptor": "10% level",
+      "index_line_number": 214,
+      "message_number": 214,
+      "percentile": 10,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 364585363,
+      "descriptor": "15% level",
+      "index_line_number": 215,
+      "message_number": 215,
+      "percentile": 15,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 366822198,
+      "descriptor": "20% level",
+      "index_line_number": 216,
+      "message_number": 216,
+      "percentile": 20,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 369057467,
+      "descriptor": "25% level",
+      "index_line_number": 217,
+      "message_number": 217,
+      "percentile": 25,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 371290193,
+      "descriptor": "30% level",
+      "index_line_number": 218,
+      "message_number": 218,
+      "percentile": 30,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 373522092,
+      "descriptor": "35% level",
+      "index_line_number": 219,
+      "message_number": 219,
+      "percentile": 35,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 375752886,
+      "descriptor": "40% level",
+      "index_line_number": 220,
+      "message_number": 220,
+      "percentile": 40,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 377979689,
+      "descriptor": "45% level",
+      "index_line_number": 221,
+      "message_number": 221,
+      "percentile": 45,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 380204317,
+      "descriptor": "50% level",
+      "index_line_number": 222,
+      "message_number": 222,
+      "percentile": 50,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 382428683,
+      "descriptor": "55% level",
+      "index_line_number": 223,
+      "message_number": 223,
+      "percentile": 55,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 384652107,
+      "descriptor": "60% level",
+      "index_line_number": 224,
+      "message_number": 224,
+      "percentile": 60,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 386875663,
+      "descriptor": "65% level",
+      "index_line_number": 225,
+      "message_number": 225,
+      "percentile": 65,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 389098675,
+      "descriptor": "70% level",
+      "index_line_number": 226,
+      "message_number": 226,
+      "percentile": 70,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 391320794,
+      "descriptor": "75% level",
+      "index_line_number": 227,
+      "message_number": 227,
+      "percentile": 75,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 393541923,
+      "descriptor": "80% level",
+      "index_line_number": 228,
+      "message_number": 228,
+      "percentile": 80,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 395762205,
+      "descriptor": "85% level",
+      "index_line_number": 229,
+      "message_number": 229,
+      "percentile": 85,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 397981902,
+      "descriptor": "90% level",
+      "index_line_number": 230,
+      "message_number": 230,
+      "percentile": 90,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 400202757,
+      "descriptor": "95% level",
+      "index_line_number": 231,
+      "message_number": 231,
+      "percentile": 95,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 402422243,
+      "descriptor": "100% level",
+      "index_line_number": 232,
+      "message_number": 232,
+      "percentile": 100,
+      "reference_time": "2026102812"
+    }
+  ],
+  "quantile_percentile_levels": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100
+  ],
+  "researcher": "Researcher 3",
+  "schema_version": 1,
+  "source_cycle_utc": "2026-10-28T12:00:00Z",
+  "source_regime": "pre_transition_metadata_only",
+  "targets_or_labels_read": false,
+  "threshold_probability_message_count": 8,
+  "threshold_probability_messages": [
+    {
+      "byte_offset": 352941459,
+      "descriptor": "prob <255.372:prob fcst 255/255",
+      "index_line_number": 204,
+      "message_number": 204,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 353409838,
+      "descriptor": "prob <270.928:prob fcst 255/255",
+      "index_line_number": 205,
+      "message_number": 205,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 354101464,
+      "descriptor": "prob <273.15:prob fcst 255/255",
+      "index_line_number": 206,
+      "message_number": 206,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 354910325,
+      "descriptor": "prob >299.817:prob fcst 255/255",
+      "index_line_number": 207,
+      "message_number": 207,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 355903307,
+      "descriptor": "prob >305.372:prob fcst 255/255",
+      "index_line_number": 208,
+      "message_number": 208,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 356429642,
+      "descriptor": "prob >310.928:prob fcst 255/255",
+      "index_line_number": 209,
+      "message_number": 209,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 356898806,
+      "descriptor": "prob >316.483:prob fcst 255/255",
+      "index_line_number": 210,
+      "message_number": 210,
+      "reference_time": "2026102812"
+    },
+    {
+      "byte_offset": 357367185,
+      "descriptor": "prob >322.039:prob fcst 255/255",
+      "index_line_number": 211,
+      "message_number": 211,
+      "reference_time": "2026102812"
+    }
+  ],
+  "transition_lineage_established": false,
+  "valid_time_utc": "2026-10-29T06:00:00Z"
+}

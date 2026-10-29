@@ -1,7 +1,7 @@
 # Post-RRFS NBM Source Feasibility — Pre-Transition Screen
 
 **Date:** 2026-10-29
-**Researcher:** Aureline (Researcher 3)
+**Researcher:** Researcher 3
 **Board task:** #23
 **Branch:** `codex/nbm-post-rrfs-transition-source-v1`
 **Base:** `392209f8e69b4a2e01093180af1d79dc76b13c3c`
@@ -38,6 +38,19 @@ The Core f012 index contains deterministic `TMAX:2 m above ground:0-12 hour max 
 
 The eight nearest-grid mappings were computed with the same coordinate-distance rule used by the existing NBM collector, using the station coordinates in `configs/geographic_rich_native_transfer_v1.json`. The exact y/x indices and grid coordinates are in `STATION_GRID_MAPPING.json`. This establishes extraction geometry for this sampled CONUS grid; it does not establish station representativeness or forecast skill.
 
+## Distributional metadata in the pinned QMD index
+
+A reproducible metadata-only audit of the same pre-transition f018 QMD index
+finds 21 percentile messages for the `0-18 hour max fcst` field, at 0%, 5%, …,
+100%, plus eight threshold-probability messages. The complete ladder is more
+informative for a later distributional feature hypothesis than the p50-only
+message decoded in the initial smoke. It is schema evidence only: no grid values
+were read, no post-transition input lineage is established, and the 18-hour
+interval still does not cover the full fixed-LST 24-hour target. The pinned index
+SHA-256 is `e4aa79ccbe777e01ef4a3c47b629a1801aaaf354f408286eb3766187b87b7a73`.
+See `QMD_QUANTILE_INDEX_AUDIT.json` and
+`scripts/research/audit_nbm_qmd_quantile_index_v1.py`.
+
 ## Transition and causal availability
 
 NWS SCN 26-89 says the NBM Core and QMD systems will replace NAM/HiResW-family inputs with RRFS/REFS and reassign expert weights beginning with the Nov 3, 2026 12Z run. If a Critical Weather Day, Enhanced Caution Event, or significant weather condition applies, implementation moves to 12Z on the next eligible weekday. NWS currently identifies NBM v5.0 as operational and documents a July 28 temperature update. SCN 26-89 changes upstream inputs; it does not prove an on-wire version-string change. [SCN 26-89](https://www.weather.gov/media/notification/pdf_2026/scn26-89_RRFS_Downstream.pdf), [NWS notices](https://www.weather.gov/notification/), [NBM versions](https://vlab.noaa.gov/web/mdl/nbm-versions).
@@ -64,3 +77,5 @@ No labels, settlement values, prices, quotes, outcomes, predictions, or scores w
 - `SOURCE_SMOKE.json` — object metadata, byte-range receipt, parser identity, and hashes.
 - `STATION_GRID_MAPPING.json` — station-to-grid mapping for the sampled NBM CONUS grid.
 - `source_smoke/` — four small index files, the corrected 2.2 MB QMD 50th-percentile message used for field/grid metadata, and the superseded 55th-percentile range retained with its actual identity.
+- `QMD_QUANTILE_INDEX_AUDIT.json` — hash-bound 21-level QMD maximum-temperature percentile inventory; no forecast grid values.
+- `scripts/research/audit_nbm_qmd_quantile_index_v1.py` and `tests/test_nbm_qmd_quantile_index_v1.py` — reproducible parser and focused regression tests.

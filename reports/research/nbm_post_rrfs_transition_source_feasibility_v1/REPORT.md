@@ -1,0 +1,64 @@
+# Post-RRFS NBM Source Feasibility — Pre-Transition Screen
+
+**Date:** 2026-10-29
+**Researcher:** Aureline (Researcher 3)
+**Board task:** #23
+**Branch:** `codex/nbm-post-rrfs-transition-source-v1`
+**Base:** `392209f8e69b4a2e01093180af1d79dc76b13c3c`
+**Verdict:** **Conditional source-feasibility pass for a post-transition receipt check; no-go for scoring or claiming RRFS/REFS lineage now.**
+
+## Question and decision
+
+Does the publicly archived NBM Core/QMD route contain a source-identifiable, station-mappable maximum-temperature product that is plausible to consider after the scheduled RRFS/REFS input transition?
+
+One bounded October 28, 2026 12Z archive smoke confirms the Core and QMD object paths, their GRIB indexes, a QMD 2-m maximum-temperature percentile message, and nearest-grid mapping for the eight corrected V5 stations. The QMD message is explicitly an **18-hour** maximum. It is not an exact match for the project’s fixed-LST 24-hour settlement interval. Its post-transition input lineage and causal local accepted-receipt timing remain unverified.
+
+This is a new source regime relative to the rejected NBM v4.1 screen, not a reversal of that experiment. It is not a model result, market comparison, or trading edge.
+
+## Source smoke
+
+The source was NOAA’s public NBM GRIB2 archive, with the documented product paths:
+
+```text
+blend.20261028/12/core/blend.t12z.core.fXXX.co.grib2[.idx]
+blend.20261028/12/qmd/blend.t12z.qmd.fXXX.co.grib2[.idx]
+```
+
+All four inspected object/index pairs returned HTTP 200 to HEAD. Four index text files totaling 79,766 bytes were saved and hashed. The full GRIB objects ranged from 200,523,029 to 622,146,216 bytes; none was downloaded in full. Two single-message QMD ranges were fetched with HTTP 206, totaling 4,447,790 bytes. The first range request used the following index offset by one record and was the 55th percentile; it is preserved as `qmd_f018_tmax_p55_superseded.grib2` and was not used for field selection. The corrected 50th-percentile range is `380204317-382428682` (2,224,366 bytes). Both `Content-Range` values matched their requests and the object size; the range ETags matched the HEAD ETag.
+
+The QMD f018 index entry is:
+
+```text
+222:380204317:d=2026102812:TMP:2 m above ground:0-18 hour max fcst:50% level
+```
+
+The next index entry begins at byte 382,428,683, defining the selected message end; it is the 55th-percentile record. The corrected 50th-percentile range returned HTTP 206 for bytes `380204317-382428682/622146216` and has SHA-256 `95d78b19a2701964fae16ff6af9cf63eab99a06d1b9da1d95afd43eade03b9c9`. The decoded field metadata identifies `Time-maximum 2 metre temperature`, `max_2t`, `stepType=max`, Kelvin units, a 12Z initialization, an 18-hour step, and valid time 2026-10-29 06Z. The NBM Lambert grid is 2,345 by 1,597 at 2,539.703 m spacing. No forecast temperature values were extracted into this report or used in an evaluation.
+
+The Core f012 index contains deterministic `TMAX:2 m above ground:0-12 hour max fcst` at byte 65,777,590; a separate adjacent message is explicitly `ens std dev`. The Core f018 index contains hourly `TMP:2 m above ground:18 hour fcst`, but no TMAX record. The QMD f018 index contains percentile and exceedance fields for `TMP:2 m above ground:0-18 hour max fcst`. Therefore Core and QMD are distinct: the observed QMD maximum has percentile information; the inspected Core f018 field is instantaneous temperature.
+
+The eight nearest-grid mappings were computed with the same coordinate-distance rule used by the existing NBM collector, using the station coordinates in `configs/geographic_rich_native_transfer_v1.json`. The exact y/x indices and grid coordinates are in `STATION_GRID_MAPPING.json`. This establishes extraction geometry for this sampled CONUS grid; it does not establish station representativeness or forecast skill.
+
+## Transition and causal availability
+
+NWS SCN 26-89 says the NBM Core and QMD systems will replace NAM/HiResW-family inputs with RRFS/REFS and reassign expert weights beginning with the Nov 3, 2026 12Z run. If a Critical Weather Day, Enhanced Caution Event, or significant weather condition applies, implementation moves to 12Z on the next eligible weekday. NWS currently identifies NBM v5.0 as operational and documents a July 28 temperature update. SCN 26-89 changes upstream inputs; it does not prove an on-wire version-string change. [SCN 26-89](https://www.weather.gov/media/notification/pdf_2026/scn26-89_RRFS_Downstream.pdf), [NWS notices](https://www.weather.gov/notification/), [NBM versions](https://vlab.noaa.gov/web/mdl/nbm-versions).
+
+The sampled October 28 cycle predates the scheduled transition. Its GRIB bytes and metadata do not identify the upstream contributor set, so this sample is labeled **pre-transition by issue date and schedule only**. The S3 `Last-Modified` headers describe the current public mirror objects; they are not first-public times or evidence that a local production consumer accepted the input at a decision. The byte-range smoke was retrieved locally at 2026-10-29 19:55:04Z, after the sampled message’s 06Z valid time. No accepted-input event receipt was tested.
+
+The NBM MaxT product definition is a 12Z–06Z, 18-hour window. It cannot be treated as the exact fixed-LST 24-hour settlement maximum. A future event-time feature might use the overlapping portion of a contemporaneously available QMD maximum, but only after its target-window overlap and receipt timestamp are explicitly bound. Hourly Core temperature could be assessed separately for reconstructing the exact fixed-LST maximum; the current smoke does not prove 24-hour completeness, availability at decisions, or a calibrated daily-maximum distribution from Core.
+
+## Gates and next action
+
+**Pass:** public Core/QMD paths resolve; the QMD maximum-temperature field and 0–18-hour interval decode; exact range integrity is verified; nearest-grid indices are available for all eight corrected-panel stations.
+
+**Still open:** the scheduled RRFS/REFS change has not occurred; actual production input identity is not observable in this pre-transition sample; first-public and accepted-receipt times are unproved; the 18-hour MaxT interval differs from the full settlement window; no predictive value has been tested.
+
+**Decision:** proceed only to a bounded live identity-and-receipt check at the actual implementation or deferred date. Record product identity, source headers, local fetch and parse-complete times, accepted-input time, cycle/lead/valid interval, hashes, and all missing/late cases. If no post-transition identity can be established or the feed misses the intended decision, stop. If the source passes, write and commit a separate predeclaration before any target values or scoring are opened. Do not reuse the NBM v4.1 design’s dates, gates, or outcomes as confirmation.
+
+No labels, settlement values, prices, quotes, outcomes, predictions, or scores were accessed for this source screen. No collector or production integration was implemented.
+
+## Artifacts
+
+- `RESEARCH_BRIEF.md` — pre-capture direction comparison and frozen source-screen scope.
+- `SOURCE_SMOKE.json` — object metadata, byte-range receipt, parser identity, and hashes.
+- `STATION_GRID_MAPPING.json` — station-to-grid mapping for the sampled NBM CONUS grid.
+- `source_smoke/` — four small index files, the corrected 2.2 MB QMD 50th-percentile message used for field/grid metadata, and the superseded 55th-percentile range retained with its actual identity.

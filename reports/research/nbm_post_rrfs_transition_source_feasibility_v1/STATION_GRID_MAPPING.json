@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "source_cycle_utc": "2026-10-28T12:00:00Z",
+  "lead_hours": 18,
+  "product": "NBM QMD CONUS",
+  "field": "TMP:2 m above ground:0-18 hour max fcst:50% level",
+  "grid": {
+    "type": "lambert",
+    "nx": 2345,
+    "ny": 1597,
+    "number_of_points": 3744965,
+    "dx_m": 2539.703,
+    "dy_m": 2539.703,
+    "latitude_of_origin_deg": 25.0,
+    "longitude_of_origin_deg": 265.0
+  },
+  "station_coordinates_source": {
+    "path": "configs/geographic_rich_native_transfer_v1.json",
+    "sha256": "3EB7638563F288FC6F593BA727B7400CB0E70ABC8916EE0C58FE96154758073C"
+  },
+  "nearest_grid_rule": "minimize squared latitude difference plus squared longitude difference after mapping longitude to [-180,180], matching decode_tmp2m_stations in collect_nbm_native_t24.py",
+  "stations": {
+    "KATL": {"y_index": 499, "x_index": 1678, "grid_lat": 33.643078, "grid_lon": -84.414457},
+    "KAUS": {"y_index": 332, "x_index": 1186, "grid_lat": 30.180184, "grid_lon": -97.684071},
+    "KBOS": {"y_index": 949, "x_index": 2099, "grid_lat": 42.375367, "grid_lon": -71.007260},
+    "KDEN": {"y_index": 774, "x_index": 951, "grid_lat": 39.855374, "grid_lon": -104.684607},
+    "KLAX": {"y_index": 571, "x_index": 431, "grid_lat": 33.937355, "grid_lon": -118.414912},
+    "KMSY": {"y_index": 326, "x_index": 1468, "grid_lat": 29.995241, "grid_lon": -90.270620},
+    "KPHX": {"y_index": 514, "x_index": 661, "grid_lat": 33.436147, "grid_lon": -112.014930},
+    "KSEA": {"y_index": 1203, "x_index": 414, "grid_lat": 47.455259, "grid_lon": -122.305424}
+  },
+  "limitation": "Mapping confirms nearest grid cells for this sampled grid only; it does not prove representativeness, post-transition input lineage, causal availability, or predictive value."
+}

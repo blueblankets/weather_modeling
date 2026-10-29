@@ -220,3 +220,28 @@ Primary references:
 - [NWS GRIB2 encoding change notice, effective 2018-10-30](https://www.weather.gov/media/notification/pdfs/scn18-84ndfd_grib2.pdf)
 - [NWS NDFD element definitions](https://graphical.weather.gov/supplementalpages/definitions.php)
 - [Archived NWS NDFD element instruction, 2017](https://www.weather.gov/media/directives/010_pdfs_archived/pd01002001d.pdf)
+
+## Capture refresh through 16:56Z
+
+The next successful GET received issue
+`YGUZ98_KWBN_202610291646` at `2026-10-29T16:56:46Z`. A full parser/hash
+audit at 17:00Z passed for 34 objects / 106,277,597 bytes, 81 ledger entries,
+zero missed keys, and zero finalized UTC dates. Ledger tail SHA-256:
+`26ab0e6a5b67c288d13fa253b40a7c59a58cf926c5020579c12d73f958a422df`.
+
+Snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T165646Z.jsonl`
+reverified all 34 raw-object hashes and emitted 816 rows (102 per station),
+all with receipts and unambiguous event-date assignments: 272 rows each for
+October 29–31. No interval ends at fixed-LST midnight or spans multiple event
+dates. Of these rows, 736 cover 12 hours; the remaining 80 cover 7–11.5 hours.
+Snapshot SHA-256:
+`b550c936cf019610c480f905a752769e25661b8e29f108c1994db7584bda4e1e`.
+
+Across 33 adjacent issue transitions, 712 comparable values were checked and
+10 changed (1.40%); they remain limited to the two previously identified
+transitions. The additional issue introduced no change in overlapping values.
+By band, 1/184, 3/264, and 6/264 comparable values changed. Its current-day
+KATL interval is seven hours, continuing the contraction as later same-day
+issues arrive. This is still source-content evidence only; the #12 settlement
+gate remains open and no scoring was performed.

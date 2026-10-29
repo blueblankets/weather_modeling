@@ -71,6 +71,23 @@ def parse_utc(value: str) -> datetime:
     return parsed.astimezone(UTC)
 
 
+def fixed_lstd_utc_offset(timezone_name: str, year: int) -> timedelta:
+    """Return the station's fixed local-standard-time offset from UTC.
+
+    The frozen settlement day is measured in LST, not civil time. The target
+    stations are U.S. zones; January and July samples distinguish their
+    standard and daylight offsets for the session year.
+    """
+    zone = ZoneInfo(timezone_name)
+    offsets = [
+        datetime(year, month, 15, 12, tzinfo=zone).utcoffset()
+        for month in (1, 7)
+    ]
+    if any(offset is None for offset in offsets):
+        raise ValueError(f"cannot determine fixed LST offset for {timezone_name}")
+    return min(offsets, key=lambda offset: offset.total_seconds())
+
+
 def canonical_bytes(value: Any) -> bytes:
     return (json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
 
@@ -740,16 +757,20 @@ class NdfdCollector:
         if existing:
             return existing
         now = (now or utc_now()).astimezone(UTC)
+        lst_offsets = {
+            station: fixed_lstd_utc_offset(timezone_name, now.year)
+            for station, timezone_name in self.config["station_timezones"].items()
+        }
         first_dates: list[date] = []
-        for timezone_name in self.config["station_timezones"].values():
-            local = now.astimezone(ZoneInfo(timezone_name))
-            local_midnight = local.timetz().replace(tzinfo=None) == datetime_time.min
+        for offset in lst_offsets.values():
+            local = (now + offset).replace(tzinfo=None)
+            local_midnight = local.time() == datetime_time.min
             first_dates.append(local.date() if local_midnight else local.date() + timedelta(days=1))
         first_complete = max(first_dates)
         last_date = first_complete + timedelta(days=74)
         stop_times = [
-            datetime.combine(last_date + timedelta(days=1), datetime_time.min, ZoneInfo(name)).astimezone(UTC)
-            for name in self.config["station_timezones"].values()
+            datetime.combine(last_date + timedelta(days=1), datetime_time.min, UTC) - offset
+            for offset in lst_offsets.values()
         ]
         end = max(stop_times)
         return self.ledger.append({
@@ -766,6 +787,10 @@ class NdfdCollector:
             "planned_end_utc": iso_utc(end),
             "target_complete_dates": 75,
             "target_stations": sorted(self.config["stations"]),
+            "station_lstd_utc_offsets_hours": {
+                station: int(offset.total_seconds() // 3600)
+                for station, offset in sorted(lst_offsets.items())
+            },
             "run_mode": "prospective_source_capture_only",
             "labels_or_market_data_read": False,
         })

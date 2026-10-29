@@ -96,6 +96,12 @@ does not redownload verified bytes. A later scheduled poll at `03:38:06.532Z`
   events. A privileged process check confirmed the collector still running
   under its lock after that poll.
 
+For the first captured event date (October 29), fixed-LST midnight is 05Z for
+KATL/KBOS, 06Z for KAUS/KMSY, 07Z for KDEN/KPHX, and 08Z for KLAX/KSEA. The
+03:46Z issue captured at 03:53:09.607Z was therefore locally observed before
+the event date began at every target. This establishes a usable prospective
+starting snapshot, not the source's original publication time.
+
 These initial revisions were already present in the public archive before the
 local collector began. Their local receipt times can establish local observation
 for later decisions, but are not evidence of original source availability.

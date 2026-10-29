@@ -129,7 +129,13 @@ At `04:53:21.203Z`, a later poll captured the new issue
 `04:53:20.895Z`). The hash-only audit at `04:55Z` passed with 30 ledger
 entries, ten verified objects totaling 31,304,451 bytes, zero missed keys, and
 no finalized UTC date. A read-only process check at `04:55Z` confirmed
-collector PID 5548 was still running. The source-only session remains
+collector PID 5548 was still running. The `05:03:22Z` poll returned HTTP 200
+with ten keys and no new object. A full parser/integrity reparse at `05:04Z`
+passed with 32 ledger entries, ten verified objects totaling 31,304,451 bytes,
+zero missed keys, and no finalized UTC date; the ledger tail hash was
+`d81623216f627ad9adc020c2efc7674214c7fcba4d04f91e85fcd934aaead683`. A
+read-only process check at `05:04:28Z` again confirmed PID 5548 live. This
+revalidates the captured source objects, not forecast accuracy. The source-only session remains
 scheduled through `2027-01-12T08:00:00Z`; this checkpoint adds no label,
 market quote, forecast score, or market-price evidence.
 

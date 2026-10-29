@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "capture_id": "hrrr_pblh_live_receipt_smoke_20261029_t05_f01_v1",
+  "experiment_id": "hrrr_pblh_mixing_feasibility_v1",
+  "scope": "One live NOAA HRRR archive cycle; source receipt and decoding only. No labels, model scores, Kalshi data, or trading claims.",
+  "source": {
+    "bucket": "noaa-hrrr-bdp-pds",
+    "cycle_utc": "2026-10-29T05:00:00Z",
+    "forecast_hour": 1,
+    "valid_time_utc": "2026-10-29T06:00:00Z",
+    "object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261029/conus/hrrr.t05z.wrfsfcf01.grib2",
+    "index_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261029/conus/hrrr.t05z.wrfsfcf01.grib2.idx"
+  },
+  "index_first_observation": {
+    "method": "HTTP GET of the public .idx endpoint, polled once per minute",
+    "poll_interval_seconds": 60,
+    "first_poll_started_utc": "2026-10-29T05:21:17.1972556+00:00",
+    "http_404_count": 32,
+    "last_http_404_response_finished_utc": "2026-10-29T05:52:25.2423797+00:00",
+    "first_http_200_request_started_utc": "2026-10-29T05:53:25.2500075+00:00",
+    "first_http_200_response_finished_utc": "2026-10-29T05:53:25.5004769+00:00",
+    "first_observed_interval_seconds": 60.258,
+    "interpretation": "This interval brackets first successful observation by this monitor at this S3 endpoint. It does not establish the earliest public availability across all clients."
+  },
+  "index_confirmation": {
+    "request_started_utc": "2026-10-29T05:54:02.212095+00:00",
+    "receipt_utc": "2026-10-29T05:54:02.421773+00:00",
+    "http_status": 200,
+    "bytes": 10169,
+    "sha256": "64ff586efc80afc9e610605f5d326be503841b4ab598c8d41a0db88e19fea4a4",
+    "etag_unquoted_token": "43e9463179171a6639655314e8b76955",
+    "etag_header_used_quotes": true,
+    "last_modified": "2026-10-29T05:52:53Z",
+    "last_modified_is_availability_evidence": false,
+    "hpbl_index_line": "150:115077283:d=2026102905:HPBL:surface:1 hour fcst:",
+    "next_index_line": "151:118003346:d=2026102905:HGT:level of adiabatic condensation from sfc:1 hour fcst:"
+  },
+  "field_payload": {
+    "request_started_utc": "2026-10-29T05:54:02.421839+00:00",
+    "receipt_utc": "2026-10-29T05:54:02.952931+00:00",
+    "http_status": 206,
+    "content_range": "bytes 115077283-118003345/142993257",
+    "bytes": 2926063,
+    "sha256": "a0daed8dab6104a8cd714c2e610cef1aa343d3984f4fedc4a128f5f82e823169",
+    "grib_magic": "GRIB",
+    "receipt_to_valid_time_seconds": 357.047
+  },
+  "decode_verification": {
+    "method": "Re-fetched the identical byte range and decoded in memory",
+    "verified_at_utc": "2026-10-29T05:54:28.065606+00:00",
+    "sha256_matches_first_payload_receipt": true,
+    "eccodes_version": "2.47.0",
+    "short_name": "blh",
+    "name": "Boundary layer height",
+    "units": "m",
+    "type_of_level": "surface",
+    "level": 0,
+    "forecast_time_hours": 1,
+    "validity_date": 20261029,
+    "validity_time_hhmm": 600,
+    "grid_ni": 1799,
+    "grid_nj": 1059,
+    "finite_grid_values": 1905141
+  },
+  "local_raw_sample": {
+    "path": "data/external/hrrr_pblh_mixing_feasibility_v1/raw/hrrr.20261029.t05z.f01.hpbl.grib2",
+    "saved_at_utc": "2026-10-29T05:55:23.907697+00:00",
+    "bytes": 2926063,
+    "sha256": "a0daed8dab6104a8cd714c2e610cef1aa343d3984f4fedc4a128f5f82e823169",
+    "gitignored": true,
+    "committed": false
+  },
+  "limits": [
+    "One cycle only; do not infer a general cycle-to-cycle latency distribution.",
+    "The conservative local usable time for this captured feature is the successful payload receipt at 2026-10-29T05:54:02.952931Z, not S3 Last-Modified.",
+    "This manual research retrieval is not a production input stream and cannot reconstruct historical first availability.",
+    "The C1+B V1 prospective ledger has only its freeze entry and no input producer; its event-driven key schedule is not available for reconciliation.",
+    "The historical 5,436-record index audit remains a bounded V5 floor-hour/f01 storage and field-entry screen, not the prospective C1+B schedule."
+  ]
+}

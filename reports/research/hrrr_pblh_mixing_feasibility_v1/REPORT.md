@@ -135,8 +135,31 @@ contains identity keys but no fixed intraday cadence, and its checked-in ledger
 contains only the freeze entry. The V5 retrospective schedule must not be
 presented as the prospective event-driven schedule.
 
-No model rows were materialized and no long GRIB collector was started. Only
-four GRIB ranges and the 5,436 small `.idx` metadata files were collected.
+No model rows were materialized and no long GRIB collector was started.
+The historical screen used four GRIB ranges and 5,436 small index metadata
+files; the separate live smoke below adds one HPBL range.
+
+## Live receipt-time smoke
+
+A one-cycle live S3 receipt observation is recorded in
+LIVE_RECEIPT_SMOKE.json. The t05z f01 index returned HTTP 404 through
+05:52:25.242Z and first returned HTTP 200 at 05:53:25.500Z, giving a 60.258
+second first-observed interval for this monitor. A follow-up read confirmed
+the cycle-matched HPBL index record and its byte range. The indexed HPBL range
+was received at 05:54:02.953Z with HTTP 206, 2,926,063 bytes, and SHA-256
+a0daed8dab6104a8cd714c2e610cef1aa343d3984f4fedc4a128f5f82e823169.
+Its valid time is 06:00Z, about 5m57s after local receipt. ecCodes 2.47.0
+decoded the field as blh / Boundary layer height in meters, with 1,905,141
+finite grid values. A byte-identical local copy is preserved under the
+ignored raw-sample directory; it is not committed.
+
+The S3 Last-Modified value was 05:52:53Z and is retained as object metadata
+only. The usable local receipt time for this sample is the completed payload
+GET at 05:54:02.953Z. This is one manually observed cycle, not a production
+stream, a general latency distribution, or historical first-public-availability
+evidence. The C1+B V1 ledger still has no input rows or live producer, so its
+event-driven key schedule remains unavailable. No label, score, Kalshi price,
+or model-value claim was produced.
 
 ## Verdict and next gates
 

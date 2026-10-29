@@ -188,6 +188,29 @@ The integrity snapshot is
 SHA-256 `8842a763ab008656c70916aa07bd142796e986319d229ab4937ac2afb41b0b9d`.
 Reproduce with `python scripts/research/audit_kalshi_weather_index_station_blend_capture_v1.py data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture --config configs/kalshi_weather_index_station_blend_feasibility_v1.json --report reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_PROGRESS_20261029054755Z.json`.
 
+### Continued live nighttime checkpoint (2026-10-29T05:51:07Z)
+
+The independent ledger/object audit now covers 43 cycles and passed with zero
+errors. It verified 132 accepted requests and response bodies (129 index
+requests plus three calibration requests), 129 unique objects totaling 234,238
+bytes, and 298 ledger events. Manifest status remains `running`; config and
+producer hashes match the supplied identities.
+
+The overlapping API responses contain 116 Greater Boston points, 119 LA Coastal
+points, and 115 Puget Sound points. All 350 points have raw status `incomplete`
+and none has a non-null `v`, `contributors`, or `receipt_basis`. Member rows
+have 1,667 populated `station_id`, `source`, `code`, `temp_f`, and
+`received_at_ms` values; `obs_time_ms` and `primary_code` remain absent. The
+difference between member source-received time and local full-response receipt
+ranges from 15.621 to 163.381 seconds. City medians are 88.486 seconds for
+Boston, 90.449 for LA, and 87.032 for Puget Sound. These compare two clocks and
+do not establish first public availability.
+
+The snapshot is
+[CAPTURE_INTEGRITY_PROGRESS_20261029055101Z.json](CAPTURE_INTEGRITY_PROGRESS_20261029055101Z.json),
+SHA-256 `5c51feacb6ff28f76027af4e0974c02f15a83a8f861357cbbab991b991436e764`.
+Reproduce with `python scripts/research/audit_kalshi_weather_index_station_blend_capture_v1.py data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture --config configs/kalshi_weather_index_station_blend_feasibility_v1.json --report reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_PROGRESS_20261029055101Z.json`.
+
 ### Filed contract cross-check: all three sampled cities
 
 The October 1, 2026 CFTC filings for Greater Boston, Puget Sound, and Coastal

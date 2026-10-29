@@ -127,3 +127,60 @@ An optional JSONL snapshot may be written under
 `data/derived/ndfd_edited_maxt_c1b_v1/` with `--output`; the manifest binds the
 config hash, ledger tail, and local-receipt rule. The output writer is atomic
 and rejects destinations outside that derived-data directory.
+
+## Prospective capture refresh at 14:37Z
+
+On 2026-10-29, the latest successfully received object in this refresh was
+`YGUZ98_KWBN_202610291416`, received locally at
+`2026-10-29T14:37:05.098Z`. The 14:42:06.735Z poll found no additional object.
+That poll leaves 74 hash-chained ledger entries with tail SHA-256
+`de89c383a27874bcd35a8aa9baaaa14ca13b4498b34f60d2425d77f10d41476a`. The
+capture now contains 29 ready objects / 90,663,554 bytes. All 29 raw-object
+hashes passed re-verification.
+
+The refresh materialized 696 station-band rows (87 per station) in
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T143705Z.jsonl`.
+All rows have local receipts and map to one unambiguous fixed-LST date: 232
+rows each for October 29, 30, and 31. None ends at fixed-LST midnight or spans
+multiple event dates. Of the 696 intervals, 656 are 12 hours and 40 are between
+9.5 and 11.5 hours. Snapshot SHA-256:
+`f84c9a42af000967e8638a4c982d2ffb2b98e81f479f7f775311f1519012201a`.
+
+Across 28 adjacent issue transitions ordered by successful local GET receipt,
+632 comparable station-band values were checked and 10 changed (1.58%). The
+changes occurred in two transitions: the previously documented 04:46Z to
+05:06Z transition and the later transition from the 06:06Z issue to the
+06:47Z issue, whose local receipt was `14:31:50.423Z`. By band, 1/184, 3/224,
+and 6/224 comparable values changed. These are source-content revisions only.
+The long sleep interval delayed local capture of several listed issues; issue
+time and archive metadata do not establish when a revision first became
+available. No labels, market prices, model scores, or trading results were
+read or created. Task #12's settlement-source/version gate remains unresolved,
+so the no-score gate remains in force.
+
+## Capture refresh through 16:51Z
+
+The collector continued after the prior snapshot. A full parser/hash audit at
+`2026-10-29T16:51Z` passed for 33 objects / 103,152,983 bytes, with 79 ledger
+entries, zero missed keys, zero finalized UTC dates, and tail SHA-256
+`700c187d4087e709a596a1ced8f56dc356ceddded81ebb126c7114070120ad94`. The
+latest issue, `YGUZ98_KWBN_202610291616`, was received locally at
+`2026-10-29T16:51:44.535Z`.
+
+The updated interval snapshot is
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T165144Z.jsonl`;
+it reverified all 33 raw object hashes and materialized 792 rows (99 per
+station). All rows have local receipts and map to one unambiguous fixed-LST
+date, with 264 rows each for October 29, 30, and 31. No interval ends at
+fixed-LST midnight or spans multiple event dates. There are 720 12-hour rows;
+the remaining 72 rows have intervals from 7.5 to 11.5 hours. Snapshot SHA-256:
+`5e6cee6987a86f69f6d5c48b6c2b4c9d0ff2719bb785001ccc4aae141abe2a10`.
+
+Across 32 adjacent local-receipt-ordered issue transitions, 696 comparable
+station-band values were checked and 10 changed (1.44%). The changed values
+remain limited to two transitions: 04:46Z to 05:06Z and 06:06Z to 06:47Z.
+By band, 1/184, 3/256, and 6/256 comparable values changed. Later captured
+issues introduced no additional changes in the overlapping station-band
+values. This remains source-content evidence only; there is no scoring or
+market comparison, and the task #12 settlement-source/version gate remains
+unresolved.

@@ -148,6 +148,50 @@ The versioned output is
 SHA-256 `31cb398ffb7f16a5c0c1198fdbc557b0ff1570aba5c4d42cafd93817878e90ee`.
 Reproduce it with `python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --station-geometry reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json --window-sizes 5 11 21 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029052825.json`.
 
+### Extended live nighttime source checkpoint (as of 2026-10-29T05:53:58Z)
+
+The independent capture-integrity audit verified all 29 accepted objects and
+all 29 materialized files (147,191,524 bytes) against recorded sizes and
+SHA-256 values. There are 28 exact five-minute scan-start intervals from
+03:26:17.2Z through 05:46:17.2Z, with no unresolved missing, retryable, or
+terminal objects. Seventeen scan starts were at or after collector launch;
+local full-GET receipts followed scan end by 49.775–106.330 seconds (median
+78.724 seconds). This measures this collector's receipt timing and does not
+establish first public availability.
+
+I rehashed and decoded the same 29 objects with packed probability
+auto-scaling disabled. At each of the eight airports, all 29 scans had 100%
+joint-good pixels in each diagnostic window: 25/25 for 5×5, 121/121 for 11×11,
+and 441/441 for 21×21. Each station has 26 exact 15-minute scan-start pairs.
+The table shows mean absolute changes in the window-mean cloud probability;
+these are descriptive measurements from a short nighttime sample, not feature
+or forecast results.
+
+| Station | 5×5 | 21×21 |
+|---|---:|---:|
+| KATL | 0.004 | 0.022 |
+| KAUS | 0.055 | 0.043 |
+| KBOS | 0.090 | 0.070 |
+| KDEN | 0.111 | 0.059 |
+| KLAX | 0.009 | 0.010 |
+| KMSY | 0.004 | 0.003 |
+| KPHX | 0.022 | 0.013 |
+| KSEA | 0.066 | 0.047 |
+
+The raw sample spans 03:26:17.2Z–05:46:17.2Z and is still nighttime at all
+study stations. It therefore checks source coverage and temporal variation;
+it does not test the expected daylight-heating mechanism. No window was
+selected, and no settlement labels, market prices, score, or trading claim was
+used.
+
+The capture integrity snapshot is
+[CAPTURE_INTEGRITY_PROGRESS_20261029T055330Z.json](CAPTURE_INTEGRITY_PROGRESS_20261029T055330Z.json),
+SHA-256 `a55ef77ee06cd6e05ebbf1339c759920b47ba65d41dbdda044536dac9270bbd1`.
+The coverage and dynamics snapshot is
+[CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029055330.json](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029055330.json),
+SHA-256 `2c6ede87db5830ce5c533dfb53b0d13ee0dc833087b721a20d4a6dc10336a04b`.
+Reproduce the capture audit with `python scripts/research/audit_goes19_acm_capture_integrity_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_INTEGRITY_PROGRESS_20261029T055330Z.json`, and the multi-scale audit with `python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --station-geometry reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json --window-sizes 5 11 21 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029055330.json`.
+
 ## Overlap check
 
 This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests observed cloud state and cloud clearing rather than surface-temperature retrievals. It is also distinct from neighboring-METAR innovations (#5), NDFD guidance (#13), and the residual-shape head (#15).

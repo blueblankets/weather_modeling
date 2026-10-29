@@ -8,7 +8,7 @@ Branch base: 392209f8e69b4a2e01093180af1d79dc76b13c3c
 
 Can point-in-time GOES-19 ABI Clear Sky Mask (CSM) observations supply a distinct, timely cloud-clearing signal for updating the remaining-day high-temperature forecast beyond frozen C1?
 
-This began as a source-feasibility audit. On 2026-10-29, one real-file parser check and a 14-object live collector smoke were completed. A bounded prospective capture is being prepared. No historical model score was computed, and no market edge is claimed.
+This began as a source-feasibility audit. On 2026-10-29, one real-file parser check and a 14-object live collector smoke were completed, and the bounded prospective capture was started. No historical model score was computed, and no market edge is claimed.
 
 ## Finding
 
@@ -35,6 +35,10 @@ This finding does not establish that the fields add forecast skill. It does not 
 - The collector is `scripts/research/collect_goes19_acm_csm_capture_v1.py`. Its raw evidence uses an append-only JSONL ledger; each accepted file is written atomically and checked against listing size, ETag, product identity, and SHA-256. It stores scan, creation, S3 modification, first local listing, request-start, and completed local GET times separately. Retries preserve `missing`, `retryable`, and `terminal` states. Restart logic re-lists from the last successful hourly listing with an overlap, and one process lock protects the output directory.
 - The bounded plan covers 14 fixed-LST event dates, 2026-10-30 through 2026-11-12, for the eight benchmark stations. The union of their settlement windows is 2026-10-30T05:00Z through 2026-11-13T08:00Z (339 hours). The collector begins ahead of that event window, polls every 60 seconds, retains one preceding hour for context, and stops ten minutes after the end boundary. Its raw-byte cap is 26,000,000,000 bytes. The observed 286-object sample day totaled 1,422,486,736 bytes; the cap leaves headroom over the roughly 23.3 GB estimate for this 15.16-day union window.
 - This is an evidence-capture plan, not a frozen feature/evaluation protocol. It does not authorize scoring. The exact settlement-label/source gate in task #12 remains unresolved, and retrospective source timestamps do not establish first availability.
+
+### Capture launch checkpoint (2026-10-29T04:26:06Z)
+
+The live capture uses raw output at `data/raw/goes19_acm_cloud_transition_v1/`. Its manifest fixes the capture window to 2026-10-29T04:24:45Z through 2026-11-13T08:00:00Z, with a 60-second poll and 26,000,000,000-byte cap. At the second completed poll (04:26:04.890–04:26:05.642Z), 12 objects totaling 60,572,228 bytes were accepted, with zero retryable/missing and zero terminal objects. The collector process is active under PID 18696. These startup objects have actual local retrieval receipts and are not treated as evidence of source first availability.
 
 ## Overlap check
 

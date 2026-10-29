@@ -1,0 +1,1407 @@
+{
+  "accepted_object_hashes": [
+    "0b5e1ae29f491aade3b41c5799e38181405125c098a2fbe987729d1733d8104d",
+    "11442f24c0d1097b0de9bd0f792ca3262cebde58fda5883facad01c57ca1bfec",
+    "21a2a5fc416273b79334eef3588042f495abb7bf22d740f0a0bf679ae81b919e",
+    "2e48d1832951f814f3690785a31cc121e87c3e2e8f874db6d4ec246582f76eee",
+    "3f115d2521ff89e4881bd19dcd013dcbaeffc662ca5f1c6f91469c0d1e432327",
+    "4d1661d17e21955f2c7d930d23c83cdd90ef9637bd6b73ec8027fb45fc4c0dcd",
+    "4dc529852f9554a8d0c27c10bf306813fb25cac2a25fa795ca761cc9e6f02175",
+    "82842e8661bc4415696d534a5d6c64f0fc7c2e87633a5eeb68a647a45e85decf",
+    "9d0985ab1fcd726fe5d3f315f6cdb33f957305361215fd86180f80c61c53c12a",
+    "a5f32b6a7566bc324d16375d31ad0381e971c66365a58db8af63fdc0683447c1",
+    "cf86483208f611674d1e8b004586f98c39563cd5b678572ef10c5bfa846b0350",
+    "e750fdd7db722e387ecc8da01d189eef8a8ff7411a745736962454f36cc4cd8c"
+  ],
+  "accepted_request_count": 15,
+  "accepted_response_bytes_with_overlap": 43050,
+  "audit_version": "1.0.0",
+  "audited_at_utc": "2026-10-29T05:12:07Z",
+  "calibration_request_attempt_count": 3,
+  "capture_root": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\kalshi-weather-index-feasibility-v1\\data\\raw\\kalshi_weather_index_station_blend_feasibility_v1\\capture",
+  "city_summaries": {
+    "greater-boston": {
+      "calibration_attempts": 1,
+      "calibration_config_versions": [
+        "greater-boston-temperature-v1.0",
+        "greater-boston-temperature-v1.0-cal-20260831",
+        "greater-boston-temperature-v1.0-cal-20260907",
+        "greater-boston-temperature-v1.0-cal-20260914",
+        "greater-boston-temperature-v1.0-cal-20260921",
+        "greater-boston-temperature-v1.0-cal-20260928",
+        "greater-boston-temperature-v1.0-cal-20261005",
+        "greater-boston-temperature-v1.0-cal-20261012",
+        "greater-boston-temperature-v1.0-cal-20261019",
+        "greater-boston-temperature-v1.0-cal-20261026"
+      ],
+      "calibration_record_count": 10,
+      "calibration_records": [
+        {
+          "calibration_window_end_ms": null,
+          "calibration_window_start_ms": null,
+          "change_reason": "initial configuration from the 2026-08-27 proposed city configuration tables",
+          "city_reference_c": -0.11999999999999998,
+          "config_version": "greater-boston-temperature-v1.0",
+          "effective_at_ms": 1787875200000,
+          "published_at_ms": 1787875200000,
+          "stations": [
+            {
+              "offset_c": 1.1,
+              "station_id": "KBOS1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.3,
+              "station_id": "KBED1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.3,
+              "station_id": "KOWD1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.7,
+              "station_id": "KORH1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": null,
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1788134400000,
+          "calibration_window_start_ms": 1787529600000,
+          "change_reason": "weekly offset calibration for [2026-08-24T00:00:00Z,2026-08-31T00:00:00Z)",
+          "city_reference_c": -0.11999999999999998,
+          "config_version": "greater-boston-temperature-v1.0-cal-20260831",
+          "effective_at_ms": 1788134760000,
+          "published_at_ms": 1788134710230,
+          "stations": [
+            {
+              "offset_c": 1.1,
+              "station_id": "KBOS1M",
+              "update_note": "insufficient residuals=2531 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.3,
+              "station_id": "KBED1M",
+              "update_note": "insufficient residuals=2329 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.3,
+              "station_id": "KOWD1M",
+              "update_note": "insufficient residuals=2532 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.7,
+              "station_id": "KORH1M",
+              "update_note": "insufficient residuals=2532 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": "insufficient residuals=2530 days=3",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1788739200000,
+          "calibration_window_start_ms": 1788134400000,
+          "change_reason": "weekly offset calibration for [2026-08-31T00:00:00Z,2026-09-07T00:00:00Z)",
+          "city_reference_c": -0.09000000000000001,
+          "config_version": "greater-boston-temperature-v1.0-cal-20260907",
+          "effective_at_ms": 1788739560000,
+          "published_at_ms": 1788739502546,
+          "stations": [
+            {
+              "offset_c": 1.05,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9307 days=7 target_c=1.000000 adjustment_c=-0.050000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.3,
+              "station_id": "KBED1M",
+              "update_note": "insufficient residuals=1769 days=2",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.15,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=9310 days=7 target_c=0.000000 adjustment_c=-0.150000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.35,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=9310 days=7 target_c=-1.000000 adjustment_c=0.350000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=9309 days=7 target_c=0.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1789344000000,
+          "calibration_window_start_ms": 1788739200000,
+          "change_reason": "weekly offset calibration for [2026-09-07T00:00:00Z,2026-09-14T00:00:00Z)",
+          "city_reference_c": -0.09500000000000003,
+          "config_version": "greater-boston-temperature-v1.0-cal-20260914",
+          "effective_at_ms": 1789344360000,
+          "published_at_ms": 1789344327737,
+          "stations": [
+            {
+              "offset_c": 1.275,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9366 days=7 target_c=1.500000 adjustment_c=0.225000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.4,
+              "station_id": "KBED1M",
+              "update_note": "updated residuals=7136 days=6 target_c=-0.500000 adjustment_c=-0.100000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.075,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=9373 days=7 target_c=0.000000 adjustment_c=-0.075000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.425,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=9308 days=7 target_c=-1.500000 adjustment_c=-0.075000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=9358 days=7 target_c=0.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1789948800000,
+          "calibration_window_start_ms": 1789344000000,
+          "change_reason": "weekly offset calibration for [2026-09-14T00:00:00Z,2026-09-21T00:00:00Z)",
+          "city_reference_c": -0.04749999999999996,
+          "config_version": "greater-boston-temperature-v1.0-cal-20260921",
+          "effective_at_ms": 1789949160000,
+          "published_at_ms": 1789949108464,
+          "stations": [
+            {
+              "offset_c": 1.3875,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9427 days=7 target_c=1.500000 adjustment_c=0.112500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.45,
+              "station_id": "KBED1M",
+              "update_note": "updated residuals=8675 days=7 target_c=-0.500000 adjustment_c=-0.050000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.0375,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=9433 days=7 target_c=0.000000 adjustment_c=-0.037500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.2125,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=9432 days=7 target_c=-1.000000 adjustment_c=0.212500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=9419 days=7 target_c=0.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1790553600000,
+          "calibration_window_start_ms": 1789948800000,
+          "change_reason": "weekly offset calibration for [2026-09-21T00:00:00Z,2026-09-28T00:00:00Z)",
+          "city_reference_c": -0.16874999999999998,
+          "config_version": "greater-boston-temperature-v1.0-cal-20260928",
+          "effective_at_ms": 1790553960000,
+          "published_at_ms": 1790553923705,
+          "stations": [
+            {
+              "offset_c": 1.19375,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9332 days=7 target_c=1.000000 adjustment_c=-0.193750",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.45,
+              "station_id": "KBED1M",
+              "update_note": "insufficient residuals=750 days=1",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.01875,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=9332 days=7 target_c=0.000000 adjustment_c=-0.018750",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.60625,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=9332 days=7 target_c=-2.000000 adjustment_c=-0.393750",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=9332 days=7 target_c=0.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1791158400000,
+          "calibration_window_start_ms": 1790553600000,
+          "change_reason": "weekly offset calibration for [2026-09-28T00:00:00Z,2026-10-05T00:00:00Z)",
+          "city_reference_c": -0.22937500000000002,
+          "config_version": "greater-boston-temperature-v1.0-cal-20261005",
+          "effective_at_ms": 1791158760000,
+          "published_at_ms": 1791158718962,
+          "stations": [
+            {
+              "offset_c": 1.096875,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9272 days=7 target_c=1.000000 adjustment_c=-0.096875",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.45,
+              "station_id": "KBED1M",
+              "update_note": "insufficient residuals=3325 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.009375,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=9272 days=7 target_c=0.000000 adjustment_c=-0.009375",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.803125,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=9272 days=7 target_c=-2.000000 adjustment_c=-0.196875",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=9270 days=7 target_c=0.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1791763200000,
+          "calibration_window_start_ms": 1791158400000,
+          "change_reason": "weekly offset calibration for [2026-10-05T00:00:00Z,2026-10-12T00:00:00Z)",
+          "city_reference_c": -0.16468750000000004,
+          "config_version": "greater-boston-temperature-v1.0-cal-20261012",
+          "effective_at_ms": 1791763560000,
+          "published_at_ms": 1791763503103,
+          "stations": [
+            {
+              "offset_c": 1.5484375,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9161 days=7 target_c=2.000000 adjustment_c=0.451562",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.7250000000000001,
+              "station_id": "KBED1M",
+              "update_note": "updated residuals=8516 days=7 target_c=-1.000000 adjustment_c=-0.275000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.0046875,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=7609 days=7 target_c=0.000000 adjustment_c=-0.004687",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.6515625,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=9149 days=7 target_c=-1.500000 adjustment_c=0.151563",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=9173 days=7 target_c=0.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1792368000000,
+          "calibration_window_start_ms": 1791763200000,
+          "change_reason": "weekly offset calibration for [2026-10-12T00:00:00Z,2026-10-19T00:00:00Z)",
+          "city_reference_c": -0.13234375000000004,
+          "config_version": "greater-boston-temperature-v1.0-cal-20261019",
+          "effective_at_ms": 1792368360000,
+          "published_at_ms": 1792368325751,
+          "stations": [
+            {
+              "offset_c": 1.27421875,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9377 days=7 target_c=1.000000 adjustment_c=-0.274219",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.8625,
+              "station_id": "KBED1M",
+              "update_note": "updated residuals=8722 days=7 target_c=-1.000000 adjustment_c=-0.137500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.25234375,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=9390 days=7 target_c=0.500000 adjustment_c=0.247656",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.57578125,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=9390 days=7 target_c=-1.500000 adjustment_c=0.075781",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.25,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=8641 days=7 target_c=0.500000 adjustment_c=0.250000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1792972800000,
+          "calibration_window_start_ms": 1792368000000,
+          "change_reason": "weekly offset calibration for [2026-10-19T00:00:00Z,2026-10-26T00:00:00Z)",
+          "city_reference_c": -0.12374999999999997,
+          "config_version": "greater-boston-temperature-v1.0-cal-20261026",
+          "effective_at_ms": 1792973160000,
+          "published_at_ms": 1792973128259,
+          "stations": [
+            {
+              "offset_c": 1.387109375,
+              "station_id": "KBOS1M",
+              "update_note": "updated residuals=9393 days=7 target_c=1.500000 adjustment_c=0.112891",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.93125,
+              "station_id": "KBED1M",
+              "update_note": "updated residuals=8846 days=7 target_c=-1.000000 adjustment_c=-0.068750",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.126171875,
+              "station_id": "KOWD1M",
+              "update_note": "updated residuals=9406 days=7 target_c=0.000000 adjustment_c=-0.126172",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.07578125,
+              "station_id": "KORH1M",
+              "update_note": "updated residuals=8850 days=7 target_c=0.500000 adjustment_c=0.500000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.125,
+              "station_id": "KTAN1M",
+              "update_note": "updated residuals=9399 days=7 target_c=-0.500000 adjustment_c=-0.375000",
+              "weight": 0.2
+            }
+          ]
+        }
+      ],
+      "calibration_station_ids": [
+        "KBED1M",
+        "KBOS1M",
+        "KORH1M",
+        "KOWD1M",
+        "KTAN1M"
+      ],
+      "first_local_response_receipt_utc": "2026-10-29T05:03:14.317Z",
+      "index_attempts": 4,
+      "index_point_non_null_field_counts": {
+        "stations": 7
+      },
+      "last_local_response_receipt_utc": "2026-10-29T05:11:56.718Z",
+      "member_code_values": [
+        "pending"
+      ],
+      "member_field_non_null_counts": {
+        "code": 30,
+        "received_at_ms": 30,
+        "source": 30,
+        "station_id": 30,
+        "temp_f": 30
+      },
+      "member_source_receipt_to_local_response_lag_seconds": {
+        "max": 150.219,
+        "median": 95.684,
+        "min": 29.239,
+        "n": 30
+      },
+      "member_station_ids": [
+        "KBED1M",
+        "KBOS1M",
+        "KORH1M",
+        "KOWD1M",
+        "KTAN1M"
+      ],
+      "raw_status_counts_including_overlap": {
+        "incomplete": 7
+      },
+      "returned_index_points_including_overlap": 7
+    },
+    "la-coastal": {
+      "calibration_attempts": 1,
+      "calibration_config_versions": [
+        "la-coastal-temperature-v1.0",
+        "la-coastal-temperature-v1.0-cal-20260907",
+        "la-coastal-temperature-v1.0-cal-20260914",
+        "la-coastal-temperature-v1.0-cal-20260921",
+        "la-coastal-temperature-v1.0-cal-20260928",
+        "la-coastal-temperature-v1.0-cal-20261005",
+        "la-coastal-temperature-v1.0-cal-20261012",
+        "la-coastal-temperature-v1.0-cal-20261019",
+        "la-coastal-temperature-v1.0-cal-20261026"
+      ],
+      "calibration_record_count": 9,
+      "calibration_records": [
+        {
+          "calibration_window_end_ms": null,
+          "calibration_window_start_ms": null,
+          "change_reason": "initial configuration from the 2026-09-03 NYC / Chicago / Coastal LA hybrid validation",
+          "city_reference_c": -0.10000000000000003,
+          "config_version": "la-coastal-temperature-v1.0",
+          "effective_at_ms": 1788393600000,
+          "published_at_ms": 1788393600000,
+          "stations": [
+            {
+              "offset_c": 0,
+              "station_id": "KHHR1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KLAX1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.5,
+              "station_id": "KLGB1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1,
+              "station_id": "KSNA1M",
+              "update_note": null,
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1788739200000,
+          "calibration_window_start_ms": 1788134400000,
+          "change_reason": "weekly offset calibration for [2026-08-31T00:00:00Z,2026-09-07T00:00:00Z)",
+          "city_reference_c": -0.10000000000000003,
+          "config_version": "la-coastal-temperature-v1.0-cal-20260907",
+          "effective_at_ms": 1788739560000,
+          "published_at_ms": 1788739503305,
+          "stations": [
+            {
+              "offset_c": 0,
+              "station_id": "KHHR1M",
+              "update_note": "insufficient residuals=3400 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KLAX1M",
+              "update_note": "insufficient residuals=3400 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "insufficient residuals=3400 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.5,
+              "station_id": "KLGB1M",
+              "update_note": "insufficient residuals=3351 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1,
+              "station_id": "KSNA1M",
+              "update_note": "insufficient residuals=3400 days=3",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1789344000000,
+          "calibration_window_start_ms": 1788739200000,
+          "change_reason": "weekly offset calibration for [2026-09-07T00:00:00Z,2026-09-14T00:00:00Z)",
+          "city_reference_c": 0,
+          "config_version": "la-coastal-temperature-v1.0-cal-20260914",
+          "effective_at_ms": 1789344360000,
+          "published_at_ms": 1789344328594,
+          "stations": [
+            {
+              "offset_c": 0.25,
+              "station_id": "KHHR1M",
+              "update_note": "updated residuals=10022 days=7 target_c=0.500000 adjustment_c=0.250000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.5,
+              "station_id": "KLAX1M",
+              "update_note": "updated residuals=10016 days=7 target_c=0.000000 adjustment_c=0.500000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "updated residuals=10045 days=7 target_c=-1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.25,
+              "station_id": "KLGB1M",
+              "update_note": "updated residuals=10005 days=7 target_c=0.000000 adjustment_c=-0.250000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1,
+              "station_id": "KSNA1M",
+              "update_note": "updated residuals=9711 days=7 target_c=1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1789948800000,
+          "calibration_window_start_ms": 1789344000000,
+          "change_reason": "weekly offset calibration for [2026-09-14T00:00:00Z,2026-09-21T00:00:00Z)",
+          "city_reference_c": -0.04999999999999999,
+          "config_version": "la-coastal-temperature-v1.0-cal-20260921",
+          "effective_at_ms": 1789949160000,
+          "published_at_ms": 1789949109345,
+          "stations": [
+            {
+              "offset_c": 0.375,
+              "station_id": "KHHR1M",
+              "update_note": "updated residuals=9842 days=7 target_c=0.500000 adjustment_c=0.125000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.25,
+              "station_id": "KLAX1M",
+              "update_note": "updated residuals=9852 days=7 target_c=0.000000 adjustment_c=0.250000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "updated residuals=9852 days=7 target_c=-1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.125,
+              "station_id": "KLGB1M",
+              "update_note": "updated residuals=7408 days=6 target_c=0.000000 adjustment_c=-0.125000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.5,
+              "station_id": "KSNA1M",
+              "update_note": "updated residuals=9852 days=7 target_c=0.000000 adjustment_c=-0.500000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1790553600000,
+          "calibration_window_start_ms": 1789948800000,
+          "change_reason": "weekly offset calibration for [2026-09-21T00:00:00Z,2026-09-28T00:00:00Z)",
+          "city_reference_c": -0.07499999999999998,
+          "config_version": "la-coastal-temperature-v1.0-cal-20260928",
+          "effective_at_ms": 1790553960000,
+          "published_at_ms": 1790553924613,
+          "stations": [
+            {
+              "offset_c": 0.1875,
+              "station_id": "KHHR1M",
+              "update_note": "updated residuals=10010 days=7 target_c=0.000000 adjustment_c=-0.187500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.125,
+              "station_id": "KLAX1M",
+              "update_note": "updated residuals=10034 days=7 target_c=0.000000 adjustment_c=0.125000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "updated residuals=10004 days=7 target_c=-1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.0625,
+              "station_id": "KLGB1M",
+              "update_note": "updated residuals=9968 days=7 target_c=0.000000 adjustment_c=-0.062500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.5,
+              "station_id": "KSNA1M",
+              "update_note": "updated residuals=10032 days=7 target_c=0.500000 adjustment_c=0.000000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1791158400000,
+          "calibration_window_start_ms": 1790553600000,
+          "change_reason": "weekly offset calibration for [2026-09-28T00:00:00Z,2026-10-05T00:00:00Z)",
+          "city_reference_c": -0.08749999999999998,
+          "config_version": "la-coastal-temperature-v1.0-cal-20261005",
+          "effective_at_ms": 1791158760000,
+          "published_at_ms": 1791158719911,
+          "stations": [
+            {
+              "offset_c": 0.34375,
+              "station_id": "KHHR1M",
+              "update_note": "updated residuals=10018 days=7 target_c=0.500000 adjustment_c=0.156250",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.0625,
+              "station_id": "KLAX1M",
+              "update_note": "updated residuals=10014 days=7 target_c=0.000000 adjustment_c=0.062500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "updated residuals=10018 days=7 target_c=-1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.03125,
+              "station_id": "KLGB1M",
+              "update_note": "updated residuals=10016 days=7 target_c=0.000000 adjustment_c=-0.031250",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.25,
+              "station_id": "KSNA1M",
+              "update_note": "updated residuals=9986 days=7 target_c=0.000000 adjustment_c=-0.250000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1791763200000,
+          "calibration_window_start_ms": 1791158400000,
+          "change_reason": "weekly offset calibration for [2026-10-05T00:00:00Z,2026-10-12T00:00:00Z)",
+          "city_reference_c": -0.09375,
+          "config_version": "la-coastal-temperature-v1.0-cal-20261012",
+          "effective_at_ms": 1791763560000,
+          "published_at_ms": 1791763504007,
+          "stations": [
+            {
+              "offset_c": 0.171875,
+              "station_id": "KHHR1M",
+              "update_note": "updated residuals=9816 days=7 target_c=0.000000 adjustment_c=-0.171875",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.03125,
+              "station_id": "KLAX1M",
+              "update_note": "updated residuals=9861 days=7 target_c=0.000000 adjustment_c=0.031250",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "updated residuals=9857 days=7 target_c=-1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.015625,
+              "station_id": "KLGB1M",
+              "update_note": "updated residuals=9866 days=7 target_c=0.000000 adjustment_c=-0.015625",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.375,
+              "station_id": "KSNA1M",
+              "update_note": "updated residuals=9849 days=7 target_c=0.500000 adjustment_c=0.125000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1792368000000,
+          "calibration_window_start_ms": 1791763200000,
+          "change_reason": "weekly offset calibration for [2026-10-12T00:00:00Z,2026-10-19T00:00:00Z)",
+          "city_reference_c": -0.146875,
+          "config_version": "la-coastal-temperature-v1.0-cal-20261019",
+          "effective_at_ms": 1792368360000,
+          "published_at_ms": 1792368326712,
+          "stations": [
+            {
+              "offset_c": 0.0859375,
+              "station_id": "KHHR1M",
+              "update_note": "updated residuals=10041 days=7 target_c=0.000000 adjustment_c=-0.085938",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.015625,
+              "station_id": "KLAX1M",
+              "update_note": "updated residuals=9979 days=7 target_c=0.000000 adjustment_c=0.015625",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "updated residuals=10052 days=7 target_c=-1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.0078125,
+              "station_id": "KLGB1M",
+              "update_note": "updated residuals=10062 days=7 target_c=0.000000 adjustment_c=-0.007812",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.1875,
+              "station_id": "KSNA1M",
+              "update_note": "updated residuals=10043 days=7 target_c=0.000000 adjustment_c=-0.187500",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1792972800000,
+          "calibration_window_start_ms": 1792368000000,
+          "change_reason": "weekly offset calibration for [2026-10-19T00:00:00Z,2026-10-26T00:00:00Z)",
+          "city_reference_c": -0.12343749999999999,
+          "config_version": "la-coastal-temperature-v1.0-cal-20261026",
+          "effective_at_ms": 1792973160000,
+          "published_at_ms": 1792973128868,
+          "stations": [
+            {
+              "offset_c": 0.29296875,
+              "station_id": "KHHR1M",
+              "update_note": "updated residuals=10011 days=7 target_c=0.500000 adjustment_c=0.207031",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.0078125,
+              "station_id": "KLAX1M",
+              "update_note": "updated residuals=9519 days=7 target_c=0.000000 adjustment_c=0.007812",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1,
+              "station_id": "KSMO1M",
+              "update_note": "updated residuals=10006 days=7 target_c=-1.000000 adjustment_c=0.000000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.00390625,
+              "station_id": "KLGB1M",
+              "update_note": "updated residuals=10011 days=7 target_c=0.000000 adjustment_c=-0.003906",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.09375,
+              "station_id": "KSNA1M",
+              "update_note": "updated residuals=10011 days=7 target_c=0.000000 adjustment_c=-0.093750",
+              "weight": 0.2
+            }
+          ]
+        }
+      ],
+      "calibration_station_ids": [
+        "KHHR1M",
+        "KLAX1M",
+        "KLGB1M",
+        "KSMO1M",
+        "KSNA1M"
+      ],
+      "first_local_response_receipt_utc": "2026-10-29T05:03:14.698Z",
+      "index_attempts": 4,
+      "index_point_non_null_field_counts": {
+        "stations": 8
+      },
+      "last_local_response_receipt_utc": "2026-10-29T05:11:56.984Z",
+      "member_code_values": [
+        "pending"
+      ],
+      "member_field_non_null_counts": {
+        "code": 40,
+        "received_at_ms": 40,
+        "source": 40,
+        "station_id": 40,
+        "temp_f": 40
+      },
+      "member_source_receipt_to_local_response_lag_seconds": {
+        "max": 149.592,
+        "median": 79.552,
+        "min": 26.475,
+        "n": 40
+      },
+      "member_station_ids": [
+        "KHHR1M",
+        "KLAX1M",
+        "KLGB1M",
+        "KSMO1M",
+        "KSNA1M"
+      ],
+      "raw_status_counts_including_overlap": {
+        "incomplete": 8
+      },
+      "returned_index_points_including_overlap": 8
+    },
+    "puget-sound": {
+      "calibration_attempts": 1,
+      "calibration_config_versions": [
+        "puget-sound-temperature-v1.0",
+        "puget-sound-temperature-v1.0-cal-20260831",
+        "puget-sound-temperature-v1.0-cal-20260907",
+        "puget-sound-temperature-v1.0-cal-20260914",
+        "puget-sound-temperature-v1.0-cal-20260921",
+        "puget-sound-temperature-v1.0-cal-20260928",
+        "puget-sound-temperature-v1.0-cal-20261005",
+        "puget-sound-temperature-v1.0-cal-20261012",
+        "puget-sound-temperature-v1.0-cal-20261019",
+        "puget-sound-temperature-v1.0-cal-20261026"
+      ],
+      "calibration_record_count": 10,
+      "calibration_records": [
+        {
+          "calibration_window_end_ms": null,
+          "calibration_window_start_ms": null,
+          "change_reason": "initial configuration from the 2026-08-27 proposed city configuration tables",
+          "city_reference_c": -0.12000000000000005,
+          "config_version": "puget-sound-temperature-v1.0",
+          "effective_at_ms": 1787875200000,
+          "published_at_ms": 1787875200000,
+          "stations": [
+            {
+              "offset_c": 0.6,
+              "station_id": "KSEA1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.4,
+              "station_id": "KBFI1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.7,
+              "station_id": "KPAE1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.3,
+              "station_id": "KOLM1M",
+              "update_note": null,
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.6,
+              "station_id": "KTIW1M",
+              "update_note": null,
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1788134400000,
+          "calibration_window_start_ms": 1787529600000,
+          "change_reason": "weekly offset calibration for [2026-08-24T00:00:00Z,2026-08-31T00:00:00Z)",
+          "city_reference_c": -0.12000000000000005,
+          "config_version": "puget-sound-temperature-v1.0-cal-20260831",
+          "effective_at_ms": 1788134760000,
+          "published_at_ms": 1788134710068,
+          "stations": [
+            {
+              "offset_c": 0.6,
+              "station_id": "KSEA1M",
+              "update_note": "insufficient residuals=2807 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.4,
+              "station_id": "KBFI1M",
+              "update_note": "insufficient residuals=2807 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.7,
+              "station_id": "KPAE1M",
+              "update_note": "insufficient residuals=2807 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.3,
+              "station_id": "KOLM1M",
+              "update_note": "insufficient residuals=2807 days=3",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.6,
+              "station_id": "KTIW1M",
+              "update_note": "insufficient residuals=2807 days=3",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1788739200000,
+          "calibration_window_start_ms": 1788134400000,
+          "change_reason": "weekly offset calibration for [2026-08-31T00:00:00Z,2026-09-07T00:00:00Z)",
+          "city_reference_c": -0.16000000000000003,
+          "config_version": "puget-sound-temperature-v1.0-cal-20260907",
+          "effective_at_ms": 1788739560000,
+          "published_at_ms": 1788739502248,
+          "stations": [
+            {
+              "offset_c": 0.3,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9328 days=7 target_c=0.000000 adjustment_c=-0.300000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.2,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9328 days=7 target_c=1.000000 adjustment_c=-0.200000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.35,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9278 days=7 target_c=-1.000000 adjustment_c=0.350000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.6499999999999999,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=9326 days=7 target_c=-1.000000 adjustment_c=-0.350000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.3,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9328 days=7 target_c=0.000000 adjustment_c=0.300000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1789344000000,
+          "calibration_window_start_ms": 1788739200000,
+          "change_reason": "weekly offset calibration for [2026-09-07T00:00:00Z,2026-09-14T00:00:00Z)",
+          "city_reference_c": -0.12999999999999998,
+          "config_version": "puget-sound-temperature-v1.0-cal-20260914",
+          "effective_at_ms": 1789344360000,
+          "published_at_ms": 1789344327449,
+          "stations": [
+            {
+              "offset_c": 0.15,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9344 days=7 target_c=0.000000 adjustment_c=-0.150000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.1,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9348 days=7 target_c=1.000000 adjustment_c=-0.100000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.175,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9344 days=7 target_c=-1.000000 adjustment_c=0.175000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.575,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=9348 days=7 target_c=-0.500000 adjustment_c=0.075000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.15,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9348 days=7 target_c=0.000000 adjustment_c=0.150000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1789948800000,
+          "calibration_window_start_ms": 1789344000000,
+          "change_reason": "weekly offset calibration for [2026-09-14T00:00:00Z,2026-09-21T00:00:00Z)",
+          "city_reference_c": -0.11499999999999998,
+          "config_version": "puget-sound-temperature-v1.0-cal-20260921",
+          "effective_at_ms": 1789949160000,
+          "published_at_ms": 1789949108159,
+          "stations": [
+            {
+              "offset_c": 0.32499999999999996,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9341 days=7 target_c=0.500000 adjustment_c=0.175000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.05,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9341 days=7 target_c=1.000000 adjustment_c=-0.050000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.0875,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9341 days=7 target_c=-1.000000 adjustment_c=0.087500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.7875,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=9331 days=7 target_c=-1.000000 adjustment_c=-0.212500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.075,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9341 days=7 target_c=0.000000 adjustment_c=0.075000",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1790553600000,
+          "calibration_window_start_ms": 1789948800000,
+          "change_reason": "weekly offset calibration for [2026-09-21T00:00:00Z,2026-09-28T00:00:00Z)",
+          "city_reference_c": -0.15750000000000006,
+          "config_version": "puget-sound-temperature-v1.0-cal-20260928",
+          "effective_at_ms": 1790553960000,
+          "published_at_ms": 1790553923380,
+          "stations": [
+            {
+              "offset_c": 0.4125,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9182 days=7 target_c=0.500000 adjustment_c=0.087500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.025,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9182 days=7 target_c=1.000000 adjustment_c=-0.025000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.29375,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9182 days=7 target_c=-1.500000 adjustment_c=-0.206250",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.89375,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=8701 days=7 target_c=-1.000000 adjustment_c=-0.106250",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.0375,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9173 days=7 target_c=0.000000 adjustment_c=0.037500",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1791158400000,
+          "calibration_window_start_ms": 1790553600000,
+          "change_reason": "weekly offset calibration for [2026-09-28T00:00:00Z,2026-10-05T00:00:00Z)",
+          "city_reference_c": -0.12875000000000006,
+          "config_version": "puget-sound-temperature-v1.0-cal-20261005",
+          "effective_at_ms": 1791158760000,
+          "published_at_ms": 1791158718645,
+          "stations": [
+            {
+              "offset_c": 0.20625,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9270 days=7 target_c=0.000000 adjustment_c=-0.206250",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.0125,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9270 days=7 target_c=1.000000 adjustment_c=-0.012500",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.146875,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9270 days=7 target_c=-1.000000 adjustment_c=0.146875",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.696875,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=9270 days=7 target_c=-0.500000 adjustment_c=0.196875",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.01875,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9270 days=7 target_c=0.000000 adjustment_c=0.018750",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1791763200000,
+          "calibration_window_start_ms": 1791158400000,
+          "change_reason": "weekly offset calibration for [2026-10-05T00:00:00Z,2026-10-12T00:00:00Z)",
+          "city_reference_c": -0.114375,
+          "config_version": "puget-sound-temperature-v1.0-cal-20261012",
+          "effective_at_ms": 1791763560000,
+          "published_at_ms": 1791763502742,
+          "stations": [
+            {
+              "offset_c": 0.103125,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9077 days=7 target_c=0.000000 adjustment_c=-0.103125",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 1.00625,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9077 days=7 target_c=1.000000 adjustment_c=-0.006250",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.0734375,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9069 days=7 target_c=-1.000000 adjustment_c=0.073438",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.5984375,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=8563 days=7 target_c=-0.500000 adjustment_c=0.098438",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.009375,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9076 days=7 target_c=0.000000 adjustment_c=0.009375",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1792368000000,
+          "calibration_window_start_ms": 1791763200000,
+          "change_reason": "weekly offset calibration for [2026-10-12T00:00:00Z,2026-10-19T00:00:00Z)",
+          "city_reference_c": -0.1571875,
+          "config_version": "puget-sound-temperature-v1.0-cal-20261019",
+          "effective_at_ms": 1792368360000,
+          "published_at_ms": 1792368325414,
+          "stations": [
+            {
+              "offset_c": 0.0515625,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9392 days=7 target_c=0.000000 adjustment_c=-0.051562",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.753125,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9392 days=7 target_c=0.500000 adjustment_c=-0.253125",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.78671875,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9108 days=7 target_c=-0.500000 adjustment_c=0.286719",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.79921875,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=9391 days=7 target_c=-1.000000 adjustment_c=-0.200781",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.0046875,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9318 days=7 target_c=0.000000 adjustment_c=0.004687",
+              "weight": 0.2
+            }
+          ]
+        },
+        {
+          "calibration_window_end_ms": 1792972800000,
+          "calibration_window_start_ms": 1792368000000,
+          "change_reason": "weekly offset calibration for [2026-10-19T00:00:00Z,2026-10-26T00:00:00Z)",
+          "city_reference_c": -0.258515625,
+          "config_version": "puget-sound-temperature-v1.0-cal-20261026",
+          "effective_at_ms": 1792973160000,
+          "published_at_ms": 1792973128018,
+          "stations": [
+            {
+              "offset_c": 0.27578125,
+              "station_id": "KSEA1M",
+              "update_note": "updated residuals=9535 days=7 target_c=0.500000 adjustment_c=0.224219",
+              "weight": 0.2
+            },
+            {
+              "offset_c": 0.6265625,
+              "station_id": "KBFI1M",
+              "update_note": "updated residuals=9535 days=7 target_c=0.500000 adjustment_c=-0.126563",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.893359375,
+              "station_id": "KPAE1M",
+              "update_note": "updated residuals=9481 days=7 target_c=-1.000000 adjustment_c=-0.106641",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -1.29921875,
+              "station_id": "KOLM1M",
+              "update_note": "updated residuals=9535 days=7 target_c=-2.000000 adjustment_c=-0.500000",
+              "weight": 0.2
+            },
+            {
+              "offset_c": -0.00234375,
+              "station_id": "KTIW1M",
+              "update_note": "updated residuals=9437 days=7 target_c=0.000000 adjustment_c=0.002344",
+              "weight": 0.2
+            }
+          ]
+        }
+      ],
+      "calibration_station_ids": [
+        "KBFI1M",
+        "KOLM1M",
+        "KPAE1M",
+        "KSEA1M",
+        "KTIW1M"
+      ],
+      "first_local_response_receipt_utc": "2026-10-29T05:03:14.525Z",
+      "index_attempts": 4,
+      "index_point_non_null_field_counts": {
+        "stations": 8
+      },
+      "last_local_response_receipt_utc": "2026-10-29T05:11:56.848Z",
+      "member_code_values": [
+        "pending"
+      ],
+      "member_field_non_null_counts": {
+        "code": 40,
+        "received_at_ms": 40,
+        "source": 40,
+        "station_id": 40,
+        "temp_f": 40
+      },
+      "member_source_receipt_to_local_response_lag_seconds": {
+        "max": 150.349,
+        "median": 80.263,
+        "min": 29.737,
+        "n": 40
+      },
+      "member_station_ids": [
+        "KBFI1M",
+        "KOLM1M",
+        "KPAE1M",
+        "KSEA1M",
+        "KTIW1M"
+      ],
+      "raw_status_counts_including_overlap": {
+        "incomplete": 8
+      },
+      "returned_index_points_including_overlap": 8
+    }
+  },
+  "cycle_count": 4,
+  "errors": [],
+  "experiment_id": "kalshi_weather_index_station_blend_feasibility_v1",
+  "index_request_attempt_count": 12,
+  "ledger_event_count": 25,
+  "manifest_config_sha256": "a3f2aea6f6945834bf6cd58f53d687e902d49f97fa311feabbebbe31b02904cb",
+  "manifest_producer_sha256": "ca097e378785bf39f980946e5aab12b3f3b3ea985036ec10fe2474a3812e3bb2",
+  "manifest_producer_sha256s": [
+    "06b6ccea1e25083c94ac00155706a4686e63f2a5addae840609f15767a39d54b",
+    "ca097e378785bf39f980946e5aab12b3f3b3ea985036ec10fe2474a3812e3bb2"
+  ],
+  "manifest_status": "running",
+  "request_status_counts": {
+    "accepted": 15
+  },
+  "status_semantics": "Raw status labels are retained verbatim; this audit does not interpret them.",
+  "supplied_config_sha256": "a3f2aea6f6945834bf6cd58f53d687e902d49f97fa311feabbebbe31b02904cb",
+  "unique_object_bytes": 39330,
+  "unique_object_count": 12,
+  "verdict": "PASS",
+  "verified_response_count": 15
+}

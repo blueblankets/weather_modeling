@@ -1,8 +1,8 @@
 # Kalshi Weather Index Station Blend Feasibility
 
-Status: **STARTUP AUDIT PASSED — LONG CAPTURE NOT YET STARTED**
+Status: **CAPTURE RUNNING — RESUME AUDIT PASSED**
 
-Evidence cutoff: **2026-10-29 05:09:04 UTC**
+Evidence cutoff: **2026-10-29 05:12:07 UTC**
 
 Branch: codex/kalshi-weather-index-feasibility-v1  
 Base: 392209f8e69b4a2e01093180af1d79dc76b13c3c  
@@ -75,9 +75,15 @@ passed:
 
 The exact startup audit and nine content identities are in
 CAPTURE_INTEGRITY_STARTUP.json. The capture is durably paused after cycle 3;
-the long-running process has not yet been launched. Resume this same directory
-after the pre-run checkpoint is committed and pushed. The collection directory
-is ignored raw data at data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture/.
+that pre-run checkpoint was committed and pushed as `0ee7b60` before resuming
+the same directory. The hidden collector resumed at 2026-10-29 05:11:56 UTC
+(PID 31552 was visible at launch) and completed cycle 4 with three accepted
+index reads. At the next audit, all 15 request events and response references
+verified, all 12 unique objects passed hash/size checks, the four-cycle manifest
+was `running`, and the audit verdict was PASS with no errors. Total unique
+object storage was 39,330 bytes. The independent resume audit is
+CAPTURE_INTEGRITY_RESUME.json. The collection directory remains ignored raw
+data at data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture/.
 
 ## Calibration and station coverage
 
@@ -107,39 +113,49 @@ capture and its worktree were not modified.
 
 ## Timing and response behavior
 
-The three-cycle live sample returned six Boston points, six Seattle points, and
-six Los Angeles points including overlap. Every returned point had raw status
-incomplete. None had a non-null index value, contributor count, or
-receipt_basis. Member rows carried station IDs, source, temperature, receipt
-time, and code; every observed code value was pending. The meaning of these
-status/code values remains unresolved, and the sample is too short to establish
-daytime behavior. Kalshi's documentation says failed-quorum minutes are omitted
-from the series, so the observed incomplete points require clarification rather
-than an inferred interpretation.
+Across the first four capture cycles, the resume audit returned seven Boston
+points, eight Seattle points, and eight Los Angeles points including overlap.
+Every returned point had raw status `incomplete`. None had a non-null index
+value, contributor count, or `receipt_basis`. Member rows carried station IDs,
+source, temperature, receipt time, and code; all observed code values were
+`pending`. The meaning of these status/code values remains unresolved, and this
+nighttime sample does not establish daytime behavior.
 
-In the sample, station received_at_ms was present on all 86 observed member rows,
-while obs_time_ms and primary_code were absent. The difference between member
-received_at_ms and the local full-response-receipt time ranged from about 26 to
-111 seconds. This is a source-clock comparison only: it does not prove the
-first time the index or underlying reading was publicly available. Local
-response-receipt times are preserved separately. The raw response also retains
-source-level point timestamps and all missing fields verbatim.
+The current Kalshi endpoint documentation says failed-quorum minutes have no
+value and are never returned as points, but these live responses did return
+`incomplete` points without an index value. The documented response schema
+types `status` and member `code` as strings and provides no value enumeration.
+This is an observed documentation/payload contract discrepancy; do not assume
+that `incomplete` means quorum failure or that `pending` means a particular QC
+state. Preserve the raw records and resolve the contract before relying on
+status-filtered features. [Get Weather Index documentation](https://docs.kalshi.com/api-reference/live-data/get-weather-index)
+
+In the four-cycle sample, station `received_at_ms` was present on all 110
+observed member rows, while `obs_time_ms` and `primary_code` were absent. The
+difference between member `received_at_ms` and local full-response-receipt time
+ranged from about 26 to 150 seconds. This is a source-clock comparison only: it
+does not prove the first time the index or underlying reading was publicly
+available. Local response-receipt times are preserved separately. The raw
+response also retains source-level point timestamps and all missing fields
+verbatim.
 
 ## Verdict and next gate
 
-Public access, calibration retrieval, raw identity capture, and restart
-behavior passed. Constituent coverage suggests a plausible mechanism for
-additional spatial information, particularly in Boston and Seattle. However,
-the short nighttime sample had no non-null index values, only incomplete
-statuses, pending member codes, and no observation-time field. Source usability
-is therefore **inconclusive**; no model ablation is authorized by this result.
+Public access, calibration retrieval, raw identity capture, restart behavior,
+and the resumed integrity audit passed. Constituent coverage suggests a
+plausible mechanism for additional spatial information, particularly in Boston
+and Seattle. However, the nighttime sample still has no non-null index values,
+only incomplete statuses, pending member codes, and no observation-time field.
+The discrepancy between endpoint documentation and returned point/status
+behavior adds a contract issue. Source usability is therefore **inconclusive**;
+no model ablation is authorized by this result.
 
-Resume the bounded prospective capture and run integrity checks from the
-ledger. Reassess status/value availability during daytime windows. Compare
-station IDs and separate source-receipt/local-capture clocks against task #5
-only from committed, identity-bound evidence. Stop before modeling if usable
-index values and timestamp semantics remain unavailable. Any future model
-test requires its own frozen registration and settlement/source gate.
+Keep the bounded prospective capture running and audit from the ledger.
+Reassess status/value availability during daytime windows. Compare station IDs
+and separate source-receipt/local-capture clocks against task #5 only from
+committed, identity-bound evidence. Stop before modeling if usable index values
+and timestamp semantics remain unavailable. Any future model test requires
+its own frozen registration and settlement/source gate.
 
 ## Reproduction
 
@@ -148,3 +164,4 @@ test requires its own frozen registration and settlement/source gate.
 - Config SHA-256: a3f2aea6f6945834bf6cd58f53d687e902d49f97fa311feabbebbe31b02904cb
 - Producer SHA-256 versions: 06b6ccea1e25083c94ac00155706a4686e63f2a5addae840609f15767a39d54b, ca097e378785bf39f980946e5aab12b3f3b3ea985036ec10fe2474a3812e3bb2
 - Startup audit: reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_STARTUP.json
+- Resume audit: reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_RESUME.json

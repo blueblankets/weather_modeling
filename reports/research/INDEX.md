@@ -9,7 +9,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 
 | Evidence | Scope | Current interpretation | Integration state |
 |---|---|---|---|
-| kalshi_weather_index_station_blend_feasibility_v1/ | public minute-resolution city-index source capture for Boston, Puget Sound, and LA | Some calibrated members are outside the active AWC graph; startup responses were incomplete with no non-null index values; no model score | branch codex/kalshi-weather-index-feasibility-v1, long capture pending |
+| kalshi_weather_index_station_blend_feasibility_v1/ | public minute-resolution city-index source capture for Boston, Puget Sound, and LA | Resume integrity audit passed; nighttime responses remain incomplete with no non-null index values, and payload behavior conflicts with the documented failed-quorum omission rule; no model score | branch codex/kalshi-weather-index-feasibility-v1, bounded capture running |
 | `intraday_probability_forecast_adapter_v6/` | 96-month canonical forecast adapter | Full-history adapter complete and reusable | main |
 | `intraday_probability_model_v5_operator_residual/` | eight-station mixed-intraday weather model | Current retrospective location comparator; not production | main |
 | `intraday_probability_model_v5_conditional_width/` | frozen V5 location plus conditional scale | Development improvement; requires corrected/fresh confirmation | main |

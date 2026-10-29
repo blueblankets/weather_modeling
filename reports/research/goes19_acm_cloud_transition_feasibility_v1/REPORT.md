@@ -192,6 +192,54 @@ The coverage and dynamics snapshot is
 SHA-256 `2c6ede87db5830ce5c533dfb53b0d13ee0dc833087b721a20d4a6dc10336a04b`.
 Reproduce the capture audit with `python scripts/research/audit_goes19_acm_capture_integrity_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_INTEGRITY_PROGRESS_20261029T055330Z.json`, and the multi-scale audit with `python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --station-geometry reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json --window-sizes 5 11 21 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029055330.json`.
 
+### Extended daytime source checkpoint (as of 2026-10-29T21:34:03Z)
+
+The independent integrity snapshot at 21:30:58Z verified 169 accepted and
+materialized objects (811,128,000 bytes); every size and SHA-256 check passed,
+with zero unresolved missing, retryable, or terminal objects. The ledger snapshot
+SHA-256 is `a780691896d67c406195ed457aa564c8e5b55720d04cf1fe030b2041fc833be9`.
+The integrity artifact is
+[CAPTURE_INTEGRITY_PROGRESS_20261029T2130Z.json](CAPTURE_INTEGRITY_PROGRESS_20261029T2130Z.json),
+SHA-256 `2026496f3ad7b147bf539d0fdc8474b2e5b2a082824c6e5f37e95a97f19b540f`.
+
+The matching station-crop audit parsed all 169 objects. Across all eight
+stations, every scan had 100% joint-good pixels for each diagnostic window
+(5x5, 11x11, and 21x21); the pixel windows had no DQF or probability-fill
+failures. Using the existing panel builder's `_solar_elevation` function at
+scan midpoint, 75–118 scans per station had elevation above zero:
+
+| Station | Sun above horizon | Sun at/below horizon |
+|---|---:|---:|
+| KATL | 110 | 59 |
+| KAUS | 101 | 68 |
+| KBOS | 118 | 51 |
+| KDEN | 92 | 77 |
+| KLAX | 83 | 86 |
+| KMSY | 107 | 62 |
+| KPHX | 88 | 81 |
+| KSEA | 75 | 94 |
+
+This is a source-coverage classification only; it does not select a window or
+establish feature or forecast value. Scan-start intervals were 166 x 300 s and
+one 299 s, with one 14,700 s gap from 06:56:17Z to 11:01:17Z.
+
+For the 157 scan starts at or after collector launch, first local listing lag
+from scan end had median 1,136.238 s, p90 8,627.980 s, and maximum 19,167.539 s.
+Completed GET followed first local listing by 0.270–13.662 s (median 1.392 s).
+The largest-lag object ended at 06:48:54.6Z, was first listed locally at
+12:08:22.139Z, and carries S3 Last-Modified 06:49:32Z. This identifies a late
+local capture of an older object; neither S3 Last-Modified nor first local
+listing is claimed as first public availability. Future feature timing must
+use the recorded local completed-GET receipt.
+
+This snapshot covers October 29, before the registered October 30–November 12
+fixed-LST event windows begin. It confirms daylight pixel coverage in the
+pre-event sample but does not establish continuity or timely receipt throughout
+the target windows. No feature was frozen or scored; labels and market prices
+were not read. The coverage artifact is
+[CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029T2130Z.json](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029T2130Z.json),
+SHA-256 `fdfdb321d1877dae00ee2dc827ec853db6bd7fe5015d734e0713c5fdc0dc03d0`.
+
 ## Overlap check
 
 This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests observed cloud state and cloud clearing rather than surface-temperature retrievals. It is also distinct from neighboring-METAR innovations (#5), NDFD guidance (#13), and the residual-shape head (#15).

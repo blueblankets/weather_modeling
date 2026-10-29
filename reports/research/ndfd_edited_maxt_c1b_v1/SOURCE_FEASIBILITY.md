@@ -423,3 +423,10 @@ dates, with tail SHA-256
 The lock check remains conservative when Windows denies process-query access;
 no replacement collector was started. This remains source-only integrity
 evidence, without labels, market prices, scores, or edge analysis.
+
+The `2026-10-29T06:43:41.728Z` scheduled poll also returned HTTP 200 with the
+same 13 keys and no new object. PID 5548 remained live under the original
+session. A full reparse at 06:46Z passed for 13 objects / 40,710,627 bytes, 55
+ledger entries, zero missed keys, and zero finalized dates; tail SHA-256 is
+`eed8edf944f9f13c43e0d1ddc9bf513a40b6a0333b6278a24e5d3a143de7b0a2`.
+No input or evaluation scope changed.

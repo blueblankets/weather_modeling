@@ -32,3 +32,20 @@ civil-local decision clocks or the currently recorded session. The calculation
 is scoped to the eight configured U.S. target stations.
 
 No labels, market prices, or model scores were read for this audit.
+
+## Full parser-output revalidation — 2026-10-29
+
+Review of the capture audit found that `audit(..., reparse=True)` reparsed each
+GRIB object but compared only its native grid identity to the capture-time
+ledger. A parser could therefore return different station temperatures or
+valid-time fields without failing the full audit. The audit now compares the
+canonical serialized form of the entire reparsed payload with the recorded
+payload and reports `audit_mode` plus `reparsed_verified_objects` explicitly.
+
+Four focused tests pass: identical full payloads pass; changed station values
+and changed interval metadata fail closed; hash-only mode skips parsing and
+reports zero parser-verified objects. A live full reparse at `05:21Z` passed
+for all 11 stored objects / 34,442,902 bytes, with zero missed keys and zero
+finalized dates. The same source-capture process (PID 5548) was still live at
+`05:21:21Z`. The running collector was not stopped or restarted, and no labels,
+market prices, or model scores were accessed.

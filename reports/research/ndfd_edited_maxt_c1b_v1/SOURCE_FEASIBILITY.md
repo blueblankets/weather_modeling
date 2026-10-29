@@ -252,3 +252,21 @@ weather baseline, market prices, and evaluation holdout before scoring.
   configured hard cap.
 - Any modified NOAA data use must retain NOAA attribution and must not imply
   NOAA endorsement.
+
+## Audit assurance correction — 2026-10-29
+
+The earlier `05:04Z` audit reran the GRIB parser but compared only native grid
+identity with the capture-time ledger; it did not compare the complete parsed
+station-value and band-metadata payload. The audit now requires canonical
+equality of the full parsed payload, including WMO identity, station values,
+valid-time fields, and grid-cell mappings. Four focused tests pass, including
+fail-closed checks for changed temperature values and valid-time intervals.
+
+At `05:21Z`, the strengthened full reparse passed for 11 objects totaling
+34,442,902 bytes. The 36-entry ledger had zero missed keys, zero finalized UTC
+dates, and tail SHA-256
+`afe4cd4325bf0435c31fed72ffca4f97de2c36ca9c21f756e80c9d3f417ada7f`; all 11
+reparsed payloads matched their capture-time ledger payloads exactly. PID 5548
+was confirmed live at `05:21:21Z` after its `05:18:25Z` poll. This is source
+integrity evidence only; no labels, quotes, forecast scores, or edge results
+were used.

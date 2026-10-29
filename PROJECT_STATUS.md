@@ -130,3 +130,11 @@ cities. Boston's October 29 event rule was not verified; its October 28 event
 uses TWC. This evidence does not change the historical CLI audit. Bind the
 exact station, source, rule version, and TWC observation point per prospective
 contract before selecting labels.
+
+The NDFD capture audit was strengthened on its active branch after review found
+that the previous full-reparse path checked grid identity but not the complete
+station-value and interval payload against the capture-time ledger. The fixed
+audit now verifies all parsed fields. At 05:21Z, 11 captured objects / 34.44 MB
+passed exact parser-output revalidation; the source-only collector remained
+live. This does not change the source-feasibility-only verdict or establish
+predictive value.

@@ -883,6 +883,7 @@ def audit(config: dict[str, Any], repo_root: Path = ROOT, reparse: bool = True) 
         if entry.get("entry_type") in {"OBJECT_READY", "OBJECT_REPAIRED"}:
             latest[entry["key"]] = entry
     checked = 0
+    reparsed_verified = 0
     bytes_total = 0
     by_date: dict[str, dict[str, Any]] = {}
     for key, entry in sorted(latest.items()):
@@ -896,6 +897,17 @@ def audit(config: dict[str, Any], repo_root: Path = ROOT, reparse: bool = True) 
             parsed = parse_grib_file(path, config, key)
             if parsed["grid"]["grid_id_sha256"] != entry["parsed"]["grid"]["grid_id_sha256"]:
                 raise RuntimeError(f"grid identity changed on reparse: {key}")
+            recorded_parsed = entry.get("parsed")
+            if not isinstance(recorded_parsed, dict):
+                raise RuntimeError(f"captured parser output missing from ledger: {key}")
+            if canonical_bytes(parsed) != canonical_bytes(recorded_parsed):
+                expected = hash_bytes(canonical_bytes(recorded_parsed))
+                actual = hash_bytes(canonical_bytes(parsed))
+                raise RuntimeError(
+                    f"parsed payload changed on reparse: {key} "
+                    f"(captured={expected}, reparsed={actual})"
+                )
+            reparsed_verified += 1
         day = "/".join(PurePosixPath(key).parts[2:5])
         cell = by_date.setdefault(day, {"object_count": 0, "bytes": 0, "keys": []})
         cell["object_count"] += 1
@@ -912,6 +924,8 @@ def audit(config: dict[str, Any], repo_root: Path = ROOT, reparse: bool = True) 
         "ledger_tail_sha256": ledger.entries[-1]["entry_hash"] if ledger.entries else None,
         "unique_verified_objects": checked,
         "verified_bytes": bytes_total,
+        "audit_mode": "full_parser_reparse" if reparse else "hash_only",
+        "reparsed_verified_objects": reparsed_verified,
         "date_coverage": by_date,
         "finalized_utc_dates": len(finalized),
         "missed_asof_key_count": sum(len(entry.get("missed_asof_keys", [])) for entry in finalized),

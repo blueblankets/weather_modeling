@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-29**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -11,7 +11,17 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 2 | Event-driven C1+B shadow producer | `codex/event-driven-c1b-shadow-producer-v1` | obtain a clean handoff of the accepted-source 29-feature event builder, connect it to the frozen scorer, then run a genuine received-update smoke; coordinate with task #11 before any new prospective protocol |
 
+## Blocked branch dependency
+
+Task #21 has a committed downstream event validator/scorer checkpoint on
+`codex/event-driven-c1b-shadow-producer-v1` (`1bf427d`). It does not build the
+29 model features from raw accepted updates. Full task acceptance requires a
+clean handoff of that upstream builder; preserve the dirty
+`codex/freeze-b-prospective-shadow-v1` worktree until its owner performs that
+handoff. No new prospective window should start until its protocol is frozen and
+coordinated with task #11.
 ## Authorized controlled model experiment
 
 1. **Freeze C1 and isolate an adaptive discrete settlement head.**

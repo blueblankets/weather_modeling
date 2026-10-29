@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "schema_id": "full_history_c1_b_shadow_v1_accepted_update_event",
+  "description": "One complete, point-in-time C1+B model-space snapshot emitted after an accepted weather-input update. The producer validates lineage and timing, then calls the immutable frozen scorer for both arms.",
+  "required_top_level_fields": [
+    "schema_version",
+    "event_id",
+    "model_id",
+    "station",
+    "event_local_date",
+    "decision_time_utc",
+    "feature_builder",
+    "source_receipts",
+    "model_input",
+    "feature_lineage"
+  ],
+  "model_input_fields": [
+    "max_temp_so_far_f",
+    "consensus_remaining_max_f",
+    "hrrr_minus_operator_base_f",
+    "gfs_minus_operator_base_f",
+    "gefs_mean_minus_operator_base_f",
+    "gefs_std_max_f",
+    "current_minus_max_f",
+    "mins_since_max_temp",
+    "near_max_count_1f",
+    "near_max_duration_mins",
+    "temp_slope_30m",
+    "temp_slope_60m",
+    "current_minus_dewpoint_f",
+    "hrrr_supp_wind_speed_ms",
+    "hrrr_supp_cloud_pct",
+    "model_disagreement_std_f",
+    "solar_elevation_deg",
+    "local_hour_sin",
+    "local_hour_cos",
+    "is_missing_hrrr",
+    "is_missing_hrrr_supp",
+    "is_missing_gfs",
+    "is_missing_gefs",
+    "lav_remaining_max_minus_operator_base_f",
+    "lav_first_remaining_minus_current_temp_f",
+    "lav_forecast_age_minutes",
+    "is_missing_lav",
+    "hrrr_obs_residual_f",
+    "hrrr_obs_residual_innovation_f",
+    "gfs_obs_residual_f",
+    "gfs_obs_residual_innovation_f"
+  ],
+  "event_id_rule": "Lowercase SHA-256 of canonical JSON for the complete event payload after removing event_id.",
+  "date_rule": "event_local_date is the fixed-LST settlement date. decision_time_utc must lie in [00:00 LST on event_local_date, 00:00 LST on the next date); the producer normalizes equivalent UTC timestamp spellings before forming the stable decision key.",
+  "model_id": "full_history_c1_b_shadow_v1",
+  "feature_builder": {
+    "required_fields": ["builder_id", "artifact_path", "artifact_bytes", "artifact_sha256"],
+    "path_scope": "Project-relative script under scripts/"
+  },
+  "source_receipt": {
+    "required_fields": ["source_id", "source_kind", "source_key", "artifact_path", "artifact_bytes", "artifact_sha256", "local_receipt_time_utc"],
+    "source_kind_values": ["observation", "forecast", "derived"],
+    "observation_extra_fields": ["observation_time_utc"],
+    "forecast_extra_fields": ["forecast_cycle_time_utc"],
+    "optional_time_fields": ["available_time_utc", "valid_time_start_utc", "valid_time_end_utc"],
+    "timing_rule": "Every local receipt and any known availability time must be no later than decision_time_utc. Observation time and forecast cycle time must also be no later than decision_time_utc. If a valid-time interval is supplied, both endpoints are required and start must not exceed end."
+  },
+  "model_input": {
+    "required_fields": ["max_temp_so_far_f", "consensus_remaining_max_f", "all 29 columns in the frozen SHADOW_INPUT_SCHEMA.json"],
+    "missing_numeric_encoding": "JSON null only for optional model features; the existing frozen scorer applies its frozen training medians.",
+    "market_and_outcome_fields": "Forbidden"
+  },
+  "feature_lineage": "Map every model_input field to a list of source_id values from source_receipts; use $event for deterministic station/time-derived fields."
+}

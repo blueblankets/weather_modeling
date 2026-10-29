@@ -33,3 +33,7 @@ reports/research/intraday_settlement_window_alignment_v1/DOWNSTREAM_RERUN_CONTRA
 reports/research/intraday_settlement_window_alignment_v1/innovation_v2/AVAILABLE_SOURCE_DIAGNOSTIC_RULE.md -text whitespace=cr-at-eol
 
 .gitattributes text eol=lf
+
+# Preserve the byte identities bound by the frozen C1+B manifest.
+reports/research/event_driven_c1_b_shadow_producer_v1/frozen_assets/FROZEN_MODEL.json -text whitespace=-blank-at-eol
+reports/research/event_driven_c1_b_shadow_producer_v1/frozen_assets/SHADOW_INPUT_SCHEMA.json -text whitespace=-blank-at-eol

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "experiment_id": "event_driven_c1_b_shadow_producer_v1",
+  "model_config_path": "reports/research/full_history_c1_b_shadow_v1/config.json",
+  "freeze_manifest_sha256": "11c6322c8771b0319436d17e6fb457103d7d1a1ffa210084f22a6ae13959a131",
+  "frozen_model_artifact_path": "reports/research/event_driven_c1_b_shadow_producer_v1/frozen_assets/FROZEN_MODEL.json",
+  "input_schema_artifact_path": "reports/research/event_driven_c1_b_shadow_producer_v1/frozen_assets/SHADOW_INPUT_SCHEMA.json",
+  "event_schema_path": "reports/research/event_driven_c1_b_shadow_producer_v1/EVENT_SCHEMA.json",
+  "settlement_window_rules_path": "configs/intraday_settlement_window_rules_v1.json",
+  "settlement_window_rules_sha256": "0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb",
+  "output_root": "data/raw/full_history_c1_b_shadow_event_v1",
+  "event_inbox": "data/raw/full_history_c1_b_shadow_event_v1/inbox",
+  "event_inputs": "data/raw/full_history_c1_b_shadow_event_v1/model_inputs",
+  "event_manifests": "data/raw/full_history_c1_b_shadow_event_v1/manifests",
+  "event_ledger": "data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl",
+  "producer_lock": "data/raw/full_history_c1_b_shadow_event_v1/PRODUCER.lock",
+  "watch_poll_seconds": 5
+}

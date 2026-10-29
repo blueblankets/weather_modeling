@@ -167,26 +167,25 @@ available. Local response-receipt times are preserved separately. The raw
 response also retains source-level point timestamps and all missing fields
 verbatim.
 
-### Filed contract cross-check: LA only
+### Filed contract cross-check: all three sampled cities
 
-Kalshi's October 1, 2026 CFTC filing for the Coastal Los Angeles Weather
-Index contract names Methodology 2.0 and configuration
-`la-coastal-temperature-v1.0`. For that contract, a canonical Index
-observation must be numeric and have status `normal` or `degraded`; an
-`unavailable` minute has no canonical observation. Appendix B says a numeric
-point requires the configured quorum, defines those three statuses, and does
-not carry unavailable minutes forward. The contract's hourly settlement uses
-the greatest eligible canonical event time at or before settlement, after a
-300-second receipt deadline. See the [October 1 CFTC filing]
-(https://www.cftc.gov/filings/ptc/ptc10012630844.pdf).
+The October 1, 2026 CFTC filings for Greater Boston, Puget Sound, and Coastal
+Los Angeles each specify Kalshi Weather Index Methodology 2.0, with initial
+configurations `greater-boston-temperature-v1.0`,
+`puget-sound-temperature-v1.0`, and `la-coastal-temperature-v1.0`. Each filing
+defines a canonical observation as a numeric value with status `normal` or
+`degraded`; status `unavailable` yields no canonical observation. Each also
+defines numeric availability through quorum and uses a 300-second receipt
+deadline. See the [Greater Boston filing](https://www.cftc.gov/filings/ptc/ptc10012630809.pdf),
+[Puget Sound filing](https://www.cftc.gov/filings/ptc/ptc10012630780.pdf), and
+[Coastal Los Angeles filing](https://www.cftc.gov/filings/ptc/ptc10012630844.pdf).
 
-The captured LA rows have status `incomplete` and no numeric `v`. That status
-is not one of the statuses defined in this filing, so these rows cannot be
-validated as canonical LA observations from the captured fields. This does not
-establish what `incomplete` means. The filing is for Coastal Los Angeles
-Weather Index hourly contracts; it does not determine daily-high market
-settlement and does not establish the filed rules for Greater Boston or Puget
-Sound. Those event-specific rules remain a separate source gate.
+All captured city rows have status `incomplete` and no numeric `v`. That status
+is absent from the three filed vocabularies, so the captured rows cannot be
+validated as canonical observations from these fields. This does not establish
+what `incomplete` means. These filings govern hourly Weather Index contracts;
+they do not determine the settlement rules for the daily-high markets under
+study.
 
 ## Verdict and next gate
 
@@ -196,7 +195,7 @@ plausible mechanism for additional spatial information, particularly in Boston
 and Seattle. However, the nighttime sample still has no non-null index values,
 only incomplete statuses, pending member codes, and no observation-time field.
 The discrepancy between endpoint documentation, returned point/status
-behavior, and the filed LA status vocabulary adds a source-contract issue.
+behavior, and the three filed status vocabularies adds a source-contract issue.
 Source usability is therefore **inconclusive**; no model ablation is
 authorized by this result.
 

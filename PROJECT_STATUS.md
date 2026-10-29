@@ -166,13 +166,11 @@ full page-hash-bound inventory is in
 `data/derived/ndfd_edited_maxt_c1b_v1/archive_key_coverage_asof_20261029.json`;
 the detailed method and limitations are in the NDFD source-feasibility report.
 
-The latest local capture received issue `YGUZ98_KWBN_202610290606` at
-`06:13:34.938Z`. Polls at 06:23:37.818Z, 06:33:39.512Z, 06:38:40.481Z, and
-06:43:41.728Z found no new key. The 06:46Z full parser/hash reparse passed for
-13 objects / 40.71 MB and 55 ledger entries, with zero missed keys or finalized
-dates. PID 5548 was confirmed live by a Win32 process query after a restricted
-process-table probe missed it; the original collector lock and process were
-left intact. A 12-transition content audit remains at four changed values,
-all between the 04:46Z and 05:06Z issues. The 06:06Z issue added no value
-changes. This remains source-only evidence; settlement-label and score gates
-remain closed.
+The latest local capture received issue `YGUZ98_KWBN_202610291416` at
+`14:37:05.098Z`. The collector missed polls during a Windows sleep interval
+from `12:08:14.897Z` to `14:31:46.110Z`; 11 discovered NDFD issues were received
+only after wake, with their local receipt times preserved. The next poll at
+14:36:59.540Z captured five newer issues. Full parser/hash reparse passed for
+29 objects / 90.66 MB and 73 ledger entries, with zero missed keys or finalized
+dates. This is source-only evidence; settlement-label and score gates remain
+closed.

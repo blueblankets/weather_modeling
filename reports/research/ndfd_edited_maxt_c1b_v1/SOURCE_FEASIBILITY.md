@@ -430,3 +430,28 @@ session. A full reparse at 06:46Z passed for 13 objects / 40,710,627 bytes, 55
 ledger entries, zero missed keys, and zero finalized dates; tail SHA-256 is
 `eed8edf944f9f13c43e0d1ddc9bf513a40b6a0333b6278a24e5d3a143de7b0a2`.
 No input or evaluation scope changed.
+
+### Host-sleep interruption — 2026-10-29
+
+The collector ledger has no polls between `06:43:41.730Z` and `12:08:22.938Z`.
+Windows System events show Modern Standby beginning at `06:48:31Z` (local
+01:48:31, reason: lid). At `12:08:23.881Z`, the final listing before the next
+poll returned with 11 additional keys (embedded issue times `06:47Z` through
+`11:46Z`); Kernel-Power recorded entry into sleep at local 07:08:23 because the
+standby battery budget was exceeded. Power-Troubleshooter records the broader
+sleep interval from `12:08:14.897Z` to wake at `14:31:46.110Z`. PID 5548
+survived the sleep. The 11 successful GET receipts occurred only after wake,
+from
+`14:31:50.423Z` through `14:31:59.028Z`; the first GET had three retries and
+the remaining ten had none. No failed poll or object event was logged during
+the machine's sleep.
+
+The `14:36:59.540Z` poll returned HTTP 200 and found five new keys (issue times
+`12:16Z` through `14:16Z`); they were received from `14:37:01.198Z` through
+`14:37:05.098Z`. Full parser/hash reparse passed for 29 objects / 90,663,554
+bytes and 73 ledger entries, with zero missed keys and zero finalized dates;
+tail SHA-256 is
+`6ffbebb99cb79b56456f365cc5ec77b485c457cfdcec97ec97196c2586b35ca6`. All
+receipts retain their recorded times; no archive timestamp or issue time is
+used to backdate availability. This sleep gap is a prospective capture gap,
+not a model result or evidence of source unavailability.

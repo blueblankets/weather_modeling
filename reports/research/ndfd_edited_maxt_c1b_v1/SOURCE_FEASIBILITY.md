@@ -3,7 +3,8 @@
 Status: **SOURCE FEASIBILITY PASS; PREDICTIVE VALUE NOT TESTED**  
 Experiment: `ndfd_edited_maxt_c1b_v1`  
 Scope: frozen eight-station C1+B target set; source inspection and one live
-archive-object decode; no labels, market data, or model scores.
+archive-object decode; current contract rules checked only for the future label
+dependency; no labels or quote values were used or scored.
 
 ## Research question
 
@@ -90,29 +91,34 @@ does not redownload verified bytes. Scheduled polls at `03:38:06.532Z`,
 seven keys. At `03:53:09.055Z`, the poll found and captured
 `YGUZ98_KWBN_202610290346`, issued at `03:46Z`; its local GET receipt was
 `03:53:09.607Z`. The ledger then held 16 entries. Subsequent polls at
-`03:58:12.801Z` and `04:03:13.450Z` found no new keys. The full parse and
-integrity audit after the latter poll passed with 18 ledger entries, eight
-unique ready objects, 25,043,053 verified bytes, zero missed keys, and no
-retryable, terminal, or stop events. A privileged process check confirmed the
-collector still running under its lock.
+`03:58:12.801Z`, `04:03:13.450Z`, and `04:08:14.046Z` found no new keys. The
+`04:13:14.627Z` poll found and captured `YGUZ98_KWBN_202610290407`, issued at
+`04:07Z`; its local GET receipt was `04:13:15.112Z`. The full parse and
+integrity audit after that poll passed with 21 ledger entries, nine unique
+ready objects, 28,173,862 verified bytes, zero missed keys, and no retryable,
+terminal, or stop events. A privileged process check confirmed the collector
+still running under its lock.
 
 For the first captured event date (October 29), fixed-LST midnight is 05Z for
 KATL/KBOS, 06Z for KAUS/KMSY, 07Z for KDEN/KPHX, and 08Z for KLAX/KSEA. The
 03:46Z issue captured at 03:53:09.607Z was therefore locally observed before
-the event date began at every target. This establishes a usable prospective
-starting snapshot, not the source's original publication time.
+the event date began at every target. The `04:07Z` issue was also received
+before every fixed-LST midnight. These receipts establish locally observed
+snapshots for subsequent decisions, not the source's original publication time.
 
 These initial revisions were already present in the public archive before the
 local collector began. Their local receipt times can establish local observation
 for later decisions, but are not evidence of original source availability.
 
-Across the eight retrieved issue files (issue times `00:16Z` through `03:46Z`),
+Across the nine retrieved issue files (issue times `00:16Z` through `04:07Z`),
 the first 12-hour MaxT band was unchanged at 0.1°F display precision at all
 eight stations: KATL 76.0°F, KAUS 80.0°F, KBOS 65.9°F, KDEN 63.9°F, KLAX
 71.0°F, KMSY 79.1°F, KPHX 87.0°F, and KSEA 53.0°F. The seven older files were
-retrieved together during startup; only the `03:46Z` issue was captured in a
-later poll. This is a narrow source-content observation, not a prospective
-revision cadence result, forecast-accuracy result, or evidence of market edge.
+retrieved together during startup. The two later issues were received
+prospectively: `03:46Z` at `03:53:09.607Z` and `04:07Z` at `04:13:15.112Z`.
+Their displayed band-1 values were unchanged at every target. This is a narrow
+source-content observation over two locally timed revisions, not a forecast-
+accuracy result or evidence of market edge.
 
 ## Causality and target alignment
 
@@ -129,6 +135,40 @@ re-audited; the collection does not reinterpret a MaxT band as the observed
 settlement label or as a hard lower bound. NOAA describes the product family as
 forecasts from WFOs and NCEP, with WFO enhancement; the exact editing operation
 and timing for an individual value are not exposed by this sample decode.
+
+## Current market settlement-source evidence
+
+On 2026-10-29, official Kalshi daily-high event pages for seven of the eight
+frozen target cities named The Weather Company as the source for the maximum at
+the listed CLI location. The pages identify the following event/location
+pairs:
+
+| Frozen target | Event | Rule location | Official event rules |
+|---|---|---|---|
+| KATL | `KXHIGHTATL-26OCT29` | CLIATL | [Atlanta](https://kalshi.com/markets/kxhightatl/atlanta-max-temperature/kxhightatl-26oct29) |
+| KAUS | `KXHIGHAUS-26OCT29` | CLIAUS | [Austin](https://kalshi.com/markets/kxhighaus/highest-temperature-in-austin/kxhighaus-26oct29) |
+| KBOS | Oct 29 page not verified | CLIBOS | [Oct 28 Boston rules](https://kalshi.com/markets/kxhightbos/boston-maximum-daily-temperature/kxhightbos-26oct28) name TWC; this is not proof for Oct 29 |
+| KDEN | `KXHIGHDEN-26OCT29` | CLIDEN | [Denver](https://kalshi.com/markets/kxhighden/highest-temperature-in-denver/kxhighden-26oct29) |
+| KLAX | `KXHIGHLAX-26OCT29` | CLILAX | [Los Angeles](https://kalshi.com/markets/kxhighlax/highest-temperature-in-los-angeles/kxhighlax-26oct29) |
+| KMSY | `KXHIGHTNOLA-26OCT29` | CLIMSY | [New Orleans](https://kalshi.com/markets/kxhightnola/new-orleans-max-temp-daily/kxhightnola-26oct29) |
+| KPHX | `KXHIGHTPHX-26OCT29` | CLIPHX | [Phoenix](https://kalshi.com/markets/kxhightphx/phoenix-high-temperature-daily/kxhightphx-26oct29) |
+| KSEA | `KXHIGHTSEA-26OCT29` | CLISEA | [Seattle](https://kalshi.com/markets/kxhightsea/seattle-maximum-temperature-daily/kxhightsea-26oct29) |
+
+The [New York City daily-high event](https://kalshi.com/markets/kxhighny/highest-temperature-in-nyc/kxhighny-26oct29)
+(`KXHIGHNY-26OCT29`, `CLINYC`) also names The Weather Company, but NYC is not
+one of the frozen NDFD targets. These observations establish current event-rule
+text only; they do not bind other dates or historical events. Kalshi's [July 22, 2026
+weather-market help article](https://help.kalshi.com/en/articles/13823837-weather-markets)
+describes NWS Daily Climate Reports for daily temperature markets, while its
+[August 27, 2026 partnership announcement](https://news.kalshi.com/p/kalshi-weather-company-partnership)
+describes The Weather Company as the trusted source for weather-market
+outcomes. Treat the contract's event-specific rules as the source contract;
+the October 29 Boston contract and each exact outcome record still need binding
+before a prospective score. The event's CLI code also does not by itself prove
+that the TWC observation point matches the frozen NDFD airport grid point.
+The historical CLI audit and a future TWC-based label series must remain
+separate by event identity and rule version. This check used contract-rule text
+only; it did not compare quotes, labels, or model forecasts.
 
 ## Decision
 

@@ -75,9 +75,13 @@ in research reports and the archive.
 
 10. **Complete the NDFD source-only capture, then preregister its feature test.**
     Use local successful-GET receipts for as-of eligibility; never substitute
-    archive `LastModified`. Require the task #12 station settlement-source and
-    payout binding, and freeze MaxT interval-to-fixed-LST-date mapping, row
-    eligibility, baseline, price definition, and holdout before scoring.
+    archive `LastModified`. Keep the task #12 historical CLI settlement audit
+    bound to its frozen events. For prospective contracts, bind the event-level
+    station, settlement source, rule version, and TWC observation point
+    independently; current daily-high event rules name The Weather Company for
+    seven of eight target cities, while Boston's October 29 rule remains
+    unverified. Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,
+    baseline, price definition, and holdout before scoring.
 
 ## Do not start or repeat
 

@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture running since `2026-10-29T03:32Z`; eight objects (25.0 MB) pass full audit through `04:03Z`; first-band values are unchanged across the eight retrieved issue files at 0.1°F display precision; no predictive or market score |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture running since `2026-10-29T03:32Z`; nine objects (28.2 MB) pass full audit through `04:13Z`; first-band values are unchanged across all nine issue files at 0.1°F display precision, including two locally received pre-midnight revisions; current daily-high rules name The Weather Company for seven of eight target cities, while Boston’s Oct 29 rule and exact TWC point identity remain unverified; no predictive score |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -123,3 +123,10 @@ feature. Archive `LastModified` does not establish first availability, daytime
 MaxT is not equated with the fixed-LST settlement maximum, and no weather or
 Kalshi performance result follows from this source check. See
 `reports/research/ndfd_edited_maxt_c1b_v1/`.
+
+For prospective market evaluation, official Kalshi daily-high event rules
+observed on 2026-10-29 name The Weather Company for seven of eight current target
+cities. Boston's October 29 event rule was not verified; its October 28 event
+uses TWC. This evidence does not change the historical CLI audit. Bind the
+exact station, source, rule version, and TWC observation point per prospective
+contract before selecting labels.

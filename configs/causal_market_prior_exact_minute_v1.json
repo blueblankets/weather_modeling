@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "experiment_id": "causal_market_prior_exact_minute_v1",
+  "status": "PREDECLARED_NO_CANDIDATE_SCORING",
+  "board_task_id": 24,
+  "owner": "Mistral (Researcher 3)",
+  "branch": "codex/causal-market-prior-exact-minute-v1",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "hypothesis": "A single low-dimensional update from frozen C1 weather probabilities can improve a strictly as-of Kalshi probability distribution on exact-decision-time rows, relative to the market midpoint distribution alone.",
+  "source": {
+    "branch": "codex/weather-vs-kalshi-root-cause-audit-v1",
+    "commit": "792759098c80caa6df2a959313e7c8d5c63fa64e",
+    "artifact_path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "artifact_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "upstream_benchmark": "reports/research/weather_vs_kalshi_authoritative_benchmark_v1/BENCHMARK.json"
+  },
+  "population": {
+    "upstream_scope": "availability_lag_minutes=30 and primary_15m_eligible=1",
+    "additional_filter": "match_type=exact_minute",
+    "rows": 10652,
+    "station_dates": 755,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "event_date_start": "2026-01-31",
+    "event_date_end": "2026-06-29",
+    "decision_grid_scope": "Only decisions represented by the frozen V5 15-minute benchmark rows; not an event-driven all-update evaluation."
+  },
+  "causal_availability": {
+    "market_quotes": "All six selected contract quote epochs must equal the decision epoch; rows with any forward quote are excluded.",
+    "weather_probabilities": "Use frozen corrected C1 probabilities from the identity-bound source artifact; do not refit or change them.",
+    "weather_source_lag": "Retain the upstream 30-minute availability-lag population. Historical LAV first-receipt timing remains assumed, not certified.",
+    "training_labels": "For each outer test block, exclude all training event dates within the seven calendar days immediately before the block. This is a conservative declared label-availability buffer; exact historical payout-publication timestamps are not certified."
+  },
+  "models": {
+    "market_baseline": "Frozen normalized six-contract midpoint probability vector.",
+    "weather_comparator": "Frozen corrected C1 six-contract probability vector.",
+    "candidate": {
+      "family": "one global linear pool",
+      "formula": "p_candidate=(1-lambda)*p_market+lambda*p_C1",
+      "lambda_grid": {"start": 0.0, "end": 1.0, "step": 0.05},
+      "fit_objective": "Equal-station/equal-station-date six-category ranked probability score on training dates only.",
+      "tie_break": "Choose the smaller lambda.",
+      "forbidden_adaptations": ["station-specific weights", "time-specific weights", "contract-specific weights", "new market features", "C1 refitting", "post-score grid changes"]
+    }
+  },
+  "evaluation": {
+    "outer_split": {
+      "unit": "unique calendar event date shared across all stations",
+      "warmup_fraction": 0.5,
+      "test_blocks": 5,
+      "block_method": "Sort unique eligible event dates; use the first half as initial history and divide the remaining dates into five contiguous near-equal blocks.",
+      "training_method": "Expanding history only; for a block, fit lambda from event dates at least seven calendar days before that block starts. Hold lambda fixed throughout the test block."
+    },
+    "weighting": "For each station-date, average its eligible decision rows; average station-dates within each station; then weight the eight stations equally.",
+    "primary_metric": "Six-category ranked probability score, cumulative-threshold squared error divided by five; lower is better.",
+    "primary_contrast": "Candidate minus market baseline on the concatenated outer-test dates.",
+    "uncertainty": {"method": "Paired calendar-date cluster bootstrap, preserving all station observations on each sampled date and recomputing equal-station weighting.", "replicates": 20000, "seed": 20261029, "interval": "Percentile 95% interval"},
+    "required_slices": ["each station", "frozen local-time bands", "tail versus interior winning brackets", "each outer test block", "lambda selected per block", "market/C1/candidate entropy and winning-bracket probability"],
+    "advance_gate": {
+      "pooled_candidate_minus_market_ci95_upper_below_zero": true,
+      "no_station_ci95_entirely_above_zero": true,
+      "no_station_point_degradation_above_rps": 0.005,
+      "tail_winner_point_degradation_above_rps": 0.005,
+      "lambda_positive_in_at_least_test_blocks": 4
+    },
+    "reject_gate": ["pooled candidate-minus-market 95% interval lower bound is at least zero", "all five selected lambdas are zero", "any frozen station or tail safeguard fails"],
+    "otherwise": "INCONCLUSIVE"
+  },
+  "search_budget": {"model_families": 1, "lambda_values_per_outer_block": 21, "outer_test_blocks": 5, "test_predictions_per_row": 1},
+  "scope_guardrails": {
+    "exposed_development_data_only": true,
+    "confirmation_or_promotion_claim": false,
+    "executable_price_or_fill_claim": false,
+    "profitability_or_market_efficiency_claim": false,
+    "trade_decisions": false,
+    "market_prices_used": true,
+    "market_probabilities_produced": true
+  }
+}

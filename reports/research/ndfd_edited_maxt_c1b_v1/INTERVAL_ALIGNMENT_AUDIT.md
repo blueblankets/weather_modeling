@@ -4,7 +4,11 @@ Date: 2026-10-29 05:31 UTC
 
 Experiment: `ndfd_edited_maxt_c1b_v1`
 
-Scope: source-only alignment of prospectively captured NDFD MaxT objects. No settlement labels, Kalshi prices, forecast scores, or trading results were read or produced.
+Scope: source-only alignment of prospectively captured NDFD MaxT objects. The
+materializer and source-content comparison do not use settlement labels, Kalshi
+prices, forecast scores, or trading results. A later rule-text web search did
+surface live October 29 price snippets; that exposure and the exclusion of the
+date from price-based confirmation are recorded in `SOURCE_FEASIBILITY.md`.
 
 ## Method
 
@@ -73,6 +77,31 @@ not prove when those revisions first became available to a market participant.
 This describes forecast-content changes only. It does not establish accuracy,
 incremental value over C1+B, original source availability, settlement labels,
 or trading edge. The four changed values do not change the no-score gate.
+
+## Prospective continuation through the 05:46Z issue
+
+The 05:46Z issue (`YGUZ98_KWBN_202610290546`) was received locally at
+`2026-10-29T05:53:30.514Z`. After that receipt, the collector remained live and
+a full parser/hash reparse passed for 12 objects / 37,576,751 bytes, 44 ledger
+entries, zero missed keys, and zero finalized UTC dates. Ledger tail SHA-256:
+`cb92d0b10da63a09e763fa0bc9352aa94abe56c77a8f47210c1a9d78542411f7`.
+
+The fixed-LST materializer rechecked all 12 object hashes and emitted 288 rows
+(36 per station). Every interval is 12 hours; 96 rows map unambiguously to each
+of October 29, 30, and 31. There are no multi-date spans, midnight-end rows,
+or missing local receipts. The snapshot JSONL contains 289 records including
+its manifest at
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T055330Z.jsonl`
+and has SHA-256
+`bc4d1006fdbf4002fd8b9052967c2d27710bbb3a941947927d0443dd34af7b85`.
+
+Across the 11 adjacent issue transitions, 264 identical station/band/valid-
+interval values were compared. Four changed (1.5%): band 1 was unchanged in
+88/88 comparisons; bands 2 and 3 each changed in 2/88. All four changes remain
+in the 04:46Z-to-05:06Z transition. The new 05:46Z issue introduced no parsed
+value changes relative to the preceding 05:06Z issue. This extends source-
+content stability evidence only; it provides no forecast-skill or market-edge
+evidence and does not alter the no-score gate.
 
 ## Interpretation and limits
 

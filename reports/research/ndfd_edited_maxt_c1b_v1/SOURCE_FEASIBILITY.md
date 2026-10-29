@@ -319,3 +319,14 @@ dates, and tail SHA-256
 `bf431d8ca95c4214260d3f8feeaf6d02da7ef0f8762cf0aa91c8747ef7b4d631`.
 All parsed payloads still match the capture-time ledger. No labels, outcome
 temperatures, or forecast scores were used.
+
+At `2026-10-29T05:53:30.514Z`, the running collector locally received the new
+issue `YGUZ98_KWBN_202610290546` (3,133,849 bytes; object SHA-256
+`9c2acb1dd9b62cc4f22d57527b498e23029f50bf55de10955c9cb43451f5d3c1`). A
+post-receipt full parser/hash audit passed for 12 objects / 37,576,751 bytes,
+44 ledger entries, zero missed keys, and zero finalized UTC dates; ledger tail
+SHA-256 is
+`cb92d0b10da63a09e763fa0bc9352aa94abe56c77a8f47210c1a9d78542411f7`.
+The source-content comparison found no parsed-value changes in this new issue
+relative to the preceding 05:06Z issue. PID 5548 remained live. These are
+capture-integrity and source-content observations only.

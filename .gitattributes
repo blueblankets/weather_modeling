@@ -32,4 +32,7 @@ scripts/research/rerun_settlement_window_v5_v1.py text eol=crlf
 reports/research/intraday_settlement_window_alignment_v1/DOWNSTREAM_RERUN_CONTRACT.md -text whitespace=cr-at-eol
 reports/research/intraday_settlement_window_alignment_v1/innovation_v2/AVAILABLE_SOURCE_DIAGNOSTIC_RULE.md -text whitespace=cr-at-eol
 
+# Preserve the hash-bound NDFD interval snapshots as UTF-8/LF JSONL.
+data/derived/ndfd_edited_maxt_c1b_v1/*.jsonl text eol=lf
+
 .gitattributes text eol=lf

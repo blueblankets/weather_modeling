@@ -145,10 +145,16 @@ it is not a separate station-location or settlement-source audit.
 
 ## Receipt-time follow-up
 
-A one-cycle monitor is running against the parallel-feed 2026-10-29 06Z f01
-index. Its first successful local index and payload receipts, if observed, will
-bound this monitor's own retrieval interval only. They will not certify the
-future /prod/ feed or a general publication-latency rule.
+Two one-cycle monitors are running against the parallel-feed 2026-10-29 06Z
+f01 index, one on NOMADS and one on the public S3 mirror. Through 06:42Z,
+NOMADS returned repeated HTTP 403 responses and S3 returned 14 HTTP 404
+responses. These statuses are preserved separately and are not treated as
+first-public evidence. The S3 monitor records every local request and, on a
+valid index response, will fetch only the exact 2-m field range after verifying
+HTTP 206 and the matching Content-Range. The resulting local interval will
+describe this monitor's own retrieval only; it will not certify the future
+/prod/ feed or a general publication-latency rule. The live trace is
+S3_RECEIPT_PARALLEL_T06Z_20261029.json.
 
 ## Verdict and gates
 

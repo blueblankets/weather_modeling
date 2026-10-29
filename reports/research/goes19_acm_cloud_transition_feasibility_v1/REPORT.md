@@ -1,6 +1,6 @@
 # GOES-19 ABI Cloud-State Transition Feasibility V1
 
-Date: 2026-10-28; source-capture update: 2026-10-29; Researcher: Niveoflux (coordination board owner remains Researcher 2)
+Date: 2026-10-28; source-capture update: 2026-10-29; Researcher: Researcher 2
 Board task: #16 (goes19-acm-cloud-transition-feasibility-v1)  
 Branch base: 392209f8e69b4a2e01093180af1d79dc76b13c3c
 

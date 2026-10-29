@@ -76,13 +76,17 @@ in research reports and the archive.
 10. **Complete the NDFD source-only capture, then preregister its feature test.**
     Use local successful-GET receipts for as-of eligibility; never substitute
     archive `LastModified`. Keep the task #12 historical CLI settlement audit
-    bound to its frozen events. For prospective contracts, bind the event-level
-    station, settlement source, rule version, and TWC observation point
-    independently; official October 29 event metadata names The Weather
-    Company for all eight target cities, including Boston. Boston's full rule
-    location text remains unverified. The TWC portal crosswalk maps the seven
-    inspected event aliases to target airport IDs; bind the event-specific TWC
-    outcome record, methodology, and revision path before scoring.
+    bound to its frozen events. For each prospective contract, capture and
+    hash-bind the exact event rule and version, then bind its named station,
+    settlement source, outcome record, measurement method, and revision path.
+    The October 29 event metadata named TWC for all eight target cities, and
+    seven inspected event rules explicitly named TWC; Boston's full rule text
+    was not retrieved. Kalshi's July 22, 2026 general Help article says daily
+    highs/lows use the final NWS Daily Climate Report, while hourly markets use
+    TWC, and directs users to the specific rules. Do not generalize the October
+    29 TWC evidence or the general NWS guidance to a different event/date.
+    When a rule names TWC, bind the exact TWC observation point and outcome
+    record; when it names NWS, bind the exact CLI/DSM operator and version.
     Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,
     baseline, price definition, and holdout before scoring.
 

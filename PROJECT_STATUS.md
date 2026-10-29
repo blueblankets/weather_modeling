@@ -131,6 +131,15 @@ uses TWC. This evidence does not change the historical CLI audit. Bind the
 exact station, source, rule version, and TWC observation point per prospective
 contract before selecting labels.
 
+The official Kalshi Help Center article dated 2026-07-22 says daily high/low
+markets generally use the final NWS Daily Climate Report and hourly markets use
+TWC; it also directs users to each contract's specific rules. This guidance is
+not sufficient to override the October 29 event-level TWC evidence or to infer
+the source for a future date. Capture the full rule text/version for each exact
+event and bind its named station, source, outcome record, measurement method,
+and revision path before labels or scoring. Task #12's rejected historical CLI
+audit remains bound only to its frozen event set.
+
 Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight
 calendar-day forecast highs, and 07:00–07:00 local historical summaries). It

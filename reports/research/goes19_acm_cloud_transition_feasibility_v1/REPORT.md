@@ -92,6 +92,21 @@ with `python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-
 The snapshot is [CAPTURE_STATION_COVERAGE_20261029T052028Z.json](CAPTURE_STATION_COVERAGE_20261029T052028Z.json), SHA-256
 `cf4a3d0dd2136d69eb5a0e1bdbecda7a8952ca7e74669dda77e897969ff376c4`.
 
+### Multi-scale diagnostic-window check (as of 2026-10-29T05:24:30Z)
+
+To measure whether the quality result depended on the narrowest crop, the same
+23 objects were re-audited at 5×5, 11×11, and 21×21 pixels. All three windows
+had 100% joint-good coverage at every station in every scan: respectively
+25/25, 121/121, and 441/441 pixels per station-scan. Every cell had DQF 0, a
+valid ACM class, and a non-fill cloud-probability value. This gives room to
+compare local and broader cloud context in a future frozen protocol; it does
+not establish which footprint is physically best or predictive. The output is
+[CAPTURE_STATION_COVERAGE_MULTI_20261029T0524Z.json](CAPTURE_STATION_COVERAGE_MULTI_20261029T0524Z.json),
+SHA-256 `530f58bd0a0afe1982244619902a15cec052387f656ed5487c58199c4505eaed`.
+Reproduce it with `python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --station-geometry reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json --window-sizes 5 11 21 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_STATION_COVERAGE_MULTI_20261029T0524Z.json`.
+The audit CLI accepts multiple positive odd widths and requires the 5×5
+reference window. Its focused suite now has eight passing tests.
+
 ## Overlap check
 
 This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests observed cloud state and cloud clearing rather than surface-temperature retrievals. It is also distinct from neighboring-METAR innovations (#5), NDFD guidance (#13), and the residual-shape head (#15).

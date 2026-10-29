@@ -27,6 +27,7 @@ FILL_PROBABILITY = 65535
 ACM_CLASSES = (0, 1, 2, 3)
 WINDOW_SIZE = 5
 WINDOW_RADIUS = WINDOW_SIZE // 2
+DEFAULT_WINDOW_SIZES = (5,)
 
 
 class CoverageAuditError(RuntimeError):
@@ -154,6 +155,7 @@ def projection_for(dataset: Dataset) -> tuple[CRS, Transformer, Transformer, flo
 def station_pixels(
     dataset: Dataset,
     stations: list[dict[str, Any]],
+    window_sizes: tuple[int, ...],
 ) -> tuple[list[dict[str, Any]], tuple[int, int]]:
     if "x" not in dataset.variables or "y" not in dataset.variables:
         raise CoverageAuditError("source_grid_coordinates_missing")
@@ -188,21 +190,35 @@ def station_pixels(
         _az1, _az2, distance_m = geod.inv(
             longitude, latitude, center_longitude, center_latitude
         )
-        y0, y1 = window_bounds(y_index, shape[0])
-        x0, x1 = window_bounds(x_index, shape[1])
+        window_bounds_by_size: dict[str, list[int]] = {}
+        for window_size in window_sizes:
+            radius = (window_size - 1) // 2
+            y0, y1 = window_bounds(y_index, shape[0], radius=radius)
+            x0, x1 = window_bounds(x_index, shape[1], radius=radius)
+            window_bounds_by_size[str(window_size)] = [y0, y1, x0, x1]
         mapped.append(
             {
                 "station": station_id,
                 "pixel_x": x_index,
                 "pixel_y": y_index,
                 "pixel_center_distance_m": round(float(distance_m), 3),
-                "window_bounds_yx": [y0, y1, x0, x1],
+                "window_bounds_by_size_yx": window_bounds_by_size,
             }
         )
     return mapped, shape
 
 
-def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, Any]:
+def audit_capture(
+    capture_root: Path,
+    station_geometry_path: Path,
+    window_sizes: tuple[int, ...] = DEFAULT_WINDOW_SIZES,
+) -> dict[str, Any]:
+    if not window_sizes or len(set(window_sizes)) != len(window_sizes):
+        raise CoverageAuditError("window_sizes_empty_or_repeated")
+    if any(size <= 0 or size % 2 == 0 for size in window_sizes):
+        raise CoverageAuditError("window_sizes_must_be_positive_odd_integers")
+    if WINDOW_SIZE not in window_sizes:
+        raise CoverageAuditError("window_sizes_must_include_five_pixel_reference")
     manifest_path = capture_root / "capture_manifest.json"
     ledger_path = capture_root / "capture_ledger.jsonl"
     manifest = load_json(manifest_path)
@@ -214,21 +230,24 @@ def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, 
     if not records:
         raise CoverageAuditError("no_accepted_source_objects")
 
-    station_totals: dict[str, dict[str, Any]] = {
-        str(station["station"]): {
-            "files_seen": 0,
-            "expected_pixels": 0,
-            "dqf_good_pixels": 0,
-            "acm_valid_pixels": 0,
-            "cloud_probability_nonfill_pixels": 0,
-            "joint_good_pixels": 0,
-            "scans_with_all_25_joint_good": 0,
-            "acm_class_counts_among_joint_good": {str(value): 0 for value in ACM_CLASSES},
-            "dqf_value_counts": Counter(),
-            "minimum_joint_good_pixels": WINDOW_SIZE * WINDOW_SIZE,
-            "maximum_joint_good_pixels": 0,
+    station_totals_by_window: dict[str, dict[str, dict[str, Any]]] = {
+        str(window_size): {
+            str(station["station"]): {
+                "files_seen": 0,
+                "expected_pixels": 0,
+                "dqf_good_pixels": 0,
+                "acm_valid_pixels": 0,
+                "cloud_probability_nonfill_pixels": 0,
+                "joint_good_pixels": 0,
+                "scans_with_all_pixels_joint_good": 0,
+                "acm_class_counts_among_joint_good": {str(value): 0 for value in ACM_CLASSES},
+                "dqf_value_counts": Counter(),
+                "minimum_joint_good_pixels": window_size * window_size,
+                "maximum_joint_good_pixels": 0,
+            }
+            for station in stations
         }
-        for station in stations
+        for window_size in window_sizes
     }
     object_results: list[dict[str, Any]] = []
     verified_count = 0
@@ -253,7 +272,7 @@ def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, 
                 if name not in dataset.variables:
                     raise CoverageAuditError(f"required_variable_missing:{name}")
                 dataset.variables[name].set_auto_maskandscale(False)
-            mapping, grid_shape = station_pixels(dataset, stations)
+            mapping, grid_shape = station_pixels(dataset, stations, window_sizes)
             if previous_shape is not None and grid_shape != previous_shape:
                 raise CoverageAuditError("grid_shape_changed_within_snapshot")
             if previous_mapping is not None and mapping != previous_mapping:
@@ -263,34 +282,40 @@ def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, 
             per_station: list[dict[str, Any]] = []
             for station, point in zip(stations, mapping, strict=True):
                 station_id = str(station["station"])
-                y0, y1, x0, x1 = point["window_bounds_yx"]
-                counts = quality_counts(
-                    np.asarray(dataset.variables["ACM"][y0:y1, x0:x1]),
-                    np.asarray(dataset.variables["Cloud_Probabilities"][y0:y1, x0:x1]),
-                    np.asarray(dataset.variables["DQF"][y0:y1, x0:x1]),
-                )
-                total = station_totals[station_id]
-                total["files_seen"] += 1
-                for key in (
-                    "expected_pixels",
-                    "dqf_good_pixels",
-                    "acm_valid_pixels",
-                    "cloud_probability_nonfill_pixels",
-                    "joint_good_pixels",
-                ):
-                    total[key] += counts[key]
-                if counts["joint_good_pixels"] == WINDOW_SIZE * WINDOW_SIZE:
-                    total["scans_with_all_25_joint_good"] += 1
-                total["minimum_joint_good_pixels"] = min(
-                    total["minimum_joint_good_pixels"], counts["joint_good_pixels"]
-                )
-                total["maximum_joint_good_pixels"] = max(
-                    total["maximum_joint_good_pixels"], counts["joint_good_pixels"]
-                )
-                for key, count in counts["acm_class_counts_among_joint_good"].items():
-                    total["acm_class_counts_among_joint_good"][key] += count
-                total["dqf_value_counts"].update(counts["dqf_value_counts"])
-                per_station.append({**point, **counts})
+                window_counts: dict[str, dict[str, Any]] = {}
+                for window_size in window_sizes:
+                    y0, y1, x0, x1 = point["window_bounds_by_size_yx"][str(window_size)]
+                    counts = quality_counts(
+                        np.asarray(dataset.variables["ACM"][y0:y1, x0:x1]),
+                        np.asarray(dataset.variables["Cloud_Probabilities"][y0:y1, x0:x1]),
+                        np.asarray(dataset.variables["DQF"][y0:y1, x0:x1]),
+                    )
+                    total = station_totals_by_window[str(window_size)][station_id]
+                    total["files_seen"] += 1
+                    for key in (
+                        "expected_pixels",
+                        "dqf_good_pixels",
+                        "acm_valid_pixels",
+                        "cloud_probability_nonfill_pixels",
+                        "joint_good_pixels",
+                    ):
+                        total[key] += counts[key]
+                    if counts["joint_good_pixels"] == window_size * window_size:
+                        total["scans_with_all_pixels_joint_good"] += 1
+                    total["minimum_joint_good_pixels"] = min(
+                        total["minimum_joint_good_pixels"], counts["joint_good_pixels"]
+                    )
+                    total["maximum_joint_good_pixels"] = max(
+                        total["maximum_joint_good_pixels"], counts["joint_good_pixels"]
+                    )
+                    for key, count in counts["acm_class_counts_among_joint_good"].items():
+                        total["acm_class_counts_among_joint_good"][key] += count
+                    total["dqf_value_counts"].update(counts["dqf_value_counts"])
+                    window_counts[str(window_size)] = {
+                        "window_bounds_yx": [y0, y1, x0, x1],
+                        **counts,
+                    }
+                per_station.append({**point, "windows": window_counts})
         verified_count += 1
         object_results.append(
             {
@@ -310,17 +335,22 @@ def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, 
         int((later - earlier).total_seconds())
         for earlier, later in zip(scan_starts, scan_starts[1:])
     )
-    for total in station_totals.values():
-        total["joint_good_pixel_fraction"] = (
-            total["joint_good_pixels"] / total["expected_pixels"]
-            if total["expected_pixels"]
-            else None
-        )
-        total["dqf_value_counts"] = dict(sorted(total["dqf_value_counts"].items()))
+    for station_totals in station_totals_by_window.values():
+        for total in station_totals.values():
+            total["joint_good_pixel_fraction"] = (
+                total["joint_good_pixels"] / total["expected_pixels"]
+                if total["expected_pixels"]
+                else None
+            )
+            total["dqf_value_counts"] = dict(sorted(total["dqf_value_counts"].items()))
+    window_summaries = {
+        window_size: station_totals_by_window[window_size]
+        for window_size in sorted(station_totals_by_window, key=int)
+    }
 
     return {
         "schema_version": 1,
-        "audit_version": "1.0.0",
+        "audit_version": "1.1.0",
         "experiment_id": EXPERIMENT_ID,
         "audited_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "capture_root": str(capture_root.resolve()),
@@ -331,7 +361,8 @@ def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, 
             "last_poll_finished_at_utc": manifest.get("last_poll_finished_at_utc"),
         },
         "station_geometry_sha256": sha256_file(station_geometry_path),
-        "window_definition": "diagnostic 5x5 pixels centered at the nearest grid cell; not a frozen feature window",
+        "window_sizes_pixels": list(window_sizes),
+        "window_definition": "odd-width diagnostic windows centered at the nearest grid cell; none is a frozen feature window",
         "raw_decode": "netCDF auto-mask and auto-scale disabled; Cloud_Probabilities fill is 65535; DQF good is exactly 0; ACM valid classes are 0 through 3",
         "accepted_objects_in_ledger": len(records),
         "objects_verified_and_parsed": verified_count,
@@ -340,7 +371,8 @@ def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, 
         "scan_start_min_utc": ordered_scans[0]["scan_start_utc"],
         "scan_start_max_utc": ordered_scans[-1]["scan_start_utc"],
         "scan_interval_seconds_counts": dict(sorted(interval_counts.items())),
-        "station_summaries": station_totals,
+        "station_summaries": window_summaries[str(WINDOW_SIZE)],
+        "station_summaries_by_window": window_summaries,
         "objects": ordered_scans,
         "interpretation_limit": "Coverage applies only to this captured source snapshot and diagnostic window. It does not select a feature, establish first public availability, or show predictive or trading value.",
     }
@@ -372,10 +404,17 @@ def main() -> int:
         type=Path,
         default=Path("reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json"),
     )
+    parser.add_argument(
+        "--window-sizes",
+        type=int,
+        nargs="+",
+        default=list(DEFAULT_WINDOW_SIZES),
+        help="odd diagnostic widths in pixels; must include 5 for comparison",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = audit_capture(args.capture_root, args.station_geometry)
+        result = audit_capture(args.capture_root, args.station_geometry, tuple(args.window_sizes))
         atomic_json_write(args.output, result)
     except (CoverageAuditError, OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
@@ -386,6 +425,7 @@ def main() -> int:
                 "verified_objects": result["objects_verified_and_parsed"],
                 "scan_interval_seconds_counts": result["scan_interval_seconds_counts"],
                 "station_summaries": result["station_summaries"],
+                "station_summaries_by_window": result["station_summaries_by_window"],
                 "output": str(args.output),
             },
             sort_keys=True,

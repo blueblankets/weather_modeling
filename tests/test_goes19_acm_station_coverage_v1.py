@@ -10,6 +10,7 @@ import numpy as np
 from scripts.research.audit_goes19_acm_station_coverage_v1 import (
     CoverageAuditError,
     accepted_records,
+    audit_capture,
     quality_counts,
     window_bounds,
 )
@@ -38,9 +39,17 @@ class StationCoverageAuditTests(unittest.TestCase):
     def test_centered_window_is_five_pixels_and_half_open(self) -> None:
         self.assertEqual(window_bounds(260, 1500), (258, 263))
 
+    def test_larger_odd_windows_have_expected_bounds(self) -> None:
+        self.assertEqual(window_bounds(260, 1500, radius=5), (255, 266))
+        self.assertEqual(window_bounds(260, 1500, radius=10), (250, 271))
+
     def test_window_fails_closed_at_grid_edge(self) -> None:
         with self.assertRaisesRegex(CoverageAuditError, "station_window_outside_source_grid"):
             window_bounds(1, 100)
+
+    def test_multiscale_audit_rejects_even_widths(self) -> None:
+        with self.assertRaisesRegex(CoverageAuditError, "window_sizes_must_be_positive_odd_integers"):
+            audit_capture(Path("missing"), Path("missing"), (5, 6))
 
     def test_accepted_records_ignore_unterminated_concurrent_tail(self) -> None:
         accepted = {

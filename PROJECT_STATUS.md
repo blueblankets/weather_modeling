@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture running since `2026-10-29T03:32Z`; poll `04:53:21Z` captured new issue `YGUZ98_KWBN_202610290446` (local receipt `04:53:20.895Z`); ten objects (31.3 MB) pass full parser/integrity reparse through `05:04Z` (32 ledger entries, zero missed keys), with PID 5548 confirmed live; first-band values remain unchanged across the initial nine issue files at 0.1°F display precision; Oct 29 event metadata names The Weather Company for all eight targets; the TWC portal crosswalk maps seven inspected event CLI aliases to their target airport station IDs; Boston’s event-rule location and all event-specific outcome/revision semantics remain unbound; no predictive score |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE** — source-only 75-event-local-date capture running since `2026-10-29T03:32Z`; issue `YGUZ98_KWBN_202610290506` was locally received at `05:13:24.622Z`; full parser/integrity reparse passed for 11 objects (34.44 MB) at `05:25Z` (37 ledger entries, zero missed keys); the 05:31Z source-alignment audit hash-verified those 11 objects and mapped 264 12-hour station-band intervals to three fixed-LST event dates, with 38 ledger entries and no multi-date or midnight-boundary rows; latest poll at `05:33:27Z` found no new object (39 ledger entries); PID 5548 was confirmed live at `05:34Z`; first-band values remain unchanged across the initial nine issue files at 0.1°F display precision; Oct 29 event metadata names The Weather Company for all eight targets; the TWC portal crosswalk maps seven inspected event CLI aliases to their target airport station IDs; Boston’s event-rule location and all event-specific outcome/revision semantics remain unbound; no predictive score |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -138,3 +138,9 @@ audit now verifies all parsed fields. At 05:21Z, 11 captured objects / 34.44 MB
 passed exact parser-output revalidation; the source-only collector remained
 live. This does not change the source-feasibility-only verdict or establish
 predictive value.
+
+The follow-on source-alignment audit maps every captured GRIB band to fixed-LST
+event dates while preserving its 12-hour duration. At 05:31Z, all 264
+station-band rows mapped to one unambiguous event date across October 29–31;
+this does not make the daytime interval a full-day settlement forecast. See
+`reports/research/ndfd_edited_maxt_c1b_v1/INTERVAL_ALIGNMENT_AUDIT.md`.

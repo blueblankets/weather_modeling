@@ -16,6 +16,7 @@
 | S12 | Hash-matched NWS public CLI product pages for [KAUS](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=AUS&product=CLI&site=OAX&version=2) and [KMSY](https://forecast.weather.gov/product.php?format=CI&glossary=1&issuedby=MSY&product=CLI&site=CHS&version=7), plus the IEM archived raw [KSEA CCA](https://mesonet.agron.iastate.edu/wx/afos/p.php?bbb=CCA&e=202604031626&pil=CLISEA) | Publicly establishes the WMO CCA transmission date/time for the three correction products whose chronology `utc_valid` contained only base-product time | Each bulletin is matched by product ID and raw member SHA-256 in `CORRECTION_ISSUANCE_EVIDENCE.json`. KMSY's WMO header is five minutes later than its body issuance line/archive ID; both precede settlement. Public availability does not prove Kalshi receipt or version selection. |
 
 | S13 | NWS, [Automated Surface Observing System User's Guide](https://www.weather.gov/media/asos/aum-toc.pdf), March 1998, pp. 18–19 | Primary technical description of one-minute averages, the rolling five-minute average, and minute-updated daily extrema | The guide is an older general ASOS description, not a station-specific software/version record or proof of the exact product/rule consulted by Kalshi; cross-checked against current NWS FAQ and Information Reporting pages. |
+| S14 | NCEI, [Data Documentation for Data Set 6406 (DSI-6406): ASOS Surface 1-Minute, Page 2 Data](https://www.ncei.noaa.gov/data/automated-surface-weather-observing-system-one-minute-pg2/doc/asos-1min-pg2_documentation.pdf), November 8, 2022; [NCEI DSI 6406_02 metadata](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00387) | Identifies Page-2 temperature as average 1-minute dry-bulb temperature in degrees F; NCEI metadata names the product as 1-Minute Page 2 | It documents the archive element, not the daily CLI/DSM operator or Kalshi's event-specific source/version/receipt. Project normalization configs bind the field to zero-based columns `[93, 98)`; no Page-2-to-DSM reconstruction is validated here. |
 
 ## Technical source findings already verified
 
@@ -29,6 +30,11 @@
   daily ASOS extrema use a rolling five-minute average updated each minute; raw
   one-minute archive maxima and decoded five-minute METAR temperatures are not
   interchangeable with that stored daily operator.
+- NCEI's November 2022 DSI-6406 format guide names the Page-2 temperature
+  element as average 1-minute dry-bulb temperature (Deg F). The frozen project
+  normalizer extracts it from zero-based columns `[93, 98)`. Its identity is
+  resolved, but its untransformed maximum is not the CLI/DSM rolling five-minute
+  statistic, and no reconstruction has been validated.
 - NWS ASOS guidance distinguishes the daily summary (DSM) from the midnight
   LST METAR temperature group and notes they can occasionally differ because
   their windows/transmission times differ.

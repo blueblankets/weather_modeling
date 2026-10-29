@@ -169,12 +169,20 @@ See the [NWS ASOS User's Guide (March 1998), pp. 18–19](https://www.weather.go
 [NWS climate FAQ](https://www.weather.gov/lot/weather_observations_faq), and
 [NWS ASOS Information Reporting](https://www.weather.gov/asos/InformationReporting.html).
 
-This resolves the general public ASOS measurement-operator description. It
-does not prove that a particular one-minute archive field is the rolling
-five-minute value, identify the exact product/version seen by Kalshi, or bind
-the historical exchange receipt/adjudication. Do not use a raw one-minute
-Page-2 maximum or converted five-minute METAR maximum as an exact CLI/DSM label
-without verifying its field and the event's rule.
+NCEI's format guide identifies the Page-2 temperature field as **Average
+1-minute dry bulb temperature (Deg F)** in DSI-6406. The frozen Page-2
+normalization configurations bind that element to columns `[93, 98)`
+(zero-based), and the parser reads those bytes. This is a one-minute average,
+not the rolling five-minute average used for daily climate extrema. A Page-2
+series could be assessed as input to a separately validated reconstruction,
+but its untransformed daily maximum is not interchangeable with the CLI/DSM
+operator.
+
+This resolves the general public ASOS operator and the identity of the
+project's Page-2 temperature field. It does not identify the exact product or
+version seen by Kalshi, establish a validated Page-2-to-DSM reconstruction, or
+bind historical exchange receipt/adjudication. Do not promote Page-2 maxima as
+exact CLI/DSM labels on field identity alone.
 
 ## Conclusion and next evidence
 
@@ -184,15 +192,18 @@ The first full-day CLI still differs from the KMSY payout by 1°F, and the
 hash-matched 88°F correction was issued before settlement. The later KLAX and
 KSEA corrections show why payout labels cannot be replaced with later archive
 values. Exact settlement-label promotion remains blocked because captured rules
-at KAUS, KDEN, and KLAX do not bind the exact CLI code/version, and no exchange-side receipt or adjudication telemetry is available. The
-general ASOS operator is clarified below. The exact Page-2 field and exchange-
-consulted version remain unbound.
+at KAUS, KDEN, and KLAX do not bind the exact CLI code/version, and no
+exchange-side receipt or adjudication telemetry is available. The general ASOS
+operator and Page-2 field identity are now clarified below. The exact
+exchange-consulted version and any Page-2-to-DSM reconstruction remain
+unbound.
 
 Keep this outcome as **PARTIAL / NO-GO**. The general public ASOS operator is
-now documented, but exact label promotion still requires binding the captured
-event rule and exact product/version for KAUS, KDEN, and KLAX, plus exchange-
-side receipt or adjudication evidence. The specific Page-2 field must also be
-verified before treating its maximum as a settlement label. The public CCA
+now documented, and the Page-2 temperature element is identified as an average
+1-minute dry-bulb field. Exact label promotion still requires binding the
+captured event rule and exact product/version for KAUS, KDEN, and KLAX, plus
+exchange-side receipt or adjudication evidence. A Page-2-based reconstruction
+would need separate validation before use as a climate label. The public CCA
 transmission chronology is resolved for all four correction products. This
 exposed historical analysis does not demonstrate that any weather model beats
 Kalshi. Prospective evaluation still requires frozen forecasts and executable

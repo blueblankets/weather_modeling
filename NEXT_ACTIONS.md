@@ -51,11 +51,13 @@ in research reports and the archive.
 
 5. **Close the remaining ASOS settlement-source/version gate.**
    The public ASOS operator is documented: the daily maximum uses rolling
-   five-minute averages updated each minute over the fixed-LST day. Verify the
-   exact Page-2 field, then bind the event rule, CLI product/version, and
-   exchange-side receipt or adjudication for KAUS, KDEN, and KLAX before
-   certifying exact settlement labels. Do not substitute raw one-minute or
-   rounded five-minute METAR maxima.
+   five-minute averages updated each minute over the fixed-LST day. Bind the
+   event rule and exact CLI product/version, and obtain exchange-side receipt
+   or adjudication for KAUS, KDEN, and KLAX before certifying settlement
+   labels. NCEI identifies the Page-2 field as average 1-minute dry-bulb
+   temperature; its untransformed maximum is not the daily operator. Validate
+   any Page-2-based reconstruction separately. Do not substitute rounded
+   five-minute METAR maxima.
 
 6. **Complete the selected additional-forecast tranche.**
    Preserve official source identities and gaps. Add new model families to the

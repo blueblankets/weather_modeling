@@ -84,8 +84,10 @@ yet.
   adjudication telemetry is unavailable. NWS documentation establishes the
   general ASOS daily maximum as a rolling five-minute average updated each
   minute; raw one-minute archive maxima and
-  rounded five-minute METAR values are not automatic substitutes. The exact
-  Page-2 field still needs identity binding. This is exposed historical source
+  rounded five-minute METAR values are not automatic substitutes. NCEI
+  identifies the Page-2 field as average 1-minute dry-bulb temperature; its
+  untransformed maximum is not the rolling five-minute CLI/DSM operator. No
+  Page-2-to-DSM reconstruction is validated. This is exposed historical source
   evidence, not model or market-edge evidence.
   See the branch report and machine-readable reconciliation.
 
@@ -113,10 +115,10 @@ results remain separate from `main` as of this status date.
 ## Important limitations
 
 - The public ASOS daily-maximum operator is documented as the rolling
-  five-minute average updated each minute over the fixed-LST day. The exact
-  Page-2 field must be identified before its maximum can be treated as a label;
-  raw one-minute maxima and rounded five-minute METAR values are not automatic
-  substitutes for CLI/DSM.
+  five-minute average updated each minute over the fixed-LST day. NCEI
+  identifies the Page-2 element as average one-minute dry-bulb temperature;
+  its raw maximum and rounded five-minute METAR values are not automatic
+  substitutes for CLI/DSM. A Page-2-based reconstruction is not validated.
 - Event-specific source/version rules and exchange-side receipt/adjudication
   remain unresolved at KAUS, KDEN, and KLAX; archived corrections can change
   public CLI values after settlement.

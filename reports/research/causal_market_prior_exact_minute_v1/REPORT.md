@@ -1,8 +1,13 @@
 # Causal exact-minute market prior plus frozen C1 update V1
 
-Verdict: **INCONCLUSIVE**
+Verdict: **INCONCLUSIVE on the pinned benchmark labels**
 
-Exposed historical development evidence only; informational probabilities, not a trading result.
+**Eligibility correction (2026-10-29):** post-score review found that the required
+settlement-source/version gate was not completed before this run. The numeric
+verdict describes the scorer's gates against the saved benchmark labels only;
+project status for contract-market interpretation is **NO_SCORE**. See
+`LINEAGE_REVIEW_ADDENDUM.md`. This exposed historical diagnostic is not a
+contract-aligned market result or trading result.
 
 ## Population and identities
 

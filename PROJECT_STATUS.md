@@ -94,19 +94,24 @@ merged into `main` as of this status date.
 
 ### Branch-only exact-minute market-prior screen
 
-- `codex/causal-market-prior-exact-minute-v1` scored a single global linear pool
-  of normalized exact-time Kalshi midpoints and frozen C1 probabilities. On its
-  forward test dates (2,416 decisions, 408 station-dates, 8 stations,
+- `codex/causal-market-prior-exact-minute-v1` computed a single global linear
+  pool of normalized exact-time Kalshi midpoints and frozen C1 probabilities.
+  On its forward test dates (2,416 decisions, 408 station-dates, 8 stations,
   2026-04-16 through 2026-06-29), candidate RPS was `0.0563580` versus market
   `0.0563235`; paired difference `+0.0000344`, date-bootstrap 95% interval
-  `[-0.0000737, +0.0001491]`. The selected weather weight was zero in three of
-  five blocks and `0.05` in two. Verdict: **INCONCLUSIVE; do not advance**.
-- This is exposed development evidence, not confirmation or an execution result.
-  The source timing inherits the benchmark's uncertified LAV first-receipt
-  assumption. See
-  `reports/research/causal_market_prior_exact_minute_v1/REPORT.md` and
-  `manifest.json` on the isolated research branch; it is not integrated into
-  `main`.
+  `[-0.0000737, +0.0001491]`. Positive weather weight was selected in two of
+  five blocks. The scorer's numeric verdict is **INCONCLUSIVE on the pinned
+  benchmark labels**.
+- A required pre-score settlement-source/version gate was not completed. The
+  upstream historical audit is PARTIAL/NO-GO: exact CLI/latest-version rule
+  binding is absent at KAUS, KDEN, and KLAX; CCA correction order remains
+  unresolved at KAUS, KMSY, and KSEA; exchange-side receipt/adjudication is not
+  bound. Therefore project status for contract-market interpretation is
+  **NO_SCORE**. These metrics are retained as a diagnostic only and support no
+  edge or no-edge inference. Historical LAV first-receipt timing is also
+  uncertified. See the report and
+  `reports/research/causal_market_prior_exact_minute_v1/LINEAGE_REVIEW_ADDENDUM.md`
+  on the isolated branch; neither is integrated into `main`.
 
 ## Important limitations
 

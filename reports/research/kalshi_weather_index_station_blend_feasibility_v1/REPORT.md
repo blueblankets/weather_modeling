@@ -293,6 +293,27 @@ minute-by-minute coverage. See
 [CAPTURE_CADENCE_AUDIT_20261029T2039Z.json](CAPTURE_CADENCE_AUDIT_20261029T2039Z.json),
 SHA-256 `70bbfba457e12404c9b0badc3e237cfdededfda82d15f5d8e015c4e431d43ab0`.
 
+### AWC cross-source evidence gate
+
+A row-level Weather Index/AWC comparison remains **deferred**. The active task
+#5 checkout is at `ec4b608`; its live `data/external/aviation_neighbor_metar_v1/`
+poll ledger and response snapshots are ignored by `.gitignore` and are not part
+of that commit. In board reply #379, the task #5 owner also confirmed there is
+no hash-bound AWC observation paired with the 28 Weather Index member rows.
+The committed station graph establishes station identity coverage only; it does
+not establish paired response identity or availability.
+
+A preliminary scratch comparison was made against local ignored AWC files, then
+discarded after this evidence gate was checked. No row-level values, parity
+counts, or incremental-coverage claims from it are admitted here. To reopen the
+comparison, first obtain committed AWC poll/response identity with
+`obsTime`/`reportTime`/source receipt/first local capture, then bind it to the
+exact Weather Index raw hashes and resolve the provisional `1M` station mapping
+and member observation semantics. Any subsequent feature score needs its own
+frozen registration. The gate record is
+[AWC_OVERLAP_EVIDENCE_GATE_20261029T2051Z.json](AWC_OVERLAP_EVIDENCE_GATE_20261029T2051Z.json),
+SHA-256 `320c3422e6c27c4a41954481e89bf8d50f8ec84ce009f89fe9e778201dcab057`.
+
 ## Verdict and next gate
 
 Public access, calibration retrieval, raw identity capture, restart behavior,

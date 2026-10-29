@@ -1,0 +1,39 @@
+{
+  "artifact_id": "kalshi_weather_index_awc_overlap_evidence_gate_v1",
+  "experiment_id": "kalshi_weather_index_station_blend_feasibility_v1",
+  "checked_at_utc": "2026-10-29T20:51:29Z",
+  "status": "deferred_no_eligible_committed_pair",
+  "task19": {
+    "branch": "codex/kalshi-weather-index-feasibility-v1",
+    "commit": "9c63f5b79767761561a6ef3d3f971e91f6c2856b",
+    "weather_index_capture_cycle": 236,
+    "member_rows": 28,
+    "identity_artifact": "DAYLIGHT_MEMBER_CAPTURE_CYCLE236.json"
+  },
+  "task5": {
+    "branch": "codex/aviation-neighbor-metar-v1-repo",
+    "commit": "ec4b608",
+    "tracked_poll_ledger": false,
+    "tracked_live_response_snapshots": false,
+    "live_capture_path": "data/external/aviation_neighbor_metar_v1/",
+    "ignore_rule": ".gitignore:24 data/external/*",
+    "task5_owner_response_board_message": 379
+  },
+  "board_context": {
+    "task19_question_message": 376,
+    "task5_reply_message": 379,
+    "reply_summary": "Task #5 owner stated no hash-bound AWC observation is paired with the 28 Weather Index rows. The committed #5 station graph supports identity coverage only, not response/observation pairing."
+  },
+  "gate_decision": "No value-level overlap, incremental-coverage result, or feature claim is admitted from the local ignored AWC poll files. A scratch comparison was discarded after the evidence eligibility check; it is excluded from this report and artifact.",
+  "requirements_to_reopen": [
+    "Commit a hash-bound AWC response and poll event identifying the exact station records and their obsTime, reportTime, source receipt, and first local capture time.",
+    "Bind the AWC source records to the exact Weather Index response hashes and member rows for the same decision window.",
+    "Resolve the Weather Index station_id-to-ICAO mapping and member observation/availability semantics from authoritative or independently validated evidence.",
+    "Keep the comparison as source/data-quality evidence only; register a separate experiment before any scoring."
+  ],
+  "limitations": [
+    "This artifact records an evidence-eligibility decision, not a meteorological comparison.",
+    "The ignored AWC capture may contain useful data, but its current local files are not committed evidence and the task owner confirmed no hash-bound pair exists.",
+    "No model score, market price, label, payout, or edge claim was produced."
+  ]
+}

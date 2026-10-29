@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "experiment_id": "asos_cli_settlement_version_audit_v1",
+  "frozen_at_utc": "2026-10-29T02:40:09Z",
+  "scope": "retrieve raw archived NWS CLI, DSM, and CF6 products that can be joined to the 1,152 preregistered station-date events; preserve all available versions and do not score weather models",
+  "event_population_source": "configs/intraday_kalshi_settlement_rule_audit_v1.json",
+  "event_population": {
+    "stations": 8,
+    "events": 1152,
+    "event_date_start": "2026-01-01",
+    "event_date_end": "2026-06-30"
+  },
+  "archive_retrieval_window_utc": {
+    "start_inclusive": "2026-01-01T00:00:00Z",
+    "end_exclusive": "2026-10-29T00:00:00Z",
+    "purpose": "include later revisions transmitted after each event date"
+  },
+  "source": {
+    "provider": "Iowa Environmental Mesonet AFOS archive",
+    "endpoint": "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py",
+    "format": "zip",
+    "limit": 9999,
+    "products": ["CLI", "DSM", "CF6"],
+    "max_concurrent_requests": 1,
+    "minimum_seconds_between_request_starts": 1.0,
+    "max_archive_bytes_total": 104857600,
+    "max_response_bytes": 104857600,
+    "timeout_seconds": 120,
+    "max_attempts": 4,
+    "backoff_seconds": [1, 2, 4, 8],
+    "unavailable_product_group": "record empty/absent; do not substitute another report type"
+  },
+  "station_map": {
+    "KATL": {"series": "KXHIGHTATL", "airport_code": "ATL", "wfo_center": "KFFC", "expected_location_tokens": ["ATLANTA"]},
+    "KAUS": {"series": "KXHIGHAUS", "airport_code": "AUS", "wfo_center": "KEWX", "expected_location_tokens": ["AUSTIN", "BERGSTROM"]},
+    "KBOS": {"series": "KXHIGHTBOS", "airport_code": "BOS", "wfo_center": "KBOX", "expected_location_tokens": ["BOSTON", "LOGAN"]},
+    "KDEN": {"series": "KXHIGHDEN", "airport_code": "DEN", "wfo_center": "KBOU", "expected_location_tokens": ["DENVER"]},
+    "KLAX": {"series": "KXHIGHLAX", "airport_code": "LAX", "wfo_center": "KLOX", "expected_location_tokens": ["LOS ANGELES", "AIRPORT"]},
+    "KMSY": {"series": "KXHIGHTNOLA", "airport_code": "MSY", "wfo_center": "KLIX", "expected_location_tokens": ["NEW ORLEANS"]},
+    "KPHX": {"series": "KXHIGHTPHX", "airport_code": "PHX", "wfo_center": "KPSR", "expected_location_tokens": ["PHOENIX"]},
+    "KSEA": {"series": "KXHIGHTSEA", "airport_code": "SEA", "wfo_center": "KSEW", "expected_location_tokens": ["SEATTLE", "TACOMA"]}
+  },
+  "storage": {
+    "path_from_repository_root": "../../data/external/asos_cli_settlement_version_audit_v1",
+    "raw_archives_outside_git": true,
+    "manifest": "collection_manifest.json",
+    "ledger": "collection_ledger.jsonl",
+    "atomic_downloads": true,
+    "retain_quarantined_invalid_archives": true
+  },
+  "identity_and_parsing": {
+    "preserve_duplicate_zip_member_names": true,
+    "member_identity_fields": ["archive_filename_timestamp", "wmo_header", "correction_marker", "pil", "raw_member_sha256", "exact_or_inferred_issue_timestamp"],
+    "daily_high_source": "CLI TEMPERATURE (F), YESTERDAY, MAXIMUM row",
+    "event_date_source": "CLI CLIMATE SUMMARY FOR date in product body",
+    "record_unknown_issue_month_or_year_as_unresolved": true,
+    "do_not_infer_kalshi_receipt_or_adjudication_from_product_issue_time": true
+  }
+}

@@ -10,6 +10,7 @@
 | S6 | Iowa Environmental Mesonet, [NWS Text Archives](https://mesonet2.agron.iastate.edu/nws/text.php), [NWS Text Product Archive dataset notes](https://mesonet3.agron.iastate.edu/info/datasets/), and [`nwstext` API](https://mesonet.agron.iastate.edu/api/1/nwstext/) | Discovery and retrieval of archived raw NWS text products by product ID | IEM states the archive is sourced from NOAAPort, with some historical backfill from NCEI and UW; completeness is not guaranteed. Preserve IEM retrieval metadata and raw hashes; do not represent archive presence/absence as proof of Kalshi receipt. |
 | S7 | IEM, [`cli_audit.py` documentation](https://www.mesonet.agron.iastate.edu/json/cli_audit.py?help=) | Discovery of a CLI/DSM/METAR/CF6 chronology for a station-date | IEM's reconstructed event sequence is discovery evidence, not authoritative settlement value. Verify consequential rows against raw product bytes and source IDs. |
 | S8 | NCEI, [Local Climatological Data](https://www.ncei.noaa.gov/products/land-based-station/local-climatological-data) | Later certified climate record when an exact airport/station and report period can be bound | NCEI's final data are not necessarily the version used for a historical market payout; keep distinct from CLI-at-settlement. |
+| S9 | IEM AFOS `retrieve.py` ZIP archive, with per-member raw bytes and hashes under the external collection directory | Bulk retrieval of target-station CLI histories and separate DSM/CF6 corroboration | ZIP names can repeat for revisions; bind members by content hash, WMO header, correction marker, and archive timestamp. Archive completeness is not guaranteed. See `COLLECTION_PLAN.json` and `COLLECTION_SMOKE.md`. |
 
 ## Technical source findings already verified
 
@@ -29,3 +30,7 @@
 - IEM's CLI audit endpoint exposes chronology for METAR, DSM, CLI, and CF6
   values, but the audit's output is a derived view. Raw source product identity
   and bytes must be retained for conclusions.
+- Live one-date IEM CLI audit responses exposed `CLIAUS`/KEWX and
+  `CLIDEN`/KBOU for the two stations whose captured market rule text did not
+  provide those links. These mappings are discovery evidence; target ZIP
+  members must still pass raw WMO/PIL and report-location checks.

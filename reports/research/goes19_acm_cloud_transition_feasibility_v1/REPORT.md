@@ -58,6 +58,40 @@ The live capture uses raw output at `data/raw/goes19_acm_cloud_transition_v1/`. 
 
 A separate standard-library audit re-read the live ledger and manifest, then recomputed SHA-256 and byte size for every materialized object. At this checkpoint, all 15 accepted objects (75,754,391 bytes) matched the ledger and manifest; all 15 raw files matched their recorded sizes and hashes; there were no duplicate accepted keys, extra or missing materialized objects, or unresolved missing/retryable/terminal records. All 14 observed scan-start intervals were exactly 300 seconds. The three scans whose start time was after collector launch were received locally 74.503, 78.724, and 82.970 seconds after their scan-end times. These are this collector's receipt lags, not global first-availability measurements. The collector remained active at this checkpoint; this does not establish feature coverage over the planned event dates or predictive value. Reproduce it with `scripts/research/audit_goes19_acm_capture_integrity_v1.py`. The snapshot is [CAPTURE_INTEGRITY_STARTUP.json](CAPTURE_INTEGRITY_STARTUP.json), SHA-256 `cc47d58d5ff5f58a3ac4c5400b294e4348b79c5607d29bb7a1993bae6564350`.
 
+An additional independent snapshot at 2026-10-29T05:16:51.223Z verified all
+22 then-accepted objects (111,287,528 bytes) by size and SHA-256, with 22
+materialized files, 21 exact 300-second intervals, and zero unresolved
+missing/retryable/terminal objects. Ten scans began after the capture launch;
+their local GET receipts followed scan end by 49.775–106.330 seconds. This is a
+collector-specific receipt-lag range, not proof of first public availability.
+The snapshot is [CAPTURE_INTEGRITY_PROGRESS_20261029T051651Z.json](CAPTURE_INTEGRITY_PROGRESS_20261029T051651Z.json),
+SHA-256 `c7921744c790de36640e6e3759296748ca57f11963808168c75456f6ee4fa7c8`.
+
+### Multi-scan airport-window quality audit (as of 2026-10-29T05:20:28Z)
+
+A new reproducible audit rehashed and parsed all 23 accepted capture objects
+(111,287,528 bytes) against the append-only ledger. All objects matched their
+recorded byte counts and SHA-256 values. The 22 adjacent scan-start intervals
+were all exactly 300 seconds, from 03:26:17.2Z through 05:16:17.2Z. Across the
+diagnostic 5×5 windows at all eight frozen airport pixels, every sampled cell
+was DQF 0, had ACM class 0–3, and had a non-fill cloud-probability value:
+575/575 joint-good pixels per station (23 scans × 25 pixels). All four ACM
+classes appeared across the station set, so the categorical source is not
+constant in this short sample. These results establish quality and short-window
+availability only; they do not establish an appropriate feature footprint,
+first-public availability, forecast skill, or market value.
+
+The coverage audit reuses the station coordinates and expected nearest-pixel
+indices in [STATION_PIXEL_SMOKE.json](STATION_PIXEL_SMOKE.json), whose SHA-256
+is bound in the output as
+`a60d880fb9db40601e682d338dda20a8307c88c236334accb5178842857160f0`. It
+recomputes each file's geostationary mapping and fails if an airport moves to a
+different grid cell. Raw NetCDF auto-mask and auto-scale are disabled; the audit
+counts DQF, ACM validity, and cloud-probability fill values directly. Reproduce
+with `python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --station-geometry reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_STATION_COVERAGE_20261029T052028Z.json`.
+The snapshot is [CAPTURE_STATION_COVERAGE_20261029T052028Z.json](CAPTURE_STATION_COVERAGE_20261029T052028Z.json), SHA-256
+`cf4a3d0dd2136d69eb5a0e1bdbecda7a8952ca7e74669dda77e897969ff376c4`.
+
 ## Overlap check
 
 This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests observed cloud state and cloud clearing rather than surface-temperature retrievals. It is also distinct from neighboring-METAR innovations (#5), NDFD guidance (#13), and the residual-shape head (#15).

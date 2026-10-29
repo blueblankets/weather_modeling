@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""Audit multi-scan quality coverage in diagnostic GOES-19 CSM station crops.
+
+This reports source coverage only. It does not construct a candidate feature,
+infer first-public availability, read labels or market data, or score a model.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import tempfile
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from netCDF4 import Dataset
+from pyproj import CRS, Geod, Transformer
+
+
+EXPERIMENT_ID = "goes19-acm-cloud-transition-feasibility-v1"
+FILL_PROBABILITY = 65535
+ACM_CLASSES = (0, 1, 2, 3)
+WINDOW_SIZE = 5
+WINDOW_RADIUS = WINDOW_SIZE // 2
+
+
+class CoverageAuditError(RuntimeError):
+    """Raised when source identities or the station grid cannot be audited."""
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def window_bounds(center: int, size: int, radius: int = WINDOW_RADIUS) -> tuple[int, int]:
+    """Return a centered, odd-width half-open window or fail at array edges."""
+    start = center - radius
+    stop = center + radius + 1
+    if start < 0 or stop > size:
+        raise CoverageAuditError("station_window_outside_source_grid")
+    if stop - start != 2 * radius + 1:
+        raise CoverageAuditError("station_window_has_wrong_width")
+    return start, stop
+
+
+def quality_counts(
+    acm: np.ndarray,
+    cloud_probability_raw: np.ndarray,
+    dqf: np.ndarray,
+    *,
+    probability_fill: int = FILL_PROBABILITY,
+) -> dict[str, Any]:
+    """Count non-fill and DQF-good pixels without auto-scaling packed values."""
+    if acm.shape != cloud_probability_raw.shape or acm.shape != dqf.shape:
+        raise CoverageAuditError("station_crop_shapes_differ")
+    class_valid = np.isin(acm, ACM_CLASSES)
+    probability_valid = cloud_probability_raw != probability_fill
+    dqf_good = dqf == 0
+    joint_good = class_valid & probability_valid & dqf_good
+    class_counts = {
+        str(value): int(np.count_nonzero(joint_good & (acm == value)))
+        for value in ACM_CLASSES
+    }
+    dqf_counts = {
+        str(int(value)): int(count)
+        for value, count in zip(*np.unique(dqf, return_counts=True), strict=True)
+    }
+    return {
+        "expected_pixels": int(acm.size),
+        "dqf_good_pixels": int(np.count_nonzero(dqf_good)),
+        "acm_valid_pixels": int(np.count_nonzero(class_valid)),
+        "cloud_probability_nonfill_pixels": int(np.count_nonzero(probability_valid)),
+        "joint_good_pixels": int(np.count_nonzero(joint_good)),
+        "acm_class_counts_among_joint_good": class_counts,
+        "dqf_value_counts": dqf_counts,
+    }
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise CoverageAuditError(f"json_read_failed:{path.name}") from exc
+    if not isinstance(value, dict):
+        raise CoverageAuditError(f"json_root_not_object:{path.name}")
+    return value
+
+
+def accepted_records(ledger_path: Path) -> tuple[list[dict[str, Any]], bool]:
+    try:
+        raw = ledger_path.read_bytes()
+    except OSError as exc:
+        raise CoverageAuditError("capture_ledger_unreadable") from exc
+    lines = raw.splitlines(keepends=True)
+    ignored_torn_tail = bool(lines and not lines[-1].endswith((b"\n", b"\r")))
+    if ignored_torn_tail:
+        lines = lines[:-1]
+    records: dict[str, dict[str, Any]] = {}
+    for line_number, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise CoverageAuditError(f"ledger_json_invalid_line_{line_number}") from exc
+        if (
+            isinstance(record, dict)
+            and record.get("event_type") == "accepted"
+            and record.get("status") == "accepted"
+        ):
+            key = record.get("source_key")
+            if not isinstance(key, str) or not key:
+                raise CoverageAuditError("accepted_record_missing_source_key")
+            existing = records.get(key)
+            if existing is not None and (
+                existing.get("sha256") != record.get("sha256")
+                or existing.get("size_bytes") != record.get("size_bytes")
+            ):
+                raise CoverageAuditError("conflicting_accepted_source_identity")
+            records[key] = record
+    return sorted(records.values(), key=lambda item: item["scan_start_utc"]), ignored_torn_tail
+
+
+def projection_for(dataset: Dataset) -> tuple[CRS, Transformer, Transformer, float]:
+    if "goes_imager_projection" not in dataset.variables:
+        raise CoverageAuditError("source_projection_missing")
+    projection_variable = dataset.variables["goes_imager_projection"]
+    projection_attrs = {
+        name: getattr(projection_variable, name)
+        for name in projection_variable.ncattrs()
+        if name != "long_name"
+    }
+    try:
+        source_crs = CRS.from_cf(projection_attrs)
+        to_projected = Transformer.from_crs("EPSG:4326", source_crs, always_xy=True)
+        from_projected = Transformer.from_crs(source_crs, "EPSG:4326", always_xy=True)
+        height = float(projection_attrs["perspective_point_height"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise CoverageAuditError("source_projection_invalid") from exc
+    if height <= 0:
+        raise CoverageAuditError("source_projection_height_invalid")
+    return source_crs, to_projected, from_projected, height
+
+
+def station_pixels(
+    dataset: Dataset,
+    stations: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], tuple[int, int]]:
+    if "x" not in dataset.variables or "y" not in dataset.variables:
+        raise CoverageAuditError("source_grid_coordinates_missing")
+    x_values = np.asarray(dataset.variables["x"][:], dtype=np.float64)
+    y_values = np.asarray(dataset.variables["y"][:], dtype=np.float64)
+    if x_values.ndim != 1 or y_values.ndim != 1:
+        raise CoverageAuditError("source_grid_coordinates_not_1d")
+    shape = (len(y_values), len(x_values))
+    if dataset.dimensions["y"].size != shape[0] or dataset.dimensions["x"].size != shape[1]:
+        raise CoverageAuditError("source_grid_dimensions_mismatch")
+
+    _crs, to_projected, from_projected, height = projection_for(dataset)
+    geod = Geod(ellps="WGS84")
+    mapped: list[dict[str, Any]] = []
+    for station in stations:
+        try:
+            station_id = str(station["station"])
+            latitude = float(station["latitude"])
+            longitude = float(station["longitude"])
+            expected_x = int(station["nearest_pixel_x"])
+            expected_y = int(station["nearest_pixel_y"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise CoverageAuditError("station_geometry_invalid") from exc
+        projected_x, projected_y = to_projected.transform(longitude, latitude)
+        x_index = int(np.abs(x_values - projected_x / height).argmin())
+        y_index = int(np.abs(y_values - projected_y / height).argmin())
+        if x_index != expected_x or y_index != expected_y:
+            raise CoverageAuditError(f"station_pixel_mapping_changed:{station_id}")
+        center_longitude, center_latitude = from_projected.transform(
+            float(x_values[x_index] * height), float(y_values[y_index] * height)
+        )
+        _az1, _az2, distance_m = geod.inv(
+            longitude, latitude, center_longitude, center_latitude
+        )
+        y0, y1 = window_bounds(y_index, shape[0])
+        x0, x1 = window_bounds(x_index, shape[1])
+        mapped.append(
+            {
+                "station": station_id,
+                "pixel_x": x_index,
+                "pixel_y": y_index,
+                "pixel_center_distance_m": round(float(distance_m), 3),
+                "window_bounds_yx": [y0, y1, x0, x1],
+            }
+        )
+    return mapped, shape
+
+
+def audit_capture(capture_root: Path, station_geometry_path: Path) -> dict[str, Any]:
+    manifest_path = capture_root / "capture_manifest.json"
+    ledger_path = capture_root / "capture_ledger.jsonl"
+    manifest = load_json(manifest_path)
+    geometry = load_json(station_geometry_path)
+    stations = geometry.get("stations")
+    if not isinstance(stations, list) or len(stations) != 8:
+        raise CoverageAuditError("expected_eight_station_geometries")
+    records, ignored_torn_tail = accepted_records(ledger_path)
+    if not records:
+        raise CoverageAuditError("no_accepted_source_objects")
+
+    station_totals: dict[str, dict[str, Any]] = {
+        str(station["station"]): {
+            "files_seen": 0,
+            "expected_pixels": 0,
+            "dqf_good_pixels": 0,
+            "acm_valid_pixels": 0,
+            "cloud_probability_nonfill_pixels": 0,
+            "joint_good_pixels": 0,
+            "scans_with_all_25_joint_good": 0,
+            "acm_class_counts_among_joint_good": {str(value): 0 for value in ACM_CLASSES},
+            "dqf_value_counts": Counter(),
+            "minimum_joint_good_pixels": WINDOW_SIZE * WINDOW_SIZE,
+            "maximum_joint_good_pixels": 0,
+        }
+        for station in stations
+    }
+    object_results: list[dict[str, Any]] = []
+    verified_count = 0
+    previous_shape: tuple[int, int] | None = None
+    previous_mapping: list[dict[str, Any]] | None = None
+
+    for record in records:
+        relative_path = record.get("stored_relative_path")
+        source_key = record.get("source_key")
+        if not isinstance(relative_path, str) or not isinstance(source_key, str):
+            raise CoverageAuditError("accepted_record_missing_object_path")
+        object_path = capture_root / Path(relative_path)
+        if not object_path.is_file():
+            raise CoverageAuditError(f"accepted_object_missing:{source_key}")
+        if object_path.stat().st_size != int(record["size_bytes"]):
+            raise CoverageAuditError(f"accepted_object_size_mismatch:{source_key}")
+        if sha256_file(object_path) != record["sha256"]:
+            raise CoverageAuditError(f"accepted_object_hash_mismatch:{source_key}")
+
+        with Dataset(object_path, mode="r") as dataset:
+            for name in ("ACM", "Cloud_Probabilities", "DQF"):
+                if name not in dataset.variables:
+                    raise CoverageAuditError(f"required_variable_missing:{name}")
+                dataset.variables[name].set_auto_maskandscale(False)
+            mapping, grid_shape = station_pixels(dataset, stations)
+            if previous_shape is not None and grid_shape != previous_shape:
+                raise CoverageAuditError("grid_shape_changed_within_snapshot")
+            if previous_mapping is not None and mapping != previous_mapping:
+                raise CoverageAuditError("station_mapping_changed_within_snapshot")
+            previous_shape = grid_shape
+            previous_mapping = mapping
+            per_station: list[dict[str, Any]] = []
+            for station, point in zip(stations, mapping, strict=True):
+                station_id = str(station["station"])
+                y0, y1, x0, x1 = point["window_bounds_yx"]
+                counts = quality_counts(
+                    np.asarray(dataset.variables["ACM"][y0:y1, x0:x1]),
+                    np.asarray(dataset.variables["Cloud_Probabilities"][y0:y1, x0:x1]),
+                    np.asarray(dataset.variables["DQF"][y0:y1, x0:x1]),
+                )
+                total = station_totals[station_id]
+                total["files_seen"] += 1
+                for key in (
+                    "expected_pixels",
+                    "dqf_good_pixels",
+                    "acm_valid_pixels",
+                    "cloud_probability_nonfill_pixels",
+                    "joint_good_pixels",
+                ):
+                    total[key] += counts[key]
+                if counts["joint_good_pixels"] == WINDOW_SIZE * WINDOW_SIZE:
+                    total["scans_with_all_25_joint_good"] += 1
+                total["minimum_joint_good_pixels"] = min(
+                    total["minimum_joint_good_pixels"], counts["joint_good_pixels"]
+                )
+                total["maximum_joint_good_pixels"] = max(
+                    total["maximum_joint_good_pixels"], counts["joint_good_pixels"]
+                )
+                for key, count in counts["acm_class_counts_among_joint_good"].items():
+                    total["acm_class_counts_among_joint_good"][key] += count
+                total["dqf_value_counts"].update(counts["dqf_value_counts"])
+                per_station.append({**point, **counts})
+        verified_count += 1
+        object_results.append(
+            {
+                "source_key": source_key,
+                "sha256": record["sha256"],
+                "size_bytes": int(record["size_bytes"]),
+                "scan_start_utc": record["scan_start_utc"],
+                "scan_end_utc": record["scan_end_utc"],
+                "retrieved_at_utc": record["retrieved_at_utc"],
+                "stations": per_station,
+            }
+        )
+
+    ordered_scans = sorted(object_results, key=lambda row: row["scan_start_utc"])
+    scan_starts = [datetime.fromisoformat(row["scan_start_utc"].replace("Z", "+00:00")) for row in ordered_scans]
+    interval_counts = Counter(
+        int((later - earlier).total_seconds())
+        for earlier, later in zip(scan_starts, scan_starts[1:])
+    )
+    for total in station_totals.values():
+        total["joint_good_pixel_fraction"] = (
+            total["joint_good_pixels"] / total["expected_pixels"]
+            if total["expected_pixels"]
+            else None
+        )
+        total["dqf_value_counts"] = dict(sorted(total["dqf_value_counts"].items()))
+
+    return {
+        "schema_version": 1,
+        "audit_version": "1.0.0",
+        "experiment_id": EXPERIMENT_ID,
+        "audited_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "capture_root": str(capture_root.resolve()),
+        "manifest_snapshot": {
+            "status": manifest.get("status"),
+            "accepted_objects": manifest.get("accepted_objects"),
+            "accepted_bytes": manifest.get("accepted_bytes"),
+            "last_poll_finished_at_utc": manifest.get("last_poll_finished_at_utc"),
+        },
+        "station_geometry_sha256": sha256_file(station_geometry_path),
+        "window_definition": "diagnostic 5x5 pixels centered at the nearest grid cell; not a frozen feature window",
+        "raw_decode": "netCDF auto-mask and auto-scale disabled; Cloud_Probabilities fill is 65535; DQF good is exactly 0; ACM valid classes are 0 through 3",
+        "accepted_objects_in_ledger": len(records),
+        "objects_verified_and_parsed": verified_count,
+        "ignored_unterminated_ledger_tail": ignored_torn_tail,
+        "all_objects_verified": verified_count == len(records),
+        "scan_start_min_utc": ordered_scans[0]["scan_start_utc"],
+        "scan_start_max_utc": ordered_scans[-1]["scan_start_utc"],
+        "scan_interval_seconds_counts": dict(sorted(interval_counts.items())),
+        "station_summaries": station_totals,
+        "objects": ordered_scans,
+        "interpretation_limit": "Coverage applies only to this captured source snapshot and diagnostic window. It does not select a feature, establish first public availability, or show predictive or trading value.",
+    }
+
+
+def atomic_json_write(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", suffix=".tmp", delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            json.dump(payload, handle, indent=2, sort_keys=True)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capture-root", type=Path, default=Path("data/raw/goes19_acm_cloud_transition_v1"))
+    parser.add_argument(
+        "--station-geometry",
+        type=Path,
+        default=Path("reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json"),
+    )
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        result = audit_capture(args.capture_root, args.station_geometry)
+        atomic_json_write(args.output, result)
+    except (CoverageAuditError, OSError, ValueError, KeyError) as exc:
+        parser.error(str(exc))
+    print(
+        json.dumps(
+            {
+                "accepted_objects": result["accepted_objects_in_ledger"],
+                "verified_objects": result["objects_verified_and_parsed"],
+                "scan_interval_seconds_counts": result["scan_interval_seconds_counts"],
+                "station_summaries": result["station_summaries"],
+                "output": str(args.output),
+            },
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

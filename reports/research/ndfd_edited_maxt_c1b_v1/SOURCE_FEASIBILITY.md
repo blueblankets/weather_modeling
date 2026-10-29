@@ -297,7 +297,8 @@ temperature values were extracted or used. These retrospective portal states
 do not establish first availability. issueTime also does not replace a local
 receipt clock. The inspected response did not expose immutable version IDs or
 a revision sequence; a future outcome capture would need its own receipt and
-revision log. The public portal/API read required no account.
+revision log. The public portal/API read required no account, but account-free
+access is not evidence of permission for automated or commercial use.
 
 ### Related TWC API windows do not bind event settlement
 
@@ -599,8 +600,35 @@ August 27 partnership announcement describes TWC as the trusted verification
 source. This timing and wording difference is another reason the exact event
 rules and exchange adjudication must control; general announcements and help
 text cannot bind a specific date, station, or version. The public materials
-reviewed here do not clear the existing event-source gate, and no TWC API call
-or subscription was used.
+reviewed here do not clear the existing event-source gate. No TWC developer
+API call or subscription was used in this source review.
+
+### TWC access and licensing gate — 2026-10-29
+
+The current TWC Terms of Use grant a personal, non-commercial license for the
+consumer services and prohibit monitoring or copying content through bots,
+spiders, scrapers, crawlers, or other automated means for unauthorized or
+commercial purposes without TWC's express written permission. They refer to
+developer.weather.com and other B2B weather-data products as governed by
+separate agreements. TWC's API documentation says requests require an API key
+and that endpoint access depends on product authorization; its usage guidance
+says paid-plan monthly limits and overages are contract-based.
+
+No TWC/Weather API-key environment variable is present in this task's current
+environment, and the project evidence contains no TWC API license or
+commercial-use permission. Because the research objective is weather-market
+trading, the public portal cannot be treated as an unrestricted data feed. Do
+not automate or continue collecting TWC portal outcomes unless an authorized
+TWC API/data license or express written permission covers automated research
+and trading use. No TWC collector was launched. NDFD source capture and public
+Kalshi event-metadata checks remain within their separate scopes; the exact
+TWC settlement label/version gate stays closed.
+
+Primary access references:
+
+- [TWC Terms of Use](https://wx-next-privacy.vercel.weather.com/privacy/terms-of-use)
+- [TWC API authentication and product authorization](https://developer.weather.com/docs/authentication)
+- [TWC API rate-limit and caching guidance](https://developer.weather.com/docs/best-practices)
 
 Exposure note: the public page's search excerpt displayed historical hourly
 values for October 26. They were not copied into project artifacts or used in

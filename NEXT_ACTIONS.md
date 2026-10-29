@@ -81,9 +81,10 @@ in research reports and the archive.
     settlement source, outcome record, measurement method, and revision path.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text
-    was not retrieved. A metadata-only snapshot on October 29 named TWC for
-    all eight October 30 target events; the October 31 metadata requests
-    returned HTTP 404 at capture time, so those sources remained unbound.
+    was not retrieved. Metadata-only snapshots on October 29 named TWC for all
+    eight October 30 target events, including a recheck at 19:37Z; all eight
+    October 31 metadata requests still returned HTTP 404 at that capture time,
+    so those event sources remained unavailable for binding.
     Kalshi's July 22, 2026 general Help article says daily
     highs/lows use the final NWS Daily Climate Report, while hourly markets use
     TWC, and directs users to the specific rules. Do not generalize any source
@@ -95,6 +96,13 @@ in research reports and the archive.
     describes airport METAR observations relayed through TWC, while its
     separate CoD historical summary uses a 07:00–07:00 local day. Do not treat
     that general API summary as the exact event outcome without rule evidence.
+    TWC's consumer-site terms limit use to personal, non-commercial purposes
+    and restrict automated copying for unauthorized or commercial purposes;
+    its developer APIs require a key and product authorization. Do not
+    automate TWC portal outcome capture until an authorized API/data license
+    or express written permission covers the intended research/trading use.
+    No TWC API-key environment variable is present in the current task
+    environment.
     Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,
     baseline, price definition, and holdout before scoring.
 

@@ -21,7 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
-| goes19_acm_cloud_transition_feasibility_v1/ | GOES-19 CSM source feasibility and receipt-time capture | One sample parsed; 14-object collector smoke passed; bounded prospective capture active with 12 objects at first checkpoint; no score or market edge; task #12 label/source gate unresolved | task #16, branch codex/goes19-acm-cloud-transition-feasibility-v1 |
+| goes19_acm_cloud_transition_feasibility_v1/ | GOES-19 CSM source feasibility and receipt-time capture | One sample parsed and mapped to all eight airports (single-scan 5×5 diagnostic coverage 25/25); 14-object collector smoke passed; bounded capture active; no score or market edge; task #12 gate unresolved | task #16, branch codex/goes19-acm-cloud-transition-feasibility-v1 |
 
 ## Index update rule
 

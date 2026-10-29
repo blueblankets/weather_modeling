@@ -1,0 +1,226 @@
+{
+  "mapping_method": "CF geostationary CRS from goes_imager_projection; pyproj transforms airport lat/lon into projection; nearest x/y grid center selected; geodesic center distance via WGS84. A raw (no auto-mask/scale) 5x5 crop is counted for DQF=0, ACM in 0..3, and Cloud_Probabilities != 65535.",
+  "projection": {
+    "dimensions_yx": [
+      1500,
+      2500
+    ],
+    "grid_mapping_name": "geostationary",
+    "longitude_of_projection_origin_deg": -75.0,
+    "perspective_point_height_m": 35786023.0,
+    "semi_major_axis_m": 6378137.0,
+    "semi_minor_axis_m": 6356752.31414,
+    "sweep_angle_axis": "x",
+    "x_units": "rad",
+    "y_units": "rad"
+  },
+  "purpose": "single-scan spatial mapping and crop-coverage diagnostic; not a frozen feature or multi-date coverage claim",
+  "schema_version": 1,
+  "source": {
+    "bucket_url": "https://noaa-goes19.s3.amazonaws.com",
+    "dataset_name": "OR_ABI-L2-ACMC-M6_G19_s20263010001171_e20263010003545_c20263010004288.nc",
+    "date_created_utc": "2026-10-28T00:04:28.8Z",
+    "key": "ABI-L2-ACMC/2026/301/00/OR_ABI-L2-ACMC-M6_G19_s20263010001171_e20263010003545_c20263010004288.nc",
+    "platform_id": "G19",
+    "production_data_source": "Realtime",
+    "scan_end_utc": "2026-10-28T00:03:54.5Z",
+    "scan_start_utc": "2026-10-28T00:01:17.1Z",
+    "scene_id": "CONUS",
+    "sha256": "27504009b06b288c8da31fe15970666d4525f020e7d42e173f3cfa0b09e44299",
+    "size_bytes": 5206010
+  },
+  "stations": [
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "configs/intraday_probability_panel_v3_katl.json",
+      "coordinate_source_sha256": "aedeafd258f62c0ff97fe1f2098e18f2e6d44a14150e61f1bcfa4f9847bf7723",
+      "diagnostic_crop_bounds_yx": [
+        593,
+        598,
+        1388,
+        1393
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 33.6407,
+      "longitude": -84.4277,
+      "nearest_pixel_center_distance_m": 1219.86,
+      "nearest_pixel_x": 1390,
+      "nearest_pixel_y": 595,
+      "station": "KATL"
+    },
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "configs/intraday_probability_panel_v3_kaus.json",
+      "coordinate_source_sha256": "5f28f77c0636a4ca90bb7b04c8566dc47b2eac75a14727bd0054bb80d264539b",
+      "diagnostic_crop_bounds_yx": [
+        756,
+        761,
+        787,
+        792
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 30.1831,
+      "longitude": -97.68063,
+      "nearest_pixel_center_distance_m": 1196.9,
+      "nearest_pixel_x": 789,
+      "nearest_pixel_y": 758,
+      "station": "KAUS"
+    },
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "configs/intraday_probability_panel_v4_kbos.json",
+      "coordinate_source_sha256": "df7fa53ae7f1bcbeeba5cf6b6cd5e340499e26cf7b07416b0a1e9eab5c736395",
+      "diagnostic_crop_bounds_yx": [
+        258,
+        263,
+        1963,
+        1968
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 42.3656,
+      "longitude": -71.0096,
+      "nearest_pixel_center_distance_m": 540.97,
+      "nearest_pixel_x": 1965,
+      "nearest_pixel_y": 260,
+      "station": "KBOS"
+    },
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "configs/intraday_probability_panel_v4_kden.json",
+      "coordinate_source_sha256": "f7316a041a1ef28afc118476c538cb3e578caccf4eb606e0a2fe99c287ce995c",
+      "diagnostic_crop_bounds_yx": [
+        379,
+        384,
+        672,
+        677
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 39.8561,
+      "longitude": -104.6737,
+      "nearest_pixel_center_distance_m": 1338.79,
+      "nearest_pixel_x": 674,
+      "nearest_pixel_y": 381,
+      "station": "KDEN"
+    },
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "scripts/research/intraday_weather_model_collector.py::CORE_CITIES",
+      "coordinate_source_sha256": "848c07e18608ce1549ea5c16285e59bf3583c547cda1fcf8c1debbe971ee13c1",
+      "diagnostic_crop_bounds_yx": [
+        642,
+        647,
+        123,
+        128
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 33.9425,
+      "longitude": -118.4081,
+      "nearest_pixel_center_distance_m": 922.25,
+      "nearest_pixel_x": 125,
+      "nearest_pixel_y": 644,
+      "station": "KLAX"
+    },
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "configs/intraday_probability_panel_v4_kmsy.json",
+      "coordinate_source_sha256": "e4b3f24a001f691b9eab3a00d79357dcf1e94acc06c7c5a1c0591c1cf7fd8164",
+      "diagnostic_crop_bounds_yx": [
+        754,
+        759,
+        1104,
+        1109
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 29.99739,
+      "longitude": -90.27773,
+      "nearest_pixel_center_distance_m": 898.12,
+      "nearest_pixel_x": 1106,
+      "nearest_pixel_y": 756,
+      "station": "KMSY"
+    },
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "configs/intraday_probability_panel_v4_kphx.json",
+      "coordinate_source_sha256": "8444d57bf365de50be15587e9a2d7b8307c8806b8dcb8df16bdaa8b890e19c2d",
+      "diagnostic_crop_bounds_yx": [
+        646,
+        651,
+        307,
+        312
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 33.4342,
+      "longitude": -112.0116,
+      "nearest_pixel_center_distance_m": 1035.83,
+      "nearest_pixel_x": 309,
+      "nearest_pixel_y": 648,
+      "station": "KPHX"
+    },
+    {
+      "acm_nonfill_pixels": 25,
+      "cloud_probability_nonfill_pixels": 25,
+      "coordinate_source": "configs/intraday_probability_panel_v3_ksea.json",
+      "coordinate_source_sha256": "854153dbc84f6dc77777f5ee8ab74c2b59b974ac9ed9b0d1ff3ad8684eb7ea2e",
+      "diagnostic_crop_bounds_yx": [
+        169,
+        174,
+        375,
+        380
+      ],
+      "diagnostic_crop_shape": [
+        5,
+        5
+      ],
+      "dqf_good_pixels": 25,
+      "joint_good_pixels": 25,
+      "latitude": 47.4502,
+      "longitude": -122.3088,
+      "nearest_pixel_center_distance_m": 2883.03,
+      "nearest_pixel_x": 377,
+      "nearest_pixel_y": 171,
+      "station": "KSEA"
+    }
+  ]
+}

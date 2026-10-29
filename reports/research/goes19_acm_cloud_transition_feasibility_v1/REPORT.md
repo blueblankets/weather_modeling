@@ -27,6 +27,20 @@ This finding does not establish that the fields add forecast skill. It does not 
 
 - A public NOAA NODD object was downloaded and parsed: `OR_ABI-L2-ACMC-M6_G19_s20263010001171_e20263010003545_c20263010004288.nc`. It is 5,206,010 bytes, SHA-256 `27504009B06B288C8DA31FE15970666D4525F020E7D42E173F3CFA0B09E44299`; its scan interval is 00:01:17.1–00:03:54.5Z on 2026-10-28, and the file reports product version `v02r01`, G19, CONUS, 2.0 km at nadir, and `production_data_source=Realtime`.
 - The file contains `ACM`, `BCM`, `Cloud_Probabilities`, and `DQF` on a 1500×2500 grid. The sampled 5×5 KDEN neighborhood had DQF 0 and no probability fill; the full file had all four ACM classes, DQF 0 throughout, and 98.742% non-fill probability entries. Packed cloud probabilities use scale factor 1.5261×10⁻⁵ and fill value 65535. `netCDF4` automatic masking can interpret packed `valid_range` before scaling; any feature decoder must test this explicitly. The collector validates container/product metadata, while spatial extraction and probability decoding remain future work.
+- A CF-geostationary/pyproj mapping check used the airport coordinates already held in the station panel configs (KLAX uses the repository's `CORE_CITIES` catalog). Each nearest-pixel center was within 2.9 km of its station. In this one scan, every station's diagnostic 5×5 crop had 25/25 pixels with DQF 0, ACM 0–3, and non-fill cloud probability:
+
+  | Station | Pixel y | Pixel x | Station-to-center distance | Joint-good pixels |
+  |---|---:|---:|---:|---:|
+  | KATL | 595 | 1390 | 1.220 km | 25/25 |
+  | KAUS | 758 | 789 | 1.197 km | 25/25 |
+  | KBOS | 260 | 1965 | 0.541 km | 25/25 |
+  | KDEN | 381 | 674 | 1.339 km | 25/25 |
+  | KLAX | 644 | 125 | 0.922 km | 25/25 |
+  | KMSY | 756 | 1106 | 0.898 km | 25/25 |
+  | KPHX | 648 | 309 | 1.036 km | 25/25 |
+  | KSEA | 171 | 377 | 2.883 km | 25/25 |
+
+  These counts establish only sample-scan coverage. The 5×5 crop is a diagnostic, not a selected or frozen feature window; multi-date coverage and station-window sensitivity remain open. Exact coordinates, grid mapping, crop bounds, and source hash are recorded in [STATION_PIXEL_SMOKE.json](STATION_PIXEL_SMOKE.json) (SHA-256 `a60d880fb9db40601e682d338dda20a8307c88c236334accb5178842857160f0`).
 - The collector's bounded live smoke retrieved and validated 14 real objects (70,606,193 bytes) from the public production bucket. It recorded completed local GET times from 2026-10-29T04:20:26.354Z through 04:20:29.665Z. All 14 passed S3 size/ETag checks, G19/CONUS/Realtime NetCDF identity checks, required-variable/dimension checks, and SHA-256 verification; no retryable or terminal failures were recorded. A separate resume poll at 04:23Z retained the same 14 accepted objects and byte total without another download; all 14 raw files were re-hashed and re-opened with the NetCDF validator. The raw files remain under ignored `data/raw/goes19_acm_collector_smoke_v1/`; per-object provenance is preserved in [REAL_SOURCE_SMOKE_INVENTORY.json](REAL_SOURCE_SMOKE_INVENTORY.json) (SHA-256 `ce39efd4097e6f6e81a3e0d89f9ce41b71f37a6e62d8e5ae63da377a56af0b15`).
 - The inventory records both S3 `LastModified` and the local completed GET receipt. `LastModified` is not treated as first availability; the conservative time at which this process possessed a file is its local receipt. The generic NetCDF `license` attribute says access is restricted, but this object is `Realtime` data in NOAA's public NODD bucket; NOAA's Open Data Registry describes the GOES bucket as publicly accessible and usable without an AWS account. Capture is limited to that public production bucket, not pre-operational/test data. [NOAA Open Data Registry](https://registry.opendata.aws/noaa-goes/)
 

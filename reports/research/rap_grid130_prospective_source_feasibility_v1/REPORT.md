@@ -52,6 +52,8 @@ The transfer projection is based on one cycle and index sizes can change. The pe
 
 NWS SCN26-47 schedules the Nov 3, 2026 12Z retirement of NAM, SREF, HREF, HiresW, and NAM MOS. SCN26-48 schedules RRFS/REFS implementation and states that these systems replace NAM/HREF/SREF/HiresW. SCN26-89 describes downstream NBM and Model Analysis and Guidance changes tied to RRFS and those retirements. None of these notices states that RAP will continue or retire. Their omission of RAP is not affirmative continuity evidence. The NCEP RAP description's earlier projected replacement date is not current transition evidence.
 
+NCEP's live production-status page was marked valid at 2026-10-29 11:27 UTC and listed RAP cycles 00-11 and 12-23 in the production suite. This supports that RAP remained an operational production system several days before the scheduled transition. It does not establish RAP's status after the transition, first-public product timing, or accepted event-time availability.
+
 During the full-cycle capture at 17:25Z, the NCEP NOMADS RAP production directory snapshot did not list Oct 29, although the NOAA RAP AWS route served the Oct 29 12Z product. A later direct GET of the [NCEP NOMADS RAP production index](https://nomads.ncep.noaa.gov/pub/data/nccf/com/rap/prod/) returned HTTP 200 at 2026-10-29T19:48:11.5858164Z–19:48:11.8226840Z and listed both `rap.20261028/` and `rap.20261029/`; the Oct 29 directory's displayed modification time was 19:47. The exact response is `nomads_rap_prod_index_20261029T194811Z.html` (SHA-256 `0e67dc14c6ba17ed1aacb0de041c9df68152257660c4031d291390cb867849bb`). This establishes that the date directory was visible on NOMADS at that retrieval, not first-public time for any particular field or lead. The exact operational disposition at the Nov 3 change therefore remains **unresolved**. Source continuation must be confirmed from the actual post-transition production feed before RAP is treated as a stable model input.
 
 Primary source notices:
@@ -59,6 +61,7 @@ Primary source notices:
 - [NWS SCN26-47, updated Oct 2, 2026](https://www.weather.gov/media/notification/pdf_2026/scn26-47_Updated_Retirement_of_NAM_SREF_HREF_HiresW_NAM_MOS_aac.pdf)
 - [NWS SCN26-48, updated Oct 15, 2026](https://marine.weather.gov/product.php?format=CI&glossary=0&issuedby=WSH&product=PNS&site=MHX&version=4)
 - [NWS SCN26-89, Oct 2, 2026](https://www.weather.gov/media/notification/pdf_2026/scn26-89_RRFS_Downstream.pdf)
+- [NCEP current production status](https://www.nco.ncep.noaa.gov/pmb/nwprod/prodstat_new/prdst_main.html) (page valid 2026-10-29 11:27 UTC)
 - [NCEP RAP production directory](https://nomads.ncep.noaa.gov/pub/data/nccf/com/rap/prod/)
 - [NCEP RAP system page](https://emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/rap.php)
 

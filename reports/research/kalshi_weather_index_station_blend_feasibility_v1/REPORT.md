@@ -167,6 +167,27 @@ available. Local response-receipt times are preserved separately. The raw
 response also retains source-level point timestamps and all missing fields
 verbatim.
 
+### Filed contract cross-check: LA only
+
+Kalshi's October 1, 2026 CFTC filing for the Coastal Los Angeles Weather
+Index contract names Methodology 2.0 and configuration
+`la-coastal-temperature-v1.0`. For that contract, a canonical Index
+observation must be numeric and have status `normal` or `degraded`; an
+`unavailable` minute has no canonical observation. Appendix B says a numeric
+point requires the configured quorum, defines those three statuses, and does
+not carry unavailable minutes forward. The contract's hourly settlement uses
+the greatest eligible canonical event time at or before settlement, after a
+300-second receipt deadline. See the [October 1 CFTC filing]
+(https://www.cftc.gov/filings/ptc/ptc10012630844.pdf).
+
+The captured LA rows have status `incomplete` and no numeric `v`. That status
+is not one of the statuses defined in this filing, so these rows cannot be
+validated as canonical LA observations from the captured fields. This does not
+establish what `incomplete` means. The filing is for Coastal Los Angeles
+Weather Index hourly contracts; it does not determine daily-high market
+settlement and does not establish the filed rules for Greater Boston or Puget
+Sound. Those event-specific rules remain a separate source gate.
+
 ## Verdict and next gate
 
 Public access, calibration retrieval, raw identity capture, restart behavior,
@@ -174,9 +195,10 @@ and the resumed integrity audit passed. Constituent coverage suggests a
 plausible mechanism for additional spatial information, particularly in Boston
 and Seattle. However, the nighttime sample still has no non-null index values,
 only incomplete statuses, pending member codes, and no observation-time field.
-The discrepancy between endpoint documentation and returned point/status
-behavior adds a contract issue. Source usability is therefore **inconclusive**;
-no model ablation is authorized by this result.
+The discrepancy between endpoint documentation, returned point/status
+behavior, and the filed LA status vocabulary adds a source-contract issue.
+Source usability is therefore **inconclusive**; no model ablation is
+authorized by this result.
 
 Keep the bounded prospective capture running and audit from the ledger.
 Reassess status/value availability during daytime windows. Compare station IDs

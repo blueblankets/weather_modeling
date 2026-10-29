@@ -100,8 +100,9 @@ guarantee. The S3 object's 341,604,115-byte size and Last-Modified metadata
 At 06:26:20.331541Z, a public S3 listing request for prefix
 `rrfs.20261029/06/` returned HTTP 200 with zero keys. This is one point-in-time
 absence observation; it does not establish when that cycle will appear. The
-NOMADS 06Z/f01 receipt monitor is separately recording repeated HTTP 403
-responses and will not treat them as proof of absence or availability.
+06Z/f01 receipt monitors later succeeded, but repeated 403/404 responses and
+substantial polling gaps prevent a first-public-time or general absence claim; see
+the receipt-time follow-up below.
 
 One initial S3 range-check request used an invalid end offset because the index
 record number was mistaken for the next byte offset. S3 returned HTTP 200 and
@@ -110,84 +111,109 @@ After correcting the offset parser, the exact request returned HTTP 206 and the
 1,682,089-byte indexed field. This anomaly is preserved in
 S3_MIRROR_PARITY.json; no further full-object request is planned.
 
-A metadata-only screen fetched the 00Z cycle's indexes for leads f01–f18. All
-18 returned HTTP 200 and each contained one matching 2-m temperature field.
-Those indexed ranges total 30,696,687 bytes (29.28 MiB), with a per-field range
-median of 1,706,167.5 bytes (min 1,682,089; max 1,724,973). This sizes one
-completed parallel-feed cycle's extracted 2-m field only; it does not estimate
-a full event-driven collector or the future production feed. Per-index hashes,
-field offsets, and local request times are in INDEX_LEAD_COVERAGE.json. This
-manual retrieval proves that the parallel endpoint served the field at 06:12Z;
-it says nothing about when it first became available or whether it was
-available at a C1+B decision.
+A metadata-only screen fetched the 00Z cycle's indexes for native `TMAX:2 m`
+fields at leads f01–f18. All 18 returned HTTP 200 and contained the expected
+consecutive one-hour maximum periods, from 0–1 through 17–18 hours. Their
+indexed ranges total 30,229,642 bytes (28.83 MiB), with a median of 1,677,730.5
+bytes (min 1,659,906; max 1,694,165). Only the f01 TMAX payload was fetched;
+the other 17 records are metadata-only. This sizes one completed
+pre-implementation parallel-feed cycle and does not estimate an event-driven
+collector or the future production feed. Per-index identities and byte ranges
+are in `TMAX_INDEX_COVERAGE.json`.
 
-SOURCE_SMOKE.json records the NOMADS request and byte-range identity;
-S3_MIRROR_PARITY.json records the cross-endpoint parity check and bounded
-availability observation.
-DECODE_AUDIT.json binds the decoded message to the frozen eight-station
-C1+B input schema and existing HRRR grid map. The ignored raw field sample is
-under data/external/rrfs_operational_temperature_feasibility_v1/raw/.
+The 00Z/f01 TMAX field was fetched from NOMADS and public S3 using the indexed
+range; both returned 1,675,281 identical bytes (SHA-256
+`5d1660bd00434095251c18d67ee6cbe81df4f3ed808865222f1d791cfa772e5e`). As with
+the earlier TMP sample, this establishes parity for one field message only.
+The raw TMAX samples remain ignored under
+`data/external/rrfs_operational_temperature_feasibility_v1/raw/`.
+
+`SOURCE_SMOKE.json` and `S3_MIRROR_PARITY.json` record the original TMP request
+and mirror check. `TMAX_FIELD_SMOKE.json` records the 00Z TMAX payload parity;
+`TMAX_INDEX_COVERAGE.json` records the 18-window metadata screen. The decode
+audits bind the TMP and TMAX messages to the frozen eight-station C1+B input
+schema and existing HRRR grid map.
 
 ## Decode and station-grid check
 
-ecCodes 2.50.0 decoded the message as:
+ecCodes 2.50.0 decoded the original TMP message as 2-m instantaneous
+`2t`, in K, with a one-hour forecast lead, valid at 01Z. All 1,905,141 values
+were finite. At the eight C1+B stations, RRFS coordinates at the existing
+indices matched the configured HRRR 3-km grid within 1e-5 degrees.
+`DECODE_AUDIT.json` binds this sample; it is not a station-location or
+settlement-source audit.
 
-- short name 2t, name 2 metre temperature, units K;
-- 2 m above ground, instantaneous, forecast lead 1 hour;
-- data date/time 2026-10-29 00Z, validity 2026-10-29 01Z;
-- Lambert grid, 1,799 × 1,059 points.
-
-All 1,905,141 grid values were finite. At all eight C1+B stations, the RRFS
-coordinates at the existing grid-map indices matched the corresponding
-configured HRRR 3-km grid points within 1e-5 degrees, and each decoded
-temperature was finite. This confirms the coordinate mesh for this one field;
-it is not a separate station-location or settlement-source audit.
+The native TMAX message decoded as `tmax` / Maximum temperature, in K, at 2 m
+above ground, with `stepType=max`, `stepRange=0-1`, and validity at 01Z. This is
+the 00–01Z one-hour maximum, not an instantaneous temperature. All 1,905,141
+grid values were finite. ecCodes returned longitudes in 0–360 degrees; after
+normalizing to [-180, 180), all eight existing C1+B map points aligned with the
+HRRR coordinates. The exact metadata, values, and grid comparison are recorded
+in `TMAX_DECODE_AUDIT.json`.
 
 ## Receipt-time follow-up
 
-Two one-cycle monitors are running against the parallel-feed 2026-10-29 06Z
-f01 index, one on NOMADS and one on the public S3 mirror. Through 06:42Z,
-NOMADS returned repeated HTTP 403 responses and S3 returned 14 HTTP 404
-responses. These statuses are preserved separately and are not treated as
-first-public evidence. The S3 monitor records every local request and, on a
-valid index response, will fetch only the exact 2-m field range after verifying
-HTTP 206 and the matching Content-Range. The resulting local interval will
-describe this monitor's own retrieval only; it will not certify the future
-/prod/ feed or a general publication-latency rule. The live trace is
-S3_RECEIPT_PARALLEL_T06Z_20261029.json.
+The 2026-10-29 06Z/f01 samples eventually became retrievable from both public
+endpoints through these local requests. The native TMAX one-hour maximum field
+was fetched at about 14:33Z, with identical 1,699,799-byte payloads and
+SHA-256 `996e572713e57ab6739b278a9bfb2565edcd02d65f4d652509034a6683d88577`;
+it is valid at 07Z. `TMAX_LIVE_FIELD_SMOKE_20261029T06Z.json` and
+`TMAX_LIVE_DECODE_AUDIT_20261029T06Z.json` preserve the payload identity and
+decode/grid checks.
+
+Separate TMP monitors also completed: both NOMADS and S3 returned the 06Z/f01
+index at 14:32:33Z and the exact indexed field range within the next second.
+The 1,724,004-byte field payloads were identical (SHA-256
+`094d320e6a4e793a119117692dfb8349602a464c37bc7b37a7ee9c2d37fb404f`). Their
+request traces are `LIVE_RECEIPT_PARALLEL_T06Z_20261029.json` and
+`S3_RECEIPT_PARALLEL_T06Z_20261029.json`.
+
+These are local receipt observations, not first-public timing bounds. The TMP
+traces contain 22 S3 attempts and 36 NOMADS polls but have multi-hour gaps and
+DNS errors; after the last observed 404/403 around 06:48Z, a later DNS failure
+was recorded around 12:08Z, with successful requests only around 14:32Z. Thus
+the data may have appeared during the unobserved periods. The TMAX field was
+valid at 07Z and reached these requests around 14:33Z, roughly 7.5 hours later;
+that is not a source-latency estimate. `Last-Modified` values are metadata only.
+Nothing here establishes first-public availability, timely use at an eligible
+decision, or behavior of the future `/prod/` feed.
 
 ## Verdict and gates
 
-**The pre-implementation source sample passes product, field, decode, and
-existing-grid-map checks. Model value and decision-time availability remain
-open.**
+**The pre-implementation source sample passes field identity, decode, and
+existing HRRR grid checks for both instantaneous TMP and native hourly-maximum
+TMAX. Model value and decision-time availability remain open.**
 
-**Recommendation:** keep RRFS as a candidate for a separately predeclared,
-one-feature prospective test, but do not begin scored evaluation yet. First
-observe the production transition and show that a production-shaped capture
-arrives before eligible event-driven decisions. The current evidence justifies
-preparing that gate; it does not justify feature adoption or an edge claim.
+**Recommendation:** retain RRFS as a candidate for a separately predeclared,
+one-feature prospective test, but do not score it yet. First observe the
+production transition and show that a production-shaped capture arrives before
+eligible event-driven decisions. The current evidence justifies preparing that
+gate; it does not justify feature adoption or an edge claim.
 
-A natural single-feature hypothesis is an RRFS remaining-maximum 2-m
-temperature residual against the operator base, analogous to the existing
-`lav_remaining_max_minus_operator_base_f` input. The exact feature is not
-adopted here: the future preregistration must freeze eligible forecast cycles
-and valid hours, fixed-LST settlement-window membership, receipt cutoff, and
-missing-source handling against the event-driven schedule.
+The cleaner initial feature hypothesis is a remaining-window maximum built
+from RRFS native hourly TMAX fields, minus the operator base, analogous to
+`lav_remaining_max_minus_operator_base_f`. The board discussion also noted
+that, under identical windows and eligibility, an RRFS-minus-HRRR disagreement
+may be a reparameterization of this residual when the matching HRRR residual is
+already present. This is design guidance only. No feature is adopted or frozen:
+a future preregistration must specify interval alignment, eligible cycles and
+leads, fixed-LST membership, receipt cutoff, and missing-source behavior against
+the event-driven schedule.
 
 Before any score:
 
 1. Observe the actual production transition and bind the post-implementation
    object path, product identity, and field metadata. Do not treat parallel
    files as operational production evidence.
-2. Obtain a production-shaped receipt record tied to a defined eligible
-   decision event. This sample was retrieved hours after its valid time.
+2. Obtain a production-shaped receipt tied to a defined eligible decision
+   event. Current samples are hours after valid time, and the receipt traces
+   have gaps that prevent a first-public or decision-time bound.
 3. Define the C1+B event-driven input schedule and producer. The frozen shadow
    schema has identity keys and feature columns but no fixed event schedule; the
    shadow ledger still has only its freeze entry.
-4. Predeclare one RRFS-derived scalar against the unchanged frozen C1+B rows,
-   target, folds, and station-date uncertainty before opening evaluation labels.
-   No candidate score is authorized by this source screen.
+4. Predeclare one RRFS-derived scalar against unchanged frozen C1+B rows, target,
+   folds, and station-date uncertainty before opening evaluation labels. No
+   candidate score is authorized by this source screen.
 5. Keep exact settlement-source and revision gates open for any later market
    comparison. Source feasibility is not weather skill, executable edge, or
    trading profit.

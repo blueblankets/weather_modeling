@@ -1,0 +1,384 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "status": "metadata-only TMAX lead coverage screen",
+  "feed_status": "pre-implementation parallel",
+  "cycle_utc": "2026-10-29T00:00:00Z",
+  "product": "2dfld.3km.conus",
+  "field": "TMAX:2 m above ground",
+  "period_pattern": "(lead-1)-lead hour max fcst",
+  "expected_leads": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "index_record_count": 18,
+  "all_indexes_http_200": true,
+  "all_expected_hourly_tmax_periods_present": true,
+  "field_range_bytes_total": 30229642,
+  "field_range_bytes_median": 1677730.5,
+  "field_range_bytes_min": 1659906,
+  "field_range_bytes_max": 1694165,
+  "records": [
+    {
+      "lead_hour": 1,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:40.306466+00:00",
+      "response_completed_utc": "2026-10-29T06:47:40.528317+00:00",
+      "http_status": 200,
+      "index_bytes": 22034,
+      "index_sha256": "50c214e7fcb5cb6a4642e911a9dddbf468cc23a8bbc0299405da82c82cb988de",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82737596:d=2026102900:TMAX:2 m above ground:0-1 hour max fcst:"
+      ],
+      "field_line": "79:82737596:d=2026102900:TMAX:2 m above ground:0-1 hour max fcst:",
+      "byte_range_inclusive": [
+        82737596,
+        84412876
+      ],
+      "field_range_bytes": 1675281
+    },
+    {
+      "lead_hour": 2,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:40.528693+00:00",
+      "response_completed_utc": "2026-10-29T06:47:40.749649+00:00",
+      "http_status": 200,
+      "index_bytes": 22091,
+      "index_sha256": "a0554ad91122e8c28892907f978f28fb4ae591086618f957f40676d4b9c4f9d9",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82687760:d=2026102900:TMAX:2 m above ground:1-2 hour max fcst:"
+      ],
+      "field_line": "79:82687760:d=2026102900:TMAX:2 m above ground:1-2 hour max fcst:",
+      "byte_range_inclusive": [
+        82687760,
+        84347665
+      ],
+      "field_range_bytes": 1659906
+    },
+    {
+      "lead_hour": 3,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f003.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:40.750045+00:00",
+      "response_completed_utc": "2026-10-29T06:47:40.962321+00:00",
+      "http_status": 200,
+      "index_bytes": 22094,
+      "index_sha256": "be9c41985d686ebf476f0c3d1a2f16ad5ce7bb73f514d376b903e7df1882f008",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:83097973:d=2026102900:TMAX:2 m above ground:2-3 hour max fcst:"
+      ],
+      "field_line": "79:83097973:d=2026102900:TMAX:2 m above ground:2-3 hour max fcst:",
+      "byte_range_inclusive": [
+        83097973,
+        84769478
+      ],
+      "field_range_bytes": 1671506
+    },
+    {
+      "lead_hour": 4,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f004.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:40.962655+00:00",
+      "response_completed_utc": "2026-10-29T06:47:41.168904+00:00",
+      "http_status": 200,
+      "index_bytes": 22098,
+      "index_sha256": "daa04b696683e85bc1958a3366c6c0215245cdac60bfdc7e4949151a67ca8eb0",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:83168361:d=2026102900:TMAX:2 m above ground:3-4 hour max fcst:"
+      ],
+      "field_line": "79:83168361:d=2026102900:TMAX:2 m above ground:3-4 hour max fcst:",
+      "byte_range_inclusive": [
+        83168361,
+        84838386
+      ],
+      "field_range_bytes": 1670026
+    },
+    {
+      "lead_hour": 5,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f005.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:41.169225+00:00",
+      "response_completed_utc": "2026-10-29T06:47:41.354242+00:00",
+      "http_status": 200,
+      "index_bytes": 22095,
+      "index_sha256": "aa30030f4c1c94f3f8954ca6855fdee3ac991e106cbd0908a663a45f97c808e1",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82937912:d=2026102900:TMAX:2 m above ground:4-5 hour max fcst:"
+      ],
+      "field_line": "79:82937912:d=2026102900:TMAX:2 m above ground:4-5 hour max fcst:",
+      "byte_range_inclusive": [
+        82937912,
+        84620032
+      ],
+      "field_range_bytes": 1682121
+    },
+    {
+      "lead_hour": 6,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f006.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:41.354515+00:00",
+      "response_completed_utc": "2026-10-29T06:47:41.524945+00:00",
+      "http_status": 200,
+      "index_bytes": 22095,
+      "index_sha256": "0c931d9070e52e40b9db45492d183a98c3b83d0a69cb23d0b62adef5ae8b6c25",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82812892:d=2026102900:TMAX:2 m above ground:5-6 hour max fcst:"
+      ],
+      "field_line": "79:82812892:d=2026102900:TMAX:2 m above ground:5-6 hour max fcst:",
+      "byte_range_inclusive": [
+        82812892,
+        84496683
+      ],
+      "field_range_bytes": 1683792
+    },
+    {
+      "lead_hour": 7,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f007.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:41.525269+00:00",
+      "response_completed_utc": "2026-10-29T06:47:41.712553+00:00",
+      "http_status": 200,
+      "index_bytes": 22095,
+      "index_sha256": "591a8e57491b9e5c4a04b74e8a13544463f788d74fbfaf44b7d98eaca363cb7d",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82881528:d=2026102900:TMAX:2 m above ground:6-7 hour max fcst:"
+      ],
+      "field_line": "79:82881528:d=2026102900:TMAX:2 m above ground:6-7 hour max fcst:",
+      "byte_range_inclusive": [
+        82881528,
+        84567881
+      ],
+      "field_range_bytes": 1686354
+    },
+    {
+      "lead_hour": 8,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f008.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:41.712842+00:00",
+      "response_completed_utc": "2026-10-29T06:47:41.918074+00:00",
+      "http_status": 200,
+      "index_bytes": 22095,
+      "index_sha256": "c2dc00ef1ee0ee7826e29f828b8b34f85c94ba0f0d7e95a459c949864e8d5a6d",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82850118:d=2026102900:TMAX:2 m above ground:7-8 hour max fcst:"
+      ],
+      "field_line": "79:82850118:d=2026102900:TMAX:2 m above ground:7-8 hour max fcst:",
+      "byte_range_inclusive": [
+        82850118,
+        84539744
+      ],
+      "field_range_bytes": 1689627
+    },
+    {
+      "lead_hour": 9,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f009.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:41.918476+00:00",
+      "response_completed_utc": "2026-10-29T06:47:42.091054+00:00",
+      "http_status": 200,
+      "index_bytes": 22095,
+      "index_sha256": "32f3bd9ae72f64e235329ff234eb9c93d26cdbe9941a6fe6f5e6b7f9b6f2a4c2",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82849640:d=2026102900:TMAX:2 m above ground:8-9 hour max fcst:"
+      ],
+      "field_line": "79:82849640:d=2026102900:TMAX:2 m above ground:8-9 hour max fcst:",
+      "byte_range_inclusive": [
+        82849640,
+        84540256
+      ],
+      "field_range_bytes": 1690617
+    },
+    {
+      "lead_hour": 10,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f010.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:42.091361+00:00",
+      "response_completed_utc": "2026-10-29T06:47:42.287498+00:00",
+      "http_status": 200,
+      "index_bytes": 22415,
+      "index_sha256": "1ad40ddb00af7690c8c6c82f8063c388f4e3794510da60f4e98f7e24c4784a91",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82813252:d=2026102900:TMAX:2 m above ground:9-10 hour max fcst:"
+      ],
+      "field_line": "79:82813252:d=2026102900:TMAX:2 m above ground:9-10 hour max fcst:",
+      "byte_range_inclusive": [
+        82813252,
+        84505221
+      ],
+      "field_range_bytes": 1691970
+    },
+    {
+      "lead_hour": 11,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f011.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:42.287841+00:00",
+      "response_completed_utc": "2026-10-29T06:47:42.477646+00:00",
+      "http_status": 200,
+      "index_bytes": 22463,
+      "index_sha256": "ec42bd3e0976fe09d8038e855cd944737e3bbae64fc35a6a47904537619cef00",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:83001311:d=2026102900:TMAX:2 m above ground:10-11 hour max fcst:"
+      ],
+      "field_line": "79:83001311:d=2026102900:TMAX:2 m above ground:10-11 hour max fcst:",
+      "byte_range_inclusive": [
+        83001311,
+        84695475
+      ],
+      "field_range_bytes": 1694165
+    },
+    {
+      "lead_hour": 12,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f012.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:42.478040+00:00",
+      "response_completed_utc": "2026-10-29T06:47:42.678365+00:00",
+      "http_status": 200,
+      "index_bytes": 22460,
+      "index_sha256": "666cb2d12aa843f858d7c3c050cf5f47a705d6d388991ed1788176faeb53318c",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:83063822:d=2026102900:TMAX:2 m above ground:11-12 hour max fcst:"
+      ],
+      "field_line": "79:83063822:d=2026102900:TMAX:2 m above ground:11-12 hour max fcst:",
+      "byte_range_inclusive": [
+        83063822,
+        84757968
+      ],
+      "field_range_bytes": 1694147
+    },
+    {
+      "lead_hour": 13,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f013.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:42.678703+00:00",
+      "response_completed_utc": "2026-10-29T06:47:42.897386+00:00",
+      "http_status": 200,
+      "index_bytes": 22465,
+      "index_sha256": "b3597e897260f3f7161961101525bff330bb7b77300cbc4bdab8dcbd275c40d6",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82993934:d=2026102900:TMAX:2 m above ground:12-13 hour max fcst:"
+      ],
+      "field_line": "79:82993934:d=2026102900:TMAX:2 m above ground:12-13 hour max fcst:",
+      "byte_range_inclusive": [
+        82993934,
+        84671525
+      ],
+      "field_range_bytes": 1677592
+    },
+    {
+      "lead_hour": 14,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f014.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:42.897730+00:00",
+      "response_completed_utc": "2026-10-29T06:47:43.071816+00:00",
+      "http_status": 200,
+      "index_bytes": 22461,
+      "index_sha256": "6363ab16d6c3fb8dd9627d86e94ae22cf2632cccf2b6041b41701a1274328da6",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82383419:d=2026102900:TMAX:2 m above ground:13-14 hour max fcst:"
+      ],
+      "field_line": "79:82383419:d=2026102900:TMAX:2 m above ground:13-14 hour max fcst:",
+      "byte_range_inclusive": [
+        82383419,
+        84061287
+      ],
+      "field_range_bytes": 1677869
+    },
+    {
+      "lead_hour": 15,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f015.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:43.072189+00:00",
+      "response_completed_utc": "2026-10-29T06:47:43.259774+00:00",
+      "http_status": 200,
+      "index_bytes": 22460,
+      "index_sha256": "307391c63420aafe5339730e2f09546cffdbe9b1949a9474a2b2fece0f95744d",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82360095:d=2026102900:TMAX:2 m above ground:14-15 hour max fcst:"
+      ],
+      "field_line": "79:82360095:d=2026102900:TMAX:2 m above ground:14-15 hour max fcst:",
+      "byte_range_inclusive": [
+        82360095,
+        84032203
+      ],
+      "field_range_bytes": 1672109
+    },
+    {
+      "lead_hour": 16,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f016.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:43.260121+00:00",
+      "response_completed_utc": "2026-10-29T06:47:43.440430+00:00",
+      "http_status": 200,
+      "index_bytes": 22459,
+      "index_sha256": "d513780ab61f80df703d22bdfbca37c4162853c480eab20f82b537b831392bf1",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:81891685:d=2026102900:TMAX:2 m above ground:15-16 hour max fcst:"
+      ],
+      "field_line": "79:81891685:d=2026102900:TMAX:2 m above ground:15-16 hour max fcst:",
+      "byte_range_inclusive": [
+        81891685,
+        83556186
+      ],
+      "field_range_bytes": 1664502
+    },
+    {
+      "lead_hour": 17,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f017.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:43.440795+00:00",
+      "response_completed_utc": "2026-10-29T06:47:43.616533+00:00",
+      "http_status": 200,
+      "index_bytes": 22461,
+      "index_sha256": "2ec513ee06b5e4c71d0a8328a24d4af0f99eb174c1d65b3f16b8354b2ffe17c9",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:82452082:d=2026102900:TMAX:2 m above ground:16-17 hour max fcst:"
+      ],
+      "field_line": "79:82452082:d=2026102900:TMAX:2 m above ground:16-17 hour max fcst:",
+      "byte_range_inclusive": [
+        82452082,
+        84126609
+      ],
+      "field_range_bytes": 1674528
+    },
+    {
+      "lead_hour": 18,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f018.conus.grib2.idx",
+      "request_started_utc": "2026-10-29T06:47:43.616906+00:00",
+      "response_completed_utc": "2026-10-29T06:47:43.777284+00:00",
+      "http_status": 200,
+      "index_bytes": 22465,
+      "index_sha256": "9bcd65f5382c5580f68b73ad830679703f2801c52b8b779cf1dcc1a06fdc56d4",
+      "matching_expected_period_count": 1,
+      "all_2m_tmax_lines": [
+        "79:83420373:d=2026102900:TMAX:2 m above ground:17-18 hour max fcst:"
+      ],
+      "field_line": "79:83420373:d=2026102900:TMAX:2 m above ground:17-18 hour max fcst:",
+      "byte_range_inclusive": [
+        83420373,
+        85093902
+      ],
+      "field_range_bytes": 1673530
+    }
+  ],
+  "limitations": [
+    "Metadata-only index scan; no field payloads beyond f001 were fetched.",
+    "One pre-implementation cycle does not establish production path, first-public latency, or forecast skill."
+  ]
+}

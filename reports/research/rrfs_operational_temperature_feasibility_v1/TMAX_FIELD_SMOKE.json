@@ -1,0 +1,51 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "status": "bounded hourly-maximum field smoke",
+  "feed_status": "pre-implementation parallel",
+  "cycle_utc": "2026-10-29T00:00:00Z",
+  "lead_hour": 1,
+  "field": "TMAX:2 m above ground:0-1 hour max fcst",
+  "valid_time": "2026-10-29T01:00:00Z",
+  "endpoints": {
+    "s3": {
+      "index_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx",
+      "index_request_started_utc": "2026-10-29T06:46:34.751393+00:00",
+      "index_response_completed_utc": "2026-10-29T06:46:35.030119+00:00",
+      "index_http_status": 200,
+      "index_bytes": 22034,
+      "index_sha256": "50c214e7fcb5cb6a4642e911a9dddbf468cc23a8bbc0299405da82c82cb988de",
+      "field_line": "79:82737596:d=2026102900:TMAX:2 m above ground:0-1 hour max fcst:",
+      "byte_range_inclusive": [
+        82737596,
+        84412876
+      ],
+      "range_request_started_utc": "2026-10-29T06:46:35.030456+00:00",
+      "range_response_completed_utc": "2026-10-29T06:46:35.640203+00:00",
+      "range_http_status": 206,
+      "content_range": "bytes 82737596-84412876/341604115",
+      "payload_bytes": 1675281,
+      "payload_sha256": "5d1660bd00434095251c18d67ee6cbe81df4f3ed808865222f1d791cfa772e5e"
+    },
+    "nomads": {
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f001.conus.grib2.idx",
+      "index_request_started_utc": "2026-10-29T06:46:35.641277+00:00",
+      "index_response_completed_utc": "2026-10-29T06:46:35.868856+00:00",
+      "index_http_status": 200,
+      "index_bytes": 20961,
+      "index_sha256": "0bee46a49a202910516deda152f6f98cfe23d6ae4d0a981a3e6f3d83c2660882",
+      "field_line": "79:82737596:d=2026102900:TMAX:2 m above ground:0-1 hour max fcst:",
+      "byte_range_inclusive": [
+        82737596,
+        84412876
+      ],
+      "range_request_started_utc": "2026-10-29T06:46:35.869165+00:00",
+      "range_response_completed_utc": "2026-10-29T06:46:36.365462+00:00",
+      "range_http_status": 206,
+      "content_range": "bytes 82737596-84412876/341604115",
+      "payload_bytes": 1675281,
+      "payload_sha256": "5d1660bd00434095251c18d67ee6cbe81df4f3ed808865222f1d791cfa772e5e"
+    }
+  },
+  "field_payloads_byte_identical": true,
+  "raw_s3_payload_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/rrfs.20261029.t00z.f001.2m_temperature_max.grib2"
+}

@@ -1,0 +1,318 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "feed_status": "pre-implementation parallel; official production is scheduled for 2026-11-03 per NWS SCN 26-48 updated 2026-10-15",
+  "cycle_utc": "2026-10-29T06:00:00Z",
+  "forecast_lead_hour": 1,
+  "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/06/rrfs.t06z.2dfld.3km.f001.conus.grib2.idx",
+  "monitor_started_utc": "2026-10-29T06:15:25.729963+00:00",
+  "monitor_finished_utc": "2026-10-29T14:32:33.695094+00:00",
+  "poll_interval_seconds": 60,
+  "poll_count": 36,
+  "index_observations": [
+    {
+      "attempt": 1,
+      "request_started_utc": "2026-10-29T06:15:25.729973+00:00",
+      "response_completed_utc": "2026-10-29T06:15:26.128327+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 2,
+      "request_started_utc": "2026-10-29T06:16:26.128649+00:00",
+      "response_completed_utc": "2026-10-29T06:16:26.440191+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 3,
+      "request_started_utc": "2026-10-29T06:17:26.440750+00:00",
+      "response_completed_utc": "2026-10-29T06:17:26.800888+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 4,
+      "request_started_utc": "2026-10-29T06:18:26.801449+00:00",
+      "response_completed_utc": "2026-10-29T06:18:27.154336+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 5,
+      "request_started_utc": "2026-10-29T06:19:27.154703+00:00",
+      "response_completed_utc": "2026-10-29T06:19:27.412039+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 6,
+      "request_started_utc": "2026-10-29T06:20:27.412551+00:00",
+      "response_completed_utc": "2026-10-29T06:20:27.662280+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 7,
+      "request_started_utc": "2026-10-29T06:21:27.662681+00:00",
+      "response_completed_utc": "2026-10-29T06:21:28.050458+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 8,
+      "request_started_utc": "2026-10-29T06:22:28.050852+00:00",
+      "response_completed_utc": "2026-10-29T06:22:28.618467+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 9,
+      "request_started_utc": "2026-10-29T06:23:28.619179+00:00",
+      "response_completed_utc": "2026-10-29T06:23:28.885543+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 10,
+      "request_started_utc": "2026-10-29T06:24:28.886159+00:00",
+      "response_completed_utc": "2026-10-29T06:24:29.290091+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 11,
+      "request_started_utc": "2026-10-29T06:25:29.290566+00:00",
+      "response_completed_utc": "2026-10-29T06:25:29.635990+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 12,
+      "request_started_utc": "2026-10-29T06:26:29.636608+00:00",
+      "response_completed_utc": "2026-10-29T06:26:30.049759+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 13,
+      "request_started_utc": "2026-10-29T06:27:30.050316+00:00",
+      "response_completed_utc": "2026-10-29T06:27:30.337816+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 14,
+      "request_started_utc": "2026-10-29T06:28:30.338336+00:00",
+      "response_completed_utc": "2026-10-29T06:28:30.588055+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 15,
+      "request_started_utc": "2026-10-29T06:29:30.588662+00:00",
+      "response_completed_utc": "2026-10-29T06:29:30.960467+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 16,
+      "request_started_utc": "2026-10-29T06:30:30.960905+00:00",
+      "response_completed_utc": "2026-10-29T06:30:31.442241+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 17,
+      "request_started_utc": "2026-10-29T06:31:31.442799+00:00",
+      "response_completed_utc": "2026-10-29T06:31:31.803059+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 18,
+      "request_started_utc": "2026-10-29T06:32:31.803359+00:00",
+      "response_completed_utc": "2026-10-29T06:32:32.323231+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 19,
+      "request_started_utc": "2026-10-29T06:33:32.323972+00:00",
+      "response_completed_utc": "2026-10-29T06:33:32.665568+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 20,
+      "request_started_utc": "2026-10-29T06:34:32.665829+00:00",
+      "response_completed_utc": "2026-10-29T06:34:33.120150+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 21,
+      "request_started_utc": "2026-10-29T06:35:33.120676+00:00",
+      "response_completed_utc": "2026-10-29T06:35:33.597567+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 22,
+      "request_started_utc": "2026-10-29T06:36:33.597893+00:00",
+      "response_completed_utc": "2026-10-29T06:36:33.895238+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 23,
+      "request_started_utc": "2026-10-29T06:37:33.895690+00:00",
+      "response_completed_utc": "2026-10-29T06:37:34.286902+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 24,
+      "request_started_utc": "2026-10-29T06:38:34.287622+00:00",
+      "response_completed_utc": "2026-10-29T06:38:34.628936+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 25,
+      "request_started_utc": "2026-10-29T06:39:34.629546+00:00",
+      "response_completed_utc": "2026-10-29T06:39:34.903627+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 26,
+      "request_started_utc": "2026-10-29T06:40:34.904264+00:00",
+      "response_completed_utc": "2026-10-29T06:40:35.290783+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 27,
+      "request_started_utc": "2026-10-29T06:41:35.291669+00:00",
+      "response_completed_utc": "2026-10-29T06:41:35.593373+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 28,
+      "request_started_utc": "2026-10-29T06:42:35.594029+00:00",
+      "response_completed_utc": "2026-10-29T06:42:36.040374+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 29,
+      "request_started_utc": "2026-10-29T06:43:36.042350+00:00",
+      "response_completed_utc": "2026-10-29T06:43:36.506454+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 30,
+      "request_started_utc": "2026-10-29T06:44:36.507100+00:00",
+      "response_completed_utc": "2026-10-29T06:44:36.850369+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 31,
+      "request_started_utc": "2026-10-29T06:45:36.852457+00:00",
+      "response_completed_utc": "2026-10-29T06:45:37.156270+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 32,
+      "request_started_utc": "2026-10-29T06:46:37.156737+00:00",
+      "response_completed_utc": "2026-10-29T06:46:37.377323+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 33,
+      "request_started_utc": "2026-10-29T06:47:37.377849+00:00",
+      "response_completed_utc": "2026-10-29T06:47:37.672447+00:00",
+      "http_status": 403,
+      "response_bytes": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "attempt": 34,
+      "request_started_utc": "2026-10-29T06:48:39.872467+00:00",
+      "response_completed_utc": "2026-10-29T06:48:39.917767+00:00",
+      "http_status": null,
+      "response_bytes": 0,
+      "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "attempt": 35,
+      "request_started_utc": "2026-10-29T12:08:14.879550+00:00",
+      "response_completed_utc": "2026-10-29T12:08:14.884287+00:00",
+      "http_status": null,
+      "response_bytes": 0,
+      "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "attempt": 36,
+      "request_started_utc": "2026-10-29T14:32:33.076862+00:00",
+      "response_completed_utc": "2026-10-29T14:32:33.240233+00:00",
+      "http_status": 200,
+      "response_bytes": 20963,
+      "error": null
+    }
+  ],
+  "payload": {
+    "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/06/rrfs.t06z.2dfld.3km.f001.conus.grib2",
+    "http_status": 206,
+    "request_started_utc": "2026-10-29T14:32:33.240646+00:00",
+    "response_completed_utc": "2026-10-29T14:32:33.686787+00:00",
+    "content_range": "bytes 75039636-76763639/343182705",
+    "content_length": 1724004,
+    "sha256": "094d320e6a4e793a119117692dfb8349602a464c37bc7b37a7ee9c2d37fb404f",
+    "index_line": "74:75039636:d=2026102906:TMP:2 m above ground:1 hour fcst:",
+    "byte_range_inclusive": [
+      75039636,
+      76763639
+    ],
+    "valid_time_utc": "2026-10-29T07:00:00Z",
+    "last_modified_metadata_only": "Thu, 29 Oct 2026 07:18:00 GMT"
+  },
+  "interpretation_limit": "First HTTP 200 is only first observed availability under this monitor and applies only to the parallel feed. It is not the future production path or a general latency rule. S3 Last-Modified is metadata only."
+}

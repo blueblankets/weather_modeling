@@ -1,0 +1,202 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "monitor": "public S3 object receipt poll",
+  "feed_status": "pre-implementation parallel",
+  "started_utc": "2026-10-29T06:29:21.747315+00:00",
+  "index_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/06/rrfs.t06z.2dfld.3km.f001.conus.grib2.idx",
+  "data_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/06/rrfs.t06z.2dfld.3km.f001.conus.grib2",
+  "poll_interval_seconds": 60,
+  "max_attempts": 120,
+  "attempts": [
+    {
+      "attempt": 1,
+      "request_started_utc": "2026-10-29T06:29:21.747334+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:29:21.992465+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 2,
+      "request_started_utc": "2026-10-29T06:30:21.997433+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:30:22.193516+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 3,
+      "request_started_utc": "2026-10-29T06:31:22.196422+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:31:22.428707+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 4,
+      "request_started_utc": "2026-10-29T06:32:22.432281+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:32:22.701608+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 5,
+      "request_started_utc": "2026-10-29T06:33:22.707288+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:33:22.906326+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 6,
+      "request_started_utc": "2026-10-29T06:34:22.912585+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:34:23.139390+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 7,
+      "request_started_utc": "2026-10-29T06:35:23.145394+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:35:23.420635+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 8,
+      "request_started_utc": "2026-10-29T06:36:23.425753+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:36:23.644263+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 9,
+      "request_started_utc": "2026-10-29T06:37:23.653489+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:37:23.854488+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 10,
+      "request_started_utc": "2026-10-29T06:38:23.858333+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:38:24.071926+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 11,
+      "request_started_utc": "2026-10-29T06:39:24.080561+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:39:24.324081+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 12,
+      "request_started_utc": "2026-10-29T06:40:24.328089+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:40:24.536894+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 13,
+      "request_started_utc": "2026-10-29T06:41:24.543089+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:41:24.776236+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 14,
+      "request_started_utc": "2026-10-29T06:42:24.783205+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:42:25.053934+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 15,
+      "request_started_utc": "2026-10-29T06:43:25.060574+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:43:25.266168+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 16,
+      "request_started_utc": "2026-10-29T06:44:25.269242+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:44:25.527328+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 17,
+      "request_started_utc": "2026-10-29T06:45:25.533306+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:45:25.729649+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 18,
+      "request_started_utc": "2026-10-29T06:46:25.732746+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:46:25.980462+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 19,
+      "request_started_utc": "2026-10-29T06:47:25.983310+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:47:26.282412+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 20,
+      "request_started_utc": "2026-10-29T06:48:26.287511+00:00",
+      "http_status": 404,
+      "response_completed_utc": "2026-10-29T06:48:26.494351+00:00",
+      "response_bytes": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "attempt": 21,
+      "request_started_utc": "2026-10-29T12:08:14.799577+00:00",
+      "response_completed_utc": "2026-10-29T12:08:14.837070+00:00",
+      "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "attempt": 22,
+      "request_started_utc": "2026-10-29T14:32:33.034893+00:00",
+      "http_status": 200,
+      "response_completed_utc": "2026-10-29T14:32:33.240169+00:00",
+      "response_bytes": 22036,
+      "index_sha256": "22ed7e2d8683030c093a8f275be0b1d830a48b3eb0847af0f55f72146bf570f0",
+      "last_modified_metadata_only": "Thu, 29 Oct 2026 07:19:05 GMT",
+      "field_line": "74:75039636:d=2026102906:TMP:2 m above ground:1 hour fcst:",
+      "byte_range_inclusive": [
+        75039636,
+        76763639
+      ],
+      "expected_field_bytes": 1724004,
+      "range_request_started_utc": "2026-10-29T14:32:33.240667+00:00",
+      "range_response_completed_utc": "2026-10-29T14:32:33.821837+00:00",
+      "range_http_status": 206,
+      "content_range": "bytes 75039636-76763639/343182705",
+      "payload_bytes": 1724004,
+      "payload_sha256": "094d320e6a4e793a119117692dfb8349602a464c37bc7b37a7ee9c2d37fb404f",
+      "payload_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/rrfs.20261029.t06z.f001.2m_temperature.grib2"
+    }
+  ],
+  "status": "success",
+  "completed_utc": "2026-10-29T14:32:33.825230+00:00"
+}

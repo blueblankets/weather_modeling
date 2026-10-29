@@ -1,0 +1,54 @@
+{
+  "experiment_id": "rrfs_operational_temperature_feasibility_v1",
+  "status": "bounded live-cycle TMAX field smoke",
+  "feed_status": "pre-implementation parallel",
+  "cycle_utc": "2026-10-29T06:00:00Z",
+  "lead_hour": 1,
+  "valid_time_utc": "2026-10-29T07:00:00Z",
+  "field": "TMAX:2 m above ground:0-1 hour max fcst",
+  "endpoints": {
+    "s3": {
+      "index_url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261029/06/rrfs.t06z.2dfld.3km.f001.conus.grib2.idx",
+      "index_request_started_utc": "2026-10-29T14:33:42.010296+00:00",
+      "index_response_completed_utc": "2026-10-29T14:33:42.308201+00:00",
+      "index_http_status": 200,
+      "index_bytes": 22036,
+      "index_sha256": "22ed7e2d8683030c093a8f275be0b1d830a48b3eb0847af0f55f72146bf570f0",
+      "field_line": "79:82902978:d=2026102906:TMAX:2 m above ground:0-1 hour max fcst:",
+      "byte_range_inclusive": [
+        82902978,
+        84602776
+      ],
+      "range_request_started_utc": "2026-10-29T14:33:42.308408+00:00",
+      "range_response_completed_utc": "2026-10-29T14:33:42.973108+00:00",
+      "range_http_status": 206,
+      "content_range": "bytes 82902978-84602776/343182705",
+      "payload_bytes": 1699799,
+      "payload_sha256": "996e572713e57ab6739b278a9bfb2565edcd02d65f4d652509034a6683d88577",
+      "last_modified_metadata_only": "Thu, 29 Oct 2026 07:18:56 GMT"
+    },
+    "nomads": {
+      "index_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/para/rrfs.20261029/06/rrfs.t06z.2dfld.3km.f001.conus.grib2.idx",
+      "index_request_started_utc": "2026-10-29T14:33:42.975585+00:00",
+      "index_response_completed_utc": "2026-10-29T14:33:43.170083+00:00",
+      "index_http_status": 200,
+      "index_bytes": 20963,
+      "index_sha256": "1252ec94ab8e48d1020d47c6a0a8d751d7b34ed1967b60ee3859c41f6f4c99b7",
+      "field_line": "79:82902978:d=2026102906:TMAX:2 m above ground:0-1 hour max fcst:",
+      "byte_range_inclusive": [
+        82902978,
+        84602776
+      ],
+      "range_request_started_utc": "2026-10-29T14:33:43.170551+00:00",
+      "range_response_completed_utc": "2026-10-29T14:33:44.488424+00:00",
+      "range_http_status": 206,
+      "content_range": "bytes 82902978-84602776/343182705",
+      "payload_bytes": 1699799,
+      "payload_sha256": "996e572713e57ab6739b278a9bfb2565edcd02d65f4d652509034a6683d88577",
+      "last_modified_metadata_only": "Thu, 29 Oct 2026 07:18:00 GMT"
+    }
+  },
+  "field_payloads_byte_identical": true,
+  "raw_s3_payload_path_ignored": "data/external/rrfs_operational_temperature_feasibility_v1/raw/rrfs.20261029.t06z.f001.2m_temperature_max.grib2",
+  "interpretation_limit": "Local retrieval at capture time only; monitor polling had multi-hour gaps and prior DNS failures, so no first-public or decision-time latency is inferred."
+}

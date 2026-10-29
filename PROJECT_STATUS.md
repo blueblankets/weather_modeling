@@ -167,9 +167,11 @@ full page-hash-bound inventory is in
 the detailed method and limitations are in the NDFD source-feasibility report.
 
 The latest local capture received issue `YGUZ98_KWBN_202610290606` at
-`06:13:34.938Z`. The 06:23:37.818Z poll found no new key; the subsequent full
-reparse passes for 13 objects / 40.71 MB and 51 ledger entries, with zero
-missed keys or finalized dates. A 12-transition content audit remains at four
-changed values, all between the
+`06:13:34.938Z`. Polls at 06:23:37.818Z, 06:33:39.512Z, and 06:38:40.481Z
+found no new key. The 06:43Z full parser/hash reparse passed for 13 objects / 40.71
+MB and 54 ledger entries, with zero missed keys or finalized dates. PID 5548
+was confirmed live by a Win32 process query after a restricted process-table
+probe missed it; the original collector lock and process were left intact. A
+12-transition content audit remains at four changed values, all between the
 04:46Z and 05:06Z issues. The 06:06Z issue added no value changes. This remains
 source-only evidence; the settlement-label and score gates are still closed.

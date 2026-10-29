@@ -408,3 +408,18 @@ finalized UTC dates; ledger tail SHA-256 is
 `05669d392799274be3972d4a4910935e18ffe15114b5874463991cf868a6b685`. The
 06:13:34.938Z alignment snapshot remains current because no later object was
 captured. This is continued source integrity evidence only.
+
+At `2026-10-29T06:33:39.512Z` and `06:38:40.481Z`, the collector continued
+polling the current UTC prefix successfully (HTTP 200), each time finding the
+same 13 keys and no new object. PID 5548 was subsequently confirmed live by a
+Win32 process query at 06:43Z. A restricted process-table probe had incorrectly
+reported that PID absent; its `OpenProcess` access-denied response and Windows'
+sharing violation on the still-open lock were consistent with the collector
+remaining active. A resume attempt stopped before polling and changed neither
+the lock nor the ledger. The full parser/hash audit at 06:43Z passed for 13
+objects / 40,710,627 bytes, 54 ledger entries, zero missed keys, zero finalized
+dates, with tail SHA-256
+`d59b6ac5c56a7d441ce4ab0bea74e394eec9f36474c63b7ee15f89bd0ff876cc`.
+The lock check remains conservative when Windows denies process-query access;
+no replacement collector was started. This remains source-only integrity
+evidence, without labels, market prices, scores, or edge analysis.

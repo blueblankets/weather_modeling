@@ -26,6 +26,9 @@ grib = [
   "eccodes",
   "xarray",
 ]
+goes = [
+  "netCDF4",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

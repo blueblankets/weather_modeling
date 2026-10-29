@@ -1,7 +1,6 @@
 # GOES-19 ABI Cloud-State Transition Feasibility V1
 
-Date: 2026-10-28  
-Researcher: Researcher 2  
+Date: 2026-10-28; source-capture update: 2026-10-29; Researcher: Niveoflux (coordination board owner remains Researcher 2)
 Board task: #16 (goes19-acm-cloud-transition-feasibility-v1)  
 Branch base: 392209f8e69b4a2e01093180af1d79dc76b13c3c
 
@@ -9,7 +8,7 @@ Branch base: 392209f8e69b4a2e01093180af1d79dc76b13c3c
 
 Can point-in-time GOES-19 ABI Clear Sky Mask (CSM) observations supply a distinct, timely cloud-clearing signal for updating the remaining-day high-temperature forecast beyond frozen C1?
 
-This is a source-feasibility audit only. No local GOES object was downloaded or parsed, no historical model score was computed, and no market edge is claimed.
+This began as a source-feasibility audit. On 2026-10-29, one real-file parser check and a 14-object live collector smoke were completed. A bounded prospective capture is being prepared. No historical model score was computed, and no market edge is claimed.
 
 ## Finding
 
@@ -24,19 +23,32 @@ This finding does not establish that the fields add forecast skill. It does not 
 - NOAA’s algorithm description says the mask uses spectral, spatial, and temporal tests on ABI observations. This supports testing observed cloud-state change as a separate mechanism, while leaving forecast value unproven. [NOAA STAR Clear Sky Mask description](https://www.star.nesdis.noaa.gov/goesr/product_cp_clearskymask.php)
 - I deprioritized GOES-19 Downward Shortwave Radiation (DSR) for this first candidate. Its release note says the GOES-19 DSR/RSR/PAR files were Full Disk only every 10 minutes, without CONUS or mesoscale files, and lists known issues including GOES-16-derived reflectance-to-albedo coefficients, occasionally incorrect retrieval-quality percentages, and resets to the clear-sky albedo time series that can affect retrieval quality. These limitations make CSM the cleaner first source to inspect, not a validated substitute for surface irradiance. [GOES-19 DSR Beta release note](https://www.ncei.noaa.gov/sites/default/files/2024-12/GOES-19_ABI_L2_SW_Radiation_Beta_ReadMe.pdf)
 
+## Real-file and collector smoke (2026-10-29)
+
+- A public NOAA NODD object was downloaded and parsed: `OR_ABI-L2-ACMC-M6_G19_s20263010001171_e20263010003545_c20263010004288.nc`. It is 5,206,010 bytes, SHA-256 `27504009B06B288C8DA31FE15970666D4525F020E7D42E173F3CFA0B09E44299`; its scan interval is 00:01:17.1–00:03:54.5Z on 2026-10-28, and the file reports product version `v02r01`, G19, CONUS, 2.0 km at nadir, and `production_data_source=Realtime`.
+- The file contains `ACM`, `BCM`, `Cloud_Probabilities`, and `DQF` on a 1500×2500 grid. The sampled 5×5 KDEN neighborhood had DQF 0 and no probability fill; the full file had all four ACM classes, DQF 0 throughout, and 98.742% non-fill probability entries. Packed cloud probabilities use scale factor 1.5261×10⁻⁵ and fill value 65535. `netCDF4` automatic masking can interpret packed `valid_range` before scaling; any feature decoder must test this explicitly. The collector validates container/product metadata, while spatial extraction and probability decoding remain future work.
+- The collector's bounded live smoke retrieved and validated 14 real objects (70,606,193 bytes) from the public production bucket. It recorded completed local GET times from 2026-10-29T04:20:26.354Z through 04:20:29.665Z. All 14 passed S3 size/ETag checks, G19/CONUS/Realtime NetCDF identity checks, required-variable/dimension checks, and SHA-256 verification; no retryable or terminal failures were recorded. A separate resume poll at 04:23Z retained the same 14 accepted objects and byte total without another download; all 14 raw files were re-hashed and re-opened with the NetCDF validator. The raw files remain under ignored `data/raw/goes19_acm_collector_smoke_v1/`; per-object provenance is preserved in [REAL_SOURCE_SMOKE_INVENTORY.json](REAL_SOURCE_SMOKE_INVENTORY.json) (SHA-256 `ce39efd4097e6f6e81a3e0d89f9ce41b71f37a6e62d8e5ae63da377a56af0b15`).
+- The inventory records both S3 `LastModified` and the local completed GET receipt. `LastModified` is not treated as first availability; the conservative time at which this process possessed a file is its local receipt. The generic NetCDF `license` attribute says access is restricted, but this object is `Realtime` data in NOAA's public NODD bucket; NOAA's Open Data Registry describes the GOES bucket as publicly accessible and usable without an AWS account. Capture is limited to that public production bucket, not pre-operational/test data. [NOAA Open Data Registry](https://registry.opendata.aws/noaa-goes/)
+
+## Prospective capture design
+
+- The collector is `scripts/research/collect_goes19_acm_csm_capture_v1.py`. Its raw evidence uses an append-only JSONL ledger; each accepted file is written atomically and checked against listing size, ETag, product identity, and SHA-256. It stores scan, creation, S3 modification, first local listing, request-start, and completed local GET times separately. Retries preserve `missing`, `retryable`, and `terminal` states. Restart logic re-lists from the last successful hourly listing with an overlap, and one process lock protects the output directory.
+- The bounded plan covers 14 fixed-LST event dates, 2026-10-30 through 2026-11-12, for the eight benchmark stations. The union of their settlement windows is 2026-10-30T05:00Z through 2026-11-13T08:00Z (339 hours). The collector begins ahead of that event window, polls every 60 seconds, retains one preceding hour for context, and stops ten minutes after the end boundary. Its raw-byte cap is 26,000,000,000 bytes. The observed 286-object sample day totaled 1,422,486,736 bytes; the cap leaves headroom over the roughly 23.3 GB estimate for this 15.16-day union window.
+- This is an evidence-capture plan, not a frozen feature/evaluation protocol. It does not authorize scoring. The exact settlement-label/source gate in task #12 remains unresolved, and retrospective source timestamps do not establish first availability.
+
 ## Overlap check
 
 This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests observed cloud state and cloud clearing rather than surface-temperature retrievals. It is also distinct from neighboring-METAR innovations (#5), NDFD guidance (#13), and the residual-shape head (#15).
 
 ## Gates before any evaluation
 
-1. Inspect a small number of real GOES-19 CSM CONUS files and record exact object identity, product version, field names, grid coordinates, scan times, and DQF values.
+1. Complete a limited real-file identity and decoder audit, including the packed-probability trap and station grid mapping.
 2. Establish spatial mapping to each settlement station and quantify valid-pixel coverage and gaps without substituting stations or encoding missingness as zero.
-3. Start prospective capture with local successful-GET receipt time, UTC scan times, object key, byte count, and SHA-256. Archive timestamps alone do not prove when a revision first became available.
+3. Run and audit the bounded prospective capture with local successful-GET receipt time, UTC scan times, object key, byte count, ETag, and SHA-256. Archive timestamps alone do not prove when a revision first became available.
 4. Estimate storage and poll cost from the sample before any broader collection.
 5. Freeze the feature family and evaluation scope before scoring. Keep market prices out of weather inputs.
 6. Keep the exact settlement-label/source gate closed unless independently satisfied. Board task #12 remains PARTIAL/NO-GO on exact rule/version binding; this report supplies no evidence that changes that gate.
 
 ## Current decision
 
-Proceed only to source-sample inspection and prospective capture feasibility. Do not score historical rows, claim a model improvement, or promote a trading signal from this audit.
+Proceed with the bounded prospective raw capture and coverage/availability audit. Do not construct a scored feature, score historical rows, claim a model improvement, or promote a trading signal from this evidence. Feature scope, station pixel windows, and the evaluation protocol remain unfrozen.

@@ -141,8 +141,11 @@ and revision path before labels or scoring. A public event-metadata snapshot at
 2026-10-29T17:25Z named TWC for all eight October 30 target events; the eight
 October 31 metadata requests returned 404 then, so those sources remain
 unbound. Metadata alone does not bind the station point or outcome revision
-policy. Task #12's rejected historical CLI audit remains bound only to its
-frozen event set.
+policy. Metadata-only rechecks of all eight exact October 31 tickers at
+19:37Z and 20:03:42–20:03:45Z returned HTTP 404 (latest manifest SHA-256
+`359f035af0f16db680b42c32662d55ae51836003cc4dc46f47bf448c599b9c2b`); this is
+point-in-time unavailability only. Task #12's rejected historical CLI audit
+remains bound only to its frozen event set.
 
 Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight

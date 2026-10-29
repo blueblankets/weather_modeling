@@ -668,3 +668,26 @@ event metadata was requested; no rules text, quotes, payouts, outcome values,
 or forecasts were fetched. These responses establish a time-stamped source
 name for the Oct 30 events only; they do not clear full rule, point, outcome
 version, or exchange-adjudication gates.
+
+### October 31 metadata recheck — 2026-10-29 20:03Z
+
+I rechecked the eight exact October 31 tickers through Kalshi's official
+[`Get Event Metadata` endpoint](https://docs.kalshi.com/api-reference/events/get-event-metadata),
+which is documented as returning only event metadata. The sequential requests
+ran from `2026-10-29T20:03:42.138Z` through
+`2026-10-29T20:03:45.198Z`; all eight returned HTTP 404. Each 52-byte error
+body has SHA-256
+`dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1`.
+Manifest
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261029T200342Z.json`
+records the tickers, station mapping, request/response times, status, body
+hashes, and that prices, payouts, and outcome values were not requested; its
+SHA-256 is
+`359f035af0f16db680b42c32662d55ae51836003cc4dc46f47bf448c599b9c2b`. Raw
+responses are under `data/raw/kalshi_event_metadata_ndfd_v1/20261029T200342Z/`
+(416 bytes total).
+
+These 404s establish only that those metadata records were unavailable at
+20:03Z. They do not predict when the events may be listed or establish their
+eventual settlement source. No full rule text, quotes, payouts, outcome values,
+or forecasts were requested; the Oct 31 source remains unbound.

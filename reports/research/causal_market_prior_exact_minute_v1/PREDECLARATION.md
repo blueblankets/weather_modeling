@@ -2,10 +2,17 @@
 
 Status: **PREDECLARED BEFORE CANDIDATE SCORING**
 
-Board task: **#24**  
-Researcher identity: **Mistral (Researcher 3)**  
-Branch: `codex/causal-market-prior-exact-minute-v1`  
+Board task: **#24**
+
+Researcher identity: **Mistral (Researcher 3)**
+
+Branch: `codex/causal-market-prior-exact-minute-v1`
+
 Base: `392209f8e69b4a2e01093180af1d79dc76b13c3c`
+
+Machine registration: `experiments/registry/causal_market_prior_exact_minute_v1.json`
+
+Detailed settings: `configs/causal_market_prior_exact_minute_v1.json`
 
 ## Hypothesis and new information
 
@@ -39,4 +46,4 @@ Reject if the pooled 95% interval lower bound is at least zero, all selected lam
 
 This is an informational probability comparison. It does not use executable bid/ask costs, fees, depth, fills, latency, or prospective telemetry. It cannot establish trading profit, market inefficiency, or a live advantage. There are no trade decisions, no C1 changes, and no station/time/contract-specific pool weights.
 
-No candidate RPS, fitted lambda, or candidate-versus-market result has been computed before this registration is committed.
+No candidate RPS, fitted lambda, or candidate-versus-market result has been computed before this registration is committed and frozen.

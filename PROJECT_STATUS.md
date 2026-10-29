@@ -81,7 +81,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
-| RAP Grid-130 prospective source feasibility | `codex/rap-grid130-prospective-source-v1` | **ACTIVE SOURCE STAGE** — Oct 29 f00-f21 source/index scan and full eight-station cycle capture passed after one retryable range failure; 75-day capture launched at 17:31Z; its first 17Z cycle poll returned HTTP 404 for f21 and remains pending for retry (zero finalized at 17:33Z); post-Nov 3 RAP continuity remains unresolved; no model score |
+| RAP Grid-130 prospective source feasibility | `codex/rap-grid130-prospective-source-v1` | **ACTIVE SOURCE STAGE** — Oct 29 f00-f21 source/index scan and full eight-station cycle capture passed after one retryable range failure; 75-day capture active; 17Z and 18Z cycles finalized (f00-f21, eight stations each; 2/1,800 by 19:14Z); 19Z f21 returned HTTP 404 on two polls and remains pending; post-Nov 3 RAP continuity remains unresolved; no model score |
 
 ## Completed isolated work awaiting audit or integration
 

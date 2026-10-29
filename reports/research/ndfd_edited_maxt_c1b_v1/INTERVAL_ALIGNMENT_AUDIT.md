@@ -471,3 +471,36 @@ receipt to interval end ranges from `3.139348` to `20.465651` hours, with a
 `9.467484`-hour median. This remains one price-exposed date and a source-timing
 diagnostic only; local receipt does not prove first-public availability. No
 labels, market prices, or forecast/trading scores were read.
+
+## Capture refresh through 21:27Z
+
+Poll 118 completed at `2026-10-29T21:27:08.683Z` and found the new issue
+`YGUZ98_KWBN_202610292116`. The object was 3,123,641 bytes, SHA-256
+`b1d66b88b5ee91feb0f5077b82cbab976061da018ea8e4e09420c50141da2092`; its
+successful local GET response was received at `21:27:09.283Z` and parsing
+completed at `21:27:09.828Z`. The archive's `LastModified` value is retained as
+metadata only and is not treated as first availability.
+
+A full parser/hash audit passed all 43 objects / 134,395,177 bytes across 120
+ledger entries. The ledger tail is
+`feaad0367e98a2c4704221beb3aa4205eba62a24bd7b602f8182bbc1c98b01e4`; there
+were zero missed as-of keys and zero finalized UTC dates. The updated alignment
+snapshot `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T212708Z.jsonl`
+has SHA-256
+`0299d5ca0e6024055a29b551060ece04767b4ed442eaca0e1915e13ca1bb55ae` and maps
+1,032 station-band rows (344 per date) across October 29–31. Across 42 adjacent
+issue transitions, 856 exact station-band intervals were comparable and 22
+values changed across six transitions. The latest issue added 16 comparable
+values and changed none; the latest value change remains the 20:46Z issue's
+`+1.979956°F` KDEN band-3 change relative to 20:16Z. These are source-content
+changes only, not evidence of forecast skill.
+
+The updated Oct 29 receipt-timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261029T212708Z.json`
+(SHA-256 `79f2087c53416acc374165819785cf09cff0d850a0c2f324f29449c880299a22`)
+covers 344 station-issue rows: 160 receipts preceded interval start, 184
+arrived during the interval, and none were at or after interval end. Time from
+receipt to interval end ranges from `2.547421` to `20.465651` hours, with a
+`9.467373`-hour median. This remains one price-exposed date and a source-timing
+diagnostic only; local receipt does not prove first-public availability. No
+labels, market prices, or forecast/trading scores were read.

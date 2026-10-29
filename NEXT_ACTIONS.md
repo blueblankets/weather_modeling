@@ -79,11 +79,18 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest source checkpoint is poll 106 at 20:21:29Z: 41 keys and new
-    issue `YGUZ98_KWBN_202610292016`, locally received at 20:21:30.075Z. Full
-    parser/hash audit passed all 41 objects / 128,148,652 bytes, with zero
-    missed keys or finalized dates. This is source-integrity evidence only, not
-    a forecast score.
+    The latest source checkpoint is poll 118, completed at 21:27:08.683Z. It
+    found issue `YGUZ98_KWBN_202610292116`, locally received at 21:27:09.283Z
+    and parsed by 21:27:09.828Z (3,123,641 bytes; SHA-256
+    `b1d66b88b5ee91feb0f5077b82cbab976061da018ea8e4e09420c50141da2092`). A
+    full parser/hash audit passed all 43 objects / 134,395,177 bytes across
+    120 ledger entries; there were zero missed as-of keys and zero finalized
+    dates. The updated alignment snapshot maps 1,032 rows across Oct 29–31;
+    22/856 exact comparable station-band values changed across six of 42
+    transitions, and the new issue changed none of its 16 comparable values.
+    For Oct 29, 160/344 local receipts preceded interval start and 184 arrived
+    during it; none arrived at/after interval end. This is source-integrity and
+    timing evidence only, not a forecast score.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text
     was not retrieved. Metadata-only snapshots on October 29 named TWC for all

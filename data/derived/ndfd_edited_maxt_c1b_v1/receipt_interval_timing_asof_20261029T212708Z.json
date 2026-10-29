@@ -1,0 +1,19 @@
+{
+  "as_of_utc": "2026-10-29T21:27:09.828Z",
+  "event_date_fixed_lstd": "2026-10-29",
+  "hours_from_receipt_to_interval_end": {
+    "max": 20.465650555555555,
+    "median": 9.467372777777777,
+    "min": 2.547421388888889
+  },
+  "interpretation": "Source timing only for one price-exposed date; local GET receipt is not proof of first-public availability or forecast skill.",
+  "labels_or_market_data_read": false,
+  "receipt_at_or_after_interval_end": 0,
+  "receipt_before_interval_start": 160,
+  "receipt_during_interval": 184,
+  "receipt_window_rule": "before interval start: receipt < start; during: start <= receipt < end; at/after interval end: receipt >= end",
+  "row_count": 344,
+  "schema_version": 1,
+  "source_alignment_path": "data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T212708Z.jsonl",
+  "source_alignment_sha256": "0299d5ca0e6024055a29b551060ece04767b4ed442eaca0e1915e13ca1bb55ae"
+}

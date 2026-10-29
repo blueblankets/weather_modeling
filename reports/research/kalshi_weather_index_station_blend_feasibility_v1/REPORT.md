@@ -167,6 +167,27 @@ available. Local response-receipt times are preserved separately. The raw
 response also retains source-level point timestamps and all missing fields
 verbatim.
 
+### Continued live nighttime checkpoint (2026-10-29T05:47:56Z)
+
+The independent ledger/object audit now covers 39 cycles, with 120 accepted
+requests and 120 verified responses: 117 index requests plus three calibration
+requests. The 117 unique index objects total 214,258 bytes. Config and producer
+hashes match, the manifest remains `running`, and the audit reports zero errors.
+
+The 39 requests per city returned 105 Greater Boston points, 107 LA Coastal
+points, and 103 Puget Sound points. All 315 points had raw status `incomplete`;
+none had a non-null `v`, `contributors`, or `receipt_basis`. Member codes were
+still `pending`; station ID, source, temperature, and `received_at_ms` were
+present, while `obs_time_ms` and `primary_code` were absent. Source-received to
+local full-response receipt gaps ranged from 15.621 to 163.381 seconds, with
+city medians of 86.163–88.399 seconds. These remain two-clock comparisons, not
+first-public-availability measurements.
+
+The integrity snapshot is
+[CAPTURE_INTEGRITY_PROGRESS_20261029054755Z.json](CAPTURE_INTEGRITY_PROGRESS_20261029054755Z.json),
+SHA-256 `8842a763ab008656c70916aa07bd142796e986319d229ab4937ac2afb41b0b9d`.
+Reproduce with `python scripts/research/audit_kalshi_weather_index_station_blend_capture_v1.py data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture --config configs/kalshi_weather_index_station_blend_feasibility_v1.json --report reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_PROGRESS_20261029054755Z.json`.
+
 ### Filed contract cross-check: all three sampled cities
 
 The October 1, 2026 CFTC filings for Greater Boston, Puget Sound, and Coastal

@@ -92,6 +92,22 @@ merged into `main` as of this status date.
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
 
+### Branch-only exact-minute market-prior screen
+
+- `codex/causal-market-prior-exact-minute-v1` scored a single global linear pool
+  of normalized exact-time Kalshi midpoints and frozen C1 probabilities. On its
+  forward test dates (2,416 decisions, 408 station-dates, 8 stations,
+  2026-04-16 through 2026-06-29), candidate RPS was `0.0563580` versus market
+  `0.0563235`; paired difference `+0.0000344`, date-bootstrap 95% interval
+  `[-0.0000737, +0.0001491]`. The selected weather weight was zero in three of
+  five blocks and `0.05` in two. Verdict: **INCONCLUSIVE; do not advance**.
+- This is exposed development evidence, not confirmation or an execution result.
+  The source timing inherits the benchmark's uncertified LAV first-receipt
+  assumption. See
+  `reports/research/causal_market_prior_exact_minute_v1/REPORT.md` and
+  `manifest.json` on the isolated research branch; it is not integrated into
+  `main`.
+
 ## Important limitations
 
 - Fixed-LST membership repairs the climate-day boundary but does not resolve the

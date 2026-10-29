@@ -87,6 +87,9 @@ in research reports and the archive.
 - Do not rerun immutable V6 full history for ordinary feature additions.
 - Do not launch paid/cloud collection without the applicable approval and cost
   boundary.
+- Do not retune the exact-minute global C1-to-market linear pool on the exposed
+  2026-01-31–2026-06-29 sample. V1 did not advance; revisit only with fresh
+  untouched/future data or a materially new causal hypothesis and experiment ID.
 
 The previous queue is preserved at
 `docs/archive/NEXT_ACTIONS_pre_2026-09-07.md`.

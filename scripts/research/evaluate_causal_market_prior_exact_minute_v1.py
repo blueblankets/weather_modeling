@@ -273,7 +273,7 @@ def run(root: Path, validate_only: bool=False) -> dict:
     result_dir=root/"reports"/"research"/EXPERIMENT_ID; result_dir.mkdir(parents=True,exist_ok=True)
     metrics_bytes=canonical(metrics); (result_dir/"metrics.json").write_bytes(metrics_bytes)
     code_bytes=(root/script_rel).read_bytes()
-    manifest={"experiment_id":EXPERIMENT_ID,"code_commit":code_commit,"scorer_sha256":sha(code_bytes),"registry_canonical_sha256":registry_sha,"config_sha256":CONFIG_SHA256,"source_commit":SOURCE_COMMIT,"source_artifact_path":SOURCE_PATH,"source_artifact_sha256":SOURCE_SHA256,"metrics_path":f"reports/research/{EXPERIMENT_ID}/metrics.json","metrics_sha256":sha(metrics_bytes),"row_level_predictions_committed":False}
+    manifest={"experiment_id":EXPERIMENT_ID,"code_commit":code_commit,"scorer_sha256":sha(code_bytes),"registry_sha256":registry_sha,"config_sha256":CONFIG_SHA256,"source_commit":SOURCE_COMMIT,"source_artifact_path":SOURCE_PATH,"source_artifact_sha256":SOURCE_SHA256,"metrics_path":f"reports/research/{EXPERIMENT_ID}/metrics.json","metrics_sha256":sha(metrics_bytes),"row_level_predictions_committed":False}
     report=report_text(metrics,manifest).encode(); (result_dir/"REPORT.md").write_bytes(report)
     manifest.update({"report_path":f"reports/research/{EXPERIMENT_ID}/REPORT.md","report_sha256":sha(report)})
     (result_dir/"manifest.json").write_bytes(canonical(manifest))

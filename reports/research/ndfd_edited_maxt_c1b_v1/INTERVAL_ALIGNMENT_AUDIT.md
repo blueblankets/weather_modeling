@@ -433,3 +433,41 @@ from 3.641646 to 20.465651 hours, with a 9.467596-hour median. This is one
 price-exposed date and a source-timing diagnostic only; local receipt does not
 prove first-public availability. No labels, market prices, or forecast/trading
 scores were read.
+
+## Capture refresh through 21:17Z
+
+Poll 116 completed at `2026-10-29T21:17:05.943Z` and found 42 keys with no
+new objects. The latest object remains `YGUZ98_KWBN_202610292046`, discovered
+by poll 113 at `20:51:37.622Z` (3,122,884 bytes; raw SHA-256
+`13a38cbe7149591dfe34d9ce094d61e1dc9b073ff57af2a6761450624a149228`). Its
+WMO issue time is `2026-10-29T20:46:00Z`; the successful local GET receipt was
+`20:51:38.347Z` and parsing completed at `20:51:38.892Z`. Bucket `LastModified`
+is archival metadata, not availability evidence.
+
+The alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261029T211705Z.jsonl`
+reverified 42 raw-object hashes and emits 1,008 rows (126 per station; 336 per
+fixed-LST event date for October 29 through 31). Its SHA-256 is
+`0929e7adbfe4b772b0a781c6570ec238acbd291d003cc0d417f6c9e8e76b5644`. A full
+parser/hash audit passed all 42 objects / 131,271,536 bytes and all captured
+payloads across 117 ledger entries; the ledger tail is
+`799a919079b2cd0cd4e80f6652fbe40756d6b5080890da1774176534bc591562`. There
+were zero missed as-of keys and zero finalized UTC dates.
+
+Across 41 adjacent issue transitions, 840 exact station-band intervals were
+comparable and 22 values changed across six transitions: one band-1 value,
+nine band-2 values, and twelve band-3 values. The 20:46Z issue differed from
+the prior 20:16Z issue on one exact common interval: KDEN band 3 over the
+`2026-10-31T12:00Z` through `2026-11-01T00:00Z` interval changed by
+`+1.979956°F`. This is source-content volatility only, not evidence of forecast
+skill.
+
+The updated Oct 29 receipt-timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261029T211705Z.json`
+(SHA-256 `e3dd185cf64835a0e3011ae0c91cff5b71c438d93b5ddf30a3bafec86d436f1e`)
+covers 336 station-issue rows: 152 local receipts preceded interval start, 184
+arrived during the interval, and none at or after interval end. Time from
+receipt to interval end ranges from `3.139348` to `20.465651` hours, with a
+`9.467484`-hour median. This remains one price-exposed date and a source-timing
+diagnostic only; local receipt does not prove first-public availability. No
+labels, market prices, or forecast/trading scores were read.

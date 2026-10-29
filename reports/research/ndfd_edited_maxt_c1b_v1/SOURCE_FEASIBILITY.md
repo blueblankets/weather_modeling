@@ -190,6 +190,16 @@ inspected CLI event rules; it does not bind the full measurement operator,
 units, rounding, or revision path. Boston's event-specific location code,
 each event's rule version, and the exact TWC outcome record remain open.
 
+A direct reading of the official [KSEA October 29 event page](https://kalshi.com/markets/kxhightsea/seattle-maximum-temperature-daily/kxhightsea-26oct29)
+adds event-level payout caveats: the daily high is described as the maximum at
+CLISEA according to TWC; preliminary readings may differ from final values due
+to rounding/conversion; and Kalshi may delay expiration after a material error
+in the initial non-preliminary publication while it awaits a corrected value.
+The page also says a portal `Final` status does not guarantee error-free data.
+This binds terms only for that event. It does not define the TWC maximum's
+measurement window, expose an immutable revision sequence, or establish the
+station/rule text for Boston on October 29.
+
 Kalshi's [July 22, 2026 general weather-market article](https://help.kalshi.com/en/articles/13823837-weather-markets)
 still describes daily temperature settlement using NWS Daily Climate Reports.
 That general article conflicts with the event-metadata source returned for
@@ -197,7 +207,22 @@ these current events; retain the per-event scope and do not carry the current
 TWC metadata backward to historical CLI labels or forward to other dates.
 The historical CLI audit and any TWC-based label series must remain separate
 by event identity and rule version. The metadata requests contained no
-market-pricing fields; no quotes, labels, or model forecasts were compared.
+market-pricing fields, and no quote, label, or model forecast was compared.
+However, the later rule-text web search output included live price snippets
+for October 29 daily-high pages, visible in the research session. I did not
+copy those values into project artifacts or analyze/use them; see the exposure
+note below.
+
+### Evaluation exposure note
+
+On 2026-10-29, web search results used to locate official event-rule text
+displayed live Kalshi price snippets for October 29 daily-high events, and the
+snippets were visible in the research session. I did not copy the values into
+project artifacts, compare them, or use them in a calculation; no outcome
+temperatures were accessed. Conservatively treat the entire October 29
+eight-city date as market-exposed and exclude it from any later price-based
+holdout or confirmation. This exposure does not change the source-feasibility
+verdict or authorize any model score.
 
 ### TWC station crosswalk and label endpoint feasibility
 
@@ -285,3 +310,12 @@ reparsed payloads matched their capture-time ledger payloads exactly. PID 5548
 was confirmed live at `05:21:21Z` after its `05:18:25Z` poll. This is source
 integrity evidence only; no labels, quotes, forecast scores, or edge results
 were used.
+
+After the `05:48:28Z` poll, elevated process inspection confirmed PID 5548 was
+still running. The poll returned HTTP 200, listed the same 11 product keys, and
+found no new object. A subsequent full reparse passed with 11 verified objects
+(`34,442,902` bytes), 42 ledger entries, zero missed keys, zero finalized UTC
+dates, and tail SHA-256
+`bf431d8ca95c4214260d3f8feeaf6d02da7ef0f8762cf0aa91c8747ef7b4d631`.
+All parsed payloads still match the capture-time ledger. No labels, outcome
+temperatures, or forecast scores were used.

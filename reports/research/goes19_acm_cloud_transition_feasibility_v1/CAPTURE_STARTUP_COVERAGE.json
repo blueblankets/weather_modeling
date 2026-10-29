@@ -1,0 +1,718 @@
+{
+  "all_observed_gaps_exactly_300s": true,
+  "all_station_crop_pixels_good": true,
+  "audit_created_at_utc": "2026-10-29T04:31:02.139Z",
+  "audit_type": "startup capture receipt and sample pixel quality; source-only, not a feature score",
+  "capture_manifest": {
+    "capture_end_utc": "2026-11-13T08:00:00.000Z",
+    "capture_start_utc": "2026-10-29T04:24:45.000Z",
+    "last_poll_finished_at_utc": "2026-10-29T04:30:09.144Z",
+    "max_bytes": 26000000000,
+    "object_scan_start_floor_utc": "2026-10-29T03:24:45.000Z",
+    "poll_seconds": 60,
+    "status": "running"
+  },
+  "experiment_id": "goes19-acm-cloud-transition-feasibility-v1",
+  "interpretation": "The first 12 objects were already in the recent public archive when this collector started and were retrieved during startup catch-up; their local retrieval times are the earliest proven availability to this collector. The newest object was retrieved 74.503 seconds after its scan end. Neither result establishes first global availability. The 5x5 crops are diagnostic only.",
+  "object_count": 13,
+  "objects": [
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.238Z",
+      "receipt_seconds_after_scan_end": 3365.214,
+      "retrieved_at_utc": "2026-10-29T04:24:59.814Z",
+      "s3_etag": "\"5bd0c6576c1a3d0168dc2e970adbece5\"",
+      "s3_last_modified_utc": "2026-10-29T03:29:34.000Z",
+      "scan_end_utc": "2026-10-29T03:28:54.600Z",
+      "scan_start_utc": "2026-10-29T03:26:17.200Z",
+      "sha256": "5328bd47a8471e4d2c5aad443abc122a4e0f7a396df8bfd7654d95c53e78071c",
+      "size_bytes": 5037026,
+      "source_created_utc": "2026-10-29T03:29:28.500Z",
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020326172_e20263020328546_c20263020329285.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020326172_e20263020328546_c20263020329285.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020326172_e20263020328546_c20263020329285.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.238Z",
+      "receipt_seconds_after_scan_end": 3065.932,
+      "retrieved_at_utc": "2026-10-29T04:25:00.532Z",
+      "s3_etag": "\"1e812122babf5aea54d87cad9eefc83f\"",
+      "s3_last_modified_utc": "2026-10-29T03:34:35.000Z",
+      "scan_end_utc": "2026-10-29T03:33:54.600Z",
+      "scan_start_utc": "2026-10-29T03:31:17.200Z",
+      "sha256": "3b4793d340bdafc70a153d12f919108bbe709c7106b7006c2f478bd98a7a6ded",
+      "size_bytes": 5041992,
+      "source_created_utc": "2026-10-29T03:34:29.800Z",
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020331172_e20263020333546_c20263020334298.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020331172_e20263020333546_c20263020334298.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020331172_e20263020333546_c20263020334298.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.238Z",
+      "receipt_seconds_after_scan_end": 2766.535,
+      "retrieved_at_utc": "2026-10-29T04:25:01.135Z",
+      "s3_etag": "\"152c8fea7be436f14bcf14fff39b494c\"",
+      "s3_last_modified_utc": "2026-10-29T03:39:31.000Z",
+      "scan_end_utc": "2026-10-29T03:38:54.600Z",
+      "scan_start_utc": "2026-10-29T03:36:17.200Z",
+      "sha256": "280b40b92c42d6fb00f3d5cc1434fa70d33400d07aec7613ca4633f2690a1996",
+      "size_bytes": 5039452,
+      "source_created_utc": "2026-10-29T03:39:26.200Z",
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020336172_e20263020338546_c20263020339262.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020336172_e20263020338546_c20263020339262.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020336172_e20263020338546_c20263020339262.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.238Z",
+      "receipt_seconds_after_scan_end": 2466.87,
+      "retrieved_at_utc": "2026-10-29T04:25:01.470Z",
+      "s3_etag": "\"4884f7d4ebd7ef5858cd56379d98c1e9\"",
+      "s3_last_modified_utc": "2026-10-29T03:44:37.000Z",
+      "scan_end_utc": "2026-10-29T03:43:54.600Z",
+      "scan_start_utc": "2026-10-29T03:41:17.200Z",
+      "sha256": "550ad3b85f304ddb11033d4f25ac46841114824f8cd38231430915f39263754b",
+      "size_bytes": 5042517,
+      "source_created_utc": "2026-10-29T03:44:28.600Z",
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020341172_e20263020343546_c20263020344286.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020341172_e20263020343546_c20263020344286.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020341172_e20263020343546_c20263020344286.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.238Z",
+      "receipt_seconds_after_scan_end": 2167.242,
+      "retrieved_at_utc": "2026-10-29T04:25:01.842Z",
+      "s3_etag": "\"9b3a63f50047026dd56ca49efa2ea823\"",
+      "s3_last_modified_utc": "2026-10-29T03:49:38.000Z",
+      "scan_end_utc": "2026-10-29T03:48:54.600Z",
+      "scan_start_utc": "2026-10-29T03:46:17.200Z",
+      "sha256": "78f9c15327bad426945225befee08dfb79e08b2ec317e416bda6ef07e4202c7b",
+      "size_bytes": 5048162,
+      "source_created_utc": "2026-10-29T03:49:30.400Z",
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020346172_e20263020348546_c20263020349304.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020346172_e20263020348546_c20263020349304.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020346172_e20263020348546_c20263020349304.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.238Z",
+      "receipt_seconds_after_scan_end": 1867.584,
+      "retrieved_at_utc": "2026-10-29T04:25:02.184Z",
+      "s3_etag": "\"9ed61d5de4f3e83b8d651325a811db01\"",
+      "s3_last_modified_utc": "2026-10-29T03:55:14.000Z",
+      "scan_end_utc": "2026-10-29T03:53:54.600Z",
+      "scan_start_utc": "2026-10-29T03:51:17.200Z",
+      "sha256": "52ff46998445f87087c7b6350e33852d8462ff6a3cb119534fc93cfccfb36abe",
+      "size_bytes": 5049691,
+      "source_created_utc": "2026-10-29T03:54:26.800Z",
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020351172_e20263020353546_c20263020354268.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020351172_e20263020353546_c20263020354268.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020351172_e20263020353546_c20263020354268.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.238Z",
+      "receipt_seconds_after_scan_end": 1568.009,
+      "retrieved_at_utc": "2026-10-29T04:25:02.609Z",
+      "s3_etag": "\"11bfe958acc9de454ac2a6eb2e3ba06a\"",
+      "s3_last_modified_utc": "2026-10-29T03:59:38.000Z",
+      "scan_end_utc": "2026-10-29T03:58:54.600Z",
+      "scan_start_utc": "2026-10-29T03:56:17.200Z",
+      "sha256": "b263688435fc617ea6f210fcb0e31209a1f37c10e48c329bba7c0e0fd80bc067",
+      "size_bytes": 5055692,
+      "source_created_utc": "2026-10-29T03:59:26.000Z",
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020356172_e20263020358546_c20263020359260.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020356172_e20263020358546_c20263020359260.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020356172_e20263020358546_c20263020359260.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.314Z",
+      "receipt_seconds_after_scan_end": 1268.331,
+      "retrieved_at_utc": "2026-10-29T04:25:02.931Z",
+      "s3_etag": "\"a4b4490664820087fb1083e1cd1ade21\"",
+      "s3_last_modified_utc": "2026-10-29T04:04:37.000Z",
+      "scan_end_utc": "2026-10-29T04:03:54.600Z",
+      "scan_start_utc": "2026-10-29T04:01:17.200Z",
+      "sha256": "8d3d7bd7c61531c3bfae60bd9f24c85de291f2bc6b3b44f97ed3257ffa8469b9",
+      "size_bytes": 5056793,
+      "source_created_utc": "2026-10-29T04:04:29.900Z",
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020401172_e20263020403546_c20263020404299.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020401172_e20263020403546_c20263020404299.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020401172_e20263020403546_c20263020404299.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.314Z",
+      "receipt_seconds_after_scan_end": 968.64,
+      "retrieved_at_utc": "2026-10-29T04:25:03.240Z",
+      "s3_etag": "\"3e4770193b5e9726f4879bc1b6e1e326\"",
+      "s3_last_modified_utc": "2026-10-29T04:09:36.000Z",
+      "scan_end_utc": "2026-10-29T04:08:54.600Z",
+      "scan_start_utc": "2026-10-29T04:06:17.200Z",
+      "sha256": "8a4747596ec03b316328988dfee5b6a1dd730bc0495aead54851b2c3c46cce83",
+      "size_bytes": 5044678,
+      "source_created_utc": "2026-10-29T04:09:26.600Z",
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020406172_e20263020408546_c20263020409266.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020406172_e20263020408546_c20263020409266.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020406172_e20263020408546_c20263020409266.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.314Z",
+      "receipt_seconds_after_scan_end": 668.981,
+      "retrieved_at_utc": "2026-10-29T04:25:03.581Z",
+      "s3_etag": "\"611bd048218f9fb79accc6b4a7b79c15\"",
+      "s3_last_modified_utc": "2026-10-29T04:14:48.000Z",
+      "scan_end_utc": "2026-10-29T04:13:54.600Z",
+      "scan_start_utc": "2026-10-29T04:11:17.200Z",
+      "sha256": "1038e3b1f5e8b4b04cb6d85ad497c9599b7cd2bdb71c61c220498d9a75ef90e9",
+      "size_bytes": 5047148,
+      "source_created_utc": "2026-10-29T04:14:28.500Z",
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020411172_e20263020413546_c20263020414285.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020411172_e20263020413546_c20263020414285.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020411172_e20263020413546_c20263020414285.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.314Z",
+      "receipt_seconds_after_scan_end": 369.505,
+      "retrieved_at_utc": "2026-10-29T04:25:04.105Z",
+      "s3_etag": "\"6fa302497b622f9d42e4b32f3873b3f7\"",
+      "s3_last_modified_utc": "2026-10-29T04:19:40.000Z",
+      "scan_end_utc": "2026-10-29T04:18:54.600Z",
+      "scan_start_utc": "2026-10-29T04:16:17.200Z",
+      "sha256": "675f0940cfc74cc0f469af73b16be74c0e9017f7775989400847d0d562e3e1be",
+      "size_bytes": 5052840,
+      "source_created_utc": "2026-10-29T04:19:28.600Z",
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020416172_e20263020418546_c20263020419286.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020416172_e20263020418546_c20263020419286.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020416172_e20263020418546_c20263020419286.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:24:59.314Z",
+      "receipt_seconds_after_scan_end": 70.083,
+      "retrieved_at_utc": "2026-10-29T04:25:04.683Z",
+      "s3_etag": "\"9a7abfc8411b505d5a098246fbf3ee58\"",
+      "s3_last_modified_utc": "2026-10-29T04:24:31.000Z",
+      "scan_end_utc": "2026-10-29T04:23:54.600Z",
+      "scan_start_utc": "2026-10-29T04:21:17.200Z",
+      "sha256": "1a5816506148362372c854e924e5549c4b52ab83b700f1e95c8cfbb7cc82b0d8",
+      "size_bytes": 5056237,
+      "source_created_utc": "2026-10-29T04:24:25.500Z",
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020421172_e20263020423546_c20263020424255.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020421172_e20263020423546_c20263020424255.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020421172_e20263020423546_c20263020424255.nc"
+    },
+    {
+      "first_listed_at_local_utc": "2026-10-29T04:30:08.601Z",
+      "receipt_seconds_after_scan_end": 74.503,
+      "retrieved_at_utc": "2026-10-29T04:30:09.103Z",
+      "s3_etag": "\"947f30cc0ce00de3e011998bbed04a09\"",
+      "s3_last_modified_utc": "2026-10-29T04:29:33.000Z",
+      "scan_end_utc": "2026-10-29T04:28:54.600Z",
+      "scan_start_utc": "2026-10-29T04:26:17.200Z",
+      "sha256": "c57698140b278fc1f0479e8e121dbbf4c58b505041e4e799b6b49d07387973ae",
+      "size_bytes": 5059253,
+      "source_created_utc": "2026-10-29T04:29:28.100Z",
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020426172_e20263020428546_c20263020429281.nc",
+      "source_url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020426172_e20263020428546_c20263020429281.nc",
+      "station_crop_quality": {
+        "KATL": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KAUS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KBOS": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KDEN": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KLAX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KMSY": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KPHX": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        },
+        "KSEA": {
+          "good_pixels": 25,
+          "sampled_pixels": 25
+        }
+      },
+      "stored_relative_path": "objects/ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020426172_e20263020428546_c20263020429281.nc"
+    }
+  ],
+  "raw_store_relative_path": "data/raw/goes19_acm_cloud_transition_v1",
+  "scan_start_first_utc": "2026-10-29T03:26:17.200Z",
+  "scan_start_gaps_seconds": [
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0,
+    300.0
+  ],
+  "scan_start_last_utc": "2026-10-29T04:26:17.200Z",
+  "schema_version": 1,
+  "station_crop_totals": {
+    "KATL": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    },
+    "KAUS": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    },
+    "KBOS": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    },
+    "KDEN": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    },
+    "KLAX": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    },
+    "KMSY": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    },
+    "KPHX": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    },
+    "KSEA": {
+      "good_pixels": 325,
+      "sampled_pixels": 325,
+      "scan_count": 13
+    }
+  },
+  "total_bytes": 65631481
+}

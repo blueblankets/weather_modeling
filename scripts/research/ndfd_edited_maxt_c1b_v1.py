@@ -469,10 +469,12 @@ class ProcessLock:
             if os.name == "nt":
                 process_exists = _windows_pid_exists(pid)
                 process_alive, live_token, error = _windows_process_info(pid)
-                if process_exists is None:
-                    alive = process_alive or error == 5
+                if process_exists is False:
+                    alive = False
+                elif process_exists is True:
+                    alive = True
                 else:
-                    alive = process_exists or error == 5
+                    alive = process_alive or error == 5
                 expected_token = existing.get("process_start_token")
                 if alive and expected_token and live_token and expected_token != live_token:
                     alive = False

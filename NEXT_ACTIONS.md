@@ -87,10 +87,10 @@ in research reports and the archive.
     seven inspected event rules explicitly named TWC; Boston's full rule text
     was not retrieved. Metadata-only snapshots on October 29 named TWC for all
     eight October 30 target events, including a recheck at 19:37Z; all eight
-    October 31 metadata requests returned HTTP 404 at 19:37Z. A sequential
-    metadata-only recheck at 20:03:42–20:03:45Z again returned HTTP 404 for all
-    eight exact Oct31 tickers (manifest SHA-256
-    `359f035af0f16db680b42c32662d55ae51836003cc4dc46f47bf448c599b9c2b`); this
+    October 31 metadata requests returned HTTP 404 at 19:37Z and 20:03Z. A
+    sequential metadata-only recheck at 20:19:43–20:19:47Z again returned HTTP
+    404 for all eight exact Oct31 tickers (manifest SHA-256
+    `08e917371f53d4ccd7945b5a73a9b40a7284c0b5aa29bae3ef800a46c3f4ff4a`); this
     remains point-in-time unavailability only, not a prediction of later listing.
     Kalshi's July 22, 2026 general Help article says daily
     highs/lows use the final NWS Daily Climate Report, while hourly markets use

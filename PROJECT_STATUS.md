@@ -142,8 +142,9 @@ and revision path before labels or scoring. A public event-metadata snapshot at
 October 31 metadata requests returned 404 then, so those sources remain
 unbound. Metadata alone does not bind the station point or outcome revision
 policy. Metadata-only rechecks of all eight exact October 31 tickers at
-19:37Z and 20:03:42–20:03:45Z returned HTTP 404 (latest manifest SHA-256
-`359f035af0f16db680b42c32662d55ae51836003cc4dc46f47bf448c599b9c2b`); this is
+19:37Z, 20:03:42–20:03:45Z, and 20:19:43–20:19:47Z returned HTTP 404 (latest
+manifest SHA-256
+`08e917371f53d4ccd7945b5a73a9b40a7284c0b5aa29bae3ef800a46c3f4ff4a`); this is
 point-in-time unavailability only. Task #12's rejected historical CLI audit
 remains bound only to its frozen event set.
 

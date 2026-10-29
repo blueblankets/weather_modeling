@@ -121,13 +121,17 @@ source-content observation over two locally timed revisions, not a forecast-
 accuracy result or evidence of market edge.
 
 The collector continued under the original session after this initial audit.
-Its latest verified poll at `2026-10-29T04:38:18.557Z` listed nine product
-keys and found no new object. A hash-only audit at `04:41Z` passed with 26
-ledger entries, nine verified objects totaling 28,173,862 bytes, zero missed
-keys, and no finalized UTC date. A read-only process check at `04:41Z`
-confirmed collector PID 5548 was still running. The source-only session remains
+Its `04:38:18.557Z` poll listed nine product keys and found no new object. A
+hash-only audit at `04:41Z` passed with 26 ledger entries, nine verified
+objects totaling 28,173,862 bytes, zero missed keys, and no finalized UTC date.
+At `04:53:21.203Z`, a later poll captured the new issue
+`YGUZ98_KWBN_202610290446` (HTTP 200; local successful-GET receipt
+`04:53:20.895Z`). The hash-only audit at `04:55Z` passed with 30 ledger
+entries, ten verified objects totaling 31,304,451 bytes, zero missed keys, and
+no finalized UTC date. A read-only process check at `04:55Z` confirmed
+collector PID 5548 was still running. The source-only session remains
 scheduled through `2027-01-12T08:00:00Z`; this checkpoint adds no label,
-forecast score, or market-price evidence.
+market quote, forecast score, or market-price evidence.
 
 ## Causality and target alignment
 

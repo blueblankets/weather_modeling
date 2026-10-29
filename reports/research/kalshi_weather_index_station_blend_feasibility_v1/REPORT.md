@@ -130,6 +130,34 @@ that `incomplete` means quorum failure or that `pending` means a particular QC
 state. Preserve the raw records and resolve the contract before relying on
 status-filtered features. [Get Weather Index documentation](https://docs.kalshi.com/api-reference/live-data/get-weather-index)
 
+### Longer live nighttime checkpoint (2026-10-29T05:34:18Z)
+
+The collector remained active. An independent audit of the append-only ledger,
+manifest, config, producer identities, and every referenced response body
+covered 26 cycles: 81 accepted requests and 81 verified responses, represented
+by 78 unique objects (150,626 bytes). All object hashes, sizes, ledger
+summaries, and manifest totals matched; there were no unreferenced objects or
+audit errors (`PASS`).
+
+The 26 index requests per city returned 69 Greater Boston points, 69 Puget
+Sound points, and 72 LA Coastal points, including the API's overlapping
+timestamps. Every point still had raw status `incomplete`; none had a non-null
+`v`, `contributors`, or `receipt_basis`. The `stations` field was populated
+for every point. All member codes remained `pending`; `station_id`, `source`,
+`temp_f`, and `received_at_ms` were present, while `obs_time_ms` and
+`primary_code` were absent. This extends the earlier four-cycle nighttime
+finding but does not resolve the documented status/code discrepancy or
+establish daytime usability.
+
+Across the audited member rows, the difference between source
+`received_at_ms` and local full-response receipt ranged from 15.621 to 163.381
+seconds, with city medians of 85.171–87.929 seconds. This compares two clocks
+in these responses; it is not evidence of first public availability. The
+versioned audit is
+[CAPTURE_INTEGRITY_CYCLE26_20261029T0534Z.json](CAPTURE_INTEGRITY_CYCLE26_20261029T0534Z.json),
+SHA-256 `db26f688472da06185b6814b417592af83adf2fef9ca7e8854c8ce60c40850bb`.
+Reproduce it with `python scripts/research/audit_kalshi_weather_index_station_blend_capture_v1.py data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture --config configs/kalshi_weather_index_station_blend_feasibility_v1.json --report reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_CYCLE26_20261029T0534Z.json`.
+
 In the four-cycle sample, station `received_at_ms` was present on all 110
 observed member rows, while `obs_time_ms` and `primary_code` were absent. The
 difference between member `received_at_ms` and local full-response-receipt time

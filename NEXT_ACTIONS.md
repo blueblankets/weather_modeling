@@ -58,7 +58,7 @@ in research reports and the archive.
    Preserve official source identities and gaps. Add new model families to the
    modeling table only after source and causal-availability gates pass.
    RAP Grid-130 task #22 has passed its live source and full-cycle smoke and has
-   an active 75-day source-only capture (2/1,800 cycles finalized by 2026-10-29T19:14Z). Verify actual public-feed continuity
+   an active 75-day source-only capture (2/1,800 cycles finalized by 2026-10-29T19:24Z). Verify actual public-feed continuity
    after the scheduled Nov 3 RRFS transition; keep model-value testing separate
    until the event producer and station settlement gates pass and a new
    experiment is registered.

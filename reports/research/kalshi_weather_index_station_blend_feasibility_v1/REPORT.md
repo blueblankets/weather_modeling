@@ -315,6 +315,25 @@ SHA-256 `9f50dc1cec94880f8e8885eb56cfc8f8e3fbe7a42c87d92b0f8e5536e2eef0ea`.
 This extends the earlier 20:37Z integrity and 20:39Z cadence checkpoints;
 it does not imply continuous coverage.
 
+### 21:20Z integrity and cadence checkpoint
+
+The follow-on integrity audit at 2026-10-29T21:20:34Z passed with no errors
+through cycle 264: 807 index request attempts, 793 verified responses, 785
+unique response objects (1,241,433 bytes). The cities returned 2,062 points;
+every point remained `incomplete` with no scalar value, contributors, or
+receipt basis. The capture contained 9,651 member rows, all `pending`; no
+`obs_time_ms` or `primary_code` was added. Source-receipt to local-response
+lag remained -0.289 to 163.381 seconds. See
+[CAPTURE_INTEGRITY_PROGRESS_20261029T2120Z.json](CAPTURE_INTEGRITY_PROGRESS_20261029T2120Z.json),
+SHA-256 `5fb0a345714f5b5fdbc7f4f5fde9dcdc886293e88ff68e00233aabe5f1e12085`.
+
+A ledger snapshot matched cycle 264 and found nine start-time gaps over 90
+seconds (largest 19,218 seconds, 5 h 20 m 18 s). It records a 458-second gap
+from cycle 259 to 260 (21:08:10.983Z to 21:15:48.586Z), in addition to the
+previously reported 586-second gap. The cause is unknown. See
+[CAPTURE_CADENCE_AUDIT_20261029T2120Z.json](CAPTURE_CADENCE_AUDIT_20261029T2120Z.json),
+SHA-256 `176ef48483680087d91d3152b72cebda6e8376a29c26c14e4e958d5d8d495e48`.
+This checkpoint does not imply continuous coverage.
 ### AWC cross-source evidence gate
 
 A row-level Weather Index/AWC comparison remains **deferred**. The active task
@@ -341,13 +360,13 @@ SHA-256 `320c3422e6c27c4a41954481e89bf8d50f8ec84ce009f89fe9e778201dcab057`.
 Public access, calibration retrieval, raw identity capture, restart behavior,
 and the resumed integrity audit passed. Constituent coverage suggests a
 plausible mechanism for additional spatial information, particularly in Boston
-and Seattle. Across the captured day and night samples through cycle 256, no city index scalar is populated. Every returned point remains incomplete; member codes remain pending and member observation time is absent.
+and Seattle. Across the captured day and night samples through cycle 264, no city index scalar is populated. Every returned point remains incomplete; member codes remain pending and member observation time is absent.
 The discrepancy between endpoint documentation, returned point/status
 behavior, and the three filed status vocabularies adds a source-contract issue.
 Source usability is therefore **inconclusive**; no model ablation is
 authorized by this result.
 
-Keep the bounded prospective capture running, but treat the eight observed
+Keep the bounded prospective capture running, but treat the nine observed
 start-time gaps as uncovered intervals; the integrity pass does not recover
 missing prospective receipts. Continue checking whether accepted city-index
 values and statuses appear across additional daytime windows.

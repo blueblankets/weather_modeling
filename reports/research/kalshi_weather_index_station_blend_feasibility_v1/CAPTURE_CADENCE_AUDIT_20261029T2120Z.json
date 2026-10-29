@@ -1,0 +1,86 @@
+{
+  "artifact_id": "kalshi_weather_index_capture_cadence_audit_v1",
+  "experiment_id": "kalshi_weather_index_station_blend_feasibility_v1",
+  "captured_at_utc": "2026-10-29T21:20:49Z",
+  "captured_through_cycle": 264,
+  "first_cycle": 1,
+  "first_cycle_start_utc": "2026-10-29T05:03:14.01Z",
+  "last_cycle_start_utc": "2026-10-29T21:19:48.588Z",
+  "last_cycle_finished_at_utc": "2026-10-29T21:19:48.924Z",
+  "cycle_summary_count": 264,
+  "configured_poll_interval_seconds": 60,
+  "gap_threshold_seconds": 90,
+  "gaps_over_threshold": [
+    {
+      "previous_cycle": 2,
+      "next_cycle": 3,
+      "gap_seconds": 344.0,
+      "previous_start_utc": "2026-10-29T05:03:17.903Z",
+      "next_start_utc": "2026-10-29T05:09:01.278Z"
+    },
+    {
+      "previous_cycle": 3,
+      "next_cycle": 4,
+      "gap_seconds": 175.0,
+      "previous_start_utc": "2026-10-29T05:09:01.278Z",
+      "next_start_utc": "2026-10-29T05:11:56.381Z"
+    },
+    {
+      "previous_cycle": 100,
+      "next_cycle": 101,
+      "gap_seconds": 19218.0,
+      "previous_start_utc": "2026-10-29T06:47:56.44Z",
+      "next_start_utc": "2026-10-29T12:08:14.798Z"
+    },
+    {
+      "previous_cycle": 101,
+      "next_cycle": 102,
+      "gap_seconds": 8658.0,
+      "previous_start_utc": "2026-10-29T12:08:14.798Z",
+      "next_start_utc": "2026-10-29T14:32:32.99Z"
+    },
+    {
+      "previous_cycle": 112,
+      "next_cycle": 113,
+      "gap_seconds": 7576.0,
+      "previous_start_utc": "2026-10-29T14:42:32.998Z",
+      "next_start_utc": "2026-10-29T16:48:48.793Z"
+    },
+    {
+      "previous_cycle": 136,
+      "next_cycle": 137,
+      "gap_seconds": 779.0,
+      "previous_start_utc": "2026-10-29T17:11:48.805Z",
+      "next_start_utc": "2026-10-29T17:24:47.636Z"
+    },
+    {
+      "previous_cycle": 146,
+      "next_cycle": 147,
+      "gap_seconds": 5617.0,
+      "previous_start_utc": "2026-10-29T17:33:47.64Z",
+      "next_start_utc": "2026-10-29T19:07:24.029Z"
+    },
+    {
+      "previous_cycle": 252,
+      "next_cycle": 253,
+      "gap_seconds": 586.0,
+      "previous_start_utc": "2026-10-29T20:52:24.103Z",
+      "next_start_utc": "2026-10-29T21:02:10.971Z"
+    },
+    {
+      "previous_cycle": 259,
+      "next_cycle": 260,
+      "gap_seconds": 458.0,
+      "previous_start_utc": "2026-10-29T21:08:10.983Z",
+      "next_start_utc": "2026-10-29T21:15:48.586Z"
+    }
+  ],
+  "gap_count": 9,
+  "largest_gap_seconds": 19218.0,
+  "event_ledger_snapshot": {
+    "relative_path": "data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture/events.jsonl",
+    "bytes": 2511104,
+    "sha256": "cf381fb3552113d9cbbc28d5750c9cbf56b6e9a2c8446be095e6d6fa581118ee"
+  },
+  "interpretation": "Cycle IDs are contiguous, but start-time gaps exceed the configured cadence. Gap causes are not established; manifest running status does not prove continuous capture."
+}

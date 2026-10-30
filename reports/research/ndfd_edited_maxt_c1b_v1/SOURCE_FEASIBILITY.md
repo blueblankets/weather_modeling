@@ -1003,6 +1003,66 @@ identity, integrity, and timing results only; they do not establish first-public
 availability or forecast skill. No labels, prices, payouts, outcomes, or model
 scores were accessed.
 
+#### Same-object integrity refresh — 2026-10-30 14:28Z
+
+The ledger poll at `2026-10-30T14:26:11.173Z` (sequence 197) returned HTTP
+200 with 29 product keys and no new object. A hash-only audit at `14:27:52Z`
+verified the unchanged 72-object set: 224,607,643 bytes on the 198-entry ledger,
+tail `8b9128ace23b72b45816c9d48d73615fe92d882665af37e9a150d0ee1c1bae1e`.
+Capture audit
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T142752Z.json`
+(SHA-256 `343764d8a35c4b5a274776a74bd86ad33adfd9890f9ab8ee027675d22060ed5b`)
+records five explicit Oct 29 missed-as-of keys. Cycle-clock audit
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T142752Z.json`
+has SHA-256 `a9e623dc6752a04b1a667944562876704be56d12a0900cdafd06e19691f4ebd9`;
+receipt-timing audit
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T142752Z.json`
+has SHA-256 `85474a5c398bd0bf575d8e6ecf100d0fdb6b9c0ff440e0976f85b0df18112bcb`.
+The 14:21 alignment remains bound to the unchanged raw-object set. This is
+integrity/timing evidence only; no labels or market data were accessed.
+
+#### Browser metadata follow-up — 2026-10-30 14:31Z
+
+The scripted metadata retry at `14:27:03.674Z`–`14:27:05.474Z` again failed
+local DNS resolution for all eight exact Oct 31 tickers; manifest
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261030T142703Z.json`
+has SHA-256 `2d78976850a8cdf2a501ff06c805bde3d9ffe9dc1be7585b08a02c6079bff4bc`.
+A separate browser route then rendered the JSON response from the official
+metadata endpoint for all eight tickers. Each showed competition `High
+Temperature` and settlement source `The Weather Company` at
+`https://weather.com/kalshi`. The official API documentation says this endpoint
+returns only event metadata and defines `settlement_sources` as a response
+field ([Get Event Metadata](https://docs.kalshi.com/api-reference/events/get-event-metadata)).
+
+The browser observation summary is
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_browser_observation_asof_20261030T1431Z.json`
+(SHA-256 `a5e5cc49ab871eae92b5561efef87e7db9bae975c0294f3dd49a8c85210a37a1`). The browser did not expose per-request HTTP status
+or exact request times, and no raw response bodies or body hashes were saved;
+the time window in the artifact is an enclosing observation window. This
+confirms current metadata discovery only. It does not bind each exact event rule,
+final TWC record/revision, or exchange adjudication. No prices, payouts, or
+outcome endpoints were opened or requested.
+
+#### Same-object integrity refresh — 2026-10-30 14:33Z
+
+The ledger poll at `2026-10-30T14:26:11.173Z` (sequence 197) returned HTTP
+200 with 29 product keys and no new object. The next poll at
+`2026-10-30T14:31:11.936Z` (sequence 198) also returned HTTP 200 with 29 keys
+and no new object. Hash-only audit at `14:33:08Z` verified the unchanged
+72-object set: 224,607,643 bytes on the 199-entry ledger, tail
+`6fd87a4013908a8ff8573a562d21564b3759993a3ca94f9ff2ac0c7ec9d811e3`. Capture
+audit `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T143308Z.json`
+(SHA-256 `303bc49bbec66d81e1459dfbd4f3aef6feaa7884bc6e323f34a6adb4ae2d956b`)
+records five explicit Oct 29 missed-as-of keys. Cycle-clock audit
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T143308Z.json`
+has SHA-256 `fc956bf6c25bc7796d04d5acce8ca2269c8f61488477f784bc0acc63cf58925a`;
+receipt-timing audit
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T143308Z.json`
+has SHA-256 `92187a35a8218e82350360ebe92c8499a632361c134215486cfcbffe64885925`.
+The full parser audit remains valid for the unchanged object set, and the
+14:21 alignment remains bound to those 72 objects. These are integrity and
+timing results only; no score or market data was read.
+
 ### Prospective capture refresh — 2026-10-30 05:14Z
 
 Poll 174 completed at `2026-10-30T05:11:20.144Z` (HTTP 200, eleven product

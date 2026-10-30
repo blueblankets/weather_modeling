@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "artifact_created_utc": "2026-10-30T14:31:01Z",
+  "observation_window_utc": {
+    "earliest_enclosing_clock_check": "2026-10-30T14:27:52Z",
+    "latest_enclosing_clock_check": "2026-10-30T14:30:10Z",
+    "per_request_times_exposed": false
+  },
+  "event_date": "2026-10-31",
+  "endpoint_template": "https://external-api.kalshi.com/trade-api/v2/events/{event_ticker}/metadata",
+  "retrieval_method": "Opened each exact public event-metadata endpoint in a hidden in-app browser tab and read its rendered JSON accessibility text.",
+  "records": [
+    {
+      "station": "KATL",
+      "event_ticker": "KXHIGHTATL-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTATL-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    },
+    {
+      "station": "KAUS",
+      "event_ticker": "KXHIGHAUS-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHAUS-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    },
+    {
+      "station": "KBOS",
+      "event_ticker": "KXHIGHTBOS-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTBOS-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    },
+    {
+      "station": "KDEN",
+      "event_ticker": "KXHIGHDEN-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHDEN-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    },
+    {
+      "station": "KLAX",
+      "event_ticker": "KXHIGHLAX-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHLAX-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    },
+    {
+      "station": "KMSY",
+      "event_ticker": "KXHIGHTNOLA-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTNOLA-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    },
+    {
+      "station": "KPHX",
+      "event_ticker": "KXHIGHTPHX-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTPHX-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    },
+    {
+      "station": "KSEA",
+      "event_ticker": "KXHIGHTSEA-26OCT31",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTSEA-26OCT31/metadata",
+      "browser_rendered_json": true,
+      "competition": "High Temperature",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "http_status_captured": null,
+      "raw_response_body_saved": false,
+      "raw_response_sha256": null
+    }
+  ],
+  "summary": {
+    "events_observed": 8,
+    "events_with_weather_company_settlement_source": 8,
+    "prices_requested": false,
+    "payouts_requested": false,
+    "outcome_values_requested": false,
+    "market_detail_values_stored": false
+  },
+  "limitations": [
+    "This is a browser-observation summary, not a saved or hashed raw HTTP body.",
+    "The browser did not expose per-request HTTP status or exact request times.",
+    "The metadata does not contain the complete event rule text, source record version, or exchange adjudication.",
+    "Use only as point-in-time discovery; do not use as the final immutable contract-binding artifact."
+  ],
+  "official_api_documentation_url": "https://docs.kalshi.com/api-reference/events/get-event-metadata"
+}

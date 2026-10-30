@@ -170,6 +170,20 @@ score yet.
     The 1,728-row alignment has 41/1,488 comparable values changed across nine
     of 71 transitions; Oct 30 timing is 488/576 before interval start, 88 during,
     none after. Five Oct 29 gaps remain. Source-only; no model or market scores.
+    The `14:26:11.173Z` ledger poll (sequence 197) returned HTTP 200 with
+    29 product keys and no new object. Hash-only audit at `14:27:52Z` verified
+    the unchanged 72-object set / 224,607,643 bytes on 198 ledger entries; its
+    exact tail and artifact are recorded in SOURCE_FEASIBILITY.md. A browser
+    observation then showed The Weather Company as the settlement source for
+    all eight Oct 31 event metadata pages; raw bodies/statuses and full rule
+    snapshots remain uncaptured. The metadata-only script itself again failed
+    local DNS. No prices, payouts, outcomes, or model scores were accessed.
+    The next poll at `14:31:11.936Z` (ledger sequence 198) returned HTTP 200
+    with the same 29 keys and no new object. A 14:33 hash-only audit verified
+    all 72 objects / 224,607,643 bytes on the 199-entry ledger; tail
+    `6fd87a4013908a8ff8573a562d21564b3759993a3ca94f9ff2ac0c7ec9d811e3` and
+    audit hashes are in SOURCE_FEASIBILITY.md. The existing full parser audit
+    remains applicable because no raw object changed.
     Snapshot `interval_alignment_asof_20261030T045300Z.jsonl` (SHA-256
     `b368a8704dbd000c0b6d2ac7a55b0d921c132ac79b43bdf9d0c7c69870cb4a0a`)
     maps 1,272 rows across Oct 29–Nov 1 (344/424/424/80); all are unambiguous,

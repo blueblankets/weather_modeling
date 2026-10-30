@@ -286,6 +286,21 @@ score yet.
     `fa2a904f9c7ffc712371db4d1d13f76f24e79abb292ed40a53c40ac7b60626cf`.
     Source-only; no labels, market data, or scores.
 
+    Follow-up at 15:16Z: poll 208 completed at 15:16:20.150Z with 30
+    product keys and no new object. Hash-only audit completed at 15:16:36.471Z
+    and passed for 73 objects / 227,721,744 bytes on the 209-entry ledger
+    (tail `794bf42eb3d6392dc5cdedcc6c0f58a80535c7cbebc1f16acb53c3ee3acfabb9`;
+    ledger SHA-256
+    `3afd672a155723cfd47372f20640161bccacf90880149e5dbc1d1527d6d05eef`).
+    Five Oct 29 missed-as-of keys remain explicit. The collector continued to
+    append while holding its lock; local process inspection still cannot
+    expose PID 5548. Preserve the existing session and do not start a second
+    collector. Audit artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T1516Z.json`
+    has SHA-256
+    `6c7aac2e86c83721aafb4fd1a11d0d037af33bb3a01f59a51cfad3f1c3d4ae76`.
+    No score or market data.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

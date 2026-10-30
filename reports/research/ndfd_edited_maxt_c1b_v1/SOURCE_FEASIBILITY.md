@@ -1271,3 +1271,23 @@ existing session and do not launch a second collector. This is source-integrity
 and availability evidence only. No labels, market quotes, results, payouts, or
 model scores were accessed; exact event settlement source/version binding
 remains incomplete and the score gate stays closed.
+
+### Poll and audit refresh — 2026-10-30 15:16Z
+
+Poll 208 completed at 15:16:20.150Z with 30 product keys and no new object.
+The hash-only audit completed at 15:16:36.471Z and passed for the unchanged 73
+objects / 227,721,744 bytes on the 209-entry ledger. The ledger tail is
+`794bf42eb3d6392dc5cdedcc6c0f58a80535c7cbebc1f16acb53c3ee3acfabb9`; its
+SHA-256 is
+`3afd672a155723cfd47372f20640161bccacf90880149e5dbc1d1527d6d05eef`. One
+UTC date is finalized; five Oct 29 missed-as-of keys remain explicit. The
+audit artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T1516Z.json`
+(SHA-256
+`6c7aac2e86c83721aafb4fd1a11d0d037af33bb3a01f59a51cfad3f1c3d4ae76`).
+
+The ledger continued to advance while the collector lock stayed held, which
+confirms that the existing session is still polling even though local process
+inspection cannot expose PID 5548. Do not start a second collector. This
+checkpoint is source-integrity evidence only; settlement-source/version
+binding remains incomplete, and no model or market score was computed.

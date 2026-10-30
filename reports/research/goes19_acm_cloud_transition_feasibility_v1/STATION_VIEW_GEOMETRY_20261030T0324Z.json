@@ -1,0 +1,420 @@
+{
+  "audit_type": "station-window-view-geometry",
+  "audited_at_utc": "2026-10-30T03:26:31.187+00:00",
+  "experiment_id": "goes19-acm-cloud-transition-feasibility-v1",
+  "ignored_unterminated_ledger_tail": false,
+  "interpretation_limit": "Geometry/flag feasibility only. DQF=0 does not override a window outside the product quantitative local-zenith-angle bound and does not establish cloud-classification accuracy or predictive value.",
+  "method": "Geostationary fixed-grid pixel centers are inverse-projected to geodetic latitude/longitude; local view zenith is computed from the nominal satellite position and ellipsoid. DQF/class/nonfill validity is reported separately from the product quantitative-LZA bound.",
+  "product_lza_bounds_deg": {
+    "quantitative_good_quality_max": 70.0,
+    "retrieval_good_or_degraded_max": 90.0
+  },
+  "projection": {
+    "grid_mapping_name": "geostationary",
+    "longitude_of_projection_origin_deg": -75.0,
+    "perspective_point_height_m": 35786023.0,
+    "semi_major_axis_m": 6378137.0,
+    "semi_minor_axis_m": 6356752.31414
+  },
+  "schema_version": 1,
+  "source_file_relative_path": "objects/ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G19_s20263030306173_e20263030308547_c20263030309295.nc",
+  "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G19_s20263030306173_e20263030308547_c20263030309295.nc",
+  "source_ledger_status": "accepted",
+  "source_local_get_receipt_utc": "2026-10-30T03:10:03.008Z",
+  "source_scan_end_utc": "2026-10-30T03:08:54.700Z",
+  "source_scan_start_utc": "2026-10-30T03:06:17.300Z",
+  "source_sha256": "93c70ffc1ab382ed137e628096f5b67435421d0a78719439359d1aac612d1939",
+  "source_size_bytes": 4820175,
+  "station_geometry_sha256": "a60d880fb9db40601e682d338dda20a8307c88c236334accb5178842857160f0",
+  "stations": {
+    "KATL": {
+      "latitude": 33.6407,
+      "longitude": -84.4277,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 121,
+          "pixels_at_or_below_quantitative_lza_limit": 121,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 40.38583,
+          "view_zenith_angle_deg": {
+            "maximum": 40.56519,
+            "median": 40.39692,
+            "minimum": 40.22928
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 441,
+          "pixels_at_or_below_quantitative_lza_limit": 441,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 40.38583,
+          "view_zenith_angle_deg": {
+            "maximum": 40.73407,
+            "median": 40.39692,
+            "minimum": 40.06226
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 25,
+          "pixels_at_or_below_quantitative_lza_limit": 25,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 40.38583,
+          "view_zenith_angle_deg": {
+            "maximum": 40.46416,
+            "median": 40.39692,
+            "minimum": 40.3298
+          }
+        }
+      }
+    },
+    "KAUS": {
+      "latitude": 30.1831,
+      "longitude": -97.68063,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 121,
+          "pixels_at_or_below_quantitative_lza_limit": 121,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 43.0033,
+          "view_zenith_angle_deg": {
+            "maximum": 43.20447,
+            "median": 43.00418,
+            "minimum": 42.80456
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 441,
+          "pixels_at_or_below_quantitative_lza_limit": 441,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 43.0033,
+          "view_zenith_angle_deg": {
+            "maximum": 43.40543,
+            "median": 43.00418,
+            "minimum": 42.6056
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 25,
+          "pixels_at_or_below_quantitative_lza_limit": 25,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 43.0033,
+          "view_zenith_angle_deg": {
+            "maximum": 43.08421,
+            "median": 43.00418,
+            "minimum": 42.92425
+          }
+        }
+      }
+    },
+    "KBOS": {
+      "latitude": 42.3656,
+      "longitude": -71.0096,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 121,
+          "pixels_at_or_below_quantitative_lza_limit": 121,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 49.04899,
+          "view_zenith_angle_deg": {
+            "maximum": 49.21687,
+            "median": 49.04372,
+            "minimum": 48.87149
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 441,
+          "pixels_at_or_below_quantitative_lza_limit": 441,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 49.04899,
+          "view_zenith_angle_deg": {
+            "maximum": 49.39095,
+            "median": 49.04372,
+            "minimum": 48.70017
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 25,
+          "pixels_at_or_below_quantitative_lza_limit": 25,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 49.04899,
+          "view_zenith_angle_deg": {
+            "maximum": 49.11287,
+            "median": 49.04372,
+            "minimum": 48.97472
+          }
+        }
+      }
+    },
+    "KDEN": {
+      "latitude": 39.8561,
+      "longitude": -104.6737,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 121,
+          "pixels_at_or_below_quantitative_lza_limit": 121,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 55.28594,
+          "view_zenith_angle_deg": {
+            "maximum": 55.55238,
+            "median": 55.29871,
+            "minimum": 55.04669
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 441,
+          "pixels_at_or_below_quantitative_lza_limit": 441,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 55.28594,
+          "view_zenith_angle_deg": {
+            "maximum": 55.80771,
+            "median": 55.29871,
+            "minimum": 54.79628
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 25,
+          "pixels_at_or_below_quantitative_lza_limit": 25,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 55.28594,
+          "view_zenith_angle_deg": {
+            "maximum": 55.39998,
+            "median": 55.29871,
+            "minimum": 55.19771
+          }
+        }
+      }
+    },
+    "KLAX": {
+      "latitude": 33.9425,
+      "longitude": -118.4081,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 121,
+          "pixels_at_or_below_quantitative_lza_limit": 121,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 60.48731,
+          "view_zenith_angle_deg": {
+            "maximum": 60.79483,
+            "median": 60.49223,
+            "minimum": 60.1924
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 441,
+          "pixels_at_or_below_quantitative_lza_limit": 441,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 60.48731,
+          "view_zenith_angle_deg": {
+            "maximum": 61.10029,
+            "median": 60.49223,
+            "minimum": 59.89526
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 25,
+          "pixels_at_or_below_quantitative_lza_limit": 25,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 60.48731,
+          "view_zenith_angle_deg": {
+            "maximum": 60.61293,
+            "median": 60.49223,
+            "minimum": 60.37197
+          }
+        }
+      }
+    },
+    "KMSY": {
+      "latitude": 29.99739,
+      "longitude": -90.27773,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 121,
+          "pixels_at_or_below_quantitative_lza_limit": 121,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 38.74925,
+          "view_zenith_angle_deg": {
+            "maximum": 38.93818,
+            "median": 38.75834,
+            "minimum": 38.57905
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 441,
+          "pixels_at_or_below_quantitative_lza_limit": 441,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 38.74925,
+          "view_zenith_angle_deg": {
+            "maximum": 39.11856,
+            "median": 38.75834,
+            "minimum": 38.40028
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 25,
+          "pixels_at_or_below_quantitative_lza_limit": 25,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 38.74925,
+          "view_zenith_angle_deg": {
+            "maximum": 38.83021,
+            "median": 38.75834,
+            "minimum": 38.68656
+          }
+        }
+      }
+    },
+    "KPHX": {
+      "latitude": 33.4342,
+      "longitude": -112.0116,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 121,
+          "pixels_at_or_below_quantitative_lza_limit": 121,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 55.34365,
+          "view_zenith_angle_deg": {
+            "maximum": 55.60064,
+            "median": 55.33882,
+            "minimum": 55.07869
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 441,
+          "pixels_at_or_below_quantitative_lza_limit": 441,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 55.34365,
+          "view_zenith_angle_deg": {
+            "maximum": 55.8642,
+            "median": 55.33882,
+            "minimum": 54.82023
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 0,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 25,
+          "pixels_at_or_below_quantitative_lza_limit": 25,
+          "quantitative_lza_coverage_fraction": 1.0,
+          "station_coordinate_view_zenith_angle_deg": 55.34365,
+          "view_zenith_angle_deg": {
+            "maximum": 55.44334,
+            "median": 55.33882,
+            "minimum": 55.23456
+          }
+        }
+      }
+    },
+    "KSEA": {
+      "latitude": 47.4502,
+      "longitude": -122.3088,
+      "window_diagnostics": {
+        "11": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 121,
+          "dqf0_valid_class_nonfill_pixels": 121,
+          "expected_pixels": 121,
+          "joint_good_and_quantitative_pixels": 0,
+          "pixels_at_or_below_quantitative_lza_limit": 0,
+          "quantitative_lza_coverage_fraction": 0.0,
+          "station_coordinate_view_zenith_angle_deg": 70.90661,
+          "view_zenith_angle_deg": {
+            "maximum": 71.38332,
+            "median": 70.93384,
+            "minimum": 70.49434
+          }
+        },
+        "21": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 441,
+          "dqf0_valid_class_nonfill_pixels": 441,
+          "expected_pixels": 441,
+          "joint_good_and_quantitative_pixels": 0,
+          "pixels_at_or_below_quantitative_lza_limit": 0,
+          "quantitative_lza_coverage_fraction": 0.0,
+          "station_coordinate_view_zenith_angle_deg": 70.90661,
+          "view_zenith_angle_deg": {
+            "maximum": 71.84352,
+            "median": 70.93393,
+            "minimum": 70.06416
+          }
+        },
+        "5": {
+          "dqf0_valid_but_above_quantitative_lza_pixels": 25,
+          "dqf0_valid_class_nonfill_pixels": 25,
+          "expected_pixels": 25,
+          "joint_good_and_quantitative_pixels": 0,
+          "pixels_at_or_below_quantitative_lza_limit": 0,
+          "quantitative_lza_coverage_fraction": 0.0,
+          "station_coordinate_view_zenith_angle_deg": 70.90661,
+          "view_zenith_angle_deg": {
+            "maximum": 71.1124,
+            "median": 70.93384,
+            "minimum": 70.75689
+          }
+        }
+      }
+    }
+  },
+  "window_sizes_pixels": [
+    5,
+    11,
+    21
+  ]
+}

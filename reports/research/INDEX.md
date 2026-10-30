@@ -22,6 +22,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
+| airport_taf_causal_source_feasibility_v1/ | one archived KSEA sample; source-only eight-station TAF screen | No-go for a general TAF feature/collector: no standard forecast temperature, broad wind/cloud overlap, first-availability and archive gates unresolved | branch codex/airport-taf-causal-feasibility-v1; board task #27 |
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

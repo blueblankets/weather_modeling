@@ -75,6 +75,7 @@ class FakeResponse:
         self.status_code = status_code
         self.content = json.dumps(payload, separators=(",", ":")).encode()
         self.text = self.content.decode()
+        self.headers: dict[str, str] = {}
 
 
 class FakeSession:
@@ -133,10 +134,42 @@ def test_request_retry_does_not_reuse_previous_http_status(monkeypatch: pytest.M
             session=FailingSession(), output_dir=tmp_path, receipt_path=receipt_path,
             pass_id=1, kind="markets", batch_index=1, requested=[TICKERS[0]],
             plan={"market_to_event": {TICKERS[0]: EVENT}}, interval=1.0, retry_limit=2,
+            last_request_started=[None],
         )
     failures = audit.read_jsonl(receipt_path)
     assert [row["http_status"] for row in failures] == [503, None]
     assert [row["status"] for row in failures] == ["retryable_failure"] * 2
+
+
+def test_successful_requests_are_paced_at_the_configured_interval(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+):
+    clock = [0.0]
+    starts: list[float] = []
+
+    def fake_sleep(seconds: float) -> None:
+        clock[0] += seconds
+
+    class TimedSession:
+        def get(self, url: str, timeout=None):
+            starts.append(clock[0])
+            clock[0] += 0.05
+            ticker = TICKERS[len(starts) - 1]
+            record = {"ticker": ticker, "event_ticker": EVENT}
+            return FakeResponse(url, {"markets": [record]})
+
+    monkeypatch.setattr(audit.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(audit.time, "sleep", fake_sleep)
+    last_request_started: list[float | None] = [None]
+    receipt_path = tmp_path / "request_receipts.jsonl"
+    for index, ticker in enumerate(TICKERS[:2], start=1):
+        audit.request_batch(
+            session=TimedSession(), output_dir=tmp_path, receipt_path=receipt_path,
+            pass_id=1, kind="markets", batch_index=index, requested=[ticker],
+            plan={"market_to_event": {ticker: EVENT}}, interval=1.0, retry_limit=1,
+            last_request_started=last_request_started,
+        )
+    assert starts == pytest.approx([0.0, 1.0])
 
 
 def test_collect_verifies_realistic_response_and_resumes_from_receipts(

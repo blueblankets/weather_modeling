@@ -386,12 +386,19 @@ def request_batch(
     *, session: requests.Session, output_dir: Path, receipt_path: Path,
     pass_id: int, kind: str, batch_index: int, requested: list[str],
     plan: dict[str, Any], interval: float, retry_limit: int,
+    last_request_started: list[float | None],
 ) -> dict[str, Any]:
     endpoint = "/historical/markets" if kind == "markets" else "/events"
     params = {"tickers": ",".join(requested)}
     url = f"{BASE_URL}{endpoint}?{urlencode(params)}"
     for attempt in range(1, retry_limit + 1):
+        previous_start = last_request_started[0]
+        if previous_start is not None:
+            wait = interval - (time.monotonic() - previous_start)
+            if wait > 0:
+                time.sleep(wait)
         started = time.monotonic()
+        last_request_started[0] = started
         started_utc = utc_now()
         response = None
         try:
@@ -463,6 +470,14 @@ def request_batch(
         if not retryable or attempt == retry_limit:
             raise CaptureError(f"{kind} batch {batch_index} failed: {error}")
         delay = min(30.0, 2.0 ** (attempt - 1))
+        retry_after = None
+        if response is not None:
+            try:
+                retry_after = float(response.headers.get("Retry-After", ""))
+            except (AttributeError, TypeError, ValueError):
+                retry_after = None
+        if retry_after is not None and retry_after > 0:
+            delay = max(delay, retry_after)
         elapsed = time.monotonic() - started
         time.sleep(max(delay, interval - elapsed))
     raise AssertionError("retry loop fell through")
@@ -501,6 +516,7 @@ def collect(
         event_batches = batches(sorted(plan["events"]), batch_size)
         with requests.Session() as session:
             session.headers.update({"Accept": "application/json"})
+            last_request_started: list[float | None] = [None]
             for pass_id in (1, 2):
                 for kind, planned in (("events", event_batches), ("markets", market_batches)):
                     for batch_index, requested in enumerate(planned, start=1):
@@ -519,6 +535,7 @@ def collect(
                             plan=plan,
                             interval=request_interval_seconds,
                             retry_limit=retry_limit,
+                            last_request_started=last_request_started,
                         )
         audit = build_audit(output_dir, plan, config, batch_size)
         audit_bytes = canonical_json_bytes(audit) + b"\n"

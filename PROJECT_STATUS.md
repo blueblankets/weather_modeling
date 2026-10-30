@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; collector polled through 14:31Z** — polls at 14:26:11Z and 14:31:11Z each returned HTTP 200 with 29 product keys and no new object. Latest hash-only audit verified the unchanged 72 objects / 224,607,643 bytes on the 199-entry ledger. Browser-rendered metadata showed The Weather Company as source for all eight Oct 31 tickers; the raw bodies, exact event rules, final source records, and exchange adjudication remain unbound. Source-only; no labels, prices, payouts, outcomes, or scores. Five Oct 29 gaps remain. See `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md`. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; collector polled through 14:36Z** — poll 199 returned HTTP 200 with 29 product keys and no new object. Hash-only audit at 14:39Z verified the unchanged 72 objects / 224,607,643 bytes on the 200-entry ledger. Browser-rendered metadata showed The Weather Company as source for all eight Oct 31 tickers; exact event rules, final source records, and exchange adjudication remain unbound. Researcher 3 found no documented rules-only API route, so the score gate remains closed. Source-only; no labels, prices, payouts, outcomes, or scores. Five Oct 29 gaps remain. See `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md`. |
 | Model experiment selection | C1 comparator and active causal-source work | **NOT SELECTED** — the audited adaptive discrete head V1 is rejected; keep C1 frozen and choose a materially different candidate after active source evidence is ready. See `NEXT_ACTIONS.md`. |
 
 ## Completed isolated work awaiting audit or integration
@@ -154,10 +154,13 @@ summary windows (07:00–19:00 local forecast highs, midnight-to-midnight
 calendar-day forecast highs, and 07:00–07:00 local historical summaries). It
 does not document the event-specific `weather.com/kalshi` settlement record;
 none of those API products is a substitute label for these contracts. The
-Weather Company portal generally describes its values as airport METAR
-observations relayed through TWC, but that does not bind a contract's exact
-airport, daily operator, quality controls, or revision record. Those event-
-specific items remain open.
+official [TWC/Kalshi portal](https://weather.com/kalshi) has separate Hourly
+Temps and Daily Climate tabs. Its current Hourly Temperatures description
+identifies airport METAR observations relayed through TWC and describes
+provisional, revised, and no-report states. Do not generalize that hourly-tab
+description to the Daily Climate tab or a contract's settlement record. The
+exact airport, daily operator, quality controls, and revision record remain
+open.
 
 The NDFD capture audit was strengthened on its active branch after review found
 that the previous full-reparse path checked grid identity but not the complete

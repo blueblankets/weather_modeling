@@ -1104,3 +1104,31 @@ receipt-timing artifact is
 are source identity, content, and timing results only; they establish neither
 first-public availability nor forecast skill. No labels, prices, payouts,
 outcomes, or model scores were accessed.
+
+### Same-object integrity refresh - 2026-10-30 14:39Z
+
+The next poll completed at `2026-10-30T14:36:12.646Z` (HTTP 200, 29 product
+keys, no new object; ledger sequence 199). A hash-only timing audit at
+`14:39:07Z` verified 72 objects / 224,607,643 bytes on the 200-entry ledger,
+tail `fcda61fb0553438879dd9a21876e5dc10c770a12c3f9b87a0624e60c49ec60`.
+Five Oct 29 missed-as-of keys remain explicit. The full parser audit remains
+applicable because the raw-object set did not change. The audit also verified
+that alignment
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T142135Z.jsonl`
+(SHA-256 `2d5ae286b6a2cc105a5a8edc585fa841fcd1eda06a112c3be35bb1e1a4391e76`)
+contains the same object identities. Its Oct 30 timing summary remains 576
+rows: 488 receipts before interval start, 88 during, and none at or after the
+end; median receipt-to-end is 28.814 hours. Artifacts:
+
+- `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T143907Z.json`
+  (SHA-256 `ac81e06f4f4a36b46683eaa1307ebda9122c851f9487c835c2d9dd37157d4f8b`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T143907Z.json`
+  (SHA-256 `47b7510d7f159b6f80016cf607579bf734a2afe757797e1902aa35fd6d657a53`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T143907Z.json`
+  (SHA-256 `204a250e887bde7b7aea55bf8b9874d0bc1e922e4ac4144ca8d0f0a4e8203f22`)
+
+Researcher 3's board reply (#568) reports no documented public rules-only API
+route: the metadata endpoint does not expose exact rules, while the event
+endpoint includes both rules and market quote/result fields. Exact rule capture
+therefore remains unresolved and the score gate remains closed. No quote,
+settlement, outcome, label, or model-score data were read in this checkpoint.

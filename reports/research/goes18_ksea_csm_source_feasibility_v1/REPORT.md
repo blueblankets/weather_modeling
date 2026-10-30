@@ -4,7 +4,7 @@
 **Owner:** Researcher 2
 **Branch:** `codex/goes18-ksea-csm-source-feasibility-v1`
 **Base:** `392209f8e69b4a2e01093180af1d79dc76b13c3c`
-**Scope:** one real GOES-18 ABI-L2-ACMC CONUS sample at KSEA; source parsing, local receipt identity, and view geometry only.
+**Scope:** one real GOES-18 ABI-L2-ACMC CONUS sample at KSEA, plus a bounded prospective source-receipt capture; source parsing, local receipt identity, cadence, and view geometry only.
 
 ## Question
 
@@ -42,6 +42,20 @@ For the 21x21 window, decoded cloud probability spans 0.2807108–0.9997175 and 
 
 **Source-feasibility verdict:** pass for this specific sample and the tested KSEA windows. The largest window's maximum LZA is 56.82739°, more than 13 degrees inside the 70-degree quantitative bound. This is consistent with the projection-only estimate and the matched-time GOES-19 result in task #16, where KSEA windows exceed the quantitative bound. It supports considering GOES-18 as a separately declared KSEA source; it does not authorize changing task #16's GOES-19 scope.
 
+## Prospective receipt capture
+
+A separate, source-only GOES-18 collector is configured to capture through `2026-11-13T08:00:00Z`, polling the public NODD bucket every 60 seconds. Its output is isolated at `data/raw/goes18_acm_csm_prospective_capture_v1/`, with a 20,000,000,000-byte hard cap and 12 attempts per object. The capture start is recorded by the manifest at launch. It validates G18/CONUS/Realtime NetCDF identity, expected key times and variables, body size, and response identity; raw bytes are stored atomically and each accepted file receives a SHA-256 and local full-body GET receipt in an append-only ledger. S3 LastModified is retained but is not interpreted as first-public availability.
+
+Reproduce or resume the same capture configuration from this branch with:
+
+```powershell
+python scripts/research/collect_goes18_acm_csm_capture_v1.py --output data/raw/goes18_acm_csm_prospective_capture_v1 --end 2026-11-13T08:00:00Z --poll-seconds 60 --max-bytes 20000000000 --max-attempts 12
+```
+
+The separate preflight catch-up poll started at `2026-10-30T03:48:04.203Z` and finished at `03:48:08.849Z`: 12 objects / 51,760,440 bytes were accepted across two hourly listing prefixes, with zero retryable, missing, or terminal objects. Those smoke/catch-up records are preserved at `data/raw/goes18_acm_csm_preflight_20261030/` and are excluded from prospective availability coverage. The 20 GB budget is sized from the single sample's 4.32 MB body and nominal 5-minute CONUS cadence (about 17.7 GB over this window if object sizes and cadence stay near that sample); it is a hard stop, not an availability assumption.
+
+The prospective capture has not yet been launched. Coverage and receipt-age summaries remain pending. Any later summary must distinguish scan end from local GET receipt, and must not use LastModified as the first-availability time.
+
 ## Limits and next gate
 
 One scan cannot establish day/night classification accuracy, station-date coverage, local receipt cadence, outage behavior, or event-producer acceptance. DQF=0 is a product quality flag, not ground truth. NOAA's CSM guidance identifies nighttime low-cloud detection, off-nadir conditions, coastal settings, snow edges, and image artifacts as limitations; GOES-18 also had a resolved mild Channel 16 striping incident on Oct 28. Keep anomaly monitoring and the full flag/geometry checks in any later capture.
@@ -51,6 +65,7 @@ No forecast model, training label, market quote, market outcome, feature score, 
 ## Artifacts
 
 - `scripts/research/audit_goes18_ksea_csm_source_v1.py` SHA-256: `1d601422e8951825b12b9a18a6ff461a965d7622d34ab84a629fe46e9f5747d6`
+- `scripts/research/collect_goes18_acm_csm_capture_v1.py` and `tests/test_goes18_acm_csm_capture_v1.py` implement and exercise the bounded source-only collector.
 - `SAMPLE_AUDIT_20261030T0341Z.json` SHA-256: `6747e4a8402aee78ffc476652ac126ec330829a7e0847e09c8c3e72b5c577ba6`
 - Raw sample SHA-256: `80dd5e88160708f39b0a4b845ee44a973b4decec22356526058d18b4efb6d3a7` (raw bytes remain outside Git).
 

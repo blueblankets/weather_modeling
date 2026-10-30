@@ -189,6 +189,13 @@ archive metadata only. Historical NCEI or S3 objects can help characterize
 forecast content, but their archive timestamps do not establish a real-time
 first-availability cutoff.
 
+The collector's local-receipt rule remains in force. A later source-timing
+review found that AWS defines S3 `LastModified` as creation/latest-modification
+time and documents strong read-after-write consistency, making it a possible
+clock for the current object version at the S3 path. Public-access history and
+same-key version history remain unverified, so this is not adopted for causal
+scoring; see `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`.
+
 NDFD MaxT is a daytime maximum forecast element. Its forecast valid-time and
 interval metadata must be mapped to the frozen event-local fixed-LST settlement
 day before using a value. The GRIB raw bytes are retained so the interval can be

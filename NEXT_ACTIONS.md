@@ -84,9 +84,15 @@ score yet.
    are frozen. Use executable prices and preserve a prospective holdout.
 
 10. **Complete the NDFD source-only capture, then preregister its feature test.**
-    Use local successful-GET receipts for as-of eligibility; never substitute
-    archive `LastModified`. Keep the task #12 historical CLI settlement audit
-    bound to its frozen events. For each prospective contract, capture and
+    Keep local successful-GET receipts as the adopted as-of rule. Evaluate
+    whether S3 `LastModified` can support eligibility for the exact archived
+    object version only after public-access and same-key version history are
+    validated; see `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`. The 2026-10-30
+    source-only check found 76 captured objects with median S3 `LastModified`
+    4.60 minutes after WMO issue time, but this is not yet a historical
+    first-public availability rule and supports no score. Keep the task #12
+    historical CLI settlement audit bound to its frozen events. For each
+    prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
     Poll 169 completed at `2026-10-30T04:51:15.385Z` (HTTP 200, ten product

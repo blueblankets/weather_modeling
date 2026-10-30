@@ -243,6 +243,13 @@ finality gates remain open.
 - Local capture audit:
   `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T155652Z.json`,
   SHA-256 `03fff3ecd263e27e14d3a82d4fa592843c133bcb12d239a45f1ca088c1855cce`.
+- Latest full parser reparse:
+  `data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261030T1643Z.json`,
+  recorded at `2026-10-30T16:42:53.262Z`, 76 objects / 237,067,591 bytes,
+  ledger tail SHA-256
+  `9c51bdbc9198b78f340c92cc4be14d431858f3810a0080107161fd14840f8fb4`,
+  artifact SHA-256
+  `cd3bcf3b0d44d38544121d19e43cd45738daaf7d743fb114be9bff2192129794`.
 - Candidate S3 timing audit:
   `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T162138Z.json`,
   SHA-256 `436aac7bd50ac7996f36c87f69a280bb008bbc82802979a5b42af799983a084d`.

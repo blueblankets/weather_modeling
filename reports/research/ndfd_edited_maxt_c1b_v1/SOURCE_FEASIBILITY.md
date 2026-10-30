@@ -1414,3 +1414,17 @@ same five Oct 29 missed-as-of keys remain explicit. Artifacts:
 The 15:52Z alignment remains bound to all 75 object hashes. This is a source
 integrity checkpoint only; settlement identity and forecast-skill gates remain
 open, and no labels, market quotes, outcomes, payouts, or scores were read.
+
+### Full parser reparse — 2026-10-30 16:42Z
+
+Poll sequence 228 completed at `2026-10-30T16:41:42.541Z` (HTTP 200, 33
+listed keys, no new object). The full parser reparse recorded at
+`2026-10-30T16:42:53.262Z` passed for all 76 verified objects / 237,067,591
+bytes on the 229-entry ledger, tail
+`9c51bdbc9198b78f340c92cc4be14d431858f3810a0080107161fd14840f8fb4`. The five
+October 29 missed-as-of keys remain explicit. The machine-readable audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261030T1643Z.json`
+(SHA-256
+`cd3bcf3b0d44d38544121d19e43cd45738daaf7d743fb114be9bff2192129794`). This
+is source integrity evidence only; no labels, quotes, payouts, outcomes, or
+forecast scores were read.

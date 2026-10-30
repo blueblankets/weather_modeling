@@ -56,6 +56,32 @@ validity, or trading value. The capture remains far short of the 75-date
 target, and the task #12 settlement/source-version gate remains unresolved.
 No labels, outcomes, Kalshi quotes, prices, or scores were read.
 
+### Interval phase at decision time
+
+The selected MaxT value is available at every decision, but its GRIB interval
+is not always wholly in the future. Across the 456 rows, 44 decisions occur
+before the selected interval starts, 378 occur within its interval, and 34 are
+at or after its interval end. The station counts are:
+
+| Station | Before interval start | Within interval | At/after interval end |
+|---|---:|---:|---:|
+| KATL | 12 | 45 | 0 |
+| KAUS | 8 | 48 | 1 |
+| KBOS | 12 | 45 | 0 |
+| KDEN | 4 | 48 | 5 |
+| KLAX | 0 | 48 | 9 |
+| KMSY | 8 | 48 | 1 |
+| KPHX | 0 | 48 | 9 |
+| KSEA | 0 | 48 | 9 |
+| **Total** | **44** | **378** | **34** |
+
+Thus availability alone does not make the feature a forecast of only the
+remaining settlement-day hours: most decisions fall inside a partial-day GRIB
+interval, and some western-station decisions occur at or after its end. Any
+future feature must preserve interval start/end and phase; it must not treat
+the interval maximum as a full fixed-LST daily maximum or a hard floor. This
+is a timing interpretation, not a predictive result.
+
 ## Artifacts
 
 - As-of selector: `scripts/research/ndfd_asof_decision_features_v1.py`,

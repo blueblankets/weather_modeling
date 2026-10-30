@@ -89,14 +89,17 @@ score yet.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest observed poll (sequence 155) completed at `2026-10-30T03:51:02.581Z`
-    with HTTP 200 and one new key among eight product keys. It received
-    `YGUZ98_KWBN_202610300346` at `03:51:03.054Z` (3,108,153 bytes; SHA-256
-    `a2beee0eb57dcd84aefc934d97d3600191ea9572d7046ed288760bab85a458ad`). Do not
-    restart the existing collector or remove its lock. Full parser audit at
-    03:54Z passed for 51 objects / 159,245,724 bytes on the 157-entry ledger;
-    five Oct 29 Modern Standby gaps remain. The latest ledger tail is
-    `ad0a858d442528b0fc3a2be7383be794aac502bf326399d4edf112728676bbe7`.
+    The latest observed poll (sequence 158) completed at
+    `2026-10-30T04:01:05.352Z` with HTTP 200 and no new object among eight
+    product keys. Do not restart the existing collector or remove its lock.
+    Full parser audit at 03:54Z passed for 51 objects / 159,245,724 bytes on
+    the 157-entry ledger; the subsequent hash-only audit passed with 159 ledger
+    entries and the same 51 verified objects / 159,245,724 bytes. The latest
+    ledger tail is
+    `eedb14d76b57655d6a537f31b1d7e59ef769c5b5893283a603bfcde36a624564`.
+    Five Oct 29 Modern Standby gaps remain. Poll 155's new object was
+    `YGUZ98_KWBN_202610300346`, received at `03:51:03.054Z` (3,108,153 bytes;
+    SHA-256 `a2beee0eb57dcd84aefc934d97d3600191ea9572d7046ed288760bab85a458ad`).
     Metadata-only check of the exact Oct 31 event tickers at 03:49Z returned
     HTTP 404 for all eight; no quotes, payouts, or outcomes were requested.
     Its timestamped manifest and method are recorded in `SOURCE_FEASIBILITY.md`.
@@ -113,7 +116,10 @@ score yet.
     at the historical median rate and 12.16 GB conservatively, below the 20 GB
     cap. Exact event rules, settlement-source/revision binding, authorized TWC
     access, and task #12 settlement lineage remain open. Source-only; no
-    predictive score or market comparison. Full audit
+    predictive score or market comparison. The selected interval was before,
+    during, or at/after the decision in 44, 378, and 34 of 456 rows,
+    respectively; preserve interval bounds and phase if this source advances
+    to feature testing. Full audit
     `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T035406Z.json`
     SHA-256 `6901773e3ee68f3f4df5ffc0def36a5aad9ee1780dbbaba3c4938bfa54128d62`;
     cycle-clock audit

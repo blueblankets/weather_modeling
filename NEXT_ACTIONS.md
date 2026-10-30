@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-29**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -11,20 +11,20 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 2 | NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` | complete the bounded 24-hour capture, preserve final integrity audit and metadata-only timing evidence, and decide whether any same-day KATL/KMSY test is justified |
 
-## Authorized controlled model experiment
+## Adaptive distribution experiment status
 
-1. **Freeze C1 and isolate an adaptive discrete settlement head.**
-   Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
-   labels, and row eligibility. Fit integer-settlement probabilities with only
-   causal weather, observation, trajectory, forecast-state, station, and regime
-   inputs. Evaluate late-day calibration explicitly and reject the candidate if
-   pooled improvement hides material station regressions.
-
-2. **Change the center only after the head result is frozen.**
-   Preserve the accepted head and separately test a station-aware center using
-   existing forecast/LAV/observation trajectory evidence. Report head-only,
-   center-only, and combined effects without adding oracle fractions.
+The head-only stage in the September queue has since been evaluated on the
+corrected C1 population. The 49-field settlement-aware head and its soft-prior
+successor both improved pooled scores but failed the frozen KMSY safety gate;
+the successor also failed the tail-regression limit. Independent audits
+reproduced both. A local-time/GEFS-bin residual-PMF refit was stopped before
+fitting as a duplicate. Do not repeat or retune these adaptive-head families on
+the same exposed dates. A future candidate requires genuinely new causal
+information or untouched confirmation, a separate predeclaration, and the same
+station and one-sided-tail safeguards. Do not start a center change on top of a
+rejected head.
 
 ## Dependency-ordered queue
 
@@ -82,6 +82,9 @@ in research reports and the archive.
 - Do not adopt NBM globally or at KDEN from the exposed development result.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
+- Do not fit or tune another adaptive discrete settlement head on the exposed
+  corrected-C1 population; the two scored candidates failed station/tail gates
+  and the proposed two-regime successor was a pre-fit duplicate.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result
   as a complete corrected-window experiment.
 - Do not rerun immutable V6 full history for ordinary feature additions.

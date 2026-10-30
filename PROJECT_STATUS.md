@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-10-29**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -59,6 +59,12 @@ yet.
   authoritative corrected C1 informational RPS is `0.08820`; Kalshi is
   `0.05654`, leaving a `0.03166` gap. The audit identifies mixed center and
   distribution failure and does not establish execution evidence.
+- Two adaptive discrete-distribution candidates on the corrected C1 population
+  reduced pooled bracket RPS but failed the predeclared KMSY safety gate; the
+  soft-prior successor also exceeded the tail-regression limit. Independent
+  audits reproduced both results. A proposed local-time/GEFS-bin refit was
+  stopped before fitting as a duplicate. These exposed dates do not support
+  another adaptive-head retuning cycle.
 
 ### Audited branch results pending integration
 
@@ -71,16 +77,30 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- `codex/settlement-aware-discrete-head-v1` at `333b7c2`: the 49-field,
+  center-preserving adaptive settlement head improved pooled bracket RPS by
+  5.99%, but KMSY worsened by `+0.01459` (95% CI `[+0.00992,+0.01895]`) and
+  tail RPS worsened by `+0.01195`; the independent audit passed and the frozen
+  station/tail gates rejected the candidate.
+- `codex/settlement-distribution-representation-v2` at `775863a`: the
+  soft-prior successor improved pooled bracket RPS by 10.97%, but KMSY worsened
+  by `+0.00690` (95% CI `[+0.00302,+0.01086]`) and tail RPS rose by `+0.00475`,
+  beyond the frozen `+0.001` limit. Its independent audit passed; the candidate
+  was rejected without retuning.
+- `codex/conditional-discrete-residual-shape-v1` at `2b609b7`: a proposed
+  two-regime residual-PMF refit was rejected before fitting as a duplicate of
+  the two scored adaptive heads. No candidate was scored on this branch.
 
-These conclusions are valid only for their frozen scopes. Neither branch is
-merged into `main` as of this status date.
+These conclusions are limited to their frozen exposed populations. The branch
+results are not merged into `main`; they do not establish prospective execution
+value or exact settlement-source skill.
 
 ## Active work
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
+| NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` at `24c60f8` | **ACTIVE, source-only** — 24-hour metadata receipt capture in progress for the two nearby routine sites; no sounding values or performance scores retained |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -110,5 +130,8 @@ merged into `main` as of this status date.
 Recover the 32 source records needed for the complete Innovation V2 ledger,
 repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
-The ASOS five-minute operator limitation remains a separate settlement gate. See
+Do not fit another adaptive discrete head on the same exposed corrected-C1
+population. Any successor needs genuinely new causal information or untouched
+confirmation, while retaining the station and one-sided-tail safeguards. The
+ASOS five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.

@@ -21,6 +21,9 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `settlement_aware_discrete_head_v1/` | 49-field adaptive integer-settlement head on the corrected C1 population | pooled RPS improved, but KMSY regressed by +0.01459 and tail RPS by +0.01195; rejected by frozen gates; independently audited | branch `codex/settlement-aware-discrete-head-v1` at `333b7c2` |
+| `settlement_distribution_representation_v2/` | soft-prior successor on the same exposed corrected C1 population | pooled RPS improved, but KMSY regressed by +0.00690 and tail RPS exceeded the +0.001 limit; rejected without retuning; independently audited | branch `codex/settlement-distribution-representation-v2` at `775863a` |
+| `conditional_discrete_residual_shape_v1/` | proposed local-time/GEFS-bin residual-PMF follow-up | rejected before fitting as a duplicate; no candidate score | branch `codex/conditional-discrete-residual-shape-v1` at `2b609b7` |
 | `nws_rawinsonde_intraday_source_feasibility_v1/` | public NWS rawinsonde feed, nearby-site coverage, and receipt timing for the frozen eight cities | No broad integration; conditional preregistered test only at the two nearby routine sites; no forecast or market edge established | branch `codex/nws-upperair-profile-source-v1` (in progress) |
 
 ## Index update rule

@@ -100,7 +100,7 @@ value or exact settlement-source skill.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` at `24c60f8` | **ACTIVE, source-only** — 24-hour metadata receipt capture in progress for the two nearby routine sites; no sounding values or performance scores retained |
+| NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` | **ACTIVE, source-only** — 24-hour metadata receipt capture is running; terminal-audit and deterministic-manifest tooling is committed; no sounding values or performance scores retained |
 
 ## Completed isolated work awaiting audit or integration
 

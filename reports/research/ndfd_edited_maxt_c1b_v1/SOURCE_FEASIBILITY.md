@@ -1441,6 +1441,28 @@ shows median `LastModified` minus issue of 4.55 minutes and median local GET
 receipt minus `LastModified` of 89.57 minutes. This is a source timing check,
 not evidence of historic public access or forecast skill.
 
+### Post-gap poll and refreshed audit — 2026-10-30 22:57Z
+
+Poll sequence 242 completed at `2026-10-30T22:56:14Z`; it listed 46 product
+keys and captured `YGUZ98_KWBN_202610302246` (issue `22:46Z`, successful local
+GET receipt `2026-10-30T22:56:15.526Z`). The full parser reparse recorded at
+`2026-10-30T22:57:26.766Z` passed for 89 objects / 280,929,419 bytes on the
+244-entry ledger, tail
+`bc3d5d4cd79a86da1fa5e21000c8e2e04c2e39b4b588a3c7a70ad9c3904f5e4e`. The five
+Oct 29 missed-as-of keys remain explicit. Audit artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261030T2257Z.json`
+has SHA-256
+`045d1cd196ac1ab35f0c4806b48e3feeaf035f35399301e39f8ed631744acfa7`.
+
+The latest S3 timing snapshot is
+`data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T225700Z.json`
+(SHA-256
+`777f4f547b73ea3d31675741992d30b205df553a8775df65a04108a2b2172a90`). Across
+89 objects, median S3 `LastModified` was 4.57 minutes after WMO issue and
+median local receipt was 88.72 minutes after `LastModified`. These are storage
+and local-receipt timings only; historic public availability and forecast skill
+remain unproven.
+
 ### Full parser reparse — 2026-10-30 16:42Z
 
 Poll sequence 228 completed at `2026-10-30T16:41:42.541Z` (HTTP 200, 33

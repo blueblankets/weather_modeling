@@ -138,6 +138,14 @@ that does not establish that those objects were publicly readable at those
 earlier timestamps. For any causal feature, retain each local receipt and do
 not backdate these 12 revisions.
 
+The next successful listing (poll 242 at `2026-10-30T22:56:14Z`) added the
+22:46Z issue at local GET receipt `2026-10-30T22:56:15.526Z`. The updated 89-object timing
+snapshot through `2026-10-30T22:56:16.113Z` reports `LastModified` minus WMO
+issue of 1.733–7.383 minutes (median 4.567) and local receipt minus
+`LastModified` of 0.022–458.974 minutes (median 88.725). The additional object
+does not resolve historical anonymous-read availability or change the
+no-backdating rule.
+
 For a retrospective feature using the current S3 object body, `LastModified`
 could be tested as a strict version-eligibility cutoff: exclude that body from
 decisions before the timestamp, and include it only after the timestamp plus
@@ -272,6 +280,18 @@ finality gates remain open.
   ledger SHA-256 `8195c80af66f870d595929cb2d2e6a303165ee6a2dc00e463bf25556c6a7b9b7`,
   artifact SHA-256
   `09e548c1a47ca2f3a8c1a9bbec9286bdf3e75a4e9dfa8be7539158d006617a7c`.
+- Latest 89-object full parser reparse:
+  `data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261030T2257Z.json`,
+  recorded at `2026-10-30T22:57:26.766Z`, 89 objects / 280,929,419 bytes,
+  ledger tail SHA-256
+  `bc3d5d4cd79a86da1fa5e21000c8e2e04c2e39b4b588a3c7a70ad9c3904f5e4e`,
+  artifact SHA-256
+  `045d1cd196ac1ab35f0c4806b48e3feeaf035f35399301e39f8ed631744acfa7`.
+- Latest 89-object S3 timing candidate:
+  `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T225700Z.json`,
+  ledger SHA-256 `7ba7f9a69405e3b9ece43ffe0d93cb04c47577ac6c8301d34ad23ecb3b3e2533`,
+  artifact SHA-256
+  `777f4f547b73ea3d31675741992d30b205df553a8775df65a04108a2b2172a90`.
 - Candidate S3 timing audit:
   `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T162138Z.json`,
   SHA-256 `436aac7bd50ac7996f36c87f69a280bb008bbc82802979a5b42af799983a084d`.

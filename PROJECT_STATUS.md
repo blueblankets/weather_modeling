@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; full parser reparse recorded 22:52:11Z** — after poll 228 at 16:41:42Z, no listing was recorded until poll 229 at 22:51:00Z (a 6h09m gap). That HTTP 200 listing caught 12 issues (16:46–22:16Z); all local GET receipts are around 22:51Z, so they are not eligible for earlier decisions. Full parser reparse passed for 88 objects / 276,748,196 bytes on the 242-entry ledger (tail `4a855365c122a72299843e846ca11979a16f24516db8b19ded113013488da775`). Artifact `capture_full_parser_reparse_asof_20261030T2252Z.json`, SHA-256 `8db88d239feaa16a00ab31f33179a6f9e58049ba6b85035737ac7a10d0ca760a`. Five Oct 29 missed-as-of keys remain; preserve their status and the existing collector. Exact event station, period, overrides, final source version, and exchange adjudication remain unresolved. Source-only; no labels, prices, payouts, outcomes, or model scores were read. See `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md` and `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; full parser reparse recorded 22:57:26Z** — after poll 228 at 16:41:42Z, no listing was recorded until poll 229 at 22:51:00Z (a 6h09m gap). That HTTP 200 listing caught 12 issues (16:46–22:16Z), all locally received around 22:51Z; poll 242 then captured the 22:46Z issue at receipt 22:56:15.526Z. Full parser reparse passed for 89 objects / 280,929,419 bytes on the 244-entry ledger (tail `bc3d5d4cd79a86da1fa5e21000c8e2e04c2e39b4b588a3c7a70ad9c3904f5e4e`). Artifact `capture_full_parser_reparse_asof_20261030T2257Z.json`, SHA-256 `045d1cd196ac1ab35f0c4806b48e3feeaf035f35399301e39f8ed631744acfa7`. Five Oct 29 missed-as-of keys remain; preserve their status and the existing collector. Exact event station, period, overrides, final source version, and exchange adjudication remain unresolved. Source-only; no labels, prices, payouts, outcomes, or model scores were read. See `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md` and `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`. |
 | Model experiment selection | C1 comparator and active causal-source work | **NOT SELECTED** — the audited adaptive discrete head V1 is rejected; keep C1 frozen and choose a materially different candidate after active source evidence is ready. See `NEXT_ACTIONS.md`. |
 
 The 2026-10-30 source-timing review found a candidate as-of clock for the
@@ -98,9 +98,10 @@ directory.
 
 The live capture then had no recorded listings from 16:41:42Z to 22:51:00Z on
 October 30. Its next successful listing caught 12 issues from 16:46Z through
-22:16Z in one batch, with local GET receipts at about 22:51Z. These records
-remain unavailable to the feature before their local receipts; archive
-timestamps are not substituted for the collector gap.
+22:16Z in one batch, with local GET receipts at about 22:51Z. The following
+poll received the 22:46Z issue at 22:56Z. These records remain unavailable to
+the feature before their local receipts; archive timestamps are not substituted
+for the collector gap.
 
 ## Completed isolated work awaiting audit or integration
 

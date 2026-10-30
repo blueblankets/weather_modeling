@@ -21,7 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
-| `causal_market_prior_exact_minute_v1/` | exposed exact-minute, lag-30 forward screen; 8 stations, 2026-01-31–2026-06-29 | Numeric gates inconclusive on pinned labels; settlement-source/version gate PARTIAL/NO-GO, so contract-market interpretation is NO_SCORE | branch `codex/causal-market-prior-exact-minute-v1` |
+| [`causal_market_prior_exact_minute_v1/OUTCOME_SOURCE_AUDIT.md`](causal_market_prior_exact_minute_v1/OUTCOME_SOURCE_AUDIT.md) | exposed exact-minute, lag-30 forward screen (2026-01-31–2026-06-29); current final Kalshi records for 4,530 tickers | All frozen winner labels match current exchange results; historical rule-version, explicit provisional, and receipt bindings remain absent, so contract-market interpretation is NO_SCORE | branch `codex/causal-market-prior-exact-minute-v1` |
 
 ## Index update rule
 

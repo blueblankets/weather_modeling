@@ -112,6 +112,16 @@ merged into `main` as of this status date.
   uncertified. See the report and
   `reports/research/causal_market_prior_exact_minute_v1/LINEAGE_REVIEW_ADDENDUM.md`
   on the isolated branch; neither is integrated into `main`.
+- A source-only follow-up retrieved and hash-bound two current API reads for all
+  4,530 frozen market tickers and 755 event tickers. Every current market result
+  was finalized and agreed with the frozen six-contract winner label; no market
+  or event record changed between reads. The batched response omitted
+  `is_provisional` on every market, and neither a rule-version history tied to
+  the frozen quote time nor an exchange adjudication receipt ID was available.
+  This strengthens label-to-current-result agreement but does not clear the
+  lineage gate or change **NO_SCORE**. See
+  `reports/research/causal_market_prior_exact_minute_v1/OUTCOME_SOURCE_AUDIT.md`
+  on the isolated branch; the raw capture remains outside Git.
 
 ## Important limitations
 

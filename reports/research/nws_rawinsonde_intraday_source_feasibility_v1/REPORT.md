@@ -110,6 +110,16 @@ python -X utf8 scripts/research/build_nws_rawinsonde_receipt_manifest_v1.py `
   --output reports/research/nws_rawinsonde_intraday_source_feasibility_v1/live_capture_20261030T0206Z/source_manifest.json
 ```
 
+After manifest creation, summarize captured site coverage against the frozen
+nearest-site mapping. The metadata-only summarizer requires a terminal passing
+audit, acquires the collector lock, de-duplicates repeated headers within a
+snapshot, and reports local capture receipts without treating them as first-
+public availability or C1+B acceptance:
+
+```powershell
+python -X utf8 scripts/research/summarize_nws_rawinsonde_receipt_coverage_v1.py --capture-dir reports/research/nws_rawinsonde_intraday_source_feasibility_v1/live_capture_20261030T0206Z --source-sample reports/research/nws_rawinsonde_intraday_source_feasibility_v1/source_sample.json --output reports/research/nws_rawinsonde_intraday_source_feasibility_v1/LIVE_RECEIPT_COVERAGE_20261030T020624Z.json
+```
+
 ## Sources
 
 - [NWS Data-Specific Collective Files](https://www.weather.gov/tg/obsfiles)

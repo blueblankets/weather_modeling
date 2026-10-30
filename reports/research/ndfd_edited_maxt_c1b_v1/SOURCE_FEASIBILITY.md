@@ -792,3 +792,40 @@ returns event metadata including settlement sources; this check requested no
 quotes, payouts, or outcome values. A 404 is only point-in-time unavailability;
 it does not imply whether or when these events will later be listed. It also
 does not capture full rule text or establish settlement-version binding.
+
+### Prospective capture refresh — 2026-10-30 03:54Z
+
+Poll 155 completed at `2026-10-30T03:51:02.581Z`, listed eight product keys,
+and captured `YGUZ98_KWBN_202610300346`. Its successful GET receipt was
+`03:51:03.054Z`; the 3,108,153-byte object hashes to
+`a2beee0eb57dcd84aefc934d97d3600191ea9572d7046ed288760bab85a458ad`. The
+full parser audit passed for 51 objects / 159,245,724 bytes over 157 ledger
+entries, with five Oct 29 missed keys still explicit. The ledger tail is
+`ad0a858d442528b0fc3a2be7383be794aac502bf326399d4edf112728676bbe7`.
+
+The new alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T035309Z.jsonl`
+has SHA-256
+`b382aa89ef4968939f9535ea1e64c89094ffc49c772519a249ca28cc9fd2770b`. It maps
+1,224 rows across Oct 29–Nov 1 (344/408/408/64), with no ambiguous, cross-date,
+or LST-midnight rows. Across 50 transitions, 22 of 1,024 comparable station-
+band values changed in six transitions. On Oct 30, all 408 rows were received
+before interval start; none arrived during or after it, with receipt-to-end
+ages of 20.149–44.466 hours (median 33.383). Seventeen of 51 local receipts
+preceded their GRIB reference time by 1.16–16.75 minutes. This reinforces use
+of local receipt as the as-of cutoff; it does not identify earliest public
+availability or establish forecast value.
+
+The associated full audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T035406Z.json`
+(SHA-256
+`6901773e3ee68f3f4df5ffc0def36a5aad9ee1780dbbaba3c4938bfa54128d62`), cycle-
+clock audit
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T035406Z.json`
+(SHA-256
+`4672d9eb707b1891a32a4ea83cf45fe523345446e93f36c855175e36f37ecf06`), and
+receipt-timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T035406Z.json`
+(SHA-256
+`2882e7ad911df11964c9bb90cc5ba10d3b7f8980726796006740813b5f22603d`). No
+labels, prices, payouts, or scores were read.

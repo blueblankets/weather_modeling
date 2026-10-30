@@ -89,41 +89,39 @@ score yet.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest observed poll (sequence 154) completed at `2026-10-30T03:46:01.948Z`
-    with HTTP 200 and no new objects; seven product keys were listed. Poll 154
-    confirms the existing collector was active at 03:46:01Z. Do not restart it
-    or remove its lock. The latest full
-    parser audit, completed at 03:27Z, passed for 50 objects / 156,137,571 bytes
-    over the then-current 151-entry ledger (tail
-    `8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`). Polls
-    151–154 added no objects; the current 155-entry ledger tail is
-    `0ee7e1e3169e01fe67e833e21ee1d17cc40887e5774f22be38e4957ad3e656ed` and
-    the audited 50-object set is unchanged. A metadata-only check of the exact
-    Oct 31 event tickers at 03:49Z returned HTTP 404 for all eight; it requested
-    no quotes, payouts, or outcome values. The timestamped manifest and method
-    are recorded in `SOURCE_FEASIBILITY.md`.
+    The latest observed poll (sequence 155) completed at `2026-10-30T03:51:02.581Z`
+    with HTTP 200 and one new key among eight product keys. It received
+    `YGUZ98_KWBN_202610300346` at `03:51:03.054Z` (3,108,153 bytes; SHA-256
+    `a2beee0eb57dcd84aefc934d97d3600191ea9572d7046ed288760bab85a458ad`). Do not
+    restart the existing collector or remove its lock. Full parser audit at
+    03:54Z passed for 51 objects / 159,245,724 bytes on the 157-entry ledger;
+    five Oct 29 Modern Standby gaps remain. The latest ledger tail is
+    `ad0a858d442528b0fc3a2be7383be794aac502bf326399d4edf112728676bbe7`.
+    Metadata-only check of the exact Oct 31 event tickers at 03:49Z returned
+    HTTP 404 for all eight; no quotes, payouts, or outcomes were requested.
+    Its timestamped manifest and method are recorded in `SOURCE_FEASIBILITY.md`.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
-    Snapshot `interval_alignment_asof_20261030T032700Z.jsonl` (SHA-256
-    `a73d347cb3843f865f126787943197a7d405a3a2001787ad7199fd4c967bcce7`)
-    maps 1,200 rows across Oct 29–Nov 1 (344/400/400/56); all are unambiguous,
-    with no cross-date or LST-midnight rows. Across 49 transitions, 22/1,000
+    Snapshot `interval_alignment_asof_20261030T035309Z.jsonl` (SHA-256
+    `b382aa89ef4968939f9535ea1e64c89094ffc49c772519a249ca28cc9fd2770b`)
+    maps 1,224 rows across Oct 29–Nov 1 (344/408/408/64); all are unambiguous,
+    with no cross-date or LST-midnight rows. Across 50 transitions, 22/1,024
     comparable station-band values changed in six transitions. Oct 30 receipt
-    timing is 400/400 before interval start, none during or after; receipt-to-
-    end is 20.734280–44.465651 hours (median 33.382849). Among 50 objects, 16
+    timing is 408/408 before interval start, none during or after; receipt-to-
+    end is 20.149152–44.465651 hours (median 33.382697). Among 51 objects, 17
     local GET receipts preceded the GRIB reference time by 1.16–16.75 minutes;
     local receipt remains the as-of cutoff. Storage estimates remain 11.24 GB
     at the historical median rate and 12.16 GB conservatively, below the 20 GB
     cap. Exact event rules, settlement-source/revision binding, authorized TWC
     access, and task #12 settlement lineage remain open. Source-only; no
     predictive score or market comparison. Full audit
-    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T032700Z.json`
-    SHA-256 `6f8c16b6323e17eab8e362a67c41a72765d7ebdfe190cd2ef87c4ede4d354fc2`;
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T035406Z.json`
+    SHA-256 `6901773e3ee68f3f4df5ffc0def36a5aad9ee1780dbbaba3c4938bfa54128d62`;
     cycle-clock audit
-    `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T032700Z.json`
-    SHA-256 `4fb101fb5e20998d2fb8fedc9f38fc5a28810bc377ac7a0000543ae69782bdaf`;
+    `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T035406Z.json`
+    SHA-256 `4672d9eb707b1891a32a4ea83cf45fe523345446e93f36c855175e36f37ecf06`;
     timing artifact
-    `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T032700Z.json`
-    SHA-256 `47925845e189732bfe222bd2bc9c198f25ab2a5731283578987356a7e77d001e`.
+    `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T035406Z.json`
+    SHA-256 `2882e7ad911df11964c9bb90cc5ba10d3b7f8980726796006740813b5f22603d`.
     The separate Oct 29 availability audit selected a strictly prior local GET
     receipt for all 456 grid decisions, using 10 issue objects with nine
     switches per station; it is source timing only. See

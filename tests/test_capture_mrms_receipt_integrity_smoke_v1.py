@@ -231,3 +231,17 @@ def test_pre_run_scans_are_excluded_from_prospective_capture(tmp_path: Path) -> 
     assert poll["new_eligible_keys"] == []
     assert instance.manifest["objects"] == {}
     assert source.get_count == 0
+
+
+def test_resumed_run_records_live_status_and_session_history(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    install_fake_parser(monkeypatch)
+    source = FakeMRMSSource(gzip.compress(os.urandom(1200), mtime=0))
+    instance = collector(tmp_path, source)
+    instance.manifest["status"] = "paused"
+    instance._save()
+
+    result = instance.run(once=True)
+
+    assert result["status"] == "paused"
+    assert result["execution_sessions"][-1]["mode"] == "once"
+    assert result["execution_sessions"][-1]["previous_status"] == "paused"

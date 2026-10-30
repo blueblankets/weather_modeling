@@ -759,6 +759,16 @@ class MRMSCollector:
     def run(self, once: bool = False, stop_after_polls: int | None = None) -> dict[str, Any]:
         poll_count = 0
         deadline = parse_utc(self.manifest["deadline_at"])
+        previous_status = self.manifest.get("status")
+        self.manifest.setdefault("execution_sessions", []).append(
+            {
+                "started_at": iso_utc(self.clock()),
+                "mode": "once" if once else "continuous",
+                "previous_status": previous_status,
+            }
+        )
+        self.manifest["status"] = "running"
+        self._save()
         try:
             while self.clock() < deadline and self.manifest["status"] not in ("cap_reached",):
                 now = self.clock()

@@ -554,3 +554,69 @@ ranges from `21.987019` to `44.465651` hours, with median `33.466937` hours.
 This is prospective source-timing evidence only; local GET receipt does not
 prove first-public availability. No labels, market prices, or forecast or
 trading scores were read.
+
+## Liveness, integrity, and capacity checkpoint — 2026-10-30
+
+Poll 134 at `2026-10-30T02:20:49.131Z` returned HTTP 200, listed four Oct 30
+keys, and found no new objects. A privileged Win32 process query at about
+02:21Z confirmed PID 5548 is still running the original
+`ndfd_edited_maxt_c1b_v1.py run` collector. The ordinary process listing did not
+show it; an attempted one-poll resume was correctly rejected by the existing
+fail-closed lock. The lock and collector were left untouched.
+
+A full parser reparse after poll 134 passed for all 47 objects / 146,819,420
+bytes across 135 ledger entries. Ledger-tail SHA-256 is
+`732e85cda36e23bd6115d24b8240e340af168d015bb05ee2a1f31739eb45647f`. The audit
+still records one finalized UTC date and the five missed Oct 29 keys; no object
+was added by polls 131–134. The full audit and capacity calculation are bound
+in `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T0224Z.json`
+(SHA-256
+`282596494658c4c9f3c4401ee0332334c0e54830189753da0d93861786d8263c`).
+
+The 47 captured objects average 3,123,817 bytes; the largest is 3,138,451
+bytes. At the historical archive median of 48 keys per date, 75 dates project
+to about 11.25 GB (10.47 GiB) of raw objects. A conservative estimate using 51
+keys on each of 76 UTC date labels and the largest observed object is 12.16 GB
+(11.33 GiB), below the configured 20 GB raw cap. The C: drive had
+330,277,253,120 bytes free (about 307.6 GiB) when measured. These are planning
+estimates from a small early sample, not a guarantee of final size. This remains
+source-only; no labels, prices, model scores, or trading results were used.
+
+## Poll 135 and interval refresh — 2026-10-30 02:25Z
+
+Poll 135 at `2026-10-30T02:25:49.591Z` returned HTTP 200 and found the new Oct
+30 issue `YGUZ98_KWBN_202610300216`. Its local GET receipt was
+`02:25:49.980Z`; parsing completed at `02:25:50.174Z`. The object is 3,105,977
+bytes with SHA-256
+`21ffc437a990acf31cb0ef8b5f6b0e078a435037651af156ecd831922fe56473`.
+
+The full parser reparse after the new receipt passed for 48 objects /
+149,925,397 bytes across 137 ledger entries, with tail SHA-256
+`1d7289462dc4702351fee96ac39bf432d9f3ae8888299dfc804f1f0691798b33`. Five
+Oct 29 gaps remain explicit. Snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T022550Z.jsonl`
+(SHA-256
+`341496e5908c91e0736ebf615f8991ffd7aa48e6b9619778c55fc6612fd48a13`) contains
+1,152 rows: 344 for Oct 29, 384 for Oct 30, 384 for Oct 31, and 40 for Nov 1.
+All rows map to one unambiguous fixed-LST event date. Across 47 adjacent issue
+transitions, 22 of 952 comparable station-band values changed in six
+transitions; the latest issue added no overlapping value changes. The last
+change remains the KDEN band-3 `+1.979956°F` update documented above.
+
+The updated Oct 30 receipt timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T022550Z.json`
+(SHA-256
+`a5e9c18642adbd096c8fdefdd635be445109e31df3df9669d9cd8c4a26bdbc36`) covers
+384 rows: 384 receipts preceded interval start, none arrived during or after
+the interval. Receipt-to-end time ranges from `21.569450` to `44.465651` hours,
+with a `33.424969`-hour median. This is source timing only, not first-public
+availability or forecast skill.
+
+The full parser and capacity artifact for this snapshot is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T022550Z.json`
+(SHA-256
+`fd388aeddc1531e26613fd0f10534a44ca45d1a92c75841641900a7cc44ad678`). With
+48 objects, the mean raw-object size is 3,123,446 bytes. The 75-date median
+projection is 11.24 GB; the conservative 51-key/76-UTC-date projection remains
+12.16 GB under the configured 20 GB raw cap. No labels, prices, scores, or
+trading results were used.

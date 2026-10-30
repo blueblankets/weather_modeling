@@ -79,21 +79,29 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest source checkpoint is poll 132 at `2026-10-30T02:10:48Z`;
-    polls 131 and 132 found no new keys.
-    Poll 126 received four Oct 30 objects; the latest is
-    `YGUZ98_KWBN_202610300146`, received at `02:00:46.731Z` and parsed at
-    `02:00:47.035Z` (3,105,977 bytes; SHA-256
-    `00f469cc3833aa20b33da35280b0ba9f4e48c688f1991737e7856131acede331`).
-    The full parser reparse at poll 131 verified 47 objects / 146,819,420 bytes
-    across 132 ledger entries. A hash-only audit at poll 132 verified the same
-    set across 133 entries; current ledger tail is
-    `0e39ef8d6462135f839fcf29c794b67ca5ddd6ef0bb9c8169110cc14fe0b0597`. Five
-    Oct 29 keys were missed during a Windows Modern Standby interval and are
-    retained as explicit gaps.
-    The alignment snapshot maps 1,128 rows across Oct 29–Nov 1; 22/928 exact
-    comparable station-band values changed across six of 46 transitions. For
-    Oct 30, all 376 captured rows were received before their interval start.
+    Poll 135 at `2026-10-30T02:25:49.591Z` captured Oct 30 issue
+    `YGUZ98_KWBN_202610300216` (3,105,977 bytes; SHA-256
+    `21ffc437a990acf31cb0ef8b5f6b0e078a435037651af156ecd831922fe56473`;
+    local receipt 02:25:49.980Z; parse 02:25:50.174Z). A full parser reparse
+    passed for 48 objects / 149,925,397 bytes across 137 ledger entries; tail
+    SHA-256 `1d7289462dc4702351fee96ac39bf432d9f3ae8888299dfc804f1f0691798b33`.
+    Privileged process inspection confirmed the original PID 5548 remains live;
+    do not remove its lock or start a duplicate. Five Oct 29 keys missed during
+    Modern Standby remain explicit gaps.
+    The current alignment snapshot maps 1,152 rows across Oct 29–Nov 1; 22/952
+    exact comparable station-band values changed in six of 47 transitions.
+    For Oct 30, all 384 captured rows were received before interval start. The
+    75-date raw-data estimate is 11.24 GB at 48 keys/date; a conservative
+    51-key/76-UTC-date estimate is 12.16 GB, below the 20 GB cap. See
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T022550Z.json`
+    (SHA-256
+    `fd388aeddc1531e26613fd0f10534a44ca45d1a92c75841641900a7cc44ad678`),
+    alignment snapshot `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T022550Z.jsonl`
+    (SHA-256
+    `341496e5908c91e0736ebf615f8991ffd7aa48e6b9619778c55fc6612fd48a13`),
+    and receipt-timing artifact `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T022550Z.json`
+    (SHA-256
+    `a5e9c18642adbd096c8fdefdd635be445109e31df3df9669d9cd8c4a26bdbc36`).
     This is source-integrity and timing evidence only, not a forecast score.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text

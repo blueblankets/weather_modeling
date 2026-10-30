@@ -1,0 +1,382 @@
+{
+  "experiment_id": "hrrr_pblh_mixing_feasibility_v1",
+  "cycle": "2026-10-29T06:00:00Z",
+  "forecast_lead": 1,
+  "index_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261029/conus/hrrr.t06z.wrfsfcf01.grib2.idx",
+  "monitor_started_utc": "2026-10-29T06:06:35.830895+00:00",
+  "monitor_finished_utc": "2026-10-29T14:32:33.872273+00:00",
+  "poll_interval_seconds": 60,
+  "poll_count": 44,
+  "index_observations": [
+    {
+      "attempt": 1,
+      "request_started_utc": "2026-10-29T06:06:35.830904+00:00",
+      "response_completed_utc": "2026-10-29T06:06:36.117631+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 2,
+      "request_started_utc": "2026-10-29T06:07:36.118077+00:00",
+      "response_completed_utc": "2026-10-29T06:07:36.306770+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 3,
+      "request_started_utc": "2026-10-29T06:08:36.307314+00:00",
+      "response_completed_utc": "2026-10-29T06:08:36.491340+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 4,
+      "request_started_utc": "2026-10-29T06:09:36.491822+00:00",
+      "response_completed_utc": "2026-10-29T06:09:36.719584+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 5,
+      "request_started_utc": "2026-10-29T06:10:36.720110+00:00",
+      "response_completed_utc": "2026-10-29T06:10:36.940551+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 6,
+      "request_started_utc": "2026-10-29T06:11:36.941196+00:00",
+      "response_completed_utc": "2026-10-29T06:11:37.175659+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 7,
+      "request_started_utc": "2026-10-29T06:12:37.176325+00:00",
+      "response_completed_utc": "2026-10-29T06:12:37.355733+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 8,
+      "request_started_utc": "2026-10-29T06:13:37.356400+00:00",
+      "response_completed_utc": "2026-10-29T06:13:37.551240+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 9,
+      "request_started_utc": "2026-10-29T06:14:37.551615+00:00",
+      "response_completed_utc": "2026-10-29T06:14:37.752392+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 10,
+      "request_started_utc": "2026-10-29T06:15:37.752862+00:00",
+      "response_completed_utc": "2026-10-29T06:15:37.943546+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 11,
+      "request_started_utc": "2026-10-29T06:16:37.944264+00:00",
+      "response_completed_utc": "2026-10-29T06:16:38.139920+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 12,
+      "request_started_utc": "2026-10-29T06:17:38.140761+00:00",
+      "response_completed_utc": "2026-10-29T06:17:38.367971+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 13,
+      "request_started_utc": "2026-10-29T06:18:38.368316+00:00",
+      "response_completed_utc": "2026-10-29T06:18:38.576279+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 14,
+      "request_started_utc": "2026-10-29T06:19:38.577004+00:00",
+      "response_completed_utc": "2026-10-29T06:19:38.774013+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 15,
+      "request_started_utc": "2026-10-29T06:20:38.774445+00:00",
+      "response_completed_utc": "2026-10-29T06:20:38.979600+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 16,
+      "request_started_utc": "2026-10-29T06:21:38.980344+00:00",
+      "response_completed_utc": "2026-10-29T06:21:39.187248+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 17,
+      "request_started_utc": "2026-10-29T06:22:39.187629+00:00",
+      "response_completed_utc": "2026-10-29T06:22:39.368124+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 18,
+      "request_started_utc": "2026-10-29T06:23:39.368585+00:00",
+      "response_completed_utc": "2026-10-29T06:23:39.561546+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 19,
+      "request_started_utc": "2026-10-29T06:24:39.561874+00:00",
+      "response_completed_utc": "2026-10-29T06:24:39.741155+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 20,
+      "request_started_utc": "2026-10-29T06:25:39.741372+00:00",
+      "response_completed_utc": "2026-10-29T06:25:40.116935+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 21,
+      "request_started_utc": "2026-10-29T06:26:40.118359+00:00",
+      "response_completed_utc": "2026-10-29T06:26:40.344730+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 22,
+      "request_started_utc": "2026-10-29T06:27:40.345562+00:00",
+      "response_completed_utc": "2026-10-29T06:27:40.567309+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 23,
+      "request_started_utc": "2026-10-29T06:28:40.567600+00:00",
+      "response_completed_utc": "2026-10-29T06:28:40.766305+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 24,
+      "request_started_utc": "2026-10-29T06:29:40.767099+00:00",
+      "response_completed_utc": "2026-10-29T06:29:41.056954+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 25,
+      "request_started_utc": "2026-10-29T06:30:41.057550+00:00",
+      "response_completed_utc": "2026-10-29T06:30:41.266161+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 26,
+      "request_started_utc": "2026-10-29T06:31:41.266560+00:00",
+      "response_completed_utc": "2026-10-29T06:31:41.512292+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 27,
+      "request_started_utc": "2026-10-29T06:32:41.512577+00:00",
+      "response_completed_utc": "2026-10-29T06:32:41.719936+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 28,
+      "request_started_utc": "2026-10-29T06:33:41.720347+00:00",
+      "response_completed_utc": "2026-10-29T06:33:41.966680+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 29,
+      "request_started_utc": "2026-10-29T06:34:41.967387+00:00",
+      "response_completed_utc": "2026-10-29T06:34:42.187581+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 30,
+      "request_started_utc": "2026-10-29T06:35:42.188447+00:00",
+      "response_completed_utc": "2026-10-29T06:35:42.384989+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 31,
+      "request_started_utc": "2026-10-29T06:36:42.385290+00:00",
+      "response_completed_utc": "2026-10-29T06:36:42.615337+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 32,
+      "request_started_utc": "2026-10-29T06:37:42.615966+00:00",
+      "response_completed_utc": "2026-10-29T06:37:42.846659+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 33,
+      "request_started_utc": "2026-10-29T06:38:42.847127+00:00",
+      "response_completed_utc": "2026-10-29T06:38:43.163299+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 34,
+      "request_started_utc": "2026-10-29T06:39:43.164552+00:00",
+      "response_completed_utc": "2026-10-29T06:39:43.367327+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 35,
+      "request_started_utc": "2026-10-29T06:40:43.367860+00:00",
+      "response_completed_utc": "2026-10-29T06:40:43.632133+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 36,
+      "request_started_utc": "2026-10-29T06:41:43.633045+00:00",
+      "response_completed_utc": "2026-10-29T06:41:44.097633+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 37,
+      "request_started_utc": "2026-10-29T06:42:44.098170+00:00",
+      "response_completed_utc": "2026-10-29T06:42:44.353799+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 38,
+      "request_started_utc": "2026-10-29T06:43:44.354778+00:00",
+      "response_completed_utc": "2026-10-29T06:43:44.574042+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 39,
+      "request_started_utc": "2026-10-29T06:44:44.574407+00:00",
+      "response_completed_utc": "2026-10-29T06:44:44.755804+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 40,
+      "request_started_utc": "2026-10-29T06:45:44.756526+00:00",
+      "response_completed_utc": "2026-10-29T06:45:44.974569+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 41,
+      "request_started_utc": "2026-10-29T06:46:44.975065+00:00",
+      "response_completed_utc": "2026-10-29T06:46:45.198193+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 42,
+      "request_started_utc": "2026-10-29T06:47:45.198558+00:00",
+      "response_completed_utc": "2026-10-29T06:47:45.409770+00:00",
+      "http_status": 404,
+      "response_bytes": 0,
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "attempt": 43,
+      "request_started_utc": "2026-10-29T12:08:14.799450+00:00",
+      "response_completed_utc": "2026-10-29T12:08:14.837452+00:00",
+      "http_status": null,
+      "response_bytes": 0,
+      "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "attempt": 44,
+      "request_started_utc": "2026-10-29T14:32:33.031330+00:00",
+      "response_completed_utc": "2026-10-29T14:32:33.229220+00:00",
+      "http_status": 200,
+      "response_bytes": 10169,
+      "error": null
+    }
+  ],
+  "payload": {
+    "url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261029/conus/hrrr.t06z.wrfsfcf01.grib2",
+    "http_status": 206,
+    "request_started_utc": "2026-10-29T14:32:33.229450+00:00",
+    "response_completed_utc": "2026-10-29T14:32:33.868519+00:00",
+    "content_range": "bytes 114502790-117428082/142461601",
+    "content_length": 2925293,
+    "sha256": "0ce9bf74aebd8fa4b4a4c2b2d7ab69f7ee01fb3bed9d71467ac6edd71b59ed3d",
+    "etag": "\"28731cf5cf7a83ecfe976176ef04bfaf\"",
+    "last_modified_metadata_only": "Thu, 29 Oct 2026 06:53:50 GMT",
+    "index_line": "150:114502790:d=2026102906:HPBL:surface:1 hour fcst:",
+    "byte_range_inclusive": [
+      114502790,
+      117428082
+    ],
+    "valid_time_utc": "2026-10-29T07:00:00Z"
+  },
+  "interpretation_limit": "One manual research capture at this NOAA S3 endpoint; first HTTP 200 is only first observed availability under this monitor. S3 Last-Modified is metadata, not availability evidence."
+}

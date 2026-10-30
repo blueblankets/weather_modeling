@@ -161,6 +161,22 @@ evidence. The C1+B V1 ledger still has no input rows or live producer, so its
 event-driven key schedule remains unavailable. No label, score, Kalshi price,
 or model-value claim was produced.
 
+A second, receipt-only monitor for the 06Z cycle is recorded in
+`LIVE_RECEIPT_SMOKE_T06Z_20261029.json` (SHA-256
+`5f9235533654aa0b7b19fba8b097b5972690bef740191be6b1f785c1c79068b6`). It
+observed HTTP 404 through 06:47:45.410Z, then had a DNS failure at 12:08:14.837Z
+and first observed HTTP 200 at 14:32:33.229Z. There were no requests during the
+5h20m gap after the last 404, so this capture cannot bound first availability
+or show that NOAA published the object late. The indexed f01 HPBL range
+(`114502790-117428082`) completed local receipt at 14:32:33.869Z, 7h32m after
+its 07:00Z valid time. The sample establishes local receipt then, too late for
+a 07Z decision. Its SHA-256 is
+`0ce9bf74aebd8fa4b4a4c2b2d7ab69f7ee01fb3bed9d71467ac6edd71b59ed3d` (2,925,293
+bytes), matching the preserved single-field range. No independent ecCodes
+decode was performed for this second sample. S3 Last-Modified 06:53:50Z is
+metadata only and does not close the monitoring gap. This does not provide a
+latency distribution or a historical first-public-availability rule.
+
 ## Verdict and next gates
 
 **Source sample and index feasibility: PASS. Model feasibility: OPEN.** The
@@ -174,9 +190,11 @@ Before any score:
 1. Reconcile the exact C1+B candidate evaluation schedule with the bounded V5
    key schedule. If its keys or cycle/lead mapping differ, repeat this index
    audit for that exact scope before scoring.
-2. Establish receipt-time capture or another conservative availability rule
-   before the intended event-driven inputs; the current live sample arrived
-   after its valid hour.
+2. Establish continuous receipt-time capture or another conservative
+   availability rule before the intended event-driven inputs. The 05Z sample
+   was received before its 06Z valid time, while the 06Z sample was received
+   after its 07Z valid time following a long monitoring gap; neither is a
+   general latency or historical first-public-availability rule.
 3. Freeze and commit a separate one-scalar candidate registration before
    opening labels or producing a score. Keep the C1+B baseline, rows, folds,
    target, and station-date uncertainty unchanged; do not add interactions or

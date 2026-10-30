@@ -79,13 +79,16 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest poll (sequence 150) completed at `2026-10-30T03:25:58.558Z`
+    The latest poll (sequence 151) completed at `2026-10-30T03:30:59.504Z`
     with HTTP 200 and no new objects; seven product keys were listed. The
     existing collector lock still names PID 5548, and the successful poll
-    record confirms activity at 03:25:58Z. Do not restart the collector or
-    remove its lock. The full parser audit against the 151-entry ledger passed
-    for 50 objects / 156,137,571 bytes; the ledger tail is
-    `8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`.
+    record confirms activity at 03:30:59Z. Do not restart the collector or
+    remove its lock. The latest full parser audit, completed at 03:27Z, passed
+    for 50 objects / 156,137,571 bytes over the then-current 151-entry ledger
+    (tail `8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`).
+    Poll 151 added only a no-object poll record; the current 152-entry ledger
+    tail is `fa3853a448f08177a1c4b147cef9665da9a91617194e661cf8a8552647b5f1dd`,
+    and the audited 50-object set is unchanged.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
     Snapshot `interval_alignment_asof_20261030T032700Z.jsonl` (SHA-256
     `a73d347cb3843f865f126787943197a7d405a3a2001787ad7199fd4c967bcce7`)

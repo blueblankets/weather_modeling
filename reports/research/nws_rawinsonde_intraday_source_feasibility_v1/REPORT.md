@@ -55,6 +55,10 @@ Before continuing the 24-hour window, the collector was hardened to acquire a cr
 
 The first two hardened polls attempted the NWS feed but failed DNS resolution on all four attempts (`getaddrinfo failed`). Those polls are recorded as retryable failures; they did not alter or discard the three prior snapshot receipts. The live capture remains conditional on upstream reachability. The exact output ledger and subsequent session status are preserved in `live_capture_20261030T0206Z/`.
 
+An alternative federal distribution was checked while the live collector waited. NCEI describes a raw NWS-managed BUFR product covering 92 North American/Pacific and 10 Caribbean sites, with direct near-real-time transmission to NCEI from roughly 80 sites and monthly transfer for the rest. The public [archive index](https://www.ncei.noaa.gov/data/us-radiosonde-bufr/archive/) exposes month-sized compressed files; at the 2026-10-30 check, its newest visible observation-month object was September 2026, last modified 2026-10-17 and about 1.25 GB. That listing does not establish a usable receipt within the same-day decision window, and the public documentation warns of intermittent access delays during NCEI's cloud migration. The separate raw archive therefore does not currently displace the five-minute NWS feed as the candidate receipt source. Do not treat NCEI's “near-real-time” upstream transmission description as the timestamp at which this pipeline could access the data. NCEI also says the NWS-managed archive is not included in IGRA because it adds no significant information beyond IGRA's other sources; that archive-level statement is not evidence about incremental value relative to C1+B.
+
+MADIS documents a more frequent radiosonde dissemination schedule: about 40% of reports are available by observation hour +54 minutes and most of the remainder by +94 minutes. However, its [application page](https://madis.ncep.noaa.gov/data_application.shtml) requires requesting an FTP, OPeNDAP, or real-time LDM account for access. No credentials are configured for this task, so MADIS remains a documented alternative rather than a second collector; Researcher 1 had already reported the same access constraint on this board task.
+
 ## Reproducibility
 
 Run the bounded retrospective screen with:
@@ -83,5 +87,8 @@ python -u scripts/research/capture_nws_rawinsonde_receipts_v1.py `
 - [NWS RRS Workstation User Manual, TEMP message fields](https://www.weather.gov/media/upperair/Documents/RWS_Build_3.4_User_Manual_%20071818.pdf)
 - [NCEI IGRA product information](https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive)
 - [NCEI IGRA station inventory](https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt)
+- [NCEI Raw NWS-Managed Upper Air BUFR product](https://www.ncei.noaa.gov/data/us-radiosonde-bufr/)
+- [MADIS radiosonde dataset schedule](https://madis.ncep.noaa.gov/madis_raob.shtml)
+- [MADIS data application and access requirements](https://madis.ncep.noaa.gov/data_application.shtml)
 - [NOAA HRRR FAQ on radiosonde assimilation](https://rapidrefresh.noaa.gov/faq/HRRR.faq.html)
 

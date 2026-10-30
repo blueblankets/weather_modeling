@@ -100,6 +100,7 @@ value or exact settlement-source skill.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
+| Event-driven C1+B producer | `codex/event-driven-c1b-shadow-producer-v1` at `3a6c755` | **BLOCKED** — downstream validator/scorer is committed, but no clean handoff of the upstream raw-source 29-feature builder is available; no real model-input events have been emitted |
 | NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` | **ACTIVE, source-only** — 24-hour metadata receipt capture is running; terminal-audit and deterministic-manifest tooling is committed; no sounding values or performance scores retained |
 
 ## Completed isolated work awaiting audit or integration
@@ -133,5 +134,7 @@ confirmation, and finish the additional-forecast collector acceptance tests.
 Do not fit another adaptive discrete head on the same exposed corrected-C1
 population. Any successor needs genuinely new causal information or untouched
 confirmation, while retaining the station and one-sided-tail safeguards. The
-ASOS five-minute operator limitation remains a separate settlement gate. See
+NWS source screen cannot advance to a scored feature test until task #21 has a
+clean source-builder handoff and can validate accepted event inputs. The ASOS
+five-minute operator limitation remains a separate settlement gate. See
 `NEXT_ACTIONS.md`.

@@ -12,6 +12,7 @@ in research reports and the archive.
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 | 2 | NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` | complete the bounded 24-hour capture, retain the terminal integrity audit and deterministic metadata-only source manifest, and decide whether any same-day KATL/KMSY test is justified |
+| 3 (blocked dependency) | Event-driven C1+B producer | `codex/event-driven-c1b-shadow-producer-v1` | obtain a clean handoff of the raw-source 29-feature builder, then emit replayable, hash-bound accepted events under the frozen event schema |
 
 ## Adaptive distribution experiment status
 
@@ -25,6 +26,13 @@ the same exposed dates. A future candidate requires genuinely new causal
 information or untouched confirmation, a separate predeclaration, and the same
 station and one-sided-tail safeguards. Do not start a center change on top of a
 rejected head.
+
+Any future source-feature score also depends on task #21 emitting accepted
+event-time C1+B inputs from a clean upstream source-builder handoff. A raw
+collector receipt alone is not a model-input acceptance event. Task #25 may
+complete its source-feasibility decision while #21 is blocked, but must not
+start a scored feature test without that dependency and a separate experiment
+registration.
 
 ## Dependency-ordered queue
 

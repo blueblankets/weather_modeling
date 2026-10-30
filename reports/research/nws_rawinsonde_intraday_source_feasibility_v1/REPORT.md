@@ -47,6 +47,14 @@ Vertical temperature and moisture structure can distinguish a shallow stable lay
 
 The NWS feed documentation’s update schedule does not supply our collector’s receipt. A historical `Last-Modified` timestamp cannot replace it. The running collector records the local request/response interval, source response headers, snapshot hash, station ID, and report type for new snapshots while discarding profile values. These are source-collector receipts, not proof of acceptance by a production feature pipeline. Its output directory is `live_capture_20261030T0206Z/`; it is scheduled to stop after 24 hours.
 
+That distinction is a current integration dependency, not just a future schema
+detail: board task #21's committed downstream validator/scorer has no real
+source-built 29-feature event rows because the upstream builder lacks a clean
+handoff. The source screen can determine whether report receipts are promising,
+but cannot establish that a profile would reach C1+B before a decision. A
+follow-on feature score must wait for accepted event-time inputs and its own
+predeclared experiment; the existing dirty builder tree remains untouched.
+
 ## Live capture lifecycle and recovery
 
 The initial capture retained three snapshots (`sn.0185.txt` through `sn.0187.txt`) with local receipts. It found no target-site headers in two snapshots and two duplicate KFGZ `TTCC` headers in the other; no sounding values were persisted. Retrospective server timestamps remain separate from these local receipts.

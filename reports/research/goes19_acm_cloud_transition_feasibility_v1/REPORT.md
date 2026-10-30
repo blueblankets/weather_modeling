@@ -240,6 +240,51 @@ were not read. The coverage artifact is
 [CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029T2130Z.json](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261029T2130Z.json),
 SHA-256 `fdfdb321d1877dae00ee2dc827ec853db6bd7fe5015d734e0713c5fdc0dc03d0`.
 
+### Pre-target capture timing update (latest manifest poll 2026-10-30T02:57:41Z)
+
+The independent integrity audit as of 02:55:37Z verified 234 accepted and
+materialized objects (1,126,338,233 bytes). Every object passed byte-size and
+SHA-256 checks, with zero unresolved missing, retryable, or terminal records.
+The manifest remained `running` at the 02:57:41Z poll with the same 234 objects
+and byte count. The output lock is held, so I did not start a second collector.
+Scan intervals include 231 × 300 s, one 299 s, and one 14,700 s gap. The
+capture is still before the first registered fixed-LST target window, which
+starts at 05:00Z; the latest scan in this snapshot started at 02:51:17Z.
+
+The station-coverage/dynamics audit shortly after the integrity snapshot, as
+of 02:51:51Z, verified and parsed 233 objects. Every scan at all eight stations
+had 100% joint-good pixels for the diagnostic 5×5, 11×11, and 21×21 crops.
+There were 220 exact 15-minute cloud-probability pairs per station. Mean
+absolute 15-minute changes varied by station and window, establishing only
+that the source contains changing readings; this does not establish forecast
+information or select a feature.
+
+For the 222 accepted scans whose start was at or after collector launch, the
+ledger's first-local-listing time followed scan end by a median 2,120.696 s,
+nearest-rank p90 10,839.295 s, and maximum 19,167.539 s; 168/222 exceeded 90 s.
+The completed GET followed first local listing by a median 2.550 s (p90
+16.130 s; maximum 29.005 s). These are this collector's local times, not
+first-public availability. Most of the observed delay occurred before this
+collector first listed the object, so scan time or S3 `LastModified` cannot be
+used to backdate feature availability. A later feature join should preserve
+GOES scan end, completed local GET receipt, and scan age; pair these with each
+NDFD issue's receipt and band interval, and compute remaining daylight from
+the fixed-LST settlement horizon. Only inputs received by the decision may be
+used, with any staleness cutoff frozen before scoring.
+
+This checkpoint strengthens the data-integrity and source-variability evidence,
+but exposes a material local-timeliness limitation. The earliest registered
+target window begins at 05:00Z, after the latest 02:57Z poll, and neither
+feature value nor market value was tested.
+Continue the already-running bounded capture; keep scoring and feature
+selection behind the receipt-time and exact settlement gates. Artifacts:
+[integrity snapshot 02:49Z](CAPTURE_INTEGRITY_PROGRESS_20261030T0249Z.json)
+(SHA-256 `78880b9dde769dac33499e134f61f51a60b39b3f9264a22cf1ada9eeb75e45f9`),
+[multi-scale snapshot 02:51Z](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261030T0249Z.json)
+(SHA-256 `19a4104c9f455fc3691af7b5a39e2f142ef0a94cac64f5c978df2933fc6b0021`),
+and [integrity snapshot 02:55Z](CAPTURE_INTEGRITY_PROGRESS_20261030T0256Z.json)
+(SHA-256 `c64f18d062219318857ae790cfe3f18c7642efa2935bddd600c5ffd7a9484bbc`).
+
 ## Overlap check
 
 This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests observed cloud state and cloud clearing rather than surface-temperature retrievals. It is also distinct from neighboring-METAR innovations (#5), NDFD guidance (#13), and the residual-shape head (#15).

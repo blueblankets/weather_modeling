@@ -97,11 +97,24 @@ score yet.
     parser/capture-timing audit completed at `04:18:39.840Z` and passed for 52
     objects / 162,354,454 bytes on 163 ledger entries (tail
     `7e25cfc9e7472ff7f05010c06fc1e338a989a54c3abe15042f48b9c49bed7602`).
-    The collector PID 5548 was confirmed live at 04:19Z. Do not restart it or
-    remove its lock. Five Oct 29 Modern Standby gaps remain.
+    Poll 167 completed at `2026-10-30T04:41:13.630Z` (HTTP 200, nine product
+    keys, no new object). Hash-only audit artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T044250Z.json`
+    (SHA-256
+    `e766dc78b7ead4fe369f770abac11cc6bc6d74122901fb39e7cbe41708f060c1`)
+    verified 52 objects / 162,354,454 bytes on 168 ledger entries (tail
+    `782cac81262c7e19f31f56bd6074120ef7b98c4ea553a303f6b121cea584a6fa`).
+    This does not replace the 04:18 full parser audit. PID 5548 was no longer
+    present on the later process check; the existing lock was left untouched
+    and the collector was not restarted. Five Oct 29 Modern Standby gaps remain.
     Metadata-only check of the exact Oct 31 event tickers at 03:49Z returned
     HTTP 404 for all eight; no quotes, payouts, or outcomes were requested.
     Its timestamped manifest and method are recorded in `SOURCE_FEASIBILITY.md`.
+    A further metadata-only recheck at `04:39:55.838Z`–`04:39:59.124Z` again
+    returned HTTP 404 for all eight tickers; the 52-byte response bodies share
+    SHA-256 `dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1`.
+    The preceding `04:39:37Z` attempt failed local DNS resolution and is not
+    an exchange result. Neither attempt requested prices, payouts, or outcomes.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
     Snapshot `interval_alignment_asof_20261030T041404Z.jsonl` (SHA-256
     `e554c4c92b01e318369ca08bf4988ef4c0c1d3bfe568edbd0a6b694d83ccc352`)

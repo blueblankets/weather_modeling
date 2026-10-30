@@ -829,3 +829,40 @@ receipt-timing artifact
 (SHA-256
 `2882e7ad911df11964c9bb90cc5ba10d3b7f8980726796006740813b5f22603d`). No
 labels, prices, payouts, or scores were read.
+
+### Prospective capture and event metadata recheck — 2026-10-30 04:42Z
+
+Poll 167 completed at `2026-10-30T04:41:13.630Z` (HTTP 200, nine product
+keys, no new objects). A hash-only audit verified all 52 existing objects /
+162,354,454 bytes against the 168-entry ledger; its tail is
+`782cac81262c7e19f31f56bd6074120ef7b98c4ea553a303f6b121cea584a6fa`. The
+audit artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T044250Z.json`
+(SHA-256
+`e766dc78b7ead4fe369f770abac11cc6bc6d74122901fb39e7cbe41708f060c1`), with
+companion cycle-clock and receipt-timing artifacts. This is a hash-only check;
+the last full parser audit remains the 52-object audit completed at 04:18Z.
+Five Oct 29 Modern Standby gaps remain.
+
+The metadata-only collector was first attempted at
+`2026-10-30T04:39:37.000Z`; local DNS resolution failed for all eight exact
+Oct 31 tickers, so this attempt produced no Kalshi response and is not
+availability evidence. Its manifest is
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261030T043937Z.json`
+(SHA-256
+`abf282381a0aeeec21976a445f493083fa76415e64fb93f21e455d5b3f8ea586`). A
+retry using the same metadata-only endpoint ran from
+`2026-10-30T04:39:55.838Z` to `04:39:59.124Z`; all eight returned HTTP 404.
+Each response was 52 bytes with SHA-256
+`dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1`, and all
+eight retained bodies match that hash under
+`data/raw/kalshi_event_metadata_ndfd_v1/20261030T043955Z/26OCT31/`. The
+successful manifest is
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261030T043955Z.json`
+(SHA-256
+`fb0cd8e659d6b00d769bc58b88bede68d4aa03e85e718f11ca21f161ddb21138`). No
+prices, payouts, or outcome values were requested. These 404s describe only
+point-in-time metadata availability; they do not establish later listing,
+full rule text, or event source/version binding. Collector PID 5548 was no
+longer present on the subsequent process check; its lock was left untouched
+and no restart was attempted.

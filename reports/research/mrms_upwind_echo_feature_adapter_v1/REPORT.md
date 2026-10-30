@@ -56,3 +56,12 @@ Artifacts: [input](LIVE_SMOKE_INPUT_20261030T1540Z.jsonl), SHA-256 `0BD7147D84EF
 ## Limits and next dependency
 
 The live parser smoke validates one accepted object and the grid mapping. The source-only extraction checkpoints validate as-of decision grids but did not include causal wind, so they cannot exercise directional features or growth end to end. The event-driven producer must supply the existing causal wind context in the documented JSONL shape before integration. A separate predeclared task, at least 365 consecutive prospective source days, the replayable C1+B producer, and the settlement/label gate remain prerequisites to scoring. This branch establishes no predictive or trading value.
+
+
+### 16:13:00Z event-time source extraction
+
+At decision time `2026-10-30T16:13:00Z`, the adapter selected the accepted `16:08:44Z` MRMS product (age 4.267 minutes; GET complete `16:11:39.374Z`, parse complete `16:11:47.444Z`) and the eligible `15:58:43Z` lag scan. Both scans were receipt- and parse-complete before the decision. The collector snapshot bound by the sidecar was updated at `16:13:57Z` and contained 216 accepted objects, with no non-accepted object records. Its SHA-256 is `09431C2858245FDC0F619465E53ADB2AC10AAD92592E6C2AA28798D414422A8A`.
+
+Near-region 20-dBZ echo fractions were available at 3/8 stations: KAUS `0.22580645` on `0.42758621` valid-cell coverage, KPHX `0.39603960` on `0.33006536`, and KSEA `0.32707775` on `1.0`. The other five stations had zero valid cells in the near region, so those rows carry no echo estimate. The decision input omitted causal wind at all eight stations; upwind fractions and growth therefore remain missing. This single snapshot supports source parsing and timing only, not stable coverage, forecast skill, or market value.
+
+Artifacts: [input](LIVE_SMOKE_INPUT_20261030T1613Z.jsonl), SHA-256 `5B160FA77901A3C50083FE9079F2921CE066163D82A1044F8424D06EEFCE96A0`; [output](LIVE_SMOKE_20261030T1613Z.jsonl), SHA-256 `3287EAF3FADB9AF33239B9EEF88BA3B457A86730D40537C4AF7742C41133160D`; [lineage manifest](LIVE_SMOKE_20261030T1613Z.jsonl.manifest.json), SHA-256 `186A61AB20C75C6EC93A2E0506821C4F84A3CC68BE59ED8CDEEFD27B241EE8CE`. The sidecar binds the collector snapshot, decision input, adapter, station configuration, output rows, and current/lag raw object hashes (`97FCF849E837DB52DD319724812C19C6550576A9CF08746B4ADD4B3DB0D796D0` and `EA59F57DC83D2B810A26BBF45A70F9DED972D4CA953890270945CB4BE50B31CF`).

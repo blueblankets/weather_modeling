@@ -504,3 +504,53 @@ receipt to interval end ranges from `2.547421` to `20.465651` hours, with a
 `9.467373`-hour median. This remains one price-exposed date and a source-timing
 diagnostic only; local receipt does not prove first-public availability. No
 labels, market prices, or forecast/trading scores were read.
+
+## Capture refresh through 02:05Z on 2026-10-30
+
+The collector remained live as PID 5548. Poll 126 at `2026-10-30T02:00:44Z`
+listed four Oct 30 keys, received in sequence through
+`YGUZ98_KWBN_202610300146` at `02:00:46.731Z`; that object is 3,105,977 bytes
+with SHA-256
+`00f469cc3833aa20b33da35280b0ba9f4e48c688f1991737e7856131acede331` and
+parsed by `02:00:47.035Z`. Poll 131 at `02:05:47Z` found no new keys.
+Poll 132 at `02:10:48Z` also found no new keys; a hash-only audit at that
+checkpoint verified all 47 objects / 146,819,420 bytes across 133 ledger
+entries, with tail SHA-256
+`0e39ef8d6462135f839fcf29c794b67ca5ddd6ef0bb9c8169110cc14fe0b0597`. The full
+parser reparse remains bound to poll 131 below.
+
+At UTC-date close, the final listing for Oct 29 contained 48 exact keys. Five
+were not captured before the date closed:
+`YGUZ98_KWBN_202610292146`, `YGUZ98_KWBN_202610292216`,
+`YGUZ98_KWBN_202610292246`, `YGUZ98_KWBN_202610292316`, and
+`YGUZ98_KWBN_202610292346`. The prior poll completed at `21:52:16.348Z`; the
+next listing ran at `02:00:43.418Z`. Windows System power events show Modern
+Standby began after lid close at 16:54:11 CDT on Oct 29 and ended at 20:59:06
+CDT; network connectivity was disconnected while in standby. The missed keys
+remain recorded as gaps. No duplicate collector or late-backfill process was
+started while the original process remained live.
+
+A full parser reparse passed for all 47 captured objects / 146,819,420
+bytes across 132 ledger entries as of poll 131. The snapshot ledger tail is
+`5518abf16964bbcaa5c6f66b0e09d7fd78d4f2863c4fbcbead2eff3ab2c29961`; the audit
+records five missed as-of keys on one finalized UTC date. Snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T020547Z.jsonl`
+(SHA-256
+`ec0e385ecbcbcfb509a8209134db991ba1ffdf8316f475e7c855ddb3caea548b`) contains
+1,128 captured station-band rows: 344 for Oct 29, 376 for Oct 30, 376 for Oct
+31, and 32 for Nov 1. All rows map to one unambiguous fixed-LST event date; the
+five missed objects are not represented in this snapshot. Across 46 adjacent
+object transitions, 22 of 928 comparable values changed in six transitions.
+The most recent value change remains the KDEN band-3 `+1.979956°F` change from
+the 20:16Z to 20:46Z issue. These are source-content changes only.
+
+The Oct 30 receipt-timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T020547Z.json`
+(SHA-256
+`512b3100e86a934417d4d300981b950a92882531850721450493f8ca756aaafb`) covers
+376 captured rows: 376 receipts preceded interval start, zero arrived during
+the interval, and zero arrived at/after its end. Receipt-to-interval-end time
+ranges from `21.987019` to `44.465651` hours, with median `33.466937` hours.
+This is prospective source-timing evidence only; local GET receipt does not
+prove first-public availability. No labels, market prices, or forecast or
+trading scores were read.

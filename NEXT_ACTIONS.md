@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-10-29**
+As of: **2026-10-30**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -79,18 +79,22 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest source checkpoint is poll 118, completed at 21:27:08.683Z. It
-    found issue `YGUZ98_KWBN_202610292116`, locally received at 21:27:09.283Z
-    and parsed by 21:27:09.828Z (3,123,641 bytes; SHA-256
-    `b1d66b88b5ee91feb0f5077b82cbab976061da018ea8e4e09420c50141da2092`). A
-    full parser/hash audit passed all 43 objects / 134,395,177 bytes across
-    120 ledger entries; there were zero missed as-of keys and zero finalized
-    dates. The updated alignment snapshot maps 1,032 rows across Oct 29–31;
-    22/856 exact comparable station-band values changed across six of 42
-    transitions, and the new issue changed none of its 16 comparable values.
-    For Oct 29, 160/344 local receipts preceded interval start and 184 arrived
-    during it; none arrived at/after interval end. This is source-integrity and
-    timing evidence only, not a forecast score.
+    The latest source checkpoint is poll 132 at `2026-10-30T02:10:48Z`;
+    polls 131 and 132 found no new keys.
+    Poll 126 received four Oct 30 objects; the latest is
+    `YGUZ98_KWBN_202610300146`, received at `02:00:46.731Z` and parsed at
+    `02:00:47.035Z` (3,105,977 bytes; SHA-256
+    `00f469cc3833aa20b33da35280b0ba9f4e48c688f1991737e7856131acede331`).
+    The full parser reparse at poll 131 verified 47 objects / 146,819,420 bytes
+    across 132 ledger entries. A hash-only audit at poll 132 verified the same
+    set across 133 entries; current ledger tail is
+    `0e39ef8d6462135f839fcf29c794b67ca5ddd6ef0bb9c8169110cc14fe0b0597`. Five
+    Oct 29 keys were missed during a Windows Modern Standby interval and are
+    retained as explicit gaps.
+    The alignment snapshot maps 1,128 rows across Oct 29–Nov 1; 22/928 exact
+    comparable station-band values changed across six of 46 transitions. For
+    Oct 30, all 376 captured rows were received before their interval start.
+    This is source-integrity and timing evidence only, not a forecast score.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text
     was not retrieved. Metadata-only snapshots on October 29 named TWC for all

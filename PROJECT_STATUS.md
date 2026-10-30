@@ -80,8 +80,21 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; through poll 218 at 15:56Z** — poll 216 captured issue `YGUZ98_KWBN_202610301546` at local GET receipt 15:51:29.873Z (3,115,326 bytes; SHA-256 `b3b42db1974f2885576df8ef8950cb937c280fb39211b36582f41bc1b7faa8cb`); poll 218 at 15:56:31.622Z found no new object. Hash-only audit at 15:56:52Z passed for unchanged 75 objects / 233,951,320 bytes on the 219-entry ledger (tail `02fb534c94e9c3b53544ea2ad45840f3b03d3dec84a9bb539d4724885a5b2a16`; artifact `capture_audit_asof_20261030T155652Z.json`, SHA-256 `03fff3ecd263e27e14d3a82d4fa592843c133bcb12d239a45f1ca088c1855cce`). Five Oct 29 missed-as-of keys remain. The current alignment has 1,800 rows, all with local receipts and unambiguous fixed-LST event dates; 41/1,536 comparable values changed across nine of 74 transitions. The latest 15:16Z→15:46Z pair matched all 24 intervals with no value changes. This is source-content evidence, not forecast skill. Preserve the existing collector and do not start another. Exact event station, period, overrides, final source version, and exchange adjudication remain unresolved. Source-only; no labels, prices, payouts, outcomes, or model scores were read. See `reports/research/ndfd_edited_maxt_c1b_v1/INTERVAL_ALIGNMENT_AUDIT.md` and `SOURCE_FEASIBILITY.md`. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; latest full parser reparse through poll 223 at 16:21Z** — previous saved hash-only capture audit passed for 75 objects at 15:56Z (artifact `capture_audit_asof_20261030T155652Z.json`, SHA-256 `03fff3ecd263e27e14d3a82d4fa592843c133bcb12d239a45f1ca088c1855cce`). At 16:21:38Z a full parser reparse passed for 76 objects / 237,067,591 bytes on the 225-entry ledger (tail `2bbf8fd708c50f0de2d89d6e3300a8241c022b8b133b7cae56b341a42cc3c88d`). Five Oct 29 missed-as-of keys remain; preserve their missing status and the existing collector. Exact event station, period, overrides, final source version, and exchange adjudication remain unresolved. Source-only; no labels, prices, payouts, outcomes, or model scores were read. See `reports/research/ndfd_edited_maxt_c1b_v1/INTERVAL_ALIGNMENT_AUDIT.md`, `SOURCE_FEASIBILITY.md`, and `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`. |
 | Model experiment selection | C1 comparator and active causal-source work | **NOT SELECTED** — the audited adaptive discrete head V1 is rejected; keep C1 frozen and choose a materially different candidate after active source evidence is ready. See `NEXT_ACTIONS.md`. |
+
+The 2026-10-30 source-timing review found a candidate as-of clock for the
+current public S3 object version: `LastModified` is its creation/latest-change
+time, with no bucket versioning configured. Across selected dates, all 63
+April 16–17, 2020 objects were last modified on June 1 (about 45–46 days after
+issue), while selected June 2020, November 2023, and October 2026 objects were
+generally modified within minutes of issue. Historical public-read state is
+unverified. AWS's July 15, 2020 public-dataset announcement lists NDFD among
+datasets made available, but it and NCEI's archive coverage page do not establish the
+bucket's exact first anonymous-read time; `LastModified` alone cannot date
+public readability. The clock is not adopted for causal scoring. See the
+detailed report and 207-object metadata artifact in the NDFD research
+directory.
 
 ## Completed isolated work awaiting audit or integration
 
@@ -122,7 +135,9 @@ object decoded successfully on the frozen C1+B station points. The source is
 feasible for prospective, receipt-timestamped capture as a candidate additive
 feature. Archive `LastModified` does not establish first availability, daytime
 MaxT is not equated with the fixed-LST settlement maximum, and no weather or
-Kalshi performance result follows from this source check. See
+Kalshi performance result follows from this source check. S3 `LastModified` may
+date the current archived version but does not prove historical public access
+or original upstream first availability. See
 `reports/research/ndfd_edited_maxt_c1b_v1/`.
 
 For prospective market evaluation, official Kalshi daily-high event rules

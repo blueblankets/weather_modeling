@@ -1,0 +1,2185 @@
+{
+  "schema_version": 1,
+  "capture_started_utc": "2026-10-30T16:32:47.3426395+00:00",
+  "capture_completed_utc": "2026-10-30T16:32:48.9332679+00:00",
+  "authentication": "none; anonymous public S3 requests",
+  "bucket": "noaa-ndfd-pds",
+  "region": "us-east-1",
+  "get_bucket_versioning": {
+    "request_url": "https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/?versioning",
+    "http_status": 200,
+    "request_started_utc": "2026-10-30T16:32:47.3439483+00:00",
+    "response_received_utc": "2026-10-30T16:32:47.7250770+00:00",
+    "response_text_sha256": "30c7428d959a068532915507b5807f49521f7ea6ce74554377ecb0e21147176e",
+    "response_xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<VersioningConfiguration xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"/>",
+    "status": null
+  },
+  "object_version_samples": [
+    {
+      "prefix": "wmo/maxt/2020/04/16/YGUZ98_KWBN_",
+      "request_url": "https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/?versions&prefix=wmo%2Fmaxt%2F2020%2F04%2F16%2FYGUZ98_KWBN_",
+      "http_status": 200,
+      "request_started_utc": "2026-10-30T16:32:47.7539992+00:00",
+      "response_received_utc": "2026-10-30T16:32:48.0058103+00:00",
+      "response_text_sha256": "1eee4077a973540dcef488df12290ee6b91102fe0d8ee27c24d69b20fba56ded",
+      "is_truncated": false,
+      "current_version_count": 17,
+      "null_version_count": 17,
+      "issue_to_last_modified_minutes": {
+        "min": 66115.833333,
+        "median": 66356.766667,
+        "max": 66596.716667,
+        "over_24_hours": 17
+      },
+      "objects": [
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161548",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T15:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66596.716667,
+          "etag": "\"010fa94144d17642861964b3087b4aec\"",
+          "size_bytes": 3080779
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161618",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T16:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66566.733333,
+          "etag": "\"178314b908850abcd7d13674c2df2286\"",
+          "size_bytes": 3085390
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161648",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T16:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66536.733333,
+          "etag": "\"6edc4bdc4f146d84ccea6f2290a32c2e\"",
+          "size_bytes": 3084495
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161718",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T17:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66506.733333,
+          "etag": "\"802cb09c7259246cdc97e2df65ddc969\"",
+          "size_bytes": 3087637
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161747",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T17:47:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:45.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66477.75,
+          "etag": "\"9a411623356dde4e0c6cd9e3167475a9\"",
+          "size_bytes": 3086610
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161817",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T18:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:45.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66447.75,
+          "etag": "\"729dbe607c0ff18b52b0c07932da212f\"",
+          "size_bytes": 3088545
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161848",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T18:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66416.766667,
+          "etag": "\"272f20d44dd56dccdfc2d577a131b9fa\"",
+          "size_bytes": 3091055
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161918",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T19:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66386.766667,
+          "etag": "\"9b0b9644103436f02011f28243de102f\"",
+          "size_bytes": 3093788
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004161948",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T19:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66356.766667,
+          "etag": "\"66ad305736088c467ec8914f0bdda65a\"",
+          "size_bytes": 3095587
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162018",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T20:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:47.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66326.783333,
+          "etag": "\"380e3e8c7e34107f909cfb1b7503171e\"",
+          "size_bytes": 3089790
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162047",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T20:47:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:47.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66297.783333,
+          "etag": "\"84bee56464a557ad78cd1548a1f3169a\"",
+          "size_bytes": 3084815
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162119",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T21:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:48.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66265.8,
+          "etag": "\"464adfda78d7e1ad8f37daac994468e3\"",
+          "size_bytes": 3084083
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162149",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T21:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:48.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66235.8,
+          "etag": "\"0a46b2352235370bd05c309b3ad47553\"",
+          "size_bytes": 4104113
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162218",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T22:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:49.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66206.816667,
+          "etag": "\"5881afd7f130ae70c3716432db93968f\"",
+          "size_bytes": 4106546
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162249",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T22:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:49.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66175.816667,
+          "etag": "\"3a446582e4fbf658e967537d7d96115f\"",
+          "size_bytes": 4108889
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162318",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T23:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:49.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66146.816667,
+          "etag": "\"fe02072c518f485863935ecc21a90c50\"",
+          "size_bytes": 4109491
+        },
+        {
+          "key": "wmo/maxt/2020/04/16/YGUZ98_KWBN_202004162349",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-16T23:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:44:50.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66115.833333,
+          "etag": "\"bcb5e2e0ec3a726f35bf961d9605904f\"",
+          "size_bytes": 3064085
+        }
+      ]
+    },
+    {
+      "prefix": "wmo/maxt/2020/04/17/YGUZ98_KWBN_",
+      "request_url": "https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/?versions&prefix=wmo%2Fmaxt%2F2020%2F04%2F17%2FYGUZ98_KWBN_",
+      "http_status": 200,
+      "request_started_utc": "2026-10-30T16:32:48.1354875+00:00",
+      "response_received_utc": "2026-10-30T16:32:48.3103131+00:00",
+      "response_text_sha256": "7d8bf28f357e8c00ecbb91fc1881e87dbd9d2d4d8943a4ea58521c47fa950e3b",
+      "is_truncated": false,
+      "current_version_count": 46,
+      "null_version_count": 46,
+      "issue_to_last_modified_minutes": {
+        "min": 64698.766667,
+        "median": 65405.616667,
+        "max": 66110.45,
+        "over_24_hours": 46
+      },
+      "objects": [
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170017",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T00:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:27.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66110.45,
+          "etag": "\"cf3ccfc55f5e53114e52e55205364a74\"",
+          "size_bytes": 3064085
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170049",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T00:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:27.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66078.45,
+          "etag": "\"7b2ec4ed77686d55bf461ebc9a6501d6\"",
+          "size_bytes": 3064085
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170119",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T01:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:28.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66048.466667,
+          "etag": "\"0356036d6c7a258561192322dbeda063\"",
+          "size_bytes": 3064085
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170148",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T01:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:28.0000000+00:00",
+          "last_modified_minus_issue_minutes": 66019.466667,
+          "etag": "\"2ca5f5dd071aa80fc0348829c4e9f2d9\"",
+          "size_bytes": 3064335
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170217",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T02:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:29.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65990.483333,
+          "etag": "\"d6ff99aae08d60f05d194dfeb2361031\"",
+          "size_bytes": 3064365
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170247",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T02:47:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:30.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65960.5,
+          "etag": "\"fa0f5a07e42440245a805d51ee305553\"",
+          "size_bytes": 3065971
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170317",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T03:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:30.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65930.5,
+          "etag": "\"4999e382cbb48ef2cbdafc2472ad664c\"",
+          "size_bytes": 3066184
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170348",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T03:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:30.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65899.5,
+          "etag": "\"fa8189e00c4d071d5f11cf2ff7a42cab\"",
+          "size_bytes": 3065830
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170419",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T04:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:31.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65868.516667,
+          "etag": "\"38d8bc8e4cd5beac2433390d32897884\"",
+          "size_bytes": 3065946
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170448",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T04:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:31.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65839.516667,
+          "etag": "\"654c00e3a6013bc5b3be44d8adfab22a\"",
+          "size_bytes": 3065950
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170518",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T05:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:32.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65809.533333,
+          "etag": "\"5f483b512846827f98247c9eb5922f5f\"",
+          "size_bytes": 3065660
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170615",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T06:15:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:32.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65752.533333,
+          "etag": "\"3f25ea14f6d445da65ec13e672c0a6d8\"",
+          "size_bytes": 3068367
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170648",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T06:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:32.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65719.533333,
+          "etag": "\"eadb4cfab76cd31e02fa31cf065a2b7d\"",
+          "size_bytes": 3071343
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170719",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T07:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:33.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65688.55,
+          "etag": "\"094902c85fe69301164c45f5d7147e6d\"",
+          "size_bytes": 3077431
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170749",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T07:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:33.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65658.55,
+          "etag": "\"8068f889f2cb6984106bb058d7ebbe21\"",
+          "size_bytes": 3076435
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170818",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T08:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:34.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65629.566667,
+          "etag": "\"fb048a4835a211efd13ff36750a95787\"",
+          "size_bytes": 3076445
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170848",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T08:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:34.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65599.566667,
+          "etag": "\"0fa0139d3a2b9230695ceaa0a141c9c3\"",
+          "size_bytes": 3069306
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170918",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T09:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:35.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65569.583333,
+          "etag": "\"5efcc7089d35199714499eca658e0f35\"",
+          "size_bytes": 3067723
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004170948",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T09:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:35.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65539.583333,
+          "etag": "\"1ae54fb2825cb055019bb5ffcfacc21e\"",
+          "size_bytes": 3067523
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171018",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T10:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:36.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65509.6,
+          "etag": "\"8ae6850efff84cf98296013b729ada54\"",
+          "size_bytes": 3067967
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171048",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T10:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:36.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65479.6,
+          "etag": "\"3332f9fb82f2e569de7d77f29f4299e3\"",
+          "size_bytes": 3062761
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171117",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T11:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:36.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65450.6,
+          "etag": "\"ececd5b92fa1d6ab95578e1b9ecb2ad7\"",
+          "size_bytes": 3062749
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171147",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T11:47:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:37.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65420.616667,
+          "etag": "\"a431e9aebe47f1712b4af4f7eb3d5b44\"",
+          "size_bytes": 3063234
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171217",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T12:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:37.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65390.616667,
+          "etag": "\"43a56daea02f503e35c82a29d20bd6ee\"",
+          "size_bytes": 3063234
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171249",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T12:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:37.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65358.616667,
+          "etag": "\"572c9acab70972bf8ff17bcc0dd7d16c\"",
+          "size_bytes": 3062585
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171318",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T13:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:38.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65329.633333,
+          "etag": "\"bc326ba48bef851b0d838bd5c569640d\"",
+          "size_bytes": 3061960
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171348",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T13:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:38.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65299.633333,
+          "etag": "\"f748c19bcf48d0fc41c67831062345b4\"",
+          "size_bytes": 3062070
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171417",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T14:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:38.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65270.633333,
+          "etag": "\"285ac9bbe6145126f96bd0a8e1c09af7\"",
+          "size_bytes": 3063905
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171448",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T14:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:39.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65239.65,
+          "etag": "\"f6383ebab5c69ca2c88d70ac855724be\"",
+          "size_bytes": 3064189
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171518",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T15:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:39.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65209.65,
+          "etag": "\"8e4a24885e954bd282682d4514f9b12c\"",
+          "size_bytes": 3063741
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171548",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T15:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:40.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65179.666667,
+          "etag": "\"66625a9140069307f10cb64e321341a9\"",
+          "size_bytes": 3064691
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171619",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T16:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:40.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65148.666667,
+          "etag": "\"305340e28fde673de9e904e06749fce1\"",
+          "size_bytes": 3063183
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171648",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T16:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:41.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65119.683333,
+          "etag": "\"2c36d0e1bb67404debf006f316142a2f\"",
+          "size_bytes": 3064634
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171717",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T17:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:41.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65090.683333,
+          "etag": "\"2c293fa0ce984c8241dbc2e100d8f003\"",
+          "size_bytes": 3065747
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171748",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T17:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:41.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65059.683333,
+          "etag": "\"a3519fdb8fde3a73fe8b1d66d5f96968\"",
+          "size_bytes": 3067332
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171817",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T18:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:42.0000000+00:00",
+          "last_modified_minus_issue_minutes": 65030.7,
+          "etag": "\"8c929599a9122db95e8df36d17af072e\"",
+          "size_bytes": 3071944
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171848",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T18:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:42.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64999.7,
+          "etag": "\"b212c23e6feb20dc09988380a5a317c1\"",
+          "size_bytes": 3074005
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171919",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T19:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64968.716667,
+          "etag": "\"9afdea801204a9be13032927ea652fbe\"",
+          "size_bytes": 3080954
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004171948",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T19:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64939.716667,
+          "etag": "\"c0574a657abe4aa94c6532c7ec373507\"",
+          "size_bytes": 3082429
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004172018",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T20:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64909.716667,
+          "etag": "\"9cc4579d9f1a10e5cfd703b6832a1281\"",
+          "size_bytes": 3088423
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004172119",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T21:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64848.733333,
+          "etag": "\"7fc38a274f8cf6efcdf7d7153cb6a875\"",
+          "size_bytes": 3083135
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004172150",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T21:50:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64817.733333,
+          "etag": "\"fd26a269ff82de4bf25bf5ae85fa7621\"",
+          "size_bytes": 4108003
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004172218",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T22:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64789.733333,
+          "etag": "\"9ddb73fdcf21856710a10b8cf410c34b\"",
+          "size_bytes": 4109575
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004172249",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T22:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:45.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64758.75,
+          "etag": "\"e67ceb55930877561b59309e5d54e2df\"",
+          "size_bytes": 4114286
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004172318",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T23:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:45.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64729.75,
+          "etag": "\"bc18ee946aac399c0384ecff67649f0d\"",
+          "size_bytes": 4114109
+        },
+        {
+          "key": "wmo/maxt/2020/04/17/YGUZ98_KWBN_202004172349",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-04-17T23:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:07:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 64698.766667,
+          "etag": "\"c660f2ed3c280d5f44431572ef8a3a76\"",
+          "size_bytes": 3078030
+        }
+      ]
+    },
+    {
+      "prefix": "wmo/maxt/2020/06/01/YGUZ98_KWBN_",
+      "request_url": "https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/?versions&prefix=wmo%2Fmaxt%2F2020%2F06%2F01%2FYGUZ98_KWBN_",
+      "http_status": 200,
+      "request_started_utc": "2026-10-30T16:32:48.3478245+00:00",
+      "response_received_utc": "2026-10-30T16:32:48.5186729+00:00",
+      "response_text_sha256": "70afd15d05a7ab1ad2f55fa33413a6bf9879b7c860c70e9ccd6e0179f9478c82",
+      "is_truncated": false,
+      "current_version_count": 48,
+      "null_version_count": 48,
+      "issue_to_last_modified_minutes": {
+        "min": 1.35,
+        "median": 4.266666,
+        "max": 8.35,
+        "over_24_hours": 0
+      },
+      "objects": [
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010019",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T00:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T00:21:56.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.933333,
+          "etag": "\"dc6036e162a5c4543ac70fa402bf5079\"",
+          "size_bytes": 3101330
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010050",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T00:50:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T00:52:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.716667,
+          "etag": "\"e0c0cc5fe0cdc93402229257aa0ffce4\"",
+          "size_bytes": 3097449
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010118",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T01:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T01:23:29.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.483333,
+          "etag": "\"a030972fea5ff0306ceac5f1302c8109\"",
+          "size_bytes": 3097449
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010149",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T01:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T01:54:15.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.25,
+          "etag": "\"776074125cc30376fa49a6b212180e23\"",
+          "size_bytes": 3097449
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010219",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T02:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T02:25:01.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.016667,
+          "etag": "\"0243581876c07927c223f478255b95fb\"",
+          "size_bytes": 3096369
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010248",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T02:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T02:50:42.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.7,
+          "etag": "\"242c6eb5cf2a19adfafd9bfbf51299d6\"",
+          "size_bytes": 3096369
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010318",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T03:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T03:21:29.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.483333,
+          "etag": "\"6eae28c159aeb6f7ee422bbeff27681a\"",
+          "size_bytes": 3096369
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010349",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T03:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T03:52:15.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.25,
+          "etag": "\"ad562d78ffbe3d07f503c6956a6feb43\"",
+          "size_bytes": 3095810
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010419",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T04:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T04:23:05.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.083333,
+          "etag": "\"ae7ec1ccbd6d247a63046baf50866ab7\"",
+          "size_bytes": 3095810
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010449",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T04:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T04:53:54.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.9,
+          "etag": "\"a02ece1fc9436348f5edb22c7ab5cf82\"",
+          "size_bytes": 3095961
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010518",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T05:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T05:24:40.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.666667,
+          "etag": "\"df5589c1d9614bd728717c88df721244\"",
+          "size_bytes": 3099844
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010549",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T05:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T05:50:21.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.35,
+          "etag": "\"48890dfb9c8439df4a73accdf324cd5f\"",
+          "size_bytes": 3098797
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010615",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T06:15:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T06:21:09.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.15,
+          "etag": "\"313359abee015a95f2321dd071138e37\"",
+          "size_bytes": 3096085
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010649",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T06:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T06:51:55.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.916667,
+          "etag": "\"e54485fa77da09a4b5db96038579c33d\"",
+          "size_bytes": 3093751
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010719",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T07:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T07:22:42.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.7,
+          "etag": "\"a9929c7bd803aeaa2cea45af692b1fc2\"",
+          "size_bytes": 3094682
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010749",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T07:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T07:53:27.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.45,
+          "etag": "\"54e9e6927b45e49e754b721389c8b97b\"",
+          "size_bytes": 3097961
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010819",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T08:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T08:24:13.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.216667,
+          "etag": "\"ba551381f31eb9242e126108c4cf5a1e\"",
+          "size_bytes": 3104182
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010849",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T08:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T08:55:00.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.0,
+          "etag": "\"aed88ba87c507a6987aec247982ea17a\"",
+          "size_bytes": 3105616
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010919",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T09:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T09:20:40.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.666667,
+          "etag": "\"f3cd02372f3dd2185d2c50348983c6ad\"",
+          "size_bytes": 3104575
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006010949",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T09:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T09:51:27.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.45,
+          "etag": "\"b1305746c90fcb0dafc9e35fe474d224\"",
+          "size_bytes": 3103100
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011019",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T10:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T10:22:17.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.283333,
+          "etag": "\"d6e4cead2e8a7c3bd0f90dd9b7ccb2ca\"",
+          "size_bytes": 3103952
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011049",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T10:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T10:53:04.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.066667,
+          "etag": "\"0315fec5b5175af63c7f0a80de2753f7\"",
+          "size_bytes": 3103050
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011119",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T11:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T11:23:52.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.866667,
+          "etag": "\"1ae2ae6ca76a8d2dea8237ae41219723\"",
+          "size_bytes": 3103779
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011149",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T11:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T11:51:21.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.35,
+          "etag": "\"212e6b5fb41dcbe03785579312a664d3\"",
+          "size_bytes": 3103000
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011218",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T12:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T12:24:15.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.25,
+          "etag": "\"36b9ed2bc097d3064002e0a97b4b6d1a\"",
+          "size_bytes": 3103058
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011249",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T12:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T12:51:45.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.75,
+          "etag": "\"e474f3e7bb677ce565b068a075da0b22\"",
+          "size_bytes": 3103417
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011318",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T13:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T13:24:49.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.816667,
+          "etag": "\"9319fa915375aea7ad11bc8273d011c9\"",
+          "size_bytes": 3103324
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011349",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T13:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T13:52:55.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.916667,
+          "etag": "\"7a9f88ac866e57ac66e91bc809e5b7ff\"",
+          "size_bytes": 3104487
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011418",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T14:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T14:26:21.0000000+00:00",
+          "last_modified_minus_issue_minutes": 8.35,
+          "etag": "\"fc561aa0fc6f808b349279d01e47b334\"",
+          "size_bytes": 3104546
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011448",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T14:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T14:54:08.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.133333,
+          "etag": "\"c503e33e253bd73640daf486a2359c49\"",
+          "size_bytes": 3104956
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011518",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T15:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T15:22:04.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.066667,
+          "etag": "\"1359d936782561bfb4f55e049580e5f1\"",
+          "size_bytes": 3105365
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011549",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T15:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T15:55:28.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.466667,
+          "etag": "\"93f01426cb4e8947e975cadaa0e5d332\"",
+          "size_bytes": 3106743
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011621",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T16:21:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T16:29:11.0000000+00:00",
+          "last_modified_minus_issue_minutes": 8.183333,
+          "etag": "\"1b3744f43831619c35ca10ac6be75320\"",
+          "size_bytes": 3107644
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011651",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T16:51:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T16:57:56.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.933333,
+          "etag": "\"a05bcd088ffad84805da6a762c14e205\"",
+          "size_bytes": 3113396
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011720",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T17:20:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T17:26:03.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.05,
+          "etag": "\"5e780b3c5b3fcca7c5bbb426e516923b\"",
+          "size_bytes": 3116858
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011751",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T17:51:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T17:53:39.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.65,
+          "etag": "\"199624b9230c023a4f37de4b8b838b10\"",
+          "size_bytes": 3119560
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011820",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T18:20:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T18:26:49.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.816667,
+          "etag": "\"5de125d7d5cb7a93ba314e21b16d9333\"",
+          "size_bytes": 3119651
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011848",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T18:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T18:54:12.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.2,
+          "etag": "\"486548507145f48d46169bcf27a06b25\"",
+          "size_bytes": 3117388
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011918",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T19:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T19:21:39.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.65,
+          "etag": "\"b2b7af4a16bb500edb4a156ab42eba51\"",
+          "size_bytes": 3116670
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006011948",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T19:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T19:54:30.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.5,
+          "etag": "\"3ed04af33124627cc112dc8a23321574\"",
+          "size_bytes": 3117849
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012017",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T20:17:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T20:21:58.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.966667,
+          "etag": "\"89364ffdb7fa0dbec6d6ee77d6a7465c\"",
+          "size_bytes": 3124422
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012047",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T20:47:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T20:49:25.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.416667,
+          "etag": "\"f9e8f6b95dbb71bac23274ad1006da05\"",
+          "size_bytes": 3122701
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012119",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T21:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:22:21.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.35,
+          "etag": "\"7b71a368ea999d3548d65ead69e77038\"",
+          "size_bytes": 3120953
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012149",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T21:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T21:55:15.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.25,
+          "etag": "\"4990e7803edd7640b0dde96a3e66df6d\"",
+          "size_bytes": 4152044
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012219",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T22:19:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:22:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.733333,
+          "etag": "\"b77e45185a3c69f4ce91dbd72becf935\"",
+          "size_bytes": 4150414
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012248",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T22:48:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T22:50:16.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.266667,
+          "etag": "\"712cfedf7841ba0fcbbccc79fd256f2a\"",
+          "size_bytes": 4151479
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012318",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T23:18:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T23:23:04.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.066667,
+          "etag": "\"ab8f90d3e02b319d1a1466845d39deb8\"",
+          "size_bytes": 4153606
+        },
+        {
+          "key": "wmo/maxt/2020/06/01/YGUZ98_KWBN_202006012349",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2020-06-01T23:49:00.0000000+00:00",
+          "last_modified_utc": "2020-06-01T23:50:30.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.5,
+          "etag": "\"d5f73944f7dbe751738d876c9d51632e\"",
+          "size_bytes": 3100123
+        }
+      ]
+    },
+    {
+      "prefix": "wmo/maxt/2023/11/21/YGUZ98_KWBN_",
+      "request_url": "https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/?versions&prefix=wmo%2Fmaxt%2F2023%2F11%2F21%2FYGUZ98_KWBN_",
+      "http_status": 200,
+      "request_started_utc": "2026-10-30T16:32:48.5376495+00:00",
+      "response_received_utc": "2026-10-30T16:32:48.7077670+00:00",
+      "response_text_sha256": "6497324b54dc128e312436974af7a08add1b0ebd115dd70cbdeea78026f821d5",
+      "is_truncated": false,
+      "current_version_count": 48,
+      "null_version_count": 48,
+      "issue_to_last_modified_minutes": {
+        "min": -0.283333,
+        "median": 1.958334,
+        "max": 5.066667,
+        "over_24_hours": 0
+      },
+      "objects": [
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210017",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T00:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T00:19:25.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.416667,
+          "etag": "\"165c41e9d3ea3fe316e371c1eb2de931\"",
+          "size_bytes": 3064476
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210048",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T00:48:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T00:51:32.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.533333,
+          "etag": "\"f977c56ab6133d1005c43cfdce5d7009\"",
+          "size_bytes": 3064476
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210117",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T01:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T01:18:20.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.333333,
+          "etag": "\"475a8ed58070d0abcf394c78237eb092\"",
+          "size_bytes": 3064476
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210147",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T01:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T01:50:17.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.283333,
+          "etag": "\"61c375b86a39d669df7e3dfd1f362d8d\"",
+          "size_bytes": 3064439
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210217",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T02:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T02:17:05.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.083333,
+          "etag": "\"0270a9785b3b6c20cf925c1a78760441\"",
+          "size_bytes": 3064653
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210247",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T02:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T02:49:12.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.2,
+          "etag": "\"65b5772d0b73118a1f9f8b2d39cfe034\"",
+          "size_bytes": 3064431
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210310",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T03:10:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T03:10:37.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.616667,
+          "etag": "\"b5b4dd0176011ed7fb3b6504d8ced6e4\"",
+          "size_bytes": 3063895
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210346",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T03:46:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T03:47:55.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.916667,
+          "etag": "\"c637dc7d2ee82e6c2dec9be5d9c3776c\"",
+          "size_bytes": 3063894
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210412",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T04:12:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T04:14:42.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.7,
+          "etag": "\"20d9dbaa95171538406297ac1f616617\"",
+          "size_bytes": 3063894
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210447",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T04:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T04:46:52.0000000+00:00",
+          "last_modified_minus_issue_minutes": -0.133333,
+          "etag": "\"bac69f7a48876ae53868dff0c47d476f\"",
+          "size_bytes": 3063410
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210510",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T05:10:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T05:13:34.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.566667,
+          "etag": "\"d13b96a175591dcc11314b23fa20d368\"",
+          "size_bytes": 3062898
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210547",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T05:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T05:51:04.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.066667,
+          "etag": "\"24b723f37d2ed9e242438d9ae031c920\"",
+          "size_bytes": 3061974
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210611",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T06:11:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T06:12:30.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.5,
+          "etag": "\"e255b6ca7a3ea2c24c296deb1a5aa5dd\"",
+          "size_bytes": 3061974
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210647",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T06:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T06:49:55.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.916667,
+          "etag": "\"81b20837fdb02d91ee97382d6e4a3730\"",
+          "size_bytes": 3066402
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210717",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T07:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T07:22:04.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.066667,
+          "etag": "\"3cf49e5df6179d147612d9ed1680721e\"",
+          "size_bytes": 3066004
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210747",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T07:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T07:48:51.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.85,
+          "etag": "\"aa60ec3af44be9e225034279ac9d74ea\"",
+          "size_bytes": 3068930
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210819",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T08:19:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T08:21:00.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.0,
+          "etag": "\"16a9a4540f9038ec4daa2ef675d86d5a\"",
+          "size_bytes": 3068744
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210847",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T08:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T08:47:48.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.8,
+          "etag": "\"1089174c1fac867319a039690b2d5069\"",
+          "size_bytes": 3069532
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210919",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T09:19:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T09:19:57.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.95,
+          "etag": "\"a5db9c454941a8daffb4432d1b09fedf\"",
+          "size_bytes": 3066030
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311210947",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T09:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T09:46:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": -0.283333,
+          "etag": "\"5cfa73ef420715c87f51048d079f8585\"",
+          "size_bytes": 3062945
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211018",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T10:18:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T10:18:52.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.866667,
+          "etag": "\"788007a2d00d245812571a8bf0c428c9\"",
+          "size_bytes": 3060654
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211047",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T10:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T10:51:02.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.033333,
+          "etag": "\"8f15d993524fb6b9725c35df410cd366\"",
+          "size_bytes": 3059071
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211118",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T11:18:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T11:17:49.0000000+00:00",
+          "last_modified_minus_issue_minutes": -0.183333,
+          "etag": "\"7a9afc9519a938542c713a4a1c7ef6d1\"",
+          "size_bytes": 3058595
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211147",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T11:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T11:49:57.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.95,
+          "etag": "\"4f9e07aebcb1516524c768d29f843851\"",
+          "size_bytes": 3058749
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211216",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T12:16:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T12:16:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.733333,
+          "etag": "\"774b4871d9a687ff07b7539e27202d61\"",
+          "size_bytes": 3058126
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211247",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T12:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T12:48:52.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.866667,
+          "etag": "\"b492373def7e33447cf3168599d67f12\"",
+          "size_bytes": 3057964
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211317",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T13:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T13:21:01.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.016667,
+          "etag": "\"b63fb32007768c72e5369801e2b23eeb\"",
+          "size_bytes": 3054755
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211347",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T13:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T13:47:40.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.666667,
+          "etag": "\"cad75eba9a02de2e81a0f21fa25bd64f\"",
+          "size_bytes": 3054968
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211416",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T14:16:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T14:19:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.766667,
+          "etag": "\"521316ca16adc471e426fe350cb73d79\"",
+          "size_bytes": 3055344
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211446",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T14:46:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T14:46:34.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.566667,
+          "etag": "\"68b4e334b1011624305a5bb2a46137df\"",
+          "size_bytes": 3057059
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211516",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T15:16:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T15:18:42.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.7,
+          "etag": "\"0eb2ce8e981c7d16db3811eb2fdc64a9\"",
+          "size_bytes": 3057441
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211547",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T15:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T15:50:47.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.783333,
+          "etag": "\"89950642258173c9b907671234efa867\"",
+          "size_bytes": 3055918
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211617",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T16:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T16:17:32.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.533333,
+          "etag": "\"eccb4982f5ed181e1fb7827461cc948b\"",
+          "size_bytes": 3056263
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211647",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T16:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T16:47:45.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.75,
+          "etag": "\"8957956407c21bdcfc8776305b393d55\"",
+          "size_bytes": 3057498
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211717",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T17:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T17:17:58.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.966667,
+          "etag": "\"25b1d50b25a442cc9e785a6f4bf0e088\"",
+          "size_bytes": 3059142
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211747",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T17:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T17:48:10.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.166667,
+          "etag": "\"1ae9c317b402a4b047b75e9beebcc0bc\"",
+          "size_bytes": 3059527
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211816",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T18:16:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T18:18:24.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.4,
+          "etag": "\"adee33c98c43e824874fbc2880a6ac24\"",
+          "size_bytes": 3061192
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211846",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T18:46:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T18:48:38.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.633333,
+          "etag": "\"f9183161fb9b4503b6f41c6a284d5949\"",
+          "size_bytes": 3059923
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211918",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T19:18:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T19:18:52.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.866667,
+          "etag": "\"afbfb8f6a3123ba0ae921214609eca4f\"",
+          "size_bytes": 3058342
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311211947",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T19:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T19:49:05.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.083333,
+          "etag": "\"ab576d0a8627afe6e1cdb0b970698914\"",
+          "size_bytes": 3059418
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212019",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T20:19:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T20:19:18.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.3,
+          "etag": "\"874f35bbbaa4f5cc42fda3d74168aaf3\"",
+          "size_bytes": 3058317
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212046",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T20:46:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T20:49:32.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.533333,
+          "etag": "\"43bada7cb40e00f40df5aad5094f9875\"",
+          "size_bytes": 3056943
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212119",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T21:19:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T21:19:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 0.766667,
+          "etag": "\"e97343314c54ed5e0ecd407ae5db0843\"",
+          "size_bytes": 3055244
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212147",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T21:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T21:49:59.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.983333,
+          "etag": "\"9b5ab92e869ed674a3f607bd90ce5351\"",
+          "size_bytes": 4075818
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212219",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T22:19:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T22:20:16.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.266667,
+          "etag": "\"69c05fe8c2943e885acd7eede99382ca\"",
+          "size_bytes": 4072103
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212247",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T22:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T22:50:28.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.466667,
+          "etag": "\"85527b1ff7c353ed96ed6a83a877fefe\"",
+          "size_bytes": 4074814
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212317",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T23:17:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T23:20:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.716667,
+          "etag": "\"c368f91b21bbf02953fbe460e06e1935\"",
+          "size_bytes": 4075510
+        },
+        {
+          "key": "wmo/maxt/2023/11/21/YGUZ98_KWBN_202311212347",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2023-11-21T23:47:00.0000000+00:00",
+          "last_modified_utc": "2023-11-21T23:50:55.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.916667,
+          "etag": "\"90bb01d3c9e647b47a1de6984bcbea3f\"",
+          "size_bytes": 3048890
+        }
+      ]
+    },
+    {
+      "prefix": "wmo/maxt/2026/10/29/YGUZ98_KWBN_",
+      "request_url": "https://noaa-ndfd-pds.s3.us-east-1.amazonaws.com/?versions&prefix=wmo%2Fmaxt%2F2026%2F10%2F29%2FYGUZ98_KWBN_",
+      "http_status": 200,
+      "request_started_utc": "2026-10-30T16:32:48.7206036+00:00",
+      "response_received_utc": "2026-10-30T16:32:48.9187430+00:00",
+      "response_text_sha256": "4f8551b9d9e26c7caf5ea6681925e90207c994c3068f0f98bc4d25efc0311fb2",
+      "is_truncated": false,
+      "current_version_count": 48,
+      "null_version_count": 48,
+      "issue_to_last_modified_minutes": {
+        "min": 1.9,
+        "median": 4.641666,
+        "max": 7.383333,
+        "over_24_hours": 0
+      },
+      "objects": [
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290016",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T00:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T00:21:25.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.416667,
+          "etag": "\"191491430ab354ecf153f532455eea62\"",
+          "size_bytes": 3130634
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290046",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T00:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T00:51:50.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.833333,
+          "etag": "\"63a0caa0827d9a955b2b4efd9cda7976\"",
+          "size_bytes": 3130569
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290116",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T01:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T01:22:17.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.283333,
+          "etag": "\"2a613bc479173e8cec4a11288902d6a5\"",
+          "size_bytes": 3130569
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290146",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T01:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T01:52:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.716667,
+          "etag": "\"a4e5b2c4dbc72c3120ebb3f3fa63b061\"",
+          "size_bytes": 3130193
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290216",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T02:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T02:18:02.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.033333,
+          "etag": "\"22f84ffd2f4714c3fc9d08594bead3eb\"",
+          "size_bytes": 3130193
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290246",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T02:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T02:48:31.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.516667,
+          "etag": "\"025df67874f3e05493b922ad6ba61aed\"",
+          "size_bytes": 3130193
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290306",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T03:06:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T03:08:47.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.783333,
+          "etag": "\"199b6f2ee38f63ad066aab771edb31d4\"",
+          "size_bytes": 3130148
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290346",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T03:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T03:49:26.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.433333,
+          "etag": "\"c16fb6c8132cef11e71dca9d1c90c08d\"",
+          "size_bytes": 3130554
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290407",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T04:07:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T04:09:44.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.733333,
+          "etag": "\"dcdd5e28921517d35f40d293abff5f11\"",
+          "size_bytes": 3130809
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290446",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T04:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T04:50:39.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.65,
+          "etag": "\"02800a9a0f7f56a444a412bfacae431a\"",
+          "size_bytes": 3130589
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290506",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T05:06:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T05:11:03.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.05,
+          "etag": "\"41a57efff0cc1a098ea07324b569bd7b\"",
+          "size_bytes": 3138451
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290546",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T05:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T05:51:43.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.716667,
+          "etag": "\"c05843fc768c2f2f33021926153a69eb\"",
+          "size_bytes": 3133849
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290606",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T06:06:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T06:12:12.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.2,
+          "etag": "\"888cf37a9db2ab9e2ff81bc6c8ed3332\"",
+          "size_bytes": 3133876
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290647",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T06:47:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T06:52:52.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.866667,
+          "etag": "\"3fd45a974a215357f85476adeb22187d\"",
+          "size_bytes": 3123777
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290716",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T07:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T07:18:22.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.366667,
+          "etag": "\"9b30d5cc4e17ea338f9bbbb99b2cfad5\"",
+          "size_bytes": 3124625
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290746",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T07:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T07:48:47.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.783333,
+          "etag": "\"2d9df07cc555435fd146417cb9f2171c\"",
+          "size_bytes": 3123150
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290816",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T08:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T08:19:12.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.2,
+          "etag": "\"c14eb417cd2fe5f688271a1df74fd3b1\"",
+          "size_bytes": 3122450
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290846",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T08:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T08:49:39.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.65,
+          "etag": "\"0075c4804bb94d1d4bc3527a5021af96\"",
+          "size_bytes": 3122686
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290916",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T09:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T09:20:03.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.05,
+          "etag": "\"2c3972802ccf0872a0ac4c7bdf6b51f0\"",
+          "size_bytes": 3122228
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290946",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T09:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T09:50:38.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.633333,
+          "etag": "\"c148c6ad6e19cc3d959a392f51d7a087\"",
+          "size_bytes": 3122223
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291016",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T10:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T10:21:05.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.083333,
+          "etag": "\"0bea4435c369397c0753ca70bc7fcabf\"",
+          "size_bytes": 3121977
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291046",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T10:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T10:51:32.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.533333,
+          "etag": "\"b7806e913f18acb27fa776ec463be400\"",
+          "size_bytes": 3122178
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291116",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T11:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T11:21:57.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.95,
+          "etag": "\"67814b5d37a4780afdce0f48ff197772\"",
+          "size_bytes": 3122277
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291146",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T11:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T11:52:24.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.4,
+          "etag": "\"1440e0ce4b90477eb14364bb7d765564\"",
+          "size_bytes": 3120621
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291216",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T12:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T12:17:54.0000000+00:00",
+          "last_modified_minus_issue_minutes": 1.9,
+          "etag": "\"e20f48d931f22829e4368e9aede42377\"",
+          "size_bytes": 3120633
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291246",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T12:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T12:48:25.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.416667,
+          "etag": "\"4ef73b2bb5af53cd59beed84c104bd0f\"",
+          "size_bytes": 3120633
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291316",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T13:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T13:18:45.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.75,
+          "etag": "\"db930650368d22b250dbb55c9686e256\"",
+          "size_bytes": 3120447
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291346",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T13:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T13:49:12.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.2,
+          "etag": "\"30c89e427353c3bf82b4f339448db5dd\"",
+          "size_bytes": 3120954
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291416",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T14:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T14:19:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.766667,
+          "etag": "\"abf44f51ee687773ea8c8f4639331b48\"",
+          "size_bytes": 3122068
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291446",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T14:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T14:50:25.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.416667,
+          "etag": "\"3a7283ee99906de50a7bc8592f926e77\"",
+          "size_bytes": 3122180
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291516",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T15:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T15:20:52.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.866667,
+          "etag": "\"c671acfac457df87cb01900e7c227b7e\"",
+          "size_bytes": 3119903
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291546",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T15:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T15:51:26.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.433333,
+          "etag": "\"18db24f46d8472d5c20cf1a2a3c5bde5\"",
+          "size_bytes": 3123444
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291616",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T16:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T16:22:00.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.0,
+          "etag": "\"aa197d4082e85112f084a4d86d4dfe06\"",
+          "size_bytes": 3123902
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291646",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T16:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T16:52:28.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.466667,
+          "etag": "\"e2463dd223142c782d6208444c037643\"",
+          "size_bytes": 3124614
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291716",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T17:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T17:22:57.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.95,
+          "etag": "\"ca7fe4ca092abf75852f6c509e50df6d\"",
+          "size_bytes": 3124673
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291746",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T17:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T17:53:23.0000000+00:00",
+          "last_modified_minus_issue_minutes": 7.383333,
+          "etag": "\"dc0aee3ec3ac253896f27e94d448aed4\"",
+          "size_bytes": 3124256
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291816",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T18:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T18:18:46.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.766667,
+          "etag": "\"3c815fc71c2aa9fe26460c2827dd06ab\"",
+          "size_bytes": 3128231
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291846",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T18:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T18:49:20.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.333333,
+          "etag": "\"4050e2a979ee09ae6a51da7a6c8729a7\"",
+          "size_bytes": 3123703
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291916",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T19:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T19:19:50.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.833333,
+          "etag": "\"4a4ecaf780369a2baf6eda972d247b1b\"",
+          "size_bytes": 3123117
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291946",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T19:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T19:50:27.0000000+00:00",
+          "last_modified_minus_issue_minutes": 4.45,
+          "etag": "\"9cf4e7fad6f3456d34005e394c83a966\"",
+          "size_bytes": 3122774
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292016",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T20:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T20:21:01.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.016667,
+          "etag": "\"851158daad771e9f05558f25e656b967\"",
+          "size_bytes": 3124301
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292046",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T20:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T20:51:37.0000000+00:00",
+          "last_modified_minus_issue_minutes": 5.616667,
+          "etag": "\"00e780e9052b073e18267c471e76fadb\"",
+          "size_bytes": 3122884
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292116",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T21:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T21:22:08.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.133333,
+          "etag": "\"84285ac7307f3c5a2edfc05d6f4dfea7\"",
+          "size_bytes": 3123641
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292146",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T21:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T21:52:38.0000000+00:00",
+          "last_modified_minus_issue_minutes": 6.633333,
+          "etag": "\"8ce849e10359662b453e2a3d5b7031f5\"",
+          "size_bytes": 4158477
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292216",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T22:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T22:23:09.0000000+00:00",
+          "last_modified_minus_issue_minutes": 7.15,
+          "etag": "\"63afb0bfd22f9788fe328119e51b5c50\"",
+          "size_bytes": 4159007
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292246",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T22:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T22:48:30.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.5,
+          "etag": "\"5e23219275643f94dbaf5a5c6bb873b2\"",
+          "size_bytes": 4163296
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292316",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T23:16:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T23:18:55.0000000+00:00",
+          "last_modified_minus_issue_minutes": 2.916667,
+          "etag": "\"06c27089506bbbfc9564e7a87b0a580a\"",
+          "size_bytes": 4163399
+        },
+        {
+          "key": "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292346",
+          "version_id": "null",
+          "is_latest": true,
+          "issue_time_utc": "2026-10-29T23:46:00.0000000+00:00",
+          "last_modified_utc": "2026-10-29T23:49:24.0000000+00:00",
+          "last_modified_minus_issue_minutes": 3.4,
+          "etag": "\"3ca2c979e7b022891d49f22fa09ddc78\"",
+          "size_bytes": 3107523
+        }
+      ]
+    }
+  ],
+  "interpretation": "Current public S3 state only. No credentials, forecast values, labels, market data, payouts, or scores read. Null version records and missing bucket status do not establish historical access-policy state."
+}

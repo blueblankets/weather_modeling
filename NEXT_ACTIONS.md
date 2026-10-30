@@ -85,12 +85,18 @@ score yet.
 
 10. **Complete the NDFD source-only capture, then preregister its feature test.**
     Keep local successful-GET receipts as the adopted as-of rule. Evaluate
-    whether S3 `LastModified` can support eligibility for the exact archived
-    object version only after public-access and same-key version history are
-    validated; see `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`. The 2026-10-30
-    source-only check found 76 captured objects with median S3 `LastModified`
-    4.60 minutes after WMO issue time, but this is not yet a historical
-    first-public availability rule and supports no score. Keep the task #12
+    S3 `LastModified` as a strict cutoff for the current archived object
+    version only after historical anonymous-read availability and exact
+    ETag-to-bytes binding are validated; the bucket currently has no versioning
+    and retains no sampled prior versions. In the 207-object probe, all 63
+    April 16–17, 2020 objects were last modified on June 1, 45–46 days after
+    issue, while selected June 2020, November 2023, and October 2026 objects
+    were generally modified within minutes. AWS's July 15, 2020 public-dataset
+    announcement lists NDFD among datasets made available, but neither it nor
+    NCEI's archive coverage page supplies the bucket's exact first anonymous-read
+    time. This is current-version storage timing, not an upstream
+    first-publication fact, and supports no score yet; details:
+    `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`. Keep the task #12
     historical CLI settlement audit bound to its frozen events. For each
     prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,

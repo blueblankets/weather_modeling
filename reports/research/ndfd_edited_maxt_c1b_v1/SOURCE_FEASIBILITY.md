@@ -193,8 +193,13 @@ The collector's local-receipt rule remains in force. A later source-timing
 review found that AWS defines S3 `LastModified` as creation/latest-modification
 time and documents strong read-after-write consistency, making it a possible
 clock for the current object version at the S3 path. Public-access history and
-same-key version history remain unverified, so this is not adopted for causal
-scoring; see `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`.
+historical anonymous-read policy remain unverified. The current bucket has no
+versioning status and exposes only null current versions in the sampled
+`ListObjectVersions` responses, so replaced bytes cannot be recovered. This
+clock is not adopted for causal scoring. AWS's July 15, 2020 public-dataset
+announcement lists NDFD among datasets made available, but gives no exact first
+anonymous-read time; see
+`ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`.
 
 NDFD MaxT is a daytime maximum forecast element. Its forecast valid-time and
 interval metadata must be mapped to the frozen event-local fixed-LST settlement

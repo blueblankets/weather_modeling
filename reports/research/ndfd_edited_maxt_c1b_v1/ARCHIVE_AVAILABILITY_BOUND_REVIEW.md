@@ -34,11 +34,23 @@ metadata. No labels, quotes, payouts, or forecast scores were used here.
 AWS's documented S3 semantics create a separate, more source-specific
 hypothesis: `LastModified` records an object's creation or latest modification,
 and S3 provides strong read-after-write consistency after a successful PUT.
-Because NOAA identifies this WMO bucket copy as open to the public, the
-timestamp may identify when the current archive object version became available
-through this specific S3 path. The conditions still need validation: the
-timestamp must be bound to the exact bytes, and public access must have been in
-force at that time. This is not the same clock as NDFD's upstream publication.
+Because NOAA currently identifies this WMO bucket copy as open to the public,
+`LastModified` is a plausible lower bound on when the current object version
+existed at this S3 path. If public access was enabled then, AWS's consistency
+guarantee means the object could be read after its successful write. The
+timestamp alone does not prove the historical access policy or first public
+read time, and it must be bound to the exact bytes. This is not the same clock
+as NDFD's upstream publication.
+
+The public archive timeline adds a material qualification. NCEI says the AWS
+NDFD archive covers April 16, 2020 onward, while AWS's July 15, 2020 public
+dataset announcement lists NDFD among datasets then made available. The
+sampled June 1 objects' `LastModified` timestamps therefore predate that
+public-dataset announcement. These pages establish the archive's historical
+coverage and a public-availability milestone, but do not give the bucket's
+exact first anonymous-read time or prove that access began only on July 15.
+They reinforce that object modification time alone is not evidence of when the
+object became publicly readable.
 
 ## Clocks that must stay distinct
 
@@ -75,14 +87,54 @@ later. It does not prove the archive's earlier access-control or version
 history.
 
 This candidate could support historical eligibility for the *current archived
-version* if validation confirms that the S3 timestamp belongs to the exact
-version retrieved, that public reads were allowed at that time, and that the
-archive did not serve a materially different same-key version between that
-timestamp and the decision. If a key was overwritten, the current version's
-`LastModified` should exclude that current content from earlier decisions; it
-does not recover the earlier bytes. If a versioning or access-policy history
-cannot be established, retain local receipt as the validated as-of clock and
-leave historical scoring closed.
+version* if the current ETag is bound to the downloaded bytes and public reads
+were allowed at that time. If a key was overwritten, its current
+`LastModified` should exclude the current content from earlier decisions; it
+does not recover the earlier bytes. A current, anonymous `ListObjectVersions`
+request for 207 selected keys returned one `null` latest version for each, and
+`GetBucketVersioning` returned no status. AWS documents that an absent status
+means versioning was never enabled, so prior overwritten bytes are not retained
+in this bucket. This does not prevent dating the current version, but it limits
+historical revision recovery. Historical public-access policy and the exact
+availability boundary around the S3 write are still unverified. Keep local
+receipt as the adopted live-capture rule and leave historical scoring closed
+until those conditions are accepted.
+
+## Current S3 versioning and backfill probe
+
+An anonymous, read-only S3 API sample was captured on 2026-10-30 from five
+fixed WMO-key date prefixes: the first archived date, the next day, June 1,
+2020, the NWSI 10-201 effective date, and October 29, 2026. The probe returned
+207 current object records; every record had `VersionId=null` and was marked
+latest. The bucket's `GetBucketVersioning` response had no `Status`, which AWS
+defines as a bucket where versioning has never been enabled. This confirms the
+current bucket has no retained earlier versions for these keys; it does not
+reveal past anonymous-access policy changes.
+
+| WMO-key folder date | Current objects | `LastModified` minus key issue time, minutes | More than 24h late |
+|---|---:|---:|---:|
+| 2020-04-16 | 17 | 66,115.83–66,596.72 (median 66,356.77) | 17/17 |
+| 2020-04-17 | 46 | 64,698.77–66,110.45 (median 65,405.62) | 46/46 |
+| 2020-06-01 | 48 | 1.35–8.35 (median 4.27) | 0/48 |
+| 2023-11-21 | 48 | -0.28–5.07 (median 1.96) | 0/48 |
+| 2026-10-29 | 48 | 1.90–7.38 (median 4.64) | 0/48 |
+
+All 63 objects from April 16–17 currently have S3 timestamps on June 1, 2020,
+about 45–46 days after issue. This is consistent with an archive backfill: for
+those dates, `LastModified` is not the original NDFD/WMO issue or upstream
+release time. From June 1 onward in these selected samples, the S3 copy was
+usually written within minutes of the key issue time. The 2023 and 2026 rows
+are selected dates, not a random sample of the archive; one 2023 key has an S3
+timestamp 17 seconds before its nominal WMO issue time, further showing that
+issue time and S3 object time are separate clocks.
+
+For a retrospective feature using the current S3 object body, `LastModified`
+could be tested as a strict version-eligibility cutoff: exclude that body from
+decisions before the timestamp, and include it only after the timestamp plus
+any separately predeclared clock-resolution guard. The early backfill rows
+would then be excluded from their April decision dates. This is a
+source-path-specific hypothesis, not a claim that the forecast was first
+published then or that this source was publicly readable at that instant.
 
 The reproducible source-only audit is
 `scripts/research/audit_ndfd_s3_lastmodified_candidate_v1.py`. Its snapshot,
@@ -122,16 +174,17 @@ are checked for the exact product and period:
 
 1. The GRIB reference time and WMO bulletin edition are mapped to the NDFD
    production/publication event for `YGUZ98_KWBN`.
-2. AWS/NODD's transfer and access semantics confirm that the object version
-   indicated by `LastModified` was publicly readable on the S3 path at that
-   time, with any overwrite, delete/recreate, delay, outage, and retry behavior
-   accounted for; reconcile this with the hourly NWSI statement and half-hour
-   WMO-copy cadence.
-3. A continuous local capture sample and archived operational objects are
+2. For historical S3 inclusion, the exact current object's list ETag is bound
+   to the bytes used in the feature, and its `LastModified` is applied as a
+   strict current-version cutoff; the April 2020 backfill sample is excluded
+   from its earlier issue dates.
+3. Historical anonymous-read availability is evidenced for the selected
+   period. The current public API responses and current NOAA NODD registry do
+   not prove the bucket's public-access policy at every historical timestamp.
+4. A continuous local capture sample and archived operational objects are
    compared without replacing missing or late local receipts with archive
-   timestamps.
-4. Any historical use before the current NWSI 10-201 directive dated
-   2023-11-21 receives a separate period-specific timing policy review.
+   timestamps. Any use of upstream NWS dissemination timing before the current
+   NWSI 10-201 directive dated 2023-11-21 needs separate period-specific review.
 
 The XML service's separately documented :25/:55 update schedule describes a
 different service path and is not transferred to the GRIB/WMO product. The
@@ -153,12 +206,21 @@ finality gates remain open.
   identifies the `wmo/` prefix as a copy of NDFD GRIB and states updates can
   occur as often as every half hour, depending on element, projection, and
   domain.
+- [NCEI's NDFD archive description](https://www.ncei.noaa.gov/products/weather-climate-models/national-digital-forecast-database)
+  says AWS coverage begins April 16, 2020. AWS's [July 15, 2020 public-dataset
+  announcement](https://aws.amazon.com/about-aws/whats-new/2020/07/new-aws-public-datasets/)
+  lists NDFD among datasets made available then; neither source gives the
+  bucket's exact first anonymous-read time.
 - [AWS S3 object metadata](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html)
   defines `Last-Modified` as the object creation date or latest modification
   date.
 - [AWS S3 consistency model](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel)
   documents strong read-after-write consistency for object PUTs and metadata
   reads.
+- [AWS `GetBucketVersioning`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketVersioning.html)
+  defines a response without a `Status` as the state where versioning was never
+  enabled; [AWS `ListObjectVersions`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectVersions.html)
+  returns metadata for retained object versions.
 - [NWS NDFD GRIB design](https://graphical.weather.gov/docs/grib_design.html)
   identifies the GRIB reference time as the NDFD production cycle and says the
   database is produced once an hour; the latter cadence conflicts with the
@@ -184,6 +246,9 @@ finality gates remain open.
 - Candidate S3 timing audit:
   `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T162138Z.json`,
   SHA-256 `436aac7bd50ac7996f36c87f69a280bb008bbc82802979a5b42af799983a084d`.
+- Anonymous S3 versioning/backfill sample:
+  `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_archive_samples_asof_20261030T163247Z.json`,
+  SHA-256 `87ed01ed9d2cb0590396f7f9d92e06449258604218fbc9246531b50ce98fab77`.
 - Preceding 75-key S3 timing snapshot:
   `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T161635Z.json`,
   SHA-256 `6dd659607249a0bceefa5015bae9b86dce4b23f0a28332e9f4f8b2ec35e0e20b`.

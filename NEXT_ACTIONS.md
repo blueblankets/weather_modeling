@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-10-30**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -12,19 +12,23 @@ in research reports and the archive.
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 
-## Authorized controlled model experiment
+## Controlled model experiment status
 
-1. **Freeze C1 and isolate an adaptive discrete settlement head.**
-   Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
-   labels, and row eligibility. Fit integer-settlement probabilities with only
-   causal weather, observation, trajectory, forecast-state, station, and regime
-   inputs. Evaluate late-day calibration explicitly and reject the candidate if
-   pooled improvement hides material station regressions.
+The planned C1-preserving adaptive discrete settlement head and its bounded
+soft-prior successor have been evaluated on exposed retrospective development
+data. The pushed successor at `codex/settlement-distribution-representation-v2`
+(commit `775863a`) is independently audited and **REJECTED**: bracket RPS
+improved overall (`0.08820` to `0.07852`), but KMSY worsened by `+0.00690`
+(95% CI `+0.00302` to `+0.01086`) and tail RPS worsened by `+0.00475`, above
+the frozen `+0.001` materiality limit. Full scope and diagnostics are in
+`reports/research/settlement_distribution_representation_v2/REPORT.md`.
 
-2. **Change the center only after the head result is frozen.**
-   Preserve the accepted head and separately test a station-aware center using
-   existing forecast/LAV/observation trajectory evidence. Report head-only,
-   center-only, and combined effects without adding oracle fractions.
+Do not rerun this head/soft-prior family on the exposed dates or proceed to a
+center change on top of the rejected candidate. No replacement confirmatory
+model experiment is authorized yet. Keep C1 as the comparator; a successor
+requires a distinct, predeclared mechanism and untouched confirmation while
+preserving the KMSY and tail safeguards. This closes only the tested arms and
+scope; it is not a rejection of all future distribution research.
 
 ## Dependency-ordered queue
 

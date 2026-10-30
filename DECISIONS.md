@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-10-30**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -19,7 +19,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D009 | Immutable V6 full-history output is reused for downstream feature work. | Accepted | Rebuild derived layers when necessary; do not rerun the 96-month adapter merely because features/models change. |
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
-| D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
+| D012 | Keep C1 fixed while testing a predeclared distribution candidate before any center change; promotion requires station and tail safeguards. | Updated 2026-10-30 | The bounded soft-prior successor at `codex/settlement-distribution-representation-v2` (`775863a`) is rejected on exposed retrospective rows: KMSY RPS worsened `+0.00690` (95% CI `+0.00302` to `+0.01086`) and tail RPS worsened `+0.00475`, above its frozen `+0.001` materiality gate. No center change was run. This closes the tested candidate/scope only; it does not prohibit a distinct, preregistered future hypothesis with untouched confirmation. |
 
 ## Reversal procedure
 

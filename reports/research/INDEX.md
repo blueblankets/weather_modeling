@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-09-11**
+As of: **2026-10-30**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `settlement_distribution_representation_v2/` | bounded soft-prior integer-PMF successor on corrected C1 rows | Independent audit PASS; pooled bracket RPS improves 0.08820 to 0.07852, but KMSY regresses +0.00690 (95% CI +0.00302 to +0.01086) and tail RPS +0.00475 exceeds the frozen +0.001 gate. Candidate REJECTED on exposed retrospective data; no promotion or executable-edge claim. Report: REPORT.md; audit: FINAL_AUDIT.json | branch `codex/settlement-distribution-representation-v2` at `775863a` |
 
 ## Index update rule
 

@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-10-30**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -72,15 +72,28 @@ yet.
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
 
-These conclusions are valid only for their frozen scopes. Neither branch is
-merged into `main` as of this status date.
+- `codex/settlement-distribution-representation-v2` at `775863a`:
+  the independently audited bounded soft-prior integer-PMF successor reduced
+  overall bracket RPS from `0.08820` to `0.07852` on 31,412 market rows, but
+  KMSY worsened by `+0.00690` (95% CI `+0.00302` to `+0.01086`) and tail RPS
+  worsened by `+0.00475`, exceeding the frozen `+0.001` tail materiality gate.
+  The candidate is **REJECTED** despite pooled and late-day gains. This is an
+  exposed retrospective branch result, not a production or executable-edge
+  result; C1 remains the comparator. See
+  `reports/research/settlement_distribution_representation_v2/REPORT.md` and
+  `FINAL_AUDIT.json`.
+
+These conclusions are valid only for their frozen scopes. The listed branches
+have not been merged into `main` as of 2026-10-30.
 
 ## Active work
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
+
+No controlled model experiment is currently authorized from the tested discrete-head / soft-prior line. The latest candidate fails its frozen station and tail safeguards; do not proceed to a center change on top of it. C1 remains the current comparator. Any successor needs a distinct preregistered hypothesis and fresh untouched confirmation.
+
 
 ## Completed isolated work awaiting audit or integration
 
@@ -88,6 +101,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | `codex/settlement-running-lower-bound-audit-v1` | `f6de1e2` | audited; integrate negative result |
 | `codex/residual-innovation-fresh-confirmation-v2` | `8b192fb` | audited; do not promote universal exact-05 residual |
+| `codex/settlement-distribution-representation-v2` | `775863a` | independently audited; rejected on KMSY and tail safeguards; integrate negative result |
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |

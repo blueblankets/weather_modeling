@@ -39,6 +39,10 @@ class IntegrityError(RuntimeError):
     """An object did not match its source or parser contract."""
 
 
+class AcceptedObjectCorrupt(IntegrityError):
+    """A previously accepted local object failed its immutable size/hash check."""
+
+
 class SimulatedInterruption(RuntimeError):
     """Test-only interruption raised after preserving the current partial object."""
 
@@ -305,6 +309,7 @@ class MRMSCollector:
         self.listings_dir.mkdir(parents=True, exist_ok=True)
         self.corrupt_dir.mkdir(parents=True, exist_ok=True)
         self.manifest = self._load_or_create_manifest()
+        self._verified_accepted_this_session: set[str] = set()
         self._reconcile_accepted_bytes()
 
     def _reconcile_accepted_bytes(self) -> None:
@@ -505,11 +510,24 @@ class MRMSCollector:
                     "validating",
                     "accepted",
                 ):
+                    if (
+                        record["status"] == "accepted"
+                        and key in self._verified_accepted_this_session
+                    ):
+                        continue
                     try:
                         self._download_and_accept(key, record)
                     except SimulatedInterruption:
                         self._save()
                         raise
+                    except AcceptedObjectCorrupt as exc:
+                        record["status"] = "corrupt_rejected"
+                        record["corrupt_rejection_at"] = iso_utc(self.clock())
+                        record["corrupt_rejection_error"] = repr(exc)
+                        self.manifest["errors"].append(
+                            {"key": key, "at": iso_utc(self.clock()), "error": repr(exc)}
+                        )
+                        self._save()
                     except Exception as exc:  # recorded so the next poll can retry
                         record["status"] = "retryable_error"
                         record.setdefault("attempts", []).append(
@@ -566,9 +584,12 @@ class MRMSCollector:
         if record["status"] == "accepted":
             if self._verify_accepted(key, record):
                 record["idempotent_skip_count"] = record.get("idempotent_skip_count", 0) + 1
+                self._verified_accepted_this_session.add(key)
                 return
             if not self.repair_corrupt:
-                raise IntegrityError(f"accepted local object failed size/hash verification: {key}")
+                raise AcceptedObjectCorrupt(
+                    f"accepted local object failed size/hash verification: {key}"
+                )
             if final_path.exists():
                 self._quarantine_corrupt(key, record, final_path)
             record["status"] = "listed"
@@ -583,6 +604,7 @@ class MRMSCollector:
                     record["accepted_object_bytes"] = int(record["size_bytes"])
                     self._reconcile_accepted_bytes()
                     self._save()
+                    self._verified_accepted_this_session.add(key)
                     return
             if final_path.exists():
                 self._quarantine_corrupt(key, record, final_path)
@@ -740,6 +762,7 @@ class MRMSCollector:
                 if item.get("status") == "accepted"
             )
             self._save()
+            self._verified_accepted_this_session.add(key)
         except SimulatedInterruption:
             raise
         except Exception as exc:
@@ -760,13 +783,18 @@ class MRMSCollector:
         poll_count = 0
         deadline = parse_utc(self.manifest["deadline_at"])
         previous_status = self.manifest.get("status")
-        self.manifest.setdefault("execution_sessions", []).append(
-            {
-                "started_at": iso_utc(self.clock()),
-                "mode": "once" if once else "continuous",
-                "previous_status": previous_status,
-            }
-        )
+        session_start = iso_utc(self.clock())
+        sessions = self.manifest.setdefault("execution_sessions", [])
+        for old_session in sessions:
+            if "ended_at" not in old_session:
+                old_session["ended_at"] = session_start
+                old_session["termination"] = "unrecorded_exit_before_resume"
+        current_session = {
+            "started_at": session_start,
+            "mode": "once" if once else "continuous",
+            "previous_status": previous_status,
+        }
+        sessions.append(current_session)
         self.manifest["status"] = "running"
         self._save()
         try:
@@ -776,6 +804,8 @@ class MRMSCollector:
                     self.poll_once(now)
                 except SimulatedInterruption:
                     self.manifest["status"] = "interrupted"
+                    current_session["ended_at"] = iso_utc(self.clock())
+                    current_session["termination"] = "simulated_interruption"
                     self._save()
                     raise
                 except Exception as exc:
@@ -798,8 +828,14 @@ class MRMSCollector:
                 self._save()
         except KeyboardInterrupt:
             self.manifest["status"] = "interrupted"
+            current_session["ended_at"] = iso_utc(self.clock())
+            current_session["termination"] = "keyboard_interrupt"
             self._save()
             raise
+        if "ended_at" not in current_session:
+            current_session["ended_at"] = iso_utc(self.clock())
+            current_session["termination"] = self.manifest["status"]
+            self._save()
         return self.manifest
 
 

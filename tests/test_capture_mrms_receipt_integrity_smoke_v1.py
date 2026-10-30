@@ -175,17 +175,42 @@ def test_interruption_resume_idempotence_and_corrupt_repair(tmp_path: Path, monk
     assert record["parse_completed_at"] >= record["parse_started_at"]
     assert resumed.manifest["accepted_object_bytes"] == len(payload)
 
-    resumed.poll_once(SOURCE_TIME)
-    assert resumed.manifest["objects"][KEY]["idempotent_skip_count"] == 1
+    rerun = collector(tmp_path, source, repair_corrupt=True)
+    rerun.poll_once(SOURCE_TIME)
+    assert rerun.manifest["objects"][KEY]["idempotent_skip_count"] == 1
 
     damaged = bytearray(accepted_path.read_bytes())
     damaged[0] ^= 0x01
     accepted_path.write_bytes(damaged)
-    resumed.poll_once(SOURCE_TIME)
-    repaired = resumed.manifest["objects"][KEY]
+    repair_run = collector(tmp_path, source, repair_corrupt=True)
+    repair_run.poll_once(SOURCE_TIME)
+    repaired = repair_run.manifest["objects"][KEY]
     assert repaired["status"] == "accepted"
     assert len(repaired["corrupt_backups"]) == 1
     assert accepted_path.read_bytes() == payload
+
+
+def test_corrupt_accepted_object_is_rejected_without_overwrite(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    install_fake_parser(monkeypatch)
+    payload = gzip.compress(os.urandom(1400), mtime=0)
+    source = FakeMRMSSource(payload)
+    first = collector(tmp_path, source, repair_corrupt=True)
+    first.poll_once(SOURCE_TIME)
+    record = first.manifest["objects"][KEY]
+    accepted_path = tmp_path / record["local_path"]
+    damaged = bytearray(accepted_path.read_bytes())
+    damaged[0] ^= 0x01
+    accepted_path.write_bytes(damaged)
+    get_count = source.get_count
+
+    reject_run = collector(tmp_path, source)
+    reject_run.poll_once(SOURCE_TIME)
+
+    assert reject_run.manifest["objects"][KEY]["status"] == "corrupt_rejected"
+    assert accepted_path.read_bytes() == damaged
+    assert source.get_count == get_count
 
 
 def test_accepted_object_byte_cap_stops_before_get(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -238,6 +263,9 @@ def test_resumed_run_records_live_status_and_session_history(tmp_path: Path, mon
     source = FakeMRMSSource(gzip.compress(os.urandom(1200), mtime=0))
     instance = collector(tmp_path, source)
     instance.manifest["status"] = "paused"
+    instance.manifest["execution_sessions"] = [
+        {"started_at": capture.iso_utc(SOURCE_TIME), "mode": "continuous"}
+    ]
     instance._save()
 
     result = instance.run(once=True)
@@ -245,3 +273,5 @@ def test_resumed_run_records_live_status_and_session_history(tmp_path: Path, mon
     assert result["status"] == "paused"
     assert result["execution_sessions"][-1]["mode"] == "once"
     assert result["execution_sessions"][-1]["previous_status"] == "paused"
+    assert result["execution_sessions"][0]["termination"] == "unrecorded_exit_before_resume"
+    assert result["execution_sessions"][-1]["termination"] == "paused"

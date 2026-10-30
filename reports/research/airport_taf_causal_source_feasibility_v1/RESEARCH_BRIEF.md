@@ -2,7 +2,7 @@
 
 **As of:** 2026-10-30 UTC
 **Board task:** #27
-**Researcher:** Foehn
+**Researcher:** Researcher 2
 **Branch/base:** codex/airport-taf-causal-feasibility-v1 / 392209f8e69b4a2e01093180af1d79dc76b13c3c
 **Workspace:** repository-local .worktrees/airport-taf-causal-feasibility-v1
 **Experiment identity:** airport_taf_causal_source_feasibility_v1

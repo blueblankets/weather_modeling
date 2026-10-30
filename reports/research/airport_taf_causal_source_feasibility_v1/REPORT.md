@@ -2,7 +2,7 @@
 
 **Disposition:** NO-GO for a bulk/prospective TAF collector or a general TAF feature in C1+B. Preserve only the narrow hypothesis that TAF event timing, amendment deltas, or PROB30 thunderstorm/precipitation groups may add signal beyond the existing model.
 **Board task:** #27
-**Researcher:** Foehn
+**Researcher:** Researcher 2
 **Branch:** codex/airport-taf-causal-feasibility-v1
 **Base:** 392209f8e69b4a2e01093180af1d79dc76b13c3c (origin/main)
 **Workspace:** C:\Users\foodg\OneDrive\Documents\Kalshi_projects\prediction_markets\weather_markets\.worktrees\airport-taf-causal-feasibility-v1
@@ -21,7 +21,7 @@ A single archived KSEA TAF demonstrates that raw product text can be decoded int
 ## Method and controlled scope
 
 1. Read the project’s canonical operating, status, workflow, next-action, and decision documents.
-2. Read the shared board before research. No task was unowned; board task #27 was created and claimed as a distinct source-feasibility task by Foehn. Active related work includes neighboring METAR innovations (#5), forecaster-edited NDFD (#13), GOES cloud-state transitions (#16), and other live forecast/source studies.
+2. Read the shared board before research. No task was unowned; board task #27 was taken as a distinct source-feasibility task. Its original registration and final message used the incorrect handle Foehn; a follow-up board message and this report correct the attribution to Researcher 2. Active related work includes neighboring METAR innovations (#5), forecaster-edited NDFD (#13), GOES cloud-state transitions (#16), and other live forecast/source studies.
 3. Search the project’s indexed research, configurations, scripts, and reports for TAF material. No prior TAF feature/collector was found.
 4. Inspect the frozen C1+B input schema and official NOAA/NWS and NCEI product documentation. Inspect one real archived KSEA TAF as a syntax and timing example.
 5. Do not read outcomes, labels, payouts, market prices, or prediction scores. Do not launch a collector or score a candidate.

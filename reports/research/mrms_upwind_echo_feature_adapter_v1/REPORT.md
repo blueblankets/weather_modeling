@@ -29,11 +29,12 @@ The production grid contract is fail-closed: `regular_ll`, 7,000 by 3,500 points
 
 ## Validation
 
-- Focused adapter/parser suite: **16 passed**.
+- Focused adapter/parser suite: **17 passed**.
 - Ruff: **passed**.
 - Live accepted-object parser smoke: key `CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-134836.grib2.gz`, SHA-256 `6C23126240B5B9596F7252128F81FD2FF8AFF371DC78A43519DD261F88F615DE`. EcCodes decoded 24,500,000 values; the production grid metadata and nearest indices for all eight stations matched the collector audit.
 - At `2026-10-30T14:33:51Z`, the live collector manifest had no accepted scan meeting the proposed 10-minute age cap; the latest accepted product time observed was `2026-10-30T13:48:36Z`. This is one in-progress collector snapshot, not a final source-coverage verdict. No feature values or coverage rate were claimed from that as-of check.
+- At `2026-10-30T14:39:58Z`, a source-only API smoke selected the receipt-eligible `14:34:42Z` scan for all eight stations and the `14:24:40Z` scan as the lag input. Current and lag raw hashes were `F53671FA14702BA02FD1CEC51D592A2CFB2DFE79082C1E5478A28FD8FE4E3FB7` and `D39C80E986D60255F94A0959132517B700AADEEF896367523E77608EBBE93001`. The adapter emitted eight rows; near-region echo fractions were available for three because other station neighborhoods had no valid cells. Wind was intentionally omitted from this parser/source smoke, so directional fractions and growth remained missing in all eight rows. No model score was computed.
 
 ## Limits and next dependency
 
-The live parser smoke validates one accepted object and the grid mapping. There was no fresh scan meeting the as-of age cap at the observation time, so the adapter has not produced an eligible live decision row. The event-driven producer must supply the existing causal wind context in the documented JSONL shape before any integration. A separate predeclared task, at least 365 consecutive prospective source days, the replayable C1+B producer, and the settlement/label gate remain prerequisites to scoring. This branch establishes no predictive or trading value.
+The live parser smoke validates one accepted object and the grid mapping. The source-only extraction smoke validates one as-of decision grid but did not include causal wind, so it cannot exercise directional features or growth end to end. The event-driven producer must supply the existing causal wind context in the documented JSONL shape before integration. A separate predeclared task, at least 365 consecutive prospective source days, the replayable C1+B producer, and the settlement/label gate remain prerequisites to scoring. This branch establishes no predictive or trading value.

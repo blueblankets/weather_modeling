@@ -410,3 +410,15 @@ high settlement/source gate still applies.
 - Producer SHA-256 versions: 06b6ccea1e25083c94ac00155706a4686e63f2a5addae840609f15767a39d54b, ca097e378785bf39f980946e5aab12b3f3b3ea985036ec10fe2474a3812e3bb2
 - Startup audit: reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_STARTUP.json
 - Resume audit: reports/research/kalshi_weather_index_station_blend_feasibility_v1/CAPTURE_INTEGRITY_RESUME.json
+
+## 02:31Z integrity and capture-host continuity checkpoint (2026-10-30)
+
+The independent integrity audit at 2026-10-30T02:31:32Z passed through cycle 331 with zero errors: 1,017 index request attempts, 991 verified responses, and 970 unique response objects (1,503,348 bytes). Across the overlapping responses, Boston returned 844 points, LA Coastal 847, and Puget Sound 807 (2,498 total). Every point remains `incomplete`; `stations` is the only non-null city-point field. The 11,707 detailed member rows have temperatures and `received_at_ms`, but all member codes remain `pending`. Neither `obs_time_ms` nor `primary_code` has any non-null value. The source-received-to-local-response lag spans -0.289 to 163.381 seconds; it compares two clocks and does not establish first-public availability.
+
+The snapshot is [CAPTURE_INTEGRITY_PROGRESS_20261030T0231Z.json](CAPTURE_INTEGRITY_PROGRESS_20261030T0231Z.json), SHA-256 `fc85ec97607e4e7361bb50ddf290f7dd5a79f700e2e852822fb109c57ce997d6`.
+
+The cadence snapshot tied to the same event-ledger prefix has ten cycle-start gaps over 90 seconds: two startup/checkpoint restarts, seven intervals that align with Windows Modern Standby and disconnected standby networking, and one unresolved interval (cycles 101-102, 12:08:14.798Z-14:32:32.990Z). The largest is 19,218.358 seconds (cycles 100-101). These matches explain local polling interruptions only; they do not establish Kalshi availability, upstream outages, or first-public time. Treat every interval as an uncovered local-receipt interval and do not use later retrieval to certify decision-time availability.
+
+The cadence and host-event mapping is [CAPTURE_CADENCE_HOST_CONTINUITY_20261030T0231Z.json](CAPTURE_CADENCE_HOST_CONTINUITY_20261030T0231Z.json), SHA-256 `8d20f740c11a5c7407bf4f8adcb370a56637371177e919995af02b65f3e607a5`; it binds to 2,333 ledger events through cycle 331 (SHA-256 `e23621fff64102aea2c3291514ab8d82057d41e0563f2e8fe8e9476c417bc3e5`).
+
+This extends and supersedes the cycle-269 checkpoint above. Source usability remains inconclusive: no canonical city-index scalar appeared, while member temperatures still lack interpretable quality and observation-time fields. The AWC parity and station-identity gate remains closed. No labels, settlement values, market prices, or model scores were used.

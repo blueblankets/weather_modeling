@@ -1,0 +1,370 @@
+{
+  "artifact_id": "kalshi_weather_index_capture_cadence_host_continuity_v1",
+  "captured_at_utc": "2026-10-30T02:31:32Z",
+  "captured_through_cycle": 331,
+  "classification_summary": {
+    "host_modern_standby_supported": 7,
+    "startup_or_checkpoint_restart": 2,
+    "unresolved": 1
+  },
+  "configured_poll_interval_seconds": 60,
+  "event_ledger_snapshot": {
+    "bytes": 3143472,
+    "event_count": 2333,
+    "relative_path": "data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture/events.jsonl",
+    "sha256": "e23621fff64102aea2c3291514ab8d82057d41e0563f2e8fe8e9476c417bc3e5",
+    "through_cycle": 331
+  },
+  "experiment_id": "kalshi_weather_index_station_blend_feasibility_v1",
+  "gap_count": 10,
+  "gap_threshold_seconds": 90,
+  "gaps_over_threshold": [
+    {
+      "classification": "startup_or_checkpoint_restart",
+      "gap_seconds": 343.375,
+      "next_cycle": 3,
+      "next_start_utc": "2026-10-29T05:09:01.278Z",
+      "previous_cycle": 2,
+      "previous_start_utc": "2026-10-29T05:03:17.903Z"
+    },
+    {
+      "classification": "startup_or_checkpoint_restart",
+      "gap_seconds": 175.103,
+      "next_cycle": 4,
+      "next_start_utc": "2026-10-29T05:11:56.381Z",
+      "previous_cycle": 3,
+      "previous_start_utc": "2026-10-29T05:09:01.278Z"
+    },
+    {
+      "classification": "host_modern_standby_supported",
+      "gap_seconds": 19218.358,
+      "next_cycle": 101,
+      "next_start_utc": "2026-10-29T12:08:14.798Z",
+      "previous_cycle": 100,
+      "previous_start_utc": "2026-10-29T06:47:56.440Z"
+    },
+    {
+      "classification": "unresolved",
+      "gap_seconds": 8658.192,
+      "next_cycle": 102,
+      "next_start_utc": "2026-10-29T14:32:32.990Z",
+      "previous_cycle": 101,
+      "previous_start_utc": "2026-10-29T12:08:14.798Z"
+    },
+    {
+      "classification": "host_modern_standby_supported",
+      "gap_seconds": 7575.795,
+      "next_cycle": 113,
+      "next_start_utc": "2026-10-29T16:48:48.793Z",
+      "previous_cycle": 112,
+      "previous_start_utc": "2026-10-29T14:42:32.998Z"
+    },
+    {
+      "classification": "host_modern_standby_supported",
+      "gap_seconds": 778.831,
+      "next_cycle": 137,
+      "next_start_utc": "2026-10-29T17:24:47.636Z",
+      "previous_cycle": 136,
+      "previous_start_utc": "2026-10-29T17:11:48.805Z"
+    },
+    {
+      "classification": "host_modern_standby_supported",
+      "gap_seconds": 5616.389,
+      "next_cycle": 147,
+      "next_start_utc": "2026-10-29T19:07:24.029Z",
+      "previous_cycle": 146,
+      "previous_start_utc": "2026-10-29T17:33:47.640Z"
+    },
+    {
+      "classification": "host_modern_standby_supported",
+      "gap_seconds": 586.868,
+      "next_cycle": 253,
+      "next_start_utc": "2026-10-29T21:02:10.971Z",
+      "previous_cycle": 252,
+      "previous_start_utc": "2026-10-29T20:52:24.103Z"
+    },
+    {
+      "classification": "host_modern_standby_supported",
+      "gap_seconds": 457.603,
+      "next_cycle": 260,
+      "next_start_utc": "2026-10-29T21:15:48.586Z",
+      "previous_cycle": 259,
+      "previous_start_utc": "2026-10-29T21:08:10.983Z"
+    },
+    {
+      "classification": "host_modern_standby_supported",
+      "gap_seconds": 14717.493,
+      "next_cycle": 299,
+      "next_start_utc": "2026-10-30T01:59:06.124Z",
+      "previous_cycle": 298,
+      "previous_start_utc": "2026-10-29T21:53:48.631Z"
+    }
+  ],
+  "host_event_source": {
+    "event_ids": [
+      42,
+      107,
+      172,
+      506,
+      507
+    ],
+    "interpretation_limit": "Host power/connectivity events explain local polling interruptions for the matched intervals. They do not establish upstream Kalshi availability or source first-public time.",
+    "log": "Windows System",
+    "provider": "Microsoft-Windows-Kernel-Power",
+    "review_window_utc": [
+      "2026-10-29T00:00:00Z",
+      "2026-10-30T03:00:00Z"
+    ]
+  },
+  "host_standby_matches": [
+    {
+      "interpretation": "The polling gap spans the logged standby/network-disconnected interval and ends at the host reconnection/wake boundary.",
+      "next_cycle": 101,
+      "previous_cycle": 100,
+      "system_events": [
+        {
+          "at_utc": "2026-10-29T06:48:31.8295597Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Lid"
+        },
+        {
+          "at_utc": "2026-10-29T06:48:38.8435503Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T06:48:39.8544386Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Austerity Battery Drain Budget Exceeded"
+        },
+        {
+          "at_utc": "2026-10-29T06:48:39.8574057Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Austerity Battery Drain Budget Exceeded"
+        },
+        {
+          "at_utc": "2026-10-29T06:48:51.4380685Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T12:08:14.7388799Z",
+          "event_id": 172,
+          "observed": "Standby connectivity connected"
+        },
+        {
+          "at_utc": "2026-10-29T12:08:14.8991342Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Sleep, Hibernate, or Shutdown"
+        }
+      ]
+    },
+    {
+      "interpretation": "Polling resumes at the logged connectivity/wake boundary.",
+      "next_cycle": 113,
+      "previous_cycle": 112,
+      "system_events": [
+        {
+          "at_utc": "2026-10-29T14:43:02.0517749Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Lid"
+        },
+        {
+          "at_utc": "2026-10-29T14:43:08.5082939Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T16:48:48.7669651Z",
+          "event_id": 172,
+          "observed": "Standby connectivity connected"
+        },
+        {
+          "at_utc": "2026-10-29T16:48:49.3762886Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Lid"
+        }
+      ]
+    },
+    {
+      "interpretation": "Polling resumes shortly after logged connectivity/wake.",
+      "next_cycle": 137,
+      "previous_cycle": 136,
+      "system_events": [
+        {
+          "at_utc": "2026-10-29T17:12:00.6691867Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Lid"
+        },
+        {
+          "at_utc": "2026-10-29T17:12:07.1376131Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T17:24:15.1677846Z",
+          "event_id": 172,
+          "observed": "Standby connectivity connected"
+        },
+        {
+          "at_utc": "2026-10-29T17:24:15.6981874Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Lid"
+        }
+      ]
+    },
+    {
+      "interpretation": "Polling resumes at the logged connectivity/wake boundary.",
+      "next_cycle": 147,
+      "previous_cycle": 146,
+      "system_events": [
+        {
+          "at_utc": "2026-10-29T17:34:00.2289604Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Lid"
+        },
+        {
+          "at_utc": "2026-10-29T17:34:11.6962349Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T19:07:24.0013566Z",
+          "event_id": 172,
+          "observed": "Standby connectivity connected"
+        },
+        {
+          "at_utc": "2026-10-29T19:07:24.5679104Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Lid"
+        }
+      ]
+    },
+    {
+      "interpretation": "Polling resumes after logged connectivity/wake.",
+      "next_cycle": 253,
+      "previous_cycle": 252,
+      "system_events": [
+        {
+          "at_utc": "2026-10-29T20:52:44.9662685Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Lid"
+        },
+        {
+          "at_utc": "2026-10-29T20:52:56.5173684Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T21:01:47.2085573Z",
+          "event_id": 172,
+          "observed": "Standby connectivity connected"
+        },
+        {
+          "at_utc": "2026-10-29T21:01:47.7661868Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Lid"
+        }
+      ]
+    },
+    {
+      "interpretation": "Polling resumes after logged connectivity/wake.",
+      "next_cycle": 260,
+      "previous_cycle": 259,
+      "system_events": [
+        {
+          "at_utc": "2026-10-29T21:08:30.0921688Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Lid"
+        },
+        {
+          "at_utc": "2026-10-29T21:08:41.5721291Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T21:15:22.4848668Z",
+          "event_id": 172,
+          "observed": "Standby connectivity connected"
+        },
+        {
+          "at_utc": "2026-10-29T21:15:23.0490084Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Lid"
+        }
+      ]
+    },
+    {
+      "interpretation": "The long polling gap spans both logged standby intervals and ends at the reconnection/wake boundary.",
+      "next_cycle": 299,
+      "previous_cycle": 298,
+      "system_events": [
+        {
+          "at_utc": "2026-10-29T21:54:11.8718163Z",
+          "event_id": 506,
+          "observed": "Enter Modern Standby; reason Lid"
+        },
+        {
+          "at_utc": "2026-10-29T21:54:23.3107851Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-29T23:15:57.5045987Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Austerity Battery Drain Budget Exceeded"
+        },
+        {
+          "at_utc": "2026-10-29T23:15:57.5060287Z",
+          "event_id": 506,
+          "observed": "Re-enter Modern Standby; reason Austerity Battery Drain Budget Exceeded"
+        },
+        {
+          "at_utc": "2026-10-29T23:16:13.9364556Z",
+          "event_id": 172,
+          "observed": "Standby connectivity disconnected"
+        },
+        {
+          "at_utc": "2026-10-30T01:59:06.0649341Z",
+          "event_id": 172,
+          "observed": "Standby connectivity connected"
+        },
+        {
+          "at_utc": "2026-10-30T01:59:06.5838462Z",
+          "event_id": 507,
+          "observed": "Exit Modern Standby; reason Lid"
+        }
+      ]
+    }
+  ],
+  "interpretation": "Seven of eight non-startup gaps over 90 seconds align with Modern Standby and disconnected standby networking. Two initial gaps coincide with documented startup/checkpoint restarts. One 2h24m gap remains unexplained. All gaps remain uncovered local receipt intervals even where host cause is identified.",
+  "unresolved_gap_review": {
+    "gap_end_utc": "2026-10-29T14:32:32.990Z",
+    "gap_start_utc": "2026-10-29T12:08:14.798Z",
+    "interpretation": "The reviewed events do not explain the full 12:08-14:32Z polling gap; retain it as unexplained.",
+    "next_cycle": 102,
+    "previous_cycle": 101,
+    "reviewed_events": [
+      {
+        "at_utc": "2026-10-29T12:08:23.2085148Z",
+        "event_id": 42,
+        "observed": "System entering sleep; Hibernate from Sleep - Standby Battery Budget Exceeded"
+      },
+      {
+        "at_utc": "2026-10-29T12:08:25.3085414Z",
+        "event_id": 107,
+        "observed": "System resumed from sleep"
+      },
+      {
+        "at_utc": "2026-10-29T14:31:45.7310766Z",
+        "event_id": 506,
+        "observed": "Enter Modern Standby; reason Sleep, Hibernate, or Shutdown"
+      },
+      {
+        "at_utc": "2026-10-29T14:31:46.8763512Z",
+        "event_id": 507,
+        "observed": "Exit Modern Standby; reason Lid"
+      }
+    ]
+  }
+}

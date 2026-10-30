@@ -118,10 +118,16 @@ merged into `main` as of this status date.
   or event record changed between reads. The batched response omitted
   `is_provisional` on every market, and neither a rule-version history tied to
   the frozen quote time nor an exchange adjudication receipt ID was available.
-  This strengthens label-to-current-result agreement but does not clear the
-  lineage gate or change **NO_SCORE**. See
+  A later review treats the absent provisional field and adjudication receipt
+  as provenance limitations, not stand-alone blockers for payout-target RPS.
+  The pre-score lineage gate was missed and current rules do not bind to quote
+  time, so **NO_SCORE** remains. A text-only follow-up parsed a place string
+  and matching event date for all 4,530 rules; explicit station CLI, source URL,
+  and latest-version wording appeared in 441 events at five stations. This
+  current text does not resolve historical rule identity. See
   `reports/research/causal_market_prior_exact_minute_v1/OUTCOME_SOURCE_AUDIT.md`
-  on the isolated branch; the raw capture remains outside Git.
+  and `RULE_TEXT_AUDIT.md` on the isolated branch; raw captures remain outside
+  Git.
 
 ## Important limitations
 

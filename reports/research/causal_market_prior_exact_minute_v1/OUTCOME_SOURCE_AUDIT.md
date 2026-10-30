@@ -68,17 +68,28 @@ it was not rewritten under the fixed collector.
 
 ## Gate and interpretation
 
-The source gate is **PARTIAL**. Three required bindings were unavailable:
+The source identity audit is **PARTIAL**. It recorded the following limitations:
 
 1. The batched historical-market payload omitted `is_provisional` on all 4,530
    records. A separate single-ticker smoke also omitted it, although the
    documented market schema lists that field. It is recorded as absent, never
-   treated as `false`.
+   treated as `false`. The records did return `status=finalized`; a later
+   independent review clarified that this omission is a provenance limitation,
+   not by itself fatal to a carefully scoped payout-target RPS.
 2. The returned rule text can be hashed per ticker now, but the API response
    contains no rule-version history tying that text to the frozen quote time.
 3. No exchange-side adjudication or settlement receipt ID was returned. Local
    response timestamps and hashes identify our two observations, not an
-   exchange receipt.
+   exchange receipt. The later review likewise treats the absent exchange
+   receipt identifier as a provenance limitation, rather than an independent
+   fatal condition when finalized per-ticker outcomes are hash-bound.
+
+A follow-up text-only scan is documented in
+[`RULE_TEXT_AUDIT.md`](RULE_TEXT_AUDIT.md). It parsed a place string and the
+matching event date in all 4,530 current primary rules, but explicit station
+CLI, `weather.gov` URL, and “latest version” wording appeared only for 441
+events at five stations. These present-day strings do not provide a
+quote-time rule-version history.
 
 The events request used the documented default `with_nested_markets=false`,
 which is sufficient for event settlement-source metadata. Kalshi documents
@@ -93,11 +104,15 @@ or provisional fields. Because this response was not retained with a body hash,
 it is excluded from the audited counts and did not justify a bulk supplement.
 
 The 4,530/4,530 outcome agreement strengthens the evidence that the frozen
-winner labels match the current Kalshi results. It does not repair the missing
-historical rule-version, explicit provisional, or receipt bindings. Keep the
-saved score as an exposed-label diagnostic only. Do not infer an edge or no
-edge, and do not rescore the exposed dates from this capture. The earlier
-30-minute LAV availability assumption also remains uncertified.
+winner labels match the current Kalshi results. A payout-target RPS can use
+hash-bound finalized per-ticker outcomes without raw upstream TWC values, but
+this run missed its required pre-score lineage gate and does not bind the
+returned rule text to the historical quote time. That unresolved quote-time
+rule identity keeps this run at **NO_SCORE** for contract-market
+interpretation. Keep the saved score as an exposed-label diagnostic only. Do
+not infer an edge or no edge, and do not rescore the exposed dates from this
+capture. The earlier 30-minute LAV availability assumption also remains
+uncertified.
 
 ## Reproduction and artifacts
 

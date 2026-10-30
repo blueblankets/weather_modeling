@@ -90,13 +90,17 @@ in research reports and the archive.
 - Do not retune the exact-minute global C1-to-market linear pool on the exposed
   2026-01-31–2026-06-29 sample. V1's numeric gates were inconclusive on the
   pinned benchmark labels, and the settlement-source/version gate remains
-  PARTIAL/NO-GO, so its contract-market interpretation is NO_SCORE. A
-  source-only audit found that all 4,530 frozen winner labels match current
-  finalized Kalshi results, but the current records omit explicit provisional
-  status and provide neither historical rule-version timing nor exchange
-  adjudication receipt identity. Do not rescore these dates. Revisit only after
-  an independently auditable source establishes those bindings, or on fresh
-  untouched data under a new experiment ID.
+  PARTIAL, so its contract-market interpretation is NO_SCORE. Independent
+  review clarified that absent `is_provisional` and exchange receipt identifiers
+  are provenance limitations, not by themselves fatal to a payout-target RPS.
+  The decisive blockers remain the missed pre-score lineage gate and lack of a
+  rule-version binding to quote time. The source-only audit found that all
+  4,530 frozen winner labels match current finalized Kalshi results. A current
+  rule-text scan parsed matching primary-rule dates for all 4,530 markets, but
+  explicit CLI, source URL, and latest-version language appeared only at five
+  stations. Do not rescore these exposed dates. Revisit only on fresh untouched
+  data under a new experiment ID with the target and quote-time source contract
+  bound before scoring.
 
 The previous queue is preserved at
 `docs/archive/NEXT_ACTIONS_pre_2026-09-07.md`.

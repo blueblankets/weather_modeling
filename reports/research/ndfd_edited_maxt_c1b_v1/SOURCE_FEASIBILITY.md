@@ -773,3 +773,22 @@ the GRIB reference time by 1.16–16.75 minutes, reinforcing the use of local
 receipt as the conservative as-of cutoff. These are source-content and timing
 observations only, not forecast skill, label validity, or market edge. No
 prices, outcomes, or scores were read.
+
+### Prospective event metadata recheck — 2026-10-30 03:49Z
+
+I rechecked the eight exact Oct 31 event tickers through Kalshi's documented
+event-metadata-only endpoint. All eight returned HTTP 404 between
+`2026-10-30T03:49:12.989Z` and `03:49:15.992Z`; each body was 52 bytes with
+SHA-256 `dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1`.
+The hash-bound manifest is
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261030T034912Z.json`
+(SHA-256
+`f314bec48c3509973953dadd71fccaf02363f36737d83239c3d375f06db73d36`). Raw
+response bodies are retained locally under
+`data/raw/kalshi_event_metadata_ndfd_v1/20261030T034912Z/26OCT31/`.
+The reusable collector is
+`scripts/research/capture_ndfd_event_metadata_v1.py`. The documented endpoint
+returns event metadata including settlement sources; this check requested no
+quotes, payouts, or outcome values. A 404 is only point-in-time unavailability;
+it does not imply whether or when these events will later be listed. It also
+does not capture full rule text or establish settlement-version binding.

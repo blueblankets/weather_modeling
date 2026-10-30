@@ -89,16 +89,19 @@ score yet.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest observed poll (sequence 153) completed at `2026-10-30T03:41:01.366Z`
-    with HTTP 200 and no new objects; seven product keys were listed. The
-    existing collector lock names PID 5548, and poll 153 confirms activity at
-    03:41:01Z. Do not restart the collector or remove its lock. The latest full
+    The latest observed poll (sequence 154) completed at `2026-10-30T03:46:01.948Z`
+    with HTTP 200 and no new objects; seven product keys were listed. Poll 154
+    confirms the existing collector was active at 03:46:01Z. Do not restart it
+    or remove its lock. The latest full
     parser audit, completed at 03:27Z, passed for 50 objects / 156,137,571 bytes
     over the then-current 151-entry ledger (tail
     `8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`). Polls
-    151–153 added no objects; the current 154-entry ledger tail is
-    `2eb8119dcb37e99ab4205a8dc975954baf28592a045b9e7741a7aff5ec964d40` and
-    the audited 50-object set is unchanged.
+    151–154 added no objects; the current 155-entry ledger tail is
+    `0ee7e1e3169e01fe67e833e21ee1d17cc40887e5774f22be38e4957ad3e656ed` and
+    the audited 50-object set is unchanged. A metadata-only check of the exact
+    Oct 31 event tickers at 03:49Z returned HTTP 404 for all eight; it requested
+    no quotes, payouts, or outcome values. The timestamped manifest and method
+    are recorded in `SOURCE_FEASIBILITY.md`.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
     Snapshot `interval_alignment_asof_20261030T032700Z.jsonl` (SHA-256
     `a73d347cb3843f865f126787943197a7d405a3a2001787ad7199fd4c967bcce7`)

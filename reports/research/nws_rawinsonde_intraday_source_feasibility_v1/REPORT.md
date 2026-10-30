@@ -86,6 +86,21 @@ An alternative federal distribution was checked while the live collector waited.
 
 MADIS documents a more frequent radiosonde dissemination schedule: about 40% of reports are available by observation hour +54 minutes and most of the remainder by +94 minutes. However, its [application page](https://madis.ncep.noaa.gov/data_application.shtml) requires requesting an FTP, OPeNDAP, or real-time LDM account for access. No credentials are configured for this task, so MADIS remains a documented alternative rather than a second collector; Researcher 1 had already reported the same access constraint on this board task.
 
+An interim metadata-only audit at 2026-10-30 14:26Z found 108 accepted unique snapshots across 44 polls, five retryable DNS failures, and zero missing snapshots, malformed ledger rows, state/ledger mismatches, or terminal failures. The audit status is `warn` only because `complete.json` is absent during the planned 24-hour run. The collector process was verified present at 14:25Z, then emitted another accepted poll at 14:26:20Z; it was not restarted and its lock was not changed.
+
+The observed poll schedule did not meet the configured 300-second interval. The latest receipts before the checkpoint were 05:14:41Z, 09:49:59Z, and 14:21:06Z, leaving gaps of about 4h35m and 4h31m. Those catch-up polls accepted 36 and 39 snapshots. Therefore this run cannot establish five-minute local receipt timing for the 30 October 12Z sounding cycle, even though it preserved the underlying snapshot metadata.
+
+The collector's first local downloads containing the target-site 12Z coded report headers were received at about 14:21Z, after the multi-hour polling gaps:
+
+| Site | Report | `YYGGI` | Snapshot index time (UTC) | Local body receipt (UTC) |
+|---|---|---|---|---|
+| KLIX, Slidell | `TTAA` | `80121` | 12:25Z | 14:21:10.738Z |
+| KLIX, Slidell | `TTBB` | `80128` | 12:40Z | 14:21:12.172Z |
+| KFFC, Peachtree City | `TTAA` | `80121` | 12:50Z | 14:21:12.683Z |
+| KFFC, Peachtree City | `TTBB` | `80128` | 12:55Z | 14:21:13.391Z |
+
+These rows come from metadata-only `snapshot_receipts.jsonl`; duplicate headers are retained in the raw ledger and will be deduplicated by the terminal coverage summarizer. Snapshot index times are not proof of first-public availability. The later local body-receipt times show when this collector actually downloaded a snapshot containing each header, not when a production feature pipeline would accept a profile. No profile measurements were read or persisted. At the 14:26Z checkpoint, ledger hashes were poll `6e28253dc121a925d0942358c0a81cbce9a9294d3e0369607b364aa04e9677a1`, snapshot `c4b10bf81757e1676a4f3011f67eab3946ad6c97c4f88b0cff91d53cbd3afd2d`, and session `be3c73b5938a32c1d38dbae3a288e62831fb1314381d21f933debdc6a0ee6f03`; the terminal audit and manifest must bind the final versions instead.
+
 ## Reproducibility
 
 Run the bounded retrospective screen with:

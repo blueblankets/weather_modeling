@@ -1380,3 +1380,25 @@ Artifacts:
 No labels, prices, payouts, outcomes, or model scores were read. Event-specific
 station, measurement period, overrides, final TWC record/version, and exchange
 adjudication remain unresolved; the scoring gate stays closed.
+
+### Hash-only integrity refresh — 2026-10-30 15:56Z
+
+Poll 218 completed at `2026-10-30T15:56:31.622Z` (HTTP 200, 32 product
+keys, no new object). Hash-only audit at `15:56:52Z` passed for the unchanged
+75 objects / 233,951,320 bytes on the 219-entry ledger (tail
+`02fb534c94e9c3b53544ea2ad45840f3b03d3dec84a9bb539d4724885a5b2a16`). The
+same five Oct 29 missed-as-of keys remain explicit. Artifacts:
+
+- `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T155652Z.json`
+  (SHA-256
+  `03fff3ecd263e27e14d3a82d4fa592843c133bcb12d239a45f1ca088c1855cce`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T155652Z.json`
+  (SHA-256
+  `9d4fe388207bbcd291e6f2c0e644dc4066c457ec50a66a9ab976671c3f7fdc39`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T155652Z.json`
+  (SHA-256
+  `27b45ce8b3147c26f7664eb623cfb2ead22c0f553bf7e47ae3b8a5447b6a9032`)
+
+The 15:52Z alignment remains bound to all 75 object hashes. This is a source
+integrity checkpoint only; settlement identity and forecast-skill gates remain
+open, and no labels, market quotes, outcomes, payouts, or scores were read.

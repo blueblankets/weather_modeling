@@ -1,0 +1,23 @@
+{
+  "as_of_utc": "2026-10-30T15:51:29.873Z",
+  "event_date_fixed_lstd": "2026-10-30",
+  "hours_from_receipt_to_interval_end": {
+    "max": 44.465650555555555,
+    "median": 28.813813055555556,
+    "min": 8.141701944444444
+  },
+  "interpretation": "Source timing only for prospective local GET receipts; this does not establish first-public availability or forecast skill.",
+  "labels_or_market_data_read": false,
+  "missed_asof_key_count_on_finalized_utc_dates": 5,
+  "receipt_at_or_after_interval_end": 0,
+  "receipt_before_interval_start": 512,
+  "receipt_during_interval": 88,
+  "receipt_window_rule": "before: receipt < start; during: start <= receipt < end; at/after end: receipt >= end",
+  "row_count": 600,
+  "schema_version": 1,
+  "source_alignment_path": "data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T1552Z.jsonl",
+  "source_alignment_sha256": "8f0b1abfe8c0e054cae347438795718ca1a04d155b249220ad6c9233f58131ff",
+  "source_ledger_tail_sha256": "02fb534c94e9c3b53544ea2ad45840f3b03d3dec84a9bb539d4724885a5b2a16",
+  "source_ready_object_count": 75,
+  "source_verified_bytes": 233951320
+}

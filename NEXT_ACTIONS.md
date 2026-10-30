@@ -346,6 +346,15 @@ score yet.
     Oct 29 gaps and the event-specific settlement gate remain open. No labels,
     market data, or scores; keep capture source-only.
 
+    Follow-up at 15:57Z: poll 218 completed at 15:56:31.622Z with 32 product
+    keys and no new object. Hash-only audit at 15:56:52Z passed for the same
+    75 objects / 233,951,320 bytes on 219 ledger entries (tail
+    `02fb534c94e9c3b53544ea2ad45840f3b03d3dec84a9bb539d4724885a5b2a16`;
+    artifact `capture_audit_asof_20261030T155652Z.json`, SHA-256
+    `03fff3ecd263e27e14d3a82d4fa592843c133bcb12d239a45f1ca088c1855cce`).
+    Five Oct 29 gaps remain; no source object changed, and no labels, market
+    data, or scores were accessed.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

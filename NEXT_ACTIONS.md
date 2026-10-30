@@ -89,14 +89,14 @@ score yet.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest observed poll (sequence 158) completed at
-    `2026-10-30T04:01:05.352Z` with HTTP 200 and no new object among eight
+    The latest observed poll (sequence 159) completed at
+    `2026-10-30T04:06:06.172Z` with HTTP 200 and no new object among eight
     product keys. Do not restart the existing collector or remove its lock.
     Full parser audit at 03:54Z passed for 51 objects / 159,245,724 bytes on
     the 157-entry ledger; the subsequent hash-only audit passed with 159 ledger
-    entries and the same 51 verified objects / 159,245,724 bytes. The latest
-    ledger tail is
-    `eedb14d76b57655d6a537f31b1d7e59ef769c5b5893283a603bfcde36a624564`.
+    entries as of poll 158 and 160 entries as of poll 159, with the same 51
+    verified objects / 159,245,724 bytes. The latest ledger tail is
+    `cba2061063017c45a5bdbf53a1016fab08b39bd77b379217e7ac379f14c878ed`.
     Five Oct 29 Modern Standby gaps remain. Poll 155's new object was
     `YGUZ98_KWBN_202610300346`, received at `03:51:03.054Z` (3,108,153 bytes;
     SHA-256 `a2beee0eb57dcd84aefc934d97d3600191ea9572d7046ed288760bab85a458ad`).

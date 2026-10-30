@@ -716,3 +716,61 @@ The unchanged storage projections are 11.24 GB at the historical median rate
 and 12.16 GB conservatively, below the configured 20 GB raw cap. This refresh
 uses source bytes, receipt ledger, and GRIB metadata only; it does not use
 labels, prices, or scores.
+
+## Full interval refresh through poll 160
+
+Poll sequence 160 completed at `2026-10-30T04:11:07.081Z` with HTTP 200 and
+captured `YGUZ98_KWBN_202610300407`. Its successful GET receipt was
+`2026-10-30T04:11:07.539Z`; the object is 3,108,730 bytes with SHA-256
+`3f7eac6f7433c0af7811ae623957b1e0e3fc5cbd2a4e19b6642f643fdf50ecee`.
+The full parser reparse passed for 52 objects / 162,354,454 bytes on the
+162-entry ledger, whose tail is
+`56388cdf7ceb828a5f20237c197c1c0f4582ceaa7674add8da74096ecec848ab`. Five
+Oct 29 Modern Standby gaps remain explicit.
+
+The updated alignment
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T041404Z.jsonl`
+has SHA-256
+`e554c4c92b01e318369ca08bf4988ef4c0c1d3bfe568edbd0a6b694d83ccc352` and
+contains 1,248 station-band rows. All intervals map to one unambiguous
+fixed-LST event date: 344/416/416/72 rows for Oct 29 through Nov 1. No row
+spans event dates, ends at LST midnight, or lacks a local receipt. Across 51
+adjacent issue transitions, 22 of 1,048 comparable station-band values changed
+over six transitions (band 1: 1/248; band 2: 9/400; band 3: 12/400).
+
+The complete snapshot shows that interval duration is issue- and band-specific.
+All 416 band-2 rows and all 416 band-3 rows cover 12 hours. Band 1 covers 12
+hours for 33 issues; for 19 later Oct 29 issues its interval contracts from
+11.5 hours to 2.5 hours as the start moves toward the fixed 00Z endpoint. Each
+issue-level interval is repeated at the eight station cells. For example,
+issue `YGUZ98_KWBN_202610292116` has band 1 from `21:30Z` to `00:00Z` (2.5
+hours) for KATL, while bands 2 and 3 remain 12 hours. This follows the captured
+GRIB start (reference time plus forecast lead) and end fields described by the
+[NWS NDFD GRIB2 encoding specification](https://graphical.weather.gov/docs/grib_design.html).
+It supersedes any assumption that every captured MaxT interval lasts 12 hours;
+the encoded duration and phase must remain explicit. These interval maxima
+still are not full fixed-LST settlement-day maxima or hard lower bounds.
+
+This is source/parser/timing evidence only. No labels, prices, market outcomes,
+forecast scores, or trading results were read or produced.
+
+Poll sequence 162 completed at `2026-10-30T04:16:09.152Z` with HTTP 200 and no
+new object. The full parser/capture-timing audit completed at
+`2026-10-30T04:18:39.840Z`, passed for the unchanged 52-object set / 162,354,454
+bytes, and verified the 163-entry ledger (tail
+`7e25cfc9e7472ff7f05010c06fc1e338a989a54c3abe15042f48b9c49bed7602`). Its
+artifacts are:
+
+- Full capture audit: `capture_audit_asof_20261030T041508Z.json`, SHA-256
+  `131552b4c46cb8529ba4a04867b94c7ebad79633c0e426547cbfd0ddc402c3aa`.
+- Cycle-clock audit: `grib_cycle_clock_audit_asof_20261030T041508Z.json`,
+  SHA-256 `d7b385afbbfc758759aa25f5313995a30e5042f6251f185b3b937b2d09cb7e10`.
+- Oct 30 interval-receipt audit: `receipt_interval_timing_asof_20261030T041508Z.json`,
+  SHA-256 `76faa6769f7f1f783077b5b23ae5be3c8f47acbc0fdc2c9c98f577bff5c45ad1`.
+
+In the 52-object cycle audit, 18 local GET receipts preceded the encoded GRIB
+reference time, by 1.160–18.874 minutes. For Oct 30, all 416/416 alignment rows
+had local receipts strictly before interval start; none arrived during or
+after its interval. Receipt-to-interval-end age was 19.814573–44.465651 hours,
+with a 33.382572-hour median. These timing checks use local GET receipts only;
+they do not establish first-public availability or forecast skill.

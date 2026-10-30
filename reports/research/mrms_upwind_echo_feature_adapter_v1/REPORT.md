@@ -19,6 +19,8 @@ Decision JSONL rows use `station`, `decision_time_utc`, and a nested `wind` obje
 
 The 20 dBZ threshold is fixed. The radii use non-overlapping boundaries: near `[0,10]` km, middle `(10,50]` km, and far `(50,100]` km. For the lag comparison, both scans use the same wind direction available at the current decision, keeping the spatial sector fixed while measuring echo change. Missing cells at `-99`, `-999`, and the GRIB missing-value code remain missing.
 
+The [NOAA/NSSL operational MRMS GRIB2 table](https://www.nssl.noaa.gov/projects/mrms/operational/tables.php) identifies category 9 / parameter 0 `MergedReflectivityQC` as a 2-minute dBZ product, with `-99` marked **Missing** and `-999` marked **No Coverage**. The adapter therefore treats its valid-cell fraction as data support; these sentinel cells are not interpreted as zero reflectivity or evidence of no echo.
+
 ## Causal and lineage checks
 
 The adapter selects only accepted objects whose filename product time, completed GET receipt, and parse completion are no later than the decision. The current scan must be no more than 10 minutes old. The lag scan must be 10–20 minutes older than the current product time and have completed receipt and parsing by the same decision. The collector's `LastModified` timestamp is not used. Missing, late, or unaccepted scans produce explicit gap fields; no scan is forward-filled.

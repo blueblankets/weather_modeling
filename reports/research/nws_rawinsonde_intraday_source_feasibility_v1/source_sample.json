@@ -1,0 +1,4189 @@
+{
+  "audit_id": "nws_rawinsonde_intraday_source_feasibility_v1",
+  "coverage_scope": {
+    "candidate_network_sites": [
+      {
+        "active_page_code_present": true,
+        "icao": "KFFC",
+        "inventory": {
+          "elevation_m": 244.9,
+          "igra_id": "USM00072215",
+          "inventory_line": "USM00072215  33.3558  -84.5672  244.9 GA PEACHTREE CITY; GA.            1994 2026  23735",
+          "inventory_name": "GA PEACHTREE CITY; GA.",
+          "latitude": 33.3558,
+          "longitude": -84.5672,
+          "period_end_year": 2026,
+          "period_start_year": 1994,
+          "reported_observation_count": 23735
+        },
+        "name": "Peachtree City, Georgia",
+        "wmo": "72215"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KBMX",
+        "inventory": {
+          "elevation_m": 174.0,
+          "igra_id": "USM00072230",
+          "inventory_line": "USM00072230  33.1789  -86.7822  174.0 AL BIRMINGHAM; AL                 1994 2026  23919",
+          "inventory_name": "AL BIRMINGHAM; AL",
+          "latitude": 33.1789,
+          "longitude": -86.7822,
+          "period_end_year": 2026,
+          "period_start_year": 1994,
+          "reported_observation_count": 23919
+        },
+        "name": "Birmingham, Alabama",
+        "wmo": "72230"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KLIX",
+        "inventory": {
+          "elevation_m": 9.9,
+          "igra_id": "USM00072233",
+          "inventory_line": "USM00072233  30.3369  -89.8250    9.9 LA SLIDELL/MUN. LA                1988 2026  28736",
+          "inventory_name": "LA SLIDELL/MUN. LA",
+          "latitude": 30.3369,
+          "longitude": -89.825,
+          "period_end_year": 2026,
+          "period_start_year": 1988,
+          "reported_observation_count": 28736
+        },
+        "name": "Slidell, Louisiana",
+        "wmo": "72233"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KJAN",
+        "inventory": {
+          "elevation_m": 90.7,
+          "igra_id": "USM00072235",
+          "inventory_line": "USM00072235  32.3189  -90.0800   90.7 MS JACKSON/ALLEN C. THOMPSON FIEL 1932 2026  67056",
+          "inventory_name": "MS JACKSON/ALLEN C. THOMPSON FIEL",
+          "latitude": 32.3189,
+          "longitude": -90.08,
+          "period_end_year": 2026,
+          "period_start_year": 1932,
+          "reported_observation_count": 67056
+        },
+        "name": "Jackson, Mississippi",
+        "wmo": "72235"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KLCH",
+        "inventory": {
+          "elevation_m": 4.8,
+          "igra_id": "USM00072240",
+          "inventory_line": "USM00072240  30.1253  -93.2161    4.8 LA LAKE CHARLES/MUN.; LA.         1940 2026  68404",
+          "inventory_name": "LA LAKE CHARLES/MUN.; LA.",
+          "latitude": 30.1253,
+          "longitude": -93.2161,
+          "period_end_year": 2026,
+          "period_start_year": 1940,
+          "reported_observation_count": 68404
+        },
+        "name": "Lake Charles, Louisiana",
+        "wmo": "72240"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KSHV",
+        "inventory": {
+          "elevation_m": 85.1,
+          "igra_id": "USM00072248",
+          "inventory_line": "USM00072248  32.4511  -93.8414   85.1 LA SHREVEPORT/REG.; LA.           1949 2026  45554",
+          "inventory_name": "LA SHREVEPORT/REG.; LA.",
+          "latitude": 32.4511,
+          "longitude": -93.8414,
+          "period_end_year": 2026,
+          "period_start_year": 1949,
+          "reported_observation_count": 45554
+        },
+        "name": "Shreveport, Louisiana",
+        "wmo": "72248"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KFWD",
+        "inventory": {
+          "elevation_m": 195.2,
+          "igra_id": "USM00072249",
+          "inventory_line": "USM00072249  32.8350  -97.2986  195.2 TX FORT WORTH; TX.                1937 2026  51646",
+          "inventory_name": "TX FORT WORTH; TX.",
+          "latitude": 32.835,
+          "longitude": -97.2986,
+          "period_end_year": 2026,
+          "period_start_year": 1937,
+          "reported_observation_count": 51646
+        },
+        "name": "Fort Worth, Texas",
+        "wmo": "72249"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KBRO",
+        "inventory": {
+          "elevation_m": 7.1,
+          "igra_id": "USM00072250",
+          "inventory_line": "USM00072250  25.9167  -97.4192    7.1 TX BROWNSVILLE/INT.; TX           1929 2026  79289",
+          "inventory_name": "TX BROWNSVILLE/INT.; TX",
+          "latitude": 25.9167,
+          "longitude": -97.4192,
+          "period_end_year": 2026,
+          "period_start_year": 1929,
+          "reported_observation_count": 79289
+        },
+        "name": "Brownsville, Texas",
+        "wmo": "72250"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KCRP",
+        "inventory": {
+          "elevation_m": 14.8,
+          "igra_id": "USM00072251",
+          "inventory_line": "USM00072251  27.7789  -97.5055   14.8 TX CORPUS CHRISTI/INT.; TX.       1953 2026  36251",
+          "inventory_name": "TX CORPUS CHRISTI/INT.; TX.",
+          "latitude": 27.7789,
+          "longitude": -97.5055,
+          "period_end_year": 2026,
+          "period_start_year": 1953,
+          "reported_observation_count": 36251
+        },
+        "name": "Corpus Christi, Texas",
+        "wmo": "72251"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KDRT",
+        "inventory": {
+          "elevation_m": 314.0,
+          "igra_id": "USM00072261",
+          "inventory_line": "USM00072261  29.3744 -100.9183  314.0 TX DEL RIO/INT.; TX.              1954 2026  55495",
+          "inventory_name": "TX DEL RIO/INT.; TX.",
+          "latitude": 29.3744,
+          "longitude": -100.9183,
+          "period_end_year": 2026,
+          "period_start_year": 1954,
+          "reported_observation_count": 55495
+        },
+        "name": "Del Rio, Texas",
+        "wmo": "72261"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KMAF",
+        "inventory": {
+          "elevation_m": 874.9,
+          "igra_id": "USM00072265",
+          "inventory_line": "USM00072265  31.9425 -102.1891  874.9 TX MIDLAND/MIDLAND REG. AIRTERM   1930 2026  64617",
+          "inventory_name": "TX MIDLAND/MIDLAND REG. AIRTERM",
+          "latitude": 31.9425,
+          "longitude": -102.1891,
+          "period_end_year": 2026,
+          "period_start_year": 1930,
+          "reported_observation_count": 64617
+        },
+        "name": "Midland, Texas",
+        "wmo": "72265"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KTWC",
+        "inventory": {
+          "elevation_m": 751.4,
+          "igra_id": "USM00072274",
+          "inventory_line": "USM00072274  32.2278 -110.9558  751.4 AZ TUCSON; AZ                     1932 2026  69111",
+          "inventory_name": "AZ TUCSON; AZ",
+          "latitude": 32.2278,
+          "longitude": -110.9558,
+          "period_end_year": 2026,
+          "period_start_year": 1932,
+          "reported_observation_count": 69111
+        },
+        "name": "Tucson, Arizona",
+        "wmo": "72274"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KNKX",
+        "inventory": {
+          "elevation_m": 133.5,
+          "igra_id": "USM00072293",
+          "inventory_line": "USM00072293  32.8333 -117.1166  133.5 CA SAN DIEGO/MIRAMAR; NAS; CA.    1946 2026  58459",
+          "inventory_name": "CA SAN DIEGO/MIRAMAR; NAS; CA.",
+          "latitude": 32.8333,
+          "longitude": -117.1166,
+          "period_end_year": 2026,
+          "period_start_year": 1946,
+          "reported_observation_count": 58459
+        },
+        "name": "San Diego, California",
+        "wmo": "72293"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KOUN",
+        "inventory": {
+          "elevation_m": 344.9,
+          "igra_id": "USM00072357",
+          "inventory_line": "USM00072357  35.1808  -97.4378  344.9 OK NORMAN/MAX WESTHEIMER A; OK.   1974 2026  28329",
+          "inventory_name": "OK NORMAN/MAX WESTHEIMER A; OK.",
+          "latitude": 35.1808,
+          "longitude": -97.4378,
+          "period_end_year": 2026,
+          "period_start_year": 1974,
+          "reported_observation_count": 28329
+        },
+        "name": "Norman, Oklahoma",
+        "wmo": "72357"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KEPZ",
+        "inventory": {
+          "elevation_m": 1254.0,
+          "igra_id": "USM00072364",
+          "inventory_line": "USM00072364  31.8728 -106.6980 1254.0 TX SANTA TERESA; NM.              1932 2026  77686",
+          "inventory_name": "TX SANTA TERESA; NM.",
+          "latitude": 31.8728,
+          "longitude": -106.698,
+          "period_end_year": 2026,
+          "period_start_year": 1932,
+          "reported_observation_count": 77686
+        },
+        "name": "Santa Teresa, New Mexico",
+        "wmo": "72364"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KABQ",
+        "inventory": {
+          "elevation_m": 1619.0,
+          "igra_id": "USM00072365",
+          "inventory_line": "USM00072365  35.0378 -106.6219 1619.0 NM ALBUQUERQUE/INT.; NM.          1931 2026  86019",
+          "inventory_name": "NM ALBUQUERQUE/INT.; NM.",
+          "latitude": 35.0378,
+          "longitude": -106.6219,
+          "period_end_year": 2026,
+          "period_start_year": 1931,
+          "reported_observation_count": 86019
+        },
+        "name": "Albuquerque, New Mexico",
+        "wmo": "72365"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KFGZ",
+        "inventory": {
+          "elevation_m": 2179.0,
+          "igra_id": "USM00072376",
+          "inventory_line": "USM00072376  35.2300 -111.8216 2179.0 AZ FLAGSTAFF; AZ                  1995 2026  22628",
+          "inventory_name": "AZ FLAGSTAFF; AZ",
+          "latitude": 35.23,
+          "longitude": -111.8216,
+          "period_end_year": 2026,
+          "period_start_year": 1995,
+          "reported_observation_count": 22628
+        },
+        "name": "Flagstaff, Arizona",
+        "wmo": "72376"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KVEF",
+        "inventory": {
+          "elevation_m": 697.2,
+          "igra_id": "USM00072388",
+          "inventory_line": "USM00072388  36.0471 -115.1846  697.2 NV LAS VEGAS                      1935 2026  42436",
+          "inventory_name": "NV LAS VEGAS",
+          "latitude": 36.0471,
+          "longitude": -115.1846,
+          "period_end_year": 2026,
+          "period_start_year": 1935,
+          "reported_observation_count": 42436
+        },
+        "name": "Las Vegas, Nevada",
+        "wmo": "72388"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KDDC",
+        "inventory": {
+          "elevation_m": 786.4,
+          "igra_id": "USM00072451",
+          "inventory_line": "USM00072451  37.7614  -99.9686  786.4 KS DODGE CITY/MUN.; KS.           1940 2026  67585",
+          "inventory_name": "KS DODGE CITY/MUN.; KS.",
+          "latitude": 37.7614,
+          "longitude": -99.9686,
+          "period_end_year": 2026,
+          "period_start_year": 1940,
+          "reported_observation_count": 67585
+        },
+        "name": "Dodge City, Kansas",
+        "wmo": "72451"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KTOP",
+        "inventory": {
+          "elevation_m": 268.1,
+          "igra_id": "USM00072456",
+          "inventory_line": "USM00072456  39.0722  -95.6305  268.1 KS TOPEKA/MUN.; KS.               1953 2026  56185",
+          "inventory_name": "KS TOPEKA/MUN.; KS.",
+          "latitude": 39.0722,
+          "longitude": -95.6305,
+          "period_end_year": 2026,
+          "period_start_year": 1953,
+          "reported_observation_count": 56185
+        },
+        "name": "Topeka, Kansas",
+        "wmo": "72456"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KGJT",
+        "inventory": {
+          "elevation_m": 1474.0,
+          "igra_id": "USM00072476",
+          "inventory_line": "USM00072476  39.1200 -108.5250 1474.0 CO GRAND JUNCTION/WALKER FIELD; C 1938 2026  70881",
+          "inventory_name": "CO GRAND JUNCTION/WALKER FIELD; C",
+          "latitude": 39.12,
+          "longitude": -108.525,
+          "period_end_year": 2026,
+          "period_start_year": 1938,
+          "reported_observation_count": 70881
+        },
+        "name": "Grand Junction, Colorado",
+        "wmo": "72476"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KOAK",
+        "inventory": {
+          "elevation_m": 2.5,
+          "igra_id": "USM00072493",
+          "inventory_line": "USM00072493  37.7444 -122.2236    2.5 CA OAKLAND/METROP. OAKLAND INT.;  1928 2026  80106",
+          "inventory_name": "CA OAKLAND/METROP. OAKLAND INT.;",
+          "latitude": 37.7444,
+          "longitude": -122.2236,
+          "period_end_year": 2026,
+          "period_start_year": 1928,
+          "reported_observation_count": 80106
+        },
+        "name": "Oakland, California",
+        "wmo": "72493"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KALY",
+        "inventory": {
+          "elevation_m": 88.0,
+          "igra_id": "USM00072518",
+          "inventory_line": "USM00072518  42.7500  -73.8000   88.0 NY ALBANY COUNTY AIRPORT; NY.     1930 2026  74586",
+          "inventory_name": "NY ALBANY COUNTY AIRPORT; NY.",
+          "latitude": 42.75,
+          "longitude": -73.8,
+          "period_end_year": 2026,
+          "period_start_year": 1930,
+          "reported_observation_count": 74586
+        },
+        "name": "Albany, New York",
+        "wmo": "72518"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KLBF",
+        "inventory": {
+          "elevation_m": 848.8,
+          "igra_id": "USM00072562",
+          "inventory_line": "USM00072562  41.1328 -100.7000  848.8 NE NORTH PLATTE/LEE BIRD; NE.     1930 2026  78033",
+          "inventory_name": "NE NORTH PLATTE/LEE BIRD; NE.",
+          "latitude": 41.1328,
+          "longitude": -100.7,
+          "period_end_year": 2026,
+          "period_start_year": 1930,
+          "reported_observation_count": 78033
+        },
+        "name": "North Platte, Nebraska",
+        "wmo": "72562"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KSLC",
+        "inventory": {
+          "elevation_m": 1289.0,
+          "igra_id": "USM00072572",
+          "inventory_line": "USM00072572  40.7722 -111.9552 1289.0 UT SALT LAKE CITY/INTNL UT.       1926 2026  86643",
+          "inventory_name": "UT SALT LAKE CITY/INTNL UT.",
+          "latitude": 40.7722,
+          "longitude": -111.9552,
+          "period_end_year": 2026,
+          "period_start_year": 1926,
+          "reported_observation_count": 86643
+        },
+        "name": "Salt Lake City, Utah",
+        "wmo": "72572"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KRIW",
+        "inventory": {
+          "elevation_m": 1699.0,
+          "igra_id": "USM00072672",
+          "inventory_line": "USM00072672  43.0647 -108.4766 1699.0 WY RIVERTON; WY.                  1995 2026  22528",
+          "inventory_name": "WY RIVERTON; WY.",
+          "latitude": 43.0647,
+          "longitude": -108.4766,
+          "period_end_year": 2026,
+          "period_start_year": 1995,
+          "reported_observation_count": 22528
+        },
+        "name": "Riverton, Wyoming",
+        "wmo": "72672"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KBOI",
+        "inventory": {
+          "elevation_m": 873.1,
+          "igra_id": "USM00072681",
+          "inventory_line": "USM00072681  43.5672 -116.2113  873.1 ID BOISE/MUN.; ID.                1926 2026  75939",
+          "inventory_name": "ID BOISE/MUN.; ID.",
+          "latitude": 43.5672,
+          "longitude": -116.2113,
+          "period_end_year": 2026,
+          "period_start_year": 1926,
+          "reported_observation_count": 75939
+        },
+        "name": "Boise, Idaho",
+        "wmo": "72681"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KSLE",
+        "inventory": {
+          "elevation_m": 62.4,
+          "igra_id": "USM00072694",
+          "inventory_line": "USM00072694  44.9092 -123.0083   62.4 OR SALEM/MCNARY; OR.              1956 2026  52507",
+          "inventory_name": "OR SALEM/MCNARY; OR.",
+          "latitude": 44.9092,
+          "longitude": -123.0083,
+          "period_end_year": 2026,
+          "period_start_year": 1956,
+          "reported_observation_count": 52507
+        },
+        "name": "Salem, Oregon",
+        "wmo": "72694"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KCAR",
+        "inventory": {
+          "elevation_m": 191.0,
+          "igra_id": "USM00072712",
+          "inventory_line": "USM00072712  46.8683  -68.0136  191.0 ME CARIBOU/MUN.; ME.              1940 2026  66980",
+          "inventory_name": "ME CARIBOU/MUN.; ME.",
+          "latitude": 46.8683,
+          "longitude": -68.0136,
+          "period_end_year": 2026,
+          "period_start_year": 1940,
+          "reported_observation_count": 66980
+        },
+        "name": "Caribou, Maine",
+        "wmo": "72712"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KOTX",
+        "inventory": {
+          "elevation_m": 729.1,
+          "igra_id": "USM00072786",
+          "inventory_line": "USM00072786  47.6806 -117.6266  729.1 WA SPOKANE; WA.                   1926 2026  73461",
+          "inventory_name": "WA SPOKANE; WA.",
+          "latitude": 47.6806,
+          "longitude": -117.6266,
+          "period_end_year": 2026,
+          "period_start_year": 1926,
+          "reported_observation_count": 73461
+        },
+        "name": "Spokane, Washington",
+        "wmo": "72786"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KUIL",
+        "inventory": {
+          "elevation_m": 56.8,
+          "igra_id": "USM00072797",
+          "inventory_line": "USM00072797  47.9339 -124.5602   56.8 WA QUILLAYUTE; WA.                1966 2026  43547",
+          "inventory_name": "WA QUILLAYUTE; WA.",
+          "latitude": 47.9339,
+          "longitude": -124.5602,
+          "period_end_year": 2026,
+          "period_start_year": 1966,
+          "reported_observation_count": 43547
+        },
+        "name": "Quillayute, Washington",
+        "wmo": "72797"
+      },
+      {
+        "active_page_code_present": true,
+        "icao": "KGYX",
+        "inventory": {
+          "elevation_m": 124.5,
+          "igra_id": "USM00074389",
+          "inventory_line": "USM00074389  43.8925  -70.2572  124.5 ME GRAY; ME.                      1940 2026  66630",
+          "inventory_name": "ME GRAY; ME.",
+          "latitude": 43.8925,
+          "longitude": -70.2572,
+          "period_end_year": 2026,
+          "period_start_year": 1940,
+          "reported_observation_count": 66630
+        },
+        "name": "Gray, Maine",
+        "wmo": "74389"
+      }
+    ],
+    "caveat": "Candidate list is a regionally curated subset of the official listed network. It is designed to identify near-target coverage, not to estimate a national station-density statistic.",
+    "nearby_inventory_sites_not_on_current_network_list": {
+      "72278": {
+        "inventory": {
+          "elevation_m": 344.0,
+          "igra_id": "USM00072278",
+          "inventory_line": "USM00072278  33.4330 -112.2000  344.0 AZ PHOENIX/SKY HARBOR             1948 1998   7261",
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "latitude": 33.433,
+          "longitude": -112.2,
+          "period_end_year": 1998,
+          "period_start_year": 1948,
+          "reported_observation_count": 7261
+        },
+        "note": "Phoenix Sky Harbor (inventory ends 1998)"
+      },
+      "72469": {
+        "inventory": {
+          "elevation_m": 1611.0,
+          "igra_id": "USM00072469",
+          "inventory_line": "USM00072469  39.7675 -104.8694 1611.0 CO DENVER/STAPLETON INT.; CO.     1919 2022  83085",
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "latitude": 39.7675,
+          "longitude": -104.8694,
+          "period_end_year": 2022,
+          "period_start_year": 1919,
+          "reported_observation_count": 83085
+        },
+        "note": "Denver Stapleton (inventory ends 2022)"
+      },
+      "74494": {
+        "inventory": {
+          "elevation_m": 15.1,
+          "igra_id": "USM00074494",
+          "inventory_line": "USM00074494  41.6569  -69.9589   15.1 MA CHATHAM; MA.                   1970 2021  36802",
+          "inventory_name": "MA CHATHAM; MA.",
+          "latitude": 41.6569,
+          "longitude": -69.9589,
+          "period_end_year": 2021,
+          "period_start_year": 1970,
+          "reported_observation_count": 36802
+        },
+        "note": "Chatham, Massachusetts (inventory ends 2021)"
+      },
+      "74626": {
+        "inventory": {
+          "elevation_m": 386.0,
+          "igra_id": "USM00074626",
+          "inventory_line": "USM00074626  33.4500 -111.9500  386.0 AZ WFO PHOENIX;                   2000 2026   5770",
+          "inventory_name": "AZ WFO PHOENIX;",
+          "latitude": 33.45,
+          "longitude": -111.95,
+          "period_end_year": 2026,
+          "period_start_year": 2000,
+          "reported_observation_count": 5770
+        },
+        "note": "WFO Phoenix"
+      }
+    },
+    "nearby_inventory_sites_not_on_current_network_list_by_target": {
+      "KATL": [
+        {
+          "distance_km": 1551.6,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        },
+        {
+          "distance_km": 1941.6,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 2544.2,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 2567.4,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        }
+      ],
+      "KAUS": [
+        {
+          "distance_km": 1248.8,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 1393.9,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 1416.3,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        },
+        {
+          "distance_km": 2786.7,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        }
+      ],
+      "KBOS": [
+        {
+          "distance_km": 117.7,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        },
+        {
+          "distance_km": 2833.2,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 3686.1,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 3707.5,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        }
+      ],
+      "KDEN": [
+        {
+          "distance_km": 18.4,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 961.9,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 978.5,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        },
+        {
+          "distance_km": 2911.9,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        }
+      ],
+      "KLAX": [
+        {
+          "distance_km": 576.5,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        },
+        {
+          "distance_km": 599.3,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 1364.9,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 4284.0,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        }
+      ],
+      "KMSY": [
+        {
+          "distance_km": 1713.5,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 2080.7,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 2103.7,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        },
+        {
+          "distance_km": 2235.4,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        }
+      ],
+      "KPHX": [
+        {
+          "distance_km": 7.2,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 16.0,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        },
+        {
+          "distance_km": 949.4,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 3779.8,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        }
+      ],
+      "KSEA": [
+        {
+          "distance_km": 1638.5,
+          "inventory_name": "CO DENVER/STAPLETON INT.; CO.",
+          "note": "Denver Stapleton (inventory ends 2022)",
+          "period_end_year": 2022,
+          "wmo": "72469"
+        },
+        {
+          "distance_km": 1775.4,
+          "inventory_name": "AZ PHOENIX/SKY HARBOR",
+          "note": "Phoenix Sky Harbor (inventory ends 1998)",
+          "period_end_year": 1998,
+          "wmo": "72278"
+        },
+        {
+          "distance_km": 1783.8,
+          "inventory_name": "AZ WFO PHOENIX;",
+          "note": "WFO Phoenix",
+          "period_end_year": 2026,
+          "wmo": "74626"
+        },
+        {
+          "distance_km": 4117.9,
+          "inventory_name": "MA CHATHAM; MA.",
+          "note": "Chatham, Massachusetts (inventory ends 2021)",
+          "period_end_year": 2021,
+          "wmo": "74494"
+        }
+      ]
+    },
+    "target_distances": {
+      "KATL": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 33.626719,
+          "longitude": -84.418107
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 33.1,
+            "icao": "KFFC",
+            "inventory_name": "GA PEACHTREE CITY; GA.",
+            "period_end_year": 2026,
+            "site_name": "Peachtree City, Georgia",
+            "wmo": "72215"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 225.0,
+            "icao": "KBMX",
+            "inventory_name": "AL BIRMINGHAM; AL",
+            "period_end_year": 2026,
+            "site_name": "Birmingham, Alabama",
+            "wmo": "72230"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 547.7,
+            "icao": "KJAN",
+            "inventory_name": "MS JACKSON/ALLEN C. THOMPSON FIEL",
+            "period_end_year": 2026,
+            "site_name": "Jackson, Mississippi",
+            "wmo": "72235"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 627.4,
+            "icao": "KLIX",
+            "inventory_name": "LA SLIDELL/MUN. LA",
+            "period_end_year": 2026,
+            "site_name": "Slidell, Louisiana",
+            "wmo": "72233"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 887.7,
+            "icao": "KSHV",
+            "inventory_name": "LA SHREVEPORT/REG.; LA.",
+            "period_end_year": 2026,
+            "site_name": "Shreveport, Louisiana",
+            "wmo": "72248"
+          }
+        ]
+      },
+      "KAUS": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 30.189162,
+          "longitude": -97.690732
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 268.6,
+            "icao": "KCRP",
+            "inventory_name": "TX CORPUS CHRISTI/INT.; TX.",
+            "period_end_year": 2026,
+            "site_name": "Corpus Christi, Texas",
+            "wmo": "72251"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 296.5,
+            "icao": "KFWD",
+            "inventory_name": "TX FORT WORTH; TX.",
+            "period_end_year": 2026,
+            "site_name": "Fort Worth, Texas",
+            "wmo": "72249"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 324.4,
+            "icao": "KDRT",
+            "inventory_name": "TX DEL RIO/INT.; TX.",
+            "period_end_year": 2026,
+            "site_name": "Del Rio, Texas",
+            "wmo": "72261"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 430.2,
+            "icao": "KLCH",
+            "inventory_name": "LA LAKE CHARLES/MUN.; LA.",
+            "period_end_year": 2026,
+            "site_name": "Lake Charles, Louisiana",
+            "wmo": "72240"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 443.7,
+            "icao": "KSHV",
+            "inventory_name": "LA SHREVEPORT/REG.; LA.",
+            "period_end_year": 2026,
+            "site_name": "Shreveport, Louisiana",
+            "wmo": "72248"
+          }
+        ]
+      },
+      "KBOS": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 42.357377,
+          "longitude": -71.026119
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 181.7,
+            "icao": "KGYX",
+            "inventory_name": "ME GRAY; ME.",
+            "period_end_year": 2026,
+            "site_name": "Gray, Maine",
+            "wmo": "74389"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 231.4,
+            "icao": "KALY",
+            "inventory_name": "NY ALBANY COUNTY AIRPORT; NY.",
+            "period_end_year": 2026,
+            "site_name": "Albany, New York",
+            "wmo": "72518"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 555.3,
+            "icao": "KCAR",
+            "inventory_name": "ME CARIBOU/MUN.; ME.",
+            "period_end_year": 2026,
+            "site_name": "Caribou, Maine",
+            "wmo": "72712"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 1550.6,
+            "icao": "KFFC",
+            "inventory_name": "GA PEACHTREE CITY; GA.",
+            "period_end_year": 2026,
+            "site_name": "Peachtree City, Georgia",
+            "wmo": "72215"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 1715.7,
+            "icao": "KBMX",
+            "inventory_name": "AL BIRMINGHAM; AL",
+            "period_end_year": 2026,
+            "site_name": "Birmingham, Alabama",
+            "wmo": "72230"
+          }
+        ]
+      },
+      "KDEN": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 39.846928,
+          "longitude": -104.679838
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 339.7,
+            "icao": "KGJT",
+            "inventory_name": "CO GRAND JUNCTION/WALKER FIELD; C",
+            "period_end_year": 2026,
+            "site_name": "Grand Junction, Colorado",
+            "wmo": "72476"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 365.6,
+            "icao": "KLBF",
+            "inventory_name": "NE NORTH PLATTE/LEE BIRD; NE.",
+            "period_end_year": 2026,
+            "site_name": "North Platte, Nebraska",
+            "wmo": "72562"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 469.4,
+            "icao": "KDDC",
+            "inventory_name": "KS DODGE CITY/MUN.; KS.",
+            "period_end_year": 2026,
+            "site_name": "Dodge City, Kansas",
+            "wmo": "72451"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 477.5,
+            "icao": "KRIW",
+            "inventory_name": "WY RIVERTON; WY.",
+            "period_end_year": 2026,
+            "site_name": "Riverton, Wyoming",
+            "wmo": "72672"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 561.5,
+            "icao": "KABQ",
+            "inventory_name": "NM ALBUQUERQUE/INT.; NM.",
+            "period_end_year": 2026,
+            "site_name": "Albuquerque, New Mexico",
+            "wmo": "72365"
+          }
+        ]
+      },
+      "KLAX": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 33.945547,
+          "longitude": -118.401649
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 171.8,
+            "icao": "KNKX",
+            "inventory_name": "CA SAN DIEGO/MIRAMAR; NAS; CA.",
+            "period_end_year": 2026,
+            "site_name": "San Diego, California",
+            "wmo": "72293"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 374.8,
+            "icao": "KVEF",
+            "inventory_name": "NV LAS VEGAS",
+            "period_end_year": 2026,
+            "site_name": "Las Vegas, Nevada",
+            "wmo": "72388"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 545.0,
+            "icao": "KOAK",
+            "inventory_name": "CA OAKLAND/METROP. OAKLAND INT.;",
+            "period_end_year": 2026,
+            "site_name": "Oakland, California",
+            "wmo": "72493"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 618.9,
+            "icao": "KFGZ",
+            "inventory_name": "AZ FLAGSTAFF; AZ",
+            "period_end_year": 2026,
+            "site_name": "Flagstaff, Arizona",
+            "wmo": "72376"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 719.3,
+            "icao": "KTWC",
+            "inventory_name": "AZ TUCSON; AZ",
+            "period_end_year": 2026,
+            "site_name": "Tucson, Arizona",
+            "wmo": "72274"
+          }
+        ]
+      },
+      "KMSY": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 29.997934,
+          "longitude": -90.285677
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 58.2,
+            "icao": "KLIX",
+            "inventory_name": "LA SLIDELL/MUN. LA",
+            "period_end_year": 2026,
+            "site_name": "Slidell, Louisiana",
+            "wmo": "72233"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 258.8,
+            "icao": "KJAN",
+            "inventory_name": "MS JACKSON/ALLEN C. THOMPSON FIEL",
+            "period_end_year": 2026,
+            "site_name": "Jackson, Mississippi",
+            "wmo": "72235"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 282.4,
+            "icao": "KLCH",
+            "inventory_name": "LA LAKE CHARLES/MUN.; LA.",
+            "period_end_year": 2026,
+            "site_name": "Lake Charles, Louisiana",
+            "wmo": "72240"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 434.4,
+            "icao": "KSHV",
+            "inventory_name": "LA SHREVEPORT/REG.; LA.",
+            "period_end_year": 2026,
+            "site_name": "Shreveport, Louisiana",
+            "wmo": "72248"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 484.9,
+            "icao": "KBMX",
+            "inventory_name": "AL BIRMINGHAM; AL",
+            "period_end_year": 2026,
+            "site_name": "Birmingham, Alabama",
+            "wmo": "72230"
+          }
+        ]
+      },
+      "KPHX": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 33.444575,
+          "longitude": -112.027812
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 168.3,
+            "icao": "KTWC",
+            "inventory_name": "AZ TUCSON; AZ",
+            "period_end_year": 2026,
+            "site_name": "Tucson, Arizona",
+            "wmo": "72274"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 199.4,
+            "icao": "KFGZ",
+            "inventory_name": "AZ FLAGSTAFF; AZ",
+            "period_end_year": 2026,
+            "site_name": "Flagstaff, Arizona",
+            "wmo": "72376"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 408.5,
+            "icao": "KVEF",
+            "inventory_name": "NV LAS VEGAS",
+            "period_end_year": 2026,
+            "site_name": "Las Vegas, Nevada",
+            "wmo": "72388"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 478.6,
+            "icao": "KNKX",
+            "inventory_name": "CA SAN DIEGO/MIRAMAR; NAS; CA.",
+            "period_end_year": 2026,
+            "site_name": "San Diego, California",
+            "wmo": "72293"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 527.5,
+            "icao": "KABQ",
+            "inventory_name": "NM ALBUQUERQUE/INT.; NM.",
+            "period_end_year": 2026,
+            "site_name": "Albuquerque, New Mexico",
+            "wmo": "72365"
+          }
+        ]
+      },
+      "KSEA": {
+        "distance_method": "Haversine distance from frozen station grid center to curated nearby active NWS site subset",
+        "grid_center": {
+          "latitude": 47.460279,
+          "longitude": -122.309232
+        },
+        "nearest_candidates": [
+          {
+            "active_page_code_present": true,
+            "distance_km": 176.5,
+            "icao": "KUIL",
+            "inventory_name": "WA QUILLAYUTE; WA.",
+            "period_end_year": 2026,
+            "site_name": "Quillayute, Washington",
+            "wmo": "72797"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 288.7,
+            "icao": "KSLE",
+            "inventory_name": "OR SALEM/MCNARY; OR.",
+            "period_end_year": 2026,
+            "site_name": "Salem, Oregon",
+            "wmo": "72694"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 352.1,
+            "icao": "KOTX",
+            "inventory_name": "WA SPOKANE; WA.",
+            "period_end_year": 2026,
+            "site_name": "Spokane, Washington",
+            "wmo": "72786"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 642.4,
+            "icao": "KBOI",
+            "inventory_name": "ID BOISE/MUN.; ID.",
+            "period_end_year": 2026,
+            "site_name": "Boise, Idaho",
+            "wmo": "72681"
+          },
+          {
+            "active_page_code_present": true,
+            "distance_km": 1080.4,
+            "icao": "KOAK",
+            "inventory_name": "CA OAKLAND/METROP. OAKLAND INT.;",
+            "period_end_year": 2026,
+            "site_name": "Oakland, California",
+            "wmo": "72493"
+          }
+        ]
+      }
+    },
+    "target_stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "first_retained_header_by_station_type_cycle": [
+    {
+      "first_retained_snapshot": "sn.0069.txt",
+      "icao": "KFFC",
+      "local_retrieved_utc": "2026-10-30T02:02:50.097Z",
+      "report_type": "TTAA",
+      "site_name": "Peachtree City, Georgia",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:40:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:40:38 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72215"
+    },
+    {
+      "first_retained_snapshot": "sn.0075.txt",
+      "icao": "KFFC",
+      "local_retrieved_utc": "2026-10-30T02:02:52.664Z",
+      "report_type": "TTCC",
+      "site_name": "Peachtree City, Georgia",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:51 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:10:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:10:56 GMT",
+      "time_group_yyggi": "79122",
+      "wmo": "72215"
+    },
+    {
+      "first_retained_snapshot": "sn.0071.txt",
+      "icao": "KFFC",
+      "local_retrieved_utc": "2026-10-30T02:02:50.730Z",
+      "report_type": "PPBB",
+      "site_name": "Peachtree City, Georgia",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72215"
+    },
+    {
+      "first_retained_snapshot": "sn.0071.txt",
+      "icao": "KFFC",
+      "local_retrieved_utc": "2026-10-30T02:02:50.730Z",
+      "report_type": "TTBB",
+      "site_name": "Peachtree City, Georgia",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72215"
+    },
+    {
+      "first_retained_snapshot": "sn.0067.txt",
+      "icao": "KBMX",
+      "local_retrieved_utc": "2026-10-30T02:02:48.843Z",
+      "report_type": "TTAA",
+      "site_name": "Birmingham, Alabama",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:30:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:30:54 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72230"
+    },
+    {
+      "first_retained_snapshot": "sn.0080.txt",
+      "icao": "KBMX",
+      "local_retrieved_utc": "2026-10-30T02:02:54.744Z",
+      "report_type": "TTCC",
+      "site_name": "Birmingham, Alabama",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:53 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:35:44 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72230"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KBMX",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "PPBB",
+      "site_name": "Birmingham, Alabama",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72230"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KBMX",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "TTBB",
+      "site_name": "Birmingham, Alabama",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72230"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KLIX",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTAA",
+      "site_name": "Slidell, Louisiana",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72233"
+    },
+    {
+      "first_retained_snapshot": "sn.0075.txt",
+      "icao": "KLIX",
+      "local_retrieved_utc": "2026-10-30T02:02:52.664Z",
+      "report_type": "TTCC",
+      "site_name": "Slidell, Louisiana",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:51 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:10:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:10:56 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72233"
+    },
+    {
+      "first_retained_snapshot": "sn.0066.txt",
+      "icao": "KLIX",
+      "local_retrieved_utc": "2026-10-30T02:02:48.588Z",
+      "report_type": "PPBB",
+      "site_name": "Slidell, Louisiana",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:25:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:25:34 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72233"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KLIX",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTBB",
+      "site_name": "Slidell, Louisiana",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72233"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KJAN",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTAA",
+      "site_name": "Jackson, Mississippi",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72235"
+    },
+    {
+      "first_retained_snapshot": "sn.0075.txt",
+      "icao": "KJAN",
+      "local_retrieved_utc": "2026-10-30T02:02:52.664Z",
+      "report_type": "TTCC",
+      "site_name": "Jackson, Mississippi",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:51 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:10:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:10:56 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72235"
+    },
+    {
+      "first_retained_snapshot": "sn.0066.txt",
+      "icao": "KJAN",
+      "local_retrieved_utc": "2026-10-30T02:02:48.588Z",
+      "report_type": "PPBB",
+      "site_name": "Jackson, Mississippi",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:25:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:25:34 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72235"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KJAN",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTBB",
+      "site_name": "Jackson, Mississippi",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72235"
+    },
+    {
+      "first_retained_snapshot": "sn.0063.txt",
+      "icao": "KFWD",
+      "local_retrieved_utc": "2026-10-30T02:02:46.927Z",
+      "report_type": "TTAA",
+      "site_name": "Fort Worth, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:10:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:10:26 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72249"
+    },
+    {
+      "first_retained_snapshot": "sn.0071.txt",
+      "icao": "KFWD",
+      "local_retrieved_utc": "2026-10-30T02:02:50.730Z",
+      "report_type": "TTCC",
+      "site_name": "Fort Worth, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72249"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KFWD",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "Fort Worth, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72249"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KFWD",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "Fort Worth, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72249"
+    },
+    {
+      "first_retained_snapshot": "sn.0074.txt",
+      "icao": "KCRP",
+      "local_retrieved_utc": "2026-10-30T02:02:52.214Z",
+      "report_type": "TTAA",
+      "site_name": "Corpus Christi, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:05:30 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72251"
+    },
+    {
+      "first_retained_snapshot": "sn.0083.txt",
+      "icao": "KCRP",
+      "local_retrieved_utc": "2026-10-30T02:02:55.629Z",
+      "report_type": "TTCC",
+      "site_name": "Corpus Christi, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:55 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:50:48 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72251"
+    },
+    {
+      "first_retained_snapshot": "sn.0074.txt",
+      "icao": "KCRP",
+      "local_retrieved_utc": "2026-10-30T02:02:52.214Z",
+      "report_type": "PPBB",
+      "site_name": "Corpus Christi, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:05:30 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72251"
+    },
+    {
+      "first_retained_snapshot": "sn.0074.txt",
+      "icao": "KCRP",
+      "local_retrieved_utc": "2026-10-30T02:02:52.214Z",
+      "report_type": "TTBB",
+      "site_name": "Corpus Christi, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:05:30 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72251"
+    },
+    {
+      "first_retained_snapshot": "sn.0062.txt",
+      "icao": "KDRT",
+      "local_retrieved_utc": "2026-10-30T02:02:46.749Z",
+      "report_type": "TTAA",
+      "site_name": "Del Rio, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:05:05 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72261"
+    },
+    {
+      "first_retained_snapshot": "sn.0071.txt",
+      "icao": "KDRT",
+      "local_retrieved_utc": "2026-10-30T02:02:50.730Z",
+      "report_type": "TTCC",
+      "site_name": "Del Rio, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72261"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KDRT",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "Del Rio, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72261"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KDRT",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "Del Rio, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72261"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KMAF",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTAA",
+      "site_name": "Midland, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72265"
+    },
+    {
+      "first_retained_snapshot": "sn.0086.txt",
+      "icao": "KMAF",
+      "local_retrieved_utc": "2026-10-30T02:02:56.550Z",
+      "report_type": "TTCC",
+      "site_name": "Midland, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:55 GMT",
+      "snapshot_index_time_utc": "2026-10-29T14:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 14:05:51 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72265"
+    },
+    {
+      "first_retained_snapshot": "sn.0066.txt",
+      "icao": "KMAF",
+      "local_retrieved_utc": "2026-10-30T02:02:48.588Z",
+      "report_type": "PPBB",
+      "site_name": "Midland, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:25:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:25:34 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72265"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KMAF",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTBB",
+      "site_name": "Midland, Texas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72265"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KTWC",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTBB",
+      "site_name": "Tucson, Arizona",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72274"
+    },
+    {
+      "first_retained_snapshot": "sn.0061.txt",
+      "icao": "KNKX",
+      "local_retrieved_utc": "2026-10-30T02:02:46.448Z",
+      "report_type": "TTAA",
+      "site_name": "San Diego, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:00:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:00:42 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72293"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KNKX",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "TTCC",
+      "site_name": "San Diego, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72293"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KNKX",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "San Diego, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72293"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KNKX",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "San Diego, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72293"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KOUN",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTAA",
+      "site_name": "Norman, Oklahoma",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72357"
+    },
+    {
+      "first_retained_snapshot": "sn.0066.txt",
+      "icao": "KOUN",
+      "local_retrieved_utc": "2026-10-30T02:02:48.588Z",
+      "report_type": "PPBB",
+      "site_name": "Norman, Oklahoma",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:25:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:25:34 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72357"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KOUN",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTBB",
+      "site_name": "Norman, Oklahoma",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72357"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KVEF",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "TTAA",
+      "site_name": "Las Vegas, Nevada",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72388"
+    },
+    {
+      "first_retained_snapshot": "sn.0074.txt",
+      "icao": "KVEF",
+      "local_retrieved_utc": "2026-10-30T02:02:52.214Z",
+      "report_type": "TTCC",
+      "site_name": "Las Vegas, Nevada",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:05:30 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72388"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KVEF",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "PPBB",
+      "site_name": "Las Vegas, Nevada",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72388"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KVEF",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "TTBB",
+      "site_name": "Las Vegas, Nevada",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72388"
+    },
+    {
+      "first_retained_snapshot": "sn.0063.txt",
+      "icao": "KTOP",
+      "local_retrieved_utc": "2026-10-30T02:02:46.927Z",
+      "report_type": "TTAA",
+      "site_name": "Topeka, Kansas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:10:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:10:26 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72456"
+    },
+    {
+      "first_retained_snapshot": "sn.0074.txt",
+      "icao": "KTOP",
+      "local_retrieved_utc": "2026-10-30T02:02:52.214Z",
+      "report_type": "TTCC",
+      "site_name": "Topeka, Kansas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:05:30 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72456"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KTOP",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "Topeka, Kansas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72456"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KTOP",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "Topeka, Kansas",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72456"
+    },
+    {
+      "first_retained_snapshot": "sn.0061.txt",
+      "icao": "KOAK",
+      "local_retrieved_utc": "2026-10-30T02:02:46.448Z",
+      "report_type": "TTAA",
+      "site_name": "Oakland, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:00:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:00:42 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72493"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KOAK",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "TTCC",
+      "site_name": "Oakland, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72493"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KOAK",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "Oakland, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72493"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KOAK",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "Oakland, California",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72493"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KALY",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTAA",
+      "site_name": "Albany, New York",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72518"
+    },
+    {
+      "first_retained_snapshot": "sn.0075.txt",
+      "icao": "KALY",
+      "local_retrieved_utc": "2026-10-30T02:02:52.664Z",
+      "report_type": "TTCC",
+      "site_name": "Albany, New York",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:51 GMT",
+      "snapshot_index_time_utc": "2026-10-29T13:10:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 13:10:56 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72518"
+    },
+    {
+      "first_retained_snapshot": "sn.0066.txt",
+      "icao": "KALY",
+      "local_retrieved_utc": "2026-10-30T02:02:48.588Z",
+      "report_type": "PPBB",
+      "site_name": "Albany, New York",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:25:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:25:34 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72518"
+    },
+    {
+      "first_retained_snapshot": "sn.0065.txt",
+      "icao": "KALY",
+      "local_retrieved_utc": "2026-10-30T02:02:48.201Z",
+      "report_type": "TTBB",
+      "site_name": "Albany, New York",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:20:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72518"
+    },
+    {
+      "first_retained_snapshot": "sn.0063.txt",
+      "icao": "KSLC",
+      "local_retrieved_utc": "2026-10-30T02:02:46.927Z",
+      "report_type": "TTAA",
+      "site_name": "Salt Lake City, Utah",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:10:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:10:26 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72572"
+    },
+    {
+      "first_retained_snapshot": "sn.0071.txt",
+      "icao": "KSLC",
+      "local_retrieved_utc": "2026-10-30T02:02:50.730Z",
+      "report_type": "TTCC",
+      "site_name": "Salt Lake City, Utah",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72572"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KSLC",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "Salt Lake City, Utah",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72572"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KSLC",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "Salt Lake City, Utah",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72572"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KSLE",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTAA",
+      "site_name": "Salem, Oregon",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72694"
+    },
+    {
+      "first_retained_snapshot": "sn.0071.txt",
+      "icao": "KSLE",
+      "local_retrieved_utc": "2026-10-30T02:02:50.730Z",
+      "report_type": "TTCC",
+      "site_name": "Salem, Oregon",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72694"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KSLE",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "Salem, Oregon",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72694"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KSLE",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "Salem, Oregon",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72694"
+    },
+    {
+      "first_retained_snapshot": "sn.0062.txt",
+      "icao": "KUIL",
+      "local_retrieved_utc": "2026-10-30T02:02:46.749Z",
+      "report_type": "TTAA",
+      "site_name": "Quillayute, Washington",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:05:05 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72797"
+    },
+    {
+      "first_retained_snapshot": "sn.0071.txt",
+      "icao": "KUIL",
+      "local_retrieved_utc": "2026-10-30T02:02:50.730Z",
+      "report_type": "TTCC",
+      "site_name": "Quillayute, Washington",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:50:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "72797"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KUIL",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "PPBB",
+      "site_name": "Quillayute, Washington",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72797"
+    },
+    {
+      "first_retained_snapshot": "sn.0064.txt",
+      "icao": "KUIL",
+      "local_retrieved_utc": "2026-10-30T02:02:47.779Z",
+      "report_type": "TTBB",
+      "site_name": "Quillayute, Washington",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:15:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "72797"
+    },
+    {
+      "first_retained_snapshot": "sn.0067.txt",
+      "icao": "KGYX",
+      "local_retrieved_utc": "2026-10-30T02:02:48.843Z",
+      "report_type": "TTAA",
+      "site_name": "Gray, Maine",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:30:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:30:54 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "74389"
+    },
+    {
+      "first_retained_snapshot": "sn.0086.txt",
+      "icao": "KGYX",
+      "local_retrieved_utc": "2026-10-30T02:02:56.550Z",
+      "report_type": "TTCC",
+      "site_name": "Gray, Maine",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:55 GMT",
+      "snapshot_index_time_utc": "2026-10-29T14:05:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 14:05:51 GMT",
+      "time_group_yyggi": "79121",
+      "wmo": "74389"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KGYX",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "PPBB",
+      "site_name": "Gray, Maine",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "74389"
+    },
+    {
+      "first_retained_snapshot": "sn.0068.txt",
+      "icao": "KGYX",
+      "local_retrieved_utc": "2026-10-30T02:02:49.542Z",
+      "report_type": "TTBB",
+      "site_name": "Gray, Maine",
+      "snapshot_http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "snapshot_index_time_utc": "2026-10-29T12:35:00Z",
+      "snapshot_last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "time_group_yyggi": "79128",
+      "wmo": "74389"
+    }
+  ],
+  "generated_at_utc": "2026-10-30T02:02:58.706Z",
+  "method": "Retrospective fetch of retained public NWS feed snapshots; extract only TEMP/PILOT message identifiers, never profile levels or measurements.",
+  "receipt_semantics": {
+    "local_retrieved_utc": "Time this audit downloaded a retained historical snapshot; it is not the time a production collector would have accepted the original report.",
+    "snapshot_last_modified": "NWS server metadata for a retained feed file; it is not a local acceptance receipt and is not interpreted as a decision-ready feature timestamp."
+  },
+  "requested_window_utc": {
+    "end": "2026-10-29T15:00:00Z",
+    "start": "2026-10-29T11:00:00Z"
+  },
+  "schema_version": 1,
+  "snapshot_count": 45,
+  "snapshots": [
+    {
+      "body_bytes": 663,
+      "body_received_utc": "2026-10-30T02:02:45.030Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:44.861Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:44 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:00:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:00:53 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0053.txt",
+      "sha256": "c3695b38a793825717f7d0f9d868619c8b8647fbe9427ad45c054ea2bdb1a054",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0053.txt"
+    },
+    {
+      "body_bytes": 200,
+      "body_received_utc": "2026-10-30T02:02:45.191Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:45.030Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:44 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:05:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:05:13 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0054.txt",
+      "sha256": "7ba5ef34343616e4acfc2027cc31ff66d21f6e531d5a1e42b49266e6cfe58382",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0054.txt"
+    },
+    {
+      "body_bytes": 524,
+      "body_received_utc": "2026-10-30T02:02:45.411Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:45.191Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:44 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:15:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:15:51 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0055.txt",
+      "sha256": "e59d1da754d0bf86085552b32c88234a0b0e6dd82c46af6c834601dab8fea5e0",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0055.txt"
+    },
+    {
+      "body_bytes": 894,
+      "body_received_utc": "2026-10-30T02:02:45.579Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:45.411Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:20:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:20:10 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0056.txt",
+      "sha256": "9637eb7ee7758cbb346dc2bd77ab12d992e73749a7bb526c75d1d90a9b520527",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0056.txt"
+    },
+    {
+      "body_bytes": 1933,
+      "body_received_utc": "2026-10-30T02:02:45.747Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:45.579Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:35:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:35:09 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0057.txt",
+      "sha256": "eabd6ee286ec16d321d41cf778e9ea3a961e1a9030f050963cd33ee4eff36207",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0057.txt"
+    },
+    {
+      "body_bytes": 993,
+      "body_received_utc": "2026-10-30T02:02:45.924Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:45.747Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:40:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:40:28 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0058.txt",
+      "sha256": "eb919585f10b80fa1921da6788dd2744445276f9c2695f2e2214a738edeb88f4",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0058.txt"
+    },
+    {
+      "body_bytes": 763,
+      "body_received_utc": "2026-10-30T02:02:46.096Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:45.924Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:45:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:45:46 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0059.txt",
+      "sha256": "7f6d31d3e605129de10c90b46d477cf4dd0bb2d46c5a72628429a0a236cd7535",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0059.txt"
+    },
+    {
+      "body_bytes": 1210,
+      "body_received_utc": "2026-10-30T02:02:46.262Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:46.096Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T11:51:00Z",
+      "last_modified": "Thu, 29 Oct 2026 11:51:04 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0060.txt",
+      "sha256": "dc7a459e75080d093aa8a0cd0718eb5aca7ccc92ca2b92879a85120a2c0ec570",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0060.txt"
+    },
+    {
+      "body_bytes": 2118,
+      "body_received_utc": "2026-10-30T02:02:46.448Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:46.262Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:45 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:00:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:00:42 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KNKX",
+          "report_type": "TTAA",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTAA",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        }
+      ],
+      "name": "sn.0061.txt",
+      "sha256": "6cc8e1a8ed29385afd29747c8bb59d0ea0a7d38e342252a17fd6d9e3b443fa1b",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0061.txt"
+    },
+    {
+      "body_bytes": 8507,
+      "body_received_utc": "2026-10-30T02:02:46.749Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:46.448Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:05:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:05:05 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KDRT",
+          "report_type": "TTAA",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTAA",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        }
+      ],
+      "name": "sn.0062.txt",
+      "sha256": "6eb51ff10473644bddba0547cf341f60c7bdaf5f93002267d9b6ca65b5381eaf",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0062.txt"
+    },
+    {
+      "body_bytes": 14968,
+      "body_received_utc": "2026-10-30T02:02:46.927Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:46.749Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:10:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:10:26 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KFWD",
+          "report_type": "TTAA",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTAA",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "TTAA",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79121",
+          "wmo": "72572"
+        }
+      ],
+      "name": "sn.0063.txt",
+      "sha256": "e62803bcd0b4f5deba74945eb5866e3d362142caa71f8b0473c1ab99107c631f",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0063.txt"
+    },
+    {
+      "body_bytes": 171270,
+      "body_received_utc": "2026-10-30T02:02:47.779Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:46.927Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:46 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:15:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:15:48 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KFWD",
+          "report_type": "TTAA",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTAA",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTAA",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTAA",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTAA",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "TTAA",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79121",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTAA",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79121",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTAA",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79128",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "TTBB",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79128",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79128",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79128",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "PPBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "PPBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "PPBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "PPBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79128",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "PPBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "PPBB",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79128",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "PPBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79128",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "PPBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79128",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTAA",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "PPBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTAA",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTAA",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79128",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "PPBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "PPBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79128",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTAA",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "PPBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTAA",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTAA",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "PPBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "PPBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79128",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTAA",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "PPBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79128",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "TTAA",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79121",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTAA",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79121",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "TTBB",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79128",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79128",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "PPBB",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79128",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "PPBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79128",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "TTAA",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72265"
+        }
+      ],
+      "name": "sn.0064.txt",
+      "sha256": "916c8faf79e8cc7945d2b04a207918a2137a2b9635aaf88bf100f8c4bb2bb24f",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0064.txt"
+    },
+    {
+      "body_bytes": 55454,
+      "body_received_utc": "2026-10-30T02:02:48.201Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:47.780Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:20:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:20:11 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KJAN",
+          "report_type": "TTAA",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79121",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "TTAA",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79121",
+          "wmo": "72518"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "TTAA",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79121",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "TTAA",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79121",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "TTAA",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KOUN",
+          "report_type": "TTAA",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "79121",
+          "wmo": "72357"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "TTAA",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79121",
+          "wmo": "72518"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "TTBB",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79128",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "TTBB",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79128",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "TTBB",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KTWC",
+          "report_type": "TTBB",
+          "site_name": "Tucson, Arizona",
+          "time_group_yyggi": "79128",
+          "wmo": "72274"
+        },
+        {
+          "icao": "KOUN",
+          "report_type": "TTBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "79128",
+          "wmo": "72357"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "TTBB",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79128",
+          "wmo": "72518"
+        }
+      ],
+      "name": "sn.0065.txt",
+      "sha256": "d818965ab78063b691c21eaf640a610671bbd2dd9c36e190e4b9f697ff5435af",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0065.txt"
+    },
+    {
+      "body_bytes": 52807,
+      "body_received_utc": "2026-10-30T02:02:48.588Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:48.201Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:47 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:25:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:25:34 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KLIX",
+          "report_type": "PPBB",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79128",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "PPBB",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79128",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "PPBB",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KOUN",
+          "report_type": "PPBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "79128",
+          "wmo": "72357"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "PPBB",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79128",
+          "wmo": "72518"
+        },
+        {
+          "icao": "KOUN",
+          "report_type": "TTAA",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "79121",
+          "wmo": "72357"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "TTAA",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79121",
+          "wmo": "72233"
+        }
+      ],
+      "name": "sn.0066.txt",
+      "sha256": "3df6b4a9914f13edbd0e8ec2d3f26de6a352874e3c4461b36c6fe5669d7ade19",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0066.txt"
+    },
+    {
+      "body_bytes": 25590,
+      "body_received_utc": "2026-10-30T02:02:48.843Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:48.588Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:30:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:30:54 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KBMX",
+          "report_type": "TTAA",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79121",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "TTAA",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79121",
+          "wmo": "74389"
+        }
+      ],
+      "name": "sn.0067.txt",
+      "sha256": "0a84d0b1d763e750626d7c97ca08c39d87c9499eefc7e94f50eaa86b9ea59654",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0067.txt"
+    },
+    {
+      "body_bytes": 118996,
+      "body_received_utc": "2026-10-30T02:02:49.542Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:48.844Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:48 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:35:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:35:17 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KVEF",
+          "report_type": "TTAA",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "79121",
+          "wmo": "72388"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTAA",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTAA",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTAA",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTAA",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KBMX",
+          "report_type": "TTAA",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79121",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KVEF",
+          "report_type": "TTAA",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "79121",
+          "wmo": "72388"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "TTAA",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79121",
+          "wmo": "74389"
+        },
+        {
+          "icao": "KBMX",
+          "report_type": "TTBB",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79128",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KVEF",
+          "report_type": "TTBB",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "79128",
+          "wmo": "72388"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "TTBB",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79128",
+          "wmo": "74389"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTCC",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTCC",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KBMX",
+          "report_type": "PPBB",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79128",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KVEF",
+          "report_type": "PPBB",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "79128",
+          "wmo": "72388"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "PPBB",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79128",
+          "wmo": "74389"
+        }
+      ],
+      "name": "sn.0068.txt",
+      "sha256": "0cad24ba870cc85353eb996b4647fd5084a4f807c1084ebcae69966836b1d4c8",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0068.txt"
+    },
+    {
+      "body_bytes": 98957,
+      "body_received_utc": "2026-10-30T02:02:50.097Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:49.543Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:40:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:40:38 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KALY",
+          "report_type": "TTAA",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79121",
+          "wmo": "72518"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "TTBB",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79128",
+          "wmo": "72518"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "PPBB",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79128",
+          "wmo": "72518"
+        },
+        {
+          "icao": "KBMX",
+          "report_type": "TTAA",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79121",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "TTAA",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79121",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KBMX",
+          "report_type": "TTBB",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79128",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "TTBB",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79128",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KBMX",
+          "report_type": "PPBB",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79128",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "PPBB",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79128",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "TTAA",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79121",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "TTAA",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "TTBB",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79128",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "TTBB",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "PPBB",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79128",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "PPBB",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KOUN",
+          "report_type": "TTAA",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "79121",
+          "wmo": "72357"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "TTAA",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79121",
+          "wmo": "74389"
+        },
+        {
+          "icao": "KOUN",
+          "report_type": "TTBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "79128",
+          "wmo": "72357"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "TTBB",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79128",
+          "wmo": "74389"
+        },
+        {
+          "icao": "KOUN",
+          "report_type": "PPBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "79128",
+          "wmo": "72357"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "PPBB",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79128",
+          "wmo": "74389"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTAA",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KOAK",
+          "report_type": "TTCC",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72493"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTAA",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KTWC",
+          "report_type": "TTBB",
+          "site_name": "Tucson, Arizona",
+          "time_group_yyggi": "79128",
+          "wmo": "72274"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79128",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KNKX",
+          "report_type": "TTCC",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "79121",
+          "wmo": "72293"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "TTAA",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79121",
+          "wmo": "72215"
+        }
+      ],
+      "name": "sn.0069.txt",
+      "sha256": "62679fb35f2d8cb524f17b97fe6f6fb2ad8c5a643bbf2ba3ea88b53a294d7ab9",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0069.txt"
+    },
+    {
+      "body_bytes": 11007,
+      "body_received_utc": "2026-10-30T02:02:50.280Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:50.099Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:45:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:45:59 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KDRT",
+          "report_type": "TTAA",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTAA",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        }
+      ],
+      "name": "sn.0070.txt",
+      "sha256": "640d7741913a1c3dd3cb254ad2f8cec0f953557198d47e30495603a2fb559f2b",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0070.txt"
+    },
+    {
+      "body_bytes": 91726,
+      "body_received_utc": "2026-10-30T02:02:50.730Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:50.280Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:49 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:50:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:50:22 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KFFC",
+          "report_type": "TTAA",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79121",
+          "wmo": "72215"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTAA",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTAA",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79121",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTAA",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "TTBB",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79128",
+          "wmo": "72215"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79128",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79128",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTCC",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTCC",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "TTCC",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79121",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTCC",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79121",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTCC",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "PPBB",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79128",
+          "wmo": "72215"
+        }
+      ],
+      "name": "sn.0071.txt",
+      "sha256": "db792d4f4136c0a75eb140c0f7ecf7f5115c42357d244b37847b775caa0e4174",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0071.txt"
+    },
+    {
+      "body_bytes": 20154,
+      "body_received_utc": "2026-10-30T02:02:51.021Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:50.732Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T12:55:00Z",
+      "last_modified": "Thu, 29 Oct 2026 12:55:44 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KTOP",
+          "report_type": "TTAA",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        }
+      ],
+      "name": "sn.0072.txt",
+      "sha256": "08ba742fecbce8c1b255603d510eec21a612d15b0f56d0c26963ed38314aa349",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0072.txt"
+    },
+    {
+      "body_bytes": 31872,
+      "body_received_utc": "2026-10-30T02:02:51.256Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:51.022Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:00:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:00:09 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0073.txt",
+      "sha256": "e1b054bbf2cf84515fb88dce679ead13b41aaad379a2f29488c1dc1a1541154c",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0073.txt"
+    },
+    {
+      "body_bytes": 186889,
+      "body_received_utc": "2026-10-30T02:02:52.214Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:51.257Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:50 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:05:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:05:30 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KCRP",
+          "report_type": "TTAA",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72251"
+        },
+        {
+          "icao": "KCRP",
+          "report_type": "TTAA",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72251"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTAA",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79128",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KCRP",
+          "report_type": "TTBB",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72251"
+        },
+        {
+          "icao": "KVEF",
+          "report_type": "TTCC",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "79121",
+          "wmo": "72388"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTCC",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KCRP",
+          "report_type": "PPBB",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72251"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "TTAA",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79121",
+          "wmo": "72215"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "TTBB",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79128",
+          "wmo": "72215"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "PPBB",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79128",
+          "wmo": "72215"
+        },
+        {
+          "icao": "KCRP",
+          "report_type": "TTAA",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72251"
+        },
+        {
+          "icao": "KCRP",
+          "report_type": "TTBB",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72251"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTCC",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KCRP",
+          "report_type": "PPBB",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72251"
+        }
+      ],
+      "name": "sn.0074.txt",
+      "sha256": "13606818b2c0cf7f152b461744dbec862e2e7885124a1128465a47f6f1fde2a6",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0074.txt"
+    },
+    {
+      "body_bytes": 70020,
+      "body_received_utc": "2026-10-30T02:02:52.664Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:52.216Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:51 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:10:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:10:56 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KUIL",
+          "report_type": "TTAA",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79128",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KUIL",
+          "report_type": "TTCC",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "79121",
+          "wmo": "72797"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTAA",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79128",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KFWD",
+          "report_type": "TTCC",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72249"
+        },
+        {
+          "icao": "KDRT",
+          "report_type": "TTCC",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72261"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTAA",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79128",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KTOP",
+          "report_type": "TTCC",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "79121",
+          "wmo": "72456"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTAA",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79121",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79128",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KSLC",
+          "report_type": "TTCC",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "79121",
+          "wmo": "72572"
+        },
+        {
+          "icao": "KSLE",
+          "report_type": "TTCC",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "79121",
+          "wmo": "72694"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "TTCC",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79122",
+          "wmo": "72215"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "TTCC",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79121",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "TTCC",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79121",
+          "wmo": "72235"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "TTCC",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79121",
+          "wmo": "72518"
+        }
+      ],
+      "name": "sn.0075.txt",
+      "sha256": "3b01921739e0657db74d3eeba2974b207e73de41e4eebe720f6e83bcfc241f63",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0075.txt"
+    },
+    {
+      "body_bytes": 31588,
+      "body_received_utc": "2026-10-30T02:02:52.939Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:52.665Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:52 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:15:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:15:22 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0076.txt",
+      "sha256": "33e5f5e31ecaa301ab8129e813bc46bf641f435cfd994258a45655737d8e87a5",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0076.txt"
+    },
+    {
+      "body_bytes": 23388,
+      "body_received_utc": "2026-10-30T02:02:53.157Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:52.939Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:52 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:20:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:20:45 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0077.txt",
+      "sha256": "04214cec4bb5cccdc6962a84ed9f914b709c11f0928e17b94391cfbfa42a8cd2",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0077.txt"
+    },
+    {
+      "body_bytes": 20694,
+      "body_received_utc": "2026-10-30T02:02:53.368Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:53.158Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:52 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:26:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:26:05 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0078.txt",
+      "sha256": "8beaa4a8ddf0d2890e6c95b2fe699242d459158d1784609a0a5bda6baa5b6369",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0078.txt"
+    },
+    {
+      "body_bytes": 37458,
+      "body_received_utc": "2026-10-30T02:02:53.653Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:53.368Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:53 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:30:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:30:25 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0079.txt",
+      "sha256": "958d9b6fe746709300a55b311f6ad930caaaa40f31a12fa02bd9eeba239e4ac1",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0079.txt"
+    },
+    {
+      "body_bytes": 178429,
+      "body_received_utc": "2026-10-30T02:02:54.744Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:53.654Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:53 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:35:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:35:44 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KBMX",
+          "report_type": "TTCC",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79121",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KFFC",
+          "report_type": "TTCC",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "79122",
+          "wmo": "72215"
+        },
+        {
+          "icao": "KALY",
+          "report_type": "TTCC",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "79121",
+          "wmo": "72518"
+        },
+        {
+          "icao": "KBMX",
+          "report_type": "TTCC",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "79121",
+          "wmo": "72230"
+        },
+        {
+          "icao": "KLIX",
+          "report_type": "TTCC",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "79121",
+          "wmo": "72233"
+        },
+        {
+          "icao": "KJAN",
+          "report_type": "TTCC",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "79121",
+          "wmo": "72235"
+        }
+      ],
+      "name": "sn.0080.txt",
+      "sha256": "9020129528c039ab4512f78a3c331fcd7b59fe83985ce64dc361568243ac439b",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0080.txt"
+    },
+    {
+      "body_bytes": 37302,
+      "body_received_utc": "2026-10-30T02:02:55.054Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:54.746Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:54 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:40:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:40:09 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0081.txt",
+      "sha256": "3085091a5a5cf05902fb645bbfbd22ae0cd1db92e5bec4de8ee6363542fea036",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0081.txt"
+    },
+    {
+      "body_bytes": 41520,
+      "body_received_utc": "2026-10-30T02:02:55.381Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:55.055Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:54 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:45:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:45:29 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0082.txt",
+      "sha256": "08a0ceb5ea90294a776e8749b725cab353d56cf409d4a6d9a75c45ade77a49d2",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0082.txt"
+    },
+    {
+      "body_bytes": 28642,
+      "body_received_utc": "2026-10-30T02:02:55.629Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:55.381Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:55 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:50:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:50:48 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KCRP",
+          "report_type": "TTCC",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72251"
+        }
+      ],
+      "name": "sn.0083.txt",
+      "sha256": "4f5ce045ff1e6d3e199946b527b9c274fbab4f81036fc91f0fb0c163f06e9fb9",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0083.txt"
+    },
+    {
+      "body_bytes": 50247,
+      "body_received_utc": "2026-10-30T02:02:55.970Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:55.629Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:55 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T13:55:00Z",
+      "last_modified": "Thu, 29 Oct 2026 13:55:11 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0084.txt",
+      "sha256": "dae444686713180249ec7d7d6e04b1a7040b41abf74e4058478944ea18a4d7cb",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0084.txt"
+    },
+    {
+      "body_bytes": 10300,
+      "body_received_utc": "2026-10-30T02:02:56.154Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:55.970Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:55 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:00:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:00:29 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0085.txt",
+      "sha256": "e1a3111615c23ce1654521cb8cbc32ca817969730e730feb4c9938f72094f078",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0085.txt"
+    },
+    {
+      "body_bytes": 61417,
+      "body_received_utc": "2026-10-30T02:02:56.550Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:56.154Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:55 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:05:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:05:51 GMT",
+      "matching_report_headers": [
+        {
+          "icao": "KMAF",
+          "report_type": "TTCC",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "TTCC",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79121",
+          "wmo": "74389"
+        },
+        {
+          "icao": "KCRP",
+          "report_type": "TTCC",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72251"
+        },
+        {
+          "icao": "KMAF",
+          "report_type": "TTCC",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "79121",
+          "wmo": "72265"
+        },
+        {
+          "icao": "KGYX",
+          "report_type": "TTCC",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "79121",
+          "wmo": "74389"
+        }
+      ],
+      "name": "sn.0086.txt",
+      "sha256": "92499cb89cee4009ce57ef354aa32a970910a50c9ee0d3d730eb6e045d156e8e",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0086.txt"
+    },
+    {
+      "body_bytes": 5543,
+      "body_received_utc": "2026-10-30T02:02:56.734Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:56.550Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:56 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:10:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:10:15 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0087.txt",
+      "sha256": "46695855e14818abf07102548ede1a647d84e99fe7688366ef87fefe66d4d9d4",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0087.txt"
+    },
+    {
+      "body_bytes": 8755,
+      "body_received_utc": "2026-10-30T02:02:56.935Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:56.734Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:56 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:15:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:15:37 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0088.txt",
+      "sha256": "f0ccaa103339fcb5ad7a784c3432c495eb4d9307b32f8eca3a34b5c32cec0b4c",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0088.txt"
+    },
+    {
+      "body_bytes": 62,
+      "body_received_utc": "2026-10-30T02:02:57.131Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:56.935Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:56 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:21:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:21:02 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0089.txt",
+      "sha256": "3f446e99c67a1ee48479558fbb5292b8de15ea1cfe9034e2f35ebfe5e892d56e",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0089.txt"
+    },
+    {
+      "body_bytes": 5942,
+      "body_received_utc": "2026-10-30T02:02:57.302Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:57.131Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:56 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:25:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:25:25 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0090.txt",
+      "sha256": "eb7955fb3ae8d3370363df5bab7c00b1550374b068441700849dff3afd7fc4d1",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0090.txt"
+    },
+    {
+      "body_bytes": 3086,
+      "body_received_utc": "2026-10-30T02:02:57.487Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:57.303Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:56 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:30:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:30:46 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0091.txt",
+      "sha256": "314e020eeeca8bdd090b3a26d98cbfa1f85a6cc7b80d167f9ff4f1ec533b2366",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0091.txt"
+    },
+    {
+      "body_bytes": 8880,
+      "body_received_utc": "2026-10-30T02:02:57.685Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:57.487Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:57 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:35:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:35:09 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0092.txt",
+      "sha256": "f0ad726015956296df1119e9612202ae4c83c08ed3b25da299fbe4ca3b004eaa",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0092.txt"
+    },
+    {
+      "body_bytes": 21435,
+      "body_received_utc": "2026-10-30T02:02:57.898Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:57.685Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:57 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:40:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:40:30 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0093.txt",
+      "sha256": "fd546de2856a3b1629fdf93c747ba10d2b18f61feb6dcd27738ca037f484ea20",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0093.txt"
+    },
+    {
+      "body_bytes": 24494,
+      "body_received_utc": "2026-10-30T02:02:58.142Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:57.899Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:57 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:45:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:45:49 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0094.txt",
+      "sha256": "7968089ec5320f09fee4ee4e0ab4141b91cf9bc94e726e259616cba325319adc",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0094.txt"
+    },
+    {
+      "body_bytes": 21720,
+      "body_received_utc": "2026-10-30T02:02:58.343Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:58.142Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:57 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:50:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:50:09 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0095.txt",
+      "sha256": "ef7478abb84e38fe7c8595e82aba2e76fc4f43ced2b0cdd98a65e7172958c0fc",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0095.txt"
+    },
+    {
+      "body_bytes": 3481,
+      "body_received_utc": "2026-10-30T02:02:58.523Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:58.344Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:58 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T14:55:00Z",
+      "last_modified": "Thu, 29 Oct 2026 14:55:28 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0096.txt",
+      "sha256": "26b20ee794bbe97cdb5d68c659702c920b4c49fcd71dd9066c8928115955f669",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0096.txt"
+    },
+    {
+      "body_bytes": 2563,
+      "body_received_utc": "2026-10-30T02:02:58.705Z",
+      "content_type": "text/plain; charset=utf-8",
+      "get_started_utc": "2026-10-30T02:02:58.523Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:58 GMT",
+      "http_status": 200,
+      "index_time_utc": "2026-10-29T15:00:00Z",
+      "last_modified": "Thu, 29 Oct 2026 15:00:46 GMT",
+      "matching_report_headers": [],
+      "name": "sn.0097.txt",
+      "sha256": "8a15c86396600df0e633bf6dff8a450c6773cb8bb32c02cc4cbbefbc60a751f4",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/sn.0097.txt"
+    }
+  ],
+  "sources": {
+    "current_nws_upperair_network_page": {
+      "body_bytes": 72019,
+      "body_received_utc": "2026-10-30T02:02:44.855Z",
+      "content_type": "text/html; charset=UTF-8",
+      "get_started_utc": "2026-10-30T02:02:44.686Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:44 GMT",
+      "http_status": 200,
+      "last_modified": null,
+      "sha256": "f3d7286fd7319cb9b2b3a3aa0257bca4386971000d4ca517a52e4d08a8b5baaf",
+      "url": "https://www.weather.gov/upperair/sounding"
+    },
+    "feed_index": {
+      "body_bytes": 21070,
+      "body_received_utc": "2026-10-30T02:02:44.274Z",
+      "content_type": null,
+      "get_started_utc": "2026-10-30T02:02:44.021Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:43 GMT",
+      "http_status": 200,
+      "last_modified": "Fri, 30 Oct 2026 02:00:10 GMT",
+      "sha256": "2eedda851130edfe6827dbf029c29b6d48fd399f8c93774bef5dac974033287a",
+      "url": "https://tgftp.nws.noaa.gov/SL.us008001/DF.an/DC.vsndn/DS.raobf/ls-lt"
+    },
+    "frozen_target_station_config": "configs/hrrr_zarr_grid_map_v1.json",
+    "igra_station_inventory": {
+      "body_bytes": 260950,
+      "body_received_utc": "2026-10-30T02:02:44.684Z",
+      "content_type": "text/plain",
+      "get_started_utc": "2026-10-30T02:02:44.280Z",
+      "http_date": "Fri, 30 Oct 2026 02:02:43 GMT",
+      "http_status": 200,
+      "last_modified": "Wed, 28 Oct 2026 21:44:10 GMT",
+      "sha256": "db19208af316d6f3d61bbb365f318be68087d202986d05e7630e9c7aca359e3b",
+      "url": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt"
+    }
+  }
+}

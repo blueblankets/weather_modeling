@@ -1,0 +1,71 @@
+# Intraday rawinsonde source feasibility
+
+**Experiment:** `nws_rawinsonde_intraday_source_feasibility_v1`  
+**Board task:** #25  
+**Researcher:** Researcher 3  
+**Branch:** `codex/nws-upperair-profile-source-v1`  
+**Status:** source-only screen; bounded live receipt capture is in progress.
+
+## Finding
+
+The public NWS TEMP/PILOT feed is technically usable for event-driven input: its directory is refreshed on a five-minute schedule and retains a rolling set of files for at least the preceding day. A retrospective sample of the 29 October 2026 12Z cycle found temperature and significant-level temperature/moisture report headers at several nearby stations, with NWS snapshot `Last-Modified` times from 12:00Z to 13:05Z. Those times are server metadata from retained files, not the first time our system would have accepted each report.
+
+Routine-site coverage is the main constraint. From the frozen target grid centers, two of eight cities have an active listed sounding site within 100 km; four more are within 200 km; Austin and Denver are about 269 km and 340 km from their nearest candidates. Phoenix has a WFO Phoenix IGRA inventory entry 7.2 km from its target center, but Phoenix is not in the current NWS operational sounding list, and no Phoenix report header appeared in the sampled 12Z feed window.
+
+**Recommendation:** no broad eight-city feature integration. A separate, preregistered causal test is conditionally justified for KATL and KMSY, whose routine sounding sites are 33 km and 58 km away. Keep the other cities as explicitly distant or missing-coverage cases. The test must compare against the complete frozen C1+B baseline and timestamp both the source collector receipt and any production feature-pipeline acceptance. A 24-hour live receipt capture is running before deciding whether the candidate sites actually meet the input-timing gate.
+
+This screen does not establish incremental information, improved weather forecasts, or an edge over Kalshi. It read no sounding measurements, outcomes, market quotes, forecast grid values, or scores.
+
+## Baseline and scope
+
+The comparison target is the frozen 29-feature `full_history_c1_b_shadow_v1` schema, not a surface-only model. Its inputs include forecast trajectories, the operator/LAV fields, observed temperature trajectory, and four HRRR/GFS observation-residual and innovation fields. The schema is at `reports/research/full_history_c1_b_shadow_v1/SHADOW_INPUT_SCHEMA.json`. No C1+B fields were changed or rescored here.
+
+The source screen covers only the eight frozen target cities and one retained 12Z source window. It is not a test of all stations, seasons, launch cycles, or soundings. Site distances use the frozen HRRR-grid target centers in `configs/hrrr_zarr_grid_map_v1.json`, the NCEI station inventory, and a curated set of nearby sites that appear in the current NWS upper-air list. The JSON artifact preserves all candidate distances and makes that coverage limitation explicit.
+
+## Network coverage and sampled report timing
+
+Distances below are great-circle distances to the closest candidate routine NWS site in the curated local network set. “12Z header first retained” is the NWS `Last-Modified` timestamp of the earliest retained feed snapshot in this window with the specified report type and WMO observation-time group. In the NWS TEMP header, the `YY` group is the observation day (with 50 added when the report uses knots) and `GG` is the observation hour UTC; the observed groups begin `79 12`, meaning day 29 at 12Z. The trailing indicator is retained without interpretation. See the NWS [RRS Workstation User Manual](https://www.weather.gov/media/upperair/Documents/RWS_Build_3.4_User_Manual_%20071818.pdf).
+
+| Target | Nearest listed site | Distance | First retained 12Z `TTAA` | First retained 12Z `TTBB` |
+|---|---|---:|---:|---:|
+| KATL | KFFC, Peachtree City | 33.1 km | 12:40:38Z | 12:50:22Z |
+| KAUS | KCRP, Corpus Christi | 268.6 km | 13:05:30Z | 13:05:30Z |
+| KBOS | KGYX, Gray | 181.7 km | 12:30:54Z | 12:35:17Z |
+| KDEN | KGJT, Grand Junction | 339.7 km | Not found in the 11:00–15:00Z snapshot window | Not found in the window |
+| KLAX | KNKX, San Diego | 171.8 km | 12:00:42Z | 12:15:48Z |
+| KMSY | KLIX, Slidell | 58.2 km | 12:20:11Z | 12:20:11Z |
+| KPHX | KTWC, Tucson | 168.3 km | Not found in the window | 12:20:11Z |
+| KSEA | KUIL, Quillayute | 176.5 km | 12:05:05Z | 12:15:48Z |
+
+“Not found” means no matching header for that site, product, and time group was present in the 45 retained snapshots checked; it is not evidence that the site never reports. For Austin, the farther KFWD and KDRT sites also reported earlier in the window. For Phoenix, the nearby WFO Phoenix IGRA inventory record is not treated as a current routine NWS site; the audited 12Z headers did not include WMO 74626.
+
+The NWS describes the raw feed directory and its TEMP/PILOT fixed-land product path in its [Data-Specific Collective Files documentation](https://www.weather.gov/tg/obsfiles). Its [current upper-air site list](https://www.weather.gov/upperair/sounding) and the [NCEI IGRA station inventory](https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt) support the network crosswalk and coordinates. The source file `source_sample.json` contains the requested window, HTTP and server timestamps, local download times, bytes, SHA-256 hashes, candidate coordinates, distances, and only non-value report headers.
+
+## Causal overlap with the existing model
+
+Vertical temperature and moisture structure can distinguish a shallow stable layer, dry entrainment, or a cap from surface conditions alone. That is a plausible mechanism, but most information in a routine 00/12Z sounding is not wholly new to the current forecast inputs: NOAA’s [HRRR FAQ](https://rapidrefresh.noaa.gov/faq/HRRR.faq.html) says most 00/12Z radiosonde observations enter those cycles, with complete reports benefiting the following 01/13Z cycles through RAP initial conditions. The frozen C1+B features include HRRR/GFS forecasts and model-observation residuals. Any direct-sounding feature therefore needs to demonstrate incremental value after that model assimilation, not just correlation with the daily high.
+
+The NWS feed documentation’s update schedule does not supply our collector’s receipt. A historical `Last-Modified` timestamp cannot replace it. The running collector records the local request/response interval, source response headers, snapshot hash, station ID, and report type for new snapshots while discarding profile values. These are source-collector receipts, not proof of acceptance by a production feature pipeline. Its output directory is `live_capture_20261030T0206Z/`; it is scheduled to stop after 24 hours.
+
+## Reproducibility
+
+Run the bounded retrospective screen with:
+
+```powershell
+python -X utf8 scripts/research/audit_nws_rawinsonde_source_v1.py `
+  --start-utc 2026-10-29T11:00:00Z `
+  --end-utc 2026-10-29T15:00:00Z
+```
+
+The script records metadata and message headers only. The NWS feed is a rolling archive, so the source snapshots themselves may no longer be retrievable after roughly a day; the saved hashes and metadata identify exactly what was inspected. The bounded live collector is `scripts/research/capture_nws_rawinsonde_receipts_v1.py`.
+
+## Sources
+
+- [NWS Data-Specific Collective Files](https://www.weather.gov/tg/obsfiles)
+- [NWS Upper Air Sounding Data and current listed sites](https://www.weather.gov/upperair/sounding)
+- [NWS radiosonde factsheet](https://www.weather.gov/upperair/factsheet)
+- [NWS RRS Workstation User Manual, TEMP message fields](https://www.weather.gov/media/upperair/Documents/RWS_Build_3.4_User_Manual_%20071818.pdf)
+- [NCEI IGRA product information](https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive)
+- [NCEI IGRA station inventory](https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt)
+- [NOAA HRRR FAQ on radiosonde assimilation](https://rapidrefresh.noaa.gov/faq/HRRR.faq.html)
+

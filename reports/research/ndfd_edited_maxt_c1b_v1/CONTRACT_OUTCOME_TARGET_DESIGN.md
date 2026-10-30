@@ -76,6 +76,35 @@ result, exclude that event under the frozen rule. This is a design clarification
 only: it does not waive the active #13 task's task #12 gate or resolve the #24
 lineage discussion.
 
+## Official exchange-history and quote-data boundary
+
+Reviewed 2026-10-30 against the current official Kalshi API documentation.
+Kalshi partitions settled markets and their candlesticks at a changing
+`market_settled_ts` cutoff. Older markets and candles move to the historical
+market endpoints, while event and series records remain available through the
+original endpoints. The cutoff is published through `GET /historical/cutoff`
+and can advance, so a future collector should capture that response and record
+which live or historical endpoint returned each object. See the [Historical
+Data guide](https://docs.kalshi.com/getting_started/historical_data).
+
+The documented market-candlestick response includes YES bid and ask OHLC,
+aggregate price OHLC/mean, volume, and open interest. Its schema does not
+include quoted depth or order-size-at-price. Candlesticks can support a
+price-path diagnostic, but they cannot establish executable size, fills, or
+trading returns. Economic backtests that claim executable value still need
+causally timed bid/ask and size evidence plus explicit fees, latency, and
+no-fill treatment. See [Get Market
+Candlesticks](https://docs.kalshi.com/api-reference/market/get-market-candlesticks).
+
+The [Get Market](https://docs.kalshi.com/api-reference/market/get-market) and
+[Get Event](https://docs.kalshi.com/api-reference/events/get-event) schemas
+document per-market `result`, rules, expiration and settlement fields, and
+event settlement sources. These support an exchange-outcome target when the
+complete event and ladder are captured and their finality is independently
+checked. Field presence in a response alone does not establish that the result
+is final, that the event mapping is correct, or that a displayed historical
+price was executable.
+
 ## Do not conflate the stored fields
 
 The existing

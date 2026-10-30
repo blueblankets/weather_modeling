@@ -86,10 +86,13 @@ in research reports and the archive.
     for the 02:57:24Z snapshot passed for 49 objects / 153,031,374 bytes and 144 ledger entries;
     tail SHA-256
     `64845766a3cae78f65eb1049fef431d1f48fab0e6170b5c59260b92cb01a2830`.
-    The original lock still identifies PID 5548; process enumeration is
-    unavailable in this session, and a duplicate start was rejected. Do not
-    remove its lock or start another collector. Five Oct 29 keys missed during
-    Modern Standby remain explicit gaps.
+    Poll 146 completed at `03:10:55Z` with HTTP 200 and no new objects; the
+    ledger tail is `672f3ba68206817e085e8250389b5862fc0c5e260c29ea420753aebf866a1741`.
+    A read-only process query after that poll confirmed PID 5548 is still the
+    original collector. The 02:57:24Z full parser audit remains applicable to
+    the unchanged set of 49 objects / 153,031,374 bytes. Do not remove its lock
+    or start another collector. Five Oct 29 keys missed during Modern Standby
+    remain explicit gaps.
     The alignment snapshot maps 1,176 rows across Oct 29–Nov 1 (344/392/392/48);
     22/976 comparable values changed in six of 48 transitions, with no changes
     across the latest issue's 24 overlapping cells. For Oct 30, all 392 rows

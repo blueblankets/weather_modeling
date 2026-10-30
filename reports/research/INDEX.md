@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-09-11**
+As of: **2026-10-30**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -22,7 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
-| `goes18_ksea_csm_source_feasibility_v1/` | GOES-18 CSM source feasibility for KSEA | One real sample passes 5x5/11x11/21x21 quantitative-LZA and quality-field checks (21x21 max 56.82739 degrees). Live receipt capture runs from 2026-10-30T03:51:04.370Z to 2026-11-13T08:00Z at 60-second cadence with a 20 GB cap. Through 03:57:14Z, 13 objects passed integrity checks; 12 scan intervals were 300s, and one in-window scan had a 77.609s scan-end-to-GET lag. Seven poll groups had no gap >90s, but this is only an early one-scan snapshot, not an availability-coverage result. Separate preflight records are excluded. No classification-accuracy, feature, or market-score claim. At the 2026-10-30 03:53Z board snapshot, task #12 was rejected and task #21 blocked; neither gate is satisfied. Artifacts: `REPORT.md`, `SAMPLE_AUDIT_20261030T0341Z.json`, `CAPTURE_INTEGRITY_20261030T0357Z.json`, `CAPTURE_POLL_CONTINUITY_20261030T0357Z.json`, `scripts/research/collect_goes18_acm_csm_capture_v1.py` | task #26, branch `codex/goes18-ksea-csm-source-feasibility-v1` |
+| `goes18_ksea_csm_source_feasibility_v1/` | GOES-18 CSM source feasibility for KSEA | One real sample passes 5x5/11x11/21x21 quantitative-LZA and quality-field checks (21x21 max 56.82739 degrees). Live receipt capture runs through 2026-11-13T08:00Z at a 20 GB cap. Through 2026-10-30T14:59:24Z, 121 objects / 510,287,031 bytes passed size/hash checks; 109 scans began in-window. Continuity audit found 3 local poll gaps >90s (16,388s, 16,009s, 99.826s), with 84/109 scans first listed after a gap. These local gaps prevent a prospective availability-coverage conclusion and do not establish NOAA publication timing or outages. No model-score claim; settlement task #12 is rejected and event-producer task #21 is blocked, so the model-value gates remain closed. Artifacts: `REPORT.md`, `SAMPLE_AUDIT_20261030T0341Z.json`, `CAPTURE_INTEGRITY_20261030T0357Z.json`, `CAPTURE_POLL_CONTINUITY_20261030T0357Z.json`, `CAPTURE_INTEGRITY_20261030T1459Z.json`, `CAPTURE_POLL_CONTINUITY_20261030T1459Z.json`, `scripts/research/collect_goes18_acm_csm_capture_v1.py` | task #26, branch `codex/goes18-ksea-csm-source-feasibility-v1` |
 
 ## Index update rule
 

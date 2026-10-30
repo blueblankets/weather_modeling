@@ -1,0 +1,151 @@
+{
+  "audited_at_utc": "2026-10-30T15:00:04.582Z",
+  "capture_window_utc": {
+    "end": "2026-11-13T08:00:00.000Z",
+    "start": "2026-10-30T03:51:04.370Z"
+  },
+  "experiment_id": "goes18-acm-csm-prospective-receipt-v1",
+  "ignored_unterminated_ledger_tail": false,
+  "interpretation": "The audit measures only this collector's successful listing cadence and local receipt records. It does not establish first-public source availability or upstream delay. Poll gaps confound scan-to-first-listing lag; nominal-poll subsets are descriptive, not a source-availability guarantee.",
+  "ledger_sha256": "da6bd86c8f681073414ed71264f907de26b9cb1df5fc9a17cee04101f1384e39",
+  "manifest_sha256": "3584cd9fad7c74aea2c3f594dc0e344f8aa352f669f7e94dda26796d8f7b5e49",
+  "manifest_snapshot": {
+    "accepted_bytes": 510287031,
+    "accepted_objects": 121,
+    "last_poll_finished_at_utc": "2026-10-30T14:59:24.807Z",
+    "status": "running"
+  },
+  "poll_grouping": {
+    "accepted_listing_records": 263,
+    "continuity_gap_threshold_seconds": 90.0,
+    "gaps_over_threshold": [
+      {
+        "from_poll_utc": "2026-10-30T05:16:52.201000Z",
+        "gap_seconds": 16388.245,
+        "to_poll_utc": "2026-10-30T09:50:00.446000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-30T09:50:00.446000Z",
+        "gap_seconds": 16009.217,
+        "to_poll_utc": "2026-10-30T14:16:49.663000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-30T14:16:49.663000Z",
+        "gap_seconds": 99.826,
+        "to_poll_utc": "2026-10-30T14:18:29.489000Z"
+      }
+    ],
+    "gaps_over_threshold_count": 3,
+    "grouped_poll_count": 128,
+    "grouping_gap_seconds": 5.0,
+    "listing_records_by_status": {
+      "accepted": 263
+    }
+  },
+  "post_launch_scan_receipts": {
+    "accepted_scan_count": 109,
+    "completed_get_minus_first_local_listing": {
+      "count": 109,
+      "max_seconds": 37.246,
+      "median_seconds": 10.274,
+      "min_seconds": 0.346,
+      "p90_nearest_rank_seconds": 32.138
+    },
+    "first_local_listing_minus_s3_last_modified_nominal_poll": {
+      "count": 25,
+      "max_seconds": 60.335,
+      "median_seconds": 32.51,
+      "min_seconds": 1.769,
+      "p90_nearest_rank_seconds": 59.565
+    },
+    "first_local_listing_minus_scan_end_all": {
+      "count": 109,
+      "max_seconds": 22374.762,
+      "median_seconds": 8875.092,
+      "min_seconds": 42.75,
+      "p90_nearest_rank_seconds": 19374.762
+    },
+    "first_local_listing_minus_scan_end_nominal_poll": {
+      "count": 25,
+      "max_seconds": 115.335,
+      "median_seconds": 76.73,
+      "min_seconds": 42.75,
+      "p90_nearest_rank_seconds": 101.665
+    },
+    "largest_gap_associated_receipts": [
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 22374.762,
+        "scan_end_utc": "2026-10-30T08:03:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030801176_e20263030803549_c20263030804282.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 22074.762,
+        "scan_end_utc": "2026-10-30T08:08:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030806176_e20263030808549_c20263030809276.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 21774.762,
+        "scan_end_utc": "2026-10-30T08:13:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030811176_e20263030813549_c20263030814312.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 21474.762,
+        "scan_end_utc": "2026-10-30T08:18:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030816176_e20263030818549_c20263030819317.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 21174.762,
+        "scan_end_utc": "2026-10-30T08:23:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030821176_e20263030823549_c20263030824274.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 20874.762,
+        "scan_end_utc": "2026-10-30T08:28:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030826176_e20263030828549_c20263030829270.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 20574.762,
+        "scan_end_utc": "2026-10-30T08:33:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030831176_e20263030833549_c20263030834306.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 20274.762,
+        "scan_end_utc": "2026-10-30T08:38:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030836176_e20263030838549_c20263030839273.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 19974.662,
+        "scan_end_utc": "2026-10-30T08:43:55.000Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030841176_e20263030843550_c20263030844268.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:16:49.662Z",
+        "preceding_poll_gap_seconds": 16009.217,
+        "scan_end_to_listing_seconds": 19674.762,
+        "scan_end_utc": "2026-10-30T08:48:54.900Z",
+        "source_key": "ABI-L2-ACMC/2026/303/08/OR_ABI-L2-ACMC-M6_G18_s20263030846176_e20263030848549_c20263030849291.nc"
+      }
+    ],
+    "mapped_to_poll_gaps": 84,
+    "unmatched_to_poll_group": 0
+  },
+  "schema_version": 1
+}

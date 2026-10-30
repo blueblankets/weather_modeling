@@ -56,16 +56,20 @@ The separate preflight catch-up poll started at `2026-10-30T03:48:04.203Z` and f
 
 At the integrity snapshot through `2026-10-30T03:57:14Z`, 13 unique objects / 56,109,797 bytes were accepted and materialized; all size and SHA-256 checks passed, with zero unresolved objects. The 12 scan-start intervals in this one-hour startup sample are all 300 seconds. One scan began after capture start (`03:51:17.6Z`, ended `03:53:54.9Z`) and its complete local GET receipt came 77.609 seconds after scan end. The poll-continuity snapshot grouped seven local listing polls through `03:57:14Z`, found no gap over 90 seconds, and mapped the single in-window scan to a nominal poll. This is only one in-window scan over about six minutes; it cannot establish availability coverage, long-run reliability, or first-public availability. The first poll includes files whose scans began before capture launch; their local GET receipts are preserved in the ledger.
 
+At the integrity snapshot as of `2026-10-30T14:59:24.807Z`, the collector was still running with 121 unique objects / 510,287,031 bytes. All 121 materialized files passed size and SHA-256 checks; no missing, retryable, or terminal objects were unresolved. Of these, 109 scans began inside the prospective capture window. Accepted scan-start intervals included 119 intervals of 300 seconds and one interval of 7,500 seconds. The continuity audit through `15:00:04.582Z` grouped 128 poll periods and 263 successful listing records. It found three local polling gaps over 90 seconds: 16,388.245 seconds, 16,009.217 seconds, and 99.826 seconds. Eighty-four of the 109 post-launch scans were first listed after a poll gap. Across all 109 scans, first local listing minus scan end had median 8,875.092 seconds; among the 25 scans associated with nominal polling, the median was 76.730 seconds and the 90th percentile was 101.665 seconds. After first local listing, full GET receipt had median 10.274 seconds and 90th percentile 32.138 seconds. These are local collector timings. The large gaps mean this run cannot establish uninterrupted prospective coverage; files found after a gap retain only their later local receipt and are not backdated. The gaps do not establish NOAA publication timing or source outages.
+
 Reproduce these snapshot checks with:
 
 ```powershell
 python scripts/research/audit_goes18_acm_capture_integrity_v1.py --capture-root data/raw/goes18_acm_csm_prospective_capture_v1 --output reports/research/goes18_ksea_csm_source_feasibility_v1/CAPTURE_INTEGRITY_20261030T0357Z.json
 python scripts/research/audit_goes18_capture_poll_continuity_v1.py --capture-root data/raw/goes18_acm_csm_prospective_capture_v1 --output reports/research/goes18_ksea_csm_source_feasibility_v1/CAPTURE_POLL_CONTINUITY_20261030T0357Z.json
+python scripts/research/audit_goes18_acm_capture_integrity_v1.py --capture-root data/raw/goes18_acm_csm_prospective_capture_v1 --output reports/research/goes18_ksea_csm_source_feasibility_v1/CAPTURE_INTEGRITY_20261030T1459Z.json
+python scripts/research/audit_goes18_capture_poll_continuity_v1.py --capture-root data/raw/goes18_acm_csm_prospective_capture_v1 --output reports/research/goes18_ksea_csm_source_feasibility_v1/CAPTURE_POLL_CONTINUITY_20261030T1459Z.json
 ```
 
 The collector remains `running` in the manifest. The collector tests passed (9 tests); the snapshot-audit tests passed (7 tests).
 
-Coverage and receipt-age summaries remain pending. Any later summary must distinguish scan end from local GET receipt, and must not use LastModified as the first-availability time.
+Final source-availability coverage remains pending. Any later summary must distinguish scan end from local GET receipt, and must not use LastModified as the first-availability time. The current continuity snapshot is an interim audit, not a source-coverage result.
 
 ## Limits and next gate
 
@@ -80,6 +84,8 @@ No forecast model, training label, market quote, market outcome, feature score, 
 - `scripts/research/audit_goes18_acm_capture_integrity_v1.py`, `scripts/research/audit_goes18_capture_poll_continuity_v1.py`, and their focused tests audit immutable receipts and local poll timing.
 - `SAMPLE_AUDIT_20261030T0341Z.json` SHA-256: `6747e4a8402aee78ffc476652ac126ec330829a7e0847e09c8c3e72b5c577ba6`
 - `CAPTURE_INTEGRITY_20261030T0357Z.json` and `CAPTURE_POLL_CONTINUITY_20261030T0357Z.json` are early snapshots, not coverage-completion results.
+- `CAPTURE_INTEGRITY_20261030T1459Z.json` SHA-256: `00C6950936DA93E88CF9EEBBABAD9A1C16CD08E883C1D4ADB87AC7E8232C4965`.
+- `CAPTURE_POLL_CONTINUITY_20261030T1459Z.json` SHA-256: `033579BDCC35A2FE03FFCFBABA737027DA5C5DD327003E52D4182DB4602E4CE3`.
 - Raw sample SHA-256: `80dd5e88160708f39b0a4b845ee44a973b4decec22356526058d18b4efb6d3a7` (raw bytes remain outside Git).
 
 ## Primary references

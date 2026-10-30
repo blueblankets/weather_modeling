@@ -125,6 +125,16 @@ score yet.
     `5a8094e062a36215062e9dc2ef0ff825db93be91beb71c2349f47871ec8535f2`).
     All eight 52-byte bodies match the recorded SHA-256; prices, payouts, and
     outcomes were not requested.
+    Poll 173 completed at `2026-10-30T05:06:19.288Z` (HTTP 200, ten keys, no
+    new object). The project process helper confirmed PID 5548 live at 05:07Z.
+    Hash-only audit `capture_audit_asof_20261030T050846Z.json` passed on the
+    174-entry ledger for 53 objects / 165,465,565 bytes (tail
+    `e4eeb3768dcc5eef96143ccfc72f3a06decfdf5e98d828e23364aa695dd568bd`); its
+    SHA-256 is
+    `6fb4bf9097476467c6d0e68eaea37337c301388d953716c5722e18a926f3fbd3`.
+    This audit found one finalized UTC date and five explicit missed-as-of
+    keys. No new object was captured, no model or market data was read, and the
+    collector was neither restarted nor unlocked.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
     Snapshot `interval_alignment_asof_20261030T045300Z.jsonl` (SHA-256
     `b368a8704dbd000c0b6d2ac7a55b0d921c132ac79b43bdf9d0c7c69870cb4a0a`)

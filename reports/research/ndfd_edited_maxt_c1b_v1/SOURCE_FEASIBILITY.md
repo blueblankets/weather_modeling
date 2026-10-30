@@ -932,3 +932,20 @@ payouts, and outcome values were not requested. This remains point-in-time
 metadata unavailability, not evidence about eventual listing or exact rule
 binding. PID 5548 was still responding at `04:57:28Z`; no restart or lock
 change occurred.
+
+### Prospective capture integrity check — 2026-10-30 05:08Z
+
+Poll 173 completed at `2026-10-30T05:06:19.288Z` (HTTP 200, ten product
+keys, no new object). A hash-only integrity audit completed at
+`2026-10-30T05:08:46.858747Z` and passed for all 53 captured objects / 165,465,565
+bytes against the 174-entry ledger, with tail
+`e4eeb3768dcc5eef96143ccfc72f3a06decfdf5e98d828e23364aa695dd568bd`. The
+artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T050846Z.json`
+(SHA-256
+`6fb4bf9097476467c6d0e68eaea37337c301388d953716c5722e18a926f3fbd3`). The
+audit found one finalized UTC date and five explicit missed-as-of keys from
+Oct 29. Project process check confirmed PID 5548 live at 05:07Z; the collector
+was not restarted and its lock was not changed. This is source-integrity
+evidence only; no labels, prices, payouts, outcomes, or model scores were
+accessed.

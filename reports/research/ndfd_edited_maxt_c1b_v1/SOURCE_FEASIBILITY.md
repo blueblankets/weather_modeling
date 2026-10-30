@@ -1340,3 +1340,43 @@ The source alignment is unchanged and remains bound to the same 74 object
 hashes. This checkpoint confirms source integrity only; no labels, prices,
 payouts, outcomes, or model scores were read, and the event-specific settlement
 gate remains closed.
+
+### New receipt-timed NDFD issue — 2026-10-30 15:51Z
+
+Poll sequence 216 completed at `2026-10-30T15:51:29.307Z`, returned HTTP 200,
+and listed 32 product keys. It discovered
+`YGUZ98_KWBN_202610301546` (issue time `15:46Z`); the local successful-GET
+receipt was `15:51:29.873Z`, size 3,115,326 bytes, SHA-256
+`b3b42db1974f2885576df8ef8950cb937c280fb39211b36582f41bc1b7faa8cb`. Receipt
+time remains the as-of field; S3 LastModified is not substituted.
+
+The refreshed alignment verifies 75 raw-object hashes and maps 1,800 rows
+across Oct 29–Nov 1 (344/600/600/256); every row has a local receipt and one
+unambiguous fixed-LST event date, with no cross-date or midnight-ending rows.
+Across 74 transitions, 41 of 1,536 comparable station-band values changed in
+nine transitions. The latest `15:16Z`→`15:46Z` pair matched all 24 intervals
+and had no value changes. These are source-content diagnostics, not forecast
+skill or settlement evidence. Alignment artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T1552Z.jsonl`
+has SHA-256
+`8f0b1abfe8c0e054cae347438795718ca1a04d155b249220ad6c9233f58131ff`.
+
+Hash-only audit at `15:52:18Z` passed for 75 objects / 233,951,320 bytes on
+the 218-entry ledger (tail
+`cedf2816ac7012f4243a792fee0d019ee0605d1e9226a9074d90f18eb1a70ba0`). One
+UTC date is finalized; the five Oct 29 missed-as-of keys remain explicit.
+Artifacts:
+
+- `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T155218Z.json`
+  (SHA-256
+  `c8d343dd47816b6de17fe3f793c725545d870d9338ff2d47f173fa433b540d5d`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T155218Z.json`
+  (SHA-256
+  `04dec9fd3ca3b055f7897ebfb9756b9f1da653ae2eb5f0ae7e2081906540a92b`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T155218Z.json`
+  (SHA-256
+  `ab050e1df7b759062f91248898c92a0ee7a248435f7613390671b9e77256ba1c`)
+
+No labels, prices, payouts, outcomes, or model scores were read. Event-specific
+station, measurement period, overrides, final TWC record/version, and exchange
+adjudication remain unresolved; the scoring gate stays closed.

@@ -332,6 +332,20 @@ score yet.
     labels, market data, or scores were read, and the existing collector was
     left running without restart.
 
+    Follow-up at 15:52Z: poll 216 at 15:51:29.307Z listed 32 keys and captured
+    `YGUZ98_KWBN_202610301546` at local GET receipt 15:51:29.873Z (3,115,326
+    bytes; SHA-256
+    `b3b42db1974f2885576df8ef8950cb937c280fb39211b36582f41bc1b7faa8cb`). The
+    refreshed alignment verifies all 75 objects and 1,800 rows; 41/1,536
+    comparable values changed across nine of 74 transitions. The latest
+    15:16Z→15:46Z pair has 24 matching intervals and zero changes. Hash-only
+    audit passed for 75 objects / 233,951,320 bytes on 218 ledger entries (tail
+    `cedf2816ac7012f4243a792fee0d019ee0605d1e9226a9074d90f18eb1a70ba0`,
+    artifact `capture_audit_asof_20261030T155218Z.json`, SHA-256
+    `c8d343dd47816b6de17fe3f793c725545d870d9338ff2d47f173fa433b540d5d`). Five
+    Oct 29 gaps and the event-specific settlement gate remain open. No labels,
+    market data, or scores; keep capture source-only.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

@@ -150,6 +150,26 @@ score yet.
     and receipt-timing audits are recorded in the research report. No labels,
     market data, or scores were read.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
+    Poll 177 at `2026-10-30T09:49:59.976Z` returned HTTP 200 with 20 product
+    keys and listed nine new objects. Six local GETs completed by 09:50:05.898Z;
+    the final three were received at 14:15:59.501Z–14:16:01.588Z after a
+    4h25m ledger gap. Their actual receipts remain unchanged. Full parser audit
+    passed for 63 objects / 196,589,652 bytes on the 187-entry ledger; artifact
+    `capture_audit_asof_20261030T141700Z.json` SHA-256
+    `37ec1df3b4a60aea140912c6a46b4dbf99cc3826dd5538274428f4124a602f55`.
+    Alignment has 1,512 unambiguous rows and 41/1,312 comparable values changed
+    across nine of 62 transitions; the latest change was at the 07:17Z issue.
+    Oct 30 timing is 480/504 receipts before interval start, 24 during, none
+    after. The latest Oct 31 metadata-only recheck failed local DNS for all
+    eight tickers; no HTTP response, prices, payouts, or outcomes were received.
+    Full method and clock/timing artifacts are in SOURCE_FEASIBILITY.md.
+    A subsequent poll at `14:21:02.796Z` (ledger sequence 187) returned HTTP
+    200 with 29 product keys and discovered nine more objects, received locally
+    by `14:21:09.897Z`. Full reparse passed for 72 objects / 224,607,643 bytes
+    on the 197-entry ledger (tail `7217667004b084bb5213442b2558d6c4a00473baeaa22753804be2d5a9945c65`).
+    The 1,728-row alignment has 41/1,488 comparable values changed across nine
+    of 71 transitions; Oct 30 timing is 488/576 before interval start, 88 during,
+    none after. Five Oct 29 gaps remain. Source-only; no model or market scores.
     Snapshot `interval_alignment_asof_20261030T045300Z.jsonl` (SHA-256
     `b368a8704dbd000c0b6d2ac7a55b0d921c132ac79b43bdf9d0c7c69870cb4a0a`)
     maps 1,272 rows across Oct 29–Nov 1 (344/424/424/80); all are unambiguous,

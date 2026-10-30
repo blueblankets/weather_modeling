@@ -950,6 +950,59 @@ was not restarted and its lock was not changed. This is source-integrity
 evidence only; no labels, prices, payouts, outcomes, or model scores were
 accessed.
 
+### Prospective capture refresh after four-hour ledger gap — 2026-10-30 14:22Z
+
+Poll 177 at `2026-10-30T09:49:59.976Z` returned HTTP 200, listed 20 product
+keys, and discovered nine objects. Six local GET receipts were recorded from
+`09:50:00.534Z` to `09:50:05.898Z`; the last three were recorded from
+`14:15:59.501Z` to `14:16:01.588Z` after a 4h25m ledger activity gap. Their
+local receipt times remain as recorded; there is no poll or failure entry for
+the gap. The collector was not restarted or unlocked.
+
+The subsequent poll at `2026-10-30T14:21:02.796Z` (ledger sequence 187) returned
+HTTP 200 with 29 product keys and discovered nine additional objects. Their
+local GET receipts ran from `14:21:03.380Z` through `14:21:09.897Z`. The full
+parser/capture audit then passed for 72 objects / 224,607,643 bytes on the
+197-entry ledger (tail
+`7217667004b084bb5213442b2558d6c4a00473baeaa22753804be2d5a9945c65`), with all
+72 objects reparsed. Capture audit
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T142135Z.json`
+has SHA-256
+`c221904aca925eeb81a5a06e24c7608a75d14a72abd4b73bb43804adecf6555a`; one UTC
+date is finalized and five Oct 29 missed-as-of keys remain explicit.
+
+Alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T142135Z.jsonl`
+has SHA-256
+`2d5ae286b6a2cc105a5a8edc585fa841fcd1eda06a112c3be35bb1e1a4391e76` and maps
+1,728 rows unambiguously across Oct 29–Nov 1 (344/576/576/232); none cross
+event dates or end at LST midnight. Across 71 adjacent transitions, 41 of
+1,488 comparable station-band values changed in nine transitions; one
+transition had no comparable values. The latest change was at the 07:17Z issue;
+subsequent captured objects added no comparable value changes. Cycle-clock audit
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T142135Z.json`
+has SHA-256
+`e9422cd767b089c84ceda67d9ec4b07753001a5cdce652775a81ce8690478626`; 21 of 72
+local receipts preceded GRIB reference time and 51 were at or after it. For Oct
+30, the 576 aligned rows show 488 receipts before interval start, 88 during,
+and none at or after interval end. Receipt-to-end age was 9.647–44.466 hours
+(median 28.814). Receipt timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T142135Z.json`
+has SHA-256
+`dcb960ae8c9ff4e591b232eae865cd9f7595aec3f86d9054339818c99b08a5e3`.
+
+A metadata-only recheck of the eight exact Oct 31 event tickers ran from
+`14:18:41.973Z` to `14:18:44.028Z`. Local DNS resolution failed for all eight;
+no HTTP status or response body was received. Manifest
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261030T141841Z.json`
+has SHA-256
+`ded588a72a23bd0c767f263f5fb64d8333b3cd9d98723c576f92d0a5ba3b4651`; prices,
+payouts, and outcome values were not requested. This is not evidence that the
+exchange returned 404 or that events are unlisted. These audits are source
+identity, integrity, and timing results only; they do not establish first-public
+availability or forecast skill. No labels, prices, payouts, outcomes, or model
+scores were accessed.
+
 ### Prospective capture refresh — 2026-10-30 05:14Z
 
 Poll 174 completed at `2026-10-30T05:11:20.144Z` (HTTP 200, eleven product

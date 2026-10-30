@@ -1,0 +1,110 @@
+{
+  "experiment_id": "mrms_storm_arrival_source_feasibility_v1",
+  "task_id": 28,
+  "researcher": "SkewTangent",
+  "branch": "codex/mrms-storm-arrival-feasibility-v1",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "scope": "source feasibility only; no model scoring, labels, market prices, or bulk collection",
+  "verdict": "conditional_go_to_separately_registered_capped_prospective_collector",
+  "sources": {
+    "registry": "https://registry.opendata.aws/noaa-mrms-pds/",
+    "product_tables": "https://www.nssl.noaa.gov/projects/mrms/operational/tables.php",
+    "data_access": "https://www.nssl.noaa.gov/projects/mrms/MRMS_data.php",
+    "bucket": "noaa-mrms-pds",
+    "documentation_version": "MRMS v12.2 per current NSSL operational table; sample object does not expose a separately captured producer software build/version",
+    "candidate_prefix": "CONUS/MergedReflectivityQC_02.00/",
+    "sample_object_url": "https://noaa-mrms-pds.s3.amazonaws.com/CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-042837.grib2.gz"
+  },
+  "sample_object": {
+    "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-042837.grib2.gz",
+    "filename_product_time_utc": "2026-10-30T04:28:37Z",
+    "observed_s3_last_modified_utc": "2026-10-30T04:29:49Z",
+    "listing_retrieved_utc_approx": "2026-10-30T04:30:08Z",
+    "get_completed_utc": "2026-10-30T04:30:40.742Z",
+    "http_status": 200,
+    "content_length": 881880,
+    "etag": "3b43a935045b1c3322e23cc227fd523e",
+    "sha256": "D5254AC9396A7FC8AAC95731775225123E298581366B0A98952F3B4D9842BF03",
+    "note": "One observed listing and retrieval, not first-public time or an availability SLA."
+  },
+  "decoded_product": {
+    "ecCodes_version": "2.47.0",
+    "product": "MergedReflectivityQC_02.00",
+    "level_msl_m": 2000,
+    "typeOfLevel": "heightAboveSea",
+    "discipline": 209,
+    "parameterCategory": 9,
+    "parameterNumber": 0,
+    "grid_type": "regular_ll",
+    "Ni": 7000,
+    "Nj": 3500,
+    "cell_count": 24500000,
+    "filename_timestamp_rule": "Use second-level product time from the filename; EcCodes dataTime truncates nonzero seconds in this parse."
+  },
+  "stations": {
+    "coordinate_source": "configs/geographic_rich_native_transfer_v1.json",
+    "coordinate_source_sha256": "3EB7638563F288FC6F593BA727B7400CB0E70ABC8916EE0C58FE96154758073C",
+    "nearest_grid_sample": [
+      {"station": "KATL", "distance_km": 0.5392, "value_dbz_or_sentinel": -99},
+      {"station": "KAUS", "distance_km": 0.4699, "value_dbz_or_sentinel": 22.0},
+      {"station": "KBOS", "distance_km": 0.3836, "value_dbz_or_sentinel": -99},
+      {"station": "KDEN", "distance_km": 0.1651, "value_dbz_or_sentinel": -99},
+      {"station": "KLAX", "distance_km": 0.3986, "value_dbz_or_sentinel": -99},
+      {"station": "KMSY", "distance_km": 0.3736, "value_dbz_or_sentinel": -99},
+      {"station": "KPHX", "distance_km": 0.3276, "value_dbz_or_sentinel": -99},
+      {"station": "KSEA", "distance_km": 0.6051, "value_dbz_or_sentinel": -99}
+    ],
+    "sentinel_interpretation": "NSSL product table defines -99 as missing and -999 as no coverage; neither is numeric zero. No nearest sample cell was -999."
+  },
+  "current_listing_summary": {
+    "xml_file": "evidence/MRMS_MergedReflectivityQC_02.00_20261030_after_0400.xml",
+    "xml_sha256": "5E92078D5DCE751A8886E1FF1F92672E55C5B9E28D95C1DAC58F1F4F920C2708",
+    "key_count": 15,
+    "filename_product_interval_seconds_min_median_max": [114, 120, 124],
+    "last_modified_minus_filename_time_seconds_min_median_max": [45, 71, 77],
+    "size_bytes_min_median_max": [862558, 869105, 881880],
+    "availability_caveat": "S3 LastModified is not proof of first-public time."
+  },
+  "archive_counterexample": {
+    "key": "CONUS/ReflectivityAtLowestAltitude_00.50/20201014/MRMS_ReflectivityAtLowestAltitude_00.50_20201014-000025.grib2.gz",
+    "filename_product_time_utc": "2020-10-14T00:00:25Z",
+    "s3_last_modified_utc": "2025-09-25T21:10:41Z",
+    "listing_xml": "evidence/MRMS_LALA_20201014_prefix_listing.xml",
+    "listing_xml_sha256": "3C83B6E07E78B942DB63E3183A7FDA1B5EDCAEBFAC1B090586BF359F15F258B5",
+    "interpretation": "Archive modification time can be years after source product time; do not use as historical first-availability time."
+  },
+  "object_size_estimate": {
+    "mean_bytes_per_scan": 870682,
+    "median_bytes_per_scan": 869105,
+    "assumed_scan_interval_seconds": 120,
+    "assumed_union_window_hours_per_day": 17,
+    "scans_per_day": 510,
+    "estimated_bytes_per_day": 444047820,
+    "estimated_bytes_90_days": 39964303800,
+    "estimated_gib_90_days": 37.2,
+    "estimated_bytes_180_days": 79928607600,
+    "estimated_gib_180_days": 74.5,
+    "assumptions": "Whole gzipped CONUS objects, each fetched once for union of eight existing 05:00-19:00 local windows; excludes derived files and future collector metadata."
+  },
+  "evidence_files": [
+    {"path": "evidence/MRMS_LALA_20201014_prefix_listing.xml", "bytes": 926, "sha256": "3C83B6E07E78B942DB63E3183A7FDA1B5EDCAEBFAC1B090586BF359F15F258B5"},
+    {"path": "evidence/MRMS_LALA_20261030_prefix_after_0400.xml", "bytes": 4392, "sha256": "F678B142DD0236810FF288F7FB706CCEAA6D614E91C9B04D5C5CC7F92A10951E"},
+    {"path": "evidence/MRMS_LALA_20261030_prefix_listing.xml", "bytes": 1718, "sha256": "3BDF232F7C79553F402BC6A600F3B9D7CE66E80748191592EC93A56A5FA3A5CC"},
+    {"path": "evidence/MRMS_MergedReflectivityQC_02.00_20261030_after_0400.xml", "bytes": 6108, "sha256": "5E92078D5DCE751A8886E1FF1F92672E55C5B9E28D95C1DAC58F1F4F920C2708"},
+    {"path": "evidence/prefix_CONUS_EchoTop_18_20261030_.xml", "bytes": 267, "sha256": "32038C48F0FA4B647D115AB63A3D526F9C5FEC9053603B4785C90AF10AE1098A"},
+    {"path": "evidence/prefix_CONUS_MergedReflectivityQCComposite_00_50_20261030_.xml", "bytes": 930, "sha256": "11CFEADB372E4CC8F997230FFAE3CB641884EA220E0DEF20F1C03A822A905F19"},
+    {"path": "evidence/prefix_CONUS_MergedReflectivityQCComposite_20261030_.xml", "bytes": 286, "sha256": "45BC4882E3BE1137FF12B90F2EA9828D84FF310EFA5A6CCB5795C5EC5FC59D6B"},
+    {"path": "evidence/prefix_MergedReflectivityQC_02_00_20261030.xml", "bytes": 882, "sha256": "40B34C34A4F07ED8EE336431C017FE2A81259CCCBDF44A8BC3695198B00D15DA"},
+    {"path": "raw/MRMS_MergedReflectivityQC_02.00_20261030-000035.grib2.gz", "bytes": 894612, "sha256": "8E5EC68AFEC78249282FE25DCEFEEACDAA6F5E1CBA08AEDC2366BE4FB26CF2DF"},
+    {"path": "raw/MRMS_MergedReflectivityQC_02.00_20261030-042837.grib2.gz", "bytes": 881880, "sha256": "D5254AC9396A7FC8AAC95731775225123E298581366B0A98952F3B4D9842BF03"},
+    {"path": "raw/MRMS_MergedReflectivityQCComposite_00.50_20261030-000035.grib2.gz", "bytes": 1340008, "sha256": "AA50F69632FE227F98EC44C5B5738EF2F2B79EC84F7256C2204C616FF1021EEB"},
+    {"path": "raw/MRMS_ReflectivityAtLowestAltitude_00.50_20261030-041838.grib2.gz", "bytes": 794945, "sha256": "FABE511991353082A1861E248CF742BE4BA901881BB874F2EE148D9FBB1E622F"}
+  ],
+  "limits": [
+    "No settlement labels, Kalshi prices, score artifacts, or trading outcomes were opened or used, and no score was computed. The mandatory canonical current-state document contains a high-level existing benchmark summary that played no role in this source-only assessment.",
+    "A current scan and listing are not event-coverage evidence or a latency SLA.",
+    "S3 archive LastModified is not point-in-time historical availability.",
+    "No production collector, overnight run, interruption/resume, corruption, or idempotence tests were performed.",
+    "No predictive, market-edge, or profitability claim is made."
+  ]
+}

@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; collector polled through 14:36Z** — poll 199 returned HTTP 200 with 29 product keys and no new object. Hash-only audit at 14:39Z verified the unchanged 72 objects / 224,607,643 bytes on the 200-entry ledger. Browser-rendered metadata showed The Weather Company as source for all eight Oct 31 tickers; exact event rules, final source records, and exchange adjudication remain unbound. Researcher 3 found no documented rules-only API route, so the score gate remains closed. Source-only; no labels, prices, payouts, outcomes, or scores. Five Oct 29 gaps remain. See `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md`. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; collector polled through 14:46Z** — poll 201 returned HTTP 200 with 29 product keys and no new object; the 14:41Z hash-only audit verified 72 objects / 224,607,643 bytes on a 201-entry ledger. Five Oct 29 gaps remain. Safe Oct 31 event and series API captures now bind all eight event-to-series mappings and TWC source metadata; the shared series terms PDF establishes generic source/finality rules but leaves event station, period, and overrides open. No final TWC record or exchange adjudication is bound, so this remains source-only and no score is allowed. No labels, prices, payouts, or outcomes were read. See `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md`. |
 | Model experiment selection | C1 comparator and active causal-source work | **NOT SELECTED** — the audited adaptive discrete head V1 is rejected; keep C1 frozen and choose a materially different candidate after active source evidence is ready. See `NEXT_ACTIONS.md`. |
 
 ## Completed isolated work awaiting audit or integration
@@ -199,3 +199,10 @@ only after wake, with their local receipt times preserved. The next poll at
 29 objects / 90.66 MB and 73 ledger entries, with zero missed keys or finalized
 dates. This is source-only evidence; settlement-label and score gates remain
 closed.
+
+Prospective metadata-only captures on Oct 30 now link all eight Oct 31 event
+tickers to their series and record TWC as the source; a shared series terms PDF
+adds generic source and finality semantics. Event-specific station, period,
+overrides, final TWC response/version, and exchange adjudication remain open.
+The new evidence is hash-bound in the NDFD derived-data directory; it does not
+change the source-only/no-score status.

@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "request_url": "https://external-api.kalshi.com/trade-api/v2/events?tickers=KXHIGHTATL-26OCT31,KXHIGHAUS-26OCT31,KXHIGHTBOS-26OCT31,KXHIGHDEN-26OCT31,KXHIGHLAX-26OCT31,KXHIGHTNOLA-26OCT31,KXHIGHTPHX-26OCT31,KXHIGHTSEA-26OCT31&with_nested_markets=false&with_milestones=false",
+  "request_started_utc": "2026-10-30T14:49:39.8130614Z",
+  "response_received_utc": "2026-10-30T14:49:40.1654593Z",
+  "http_status": 200,
+  "response_utf8_bytes": 4152,
+  "response_utf8_sha256": "d930d22cb1890b675d0bdc0af37231abe08c64a277d18799969f1294a9e41bd5",
+  "with_nested_markets": false,
+  "with_milestones": false,
+  "events_returned": 8,
+  "market_quote_result_rule_fields_present": false,
+  "events": [
+    {
+      "event_ticker": "KXHIGHTSEA-26OCT31",
+      "series_ticker": "KXHIGHTSEA",
+      "title": "Highest temperature in Seattle on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T08:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.202135Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "event_ticker": "KXHIGHTPHX-26OCT31",
+      "series_ticker": "KXHIGHTPHX",
+      "title": "Highest temperature in Phoenix on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T07:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.182048Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "event_ticker": "KXHIGHTNOLA-26OCT31",
+      "series_ticker": "KXHIGHTNOLA",
+      "title": "Highest temperature in New Orleans on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T06:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.248655Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "event_ticker": "KXHIGHTBOS-26OCT31",
+      "series_ticker": "KXHIGHTBOS",
+      "title": "Highest temperature in Boston on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T05:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.1885Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "event_ticker": "KXHIGHTATL-26OCT31",
+      "series_ticker": "KXHIGHTATL",
+      "title": "Highest temperature in Atlanta on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T05:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.175701Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "event_ticker": "KXHIGHLAX-26OCT31",
+      "series_ticker": "KXHIGHLAX",
+      "title": "Highest temperature in Los Angeles on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T08:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.267746Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "event_ticker": "KXHIGHDEN-26OCT31",
+      "series_ticker": "KXHIGHDEN",
+      "title": "Highest temperature in Denver on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T07:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.293177Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "event_ticker": "KXHIGHAUS-26OCT31",
+      "series_ticker": "KXHIGHAUS",
+      "title": "Highest temperature in Austin on Oct 31, 2026?",
+      "sub_title": "On Oct 31, 2026",
+      "category": "Climate and Weather",
+      "strike_date": "2026-11-01T06:00:00Z",
+      "strike_period": "",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "last_updated_ts": "2026-10-30T09:36:51.325205Z",
+      "market_or_rule_fields_present": false,
+      "unexpected_fields": []
+    }
+  ],
+  "interpretation": "Event-to-series metadata only. The documented nested-market option was explicitly false; no market quotes, results, settlement values, or exact market rules were requested."
+}

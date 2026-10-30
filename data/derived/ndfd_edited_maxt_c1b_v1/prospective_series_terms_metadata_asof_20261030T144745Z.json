@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "capture_completed_utc": "2026-10-30T14:48:02.5438430Z",
+  "endpoint_scope": "GET /trade-api/v2/series/{series_ticker}?include_volume=false",
+  "interpretation": "Series-level source and contract-link metadata only; no event, market quote, result, settlement, label, or score endpoint requested.",
+  "records": [
+    {
+      "requested_series_ticker": "KXHIGHTATL",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHTATL?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:01.1913175Z",
+      "response_received_utc": "2026-10-30T14:48:01.4844198Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1527,
+      "body_utf8_sha256": "5adbe4c48ed9822bba8c6d08873fece2fd88453e25425987a327fdb523b9932e",
+      "returned_series_ticker": "KXHIGHTATL",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.72808Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "requested_series_ticker": "KXHIGHAUS",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHAUS?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:01.5460891Z",
+      "response_received_utc": "2026-10-30T14:48:01.6587383Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1533,
+      "body_utf8_sha256": "66d97a7e167e17048a36f74db3aeef638e521bbf2ed45b9707624a46aa4afa3f",
+      "returned_series_ticker": "KXHIGHAUS",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.802941Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "requested_series_ticker": "KXHIGHTBOS",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHTBOS?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:01.6602402Z",
+      "response_received_utc": "2026-10-30T14:48:01.7733024Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1537,
+      "body_utf8_sha256": "05405bf6e1183fde19fc139fe80f3b422f77e1b22c308b5b0af1e6e32edfb8e4",
+      "returned_series_ticker": "KXHIGHTBOS",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.769357Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "requested_series_ticker": "KXHIGHDEN",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHDEN?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:01.7742252Z",
+      "response_received_utc": "2026-10-30T14:48:01.8890029Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1533,
+      "body_utf8_sha256": "2af3c2b93243eb101e9b7b09e8e9f9a4295f594aeff3e5f5ea97065fcd579309",
+      "returned_series_ticker": "KXHIGHDEN",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.497613Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "requested_series_ticker": "KXHIGHLAX",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHLAX?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:01.8897834Z",
+      "response_received_utc": "2026-10-30T14:48:02.0218593Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1538,
+      "body_utf8_sha256": "bdc673ea31e3861e8676ddb6550ef8204c86a012d0f72b3e01c9a060f2ba8559",
+      "returned_series_ticker": "KXHIGHLAX",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.762317Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "requested_series_ticker": "KXHIGHTNOLA",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHTNOLA?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:02.0226173Z",
+      "response_received_utc": "2026-10-30T14:48:02.1418205Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1532,
+      "body_utf8_sha256": "91afa754abea4b74579e19a7797a8207dc5676b2b4bd1aef985596f275131b0e",
+      "returned_series_ticker": "KXHIGHTNOLA",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.623748Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "requested_series_ticker": "KXHIGHTPHX",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHTPHX?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:02.1428509Z",
+      "response_received_utc": "2026-10-30T14:48:02.2594533Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1535,
+      "body_utf8_sha256": "7f560fb1b833ce37c4627b57854567059c67e777fb62eda7637118397795813c",
+      "returned_series_ticker": "KXHIGHTPHX",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.741556Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    },
+    {
+      "requested_series_ticker": "KXHIGHTSEA",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/series/KXHIGHTSEA?include_volume=false",
+      "request_started_utc": "2026-10-30T14:48:02.2608223Z",
+      "response_received_utc": "2026-10-30T14:48:02.5428621Z",
+      "http_status": 200,
+      "body_utf8_bytes": 1538,
+      "body_utf8_sha256": "aa3754e00a00d23d48198b3b4fa4f844ac9f46b5188de0c4196fd03df73346aa",
+      "returned_series_ticker": "KXHIGHTSEA",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "contract_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+      "contract_terms_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+      "last_updated_ts": "2026-10-22T23:34:00.783094Z",
+      "market_quote_or_result_fields_present": false,
+      "unexpected_fields": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source_url": "https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf",
+  "request_started_utc": "2026-10-30T14:49:58.6432966Z",
+  "response_received_utc": "2026-10-30T14:49:58.8434789Z",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "content_length_bytes": 32186,
+  "pdf_sha256": "4aac5fc919167599c021d295cca97e82e5f3d6f7c0a11de977bea3348f190d91",
+  "last_modified_header": "2026-10-01T20:50:18.0000000+00:00",
+  "page_count": 2,
+  "page_count_basis": "official PDF response rendered by web review",
+  "scope": "series-level GLOBALTEMPERATURE contract terms; event-level area/station/period placeholders remain to be bound",
+  "interpretation": "Template says TWC is first in the source-agency hierarchy, defines maximum as highest officially reported value in the specified period, uses the first official non-preliminary report containing the relevant data, excludes revisions after expiration, and uses source full precision. It also permits event-specific Exchange specifications for station and reports."
+}

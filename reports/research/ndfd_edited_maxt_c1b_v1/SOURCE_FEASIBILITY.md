@@ -1132,3 +1132,71 @@ route: the metadata endpoint does not expose exact rules, while the event
 endpoint includes both rules and market quote/result fields. Exact rule capture
 therefore remains unresolved and the score gate remains closed. No quote,
 settlement, outcome, label, or model-score data were read in this checkpoint.
+
+### Prospective series terms and Oct 31 event binding — 2026-10-30 14:50Z
+
+Following the official [Get Series API](https://docs.kalshi.com/api-reference/market/get-series)
+documentation lead in board message #580, I captured series metadata for the
+eight frozen Oct 31 target cities with
+GET /trade-api/v2/series/{series_ticker}?include_volume=false. All eight
+requests returned HTTP 200. Each response named The Weather Company at
+https://weather.com/kalshi, linked the same
+[GLOBALTEMPERATURE contract terms](https://assets.kalshi.com/contract_terms/GLOBALTEMPERATURE.pdf),
+and contained no quote or result fields. The responses' last_updated_ts
+values were on Oct 22; they do not establish an immutable event-level rule
+version.
+
+I then used the documented
+[Get Events API](https://docs.kalshi.com/api-reference/events/get-events) with
+the eight exact Oct 31 tickers, with_nested_markets=false, and
+with_milestones=false. The HTTP 200 response returned all eight event-to-
+series mappings, city/date titles, strike_date, last_updated_ts, and TWC
+settlement_sources. The saved response-field audit found no nested markets,
+quotes, results, settlement values, or rule fields. Each event mapped to its
+same-city series. Across all eight, strike_date exactly matches the next
+event-date midnight converted with the project's fixed standard-time offsets
+in configs/intraday_settlement_window_rules_v1.json. This is a metadata
+consistency check only: the API documentation and response do not define
+strike_date as the contract's measurement period, so it does not prove the
+event's climate-day semantics.
+
+The manifests preserve request URLs, timestamps, selected fields, response
+sizes, and body hashes. The full HTTP response bodies were not separately
+retained.
+
+The linked terms PDF was fetched from Kalshi's official asset host. It is a
+two-page, 32,186-byte PDF with SHA-256
+4aac5fc919167599c021d295cca97e82e5f3d6f7c0a11de977bea3348f190d91 and
+Last-Modified: 2026-10-01T20:50:18Z. The template places TWC first in its
+source hierarchy, defines the maximum using the highest officially reported
+temperature during the specified period, selects the first official
+non-preliminary report containing the relevant data, excludes revisions after
+expiration (the template sets expiration at 10:00 AM Eastern Time), and uses
+the source's full precision. It otherwise refers to the source agency's primary
+station unless the Exchange specifies the area, time period, station, or
+report. The generic template therefore does not identify the exact
+airport/climate station, period, or any event-specific override.
+
+Durable manifests:
+
+- data/derived/ndfd_edited_maxt_c1b_v1/prospective_series_terms_metadata_asof_20261030T144745Z.json
+  (file SHA-256
+  A10BECAB37D12BC44A10B415547EA94824C9BFDFA3CC444235CACE8FE26DF290);
+  the eight response-body hashes and request/response timestamps are recorded
+  in the manifest.
+- data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_series_binding_asof_20261030T144926Z.json
+  (response-body SHA-256
+  d930d22cb1890b675d0bdc0af37231abe08c64a277d18799969f1294a9e41bd5;
+  file SHA-256
+  2FF2F72A5A89A6F2DE1E5AD180DE4EDFE4225510740872668D5C07892EFAB2CA).
+- data/derived/ndfd_edited_maxt_c1b_v1/contract_terms_pdf_identity_asof_20261030T144958Z.json
+  (PDF identity manifest SHA-256
+  1B85975B4241EB032DDC4ABAE724A37FB71ACCE2BBF3C657BB8D0FEA232E78E5).
+
+This establishes the TWC source hierarchy and generic source-finality terms at
+the mapped series level, consistent with Researcher 3's replies #590 and #592.
+It does not bind an exact event rule, station, measurement period, override,
+final TWC observation/version, or exchange adjudication. The prospective
+weather-source and contract-outcome gates therefore remain incomplete; no
+labels, quotes, outcomes, payouts, or scores were accessed. This does not
+change task #12's frozen historical CLI verdict.

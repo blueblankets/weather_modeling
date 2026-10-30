@@ -248,6 +248,18 @@ score yet.
     Freeze MaxT interval-to-fixed-LST-date mapping, row eligibility,
     baseline, price definition, and holdout before scoring.
 
+    Latest source-binding update (14:54Z): poll 201 at 14:46Z returned HTTP
+    200 with 29 product keys and no new NDFD object; the 14:41Z hash-only audit
+    passed on 201 ledger entries with 72 objects / 224,607,643 bytes. Five
+    Oct 29 gaps remain. Safe Oct 31 event and series captures now bind all
+    eight event-to-series mappings and name TWC. The linked generic terms PDF
+    covers source hierarchy and finality but permits event-specific station,
+    period, and report overrides. All eight strike_date values align with the
+    next fixed-LST midnight under the existing station offsets; this is only a
+    metadata consistency check, not proof of the event measurement window.
+    Exact event terms, final TWC record/version, and any exchange adjudication
+    remain open. Keep the task source-only; do not score.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-10-29**
+Last reviewed: **2026-10-30**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -21,6 +21,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
 | D013 | For the NDFD `YGUZ98_KWBN` archive inventory, group issue dates by the exact 12-digit key timestamp; do not substitute the S3 folder date or `LastModified`. This is source-specific and does not establish first-public availability. | Accepted for NDFD source inventory 2026-10-29 | 108,094 exact keys cover all 2,267 requested embedded issue dates; 23 keys are filed one or two days after the embedded date. The sample key matches its WMO header. See `data/derived/ndfd_edited_maxt_c1b_v1/archive_key_coverage_asof_20261029.json` and `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md`; first-public timing and historical header validation remain open. |
+| D014 | The tested settlement-aware discrete head V1 is rejected; do not proceed to its planned center-change stage or repeat the same head on exposed evidence. C1 remains the comparator. | Audited branch-only REJECT; integration pending safe handoff | Existing branch `codex/settlement-aware-discrete-head-v1` at `333b7c229b4b381e850e6809460056673c6d649b`; `FINAL_AUDIT.json` SHA-256 `fe6f7a43442e63427ddd0daf01f6b9b01efd45f61ddf12531c10866482b60617`. Audit checks pass, but KMSY candidate-minus-C1 RPS is +0.01459 (95% CI +0.00992 to +0.01895) and tail RPS worsens +0.01195. Preserve the clean two-commit-ahead tree and its 48.7 MB prediction artifact for owner/data-safety handoff; do not copy or cherry-pick it. |
 
 ## Reversal procedure
 

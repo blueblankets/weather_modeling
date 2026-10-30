@@ -1,0 +1,75 @@
+# NDFD as-of decision feature availability V1
+
+Date: 2026-10-30
+Experiment: `ndfd_edited_maxt_c1b_v1`
+Status: **SOURCE-ONLY AVAILABILITY AUDIT; NO SCORE**
+
+## Question
+
+For the first captured fixed-LST event date, can the NDFD Daytime MaxT value
+and its exact GRIB interval be selected using only the collector's local GET
+receipt recorded strictly before each decision time?
+
+This is a bounded availability check on the existing 57-point civil-local
+05:00–19:00 grid. It does not redefine the canonical event-driven decision
+schedule and does not establish when the NDFD object first became public.
+
+## Method and identities
+
+The source is the hash-bound alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T032700Z.jsonl`
+(SHA-256
+`a73d347cb3843f865f126787943197a7d405a3a2001787ad7199fd4c967bcce7`). It
+contains 50 parsed source objects and is aligned to fixed-LST event dates. The
+availability cutoff is the successful seven-key poll at
+`2026-10-30T03:25:58.558Z`; the later polls 151 and 152 returned no new object.
+
+For each station, event date `2026-10-29`, and local decision time from 05:00
+through 19:00 inclusive at 15-minute steps, the selector chooses the unique
+most recent station/date row whose successful local GET receipt is strictly
+earlier than the decision timestamp. Exact-time ties fail closed. S3
+`LastModified` and WMO issue time do not qualify availability. Decisions after
+the source snapshot cutoff are marked unobserved and receive no feature.
+
+The selected value retains its issue, reference time, source hash, local
+receipt age, interval start/end, and interval phase at the decision. NDFD MaxT
+is interpreted as a maximum over its encoded GRIB interval, not as the full
+24-hour fixed-LST settlement maximum or a hard lower bound.
+
+## Result
+
+The output has 456 decision rows: 57 for each of eight stations. All 456 have
+one locally received NDFD issue available before the decision; none is missing
+or later than the snapshot cutoff. A separate source-to-output reconstruction
+matched each selected object key, hash, and value for all 456 rows. Across each
+station's 57 decisions, the
+selected source changes among 10 issue objects, with nine issue switches. The
+receipt-age sequence is identical across stations because the eight point
+values share the same downloaded GRIB objects: 1.160 minutes minimum,
+82.915-minute median, and 496.418-minute maximum. These repeated station rows
+are not independent observations.
+
+This establishes that the collector's local receipt ledger can support a
+strict as-of selector for this one event day. It does not establish forecast
+skill, incremental information, first-public availability, settlement-label
+validity, or trading value. The capture remains far short of the 75-date
+target, and the task #12 settlement/source-version gate remains unresolved.
+No labels, outcomes, Kalshi quotes, prices, or scores were read.
+
+## Artifacts
+
+- As-of selector: `scripts/research/ndfd_asof_decision_features_v1.py`,
+  SHA-256 `35bb37cf13adc83cc8c7c50ff3e34b15bed65cb904052f8e1487148c37ca8dab`.
+- Focused tests: `tests/test_ndfd_asof_decision_features_v1.py`, SHA-256
+  `e50dc9f6bc8ce7ecd4c44007c37b2c9ced7455b2ea5503b44a95b4c1f47acb75`.
+- Availability rows:
+  `data/derived/ndfd_edited_maxt_c1b_v1/decision_feature_availability_asof_20261030T032558Z.jsonl`,
+  SHA-256 `19e871e114d5f0a619ab6f8f4c2f0eef12f36208e963aee5ddf9abeb3f5046e5`.
+- Combined alignment, timing, and as-of selector tests: 19 passed.
+
+## Next use
+
+Keep collecting and auditing the remaining event-local dates. After the
+capture is complete, bind the exact settlement target and pre-register a
+separate feature experiment before any score. The one-day availability result
+is not a basis for choosing a feature effect or a market decision.

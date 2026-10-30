@@ -13,19 +13,29 @@ in research reports and the archive.
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 | 2 | NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | source-only capture of 75 complete event-local dates, verified object/ledger audit, and report of coverage gaps and measured storage; no model score in the collection task |
 
-## Authorized controlled model experiment
+## Completed controlled experiment — do not repeat
 
-1. **Freeze C1 and isolate an adaptive discrete settlement head.**
-   Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
-   labels, and row eligibility. Fit integer-settlement probabilities with only
-   causal weather, observation, trajectory, forecast-state, station, and regime
-   inputs. Evaluate late-day calibration explicitly and reject the candidate if
-   pooled improvement hides material station regressions.
+The planned adaptive discrete settlement-head V1 was run on the frozen C1
+population and independently audited. The audit passed its reconstruction
+checks, but the candidate is **REJECTED**: pooled bracket RPS improved by
+0.00529, while KMSY worsened by 0.01459 (95% CI +0.00992 to +0.01895) and tail
+RPS worsened by 0.01195. No center experiment followed. Do not rerun this head
+or proceed to a center change built on it.
 
-2. **Change the center only after the head result is frozen.**
-   Preserve the accepted head and separately test a station-aware center using
-   existing forecast/LAV/observation trajectory evidence. Report head-only,
-   center-only, and combined effects without adding oracle fractions.
+Evidence remains on the existing local branch
+`codex/settlement-aware-discrete-head-v1` at `333b7c229b4b381e850e6809460056673c6d649b`;
+its `FINAL_AUDIT.json` SHA-256 is
+`fe6f7a43442e63427ddd0daf01f6b9b01efd45f61ddf12531c10866482b60617`. The
+branch is clean and two commits ahead of origin. Its 48.7 MB row-level
+predictions artifact is held for data-safety review; preserve the worktree and
+wait for its owner to complete a clean handoff. Do not cherry-pick or copy that
+artifact.
+
+C1 remains the frozen comparator. The next model experiment must use a
+materially different causal hypothesis and keep the station and tail safeguards.
+Choose it from new evidence produced by the active source investigations; the
+NDFD one-day receipt audit is availability evidence only and is not a reason to
+score yet.
 
 ## Dependency-ordered queue
 
@@ -79,16 +89,16 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The latest poll (sequence 151) completed at `2026-10-30T03:30:59.504Z`
+    The latest observed poll (sequence 153) completed at `2026-10-30T03:41:01.366Z`
     with HTTP 200 and no new objects; seven product keys were listed. The
-    existing collector lock still names PID 5548, and the successful poll
-    record confirms activity at 03:30:59Z. Do not restart the collector or
-    remove its lock. The latest full parser audit, completed at 03:27Z, passed
-    for 50 objects / 156,137,571 bytes over the then-current 151-entry ledger
-    (tail `8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`).
-    Poll 151 added only a no-object poll record; the current 152-entry ledger
-    tail is `fa3853a448f08177a1c4b147cef9665da9a91617194e661cf8a8552647b5f1dd`,
-    and the audited 50-object set is unchanged.
+    existing collector lock names PID 5548, and poll 153 confirms activity at
+    03:41:01Z. Do not restart the collector or remove its lock. The latest full
+    parser audit, completed at 03:27Z, passed for 50 objects / 156,137,571 bytes
+    over the then-current 151-entry ledger (tail
+    `8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`). Polls
+    151–153 added no objects; the current 154-entry ledger tail is
+    `2eb8119dcb37e99ab4205a8dc975954baf28592a045b9e7741a7aff5ec964d40` and
+    the audited 50-object set is unchanged.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
     Snapshot `interval_alignment_asof_20261030T032700Z.jsonl` (SHA-256
     `a73d347cb3843f865f126787943197a7d405a3a2001787ad7199fd4c967bcce7`)
@@ -111,8 +121,12 @@ in research reports and the archive.
     timing artifact
     `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T032700Z.json`
     SHA-256 `47925845e189732bfe222bd2bc9c198f25ab2a5731283578987356a7e77d001e`.
-    See `INTERVAL_ALIGNMENT_AUDIT.md` and `SOURCE_FEASIBILITY.md` for methods
-    and the bounded interpretation.
+    The separate Oct 29 availability audit selected a strictly prior local GET
+    receipt for all 456 grid decisions, using 10 issue objects with nine
+    switches per station; it is source timing only. See
+    `ASOF_DECISION_FEATURE_AVAILABILITY.md` for the bounded method and result.
+    See `INTERVAL_ALIGNMENT_AUDIT.md` and `SOURCE_FEASIBILITY.md` for the
+    capture methods and broader limitations.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text
     was not retrieved. Metadata-only snapshots on October 29 named TWC for all

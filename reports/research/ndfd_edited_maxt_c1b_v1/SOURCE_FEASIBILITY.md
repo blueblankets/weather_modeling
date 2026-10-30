@@ -752,3 +752,24 @@ entries; tail hash
 local successful-GET receipt remains the conservative as-of cutoff; the
 reference-time comparison does not show original public availability or
 forecast accuracy.
+
+### Prospective capture refresh — 2026-10-30 03:27Z
+
+Poll sequence 150 completed at `2026-10-30T03:25:58.558Z` (HTTP 200, no new
+objects; seven product keys listed). Its ledger tail is
+`8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a` across
+151 entries. Full parser reparse passed for 50 objects / 156,137,571 bytes;
+the five missed Oct 29 keys remain explicit gaps. The latest new issue is
+`YGUZ98_KWBN_202610300306`, locally received at `03:15:56.591Z`, parsed at
+`03:15:56.864Z`, and hashed
+`e70e0e657c86a9c2e796393b2b5a1edaa761542b7353a6a84476a4d8a07ef390`.
+
+The latest fixed-LST alignment covers 1,200 station-band rows across Oct
+29–Nov 1 (344/400/400/56), all unambiguous and with no cross-date or LST
+midnight endpoints. Twenty-two of 1,000 comparable values changed across six
+of 49 transitions. For Oct 30, all 400 rows were received before interval
+start; none arrived during or after it. Sixteen of 50 local receipts precede
+the GRIB reference time by 1.16–16.75 minutes, reinforcing the use of local
+receipt as the conservative as-of cutoff. These are source-content and timing
+observations only, not forecast skill, label validity, or market edge. No
+prices, outcomes, or scores were read.

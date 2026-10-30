@@ -664,3 +664,55 @@ of 49 local GET receipts before their encoded reference time, by 1.16–16.75
 minutes. Keep local receipt as the conservative as-of cutoff. This update is
 source content and timing only; no labels, market prices, scores, or trading
 results were used.
+
+## Source capture refresh — 2026-10-30 03:27Z
+
+Poll sequence 150 completed at `2026-10-30T03:25:58.558Z` with HTTP 200 and
+no new objects; it listed seven product keys. The current collector lock still
+names PID 5548. Process enumeration was unavailable in this session, so this
+status relies on the successful poll record and existing lock; the collector
+was not restarted and its lock was not changed.
+
+The full parser reparse passed against the latest 151-entry ledger: 50 unique
+objects and 156,137,571 verified raw bytes, with five explicit missed Oct 29
+keys from the Modern Standby gap. The ledger tail is
+`8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`.
+The new GRIB object remains issue `YGUZ98_KWBN_202610300306`: WMO issue
+`03:06Z`, successful local GET receipt `03:15:56.591Z`, parse completion
+`03:15:56.864Z`, size 3,106,197 bytes, and SHA-256
+`e70e0e657c86a9c2e796393b2b5a1edaa761542b7353a6a84476a4d8a07ef390`. Its
+first-band reference time is `03:30Z`, 14.056817 minutes after receipt.
+
+The refreshed alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T032700Z.jsonl`
+(SHA-256
+`a73d347cb3843f865f126787943197a7d405a3a2001787ad7199fd4c967bcce7`)
+contains 1,200 station-band rows: 344/400/400/56 for Oct 29 through Nov 1.
+All rows map to one unambiguous fixed-LST date; none ends at LST midnight or
+spans multiple dates. Across 49 adjacent transitions, 22 of 1,000 comparable
+station-band values changed in six transitions. The 03:06Z issue introduced
+no changes across its 24 overlapping cells relative to the prior issue.
+
+The Oct 30 receipt-timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T032700Z.json`
+(SHA-256
+`47925845e189732bfe222bd2bc9c198f25ab2a5731283578987356a7e77d001e`)
+covers 400 rows: all receipts preceded interval start; none arrived during or
+after the interval. Receipt-to-interval-end time ranges from 20.734280 to
+44.465651 hours, with a 33.382849-hour median.
+
+The GRIB cycle-clock audit
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T032700Z.json`
+(SHA-256
+`4fb101fb5e20998d2fb8fedc9f38fc5a28810bc377ac7a0000543ae69782bdaf`)
+finds 16 of 50 local GET receipts before their encoded reference time, by
+1.160017–16.748133 minutes. Reference time is a production-cycle label, not
+proof of first public availability; local GET receipt remains the conservative
+as-of cutoff. The full capture audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T032700Z.json`
+(SHA-256
+`6f8c16b6323e17eab8e362a67c41a72765d7ebdfe190cd2ef87c4ede4d354fc2`).
+The unchanged storage projections are 11.24 GB at the historical median rate
+and 12.16 GB conservatively, below the configured 20 GB raw cap. This refresh
+uses source bytes, receipt ledger, and GRIB metadata only; it does not use
+labels, prices, or scores.

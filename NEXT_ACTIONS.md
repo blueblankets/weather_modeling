@@ -79,44 +79,37 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    The `02:55:53.056Z` poll returned HTTP 200 and captured
-    `YGUZ98_KWBN_202610300246` (3,105,977 bytes; SHA-256
-    `ec4d82dd35fcbb69ffe405428512f1b7a595096232075895e313ed25296606be`; GET
-    receipt `02:55:53.435Z`; parse `02:55:53.703Z`). The full parser reparse
-    for the 02:57:24Z snapshot passed for 49 objects / 153,031,374 bytes and 144 ledger entries;
-    tail SHA-256
-    `64845766a3cae78f65eb1049fef431d1f48fab0e6170b5c59260b92cb01a2830`.
-    Poll 146 completed at `03:10:55Z` with HTTP 200 and no new objects; the
-    ledger tail is `672f3ba68206817e085e8250389b5862fc0c5e260c29ea420753aebf866a1741`.
-    A read-only process query after that poll confirmed PID 5548 is still the
-    original collector. The 02:57:24Z full parser audit remains applicable to
-    the unchanged set of 49 objects / 153,031,374 bytes. Do not remove its lock
-    or start another collector. Five Oct 29 keys missed during Modern Standby
-    remain explicit gaps.
-    The alignment snapshot maps 1,176 rows across Oct 29–Nov 1 (344/392/392/48);
-    22/976 comparable values changed in six of 48 transitions, with no changes
-    across the latest issue's 24 overlapping cells. For Oct 30, all 392 rows
-    were received before interval start. The 75-date raw-data estimate is
-    11.24 GB at 48 keys/date; a conservative 51-key/76-UTC-date estimate is
-    12.16 GB, below the 20 GB cap. The clock audit finds 15/49 GET receipts
-    before the GRIB reference time (1.16–16.75 minutes); local receipt remains
-    the as-of cutoff. See latest full audit
-    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T025724Z.json`
-    (SHA-256
-    `3f042f426b36c2a728a06df054035a60b8e3b09f89a4b89d6faa984f9ceb2f72`),
-    clock audit
-    `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T025724Z.json`
-    (SHA-256
-    `a88c5950ca3cb1eb3b92f0fe1605374d097b323885403764b1a03ce2b563aca5`),
-    alignment snapshot
-    `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T025724Z.jsonl`
-    (SHA-256
-    `5b4383b4a8be582c856170281fbd213b0939d9ff84fb59269d3e4a91fab6ac04`),
-    and receipt-timing artifact
-    `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T025724Z.json`
-    (SHA-256
-    `0a0135c4450aa8731f27c42bf4d2ea2d06f86899702a07640cfd0c276bf1162e`).
-    This is source-integrity and timing evidence only, not a forecast score.
+    The latest poll (sequence 150) completed at `2026-10-30T03:25:58.558Z`
+    with HTTP 200 and no new objects; seven product keys were listed. The
+    existing collector lock still names PID 5548, and the successful poll
+    record confirms activity at 03:25:58Z. Do not restart the collector or
+    remove its lock. The full parser audit against the 151-entry ledger passed
+    for 50 objects / 156,137,571 bytes; the ledger tail is
+    `8a42759327a182afa96736679f8de39649c8af5c2fd270d736b49897063e6d7a`.
+    Five Oct 29 keys missed during Modern Standby remain explicit gaps.
+    Snapshot `interval_alignment_asof_20261030T032700Z.jsonl` (SHA-256
+    `a73d347cb3843f865f126787943197a7d405a3a2001787ad7199fd4c967bcce7`)
+    maps 1,200 rows across Oct 29–Nov 1 (344/400/400/56); all are unambiguous,
+    with no cross-date or LST-midnight rows. Across 49 transitions, 22/1,000
+    comparable station-band values changed in six transitions. Oct 30 receipt
+    timing is 400/400 before interval start, none during or after; receipt-to-
+    end is 20.734280–44.465651 hours (median 33.382849). Among 50 objects, 16
+    local GET receipts preceded the GRIB reference time by 1.16–16.75 minutes;
+    local receipt remains the as-of cutoff. Storage estimates remain 11.24 GB
+    at the historical median rate and 12.16 GB conservatively, below the 20 GB
+    cap. Exact event rules, settlement-source/revision binding, authorized TWC
+    access, and task #12 settlement lineage remain open. Source-only; no
+    predictive score or market comparison. Full audit
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T032700Z.json`
+    SHA-256 `6f8c16b6323e17eab8e362a67c41a72765d7ebdfe190cd2ef87c4ede4d354fc2`;
+    cycle-clock audit
+    `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T032700Z.json`
+    SHA-256 `4fb101fb5e20998d2fb8fedc9f38fc5a28810bc377ac7a0000543ae69782bdaf`;
+    timing artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T032700Z.json`
+    SHA-256 `47925845e189732bfe222bd2bc9c198f25ab2a5731283578987356a7e77d001e`.
+    See `INTERVAL_ALIGNMENT_AUDIT.md` and `SOURCE_FEASIBILITY.md` for methods
+    and the bounded interpretation.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text
     was not retrieved. Metadata-only snapshots on October 29 named TWC for all

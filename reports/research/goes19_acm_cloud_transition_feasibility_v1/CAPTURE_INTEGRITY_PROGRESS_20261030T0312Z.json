@@ -1,0 +1,2829 @@
+{
+  "audit_as_of_utc": "2026-10-30T03:13:08.734Z",
+  "capture_status": "running",
+  "capture_window_utc": [
+    "2026-10-29T04:24:45.000Z",
+    "2026-11-13T08:00:00.000Z"
+  ],
+  "experiment_id": "goes19-acm-cloud-transition-feasibility-v1",
+  "interpretation": "Integrity applies only to objects materialized in this snapshot. Local receipt times prove when this collector possessed an object; they do not prove first public availability or predictive value.",
+  "ledger_sha256": "4cf7850c6461226105f559d72edae685f3e39a427ba9206e07979c0c13b59e40",
+  "manifest_sha256": "aedfb3fe8a41b456fa3aeb7e0079bc75a97e76be5664557f7fff63b047f5aee6",
+  "objects": [
+    {
+      "retrieved_at_utc": "2026-10-29T04:24:59.814Z",
+      "scan_end_utc": "2026-10-29T03:28:54.600Z",
+      "scan_start_utc": "2026-10-29T03:26:17.200Z",
+      "sha256": "5328bd47a8471e4d2c5aad443abc122a4e0f7a396df8bfd7654d95c53e78071c",
+      "size_bytes": 5037026,
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020326172_e20263020328546_c20263020329285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:00.532Z",
+      "scan_end_utc": "2026-10-29T03:33:54.600Z",
+      "scan_start_utc": "2026-10-29T03:31:17.200Z",
+      "sha256": "3b4793d340bdafc70a153d12f919108bbe709c7106b7006c2f478bd98a7a6ded",
+      "size_bytes": 5041992,
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020331172_e20263020333546_c20263020334298.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:01.135Z",
+      "scan_end_utc": "2026-10-29T03:38:54.600Z",
+      "scan_start_utc": "2026-10-29T03:36:17.200Z",
+      "sha256": "280b40b92c42d6fb00f3d5cc1434fa70d33400d07aec7613ca4633f2690a1996",
+      "size_bytes": 5039452,
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020336172_e20263020338546_c20263020339262.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:01.470Z",
+      "scan_end_utc": "2026-10-29T03:43:54.600Z",
+      "scan_start_utc": "2026-10-29T03:41:17.200Z",
+      "sha256": "550ad3b85f304ddb11033d4f25ac46841114824f8cd38231430915f39263754b",
+      "size_bytes": 5042517,
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020341172_e20263020343546_c20263020344286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:01.842Z",
+      "scan_end_utc": "2026-10-29T03:48:54.600Z",
+      "scan_start_utc": "2026-10-29T03:46:17.200Z",
+      "sha256": "78f9c15327bad426945225befee08dfb79e08b2ec317e416bda6ef07e4202c7b",
+      "size_bytes": 5048162,
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020346172_e20263020348546_c20263020349304.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:02.184Z",
+      "scan_end_utc": "2026-10-29T03:53:54.600Z",
+      "scan_start_utc": "2026-10-29T03:51:17.200Z",
+      "sha256": "52ff46998445f87087c7b6350e33852d8462ff6a3cb119534fc93cfccfb36abe",
+      "size_bytes": 5049691,
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020351172_e20263020353546_c20263020354268.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:02.609Z",
+      "scan_end_utc": "2026-10-29T03:58:54.600Z",
+      "scan_start_utc": "2026-10-29T03:56:17.200Z",
+      "sha256": "b263688435fc617ea6f210fcb0e31209a1f37c10e48c329bba7c0e0fd80bc067",
+      "size_bytes": 5055692,
+      "source_key": "ABI-L2-ACMC/2026/302/03/OR_ABI-L2-ACMC-M6_G19_s20263020356172_e20263020358546_c20263020359260.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:02.931Z",
+      "scan_end_utc": "2026-10-29T04:03:54.600Z",
+      "scan_start_utc": "2026-10-29T04:01:17.200Z",
+      "sha256": "8d3d7bd7c61531c3bfae60bd9f24c85de291f2bc6b3b44f97ed3257ffa8469b9",
+      "size_bytes": 5056793,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020401172_e20263020403546_c20263020404299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:03.240Z",
+      "scan_end_utc": "2026-10-29T04:08:54.600Z",
+      "scan_start_utc": "2026-10-29T04:06:17.200Z",
+      "sha256": "8a4747596ec03b316328988dfee5b6a1dd730bc0495aead54851b2c3c46cce83",
+      "size_bytes": 5044678,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020406172_e20263020408546_c20263020409266.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:03.581Z",
+      "scan_end_utc": "2026-10-29T04:13:54.600Z",
+      "scan_start_utc": "2026-10-29T04:11:17.200Z",
+      "sha256": "1038e3b1f5e8b4b04cb6d85ad497c9599b7cd2bdb71c61c220498d9a75ef90e9",
+      "size_bytes": 5047148,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020411172_e20263020413546_c20263020414285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:04.105Z",
+      "scan_end_utc": "2026-10-29T04:18:54.600Z",
+      "scan_start_utc": "2026-10-29T04:16:17.200Z",
+      "sha256": "675f0940cfc74cc0f469af73b16be74c0e9017f7775989400847d0d562e3e1be",
+      "size_bytes": 5052840,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020416172_e20263020418546_c20263020419286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:25:04.683Z",
+      "scan_end_utc": "2026-10-29T04:23:54.600Z",
+      "scan_start_utc": "2026-10-29T04:21:17.200Z",
+      "sha256": "1a5816506148362372c854e924e5549c4b52ab83b700f1e95c8cfbb7cc82b0d8",
+      "size_bytes": 5056237,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020421172_e20263020423546_c20263020424255.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:30:09.103Z",
+      "scan_end_utc": "2026-10-29T04:28:54.600Z",
+      "scan_start_utc": "2026-10-29T04:26:17.200Z",
+      "sha256": "c57698140b278fc1f0479e8e121dbbf4c58b505041e4e799b6b49d07387973ae",
+      "size_bytes": 5059253,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020426172_e20263020428546_c20263020429281.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:35:13.324Z",
+      "scan_end_utc": "2026-10-29T04:33:54.600Z",
+      "scan_start_utc": "2026-10-29T04:31:17.200Z",
+      "sha256": "df7e3aefa8ea2d32797ee949d9d058853bbf9921cd2f6fa5556f547d1bf83b00",
+      "size_bytes": 5061222,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020431172_e20263020433546_c20263020434295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:40:17.570Z",
+      "scan_end_utc": "2026-10-29T04:38:54.600Z",
+      "scan_start_utc": "2026-10-29T04:36:17.200Z",
+      "sha256": "5e8da5fb1f80a3924d9a2ed0ba7e92bdfb4d529b71a2e9ba026464c01b812e57",
+      "size_bytes": 5061688,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020436172_e20263020438546_c20263020439266.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:45:22.154Z",
+      "scan_end_utc": "2026-10-29T04:43:54.600Z",
+      "scan_start_utc": "2026-10-29T04:41:17.200Z",
+      "sha256": "550fd34e9fb9fcbdc563c1578bc6f8f55ef69d134dccc29466349c83d6043438",
+      "size_bytes": 5059800,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020441172_e20263020443546_c20263020444285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:50:26.087Z",
+      "scan_end_utc": "2026-10-29T04:48:54.600Z",
+      "scan_start_utc": "2026-10-29T04:46:17.200Z",
+      "sha256": "f1ea5c9c10df85fc1eb8d583653b2cd18570ab9087213eb3198f7174352fefa8",
+      "size_bytes": 5064641,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020446172_e20263020448546_c20263020449276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T04:55:30.651Z",
+      "scan_end_utc": "2026-10-29T04:53:54.600Z",
+      "scan_start_utc": "2026-10-29T04:51:17.200Z",
+      "sha256": "7ceac10c09a80499f3bbdc18774621739c8abcbf42d3a1ddc3e8aa2394d9c409",
+      "size_bytes": 5069259,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020451172_e20263020453546_c20263020454261.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:00:34.974Z",
+      "scan_end_utc": "2026-10-29T04:58:54.600Z",
+      "scan_start_utc": "2026-10-29T04:56:17.200Z",
+      "sha256": "46c2baa4586645ba2ec236d8e8202644ec07d1a3bd16699ec53699bca85ad80c",
+      "size_bytes": 5076768,
+      "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020456172_e20263020458546_c20263020459292.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:05:40.930Z",
+      "scan_end_utc": "2026-10-29T05:03:54.600Z",
+      "scan_start_utc": "2026-10-29T05:01:17.200Z",
+      "sha256": "6a581eace4b581ecf478c390f5504ef2cdd5ad13742163413f193bbb160ee063",
+      "size_bytes": 5083334,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020501172_e20263020503546_c20263020504312.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:09:44.375Z",
+      "scan_end_utc": "2026-10-29T05:08:54.600Z",
+      "scan_start_utc": "2026-10-29T05:06:17.200Z",
+      "sha256": "09e383f6ea21e18b39e79c21a1bc54b8b6ad9b1993dee77f0873e0d153e753d0",
+      "size_bytes": 5086723,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020506172_e20263020508546_c20263020509271.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:14:49.306Z",
+      "scan_end_utc": "2026-10-29T05:13:54.600Z",
+      "scan_start_utc": "2026-10-29T05:11:17.200Z",
+      "sha256": "7603dffd1a038943c5722e3f5cdc9f5c3baf029f520b84ef6d381b33b35014b1",
+      "size_bytes": 5092612,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020511172_e20263020513546_c20263020514300.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:19:53.738Z",
+      "scan_end_utc": "2026-10-29T05:18:54.600Z",
+      "scan_start_utc": "2026-10-29T05:16:17.200Z",
+      "sha256": "338dcf1cf26c68a5cf5b1db4b61559cb3f1cba86bab5207ee1d8829fb491b6ab",
+      "size_bytes": 5100579,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020516172_e20263020518546_c20263020519308.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:24:58.741Z",
+      "scan_end_utc": "2026-10-29T05:23:54.600Z",
+      "scan_start_utc": "2026-10-29T05:21:17.200Z",
+      "sha256": "d794c66d3857621361824fed6614c8e463479f38ddcbeb36467d762ba51cad13",
+      "size_bytes": 5113271,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020521172_e20263020523546_c20263020524294.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:30:04.375Z",
+      "scan_end_utc": "2026-10-29T05:28:54.600Z",
+      "scan_start_utc": "2026-10-29T05:26:17.200Z",
+      "sha256": "91671a2971da2bbb7eb6fbb905a6ccc2502732689db1dbb681ec47de2be0f2ba",
+      "size_bytes": 5125621,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020526172_e20263020528546_c20263020529267.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:35:08.751Z",
+      "scan_end_utc": "2026-10-29T05:33:54.600Z",
+      "scan_start_utc": "2026-10-29T05:31:17.200Z",
+      "sha256": "ea774ad47710b8736461819b044ef93d6b7c2762ef351295c631d64a5cacdebb",
+      "size_bytes": 5131834,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020531172_e20263020533546_c20263020534312.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:40:13.233Z",
+      "scan_end_utc": "2026-10-29T05:38:54.600Z",
+      "scan_start_utc": "2026-10-29T05:36:17.200Z",
+      "sha256": "7a365304340ad4039e0b6c39318fe51c21db76aa454ffe9cd074fc4b2dce3619",
+      "size_bytes": 5137106,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020536172_e20263020538546_c20263020539289.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:45:17.813Z",
+      "scan_end_utc": "2026-10-29T05:43:54.600Z",
+      "scan_start_utc": "2026-10-29T05:41:17.200Z",
+      "sha256": "57b376c79cd00a73920157b051d3dc2111d1e89d176e91787bb99e546ebc804f",
+      "size_bytes": 5146035,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020541172_e20263020543546_c20263020544256.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:50:22.224Z",
+      "scan_end_utc": "2026-10-29T05:48:54.600Z",
+      "scan_start_utc": "2026-10-29T05:46:17.200Z",
+      "sha256": "ca25ae06cdd2da8ffa0da4ecc221163bdb575cdc6fa0cffabd60c5cd39e7340f",
+      "size_bytes": 5149550,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020546172_e20263020548546_c20263020549299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T05:55:26.919Z",
+      "scan_end_utc": "2026-10-29T05:53:54.600Z",
+      "scan_start_utc": "2026-10-29T05:51:17.200Z",
+      "sha256": "9759753485d058a4543cde32ce6e223732a7344f77c627642b4d1873abf3d565",
+      "size_bytes": 5156291,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020551172_e20263020553546_c20263020554283.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:00:31.793Z",
+      "scan_end_utc": "2026-10-29T05:58:54.600Z",
+      "scan_start_utc": "2026-10-29T05:56:17.200Z",
+      "sha256": "09f410051857eec41e0e75c1315c1b950aae7adbef9d2111404d5619febfb254",
+      "size_bytes": 5159333,
+      "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020556172_e20263020558546_c20263020559285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:05:37.301Z",
+      "scan_end_utc": "2026-10-29T06:03:54.600Z",
+      "scan_start_utc": "2026-10-29T06:01:17.200Z",
+      "sha256": "871aa4168d3bd03b581e0d85b87335c9bd4698c2ade704af04f5ea6a8bf55497",
+      "size_bytes": 5164381,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020601172_e20263020603546_c20263020604302.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:09:41.822Z",
+      "scan_end_utc": "2026-10-29T06:08:54.600Z",
+      "scan_start_utc": "2026-10-29T06:06:17.200Z",
+      "sha256": "92d1c7cf0a20ef1a01c160096372f72b081ffca7a5477ab903d05dffea84c3d1",
+      "size_bytes": 5169572,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020606172_e20263020608546_c20263020609286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:14:48.070Z",
+      "scan_end_utc": "2026-10-29T06:13:54.600Z",
+      "scan_start_utc": "2026-10-29T06:11:17.200Z",
+      "sha256": "67770aa3228f61b657d13d5353f397d2723d7526786adfbc6c0c4437595d53c0",
+      "size_bytes": 5176210,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020611172_e20263020613546_c20263020614295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:20:56.425Z",
+      "scan_end_utc": "2026-10-29T06:18:54.600Z",
+      "scan_start_utc": "2026-10-29T06:16:17.300Z",
+      "sha256": "a54d64a498009edb92c94f423693c84d49ef30d6a6acf744a34a58cc6c37d755",
+      "size_bytes": 5183124,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020616173_e20263020618546_c20263020619307.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:25:02.205Z",
+      "scan_end_utc": "2026-10-29T06:23:54.600Z",
+      "scan_start_utc": "2026-10-29T06:21:17.300Z",
+      "sha256": "1e37aea88a14003b94bae8102197151db8a662a487b65284a8a604d747217de8",
+      "size_bytes": 5192013,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020621173_e20263020623546_c20263020624267.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:30:08.738Z",
+      "scan_end_utc": "2026-10-29T06:28:54.600Z",
+      "scan_start_utc": "2026-10-29T06:26:17.200Z",
+      "sha256": "0e2a01d17350146ed637464792cc7ce7ac4802825ea80b2cc36bba3fb80f205c",
+      "size_bytes": 5200097,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020626172_e20263020628546_c20263020629256.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:35:16.101Z",
+      "scan_end_utc": "2026-10-29T06:33:54.600Z",
+      "scan_start_utc": "2026-10-29T06:31:17.200Z",
+      "sha256": "18ac1b5191cf49d5fb7e0abaa3ed93b86b2e7eb63603495215992fdc003d0ec0",
+      "size_bytes": 5208917,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020631172_e20263020633546_c20263020634309.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:40:22.947Z",
+      "scan_end_utc": "2026-10-29T06:38:54.600Z",
+      "scan_start_utc": "2026-10-29T06:36:17.200Z",
+      "sha256": "56d44b9432087617dbf419a771e42a75fef2540ed10be76086ec55d61a2b09ec",
+      "size_bytes": 5215088,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020636172_e20263020638546_c20263020639262.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T06:45:30.948Z",
+      "scan_end_utc": "2026-10-29T06:43:54.600Z",
+      "scan_start_utc": "2026-10-29T06:41:17.300Z",
+      "sha256": "1cab126681acf51ef51ed6b9786171d6c58ab7ee11c6065961aba69cdf10de0a",
+      "size_bytes": 5225508,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020641173_e20263020643546_c20263020644281.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T12:08:22.602Z",
+      "scan_end_utc": "2026-10-29T06:48:54.600Z",
+      "scan_start_utc": "2026-10-29T06:46:17.300Z",
+      "sha256": "119c750acfd7dbb5a4255179c029be9511e52953de211a14190f14ff533a2cc2",
+      "size_bytes": 5230038,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020646173_e20263020648546_c20263020649270.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T12:08:23.012Z",
+      "scan_end_utc": "2026-10-29T06:53:54.600Z",
+      "scan_start_utc": "2026-10-29T06:51:17.300Z",
+      "sha256": "b21cd4a93086ce77687ff5f9d3a082e0d213ef728d3a61847802fae2f7916ae2",
+      "size_bytes": 5233501,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020651173_e20263020653546_c20263020654283.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T12:08:23.362Z",
+      "scan_end_utc": "2026-10-29T06:58:54.600Z",
+      "scan_start_utc": "2026-10-29T06:56:17.300Z",
+      "sha256": "8283cdd480f371eb990da228ef26fb229ccc869082a0deb17fe45e28c5e729fa",
+      "size_bytes": 5237914,
+      "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020656173_e20263020658546_c20263020659286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:43.346Z",
+      "scan_end_utc": "2026-10-29T11:03:54.600Z",
+      "scan_start_utc": "2026-10-29T11:01:17.300Z",
+      "sha256": "4cc41e08ffc124858b742381d151097508dc3c1222884fbec62f89af9af55e28",
+      "size_bytes": 5349009,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021101173_e20263021103546_c20263021104299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:43.648Z",
+      "scan_end_utc": "2026-10-29T11:08:54.600Z",
+      "scan_start_utc": "2026-10-29T11:06:17.300Z",
+      "sha256": "fa0ec786213a56a2edcc0466380fe7ee48a70ba0649462b4c106eb557cf7f4ec",
+      "size_bytes": 5363723,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021106173_e20263021108546_c20263021109294.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:43.962Z",
+      "scan_end_utc": "2026-10-29T11:13:54.600Z",
+      "scan_start_utc": "2026-10-29T11:11:17.300Z",
+      "sha256": "4d1917e8d15e9d816518ba952a0e241ed4928cf80b81dabecccee465d25def53",
+      "size_bytes": 5377794,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021111173_e20263021113546_c20263021114273.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:44.333Z",
+      "scan_end_utc": "2026-10-29T11:18:54.600Z",
+      "scan_start_utc": "2026-10-29T11:16:17.300Z",
+      "sha256": "3bf4dff4ad5145001f338063abe4c645d8f63506c5f67709aae8e662dcd2143b",
+      "size_bytes": 5397313,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021116173_e20263021118546_c20263021119318.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:44.625Z",
+      "scan_end_utc": "2026-10-29T11:23:54.600Z",
+      "scan_start_utc": "2026-10-29T11:21:17.300Z",
+      "sha256": "3845485e7a123c174cf23e744e20af97123a3e26c8ff96c7cf7c79c8f40f7dc1",
+      "size_bytes": 5406506,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021121173_e20263021123546_c20263021124265.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:44.965Z",
+      "scan_end_utc": "2026-10-29T11:28:54.600Z",
+      "scan_start_utc": "2026-10-29T11:26:17.300Z",
+      "sha256": "62dd032317dac86cfd6340591ba8b94597920724e1851037e1243d904f30cc7d",
+      "size_bytes": 5421268,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021126173_e20263021128546_c20263021129285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:46.066Z",
+      "scan_end_utc": "2026-10-29T11:33:54.600Z",
+      "scan_start_utc": "2026-10-29T11:31:17.300Z",
+      "sha256": "531594d60436720acecf0102a09e96db60f776fadeab7af6bf6a8d744467606a",
+      "size_bytes": 5416496,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021131173_e20263021133546_c20263021134278.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:46.349Z",
+      "scan_end_utc": "2026-10-29T11:38:54.600Z",
+      "scan_start_utc": "2026-10-29T11:36:17.300Z",
+      "sha256": "d303de028376a841abe5f93b4c3ec701891046812906f8f90f0574ca9bd7b251",
+      "size_bytes": 5399951,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021136173_e20263021138546_c20263021139266.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:46.726Z",
+      "scan_end_utc": "2026-10-29T11:43:54.600Z",
+      "scan_start_utc": "2026-10-29T11:41:17.300Z",
+      "sha256": "e425fb8ce3d639c6a9f3a967ddbdfb1b2bad094f891383304efda070c3361226",
+      "size_bytes": 5375824,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021141173_e20263021143546_c20263021144286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:47.058Z",
+      "scan_end_utc": "2026-10-29T11:48:54.600Z",
+      "scan_start_utc": "2026-10-29T11:46:17.300Z",
+      "sha256": "d11be3ffcbfae40f5b1cc7a1ee1fd762b8d1c4c10ec0dd4f87528cfd2414a032",
+      "size_bytes": 5364039,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021146173_e20263021148546_c20263021149283.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:47.366Z",
+      "scan_end_utc": "2026-10-29T11:53:54.600Z",
+      "scan_start_utc": "2026-10-29T11:51:17.300Z",
+      "sha256": "5f7621e674066b8275f600e02e5ff886b2d4943c12343bd8daa0cdd722e2f58e",
+      "size_bytes": 5350533,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021151173_e20263021153546_c20263021154288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:47.787Z",
+      "scan_end_utc": "2026-10-29T11:58:54.600Z",
+      "scan_start_utc": "2026-10-29T11:56:17.300Z",
+      "sha256": "2bbf3ff8ac76a199e2a5eefa63d441c99d0af38b8fc18f3663acf32d67b76b36",
+      "size_bytes": 5328805,
+      "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021156173_e20263021158546_c20263021159254.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:48.057Z",
+      "scan_end_utc": "2026-10-29T12:03:54.600Z",
+      "scan_start_utc": "2026-10-29T12:01:17.300Z",
+      "sha256": "fc9e8134a4d9447ccfc3591e4d56f6d6cfee81ee71ce14e5cbe3099f9adea4ba",
+      "size_bytes": 5317064,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021201173_e20263021203546_c20263021204294.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:48.479Z",
+      "scan_end_utc": "2026-10-29T12:08:54.600Z",
+      "scan_start_utc": "2026-10-29T12:06:17.300Z",
+      "sha256": "10692bc76a1ecabf36bdca375682a16a655b56144b3fa17bb94400c301752ae3",
+      "size_bytes": 5309384,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021206173_e20263021208546_c20263021209296.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:48.792Z",
+      "scan_end_utc": "2026-10-29T12:13:54.600Z",
+      "scan_start_utc": "2026-10-29T12:11:17.300Z",
+      "sha256": "a699264719bed12a01c3733e22302f51ffa00a4956614b3c31ba9f9ccb9c4cdd",
+      "size_bytes": 5302250,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021211173_e20263021213546_c20263021214310.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:49.131Z",
+      "scan_end_utc": "2026-10-29T12:18:54.700Z",
+      "scan_start_utc": "2026-10-29T12:16:17.300Z",
+      "sha256": "59f91801828d46f1bbbbb9c252660641b16aa81b3458a62e5836abc465be25c6",
+      "size_bytes": 5293390,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021216173_e20263021218547_c20263021219321.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:49.403Z",
+      "scan_end_utc": "2026-10-29T12:23:54.600Z",
+      "scan_start_utc": "2026-10-29T12:21:17.300Z",
+      "sha256": "0d456ec5b0490d21a9b4a32aceba1a52fbe27c0244ce62db2400f6cd6570bd4e",
+      "size_bytes": 5311015,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021221173_e20263021223546_c20263021224271.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:49.681Z",
+      "scan_end_utc": "2026-10-29T12:28:54.600Z",
+      "scan_start_utc": "2026-10-29T12:26:17.300Z",
+      "sha256": "c908745067a21349901b9aada1c4eb8abd06fa91db848aa3141b439660808a45",
+      "size_bytes": 5315152,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021226173_e20263021228546_c20263021229287.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:50.012Z",
+      "scan_end_utc": "2026-10-29T12:33:54.700Z",
+      "scan_start_utc": "2026-10-29T12:31:17.300Z",
+      "sha256": "315ec19e8e95121c390424fbd002990d47303d05b774382d6c98ec5f7a3fbce7",
+      "size_bytes": 5307518,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021231173_e20263021233547_c20263021234316.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:50.362Z",
+      "scan_end_utc": "2026-10-29T12:38:54.600Z",
+      "scan_start_utc": "2026-10-29T12:36:17.300Z",
+      "sha256": "ed0c7db66fdfb499ad69874aaa6774d8972a31277266ac7905d264c0c66572c6",
+      "size_bytes": 5285926,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021236173_e20263021238546_c20263021239295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:50.744Z",
+      "scan_end_utc": "2026-10-29T12:43:54.600Z",
+      "scan_start_utc": "2026-10-29T12:41:17.300Z",
+      "sha256": "e397b43c0eb346b417dd92069ef87153732a1b980514cf75b0b6adcec43ffa64",
+      "size_bytes": 5249051,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021241173_e20263021243546_c20263021244294.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:51.172Z",
+      "scan_end_utc": "2026-10-29T12:48:54.600Z",
+      "scan_start_utc": "2026-10-29T12:46:17.300Z",
+      "sha256": "0a28a949ba217eb7ea199c9295090e81f6ef20305f5f6ba9616e10d6819309fc",
+      "size_bytes": 5200236,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021246173_e20263021248546_c20263021249291.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:51.586Z",
+      "scan_end_utc": "2026-10-29T12:53:54.600Z",
+      "scan_start_utc": "2026-10-29T12:51:17.300Z",
+      "sha256": "5b7c38d6faf47ef9e2b4a6a6f8eda3da601997dbaa0ebfdbe340df38ce7f3873",
+      "size_bytes": 5168484,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021251173_e20263021253546_c20263021254277.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:51.862Z",
+      "scan_end_utc": "2026-10-29T12:58:54.600Z",
+      "scan_start_utc": "2026-10-29T12:56:17.300Z",
+      "sha256": "e31a4510898caf06eae12afab2f3108c328abc1b0987380ed29ec546633d248a",
+      "size_bytes": 5120090,
+      "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021256173_e20263021258546_c20263021259304.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:52.070Z",
+      "scan_end_utc": "2026-10-29T13:03:54.600Z",
+      "scan_start_utc": "2026-10-29T13:01:17.300Z",
+      "sha256": "d651ef3da6c64c25752601b2083894d8a16a051d9d1ac77acedb0c6a3fbaaf9b",
+      "size_bytes": 5084186,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021301173_e20263021303546_c20263021304305.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:52.400Z",
+      "scan_end_utc": "2026-10-29T13:08:54.600Z",
+      "scan_start_utc": "2026-10-29T13:06:17.300Z",
+      "sha256": "5a419a2e58b749df82c8b5f52faae3a12533a5c4c18a8c82b42e38f2663ea0ae",
+      "size_bytes": 5056581,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021306173_e20263021308546_c20263021309301.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:52.645Z",
+      "scan_end_utc": "2026-10-29T13:13:54.600Z",
+      "scan_start_utc": "2026-10-29T13:11:17.300Z",
+      "sha256": "ebe0c60c04af9424ce9ef4a7f27561bd868954910401a0b7f57622a27aed24b7",
+      "size_bytes": 5029939,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021311173_e20263021313546_c20263021314302.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:52.953Z",
+      "scan_end_utc": "2026-10-29T13:18:54.600Z",
+      "scan_start_utc": "2026-10-29T13:16:17.300Z",
+      "sha256": "9352dc1f349fa705a2748774c0b5c3aecca1f55d564b2a5e2cea295ad7ee5c0e",
+      "size_bytes": 5011445,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021316173_e20263021318546_c20263021319288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:53.249Z",
+      "scan_end_utc": "2026-10-29T13:23:54.600Z",
+      "scan_start_utc": "2026-10-29T13:21:17.300Z",
+      "sha256": "2ac1d38a64374ba5e5255d111a3ec3773186b3f78750934166162c358375aeb3",
+      "size_bytes": 4996874,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021321173_e20263021323546_c20263021324276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:53.492Z",
+      "scan_end_utc": "2026-10-29T13:28:54.600Z",
+      "scan_start_utc": "2026-10-29T13:26:17.300Z",
+      "sha256": "88bf4188e9c72b407db4e1011ea309cc91b437c8b22a7c2fd64067283b0e55eb",
+      "size_bytes": 4964289,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021326173_e20263021328546_c20263021329266.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:53.754Z",
+      "scan_end_utc": "2026-10-29T13:33:54.600Z",
+      "scan_start_utc": "2026-10-29T13:31:17.300Z",
+      "sha256": "eb0b14c06d933fc8e7294c5683f7ee15681228ddb34e02525989afec4447de9b",
+      "size_bytes": 4934261,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021331173_e20263021333546_c20263021334287.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:54.018Z",
+      "scan_end_utc": "2026-10-29T13:38:54.600Z",
+      "scan_start_utc": "2026-10-29T13:36:17.300Z",
+      "sha256": "3d8873746ad068cd5cac2e5d1f32072dfaa8f1daa271dccd646c21ef9c4b71fb",
+      "size_bytes": 4907750,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021336173_e20263021338546_c20263021339295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:54.305Z",
+      "scan_end_utc": "2026-10-29T13:43:54.600Z",
+      "scan_start_utc": "2026-10-29T13:41:17.300Z",
+      "sha256": "406adf1ff678f86beaed4dde1f4fee596e11543b70d30c2982a15ae3dd40a727",
+      "size_bytes": 4868578,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021341173_e20263021343546_c20263021344299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:54.522Z",
+      "scan_end_utc": "2026-10-29T13:48:54.600Z",
+      "scan_start_utc": "2026-10-29T13:46:17.300Z",
+      "sha256": "978cde4bbe1ca07f1b94e4dddb7d88ffdf52977109cde737163538d2b75e726a",
+      "size_bytes": 4832198,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021346173_e20263021348546_c20263021349306.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:54.772Z",
+      "scan_end_utc": "2026-10-29T13:53:54.600Z",
+      "scan_start_utc": "2026-10-29T13:51:17.300Z",
+      "sha256": "81705dcee4f68ee53a537a12533c1882b22611bcdfe8e35b16e5bd3421588437",
+      "size_bytes": 4815589,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021351173_e20263021353546_c20263021354302.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:54.997Z",
+      "scan_end_utc": "2026-10-29T13:58:54.600Z",
+      "scan_start_utc": "2026-10-29T13:56:17.300Z",
+      "sha256": "c9c853b28261c731f62f5017ffd644d0b53f218830b5c2709455bedcbe6029fe",
+      "size_bytes": 4777299,
+      "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021356173_e20263021358546_c20263021359268.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:55.240Z",
+      "scan_end_utc": "2026-10-29T14:03:54.600Z",
+      "scan_start_utc": "2026-10-29T14:01:17.300Z",
+      "sha256": "e77bf0465d5e0d127a56ba979881cc6e2ecee4b5b46ec07ed2d00edd3f9ab901",
+      "size_bytes": 4754295,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021401173_e20263021403546_c20263021404289.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:55.472Z",
+      "scan_end_utc": "2026-10-29T14:08:54.600Z",
+      "scan_start_utc": "2026-10-29T14:06:17.300Z",
+      "sha256": "9374cb2ac2dd13059c7bacd9c692fcee092305e4e7d1ebef65a540d10794c650",
+      "size_bytes": 4754574,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021406173_e20263021408546_c20263021409277.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:55.692Z",
+      "scan_end_utc": "2026-10-29T14:13:54.600Z",
+      "scan_start_utc": "2026-10-29T14:11:17.300Z",
+      "sha256": "7b9eeaacf725b6f404d1500caee8b602a109f29ea5837c5cb37f5c3d514e20c1",
+      "size_bytes": 4740398,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021411173_e20263021413546_c20263021414313.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:55.953Z",
+      "scan_end_utc": "2026-10-29T14:18:54.600Z",
+      "scan_start_utc": "2026-10-29T14:16:17.300Z",
+      "sha256": "23961b3dca8841a3426faf7d7bfc369672697d255d0822657447205d5a2b1abc",
+      "size_bytes": 4711638,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021416173_e20263021418546_c20263021419322.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:56.173Z",
+      "scan_end_utc": "2026-10-29T14:23:54.700Z",
+      "scan_start_utc": "2026-10-29T14:21:17.300Z",
+      "sha256": "4758afcb16d5719512b554763f1f7b4a9ef24a6fc9450f83d1fc6ff6522d8dc3",
+      "size_bytes": 4699623,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021421173_e20263021423547_c20263021424310.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:32:56.450Z",
+      "scan_end_utc": "2026-10-29T14:28:54.600Z",
+      "scan_start_utc": "2026-10-29T14:26:17.300Z",
+      "sha256": "84b9a20ab31ef59e7c147c69d04b1de05d13e8c40d320f6f0dfb6844c4b9d8bb",
+      "size_bytes": 4670759,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021426173_e20263021428546_c20263021429301.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:35:00.769Z",
+      "scan_end_utc": "2026-10-29T14:33:54.600Z",
+      "scan_start_utc": "2026-10-29T14:31:17.300Z",
+      "sha256": "a267d11b3eecb1977c735b7b399c7731e01a509f76160a7e9edc9df38f8eaea4",
+      "size_bytes": 4644510,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021431173_e20263021433546_c20263021434314.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T14:40:10.859Z",
+      "scan_end_utc": "2026-10-29T14:38:54.600Z",
+      "scan_start_utc": "2026-10-29T14:36:17.300Z",
+      "sha256": "7abe83a63d5281bee0e94be6ca477ca46608105f94924610418a0650b0e31591",
+      "size_bytes": 4629757,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021436173_e20263021438546_c20263021439273.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:56.788Z",
+      "scan_end_utc": "2026-10-29T14:43:54.700Z",
+      "scan_start_utc": "2026-10-29T14:41:17.300Z",
+      "sha256": "3ed00e8b6a04353229fbfd673e2edb3776810bd6af9195bed4c3188d2c52eabf",
+      "size_bytes": 4597013,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021441173_e20263021443547_c20263021444314.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:57.088Z",
+      "scan_end_utc": "2026-10-29T14:48:54.600Z",
+      "scan_start_utc": "2026-10-29T14:46:17.300Z",
+      "sha256": "6efd5510cd858a941dc442a33ef00dfd9df26e762ca4fa1c8f29a0119915af0b",
+      "size_bytes": 4568532,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021446173_e20263021448546_c20263021449291.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:57.343Z",
+      "scan_end_utc": "2026-10-29T14:53:54.600Z",
+      "scan_start_utc": "2026-10-29T14:51:17.300Z",
+      "sha256": "6c0be9bf89acae68e2cbc338b1fcb5ce3819c70e950ad22c66dc9a019da5ab7b",
+      "size_bytes": 4564313,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021451173_e20263021453546_c20263021454301.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:57.591Z",
+      "scan_end_utc": "2026-10-29T14:58:54.600Z",
+      "scan_start_utc": "2026-10-29T14:56:17.300Z",
+      "sha256": "c71e21aa89c0e28c12f215e00bdfe83de3383bb162413d2d609f220f9822f3f6",
+      "size_bytes": 4539692,
+      "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021456173_e20263021458546_c20263021459270.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:57.769Z",
+      "scan_end_utc": "2026-10-29T15:03:54.700Z",
+      "scan_start_utc": "2026-10-29T15:01:17.300Z",
+      "sha256": "b6e80339203c04df5277a1fef5e040a76a5840e17a904f38cfcd94c9c75c579b",
+      "size_bytes": 4517977,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021501173_e20263021503547_c20263021504285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:57.991Z",
+      "scan_end_utc": "2026-10-29T15:08:54.700Z",
+      "scan_start_utc": "2026-10-29T15:06:17.300Z",
+      "sha256": "db161bea1096f6032fca9eb9ce4df878178674e029c9b475b800bb10816ac230",
+      "size_bytes": 4504700,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021506173_e20263021508547_c20263021509300.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:58.177Z",
+      "scan_end_utc": "2026-10-29T15:13:54.600Z",
+      "scan_start_utc": "2026-10-29T15:11:17.300Z",
+      "sha256": "a35ea55fb0adfe292d0d9caf940ad5f202c8f2f60fe22e0970dd765a0a11bcdd",
+      "size_bytes": 4486339,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021511173_e20263021513546_c20263021514304.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:58.360Z",
+      "scan_end_utc": "2026-10-29T15:18:54.600Z",
+      "scan_start_utc": "2026-10-29T15:16:17.300Z",
+      "sha256": "b2c24116e8cc27274252657ef3279d49cdb0e0d4146af1d09e16b7e0a0efc1e7",
+      "size_bytes": 4468582,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021516173_e20263021518546_c20263021519297.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:58.533Z",
+      "scan_end_utc": "2026-10-29T15:23:54.600Z",
+      "scan_start_utc": "2026-10-29T15:21:17.300Z",
+      "sha256": "ce3b9c3d4477a37377de4418cb7d3afd47f86d6547ea98ff068ce713954584f8",
+      "size_bytes": 4461488,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021521173_e20263021523546_c20263021524282.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:58.787Z",
+      "scan_end_utc": "2026-10-29T15:28:54.600Z",
+      "scan_start_utc": "2026-10-29T15:26:17.300Z",
+      "sha256": "7488e2a960747a74e12f7e1e811feb5c702e876d671bde7026d9810001c94d01",
+      "size_bytes": 4446739,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021526173_e20263021528546_c20263021529261.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:59.031Z",
+      "scan_end_utc": "2026-10-29T15:33:54.700Z",
+      "scan_start_utc": "2026-10-29T15:31:17.300Z",
+      "sha256": "29526f608af69ca19b7dcb24553864180e7b528968840fd672ef1650629ffa03",
+      "size_bytes": 4431053,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021531173_e20263021533547_c20263021534316.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:59.284Z",
+      "scan_end_utc": "2026-10-29T15:38:54.600Z",
+      "scan_start_utc": "2026-10-29T15:36:17.300Z",
+      "sha256": "75f6f7fa7d48bf897819328759f6f9b26eb1f9fa800f451417b71613363313a6",
+      "size_bytes": 4426074,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021536173_e20263021538546_c20263021539273.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:59.505Z",
+      "scan_end_utc": "2026-10-29T15:43:54.600Z",
+      "scan_start_utc": "2026-10-29T15:41:17.300Z",
+      "sha256": "0097adc8e73285ee7b02f62f617cb0e74f896ed57d12367d9536d6dbb66f561d",
+      "size_bytes": 4420706,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021541173_e20263021543546_c20263021544269.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:59.691Z",
+      "scan_end_utc": "2026-10-29T15:48:54.600Z",
+      "scan_start_utc": "2026-10-29T15:46:17.300Z",
+      "sha256": "8b73c97f4c43c8ef0cca902f7f164171df35dad1e55e4bcc98b38cb19920af79",
+      "size_bytes": 4413402,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021546173_e20263021548546_c20263021549288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:48:59.903Z",
+      "scan_end_utc": "2026-10-29T15:53:54.700Z",
+      "scan_start_utc": "2026-10-29T15:51:17.300Z",
+      "sha256": "cf97bb42b844056ab9f974e581f41cd203928ff79abc78a7f5ec2f2e5e59cc04",
+      "size_bytes": 4417365,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021551173_e20263021553547_c20263021554280.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:00.117Z",
+      "scan_end_utc": "2026-10-29T15:58:54.600Z",
+      "scan_start_utc": "2026-10-29T15:56:17.300Z",
+      "sha256": "78e2f3b4860fc007f3a2d3fd1458916e95516ac71af4f652171c4f32bd551a65",
+      "size_bytes": 4414761,
+      "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021556173_e20263021558546_c20263021559264.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:00.301Z",
+      "scan_end_utc": "2026-10-29T16:03:54.700Z",
+      "scan_start_utc": "2026-10-29T16:01:17.300Z",
+      "sha256": "351ceb52a8884b08c00bd5e138ce77498f9a2fa4a06ea2d97b16db2b1005fdb3",
+      "size_bytes": 4416047,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021601173_e20263021603547_c20263021604313.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:00.487Z",
+      "scan_end_utc": "2026-10-29T16:08:54.600Z",
+      "scan_start_utc": "2026-10-29T16:06:17.300Z",
+      "sha256": "3e80f0558e43e10940bdf189ed2e3552fbfae1b03b1b764a389683c66932ef6c",
+      "size_bytes": 4411804,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021606173_e20263021608546_c20263021609276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:00.694Z",
+      "scan_end_utc": "2026-10-29T16:13:54.600Z",
+      "scan_start_utc": "2026-10-29T16:11:17.300Z",
+      "sha256": "69e64513f62196e7d566795b9cb319eb0f14e24a7de67600e3af1dc1543529e2",
+      "size_bytes": 4415157,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021611173_e20263021613546_c20263021614315.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:00.875Z",
+      "scan_end_utc": "2026-10-29T16:18:54.600Z",
+      "scan_start_utc": "2026-10-29T16:16:17.300Z",
+      "sha256": "24a570905e2fc3f76c7ec31c58bfc638f554f9855719331f3e07196b37d67a2a",
+      "size_bytes": 4417011,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021616173_e20263021618546_c20263021619316.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:01.065Z",
+      "scan_end_utc": "2026-10-29T16:23:54.700Z",
+      "scan_start_utc": "2026-10-29T16:21:17.300Z",
+      "sha256": "9e93c2899dc7834ac717120ca230505970b2ce03b6e1cbd9522b1d0bfc417c5e",
+      "size_bytes": 4415632,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021621173_e20263021623547_c20263021624277.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:01.245Z",
+      "scan_end_utc": "2026-10-29T16:28:54.700Z",
+      "scan_start_utc": "2026-10-29T16:26:17.300Z",
+      "sha256": "d1a2029c99d2e9b0cd72a7e6833def6a571bd6d9edc67bf33685fee77fb1ad14",
+      "size_bytes": 4412406,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021626173_e20263021628547_c20263021629298.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:01.444Z",
+      "scan_end_utc": "2026-10-29T16:33:54.700Z",
+      "scan_start_utc": "2026-10-29T16:31:17.300Z",
+      "sha256": "a8d06aad41e8034299c61a85ac3977e96cd5a2e80935cb24dfcaf9cd37998aee",
+      "size_bytes": 4415356,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021631173_e20263021633547_c20263021634283.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:01.627Z",
+      "scan_end_utc": "2026-10-29T16:38:54.700Z",
+      "scan_start_utc": "2026-10-29T16:36:17.300Z",
+      "sha256": "dc216ddb292eea0b6f0ae6a45d2727805816e013f3e2fb09d85092d7bd9dde5a",
+      "size_bytes": 4417494,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021636173_e20263021638547_c20263021639299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:49:01.841Z",
+      "scan_end_utc": "2026-10-29T16:43:54.600Z",
+      "scan_start_utc": "2026-10-29T16:41:17.300Z",
+      "sha256": "f9861d276b7d60f337c134c655826745e186329d2f6f698146261b2744bf4bdb",
+      "size_bytes": 4418467,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021641173_e20263021643546_c20263021644292.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:50:04.485Z",
+      "scan_end_utc": "2026-10-29T16:48:54.600Z",
+      "scan_start_utc": "2026-10-29T16:46:17.300Z",
+      "sha256": "ed8312500bf175fe3fe536b596016ac7249eab55065ab77b0350cc38d60c77c5",
+      "size_bytes": 4419211,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021646173_e20263021648546_c20263021649283.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T16:55:13.435Z",
+      "scan_end_utc": "2026-10-29T16:53:54.700Z",
+      "scan_start_utc": "2026-10-29T16:51:17.300Z",
+      "sha256": "9d1346cbc3beaa107ee7b7679f8e9fe0d669dd4583ff5d6630e9511af2f9a3ba",
+      "size_bytes": 4421929,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021651173_e20263021653547_c20263021654278.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T17:00:23.694Z",
+      "scan_end_utc": "2026-10-29T16:58:54.600Z",
+      "scan_start_utc": "2026-10-29T16:56:17.300Z",
+      "sha256": "66d5a7e407c9c9e83847d8dd36d46d49fc8a54f70d6fdb6483cb465f5690819d",
+      "size_bytes": 4423304,
+      "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021656173_e20263021658546_c20263021659267.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T17:05:34.323Z",
+      "scan_end_utc": "2026-10-29T17:03:54.700Z",
+      "scan_start_utc": "2026-10-29T17:01:17.300Z",
+      "sha256": "98b54b50ad44bd72de45b05a581e85f5c66c9177a6c892832ea7e5b9b13fa87f",
+      "size_bytes": 4429340,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021701173_e20263021703547_c20263021704285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T17:09:42.500Z",
+      "scan_end_utc": "2026-10-29T17:08:54.700Z",
+      "scan_start_utc": "2026-10-29T17:06:17.300Z",
+      "sha256": "1a52ad993bee6c1f614d0044002eda012d24919b7962e3d89bcab4bab54658df",
+      "size_bytes": 4432633,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021706173_e20263021708547_c20263021709310.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T17:24:46.942Z",
+      "scan_end_utc": "2026-10-29T17:13:54.700Z",
+      "scan_start_utc": "2026-10-29T17:11:17.300Z",
+      "sha256": "ba020da5365797c8ef2c9278ec32d504b5855ae08dfa80048ed2dc7c36ef93e9",
+      "size_bytes": 4430189,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021711173_e20263021713547_c20263021714288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T17:24:47.149Z",
+      "scan_end_utc": "2026-10-29T17:18:54.600Z",
+      "scan_start_utc": "2026-10-29T17:16:17.300Z",
+      "sha256": "966d142fb0a87f21487c4583eb9d79b57f814520bad6b3a0c372de95f5837419",
+      "size_bytes": 4423224,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021716173_e20263021718546_c20263021719326.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T17:24:47.404Z",
+      "scan_end_utc": "2026-10-29T17:23:54.700Z",
+      "scan_start_utc": "2026-10-29T17:21:17.300Z",
+      "sha256": "0ce2eba19ea6217d36a0214ab3c332011f32e89e1cb352268a2aed71e914eed2",
+      "size_bytes": 4425800,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021721173_e20263021723547_c20263021724284.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T17:29:57.641Z",
+      "scan_end_utc": "2026-10-29T17:28:54.700Z",
+      "scan_start_utc": "2026-10-29T17:26:17.300Z",
+      "sha256": "f581358393194b7389312c62fb90c567b2bdad8b524279a880e990c08ab8d95d",
+      "size_bytes": 4414915,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021726173_e20263021728547_c20263021729297.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:51.539Z",
+      "scan_end_utc": "2026-10-29T17:33:54.700Z",
+      "scan_start_utc": "2026-10-29T17:31:17.300Z",
+      "sha256": "33f94c3ae697f80f04bb620f3187e927fdfb4b2d2572db42ac4956156aa872ba",
+      "size_bytes": 4408788,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021731173_e20263021733547_c20263021734330.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:51.863Z",
+      "scan_end_utc": "2026-10-29T17:38:54.600Z",
+      "scan_start_utc": "2026-10-29T17:36:17.300Z",
+      "sha256": "d42f52857aaffa5ae25034733b212820ad8bfe1775134d181587929e9f6e41c9",
+      "size_bytes": 4404466,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021736173_e20263021738546_c20263021739273.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:52.178Z",
+      "scan_end_utc": "2026-10-29T17:43:54.600Z",
+      "scan_start_utc": "2026-10-29T17:41:17.300Z",
+      "sha256": "8f8287202ceb073ff1e4a1cc5d53e1248fae842afadd0c87ca8b657cefe79cec",
+      "size_bytes": 4399271,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021741173_e20263021743546_c20263021744291.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:52.507Z",
+      "scan_end_utc": "2026-10-29T17:48:54.600Z",
+      "scan_start_utc": "2026-10-29T17:46:17.300Z",
+      "sha256": "396a751ef568a6b1bd4bf38983b7a24d9598d8905e9c01a40cf67a464052a3c0",
+      "size_bytes": 4394107,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021746173_e20263021748546_c20263021749307.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:52.750Z",
+      "scan_end_utc": "2026-10-29T17:53:54.600Z",
+      "scan_start_utc": "2026-10-29T17:51:17.300Z",
+      "sha256": "ddf2e3234986a4b9653bf5feff30576aecc26962385b5a79f51b84a613d1c234",
+      "size_bytes": 4397379,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021751173_e20263021753546_c20263021754298.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:53.100Z",
+      "scan_end_utc": "2026-10-29T17:58:54.700Z",
+      "scan_start_utc": "2026-10-29T17:56:17.300Z",
+      "sha256": "009b6d87355090987abef083fcb68337da7508d0c4de8eaf8f062341334d779b",
+      "size_bytes": 4392313,
+      "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021756173_e20263021758547_c20263021759270.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:53.662Z",
+      "scan_end_utc": "2026-10-29T18:03:54.700Z",
+      "scan_start_utc": "2026-10-29T18:01:17.300Z",
+      "sha256": "4172a805578d40c433096c6073f5c21be263cf4b1e0650dc5885534d01a5500f",
+      "size_bytes": 4392168,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021801173_e20263021803547_c20263021804286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:53.908Z",
+      "scan_end_utc": "2026-10-29T18:08:54.700Z",
+      "scan_start_utc": "2026-10-29T18:06:17.300Z",
+      "sha256": "aeb2369e3a546706b2cfd01f0a0894827fbee95c9930375c064c640c5a7e6e9e",
+      "size_bytes": 4385077,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021806173_e20263021808547_c20263021809303.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:54.155Z",
+      "scan_end_utc": "2026-10-29T18:13:54.700Z",
+      "scan_start_utc": "2026-10-29T18:11:17.300Z",
+      "sha256": "a5873e4081a7a733c8cbdeaf263ea0f5795111338b959046a8df9836c6805295",
+      "size_bytes": 4379550,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021811173_e20263021813547_c20263021814282.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:54.508Z",
+      "scan_end_utc": "2026-10-29T18:18:54.600Z",
+      "scan_start_utc": "2026-10-29T18:16:17.300Z",
+      "sha256": "0727dc29719c55c1a9140559804eaa03af4226020a4f70e4e93782f9d2ec6531",
+      "size_bytes": 4378403,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021816173_e20263021818546_c20263021819345.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:55.006Z",
+      "scan_end_utc": "2026-10-29T18:23:54.600Z",
+      "scan_start_utc": "2026-10-29T18:21:17.300Z",
+      "sha256": "a3b201235b981a5db3ac7a44e8f7e6658f2215402c169d1eee51217c7fadf12c",
+      "size_bytes": 4371909,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021821173_e20263021823546_c20263021824302.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:55.253Z",
+      "scan_end_utc": "2026-10-29T18:28:54.700Z",
+      "scan_start_utc": "2026-10-29T18:26:17.300Z",
+      "sha256": "a2602af563463043840ca6a1fac808ed4b33c72ae00b00b9b9f91626acf4410c",
+      "size_bytes": 4369249,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021826173_e20263021828547_c20263021829295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:55.508Z",
+      "scan_end_utc": "2026-10-29T18:33:54.600Z",
+      "scan_start_utc": "2026-10-29T18:31:17.300Z",
+      "sha256": "4703460e72fa0220ab84d233c4a5e78b469d1e2950df9214cb03f4316cf04956",
+      "size_bytes": 4372476,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021831173_e20263021833546_c20263021834295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:55.787Z",
+      "scan_end_utc": "2026-10-29T18:38:54.700Z",
+      "scan_start_utc": "2026-10-29T18:36:17.300Z",
+      "sha256": "eabd5654a672074d84f0b9c535076fa18301c9d17126630ce2428b3a2a67ccb6",
+      "size_bytes": 4370641,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021836173_e20263021838547_c20263021839299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:56.001Z",
+      "scan_end_utc": "2026-10-29T18:43:54.700Z",
+      "scan_start_utc": "2026-10-29T18:41:17.300Z",
+      "sha256": "19ea57f0fd145d2bd8f55089f9477753f0ced6f01c0f9422fd70e8cc69a37142",
+      "size_bytes": 4369978,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021841173_e20263021843547_c20263021844271.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:56.221Z",
+      "scan_end_utc": "2026-10-29T18:48:54.700Z",
+      "scan_start_utc": "2026-10-29T18:46:17.300Z",
+      "sha256": "cff6d12b3cd3129bb57cd3c78e2258643d35e8c3e22964b0e07273abb95313a3",
+      "size_bytes": 4371600,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021846173_e20263021848547_c20263021849318.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:56.461Z",
+      "scan_end_utc": "2026-10-29T18:53:54.700Z",
+      "scan_start_utc": "2026-10-29T18:51:17.300Z",
+      "sha256": "5c82412e6be748b06664d4043359e15dde437b43e5afa3239cdbd83cbf419afc",
+      "size_bytes": 4375350,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021851173_e20263021853547_c20263021854276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:56.903Z",
+      "scan_end_utc": "2026-10-29T18:58:54.600Z",
+      "scan_start_utc": "2026-10-29T18:56:17.300Z",
+      "sha256": "daac47be878682ae64971b734defbc7bcd31c7375a6273d7b4c61dd9d2fe9844",
+      "size_bytes": 4380723,
+      "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021856173_e20263021858546_c20263021859291.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:07:57.171Z",
+      "scan_end_utc": "2026-10-29T19:03:54.600Z",
+      "scan_start_utc": "2026-10-29T19:01:17.300Z",
+      "sha256": "c25ba90b7a60a2c2a7a7299f8fecfcfda754802700ceec2859a74671319ecd88",
+      "size_bytes": 4386556,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021901173_e20263021903546_c20263021904279.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:10:01.097Z",
+      "scan_end_utc": "2026-10-29T19:08:54.600Z",
+      "scan_start_utc": "2026-10-29T19:06:17.300Z",
+      "sha256": "3528ea0b0fb5f3d911df9038f032e25c99a51810ce2237f4d45c1709343ea2de",
+      "size_bytes": 4388414,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021906173_e20263021908546_c20263021909276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:15:12.657Z",
+      "scan_end_utc": "2026-10-29T19:13:54.700Z",
+      "scan_start_utc": "2026-10-29T19:11:17.300Z",
+      "sha256": "439034de539e5d7f327e04c500b1667e5de4f8383b921f9756d67b8df1d696c3",
+      "size_bytes": 4394545,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021911173_e20263021913547_c20263021914276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:20:23.996Z",
+      "scan_end_utc": "2026-10-29T19:18:54.700Z",
+      "scan_start_utc": "2026-10-29T19:16:17.300Z",
+      "sha256": "47e4f7a7c8d612b842cebc65b197fd0413c66e6fc13fa0ee2b4f54bd96c50297",
+      "size_bytes": 4392935,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021916173_e20263021918547_c20263021919312.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:25:35.785Z",
+      "scan_end_utc": "2026-10-29T19:23:54.700Z",
+      "scan_start_utc": "2026-10-29T19:21:17.300Z",
+      "sha256": "ef00cb9798884d6930edba4bf175971df8b150adc5c4f889e46447e90ab867a0",
+      "size_bytes": 4393032,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021921173_e20263021923547_c20263021924302.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:29:45.451Z",
+      "scan_end_utc": "2026-10-29T19:28:54.900Z",
+      "scan_start_utc": "2026-10-29T19:26:17.300Z",
+      "sha256": "94aab2ceb2e21e2e2fea45abb6e33be2f5a6e74171c4c665098fc0eb08a316e9",
+      "size_bytes": 4396105,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021926173_e20263021928549_c20263021929299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:34:57.820Z",
+      "scan_end_utc": "2026-10-29T19:33:54.700Z",
+      "scan_start_utc": "2026-10-29T19:31:17.300Z",
+      "sha256": "a0f3643460e13e74061cf1f4158041a085393a4e74acf9640d95a73e9cb65ff8",
+      "size_bytes": 4399341,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021931173_e20263021933547_c20263021934321.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:40:08.831Z",
+      "scan_end_utc": "2026-10-29T19:38:54.600Z",
+      "scan_start_utc": "2026-10-29T19:36:17.300Z",
+      "sha256": "3ba286373aa58785ce47c6f2a65890726b93f88aae8ab76ae3550f72245c7738",
+      "size_bytes": 4409485,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021936173_e20263021938546_c20263021939269.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:45:20.784Z",
+      "scan_end_utc": "2026-10-29T19:43:54.700Z",
+      "scan_start_utc": "2026-10-29T19:41:17.300Z",
+      "sha256": "e2f1687d09cea2a539d79b4cf613ae926a7b3b8b54fa429cc2e3ccf8c21c5dbd",
+      "size_bytes": 4424178,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021941173_e20263021943547_c20263021944286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:50:32.957Z",
+      "scan_end_utc": "2026-10-29T19:48:54.700Z",
+      "scan_start_utc": "2026-10-29T19:46:17.300Z",
+      "sha256": "2e30bf6601e55fc8bf12f9550ba117ab521f43ffe1b5c9ac76cad737d84bbc92",
+      "size_bytes": 4442668,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021946173_e20263021948547_c20263021949309.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:54:43.056Z",
+      "scan_end_utc": "2026-10-29T19:53:54.700Z",
+      "scan_start_utc": "2026-10-29T19:51:17.300Z",
+      "sha256": "3240f26c5a2f2e581905e813ebdf0630ef15e0216929e8dd98be70ef95dada0b",
+      "size_bytes": 4459075,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021951173_e20263021953547_c20263021954297.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T19:59:54.236Z",
+      "scan_end_utc": "2026-10-29T19:58:54.600Z",
+      "scan_start_utc": "2026-10-29T19:56:17.300Z",
+      "sha256": "5e3cc2a6ca58ce65010c9cfb769bb603c4aefb67248d8fb522352abf179d0dd8",
+      "size_bytes": 4478373,
+      "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021956173_e20263021958546_c20263021959295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:05:05.694Z",
+      "scan_end_utc": "2026-10-29T20:03:54.700Z",
+      "scan_start_utc": "2026-10-29T20:01:17.300Z",
+      "sha256": "a689442383eab68c5e0b5a75c42738df8c58792abeef78d9a9f3784c6611ef58",
+      "size_bytes": 4498965,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022001173_e20263022003547_c20263022004314.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:10:18.914Z",
+      "scan_end_utc": "2026-10-29T20:08:54.700Z",
+      "scan_start_utc": "2026-10-29T20:06:17.300Z",
+      "sha256": "fa56ee84292f0ea274a2e73bf1104c75488f4524f2076ba47b77bcd14269e27b",
+      "size_bytes": 4517213,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022006173_e20263022008547_c20263022009279.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:15:30.179Z",
+      "scan_end_utc": "2026-10-29T20:13:54.700Z",
+      "scan_start_utc": "2026-10-29T20:11:17.300Z",
+      "sha256": "ddb29c40d5a7d4ad5c278124bd5d75255ae8c8f6e583dab59bb46a4b47b3d8ef",
+      "size_bytes": 4541209,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022011173_e20263022013547_c20263022014286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:20:43.386Z",
+      "scan_end_utc": "2026-10-29T20:18:54.700Z",
+      "scan_start_utc": "2026-10-29T20:16:17.300Z",
+      "sha256": "e56ae879cb6bddd51d5174b735b22ed7ffd5e3c0cc65fbd779d87424d8ae5efd",
+      "size_bytes": 4562338,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022016173_e20263022018547_c20263022019329.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:24:52.643Z",
+      "scan_end_utc": "2026-10-29T20:23:54.700Z",
+      "scan_start_utc": "2026-10-29T20:21:17.300Z",
+      "sha256": "b7fff10049521398468770e4c36e44832297437dd4df2fb997d8b3b81b9bc83e",
+      "size_bytes": 4586033,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022021173_e20263022023547_c20263022024305.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:30:04.764Z",
+      "scan_end_utc": "2026-10-29T20:28:54.600Z",
+      "scan_start_utc": "2026-10-29T20:26:17.300Z",
+      "sha256": "c54ad4350dd588ef444e7b780839d9db11582bfa73e17bbf59bc28eae89b8394",
+      "size_bytes": 4603172,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022026173_e20263022028546_c20263022029297.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:35:15.613Z",
+      "scan_end_utc": "2026-10-29T20:33:54.700Z",
+      "scan_start_utc": "2026-10-29T20:31:17.300Z",
+      "sha256": "77d1e50f160c42d9f5763a9127f7e0c139ef33f5f2f6c4986f6d25857db9f2b6",
+      "size_bytes": 4622040,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022031173_e20263022033547_c20263022034308.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:40:27.279Z",
+      "scan_end_utc": "2026-10-29T20:38:54.600Z",
+      "scan_start_utc": "2026-10-29T20:36:17.300Z",
+      "sha256": "881d30d280f5ce8a1fe98b9abecea474cedb024363ce0f44bee28fb074372e5d",
+      "size_bytes": 4636710,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022036173_e20263022038546_c20263022039276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:45:41.589Z",
+      "scan_end_utc": "2026-10-29T20:43:54.700Z",
+      "scan_start_utc": "2026-10-29T20:41:17.300Z",
+      "sha256": "46d4dedec870d3c75231f3e2f5f0d18a6a8d213243b4e06079af7045d3252275",
+      "size_bytes": 4647360,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022041173_e20263022043547_c20263022044272.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T20:49:53.771Z",
+      "scan_end_utc": "2026-10-29T20:48:54.700Z",
+      "scan_start_utc": "2026-10-29T20:46:17.300Z",
+      "sha256": "26079550e4cfd14396a1364d1d448666de8254846afdd46fcb9686df707d0a01",
+      "size_bytes": 4653726,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022046173_e20263022048547_c20263022049314.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:02:14.585Z",
+      "scan_end_utc": "2026-10-29T20:53:54.700Z",
+      "scan_start_utc": "2026-10-29T20:51:17.300Z",
+      "sha256": "70e09e7224b94a068161cd971866a8f2552eaf85b4b5e01d90394b1a27a0f774",
+      "size_bytes": 4656898,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022051173_e20263022053547_c20263022054279.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:02:14.977Z",
+      "scan_end_utc": "2026-10-29T20:58:54.600Z",
+      "scan_start_utc": "2026-10-29T20:56:17.300Z",
+      "sha256": "801e7989cbe51f25076a80a153f0031d66f9749ad52f3fd29276fe7b477432f3",
+      "size_bytes": 4660659,
+      "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022056173_e20263022058546_c20263022059297.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:05:24.246Z",
+      "scan_end_utc": "2026-10-29T21:03:54.700Z",
+      "scan_start_utc": "2026-10-29T21:01:17.300Z",
+      "sha256": "c31b3dbd2d9cb86be3066d6b46784a0a0f0529a2a2e5ec788c60c155bbfe7ebc",
+      "size_bytes": 4673524,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022101173_e20263022103547_c20263022104294.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:16:14.176Z",
+      "scan_end_utc": "2026-10-29T21:08:54.700Z",
+      "scan_start_utc": "2026-10-29T21:06:17.300Z",
+      "sha256": "99f213690c8394d927f76133a92816148ff63664e74f0259409714c12431a7fa",
+      "size_bytes": 4678663,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022106173_e20263022108547_c20263022109288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:16:14.486Z",
+      "scan_end_utc": "2026-10-29T21:13:54.700Z",
+      "scan_start_utc": "2026-10-29T21:11:17.300Z",
+      "sha256": "70e6071cb548744305b172fe5544479d2f3eb7e8038905c6e7be4719ea2d40c3",
+      "size_bytes": 4695257,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022111173_e20263022113547_c20263022114285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:20:26.633Z",
+      "scan_end_utc": "2026-10-29T21:18:54.600Z",
+      "scan_start_utc": "2026-10-29T21:16:17.300Z",
+      "sha256": "d1b66f3e4ecc8e2a7ea7f12e3e761dba3f2c07b9321def7c443201468731703c",
+      "size_bytes": 4724071,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022116173_e20263022118546_c20263022119299.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:25:42.142Z",
+      "scan_end_utc": "2026-10-29T21:23:54.600Z",
+      "scan_start_utc": "2026-10-29T21:21:17.300Z",
+      "sha256": "6e8d0051f742fc958322cf9d40d06f1528d7c2b8b871e7488063c66f69462520",
+      "size_bytes": 4737802,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022121173_e20263022123546_c20263022124276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:29:55.457Z",
+      "scan_end_utc": "2026-10-29T21:28:54.700Z",
+      "scan_start_utc": "2026-10-29T21:26:17.300Z",
+      "sha256": "472724f1bd67fe8dba8e3d590f5b4cd83a460e437b54481e81351017f5fcf39e",
+      "size_bytes": 4756675,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022126173_e20263022128547_c20263022129273.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:35:10.619Z",
+      "scan_end_utc": "2026-10-29T21:33:54.600Z",
+      "scan_start_utc": "2026-10-29T21:31:17.300Z",
+      "sha256": "4c5b3ee346847505df7676b3d96f87f26e3df86f403dd2f6a82b583908e01b97",
+      "size_bytes": 4771102,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022131173_e20263022133546_c20263022134316.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:40:26.938Z",
+      "scan_end_utc": "2026-10-29T21:38:54.700Z",
+      "scan_start_utc": "2026-10-29T21:36:17.300Z",
+      "sha256": "4e8c001bd6cde8fda396d1c84001f761c75a8d7755ab8881b6b40f03cfc899b5",
+      "size_bytes": 4771875,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022136173_e20263022138547_c20263022139300.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:45:44.303Z",
+      "scan_end_utc": "2026-10-29T21:43:54.700Z",
+      "scan_start_utc": "2026-10-29T21:41:17.300Z",
+      "sha256": "a2a52c2f729f6e0a0c0e9c131798fe9a35976441fed17c56579db1dd3138848a",
+      "size_bytes": 4787860,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022141173_e20263022143547_c20263022144275.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-29T21:49:56.638Z",
+      "scan_end_utc": "2026-10-29T21:48:54.700Z",
+      "scan_start_utc": "2026-10-29T21:46:17.300Z",
+      "sha256": "30897600aae4cf834713609f3b193e502673ee7eebd38cea3efbd561a4c657ff",
+      "size_bytes": 4798272,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022146173_e20263022148547_c20263022149310.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:35.131Z",
+      "scan_end_utc": "2026-10-29T21:53:54.700Z",
+      "scan_start_utc": "2026-10-29T21:51:17.300Z",
+      "sha256": "990c6dcb6c85e0f783c5e9846bdc688fe60013c3393e1ab380b135bcf9818478",
+      "size_bytes": 4805199,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022151173_e20263022153547_c20263022154278.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:35.504Z",
+      "scan_end_utc": "2026-10-29T21:58:54.600Z",
+      "scan_start_utc": "2026-10-29T21:56:17.300Z",
+      "sha256": "54ac494d51372caecbab9b59ee81b42cd00c295d07973764e48d2460e3fd1fa3",
+      "size_bytes": 4809431,
+      "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022156173_e20263022158546_c20263022159275.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:36.033Z",
+      "scan_end_utc": "2026-10-29T22:03:54.700Z",
+      "scan_start_utc": "2026-10-29T22:01:17.300Z",
+      "sha256": "41f10624206f46258ce537c249d6af6637a27766adb0b2e009db409924bdc8d3",
+      "size_bytes": 4817322,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022201173_e20263022203547_c20263022204303.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:36.504Z",
+      "scan_end_utc": "2026-10-29T22:08:54.700Z",
+      "scan_start_utc": "2026-10-29T22:06:17.300Z",
+      "sha256": "fc51625a50978445d7f3f970967cc37e2e2ab95b52ea397c3519009be32ce6da",
+      "size_bytes": 4813061,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022206173_e20263022208547_c20263022209284.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:36.927Z",
+      "scan_end_utc": "2026-10-29T22:13:54.700Z",
+      "scan_start_utc": "2026-10-29T22:11:17.300Z",
+      "sha256": "4d9f62c13faf4354f3e9afd98f9e18b3d244b33cc9a9ba13c19e12c3cfdc81cc",
+      "size_bytes": 4821656,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022211173_e20263022213547_c20263022214309.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:37.274Z",
+      "scan_end_utc": "2026-10-29T22:18:54.700Z",
+      "scan_start_utc": "2026-10-29T22:16:17.300Z",
+      "sha256": "d842521803fd4dd08642a0560989266a3442262f5265652d308e2adbf1f6302f",
+      "size_bytes": 4830344,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022216173_e20263022218547_c20263022219326.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:37.617Z",
+      "scan_end_utc": "2026-10-29T22:23:54.700Z",
+      "scan_start_utc": "2026-10-29T22:21:17.300Z",
+      "sha256": "29fc404f2da176782d388162071fe35519488371cc082e024b61ad5160e1411d",
+      "size_bytes": 4840919,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022221173_e20263022223547_c20263022224277.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:38.047Z",
+      "scan_end_utc": "2026-10-29T22:28:54.700Z",
+      "scan_start_utc": "2026-10-29T22:26:17.300Z",
+      "sha256": "1cf1e844be66fdb5d979a7662b793e0ff0e2816c861028181815c844bbd195d7",
+      "size_bytes": 4856631,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022226173_e20263022228547_c20263022229297.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:38.344Z",
+      "scan_end_utc": "2026-10-29T22:33:54.700Z",
+      "scan_start_utc": "2026-10-29T22:31:17.300Z",
+      "sha256": "9f64e03dde31518e6fd85c3e2a62288ccf5290f899a1556d583db2c003cb108b",
+      "size_bytes": 4881631,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022231173_e20263022233547_c20263022234287.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:38.726Z",
+      "scan_end_utc": "2026-10-29T22:38:54.700Z",
+      "scan_start_utc": "2026-10-29T22:36:17.300Z",
+      "sha256": "f2a4187bb15530c2a44b140d566f8557651d108ec5bbd13e4062601442768c2d",
+      "size_bytes": 4894870,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022236173_e20263022238547_c20263022239276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:39.076Z",
+      "scan_end_utc": "2026-10-29T22:43:54.700Z",
+      "scan_start_utc": "2026-10-29T22:41:17.300Z",
+      "sha256": "26bbae96e5fd1906257a9bce264a510788afd49c1bdf486eb33defc634bfd9a7",
+      "size_bytes": 4911273,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022241173_e20263022243547_c20263022244292.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:39.361Z",
+      "scan_end_utc": "2026-10-29T22:48:54.700Z",
+      "scan_start_utc": "2026-10-29T22:46:17.300Z",
+      "sha256": "f8405ecfbdc919fa01e955ce1fc3e09f31ec64b2a4b69674e51682fb4674e2ec",
+      "size_bytes": 4921851,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022246173_e20263022248547_c20263022249288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:39.665Z",
+      "scan_end_utc": "2026-10-29T22:53:54.700Z",
+      "scan_start_utc": "2026-10-29T22:51:17.300Z",
+      "sha256": "898d4dd16e6672e2e47c52a5aef7e1f55be68139febea1c23183e13b3137cb70",
+      "size_bytes": 4907472,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022251173_e20263022253547_c20263022254296.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:39.988Z",
+      "scan_end_utc": "2026-10-29T22:58:54.700Z",
+      "scan_start_utc": "2026-10-29T22:56:17.300Z",
+      "sha256": "12a92de4108ca7eae904bbc2796de2e875f964e26d2c34b3aa107e36a3241fa1",
+      "size_bytes": 4894063,
+      "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022256173_e20263022258547_c20263022259295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:40.231Z",
+      "scan_end_utc": "2026-10-29T23:03:54.700Z",
+      "scan_start_utc": "2026-10-29T23:01:17.300Z",
+      "sha256": "f29d4573f1e6bd94e18430824a7aa6f4be1d8e0df5487927ba486b11ee3c04b6",
+      "size_bytes": 4889692,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022301173_e20263022303547_c20263022304285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:40.589Z",
+      "scan_end_utc": "2026-10-29T23:08:54.700Z",
+      "scan_start_utc": "2026-10-29T23:06:17.300Z",
+      "sha256": "a7e3d95de558894b4ca2f1ab1e8be13972cc271f3efa5803c11fdc376a89e8c0",
+      "size_bytes": 4871056,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022306173_e20263022308547_c20263022309282.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:40.960Z",
+      "scan_end_utc": "2026-10-29T23:13:54.700Z",
+      "scan_start_utc": "2026-10-29T23:11:17.300Z",
+      "sha256": "5d1e4e2909e77346ffed71fab4e7130739fdb8d3c3ac892ee1052322d0685504",
+      "size_bytes": 4869417,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022311173_e20263022313547_c20263022314301.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:41.340Z",
+      "scan_end_utc": "2026-10-29T23:18:54.700Z",
+      "scan_start_utc": "2026-10-29T23:16:17.300Z",
+      "sha256": "db98ca1ebe31977e815d923da11d92be3776a4019a199afc77dcd21d824760cf",
+      "size_bytes": 4875589,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022316173_e20263022318547_c20263022319318.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:41.658Z",
+      "scan_end_utc": "2026-10-29T23:23:54.700Z",
+      "scan_start_utc": "2026-10-29T23:21:17.300Z",
+      "sha256": "34d7e051f065a67a08d14444876f7a3e7c2b99b10da3751e583346efe9a4d2d9",
+      "size_bytes": 4879031,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022321173_e20263022323547_c20263022324271.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:42.735Z",
+      "scan_end_utc": "2026-10-29T23:28:54.700Z",
+      "scan_start_utc": "2026-10-29T23:26:17.300Z",
+      "sha256": "f978b53e3b7c51b754b430c86d54056db71e2dfdf40a32df4a8023f64e226a41",
+      "size_bytes": 4886259,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022326173_e20263022328547_c20263022329293.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:44.470Z",
+      "scan_end_utc": "2026-10-29T23:33:54.700Z",
+      "scan_start_utc": "2026-10-29T23:31:17.300Z",
+      "sha256": "9d8551a4286546f84ecee7e3708bf10383e68e8dd67426180f2737ca383955d4",
+      "size_bytes": 4961447,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022331173_e20263022333547_c20263022334276.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:45.595Z",
+      "scan_end_utc": "2026-10-29T23:38:54.700Z",
+      "scan_start_utc": "2026-10-29T23:36:17.300Z",
+      "sha256": "87b4ef6d1f723a0ec19feb8e2af802fa66b9b18b34a7d6bbaf7ef1a953291661",
+      "size_bytes": 4993352,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022336173_e20263022338547_c20263022339267.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:46.820Z",
+      "scan_end_utc": "2026-10-29T23:43:54.600Z",
+      "scan_start_utc": "2026-10-29T23:41:17.300Z",
+      "sha256": "b295343c40342d8b329016d51328856577df84667cd1e685213bf44dc8be0470",
+      "size_bytes": 4984100,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022341173_e20263022343546_c20263022344287.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:47.999Z",
+      "scan_end_utc": "2026-10-29T23:48:54.700Z",
+      "scan_start_utc": "2026-10-29T23:46:17.300Z",
+      "sha256": "1215613181dc70421b753b881956050537231f296a029df85f13327f6df7367d",
+      "size_bytes": 4970915,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022346173_e20263022348547_c20263022349297.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:48.635Z",
+      "scan_end_utc": "2026-10-29T23:53:54.700Z",
+      "scan_start_utc": "2026-10-29T23:51:17.300Z",
+      "sha256": "d2ea9dff524a09b417a9cbd52164687be016312d71100889fbda7051f395cefb",
+      "size_bytes": 4955835,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022351173_e20263022353547_c20263022354264.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:49.296Z",
+      "scan_end_utc": "2026-10-29T23:58:54.700Z",
+      "scan_start_utc": "2026-10-29T23:56:17.300Z",
+      "sha256": "d141d098b66f3f621317944fedc3266c07be52b201b68822dc53c856c6e008ec",
+      "size_bytes": 4948000,
+      "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022356173_e20263022358547_c20263022359288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:49.804Z",
+      "scan_end_utc": "2026-10-30T00:03:54.700Z",
+      "scan_start_utc": "2026-10-30T00:01:17.300Z",
+      "sha256": "c269cb50b727d0e03523c75d477fde35b0a9ca9537eb2efafc62f1f1d8239b4b",
+      "size_bytes": 4942823,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030001173_e20263030003547_c20263030004280.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:50.411Z",
+      "scan_end_utc": "2026-10-30T00:08:54.700Z",
+      "scan_start_utc": "2026-10-30T00:06:17.300Z",
+      "sha256": "845869fb81500fd2c1bfa3676dd71d9ddc9b43715ab565c00b4b978fc8697dff",
+      "size_bytes": 4934818,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030006173_e20263030008547_c20263030009267.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:51.065Z",
+      "scan_end_utc": "2026-10-30T00:13:54.700Z",
+      "scan_start_utc": "2026-10-30T00:11:17.300Z",
+      "sha256": "013b949dd9caf1df89948064a432d20401c99906cf05f1e5ecb9d0c6448b0cb6",
+      "size_bytes": 4926385,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030011173_e20263030013547_c20263030014274.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:51.652Z",
+      "scan_end_utc": "2026-10-30T00:18:54.700Z",
+      "scan_start_utc": "2026-10-30T00:16:17.300Z",
+      "sha256": "7dce8c786927c7d05c92bf75a48209bb363c75f41eb7bb9bb0631f8e4da34f6d",
+      "size_bytes": 4918093,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030016173_e20263030018547_c20263030019316.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:52.279Z",
+      "scan_end_utc": "2026-10-30T00:23:54.700Z",
+      "scan_start_utc": "2026-10-30T00:21:17.300Z",
+      "sha256": "47b7850e67d29e052f6b312abe7635ecf87e94ca70446fd8824b29fa1c9af597",
+      "size_bytes": 4910096,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030021173_e20263030023547_c20263030024259.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:52.917Z",
+      "scan_end_utc": "2026-10-30T00:28:54.700Z",
+      "scan_start_utc": "2026-10-30T00:26:17.300Z",
+      "sha256": "d4ea78bbf3b5168a8e26ec77d930d03d5ea575b96be624c092e08e7309e89234",
+      "size_bytes": 4893590,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030026173_e20263030028547_c20263030029288.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:53.542Z",
+      "scan_end_utc": "2026-10-30T00:33:54.700Z",
+      "scan_start_utc": "2026-10-30T00:31:17.300Z",
+      "sha256": "6df77e76a73c50209662916b28bbfbd02f322151326a19032db6415a462f35ba",
+      "size_bytes": 4887798,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030031173_e20263030033547_c20263030034298.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:54.242Z",
+      "scan_end_utc": "2026-10-30T00:38:54.700Z",
+      "scan_start_utc": "2026-10-30T00:36:17.300Z",
+      "sha256": "aee0759143ba0fa39e3da9e7ab6ea66c000bf77c5b6173797cda6e386bee251a",
+      "size_bytes": 4877960,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030036173_e20263030038547_c20263030039284.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:54.908Z",
+      "scan_end_utc": "2026-10-30T00:43:54.700Z",
+      "scan_start_utc": "2026-10-30T00:41:17.300Z",
+      "sha256": "d2e5efc186c49467cb0864362117b46bed5ce94126728752ae26b1fe90fdce71",
+      "size_bytes": 4862038,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030041173_e20263030043547_c20263030044256.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:55.534Z",
+      "scan_end_utc": "2026-10-30T00:48:54.700Z",
+      "scan_start_utc": "2026-10-30T00:46:17.300Z",
+      "sha256": "c0a5a0af16151cb15f95803f0ef2c99381574328f700afbfa57dde0a10d65483",
+      "size_bytes": 4845014,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030046173_e20263030048547_c20263030049296.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:56.131Z",
+      "scan_end_utc": "2026-10-30T00:53:54.700Z",
+      "scan_start_utc": "2026-10-30T00:51:17.300Z",
+      "sha256": "84ca2efc2ec1e6ef478b7ea3d3e41e6e913502dac30df524085be9da019b31c4",
+      "size_bytes": 4829774,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030051173_e20263030053547_c20263030054258.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:56.674Z",
+      "scan_end_utc": "2026-10-30T00:58:54.700Z",
+      "scan_start_utc": "2026-10-30T00:56:17.300Z",
+      "sha256": "969077c78480356720353e85044b89b2398a0e541c904c3d4ed3d22ff9165d1e",
+      "size_bytes": 4816770,
+      "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030056173_e20263030058547_c20263030059291.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:57.218Z",
+      "scan_end_utc": "2026-10-30T01:03:54.700Z",
+      "scan_start_utc": "2026-10-30T01:01:17.300Z",
+      "sha256": "4303d3766f9a213bd1d66ad981a47ef5d63c3f28aef07840ee1090d5fcc45981",
+      "size_bytes": 4806770,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030101173_e20263030103547_c20263030104294.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:57.817Z",
+      "scan_end_utc": "2026-10-30T01:08:54.700Z",
+      "scan_start_utc": "2026-10-30T01:06:17.300Z",
+      "sha256": "6a020ac5e6dd7cc1388bfa6bda02c2fc5e82ff593f65e02915801b7bdd3d7fe0",
+      "size_bytes": 4806883,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030106173_e20263030108547_c20263030109292.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:58.412Z",
+      "scan_end_utc": "2026-10-30T01:13:54.700Z",
+      "scan_start_utc": "2026-10-30T01:11:17.300Z",
+      "sha256": "f9516d601c4107b42e9627e61d4e404191aafaf11374cf606a3b6236e9d177ed",
+      "size_bytes": 4800312,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030111173_e20263030113547_c20263030114275.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:59.051Z",
+      "scan_end_utc": "2026-10-30T01:18:54.700Z",
+      "scan_start_utc": "2026-10-30T01:16:17.300Z",
+      "sha256": "9eb2837f0442b901eef2654a63e2fad786e678ad70ccf0d7872a4b43fc02a37c",
+      "size_bytes": 4804143,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030116173_e20263030118547_c20263030119285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:59.522Z",
+      "scan_end_utc": "2026-10-30T01:23:54.700Z",
+      "scan_start_utc": "2026-10-30T01:21:17.300Z",
+      "sha256": "7563a4c6101501feca9ee9d16c59158bf5f2672269da396d2f00a77ff704ebae",
+      "size_bytes": 4803059,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030121173_e20263030123547_c20263030124263.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T01:59:59.986Z",
+      "scan_end_utc": "2026-10-30T01:28:54.700Z",
+      "scan_start_utc": "2026-10-30T01:26:17.300Z",
+      "sha256": "1f2caa48430e8336f1378d093cf7130255f531a959ac38fe9e81db2ce89849d7",
+      "size_bytes": 4796508,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030126173_e20263030128547_c20263030129290.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:00:00.479Z",
+      "scan_end_utc": "2026-10-30T01:33:54.700Z",
+      "scan_start_utc": "2026-10-30T01:31:17.300Z",
+      "sha256": "b9fd30b823411064e6aeba81e84657bc07e00286262f226d1873865142b80052",
+      "size_bytes": 4796348,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030131173_e20263030133547_c20263030134310.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:00:01.008Z",
+      "scan_end_utc": "2026-10-30T01:38:54.700Z",
+      "scan_start_utc": "2026-10-30T01:36:17.300Z",
+      "sha256": "8d5d56e0f979df05883a4ef673c71cb316e04535fcec4aaf584682a9439fb7b8",
+      "size_bytes": 4792925,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030136173_e20263030138547_c20263030139292.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:00:01.837Z",
+      "scan_end_utc": "2026-10-30T01:43:54.700Z",
+      "scan_start_utc": "2026-10-30T01:41:17.300Z",
+      "sha256": "9f8513cf3cf6ce347e568e7e7ce22e3b73cd7cfc1bfb21cbb54304b0157c07cc",
+      "size_bytes": 4789670,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030141173_e20263030143547_c20263030144284.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:00:02.395Z",
+      "scan_end_utc": "2026-10-30T01:48:54.700Z",
+      "scan_start_utc": "2026-10-30T01:46:17.300Z",
+      "sha256": "80068d62964d0f9a6e56fde48bd1a0b33a1d97ff1220eb3566685dd1fd3e6ff3",
+      "size_bytes": 4791781,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030146173_e20263030148547_c20263030149306.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:00:02.879Z",
+      "scan_end_utc": "2026-10-30T01:53:54.700Z",
+      "scan_start_utc": "2026-10-30T01:51:17.300Z",
+      "sha256": "62a78ec01561ac4bdf97d81c414e31cf2697ec26b2179d28b34af931726bc771",
+      "size_bytes": 4790506,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030151173_e20263030153547_c20263030154258.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:00:03.404Z",
+      "scan_end_utc": "2026-10-30T01:58:54.700Z",
+      "scan_start_utc": "2026-10-30T01:56:17.300Z",
+      "sha256": "3c106ef3ad649b7f4f74ee8bf859589adfcd5dcb554511153a21bf371ce3a299",
+      "size_bytes": 4793034,
+      "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030156173_e20263030158547_c20263030159264.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:05:13.167Z",
+      "scan_end_utc": "2026-10-30T02:03:54.700Z",
+      "scan_start_utc": "2026-10-30T02:01:17.300Z",
+      "sha256": "866510dc9593a177937cf4c4525669cd4b114b10042353b80b083551b5b8433a",
+      "size_bytes": 4790802,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030201173_e20263030203547_c20263030204279.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:10:21.827Z",
+      "scan_end_utc": "2026-10-30T02:08:54.700Z",
+      "scan_start_utc": "2026-10-30T02:06:17.300Z",
+      "sha256": "183b0111a0cfa100ae1e43cc06623e387ab8bfb4f3a789ed3167bdcb15214a88",
+      "size_bytes": 4788996,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030206173_e20263030208547_c20263030209295.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:15:32.294Z",
+      "scan_end_utc": "2026-10-30T02:13:54.700Z",
+      "scan_start_utc": "2026-10-30T02:11:17.300Z",
+      "sha256": "23be983bd96f494530aab3368a67cb93f2a386a0074fe840fbc0f3f3ea3c4ad2",
+      "size_bytes": 4788477,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030211173_e20263030213547_c20263030214287.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:20:39.597Z",
+      "scan_end_utc": "2026-10-30T02:18:54.700Z",
+      "scan_start_utc": "2026-10-30T02:16:17.300Z",
+      "sha256": "0396e445927a0f0559c2daac3bbad3362ef5a7016db04f55902a4858bce0f162",
+      "size_bytes": 4791886,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030216173_e20263030218547_c20263030219318.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:24:45.828Z",
+      "scan_end_utc": "2026-10-30T02:23:54.700Z",
+      "scan_start_utc": "2026-10-30T02:21:17.300Z",
+      "sha256": "600c79cfa313d172cca08e09f413495da3b61544952ddd05d94fd7a4bd9c20a8",
+      "size_bytes": 4792886,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030221173_e20263030223547_c20263030224263.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:29:53.009Z",
+      "scan_end_utc": "2026-10-30T02:28:54.700Z",
+      "scan_start_utc": "2026-10-30T02:26:17.300Z",
+      "sha256": "f7a362b81a23f82215d648f20a4b002c6e5301228eeae50cdb4930508eca64df",
+      "size_bytes": 4793849,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030226173_e20263030228547_c20263030229285.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:35:01.105Z",
+      "scan_end_utc": "2026-10-30T02:33:54.700Z",
+      "scan_start_utc": "2026-10-30T02:31:17.300Z",
+      "sha256": "322624667c7d5c444c9ed9ce568943c43de6954cad86286432b808b12ed93f31",
+      "size_bytes": 4797725,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030231173_e20263030233547_c20263030234267.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:40:11.854Z",
+      "scan_end_utc": "2026-10-30T02:38:54.700Z",
+      "scan_start_utc": "2026-10-30T02:36:17.300Z",
+      "sha256": "d2fe62e8ac8f840404936092e3f42cf3915e03b7add09db62aed5732556dde31",
+      "size_bytes": 4802735,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030236173_e20263030238547_c20263030239289.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:45:19.734Z",
+      "scan_end_utc": "2026-10-30T02:43:54.700Z",
+      "scan_start_utc": "2026-10-30T02:41:17.300Z",
+      "sha256": "201f98ccfc3541cb69357d102b8ff0aeac9517a71df0e72402f24e01073d4e29",
+      "size_bytes": 4805877,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030241173_e20263030243547_c20263030244257.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:50:27.601Z",
+      "scan_end_utc": "2026-10-30T02:48:54.700Z",
+      "scan_start_utc": "2026-10-30T02:46:17.300Z",
+      "sha256": "3cf616ed712da2908216ae77d7a633c2900f66bd2c0b8987c22ea037e80226ff",
+      "size_bytes": 4810066,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030246173_e20263030248547_c20263030249272.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:55:37.322Z",
+      "scan_end_utc": "2026-10-30T02:53:54.700Z",
+      "scan_start_utc": "2026-10-30T02:51:17.300Z",
+      "sha256": "df031c1203bb167a96dd46987156947a4d1c7ff22bc0b97acfeba80ccad83de0",
+      "size_bytes": 4810311,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030251173_e20263030253547_c20263030254262.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T02:59:44.280Z",
+      "scan_end_utc": "2026-10-30T02:58:54.700Z",
+      "scan_start_utc": "2026-10-30T02:56:17.300Z",
+      "sha256": "702fa5fcf9ab15438938e3bcb339eb64f2d145712e36867dac92e9f90e18db7f",
+      "size_bytes": 4813988,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030256173_e20263030258547_c20263030259289.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:04:52.836Z",
+      "scan_end_utc": "2026-10-30T03:03:54.700Z",
+      "scan_start_utc": "2026-10-30T03:01:17.300Z",
+      "sha256": "e51f45bbe3a8c959c767be402b6c6a41a6032776566e44821968fa308e4e2ba5",
+      "size_bytes": 4815317,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G19_s20263030301173_e20263030303547_c20263030304278.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:10:03.008Z",
+      "scan_end_utc": "2026-10-30T03:08:54.700Z",
+      "scan_start_utc": "2026-10-30T03:06:17.300Z",
+      "sha256": "93c70ffc1ab382ed137e628096f5b67435421d0a78719439359d1aac612d1939",
+      "size_bytes": 4820175,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G19_s20263030306173_e20263030308547_c20263030309295.nc"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "accepted_bytes": 1140787713,
+    "accepted_objects": 237,
+    "all_size_and_sha256_checks_passed": true,
+    "materialized_objects": 237,
+    "post_capture_scan_receipt_lags": [
+      {
+        "seconds_after_scan_end": 74.503,
+        "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020426172_e20263020428546_c20263020429281.nc"
+      },
+      {
+        "seconds_after_scan_end": 78.724,
+        "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020431172_e20263020433546_c20263020434295.nc"
+      },
+      {
+        "seconds_after_scan_end": 82.97,
+        "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020436172_e20263020438546_c20263020439266.nc"
+      },
+      {
+        "seconds_after_scan_end": 87.554,
+        "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020441172_e20263020443546_c20263020444285.nc"
+      },
+      {
+        "seconds_after_scan_end": 91.487,
+        "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020446172_e20263020448546_c20263020449276.nc"
+      },
+      {
+        "seconds_after_scan_end": 96.051,
+        "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020451172_e20263020453546_c20263020454261.nc"
+      },
+      {
+        "seconds_after_scan_end": 100.374,
+        "source_key": "ABI-L2-ACMC/2026/302/04/OR_ABI-L2-ACMC-M6_G19_s20263020456172_e20263020458546_c20263020459292.nc"
+      },
+      {
+        "seconds_after_scan_end": 106.33,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020501172_e20263020503546_c20263020504312.nc"
+      },
+      {
+        "seconds_after_scan_end": 49.775,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020506172_e20263020508546_c20263020509271.nc"
+      },
+      {
+        "seconds_after_scan_end": 54.706,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020511172_e20263020513546_c20263020514300.nc"
+      },
+      {
+        "seconds_after_scan_end": 59.138,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020516172_e20263020518546_c20263020519308.nc"
+      },
+      {
+        "seconds_after_scan_end": 64.141,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020521172_e20263020523546_c20263020524294.nc"
+      },
+      {
+        "seconds_after_scan_end": 69.775,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020526172_e20263020528546_c20263020529267.nc"
+      },
+      {
+        "seconds_after_scan_end": 74.151,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020531172_e20263020533546_c20263020534312.nc"
+      },
+      {
+        "seconds_after_scan_end": 78.633,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020536172_e20263020538546_c20263020539289.nc"
+      },
+      {
+        "seconds_after_scan_end": 83.213,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020541172_e20263020543546_c20263020544256.nc"
+      },
+      {
+        "seconds_after_scan_end": 87.624,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020546172_e20263020548546_c20263020549299.nc"
+      },
+      {
+        "seconds_after_scan_end": 92.319,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020551172_e20263020553546_c20263020554283.nc"
+      },
+      {
+        "seconds_after_scan_end": 97.193,
+        "source_key": "ABI-L2-ACMC/2026/302/05/OR_ABI-L2-ACMC-M6_G19_s20263020556172_e20263020558546_c20263020559285.nc"
+      },
+      {
+        "seconds_after_scan_end": 102.701,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020601172_e20263020603546_c20263020604302.nc"
+      },
+      {
+        "seconds_after_scan_end": 47.222,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020606172_e20263020608546_c20263020609286.nc"
+      },
+      {
+        "seconds_after_scan_end": 53.47,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020611172_e20263020613546_c20263020614295.nc"
+      },
+      {
+        "seconds_after_scan_end": 121.825,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020616173_e20263020618546_c20263020619307.nc"
+      },
+      {
+        "seconds_after_scan_end": 67.605,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020621173_e20263020623546_c20263020624267.nc"
+      },
+      {
+        "seconds_after_scan_end": 74.138,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020626172_e20263020628546_c20263020629256.nc"
+      },
+      {
+        "seconds_after_scan_end": 81.501,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020631172_e20263020633546_c20263020634309.nc"
+      },
+      {
+        "seconds_after_scan_end": 88.347,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020636172_e20263020638546_c20263020639262.nc"
+      },
+      {
+        "seconds_after_scan_end": 96.348,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020641173_e20263020643546_c20263020644281.nc"
+      },
+      {
+        "seconds_after_scan_end": 19168.002,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020646173_e20263020648546_c20263020649270.nc"
+      },
+      {
+        "seconds_after_scan_end": 18868.412,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020651173_e20263020653546_c20263020654283.nc"
+      },
+      {
+        "seconds_after_scan_end": 18568.762,
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020656173_e20263020658546_c20263020659286.nc"
+      },
+      {
+        "seconds_after_scan_end": 12528.746,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021101173_e20263021103546_c20263021104299.nc"
+      },
+      {
+        "seconds_after_scan_end": 12229.048,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021106173_e20263021108546_c20263021109294.nc"
+      },
+      {
+        "seconds_after_scan_end": 11929.362,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021111173_e20263021113546_c20263021114273.nc"
+      },
+      {
+        "seconds_after_scan_end": 11629.733,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021116173_e20263021118546_c20263021119318.nc"
+      },
+      {
+        "seconds_after_scan_end": 11330.025,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021121173_e20263021123546_c20263021124265.nc"
+      },
+      {
+        "seconds_after_scan_end": 11030.365,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021126173_e20263021128546_c20263021129285.nc"
+      },
+      {
+        "seconds_after_scan_end": 10731.466,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021131173_e20263021133546_c20263021134278.nc"
+      },
+      {
+        "seconds_after_scan_end": 10431.749,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021136173_e20263021138546_c20263021139266.nc"
+      },
+      {
+        "seconds_after_scan_end": 10132.126,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021141173_e20263021143546_c20263021144286.nc"
+      },
+      {
+        "seconds_after_scan_end": 9832.458,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021146173_e20263021148546_c20263021149283.nc"
+      },
+      {
+        "seconds_after_scan_end": 9532.766,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021151173_e20263021153546_c20263021154288.nc"
+      },
+      {
+        "seconds_after_scan_end": 9233.187,
+        "source_key": "ABI-L2-ACMC/2026/302/11/OR_ABI-L2-ACMC-M6_G19_s20263021156173_e20263021158546_c20263021159254.nc"
+      },
+      {
+        "seconds_after_scan_end": 8933.457,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021201173_e20263021203546_c20263021204294.nc"
+      },
+      {
+        "seconds_after_scan_end": 8633.879,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021206173_e20263021208546_c20263021209296.nc"
+      },
+      {
+        "seconds_after_scan_end": 8334.192,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021211173_e20263021213546_c20263021214310.nc"
+      },
+      {
+        "seconds_after_scan_end": 8034.431,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021216173_e20263021218547_c20263021219321.nc"
+      },
+      {
+        "seconds_after_scan_end": 7734.803,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021221173_e20263021223546_c20263021224271.nc"
+      },
+      {
+        "seconds_after_scan_end": 7435.081,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021226173_e20263021228546_c20263021229287.nc"
+      },
+      {
+        "seconds_after_scan_end": 7135.312,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021231173_e20263021233547_c20263021234316.nc"
+      },
+      {
+        "seconds_after_scan_end": 6835.762,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021236173_e20263021238546_c20263021239295.nc"
+      },
+      {
+        "seconds_after_scan_end": 6536.144,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021241173_e20263021243546_c20263021244294.nc"
+      },
+      {
+        "seconds_after_scan_end": 6236.572,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021246173_e20263021248546_c20263021249291.nc"
+      },
+      {
+        "seconds_after_scan_end": 5936.986,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021251173_e20263021253546_c20263021254277.nc"
+      },
+      {
+        "seconds_after_scan_end": 5637.262,
+        "source_key": "ABI-L2-ACMC/2026/302/12/OR_ABI-L2-ACMC-M6_G19_s20263021256173_e20263021258546_c20263021259304.nc"
+      },
+      {
+        "seconds_after_scan_end": 5337.47,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021301173_e20263021303546_c20263021304305.nc"
+      },
+      {
+        "seconds_after_scan_end": 5037.8,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021306173_e20263021308546_c20263021309301.nc"
+      },
+      {
+        "seconds_after_scan_end": 4738.045,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021311173_e20263021313546_c20263021314302.nc"
+      },
+      {
+        "seconds_after_scan_end": 4438.353,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021316173_e20263021318546_c20263021319288.nc"
+      },
+      {
+        "seconds_after_scan_end": 4138.649,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021321173_e20263021323546_c20263021324276.nc"
+      },
+      {
+        "seconds_after_scan_end": 3838.892,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021326173_e20263021328546_c20263021329266.nc"
+      },
+      {
+        "seconds_after_scan_end": 3539.154,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021331173_e20263021333546_c20263021334287.nc"
+      },
+      {
+        "seconds_after_scan_end": 3239.418,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021336173_e20263021338546_c20263021339295.nc"
+      },
+      {
+        "seconds_after_scan_end": 2939.705,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021341173_e20263021343546_c20263021344299.nc"
+      },
+      {
+        "seconds_after_scan_end": 2639.922,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021346173_e20263021348546_c20263021349306.nc"
+      },
+      {
+        "seconds_after_scan_end": 2340.172,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021351173_e20263021353546_c20263021354302.nc"
+      },
+      {
+        "seconds_after_scan_end": 2040.397,
+        "source_key": "ABI-L2-ACMC/2026/302/13/OR_ABI-L2-ACMC-M6_G19_s20263021356173_e20263021358546_c20263021359268.nc"
+      },
+      {
+        "seconds_after_scan_end": 1740.64,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021401173_e20263021403546_c20263021404289.nc"
+      },
+      {
+        "seconds_after_scan_end": 1440.872,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021406173_e20263021408546_c20263021409277.nc"
+      },
+      {
+        "seconds_after_scan_end": 1141.092,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021411173_e20263021413546_c20263021414313.nc"
+      },
+      {
+        "seconds_after_scan_end": 841.353,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021416173_e20263021418546_c20263021419322.nc"
+      },
+      {
+        "seconds_after_scan_end": 541.473,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021421173_e20263021423547_c20263021424310.nc"
+      },
+      {
+        "seconds_after_scan_end": 241.85,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021426173_e20263021428546_c20263021429301.nc"
+      },
+      {
+        "seconds_after_scan_end": 66.169,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021431173_e20263021433546_c20263021434314.nc"
+      },
+      {
+        "seconds_after_scan_end": 76.259,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021436173_e20263021438546_c20263021439273.nc"
+      },
+      {
+        "seconds_after_scan_end": 7502.088,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021441173_e20263021443547_c20263021444314.nc"
+      },
+      {
+        "seconds_after_scan_end": 7202.488,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021446173_e20263021448546_c20263021449291.nc"
+      },
+      {
+        "seconds_after_scan_end": 6902.743,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021451173_e20263021453546_c20263021454301.nc"
+      },
+      {
+        "seconds_after_scan_end": 6602.991,
+        "source_key": "ABI-L2-ACMC/2026/302/14/OR_ABI-L2-ACMC-M6_G19_s20263021456173_e20263021458546_c20263021459270.nc"
+      },
+      {
+        "seconds_after_scan_end": 6303.069,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021501173_e20263021503547_c20263021504285.nc"
+      },
+      {
+        "seconds_after_scan_end": 6003.291,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021506173_e20263021508547_c20263021509300.nc"
+      },
+      {
+        "seconds_after_scan_end": 5703.577,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021511173_e20263021513546_c20263021514304.nc"
+      },
+      {
+        "seconds_after_scan_end": 5403.76,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021516173_e20263021518546_c20263021519297.nc"
+      },
+      {
+        "seconds_after_scan_end": 5103.933,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021521173_e20263021523546_c20263021524282.nc"
+      },
+      {
+        "seconds_after_scan_end": 4804.187,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021526173_e20263021528546_c20263021529261.nc"
+      },
+      {
+        "seconds_after_scan_end": 4504.331,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021531173_e20263021533547_c20263021534316.nc"
+      },
+      {
+        "seconds_after_scan_end": 4204.684,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021536173_e20263021538546_c20263021539273.nc"
+      },
+      {
+        "seconds_after_scan_end": 3904.905,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021541173_e20263021543546_c20263021544269.nc"
+      },
+      {
+        "seconds_after_scan_end": 3605.091,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021546173_e20263021548546_c20263021549288.nc"
+      },
+      {
+        "seconds_after_scan_end": 3305.203,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021551173_e20263021553547_c20263021554280.nc"
+      },
+      {
+        "seconds_after_scan_end": 3005.517,
+        "source_key": "ABI-L2-ACMC/2026/302/15/OR_ABI-L2-ACMC-M6_G19_s20263021556173_e20263021558546_c20263021559264.nc"
+      },
+      {
+        "seconds_after_scan_end": 2705.601,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021601173_e20263021603547_c20263021604313.nc"
+      },
+      {
+        "seconds_after_scan_end": 2405.887,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021606173_e20263021608546_c20263021609276.nc"
+      },
+      {
+        "seconds_after_scan_end": 2106.094,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021611173_e20263021613546_c20263021614315.nc"
+      },
+      {
+        "seconds_after_scan_end": 1806.275,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021616173_e20263021618546_c20263021619316.nc"
+      },
+      {
+        "seconds_after_scan_end": 1506.365,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021621173_e20263021623547_c20263021624277.nc"
+      },
+      {
+        "seconds_after_scan_end": 1206.545,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021626173_e20263021628547_c20263021629298.nc"
+      },
+      {
+        "seconds_after_scan_end": 906.744,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021631173_e20263021633547_c20263021634283.nc"
+      },
+      {
+        "seconds_after_scan_end": 606.927,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021636173_e20263021638547_c20263021639299.nc"
+      },
+      {
+        "seconds_after_scan_end": 307.241,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021641173_e20263021643546_c20263021644292.nc"
+      },
+      {
+        "seconds_after_scan_end": 69.885,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021646173_e20263021648546_c20263021649283.nc"
+      },
+      {
+        "seconds_after_scan_end": 78.735,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021651173_e20263021653547_c20263021654278.nc"
+      },
+      {
+        "seconds_after_scan_end": 89.094,
+        "source_key": "ABI-L2-ACMC/2026/302/16/OR_ABI-L2-ACMC-M6_G19_s20263021656173_e20263021658546_c20263021659267.nc"
+      },
+      {
+        "seconds_after_scan_end": 99.623,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021701173_e20263021703547_c20263021704285.nc"
+      },
+      {
+        "seconds_after_scan_end": 47.8,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021706173_e20263021708547_c20263021709310.nc"
+      },
+      {
+        "seconds_after_scan_end": 652.242,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021711173_e20263021713547_c20263021714288.nc"
+      },
+      {
+        "seconds_after_scan_end": 352.549,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021716173_e20263021718546_c20263021719326.nc"
+      },
+      {
+        "seconds_after_scan_end": 52.704,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021721173_e20263021723547_c20263021724284.nc"
+      },
+      {
+        "seconds_after_scan_end": 62.941,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021726173_e20263021728547_c20263021729297.nc"
+      },
+      {
+        "seconds_after_scan_end": 5636.839,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021731173_e20263021733547_c20263021734330.nc"
+      },
+      {
+        "seconds_after_scan_end": 5337.263,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021736173_e20263021738546_c20263021739273.nc"
+      },
+      {
+        "seconds_after_scan_end": 5037.578,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021741173_e20263021743546_c20263021744291.nc"
+      },
+      {
+        "seconds_after_scan_end": 4737.907,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021746173_e20263021748546_c20263021749307.nc"
+      },
+      {
+        "seconds_after_scan_end": 4438.15,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021751173_e20263021753546_c20263021754298.nc"
+      },
+      {
+        "seconds_after_scan_end": 4138.4,
+        "source_key": "ABI-L2-ACMC/2026/302/17/OR_ABI-L2-ACMC-M6_G19_s20263021756173_e20263021758547_c20263021759270.nc"
+      },
+      {
+        "seconds_after_scan_end": 3838.962,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021801173_e20263021803547_c20263021804286.nc"
+      },
+      {
+        "seconds_after_scan_end": 3539.208,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021806173_e20263021808547_c20263021809303.nc"
+      },
+      {
+        "seconds_after_scan_end": 3239.455,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021811173_e20263021813547_c20263021814282.nc"
+      },
+      {
+        "seconds_after_scan_end": 2939.908,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021816173_e20263021818546_c20263021819345.nc"
+      },
+      {
+        "seconds_after_scan_end": 2640.406,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021821173_e20263021823546_c20263021824302.nc"
+      },
+      {
+        "seconds_after_scan_end": 2340.553,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021826173_e20263021828547_c20263021829295.nc"
+      },
+      {
+        "seconds_after_scan_end": 2040.908,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021831173_e20263021833546_c20263021834295.nc"
+      },
+      {
+        "seconds_after_scan_end": 1741.087,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021836173_e20263021838547_c20263021839299.nc"
+      },
+      {
+        "seconds_after_scan_end": 1441.301,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021841173_e20263021843547_c20263021844271.nc"
+      },
+      {
+        "seconds_after_scan_end": 1141.521,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021846173_e20263021848547_c20263021849318.nc"
+      },
+      {
+        "seconds_after_scan_end": 841.761,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021851173_e20263021853547_c20263021854276.nc"
+      },
+      {
+        "seconds_after_scan_end": 542.303,
+        "source_key": "ABI-L2-ACMC/2026/302/18/OR_ABI-L2-ACMC-M6_G19_s20263021856173_e20263021858546_c20263021859291.nc"
+      },
+      {
+        "seconds_after_scan_end": 242.571,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021901173_e20263021903546_c20263021904279.nc"
+      },
+      {
+        "seconds_after_scan_end": 66.497,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021906173_e20263021908546_c20263021909276.nc"
+      },
+      {
+        "seconds_after_scan_end": 77.957,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021911173_e20263021913547_c20263021914276.nc"
+      },
+      {
+        "seconds_after_scan_end": 89.296,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021916173_e20263021918547_c20263021919312.nc"
+      },
+      {
+        "seconds_after_scan_end": 101.085,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021921173_e20263021923547_c20263021924302.nc"
+      },
+      {
+        "seconds_after_scan_end": 50.551,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021926173_e20263021928549_c20263021929299.nc"
+      },
+      {
+        "seconds_after_scan_end": 63.12,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021931173_e20263021933547_c20263021934321.nc"
+      },
+      {
+        "seconds_after_scan_end": 74.231,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021936173_e20263021938546_c20263021939269.nc"
+      },
+      {
+        "seconds_after_scan_end": 86.084,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021941173_e20263021943547_c20263021944286.nc"
+      },
+      {
+        "seconds_after_scan_end": 98.257,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021946173_e20263021948547_c20263021949309.nc"
+      },
+      {
+        "seconds_after_scan_end": 48.356,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021951173_e20263021953547_c20263021954297.nc"
+      },
+      {
+        "seconds_after_scan_end": 59.636,
+        "source_key": "ABI-L2-ACMC/2026/302/19/OR_ABI-L2-ACMC-M6_G19_s20263021956173_e20263021958546_c20263021959295.nc"
+      },
+      {
+        "seconds_after_scan_end": 70.994,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022001173_e20263022003547_c20263022004314.nc"
+      },
+      {
+        "seconds_after_scan_end": 84.214,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022006173_e20263022008547_c20263022009279.nc"
+      },
+      {
+        "seconds_after_scan_end": 95.479,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022011173_e20263022013547_c20263022014286.nc"
+      },
+      {
+        "seconds_after_scan_end": 108.686,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022016173_e20263022018547_c20263022019329.nc"
+      },
+      {
+        "seconds_after_scan_end": 57.943,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022021173_e20263022023547_c20263022024305.nc"
+      },
+      {
+        "seconds_after_scan_end": 70.164,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022026173_e20263022028546_c20263022029297.nc"
+      },
+      {
+        "seconds_after_scan_end": 80.913,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022031173_e20263022033547_c20263022034308.nc"
+      },
+      {
+        "seconds_after_scan_end": 92.679,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022036173_e20263022038546_c20263022039276.nc"
+      },
+      {
+        "seconds_after_scan_end": 106.889,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022041173_e20263022043547_c20263022044272.nc"
+      },
+      {
+        "seconds_after_scan_end": 59.071,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022046173_e20263022048547_c20263022049314.nc"
+      },
+      {
+        "seconds_after_scan_end": 499.885,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022051173_e20263022053547_c20263022054279.nc"
+      },
+      {
+        "seconds_after_scan_end": 200.377,
+        "source_key": "ABI-L2-ACMC/2026/302/20/OR_ABI-L2-ACMC-M6_G19_s20263022056173_e20263022058546_c20263022059297.nc"
+      },
+      {
+        "seconds_after_scan_end": 89.546,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022101173_e20263022103547_c20263022104294.nc"
+      },
+      {
+        "seconds_after_scan_end": 439.476,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022106173_e20263022108547_c20263022109288.nc"
+      },
+      {
+        "seconds_after_scan_end": 139.786,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022111173_e20263022113547_c20263022114285.nc"
+      },
+      {
+        "seconds_after_scan_end": 92.033,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022116173_e20263022118546_c20263022119299.nc"
+      },
+      {
+        "seconds_after_scan_end": 107.542,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022121173_e20263022123546_c20263022124276.nc"
+      },
+      {
+        "seconds_after_scan_end": 60.757,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022126173_e20263022128547_c20263022129273.nc"
+      },
+      {
+        "seconds_after_scan_end": 76.019,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022131173_e20263022133546_c20263022134316.nc"
+      },
+      {
+        "seconds_after_scan_end": 92.238,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022136173_e20263022138547_c20263022139300.nc"
+      },
+      {
+        "seconds_after_scan_end": 109.603,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022141173_e20263022143547_c20263022144275.nc"
+      },
+      {
+        "seconds_after_scan_end": 61.938,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022146173_e20263022148547_c20263022149310.nc"
+      },
+      {
+        "seconds_after_scan_end": 14740.431,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022151173_e20263022153547_c20263022154278.nc"
+      },
+      {
+        "seconds_after_scan_end": 14440.904,
+        "source_key": "ABI-L2-ACMC/2026/302/21/OR_ABI-L2-ACMC-M6_G19_s20263022156173_e20263022158546_c20263022159275.nc"
+      },
+      {
+        "seconds_after_scan_end": 14141.333,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022201173_e20263022203547_c20263022204303.nc"
+      },
+      {
+        "seconds_after_scan_end": 13841.804,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022206173_e20263022208547_c20263022209284.nc"
+      },
+      {
+        "seconds_after_scan_end": 13542.227,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022211173_e20263022213547_c20263022214309.nc"
+      },
+      {
+        "seconds_after_scan_end": 13242.574,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022216173_e20263022218547_c20263022219326.nc"
+      },
+      {
+        "seconds_after_scan_end": 12942.917,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022221173_e20263022223547_c20263022224277.nc"
+      },
+      {
+        "seconds_after_scan_end": 12643.347,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022226173_e20263022228547_c20263022229297.nc"
+      },
+      {
+        "seconds_after_scan_end": 12343.644,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022231173_e20263022233547_c20263022234287.nc"
+      },
+      {
+        "seconds_after_scan_end": 12044.026,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022236173_e20263022238547_c20263022239276.nc"
+      },
+      {
+        "seconds_after_scan_end": 11744.376,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022241173_e20263022243547_c20263022244292.nc"
+      },
+      {
+        "seconds_after_scan_end": 11444.661,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022246173_e20263022248547_c20263022249288.nc"
+      },
+      {
+        "seconds_after_scan_end": 11144.965,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022251173_e20263022253547_c20263022254296.nc"
+      },
+      {
+        "seconds_after_scan_end": 10845.288,
+        "source_key": "ABI-L2-ACMC/2026/302/22/OR_ABI-L2-ACMC-M6_G19_s20263022256173_e20263022258547_c20263022259295.nc"
+      },
+      {
+        "seconds_after_scan_end": 10545.531,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022301173_e20263022303547_c20263022304285.nc"
+      },
+      {
+        "seconds_after_scan_end": 10245.889,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022306173_e20263022308547_c20263022309282.nc"
+      },
+      {
+        "seconds_after_scan_end": 9946.26,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022311173_e20263022313547_c20263022314301.nc"
+      },
+      {
+        "seconds_after_scan_end": 9646.64,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022316173_e20263022318547_c20263022319318.nc"
+      },
+      {
+        "seconds_after_scan_end": 9346.958,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022321173_e20263022323547_c20263022324271.nc"
+      },
+      {
+        "seconds_after_scan_end": 9048.035,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022326173_e20263022328547_c20263022329293.nc"
+      },
+      {
+        "seconds_after_scan_end": 8749.77,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022331173_e20263022333547_c20263022334276.nc"
+      },
+      {
+        "seconds_after_scan_end": 8450.895,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022336173_e20263022338547_c20263022339267.nc"
+      },
+      {
+        "seconds_after_scan_end": 8152.22,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022341173_e20263022343546_c20263022344287.nc"
+      },
+      {
+        "seconds_after_scan_end": 7853.299,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022346173_e20263022348547_c20263022349297.nc"
+      },
+      {
+        "seconds_after_scan_end": 7553.935,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022351173_e20263022353547_c20263022354264.nc"
+      },
+      {
+        "seconds_after_scan_end": 7254.596,
+        "source_key": "ABI-L2-ACMC/2026/302/23/OR_ABI-L2-ACMC-M6_G19_s20263022356173_e20263022358547_c20263022359288.nc"
+      },
+      {
+        "seconds_after_scan_end": 6955.104,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030001173_e20263030003547_c20263030004280.nc"
+      },
+      {
+        "seconds_after_scan_end": 6655.711,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030006173_e20263030008547_c20263030009267.nc"
+      },
+      {
+        "seconds_after_scan_end": 6356.365,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030011173_e20263030013547_c20263030014274.nc"
+      },
+      {
+        "seconds_after_scan_end": 6056.952,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030016173_e20263030018547_c20263030019316.nc"
+      },
+      {
+        "seconds_after_scan_end": 5757.579,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030021173_e20263030023547_c20263030024259.nc"
+      },
+      {
+        "seconds_after_scan_end": 5458.217,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030026173_e20263030028547_c20263030029288.nc"
+      },
+      {
+        "seconds_after_scan_end": 5158.842,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030031173_e20263030033547_c20263030034298.nc"
+      },
+      {
+        "seconds_after_scan_end": 4859.542,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030036173_e20263030038547_c20263030039284.nc"
+      },
+      {
+        "seconds_after_scan_end": 4560.208,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030041173_e20263030043547_c20263030044256.nc"
+      },
+      {
+        "seconds_after_scan_end": 4260.834,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030046173_e20263030048547_c20263030049296.nc"
+      },
+      {
+        "seconds_after_scan_end": 3961.431,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030051173_e20263030053547_c20263030054258.nc"
+      },
+      {
+        "seconds_after_scan_end": 3661.974,
+        "source_key": "ABI-L2-ACMC/2026/303/00/OR_ABI-L2-ACMC-M6_G19_s20263030056173_e20263030058547_c20263030059291.nc"
+      },
+      {
+        "seconds_after_scan_end": 3362.518,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030101173_e20263030103547_c20263030104294.nc"
+      },
+      {
+        "seconds_after_scan_end": 3063.117,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030106173_e20263030108547_c20263030109292.nc"
+      },
+      {
+        "seconds_after_scan_end": 2763.712,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030111173_e20263030113547_c20263030114275.nc"
+      },
+      {
+        "seconds_after_scan_end": 2464.351,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030116173_e20263030118547_c20263030119285.nc"
+      },
+      {
+        "seconds_after_scan_end": 2164.822,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030121173_e20263030123547_c20263030124263.nc"
+      },
+      {
+        "seconds_after_scan_end": 1865.286,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030126173_e20263030128547_c20263030129290.nc"
+      },
+      {
+        "seconds_after_scan_end": 1565.779,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030131173_e20263030133547_c20263030134310.nc"
+      },
+      {
+        "seconds_after_scan_end": 1266.308,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030136173_e20263030138547_c20263030139292.nc"
+      },
+      {
+        "seconds_after_scan_end": 967.137,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030141173_e20263030143547_c20263030144284.nc"
+      },
+      {
+        "seconds_after_scan_end": 667.695,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030146173_e20263030148547_c20263030149306.nc"
+      },
+      {
+        "seconds_after_scan_end": 368.179,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030151173_e20263030153547_c20263030154258.nc"
+      },
+      {
+        "seconds_after_scan_end": 68.704,
+        "source_key": "ABI-L2-ACMC/2026/303/01/OR_ABI-L2-ACMC-M6_G19_s20263030156173_e20263030158547_c20263030159264.nc"
+      },
+      {
+        "seconds_after_scan_end": 78.467,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030201173_e20263030203547_c20263030204279.nc"
+      },
+      {
+        "seconds_after_scan_end": 87.127,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030206173_e20263030208547_c20263030209295.nc"
+      },
+      {
+        "seconds_after_scan_end": 97.594,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030211173_e20263030213547_c20263030214287.nc"
+      },
+      {
+        "seconds_after_scan_end": 104.897,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030216173_e20263030218547_c20263030219318.nc"
+      },
+      {
+        "seconds_after_scan_end": 51.128,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030221173_e20263030223547_c20263030224263.nc"
+      },
+      {
+        "seconds_after_scan_end": 58.309,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030226173_e20263030228547_c20263030229285.nc"
+      },
+      {
+        "seconds_after_scan_end": 66.405,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030231173_e20263030233547_c20263030234267.nc"
+      },
+      {
+        "seconds_after_scan_end": 77.154,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030236173_e20263030238547_c20263030239289.nc"
+      },
+      {
+        "seconds_after_scan_end": 85.034,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030241173_e20263030243547_c20263030244257.nc"
+      },
+      {
+        "seconds_after_scan_end": 92.901,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030246173_e20263030248547_c20263030249272.nc"
+      },
+      {
+        "seconds_after_scan_end": 102.622,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030251173_e20263030253547_c20263030254262.nc"
+      },
+      {
+        "seconds_after_scan_end": 49.58,
+        "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G19_s20263030256173_e20263030258547_c20263030259289.nc"
+      },
+      {
+        "seconds_after_scan_end": 58.136,
+        "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G19_s20263030301173_e20263030303547_c20263030304278.nc"
+      },
+      {
+        "seconds_after_scan_end": 68.308,
+        "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G19_s20263030306173_e20263030308547_c20263030309295.nc"
+      }
+    ],
+    "scan_interval_seconds_counts": {
+      "299": 1,
+      "300": 234,
+      "14700": 1
+    },
+    "scan_start_max_utc": "2026-10-30T03:06:17.300000Z",
+    "scan_start_min_utc": "2026-10-29T03:26:17.200000Z",
+    "scans_started_during_capture_window": 225,
+    "unique_accepted_keys": 237,
+    "unresolved_missing_retryable_or_terminal_objects": 0
+  }
+}

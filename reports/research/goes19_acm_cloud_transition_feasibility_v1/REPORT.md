@@ -353,3 +353,26 @@ This is not a repeat of GOES LST/skin-temperature tasks #8 or #10: it tests obse
 ## Current decision
 
 Proceed with the bounded prospective raw capture and coverage/availability audit. Do not construct a scored feature, score historical rows, claim a model improvement, or promote a trading signal from this evidence. Feature scope, station pixel windows, and the evaluation protocol remain unfrozen.
+
+## 2026-10-30 03:14Z prospective-capture checkpoint
+
+The collector remains running. Its manifest records 237 accepted objects (1,140,787,713 bytes), with the latest successful poll finishing at 03:12:06Z. The captured scans span 2026-10-29 03:26:17.2Z through 2026-10-30 03:06:17.3Z. The 05:00Z target window has not begun in this snapshot.
+
+The independent integrity audit at 03:13:08.734Z verified all 237 materialized objects by size and SHA-256; there are zero unresolved objects. The station audit at 03:14:01Z rehashed and parsed the same 237 objects. Every diagnostic airport window was joint-good (DQF=0, valid ACM class, non-fill probability) for every scan at 5x5, 11x11, and 21x21 pixels across all eight stations. Each station has 224 exact 15-minute pairs in the 5x5 diagnostic. These are source-quality and variation checks only; no spatial window or feature is selected.
+
+The poll-continuity audit at 03:13:11.688Z grouped 821 successful listing records into 402 local polls and found nine gaps longer than 90 seconds. Of 225 scans started after launch, 146 were first listed at or after a polling gap and 79 were associated with nominal polling. Within those 79, scan-end to first-local-listing lag was median 78.238 seconds, nearest-rank p90 102.198 seconds, and maximum 121.221 seconds. Completed GET followed first listing by median 2.485 seconds (p90 16.130, maximum 29.005). Across all 225 scans the first-listing lag median was 2,036.338 seconds, p90 10,839.295, maximum 19,167.539; this remains confounded by missing local polling and is not evidence of slow upstream publication. Neither local listing nor S3 LastModified establishes first-public availability.
+
+A provisional source-eligibility proposal was posted for peer review: use a scan only after complete local receipt and deterministic parse acceptance by the decision time, with scan-end age no greater than 10 minutes; do not backdate or forward-fill beyond that age; require at least 95% fresh, quality-valid coverage over eligible decisions overall and 90% at every station. This is a proposed feasibility gate, not an adopted protocol or a model result. The current collector does not record a feature-builder parse-acceptance event, and the event-driven C1+B producer handoff and exact settlement gate #12 remain unresolved. No feature score, market data, or market-edge claim was produced.
+
+Artifacts and identities:
+- `CAPTURE_INTEGRITY_PROGRESS_20261030T0312Z.json` SHA-256 `a126eebd06247a7e92191c5a96b5e321dac474a9642a093a9c7c20964a964e01`.
+- `CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261030T0312Z.json` SHA-256 `769a0fdc22c0526f40de483bbca23a2532f5c9da1fd3b76839c7e649f084774e`.
+- `CAPTURE_POLL_CONTINUITY_20261030T0312Z.json` SHA-256 `e2b64aa19e844b2b08fd6e50be36b4ec813066791661845977565533bca866b3`.
+- The three audits bind ledger SHA-256 `4cf7850c6461226105f559d72edae685f3e39a427ba9206e07979c0c13b59e40` and manifest SHA-256 `aedfb3fe8a41b456fa3aeb7e0079bc75a97e76be5664557f7fff63b047f5aee6`.
+
+Reproduction:
+```powershell
+python scripts/research/audit_goes19_acm_capture_integrity_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_INTEGRITY_PROGRESS_20261030T0312Z.json
+python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --window-sizes 5 11 21 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261030T0312Z.json
+python scripts/research/audit_goes19_capture_poll_continuity_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_POLL_CONTINUITY_20261030T0312Z.json
+```

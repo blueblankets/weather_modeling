@@ -620,3 +620,47 @@ The full parser and capacity artifact for this snapshot is
 projection is 11.24 GB; the conservative 51-key/76-UTC-date projection remains
 12.16 GB under the configured 20 GB raw cap. No labels, prices, scores, or
 trading results were used.
+
+## New issue and interval refresh — 2026-10-30 02:55Z
+
+The poll at `2026-10-30T02:55:53.056Z` returned HTTP 200 and captured
+`YGUZ98_KWBN_202610300246`, issued at `02:46Z`. The object was received at
+`02:55:53.435Z` and parsed at `02:55:53.703Z`; it is 3,105,977 bytes with
+SHA-256
+`ec4d82dd35fcbb69ffe405428512f1b7a595096232075895e313ed25296606be`. Its first
+band's GRIB reference time is `03:00Z`, so this local receipt is 4.109 minutes
+before the encoded production-cycle time.
+
+The full parser reparse for the `02:57:24Z` snapshot passed for 49 objects / 153,031,374
+bytes across 144 ledger entries; the tail hash is
+`64845766a3cae78f65eb1049fef431d1f48fab0e6170b5c59260b92cb01a2830`. The
+alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T025724Z.jsonl`
+(SHA-256
+`5b4383b4a8be582c856170281fbd213b0939d9ff84fb59269d3e4a91fab6ac04`) contains
+1,176 rows: 344 for Oct 29, 392 for Oct 30, 392 for Oct 31, and 48 for Nov 1.
+All rows map to one unambiguous fixed-LST event date. Across 48 adjacent issue
+transitions, 22 of 976 comparable station-band values changed in six
+transitions. The new `02:46Z` issue had no value changes across its 24
+overlapping station-band cells relative to the prior `02:16Z` issue.
+
+The updated Oct 30 receipt timing artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T025724Z.json`
+(SHA-256
+`0a0135c4450aa8731f27c42bf4d2ea2d06f86899702a07640cfd0c276bf1162e`) covers
+392 rows: all 392 receipts preceded interval start; none arrived during or
+after the interval. Receipt-to-end time ranges from `21.068490` to `44.465651`
+hours, with a `33.383001`-hour median.
+
+The latest full parser/capacity audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T025724Z.json`
+(SHA-256
+`3f042f426b36c2a728a06df054035a60b8e3b09f89a4b89d6faa984f9ceb2f72`). The
+updated GRIB cycle-clock audit
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T025724Z.json`
+(SHA-256
+`a88c5950ca3cb1eb3b92f0fe1605374d097b323885403764b1a03ce2b563aca5`) finds 15
+of 49 local GET receipts before their encoded reference time, by 1.16–16.75
+minutes. Keep local receipt as the conservative as-of cutoff. This update is
+source content and timing only; no labels, market prices, scores, or trading
+results were used.

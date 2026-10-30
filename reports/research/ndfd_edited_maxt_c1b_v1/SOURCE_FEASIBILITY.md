@@ -709,3 +709,46 @@ has SHA-256
 responses are under `data/raw/kalshi_event_metadata_ndfd_v1/20261029T201943Z/`.
 Prices, payouts, outcome values, full rules, and forecasts were not requested.
 These 404s are point-in-time only and leave the Oct 31 source unbound.
+
+### GRIB production-cycle time versus local receipt — 2026-10-30 02:54Z
+
+I re-ran the full parser and hash audit against the current prospective ledger.
+It passed for all 48 objects (149,925,397 bytes; 142 ledger entries; tail hash
+`5991dafe4ee42fcc449e60107eaa4385dc1187d59e6582a2fad4c2c0746660f7`). The five
+missed Oct 29 keys remain explicit gaps.
+
+For each ready object, I compared its WMO issue time, first-band GRIB forecast
+reference time, and local successful-GET receipt. The reference time was 13,
+14, 23, or 24 minutes after the WMO issue time. Fourteen of 48 objects were
+received locally before their encoded reference time, by 1.16–16.75 minutes;
+the remaining 34 were received at or after it. NWS's [NDFD GRIB2 encoding
+guide](https://graphical.weather.gov/docs/grib_design.html) defines the GRIB
+reference time as the current NDFD production-cycle time. It is therefore a
+cycle label, not evidence of when this collector first received the object.
+
+The as-of rule remains the collector's successful GET response-receipt time.
+These are first local observations, not a claim about the source's earliest
+public availability; late receipts can reflect the five-minute polling cadence
+or startup gaps. This source-clock analysis used only the receipt ledger and
+parsed GRIB metadata; it did not load labels, market prices, or model scores.
+The hash-bound comparison is in
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T025422Z.json`
+(SHA-256
+`2848a70aad78a305d171ee8bb97d90c0d8385678747e0c63b009098ff2cbde8a`).
+
+### GRIB cycle-clock refresh — 2026-10-30 02:57Z
+
+The next source issue, `YGUZ98_KWBN_202610300246`, was locally received at
+`2026-10-30T02:55:53.435Z` and carries a `03:00Z` GRIB reference time. The
+updated 49-object comparison finds 15 receipts before the encoded reference
+time; the early-receipt range remains 1.16–16.75 minutes. The latest clock
+artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T025724Z.json`
+(SHA-256
+`a88c5950ca3cb1eb3b92f0fe1605374d097b323885403764b1a03ce2b563aca5`). The
+full parser reparse passed for all 49 objects (153,031,374 bytes; 144 ledger
+entries; tail hash
+`64845766a3cae78f65eb1049fef431d1f48fab0e6170b5c59260b92cb01a2830`). The
+local successful-GET receipt remains the conservative as-of cutoff; the
+reference-time comparison does not show original public availability or
+forecast accuracy.

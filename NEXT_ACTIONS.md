@@ -79,29 +79,40 @@ in research reports and the archive.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    Poll 135 at `2026-10-30T02:25:49.591Z` captured Oct 30 issue
-    `YGUZ98_KWBN_202610300216` (3,105,977 bytes; SHA-256
-    `21ffc437a990acf31cb0ef8b5f6b0e078a435037651af156ecd831922fe56473`;
-    local receipt 02:25:49.980Z; parse 02:25:50.174Z). A full parser reparse
-    passed for 48 objects / 149,925,397 bytes across 137 ledger entries; tail
-    SHA-256 `1d7289462dc4702351fee96ac39bf432d9f3ae8888299dfc804f1f0691798b33`.
-    Privileged process inspection confirmed the original PID 5548 remains live;
-    do not remove its lock or start a duplicate. Five Oct 29 keys missed during
+    The `02:55:53.056Z` poll returned HTTP 200 and captured
+    `YGUZ98_KWBN_202610300246` (3,105,977 bytes; SHA-256
+    `ec4d82dd35fcbb69ffe405428512f1b7a595096232075895e313ed25296606be`; GET
+    receipt `02:55:53.435Z`; parse `02:55:53.703Z`). The full parser reparse
+    for the 02:57:24Z snapshot passed for 49 objects / 153,031,374 bytes and 144 ledger entries;
+    tail SHA-256
+    `64845766a3cae78f65eb1049fef431d1f48fab0e6170b5c59260b92cb01a2830`.
+    The original lock still identifies PID 5548; process enumeration is
+    unavailable in this session, and a duplicate start was rejected. Do not
+    remove its lock or start another collector. Five Oct 29 keys missed during
     Modern Standby remain explicit gaps.
-    The current alignment snapshot maps 1,152 rows across Oct 29–Nov 1; 22/952
-    exact comparable station-band values changed in six of 47 transitions.
-    For Oct 30, all 384 captured rows were received before interval start. The
-    75-date raw-data estimate is 11.24 GB at 48 keys/date; a conservative
-    51-key/76-UTC-date estimate is 12.16 GB, below the 20 GB cap. See
-    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T022550Z.json`
+    The alignment snapshot maps 1,176 rows across Oct 29–Nov 1 (344/392/392/48);
+    22/976 comparable values changed in six of 48 transitions, with no changes
+    across the latest issue's 24 overlapping cells. For Oct 30, all 392 rows
+    were received before interval start. The 75-date raw-data estimate is
+    11.24 GB at 48 keys/date; a conservative 51-key/76-UTC-date estimate is
+    12.16 GB, below the 20 GB cap. The clock audit finds 15/49 GET receipts
+    before the GRIB reference time (1.16–16.75 minutes); local receipt remains
+    the as-of cutoff. See latest full audit
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T025724Z.json`
     (SHA-256
-    `fd388aeddc1531e26613fd0f10534a44ca45d1a92c75841641900a7cc44ad678`),
-    alignment snapshot `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T022550Z.jsonl`
+    `3f042f426b36c2a728a06df054035a60b8e3b09f89a4b89d6faa984f9ceb2f72`),
+    clock audit
+    `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T025724Z.json`
     (SHA-256
-    `341496e5908c91e0736ebf615f8991ffd7aa48e6b9619778c55fc6612fd48a13`),
-    and receipt-timing artifact `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T022550Z.json`
+    `a88c5950ca3cb1eb3b92f0fe1605374d097b323885403764b1a03ce2b563aca5`),
+    alignment snapshot
+    `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T025724Z.jsonl`
     (SHA-256
-    `a5e9c18642adbd096c8fdefdd635be445109e31df3df9669d9cd8c4a26bdbc36`).
+    `5b4383b4a8be582c856170281fbd213b0939d9ff84fb59269d3e4a91fab6ac04`),
+    and receipt-timing artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T025724Z.json`
+    (SHA-256
+    `0a0135c4450aa8731f27c42bf4d2ea2d06f86899702a07640cfd0c276bf1162e`).
     This is source-integrity and timing evidence only, not a forecast score.
     The October 29 event metadata named TWC for all eight target cities, and
     seven inspected event rules explicitly named TWC; Boston's full rule text

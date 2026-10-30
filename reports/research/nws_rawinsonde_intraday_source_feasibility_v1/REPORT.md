@@ -48,9 +48,14 @@ Vertical temperature and moisture structure can distinguish a shallow stable lay
 The NWS feed documentation’s update schedule does not supply our collector’s receipt. A historical `Last-Modified` timestamp cannot replace it. The running collector records the local request/response interval, source response headers, snapshot hash, station ID, and report type for new snapshots while discarding profile values. These are source-collector receipts, not proof of acceptance by a production feature pipeline. Its output directory is `live_capture_20261030T0206Z/`; it is scheduled to stop after 24 hours.
 
 That distinction is a current integration dependency, not just a future schema
-detail: board task #21's committed downstream validator/scorer has no real
-source-built 29-feature event rows because the upstream builder lacks a clean
-handoff. The source screen can determine whether report receipts are promising,
+detail. The committed task #21 event schema (`reports/research/event_driven_c1_b_shadow_producer_v1/EVENT_SCHEMA.json`,
+commit `3a6c755`) requires each source receipt's local receipt time, any known
+availability time, observation time, and forecast-cycle time to be no later
+than `decision_time_utc`; its feature-lineage map must bind every model input
+to source receipts. Task #21's committed report still says there is no accepted
+raw-source 29-feature builder connected to that downstream validator/scorer.
+Therefore a NWS feed receipt alone cannot establish acceptance into a C1+B
+event. The source screen can determine whether report receipts are promising,
 but cannot establish that a profile would reach C1+B before a decision. A
 follow-on feature score must wait for accepted event-time inputs and its own
 predeclared experiment; the existing dirty builder tree remains untouched.

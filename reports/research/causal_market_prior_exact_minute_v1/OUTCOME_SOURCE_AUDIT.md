@@ -33,6 +33,9 @@ collector re-opened and verified all payloads before writing its summary and
 manifest. Kalshi documents the historical-market fields and the event source
 fields used here in its [historical markets API](https://docs.kalshi.com/api-reference/historical/get-historical-markets)
 and [events API](https://docs.kalshi.com/api-reference/events/get-events).
+Kalshi's [weather-market guidance](https://help.kalshi.com/en/articles/13823837-weather-markets)
+also says daily temperature outcomes use the final NWS Daily Climate Report
+and may be delayed when final data differ from preliminary reports.
 
 Capture window: `2026-10-30T15:48:29Z` through `2026-10-30T15:49:50Z`.
 All 214 planned batches were accepted across the two passes: 182 market batches
@@ -68,7 +71,9 @@ it was not rewritten under the fixed collector.
 The source gate is **PARTIAL**. Three required bindings were unavailable:
 
 1. The batched historical-market payload omitted `is_provisional` on all 4,530
-   records. The field is recorded as absent, never treated as `false`.
+   records. A separate single-ticker smoke also omitted it, although the
+   documented market schema lists that field. It is recorded as absent, never
+   treated as `false`.
 2. The returned rule text can be hashed per ticker now, but the API response
    contains no rule-version history tying that text to the frozen quote time.
 3. No exchange-side adjudication or settlement receipt ID was returned. Local

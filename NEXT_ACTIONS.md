@@ -70,10 +70,11 @@ scope; it is not a rejection of all future distribution research.
    enablement. KDEN/NBM and KSEA/HRRR-residual are hypotheses requiring new or
    otherwise untouched confirmation, not automatic station overrides.
 
-8. **Build the full intraday residual representation only on the corrected base.**
-   If still scientifically justified, use observation-triggered residual level,
-   persistence, tendency, time-to-settlement, and uncertainty effects. Do not
-   repeat the rejected universal exact-05 coefficient.
+8. **Pursue a distinct, externally sourced signal for large center errors.**
+   Review active source investigations and establish source timing and identity
+   first; then preregister one candidate with untouched confirmation. TR V1
+   failed its frozen gate (D014); do not retune its tested feature family or
+   use its exposed dates for confirmation.
 
 9. **Compare frozen weather distributions with Kalshi.**
    Begin only after the weather model, settlement operator, and evaluation dates
@@ -94,6 +95,8 @@ scope; it is not a rejection of all future distribution research.
 - Do not rerun immutable V6 full history for ordinary feature additions.
 - Do not launch paid/cloud collection without the applicable approval and cost
   boundary.
+- Do not rerun or retune trajectory-state TR V1 on exposed 2025-09-01 through
+  2026-06-29 decisions (D014).
 
 The previous queue is preserved at
 `docs/archive/NEXT_ACTIONS_pre_2026-09-07.md`.

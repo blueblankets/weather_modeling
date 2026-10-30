@@ -137,6 +137,20 @@ class ReceiptCoverageSummaryTests(unittest.TestCase):
             self.assertFalse(summary["profile_values_persisted"])
             self.assertIn("not the source first-public time", summary["receipt_semantics"]["first_capture_receipt_utc"])
 
+    def test_writes_deterministically_and_refuses_output_inside_capture(self) -> None:
+        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+            capture_dir, source_sample = self.make_inputs(Path(temp))
+            output = Path(temp) / 'coverage_summary.json'
+            first = coverage.write_coverage_summary(capture_dir, source_sample, output)
+            first_bytes = output.read_bytes()
+            second = coverage.write_coverage_summary(capture_dir, source_sample, output)
+
+            self.assertEqual(first, second)
+            self.assertEqual(output.read_bytes(), first_bytes)
+            self.assertFalse(list(Path(temp).glob('coverage_summary.json.*.tmp')))
+            with self.assertRaisesRegex(coverage.CoverageSummaryError, 'beside the capture'):
+                coverage.write_coverage_summary(capture_dir, source_sample, capture_dir / 'coverage_summary.json')
+
     def test_refuses_incomplete_or_value_bearing_capture(self) -> None:
         with tempfile.TemporaryDirectory(dir=ROOT) as temp:
             capture_dir, source_sample = self.make_inputs(Path(temp))

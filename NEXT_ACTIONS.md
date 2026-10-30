@@ -259,6 +259,14 @@ score yet.
     metadata consistency check, not proof of the event measurement window.
     Exact event terms, final TWC record/version, and any exchange adjudication
     remain open. Keep the task source-only; do not score.
+    Provenance follow-up: the same series records link a Dec 2025
+    GLOBALTEMPERATURE product-certification PDF listing NWS first, while the
+    Oct 2026 GLOBALTEMPERATURE terms PDF lists TWC first and the event metadata
+    names TWC. The reviewed materials do not explain this version difference.
+    Preserve it as an open provenance item; do not substitute the separate
+    LOCALTEMPERATURE filing's time semantics for these GLOBALTEMPERATURE
+    events. Bind an authoritative event-level rule/version before claiming
+    exact settlement semantics.
 
 ## Do not start or repeat
 

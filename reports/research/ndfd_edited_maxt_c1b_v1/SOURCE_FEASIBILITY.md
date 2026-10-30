@@ -1200,3 +1200,46 @@ final TWC observation/version, or exchange adjudication. The prospective
 weather-source and contract-outcome gates therefore remain incomplete; no
 labels, quotes, outcomes, payouts, or scores were accessed. This does not
 change task #12's frozen historical CLI verdict.
+
+### Linked product-certification version discrepancy — 2026-10-30 15:05Z
+
+The same eight series responses also link a separate
+[GLOBALTEMPERATURE product-certification PDF](https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf).
+I fetched that exact linked asset at 15:05:25Z: HTTP 200, 267,225 bytes,
+SHA-256
+44fe7807bd884def6f2890813220a746802ac7bd3791d17c69607dbf66ba03fc,
+Last-Modified 2025-12-12T18:08:25Z. Its filing is dated Dec 8, 2025 and its
+GLOBALTEMPERATURE Appendix A lists the National Weather Service first in the
+source-agency hierarchy. By comparison, the separate series-linked
+GLOBALTEMPERATURE contract-terms PDF was last modified Oct 1, 2026 and lists
+TWC first. The captured Oct 31 series and event metadata also name TWC.
+
+These documents are linked together by the current series records, but no
+public version chain or amendment explaining the source-order difference was
+identified in the material reviewed. The API documentation describes a series
+as the template whose structure, settlement sources, and metadata apply to
+recurring events; the current series and exact-event metadata therefore support
+TWC as the current listed source while the older linked certification remains
+a provenance discrepancy. Neither document supplies the exact Oct 31 event
+station, period, or override.
+
+A separate March 5, 2026 CFTC [LOCALTEMPERATURE filing](https://www.cftc.gov/filings/ptc/ptc03052640383.pdf)
+specifies that its source is set by the Exchange at listing and that time
+periods default to local standard time. The Oct 31 series API records link
+GLOBALTEMPERATURE documents, not LOCALTEMPERATURE, so those separate filing
+semantics are not imported into this target. Kalshi's July 22, 2026
+[general weather-help article](https://help.kalshi.com/en/articles/13823837-weather-markets)
+says daily highs use the final NWS Climate Report; Kalshi's later Aug 27, 2026
+[partnership announcement](https://news.kalshi.com/p/kalshi-weather-company-partnership)
+says TWC will verify weather-market outcomes. Both are general context, not
+substitutes for the event's exact rule/version.
+
+The identity manifest for the linked certification is
+data/derived/ndfd_edited_maxt_c1b_v1/contract_certification_pdf_identity_asof_20261030T1515Z.json
+(manifest SHA-256
+D0611D66426042B800BBF984AE1EC4C19BA0D85ED1420403B5B3BADF13E0055B).
+It records the URL, HTTP status, exact response size/hash, Last-Modified value,
+and the ten-page web-rendered document identity; the raw PDF bytes were not
+retained. Preserve the source/version discrepancy and keep scoring closed
+until an authoritative event-bound rule/version and the relevant outcome
+record are bound.

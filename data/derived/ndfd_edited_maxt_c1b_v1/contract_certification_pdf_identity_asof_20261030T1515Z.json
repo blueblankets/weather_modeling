@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source_url": "https://assets.kalshi.com/regulatory/product-certifications/GLOBALTEMPERATURE.pdf",
+  "request_started_utc": "2026-10-30T15:05:25.0240342Z",
+  "response_received_utc": "2026-10-30T15:05:25.3262443Z",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "content_length_bytes": 267225,
+  "pdf_sha256": "44fe7807bd884def6f2890813220a746802ac7bd3791d17c69607dbf66ba03fc",
+  "last_modified_header": "Fri, 12 Dec 2025 18:08:25 GMT",
+  "page_count": 10,
+  "page_count_basis": "official PDF response rendered by web review",
+  "document_title": "GLOBALTEMPERATURE product certification, CFTC submission dated 2025-12-08",
+  "scope": "Generic product certification/terms; it predates the Oct 2026 series terms, lists NWS first in the source hierarchy, and leaves area/time period to the Exchange."
+}

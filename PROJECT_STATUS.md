@@ -201,8 +201,11 @@ dates. This is source-only evidence; settlement-label and score gates remain
 closed.
 
 Prospective metadata-only captures on Oct 30 now link all eight Oct 31 event
-tickers to their series and record TWC as the source; a shared series terms PDF
-adds generic source and finality semantics. Event-specific station, period,
+tickers to their series and record TWC as the source; the Oct 2026 series terms
+PDF adds generic source and finality semantics. The linked Dec 2025 product
+certification instead lists NWS first, and the reviewed public material did
+not explain the version difference. This is a provenance discrepancy, not a
+reason to discard the current event metadata. Event-specific station, period,
 overrides, final TWC response/version, and exchange adjudication remain open.
-The new evidence is hash-bound in the NDFD derived-data directory; it does not
-change the source-only/no-score status.
+The evidence is hash-bound in the NDFD derived-data directory; the work remains
+source-only with no scoring.

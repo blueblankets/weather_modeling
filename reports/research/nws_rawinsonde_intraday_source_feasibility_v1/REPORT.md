@@ -47,6 +47,14 @@ Vertical temperature and moisture structure can distinguish a shallow stable lay
 
 The NWS feed documentation’s update schedule does not supply our collector’s receipt. A historical `Last-Modified` timestamp cannot replace it. The running collector records the local request/response interval, source response headers, snapshot hash, station ID, and report type for new snapshots while discarding profile values. These are source-collector receipts, not proof of acceptance by a production feature pipeline. Its output directory is `live_capture_20261030T0206Z/`; it is scheduled to stop after 24 hours.
 
+## Live capture lifecycle and recovery
+
+The initial capture retained three snapshots (`sn.0185.txt` through `sn.0187.txt`) with local receipts. It found no target-site headers in two snapshots and two duplicate KFGZ `TTCC` headers in the other; no sounding values were persisted. Retrospective server timestamps remain separate from these local receipts.
+
+Before continuing the 24-hour window, the collector was hardened to acquire a cross-platform single-instance lock, retry transient requests with bounded exponential backoff, verify each snapshot's byte count and SHA-256, distinguish accepted, retryable, missing, and terminal-failure states, and recover seen IDs from both `state.json` and valid snapshot-ledger rows. JSONL tails with malformed bytes are preserved and reported; the next append begins on a new line. A forced stop may leave a session without a stop marker, but a resume replays the durable snapshot ledger and avoids refetching accepted snapshots. Five focused tests cover these invariants, including interruption/resume and duplicate suppression.
+
+The first two hardened polls attempted the NWS feed but failed DNS resolution on all four attempts (`getaddrinfo failed`). Those polls are recorded as retryable failures; they did not alter or discard the three prior snapshot receipts. The live capture remains conditional on upstream reachability. The exact output ledger and subsequent session status are preserved in `live_capture_20261030T0206Z/`.
+
 ## Reproducibility
 
 Run the bounded retrospective screen with:
@@ -58,6 +66,14 @@ python -X utf8 scripts/research/audit_nws_rawinsonde_source_v1.py `
 ```
 
 The script records metadata and message headers only. The NWS feed is a rolling archive, so the source snapshots themselves may no longer be retrievable after roughly a day; the saved hashes and metadata identify exactly what was inspected. The bounded live collector is `scripts/research/capture_nws_rawinsonde_receipts_v1.py`.
+
+Resume the existing bounded capture from this worktree with:
+
+```powershell
+python -u scripts/research/capture_nws_rawinsonde_receipts_v1.py `
+  --resume --interval-seconds 300 `
+  --output-dir reports/research/nws_rawinsonde_intraday_source_feasibility_v1/live_capture_20261030T0206Z
+```
 
 ## Sources
 

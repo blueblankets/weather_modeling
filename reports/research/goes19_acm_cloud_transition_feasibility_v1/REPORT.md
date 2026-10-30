@@ -265,17 +265,19 @@ nearest-rank p90 10,839.295 s, and maximum 19,167.539 s; 168/222 exceeded 90 s.
 The completed GET followed first local listing by a median 2.550 s (p90
 16.130 s; maximum 29.005 s). These are this collector's local times, not
 first-public availability. Most of the observed delay occurred before this
-collector first listed the object, so scan time or S3 `LastModified` cannot be
-used to backdate feature availability. A later feature join should preserve
-GOES scan end, completed local GET receipt, and scan age; pair these with each
-NDFD issue's receipt and band interval, and compute remaining daylight from
-the fixed-LST settlement horizon. Only inputs received by the decision may be
-used, with any staleness cutoff frozen before scoring.
+collector first listed the object, but this distribution alone does not
+identify the cause. The poll-continuity audit below shows that multi-hour gaps
+between successful local polls confound scan-to-listing lag. Scan time or S3
+`LastModified` cannot be used to backdate feature availability. A later feature
+join should preserve GOES scan end, completed local GET receipt, and scan age;
+pair these with each NDFD issue's receipt and band interval, and compute
+remaining daylight from the fixed-LST settlement horizon. Only inputs received
+by the decision may be used, with any staleness cutoff frozen before scoring.
 
-This checkpoint strengthens the data-integrity and source-variability evidence,
-but exposes a material local-timeliness limitation. The earliest registered
-target window begins at 05:00Z, after the latest 02:57Z poll, and neither
-feature value nor market value was tested.
+This checkpoint strengthens the data-integrity and source-variability evidence.
+Local poll continuity is a separate limitation, audited below. The earliest
+registered target window begins at 05:00Z, after the latest 02:57Z poll, and
+neither feature value nor market value was tested.
 Continue the already-running bounded capture; keep scoring and feature
 selection behind the receipt-time and exact settlement gates. Artifacts:
 [integrity snapshot 02:49Z](CAPTURE_INTEGRITY_PROGRESS_20261030T0249Z.json)
@@ -284,6 +286,56 @@ selection behind the receipt-time and exact settlement gates. Artifacts:
 (SHA-256 `19a4104c9f455fc3691af7b5a39e2f142ef0a94cac64f5c978df2933fc6b0021`),
 and [integrity snapshot 02:55Z](CAPTURE_INTEGRITY_PROGRESS_20261030T0256Z.json)
 (SHA-256 `c64f18d062219318857ae790cfe3f18c7642efa2935bddd600c5ffd7a9484bbc`).
+
+### Collector-poll continuity audit (as of 2026-10-30T03:05:16Z)
+
+The earlier scan-to-listing lag distribution is confounded by gaps in
+successful local polling. The reproducible audit groups successful `listing`
+ledger records no more than five seconds apart as one poll cycle, and marks
+inter-poll gaps above 90 seconds as discontinuities. It found 805 successful
+listing records, no failed listing records in the ledger, and nine gaps above
+90 seconds. Of 224 accepted scans that began after launch, 146 were first
+listed at or after a poll gap; 78 were associated with poll cycles no more than
+90 seconds apart.
+
+The largest poll gap was 19,248.154 seconds, from 06:47:33.919Z to
+12:08:22.073Z on October 29. It spans the scan that ended at 06:48:54.600Z and
+was first listed at 12:08:22.139Z, so the apparent 19,167.539-second
+scan-to-listing lag coincides with a missing local polling interval. The ledger
+contains no listing failure entries during the gaps; the cause of the other
+long gaps is not established.
+
+Among the 78 scans associated with nominal polling, first local listing
+followed scan end by a median 78.242 seconds, nearest-rank p90 102.198 seconds,
+and maximum 121.221 seconds. The time from S3 `LastModified` to first local
+listing had a median 34.634 seconds (p90 58.898; minimum -0.884; maximum
+61.635). Completed GET followed
+first local listing by a median 2.497 seconds (p90 16.130; maximum 29.005).
+These values suggest that the local collector generally found objects quickly
+when its polling cadence was intact. They do not prove first-public
+availability. The earlier all-scan lag distribution must not be described as
+upstream GOES latency.
+
+At the poll-audit snapshot, the manifest was `running` with 236 accepted
+objects (1,135,967,538 bytes) through 03:04:52.873Z. An integrity audit at that
+time verified all 236 files by size and SHA-256 with zero unresolved records.
+The station audit shortly afterward parsed the same 236 objects and found 100%
+joint-good pixels at all eight stations in each diagnostic 5×5, 11×11, and
+21×21 window. The earliest registered target window starts at 05:00Z, so this
+remains pre-target evidence. No feature or model score was produced.
+
+Reproduction: `python scripts/research/audit_goes19_capture_poll_continuity_v1.py
+--capture-root data/raw/goes19_acm_cloud_transition_v1 --output
+reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_POLL_CONTINUITY_20261030T0303Z.json`.
+The poll artifact SHA-256 is
+`930901534c30e82242185c035c4d5c253bcdcaf04d743242150db5c6009f669a`; its
+ledger SHA-256 is `3d12d2e0f813cf98ed5f605a335f6c44bb9a9c125a8d7988f803924e26fa650e`.
+Matching integrity and coverage artifacts are
+[CAPTURE_INTEGRITY_PROGRESS_20261030T0305Z.json](CAPTURE_INTEGRITY_PROGRESS_20261030T0305Z.json)
+(SHA-256 `06b2e21638e5deb2cfb0765a60b7e65639e0483fd030f7f29785823231a3aedf`)
+and
+[CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261030T0305Z.json](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261030T0305Z.json)
+(SHA-256 `72f501c85e6b5523ee045b614b49ac8f8164edd54760ae9a78160ff2a196cf05`).
 
 ## Overlap check
 

@@ -82,6 +82,33 @@ future feature must preserve interval start/end and phase; it must not treat
 the interval maximum as a full fixed-LST daily maximum or a hard floor. This
 is a timing interpretation, not a predictive result.
 
+### Selected interval duration on the bounded Oct 29 grid
+
+The hash-bound 456-row selector output also shows that the selected band-1
+interval length changes with issue time. Only 132/456 rows select a 12-hour
+interval; the other 324 rows select shorter periods from 2.5 to 9.5 hours.
+The repeated row counts reflect the same selected issue across station and
+decision-time rows; they are not independent samples.
+
+| Selected interval duration | Decision rows |
+|---:|---:|
+| 2.5 hours | 108 |
+| 3 hours | 16 |
+| 3.5 hours | 16 |
+| 4 hours | 16 |
+| 4.5 hours | 16 |
+| 5 hours | 8 |
+| 6.5 hours | 56 |
+| 7 hours | 16 |
+| 9.5 hours | 72 |
+| 12 hours | 132 |
+| **Total** | **456** |
+
+This makes interval duration a first-class feature-identity field alongside
+phase and bounds. The latest-issue temperature cannot be compared as though
+every decision used the same fixed 12-hour target window. This remains a
+source-timing characterization only; no outcomes or forecast scores were used.
+
 ## Artifacts
 
 - As-of selector: `scripts/research/ndfd_asof_decision_features_v1.py`,

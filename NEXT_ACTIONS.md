@@ -119,7 +119,9 @@ score yet.
     predictive score or market comparison. The selected interval was before,
     during, or at/after the decision in 44, 378, and 34 of 456 rows,
     respectively; preserve interval bounds, duration, and phase if this source
-    advances to feature testing. Full capture audit
+    advances to feature testing. In that Oct 29 selector, only 132/456 rows
+    selected 12-hour intervals; 324 selected periods were 2.5–9.5 hours.
+    Full capture audit
     `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T041508Z.json`
     SHA-256 `131552b4c46cb8529ba4a04867b94c7ebad79633c0e426547cbfd0ddc402c3aa`;
     cycle-clock audit

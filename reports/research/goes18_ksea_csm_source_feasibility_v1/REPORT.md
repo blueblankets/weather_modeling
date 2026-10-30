@@ -54,7 +54,7 @@ python scripts/research/collect_goes18_acm_csm_capture_v1.py --output data/raw/g
 
 The separate preflight catch-up poll started at `2026-10-30T03:48:04.203Z` and finished at `03:48:08.849Z`: 12 objects / 51,760,440 bytes were accepted across two hourly listing prefixes, with zero retryable, missing, or terminal objects. Those smoke/catch-up records are preserved at `data/raw/goes18_acm_csm_preflight_20261030/` and are excluded from prospective availability coverage. The 20 GB budget is sized from the single sample's 4.32 MB body and nominal 5-minute CONUS cadence (about 17.7 GB over this window if object sizes and cadence stay near that sample); it is a hard stop, not an availability assumption.
 
-The live capture's first poll finished at `2026-10-30T03:51:08.799Z` with 12 objects / 51,801,333 bytes accepted and no retryable, missing, or terminal objects. The second poll finished at `03:52:09.603Z`, with no new objects and no errors, confirming that the collector continued at about the configured minute cadence. The first poll includes files whose scans began before capture launch; their prospective receipt times are the local GET times in the ledger. Two polls do not establish availability coverage or regular-poll reliability. As of the second poll, the manifest reports `running`.
+The live capture's first poll finished at `2026-10-30T03:51:08.799Z` with 12 objects / 51,801,333 bytes accepted and no retryable, missing, or terminal objects. The second poll finished at `03:52:09.603Z`, and the third at `03:53:10.374Z`; both found no new objects or errors, with poll starts about 60.6 and 60.7 seconds apart. This confirms only initial collector continuity, not availability coverage or long-run poll reliability. The first poll includes files whose scans began before capture launch; their local GET receipts are recorded in the ledger. As of the third poll, the manifest reports `running`.
 
 Coverage and receipt-age summaries remain pending. Any later summary must distinguish scan end from local GET receipt, and must not use LastModified as the first-availability time.
 
@@ -62,7 +62,7 @@ Coverage and receipt-age summaries remain pending. Any later summary must distin
 
 One scan cannot establish day/night classification accuracy, station-date coverage, local receipt cadence, outage behavior, or event-producer acceptance. DQF=0 is a product quality flag, not ground truth. NOAA's CSM guidance identifies nighttime low-cloud detection, off-nadir conditions, coastal settings, snow edges, and image artifacts as limitations; GOES-18 also had a resolved mild Channel 16 striping incident on Oct 28. Keep anomaly monitoring and the full flag/geometry checks in any later capture.
 
-No forecast model, training label, market quote, market outcome, feature score, or trade value was evaluated. A separate multi-source feature experiment requires a frozen source-selection and receipt-time rule plus adequate prospective coverage. Exact settlement gate #12 and event-producer gate #21 remain prerequisites for any model-value evaluation.
+No forecast model, training label, market quote, market outcome, feature score, or trade value was evaluated. A separate multi-source feature experiment requires a frozen source-selection and receipt-time rule plus adequate prospective coverage. As of the board snapshot checked at 2026-10-30 03:53Z, settlement task #12 is rejected and event-producer task #21 is blocked; neither gate is satisfied, and both remain prerequisites for any model-value evaluation.
 
 ## Artifacts
 

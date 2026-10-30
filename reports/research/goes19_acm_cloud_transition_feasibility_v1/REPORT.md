@@ -405,3 +405,38 @@ The collector continuity audit grouped 1,194 accepted listing records into 583 p
 Artifacts: [CAPTURE_INTEGRITY_PROGRESS_20261030T1522Z.json](CAPTURE_INTEGRITY_PROGRESS_20261030T1522Z.json), SHA-256 `93EF9067C19BDBECA6F3492409D9E2F6DFE65A23377BB25D5C8DCF2BD78F459A`; [CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261030T1522Z.json](CAPTURE_CLOUD_PROBABILITY_DYNAMICS_20261030T1522Z.json), SHA-256 `0776D8754D9CDD41F28AF8CC1F6E6AF3737C5380DEAA86B8F7B21C1EA8EE5B34`; [CAPTURE_POLL_CONTINUITY_20261030T1522Z.json](CAPTURE_POLL_CONTINUITY_20261030T1522Z.json), SHA-256 `F8D04F7E1909B319030C2C8AF77F4EB5C2C57CF20D81AA4AB8BC944BB6C0843F`. The integrity and continuity artifacts bind the manifest/ledger hashes above; the station audit records the 383-object snapshot and verifies each object's identity.
 
 No feature was constructed or scored. The exact settlement gate and event-driven C1+B producer handoff remain open; this continuation does not establish model or market value.
+
+## 15:54Z integrity, 15:57Z multi-scale coverage, and 15:52Z poll-continuity update (2026-10-30)
+
+The integrity audit at `2026-10-30T15:54:19.125Z` verified all 389 accepted objects (1,879,344,214 bytes) against recorded sizes and SHA-256 values. All 389 files were materialized and verified; there were zero unresolved missing, retryable, or terminal objects. Scan starts span `2026-10-29T03:26:17.200Z` through `2026-10-30T15:46:17.400Z`; intervals comprise 386 × 300 seconds, one 299-second interval, and one 14,700-second gap. The capture remained running. The integrity artifact binds manifest SHA-256 `b916ef531301d11a89643bc726532f3b249487639a720b2623dc56bc7f811b3d` and ledger SHA-256 `ab541272074da7dcf4deeadb89f62887c7a9db6f39ad07106345b19b001c37d6`.
+
+A multi-scale source audit completed at `2026-10-30T15:57:14Z` and parsed the same 389-object manifest snapshot. For all eight airports, every pixel across all scans in each diagnostic 5×5, 11×11, and 21×21 window was jointly good: `DQF=0`, ACM class 0–3, and non-fill cloud probability. Each station had 373 exact scan-start pairs separated by 15 minutes. Mean absolute changes below are in the station-window mean cloud probability; they describe source variability, not predictive value:
+
+| Station | 5×5 | 11×11 | 21×21 |
+|---|---:|---:|---:|
+| KATL | 0.0264 | 0.0215 | 0.0186 |
+| KAUS | 0.0044 | 0.0027 | 0.0034 |
+| KBOS | 0.0481 | 0.0397 | 0.0324 |
+| KDEN | 0.0653 | 0.0548 | 0.0415 |
+| KLAX | 0.0572 | 0.0347 | 0.0222 |
+| KMSY | 0.1030 | 0.0747 | 0.0470 |
+| KPHX | 0.1053 | 0.0749 | 0.0506 |
+| KSEA | 0.0326 | 0.0240 | 0.0153 |
+
+The poll audit at `2026-10-30T15:52:44.209Z` grouped 1,250 accepted listing records into 611 polls and found 11 gaps over 90 seconds. Of 377 post-launch scans, 254 mapped to poll gaps and 123 to nominal polling. Across all 377, scan-end to first-local-listing lag had median 2,936.338 seconds, nearest-rank p90 12,366.061 seconds, and maximum 19,167.539 seconds. For the 123 nominal-poll scans the corresponding median, p90, and maximum were 78.238, 102.186, and 121.221 seconds. These collector-specific records do not establish first-public availability or upstream delay; poll gaps confound the overall lag distribution. Completed GET followed first local listing by a median 3.993 seconds, with a long tail that also reflects local capture behavior.
+
+The multi-scale coverage result does not select a pixel window or feature, and it does not establish correct cloud classification or surface shortwave transmission. KSEA remains outside GOES-19's `LZA <= 70°` quantitative-performance domain. No feature was constructed or scored; the exact settlement/source and event-driven producer gates remain open. Local capture receipt still does not prove first-public availability.
+
+Artifacts and identities:
+- `CAPTURE_INTEGRITY_PROGRESS_20261030T1554Z.json` — SHA-256 `A35DF15A8DB48AB87A1E8626D2D4771BF8C963688F07B9879261FD6E994CD1C7`.
+- `CAPTURE_CLOUD_PROBABILITY_DYNAMICS_MULTI_20261030T1554Z.json` — SHA-256 `5C6B3AC69BDBB99E2EB956EF6348BCBFD2D5BC0F6EC1D10002F11F7D863CE420`.
+- `CAPTURE_POLL_CONTINUITY_20261030T1552Z.json` — SHA-256 `8D5B0865A6E54E266722368AE7CBDA8CBECAC58603D24B395FD26B4E8107690C`.
+- The poll-continuity artifact separately binds manifest SHA-256 `def6a235e38d0e9c1685decad106eb0ac4983f36297a919dacd32f1476a5f551` and ledger SHA-256 `3d4158dc10043392e5a61936610c5ab9509f776c5eef92fb573b48d6dcc592cc`.
+
+Reproduce with:
+```powershell
+python scripts/research/audit_goes19_acm_capture_integrity_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_INTEGRITY_PROGRESS_20261030T1554Z.json
+python scripts/research/audit_goes19_acm_station_coverage_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --station-geometry reports/research/goes19_acm_cloud_transition_feasibility_v1/STATION_PIXEL_SMOKE.json --window-sizes 5 11 21 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_CLOUD_PROBABILITY_DYNAMICS_MULTI_20261030T1554Z.json
+python scripts/research/audit_goes19_capture_poll_continuity_v1.py --capture-root data/raw/goes19_acm_cloud_transition_v1 --output reports/research/goes19_acm_cloud_transition_feasibility_v1/CAPTURE_POLL_CONTINUITY_20261030T1552Z.json
+```
+

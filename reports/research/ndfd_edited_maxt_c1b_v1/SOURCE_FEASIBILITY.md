@@ -1415,6 +1415,32 @@ The 15:52Z alignment remains bound to all 75 object hashes. This is a source
 integrity checkpoint only; settlement identity and forecast-skill gates remain
 open, and no labels, market quotes, outcomes, payouts, or scores were read.
 
+### Polling gap and catch-up batch — 2026-10-30 22:51Z
+
+The ledger records poll sequence 228 at `2026-10-30T16:41:42.541Z`; the next
+listing began at `2026-10-30T22:51:00.209Z`, a gap of 6 hours 9 minutes. The
+HTTP 200 response listed 45 product keys and exposed 12 new issues, from
+`YGUZ98_KWBN_202610301646` through `YGUZ98_KWBN_202610302216`. All 12 objects
+were fetched and parsed locally between `22:51:01Z` and `22:51:14Z`. Their
+issue and S3 modification times precede the local receipts, but neither proves
+earlier local or public availability. Keep the recorded GET receipts as the
+earliest evidence for these bytes and exclude them from all earlier decisions.
+
+The full parser reparse recorded at `2026-10-30T22:52:11.842Z` passed for 88
+verified objects / 276,748,196 bytes on the 242-entry ledger, tail
+`4a855365c122a72299843e846ca11979a16f24516db8b19ded113013488da775`. The five
+October 29 missed-as-of keys remain explicit. Audit artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261030T2252Z.json`
+has SHA-256
+`8db88d239feaa16a00ab31f33179a6f9e58049ba6b85035737ac7a10d0ca760a`. The
+updated 88-object S3 timing snapshot is
+`data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T225200Z.json`
+(SHA-256
+`09e548c1a47ca2f3a8c1a9bbec9286bdf3e75a4e9dfa8be7539158d006617a7c`); it
+shows median `LastModified` minus issue of 4.55 minutes and median local GET
+receipt minus `LastModified` of 89.57 minutes. This is a source timing check,
+not evidence of historic public access or forecast skill.
+
 ### Full parser reparse — 2026-10-30 16:42Z
 
 Poll sequence 228 completed at `2026-10-30T16:41:42.541Z` (HTTP 200, 33

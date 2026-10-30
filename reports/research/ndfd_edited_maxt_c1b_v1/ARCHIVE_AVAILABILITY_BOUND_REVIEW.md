@@ -128,6 +128,16 @@ are selected dates, not a random sample of the archive; one 2023 key has an S3
 timestamp 17 seconds before its nominal WMO issue time, further showing that
 issue time and S3 object time are separate clocks.
 
+A later 88-object ledger review through `2026-10-30T22:51:13.800Z` found
+`LastModified` minus WMO issue of 1.733–7.383 minutes (median 4.550), and local
+GET receipt minus `LastModified` of 0.022–458.974 minutes (median 89.571). The
+12 newest objects were not listed locally between 16:41:42Z and 22:51:00Z; the
+22:51 listing fetched issue keys from 16:46Z through 22:16Z, with successful
+local GET receipts around 22:51Z. Although their S3 metadata predates the GETs,
+that does not establish that those objects were publicly readable at those
+earlier timestamps. For any causal feature, retain each local receipt and do
+not backdate these 12 revisions.
+
 For a retrospective feature using the current S3 object body, `LastModified`
 could be tested as a strict version-eligibility cutoff: exclude that body from
 decisions before the timestamp, and include it only after the timestamp plus
@@ -250,6 +260,18 @@ finality gates remain open.
   `9c51bdbc9198b78f340c92cc4be14d431858f3810a0080107161fd14840f8fb4`,
   artifact SHA-256
   `cd3bcf3b0d44d38544121d19e43cd45738daaf7d743fb114be9bff2192129794`.
+- Catch-up full parser reparse:
+  `data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261030T2252Z.json`,
+  recorded at `2026-10-30T22:52:11.842Z`, 88 objects / 276,748,196 bytes,
+  ledger tail SHA-256
+  `4a855365c122a72299843e846ca11979a16f24516db8b19ded113013488da775`,
+  artifact SHA-256
+  `8db88d239feaa16a00ab31f33179a6f9e58049ba6b85035737ac7a10d0ca760a`.
+- Updated 88-object S3 timing candidate:
+  `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T225200Z.json`,
+  ledger SHA-256 `8195c80af66f870d595929cb2d2e6a303165ee6a2dc00e463bf25556c6a7b9b7`,
+  artifact SHA-256
+  `09e548c1a47ca2f3a8c1a9bbec9286bdf3e75a4e9dfa8be7539158d006617a7c`.
 - Candidate S3 timing audit:
   `data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261030T162138Z.json`,
   SHA-256 `436aac7bd50ac7996f36c87f69a280bb008bbc82802979a5b42af799983a084d`.

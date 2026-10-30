@@ -1,0 +1,209 @@
+{
+  "audit_type": "one-object-goes18-csm-ksea-source-feasibility",
+  "audited_at_utc": "2026-10-30T03:41:05.307Z",
+  "cloud_probability_encoding": {
+    "add_offset": 0.0,
+    "attributes": {
+      "_FillValue": "65535",
+      "add_offset": "0.0",
+      "coordinates": "y x",
+      "grid_mapping": "goes_imager_projection",
+      "long_name": "ABI Cloud Mask product Cloud Probabilities",
+      "scale_factor": "1.5261e-05",
+      "valid_range": "[0 1]"
+    },
+    "dtype": "uint16",
+    "fill_value": 65535,
+    "scale_factor": 1.5260999134625308e-05
+  },
+  "interpretation_limit": "One GOES-18 nighttime CONUS scan only. This is a parse, flag, and geometry feasibility check; it does not establish first-public availability, operational receipt coverage, cloud-classification accuracy, incremental forecast value, settlement accuracy, or trading value.",
+  "product_LZA_bounds_deg": {
+    "quantitative": [
+      0.0,
+      70.0
+    ],
+    "retrieval": [
+      0.0,
+      90.0
+    ]
+  },
+  "projection": {
+    "longitude_of_projection_origin": -137.0,
+    "perspective_point_height": 35786023.0,
+    "semi_major_axis": 6378137.0,
+    "semi_minor_axis": 6356752.31414
+  },
+  "projection_variable_attributes": {
+    "grid_mapping_name": "geostationary",
+    "inverse_flattening": "298.2572221",
+    "latitude_of_projection_origin": "0.0",
+    "long_name": "GOES-R ABI fixed grid projection",
+    "longitude_of_projection_origin": "-137.0",
+    "perspective_point_height": "35786023.0",
+    "semi_major_axis": "6378137.0",
+    "semi_minor_axis": "6356752.31414",
+    "sweep_angle_axis": "x"
+  },
+  "schema_version": 1,
+  "source_global_attributes": {
+    "Conventions": "CF-1.7",
+    "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+    "cdm_data_type": "Image",
+    "dataset_name": "OR_ABI-L2-ACMC-M6_G18_s20263030306176_e20263030308549_c20263030309280.nc",
+    "date_created": "2026-10-30T03:09:28.0Z",
+    "id": "eda221f2-83d4-4c90-a1b8-1b23fa29f8a6",
+    "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+    "instrument_ID": "FM3",
+    "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+    "iso_series_metadata_id": "b015d6f0-b002-11e1-afa6-0800200c9a66",
+    "keywords": "ATMOSPHERE > CLOUDS > CLOUD AMOUNT/FREQUENCY",
+    "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+    "license": "Unclassified data.  Access is restricted to approved users only.",
+    "naming_authority": "gov.nesdis.noaa",
+    "orbital_slot": "GOES-West",
+    "platform_ID": "G18",
+    "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+    "production_cluster": "L2 Blue",
+    "production_data_source": "Realtime",
+    "production_environment": "OE",
+    "production_site": "GCCS",
+    "project": "GOES",
+    "scene_id": "CONUS",
+    "spatial_resolution": "2.0km at nadir",
+    "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+    "summary": "The Clear Sky Mask product consists of a binary cloud mask identifying pixels as 'clear or probably clear' or 'cloudy or probably cloudy'. The binary cloud mask is generated through a series of cloud detection threshold tests that key on the spatial, spectral, and temporal characteristics associated with the cloud and clear-sky states. Product data is generated both day and night.",
+    "time_coverage_end": "2026-10-30T03:08:54.9Z",
+    "time_coverage_start": "2026-10-30T03:06:17.6Z",
+    "timeline_id": "ABI Mode 6",
+    "title": "ABI L2 Clear Sky Mask"
+  },
+  "source_identity": {
+    "file_size_on_disk": 4323246,
+    "full_body_received_at_utc": "2026-10-30T03:41:05.036Z",
+    "http_status": 200,
+    "receipt_time_definition": "local UTC time immediately after the complete HTTP response body was read",
+    "request_started_at_utc": "2026-10-30T03:41:04.509Z",
+    "s3_last_modified": "Fri, 30 Oct 2026 03:09:42 GMT",
+    "s3_last_modified_is_first_availability": false,
+    "schema_version": 1,
+    "sha256": "80dd5e88160708f39b0a4b845ee44a973b4decec22356526058d18b4efb6d3a7",
+    "sha256_on_disk": "80dd5e88160708f39b0a4b845ee44a973b4decec22356526058d18b4efb6d3a7",
+    "size_bytes": 4323246,
+    "source": "NOAA NODD public GOES-18 bucket",
+    "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030306176_e20263030308549_c20263030309280.nc",
+    "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030306176_e20263030308549_c20263030309280.nc",
+    "verified_after_atomic_finalization": true
+  },
+  "station": {
+    "coordinate_config": "configs\\intraday_probability_panel_v3_ksea.json",
+    "coordinate_config_sha256": "854153dbc84f6dc77777f5ee8ab74c2b59b974ac9ed9b0d1ff3ad8684eb7ea2e",
+    "latitude": 47.4502,
+    "longitude": -122.3088,
+    "station": "KSEA"
+  },
+  "window_diagnostics": {
+    "11": {
+      "acm_class_counts": {
+        "1": 4,
+        "2": 9,
+        "3": 108
+      },
+      "decoded_probabilities_all_in_0_1": true,
+      "decoded_probability_range_joint_good": [
+        0.320893,
+        0.9997023
+      ],
+      "dqf_counts": {
+        "0": 121
+      },
+      "dqf_zero_pixels": 121,
+      "expected_pixels": 121,
+      "grid_center_pixel_yx": [
+        102,
+        1761
+      ],
+      "joint_good_and_quantitative_fraction": 1.0,
+      "joint_good_and_quantitative_pixels": 121,
+      "joint_good_pixels": 121,
+      "nonfill_probability_pixels": 121,
+      "pixels_at_or_below_quantitative_limit": 121,
+      "quantitative_lza_limit_deg": 70.0,
+      "station_to_grid_center_distance_m": 1693.21,
+      "valid_acm_class_pixels": 121,
+      "view_zenith_angle_deg": {
+        "max": 56.59712,
+        "median": 56.36845,
+        "min": 56.14136,
+        "station_coordinate": 56.35263
+      }
+    },
+    "21": {
+      "acm_class_counts": {
+        "1": 11,
+        "2": 19,
+        "3": 411
+      },
+      "decoded_probabilities_all_in_0_1": true,
+      "decoded_probability_range_joint_good": [
+        0.2807108,
+        0.9997175
+      ],
+      "dqf_counts": {
+        "0": 441
+      },
+      "dqf_zero_pixels": 441,
+      "expected_pixels": 441,
+      "grid_center_pixel_yx": [
+        102,
+        1761
+      ],
+      "joint_good_and_quantitative_fraction": 1.0,
+      "joint_good_and_quantitative_pixels": 441,
+      "joint_good_pixels": 441,
+      "nonfill_probability_pixels": 441,
+      "pixels_at_or_below_quantitative_limit": 441,
+      "quantitative_lza_limit_deg": 70.0,
+      "station_to_grid_center_distance_m": 1693.21,
+      "valid_acm_class_pixels": 441,
+      "view_zenith_angle_deg": {
+        "max": 56.82739,
+        "median": 56.36845,
+        "min": 55.91582,
+        "station_coordinate": 56.35263
+      }
+    },
+    "5": {
+      "acm_class_counts": {
+        "3": 25
+      },
+      "decoded_probabilities_all_in_0_1": true,
+      "decoded_probability_range_joint_good": [
+        0.9810381,
+        0.9997023
+      ],
+      "dqf_counts": {
+        "0": 25
+      },
+      "dqf_zero_pixels": 25,
+      "expected_pixels": 25,
+      "grid_center_pixel_yx": [
+        102,
+        1761
+      ],
+      "joint_good_and_quantitative_fraction": 1.0,
+      "joint_good_and_quantitative_pixels": 25,
+      "joint_good_pixels": 25,
+      "nonfill_probability_pixels": 25,
+      "pixels_at_or_below_quantitative_limit": 25,
+      "quantitative_lza_limit_deg": 70.0,
+      "station_to_grid_center_distance_m": 1693.21,
+      "valid_acm_class_pixels": 25,
+      "view_zenith_angle_deg": {
+        "max": 56.45973,
+        "median": 56.36845,
+        "min": 56.27743,
+        "station_coordinate": 56.35263
+      }
+    }
+  }
+}

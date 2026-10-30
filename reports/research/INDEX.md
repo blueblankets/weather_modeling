@@ -22,6 +22,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
+| `goes18_ksea_csm_source_feasibility_v1/` | GOES-18 CSM source feasibility for KSEA | One real 2026-10-30 CONUS scan parsed; all 5x5/11x11/21x21 KSEA windows are DQF=0, valid-class, nonfill, and within the 70-degree quantitative LZA bound (21x21 max 56.82739 degrees). Single nighttime sample only; no operational receipt-coverage or classification-accuracy claim, no feature/market score. Settlement #12 and event-producer #21 remain open. Artifact: SAMPLE_AUDIT_20261030T0341Z.json | task #26, branch `codex/goes18-ksea-csm-source-feasibility-v1` |
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

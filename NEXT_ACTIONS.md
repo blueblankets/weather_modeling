@@ -89,24 +89,27 @@ score yet.
     bound to its frozen events. For each prospective contract, capture and
     hash-bind the exact event rule and version, then bind its named station,
     settlement source, outcome record, measurement method, and revision path.
-    Poll 160 completed at `2026-10-30T04:11:07.081Z` with HTTP 200 and captured
-    `YGUZ98_KWBN_202610300407`; its local GET receipt was `04:11:07.539Z`
-    (3,108,730 bytes; SHA-256
-    `3f7eac6f7433c0af7811ae623957b1e0e3fc5cbd2a4e19b6642f643fdf50ecee`). Poll
-    162 at `04:16:09.152Z` returned HTTP 200 with no new object. The full
-    parser/capture-timing audit completed at `04:18:39.840Z` and passed for 52
-    objects / 162,354,454 bytes on 163 ledger entries (tail
-    `7e25cfc9e7472ff7f05010c06fc1e338a989a54c3abe15042f48b9c49bed7602`).
-    Poll 167 completed at `2026-10-30T04:41:13.630Z` (HTTP 200, nine product
-    keys, no new object). Hash-only audit artifact
-    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T044250Z.json`
-    (SHA-256
-    `e766dc78b7ead4fe369f770abac11cc6bc6d74122901fb39e7cbe41708f060c1`)
-    verified 52 objects / 162,354,454 bytes on 168 ledger entries (tail
-    `782cac81262c7e19f31f56bd6074120ef7b98c4ea553a303f6b121cea584a6fa`).
-    This does not replace the 04:18 full parser audit. PID 5548 was no longer
-    present on the later process check; the existing lock was left untouched
-    and the collector was not restarted. Five Oct 29 Modern Standby gaps remain.
+    Poll 169 completed at `2026-10-30T04:51:15.385Z` (HTTP 200, ten product
+    keys) and captured `YGUZ98_KWBN_202610300446`; the local GET receipt was
+    `04:51:15.844Z` (3,111,111 bytes; SHA-256
+    `69e52133225bf161ce257a4363912b40a930528b6b863209fdc4891472e420d8`). The
+    full parser/capture-timing audit passed for 53 objects / 165,465,565 bytes
+    on a 171-entry ledger (tail
+    `4d5496107bc2c4c25d538fbffe8587577d8e32e25adfe8ba7406d628e3252fa0`);
+    all 53 were reparsed and verified. Artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T045300Z.json`
+    SHA-256 `1dd3f0a66db3f1efc5df7019d314315a0b1ccdf9782cc462423b9e33346f14e5`.
+    Poll 171 completed at `2026-10-30T04:56:17.482Z` (HTTP 200, ten keys,
+    no new object). A hash-only audit verified 53 objects / 165,465,565 bytes
+    on the 172-entry ledger (tail
+    `927b875ae0fbbdc0cf743c973b11c6e1dcb9ba0cde458b1b973ed0f1ffdc6dc7`);
+    artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T045740Z.json`
+    SHA-256 `9ad462ecaac35719eefd10d00169bdb450fb2afc1de1d983edfb511208c3b7b5`.
+    The full parser audit remains valid for the unchanged 53-object set. PID
+    5548 was still responding at 04:57:28Z; its lock is untouched. The earlier
+    restricted process query was inconclusive. Five Oct 29 Modern Standby gaps
+    remain.
     Metadata-only check of the exact Oct 31 event tickers at 03:49Z returned
     HTTP 404 for all eight; no quotes, payouts, or outcomes were requested.
     Its timestamped manifest and method are recorded in `SOURCE_FEASIBILITY.md`.
@@ -115,34 +118,42 @@ score yet.
     SHA-256 `dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1`.
     The preceding `04:39:37Z` attempt failed local DNS resolution and is not
     an exchange result. Neither attempt requested prices, payouts, or outcomes.
+    A third metadata-only retry at `04:57:40.361Z`–`04:57:43.550Z` again
+    returned HTTP 404 for all eight tickers; its manifest is
+    `data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261030T045740Z.json`
+    (SHA-256
+    `5a8094e062a36215062e9dc2ef0ff825db93be91beb71c2349f47871ec8535f2`).
+    All eight 52-byte bodies match the recorded SHA-256; prices, payouts, and
+    outcomes were not requested.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
-    Snapshot `interval_alignment_asof_20261030T041404Z.jsonl` (SHA-256
-    `e554c4c92b01e318369ca08bf4988ef4c0c1d3bfe568edbd0a6b694d83ccc352`)
-    maps 1,248 rows across Oct 29–Nov 1 (344/416/416/72); all are unambiguous,
-    with no cross-date or LST-midnight rows. Across 51 transitions, 22/1,048
-    comparable station-band values changed in six transitions. Band-1 duration
-    varies from 2.5 to 12 hours by issue; bands 2–3 are 12 hours in this sample.
-    Oct 30 receipt timing is 416/416 before interval start, none during or
-    after; receipt-to-end is 19.814573–44.465651 hours (median 33.382572).
-    Among 52 objects, 18 local GET receipts preceded the GRIB reference time
-    by 1.16–18.87 minutes; local receipt remains the as-of cutoff. Storage estimates remain 11.24 GB
-    at the historical median rate and 12.16 GB conservatively, below the 20 GB
-    cap. Exact event rules, settlement-source/revision binding, authorized TWC
-    access, and task #12 settlement lineage remain open. Source-only; no
-    predictive score or market comparison. The selected interval was before,
-    during, or at/after the decision in 44, 378, and 34 of 456 rows,
-    respectively; preserve interval bounds, duration, and phase if this source
-    advances to feature testing. In that Oct 29 selector, only 132/456 rows
-    selected 12-hour intervals; 324 selected periods were 2.5–9.5 hours.
-    Full capture audit
-    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T041508Z.json`
-    SHA-256 `131552b4c46cb8529ba4a04867b94c7ebad79633c0e426547cbfd0ddc402c3aa`;
-    cycle-clock audit
-    `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T041508Z.json`
-    SHA-256 `d7b385afbbfc758759aa25f5313995a30e5042f6251f185b3b937b2d09cb7e10`;
-    receipt-timing artifact
-    `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T041508Z.json`
-    SHA-256 `76faa6769f7f1f783077b5b23ae5be3c8f47acbc0fdc2c9c98f577bff5c45ad1`.
+    Snapshot `interval_alignment_asof_20261030T045300Z.jsonl` (SHA-256
+    `b368a8704dbd000c0b6d2ac7a55b0d921c132ac79b43bdf9d0c7c69870cb4a0a`)
+    maps 1,272 rows across Oct 29–Nov 1 (344/424/424/80); all are unambiguous,
+    with no cross-date or LST-midnight rows. Across 52 transitions, 22/1,072
+    comparable station-band values changed in six transitions, with one
+    transition lacking comparable intervals. Band-1 duration remains 2.5 to
+    12 hours by issue; bands 2–3 are 12 hours in this sample. Oct 30 receipt
+    timing is 424/424 before interval start, none during or after; receipt-to-
+    end is 19.145599–44.465651 hours (median 33.382447). Nineteen of 53 local
+    GET receipts preceded GRIB reference time by 1.16–18.87 minutes. Storage
+    estimates remain 11.24 GB at the historical median rate and 12.16 GB
+    conservatively, below the 20 GB cap. Exact event rules, settlement-source/
+    revision binding, authorized TWC access, and task #12 settlement lineage
+    remain open. Source-only; no predictive score or market comparison. The
+    selected interval was before, during, or at/after the decision in 44, 378,
+    and 34 of 456 rows, respectively; preserve interval bounds, duration, and
+    phase if this source advances to feature testing. In that Oct 29 selector,
+    only 132/456 rows selected 12-hour intervals; 324 selected periods were
+    2.5–9.5 hours. The full parser/capture-timing audit is
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T045300Z.json`
+    (SHA-256
+    `1dd3f0a66db3f1efc5df7019d314315a0b1ccdf9782cc462423b9e33346f14e5`); its
+    cycle-clock artifact is
+    `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T045300Z.json`
+    (SHA-256 `3158f29f1dc5a8586b41cf8d1c0312659e99c2a260c51d9d7e7efd857cecd810`)
+    and its receipt-timing artifact is
+    `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T045300Z.json`
+    (SHA-256 `ee843a64b988a272174a769ffcfa692df79aeb623345c07ea9bcf75d977babcf`).
     The separate Oct 29 availability audit selected a strictly prior local GET
     receipt for all 456 grid decisions, using 10 issue objects with nine
     switches per station; it is source timing only. See

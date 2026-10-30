@@ -863,6 +863,72 @@ successful manifest is
 `fb0cd8e659d6b00d769bc58b88bede68d4aa03e85e718f11ca21f161ddb21138`). No
 prices, payouts, or outcome values were requested. These 404s describe only
 point-in-time metadata availability; they do not establish later listing,
-full rule text, or event source/version binding. Collector PID 5548 was no
-longer present on the subsequent process check; its lock was left untouched
-and no restart was attempted.
+full rule text, or event source/version binding. An initial restricted process
+query was inconclusive because process-table access failed; a later privileged
+check at `2026-10-30T04:51:58Z` confirmed PID 5548 was still running. The lock
+was left untouched and no restart occurred.
+
+### Prospective capture refresh — 2026-10-30 04:53Z
+
+Poll 169 completed at `2026-10-30T04:51:15.385Z` (HTTP 200, ten product
+keys). It captured `YGUZ98_KWBN_202610300446`; its local successful-GET receipt
+was `2026-10-30T04:51:15.844Z`, parser completion was `04:51:16.416Z`, and the
+3,111,111-byte object hashes to
+`69e52133225bf161ce257a4363912b40a930528b6b863209fdc4891472e420d8`.
+The full parser/capture-timing audit passed for 53 objects / 165,465,565 bytes
+on a 171-entry ledger (tail
+`4d5496107bc2c4c25d538fbffe8587577d8e32e25adfe8ba7406d628e3252fa0`); all 53
+objects were reparsed and reverified, with the five Oct 29 Modern Standby gaps
+still explicit. The audit artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T045300Z.json`
+(SHA-256
+`1dd3f0a66db3f1efc5df7019d314315a0b1ccdf9782cc462423b9e33346f14e5`); its
+cycle-clock audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T045300Z.json`
+(SHA-256
+`3158f29f1dc5a8586b41cf8d1c0312659e99c2a260c51d9d7e7efd857cecd810`), and
+its receipt-timing artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T045300Z.json`
+(SHA-256
+`ee843a64b988a272174a769ffcfa692df79aeb623345c07ea9bcf75d977babcf`).
+
+The 53-object alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T045300Z.jsonl`
+(SHA-256
+`b368a8704dbd000c0b6d2ac7a55b0d921c132ac79b43bdf9d0c7c69870cb4a0a`) maps
+1,272 rows across Oct 29–Nov 1 (344/424/424/80); every row is unambiguous, with
+no cross-date or LST-midnight endpoints. Across 52 adjacent issue transitions,
+22 of 1,072 comparable station-band values changed in six transitions; one
+transition had no comparable intervals. For Oct 30, all 424 aligned rows had
+receipts before interval start, none during or after; receipt-to-end age was
+19.146–44.466 hours (median 33.382). Nineteen of 53 GET receipts preceded the
+GRIB reference time by 1.16–18.87 minutes. These are source-content and
+receipt-timing results only, not forecast skill, original public availability,
+settlement evidence, or market edge. No labels, prices, payouts, or scores
+were read. PID 5548 remained live on the privileged process check; the running
+collector was not restarted.
+
+### Prospective capture and event metadata recheck — 2026-10-30 04:58Z
+
+Poll 171 completed at `2026-10-30T04:56:17.482Z` (HTTP 200, ten product
+keys, no new object). A hash-only audit confirmed the same 53 objects /
+165,465,565 bytes against the now 172-entry ledger; tail hash
+`927b875ae0fbbdc0cf743c973b11c6e1dcb9ba0cde458b1b973ed0f1ffdc6dc7`. Its
+artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T045740Z.json`
+(SHA-256
+`9ad462ecaac35719eefd10d00169bdb450fb2afc1de1d983edfb511208c3b7b5`). The
+full parser audit at 04:53Z remains valid for the unchanged 53-object set.
+
+A metadata-only retry of the eight exact Oct 31 tickers ran from
+`2026-10-30T04:57:40.361Z` to `04:57:43.550Z`; all returned HTTP 404. The
+52-byte response bodies share SHA-256
+`dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1` and were
+verified against all eight retained raw bodies. The manifest is
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261030T045740Z.json`
+(SHA-256
+`5a8094e062a36215062e9dc2ef0ff825db93be91beb71c2349f47871ec8535f2`). Prices,
+payouts, and outcome values were not requested. This remains point-in-time
+metadata unavailability, not evidence about eventual listing or exact rule
+binding. PID 5548 was still responding at `04:57:28Z`; no restart or lock
+change occurred.

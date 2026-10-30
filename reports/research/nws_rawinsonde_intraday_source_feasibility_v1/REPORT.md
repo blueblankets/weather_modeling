@@ -51,7 +51,7 @@ The NWS feed documentation’s update schedule does not supply our collector’s
 
 The initial capture retained three snapshots (`sn.0185.txt` through `sn.0187.txt`) with local receipts. It found no target-site headers in two snapshots and two duplicate KFGZ `TTCC` headers in the other; no sounding values were persisted. Retrospective server timestamps remain separate from these local receipts.
 
-Before continuing the 24-hour window, the collector was hardened to acquire a cross-platform single-instance lock, retry transient requests with bounded exponential backoff, verify each snapshot's byte count and SHA-256, distinguish accepted, retryable, missing, and terminal-failure states, and recover seen IDs from both `state.json` and valid snapshot-ledger rows. JSONL tails with malformed bytes are preserved and reported; the next append begins on a new line. A forced stop may leave a session without a stop marker, but a resume replays the durable snapshot ledger and avoids refetching accepted snapshots. Five focused tests cover these invariants, including interruption/resume and duplicate suppression.
+Before continuing the 24-hour window, the collector was hardened to acquire a cross-platform single-instance lock, retry transient requests with bounded exponential backoff, verify each snapshot's byte count and SHA-256, distinguish accepted, retryable, missing, and terminal-failure states, and recover seen IDs from both `state.json` and valid snapshot-ledger rows. JSONL tails with malformed bytes are preserved and reported; the next append begins on a new line. A forced stop may leave a session without a stop marker, but a resume replays the durable snapshot ledger and avoids refetching accepted snapshots. Five focused collector tests cover these invariants, including interruption/resume and duplicate suppression. Three auditor tests cover ledger/status reconciliation and metadata-only validation. Three manifest tests cover deterministic sorting/writing, refusal of incomplete or value-bearing captures, and protection against racing an active collector; all eleven focused tests pass.
 
 Five polls under the default restricted process environment attempted the NWS feed and failed DNS resolution after four bounded retries (`getaddrinfo failed`). Those polls are recorded as retryable failures and did not alter or discard prior snapshot receipts. Restarting the same capture directory with the approved network-access path succeeded on its first request at 2026-10-30 02:34Z and accepted `sn.0188.txt` through `sn.0190.txt`; none contained a matching target-site report header. This indicates the earlier gap was local process network access, not a confirmed NWS feed outage. The 24-hour capture continues in `live_capture_20261030T0206Z/`.
 
@@ -89,6 +89,17 @@ After the capture stops, run the read-only integrity audit and retain its JSON s
 python -X utf8 scripts/research/audit_nws_rawinsonde_receipt_capture_v1.py `
   --capture-dir reports/research/nws_rawinsonde_intraday_source_feasibility_v1/live_capture_20261030T0206Z `
   --output reports/research/nws_rawinsonde_intraday_source_feasibility_v1/live_capture_20261030T0206Z/integrity_report.json
+```
+
+After the integrity audit passes, build a deterministic metadata-only manifest
+that sorts snapshot receipts and binds the run configuration, completion
+status, per-snapshot receipt metadata, collector/auditor hashes, and ledger
+hashes. It refuses a still-running or integrity-failing capture:
+
+```powershell
+python -X utf8 scripts/research/build_nws_rawinsonde_receipt_manifest_v1.py `
+  --capture-dir reports/research/nws_rawinsonde_intraday_source_feasibility_v1/live_capture_20261030T0206Z `
+  --output reports/research/nws_rawinsonde_intraday_source_feasibility_v1/live_capture_20261030T0206Z/source_manifest.json
 ```
 
 ## Sources

@@ -11,7 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
-| 2 | NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` | complete the bounded 24-hour capture, preserve final integrity audit and metadata-only timing evidence, and decide whether any same-day KATL/KMSY test is justified |
+| 2 | NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` | complete the bounded 24-hour capture, retain the terminal integrity audit and deterministic metadata-only source manifest, and decide whether any same-day KATL/KMSY test is justified |
 
 ## Adaptive distribution experiment status
 

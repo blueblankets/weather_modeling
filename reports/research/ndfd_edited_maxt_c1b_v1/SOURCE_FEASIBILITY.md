@@ -1243,3 +1243,31 @@ and the ten-page web-rendered document identity; the raw PDF bytes were not
 retained. Preserve the source/version discrepancy and keep scoring closed
 until an authoritative event-bound rule/version and the relevant outcome
 record are bound.
+
+### Prospective capture integrity checkpoint — 2026-10-30 15:14Z
+
+Poll 202 listed 30 product keys and captured the 14:46Z WMO issue,
+`YGUZ98_KWBN_202610301446`. Its local successful-GET receipt was
+14:51:15.400Z; the object is 3,114,101 bytes with SHA-256
+`643c1c4bad5b83b16538f8ed37edaf4fc1b014d86490e0b080e8fb609bbb0587`.
+Polls 204–207 added no objects; poll 207 completed at 15:11:19.032Z with the
+same 30 product keys.
+
+The hash-only audit completed at 15:14:34.631Z and passed for 73 verified
+objects / 227,721,744 bytes across 208 ledger entries. The ledger tail is
+`473df6ee95660425583b45ff8e719a1f14ac27da6cd3aa8a89c454b1885b0462`; the
+ledger SHA-256 is
+`2e8f462d1439e0cddb16c0d78928e34cb44cd5974c702eb61a2ade9e8b9e9e9d`. One
+UTC date is finalized and the five Oct 29 missed-as-of keys remain explicit.
+The audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T1514Z.json`
+(SHA-256
+`fa2a904f9c7ffc712371db4d1d13f76f24e79abb292ed40a53c40ac7b60626cf`).
+
+The collector lock remains held, and the ledger advanced through poll 207.
+Local process inspection does not expose PID 5548; a restart attempt was
+refused by the held lock and no lock or raw file was changed. Preserve the
+existing session and do not launch a second collector. This is source-integrity
+and availability evidence only. No labels, market quotes, results, payouts, or
+model scores were accessed; exact event settlement source/version binding
+remains incomplete and the score gate stays closed.

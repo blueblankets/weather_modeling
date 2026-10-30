@@ -268,6 +268,24 @@ score yet.
     events. Bind an authoritative event-level rule/version before claiming
     exact settlement semantics.
 
+    Capture checkpoint (15:14Z): poll 202 first captured
+    `YGUZ98_KWBN_202610301446` at local GET receipt 14:51:15.400Z (3,114,101
+    bytes; SHA-256 `643c1c4bad5b83b16538f8ed37edaf4fc1b014d86490e0b080e8fb609bbb0587`).
+    Poll 207 at 15:11:19Z returned HTTP 200 with 30 product keys and no new
+    object. Hash-only audit passed for 73 verified objects / 227,721,744 bytes
+    on the 208-entry ledger (tail
+    `473df6ee95660425583b45ff8e719a1f14ac27da6cd3aa8a89c454b1885b0462`;
+    ledger SHA-256
+    `2e8f462d1439e0cddb16c0d78928e34cb44cd5974c702eb61a2ade9e8b9e9e9d`).
+    One UTC date is finalized; five Oct 29 missed-as-of keys remain explicit.
+    The ledger advanced while its lock remained held, though local process
+    inspection cannot identify PID 5548. Preserve this collector session and
+    do not start a second one. Audit artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T1514Z.json`
+    has SHA-256
+    `fa2a904f9c7ffc712371db4d1d13f76f24e79abb292ed40a53c40ac7b60626cf`.
+    Source-only; no labels, market data, or scores.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-10-29**
+As of: **2026-10-30**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -53,8 +53,10 @@ yet.
   not establish a new predictive gain.
 - The corrected current-run Residual V1 result narrowly passes its old mechanical
   gate only on exposed retrospective dates. It is not promoted and still needs
-  fresh confirmation. Full Innovation V2 remains blocked by 32 missing source
-  records for one ledger row; corrected NBM remains a source-coverage NO-GO.
+  fresh confirmation. Innovation V2 source recovery and the complete 393-row
+  replay are now complete on an audited exposed branch; H is inconclusive and
+  G/HG are rejected, so there is no promotion or fresh confirmation. Corrected
+  NBM remains a source-coverage NO-GO.
 - The canonical Kalshi bracket mapping now follows `S(k)=P(T>=k)` exactly. The
   authoritative corrected C1 informational RPS is `0.08820`; Kalshi is
   `0.05654`, leaving a `0.03166` gap. The audit identifies mixed center and
@@ -77,6 +79,11 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- `codex/fixed-lst-innovation-v2-recovery` at `1a01013`:
+  recovered the 32 missing first-party source records and independently audited
+  the complete 393-row exact-05 replay. Primary H is inconclusive
+  (`-0.000477` CRPS; 95% CI `[-0.001516, +0.000569]`); G and HG are rejected.
+  This exposed branch result is not a promotion or fresh confirmation.
 - `codex/settlement-aware-discrete-head-v1` at `333b7c2`: the 49-field,
   center-preserving adaptive settlement head improved pooled bracket RPS by
   5.99%, but KMSY worsened by `+0.01459` (95% CI `[+0.00992,+0.01895]`) and
@@ -109,6 +116,7 @@ value or exact settlement-source skill.
 |---|---|---|
 | `codex/settlement-running-lower-bound-audit-v1` | `f6de1e2` | audited; integrate negative result |
 | `codex/residual-innovation-fresh-confirmation-v2` | `8b192fb` | audited; do not promote universal exact-05 residual |
+| `codex/fixed-lst-innovation-v2-recovery` | `1a01013` | independently audited; integrate complete source recovery and no-promotion result |
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
@@ -128,8 +136,7 @@ value or exact settlement-source skill.
 
 ## Next dependency
 
-Recover the 32 source records needed for the complete Innovation V2 ledger,
-repair corrected-window NBM source coverage, obtain fresh Residual V1
+Repair corrected-window NBM source coverage, obtain fresh Residual V1
 confirmation, and finish the additional-forecast collector acceptance tests.
 Do not fit another adaptive discrete head on the same exposed corrected-C1
 population. Any successor needs genuinely new causal information or untouched

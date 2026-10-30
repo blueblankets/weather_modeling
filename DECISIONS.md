@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-10-30**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -21,6 +21,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Head-only stage completed 2026-10-29 | The order was followed on the corrected C1 population; see D013 for the audited rejection and limits on follow-up. |
 | D013 | Do not retune adaptive discrete settlement heads on the same exposed corrected-C1 population. | Accepted 2026-10-29 | The independently audited V1 and V2 heads failed the KMSY station gate; V2 also exceeded the tail limit. A proposed two-regime residual-PMF refit was stopped pre-fit as a duplicate. A successor requires genuinely new causal information or untouched confirmation and must retain the station/tail safeguards. Evidence: branches `codex/settlement-aware-discrete-head-v1` (`333b7c2`), `codex/settlement-distribution-representation-v2` (`775863a`), and `codex/conditional-discrete-residual-shape-v1` (`2b609b7`). |
+| D014 | Do not promote the frozen exact-05 Innovation V2 candidate. | Audited branch result 2026-10-30 | All 32 missing GFS/GEFS source records were recovered and the complete 393-row replay was independently audited. Primary H is inconclusive (`-0.000477` CRPS; 95% CI `[-0.001516, +0.000569]`); G and HG are rejected. The July–August population is exposed and does not provide fresh confirmation. Evidence: `codex/fixed-lst-innovation-v2-recovery` at `1a01013`. |
 
 ## Reversal procedure
 

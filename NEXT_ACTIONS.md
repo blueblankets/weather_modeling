@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-10-29**
+As of: **2026-10-30**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -36,47 +36,41 @@ registration.
 
 ## Dependency-ordered queue
 
-1. **Recover the 32 missing Innovation V2 source records.**
-   Recover genuine source-bound GFS plus all 31 GEFS-member records for the
-   KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all
-   393 original keys under the already-fixed method. Do not retune against the
-   exposed July-August dates or reduce the full ledger to the 392-row diagnostic.
-
-2. **Repair NBM corrected-window source coverage.**
+1. **Repair NBM corrected-window source coverage.**
    Collect or recover the missing fixed-LST valid hours in a new version while
    retaining all source-certificate gates. The current 43-date / nine-ridge-row
    result is a source-coverage NO-GO and cannot support promotion.
 
-3. **Finish collector acceptance before bulk collection.**
+2. **Finish collector acceptance before bulk collection.**
    The LAV adapter and frozen local plan exist, but no bulk run is authorized by
    code completion alone. Require real-source overnight-readiness evidence and a
    measured estimate. Obtain explicit approval before new Google Cloud spending.
 
-4. **Obtain fresh Residual V1 confirmation.**
+3. **Obtain fresh Residual V1 confirmation.**
    Predeclare an untouched temporal or geographic confirmation set for the
    corrected current-run residual feature. The narrow retrospective gate reversal
    on exposed dates is not promotion evidence.
 
-5. **Resolve the ASOS five-minute operator limitation.**
+4. **Resolve the ASOS five-minute operator limitation.**
    Bind the one-minute Page-2, running five-minute climate-extremum, final CLI,
    and payout revision semantics before certifying any hard lower bound or exact
    settlement label.
 
-6. **Complete the selected additional-forecast tranche.**
+5. **Complete the selected additional-forecast tranche.**
    Preserve official source identities and gaps. Add new model families to the
    modeling table only after source and causal-availability gates pass.
 
-7. **Predeclare station-aware modeling.**
+6. **Predeclare station-aware modeling.**
    Test partial pooling and station-by-source behavior without post-hoc feature
    enablement. KDEN/NBM and KSEA/HRRR-residual are hypotheses requiring new or
    otherwise untouched confirmation, not automatic station overrides.
 
-8. **Build the full intraday residual representation only on the corrected base.**
+7. **Build the full intraday residual representation only on the corrected base.**
    If still scientifically justified, use observation-triggered residual level,
    persistence, tendency, time-to-settlement, and uncertainty effects. Do not
    repeat the rejected universal exact-05 coefficient.
 
-9. **Compare frozen weather distributions with Kalshi.**
+8. **Compare frozen weather distributions with Kalshi.**
    Begin only after the weather model, settlement operator, and evaluation dates
    are frozen. Use executable prices and preserve a prospective holdout.
 
@@ -90,6 +84,9 @@ registration.
 - Do not adopt NBM globally or at KDEN from the exposed development result.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
+- Do not promote or rerun the frozen Innovation V2 arms on the exposed July–August
+  population: source recovery is complete, H is inconclusive, and G/HG are
+  rejected. The 392-row result remains a matched-source diagnostic.
 - Do not fit or tune another adaptive discrete settlement head on the exposed
   corrected-C1 population; the two scored candidates failed station/tail gates
   and the proposed two-regime successor was a pre-fit duplicate.

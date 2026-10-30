@@ -1,0 +1,31 @@
+{
+  "adapter_script_sha256": "5E9A45A146A2B6C81E356C201D17F4C63CB617D5006B8397A9A81D943659A8FD",
+  "collector_manifest_sha256": "0A03AB29A949E6D03153850BE8EB3FCCAAADB256412C5953EAB097DB2FDCCF80",
+  "decision_input_sha256": "A990708B5A670673C40F348044B4A141D36379C7AD49163800BF926652375EA4",
+  "experiment_id": "mrms_upwind_echo_feature_adapter_v1",
+  "feature_contract": {
+    "current_scan_max_age_minutes": 10,
+    "echo_threshold_dbz": 20.0,
+    "growth_wind_direction": "same as-of decision wind direction for current and lag scans",
+    "lag_minutes": [
+      10,
+      20
+    ],
+    "product_prefix": "CONUS/MergedReflectivityQC_02.00/",
+    "regions_km": {
+      "near": "[0,10]",
+      "upwind_10_50": "(10,50]",
+      "upwind_50_100": "(50,100]"
+    },
+    "upwind_sector_half_angle_deg": 45.0
+  },
+  "output_row_count": 8,
+  "output_rows_sha256": "3FB1399E5BF00404401B1A9B187214B3C2C283EDAC79350DE1A29EE5C301C30A",
+  "raw_object_sha256_by_key": {
+    "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-150038.grib2.gz": "2619C9F6C522FD053B7BFF7BD73C46F642ACA4E3F367EEA0FAD908E88CBD4287",
+    "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-151042.grib2.gz": "261ABFC2481473FC0BB3963F7AB3BAB94DD8A6F3892E3978BA91248A93623BD9"
+  },
+  "schema_version": 1,
+  "scored": false,
+  "station_config_sha256": "3EB7638563F288FC6F593BA727B7400CB0E70ABC8916EE0C58FE96154758073C"
+}

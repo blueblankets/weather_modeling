@@ -301,6 +301,27 @@ score yet.
     `6c7aac2e86c83721aafb4fd1a11d0d037af33bb3a01f59a51cfad3f1c3d4ae76`.
     No score or market data.
 
+    Follow-up at 15:22Z: poll 209 completed at 15:21:20.859Z, listed 31
+    product keys, and captured issue `YGUZ98_KWBN_202610301516` at local GET
+    receipt 15:21:21.365Z (3,114,250 bytes; SHA-256
+    `9e2ddcbd457900dd67bee909e085c35ca56bb93558f8224949fc247156712856`).
+    Hash-only audit passed for 74 objects / 230,835,994 bytes on 211 ledger
+    entries (tail
+    `bea66463544002a55e99b621d6f4ec8eccdfb88c05a154dfe1102a0a510f9b45`;
+    artifact `capture_audit_asof_20261030T1522Z.json`, SHA-256
+    `986bbbc5bcc50d8eb05b41492c251ea809f581570cc2268fac96e0c9b391991b`).
+    The fresh interval materialization verifies all 74 raw hashes and maps
+    1,776 rows; all rows have a local receipt and one unambiguous fixed-LST
+    event date. In the latest 14:46Z→15:16Z issue pair, 16 same-interval
+    band-2/3 values were unchanged; all eight band-1 intervals shifted start
+    by 30 minutes and were not comparable. This is source-content evidence,
+    not forecast skill. Alignment artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T1521Z.jsonl`
+    has SHA-256
+    `734d66e78b1764d416c5bd5a20dc8d72cac4da71fbca1e967d12259af938af44`.
+    Five Oct 29 missed-as-of keys and the event-specific settlement gate
+    remain open; keep collection source-only and do not score.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

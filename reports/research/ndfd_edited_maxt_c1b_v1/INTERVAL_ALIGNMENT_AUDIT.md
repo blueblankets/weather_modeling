@@ -774,3 +774,35 @@ had local receipts strictly before interval start; none arrived during or
 after its interval. Receipt-to-interval-end age was 19.814573–44.465651 hours,
 with a 33.382572-hour median. These timing checks use local GET receipts only;
 they do not establish first-public availability or forecast skill.
+
+## Receipt-timed alignment refresh through poll 209 — 2026-10-30 15:21Z
+
+The new object `YGUZ98_KWBN_202610301516` was received locally at
+15:21:21.365Z. The reproducible materializer verified the byte count and
+SHA-256 of all 74 ready objects and wrote
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T1521Z.jsonl`
+(SHA-256
+`734d66e78b1764d416c5bd5a20dc8d72cac4da71fbca1e967d12259af938af44`). The
+ledger snapshot had 211 entries and tail
+`bea66463544002a55e99b621d6f4ec8eccdfb88c05a154dfe1102a0a510f9b45`.
+
+The 1,776 station-band rows cover Oct 29–Nov 1 (344/592/592/248). All rows
+have local GET receipts and map to one unambiguous fixed-LST event date; none
+spans dates or ends at LST midnight. In receipt order, 41 of 1,520 comparable
+station-band interval values changed across 9 of 73 transitions; one
+transition had no comparable values. Per band, changes were 8/368 for band 1,
+14/576 for band 2, and 19/576 for band 3. The latest value-changing
+receipt-ordered transition remained the 06:47Z→07:17Z issues, locally received
+at 09:50:02.805Z and 09:50:03.762Z; it changed two KDEN values (0.9°F in band
+1 and 1.979956°F in band 3). These are source-content changes, not forecast
+errors or skill.
+
+For the latest issue pair, 14:46Z and 15:16Z (local receipts
+14:51:15.400Z and 15:21:21.365Z), only 16 station-band interval identities
+matched: the eight band-2 and eight band-3 values were unchanged. Each of the
+eight band-1 intervals shifted its UTC start from 15:00Z to 15:30Z while
+retaining the same 00:00Z endpoint. Those eight cells are not like-for-like
+comparisons and were excluded from the value-change count. Keep interval
+duration and bounds as explicit feature metadata. None of this establishes
+settlement alignment, forecast accuracy, or Kalshi value; no labels, prices,
+or scores were used.

@@ -1291,3 +1291,28 @@ confirms that the existing session is still polling even though local process
 inspection cannot expose PID 5548. Do not start a second collector. This
 checkpoint is source-integrity evidence only; settlement-source/version
 binding remains incomplete, and no model or market score was computed.
+
+### New receipt-timed NDFD issue — 2026-10-30 15:21Z
+
+Poll sequence 209 completed at 15:21:20.859Z, returned HTTP 200, and listed
+31 product keys. It first discovered `YGUZ98_KWBN_202610301516`; the successful
+local GET receipt was 15:21:21.365Z, size 3,114,250 bytes, SHA-256
+`9e2ddcbd457900dd67bee909e085c35ca56bb93558f8224949fc247156712856`. Receipt
+time remains the as-of field; S3 LastModified is not substituted.
+
+Hash-only audit at 15:22:15–16Z passed for 74 verified objects /
+230,835,994 bytes on the 211-entry ledger (tail
+`bea66463544002a55e99b621d6f4ec8eccdfb88c05a154dfe1102a0a510f9b45`; ledger
+SHA-256
+`7b56730ee7d17bd1c95e025d9a7c69b5dd08f735fe83b4595fb98d578c23036a`). One
+UTC date is finalized, and the five Oct 29 missed-as-of keys remain explicit.
+The audit artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T1522Z.json`
+(SHA-256
+`986bbbc5bcc50d8eb05b41492c251ea809f581570cc2268fac96e0c9b391991b`).
+
+The alignment refresh through this capture is in
+`INTERVAL_ALIGNMENT_AUDIT.md` and is a source-content diagnostic only. No
+labels, market quotes, outcomes, payouts, or predictive scores were read.
+Event-specific station, measurement period, overrides, final TWC version, and
+exchange adjudication remain unresolved; the scoring gate stays closed.

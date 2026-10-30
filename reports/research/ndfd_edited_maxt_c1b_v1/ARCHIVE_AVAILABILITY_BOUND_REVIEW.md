@@ -8,14 +8,22 @@ forecast model, trading decision time, or source acceptance gates.
 
 ## Finding
 
-Current NWS guidance documents a dissemination cadence that can support a
-testable historical-availability hypothesis: new or revised NDFD data are
-incorporated and made available at the top of each hour. The directive does
-not, by itself, identify when an individual `YGUZ98_KWBN` bulletin first became
-available through the NCEI/S3 archive path used here. Treating a GRIB cycle
-timestamp plus one hour as an availability cutoff is a conservative candidate
-for a source-specific sensitivity check, not an established first-publication
-time or an adopted project rule.
+The public evidence documents different cadences at different levels. Current
+NWSI 10-201 says new or revised data are made available in NDFD at the top of
+each hour. NOAA's AWS registry describes the `wmo/` prefix as a copy of NDFD
+GRIB and gives an update frequency of as often as every half hour, varying by
+element, projection, and domain. In this capture, 73 of 74 adjacent GRIB
+reference-time gaps are 30 minutes and one is 180 minutes. The older NWS GRIB
+design page says NDFD is produced once an hour, which does not match these
+captured half-hour cycles. None of these statements specifies first-public
+availability for each `YGUZ98_KWBN` object on the NCEI/S3 route.
+
+Treating an object as available only from `GRIB reference time + 60 minutes`
+would be a useful delayed-cutoff stress case. It is not a certified conservative
+bound: the documents do not guarantee a maximum release delay, and the WMO
+bucket may refresh on a half-hour cadence. Do not use this hypothetical cutoff
+for retrospective causal inclusion until its relationship to the exact object
+and archive path is verified. It is not an adopted project rule.
 
 The current prospective collector's successful local GET receipt remains the
 only measured as-of time for these captured objects. Keep those receipt times
@@ -28,13 +36,14 @@ metadata. No labels, quotes, payouts, or forecast scores were used here.
 | Clock | What it describes | What it does not establish |
 |---|---|---|
 | WMO issue time | Bulletin issue timestamp represented in the product key/header | NDFD production cycle or first availability to users |
-| GRIB reference time | Forecast cycle timestamp encoded in the GRIB; NWS GRIB design identifies it as the NDFD production cycle | Exact release time of this WMO bulletin on the S3/NCEI path |
-| NDFD public dissemination | NWSI 10-201 describes new/revised NDFD data being made available at the top of each hour | A per-object, per-path first-seen timestamp, outage guarantee, or exact edition mapping |
+| GRIB reference time | Forecast cycle timestamp encoded in the GRIB; the NWS GRIB design page calls it the production cycle | Exact release time of this WMO bulletin on the S3/NCEI path |
+| NDFD public dissemination | NWSI 10-201 describes new/revised NDFD data becoming available at each hour; the AWS registry says its WMO copy can update every half hour | A per-object, per-path first-seen timestamp, maximum delay, outage guarantee, or exact edition mapping |
 | Local successful GET receipt | Earliest time this collector has evidence it received an object | Original public availability before collection began |
 | NCEI/S3 archive listing and `LastModified` | Archive inventory and archive object metadata | Operational forecast publication time or a real-time as-of cutoff |
 
 In the 75 captured objects, WMO issue time and GRIB reference time differ by
-13–24 minutes. Issue-to-local-receipt lag ranged from 4.12 to 464.83 minutes;
+13–24 minutes; 73 of 74 adjacent reference-time gaps are 30 minutes, and one
+gap is 180 minutes. Issue-to-local-receipt lag ranged from 4.12 to 464.83 minutes;
 the median was 76.13 minutes, with 34/75 at or below 60 minutes and 41/75 above
 60 minutes. Long local lags are consistent with collector/network gaps and do
 not show that NDFD publication was late. Conversely, a successful archive GET
@@ -44,21 +53,23 @@ only proves local observation at receipt. These counts come from
 
 ## Candidate cutoff and limits
 
-For a bounded timing sensitivity analysis, test a deliberately delayed cutoff
-of `GRIB reference time + 60 minutes`. This is a simple buffer beyond the
-documented hourly release cadence for the sampled half-hour production cycles;
-it is not a statement that NWS guarantees availability exactly 60 minutes
-after a reference time. A boundary-based alternative would round a production
-cycle forward to the next documented hourly dissemination boundary, but it
-also needs the bulletin-to-cycle mapping and product-path behavior verified.
+For timing sensitivity only, one may test a delayed cutoff of
+`GRIB reference time + 60 minutes`. This tests how a one-hour delay changes
+eligibility; it does not follow as a guaranteed bound from the hourly NWSI
+language or the half-hour AWS registry cadence. A boundary-based alternative
+would round a production cycle forward to the next documented hourly
+dissemination boundary, but it also needs the bulletin-to-cycle mapping and
+product-path behavior verified.
 
 Do not use either candidate as an availability fact until all of the following
 are checked for the exact product and period:
 
 1. The GRIB reference time and WMO bulletin edition are mapped to the NDFD
    production/publication event for `YGUZ98_KWBN`.
-2. The NWS hourly dissemination language is shown to cover the live WMO/S3 path
-   used here, including revisions, delays, outages, and retries.
+2. The relationship among the hourly NWSI statement, the half-hour AWS WMO
+   copy cadence, and the live `YGUZ98_KWBN` S3 path is resolved, including
+   revisions, delays, outages, and retries; a maximum release delay is
+   established before any historical inclusion rule is used.
 3. A continuous local capture sample and archived operational objects are
    compared without replacing missing or late local receipts with archive
    timestamps.
@@ -67,9 +78,10 @@ are checked for the exact product and period:
 
 The XML service's separately documented :25/:55 update schedule describes a
 different service path and is not transferred to the GRIB/WMO product. The
-current evidence supports investigating a conservative candidate cutoff; it
-does not support retrospective NDFD scoring or a claim of Kalshi-market edge.
-The contract settlement source/operator/finality gates remain open.
+current evidence supports timing sensitivity research, but no defensible
+historical first-availability bound or retrospective NDFD score. No claim of
+Kalshi-market edge is supported. Contract settlement source/operator/finality
+gates remain open.
 
 ## Evidence and sources
 
@@ -77,9 +89,16 @@ The contract settlement source/operator/finality gates remain open.
   identifies NWSI 10-201 as current.
 - [NWSI 10-201, National Digital Forecast Database Specifications](https://www.weather.gov/media/directives/010_pdfs/pd01002001curr.pdf),
   §4.3, describes the dynamic grid production/revision process and hourly
-  dissemination. The directive is dated 2023-11-21.
+  dissemination; §4.7 identifies NWS-hosted GRIB access. The directive is dated
+  2023-11-21.
+- [NOAA NDFD AWS Open Data Registry](https://registry.opendata.aws/noaa-ndfd/)
+  identifies the `wmo/` prefix as a copy of NDFD GRIB and states updates can
+  occur as often as every half hour, depending on element, projection, and
+  domain.
 - [NWS NDFD GRIB design](https://graphical.weather.gov/docs/grib_design.html)
-  identifies the GRIB reference time as the NDFD production cycle.
+  identifies the GRIB reference time as the NDFD production cycle and says the
+  database is produced once an hour; the latter cadence conflicts with the
+  2026 half-hour reference cycles in this sample.
 - [NWS Digital Weather XML service](https://digital.weather.gov/xml/rest.php)
   documents a distinct twice-hourly XML service update schedule; it is not
   evidence for the WMO/GRIB archive path.
@@ -90,6 +109,8 @@ The contract settlement source/operator/finality gates remain open.
 - Local cycle audit:
   `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T155218Z.json`,
   SHA-256 `04dec9fd3ca3b055f7897ebfb9756b9f1da653ae2eb5f0ae7e2081906540a92b`.
+  Across its 75 rows there are 74 adjacent reference-time gaps: 73 are 30
+  minutes and one is 180 minutes.
 - Local latest interval alignment:
   `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T1552Z.jsonl`,
   SHA-256 `8f0b1abfe8c0e054cae347438795718ca1a04d155b249220ad6c9233f58131ff`.

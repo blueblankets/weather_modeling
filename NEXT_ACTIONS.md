@@ -322,6 +322,16 @@ score yet.
     Five Oct 29 missed-as-of keys and the event-specific settlement gate
     remain open; keep collection source-only and do not score.
 
+    Follow-up at 15:28Z: poll 211 completed at 15:26:22.766Z, returned HTTP
+    200, and found no new object. Hash-only audit passed for the unchanged 74
+    objects / 230,835,994 bytes on 212 ledger entries (tail
+    `3e02bfa7439ed4eb0a5f93fb52e2b8e11d6da8115a4a11afe6c3cf1f1e17d3b3`;
+    artifact `capture_audit_asof_20261030T152805Z.json`, SHA-256
+    `3941d3fecc1cb0161d8d33299b8ef931611a87b339bd0359ef1179262ecddf52`).
+    Five Oct 29 missed-as-of keys remain explicit. No raw object changed,
+    labels, market data, or scores were read, and the existing collector was
+    left running without restart.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

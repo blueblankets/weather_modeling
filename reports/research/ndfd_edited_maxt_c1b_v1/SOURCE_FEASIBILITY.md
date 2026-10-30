@@ -1316,3 +1316,27 @@ The alignment refresh through this capture is in
 labels, market quotes, outcomes, payouts, or predictive scores were read.
 Event-specific station, measurement period, overrides, final TWC version, and
 exchange adjudication remain unresolved; the scoring gate stays closed.
+
+### Hash-only integrity refresh — 2026-10-30 15:28Z
+
+Poll 211 completed at `2026-10-30T15:26:22.766Z` (HTTP 200, 31 product keys,
+no new object). The hash-only audit at 15:28:05Z passed for the unchanged 74
+objects / 230,835,994 bytes on the 212-entry ledger (tail
+`3e02bfa7439ed4eb0a5f93fb52e2b8e11d6da8115a4a11afe6c3cf1f1e17d3b3`). One
+UTC date is finalized; the five Oct 29 missed-as-of keys remain explicit.
+Artifacts:
+
+- `data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T152805Z.json`
+  (SHA-256
+  `3941d3fecc1cb0161d8d33299b8ef931611a87b339bd0359ef1179262ecddf52`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T152805Z.json`
+  (SHA-256
+  `fa461357f8188440acd9be1b18e5fcd6372a10302329b0176b7e14a3dd7f4420`)
+- `data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T152805Z.json`
+  (SHA-256
+  `b084d8dee0b74b92afc96e6af5820fd88713bda5072848c858c809c936ad1f66`)
+
+The source alignment is unchanged and remains bound to the same 74 object
+hashes. This checkpoint confirms source integrity only; no labels, prices,
+payouts, outcomes, or model scores were read, and the event-specific settlement
+gate remains closed.

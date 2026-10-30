@@ -1,0 +1,191 @@
+{
+  "audited_at_utc": "2026-10-30T15:22:39.770Z",
+  "capture_window_utc": {
+    "end": "2026-11-13T08:00:00.000Z",
+    "start": "2026-10-29T04:24:45.000Z"
+  },
+  "experiment_id": "goes19-acm-cloud-transition-feasibility-v1",
+  "ignored_unterminated_ledger_tail": false,
+  "interpretation": "The audit measures only this collector's successful listing cadence and local receipt records. It does not establish first-public source availability or upstream delay. Poll gaps confound scan-to-first-listing lag; nominal-poll subsets are descriptive, not a source-availability guarantee.",
+  "ledger_sha256": "867c86de03d9768882045ab97f763c65723ed6d3713c58e0917e9d0aa0b2e0a8",
+  "manifest_sha256": "3f5b1c457d9e159621ca16f35fb1fc83ae727732b0d227196208e3ad246b34d6",
+  "manifest_snapshot": {
+    "accepted_bytes": 1854200703,
+    "accepted_objects": 383,
+    "last_poll_finished_at_utc": "2026-10-30T15:21:54.725Z",
+    "status": "running"
+  },
+  "poll_grouping": {
+    "accepted_listing_records": 1194,
+    "continuity_gap_threshold_seconds": 90.0,
+    "gaps_over_threshold": [
+      {
+        "from_poll_utc": "2026-10-29T06:47:33.919000Z",
+        "gap_seconds": 19248.154,
+        "to_poll_utc": "2026-10-29T12:08:22.073000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-30T05:17:02.356000Z",
+        "gap_seconds": 16378.175,
+        "to_poll_utc": "2026-10-30T09:50:00.531000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-30T09:50:00.531000Z",
+        "gap_seconds": 16042.438,
+        "to_poll_utc": "2026-10-30T14:17:22.969000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-29T21:54:08.739000Z",
+        "gap_seconds": 14724.898,
+        "to_poll_utc": "2026-10-30T01:59:33.637000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-29T12:08:22.073000Z",
+        "gap_seconds": 8660.408,
+        "to_poll_utc": "2026-10-29T14:32:42.481000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-29T14:42:14.605000Z",
+        "gap_seconds": 7601.45,
+        "to_poll_utc": "2026-10-29T16:48:56.055000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-29T17:34:03.192000Z",
+        "gap_seconds": 5627.598,
+        "to_poll_utc": "2026-10-29T19:07:50.790000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-29T17:11:46.146000Z",
+        "gap_seconds": 780.422,
+        "to_poll_utc": "2026-10-29T17:24:46.568000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-29T20:51:59.871000Z",
+        "gap_seconds": 614.007,
+        "to_poll_utc": "2026-10-29T21:02:13.878000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-29T21:08:32.852000Z",
+        "gap_seconds": 460.944,
+        "to_poll_utc": "2026-10-29T21:16:13.796000Z"
+      },
+      {
+        "from_poll_utc": "2026-10-30T01:59:33.637000Z",
+        "gap_seconds": 91.96,
+        "to_poll_utc": "2026-10-30T02:01:05.597000Z"
+      }
+    ],
+    "gaps_over_threshold_count": 11,
+    "grouped_poll_count": 583,
+    "grouping_gap_seconds": 5.0,
+    "listing_records_by_status": {
+      "accepted": 1194
+    }
+  },
+  "post_launch_scan_receipts": {
+    "accepted_scan_count": 371,
+    "completed_get_minus_first_local_listing": {
+      "count": 371,
+      "max_seconds": 15976.134,
+      "median_seconds": 4.062,
+      "min_seconds": 0.27,
+      "p90_nearest_rank_seconds": 15961.503
+    },
+    "first_local_listing_minus_s3_last_modified_nominal_poll": {
+      "count": 117,
+      "max_seconds": 62.09,
+      "median_seconds": 34.685,
+      "min_seconds": -0.884,
+      "p90_nearest_rank_seconds": 57.179
+    },
+    "first_local_listing_minus_scan_end_all": {
+      "count": 371,
+      "max_seconds": 19167.539,
+      "median_seconds": 3066.634,
+      "min_seconds": 39.699,
+      "p90_nearest_rank_seconds": 12366.061
+    },
+    "first_local_listing_minus_scan_end_nominal_poll": {
+      "count": 117,
+      "max_seconds": 121.221,
+      "median_seconds": 78.238,
+      "min_seconds": 46.751,
+      "p90_nearest_rank_seconds": 102.186
+    },
+    "largest_gap_associated_receipts": [
+      {
+        "first_listed_at_local_utc": "2026-10-29T12:08:22.139Z",
+        "preceding_poll_gap_seconds": 19248.154,
+        "scan_end_to_listing_seconds": 19167.539,
+        "scan_end_utc": "2026-10-29T06:48:54.600Z",
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020646173_e20263020648546_c20263020649270.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-29T12:08:22.139Z",
+        "preceding_poll_gap_seconds": 19248.154,
+        "scan_end_to_listing_seconds": 18867.539,
+        "scan_end_utc": "2026-10-29T06:53:54.600Z",
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020651173_e20263020653546_c20263020654283.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-29T12:08:22.139Z",
+        "preceding_poll_gap_seconds": 19248.154,
+        "scan_end_to_listing_seconds": 18567.539,
+        "scan_end_utc": "2026-10-29T06:58:54.600Z",
+        "source_key": "ABI-L2-ACMC/2026/302/06/OR_ABI-L2-ACMC-M6_G19_s20263020656173_e20263020658546_c20263020659286.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T09:50:00.598Z",
+        "preceding_poll_gap_seconds": 16378.175,
+        "scan_end_to_listing_seconds": 16265.898,
+        "scan_end_utc": "2026-10-30T05:18:54.700Z",
+        "source_key": "ABI-L2-ACMC/2026/303/05/OR_ABI-L2-ACMC-M6_G19_s20263030516173_e20263030518547_c20263030519286.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T09:50:00.598Z",
+        "preceding_poll_gap_seconds": 16378.175,
+        "scan_end_to_listing_seconds": 15965.898,
+        "scan_end_utc": "2026-10-30T05:23:54.700Z",
+        "source_key": "ABI-L2-ACMC/2026/303/05/OR_ABI-L2-ACMC-M6_G19_s20263030521173_e20263030523547_c20263030524270.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:17:23.035Z",
+        "preceding_poll_gap_seconds": 16042.438,
+        "scan_end_to_listing_seconds": 15808.335,
+        "scan_end_utc": "2026-10-30T09:53:54.700Z",
+        "source_key": "ABI-L2-ACMC/2026/303/09/OR_ABI-L2-ACMC-M6_G19_s20263030951174_e20263030953547_c20263030954258.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T09:50:00.598Z",
+        "preceding_poll_gap_seconds": 16378.175,
+        "scan_end_to_listing_seconds": 15665.898,
+        "scan_end_utc": "2026-10-30T05:28:54.700Z",
+        "source_key": "ABI-L2-ACMC/2026/303/05/OR_ABI-L2-ACMC-M6_G19_s20263030526173_e20263030528547_c20263030529298.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:17:23.035Z",
+        "preceding_poll_gap_seconds": 16042.438,
+        "scan_end_to_listing_seconds": 15508.335,
+        "scan_end_utc": "2026-10-30T09:58:54.700Z",
+        "source_key": "ABI-L2-ACMC/2026/303/09/OR_ABI-L2-ACMC-M6_G19_s20263030956174_e20263030958547_c20263030959286.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T09:50:00.598Z",
+        "preceding_poll_gap_seconds": 16378.175,
+        "scan_end_to_listing_seconds": 15365.898,
+        "scan_end_utc": "2026-10-30T05:33:54.700Z",
+        "source_key": "ABI-L2-ACMC/2026/303/05/OR_ABI-L2-ACMC-M6_G19_s20263030531173_e20263030533547_c20263030534286.nc"
+      },
+      {
+        "first_listed_at_local_utc": "2026-10-30T14:17:23.107Z",
+        "preceding_poll_gap_seconds": 16042.438,
+        "scan_end_to_listing_seconds": 15208.407,
+        "scan_end_utc": "2026-10-30T10:03:54.700Z",
+        "source_key": "ABI-L2-ACMC/2026/303/10/OR_ABI-L2-ACMC-M6_G19_s20263031001174_e20263031003547_c20263031004288.nc"
+      }
+    ],
+    "mapped_to_poll_gaps": 254,
+    "unmatched_to_poll_group": 0
+  },
+  "schema_version": 1
+}

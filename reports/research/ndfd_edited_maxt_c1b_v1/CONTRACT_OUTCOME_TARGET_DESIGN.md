@@ -56,6 +56,26 @@ documents event settlement sources and per-market fields including `result`,
 for each event and verify final-state semantics; field presence in the schema
 alone does not establish finality or immutability.
 
+The current [Kalshi market-settlement FAQ](https://help.kalshi.com/en/articles/13823821-market-faqs)
+defines settlement as the point when the official outcome is confirmed and
+Kalshi finalizes the result. Its [weather-market guidance](https://help.kalshi.com/en/articles/13823837-weather-markets)
+also says the specific market rules identify the settlement source. Together,
+these support the payout-target estimand: an exact, final Kalshi result is the
+target for contract-outcome RPS, without separately retrieving the upstream
+TWC measurement. They do not support a claim about numeric weather-source
+accuracy.
+
+For that estimand, the capture still needs the complete event and market
+responses, exact rule text/version, event and ticker identities, the complete
+contract ladder, the final result and settlement fields, and an explicit
+pre-score policy for provisional, void, refunded, or otherwise non-binary
+outcomes. Recheck the settled records after the initial capture and preserve
+all versions so later changes are visible. Do not infer finality from field
+presence or from a market closing; if the source does not establish a final
+result, exclude that event under the frozen rule. This is a design clarification
+only: it does not waive the active #13 task's task #12 gate or resolve the #24
+lineage discussion.
+
 ## Do not conflate the stored fields
 
 The existing

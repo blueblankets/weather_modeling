@@ -1,0 +1,74 @@
+{
+  "audit_as_of_utc": "2026-10-30T15:06:40.394Z",
+  "cross_capture_alignment": {
+    "interpretation": "Near-identical local polling windows across two collectors are consistent with a shared local interruption; this does not identify its cause or establish an upstream source outage or availability time.",
+    "other_capture": "GOES-18 task #26 poll-continuity audit",
+    "other_capture_artifact": "reports/research/goes18_ksea_csm_source_feasibility_v1/CAPTURE_POLL_CONTINUITY_20261030T1459Z.json",
+    "other_capture_artifact_sha256": "033579BDCC35A2FE03FFCFBABA737027DA5C5DD327003E52D4182DB4602E4CE3",
+    "other_capture_branch": "codex/goes18-ksea-csm-source-feasibility-v1",
+    "other_capture_commit": "26ce777",
+    "paired_gaps": [
+      {
+        "end_time_difference_seconds": -4.719,
+        "goes18_gap": {
+          "from_poll_utc": "2026-10-30T05:16:52.201000Z",
+          "gap_seconds": 16388.245,
+          "to_poll_utc": "2026-10-30T09:50:00.446000Z"
+        },
+        "start_time_difference_seconds": 14.039,
+        "weather_index_gap": {
+          "from_cycle": 497,
+          "from_poll_utc": "2026-10-30T05:17:06.240Z",
+          "gap_seconds": 16369.487,
+          "to_cycle": 498,
+          "to_poll_utc": "2026-10-30T09:49:55.727Z"
+        }
+      },
+      {
+        "end_time_difference_seconds": -9.728,
+        "goes18_gap": {
+          "from_poll_utc": "2026-10-30T09:50:00.446000Z",
+          "gap_seconds": 16009.217,
+          "to_poll_utc": "2026-10-30T14:16:49.663000Z"
+        },
+        "start_time_difference_seconds": -4.719,
+        "weather_index_gap": {
+          "from_cycle": 498,
+          "from_poll_utc": "2026-10-30T09:49:55.727Z",
+          "gap_seconds": 16004.208,
+          "to_cycle": 499,
+          "to_poll_utc": "2026-10-30T14:16:39.935Z"
+        }
+      }
+    ]
+  },
+  "cycle_start_gap_threshold_seconds": 90,
+  "event_ledger_prefix": {
+    "bytes_through_cycle": 5224956,
+    "complete_cycle_summary_count": 549,
+    "event_line_count_through_cycle": 3867,
+    "path": "data/raw/kalshi_weather_index_station_blend_feasibility_v1/capture/events.jsonl",
+    "sha256_through_cycle": "2449DA830066206E3EB714E4086AC5825FDFDE6597B4969DA27B9324AE056A65",
+    "through_cycle": 549
+  },
+  "gaps_over_90_seconds_through_cycle_331": 10,
+  "gaps_over_90_seconds_total": 12,
+  "method": "Compare consecutive completed cycle_summary.started_at_utc values; count intervals strictly greater than 90 seconds. No source payload or outcome data used.",
+  "new_gaps_after_cycle_331": [
+    {
+      "from_cycle": 497,
+      "from_poll_utc": "2026-10-30T05:17:06.240Z",
+      "gap_seconds": 16369.487,
+      "to_cycle": 498,
+      "to_poll_utc": "2026-10-30T09:49:55.727Z"
+    },
+    {
+      "from_cycle": 498,
+      "from_poll_utc": "2026-10-30T09:49:55.727Z",
+      "gap_seconds": 16004.208,
+      "to_cycle": 499,
+      "to_poll_utc": "2026-10-30T14:16:39.935Z"
+    }
+  ],
+  "prior_checkpoint_cycle": 331
+}

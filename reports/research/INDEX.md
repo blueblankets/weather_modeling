@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-10-29**
+As of: **2026-10-30**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -9,7 +9,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 
 | Evidence | Scope | Current interpretation | Integration state |
 |---|---|---|---|
-| kalshi_weather_index_station_blend_feasibility_v1/ | public minute city-index and detailed member-temperature capture for Boston, Puget Sound, and LA | 02:31:32Z integrity PASS through cycle 331: 1,017 index attempts, 991 verified responses, 970 unique / 1.50 MB, zero errors. All 2,498 returned points remain incomplete and 11,707 member rows pending; no non-null `obs_time_ms` / `primary_code`. Source-receipt vs local-response lag -0.289 to 163.381s is not first-public evidence. Ten start gaps >90s: two startup/checkpoint, seven match host standby/network disconnection, one unresolved; largest 5h20m18s. Treat gaps as uncovered local receipts. CFTC status mismatch and daily-high settlement gate remain; AWC comparison deferred. No model score. Artifacts: `CAPTURE_INTEGRITY_PROGRESS_20261030T0231Z.json`, `CAPTURE_CADENCE_HOST_CONTINUITY_20261030T0231Z.json`, `AWC_OVERLAP_EVIDENCE_GATE_20261029T2051Z.json` | branch codex/kalshi-weather-index-feasibility-v1, bounded capture with explicit gaps |
+| kalshi_weather_index_station_blend_feasibility_v1/ | public minute city-index and detailed member-temperature capture for Boston, Puget Sound, and LA | 15:04:37Z integrity PASS through cycle 546: 1,639 verified responses, 1,613 unique / 2.33 MB, zero errors. All 3,866 returned points remain incomplete and all 18,119 member rows pending; no non-null `obs_time_ms` / `primary_code`. Source-receipt vs local-response lag -0.289 to 163.381s is not first-public evidence. Cadence through cycle 549 has 12 start gaps >90s; two new 4h+ gaps nearly align with task #26 GOES-18 capture gaps (boundaries differ by <14s), consistent with shared local interruption but cause unknown. Treat gaps as uncovered local receipts. CFTC status mismatch and daily-high settlement gate remain; AWC comparison deferred. No model score. Artifacts: `CAPTURE_INTEGRITY_PROGRESS_20261030T1504Z.json`, `CAPTURE_CADENCE_DELTA_20261030T1505Z.json`, `CAPTURE_CADENCE_HOST_CONTINUITY_20261030T0231Z.json`, `AWC_OVERLAP_EVIDENCE_GATE_20261029T2051Z.json` | branch codex/kalshi-weather-index-feasibility-v1, bounded capture with explicit gaps |
 | `intraday_probability_forecast_adapter_v6/` | 96-month canonical forecast adapter | Full-history adapter complete and reusable | main |
 | `intraday_probability_model_v5_operator_residual/` | eight-station mixed-intraday weather model | Current retrospective location comparator; not production | main |
 | `intraday_probability_model_v5_conditional_width/` | frozen V5 location plus conditional scale | Development improvement; requires corrected/fresh confirmation | main |

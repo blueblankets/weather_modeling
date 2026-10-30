@@ -10,7 +10,7 @@ in research reports and the archive.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| 1 | LAV availability and downstream eligibility | `codex/additional-forecast-collector-v1` at `92973ba` | Full-root collection acceptance passed; establish historical first-publication/receipt semantics before causal use, and keep archive use retrospective-only until then |
 
 ## Controlled model experiment status
 
@@ -43,10 +43,12 @@ scope; it is not a rejection of all future distribution research.
    retaining all source-certificate gates. The current 43-date / nine-ridge-row
    result is a source-coverage NO-GO and cannot support promotion.
 
-3. **Finish collector acceptance before bulk collection.**
-   The LAV adapter and frozen local plan exist, but no bulk run is authorized by
-   code completion alone. Require real-source overnight-readiness evidence and a
-   measured estimate. Obtain explicit approval before new Google Cloud spending.
+3. **Certify historical LAV availability before causal model use.**
+   Full-root collector acceptance is complete on branch
+   `codex/additional-forecast-collector-v1` at `92973ba`; the manifest still has
+   `availability_certified=false`. Historical archive retrieval does not establish
+   first-publication time. Use the archive for retrospective development only
+   unless a source-bound availability rule is demonstrated.
 
 4. **Obtain fresh Residual V1 confirmation.**
    Predeclare an untouched temporal or geographic confirmation set for the
@@ -58,9 +60,10 @@ scope; it is not a rejection of all future distribution research.
    and payout revision semantics before certifying any hard lower bound or exact
    settlement label.
 
-6. **Complete the selected additional-forecast tranche.**
-   Preserve official source identities and gaps. Add new model families to the
-   modeling table only after source and causal-availability gates pass.
+6. **Evaluate LAV feature value only after the source gate.**
+   The full archive is accepted, but causal availability is unproven. Do not use
+   it as an as-of predictor until timing is bound. Any development screen must
+   remain explicitly retrospective and preserve an untouched confirmation set.
 
 7. **Predeclare station-aware modeling.**
    Test partial pooling and station-by-source behavior without post-hoc feature

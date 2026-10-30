@@ -90,7 +90,7 @@ have not been merged into `main` as of 2026-10-30.
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
-| Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
+| Additional forecast collector | `codex/additional-forecast-collector-v1` at `92973ba` | **ACCEPTANCE COMPLETE ON BRANCH; NOT INTEGRATED** — 2,304 full-source objects and 2,304 schema-v2 extracts pass full-root verification; historical first-publication availability remains uncertified (`availability_certified=false`); no causal or trading conclusion |
 
 No controlled model experiment is currently authorized from the tested discrete-head / soft-prior line. The latest candidate fails its frozen station and tail safeguards; do not proceed to a center change on top of it. C1 remains the current comparator. Any successor needs a distinct preregistered hypothesis and fresh untouched confirmation.
 
@@ -105,6 +105,7 @@ No controlled model experiment is currently authorized from the tested discrete-
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
+| `codex/additional-forecast-collector-v1` | `92973ba` | full LAV source/extraction acceptance PASS; historical first-publication availability uncertified; causal integration pending |
 
 ## Important limitations
 
@@ -122,7 +123,9 @@ No controlled model experiment is currently authorized from the tested discrete-
 ## Next dependency
 
 Recover the 32 source records needed for the complete Innovation V2 ledger,
-repair corrected-window NBM source coverage, obtain fresh Residual V1
-confirmation, and finish the additional-forecast collector acceptance tests.
-The ASOS five-minute operator limitation remains a separate settlement gate. See
-`NEXT_ACTIONS.md`.
+repair corrected-window NBM source coverage, and obtain fresh Residual V1
+confirmation. Full LAV collection acceptance is complete on branch
+`codex/additional-forecast-collector-v1` at `92973ba`, but historical
+first-publication availability remains uncertified; do not use the archive as a
+causal input until that gate is resolved. The ASOS five-minute operator
+limitation remains a separate settlement gate. See `NEXT_ACTIONS.md`.

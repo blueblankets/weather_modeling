@@ -135,6 +135,20 @@ score yet.
     This audit found one finalized UTC date and five explicit missed-as-of
     keys. No new object was captured, no model or market data was read, and the
     collector was neither restarted nor unlocked.
+    Poll 174 completed at `2026-10-30T05:11:20.144Z` and captured
+    `YGUZ98_KWBN_202610300506` (3,105,648 bytes; local receipt
+    `05:11:20.578Z`; SHA-256
+    `d272820903fbe7ad3e797955ab8e1c01f73f8f8b91a7790d2cbedae56526837a`).
+    Full parser audit passed for 54 objects / 168,571,213 bytes on the
+    176-entry ledger; artifact `capture_audit_asof_20261030T051200Z.json`
+    SHA-256 `852b1ca7fba073b636a6545f0495323e1d5feb81e8f43cf1b1654d752ee5dd3b`.
+    Alignment now has 1,296 unambiguous rows across Oct 29–Nov 1; 22/1,096
+    comparable values changed in six of 53 transitions, with no new value
+    change on the latest issue. The 05:06Z WMO issue had a 05:30Z GRIB
+    reference time, but the object was locally received at 05:11:20.578Z;
+    continue using the local GET receipt as the as-of cutoff. Its cycle-clock
+    and receipt-timing audits are recorded in the research report. No labels,
+    market data, or scores were read.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
     Snapshot `interval_alignment_asof_20261030T045300Z.jsonl` (SHA-256
     `b368a8704dbd000c0b6d2ac7a55b0d921c132ac79b43bdf9d0c7c69870cb4a0a`)

@@ -949,3 +949,45 @@ Oct 29. Project process check confirmed PID 5548 live at 05:07Z; the collector
 was not restarted and its lock was not changed. This is source-integrity
 evidence only; no labels, prices, payouts, outcomes, or model scores were
 accessed.
+
+### Prospective capture refresh — 2026-10-30 05:14Z
+
+Poll 174 completed at `2026-10-30T05:11:20.144Z` (HTTP 200, eleven product
+keys) and listed `YGUZ98_KWBN_202610300506`. The object was received locally at
+`05:11:20.578Z`, parsed by `05:11:20.975Z`, and is 3,105,648 bytes with
+SHA-256
+`d272820903fbe7ad3e797955ab8e1c01f73f8f8b91a7790d2cbedae56526837a`.
+The full parser/capture audit passed for 54 objects / 168,571,213 bytes on
+the 176-entry ledger (tail
+`6767fa6c2ba7fb13bdbfee85e15d5d124d994c19351f72811203ed29751cd448`), with
+all 54 objects reparsed. Capture audit
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261030T051200Z.json`
+has SHA-256
+`852b1ca7fba073b636a6545f0495323e1d5feb81e8f43cf1b1654d752ee5dd3b`.
+
+Alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261030T051200Z.jsonl`
+has SHA-256
+`c8bbe72c3b3ef787550f3b7d4daf9598e6250ef3f77419b966190ff778a1b08a` and maps
+1,296 rows unambiguously across Oct 29–Nov 1 (344/432/432/88); no interval
+crosses an event-date boundary or ends at LST midnight. Across 53 adjacent
+issue transitions, 22 of 1,096 station-band values changed in six transitions; the
+newest issue added no further value changes. Band-1 duration remains 2.5–12
+hours and bands 2–3 are 12 hours in this sample. The updated GRIB cycle audit
+is
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261030T051200Z.json`
+(SHA-256
+`c6ba348370328f9aec54b2b3a680b0e47e7a945f09252ecefad33c694ec5b46c`). The
+new WMO issue time was `05:06Z`, its GRIB reference time `05:30Z`, and its
+successful local GET receipt `05:11:20.578Z`, 18.657 minutes before the GRIB
+reference time. Across all 54 receipts, 20 preceded and 34 were at or after
+GRIB reference time; local GET receipt remains the causal as-of cutoff. For
+Oct 30, all 432 mapped rows had receipts before interval start, none during or
+after; receipt-to-interval-end was 18.811–44.466 hours (median 33.382). The
+receipt-timing artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261030T051200Z.json`
+(SHA-256
+`2d9701f87fb71f96fcb2b71e7d809c5fc44ece35232a104f8f1f49f19580ce34`). These
+are source identity, content, and timing results only; they establish neither
+first-public availability nor forecast skill. No labels, prices, payouts,
+outcomes, or model scores were accessed.

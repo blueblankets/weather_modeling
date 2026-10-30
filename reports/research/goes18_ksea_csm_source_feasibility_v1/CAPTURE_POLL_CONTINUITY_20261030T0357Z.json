@@ -1,0 +1,64 @@
+{
+  "audited_at_utc": "2026-10-30T03:57:55.127Z",
+  "capture_window_utc": {
+    "end": "2026-11-13T08:00:00.000Z",
+    "start": "2026-10-30T03:51:04.370Z"
+  },
+  "experiment_id": "goes18-acm-csm-prospective-receipt-v1",
+  "ignored_unterminated_ledger_tail": false,
+  "interpretation": "The audit measures only this collector's successful listing cadence and local receipt records. It does not establish first-public source availability or upstream delay. Poll gaps confound scan-to-first-listing lag; nominal-poll subsets are descriptive, not a source-availability guarantee.",
+  "ledger_sha256": "593d5fe777cad6abb5b7b012ca4e330d0d29ac758aa5d68c648faf4a8bea7630",
+  "manifest_sha256": "671e91d71f6cd3279944fccc70d215ab8d50bb96817b00e679b2c176eb9eb82e",
+  "manifest_snapshot": {
+    "accepted_bytes": 56109797,
+    "accepted_objects": 13,
+    "last_poll_finished_at_utc": "2026-10-30T03:57:14.753Z",
+    "status": "running"
+  },
+  "poll_grouping": {
+    "accepted_listing_records": 14,
+    "continuity_gap_threshold_seconds": 90.0,
+    "gaps_over_threshold": [],
+    "gaps_over_threshold_count": 0,
+    "grouped_poll_count": 7,
+    "grouping_gap_seconds": 5.0,
+    "listing_records_by_status": {
+      "accepted": 14
+    }
+  },
+  "post_launch_scan_receipts": {
+    "accepted_scan_count": 1,
+    "completed_get_minus_first_local_listing": {
+      "count": 1,
+      "max_seconds": 0.46,
+      "median_seconds": 0.46,
+      "min_seconds": 0.46,
+      "p90_nearest_rank_seconds": 0.46
+    },
+    "first_local_listing_minus_s3_last_modified_nominal_poll": {
+      "count": 1,
+      "max_seconds": 37.049,
+      "median_seconds": 37.049,
+      "min_seconds": 37.049,
+      "p90_nearest_rank_seconds": 37.049
+    },
+    "first_local_listing_minus_scan_end_all": {
+      "count": 1,
+      "max_seconds": 77.149,
+      "median_seconds": 77.149,
+      "min_seconds": 77.149,
+      "p90_nearest_rank_seconds": 77.149
+    },
+    "first_local_listing_minus_scan_end_nominal_poll": {
+      "count": 1,
+      "max_seconds": 77.149,
+      "median_seconds": 77.149,
+      "min_seconds": 77.149,
+      "p90_nearest_rank_seconds": 77.149
+    },
+    "largest_gap_associated_receipts": [],
+    "mapped_to_poll_gaps": 0,
+    "unmatched_to_poll_group": 0
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,139 @@
+{
+  "audit_as_of_utc": "2026-10-30T03:57:14.753Z",
+  "capture_status": "running",
+  "capture_window_utc": [
+    "2026-10-30T03:51:04.370Z",
+    "2026-11-13T08:00:00.000Z"
+  ],
+  "experiment_id": "goes18-acm-csm-prospective-receipt-v1",
+  "interpretation": "Integrity applies only to objects materialized in this snapshot. Local receipt times prove when this collector possessed an object; they do not prove first public availability or predictive value.",
+  "ledger_sha256": "593d5fe777cad6abb5b7b012ca4e330d0d29ac758aa5d68c648faf4a8bea7630",
+  "manifest_sha256": "671e91d71f6cd3279944fccc70d215ab8d50bb96817b00e679b2c176eb9eb82e",
+  "objects": [
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:05.500Z",
+      "scan_end_utc": "2026-10-30T02:53:54.900Z",
+      "scan_start_utc": "2026-10-30T02:51:17.500Z",
+      "sha256": "c5681b46c4d67c6dd100d8e2d35062829dae76fe1081f6cd0f88b4c837612605",
+      "size_bytes": 4287953,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G18_s20263030251175_e20263030253549_c20263030254302.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:06.346Z",
+      "scan_end_utc": "2026-10-30T02:58:54.900Z",
+      "scan_start_utc": "2026-10-30T02:56:17.600Z",
+      "sha256": "581635b96240b5dd3713a232c242e9deaf06d8fea76cb3634798c0b84228fc46",
+      "size_bytes": 4300113,
+      "source_key": "ABI-L2-ACMC/2026/303/02/OR_ABI-L2-ACMC-M6_G18_s20263030256176_e20263030258549_c20263030259273.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:06.576Z",
+      "scan_end_utc": "2026-10-30T03:03:54.900Z",
+      "scan_start_utc": "2026-10-30T03:01:17.600Z",
+      "sha256": "382ae30197ad7f5b716085218be1becfce78a398cc4eda31cbf2d4372b519502",
+      "size_bytes": 4310877,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030301176_e20263030303549_c20263030304310.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:06.810Z",
+      "scan_end_utc": "2026-10-30T03:08:54.900Z",
+      "scan_start_utc": "2026-10-30T03:06:17.600Z",
+      "sha256": "80dd5e88160708f39b0a4b845ee44a973b4decec22356526058d18b4efb6d3a7",
+      "size_bytes": 4323246,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030306176_e20263030308549_c20263030309280.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:07.068Z",
+      "scan_end_utc": "2026-10-30T03:13:54.900Z",
+      "scan_start_utc": "2026-10-30T03:11:17.600Z",
+      "sha256": "84f8208545e14184b2f7cd866c234ee222a6ad1c198776cdd9ccdc3e0275a9e8",
+      "size_bytes": 4326823,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030311176_e20263030313549_c20263030314286.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:07.316Z",
+      "scan_end_utc": "2026-10-30T03:18:54.900Z",
+      "scan_start_utc": "2026-10-30T03:16:17.600Z",
+      "sha256": "f82cad8407bb99835da9b70a1af707fb26072135425f57780021e1bac8594e22",
+      "size_bytes": 4328970,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030316176_e20263030318549_c20263030319312.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:07.546Z",
+      "scan_end_utc": "2026-10-30T03:23:54.900Z",
+      "scan_start_utc": "2026-10-30T03:21:17.600Z",
+      "sha256": "17a81d9eac04ac3eca2ecb72fbd12c8c8799308d558440fd1e8c653a0315d6d9",
+      "size_bytes": 4323991,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030321176_e20263030323549_c20263030324277.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:07.777Z",
+      "scan_end_utc": "2026-10-30T03:28:54.900Z",
+      "scan_start_utc": "2026-10-30T03:26:17.600Z",
+      "sha256": "0d7c9b32c99eb489af56044694b25fff4b1deded354758204bcff35557741aaf",
+      "size_bytes": 4324337,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030326176_e20263030328549_c20263030329302.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:08.021Z",
+      "scan_end_utc": "2026-10-30T03:33:54.900Z",
+      "scan_start_utc": "2026-10-30T03:31:17.600Z",
+      "sha256": "8ed832889a9087464d231bdca239595f5c57152bb3000b265ec20467862467bd",
+      "size_bytes": 4320027,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030331176_e20263030333549_c20263030334293.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:08.236Z",
+      "scan_end_utc": "2026-10-30T03:38:54.900Z",
+      "scan_start_utc": "2026-10-30T03:36:17.600Z",
+      "sha256": "73e8b2dc4114f8b488ae17d69cb4dcbe1b2365afdc69b58107c9a42c8da6eddc",
+      "size_bytes": 4318164,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030336176_e20263030338549_c20263030339304.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:08.449Z",
+      "scan_end_utc": "2026-10-30T03:43:54.900Z",
+      "scan_start_utc": "2026-10-30T03:41:17.600Z",
+      "sha256": "f56cafef6b4aaa44f3553eba9181b259e48332db1edcbfe309592811e75c4d46",
+      "size_bytes": 4316237,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030341176_e20263030343549_c20263030344289.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:51:08.718Z",
+      "scan_end_utc": "2026-10-30T03:48:54.900Z",
+      "scan_start_utc": "2026-10-30T03:46:17.600Z",
+      "sha256": "da6747b7107b53c7eca5721336b68d8d1e75ff9501c35435cb51c8210ad48372",
+      "size_bytes": 4320595,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030346176_e20263030348549_c20263030349307.nc"
+    },
+    {
+      "retrieved_at_utc": "2026-10-30T03:55:12.509Z",
+      "scan_end_utc": "2026-10-30T03:53:54.900Z",
+      "scan_start_utc": "2026-10-30T03:51:17.600Z",
+      "sha256": "d85b3285b3753ede199169a524556e13e2d618087c416bc2bdc429196bdfa88e",
+      "size_bytes": 4308464,
+      "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030351176_e20263030353549_c20263030354276.nc"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "accepted_bytes": 56109797,
+    "accepted_objects": 13,
+    "all_size_and_sha256_checks_passed": true,
+    "materialized_objects": 13,
+    "post_capture_scan_receipt_lags": [
+      {
+        "seconds_after_scan_end": 77.609,
+        "source_key": "ABI-L2-ACMC/2026/303/03/OR_ABI-L2-ACMC-M6_G18_s20263030351176_e20263030353549_c20263030354276.nc"
+      }
+    ],
+    "scan_interval_seconds_counts": {
+      "300": 12
+    },
+    "scan_start_max_utc": "2026-10-30T03:51:17.600000Z",
+    "scan_start_min_utc": "2026-10-30T02:51:17.500000Z",
+    "scans_started_during_capture_window": 1,
+    "unique_accepted_keys": 13,
+    "unresolved_missing_retryable_or_terminal_objects": 0
+  }
+}

@@ -54,7 +54,16 @@ python scripts/research/collect_goes18_acm_csm_capture_v1.py --output data/raw/g
 
 The separate preflight catch-up poll started at `2026-10-30T03:48:04.203Z` and finished at `03:48:08.849Z`: 12 objects / 51,760,440 bytes were accepted across two hourly listing prefixes, with zero retryable, missing, or terminal objects. Those smoke/catch-up records are preserved at `data/raw/goes18_acm_csm_preflight_20261030/` and are excluded from prospective availability coverage. The 20 GB budget is sized from the single sample's 4.32 MB body and nominal 5-minute CONUS cadence (about 17.7 GB over this window if object sizes and cadence stay near that sample); it is a hard stop, not an availability assumption.
 
-The live capture's first poll finished at `2026-10-30T03:51:08.799Z` with 12 objects / 51,801,333 bytes accepted and no retryable, missing, or terminal objects. The second poll finished at `03:52:09.603Z`, and the third at `03:53:10.374Z`; both found no new objects or errors, with poll starts about 60.6 and 60.7 seconds apart. This confirms only initial collector continuity, not availability coverage or long-run poll reliability. The first poll includes files whose scans began before capture launch; their local GET receipts are recorded in the ledger. As of the third poll, the manifest reports `running`.
+At the integrity snapshot through `2026-10-30T03:57:14Z`, 13 unique objects / 56,109,797 bytes were accepted and materialized; all size and SHA-256 checks passed, with zero unresolved objects. The 12 scan-start intervals in this one-hour startup sample are all 300 seconds. One scan began after capture start (`03:51:17.6Z`, ended `03:53:54.9Z`) and its complete local GET receipt came 77.609 seconds after scan end. The poll-continuity snapshot grouped seven local listing polls through `03:57:14Z`, found no gap over 90 seconds, and mapped the single in-window scan to a nominal poll. This is only one in-window scan over about six minutes; it cannot establish availability coverage, long-run reliability, or first-public availability. The first poll includes files whose scans began before capture launch; their local GET receipts are preserved in the ledger.
+
+Reproduce these snapshot checks with:
+
+```powershell
+python scripts/research/audit_goes18_acm_capture_integrity_v1.py --capture-root data/raw/goes18_acm_csm_prospective_capture_v1 --output reports/research/goes18_ksea_csm_source_feasibility_v1/CAPTURE_INTEGRITY_20261030T0357Z.json
+python scripts/research/audit_goes18_capture_poll_continuity_v1.py --capture-root data/raw/goes18_acm_csm_prospective_capture_v1 --output reports/research/goes18_ksea_csm_source_feasibility_v1/CAPTURE_POLL_CONTINUITY_20261030T0357Z.json
+```
+
+The collector remains `running` in the manifest. The collector tests passed (9 tests); the snapshot-audit tests passed (7 tests).
 
 Coverage and receipt-age summaries remain pending. Any later summary must distinguish scan end from local GET receipt, and must not use LastModified as the first-availability time.
 
@@ -68,7 +77,9 @@ No forecast model, training label, market quote, market outcome, feature score, 
 
 - `scripts/research/audit_goes18_ksea_csm_source_v1.py` SHA-256: `1d601422e8951825b12b9a18a6ff461a965d7622d34ab84a629fe46e9f5747d6`
 - `scripts/research/collect_goes18_acm_csm_capture_v1.py` and `tests/test_goes18_acm_csm_capture_v1.py` implement and exercise the bounded source-only collector.
+- `scripts/research/audit_goes18_acm_capture_integrity_v1.py`, `scripts/research/audit_goes18_capture_poll_continuity_v1.py`, and their focused tests audit immutable receipts and local poll timing.
 - `SAMPLE_AUDIT_20261030T0341Z.json` SHA-256: `6747e4a8402aee78ffc476652ac126ec330829a7e0847e09c8c3e72b5c577ba6`
+- `CAPTURE_INTEGRITY_20261030T0357Z.json` and `CAPTURE_POLL_CONTINUITY_20261030T0357Z.json` are early snapshots, not coverage-completion results.
 - Raw sample SHA-256: `80dd5e88160708f39b0a4b845ee44a973b4decec22356526058d18b4efb6d3a7` (raw bytes remain outside Git).
 
 ## Primary references

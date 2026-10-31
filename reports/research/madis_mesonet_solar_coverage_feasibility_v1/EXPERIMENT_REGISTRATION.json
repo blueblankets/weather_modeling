@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "experiment_id": "madis_mesonet_solar_coverage_feasibility_v1",
+  "board_task_id": 37,
+  "owner": "Serev Kest",
+  "status": "preregistered_metadata_feasibility_only",
+  "branch": "codex/madis-mesonet-solar-coverage-feasibility-v1",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "registered_at_utc": "2026-10-31T05:36:00Z",
+  "question": "Do MADIS-distributed mesonet providers expose current, publicly usable site-level solar-radiation capability at enough of the frozen V5 airport markets to justify a separate live-data feasibility experiment?",
+  "hypothesis": "A subset of regional mesonets may provide independent ground pyranometer information near airports that the sparse USCRN network does not cover.",
+  "scope": {
+    "markets": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "target_coordinates_source": {
+      "path": "configs/geographic_rich_native_transfer_v1.json",
+      "sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c"
+    },
+    "station_mapping_rule": "For each frozen airport, identify the nearest eligible station with site-level solar-radiation metadata. Compute great-circle distance. Count only stations at or inside 50 km; report all nearest distances and uncovered markets.",
+    "excluded_network": "USCRN is excluded because it was separately screened in board task 36."
+  },
+  "source_plan": {
+    "primary_pages": [
+      "https://madis.ncep.noaa.gov/mesonet_solar_radiation.shtml",
+      "https://madis.ncep.noaa.gov/nmesonet_solar_radiation.shtml",
+      "https://madis.ncep.noaa.gov/mesonet_providers.shtml",
+      "https://madis.ncep.noaa.gov/madis_restrictions.shtml"
+    ],
+    "allowed_content": "Official provider solar-variable inventory, site-level station IDs and coordinates, provider current/active status, update time, and distribution category only.",
+    "maximum_requests": 4,
+    "maximum_cumulative_response_bytes": 10485760,
+    "retry_policy": "No retries. Stop on a failed request, unsupported format, or response-cap exceedance.",
+    "site_capability_rule": "A provider-level statement that some stations report solar radiation is insufficient; the candidate station itself must be tied to the solar variable through current official metadata."
+  },
+  "predeclared_gate": {
+    "continue_to_a_separate_live-source-registration_only_if": "At least four of the eight airports have an eligible site-level solar-radiation station within 50 km, the metadata show current activity within 2 hours, and the provider distribution category is public full distribution with no manual approval or paid account.",
+    "otherwise": "Reject further MADIS solar-network collection for this broad eight-market scope. Do not retrieve observations."
+  },
+  "prohibited_inputs_and_actions": [
+    "Observation payloads or live station values",
+    "Historical archives",
+    "Weather forecasts or settled weather labels",
+    "Kalshi prices, quotes, or trade results",
+    "Model fitting, scoring, or performance claims",
+    "Credentials, account applications, paid services, or cloud spending",
+    "Changes to active GOES DSR, source-feasibility, or collector tasks"
+  ],
+  "evaluation": {
+    "model_or_market_scores": false,
+    "forecast_features_created": false,
+    "market_probabilities_produced": false,
+    "trade_decisions_produced": false,
+    "sealed_data_accessed": false
+  },
+  "source_discovery_protocol_note": {
+    "deviation": "General web discovery before this registration returned search-result snippets containing current solar-radiation observations from Iowa Environmental Mesonet pages for stations CO_DCP/BAWC2, NE_DCP/MTRN1, and CO_DCP/AENC2. Those record-level snippets are quarantined and excluded from this experiment's station mapping, gate, and evidence. They were not fetched directly or analyzed. All subsequent source access is limited to the metadata-only plan above."
+  },
+  "rejection_rule": "If site-level solar capability, 2-hour activity, public unrestricted access, or the four-market distance gate cannot be established from bounded official metadata, stop and preserve a negative feasibility result. Any observation retrieval requires a new board task and preregistration.",
+  "artifacts": ["EXPERIMENT_REGISTRATION.json", "REPORT.md", "source_register.md", "station_coverage.csv", "metadata_receipt.json"]
+}

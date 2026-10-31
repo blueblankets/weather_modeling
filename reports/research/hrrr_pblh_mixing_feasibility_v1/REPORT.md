@@ -86,15 +86,24 @@ importance. This is not an HRRR study and does not test PBL height as an
 incremental predictor; it only bounds the mechanism claim. [Lemburg and Fink,
 *Weather and Forecasting* (2022)](https://journals.ametsoc.org/view/journals/wefo/37/10/WAF-D-22-0033.1.xml).
 
-NOAA documents HRRR's HPBL as a model-diagnosed hybrid mixing-depth quantity,
-not a direct observation. Together, these sources make a causal relation to
-high-temperature evolution physically plausible, especially through mixing and
-residual-layer state, but do not establish useful new information beyond C1+B's
-existing temperature, wind, cloud, and solar-state fields. This is a researcher
-inference, not source or predictive evidence. If the feature later clears the
-schedule and lineage gates, keep the first test to the predeclared single
-scalar and judge incremental value by a separate frozen experiment. No labels,
-market data, or scores were used for this literature screen.
+A field study compared daytime HRRR PBL-height estimates with profiler
+observations at eight Pacific Northwest sites during WFIP2. It found better
+PBL-height accuracy on cloud-free days; an experimental physics package also
+improved PBLH estimates, while 2-m temperature improved to a lesser extent.
+The authors linked the PBLH and surface changes to cloud/radiation and mixing
+feedbacks. This is direct HRRR evidence, but it covers selected 2016 periods in
+complex terrain, does not study daily maximum temperature, and does not test
+incremental forecast value of HPBL. [Bianco et al., *Boundary-Layer
+Meteorology* (2022)](https://link.springer.com/article/10.1007/s10546-021-00645-x).
+
+Together, the HRRR field study and the separate ECMWF Tmax-error study make a
+conditional physical relation plausible, but raise a clear redundancy risk:
+HPBL may partly summarize cloud/shortwave and mixing errors already represented
+by C1+B inputs. This is a researcher inference, not source or predictive
+evidence. If the feature later clears the schedule and lineage gates, keep the
+first test to the predeclared single scalar and judge incremental value by a
+separate frozen experiment. No labels, market data, or scores were used for
+this literature screen.
 
 ## Bounded sample evidence
 

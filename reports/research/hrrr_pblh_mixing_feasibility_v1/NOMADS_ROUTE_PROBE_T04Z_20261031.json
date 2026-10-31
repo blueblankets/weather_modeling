@@ -1,0 +1,31 @@
+{
+  "collector_code_sha256": "09ff4d2de835bebf81e01a5b66a10591f9c99c33804f34202104be20e839ce10",
+  "cycle_utc": "2026-10-31T04:00:00Z",
+  "field_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/hrrr/prod/hrrr.20261031/conus/hrrr.t04z.wrfsfcf01.grib2",
+  "index_body_bytes": 0,
+  "index_error": "HTTP 404",
+  "index_http_status": 404,
+  "index_parse": null,
+  "index_raw_path": null,
+  "index_request_completed_utc": "2026-10-31T04:31:40.590Z",
+  "index_request_started_utc": "2026-10-31T04:31:40.249Z",
+  "index_response_metadata": {
+    "content-length": "196",
+    "date": "Sat, 31 Oct 2026 04:31:40 GMT"
+  },
+  "index_sha256": null,
+  "parser_version": "hrrr_hpbl_idx_v1",
+  "payload_body_bytes": null,
+  "payload_error": null,
+  "payload_http_status": null,
+  "payload_raw_path": null,
+  "payload_request_completed_utc": null,
+  "payload_request_started_utc": null,
+  "payload_response_metadata": null,
+  "payload_sha256": null,
+  "probe_method": "one bounded index GET; one exact byte-range GET only if the index is accepted and parsed",
+  "schema_version": 1,
+  "source": "NOAA NOMADS HRRR production directory",
+  "source_url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/hrrr/prod/hrrr.20261031/conus/hrrr.t04z.wrfsfcf01.grib2.idx",
+  "valid_time_utc": "2026-10-31T05:00:00Z"
+}

@@ -289,3 +289,19 @@ Before any score:
 
 No weather score, market comparison, promotion recommendation, or trading claim
 was produced.
+
+### Alternate NOAA NOMADS route probe: 2026-10-31 04Z/f01
+
+To test whether the official NOMADS route exposed the same cycle before the
+active AWS S3 route, one bounded GET requested the exact 04Z/f01 index at
+`2026-10-31T04:31:40.249Z`; it completed at `04:31:40.590Z` with HTTP 404 and
+no response body captured. The existing S3 monitor's next check completed at
+`04:31:44.662Z`, also HTTP 404. Thus this paired snapshot, about 31 minutes
+after cycle time, gives no evidence that NOMADS exposed the field earlier. No
+range or GRIB payload was requested from NOMADS. The receipt record is
+`NOMADS_ROUTE_PROBE_T04Z_20261031.json`, SHA-256
+`e92a54316bedb4782042b553eaea73632680a640fb688aa054d5a31301104f46`.
+
+This is one paired source check, not a latency distribution, a first-public
+time, or a general availability rule. It does not change the open event-driven
+C1+B schedule or authorize model scoring.

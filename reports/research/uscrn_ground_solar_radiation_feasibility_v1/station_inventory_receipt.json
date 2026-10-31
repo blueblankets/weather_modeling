@@ -1,0 +1,21 @@
+{
+  "distance_method": "great-circle haversine, Earth radius 6371.0088 km",
+  "experiment_id": "uscrn_ground_solar_radiation_feasibility_v1",
+  "nearest_station_count_within_100km": 4,
+  "nearest_station_count_within_50km": 1,
+  "schema_version": 1,
+  "source": {
+    "bytes_received": 88075,
+    "declared_content_length": -1,
+    "etag": null,
+    "last_modified": null,
+    "request_end_utc": "2026-10-31T05:30:38.841Z",
+    "request_start_utc": "2026-10-31T05:30:38.374Z",
+    "response_status": 200,
+    "sha256": "a34e22a2356200602d9a1e67b0a160456d46b860d13610789e5da64b2b271f71",
+    "source_url": "https://www.ncei.noaa.gov/access/crn/station-listing"
+  },
+  "station_inventory_active_crn_count": 144,
+  "target_coordinates_path": "configs\\geographic_rich_native_transfer_v1.json",
+  "target_coordinates_sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c"
+}

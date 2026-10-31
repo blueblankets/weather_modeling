@@ -3,7 +3,7 @@
   "experiment_id": "uscrn_ground_solar_radiation_feasibility_v1",
   "board_task_id": 36,
   "owner": "Serev Kest",
-  "status": "registered_before_station_record_access",
+  "status": "completed_rejected_coverage_gate",
   "branch": "codex/uscrn-ground-solar-radiation-feasibility-v1",
   "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
   "hypothesis": "Receipt-timed USCRN pyranometer observations may add independent, local evidence of realized cloud attenuation and surface heating beyond GOES Enterprise DSR and frozen C1+B, helping explain some large daytime daily-high center misses.",

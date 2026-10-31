@@ -1,0 +1,9 @@
+market,airport_lat,airport_lon,nearest_eligible_solar_site,distance_km,site_active_within_2h,solar_capability_site_level,distribution_category,verified_gate_pass,reason
+KATL,33.6407,-84.4277,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"
+KAUS,30.1831,-97.68063,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"
+KBOS,42.3656,-71.0096,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"
+KDEN,39.8561,-104.6737,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"
+KLAX,33.9425,-118.4081,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"
+KMSY,29.99739,-90.27773,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"
+KPHX,33.4342,-112.0116,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"
+KSEA,47.4502,-122.3088,,,,,,false,"No current site-level solar capability/coordinate/access crosswalk in allowed metadata"

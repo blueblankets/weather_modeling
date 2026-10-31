@@ -22,6 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
+| `madis_mesonet_solar_coverage_feasibility_v1/` | Frozen eight-market MADIS mesonet radiation source feasibility | Rejected at metadata gate: station-level solar capability, geography, freshness, and public access could not be linked; no model scores | branch `codex/madis-mesonet-solar-coverage-feasibility-v1` |
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

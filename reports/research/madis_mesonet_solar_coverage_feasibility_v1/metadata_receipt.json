@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "experiment_id": "madis_mesonet_solar_coverage_feasibility_v1",
+  "board_task_id": 37,
+  "registered_commit": "0e121a8",
+  "retrieval_date_utc": "2026-10-31",
+  "retrieval_interface": "Web page open/click; no raw source files downloaded",
+  "registered_request_cap": 4,
+  "registered_byte_cap": 10485760,
+  "metadata_page_requests_used": 4,
+  "direct_download_bytes": 0,
+  "cumulative_raw_response_bytes": null,
+  "cumulative_raw_response_bytes_note": "The web reading interface did not expose raw response byte counts or source-body hashes. No direct source download occurred. Exact raw-byte cap compliance cannot be independently attested.",
+  "requests": [
+    {
+      "source": "https://madis.ncep.noaa.gov/mesonet_providers.shtml",
+      "operation": "open",
+      "returned_page_kind": "HTML extraction",
+      "page_timestamp_text": "Active-site column: Oct 29 13:10 UTC; provider table last updated Apr 20 2021",
+      "raw_bytes": null,
+      "sha256": null
+    },
+    {
+      "source": "https://madis.ncep.noaa.gov/madis_restrictions.shtml",
+      "operation": "open",
+      "returned_page_kind": "HTML extraction",
+      "page_timestamp_text": "Last updated 24 May 2017",
+      "raw_bytes": null,
+      "sha256": null
+    },
+    {
+      "source": "https://madis.ncep.noaa.gov/nmesonet_solar_radiation.shtml",
+      "operation": "open",
+      "returned_page_kind": "HTML extraction",
+      "page_timestamp_text": "Last updated 15 Mar 2017",
+      "raw_bytes": null,
+      "sha256": null
+    },
+    {
+      "source": "https://madis-data.ncep.noaa.gov/madisPublic1/data/stations/station.changes",
+      "operation": "click from provider page",
+      "returned_page_kind": "text change log",
+      "page_timestamp_text": "No complete-inventory timestamp surfaced in the returned text",
+      "raw_bytes": null,
+      "sha256": null
+    }
+  ],
+  "outcome": {
+    "eligible_station_site_crosswalk_found": false,
+    "markets_verified": 0,
+    "markets_total": 8,
+    "observations_retrieved": false,
+    "score_or_market_data_used": false,
+    "gate_result": "FAIL_NOT_VERIFIABLE_FROM_ALLOWED_METADATA"
+  },
+  "excluded_pre_registration_search_snippets": [
+    "https://mesonet.agron.iastate.edu/sites/current.php?network=CO_DCP&station=BAWC2",
+    "https://mesonet.agron.iastate.edu/sites/current.php?network=NE_DCP&station=MTRN1",
+    "https://mesonet.agron.iastate.edu/sites/current.php?network=CO_DCP&station=AENC2"
+  ],
+  "protocol_deviations": [
+    "The fourth post-registration metadata request opened the provider-linked weekly station-change log instead of repeating the Integrated Mesonet solar inventory already seen during discovery. The request cap and preregistered gate were unchanged."
+  ]
+}

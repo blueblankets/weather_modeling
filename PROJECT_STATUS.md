@@ -213,13 +213,19 @@ full page-hash-bound inventory is in
 `data/derived/ndfd_edited_maxt_c1b_v1/archive_key_coverage_asof_20261029.json`;
 the detailed method and limitations are in the NDFD source-feasibility report.
 
-The latest local capture received issue `YGUZ98_KWBN_202610291416` at
-`14:37:05.098Z`. The collector missed polls during a Windows sleep interval
-from `12:08:14.897Z` to `14:31:46.110Z`; 11 discovered NDFD issues were received
-only after wake, with their local receipt times preserved. The next poll at
-14:36:59.540Z captured five newer issues. Full parser/hash reparse passed for
-29 objects / 90.66 MB and 73 ledger entries, with zero missed keys or finalized
-dates. This is source-only evidence; settlement-label and score gates remain
+The latest NDFD capture continuity audit at `2026-10-31T02:49:34Z` passed a
+full parser reparse for 94 unique objects / 296,550,993 bytes on the 252-entry
+ledger. Poll 244 at `2026-10-30T23:01:17Z` was followed by a 225.58-minute gap
+before poll 246 at `2026-10-31T02:46:52Z`. The October 30 date-close listing
+found 48 keys, 46 locally ready, and two missed-as-of keys
+(`wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302316` and
+`wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302347`); these remain excluded from
+earlier decisions. Poll 246 captured five October 31 issues from 00:16Z through
+02:16Z, with local GET receipts around 02:47Z. Seven missed-as-of keys are
+recorded across October 29–30. The audit
+artifact and detailed limitations are in
+`reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md`.
+This remains source-only evidence; settlement-label and scoring gates remain
 closed.
 
 Prospective metadata-only captures on Oct 30 now link all eight Oct 31 event

@@ -34,8 +34,8 @@ artifact.
 C1 remains the frozen comparator. The next model experiment must use a
 materially different causal hypothesis and keep the station and tail safeguards.
 Choose it from new evidence produced by the active source investigations; the
-NDFD one-day receipt audit is availability evidence only and is not a reason to
-score yet.
+NDFD prospective receipt capture is availability evidence only and is not a
+reason to score yet.
 
 ## Dependency-ordered queue
 
@@ -366,6 +366,17 @@ score yet.
     `03fff3ecd263e27e14d3a82d4fa592843c133bcb12d239a45f1ca088c1855cce`).
     Five Oct 29 gaps remain; no source object changed, and no labels, market
     data, or scores were accessed.
+
+    Follow-up at 02:49Z Oct 31: poll 244 at 23:01:17Z was followed by no
+    recorded listing until poll 246 at 02:46:52Z (225.58 minutes). Date-close
+    sequence 245 listed 48 October 30 keys; 46 were ready and two remained
+    missed-as-of (`YGUZ98_KWBN_202610302316` and `_202610302347`). Poll 246
+    captured five October 31 issues (00:16Z–02:16Z) with successful local GET
+    receipts around 02:47Z. Full parser reparse passed for 94 objects /
+    296,550,993 bytes on the 252-entry ledger; seven missed-as-of keys remain.
+    Historical public-read timing is still unverified; no backdating, labels,
+    market data, payouts, outcomes, or scores. See
+    `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md`.
 
 ## Do not start or repeat
 

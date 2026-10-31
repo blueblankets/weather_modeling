@@ -418,12 +418,22 @@ reason to score yet.
 
 ## NDFD candidate-consumer checkpoint — 2026-10-31
 
-The NDFD candidate feature adapter `ndfd_candidate_feature_consumer_v1` now
-passes a real-record smoke and focused restart/idempotence tests. After its
-code and tests are committed and pushed, bootstrap the live consumer at the
-current source-ledger tail, verify cursor resume, and keep it running for only
-newly appended objects. Bootstrap must exclude all prestart objects. Its
-`feature_ready_utc` applies only to the separate
+Commit `76dfdd46e2347110ed88cf6c22b991604dac2e8b` is pushed. The default
+consumer bootstrapped at source sequence 289 / tail
+`57356df51d08d085205363e67b64f87298e6f93b252b56a82c62c129ee99ae81`, excluded
+all 100 prestart objects, and passed a second `once` resume check without
+reprocessing. Hidden consumer PID 8652 is running from
+`2026-10-31T05:31:09.646Z` and watches only the local append-only ledger. Its
+bootstrap identity is bound in
+`data/derived/ndfd_edited_maxt_c1b_v1/candidate_feature_consumer_bootstrap_asof_20261031T0531Z.json`.
+Continue monitoring its durable consumer ledger for post-bootstrap source
+objects. The first live poll, sequence 290 at `05:32:30.810Z`, returned HTTP
+200 with no new object; PID 8652 durably advanced the cursor at
+`05:32:34.693Z` to tail
+`bba0eaef12c866df40f067666e7b822e52341a95c3d25b1196746239221a0a8e`. No
+post-bootstrap feature batch has been accepted yet; see
+`data/derived/ndfd_edited_maxt_c1b_v1/candidate_feature_consumer_cursor_asof_20261031T0533Z.json`.
+Any `feature_ready_utc` applies only to the separate
 `ndfd_candidate_interval_max_v1` schema; C1+B consumer readiness remains
 unmeasured and the feature-test score gate stays closed pending exact settlement
 binding and preregistration.

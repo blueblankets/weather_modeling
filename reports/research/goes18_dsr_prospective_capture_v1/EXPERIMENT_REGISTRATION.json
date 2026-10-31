@@ -1,0 +1,57 @@
+{
+  "experiment_id": "goes18_dsr_prospective_capture_v1",
+  "board_task_id": 34,
+  "researcher": "Cumulattice (Researcher 2)",
+  "branch": "codex/goes18-dsr-prospective-capture-v1",
+  "base_commit": "f5809fa72bc31045b8a02e027a9c48456351953e",
+  "kind": "source_capture_and_unscored_coverage_audit",
+  "status": "predeclared_before_capture",
+  "hypothesis": "Receipt-timed GOES-18 Enterprise DSR may add local observed shortwave-flux information absent from frozen C1+B and explain some large daytime center misses, but it is an ABI-derived estimate correlated with CSM and may be redundant.",
+  "baseline": "No weather-model baseline or candidate is scored in this source-only task. Frozen C1+B is named only as a possible later comparator.",
+  "source": {
+    "product": "NOAA GOES-18 ABI-L2-DSRF Full Disk Enterprise",
+    "station_windows": "same eight task-32 frozen 5x5 windows",
+    "availability_rule": "Record scan times, poll interval, last-not-seen poll, first local listing, and retrieval timestamps; first local listing is not NOAA first-public time.",
+    "quality_rule": "Preserve raw per-pixel DQF; only DQF=0 is eligible for a future feature; degraded/invalid values are never silently treated as good.",
+    "source_terms": "NOAA NODD public policy is noted; preserve the generic NetCDF approved-users-only attribute conflict in receipts."
+  },
+  "collection_bounds": {
+    "poll_seconds": 60,
+    "max_objects_in_flight": 1,
+    "transfer_cap_bytes": 8000000000,
+    "stop_time_utc": "2026-11-13T08:00:00Z",
+    "sectors": ["Full Disk"],
+    "no_full_object_fallback": true
+  },
+  "source_audit_primary_outputs": [
+    "accepted/retryable/expected-dark/missing/rejected/terminal receipt counts",
+    "per-station and matched-scan good-DQF coverage",
+    "scan-to-first-local-listing and local listing-to-retrieval latency distributions",
+    "range bytes, object sizes, ETags and payload hashes",
+    "same-scan DSR/CSM overlap only when task-26 receipt identities permit"
+  ],
+  "forbidden_inputs_and_outputs": [
+    "weather labels or settlements",
+    "forecast labels or candidate probabilities",
+    "Kalshi prices or quotes",
+    "model scores or market edge claims",
+    "changes to or interruption of task-26 CSM collector"
+  ],
+  "model_scoring": {
+    "market_prices_used": false,
+    "market_probabilities_produced": false,
+    "trade_decisions_produced": false,
+    "scores_computed": false,
+    "future_feature_experiment_requires_separate_registration": true
+  },
+  "sustained_run_gate": [
+    "live real-object parse at production entry point",
+    "forced interruption and resume",
+    "corruption detection and quarantine/retry behavior",
+    "idempotent rerun",
+    "atomic receipts, append-only ledger and single-instance lock",
+    "measured runtime/storage/cap accounting",
+    "recoverable collector commit pushed before launch"
+  ],
+  "future_scoring_gate": "Separate registration after source acceptance and settlement/event-producer prerequisites; freeze C1, folds, exposure, causal feature timing, ablation, grouped uncertainty, proper-score/safety gates, search limit, and rejection conditions before candidate scores."
+}

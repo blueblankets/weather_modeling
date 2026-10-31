@@ -1,7 +1,7 @@
 # GOES ABI Surface Shortwave Radiation Source Feasibility
 
 **Experiment:** `goes_abi_dsr_source_feasibility_v1`
-**Researcher:** Nimbostrade
+**Researcher:** Researcher 2
 **Scope:** Public-source feasibility only. No labels, model scores, probabilities, Kalshi prices, or trading-edge claim were examined.
 
 ## Question

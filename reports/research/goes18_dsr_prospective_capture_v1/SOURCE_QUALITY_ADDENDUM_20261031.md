@@ -13,6 +13,33 @@ consistent with the documented daylight coverage boundary; it is not evidence
 of a daytime product failure. The scan audit did not extract per-pixel SZA, so
 this is a scan-time/station-geography interpretation.
 
+Using the eight frozen station-center coordinates in the panel configurations,
+approximate solar zenith angles at the two scan midpoints were:
+
+| Station | 04:15:06.4 UTC | 04:25:06.4 UTC |
+|---|---:|---:|
+| KATL | 155.072° | 156.372° |
+| KAUS | 148.000° | 149.949° |
+| KBOS | 151.262° | 151.388° |
+| KDEN | 138.538° | 140.204° |
+| KLAX | 130.156° | 132.186° |
+| KMSY | 153.709° | 155.481° |
+| KPHX | 135.453° | 137.456° |
+| KSEA | 123.859° | 125.459° |
+
+The estimate uses the standard equation-of-time and solar-declination
+approximation: `gamma = 2π/365 × (day_of_year − 1 + (UTC_hour − 12)/24)`;
+equation of time is `229.18 × (0.000075 + 0.001868 cos(gamma) − 0.032077
+sin(gamma) − 0.014615 cos(2 gamma) − 0.040849 sin(2 gamma))` minutes;
+declination is `0.006918 − 0.399912 cos(gamma) + 0.070257 sin(gamma) −
+0.006758 cos(2 gamma) + 0.000907 sin(2 gamma) − 0.002697 cos(3 gamma) +
+0.00148 sin(3 gamma)` radians. True solar time is UTC minutes plus equation
+of time plus four minutes per east longitude degree; hour angle is true solar
+time / 4 − 180 degrees. Zenith follows `cos(SZA) = sin(latitude) sin(declination)
++ cos(latitude) cos(declination) cos(hour_angle)`. The calculation is at the
+station reference point, not each product pixel. All eight centers are at
+least 33.859 degrees beyond the 90-degree production limit.
+
 The PUG defines DQF=0 as good quality and DQF=1 as degraded or invalid, and it
 defines raw DSR 65535 as fill. It does not explain the observed DQF=0 plus fill
 combination outside the daytime production range. A DQF-only coverage fraction
@@ -34,3 +61,5 @@ quality estimate.
 Source: [GOES-R ABI Level 2+ Product Definition and User's Guide, Volume 5,
 version 3.0](https://www.ospo.noaa.gov/resources/documents/PUG/GS%20Series%20416-R-PUG-L2%20Plus-0349%20Vol%205%20v3.0%20final.pdf),
 effective September 11, 2025, sections 5.26.1, 5.26.4 and 5.26.6.
+The solar-position approximation follows [NOAA GML, General Solar Position
+Calculations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).

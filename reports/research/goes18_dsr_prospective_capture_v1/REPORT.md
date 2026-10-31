@@ -61,8 +61,10 @@ nighttime at the target stations. NOAA's current PUG limits DSR production to
 solar zenith angles through 90 degrees and specifies good-quality conditions
 through 70 degrees, so these fills are consistent with the product's daylight
 coverage boundary rather than evidence of a daytime product failure. The
-observed DQF=0 plus fill combination remains unexplained; the audit did not
-extract pixel SZA. See the [source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md).
+station-center SZA calculation ranges from 123.859 to 156.372 degrees. The
+observed DQF=0 plus fill combination remains unexplained; per-pixel SZA was not
+extracted. See the [source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md)
+for method and station values.
 
 The read-only overlap audit validated two accepted DSR receipts and 273
 accepted CSM receipt identities from task #26. Three CSM scans fell within the

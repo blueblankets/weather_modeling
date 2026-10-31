@@ -1,0 +1,1001 @@
+{
+  "capture_handle": "Nimbostrade",
+  "capture_note": "Archive retrieval receipt; historical S3 LastModified is not treated as a prospective first-availability proof.",
+  "disclaimer": "A historical archived sample establishes object identity and parseability only. It does not prove first public availability at the historical S3 LastModified time or causal availability in a backtest.",
+  "experiment_id": "goes_abi_dsr_source_feasibility_v1",
+  "parse": {
+    "file_metadata": {
+      "coordinate_x_units": "rad",
+      "coordinate_y_units": "rad",
+      "dsr_attributes": {
+        "_FillValue": 65535,
+        "add_offset": 0.0,
+        "ancillary_variables": "DQF",
+        "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) dsr_product_wavelength: sum t: point area: point",
+        "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y x",
+        "grid_mapping": "goes_imager_projection",
+        "long_name": "ABI L2+ Downward Shortwave Radiation: Surface",
+        "resolution": "y: 0.000056 rad x: 0.000056 rad",
+        "scale_factor": 0.022890279069542885,
+        "standard_name": "surface_downwelling_shortwave_flux_in_air",
+        "units": "W m-2",
+        "valid_range": [
+          0,
+          65535
+        ]
+      },
+      "dsr_dimensions": [
+        "y",
+        "x"
+      ],
+      "dsr_dtype": "uint16",
+      "dsr_variable": "DSR",
+      "projection": {
+        "grid_mapping_name": "geostationary",
+        "inverse_flattening": 298.2572221,
+        "latitude_of_projection_origin": 0.0,
+        "long_name": "GOES-R ABI fixed grid projection",
+        "longitude_of_projection_origin": -137.0,
+        "perspective_point_height": 35786023.0,
+        "semi_major_axis": 6378137.0,
+        "semi_minor_axis": 6356752.31414,
+        "sweep_angle_axis": "x"
+      },
+      "quality_attributes": {
+        "_FillValue": 255,
+        "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitative_solar_zenith_angle: point dsr_product_wavelength: sum t: point area: point",
+        "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y x",
+        "flag_meanings": "good_quality_qf degraded_quality_or_invalid_qf",
+        "flag_values": [
+          0,
+          1
+        ],
+        "grid_mapping": "goes_imager_projection",
+        "long_name": "ABI L2+ Downward Shortwave Radiation data quality flags",
+        "number_of_qf_values": 2,
+        "percent_degraded_quality_or_invalid_qf": 0.19860965013504028,
+        "percent_good_quality_qf": 0.8013903498649597,
+        "standard_name": "status_flag",
+        "units": "1",
+        "valid_range": [
+          0,
+          1
+        ]
+      },
+      "quality_variable": "DQF",
+      "x_first_last": [
+        -0.15184399485588074,
+        0.15184399485588074
+      ],
+      "x_size": 5424,
+      "y_first_last": [
+        0.15184399485588074,
+        -0.15184399485588074
+      ],
+      "y_size": 5424
+    },
+    "global_attributes": {
+      "Conventions": "CF-1.7",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "cdm_data_type": "Image",
+      "dataset_name": "OR_ABI-L2-DSRF-M6_G18_s20263031800211_e20263031809520_c20263031815439.nc",
+      "date_created": "2026-10-30T18:15:43.9Z",
+      "id": "51d8fe4e-8fcd-4b73-8b49-9d0c50738db1",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "instrument_ID": "FM3",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "iso_series_metadata_id": "de00d810-b013-11e1-afa6-0800200c9a66",
+      "keywords": "ATMOSPHERE > ATMOSPHERIC RADIATION > SHORTWAVE RADIATION",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "naming_authority": "gov.nesdis.noaa",
+      "orbital_slot": "GOES-West",
+      "platform_ID": "G18",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+      "production_cluster": "L2 Blue",
+      "production_data_source": "Realtime",
+      "production_environment": "OE",
+      "production_site": "GCCS",
+      "project": "GOES",
+      "scene_id": "Full Disk",
+      "spatial_resolution": "2.0km at nadir",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "summary": "The Downward Shortwave Radiation: Surface product consists of pixels containing the instantaneous total shortwave irradiance (flux) received at the Earth's surface integrated over the 0.2 to 4.0 um wavelength interval. The product is generated by retrieving broadband transmittance and reflectance over four scene types (clear sky over no snow/ice, clear sky over snow/ice, water cloud, and ice cloud).  Other derived GOES-R products, aerosol optical depth, cloud top phase, cloud optical depth, cloud effective particle size,clear sky mask, cloud height,land surface albedo, and total precipitable water, or reflectances from ABI bands with central wavelengths of 0.47, 0.64, 0.87, 1.38, 1.61, and 2.25 um are used to directly or indirectly, respectively, generate this product. Product data is generated during daytime.",
+      "time_coverage_end": "2026-10-30T18:09:52.0Z",
+      "time_coverage_start": "2026-10-30T18:00:21.1Z",
+      "timeline_id": "ABI Mode 6",
+      "title": "Advanced Baseline Imager (ABI) Level 2+ Enterprise Downward Shortwave Radiation: Surface"
+    },
+    "station_pixel_samples": {
+      "KATL": {
+        "center_dsr": 678.3992309570312,
+        "center_quality_code": 0,
+        "column": 4632,
+        "coordinate_config": "configs/intraday_probability_panel_v3_katl.json",
+        "latitude": 33.6407,
+        "longitude": -84.4277,
+        "quality_code_counts": {
+          "0": 25
+        },
+        "row": 1104,
+        "window_max_dsr": 682.8170166015625,
+        "window_median_dsr": 672.4935302734375,
+        "window_min_dsr": 666.7251586914062,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 3.5118394117271436,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      },
+      "KAUS": {
+        "center_dsr": 210.33877563476562,
+        "center_quality_code": 0,
+        "column": 4349,
+        "coordinate_config": "configs/intraday_probability_panel_v3_kaus.json",
+        "latitude": 30.1831,
+        "longitude": -97.68063,
+        "quality_code_counts": {
+          "0": 25
+        },
+        "row": 1213,
+        "window_max_dsr": 315.19915771484375,
+        "window_median_dsr": 229.93284606933594,
+        "window_min_dsr": 170.80726623535156,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 38.96709755200835,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      },
+      "KBOS": {
+        "center_dsr": 443.47625732421875,
+        "center_quality_code": 1,
+        "column": 4607,
+        "coordinate_config": "configs/intraday_probability_panel_v4_kbos.json",
+        "latitude": 42.3656,
+        "longitude": -71.0096,
+        "quality_code_counts": {
+          "1": 25
+        },
+        "row": 821,
+        "window_max_dsr": 519.5406494140625,
+        "window_median_dsr": 483.5113525390625,
+        "window_min_dsr": 380.9629211425781,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 41.55255028141314,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      },
+      "KDEN": {
+        "center_dsr": 604.7153930664062,
+        "center_quality_code": 0,
+        "column": 3934,
+        "coordinate_config": "configs/intraday_probability_panel_v4_kden.json",
+        "latitude": 39.8561,
+        "longitude": -104.6737,
+        "quality_code_counts": {
+          "0": 25
+        },
+        "row": 809,
+        "window_max_dsr": 619.7314453125,
+        "window_median_dsr": 612.9558715820312,
+        "window_min_dsr": 584.549072265625,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 8.85191122890749,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      },
+      "KLAX": {
+        "center_dsr": 304.1202392578125,
+        "center_quality_code": 0,
+        "column": 3519,
+        "coordinate_config": "configs/intraday_probability_panel_v2_pilot.json",
+        "latitude": 33.9425,
+        "longitude": -118.4081,
+        "quality_code_counts": {
+          "0": 25
+        },
+        "row": 1014,
+        "window_max_dsr": 448.74102783203125,
+        "window_median_dsr": 289.951171875,
+        "window_min_dsr": 134.4346160888672,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 89.86258667411929,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      },
+      "KMSY": {
+        "center_dsr": 469.1133728027344,
+        "center_quality_code": 0,
+        "column": 4571,
+        "coordinate_config": "configs/intraday_probability_panel_v4_kmsy.json",
+        "latitude": 29.99739,
+        "longitude": -90.27773,
+        "quality_code_counts": {
+          "0": 25
+        },
+        "row": 1240,
+        "window_max_dsr": 530.1617431640625,
+        "window_median_dsr": 471.99755859375,
+        "window_min_dsr": 429.35296630859375,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 26.157207530215278,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      },
+      "KPHX": {
+        "center_dsr": 377.8040466308594,
+        "center_quality_code": 0,
+        "column": 3782,
+        "coordinate_config": "configs/intraday_probability_panel_v4_kphx.json",
+        "latitude": 33.4342,
+        "longitude": -112.0116,
+        "quality_code_counts": {
+          "0": 25
+        },
+        "row": 1045,
+        "window_max_dsr": 496.3985900878906,
+        "window_median_dsr": 405.1121520996094,
+        "window_min_dsr": 281.8479919433594,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 45.69546323521609,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      },
+      "KSEA": {
+        "center_dsr": 127.3843994140625,
+        "center_quality_code": 0,
+        "column": 3223,
+        "coordinate_config": "configs/intraday_probability_panel_v3_ksea.json",
+        "latitude": 47.4502,
+        "longitude": -122.3088,
+        "quality_code_counts": {
+          "0": 25
+        },
+        "row": 524,
+        "window_max_dsr": 200.8393096923828,
+        "window_median_dsr": 99.89318084716797,
+        "window_min_dsr": 9.499465942382812,
+        "window_shape": [
+          5,
+          5
+        ],
+        "window_std_dsr": 47.92889951805041,
+        "window_total_pixels": 25,
+        "window_valid_pixels": 25
+      }
+    },
+    "variables": {
+      "DQF": {
+        "attributes": {
+          "_FillValue": 255,
+          "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitative_solar_zenith_angle: point dsr_product_wavelength: sum t: point area: point",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y x",
+          "flag_meanings": "good_quality_qf degraded_quality_or_invalid_qf",
+          "flag_values": [
+            0,
+            1
+          ],
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "ABI L2+ Downward Shortwave Radiation data quality flags",
+          "number_of_qf_values": 2,
+          "percent_degraded_quality_or_invalid_qf": 0.19860965013504028,
+          "percent_good_quality_qf": 0.8013903498649597,
+          "standard_name": "status_flag",
+          "units": "1",
+          "valid_range": [
+            0,
+            1
+          ]
+        },
+        "dimensions": [
+          "y",
+          "x"
+        ],
+        "dtype": "uint8"
+      },
+      "DSR": {
+        "attributes": {
+          "_FillValue": 65535,
+          "add_offset": 0.0,
+          "ancillary_variables": "DQF",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) dsr_product_wavelength: sum t: point area: point",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y x",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "ABI L2+ Downward Shortwave Radiation: Surface",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "scale_factor": 0.022890279069542885,
+          "standard_name": "surface_downwelling_shortwave_flux_in_air",
+          "units": "W m-2",
+          "valid_range": [
+            0,
+            65535
+          ]
+        },
+        "dimensions": [
+          "y",
+          "x"
+        ],
+        "dtype": "uint16"
+      },
+      "algorithm_dynamic_input_data_container": {
+        "attributes": {
+          "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_aerosol_optical_depth_550nm_data": "OR_ABI-L2-AODF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_auxiliary_cosine_solar_zenith_angle_data": "OR_I_ABI-L2-AUXF-M6_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXF-M6_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_auxiliary_sun_satellite_relative_azimuth_angle_data": "OR_I_ABI-L2-AUXF-M6_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_binary_cloud_mask_block_level_degradation_flag": "OR_ABI-L2-ACMF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_cloud_effective_particle_size_data": "OR_ABI-L2-CPSF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_cloud_mask_data_quality_flag_data": "OR_ABI-L2-ACMF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_cloud_top_altitude_2km_data": "OR_ABI-L2-ACHA2KMF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_cloud_top_phase_data": "OR_ABI-L2-ACTPF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_cloud_top_pressure_2km_data": "OR_ABI-L2-ACHP2KMF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_intermediate_product_cloud_optical_depth_2km_data": "OR_ABI-L2-COD2KMF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_intermediate_product_fine_aerosol_data": "OR_I_ABI-L2-AODF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_1_2km_data": "OR_I_ABI-L2-CMIPF-M6C01_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPF-M6C02_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPF-M6C03_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_4_2km_data": "OR_I_ABI-L2-CMIPF-M6C04_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPF-M6C05_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_6_2km_data": "OR_I_ABI-L2-CMIPF-M6C06_G18_s20263031800211_e20263031809*_c*.nc",
+          "input_ABI_L2_surface_albedo_data": "OR_ABI-L2-LSAF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_ABI_L2_total_precipitable_water_data": "OR_ABI-L2-TPWF-M6_G18_s20263031800211_e20263031809520_c*.nc",
+          "input_dynamic_ancillary_NWP_total_column_ozone_data": "OR_I_ANC-TotalOzone-TI_s*_e*_c*.nc",
+          "input_dynamic_ancillary_NWP_total_precipitable_water_data": "OR_I_ANC-TPW-TI_s*_e*_c*.nc",
+          "input_dynamic_ancillary_global_snow_mask_data": "OR_I_ANC-GlobalSnowMask_s*_e*_c*.nc",
+          "long_name": "container for filenames of dynamic algorithm input data"
+        },
+        "dimensions": [],
+        "dtype": "int32"
+      },
+      "algorithm_product_version_container": {
+        "attributes": {
+          "algorithm_version": "OR_ABI-L2-ALG-SRB_v02r00.zip",
+          "long_name": "container for algorithm package filename and product version",
+          "product_version": "v02r00"
+        },
+        "dimensions": [],
+        "dtype": "int32"
+      },
+      "dsr_product_wavelength": {
+        "attributes": {
+          "bounds": "dsr_product_wavelength_bounds",
+          "long_name": "central wavelength for downward shortwave radiation: surface product data",
+          "standard_name": "radiation_wavelength",
+          "units": "um"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "dsr_product_wavelength_bounds": {
+        "attributes": {
+          "long_name": "wavelength range for downward shortwave radiation: surface data"
+        },
+        "dimensions": [
+          "number_of_wavelength_bounds"
+        ],
+        "dtype": "float32"
+      },
+      "geospatial_lat_lon_extent": {
+        "attributes": {
+          "geospatial_eastbound_longitude": -55.70050048828125,
+          "geospatial_lat_center": 0.0,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_center": -137.0,
+          "geospatial_lon_nadir": -137.0,
+          "geospatial_lon_units": "degrees_east",
+          "geospatial_northbound_latitude": 81.32820129394531,
+          "geospatial_southbound_latitude": -81.32820129394531,
+          "geospatial_westbound_longitude": 141.70050048828125,
+          "long_name": "geospatial latitude and longitude references"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "goes_imager_projection": {
+        "attributes": {
+          "grid_mapping_name": "geostationary",
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "long_name": "GOES-R ABI fixed grid projection",
+          "longitude_of_projection_origin": -137.0,
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "sweep_angle_axis": "x"
+        },
+        "dimensions": [],
+        "dtype": "int32"
+      },
+      "granule_level_quality_flag": {
+        "attributes": {
+          "_FillValue": -999,
+          "flag_masks": [
+            0,
+            1,
+            63
+          ],
+          "flag_meanings": "valid_channels channel_missing algorithm_failure",
+          "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+          "units": "1",
+          "valid_range": [
+            0,
+            63
+          ]
+        },
+        "dimensions": [],
+        "dtype": "int64"
+      },
+      "image_cloud_fraction": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only)",
+          "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "mean total cloud fraction in downward shortwave radiation: surface image",
+          "standard_name": "cloud_area_fraction",
+          "units": "percent",
+          "valid_range": [
+            0.0,
+            1.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "lza_pixel_count": {
+        "attributes": {
+          "_FillValue": -1,
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: sum (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "number of attempted shortwave radiation algorithm retrievals that do not exceed LZA threshold",
+          "units": "count"
+        },
+        "dimensions": [],
+        "dtype": "int32"
+      },
+      "maximum_dsr": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: maximum (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "maximum downward shortwave radiation: surface",
+          "standard_name": "surface_downwelling_shortwave_flux_in_air",
+          "units": "W m-2",
+          "valid_range": [
+            0.0,
+            1500.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "maximum_sza": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "maximum solar zenith angle in downward shortwave radiation: surface image",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "valid_range": [
+            0.0,
+            90.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "mean_dsr": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: mean (interval: 0.000056 rad degree comment: geolocated/not missing pixels only)",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "mean downward shortwave radiation: surface",
+          "standard_name": "surface_downwelling_shortwave_flux_in_air",
+          "units": "W m-2",
+          "valid_range": [
+            0.0,
+            1500.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "mean_sza": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "mean solar zenith angle in downward shortwave radiation: surface image",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "valid_range": [
+            0.0,
+            90.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "minimum_dsr": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: minimum (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "minimum downward shortwave radiation: surface",
+          "standard_name": "surface_downwelling_shortwave_flux_in_air",
+          "units": "W m-2",
+          "valid_range": [
+            0.0,
+            1500.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "minimum_sza": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "minimum solar zenith angle in downward shortwave radiation: surface image",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "valid_range": [
+            0.0,
+            90.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "nominal_satellite_height": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "units": "km"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "nominal_satellite_subpoint_lat": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "units": "degrees_north"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "nominal_satellite_subpoint_lon": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "units": "degrees_east"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "outlier_pixel_count": {
+        "attributes": {
+          "_FillValue": -1,
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: sum (interval: 0.000056 rad comment: outside valid measurement range, otherwise good quality pixels only)",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "number of downward shortwave radiation: surface pixels whose value is outside valid measurement range",
+          "units": "count"
+        },
+        "dimensions": [],
+        "dtype": "int32"
+      },
+      "percent_uncorrectable_GRB_errors": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "percent data lost due to uncorrectable GRB errors",
+          "units": "percent",
+          "valid_range": [
+            0.0,
+            1.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "percent_uncorrectable_L0_errors": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "units": "percent",
+          "valid_range": [
+            0.0,
+            1.0
+          ]
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "processing_parm_version_container": {
+        "attributes": {
+          "L2_processing_parm_version": "OR_ABI-L2-PARM-SRB_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip",
+          "long_name": "container for processing parameter filenames"
+        },
+        "dimensions": [],
+        "dtype": "int32"
+      },
+      "quantitative_local_zenith_angle": {
+        "attributes": {
+          "bounds": "quantitative_local_zenith_angle_bounds",
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality downward shortwave radiation: surface data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "quantitative_local_zenith_angle_bounds": {
+        "attributes": {
+          "long_name": "local zenith angle degree range where good quality downward shortwave radiation: surface data is produced"
+        },
+        "dimensions": [
+          "number_of_LZA_bounds"
+        ],
+        "dtype": "float32"
+      },
+      "quantitative_solar_zenith_angle": {
+        "attributes": {
+          "bounds": "quantitative_solar_zenith_angle_bounds",
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality downward shortwave radiation: surface data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "quantitative_solar_zenith_angle_bounds": {
+        "attributes": {
+          "long_name": "solar zenith angle degree range where good quality downward shortwave radiation: surface data is produced"
+        },
+        "dimensions": [
+          "number_of_SZA_bounds"
+        ],
+        "dtype": "float32"
+      },
+      "retrieval_local_zenith_angle": {
+        "attributes": {
+          "bounds": "retrieval_local_zenith_angle_bounds",
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality downward shortwave radiation: surface data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "retrieval_local_zenith_angle_bounds": {
+        "attributes": {
+          "long_name": "local zenith angle degree range where good or degraded quality downward shortwave radiation: surface data is produced"
+        },
+        "dimensions": [
+          "number_of_LZA_bounds"
+        ],
+        "dtype": "float32"
+      },
+      "retrieval_pixel_count": {
+        "attributes": {
+          "_FillValue": -1,
+          "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: sum (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "number of attempted shortwave radiation algorithm retrievals",
+          "units": "count"
+        },
+        "dimensions": [],
+        "dtype": "int32"
+      },
+      "retrieval_solar_zenith_angle": {
+        "attributes": {
+          "bounds": "retrieval_solar_zenith_angle_bounds",
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded quality downward shortwave radiation: surface data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "retrieval_solar_zenith_angle_bounds": {
+        "attributes": {
+          "long_name": "solar zenith angle degree range where good or degraded quality downward shortwave radiation: surface data is produced"
+        },
+        "dimensions": [
+          "number_of_SZA_bounds"
+        ],
+        "dtype": "float32"
+      },
+      "std_dev_dsr": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum dsr_product_wavelength: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle dsr_product_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "standard deviation of downward shortwave radiation: surface values",
+          "standard_name": "surface_downwelling_shortwave_flux_in_air",
+          "units": "W m-2"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "std_dev_sza": {
+        "attributes": {
+          "_FillValue": -999.0,
+          "cell_methods": "retrieval_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: geolocated/not missing pixels only)",
+          "coordinates": "retrieval_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "long_name": "standard deviation of solar zenith angle values in downward shortwave radiation: surface image",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "t": {
+        "attributes": {
+          "axis": "T",
+          "bounds": "time_bounds",
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00"
+        },
+        "dimensions": [],
+        "dtype": "float64"
+      },
+      "time_bounds": {
+        "attributes": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+        },
+        "dimensions": [
+          "number_of_time_bounds"
+        ],
+        "dtype": "float64"
+      },
+      "x": {
+        "attributes": {
+          "add_offset": -0.15184399485588074,
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "scale_factor": 5.6000000768108293e-05,
+          "standard_name": "projection_x_coordinate",
+          "units": "rad"
+        },
+        "dimensions": [
+          "x"
+        ],
+        "dtype": "int16"
+      },
+      "x_image": {
+        "attributes": {
+          "axis": "X",
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "x_image_bounds": {
+        "attributes": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad"
+        },
+        "dimensions": [
+          "number_of_image_bounds"
+        ],
+        "dtype": "float32"
+      },
+      "y": {
+        "attributes": {
+          "add_offset": 0.15184399485588074,
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "scale_factor": -5.6000000768108293e-05,
+          "standard_name": "projection_y_coordinate",
+          "units": "rad"
+        },
+        "dimensions": [
+          "y"
+        ],
+        "dtype": "int16"
+      },
+      "y_image": {
+        "attributes": {
+          "axis": "Y",
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad"
+        },
+        "dimensions": [],
+        "dtype": "float32"
+      },
+      "y_image_bounds": {
+        "attributes": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad"
+        },
+        "dimensions": [
+          "number_of_image_bounds"
+        ],
+        "dtype": "float32"
+      }
+    }
+  },
+  "producer": {
+    "package_versions": {
+      "netCDF4": "1.7.3",
+      "numpy": "2.3.4",
+      "pyproj": "3.7.2"
+    },
+    "parser_id": "goes18_dsr_source_smoke_v1",
+    "python_version": "3.13.7",
+    "script_path": "scripts/research/audit_goes18_dsr_source_v1.py",
+    "script_sha256": "e4f61ab30a68930087fbeb56e39fb1162e472e3a79bf5a2fe77f6c771395ff26"
+  },
+  "schema_version": 1,
+  "source": {
+    "bucket": "noaa-goes18",
+    "get_receipt": {
+      "bytes": 36702988,
+      "elapsed_seconds": 1.4230748999980278,
+      "request_end_utc": "2026-10-31T03:15:45.151113Z",
+      "request_start_utc": "2026-10-31T03:15:43.728006Z",
+      "response_headers": {
+        "Accept-Ranges": "bytes",
+        "Connection": "close",
+        "Content-Length": "36702988",
+        "Content-Type": "binary/octet-stream",
+        "Date": "Sat, 31 Oct 2026 03:15:44 GMT",
+        "ETag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "Last-Modified": "Fri, 30 Oct 2026 18:15:54 GMT",
+        "Server": "AmazonS3",
+        "x-amz-id-2": "ztMrJ2fOSvsD7VhhUHisBIsRBcU+wdBr64OQ7cyrD5Ojp4mGA8TQkKnLD3l8MxYYkHzCkNHY0nA=",
+        "x-amz-request-id": "HR35B9CA2YGFPBPJ",
+        "x-amz-server-side-encryption": "AES256"
+      },
+      "sha256": "a02fd0bc4c0c9ee26b600d94a10516888efaaf236fed944e0903db92108227a3",
+      "status": 200
+    },
+    "head_receipt": {
+      "elapsed_seconds": 0.1761253000004217,
+      "method": "HEAD",
+      "request_end_utc": "2026-10-31T03:15:43.722700Z",
+      "request_start_utc": "2026-10-31T03:15:43.546601Z",
+      "response_headers": {
+        "Accept-Ranges": "bytes",
+        "Connection": "close",
+        "Content-Length": "36702988",
+        "Content-Type": "binary/octet-stream",
+        "Date": "Sat, 31 Oct 2026 03:15:44 GMT",
+        "ETag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "Last-Modified": "Fri, 30 Oct 2026 18:15:54 GMT",
+        "Server": "AmazonS3",
+        "x-amz-id-2": "4JpWQD2T7VGqhVivm1Obls0wrcO5D42YBOPbXwt6eShYIK9/Hrr0OBj2Ht0XMZ6BqLFVfwVtLFU=",
+        "x-amz-request-id": "HR3409MQH7Z7MKGY",
+        "x-amz-server-side-encryption": "AES256"
+      },
+      "status": 200
+    },
+    "key": "ABI-L2-DSRF/2026/303/18/OR_ABI-L2-DSRF-M6_G18_s20263031800211_e20263031809520_c20263031815439.nc",
+    "list_receipt": {
+      "elapsed_seconds": 0.23985760001232848,
+      "key_count": 5,
+      "request_end_utc": "2026-10-31T03:15:43.545671Z",
+      "request_start_utc": "2026-10-31T03:15:43.305779Z",
+      "response_headers": {
+        "Connection": "close",
+        "Content-Type": "application/xml",
+        "Date": "Sat, 31 Oct 2026 03:15:44 GMT",
+        "Server": "AmazonS3",
+        "Transfer-Encoding": "chunked",
+        "x-amz-bucket-region": "us-east-1",
+        "x-amz-id-2": "lfDmY0nxKTjQ6DMDO6LjK77adFfBFmmLP6KtJBjgDID3jTt9+jCpIPRfwscGwKLolSf1sXWWbBI=",
+        "x-amz-request-id": "HR33QN3ET3A9N7S7"
+      },
+      "response_sha256": "41ca30730c2c409fa3c3d40542e62273efcc5fa98b2130dbb10e292173ee1590",
+      "status": 200,
+      "url": "https://noaa-goes18.s3.amazonaws.com/?list-type=2&prefix=ABI-L2-DSRF/2026/303/18/&max-keys=5"
+    },
+    "listed_object": {
+      "etag": "f689e53901c63f15da25ef878552e0a0",
+      "key": "ABI-L2-DSRF/2026/303/18/OR_ABI-L2-DSRF-M6_G18_s20263031800211_e20263031809520_c20263031815439.nc",
+      "last_modified": "2026-10-30T18:15:54.000Z",
+      "size_bytes": 36702988
+    },
+    "prefix": "ABI-L2-DSRF/2026/303/18/",
+    "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-DSRF/2026/303/18/OR_ABI-L2-DSRF-M6_G18_s20263031800211_e20263031809520_c20263031815439.nc"
+  },
+  "station_config_receipts": {
+    "KATL": {
+      "latitude": 33.6407,
+      "longitude": -84.4277,
+      "path": "configs/intraday_probability_panel_v3_katl.json",
+      "sha256": "aedeafd258f62c0ff97fe1f2098e18f2e6d44a14150e61f1bcfa4f9847bf7723"
+    },
+    "KAUS": {
+      "latitude": 30.1831,
+      "longitude": -97.68063,
+      "path": "configs/intraday_probability_panel_v3_kaus.json",
+      "sha256": "5f28f77c0636a4ca90bb7b04c8566dc47b2eac75a14727bd0054bb80d264539b"
+    },
+    "KBOS": {
+      "latitude": 42.3656,
+      "longitude": -71.0096,
+      "path": "configs/intraday_probability_panel_v4_kbos.json",
+      "sha256": "df7fa53ae7f1bcbeeba5cf6b6cd5e340499e26cf7b07416b0a1e9eab5c736395"
+    },
+    "KDEN": {
+      "latitude": 39.8561,
+      "longitude": -104.6737,
+      "path": "configs/intraday_probability_panel_v4_kden.json",
+      "sha256": "f7316a041a1ef28afc118476c538cb3e578caccf4eb606e0a2fe99c287ce995c"
+    },
+    "KLAX": {
+      "latitude": 33.9425,
+      "longitude": -118.4081,
+      "path": "configs/intraday_probability_panel_v2_pilot.json",
+      "sha256": "653e7c0434b0b84fecd7462c178998d2a161e83855143001f5349e769338cb04"
+    },
+    "KMSY": {
+      "latitude": 29.99739,
+      "longitude": -90.27773,
+      "path": "configs/intraday_probability_panel_v4_kmsy.json",
+      "sha256": "e4b3f24a001f691b9eab3a00d79357dcf1e94acc06c7c5a1c0591c1cf7fd8164"
+    },
+    "KPHX": {
+      "latitude": 33.4342,
+      "longitude": -112.0116,
+      "path": "configs/intraday_probability_panel_v4_kphx.json",
+      "sha256": "8444d57bf365de50be15587e9a2d7b8307c8806b8dcb8df16bdaa8b890e19c2d"
+    },
+    "KSEA": {
+      "latitude": 47.4502,
+      "longitude": -122.3088,
+      "path": "configs/intraday_probability_panel_v3_ksea.json",
+      "sha256": "854153dbc84f6dc77777f5ee8ab74c2b59b974ac9ed9b0d1ff3ad8684eb7ea2e"
+    }
+  }
+}

@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `goes_abi_dsr_source_feasibility_v1/` | one archived GOES-18 Enterprise DSR scan, 2026-10-30 18:00Z, sampled at eight benchmark airports | seven 5×5 windows were DQF=0 and KBOS was degraded; S3 timestamp is not first-availability evidence; no scores | branch audit pending |
 
 ## Index update rule
 

@@ -330,13 +330,103 @@ def run_observations() -> int:
     return 0
 
 
+def run_summary() -> int:
+    """Summarize saved current responses locally; this phase performs no network access."""
+    receipt = read_receipt()
+    summary = {}
+    for market, market_result in receipt.get("markets", {}).items():
+        request = market_result.get("observation_request")
+        station = market_result.get("nearest_station") or {}
+        if not request or request.get("status") != "complete" or not station.get("sid"):
+            continue
+        filename = f"current_{market}_{station['sid']}.json"
+        data = json.loads((RAW / filename).read_text(encoding="utf-8"))
+        latest = data.get("last_ob") or {}
+        valid_text = latest.get("utc_valid")
+        age_minutes = None
+        if valid_text:
+            valid = datetime.fromisoformat(str(valid_text).replace("Z", "+00:00"))
+            requested = datetime.fromisoformat(request["attempt_started_utc"])
+            age_minutes = round((requested - valid).total_seconds() / 60.0, 2)
+        radiation_fields = {
+            key: latest.get(key)
+            for key in latest
+            if "srad" in key.casefold() or "solar" in key.casefold()
+        }
+        rw_fields = {
+            key: latest.get(key)
+            for key in latest
+            if key.casefold() == "rw"
+        }
+        rw_value_present = any(value is not None for value in rw_fields.values())
+        gate_pass = bool(
+            float(station.get("distance_km", float("inf"))) <= 50.0
+            and age_minutes is not None
+            and 0.0 <= age_minutes <= 120.0
+            and rw_value_present
+        )
+        market_summary = {
+            "station_id": station["sid"],
+            "distance_km": station.get("distance_km"),
+            "source_valid_time_utc": valid_text,
+            "age_at_request_minutes": age_minutes,
+            "rw_fields": rw_fields,
+            "rw_usable_value_present": rw_value_present,
+            "other_solar_fields": radiation_fields,
+            "one_market_gate_pass": gate_pass,
+            "response_bytes": request.get("raw_bytes"),
+            "response_sha256": request.get("sha256"),
+        }
+        market_result["observation_summary"] = market_summary
+        summary[market] = market_summary
+    if COVERAGE.exists():
+        with COVERAGE.open(newline="", encoding="utf-8-sig") as stream:
+            coverage_rows = list(csv.DictReader(stream))
+        extra_fields = [
+            "latest_observation_utc", "age_at_request_minutes", "rw_usable_value",
+            "solar_field", "solar_value", "one_market_gate_pass",
+        ]
+        for row in coverage_rows:
+            result = summary.get(row["market"], {})
+            solar = result.get("other_solar_fields", {})
+            solar_key = next(iter(solar), "")
+            row["latest_observation_utc"] = result.get("source_valid_time_utc") or ""
+            row["age_at_request_minutes"] = (
+                result.get("age_at_request_minutes")
+                if result.get("age_at_request_minutes") is not None else ""
+            )
+            row["rw_usable_value"] = str(bool(result.get("rw_usable_value_present"))).lower()
+            row["solar_field"] = solar_key
+            solar_value = solar.get(solar_key) if solar_key else ""
+            row["solar_value"] = solar_value if solar_value is not None else ""
+            row["one_market_gate_pass"] = str(bool(result.get("one_market_gate_pass"))).lower()
+        fieldnames = list(coverage_rows[0].keys()) if coverage_rows else []
+        fieldnames.extend(field for field in extra_fields if field not in fieldnames)
+        with COVERAGE.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(coverage_rows)
+    receipt["observation_summary"] = {
+        "markets": summary,
+        "markets_with_usable_rw": sum(
+            1 for result in summary.values() if result["one_market_gate_pass"]
+        ),
+        "completed_locally_utc": utc_now(),
+        "network_requests_made": 0,
+    }
+    save_receipt(receipt)
+    print(json.dumps(receipt["observation_summary"], indent=2))
+    return 0
+
 def main() -> int:
-    if len(sys.argv) != 2 or sys.argv[1] not in {"metadata", "observations"}:
-        raise SystemExit("choose exactly one phase: metadata or observations")
+    if len(sys.argv) != 2 or sys.argv[1] not in {"metadata", "observations", "summarize"}:
+        raise SystemExit("choose exactly one phase: metadata, observations, or summarize")
     RAW.mkdir(parents=True, exist_ok=True)
     if sys.argv[1] == "metadata":
         return run_metadata()
-    return run_observations()
+    if sys.argv[1] == "observations":
+        return run_observations()
+    return run_summary()
 
 
 if __name__ == "__main__":

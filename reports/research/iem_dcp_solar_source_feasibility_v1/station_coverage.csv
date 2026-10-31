@@ -1,0 +1,9 @@
+market,network,station_id,station_name,station_lat,station_lon,distance_km,candidate_for_one_current_query,reason,latest_observation_utc,age_at_request_minutes,rw_usable_value,solar_field,solar_value,one_market_gate_pass
+KATL,GA_DCP,FRSG1,Riverdale - Flint River,33.605300,-84.404400,4.489,true,within_50km,2026-10-31T04:45:00Z,64.79,false,srad_1h[J m-2],,false
+KAUS,TX_DCP,ATIT2,Onion Creek 8 SE Hwy 183,30.177800,-97.688300,0.944,true,within_50km,2026-10-31T05:20:00Z,29.79,false,srad_1h[J m-2],,false
+KBOS,MA_DCP,BHBM3,Boston - 8443970,42.355000,-71.050000,3.522,true,within_50km,2026-10-31T05:30:00Z,19.8,false,srad_1h[J m-2],,false
+KDEN,CO_DCP,THRC2,THIRD CREEK 8 SE BRIGHTON,39.890000,-104.730000,6.107,true,within_50km,2026-10-31T05:00:00Z,49.8,false,srad_1h[J m-2],,false
+KLAX,CA_DCP,ELSC1,EL SEGUNDO YARD,33.916900,-118.387200,3.438,true,within_50km,2026-10-31T03:00:23Z,169.43,false,srad_1h[J m-2],,false
+KMSY,LA_DCP,WDSL1,Mississippi River 4 NE Walker Drainage Structure near St Rose,29.990300,-90.290800,1.485,true,within_50km,2026-10-31T04:35:00Z,74.81,false,srad_1h[J m-2],,false
+KPHX,AZ_DCP,SKYA3,Phoenix Airport Backup,33.443400,-112.023700,1.519,true,within_50km,2023-07-01T06:59:00Z,1753850.82,false,srad_1h[J m-2],,false
+KSEA,WA_DCP,GRKW1,Kent - Green River,47.423100,-122.264200,4.509,true,within_50km,2026-10-31T05:15:00Z,34.82,false,srad_1h[J m-2],,false

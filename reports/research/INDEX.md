@@ -22,6 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
+| `iem_dcp_solar_source_feasibility_v1/` | Frozen eight-market IEM DCP solar-radiation source feasibility | Rejected: nearest DCP sites are close but none returned usable current radiation through the latest-record endpoint; no model scores | branch `codex/iem-dcp-solar-source-feasibility-v1` |
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

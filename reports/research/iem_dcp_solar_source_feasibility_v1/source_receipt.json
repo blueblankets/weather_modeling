@@ -1,0 +1,934 @@
+{
+  "experiment_id": "iem_dcp_solar_source_feasibility_v1",
+  "board_task_id": 38,
+  "registration_commit": "0219c77",
+  "amendment_commit": "b0eaf3d",
+  "web_document_requests": [
+    {
+      "url": "https://www.mesonet.agron.iastate.edu/api/",
+      "reference": "turn355view0",
+      "raw_bytes": null,
+      "sha256": null
+    },
+    {
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?help=",
+      "reference": "turn356view0",
+      "raw_bytes": null,
+      "sha256": null
+    },
+    {
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?help=",
+      "reference": "turn357view0",
+      "raw_bytes": null,
+      "sha256": null
+    }
+  ],
+  "request_cap_total": 19,
+  "byte_cap": 10485760,
+  "requests": [
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=GA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:04.256+00:00",
+      "status": "complete",
+      "raw_bytes": 335520,
+      "sha256": "1b70f444faf1a976699a434e43d4793343b566c2f7af77e6f42204b3c72d4040",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=GA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:05.284+00:00"
+    },
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=TX_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:05.289+00:00",
+      "status": "complete",
+      "raw_bytes": 1718939,
+      "sha256": "3f9f80bbb786b2016e268824d5a2427cccfc9ac5599f2865504c58f5d86e8e9f",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=TX_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:07.267+00:00"
+    },
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=MA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:07.298+00:00",
+      "status": "complete",
+      "raw_bytes": 128655,
+      "sha256": "b157f5519ed2c4dcddc7513090fad27893fad5c7dc249e1977a359c8d2b1c378",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=MA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:08.159+00:00"
+    },
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CO_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:08.170+00:00",
+      "status": "complete",
+      "raw_bytes": 935526,
+      "sha256": "1b144a09f7f2cc98ca1104b1e1c70ca5ec4cb61d17f3311d6c8b0355bdd36d44",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CO_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:09.714+00:00"
+    },
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:09.732+00:00",
+      "status": "complete",
+      "raw_bytes": 2477036,
+      "sha256": "9d2a09d78148cf1ab74a94534a134ab91191cc0cf69b38dc75f04e41b7aa6c7c",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:11.516+00:00"
+    },
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=LA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:11.574+00:00",
+      "status": "complete",
+      "raw_bytes": 424053,
+      "sha256": "223a8e9c33184e8c2f4bc696b4a1e37b4d952f6bf75b7c1c98d279457a0a249d",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=LA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:12.704+00:00"
+    },
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=AZ_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:12.720+00:00",
+      "status": "complete",
+      "raw_bytes": 882606,
+      "sha256": "0743e4395e1a14577db3c97a39d447e3c8f63c9ebdd4e7b7086e474903842519",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=AZ_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:14.105+00:00"
+    },
+    {
+      "kind": "network_station_metadata",
+      "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=WA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:14.123+00:00",
+      "status": "complete",
+      "raw_bytes": 536424,
+      "sha256": "418f8921943e2ce10819c68b7b6161ace0bd6e20e5af53de563df0ba4d892bcc",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=WA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:15.415+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=FRSG1&network=GA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:47.266+00:00",
+      "status": "complete",
+      "raw_bytes": 923,
+      "sha256": "a488149e9061e89f3298f80e370f19fcdb19f3d01a08b62c5aef01dc672e08c4",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=FRSG1&network=GA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:47.591+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ATIT2&network=TX_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:47.593+00:00",
+      "status": "complete",
+      "raw_bytes": 922,
+      "sha256": "2ad464193a9298a8c445c2f5e93e35659a33db66936977b351b5314b510c8a24",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ATIT2&network=TX_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:47.920+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=BHBM3&network=MA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:47.922+00:00",
+      "status": "complete",
+      "raw_bytes": 922,
+      "sha256": "779b64ac3b27c047a73fb2dabbb89a63c34fd4e16f362706b01a2c6656e0b82b",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=BHBM3&network=MA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:48.219+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=THRC2&network=CO_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:48.222+00:00",
+      "status": "complete",
+      "raw_bytes": 922,
+      "sha256": "52e209f2ae3c1684fa8d7b85fd3758846e12273ad88fee18e7bcdc587499dad6",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=THRC2&network=CO_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:48.558+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ELSC1&network=CA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:48.560+00:00",
+      "status": "complete",
+      "raw_bytes": 922,
+      "sha256": "543f1bf45d0bf066341c9aa77b534f8f6503dd64c3ea6ae7cdcb912c8edf7e67",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ELSC1&network=CA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:48.881+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=WDSL1&network=LA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:48.884+00:00",
+      "status": "complete",
+      "raw_bytes": 923,
+      "sha256": "7a9b595fc7dccad7ec01bf58317c313d9f339195340ede6eea17a726cbb4b3a9",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=WDSL1&network=LA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:49.189+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=SKYA3&network=AZ_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:49.192+00:00",
+      "status": "complete",
+      "raw_bytes": 922,
+      "sha256": "2ba094f93fa6ba9ec7ea9e153da8243d5ae4be6f590b9f7834344742e4a728b4",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=SKYA3&network=AZ_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:49.488+00:00"
+    },
+    {
+      "kind": "one_current_observation",
+      "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=GRKW1&network=WA_DCP",
+      "attempt_started_utc": "2026-10-31T05:49:49.491+00:00",
+      "status": "complete",
+      "raw_bytes": 923,
+      "sha256": "2d6340171f50eb3f3d9b897039a9f473b5a7156d485934870f482c98716ce079",
+      "etag": null,
+      "last_modified": null,
+      "content_length_header": null,
+      "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=GRKW1&network=WA_DCP",
+      "error": null,
+      "http_status": 200,
+      "completed_utc": "2026-10-31T05:49:49.814+00:00"
+    }
+  ],
+  "cumulative_direct_response_bytes": 7446138,
+  "markets": {
+    "KATL": {
+      "network": "GA_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=GA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:04.256+00:00",
+        "status": "complete",
+        "raw_bytes": 335520,
+        "sha256": "1b70f444faf1a976699a434e43d4793343b566c2f7af77e6f42204b3c72d4040",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=GA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:05.284+00:00"
+      },
+      "feature_count": 567,
+      "nearest_station": {
+        "sid": "FRSG1",
+        "name": "Riverdale - Flint River",
+        "lat": 33.6053,
+        "lon": -84.4044,
+        "distance_km": 4.489
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=FRSG1&network=GA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:47.266+00:00",
+        "status": "complete",
+        "raw_bytes": 923,
+        "sha256": "a488149e9061e89f3298f80e370f19fcdb19f3d01a08b62c5aef01dc672e08c4",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=FRSG1&network=GA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:47.591+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "FRSG1",
+        "distance_km": 4.489,
+        "source_valid_time_utc": "2026-10-31T04:45:00Z",
+        "age_at_request_minutes": 64.79,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 923,
+        "response_sha256": "a488149e9061e89f3298f80e370f19fcdb19f3d01a08b62c5aef01dc672e08c4"
+      }
+    },
+    "KAUS": {
+      "network": "TX_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=TX_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:05.289+00:00",
+        "status": "complete",
+        "raw_bytes": 1718939,
+        "sha256": "3f9f80bbb786b2016e268824d5a2427cccfc9ac5599f2865504c58f5d86e8e9f",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=TX_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:07.267+00:00"
+      },
+      "feature_count": 2960,
+      "nearest_station": {
+        "sid": "ATIT2",
+        "name": "Onion Creek 8 SE Hwy 183",
+        "lat": 30.1778,
+        "lon": -97.6883,
+        "distance_km": 0.944
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ATIT2&network=TX_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:47.593+00:00",
+        "status": "complete",
+        "raw_bytes": 922,
+        "sha256": "2ad464193a9298a8c445c2f5e93e35659a33db66936977b351b5314b510c8a24",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ATIT2&network=TX_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:47.920+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "ATIT2",
+        "distance_km": 0.944,
+        "source_valid_time_utc": "2026-10-31T05:20:00Z",
+        "age_at_request_minutes": 29.79,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "2ad464193a9298a8c445c2f5e93e35659a33db66936977b351b5314b510c8a24"
+      }
+    },
+    "KBOS": {
+      "network": "MA_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=MA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:07.298+00:00",
+        "status": "complete",
+        "raw_bytes": 128655,
+        "sha256": "b157f5519ed2c4dcddc7513090fad27893fad5c7dc249e1977a359c8d2b1c378",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=MA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:08.159+00:00"
+      },
+      "feature_count": 223,
+      "nearest_station": {
+        "sid": "BHBM3",
+        "name": "Boston - 8443970",
+        "lat": 42.355,
+        "lon": -71.05,
+        "distance_km": 3.522
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=BHBM3&network=MA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:47.922+00:00",
+        "status": "complete",
+        "raw_bytes": 922,
+        "sha256": "779b64ac3b27c047a73fb2dabbb89a63c34fd4e16f362706b01a2c6656e0b82b",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=BHBM3&network=MA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:48.219+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "BHBM3",
+        "distance_km": 3.522,
+        "source_valid_time_utc": "2026-10-31T05:30:00Z",
+        "age_at_request_minutes": 19.8,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "779b64ac3b27c047a73fb2dabbb89a63c34fd4e16f362706b01a2c6656e0b82b"
+      }
+    },
+    "KDEN": {
+      "network": "CO_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CO_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:08.170+00:00",
+        "status": "complete",
+        "raw_bytes": 935526,
+        "sha256": "1b144a09f7f2cc98ca1104b1e1c70ca5ec4cb61d17f3311d6c8b0355bdd36d44",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CO_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:09.714+00:00"
+      },
+      "feature_count": 1627,
+      "nearest_station": {
+        "sid": "THRC2",
+        "name": "THIRD CREEK 8 SE BRIGHTON",
+        "lat": 39.89,
+        "lon": -104.73,
+        "distance_km": 6.107
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=THRC2&network=CO_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:48.222+00:00",
+        "status": "complete",
+        "raw_bytes": 922,
+        "sha256": "52e209f2ae3c1684fa8d7b85fd3758846e12273ad88fee18e7bcdc587499dad6",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=THRC2&network=CO_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:48.558+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "THRC2",
+        "distance_km": 6.107,
+        "source_valid_time_utc": "2026-10-31T05:00:00Z",
+        "age_at_request_minutes": 49.8,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "52e209f2ae3c1684fa8d7b85fd3758846e12273ad88fee18e7bcdc587499dad6"
+      }
+    },
+    "KLAX": {
+      "network": "CA_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:09.732+00:00",
+        "status": "complete",
+        "raw_bytes": 2477036,
+        "sha256": "9d2a09d78148cf1ab74a94534a134ab91191cc0cf69b38dc75f04e41b7aa6c7c",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=CA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:11.516+00:00"
+      },
+      "feature_count": 4252,
+      "nearest_station": {
+        "sid": "ELSC1",
+        "name": "EL SEGUNDO YARD",
+        "lat": 33.9169,
+        "lon": -118.3872,
+        "distance_km": 3.438
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ELSC1&network=CA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:48.560+00:00",
+        "status": "complete",
+        "raw_bytes": 922,
+        "sha256": "543f1bf45d0bf066341c9aa77b534f8f6503dd64c3ea6ae7cdcb912c8edf7e67",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=ELSC1&network=CA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:48.881+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "ELSC1",
+        "distance_km": 3.438,
+        "source_valid_time_utc": "2026-10-31T03:00:23Z",
+        "age_at_request_minutes": 169.43,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "543f1bf45d0bf066341c9aa77b534f8f6503dd64c3ea6ae7cdcb912c8edf7e67"
+      }
+    },
+    "KMSY": {
+      "network": "LA_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=LA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:11.574+00:00",
+        "status": "complete",
+        "raw_bytes": 424053,
+        "sha256": "223a8e9c33184e8c2f4bc696b4a1e37b4d952f6bf75b7c1c98d279457a0a249d",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=LA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:12.704+00:00"
+      },
+      "feature_count": 714,
+      "nearest_station": {
+        "sid": "WDSL1",
+        "name": "Mississippi River 4 NE Walker Drainage Structure near St Rose",
+        "lat": 29.9903,
+        "lon": -90.2908,
+        "distance_km": 1.485
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=WDSL1&network=LA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:48.884+00:00",
+        "status": "complete",
+        "raw_bytes": 923,
+        "sha256": "7a9b595fc7dccad7ec01bf58317c313d9f339195340ede6eea17a726cbb4b3a9",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=WDSL1&network=LA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:49.189+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "WDSL1",
+        "distance_km": 1.485,
+        "source_valid_time_utc": "2026-10-31T04:35:00Z",
+        "age_at_request_minutes": 74.81,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 923,
+        "response_sha256": "7a9b595fc7dccad7ec01bf58317c313d9f339195340ede6eea17a726cbb4b3a9"
+      }
+    },
+    "KPHX": {
+      "network": "AZ_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=AZ_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:12.720+00:00",
+        "status": "complete",
+        "raw_bytes": 882606,
+        "sha256": "0743e4395e1a14577db3c97a39d447e3c8f63c9ebdd4e7b7086e474903842519",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=AZ_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:14.105+00:00"
+      },
+      "feature_count": 1541,
+      "nearest_station": {
+        "sid": "SKYA3",
+        "name": "Phoenix Airport Backup",
+        "lat": 33.4434,
+        "lon": -112.0237,
+        "distance_km": 1.519
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=SKYA3&network=AZ_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:49.192+00:00",
+        "status": "complete",
+        "raw_bytes": 922,
+        "sha256": "2ba094f93fa6ba9ec7ea9e153da8243d5ae4be6f590b9f7834344742e4a728b4",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=SKYA3&network=AZ_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:49.488+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "SKYA3",
+        "distance_km": 1.519,
+        "source_valid_time_utc": "2023-07-01T06:59:00Z",
+        "age_at_request_minutes": 1753850.82,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "2ba094f93fa6ba9ec7ea9e153da8243d5ae4be6f590b9f7834344742e4a728b4"
+      }
+    },
+    "KSEA": {
+      "network": "WA_DCP",
+      "metadata_request": {
+        "kind": "network_station_metadata",
+        "url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=WA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:14.123+00:00",
+        "status": "complete",
+        "raw_bytes": 536424,
+        "sha256": "418f8921943e2ce10819c68b7b6161ace0bd6e20e5af53de563df0ba4d892bcc",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/geojson/network.py?network=WA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:15.415+00:00"
+      },
+      "feature_count": 916,
+      "nearest_station": {
+        "sid": "GRKW1",
+        "name": "Kent - Green River",
+        "lat": 47.4231,
+        "lon": -122.2642,
+        "distance_km": 4.509
+      },
+      "excluded": false,
+      "candidate_for_one_current_query": true,
+      "observation_request": {
+        "kind": "one_current_observation",
+        "url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=GRKW1&network=WA_DCP",
+        "attempt_started_utc": "2026-10-31T05:49:49.491+00:00",
+        "status": "complete",
+        "raw_bytes": 923,
+        "sha256": "2d6340171f50eb3f3d9b897039a9f473b5a7156d485934870f482c98716ce079",
+        "etag": null,
+        "last_modified": null,
+        "content_length_header": null,
+        "final_url": "https://www.mesonet.agron.iastate.edu/json/current.py?station=GRKW1&network=WA_DCP",
+        "error": null,
+        "http_status": 200,
+        "completed_utc": "2026-10-31T05:49:49.814+00:00"
+      },
+      "current_json_keys": [
+        "generated_at",
+        "id",
+        "last_ob",
+        "network",
+        "server_gentime"
+      ],
+      "current_record_has_rw_field": false,
+      "observation_summary": {
+        "station_id": "GRKW1",
+        "distance_km": 4.509,
+        "source_valid_time_utc": "2026-10-31T05:15:00Z",
+        "age_at_request_minutes": 34.82,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 923,
+        "response_sha256": "2d6340171f50eb3f3d9b897039a9f473b5a7156d485934870f482c98716ce079"
+      }
+    }
+  },
+  "protocol_note": "Browser-rendered documentation raw byte sizes are unavailable; all subsequent API responses are captured with exact byte counts and hashes.",
+  "metadata_phase": {
+    "completed_utc": "2026-10-31T05:49:15.431+00:00",
+    "markets_with_nearest_site_within_50km": 8,
+    "observation_phase_gate_open": true,
+    "coverage_csv": "reports/research/iem_dcp_solar_source_feasibility_v1/station_coverage.csv"
+  },
+  "observation_phase": {
+    "status": "one_current_request_per_eligible_market_complete",
+    "completed_utc": "2026-10-31T05:49:49.818+00:00",
+    "markets_requested": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ],
+    "scope_note": "Raw current responses are retained locally under ignored data/raw; only RW presence is searched automatically."
+  },
+  "observation_summary": {
+    "markets": {
+      "KATL": {
+        "station_id": "FRSG1",
+        "distance_km": 4.489,
+        "source_valid_time_utc": "2026-10-31T04:45:00Z",
+        "age_at_request_minutes": 64.79,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 923,
+        "response_sha256": "a488149e9061e89f3298f80e370f19fcdb19f3d01a08b62c5aef01dc672e08c4"
+      },
+      "KAUS": {
+        "station_id": "ATIT2",
+        "distance_km": 0.944,
+        "source_valid_time_utc": "2026-10-31T05:20:00Z",
+        "age_at_request_minutes": 29.79,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "2ad464193a9298a8c445c2f5e93e35659a33db66936977b351b5314b510c8a24"
+      },
+      "KBOS": {
+        "station_id": "BHBM3",
+        "distance_km": 3.522,
+        "source_valid_time_utc": "2026-10-31T05:30:00Z",
+        "age_at_request_minutes": 19.8,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "779b64ac3b27c047a73fb2dabbb89a63c34fd4e16f362706b01a2c6656e0b82b"
+      },
+      "KDEN": {
+        "station_id": "THRC2",
+        "distance_km": 6.107,
+        "source_valid_time_utc": "2026-10-31T05:00:00Z",
+        "age_at_request_minutes": 49.8,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "52e209f2ae3c1684fa8d7b85fd3758846e12273ad88fee18e7bcdc587499dad6"
+      },
+      "KLAX": {
+        "station_id": "ELSC1",
+        "distance_km": 3.438,
+        "source_valid_time_utc": "2026-10-31T03:00:23Z",
+        "age_at_request_minutes": 169.43,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "543f1bf45d0bf066341c9aa77b534f8f6503dd64c3ea6ae7cdcb912c8edf7e67"
+      },
+      "KMSY": {
+        "station_id": "WDSL1",
+        "distance_km": 1.485,
+        "source_valid_time_utc": "2026-10-31T04:35:00Z",
+        "age_at_request_minutes": 74.81,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 923,
+        "response_sha256": "7a9b595fc7dccad7ec01bf58317c313d9f339195340ede6eea17a726cbb4b3a9"
+      },
+      "KPHX": {
+        "station_id": "SKYA3",
+        "distance_km": 1.519,
+        "source_valid_time_utc": "2023-07-01T06:59:00Z",
+        "age_at_request_minutes": 1753850.82,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 922,
+        "response_sha256": "2ba094f93fa6ba9ec7ea9e153da8243d5ae4be6f590b9f7834344742e4a728b4"
+      },
+      "KSEA": {
+        "station_id": "GRKW1",
+        "distance_km": 4.509,
+        "source_valid_time_utc": "2026-10-31T05:15:00Z",
+        "age_at_request_minutes": 34.82,
+        "rw_fields": {},
+        "rw_usable_value_present": false,
+        "other_solar_fields": {
+          "srad_1h[J m-2]": null
+        },
+        "one_market_gate_pass": false,
+        "response_bytes": 923,
+        "response_sha256": "2d6340171f50eb3f3d9b897039a9f473b5a7156d485934870f482c98716ce079"
+      }
+    },
+    "markets_with_usable_rw": 0,
+    "completed_locally_utc": "2026-10-31T05:51:47.351+00:00",
+    "network_requests_made": 0
+  }
+}

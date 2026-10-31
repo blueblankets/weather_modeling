@@ -71,6 +71,13 @@ defines raw DSR 65535 as fill. It does not explain the observed DQF=0 plus fill
 combination outside the daytime production range. A DQF-only coverage fraction
 would therefore overstate usable radiation coverage in these receipts.
 
+The older Enterprise DSR ATBD v5 describes an internal overall retrieval flag
+as bad when solar or local zenith exceeds 70 degrees. The same ATBD cautions
+that science-code outputs do not necessarily match GOES-R Ground Segment files
+and directs users to the current PUG for operational file content. This older
+flag description therefore does not resolve the DQF=0 plus fill combination in
+the accepted operational receipts; retain it as an open source-quality issue.
+
 For source coverage reporting, preserve and report these separately:
 
 - the raw DQF=0 fraction;

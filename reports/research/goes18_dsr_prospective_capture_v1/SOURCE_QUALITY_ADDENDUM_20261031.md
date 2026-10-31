@@ -3,9 +3,9 @@
 **Recorded:** 2026-10-31, after the first accepted prospective receipt and
 before any model or market scoring.
 
-The first accepted GOES-18 DSR scan had DQF=0 at all 200 station-window pixels,
-while all 200 raw DSR values were the declared fill value. A DQF-only coverage
-fraction would therefore overstate usable radiation coverage.
+The first two accepted GOES-18 DSR scans had DQF=0 at all 400 station-window
+pixels, while all 400 raw DSR values were the declared fill value. A DQF-only
+coverage fraction would therefore overstate usable radiation coverage.
 
 For source coverage reporting, preserve and report these separately:
 
@@ -15,5 +15,5 @@ For source coverage reporting, preserve and report these separately:
 
 This follows the existing registration's rule that invalid values must not be
 treated as good. It changes no model hypothesis, forecast feature, scoring
-gate or trading criterion. The observation is one overnight scan and is not a
-daylight or seasonal quality estimate.
+gate or trading criterion. These two overnight scans are not a daylight or
+seasonal quality estimate.

@@ -1,7 +1,7 @@
 # GOES-18 DSR prospective capture — implementation checkpoint
 
-**Status:** source-capture infrastructure validated and running; one
-post-start station-window scan has been accepted. Coverage, quality, latency,
+**Status:** source-capture infrastructure validated and running; two
+post-start station-window scans have been accepted. Coverage, quality, latency,
 and model-value conclusions remain preliminary. This is not a forecast-skill,
 settlement, market-price, or trading-edge result.
 
@@ -49,44 +49,50 @@ Checks completed on 2026-10-31:
 
 ## Prospective source checkpoint
 
-At the latest audited checkpoint, 2026-10-31 04:33 UTC, the live DSR collector
-was still running. It had completed 14 one-minute polls, reserved 1,826,775
-bytes under the 8 GB cap, and accepted one scan. The scan interval was
-04:10:21–04:19:51.800 UTC; its first local listing was 04:25:34.331 UTC and its
-accepted retrieval completed at 04:25:37.951 UTC. The 11,919,319-byte source
-object was read with 14 HTTP 206 ranges totaling 909,271 bytes; no full object
-was downloaded.
+At the latest audited checkpoint, the DSR summary was current through
+2026-10-31 04:37:45 UTC and the CSM ledger through 04:36:54 UTC. The DSR
+collector remained running after 19 one-minute polls, with 3,064,282 bytes
+reserved and 2,010,694 actual range-payload bytes under the 8 GB cap. Two scans
+were accepted with no missing, retryable or terminal receipts. Their intervals
+were 04:10:21–04:19:51.800 UTC and 04:20:21–04:29:51.800 UTC. Both scans had
+DQF=0 at every station pixel, but all raw DSR values were fill, so usable
+nonfill flux was 0/400 pixels across the eight 5×5 windows. Both were overnight
+scans; they do not estimate daylight quality or coverage. The
+[source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md) records why
+DQF=0 alone does not imply a usable flux value.
 
-Every pixel in all eight station windows had DQF=0 in this scan, but every raw
-DSR pixel was the fill value. Therefore usable nonfill flux coverage was 0/25
-at each station. This is one overnight scan, not a quality or daylight
-coverage estimate. The observation confirms that DQF=0 alone does not imply a
-usable flux value; the separate [source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md)
-records this distinction without changing the preregistered model hypothesis.
+The read-only overlap audit validated two accepted DSR receipts and 273
+accepted CSM receipt identities from task #26. Three CSM scans fell within the
+run time window; the second DSR interval had positive temporal overlap with two
+of them (157.5 and 157.4 seconds), while the first DSR scan and one CSM scan
+had no pair. This is scan-time overlap only: it does not imply identical pixel
+acquisition, data assimilation or contemporaneous availability. The CSM
+collector provides KSEA geometry evidence only, not eight-station quality
+coverage.
 
-The read-only overlap audit validated this DSR receipt and 272 accepted CSM
-receipt identities from task #26. Two accepted CSM scans fell inside the DSR
-run's time window, but neither scan interval overlapped the one accepted DSR
-interval. The audit reports zero matched pairs. The sample is too small to
-estimate coverage or compare product availability distributions. In this
-snapshot, local DSR scan-end-to-listing and scan-end-to-retrieval lags were
-342.531 and 346.151 seconds (n=1); corresponding CSM lags were 91.857–103.601
-and 92.381–104.052 seconds (n=2). These are local receipt intervals, not NOAA
-first-publication times.
+Across the two DSR scans, scan-end-to-first-local-listing lags were
+342.531–348.368 seconds and scan-end-to-accepted-retrieval lags were
+346.151–353.320 seconds. For the three CSM scans, corresponding local lags
+were 54.799–103.601 and 55.250–104.052 seconds. These are local receipt times,
+not NOAA first-publication latency. The sample remains too small to estimate
+coverage or stable product-availability distributions.
 
 The source-only matching rule and validation requirements are frozen in
-[`OVERLAP_AUDIT_PROTOCOL.md`](OVERLAP_AUDIT_PROTOCOL.md). The committed
+[`OVERLAP_AUDIT_PROTOCOL.md`](OVERLAP_AUDIT_PROTOCOL.md). The first snapshot
 [`OVERLAP_SNAPSHOT_20261031T0433Z.json`](OVERLAP_SNAPSHOT_20261031T0433Z.json)
-binds the DSR run config/ledger and task-26 CSM manifest/ledger hashes. It used
-no forecasts, labels, market prices, probabilities or scores.
+is retained; the refreshed
+[`OVERLAP_SNAPSHOT_20261031T0438Z.json`](OVERLAP_SNAPSHOT_20261031T0438Z.json)
+binds the current DSR run config/ledger and task-26 CSM manifest/ledger hashes.
+Neither used forecasts, labels, market prices, probabilities or scores.
 
 ## Interpretation and remaining limits
 
 The collector has passed bounded parser, listing, interruption/restart, lock,
-budget and integrity checks. One accepted overnight scan is not enough to
-estimate prospective availability, daylight quality, CSM overlap or latency
-distributions. A DSR station-window feature remains a hypothesis and requires
-more accepted daylight receipts plus a separately preregistered held-out
+budget and integrity checks. Two all-fill overnight scans are not enough to
+estimate prospective availability, daylight quality or stable latency. The
+scan overlap makes the source comparison feasible, but usable radiation has
+not yet been observed. A DSR station-window feature remains a hypothesis and
+requires accepted daylight receipts plus a separately preregistered held-out
 evaluation after the settlement/event-producer gates are satisfied.
 
 The run records local listing/retrieval receipt time, not the exact instant the
@@ -100,7 +106,8 @@ product-specific resolution.
 - Registration: `EXPERIMENT_REGISTRATION.json`
 - External/local evidence: `source_register.md`
 - Scan overlap method: `OVERLAP_AUDIT_PROTOCOL.md`
-- First live source snapshot: `OVERLAP_SNAPSHOT_20261031T0433Z.json`
+- Initial live source snapshot: `OVERLAP_SNAPSHOT_20261031T0433Z.json`
+- Refreshed live source snapshot: `OVERLAP_SNAPSHOT_20261031T0438Z.json`
 - DQF/fill interpretation: `SOURCE_QUALITY_ADDENDUM_20261031.md`
 - Collector: `scripts/research/collect_goes18_dsr_prospective_v1.py`
 - Read-only comparison: `scripts/research/audit_goes18_dsr_csm_overlap_v1.py`

@@ -495,7 +495,7 @@ def build_audit(dsr_run_dir: Path, csm_run_dir: Path) -> dict[str, Any]:
         "per_station_dsr_dqf0_coverage": station_quality,
         "overlapping_pairs": pairs,
         "source_limits": [
-            "A single accepted DSR scan is a source smoke, not a coverage distribution.",
+            "The accepted DSR scan sample is too small to establish a coverage distribution.",
             "Temporal interval overlap does not establish identical pixel acquisition or data assimilation.",
             "The task-26 stream is full-object CONUS CSM; its prospective capture has KSEA geometry coverage only, not eight-station CSM quality coverage.",
             "S3 LastModified is retained by source receipts but is not interpreted as first public availability.",

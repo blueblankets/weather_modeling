@@ -78,6 +78,20 @@ and directs users to the current PUG for operational file content. This older
 flag description therefore does not resolve the DQF=0 plus fill combination in
 the accepted operational receipts; retain it as an open source-quality issue.
 
+The fourth accepted receipt (scan 04:40:21–04:49:51.8 UTC; receipt SHA-256
+`f2939e5e4fe93be49eb719073edec2d71d08ddd258ecc3799b8fd058fdb894bf`) confirms
+that the operational arrays have distinct encodings: DSR is `uint16` with
+`_FillValue=65535`, while DQF is `uint8` with `_FillValue=255`, `flag_values`
+0/1 and meanings `good_quality_qf` / `degraded_quality_or_invalid_qf`. Every
+station window in that receipt has DQF=0 and raw DSR=65535. The DSR metadata
+names `retrieval_solar_zenith_angle` and `quantitative_solar_zenith_angle` as
+coordinates, but their per-pixel values were not fetched. File-level
+`percent_good_quality_qf` (39.557%) and
+`percent_degraded_quality_or_invalid_qf` (0.604%) are global attributes and do
+not describe these airport windows. The different field fill encodings rule
+out a shared-fill-code parsing mistake but do not explain why DQF is zero for
+these filled DSR pixels.
+
 For source coverage reporting, preserve and report these separately:
 
 - the raw DQF=0 fraction;

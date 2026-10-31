@@ -69,7 +69,9 @@ daytime product failure. Approximate station-center SZA across the four scan
 midpoints ranges from 123.859 to 158.718 degrees. The observed DQF=0 plus fill
 combination remains unexplained; per-pixel SZA was not extracted. See the
 [source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md) for method and
-station values.
+station values. The fourth receipt identifies distinct DSR and DQF fill codes
+and names solar-zenith coordinate variables, but the coordinate pixel values
+were not part of this capture.
 
 Seven CSM scans fell within the DSR run window. Six unique DSR/CSM scan pairs
 had positive temporal overlap: each of the second, third and fourth DSR scans

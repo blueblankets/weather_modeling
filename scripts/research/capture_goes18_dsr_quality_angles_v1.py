@@ -56,12 +56,19 @@ def safe(value: Any) -> Any:
     return str(value)
 
 
-def load_accepted_receipt(path: Path) -> tuple[dict[str, Any], bytes]:
+def load_accepted_receipt(path: Path) -> tuple[dict[str, Any], bytes, str]:
     raw = path.read_bytes()
-    digest = hashlib.sha256(raw).hexdigest()
-    if digest != RECEIPT_SHA256:
-        raise RangeReadError(f"receipt SHA-256 mismatch: {digest}")
+    file_digest = hashlib.sha256(raw).hexdigest()
     receipt = json.loads(raw)
+    claimed = receipt.get("receipt_sha256")
+    payload = dict(receipt)
+    payload.pop("receipt_sha256", None)
+    canonical = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    ).encode("utf-8")
+    digest = hashlib.sha256(canonical).hexdigest()
+    if digest != RECEIPT_SHA256 or claimed != digest:
+        raise RangeReadError(f"canonical receipt SHA-256 mismatch: claimed={claimed}, computed={digest}")
     if receipt.get("object_key") != OBJECT_KEY:
         raise RangeReadError("accepted receipt object key mismatch")
     identity = receipt.get("object_identity", {})
@@ -77,7 +84,7 @@ def load_accepted_receipt(path: Path) -> tuple[dict[str, Any], bytes]:
             raise RangeReadError(f"accepted receipt window shape mismatch: {station}")
         if any(len(row) != 5 for row in window["raw_dsr_5x5"] + window["raw_dqf_5x5"]):
             raise RangeReadError(f"accepted receipt row shape mismatch: {station}")
-    return receipt, raw
+    return receipt, raw, file_digest
 
 
 def coord_index(dataset: h5py.Dataset, row: int, col: int) -> tuple[int, ...]:
@@ -164,7 +171,7 @@ def write_result(path: Path, result: dict[str, Any]) -> None:
 
 
 def run(receipt_path: Path, output_path: Path) -> int:
-    receipt, _ = load_accepted_receipt(receipt_path)
+    receipt, _, receipt_file_sha256 = load_accepted_receipt(receipt_path)
     windows = receipt["station_windows"]
     phase: dict[str, Any] = {"name": "metadata", "allowed_blocks": set()}
     remote: HTTPRangeFile | None = None
@@ -174,6 +181,7 @@ def run(receipt_path: Path, output_path: Path) -> int:
         "started_at_utc": utc_now(),
         "status": "no_go",
         "accepted_receipt_sha256": RECEIPT_SHA256,
+        "accepted_receipt_file_sha256": receipt_file_sha256,
         "object_key": OBJECT_KEY,
         "object_size_bytes": OBJECT_SIZE,
         "object_etag": OBJECT_ETAG,

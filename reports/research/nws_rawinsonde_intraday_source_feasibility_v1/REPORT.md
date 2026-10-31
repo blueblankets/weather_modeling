@@ -4,15 +4,15 @@
 **Board task:** #25  
 **Researcher:** Researcher 3  
 **Branch:** `codex/nws-upperair-profile-source-v1`  
-**Status:** source-only screen; bounded live receipt capture is in progress.
+**Status:** source-only screen complete; metadata-only receipt capture finished and passed aggregate integrity review; no feature score.
 
 ## Finding
 
-The public NWS TEMP/PILOT feed is technically usable for event-driven input: its directory is refreshed on a five-minute schedule and retains a rolling set of files for at least the preceding day. A retrospective sample of the 29 October 2026 12Z cycle found temperature and significant-level temperature/moisture report headers at several nearby stations, with NWS snapshot `Last-Modified` times from 12:00Z to 13:05Z. Those times are server metadata from retained files, not the first time our system would have accepted each report.
+The public NWS TEMP/PILOT directory is accessible and exposes a rolling stream of report snapshots. Its documented refresh schedule does not establish prompt or continuous receipt by our collector: the completed capture below had multi-hour polling gaps and did not retain profile measurements. A retrospective sample of the 29 October 2026 12Z cycle found temperature and significant-level temperature/moisture report headers at several nearby stations, with NWS snapshot `Last-Modified` times from 12:00Z to 13:05Z. Those times are server metadata from retained files, not the first time our system would have accepted each report.
 
 Routine-site coverage is the main constraint. From the frozen target grid centers, two of eight cities have an active listed sounding site within 100 km; four more are within 200 km; Austin and Denver are about 269 km and 340 km from their nearest candidates. Phoenix has a WFO Phoenix IGRA inventory entry 7.2 km from its target center, but Phoenix is not in the current NWS operational sounding list, and no Phoenix report header appeared in the sampled 12Z feed window.
 
-**Recommendation:** no broad eight-city feature integration. A separate, preregistered causal test is conditionally justified for KATL and KMSY, whose routine sounding sites are 33 km and 58 km away. Keep the other cities as explicitly distant or missing-coverage cases. The test must compare against the complete frozen C1+B baseline and timestamp both the source collector receipt and any production feature-pipeline acceptance. A 24-hour live receipt capture is running before deciding whether the candidate sites actually meet the input-timing gate.
+**Recommendation:** no broad eight-city feature integration and no immediate same-day KATL/KMSY feature score from this capture. The target-site 12Z headers were first locally received at about 14:21Z after multi-hour polling gaps; this does not establish source first-public timing. The capture persisted no profile values, and no accepted event-time C1+B input path is available. Keep KATL and KMSY as conditional candidates for a separately preregistered follow-up only after a values-preserving collector demonstrates reliable local receipt and task #21 supplies accepted events. Any test must compare against the complete frozen C1+B baseline and record both source receipt and feature-pipeline acceptance times. Keep other cities as explicitly distant or missing-coverage cases.
 
 This screen does not establish incremental information, improved weather forecasts, or an edge over Kalshi. It read no sounding measurements, outcomes, market quotes, forecast grid values, or scores.
 
@@ -113,6 +113,25 @@ At 2026-10-30 15:17Z, a read-only audit found 117 accepted unique snapshots acro
 A metadata-only review of the session ledger found an early session start (`20261030T021929Z-1b44de4c`, 02:19:29Z) with no matching stop entry. Two later startup sessions are explicitly recorded as interrupted: `20261030T022042Z-f2d85301` (02:20:42–02:21:23Z) and `20261030T022246Z-c600169a` (02:22:46–02:33:43Z). Their stopped summaries remain in `session_receipts.jsonl`, and temporary `complete.json.11100.tmp` / `complete.json.25944.tmp` files record zero new snapshots, three previously seen names, and one / three retryable poll failures. The current session `20261030T023406Z-d9b94415` is still active. The snapshot auditor does not reconcile session start/stop pairs or temporary completion summaries, so this session-history caveat will be carried into the terminal review; no temporary files or live state were changed. No profile measurements or model values were read.
 
 At 2026-10-30 15:28Z, a read-only integrity audit found 118 accepted unique snapshots across 56 polls, five retryable DNS failures, and zero missing snapshots, corrupt ledger rows, state-ledger mismatches, or terminal failures. The audit remains `warn` only because `complete.json` is absent during the active bounded run. Poll 56 accepted `sn.0001.txt` (index time 15:25Z); its metadata-only matching-header list was empty. The preceding accepted snapshots `sn.0299.txt`, `sn.0300.txt`, and `sn.0000.txt` also had no matching target-site headers. PID 28744 was confirmed live as the same `capture_nws_rawinsonde_receipts_v1.py --resume` process. No new KFFC/KLIX headers were captured after the approximately 14:21Z local receipts; this remains a statement about this collector's receipts, not first-public or production-pipeline acceptance timing. The 15:28Z ledger hashes are poll `837d1521ba5b0e36e08abb02998d7296231ab60bc0544979ee65f997beac8f2d`, snapshot `9df48d7ca75abdb87c33681b8d454ac0c3c2d183dd7182b0cf2d40165af02b5e`, and session `be3c73b5938a32c1d38dbae3a288e62831fb1314381d21f933debdc6a0ee6f03`. No profile measurements, outcomes, market quotes, forecast values, or scores were read.
+
+## Terminal receipt capture and integrity review
+
+Capture `20261030T020624Z` completed at `2026-10-31T02:46:48.743Z`, about 40 minutes after its planned `2026-10-31T02:06:24.540630Z` end. The read-only aggregate integrity auditor passed: 168 unique accepted snapshots across 74 poll receipts, five retryable poll failures, zero missing snapshots, zero corrupt ledger lines, and zero terminal failures. The coverage summary found 136 unique report identities and 85 duplicate header occurrences within snapshots; duplicates were retained in the append-only receipts and deduplicated in the summary.
+
+The KFFC and KLIX target-site 12Z temperature/moisture headers were first locally captured only after the multi-hour polling gaps:
+
+| Site | Report | WMO time group | First snapshot index time (UTC) | First local body receipt (UTC) |
+|---|---|---|---|---|
+| KLIX, Slidell | `TTAA` | `80121` | 12:25Z | 14:21:10.738Z |
+| KLIX, Slidell | `TTBB` | `80128` | 12:40Z | 14:21:12.172Z |
+| KFFC, Peachtree City | `TTAA` | `80121` | 12:50Z | 14:21:12.683Z |
+| KFFC, Peachtree City | `TTBB` | `80128` | 12:55Z | 14:21:13.391Z |
+
+The final coverage summary contains additional `TTCC` and `PPBB` metadata and reports no later KFFC/KLIX headers through the last accepted snapshot at 23:01Z. The snapshot index timestamp is not evidence of first-public availability. The local body receipt is only when this collector downloaded a snapshot containing the header. `profile_values_persisted` is `false`; no profile values were available for feature construction or scoring.
+
+The aggregate ledger audit does not fully reconcile per-session counters or temporary completion summaries. The final-session completion marker reports 165 snapshots and 66 polls, while the combined ledgers contain 168 unique accepted snapshots and 74 poll receipts. This is consistent with retained earlier startup/interrupted-session records, but one early session has no stop receipt and two startup sessions were interrupted; their temporary completion summaries remain in the capture directory. Keep these discrepancies explicit: the audit `PASS` covers the combined ledger/snapshot integrity checks, not a full session-history reconciliation. The temporary files, capture lock, and append-only receipts were preserved.
+
+Final ledger SHA-256 values: poll receipts `686b94ac3f0591f01a5310f7be9493110f6b601b278f205f310830e24b9796ef`; session receipts `28044b8b297ce619e07c5df4a67bd42b37412a3b9712b7483ca54dd19751a7f3`; snapshot receipts `cc5e41f7b43a8b2acb43fac6dc90a591c0f4ffec5136448c58860c4014365632`. The deterministic metadata-only source manifest is `live_capture_20261030T0206Z/source_manifest.json` (SHA-256 `d19b6b5affd8529a070313b6051a30d1c84915cdc265f4a47a3e7b5cd9eac0a3`); the deterministic coverage summary is `LIVE_RECEIPT_COVERAGE_20261031T024648Z.json` (SHA-256 `ed9207c80c4cbf962aefec65b8a46f11e097fbe2e567220c6b2becb2e1c25bf1`). Both contain report-header and receipt metadata only, not profile measurements.
 
 ## Reproducibility
 

@@ -1,0 +1,2965 @@
+{
+  "capture_id": "20261030T020624Z",
+  "completion": {
+    "planned_end_utc": "2026-10-31T02:06:24.540630Z",
+    "planned_window_met": true,
+    "status": "completed",
+    "stopped_utc": "2026-10-31T02:46:48.743Z"
+  },
+  "coverage": {
+    "accepted_snapshot_count": 168,
+    "duplicate_header_occurrences_within_snapshot": 85,
+    "first_accepted_snapshot_receipt_utc": "2026-10-30T02:06:25.410Z",
+    "integrity_audit_status": "pass",
+    "last_accepted_snapshot_receipt_utc": "2026-10-30T23:01:15.367Z",
+    "missing_snapshot_count": 0,
+    "poll_count": 74,
+    "retryable_poll_failure_count": 5,
+    "terminal_failure_count": 0,
+    "unique_report_identity_count": 136
+  },
+  "inputs": {
+    "builder_sha256": "bb191266cdaec0d37f8ef7a7061921aec56c4d9010c3ae23f39570ac1613753d",
+    "complete_sha256": "015a70b9a561f6495d2d54e212fd0ce19d1d2671b8e0349d90de23b9f2cbaf7f",
+    "ledger_sha256": {
+      "poll_receipts.jsonl": "686b94ac3f0591f01a5310f7be9493110f6b601b278f205f310830e24b9796ef",
+      "session_receipts.jsonl": "28044b8b297ce619e07c5df4a67bd42b37412a3b9712b7483ca54dd19751a7f3",
+      "snapshot_receipts.jsonl": "cc5e41f7b43a8b2acb43fac6dc90a591c0f4ffec5136448c58860c4014365632"
+    },
+    "run_sha256": "78bfbef6a9fb8126656a0475017133445a440106e46bb9dbb12192b3d6466f43",
+    "source_sample_sha256": "3ad3907f7aa1b59b2e294e1efc588cae7ab1d6d2967df4b96ee55ee1f1414427"
+  },
+  "profile_values_persisted": false,
+  "receipt_semantics": {
+    "downstream_acceptance": "The collector receipt does not establish parsing or acceptance by a C1+B feature pipeline.",
+    "first_capture_receipt_utc": "First local body-receipt time in this monitor whose snapshot contained the report header; bounded by the polling cadence, not the source first-public time.",
+    "profile_data": "Only station, report type, WMO time group, and receipt metadata are summarized."
+  },
+  "schema_version": 1,
+  "sites_with_report_headers": [
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+      "icao": "KFFC",
+      "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+          "first_index_time_utc": "2026-10-30T12:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:50:28 GMT",
+          "first_snapshot_name": "sn.0274.txt",
+          "icao": "KFFC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "80121",
+          "wmo": "72215"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_index_time_utc": "2026-10-30T13:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:50:48 GMT",
+          "first_snapshot_name": "sn.0286.txt",
+          "icao": "KFFC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+          "last_snapshot_name": "sn.0289.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "80121",
+          "wmo": "72215"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KFFC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "80128",
+          "wmo": "72215"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KFFC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Peachtree City, Georgia",
+          "time_group_yyggi": "80128",
+          "wmo": "72215"
+        }
+      ],
+      "site_name": "Peachtree City, Georgia",
+      "unique_report_identity_count": 4,
+      "wmo": "72215"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+      "icao": "KBMX",
+      "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+          "first_index_time_utc": "2026-10-30T12:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:50:28 GMT",
+          "first_snapshot_name": "sn.0274.txt",
+          "icao": "KBMX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "80121",
+          "wmo": "72230"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "first_index_time_utc": "2026-10-30T13:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:35:46 GMT",
+          "first_snapshot_name": "sn.0283.txt",
+          "icao": "KBMX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "last_snapshot_name": "sn.0283.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "80121",
+          "wmo": "72230"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KBMX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "80128",
+          "wmo": "72230"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KBMX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Birmingham, Alabama",
+          "time_group_yyggi": "80128",
+          "wmo": "72230"
+        }
+      ],
+      "site_name": "Birmingham, Alabama",
+      "unique_report_identity_count": 4,
+      "wmo": "72230"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.738Z",
+      "icao": "KLIX",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80122",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.738Z",
+          "first_index_time_utc": "2026-10-30T12:25:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:25:45 GMT",
+          "first_snapshot_name": "sn.0269.txt",
+          "icao": "KLIX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "80121",
+          "wmo": "72233"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:14.187Z",
+          "first_index_time_utc": "2026-10-30T13:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:05:33 GMT",
+          "first_snapshot_name": "sn.0277.txt",
+          "icao": "KLIX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "80122",
+          "wmo": "72233"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_index_time_utc": "2026-10-30T12:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:40:49 GMT",
+          "first_snapshot_name": "sn.0272.txt",
+          "icao": "KLIX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "80128",
+          "wmo": "72233"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_index_time_utc": "2026-10-30T12:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:40:49 GMT",
+          "first_snapshot_name": "sn.0272.txt",
+          "icao": "KLIX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Slidell, Louisiana",
+          "time_group_yyggi": "80128",
+          "wmo": "72233"
+        }
+      ],
+      "site_name": "Slidell, Louisiana",
+      "unique_report_identity_count": 4,
+      "wmo": "72233"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+      "icao": "KJAN",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+          "first_index_time_utc": "2026-10-30T12:16:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:16:04 GMT",
+          "first_snapshot_name": "sn.0267.txt",
+          "icao": "KJAN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "80121",
+          "wmo": "72235"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:14.187Z",
+          "first_index_time_utc": "2026-10-30T13:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:05:33 GMT",
+          "first_snapshot_name": "sn.0277.txt",
+          "icao": "KJAN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "80121",
+          "wmo": "72235"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KJAN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "80128",
+          "wmo": "72235"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KJAN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Jackson, Mississippi",
+          "time_group_yyggi": "80128",
+          "wmo": "72235"
+        }
+      ],
+      "site_name": "Jackson, Mississippi",
+      "unique_report_identity_count": 4,
+      "wmo": "72235"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.552Z",
+      "icao": "KLCH",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.552Z",
+          "first_index_time_utc": "2026-10-30T18:25:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:25:56 GMT",
+          "first_snapshot_name": "sn.0023.txt",
+          "icao": "KLCH",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Lake Charles, Louisiana",
+          "time_group_yyggi": "80181",
+          "wmo": "72240"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "first_index_time_utc": "2026-10-30T19:06:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:06:00 GMT",
+          "first_snapshot_name": "sn.0031.txt",
+          "icao": "KLCH",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Lake Charles, Louisiana",
+          "time_group_yyggi": "80181",
+          "wmo": "72240"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KLCH",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Lake Charles, Louisiana",
+          "time_group_yyggi": "80188",
+          "wmo": "72240"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KLCH",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Lake Charles, Louisiana",
+          "time_group_yyggi": "80188",
+          "wmo": "72240"
+        }
+      ],
+      "site_name": "Lake Charles, Louisiana",
+      "unique_report_identity_count": 4,
+      "wmo": "72240"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.157Z",
+      "icao": "KSHV",
+      "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.157Z",
+          "first_index_time_utc": "2026-10-30T18:15:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:15:10 GMT",
+          "first_snapshot_name": "sn.0021.txt",
+          "icao": "KSHV",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Shreveport, Louisiana",
+          "time_group_yyggi": "80181",
+          "wmo": "72248"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+          "first_index_time_utc": "2026-10-30T19:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:40:38 GMT",
+          "first_snapshot_name": "sn.0036.txt",
+          "icao": "KSHV",
+          "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+          "last_snapshot_name": "sn.0036.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Shreveport, Louisiana",
+          "time_group_yyggi": "80181",
+          "wmo": "72248"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KSHV",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Shreveport, Louisiana",
+          "time_group_yyggi": "80188",
+          "wmo": "72248"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KSHV",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Shreveport, Louisiana",
+          "time_group_yyggi": "80188",
+          "wmo": "72248"
+        }
+      ],
+      "site_name": "Shreveport, Louisiana",
+      "unique_report_identity_count": 4,
+      "wmo": "72248"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+      "icao": "KFWD",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80122",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KFWD",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 4,
+          "report_type": "TTAA",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "80121",
+          "wmo": "72249"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:14.187Z",
+          "first_index_time_utc": "2026-10-30T13:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:05:33 GMT",
+          "first_snapshot_name": "sn.0277.txt",
+          "icao": "KFWD",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "80122",
+          "wmo": "72249"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KFWD",
+          "last_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "last_snapshot_name": "sn.0266.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "80128",
+          "wmo": "72249"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KFWD",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTBB",
+          "site_name": "Fort Worth, Texas",
+          "time_group_yyggi": "80128",
+          "wmo": "72249"
+        }
+      ],
+      "site_name": "Fort Worth, Texas",
+      "unique_report_identity_count": 4,
+      "wmo": "72249"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+      "icao": "KBRO",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "first_index_time_utc": "2026-10-30T18:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:05:21 GMT",
+          "first_snapshot_name": "sn.0019.txt",
+          "icao": "KBRO",
+          "last_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "last_snapshot_name": "sn.0020.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Brownsville, Texas",
+          "time_group_yyggi": "80181",
+          "wmo": "72250"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:07.370Z",
+          "first_index_time_utc": "2026-10-30T18:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:50:51 GMT",
+          "first_snapshot_name": "sn.0028.txt",
+          "icao": "KBRO",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Brownsville, Texas",
+          "time_group_yyggi": "80181",
+          "wmo": "72250"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "first_index_time_utc": "2026-10-30T18:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:05:21 GMT",
+          "first_snapshot_name": "sn.0019.txt",
+          "icao": "KBRO",
+          "last_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "last_snapshot_name": "sn.0019.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Brownsville, Texas",
+          "time_group_yyggi": "80188",
+          "wmo": "72250"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "first_index_time_utc": "2026-10-30T18:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:05:21 GMT",
+          "first_snapshot_name": "sn.0019.txt",
+          "icao": "KBRO",
+          "last_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "last_snapshot_name": "sn.0019.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Brownsville, Texas",
+          "time_group_yyggi": "80188",
+          "wmo": "72250"
+        }
+      ],
+      "site_name": "Brownsville, Texas",
+      "unique_report_identity_count": 4,
+      "wmo": "72250"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T03:09:11.556Z",
+      "icao": "KCRP",
+      "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+      "observation_time_groups_seen": [
+        "80001",
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T03:09:11.556Z",
+          "first_index_time_utc": "2026-10-30T03:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 03:05:41 GMT",
+          "first_snapshot_name": "sn.0197.txt",
+          "icao": "KCRP",
+          "last_capture_receipt_utc": "2026-10-30T03:09:11.556Z",
+          "last_snapshot_name": "sn.0197.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "80001",
+          "wmo": "72251"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.124Z",
+          "first_index_time_utc": "2026-10-30T13:45:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:45:27 GMT",
+          "first_snapshot_name": "sn.0285.txt",
+          "icao": "KCRP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+          "last_snapshot_name": "sn.0289.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "80121",
+          "wmo": "72251"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_index_time_utc": "2026-10-30T13:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:50:48 GMT",
+          "first_snapshot_name": "sn.0286.txt",
+          "icao": "KCRP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+          "last_snapshot_name": "sn.0289.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "80121",
+          "wmo": "72251"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_index_time_utc": "2026-10-30T13:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:50:48 GMT",
+          "first_snapshot_name": "sn.0286.txt",
+          "icao": "KCRP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+          "last_snapshot_name": "sn.0289.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "80128",
+          "wmo": "72251"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_index_time_utc": "2026-10-30T13:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:50:48 GMT",
+          "first_snapshot_name": "sn.0286.txt",
+          "icao": "KCRP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+          "last_snapshot_name": "sn.0289.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Corpus Christi, Texas",
+          "time_group_yyggi": "80128",
+          "wmo": "72251"
+        }
+      ],
+      "site_name": "Corpus Christi, Texas",
+      "unique_report_identity_count": 5,
+      "wmo": "72251"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+      "icao": "KDRT",
+      "last_capture_receipt_utc": "2026-10-30T22:51:13.701Z",
+      "observation_time_groups_seen": [
+        "80128",
+        "80191",
+        "80198"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "first_index_time_utc": "2026-10-30T13:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:35:46 GMT",
+          "first_snapshot_name": "sn.0283.txt",
+          "icao": "KDRT",
+          "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "last_snapshot_name": "sn.0283.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "80128",
+          "wmo": "72261"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:10.793Z",
+          "first_index_time_utc": "2026-10-30T19:46:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:46:01 GMT",
+          "first_snapshot_name": "sn.0037.txt",
+          "icao": "KDRT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:13.701Z",
+          "last_snapshot_name": "sn.0047.txt",
+          "observed_snapshot_count": 6,
+          "report_type": "TTAA",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "80191",
+          "wmo": "72261"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:13.342Z",
+          "first_index_time_utc": "2026-10-30T20:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 20:35:47 GMT",
+          "first_snapshot_name": "sn.0046.txt",
+          "icao": "KDRT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:13.701Z",
+          "last_snapshot_name": "sn.0047.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "80191",
+          "wmo": "72261"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:11.294Z",
+          "first_index_time_utc": "2026-10-30T19:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:55:42 GMT",
+          "first_snapshot_name": "sn.0039.txt",
+          "icao": "KDRT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:12.079Z",
+          "last_snapshot_name": "sn.0042.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "80198",
+          "wmo": "72261"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:11.294Z",
+          "first_index_time_utc": "2026-10-30T19:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:55:42 GMT",
+          "first_snapshot_name": "sn.0039.txt",
+          "icao": "KDRT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:13.701Z",
+          "last_snapshot_name": "sn.0047.txt",
+          "observed_snapshot_count": 4,
+          "report_type": "TTBB",
+          "site_name": "Del Rio, Texas",
+          "time_group_yyggi": "80198",
+          "wmo": "72261"
+        }
+      ],
+      "site_name": "Del Rio, Texas",
+      "unique_report_identity_count": 5,
+      "wmo": "72261"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+      "icao": "KMAF",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+          "first_index_time_utc": "2026-10-30T12:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:50:28 GMT",
+          "first_snapshot_name": "sn.0274.txt",
+          "icao": "KMAF",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "80121",
+          "wmo": "72265"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KMAF",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "80128",
+          "wmo": "72265"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KMAF",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Midland, Texas",
+          "time_group_yyggi": "80128",
+          "wmo": "72265"
+        }
+      ],
+      "site_name": "Midland, Texas",
+      "unique_report_identity_count": 3,
+      "wmo": "72265"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+      "icao": "KTWC",
+      "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+      "observation_time_groups_seen": [
+        "80128",
+        "80188"
+      ],
+      "report_types_seen": [
+        "TTBB"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KTWC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Tucson, Arizona",
+          "time_group_yyggi": "80128",
+          "wmo": "72274"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KTWC",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Tucson, Arizona",
+          "time_group_yyggi": "80188",
+          "wmo": "72274"
+        }
+      ],
+      "site_name": "Tucson, Arizona",
+      "unique_report_identity_count": 2,
+      "wmo": "72274"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:08.791Z",
+      "icao": "KNKX",
+      "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:08.791Z",
+          "first_index_time_utc": "2026-10-30T12:00:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:00:58 GMT",
+          "first_snapshot_name": "sn.0264.txt",
+          "icao": "KNKX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 4,
+          "report_type": "TTAA",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "80121",
+          "wmo": "72293"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_index_time_utc": "2026-10-30T12:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:40:49 GMT",
+          "first_snapshot_name": "sn.0272.txt",
+          "icao": "KNKX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "80121",
+          "wmo": "72293"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KNKX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "last_snapshot_name": "sn.0266.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "80128",
+          "wmo": "72293"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KNKX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "San Diego, California",
+          "time_group_yyggi": "80128",
+          "wmo": "72293"
+        }
+      ],
+      "site_name": "San Diego, California",
+      "unique_report_identity_count": 4,
+      "wmo": "72293"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+      "icao": "KOUN",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128",
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+          "first_index_time_utc": "2026-10-30T12:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:50:28 GMT",
+          "first_snapshot_name": "sn.0274.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80121",
+          "wmo": "72357"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_index_time_utc": "2026-10-30T13:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:50:48 GMT",
+          "first_snapshot_name": "sn.0286.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:19.600Z",
+          "last_snapshot_name": "sn.0289.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80121",
+          "wmo": "72357"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80128",
+          "wmo": "72357"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80128",
+          "wmo": "72357"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80181",
+          "wmo": "72357"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "first_index_time_utc": "2026-10-30T19:06:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:06:00 GMT",
+          "first_snapshot_name": "sn.0031.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80181",
+          "wmo": "72357"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80188",
+          "wmo": "72357"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KOUN",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Norman, Oklahoma",
+          "time_group_yyggi": "80188",
+          "wmo": "72357"
+        }
+      ],
+      "site_name": "Norman, Oklahoma",
+      "unique_report_identity_count": 8,
+      "wmo": "72357"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+      "icao": "KEPZ",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KEPZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Santa Teresa, New Mexico",
+          "time_group_yyggi": "80181",
+          "wmo": "72364"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:07.370Z",
+          "first_index_time_utc": "2026-10-30T18:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:50:51 GMT",
+          "first_snapshot_name": "sn.0028.txt",
+          "icao": "KEPZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Santa Teresa, New Mexico",
+          "time_group_yyggi": "80181",
+          "wmo": "72364"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KEPZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Santa Teresa, New Mexico",
+          "time_group_yyggi": "80188",
+          "wmo": "72364"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KEPZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Santa Teresa, New Mexico",
+          "time_group_yyggi": "80188",
+          "wmo": "72364"
+        }
+      ],
+      "site_name": "Santa Teresa, New Mexico",
+      "unique_report_identity_count": 4,
+      "wmo": "72364"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+      "icao": "KABQ",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KABQ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Albuquerque, New Mexico",
+          "time_group_yyggi": "80181",
+          "wmo": "72365"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "first_index_time_utc": "2026-10-30T19:06:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:06:00 GMT",
+          "first_snapshot_name": "sn.0031.txt",
+          "icao": "KABQ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Albuquerque, New Mexico",
+          "time_group_yyggi": "80181",
+          "wmo": "72365"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KABQ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Albuquerque, New Mexico",
+          "time_group_yyggi": "80188",
+          "wmo": "72365"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "first_index_time_utc": "2026-10-30T18:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:10:44 GMT",
+          "first_snapshot_name": "sn.0020.txt",
+          "icao": "KABQ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Albuquerque, New Mexico",
+          "time_group_yyggi": "80188",
+          "wmo": "72365"
+        }
+      ],
+      "site_name": "Albuquerque, New Mexico",
+      "unique_report_identity_count": 4,
+      "wmo": "72365"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T02:11:26.110Z",
+      "icao": "KFGZ",
+      "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+      "observation_time_groups_seen": [
+        "80001",
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T02:11:26.110Z",
+          "first_index_time_utc": "2026-10-30T02:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 02:10:54 GMT",
+          "first_snapshot_name": "sn.0186.txt",
+          "icao": "KFGZ",
+          "last_capture_receipt_utc": "2026-10-30T02:11:26.110Z",
+          "last_snapshot_name": "sn.0186.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Flagstaff, Arizona",
+          "time_group_yyggi": "80001",
+          "wmo": "72376"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KFGZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTAA",
+          "site_name": "Flagstaff, Arizona",
+          "time_group_yyggi": "80181",
+          "wmo": "72376"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+          "first_index_time_utc": "2026-10-30T19:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:40:38 GMT",
+          "first_snapshot_name": "sn.0036.txt",
+          "icao": "KFGZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+          "last_snapshot_name": "sn.0036.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Flagstaff, Arizona",
+          "time_group_yyggi": "80181",
+          "wmo": "72376"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KFGZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Flagstaff, Arizona",
+          "time_group_yyggi": "80188",
+          "wmo": "72376"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KFGZ",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Flagstaff, Arizona",
+          "time_group_yyggi": "80188",
+          "wmo": "72376"
+        }
+      ],
+      "site_name": "Flagstaff, Arizona",
+      "unique_report_identity_count": 5,
+      "wmo": "72376"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+      "icao": "KVEF",
+      "last_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80122",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+          "first_index_time_utc": "2026-10-30T12:16:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:16:04 GMT",
+          "first_snapshot_name": "sn.0267.txt",
+          "icao": "KVEF",
+          "last_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "last_snapshot_name": "sn.0268.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "80121",
+          "wmo": "72388"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KVEF",
+          "last_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "last_snapshot_name": "sn.0275.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "80122",
+          "wmo": "72388"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KVEF",
+          "last_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "last_snapshot_name": "sn.0268.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "80128",
+          "wmo": "72388"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KVEF",
+          "last_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "last_snapshot_name": "sn.0268.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Las Vegas, Nevada",
+          "time_group_yyggi": "80128",
+          "wmo": "72388"
+        }
+      ],
+      "site_name": "Las Vegas, Nevada",
+      "unique_report_identity_count": 4,
+      "wmo": "72388"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+      "icao": "KDDC",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "first_index_time_utc": "2026-10-30T18:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:05:21 GMT",
+          "first_snapshot_name": "sn.0019.txt",
+          "icao": "KDDC",
+          "last_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "last_snapshot_name": "sn.0020.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Dodge City, Kansas",
+          "time_group_yyggi": "80181",
+          "wmo": "72451"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:07.370Z",
+          "first_index_time_utc": "2026-10-30T18:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:50:51 GMT",
+          "first_snapshot_name": "sn.0028.txt",
+          "icao": "KDDC",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Dodge City, Kansas",
+          "time_group_yyggi": "80181",
+          "wmo": "72451"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "first_index_time_utc": "2026-10-30T18:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:05:21 GMT",
+          "first_snapshot_name": "sn.0019.txt",
+          "icao": "KDDC",
+          "last_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "last_snapshot_name": "sn.0020.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Dodge City, Kansas",
+          "time_group_yyggi": "80188",
+          "wmo": "72451"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:04.355Z",
+          "first_index_time_utc": "2026-10-30T18:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:05:21 GMT",
+          "first_snapshot_name": "sn.0019.txt",
+          "icao": "KDDC",
+          "last_capture_receipt_utc": "2026-10-30T22:51:04.906Z",
+          "last_snapshot_name": "sn.0020.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Dodge City, Kansas",
+          "time_group_yyggi": "80188",
+          "wmo": "72451"
+        }
+      ],
+      "site_name": "Dodge City, Kansas",
+      "unique_report_identity_count": 4,
+      "wmo": "72451"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+      "icao": "KTOP",
+      "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_index_time_utc": "2026-10-30T12:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:40:49 GMT",
+          "first_snapshot_name": "sn.0272.txt",
+          "icao": "KTOP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "last_snapshot_name": "sn.0283.txt",
+          "observed_snapshot_count": 5,
+          "report_type": "TTAA",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "80121",
+          "wmo": "72456"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "first_index_time_utc": "2026-10-30T13:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:35:46 GMT",
+          "first_snapshot_name": "sn.0283.txt",
+          "icao": "KTOP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "last_snapshot_name": "sn.0283.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "80121",
+          "wmo": "72456"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KTOP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "80128",
+          "wmo": "72456"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KTOP",
+          "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "last_snapshot_name": "sn.0283.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTBB",
+          "site_name": "Topeka, Kansas",
+          "time_group_yyggi": "80128",
+          "wmo": "72456"
+        }
+      ],
+      "site_name": "Topeka, Kansas",
+      "unique_report_identity_count": 4,
+      "wmo": "72456"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.157Z",
+      "icao": "KGJT",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80182",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.157Z",
+          "first_index_time_utc": "2026-10-30T18:15:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:15:10 GMT",
+          "first_snapshot_name": "sn.0021.txt",
+          "icao": "KGJT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Grand Junction, Colorado",
+          "time_group_yyggi": "80181",
+          "wmo": "72476"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "first_index_time_utc": "2026-10-30T19:06:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:06:00 GMT",
+          "first_snapshot_name": "sn.0031.txt",
+          "icao": "KGJT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Grand Junction, Colorado",
+          "time_group_yyggi": "80182",
+          "wmo": "72476"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KGJT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Grand Junction, Colorado",
+          "time_group_yyggi": "80188",
+          "wmo": "72476"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KGJT",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Grand Junction, Colorado",
+          "time_group_yyggi": "80188",
+          "wmo": "72476"
+        }
+      ],
+      "site_name": "Grand Junction, Colorado",
+      "unique_report_identity_count": 4,
+      "wmo": "72476"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:08.791Z",
+      "icao": "KOAK",
+      "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:08.791Z",
+          "first_index_time_utc": "2026-10-30T12:00:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:00:58 GMT",
+          "first_snapshot_name": "sn.0264.txt",
+          "icao": "KOAK",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "80121",
+          "wmo": "72493"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_index_time_utc": "2026-10-30T12:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:40:49 GMT",
+          "first_snapshot_name": "sn.0272.txt",
+          "icao": "KOAK",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "80121",
+          "wmo": "72493"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KOAK",
+          "last_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "last_snapshot_name": "sn.0266.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "80128",
+          "wmo": "72493"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KOAK",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Oakland, California",
+          "time_group_yyggi": "80128",
+          "wmo": "72493"
+        }
+      ],
+      "site_name": "Oakland, California",
+      "unique_report_identity_count": 4,
+      "wmo": "72493"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+      "icao": "KALY",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KALY",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "80121",
+          "wmo": "72518"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:14.187Z",
+          "first_index_time_utc": "2026-10-30T13:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:05:33 GMT",
+          "first_snapshot_name": "sn.0277.txt",
+          "icao": "KALY",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "80121",
+          "wmo": "72518"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KALY",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "80128",
+          "wmo": "72518"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KALY",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Albany, New York",
+          "time_group_yyggi": "80128",
+          "wmo": "72518"
+        }
+      ],
+      "site_name": "Albany, New York",
+      "unique_report_identity_count": 4,
+      "wmo": "72518"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.352Z",
+      "icao": "KLBF",
+      "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.352Z",
+          "first_index_time_utc": "2026-10-30T18:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:20:33 GMT",
+          "first_snapshot_name": "sn.0022.txt",
+          "icao": "KLBF",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.664Z",
+          "last_snapshot_name": "sn.0026.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "North Platte, Nebraska",
+          "time_group_yyggi": "80181",
+          "wmo": "72562"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+          "first_index_time_utc": "2026-10-30T19:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:40:38 GMT",
+          "first_snapshot_name": "sn.0036.txt",
+          "icao": "KLBF",
+          "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+          "last_snapshot_name": "sn.0036.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "North Platte, Nebraska",
+          "time_group_yyggi": "80181",
+          "wmo": "72562"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KLBF",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.664Z",
+          "last_snapshot_name": "sn.0026.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "North Platte, Nebraska",
+          "time_group_yyggi": "80188",
+          "wmo": "72562"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KLBF",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.664Z",
+          "last_snapshot_name": "sn.0026.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "North Platte, Nebraska",
+          "time_group_yyggi": "80188",
+          "wmo": "72562"
+        }
+      ],
+      "site_name": "North Platte, Nebraska",
+      "unique_report_identity_count": 4,
+      "wmo": "72562"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:11.265Z",
+      "icao": "KSLC",
+      "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:11.265Z",
+          "first_index_time_utc": "2026-10-30T12:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:35:25 GMT",
+          "first_snapshot_name": "sn.0271.txt",
+          "icao": "KSLC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "80121",
+          "wmo": "72572"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "first_index_time_utc": "2026-10-30T13:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:35:46 GMT",
+          "first_snapshot_name": "sn.0283.txt",
+          "icao": "KSLC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:17.551Z",
+          "last_snapshot_name": "sn.0283.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "80121",
+          "wmo": "72572"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_index_time_utc": "2026-10-30T12:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:40:49 GMT",
+          "first_snapshot_name": "sn.0272.txt",
+          "icao": "KSLC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "80128",
+          "wmo": "72572"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_index_time_utc": "2026-10-30T12:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:40:49 GMT",
+          "first_snapshot_name": "sn.0272.txt",
+          "icao": "KSLC",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Salt Lake City, Utah",
+          "time_group_yyggi": "80128",
+          "wmo": "72572"
+        }
+      ],
+      "site_name": "Salt Lake City, Utah",
+      "unique_report_identity_count": 4,
+      "wmo": "72572"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.352Z",
+      "icao": "KRIW",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.352Z",
+          "first_index_time_utc": "2026-10-30T18:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:20:33 GMT",
+          "first_snapshot_name": "sn.0022.txt",
+          "icao": "KRIW",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Riverton, Wyoming",
+          "time_group_yyggi": "80181",
+          "wmo": "72672"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "first_index_time_utc": "2026-10-30T19:06:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:06:00 GMT",
+          "first_snapshot_name": "sn.0031.txt",
+          "icao": "KRIW",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Riverton, Wyoming",
+          "time_group_yyggi": "80181",
+          "wmo": "72672"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KRIW",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Riverton, Wyoming",
+          "time_group_yyggi": "80188",
+          "wmo": "72672"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KRIW",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Riverton, Wyoming",
+          "time_group_yyggi": "80188",
+          "wmo": "72672"
+        }
+      ],
+      "site_name": "Riverton, Wyoming",
+      "unique_report_identity_count": 4,
+      "wmo": "72672"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.552Z",
+      "icao": "KBOI",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.552Z",
+          "first_index_time_utc": "2026-10-30T18:25:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:25:56 GMT",
+          "first_snapshot_name": "sn.0023.txt",
+          "icao": "KBOI",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Boise, Idaho",
+          "time_group_yyggi": "80181",
+          "wmo": "72681"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "first_index_time_utc": "2026-10-30T19:06:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:06:00 GMT",
+          "first_snapshot_name": "sn.0031.txt",
+          "icao": "KBOI",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Boise, Idaho",
+          "time_group_yyggi": "80181",
+          "wmo": "72681"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KBOI",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Boise, Idaho",
+          "time_group_yyggi": "80188",
+          "wmo": "72681"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KBOI",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Boise, Idaho",
+          "time_group_yyggi": "80188",
+          "wmo": "72681"
+        }
+      ],
+      "site_name": "Boise, Idaho",
+      "unique_report_identity_count": 4,
+      "wmo": "72681"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+      "icao": "KSLE",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KSLE",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "80121",
+          "wmo": "72694"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KSLE",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "80121",
+          "wmo": "72694"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KSLE",
+          "last_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+          "last_snapshot_name": "sn.0267.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "80128",
+          "wmo": "72694"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KSLE",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 4,
+          "report_type": "TTBB",
+          "site_name": "Salem, Oregon",
+          "time_group_yyggi": "80128",
+          "wmo": "72694"
+        }
+      ],
+      "site_name": "Salem, Oregon",
+      "unique_report_identity_count": 4,
+      "wmo": "72694"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.352Z",
+      "icao": "KCAR",
+      "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+      "observation_time_groups_seen": [
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.352Z",
+          "first_index_time_utc": "2026-10-30T18:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:20:33 GMT",
+          "first_snapshot_name": "sn.0022.txt",
+          "icao": "KCAR",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Caribou, Maine",
+          "time_group_yyggi": "80181",
+          "wmo": "72712"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:07.370Z",
+          "first_index_time_utc": "2026-10-30T18:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:50:51 GMT",
+          "first_snapshot_name": "sn.0028.txt",
+          "icao": "KCAR",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Caribou, Maine",
+          "time_group_yyggi": "80181",
+          "wmo": "72712"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KCAR",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Caribou, Maine",
+          "time_group_yyggi": "80188",
+          "wmo": "72712"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_index_time_utc": "2026-10-30T18:35:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:35:40 GMT",
+          "first_snapshot_name": "sn.0025.txt",
+          "icao": "KCAR",
+          "last_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "last_snapshot_name": "sn.0025.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Caribou, Maine",
+          "time_group_yyggi": "80188",
+          "wmo": "72712"
+        }
+      ],
+      "site_name": "Caribou, Maine",
+      "unique_report_identity_count": 4,
+      "wmo": "72712"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T09:50:03.733Z",
+      "icao": "KOTX",
+      "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+      "observation_time_groups_seen": [
+        "80061",
+        "80068",
+        "80181",
+        "80188"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T09:50:03.733Z",
+          "first_index_time_utc": "2026-10-30T06:57:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 06:57:07 GMT",
+          "first_snapshot_name": "sn.0232.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T09:50:04.043Z",
+          "last_snapshot_name": "sn.0233.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTAA",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80061",
+          "wmo": "72786"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:16:01.751Z",
+          "first_index_time_utc": "2026-10-30T08:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 08:10:40 GMT",
+          "first_snapshot_name": "sn.0244.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T14:16:01.751Z",
+          "last_snapshot_name": "sn.0244.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTCC",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80061",
+          "wmo": "72786"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T09:50:04.043Z",
+          "first_index_time_utc": "2026-10-30T07:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 07:05:46 GMT",
+          "first_snapshot_name": "sn.0233.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T09:50:04.043Z",
+          "last_snapshot_name": "sn.0233.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80068",
+          "wmo": "72786"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T09:50:04.043Z",
+          "first_index_time_utc": "2026-10-30T07:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 07:05:46 GMT",
+          "first_snapshot_name": "sn.0233.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T09:50:04.043Z",
+          "last_snapshot_name": "sn.0233.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "TTBB",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80068",
+          "wmo": "72786"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.664Z",
+          "first_index_time_utc": "2026-10-30T18:40:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:40:07 GMT",
+          "first_snapshot_name": "sn.0026.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80181",
+          "wmo": "72786"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:09.418Z",
+          "first_index_time_utc": "2026-10-30T19:15:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 19:15:46 GMT",
+          "first_snapshot_name": "sn.0033.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T22:51:10.586Z",
+          "last_snapshot_name": "sn.0036.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80181",
+          "wmo": "72786"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:07.370Z",
+          "first_index_time_utc": "2026-10-30T18:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:50:51 GMT",
+          "first_snapshot_name": "sn.0028.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80188",
+          "wmo": "72786"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:07.370Z",
+          "first_index_time_utc": "2026-10-30T18:50:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 18:50:51 GMT",
+          "first_snapshot_name": "sn.0028.txt",
+          "icao": "KOTX",
+          "last_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "last_snapshot_name": "sn.0031.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Spokane, Washington",
+          "time_group_yyggi": "80188",
+          "wmo": "72786"
+        }
+      ],
+      "site_name": "Spokane, Washington",
+      "unique_report_identity_count": 8,
+      "wmo": "72786"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+      "icao": "KUIL",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KUIL",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 4,
+          "report_type": "TTAA",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "80121",
+          "wmo": "72797"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_index_time_utc": "2026-10-30T12:55:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:55:50 GMT",
+          "first_snapshot_name": "sn.0275.txt",
+          "icao": "KUIL",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "80121",
+          "wmo": "72797"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KUIL",
+          "last_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "last_snapshot_name": "sn.0266.txt",
+          "observed_snapshot_count": 1,
+          "report_type": "PPBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "80128",
+          "wmo": "72797"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_index_time_utc": "2026-10-30T12:10:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:10:42 GMT",
+          "first_snapshot_name": "sn.0266.txt",
+          "icao": "KUIL",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTBB",
+          "site_name": "Quillayute, Washington",
+          "time_group_yyggi": "80128",
+          "wmo": "72797"
+        }
+      ],
+      "site_name": "Quillayute, Washington",
+      "unique_report_identity_count": 4,
+      "wmo": "72797"
+    },
+    {
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+      "icao": "KGYX",
+      "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "reports": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+          "first_index_time_utc": "2026-10-30T12:16:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:16:04 GMT",
+          "first_snapshot_name": "sn.0267.txt",
+          "icao": "KGYX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 3,
+          "report_type": "TTAA",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "80121",
+          "wmo": "74389"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:14.187Z",
+          "first_index_time_utc": "2026-10-30T13:05:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 13:05:33 GMT",
+          "first_snapshot_name": "sn.0277.txt",
+          "icao": "KGYX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:15.100Z",
+          "last_snapshot_name": "sn.0278.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTCC",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "80121",
+          "wmo": "74389"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KGYX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "PPBB",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "80128",
+          "wmo": "74389"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_index_time_utc": "2026-10-30T12:20:00Z",
+          "first_snapshot_last_modified": "Fri, 30 Oct 2026 12:20:26 GMT",
+          "first_snapshot_name": "sn.0268.txt",
+          "icao": "KGYX",
+          "last_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "last_snapshot_name": "sn.0272.txt",
+          "observed_snapshot_count": 2,
+          "report_type": "TTBB",
+          "site_name": "Gray, Maine",
+          "time_group_yyggi": "80128",
+          "wmo": "74389"
+        }
+      ],
+      "site_name": "Gray, Maine",
+      "unique_report_identity_count": 4,
+      "wmo": "74389"
+    }
+  ],
+  "summary_type": "metadata_only_nws_rawinsonde_receipt_coverage",
+  "target_nearest_site_coverage": {
+    "KATL": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+      "nearest_site": {
+        "distance_km": 33.1,
+        "icao": "KFFC",
+        "site_name": "Peachtree City, Georgia",
+        "wmo": "72215"
+      },
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.683Z",
+          "first_snapshot_name": "sn.0274.txt",
+          "report_type": "TTAA",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_snapshot_name": "sn.0286.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_snapshot_name": "sn.0275.txt",
+          "report_type": "PPBB",
+          "time_group_yyggi": "80128"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_snapshot_name": "sn.0275.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80128"
+        }
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "unique_report_identity_count": 4
+    },
+    "KAUS": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T03:09:11.556Z",
+      "nearest_site": {
+        "distance_km": 268.6,
+        "icao": "KCRP",
+        "site_name": "Corpus Christi, Texas",
+        "wmo": "72251"
+      },
+      "observation_time_groups_seen": [
+        "80001",
+        "80121",
+        "80128"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T03:09:11.556Z",
+          "first_snapshot_name": "sn.0197.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80001"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.124Z",
+          "first_snapshot_name": "sn.0285.txt",
+          "report_type": "TTAA",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_snapshot_name": "sn.0286.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_snapshot_name": "sn.0286.txt",
+          "report_type": "PPBB",
+          "time_group_yyggi": "80128"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:18.615Z",
+          "first_snapshot_name": "sn.0286.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80128"
+        }
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "unique_report_identity_count": 5
+    },
+    "KBOS": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+      "nearest_site": {
+        "distance_km": 181.7,
+        "icao": "KGYX",
+        "site_name": "Gray, Maine",
+        "wmo": "74389"
+      },
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.132Z",
+          "first_snapshot_name": "sn.0267.txt",
+          "report_type": "TTAA",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:14.187Z",
+          "first_snapshot_name": "sn.0277.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_snapshot_name": "sn.0268.txt",
+          "report_type": "PPBB",
+          "time_group_yyggi": "80128"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_snapshot_name": "sn.0268.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80128"
+        }
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "unique_report_identity_count": 4
+    },
+    "KDEN": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T22:51:05.157Z",
+      "nearest_site": {
+        "distance_km": 339.7,
+        "icao": "KGJT",
+        "site_name": "Grand Junction, Colorado",
+        "wmo": "72476"
+      },
+      "observation_time_groups_seen": [
+        "80181",
+        "80182",
+        "80188"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:05.157Z",
+          "first_snapshot_name": "sn.0021.txt",
+          "report_type": "TTAA",
+          "time_group_yyggi": "80181"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:08.805Z",
+          "first_snapshot_name": "sn.0031.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80182"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_snapshot_name": "sn.0025.txt",
+          "report_type": "PPBB",
+          "time_group_yyggi": "80188"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_snapshot_name": "sn.0025.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80188"
+        }
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "unique_report_identity_count": 4
+    },
+    "KLAX": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T14:21:08.791Z",
+      "nearest_site": {
+        "distance_km": 171.8,
+        "icao": "KNKX",
+        "site_name": "San Diego, California",
+        "wmo": "72293"
+      },
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:08.791Z",
+          "first_snapshot_name": "sn.0264.txt",
+          "report_type": "TTAA",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_snapshot_name": "sn.0272.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_snapshot_name": "sn.0266.txt",
+          "report_type": "PPBB",
+          "time_group_yyggi": "80128"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_snapshot_name": "sn.0266.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80128"
+        }
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "unique_report_identity_count": 4
+    },
+    "KMSY": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.738Z",
+      "nearest_site": {
+        "distance_km": 58.2,
+        "icao": "KLIX",
+        "site_name": "Slidell, Louisiana",
+        "wmo": "72233"
+      },
+      "observation_time_groups_seen": [
+        "80121",
+        "80122",
+        "80128"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.738Z",
+          "first_snapshot_name": "sn.0269.txt",
+          "report_type": "TTAA",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:14.187Z",
+          "first_snapshot_name": "sn.0277.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80122"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_snapshot_name": "sn.0272.txt",
+          "report_type": "PPBB",
+          "time_group_yyggi": "80128"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:12.172Z",
+          "first_snapshot_name": "sn.0272.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80128"
+        }
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "unique_report_identity_count": 4
+    },
+    "KPHX": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+      "nearest_site": {
+        "distance_km": 168.3,
+        "icao": "KTWC",
+        "site_name": "Tucson, Arizona",
+        "wmo": "72274"
+      },
+      "observation_time_groups_seen": [
+        "80128",
+        "80188"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:10.547Z",
+          "first_snapshot_name": "sn.0268.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80128"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T22:51:06.442Z",
+          "first_snapshot_name": "sn.0025.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80188"
+        }
+      ],
+      "report_types_seen": [
+        "TTBB"
+      ],
+      "unique_report_identity_count": 2
+    },
+    "KSEA": {
+      "any_report_header_seen": true,
+      "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+      "nearest_site": {
+        "distance_km": 176.5,
+        "icao": "KUIL",
+        "site_name": "Quillayute, Washington",
+        "wmo": "72797"
+      },
+      "observation_time_groups_seen": [
+        "80121",
+        "80128"
+      ],
+      "report_identities": [
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_snapshot_name": "sn.0266.txt",
+          "report_type": "TTAA",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:13.391Z",
+          "first_snapshot_name": "sn.0275.txt",
+          "report_type": "TTCC",
+          "time_group_yyggi": "80121"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_snapshot_name": "sn.0266.txt",
+          "report_type": "PPBB",
+          "time_group_yyggi": "80128"
+        },
+        {
+          "first_capture_receipt_utc": "2026-10-30T14:21:09.896Z",
+          "first_snapshot_name": "sn.0266.txt",
+          "report_type": "TTBB",
+          "time_group_yyggi": "80128"
+        }
+      ],
+      "report_types_seen": [
+        "PPBB",
+        "TTAA",
+        "TTBB",
+        "TTCC"
+      ],
+      "unique_report_identity_count": 4
+    }
+  }
+}

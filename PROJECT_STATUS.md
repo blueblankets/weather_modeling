@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-10-30**
+As of: **2026-10-31**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -97,6 +97,16 @@ yet.
 - `codex/conditional-discrete-residual-shape-v1` at `2b609b7`: a proposed
   two-regime residual-PMF refit was rejected before fitting as a duplicate of
   the two scored adaptive heads. No candidate was scored on this branch.
+- `codex/nws-upperair-profile-source-v1` (task #25; source-only): the bounded
+  metadata receipt capture completed with an aggregate integrity `PASS` across
+  168 unique accepted snapshots and 74 poll receipts, including five retryable
+  failures and no missing snapshots or terminal failures. No profile values
+  were persisted. KFFC/KLIX 12Z headers were first locally captured around
+  14:21Z after multi-hour polling gaps, so this does not establish first-public
+  availability or accepted C1+B inputs. There is no immediate feature score;
+  any follow-up requires a values-preserving receipt capture and the task #21
+  accepted-event handoff. The completion marker and earlier interrupted session
+  records remain a documented audit limitation.
 
 These conclusions are limited to their frozen exposed populations. The branch
 results are not merged into `main`; they do not establish prospective execution
@@ -108,7 +118,6 @@ value or exact settlement-source skill.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | Event-driven C1+B producer | `codex/event-driven-c1b-shadow-producer-v1` at `3a6c755` | **BLOCKED** — downstream validator/scorer is committed, but no clean handoff of the upstream raw-source 29-feature builder is available; no real model-input events have been emitted |
-| NWS rawinsonde receipt feasibility | `codex/nws-upperair-profile-source-v1` | **ACTIVE, source-only** — 24-hour metadata receipt capture is running; terminal-audit and deterministic-manifest tooling is committed; no sounding values or performance scores retained |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -141,7 +150,7 @@ confirmation, and finish the additional-forecast collector acceptance tests.
 Do not fit another adaptive discrete head on the same exposed corrected-C1
 population. Any successor needs genuinely new causal information or untouched
 confirmation, while retaining the station and one-sided-tail safeguards. The
-NWS source screen cannot advance to a scored feature test until task #21 has a
-clean source-builder handoff and can validate accepted event inputs. The ASOS
-five-minute operator limitation remains a separate settlement gate. See
-`NEXT_ACTIONS.md`.
+completed NWS source screen does not advance to a scored feature test: the
+capture retained metadata only, and task #21 still needs a clean source-builder
+handoff to validate accepted event inputs. The ASOS five-minute operator
+limitation remains a separate settlement gate. See `NEXT_ACTIONS.md`.

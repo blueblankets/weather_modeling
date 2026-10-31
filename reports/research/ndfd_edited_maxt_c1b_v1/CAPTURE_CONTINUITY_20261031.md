@@ -375,3 +375,44 @@ A read-only elevated process check at 05:05Z matched PID 5548 to the original
 `ndfd_edited_maxt_c1b_v1.py run` process and the existing lock. The collector
 and lock were left untouched. No labels, prices, payouts, outcomes, or scores
 were accessed or produced.
+
+## Downstream consumer-readiness handoff
+
+Task #21's event-envelope review clarified that eligibility needs a separate
+time for when a downstream feature consumer validates and durably appends its
+row. The successful GET receipt is source receipt; parser completion is
+upstream validation; the pre-append ledger timestamp is not consumer
+acceptance. None can substitute for the consumer-ready clock.
+
+I added `build_ndfd_consumer_readiness_sidecar_v1.py` and generated
+`consumer_readiness_sidecar_asof_20261031T0511Z.jsonl`. It binds all 2,400
+aligned rows / 99 objects to the parser lineage artifact (SHA-256
+`8e3e0d9b83a94621bf40fb770c81d537ece18c30a5ea4ac712ff2d7b7f96d29c`) and its
+282-entry source-ledger prefix. Every row explicitly records
+`downstream_consumer_feature_ready_utc: null` and status
+`unmeasured_by_source_capture`; the manifest reports 0/2,400 consumer-ready
+rows. Its event rule requires consumer-ready time at or before each decision;
+a missing timestamp fails closed. The existing successful-GET source rule and
+bounded 05:00–19:00 availability audit are unchanged. Artifact SHA-256 is
+`ea0c7e24c0343fa0f837e5bebde51e8b8fdee6e0d4d5151cd03e9478d1e3cd38`.
+
+The focused readiness-sidecar tests passed (3 tests). This is timing lineage
+and an explicit integration dependency, not forecast skill or Kalshi value; no
+labels, prices, payouts, outcomes, or scores were used.
+
+## 05:12Z poll follow-up
+
+Poll 284 at `2026-10-31T05:07:26.097Z` and poll 285 at
+`2026-10-31T05:12:26.726Z` each returned HTTP 200 with ten listed keys and no
+new objects. The 05:12Z hash-only audit **PASS** verified all 99 raw objects /
+312,176,097 bytes on the 286-entry ledger, ending at sequence 285 with tail
+`0dd05f1d17be37f01a205ebd5b7a7819bf7a0cd159f9a61da3e771f049b7389e`. Seven
+missed-as-of keys remain. Artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_hash_audit_asof_20261031T0512Z.json`
+has SHA-256
+`b98a9c8435650cff908450e36e57a4e867bc4595e558dfc6d339770bee07c80a`.
+
+At 05:12:23Z the existing PID 5548 still matched the original collector
+creation time and lock. No restart or lock change was made. No source object
+changed; the 04:54Z full parser audit and existing alignment remain valid for
+the unchanged 99-object set.

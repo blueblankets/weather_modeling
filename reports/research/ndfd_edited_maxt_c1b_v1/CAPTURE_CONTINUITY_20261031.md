@@ -247,3 +247,34 @@ The 98-object timing result remains bound to the earlier sequence-276 tail.
 This review did not change the lock or start another collector; preserve the
 existing capture state. No labels, quotes, prices, payouts, outcomes, scores,
 or market comparisons were used or produced.
+
+## Parser-acceptance row lineage sidecar — 2026-10-31 04:48Z
+
+I added a separate source-only sidecar over the frozen 04:14Z interval
+alignment. It binds all 2,376 station-band rows to the 98 source objects and
+adds each object's parser-completion time, pre-append ledger timestamp, and
+GET-to-parser duration. The parent alignment hash is
+`043daba4520a84be181888a09206b1f095b1306bb9aad2417ac746c12bf4a0c4`; its
+declared ledger prefix has 273 entries and ends at
+`2f34cec55f9970c85d82d050bd32d5209a0365505309a831eac251edf74e945a`.
+
+The sidecar preserves `successful_get_response_receipt` as the availability
+basis. The earlier bounded sensitivity audit found that parser completion and
+the ledger marker did not change availability or selected source for any of
+the 912 eligible rows at the 04:14:49Z cutoff. The sidecar does not measure
+downstream feature-consumer acceptance; the ledger timestamp is assigned
+before append/fsync and is not a consumer-ready time. Artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/parser_acceptance_alignment_asof_20261031T0447Z.jsonl`
+contains 2,376 rows and has SHA-256
+`f79e20c19e495d91b37931070a26186912b4a36ec8cd654caed01f247fc9a51a`.
+
+Poll 279 completed at `2026-10-31T04:47:22.154Z` with HTTP 200, nine listed
+keys, and no new object. Its sequence-279 hash is
+`75c671450b580915d29c6e9c2d13772fdbff378d28c897a6cc4e507204c1c934`; the
+280-entry ledger now ends there. A read-only process check at 04:49Z confirmed
+that PID 5548 is still running and matches the preserved collector lock. The
+seven missed-as-of keys and 225.58-minute capture gap remain. Do not start a
+second collector. The 75-complete-event-date target and the exact prospective
+event-rule/source, outcome-binding, and separate-preregistration gates remain
+open. No labels, quotes, prices, payouts, outcomes, scores, or market
+comparisons were used or produced.

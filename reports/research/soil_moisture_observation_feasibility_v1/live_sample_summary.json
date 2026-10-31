@@ -1,0 +1,54 @@
+[
+  {
+    "station_triplet": "2049:MD:SCAN",
+    "station": "Powder Mill",
+    "station_timezone_utc_offset_hours": -5.0,
+    "element": "SMS",
+    "depth_in": 2,
+    "requested_window_hours": 72,
+    "values_returned": 66,
+    "nonmissing_values": 66,
+    "latest_observation_local": "2026-10-30 17:00",
+    "latest_observation_utc": "2026-10-30T22:00Z",
+    "observation_age_at_request_start_minutes": 64.0
+  },
+  {
+    "station_triplet": "2051:FL:SCAN",
+    "station": "Everglades ARS",
+    "station_timezone_utc_offset_hours": -5.0,
+    "element": "SMS",
+    "depth_in": 2,
+    "requested_window_hours": 72,
+    "values_returned": 66,
+    "nonmissing_values": 66,
+    "latest_observation_local": "2026-10-30 17:00",
+    "latest_observation_utc": "2026-10-30T22:00Z",
+    "observation_age_at_request_start_minutes": 64.0
+  },
+  {
+    "station_triplet": "2146:NV:SCAN",
+    "station": "Lovell Summit",
+    "station_timezone_utc_offset_hours": -8.0,
+    "element": "SMS",
+    "depth_in": 2,
+    "requested_window_hours": 72,
+    "values_returned": 62,
+    "nonmissing_values": 62,
+    "latest_observation_local": "2026-10-30 14:00",
+    "latest_observation_utc": "2026-10-30T22:00Z",
+    "observation_age_at_request_start_minutes": 64.0
+  },
+  {
+    "station_triplet": "2022:OK:SCAN",
+    "station": "Fort Reno #1",
+    "station_timezone_utc_offset_hours": -6.0,
+    "element": "SMS",
+    "depth_in": 2,
+    "requested_window_hours": 72,
+    "values_returned": 65,
+    "nonmissing_values": 0,
+    "latest_observation_local": null,
+    "latest_observation_utc": null,
+    "observation_age_at_request_start_minutes": null
+  }
+]

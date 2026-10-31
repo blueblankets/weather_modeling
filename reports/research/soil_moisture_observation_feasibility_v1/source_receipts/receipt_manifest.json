@@ -1,0 +1,101 @@
+[
+  {
+    "id": "active_scan_inventory",
+    "captured_utc": "2026-10-30T23:03:19Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/nwcc/yearcount?counttype=statelist&network=scan&state=",
+    "http_status": 200,
+    "content_length_bytes": 115130,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "bcebf119f09f44c5e829c9dcfe82eb45ceac361b319eafec68347caba8552824",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/active_scan_inventory_20261030.html"
+  },
+  {
+    "id": "tribal_scan_station_metadata",
+    "captured_utc": "2026-10-30T23:03:20Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=3065%3ASC%3ACSCAN%2C3060%3AOK%3ACSCAN%2C3056%3ANC%3ACSCAN%2C3063%3AMN%3ACSCAN%2C3066%3AME%3ACSCAN%2C3069%3AAZ%3ACSCAN%2C3057%3AKS%3ACSCAN%2C3059%3AME%3ACSCAN%2C3052%3ASD%3ACSCAN%2C3072%3AMI%3ACSCAN%2C3067%3AME%3ACSCAN%2C3058%3AWI%3ACSCAN%2C3053%3ARI%3ACSCAN%2C3054%3AVA%3ACSCAN%2C3071%3AMI%3ACSCAN%2C3068%3ACO%3ACSCAN",
+    "http_status": 200,
+    "content_length_bytes": 6381,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "8f587d0d9ce1053c1a48d56d2e99b2422ea32aabac279adabc7063dad4f6b5e1",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/tribal_scan_station_metadata_20261030.json"
+  },
+  {
+    "id": "scan_hourly_soil_metadata_batch_1",
+    "captured_utc": "2026-10-30T23:03:20Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=2013%3AGA%3ASCAN%2C2043%3ANH%3ASCAN%2C2049%3AMD%3ASCAN%2C2197%3ACO%3ASCAN%2C2016%3ATX%3ASCAN&returnStationElements=true",
+    "http_status": 200,
+    "content_length_bytes": 266127,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "ad10e9923d85321345344e845c65614a041ba9f4cbf7a121f690636c0c66a404",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/scan_hourly_soil_metadata_batch_1_20261030.json"
+  },
+  {
+    "id": "scan_hourly_soil_metadata_batch_2",
+    "captured_utc": "2026-10-30T23:03:30Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=2219%3ACA%3ASCAN%2C2051%3AFL%3ASCAN%2C2028%3APA%3ASCAN%2C2026%3AAZ%3ASCAN%2C2021%3AWA%3ASCAN&returnStationElements=true",
+    "http_status": 200,
+    "content_length_bytes": 231174,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "d1dcf89346ecc1780a0e594019dc61f6c02bef2f6150bd2a8023780c04540966",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/scan_hourly_soil_metadata_batch_2_20261030.json"
+  },
+  {
+    "id": "scan_hourly_soil_metadata_batch_3",
+    "captured_utc": "2026-10-30T23:03:40Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=2234%3ACA%3ASCAN%2C2199%3ATX%3ASCAN%2C2196%3AWI%3ASCAN%2C2203%3ATX%3ASCAN%2C2146%3ANV%3ASCAN&returnStationElements=true",
+    "http_status": 200,
+    "content_length_bytes": 281550,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "b760192210219a363c4b73e92c1bcc02c0bcf50b687ef45dcfa542a1a2ed2a31",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/scan_hourly_soil_metadata_batch_3_20261030.json"
+  },
+  {
+    "id": "scan_hourly_soil_metadata_batch_4",
+    "captured_utc": "2026-10-30T23:03:51Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=2002%3AMN%3ASCAN%2C2082%3AMS%3ASCAN%2C2022%3AOK%3ASCAN%2C2204%3ATX%3ASCAN&returnStationElements=true",
+    "http_status": 200,
+    "content_length_bytes": 256209,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "8347a532da85052318bec89958c93e448f98a0da05a408dc672df79f55f1e1fa",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/scan_hourly_soil_metadata_batch_4_20261030.json"
+  },
+  {
+    "id": "live_hourly_sms_sample",
+    "captured_utc": "2026-10-30T23:04:01Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2049%3AMD%3ASCAN%2C2051%3AFL%3ASCAN%2C2146%3ANV%3ASCAN%2C2022%3AOK%3ASCAN&elements=SMS%3A-2%3A1&duration=HOURLY&beginDate=2026-10-28%2000%3A00&endDate=2026-10-30%2023%3A00&returnFlags=true&returnOriginalValues=true",
+    "http_status": 200,
+    "content_length_bytes": 25386,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "ce6cdcb4ac6087a99dd7e6d1ba2367ded3ebc21cdb08dc74e99943452239b8e2",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/live_hourly_sms_sample_20261028_20261030.json"
+  },
+  {
+    "id": "tribal_scan_hourly_soil_metadata",
+    "captured_utc": "2026-10-30T23:04:15Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=3053:RI:CSCAN,3071:MI:CSCAN&returnStationElements=true",
+    "http_status": 200,
+    "content_length_bytes": 81920,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "89357b1a46a12ad8fa22bbf03dd3f67ca226f01cbc6edcce3e26afce582fee5c",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/tribal_scan_hourly_soil_metadata_20261030.json"
+  },
+  {
+    "id": "live_sample_station_timezones",
+    "captured_utc": "2026-10-30T23:04:37Z",
+    "request_url": "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/stations?stationTriplets=2049:MD:SCAN,2051:FL:SCAN,2146:NV:SCAN,2022:OK:SCAN",
+    "http_status": 200,
+    "content_length_bytes": 1765,
+    "etag": null,
+    "last_modified": null,
+    "sha256_saved_utf8_body": "ec48b33ee934e30e6c645491d3bcf98a8efd78a2f9ed50ed6f93343ed9e3880c",
+    "path": "reports/research/soil_moisture_observation_feasibility_v1/source_receipts/live_sample_station_timezones_20261030.json"
+  }
+]

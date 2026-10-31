@@ -295,6 +295,35 @@ not an accepted C1+B event: the event-driven schedule and producer remain
 unavailable. No labels, Kalshi prices, scores, or feature-value claims were
 produced.
 
+### Fourth bounded live capture: 2026-10-31 04Z/f01
+
+The 60-second receipt monitor saw 47 retryable HTTP 404 index responses. Poll
+48 completed at `2026-10-31T04:53:44.651Z` with HTTP 200 and one cycle-matching
+`HPBL:surface:1 hour fcst` entry. The saved index hash is
+`9fd0f7c4c890efc9dcf92e15cf9eeb53eac8784f17f838acd4338bff5b9c1eb5`; the
+indexed range is bytes `117550432-120457521`, 2,907,090 bytes. Poll 49 returned
+HTTP 206 with the exact `Content-Range` and finished locally at
+`2026-10-31T04:54:45.018Z`, 5m15s before its 05:00Z valid time. The payload
+SHA-256 is `ae9415d1e62878eeee70c8b98133e59042519dc4c7219f58a98b7d801e19f42a`.
+
+The hash-bound range decoded with ecCodes 2.47.0 as `blh` / Boundary layer
+height, surface, instantaneous, meters, from the expected 04Z cycle at f01 for
+05Z valid. All 1,905,141 grid values are finite (18.038–3,121.163 m), and the
+eight frozen station-grid mappings pass the 1e-5-degree coordinate check. KDEN
+is 44.351 m. The decode artifact is
+`LIVE_CAPTURE_DECODE_T04Z_20261031.json`, SHA-256
+`98c5da6e6a06df025a18fc84850b2d8d891199e8d5894cd34d72b328e0dfa76b`.
+The terminal receipt summary is `LIVE_CAPTURE_T04Z_20261031.json`, SHA-256
+`61fce53ecbf233321651f6f053dd74339ff9e4e23b9c672603a5ab018cde1c04`; its
+append-only 49-event ledger is SHA-256
+`3ad396e16388454c098567abec1359abd29b188f11830388212ce6f00a3ce8d5`.
+
+This is the second locally timed cycle receipt. The observed 404s and first
+successful local GETs are not NOAA first-public timestamps or a general
+availability rule; S3 Last-Modified remains object metadata only. This cycle is
+not an accepted C1+B event because the event-driven schedule and producer are
+still unavailable. No labels, Kalshi prices, or scores were used.
+
 ## Verdict and next gates
 
 **Source sample and index feasibility: PASS. Model feasibility: OPEN.** The

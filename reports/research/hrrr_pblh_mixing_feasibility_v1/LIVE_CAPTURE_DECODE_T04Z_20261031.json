@@ -1,0 +1,86 @@
+{
+  "artifact_id": "hrrr_pblh_live_capture_decode_v1",
+  "capture_receipt_sha256": "61fce53ecbf233321651f6f053dd74339ff9e4e23b9c672603a5ab018cde1c04",
+  "cycle_utc": "2026-10-31T04:00:00Z",
+  "decoded_sample": {
+    "finite_grid_values": 1905141,
+    "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261031/conus/hrrr.t04z.wrfsfcf01.grib2",
+    "grid_max_m": 3121.1631469726562,
+    "grid_min_m": 18.03814697265625,
+    "metadata": {
+      "Ni": 1799,
+      "Nj": 1059,
+      "dataDate": 20261031,
+      "dataTime": 400,
+      "endStep": 1,
+      "forecastTime": 1,
+      "gridType": "lambert",
+      "level": 0,
+      "name": "Boundary layer height",
+      "numberOfPoints": 1905141,
+      "shortName": "blh",
+      "stepType": "instant",
+      "typeOfLevel": "surface",
+      "units": "m",
+      "validityDate": 20261031,
+      "validityTime": 500
+    },
+    "range_sha256": "ae9415d1e62878eeee70c8b98133e59042519dc4c7219f58a98b7d801e19f42a",
+    "sample_id": "20261031T04Z_f01_live",
+    "station_points": {
+      "KATL": {
+        "grid_lat": 33.62671858217279,
+        "grid_lon": -84.41810670968249,
+        "value_m": 42.97564697265625
+      },
+      "KAUS": {
+        "grid_lat": 30.18916214389748,
+        "grid_lon": -97.6907318084385,
+        "value_m": 412.97564697265625
+      },
+      "KBOS": {
+        "grid_lat": 42.3573770676665,
+        "grid_lon": -71.02611906987818,
+        "value_m": 390.22564697265625
+      },
+      "KDEN": {
+        "grid_lat": 39.84692842642,
+        "grid_lon": -104.67983843789295,
+        "value_m": 44.35064697265625
+      },
+      "KLAX": {
+        "grid_lat": 33.94554697556787,
+        "grid_lon": -118.40164890245538,
+        "value_m": 400.91314697265625
+      },
+      "KMSY": {
+        "grid_lat": 29.997933684198316,
+        "grid_lon": -90.28567677216779,
+        "value_m": 147.91314697265625
+      },
+      "KPHX": {
+        "grid_lat": 33.444575434698905,
+        "grid_lon": -112.02781169934818,
+        "value_m": 100.10064697265625
+      },
+      "KSEA": {
+        "grid_lat": 47.46027896706885,
+        "grid_lon": -122.30923171729336,
+        "value_m": 191.03814697265625
+      }
+    }
+  },
+  "decoder_sha256": "d2f20f090b823fbacfe405bdf74ea4c03025690b105a52da2ef39092254ec03d",
+  "ecCodes_api_version": "2.47.0",
+  "first_observed_index_200_utc": "2026-10-31T04:53:44.651Z",
+  "grid_map_config_sha256": "34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f",
+  "index_sha256": "9fd0f7c4c890efc9dcf92e15cf9eeb53eac8784f17f838acd4338bff5b9c1eb5",
+  "ledger_sha256": "3ad396e16388454c098567abec1359abd29b188f11830388212ce6f00a3ce8d5",
+  "payload_received_utc": "2026-10-31T04:54:45.018Z",
+  "payload_sha256": "ae9415d1e62878eeee70c8b98133e59042519dc4c7219f58a98b7d801e19f42a",
+  "run_manifest_sha256": "f994efea6f5275d0d5dd657951eed18ece66bc790195590ee7251c88eceda825",
+  "sample_manifest_sha256": "abbfd9adb68d2037c077534434a3ae8d16a909ffc0b7ecf453c55a40281c8b45",
+  "source_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261031/conus/hrrr.t04z.wrfsfcf01.grib2",
+  "status": "PASS",
+  "valid_time_utc": "2026-10-31T05:00:00Z"
+}

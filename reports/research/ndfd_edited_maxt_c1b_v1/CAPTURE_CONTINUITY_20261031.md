@@ -207,3 +207,43 @@ preserved; do not start a second collector. The 75-complete-event-date target,
 exact prospective event-rule/source and outcome binding, and separate
 experiment preregistration remain open. No labels, quotes, prices, payouts,
 outcomes, model scores, or market comparisons were used or produced.
+
+## Parser-readiness timing sensitivity — 2026-10-31 04:35Z
+
+I compared the adopted successful local GET-receipt eligibility clock with
+`parser_completed_utc` and the ready-entry `timestamp_utc`. The audit uses the
+98-object alignment snapshot and the availability snapshot with its existing
+04:14:49Z cutoff; the current hash-chained ledger had 277 entries and tail
+`e483237ec4dc0b5dc51f3c2c140af1ac85678af40e47595518508f1734ddcd38` (poll
+276 at 04:32:20Z). The seven missed-as-of keys and the 225.58-minute gap remain
+explicit.
+
+All 98 objects have a parser-completion timestamp later than local GET receipt.
+GET-to-parser completion latency has a 0.432-second median, 0.646-second p90,
+0.697-second p95, and 2.407-second maximum. On the bounded 2,280-row grid,
+912 rows had a GET-received source by the cutoff; parser completion and the
+ledger marker also make 912 rows eligible. Neither basis changed an
+availability classification or selected source in any row. This result is
+specific to the audited object set, 04:14:49Z cutoff, and existing 15-minute
+grid; it does not establish five complete dates, forecast skill, or market
+value.
+
+The ready-entry ledger timestamp is assigned immediately before append and
+flush/fsync. It is therefore a recorded marker, not a measured point when a
+downstream consumer could read or use the feature. The audit keeps GET receipt
+as the adopted source as-of rule and does not claim historical first-public
+availability. Artifact `data/derived/ndfd_edited_maxt_c1b_v1/parser_acceptance_timing_asof_20261031T0434Z.json`
+has SHA-256
+`31a119555642df553c945f05df41b7566a9984060cd19a42788f1531560adcad`.
+The regression test covers comparison across all three timestamp fields.
+
+The collector lock still names PID 5548, and no `SESSION_END` entry is
+recorded. A read-only Win32 process check at 04:36Z confirmed PID 5548 is the
+original Python collector started at 2026-10-28 22:33:03 local, matching the
+lock. After this timing artifact's ledger tail, poll 277 completed at
+04:37:21Z with HTTP 200, nine listed keys, and no new object; the 278-entry
+ledger now ends at `c6a286a6e7205451cd6b0ddee6e62da1bdb2a09ae6987cc61f84a8c2f7904849`.
+The 98-object timing result remains bound to the earlier sequence-276 tail.
+This review did not change the lock or start another collector; preserve the
+existing capture state. No labels, quotes, prices, payouts, outcomes, scores,
+or market comparisons were used or produced.

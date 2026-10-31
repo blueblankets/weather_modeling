@@ -1,0 +1,106 @@
+{
+  "alignment_ledger_prefix_tail_sha256": "2f34cec55f9970c85d82d050bd32d5209a0365505309a831eac251edf74e945a",
+  "alignment_path": "data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261031T0414Z.jsonl",
+  "alignment_sha256": "043daba4520a84be181888a09206b1f095b1306bb9aad2417ac746c12bf4a0c4",
+  "artifact_stamp": "20261031T0434Z",
+  "audit_completed_utc": "2026-10-31T04:35:48.044Z",
+  "audit_id": "ndfd_parser_acceptance_timing_v1",
+  "availability_path": "data/derived/ndfd_edited_maxt_c1b_v1/decision_feature_availability_asof_20261031T0414Z.jsonl",
+  "availability_sha256": "aba2d553c8f392af59102984fbc4b30e1a60a4d0d5d2a4877dca3547e137459b",
+  "config_path": "configs/ndfd_edited_maxt_c1b_v1.json",
+  "config_sha256": "441f1a0a17287a2771e2307c9ccab164a152d26b618720e93ab58d7734ee7756",
+  "decision_sensitivity": {
+    "availability_by_readiness_basis": {
+      "get_receipt": {
+        "available_decision_rows": 912,
+        "decision_rows_by_event_date": {
+          "2026-10-29": {
+            "available": 456,
+            "rows": 456
+          },
+          "2026-10-30": {
+            "available": 456,
+            "rows": 456
+          }
+        }
+      },
+      "ledger_record": {
+        "available_decision_rows": 912,
+        "decision_rows_by_event_date": {
+          "2026-10-29": {
+            "available": 456,
+            "rows": 456
+          },
+          "2026-10-30": {
+            "available": 456,
+            "rows": 456
+          }
+        }
+      },
+      "parser_complete": {
+        "available_decision_rows": 912,
+        "decision_rows_by_event_date": {
+          "2026-10-29": {
+            "available": 456,
+            "rows": 456
+          },
+          "2026-10-30": {
+            "available": 456,
+            "rows": 456
+          }
+        }
+      }
+    },
+    "capture_cutoff_utc": "2026-10-31T04:14:49.000Z",
+    "changes_relative_to_get_receipt_selection": {
+      "ledger_record": {
+        "availability_classification_changed_rows": 0,
+        "basis_ready_but_get_receipt_source_unavailable_rows": 0,
+        "get_receipt_source_available_but_basis_not_ready_rows": 0,
+        "selected_source_identity_changed_rows": 0
+      },
+      "parser_complete": {
+        "availability_classification_changed_rows": 0,
+        "basis_ready_but_get_receipt_source_unavailable_rows": 0,
+        "get_receipt_source_available_but_basis_not_ready_rows": 0,
+        "selected_source_identity_changed_rows": 0
+      }
+    },
+    "decision_rows_after_capture_cutoff": 1368,
+    "decision_rows_total": 2280,
+    "decision_rows_within_capture_cutoff": 912,
+    "selection_rule": "A candidate is eligible only if its readiness timestamp is strictly before the decision; among eligible candidates select the latest successful local GET receipt; equal-latest identities fail closed."
+  },
+  "forecast_or_trading_scores_created": false,
+  "interpretation": "The adopted source cutoff remains successful local GET receipt. This sensitivity measures later parser and ledger-record timestamps. The ledger timestamp is assigned before append/fsync completes, so it is a recorded readiness marker, not a measured downstream-consumer wake time. No source-first-public time, forecast skill, or market value is established.",
+  "labels_or_market_data_read": false,
+  "ledger_entry_count": 277,
+  "ledger_path": "data/raw/ndfd_edited_maxt_c1b_v1/collector_ledger.jsonl",
+  "ledger_tail_sha256": "e483237ec4dc0b5dc51f3c2c140af1ac85678af40e47595518508f1734ddcd38",
+  "object_timing": {
+    "get_to_ledger_record_timestamp_seconds": {
+      "max": 2.407,
+      "median": 0.4315,
+      "min": 0.194,
+      "p90_nearest_rank": 0.646,
+      "p95_nearest_rank": 0.697
+    },
+    "get_to_parser_completion_seconds": {
+      "max": 2.407,
+      "median": 0.4315,
+      "min": 0.194,
+      "p90_nearest_rank": 0.646,
+      "p95_nearest_rank": 0.697
+    },
+    "ledger_record_after_parser_completion_count": 2,
+    "object_count": 98,
+    "parser_completion_after_get_count": 98
+  },
+  "readiness_bases": {
+    "get_receipt": "successful local GET response receipt; existing adopted source as-of rule",
+    "ledger_record": "timestamp_utc assigned immediately before appending the ready ledger entry; append completion itself is not separately timestamped",
+    "parser_complete": "parser_completed_utc from OBJECT_READY/OBJECT_REPAIRED after GRIB parse returned"
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}

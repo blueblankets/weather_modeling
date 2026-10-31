@@ -1,0 +1,237 @@
+{
+  "parent_commit": "6e85f64",
+  "parent_receipt_path": ".worktrees/goes-abi-dsr-source-feasibility-v1/reports/research/goes_abi_dsr_source_feasibility_v1/source_receipts/real_source_smoke_20261031.json",
+  "parent_receipt_sha256": "134dfea69aac4f904279f8855989b0b2922142da351a7ed94b0349d43a8450b3",
+  "source_etag": "f689e53901c63f15da25ef878552e0a0",
+  "source_key": "ABI-L2-DSRF/2026/303/18/OR_ABI-L2-DSRF-M6_G18_s20263031800211_e20263031809520_c20263031815439.nc",
+  "source_payload_sha256": "a02fd0bc4c0c9ee26b600d94a10516888efaaf236fed944e0903db92108227a3",
+  "source_size_bytes": 36702988,
+  "station_configs": {
+    "KATL": {
+      "latitude": 33.6407,
+      "longitude": -84.4277,
+      "path": "configs/intraday_probability_panel_v3_katl.json",
+      "sha256": "aedeafd258f62c0ff97fe1f2098e18f2e6d44a14150e61f1bcfa4f9847bf7723"
+    },
+    "KAUS": {
+      "latitude": 30.1831,
+      "longitude": -97.68063,
+      "path": "configs/intraday_probability_panel_v3_kaus.json",
+      "sha256": "5f28f77c0636a4ca90bb7b04c8566dc47b2eac75a14727bd0054bb80d264539b"
+    },
+    "KBOS": {
+      "latitude": 42.3656,
+      "longitude": -71.0096,
+      "path": "configs/intraday_probability_panel_v4_kbos.json",
+      "sha256": "df7fa53ae7f1bcbeeba5cf6b6cd5e340499e26cf7b07416b0a1e9eab5c736395"
+    },
+    "KDEN": {
+      "latitude": 39.8561,
+      "longitude": -104.6737,
+      "path": "configs/intraday_probability_panel_v4_kden.json",
+      "sha256": "f7316a041a1ef28afc118476c538cb3e578caccf4eb606e0a2fe99c287ce995c"
+    },
+    "KLAX": {
+      "latitude": 33.9425,
+      "longitude": -118.4081,
+      "path": "configs/intraday_probability_panel_v2_pilot.json",
+      "sha256": "653e7c0434b0b84fecd7462c178998d2a161e83855143001f5349e769338cb04"
+    },
+    "KMSY": {
+      "latitude": 29.99739,
+      "longitude": -90.27773,
+      "path": "configs/intraday_probability_panel_v4_kmsy.json",
+      "sha256": "e4b3f24a001f691b9eab3a00d79357dcf1e94acc06c7c5a1c0591c1cf7fd8164"
+    },
+    "KPHX": {
+      "latitude": 33.4342,
+      "longitude": -112.0116,
+      "path": "configs/intraday_probability_panel_v4_kphx.json",
+      "sha256": "8444d57bf365de50be15587e9a2d7b8307c8806b8dcb8df16bdaa8b890e19c2d"
+    },
+    "KSEA": {
+      "latitude": 47.4502,
+      "longitude": -122.3088,
+      "path": "configs/intraday_probability_panel_v3_ksea.json",
+      "sha256": "854153dbc84f6dc77777f5ee8ab74c2b59b974ac9ed9b0d1ff3ad8684eb7ea2e"
+    }
+  },
+  "station_windows": {
+    "KATL": {
+      "center_dsr": 678.3992309570312,
+      "center_quality_code": 0,
+      "column": 4632,
+      "coordinate_config": "configs/intraday_probability_panel_v3_katl.json",
+      "latitude": 33.6407,
+      "longitude": -84.4277,
+      "quality_code_counts": {
+        "0": 25
+      },
+      "row": 1104,
+      "window_max_dsr": 682.8170166015625,
+      "window_median_dsr": 672.4935302734375,
+      "window_min_dsr": 666.7251586914062,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 3.5118394117271436,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    },
+    "KAUS": {
+      "center_dsr": 210.33877563476562,
+      "center_quality_code": 0,
+      "column": 4349,
+      "coordinate_config": "configs/intraday_probability_panel_v3_kaus.json",
+      "latitude": 30.1831,
+      "longitude": -97.68063,
+      "quality_code_counts": {
+        "0": 25
+      },
+      "row": 1213,
+      "window_max_dsr": 315.19915771484375,
+      "window_median_dsr": 229.93284606933594,
+      "window_min_dsr": 170.80726623535156,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 38.96709755200835,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    },
+    "KBOS": {
+      "center_dsr": 443.47625732421875,
+      "center_quality_code": 1,
+      "column": 4607,
+      "coordinate_config": "configs/intraday_probability_panel_v4_kbos.json",
+      "latitude": 42.3656,
+      "longitude": -71.0096,
+      "quality_code_counts": {
+        "1": 25
+      },
+      "row": 821,
+      "window_max_dsr": 519.5406494140625,
+      "window_median_dsr": 483.5113525390625,
+      "window_min_dsr": 380.9629211425781,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 41.55255028141314,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    },
+    "KDEN": {
+      "center_dsr": 604.7153930664062,
+      "center_quality_code": 0,
+      "column": 3934,
+      "coordinate_config": "configs/intraday_probability_panel_v4_kden.json",
+      "latitude": 39.8561,
+      "longitude": -104.6737,
+      "quality_code_counts": {
+        "0": 25
+      },
+      "row": 809,
+      "window_max_dsr": 619.7314453125,
+      "window_median_dsr": 612.9558715820312,
+      "window_min_dsr": 584.549072265625,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 8.85191122890749,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    },
+    "KLAX": {
+      "center_dsr": 304.1202392578125,
+      "center_quality_code": 0,
+      "column": 3519,
+      "coordinate_config": "configs/intraday_probability_panel_v2_pilot.json",
+      "latitude": 33.9425,
+      "longitude": -118.4081,
+      "quality_code_counts": {
+        "0": 25
+      },
+      "row": 1014,
+      "window_max_dsr": 448.74102783203125,
+      "window_median_dsr": 289.951171875,
+      "window_min_dsr": 134.4346160888672,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 89.86258667411929,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    },
+    "KMSY": {
+      "center_dsr": 469.1133728027344,
+      "center_quality_code": 0,
+      "column": 4571,
+      "coordinate_config": "configs/intraday_probability_panel_v4_kmsy.json",
+      "latitude": 29.99739,
+      "longitude": -90.27773,
+      "quality_code_counts": {
+        "0": 25
+      },
+      "row": 1240,
+      "window_max_dsr": 530.1617431640625,
+      "window_median_dsr": 471.99755859375,
+      "window_min_dsr": 429.35296630859375,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 26.157207530215278,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    },
+    "KPHX": {
+      "center_dsr": 377.8040466308594,
+      "center_quality_code": 0,
+      "column": 3782,
+      "coordinate_config": "configs/intraday_probability_panel_v4_kphx.json",
+      "latitude": 33.4342,
+      "longitude": -112.0116,
+      "quality_code_counts": {
+        "0": 25
+      },
+      "row": 1045,
+      "window_max_dsr": 496.3985900878906,
+      "window_median_dsr": 405.1121520996094,
+      "window_min_dsr": 281.8479919433594,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 45.69546323521609,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    },
+    "KSEA": {
+      "center_dsr": 127.3843994140625,
+      "center_quality_code": 0,
+      "column": 3223,
+      "coordinate_config": "configs/intraday_probability_panel_v3_ksea.json",
+      "latitude": 47.4502,
+      "longitude": -122.3088,
+      "quality_code_counts": {
+        "0": 25
+      },
+      "row": 524,
+      "window_max_dsr": 200.8393096923828,
+      "window_median_dsr": 99.89318084716797,
+      "window_min_dsr": 9.499465942382812,
+      "window_shape": [
+        5,
+        5
+      ],
+      "window_std_dsr": 47.92889951805041,
+      "window_total_pixels": 25,
+      "window_valid_pixels": 25
+    }
+  }
+}

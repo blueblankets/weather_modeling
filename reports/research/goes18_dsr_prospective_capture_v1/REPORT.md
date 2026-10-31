@@ -98,6 +98,15 @@ been observed. A DSR station-window feature remains a hypothesis and
 requires accepted daylight receipts plus a separately preregistered held-out
 evaluation after the settlement/event-producer gates are satisfied.
 
+The same NOAA PUG states that GOES ABI Enterprise DSR processing always uses
+the indirect retrieval path; the direct path is disabled for ABI processing.
+The indirect estimate uses ABI reflectance, cloud-related products when
+available, solar geometry, and ancillary atmospheric inputs including NWP
+water-vapor and ozone information. DSR is therefore not an independent ground
+radiometer observation. A future feature test must ask whether receipt-timed
+DSR improves forecasts beyond existing ABI-cloud and model inputs, while
+respecting the daylight production and availability limits.
+
 The run records local listing/retrieval receipt time, not the exact instant the
 object first became publicly visible. Listing intervals therefore bound local
 observation but do not prove NOAA publication latency. The conflicting global

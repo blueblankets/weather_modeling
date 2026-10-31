@@ -41,6 +41,31 @@ station reference point, not each product pixel. All eight centers are at
 least 33.859 degrees beyond the 90-degree production limit across all three
 scan midpoints.
 
+### Prospective daylight watch windows
+
+Using the same approximation and frozen station centers, the estimated UTC
+windows for the SZA=90° production boundary and SZA=70° good-quality condition
+are below for the first and last full daylight dates in this capture
+(2026-10-31 and 2026-11-12). Times between those dates shift gradually. A
+sunset shown after 00:00 UTC falls on the next UTC date.
+
+| Station | SZA ≤90°, Oct 31 | SZA ≤90°, Nov 12 | SZA ≤70°, Oct 31 | SZA ≤70°, Nov 12 |
+|---|---|---|---|---|
+| KATL | 11:59–22:43Z | 12:10–22:33Z | 13:45–20:56Z | 14:01–20:42Z |
+| KAUS | 12:47–23:40Z | 12:57–23:32Z | 14:28–22:00Z | 14:42–21:47Z |
+| KBOS | 11:19–21:35Z | 11:35–21:21Z | 13:26–19:28Z | 13:51–19:05Z |
+| KDEN | 13:29–23:54Z | 13:44–23:41Z | 15:29–21:54Z | 15:51–21:34Z |
+| KLAX | 14:15–00:58Z (+1d) | 14:27–00:48Z (+1d) | 16:02–23:11Z | 16:18–22:56Z |
+| KMSY | 12:17–23:11Z | 12:27–23:03Z | 13:58–21:31Z | 14:11–21:18Z |
+| KPHX | 13:49–00:33Z (+1d) | 14:00–00:24Z (+1d) | 15:35–22:47Z | 15:51–22:33Z |
+| KSEA | 14:55–00:49Z (+1d) | 15:14–00:32Z (+1d) | 17:22–22:23Z | 17:58–21:48Z |
+
+These are solar-geometry watch windows at station centers, not predictions of
+object publication, pixel-level DQF or usable-flux coverage. Around the SZA=90°
+boundary, confirm actual 5×5 pixel values and flags in accepted receipts;
+prioritize the SZA≤70° interval when checking the PUG's specified good-quality
+condition. The NOAA solar-position source and calculation are cited below.
+
 The PUG defines DQF=0 as good quality and DQF=1 as degraded or invalid, and it
 defines raw DSR 65535 as fill. It does not explain the observed DQF=0 plus fill
 combination outside the daytime production range. A DQF-only coverage fraction

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment_id": "iem_dcp_solar_source_feasibility_v1",
+  "board_task_id": 38,
+  "owner": "Serev Kest",
+  "status": "preregistered_bounded_source_feasibility",
+  "branch": "codex/iem-dcp-solar-source-feasibility-v1",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "registered_at_utc": "2026-10-31T05:43:37Z",
+  "question": "Can the official Iowa Environmental Mesonet public station interface provide fresh, station-level incoming shortwave readings (SHEF RW) near enough of the frozen V5 airport markets to justify a separate feature study?",
+  "hypothesis": "Some state DCP networks expose near-real-time ground radiation reports through IEM even where current MADIS metadata cannot tie provider-level solar capabilities to individual sites.",
+  "scope": {
+    "markets": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "target_coordinates_source": {
+      "path": "configs/geographic_rich_native_transfer_v1.json",
+      "sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c"
+    },
+    "candidate_networks": {
+      "KATL": "GA_DCP",
+      "KAUS": "TX_DCP",
+      "KBOS": "MA_DCP",
+      "KDEN": "CO_DCP",
+      "KLAX": "CA_DCP",
+      "KMSY": "LA_DCP",
+      "KPHX": "AZ_DCP",
+      "KSEA": "WA_DCP"
+    },
+    "station_mapping_rule": "Use only the named state DCP network per market. Select the nearest station listed by the official IEM network metadata. If station metadata are absent, stop that market; do not add networks or substitute station IDs from discovery snippets. Report distance for all markets.",
+    "distance_tiers_km": {"local_candidate_max": 50, "outside_scope": 50},
+    "excluded_station_ids": [
+      "CO_DCP/BAWC2", "NE_DCP/MTRN1", "CO_DCP/AENC2", "CA_DCP/PDSC1",
+      "IA_DCP/BKTI4", "CA_DCP/SLIC1", "MT_DCP/SBYM8", "AZ_DCP/PGEA3",
+      "ID_DCP/MOOI1", "PR_DCP/CSAP4", "WY_DCP/ECEW4", "ME_DCP/MWRM1",
+      "WY_DCP/YLAW4", "WY_DCP/EGLW4"
+    ]
+  },
+  "source_plan": {
+    "official_sources": [
+      "https://www.mesonet.agron.iastate.edu/api/",
+      "https://www.mesonet.agron.iastate.edu/sites/current.php"
+    ],
+    "allowed_content": "IEM service documentation, state DCP station metadata/coordinates, and at most one current observation page for the nearest eligible site per market.",
+    "maximum_requests_after_registration": 18,
+    "maximum_cumulative_response_bytes": 10485760,
+    "request_budget": "At most 1 documentation/terms page, 1 station-metadata request per each of 8 named networks, and 1 current observation page per market. No retries; stop on an unavailable endpoint or response cap.",
+    "observation_field": "SHEF RW, described as total incoming solar radiation in W/m2; confirm units/type from the returned source page rather than assuming.",
+    "freshness_screen": "Valid time no older than 120 minutes at local retrieval; a single page does not establish historical first-public time."
+  },
+  "predeclared_gate": {
+    "continue_to_a_separate_experiment_only_if": "At least 4 of 8 airports have a nearest station within 50 km, its one requested current page contains a usable RW value, the valid time is within 120 minutes, and the source is available without credentials or paid access under terms compatible with research use.",
+    "otherwise": "Reject the broad eight-market source lead and stop. Do not request alternative station pages, archives, forecasts, labels, or market data."
+  },
+  "prohibited_inputs_and_actions": [
+    "The quarantined pre-registration search snippets and their observation values",
+    "Any of the 14 excluded station IDs",
+    "Historical observation archives or repeated polling",
+    "Weather forecasts or settlement labels",
+    "Kalshi prices, quotes, or trade results",
+    "Model fitting, scoring, or performance claims",
+    "Credentials, account applications, paid services, or cloud spending",
+    "Changes to active neighboring-METAR, satellite, or MRMS tasks"
+  ],
+  "evaluation": {
+    "model_or_market_scores": false,
+    "forecast_features_created": false,
+    "market_probabilities_produced": false,
+    "trade_decisions_produced": false,
+    "sealed_data_accessed": false
+  },
+  "discovery_deviation": {
+    "description": "Before this registration, web searches for IEM API documentation returned search-result snippets containing current solar observations from multiple IEM stations. All surfaced station IDs are listed in excluded_station_ids. The snippets informed source discovery only; their values, locations, and timestamps are excluded from station selection, distances, gates, and conclusions."
+  },
+  "rejection_rule": "If the official IEM metadata or one-shot nearest-site records cannot pass all predeclared gates, preserve a negative feasibility report. Any retrospective or forecast-value analysis requires a separate preregistration before access.",
+  "artifacts": [
+    "EXPERIMENT_REGISTRATION.json",
+    "REPORT.md",
+    "source_register.md",
+    "station_coverage.csv",
+    "source_receipt.json",
+    "PROTOCOL_ERRATA.md"
+  ]
+}

@@ -93,3 +93,31 @@ objects, issue-to-`LastModified` median is 4.45 minutes and
 `LastModified`-to-local-receipt median is 87.94 minutes (range 0.02–458.97).
 Historical public-read timing remains unverified; these storage/receipt
 statistics do not authorize backdating or scoring.
+
+## Resumed-ledger observation and integrity checkpoint — 2026-10-31 03:12Z
+
+Poll 257 completed at `2026-10-31T03:12:05.549Z`. It captured
+`YGUZ98_KWBN_202610310306` with successful local GET receipt
+`03:12:05.964Z`, 3,123,433 bytes, and SHA-256
+`95227adf62a5394f8e8c774803ac3f7e6f59b91c5a099179a02e6839cee6b9ec`.
+The object-ready entry is sequence 258. A full parser reparse passed for 96
+objects / 302,798,050 bytes on the 259-entry ledger, tail
+`d3a0013d9722faa21b86686a7b840896db70bceb5a669b4ed1d5b4578f0172d1`.
+Artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261031T0312Z.json`
+has SHA-256
+`6c2911fe22fdc188d793353bdbd687f7dc7d7728f2a3cf4de5cfdd12302`.
+Seven missed-as-of keys remain; no `SESSION_END` is present.
+
+The lock still names PID 5548 from the original session. This shell's process
+enumeration and process-info calls disagree: Toolhelp reports no matching PID,
+while `OpenProcess` returns access-denied error 5, which the lock code treats
+as alive. A bounded `once` recovery attempt was refused by the built-in lock
+with “collector already running”; it did not alter the lock or ledger. Because
+poll 257 subsequently advanced the same ledger, preserve the lock and treat
+the collector as possibly active. No second collector was launched.
+
+No labels, market prices, payouts, settled outcomes, or forecast scores were
+read. Keep successful local GET receipt times as the as-of cutoff. The exact
+settlement/source-version gate and separate preregistration remain required
+before any scoring.

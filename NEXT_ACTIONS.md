@@ -380,6 +380,17 @@ reason to score yet.
     payouts, outcomes, or scores. See
     `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md`.
 
+    Follow-up at 03:12Z: poll 257 captured `YGUZ98_KWBN_202610310306` at local
+    GET receipt 03:12:05.964Z. Full parser reparse passed for 96 objects /
+    302,798,050 bytes on the 259-entry ledger (tail
+    `d3a0013d9722faa21b86686a7b840896db70bceb5a669b4ed1d5b4578f0172d1`;
+    artifact `capture_full_parser_reparse_asof_20261031T0312Z.json`, SHA-256
+    `6c2911fe22fdc188d793353bdbd687f7dc7d7728f2a3cf4de5cfdd12302`). Seven
+    missed-as-of keys remain. The process identity is not visible from this
+    shell and the safety check refused a one-shot resume on access denied;
+    poll 257 confirms the writer advanced. Preserve the lock; do not launch
+    another collector. No labels, quotes, outcomes, or scores were accessed.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; full parser reparse recorded 22:57:26Z** — after poll 228 at 16:41:42Z, no listing was recorded until poll 229 at 22:51:00Z (a 6h09m gap). That HTTP 200 listing caught 12 issues (16:46–22:16Z), all locally received around 22:51Z; poll 242 then captured the 22:46Z issue at receipt 22:56:15.526Z. Full parser reparse passed for 89 objects / 280,929,419 bytes on the 244-entry ledger (tail `bc3d5d4cd79a86da1fa5e21000c8e2e04c2e39b4b588a3c7a70ad9c3904f5e4e`). Artifact `capture_full_parser_reparse_asof_20261030T2257Z.json`, SHA-256 `045d1cd196ac1ab35f0c4806b48e3feeaf035f35399301e39f8ed631744acfa7`. Five Oct 29 missed-as-of keys remain; preserve their status and the existing collector. Exact event station, period, overrides, final source version, and exchange adjudication remain unresolved. Source-only; no labels, prices, payouts, outcomes, or model scores were read. See `reports/research/ndfd_edited_maxt_c1b_v1/SOURCE_FEASIBILITY.md` and `ARCHIVE_AVAILABILITY_BOUND_REVIEW.md`. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; full parser reparse 03:12Z PASS** — 96 objects / 302,798,050 bytes on the ledger through sequence 258; latest issue `202610310306` locally received at 03:12:05.964Z. Seven missed-as-of keys and the 225.58-minute capture gap remain recorded. The lock/process identity is unresolved, but the ledger advanced through poll 257; preserve the possibly active session and do not start a second collector. No labels, prices, payouts, outcomes, or model scores. See `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md`. |
 | Model experiment selection | C1 comparator and active causal-source work | **NOT SELECTED** — the audited adaptive discrete head V1 is rejected; keep C1 frozen and choose a materially different candidate after active source evidence is ready. See `NEXT_ACTIONS.md`. |
 
 The 2026-10-30 source-timing review found a candidate as-of clock for the
@@ -213,7 +213,7 @@ full page-hash-bound inventory is in
 `data/derived/ndfd_edited_maxt_c1b_v1/archive_key_coverage_asof_20261029.json`;
 the detailed method and limitations are in the NDFD source-feasibility report.
 
-The latest full NDFD parser reparse completed at `2026-10-31T02:57:06Z` and
+The prior full NDFD parser reparse completed at `2026-10-31T02:57:06Z` and
 passed for 95 unique objects / 299,674,617 bytes on the 254-entry ledger prefix
 through sequence 253. Poll 252 captured issue `202610310246` at local GET
 receipt `02:52:01Z`; a full reparse included it. Poll 254 at `02:57:02Z` listed
@@ -232,6 +232,20 @@ artifact and detailed limitations are in
 `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md`.
 This remains source-only evidence; settlement-label and scoring gates remain
 closed.
+
+Follow-up as of `2026-10-31T03:12Z`: poll 257 captured issue `202610310306`
+at local GET receipt `03:12:05.964Z` (3,123,433 bytes; SHA-256
+`95227adf62a5394f8e8c774803ac3f7e6f59b91c5a099179a02e6839cee6b9ec`). A full
+parser reparse passed for 96 objects / 302,798,050 bytes on the 259-entry
+ledger through sequence 258, tail
+`d3a0013d9722faa21b86686a7b840896db70bceb5a669b4ed1d5b4578f0172d1`; its
+artifact is `capture_full_parser_reparse_asof_20261031T0312Z.json` (SHA-256
+`6c2911fe22fdc188d793353bdbd687f7dc7d7728f2a3cf4de5cfdd12302`). Seven
+missed-as-of keys remain and no `SESSION_END` is present. The process identity
+is not visible from this shell, and the lock checker conservatively refused a
+one-shot resume on access-denied process inspection. Since poll 257 advanced
+the same ledger, preserve the possibly active session; no lock was cleared and
+no second collector was launched.
 
 Prospective metadata-only captures on Oct 30 now link all eight Oct 31 event
 tickers to their series and record TWC as the source; the Oct 2026 series terms

@@ -1,15 +1,15 @@
-# Prior evidence for forecaster-edited NDFD MaxT
+# Prior evidence and current source context for NDFD MaxT
 
 Date: 2026-10-31  
 Experiment: `ndfd_edited_maxt_c1b_v1`  
-Scope: literature review only; no new forecast, label, market-price, or score
-analysis.
+Scope: literature and source-version review only; no new forecast, label,
+market-price, or score analysis.
 
 ## Research question
 
-Does published evidence justify testing forecaster-edited NDFD maximum
-temperature as information beyond the frozen C1+B inputs? It justifies the
-hypothesis, but does not establish present-day incremental skill or Kalshi
+Does available evidence justify testing the operational NDFD MaxT composite
+as incremental information beyond frozen C1+B? Yes, as a falsifiable source
+hypothesis; it does not establish present-day incremental skill or Kalshi
 value.
 
 ## Evidence
@@ -46,12 +46,42 @@ nearest-cell offsets (about 0.37–1.40 km), but a grid-cell forecast and an
 airport observation still measure different spatial supports. Exact station
 settlement labels and a matched comparator remain necessary.
 
+## Current product and comparator context
+
+NCEI describes NDFD as a database of forecasts produced by WFOs and NCEP,
+including NCEP gridded model data enhanced by WFO staff. That supports testing
+the final NDFD composite as an additional source, but it does not isolate the
+effect of a human edit at any particular grid cell.
+
+The operational model context has changed since the older verification
+studies. NOAA MDL lists NBM v5.0 as operational from May 2026 and records a
+July 28, 2026 update to improve temperatures during seasonal transitions. The
+official v5.0 service-change notice identifies ECAIFS and AIGFS as new NBM
+inputs for temperature over all domains. This creates a plausible source of
+information outside the frozen C1+B feature schema: the bound eight-station
+`FROZEN_MODEL.json` (SHA-256
+`37f035cabd900d946622b41c704a354a9e7ab37d638aa2f4f95527ad5d7d30c0`) has the
+same 25 baseline feature names at each station, followed by four B residual
+features, and no direct NBM- or AIFS-named fields. The overlap may still be
+substantial because NDFD is a composite forecast and the model uses several
+other forecast inputs.
+
+The present object and parser evidence binds the NDFD product, issue, grid,
+intervals, and station values; it does not identify the exact upstream NBM
+version/input set or isolate per-cell WFO edits. The hypothesis must therefore
+be stated as the incremental value of the receipt-timed NDFD composite. The
+current evidence cannot attribute any future change to human editing or to
+AIFS/AIGFS separately. The NBM v4.1 algorithm paper is historical context and
+must not be treated as the current operational temperature method.
+
 ## Implications for the frozen NDFD task
 
 - Keep the source as a candidate predictor, not a hard floor or replacement
   for the station outcome. The captured MaxT bands have their own forecast
   intervals; the existing fixed-LST alignment audit shows they do not
   automatically cover the full Kalshi settlement day.
+- Test the full NDFD composite against frozen C1+B; do not describe the
+  comparison as an isolated human-edit or AIFS ablation.
 - Use successful local GET receipt for causal eligibility. S3
   `LastModified`, forecast issue time, and the published studies do not prove
   when a historical object first became publicly readable.
@@ -79,3 +109,11 @@ outcomes, or payouts were accessed.
 - Mollner, M. (2005), “Notes on the National Digital Forecast Database
   Verification,” NWS Western Region Technical Attachment 05-02.
   [Official NWS PDF](https://www.weather.gov/media/wrh/online_publications/TAs/ta0502.pdf).
+- NOAA NCEI, “National Digital Forecast Database (NDFD),” source description
+  and archive access page.
+  [Official NCEI page](https://www.ncei.noaa.gov/products/weather-climate-models/national-digital-forecast-database).
+- NOAA MDL, “NBM Versions,” operational version and update history.
+  [Official MDL page](https://vlab.noaa.gov/web/mdl/nbm-versions).
+- NOAA NWS, Service Change Notice 26-24, “Upgrade of National Blend of Models
+  Guidance,” Apr. 28, 2026, including v5.0 input changes.
+  [Official NWS PDF](https://www.weather.gov/media/notification/pdf_2026/scn26-24_Updated_NBM_V5.0_aac.pdf).

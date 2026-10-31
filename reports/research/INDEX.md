@@ -83,6 +83,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `ndfd_edited_maxt_c1b_v1/candidate_feature_consumer_cursor_asof_20261031T0533Z.json` | First live consumer cursor advancement | **PASS** — PID 8652 consumed source poll sequence 290 at `05:32:30.810Z` and durably advanced its cursor at `05:32:34.693Z` to tail `bba0eaef12c866df40f067666e7b822e52341a95c3d25b1196746239221a0a8e`. That poll added no object, so no feature batch was emitted. Source collector PID 5548 remains preserved. This is live cursor evidence only, not a forecast/model result. Artifact SHA-256 `6fdf36d37793190a36ce78435ef89b3c89ff7652b9b23a267b84443096b9a4ba` | branch `codex/ndfd-edited-maxt-c1b-v1` |
 | `ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md` | Updated capture, alignment, consumer clocks, gaps, and limitations | Source-only; no labels, prices, payouts, outcomes, or scores. The 75-date capture and settlement/preregistration gates remain open | branch `codex/ndfd-edited-maxt-c1b-v1` |
 
+| `ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261031T053615Z.json` | November 1 event-metadata availability recheck | **PASS** — metadata-only requests for all eight exact tickers returned HTTP 404 at 05:36:15.597Z–05:36:18.689Z; all 52-byte bodies share SHA-256 `dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1`. This is point-in-time endpoint availability only; no quotes, payouts, prices, or outcomes requested. Manifest SHA-256 `f529f8e3b465a553b80e7a991a909d8d3992fc92de6167a4c56dfb5dca33a698` | branch `codex/ndfd-edited-maxt-c1b-v1` |
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

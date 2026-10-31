@@ -372,10 +372,12 @@ reason to score yet.
     sequence 245 listed 48 October 30 keys; 46 were ready and two remained
     missed-as-of (`YGUZ98_KWBN_202610302316` and `_202610302347`). Poll 246
     captured five October 31 issues (00:16Z–02:16Z) with successful local GET
-    receipts around 02:47Z. Full parser reparse passed for 94 objects /
-    296,550,993 bytes on the 252-entry ledger; seven missed-as-of keys remain.
-    Historical public-read timing is still unverified; no backdating, labels,
-    market data, payouts, outcomes, or scores. See
+    receipts around 02:47Z. Poll 252 then captured issue 02:46Z at local GET
+    receipt 02:52:01Z. Full parser reparse passed for 95 objects /
+    299,674,617 bytes on the ledger prefix through sequence 253; poll 254 at
+    02:57:02Z added no object. Seven missed-as-of keys remain. Historical
+    public-read timing is still unverified; no backdating, labels, market data,
+    payouts, outcomes, or scores. See
     `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md`.
 
 ## Do not start or repeat

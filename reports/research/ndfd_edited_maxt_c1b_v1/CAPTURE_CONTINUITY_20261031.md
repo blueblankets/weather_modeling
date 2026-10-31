@@ -30,7 +30,7 @@ or archive modification time.
 
 ## Integrity and archive timing
 
-The full parser reparse completed at `2026-10-31T02:49:34Z` and passed for 94
+The initial full parser reparse completed at `2026-10-31T02:49:34Z` and passed for 94
 unique objects / 296,550,993 bytes on the 252-entry ledger. The ledger tail is
 `3d027200184b3766baefb2ef3127133c72a429a64e97f771e3e5ff341b1b3f27`.
 Seven missed-as-of keys are now recorded across the two finalized UTC dates:
@@ -64,3 +64,32 @@ No labels, Kalshi prices, payouts, settled outcomes, or forecast scores were
 read. Keep successful local GET receipt times as the as-of cutoff. The exact
 settlement/source-version gate and separate preregistration remain required
 before any scoring.
+
+## Follow-up poll and refreshed integrity audit — 2026-10-31 02:57Z
+
+Poll 252 completed at `2026-10-31T02:52:01Z`, listed six objects, and captured
+`YGUZ98_KWBN_202610310246` (WMO issue `02:46Z`, local GET receipt
+`02:52:01Z`, SHA-256
+`84cc2e01808a2fb86e308beb7a3eb7df42452f8bb2eb23c72ff50070b6d78bd8`).
+
+A refreshed full parser reparse passed for 95 objects / 299,674,617 bytes on
+the 254-entry ledger prefix ending at sequence 253, tail
+`047caaeec054040c13c83f1e850c9e437bfb1f2aeeee475bcc971bd72521c0ad`. The
+audit artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261031T0256Z.json`
+has SHA-256
+`1a284b5a60bc8c9fc0babf58f85c7bd1863a01d36a932a3e046211809e56b6b0`.
+
+Poll 254 completed at `2026-10-31T02:57:02Z`, listed six products, and added
+no object. It is the final row of the current 255-entry ledger, tail
+`9aaf3b175b0bd42957fe335895d8567fe888230ba7561cec8779cda23608882d`; no
+`SESSION_END` is present. The 95-object timing snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/s3_lastmodified_timing_candidate_asof_20261031T0257Z.json`
+has SHA-256
+`5e23d33d73314dfa7c3b7ccefe8bd87e71bab86331dbe2df15a5f0725d21c747` and
+binds ledger SHA-256
+`058ea026c30af8d9cef10a0c5883ceaf92c64a2329c358bebdd2f67d796c42b7`. For 95
+objects, issue-to-`LastModified` median is 4.45 minutes and
+`LastModified`-to-local-receipt median is 87.94 minutes (range 0.02–458.97).
+Historical public-read timing remains unverified; these storage/receipt
+statistics do not authorize backdating or scoring.

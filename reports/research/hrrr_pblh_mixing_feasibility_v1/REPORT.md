@@ -76,6 +76,25 @@ assuming that an event date proves which HRRR version supplied the feature.
 This is a pre-score scope recommendation only; no candidate population or
 registration has been frozen.
 
+### NOAA object-notification lead for prospective capture (reviewed 2026-10-31)
+
+NOAA's HRRR entry in the AWS Open Data Registry lists the public
+`noaa-hrrr-bdp-pds` bucket, hourly update frequency, and the SNS topic
+`NewHRRRObject`. The linked AWS Open Data guide describes an SNS notification
+for each new object and mentions SQS or Lambda subscriptions. Its HRRR README
+contains an inconsistent phrase referring to "GFS chunks," so the exact topic
+filter/prefix and message-to-object relationship still need verification from
+a real notification. Neither source specifies notification delivery latency.
+Sources: [NOAA HRRR AWS Registry](https://registry.opendata.aws/noaa-hrrr-pds/),
+[AWS Open Data HRRR guide](https://github.com/awslabs/open-data-docs/blob/main/docs/noaa/noaa-hrrr/README.md).
+
+This is a prospective ingestion lead, not receipt-time evidence. A future
+source collector could assess the notification as a trigger, then independently
+record the local notification, exact index/range fetch, parse/validation, and
+consumer-ready times. No SNS subscription or cloud resource was created, no
+notification was captured, and the documented topic does not establish first
+public availability or clear the missing event-driven C1+B schedule.
+
 ## Tmax mechanism literature screen (qualitative only; 2026-10-31)
 
 A short-range ECMWF-IFS ensemble study over Central European summers 2015–20
@@ -366,7 +385,9 @@ Before any score:
    03Z samples were locally received before their 06Z and 04Z valid times; the
    06Z sample was received after its 07Z valid time following a long monitoring
    gap. These remain isolated local receipts, not a general latency or
-   historical first-public-availability rule.
+   historical first-public-availability rule. If a prospective notification
+   trigger is considered, first verify the documented SNS topic's actual HRRR
+   object scope and record notification-to-consumer receipt times.
 3. Freeze and commit a separate one-scalar candidate registration before
    opening labels or producing a score. Keep the C1+B baseline, rows, folds,
    target, and station-date uncertainty unchanged; do not add interactions or

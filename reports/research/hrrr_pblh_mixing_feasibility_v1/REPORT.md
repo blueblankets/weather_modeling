@@ -40,6 +40,32 @@ The official public S3 object examined is an HRRR surface forecast file,
 `name=Boundary layer height`, `units=m`, `stepType=instant`, on a Lambert grid
 with 1,799 x 1,059 points.
 
+### Diagnostic definition, version, and cadence (reviewed 2026-10-31)
+
+NOAA's [RAP/HRRR diagnostic-variable documentation](https://rapidrefresh.noaa.gov/RAP_var_diagnosis.html)
+says HRRRv2 changed PBL depth from the earlier virtual-potential-temperature
+profile calculation to a hybrid MYNN diagnosis: TKE is used when sensible heat
+flux is low, and the virtual-potential-temperature profile is used otherwise.
+For HRRRv3 and later, the output PBL-depth field keeps that hybrid definition;
+the theta-v-only depth used in wind-gust-potential calculations is a separate
+diagnostic. The [NCEP GRIB2 parameter table](https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/grib2_table4-2-0-3.shtml)
+lists `HPBL` as planetary boundary-layer height in meters. The
+[NOMADS product description](https://nomads.ncep.noaa.gov/get_ds_descr.php?file=HRRR_txt.html)
+says HRRR runs hourly; 00/06/12/18Z cycles extend to 36 hours and other cycles
+to 18 hours, with output every 15 minutes through forecast hour 18. These
+product schedules do not establish file-publication or decision-time
+availability.
+
+The candidate mechanism is therefore a model-diagnosed mixing-depth state that
+is absent as an explicit column from the frozen C1+B schema, not an independent
+measurement of the atmosphere. Its incremental value may be small because the
+baseline already has HRRR temperature, wind, cloud, and residual inputs. The
+four decoded samples span an HRRRv3-era date (2018-07) and an HRRRv4-era date
+(2020-12), while the bounded V5 schedule is 2025-09 through 2026-06. Any
+future fit must bind the exact HRRR product/version represented in training and
+scoring rows and must not silently pool across a diagnostic-generation change.
+The exact version identity in the current C1+B candidate view remains open.
+
 ## Bounded sample evidence
 
 Four single-field byte-range samples were obtained from the NOAA public S3

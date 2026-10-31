@@ -26,6 +26,11 @@ grib = [
   "eccodes",
   "xarray",
 ]
+satellite = [
+  "h5py",
+  "netCDF4",
+  "pyproj",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

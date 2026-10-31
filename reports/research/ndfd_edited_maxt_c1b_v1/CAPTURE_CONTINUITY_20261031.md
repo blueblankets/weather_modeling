@@ -359,3 +359,19 @@ station-band intervals matched, and **0/24 values changed**. The newer object
 extends the source horizon but does not revise values for these exact matching
 intervals. This is a one-transition source-content finding only; it does not
 measure forecast skill, settlement accuracy, or Kalshi value.
+
+## 05:02Z poll follow-up
+
+Poll 283 completed at `2026-10-31T05:02:25.371Z` with HTTP 200, ten listed
+keys, and no new object. A fresh hash-only audit **PASS** verified all 99 raw
+objects / 312,176,097 bytes on the 284-entry ledger; its sequence-283 tail is
+`8632e98446a3f6717fba995465c65d116c5fb0f83e83eba12ffd22a9f202287a`. Seven
+missed-as-of keys remain, and the two-date finalization count is unchanged.
+Artifact `data/derived/ndfd_edited_maxt_c1b_v1/capture_hash_audit_asof_20261031T0505Z.json`
+has SHA-256
+`21a6b84c13c0a19b9a43a2cad67eb69cb562616ab261f51d6047aa077104e651`.
+
+A read-only elevated process check at 05:05Z matched PID 5548 to the original
+`ndfd_edited_maxt_c1b_v1.py run` process and the existing lock. The collector
+and lock were left untouched. No labels, prices, payouts, outcomes, or scores
+were accessed or produced.

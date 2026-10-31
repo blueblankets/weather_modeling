@@ -126,3 +126,35 @@ Keep collecting and auditing the remaining event-local dates. After the
 capture is complete, bind the exact settlement target and pre-register a
 separate feature experiment before any score. The one-day availability result
 is not a basis for choosing a feature effect or a market decision.
+
+## Two-date receipt-only refresh through poll 260 — 2026-10-31 03:22Z
+
+Using alignment snapshot
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261031T032207Z.jsonl`
+(SHA-256
+`4e1516201ea24d0914e50e542cb2a7ba896d08c1eb7522c9204c71a06f2c9a22`), I
+extended the same bounded selector to the two completed local event dates,
+Oct 29 and Oct 30. The strict as-of cutoff is `2026-10-31T03:22:07Z`, the
+successful poll-260 time; no future decision rows were included. Output
+`data/derived/ndfd_edited_maxt_c1b_v1/decision_feature_availability_asof_20261031T032207Z.jsonl`
+has SHA-256
+`bcc00bd562b43248df56d5f5f06e38a2f4d046eacbc58eed18610708a0b02a97` and binds
+the alignment artifact, its ledger tail, and the 96-object source set.
+
+All 912 rows (57 civil-local 05:00–19:00 decisions for each of eight stations
+on each date) have a successful local GET receipt strictly before the decision;
+zero are missing and zero exceed the capture cutoff. For each date, 44 of 456
+rows fall before the selected GRIB interval starts, 378 fall within it, and 34
+are at or after its end. Thus receipt availability does not imply that the
+selected partial-period maximum forecasts only the remaining settlement-day
+hours. The selected intervals span 2.5–12 hours on Oct 29 and 1–12 hours on
+Oct 30. Across the repeated station rows, the selected issue object switched
+72 times on Oct 29 and 50 times on Oct 30. The eight target values share each
+downloaded GRIB object, so these switch counts are not independent
+observations.
+
+This is still only a two-date availability and feature-timing characterization
+on the bounded 05:00–19:00 schedule, not the canonical event-driven schedule,
+weather skill, Kalshi value, or a trading result. No labels, market data,
+outcomes, or scores were read or produced. The 75-date capture and exact
+settlement/source-version gate remain incomplete.

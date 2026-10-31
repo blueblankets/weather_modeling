@@ -406,6 +406,16 @@ reason to score yet.
     Seven missed-as-of keys remain, and the 75-event-local-date capture is
     incomplete. No labels, prices, outcomes, or scores.
 
+    The receipt-only selector also produced a bounded availability artifact
+    for the two completed event dates, Oct 29–30, at the same 03:22:07Z cutoff:
+    912/912 05:00–19:00 decision rows had a locally received source. On each
+    date, 44/456 decisions were before the selected interval, 378 within it,
+    and 34 at or after its end. This timing evidence does not measure skill
+    and is not the canonical event-driven schedule. Artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/decision_feature_availability_asof_20261031T032207Z.jsonl`
+    has SHA-256
+    `bcc00bd562b43248df56d5f5f06e38a2f4d046eacbc58eed18610708a0b02a97`.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

@@ -143,3 +143,26 @@ Seven missed-as-of keys remain. Capture still has not reached 75 complete
 event-local dates. No labels, prices, payouts, outcomes, or model scores were
 read or produced; keep the settlement/source-version and separate
 preregistration gates closed.
+
+## Poll 266 and receipt-time refresh — 2026-10-31 03:52Z
+
+Poll 266 completed at `2026-10-31T03:52:12.641Z`, returned HTTP 200, and
+listed eight product keys. It accepted `YGUZ98_KWBN_202610310346` at local GET
+receipt `2026-10-31T03:52:13.529Z` (3,123,146 bytes; SHA-256
+`9947e27962816b18a56fcf33dda29b8260037ab3e9a34858c88ec5d540905ba5`). The
+on-disk hash matched the `OBJECT_READY` record at sequence 267. The ledger now
+has 268 entries, ending at `e5815ebb2ae5bb621e986680e95fa9f35adcdaa8c3a6b882715c4cf2e0711d39`.
+
+The receipt-time interval materializer reverified all 97 unique raw objects
+(305,921,196 bytes) and produced 2,352 station-band rows over five
+forecast-valid dates. All rows have a successful local GET receipt and an
+unambiguous fixed-LST date. The snapshot is
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261031T0352Z.jsonl`
+(SHA-256 `a5f00ae800c7f9a0cbf33c18be3acb72c8d237a3355511da4ff432e7e662e4d1`).
+Across 96 adjacent receipt-ordered transitions, 47/1,944 comparable values
+changed in 13 transitions; two transitions had no comparable values. This is
+source-content evidence only, not forecast skill or proof of first public
+availability. Seven missed-as-of keys and the 225.58-minute gap remain. PID
+5548 was confirmed live, and the lock was preserved. No labels, prices,
+payouts, outcomes, or model scores were accessed or produced; the 75-date,
+settlement/source-version, and experiment-preregistration gates remain open.

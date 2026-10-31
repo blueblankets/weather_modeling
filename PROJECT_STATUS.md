@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; full parser reparse 03:12Z PASS; interval/hash refresh 03:22Z PASS** — 96 objects / 302,798,050 bytes; the 03:22Z map verified all 96 raw hashes and 2,328 rows over five forecast-valid event dates. All intervals map unambiguously to fixed-LST dates; 47/1,920 comparable values changed across 13/95 transitions, a source-content diagnostic only. A bounded receipt-only selector found a locally received source on 912/912 05:00–19:00 decision rows for Oct 29–30; across both dates 88/756/68 rows are before/within/at-or-after the selected interval (44/378/34 per date). This is availability evidence, not skill, and 05:00–19:00 is not the canonical live schedule. Latest issue `202610310306` was locally received at 03:12:05.964Z. Seven missed-as-of keys and the 225.58-minute capture gap remain recorded. Python PID 5548 is confirmed live with a start time matching the lock; preserve the running session and do not start a second collector. The 75-event-local-date capture, settlement/source-version binding, and separate experiment preregistration are incomplete. No labels, prices, payouts, outcomes, or scores. See `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md` and `ASOF_DECISION_FEATURE_AVAILABILITY.md`. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; full parser reparse 03:12Z PASS for 96 objects; interval/hash refresh 03:52Z PASS for 97 objects** — 97 objects / 305,921,196 bytes; all raw hashes verified and 2,352 station-band rows mapped over five forecast-valid event dates. All intervals map unambiguously to fixed-LST dates; 47/1,944 comparable values changed across 13/96 transitions, a source-content diagnostic only. A bounded receipt-only selector found a locally received source on 912/912 05:00–19:00 decision rows for Oct 29–30; across both dates 88/756/68 rows are before/within/at-or-after the selected interval (44/378/34 per date). This is availability evidence, not skill, and 05:00–19:00 is not the canonical live schedule. Latest issue `202610310346` was locally received at 03:52:13.529Z. Seven missed-as-of keys and the 225.58-minute capture gap remain recorded. Python PID 5548 is confirmed live with a start time matching the lock; preserve the running session and do not start a second collector. The 75-event-local-date capture, settlement/source-version binding, and separate experiment preregistration are incomplete. No labels, prices, payouts, outcomes, or scores. See `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md` and `ASOF_DECISION_FEATURE_AVAILABILITY.md`. |
 | Model experiment selection | C1 comparator and active causal-source work | **NOT SELECTED** — the audited adaptive discrete head V1 is rejected; keep C1 frozen and choose a materially different candidate after active source evidence is ready. See `NEXT_ACTIONS.md`. |
 
 The 2026-10-30 source-timing review found a candidate as-of clock for the
@@ -183,6 +183,21 @@ bodies were hash-verified; manifest SHA-256
 `a38ee264df42018b99f61ad0e50fcf6320f758bf8314e01b4365d6f554aa380a`. This is
 only a request-time availability result; do not infer the eventual source or
 rules from the October 31 contracts.
+
+The live NDFD collector then captured issue `YGUZ98_KWBN_202610310346` on
+poll 266. Its local GET receipt was `2026-10-31T03:52:13.529Z` (3,123,146
+bytes; SHA-256
+`9947e27962816b18a56fcf33dda29b8260037ab3e9a34858c88ec5d540905ba5`). A
+receipt-time interval refresh verified all 97 raw hashes and materialized
+2,352 station-band rows over five forecast-valid dates on the 268-entry ledger
+(tail `e5815ebb2ae5bb621e986680e95fa9f35adcdaa8c3a6b882715c4cf2e0711d39`).
+The alignment snapshot SHA-256 is
+`a5f00ae800c7f9a0cbf33c18be3acb72c8d237a3355511da4ff432e7e662e4d1`. These
+are source-integrity and interval-mapping results only; the local GET receipt
+does not establish original public availability. Seven missed-as-of keys,
+the 225.58-minute gap, incomplete 75-date coverage, and settlement/source
+binding and preregistration gates remain. No labels, market prices, payouts,
+outcomes, or forecast scores were accessed or produced.
 
 Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight

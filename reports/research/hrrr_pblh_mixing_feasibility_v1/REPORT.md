@@ -83,7 +83,10 @@ found that downwelling shortwave-radiation forecast errors were the dominant
 Tmax-error correlate outside heatwaves. During heatwaves, residual-layer
 temperature, low-wind conditions, and regional surface processes gained
 importance. This is not an HRRR study and does not test PBL height as an
-incremental predictor; it only bounds the mechanism claim. [Lemburg and Fink,
+incremental predictor. Its forecast errors are defined against a short 0–18-h
+control-run quasi-analysis, not independent observations, which further limits
+transfer to the U.S. HRRR station task. It only bounds the mechanism claim.
+[Lemburg and Fink,
 *Weather and Forecasting* (2022)](https://journals.ametsoc.org/view/journals/wefo/37/10/WAF-D-22-0033.1.xml).
 
 A field study compared daytime HRRR PBL-height estimates with profiler

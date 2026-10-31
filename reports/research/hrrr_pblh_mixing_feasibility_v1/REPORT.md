@@ -97,13 +97,17 @@ incremental forecast value of HPBL. [Bianco et al., *Boundary-Layer
 Meteorology* (2022)](https://link.springer.com/article/10.1007/s10546-021-00645-x).
 
 Together, the HRRR field study and the separate ECMWF Tmax-error study make a
-conditional physical relation plausible, but raise a clear redundancy risk:
-HPBL may partly summarize cloud/shortwave and mixing errors already represented
-by C1+B inputs. This is a researcher inference, not source or predictive
-evidence. If the feature later clears the schedule and lineage gates, keep the
-first test to the predeclared single scalar and judge incremental value by a
-separate frozen experiment. No labels, market data, or scores were used for
-this literature screen.
+conditional physical relation plausible. The frozen C1+B schema includes
+cloud cover and solar elevation, but solar elevation is geometric context, not a
+measurement of incoming shortwave radiation. Thus radiative information is not
+fully represented in the baseline, while HPBL may still proxy coupled
+cloud/radiation/mixing errors. The net incremental value remains unknown and
+should be compared with the more direct radiation information being explored
+elsewhere in the project. This is a researcher inference, not source or
+predictive evidence. If the feature later clears the schedule and lineage gates,
+keep the first test to the predeclared single scalar and judge incremental value
+by a separate frozen experiment. No labels, market data, or scores were used
+for this literature screen.
 
 ## Bounded sample evidence
 

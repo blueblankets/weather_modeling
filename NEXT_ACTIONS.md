@@ -391,6 +391,21 @@ reason to score yet.
     poll 257 confirms the writer advanced. Preserve the lock; do not launch
     another collector. No labels, quotes, outcomes, or scores were accessed.
 
+    Follow-up at 03:22Z: poll 260 completed at 03:22:07Z with seven listed
+    keys and no new object. A privileged process check confirmed Python PID
+    5548 is live and its local start time matches the collector lock; preserve
+    it and do not start a second collector. The receipt-timed interval
+    materializer reverified all 96 raw hashes and produced 2,328 unambiguous
+    rows over five forecast-valid dates on the 261-entry ledger (tail
+    `ecbebcaf06b4f7b6c0ca341952f155b236504b37d8cc12430d04d285171e024b`).
+    Across 95 adjacent issue transitions, 47/1,920 comparable values changed;
+    this is source-content evidence only. Artifact
+    `data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261031T032207Z.jsonl`
+    has SHA-256
+    `4e1516201ea24d0914e50e542cb2a7ba896d08c1eb7522c9204c71a06f2c9a22`.
+    Seven missed-as-of keys remain, and the 75-event-local-date capture is
+    incomplete. No labels, prices, outcomes, or scores.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

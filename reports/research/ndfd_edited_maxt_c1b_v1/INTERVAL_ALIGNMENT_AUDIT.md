@@ -806,3 +806,36 @@ comparisons and were excluded from the value-change count. Keep interval
 duration and bounds as explicit feature metadata. None of this establishes
 settlement alignment, forecast accuracy, or Kalshi value; no labels, prices,
 or scores were used.
+
+## Receipt-timed alignment refresh through poll 260 — 2026-10-31 03:22Z
+
+After poll 260 completed at `2026-10-31T03:22:07Z` with no new object, the
+materializer reverified the raw hashes of all 96 locally received objects and
+wrote
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261031T032207Z.jsonl`
+(SHA-256
+`4e1516201ea24d0914e50e542cb2a7ba896d08c1eb7522c9204c71a06f2c9a22`). The
+snapshot binds 261 ledger entries through poll 260, tail
+`ecbebcaf06b4f7b6c0ca341952f155b236504b37d8cc12430d04d285171e024b`, and the
+existing configuration hash
+`441f1a0a17287a2771e2307c9ccab164a152d26b618720e93ab58d7734ee7756`.
+
+The 2,328 station-band rows all have successful local GET receipts and map to
+one unambiguous fixed-LST date; none spans dates or ends at LST midnight. The
+five forecast-valid event dates represented are Oct 29–Nov 2 (344/712/768/424/80
+rows). Across 95 adjacent receipt-ordered issue transitions, 47 of 1,920
+comparable station-band values changed in 13 transitions; two transitions had
+no comparable interval identities. By band, changes were 8/416, 17/744,
+22/744, and 0/16 for bands 1–4. The most recent transition with a value change
+was the Oct 30 21:46Z to 22:16Z issue pair, received only 1.288 seconds apart
+during the recorded 6h09m catch-up gap. It changed one KAUS band-2 value by
+0.9°F. Later issue snapshots added no matched-interval value changes. This
+describes archived source-content differences only; the catch-up receipts do
+not establish when those revisions first became public or available to a
+decision.
+
+The current interval sample includes durations as short as one hour, so
+feature construction must retain each object's encoded bounds and duration.
+These partial-period MaxT values are not full fixed-LST daily maxima, do not
+establish settlement semantics, and are not hard probability bounds. No labels,
+prices, outcomes, forecast scores, or trading results were read or produced.

@@ -121,3 +121,25 @@ No labels, market prices, payouts, settled outcomes, or forecast scores were
 read. Keep successful local GET receipt times as the as-of cutoff. The exact
 settlement/source-version gate and separate preregistration remain required
 before any scoring.
+
+## Process confirmation and interval refresh — 2026-10-31 03:22Z
+
+Poll 260 completed at `2026-10-31T03:22:07Z` with HTTP 200, seven listed
+product keys, and no new object. A privileged process check found Python PID
+5548 running; its local start time (`2026-10-28 22:33:03`, America/Chicago)
+matches the lock's recorded UTC start (`2026-10-29T03:33:04.791Z`). This and
+the scheduled ledger advancement confirm the original collector is live. Its
+lock was preserved and no second collector was started.
+
+The full parser reparse remains bound to the 96-object ledger prefix through
+sequence 258 (03:12Z); poll 260 did not change the raw-object set. The separate
+receipt-timed interval materializer reverified all 96 raw hashes on the 261-
+entry ledger through poll 260 and mapped 2,328 station-band rows across five
+forecast-valid dates, with no ambiguous or multi-date intervals. The audit is
+in `INTERVAL_ALIGNMENT_AUDIT.md`; its JSONL artifact SHA-256 is
+`4e1516201ea24d0914e50e542cb2a7ba896d08c1eb7522c9204c71a06f2c9a22`.
+
+Seven missed-as-of keys remain. Capture still has not reached 75 complete
+event-local dates. No labels, prices, payouts, outcomes, or model scores were
+read or produced; keep the settlement/source-version and separate
+preregistration gates closed.

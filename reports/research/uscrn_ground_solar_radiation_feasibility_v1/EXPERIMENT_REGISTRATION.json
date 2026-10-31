@@ -73,5 +73,12 @@
     "changes to active task #32 or #34 worktrees/collectors"
   ],
   "rejection_rule": "If any required source, coverage, quality, or timing gate fails, preserve the negative feasibility result and stop. A scored follow-up is a new experiment, not a scope extension.",
-  "artifacts": ["EXPERIMENT_REGISTRATION.json", "REPORT.md", "source_register.md", "station_coverage.csv"]
+  "artifacts": [
+    "EXPERIMENT_REGISTRATION.json",
+    "REPORT.md",
+    "source_register.md",
+    "station_coverage.csv",
+    "station_inventory_receipt.json",
+    "scripts/research/audit_uscrn_ground_solar_radiation_v1.py"
+  ]
 }

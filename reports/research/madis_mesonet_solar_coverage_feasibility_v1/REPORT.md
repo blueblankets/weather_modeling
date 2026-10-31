@@ -36,3 +36,6 @@ Stop the MADIS ground-radiation follow-up for this broad eight-market scope. A n
 ## Preregistered source-plan deviation
 
 The registered source list named four pages, including the Integrated Mesonet solar inventory. That inventory was already viewed during pre-registration discovery. For the four post-registration metadata requests, I opened the National Mesonet/UrbaNet solar inventory, provider status, restrictions, and the provider page's linked weekly station-change log. The linked change log replaced a second solar-inventory page because site-level station mapping was the unresolved question. The four-request cap was preserved; this substitution did not expose observation values. It did not change the preregistered coverage or access gate.
+### Discovery-scope clarification
+
+An erratum at `PROTOCOL_ERRATA.md` clarifies that the three IEM live-observation snippets were visible and prompted exploratory interest in regional mesonet sources. Their values and locations were not transformed into distances, gate results, or conclusions; the registered coverage finding comes only from the four post-registration MADIS metadata pages.

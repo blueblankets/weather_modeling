@@ -60,5 +60,6 @@
   ],
   "protocol_deviations": [
     "The fourth post-registration metadata request opened the provider-linked weekly station-change log instead of repeating the Integrated Mesonet solar inventory already seen during discovery. The request cap and preregistered gate were unchanged."
-  ]
+  ],
+  "protocol_erratum": "Search-result IEM observation snippets were visible and influenced exploratory interest in regional mesonets, but no values or distances from them entered the registered metadata gate or conclusion; see PROTOCOL_ERRATA.md."
 }

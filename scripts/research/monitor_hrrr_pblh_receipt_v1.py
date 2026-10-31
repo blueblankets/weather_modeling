@@ -235,6 +235,70 @@ def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def read_ledger_events(ledger_path: Path) -> list[dict[str, Any]]:
+    if not ledger_path.exists():
+        return []
+    events: list[dict[str, Any]] = []
+    lines = ledger_path.read_text(encoding="utf-8").splitlines()
+    for line_number, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"receipt ledger has invalid JSON on line {line_number}") from error
+        if not isinstance(event, dict):
+            raise ValueError(f"receipt ledger line {line_number} is not an object")
+        events.append(event)
+    return events
+
+
+def next_request_after_from_ledger(
+    ledger_path: Path, cycle_start: float, poll_seconds: int
+) -> float:
+    """Rebuild the next poll deadline from the last durable request event."""
+    if poll_seconds < 1:
+        raise ValueError("poll interval must be positive")
+    request_events = []
+    for event in read_ledger_events(ledger_path):
+        if event.get("event") in {"index_check", "payload_get"}:
+            request_events.append(event)
+    if not request_events:
+        return cycle_start
+
+    transient_failures = 0
+    for event in request_events:
+        status = event.get("http_status")
+        transient = status is None or status in {408, 429, 500, 502, 503, 504}
+        invalid_range = (
+            event.get("event") == "payload_get"
+            and status == 206
+            and event.get("status") == "retryable_failure"
+        )
+        if invalid_range:
+            transient = True
+        transient_failures = transient_failures + 1 if transient else 0
+
+    last = request_events[-1]
+    try:
+        started = dt.datetime.fromisoformat(str(last["request_started_utc"]).replace("Z", "+00:00"))
+        completed = dt.datetime.fromisoformat(
+            str(last["request_completed_utc"]).replace("Z", "+00:00")
+        )
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError("last receipt-ledger request has invalid timestamps") from error
+    if started.tzinfo is None or completed.tzinfo is None:
+        raise ValueError("last receipt-ledger timestamps must include a timezone")
+    started_ts = started.astimezone(dt.timezone.utc).timestamp()
+    completed_ts = completed.astimezone(dt.timezone.utc).timestamp()
+    backoff = (
+        min(poll_seconds * (2 ** max(0, transient_failures - 1)), 300)
+        if transient_failures
+        else poll_seconds
+    )
+    return max(cycle_start, started_ts + backoff, completed_ts)
+
+
 def validate_paths(capture_dir: Path, ledger_path: Path, summary_path: Path) -> None:
     capture_dir = capture_dir.resolve()
     ledger_path = ledger_path.resolve()
@@ -382,7 +446,11 @@ def run_monitor(cycle_raw: str, capture_dir: Path, ledger_path: Path, summary_pa
 
         cycle_start = cycle.timestamp()
         deadline = dt.datetime.fromisoformat(run["deadline_utc"].replace("Z", "+00:00")).timestamp()
-        next_request_after = cycle_start
+        next_request_after = (
+            next_request_after_from_ledger(ledger_path, cycle_start, poll_seconds)
+            if resume
+            else cycle_start
+        )
         if state.get("index_record"):
             state["status"] = "payload_pending"
 

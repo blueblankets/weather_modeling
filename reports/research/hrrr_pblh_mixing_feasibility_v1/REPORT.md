@@ -324,6 +324,28 @@ availability rule; S3 Last-Modified remains object metadata only. This cycle is
 not an accepted C1+B event because the event-driven schedule and producer are
 still unavailable. No labels, Kalshi prices, or scores were used.
 
+### Collector restart cadence repair (2026-10-31)
+
+The 04Z run recovered from three local DNS failures. Request-start intervals
+across that restart boundary were 60, 120, then 51 seconds, followed by the
+planned 60-second cadence. The 51-second interval was nine seconds shorter
+than the configured minimum because the original resume path reset its next
+request deadline to cycle start.
+
+After the capture reached terminal `accepted`, the monitor was changed to
+reconstruct its next request deadline from the last durable request event in
+the append-only ledger. It preserves the existing transient-failure exponential
+backoff and treats retryable 404s as a normal 60-second poll; malformed JSON in
+the ledger fails closed. The changed monitor SHA-256 is
+`3c4fe9a5e114c8a5e2c65e89cd4649d194fa06839734f751fc64e6ca210aed72`. This
+fix applies to future runs; the 04Z run manifest remains bound to its original
+monitor SHA-256 `09ff4d2de835bebf81e01a5b66a10591f9c99c33804f34202104be20e839ce10`.
+
+The focused monitor suite now passes nine tests, including full-interval
+reconstruction after a 404, restoration of bounded exponential backoff across
+restart, reset after 404, and rejection of a corrupt ledger tail. No data or
+model behavior changed in this repair.
+
 ## Verdict and next gates
 
 **Source sample and index feasibility: PASS. Model feasibility: OPEN.** The

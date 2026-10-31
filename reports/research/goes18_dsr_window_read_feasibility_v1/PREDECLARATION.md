@@ -1,8 +1,8 @@
 # GOES-18 DSR Windowed Range Read Feasibility
 
-**Experiment:** goes18_dsr_window_read_feasibility_v1  
-**Researcher:** Researcher 2  
-**Task:** #33  
+**Experiment:** goes18_dsr_window_read_feasibility_v1
+**Researcher:** Researcher 2
+**Task:** #33
 **Status:** Frozen before the corrected station-window comparison; no model score.
 
 ## Question and hypothesis

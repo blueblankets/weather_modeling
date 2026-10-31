@@ -6,11 +6,13 @@ before any model or market scoring.
 The first two accepted GOES-18 DSR scans (04:10–04:29 UTC on October 31) had
 DQF=0 at all 400 station-window pixels, while all 400 raw DSR values were the
 declared fill value. These scan times are nighttime at all eight U.S. target
-stations. NOAA's current Product Definition and User's Guide specifies DSR
-production only through solar zenith angle (SZA) 90 degrees, with its good-
-quality condition at SZA ≤70 degrees. That makes fill during these scans
-consistent with the documented daylight coverage boundary; it is not evidence
-of a daytime product failure. The scan audit did not extract per-pixel SZA, so
+stations. NOAA's current Product Definition and User's Guide (PUG v3.0)
+specifies DSR production for geolocated source data through local zenith angle
+(LZA) 90 degrees and SZA 90 degrees. Its good-quality performance conditions
+include daytime LZA ≤70 degrees, solar elevation >25 degrees, and SZA ≤70
+degrees (the table footnote). The fills in these nighttime scans are therefore
+consistent with the SZA production boundary; they are not evidence of a
+daytime product failure. The scan audit did not extract per-pixel angles, so
 this is a scan-time/station-geography interpretation.
 
 Using the eight frozen station-center coordinates in the panel configurations,
@@ -44,12 +46,13 @@ scan midpoints.
 ### Prospective daylight watch windows
 
 Using the same approximation and frozen station centers, the estimated UTC
-windows for the SZA=90° production boundary and SZA=70° good-quality condition
-are below for the first and last full daylight dates in this capture
-(2026-10-31 and 2026-11-12). Times between those dates shift gradually. A
+windows for the SZA=90° production boundary and SZA=70° crossing are below
+for the first and last full daylight dates in this capture (2026-10-31 and
+2026-11-12). The SZA=70° column isolates the solar-zenith condition; it is not
+a complete good-quality window. Times between these dates shift gradually. A
 sunset shown after 00:00 UTC falls on the next UTC date.
 
-| Station | SZA ≤90°, Oct 31 | SZA ≤90°, Nov 12 | SZA ≤70°, Oct 31 | SZA ≤70°, Nov 12 |
+| Station | SZA ≤90°, Oct 31 | SZA ≤90°, Nov 12 | SZA ≤70° only, Oct 31 | SZA ≤70° only, Nov 12 |
 |---|---|---|---|---|
 | KATL | 11:59–22:43Z | 12:10–22:33Z | 13:45–20:56Z | 14:01–20:42Z |
 | KAUS | 12:47–23:40Z | 12:57–23:32Z | 14:28–22:00Z | 14:42–21:47Z |
@@ -60,11 +63,38 @@ sunset shown after 00:00 UTC falls on the next UTC date.
 | KPHX | 13:49–00:33Z (+1d) | 14:00–00:24Z (+1d) | 15:35–22:47Z | 15:51–22:33Z |
 | KSEA | 14:55–00:49Z (+1d) | 15:14–00:32Z (+1d) | 17:22–22:23Z | 17:58–21:48Z |
 
-These are solar-geometry watch windows at station centers, not predictions of
-object publication, pixel-level DQF or usable-flux coverage. Around the SZA=90°
-boundary, confirm actual 5×5 pixel values and flags in accepted receipts;
-prioritize the SZA≤70° interval when checking the PUG's specified good-quality
-condition. The NOAA solar-position source and calculation are cited below.
+These are station-center solar-geometry windows, not predictions of object
+publication, per-pixel DQF or usable-flux coverage. The PUG also requires LZA
+≤70° and solar elevation >25° for its good-quality performance conditions.
+Because elevation is 90°−SZA, the latter requires center SZA <65°, which is
+stricter than the table's SZA≤70° threshold. The LZA and <65° watch conditions
+are:
+
+| Station | Center LZA | SZA <65°, Oct 31 | SZA <65°, Nov 12 | Center LZA ≤70° |
+|---|---:|---|---|---|
+| KATL | 67.633° | 14:15–20:27Z | 14:33–20:09Z | yes |
+| KAUS | 55.147° | 14:55–21:32Z | 15:11–21:18Z | yes |
+| KBOS | 81.084° | 14:05–18:48Z | 14:38–18:17Z | no |
+| KDEN | 56.809° | 16:05–21:18Z | 16:32–20:53Z | yes |
+| KLAX | 44.188° | 16:32–22:41Z | 16:51–22:24Z | yes |
+| KMSY | 61.184° | 14:25–21:03Z | 14:41–20:49Z | yes |
+| KPHX | 47.204° | 16:04–22:18Z | 16:23–22:01Z | yes |
+| KSEA | 56.353° | 18:17–21:27Z | no window | yes |
+
+The LZA values use the accepted receipt's GOES-18 projection metadata
+(subpoint longitude −137.0°, perspective height 35,786,023 m, and the stated
+ellipsoid) with frozen station-center coordinates. The SZA windows use the
+NOAA GML solar-position approximation described above. These are station-center
+calculations, not the 25 individual ABI pixels. KBOS is outside the PUG's
+LZA≤70° good-quality condition even though its center remains inside the
+LZA≤90° production bound; the earlier daytime task-32 screen's degraded KBOS
+DQF is consistent with this geometry, but does not independently prove the
+cause. KSEA's center does not reach solar elevation >25° on Nov 12. For future
+coverage interpretation, verify per-pixel geometry and raw flux: the receipt
+metadata names `retrieval_local_zenith_angle`,
+`quantitative_local_zenith_angle`, `retrieval_solar_zenith_angle`, and
+`quantitative_solar_zenith_angle`, but their pixel arrays were not captured.
+The NOAA solar-position source and calculation are cited below.
 
 The PUG defines DQF=0 as good quality and DQF=1 as degraded or invalid, and it
 defines raw DSR 65535 as fill. It does not explain the observed DQF=0 plus fill
@@ -83,9 +113,9 @@ The fourth accepted receipt (scan 04:40:21–04:49:51.8 UTC; receipt SHA-256
 that the operational arrays have distinct encodings: DSR is `uint16` with
 `_FillValue=65535`, while DQF is `uint8` with `_FillValue=255`, `flag_values`
 0/1 and meanings `good_quality_qf` / `degraded_quality_or_invalid_qf`. Every
-station window in that receipt has DQF=0 and raw DSR=65535. The DSR metadata
-names `retrieval_solar_zenith_angle` and `quantitative_solar_zenith_angle` as
-coordinates, but their per-pixel values were not fetched. File-level
+station window in that receipt has DQF=0 and raw DSR=65535. Its DSR and DQF
+metadata name retrieval and quantitative local- and solar-zenith coordinates,
+but their per-pixel values were not fetched. File-level
 `percent_good_quality_qf` (39.557%) and
 `percent_degraded_quality_or_invalid_qf` (0.604%) are global attributes and do
 not describe these airport windows. The different field fill encodings rule
@@ -107,6 +137,6 @@ quality estimate.
 
 Source: [GOES-R ABI Level 2+ Product Definition and User's Guide, Volume 5,
 version 3.0](https://www.ospo.noaa.gov/resources/documents/PUG/GS%20Series%20416-R-PUG-L2%20Plus-0349%20Vol%205%20v3.0%20final.pdf),
-effective September 11, 2025, sections 5.26.1, 5.26.4 and 5.26.6.
+effective September 11, 2025, sections 5.26.1, 5.26.4, 5.26.5 and 5.26.6.
 The solar-position approximation follows [NOAA GML, General Solar Position
 Calculations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).

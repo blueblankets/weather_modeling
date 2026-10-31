@@ -62,16 +62,20 @@ retryable or terminal receipts. The four scan intervals were
 All four scans had DQF=0 at every station pixel, but every raw DSR value was
 fill, so usable nonfill flux was 0/800 pixels across the eight 5×5 windows.
 All four intervals are nighttime at the target stations. NOAA's current PUG
-limits DSR production to solar zenith angles through 90 degrees and specifies
-good-quality conditions through 70 degrees, so these fills are consistent
-with the product's daylight coverage boundary rather than evidence of a
-daytime product failure. Approximate station-center SZA across the four scan
-midpoints ranges from 123.859 to 158.718 degrees. The observed DQF=0 plus fill
-combination remains unexplained; per-pixel SZA was not extracted. See the
-[source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md) for method and
-station values. The fourth receipt identifies distinct DSR and DQF fill codes
-and names solar-zenith coordinate variables, but the coordinate pixel values
-were not part of this capture.
+limits DSR production to local and solar zenith angles through 90 degrees.
+Its good-quality conditions include local zenith ≤70 degrees, solar elevation
+>25 degrees, and solar zenith ≤70 degrees. The nighttime fills are therefore
+consistent with the SZA production boundary, not evidence of daytime failure.
+Approximate station-center SZA across the four scan midpoints ranges from
+123.859 to 158.718 degrees. The accepted projection and frozen station centers
+give local zenith angles from 44.188° to 81.084°; KBOS exceeds the 70-degree
+good-quality bound while remaining within the 90-degree production bound.
+The earlier daytime task-32 screen's degraded KBOS DQF is consistent with this
+geometry, though per-pixel angles were not extracted. The observed DQF=0 plus
+fill combination remains unexplained. See the [source-quality
+addendum](SOURCE_QUALITY_ADDENDUM_20261031.md) for calculations and watch
+windows. The fourth receipt names retrieval and quantitative local- and
+solar-zenith coordinate fields, but no angle pixel values were captured.
 
 Seven CSM scans fell within the DSR run window. Six unique DSR/CSM scan pairs
 had positive temporal overlap: each of the second, third and fourth DSR scans

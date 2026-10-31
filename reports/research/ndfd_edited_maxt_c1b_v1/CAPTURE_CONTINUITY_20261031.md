@@ -166,3 +166,44 @@ availability. Seven missed-as-of keys and the 225.58-minute gap remain. PID
 5548 was confirmed live, and the lock was preserved. No labels, prices,
 payouts, outcomes, or model scores were accessed or produced; the 75-date,
 settlement/source-version, and experiment-preregistration gates remain open.
+
+## Poll 271 and full parser/availability refresh — 2026-10-31 04:14Z
+
+Poll 271 started at `2026-10-31T04:12:16.170Z`, completed at
+`2026-10-31T04:12:16.765Z`, returned nine product keys, and accepted
+`YGUZ98_KWBN_202610310407`. Its successful local GET receipt was
+`2026-10-31T04:12:17.282Z`; the raw object is 3,126,500 bytes with SHA-256
+`e296cc2159323f7a37e4167eb049c95053cc00c9408130fb657f4c6798a65755`. The
+`OBJECT_READY` record is ledger sequence 272 with entry hash
+`2f34cec55f9970c85d82d050bd32d5209a0365505309a831eac251edf74e945a`.
+
+Full parser reparse **PASS** covers all 98 objects / 309,047,696 bytes on the
+273-entry ledger, with seven missed-as-of keys still explicit. The ledger tail
+is `2f34cec55f9970c85d82d050bd32d5209a0365505309a831eac251edf74e945a`; audit
+artifact `capture_full_parser_reparse_asof_20261031T0413Z.json` has SHA-256
+`03072d539ea21761e628b3ceb7da9350b985270bd288a47eef85bf2089e850fd`.
+
+The receipt-timed alignment snapshot reverified 98 objects and maps 2,376
+station-band rows unambiguously across five forecast-valid dates. Across 97
+adjacent object transitions, 47/1,968 comparable values changed in 13
+transitions; two transitions had no comparable values. This remains
+source-content evidence only, not forecast skill or proof of first-public
+availability. Snapshot `interval_alignment_asof_20261031T0414Z.jsonl` has
+SHA-256 `043daba4520a84be181888a09206b1f095b1306bb9aad2417ac746c12bf4a0c4`.
+
+The bounded receipt-only availability audit at cutoff
+`2026-10-31T04:14:49Z` covers 2,280 rows on the existing 05:00–19:00 local
+15-minute grids. All 456 October 29 rows and all 456 October 30 rows had a
+locally received source before their decision time. All rows for October 31
+through November 2 were after this capture cutoff. Overall, 912/2,280 rows
+were available by cutoff; this is a cutoff artifact, not an availability rate
+for five complete dates and not skill. The manifest records that no labels or
+market data were read and no scores were created. Artifact
+`decision_feature_availability_asof_20261031T0414Z.jsonl` has SHA-256
+`aba2d553c8f392af59102984fbc4b30e1a60a4d0d5d2a4877dca3547e137459b`.
+
+The 225.58-minute capture gap remains. The original collector lock is
+preserved; do not start a second collector. The 75-complete-event-date target,
+exact prospective event-rule/source and outcome binding, and separate
+experiment preregistration remain open. No labels, quotes, prices, payouts,
+outcomes, model scores, or market comparisons were used or produced.

@@ -23,6 +23,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | `goes18_dsr_window_read_feasibility_v1/` | one GOES-18 DSR full-disk object; eight fixed airport 5x5 windows | HTTP range reads exactly match full parse at 5.36% of full-object bytes; source-feasibility only, prospective capture and forecast value untested | branch `codex/goes18-dsr-window-read-feasibility-v1` |
 | `goes18_dsr_prospective_capture_v1/` | preregistered GOES-18 DSR capture for eight frozen airport windows and source-only CSM overlap | Four nighttime all-fill scans are consistent with NOAA's daylight production bound; second through fourth DSR intervals each overlap two task-26 CSM scans; daylight coverage/value remain undetermined | branch `codex/goes18-dsr-prospective-capture-v1` |
+| `goes18_dsr_quality_angle_receipt_qa_v1/` | one accepted nighttime GOES-18 DSR object; scalar metadata for four quality-angle coordinates | Variables are 90° retrieval and 70° quantitative thresholds, not per-pixel geometry; no station feature or market value demonstrated | branch `codex/goes18-dsr-quality-angle-sidecar-v1` |
 
 ## Index update rule
 

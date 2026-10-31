@@ -3,7 +3,7 @@
   "experiment_id": "goes18_dsr_quality_angle_receipt_qa_v1",
   "board_task_id": 35,
   "owner": "Researcher 2",
-  "status": "scope_amended_after_metadata_preflight",
+  "status": "completed_scalar_metadata_only",
   "branch": "codex/goes18-dsr-quality-angle-sidecar-v1",
   "base_commit": "c877331",
   "question": "Are the four named DSR quality-angle coordinates scalar thresholds or per-pixel geometry fields, and what scalar values/metadata does the accepted object record?",
@@ -59,6 +59,7 @@
   "artifacts": [
     "METHOD.md",
     "REPORT.md",
-    "source_register.md"
+    "source_register.md",
+    "receipt_summary.json"
   ]
 }

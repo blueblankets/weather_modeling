@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "experiment_id": "goes18_dsr_quality_angle_receipt_qa_v1",
+  "board_task_id": 35,
+  "accepted_receipt_sha256": "f2939e5e4fe93be49eb719073edec2d71d08ddd258ecc3799b8fd058fdb894bf",
+  "accepted_receipt_file_sha256": "d7cea5eea280dd6c28137899737c1cdcd801c817f54ee79d29699eb382aa9d02",
+  "object": {
+    "key": "ABI-L2-DSRF/2026/304/04/OR_ABI-L2-DSRF-M6_G18_s20263040440210_e20263040449518_c20263040455133.nc",
+    "size_bytes": 9264828,
+    "etag": "b937a7e4432fa3fedcb471dd2ec0a0ca"
+  },
+  "transfer": {
+    "cumulative_cap_bytes": 2097152,
+    "cumulative_range_payload_bytes": 310648,
+    "object_fraction": 0.03354,
+    "cap_fraction": 0.1481,
+    "full_object_get_or_reconstruction": false,
+    "all_responses": "HTTP 206 with exact Content-Range and matching ETag"
+  },
+  "attempts": [
+    {
+      "started_at_utc": "2026-10-31T05:16:08.769Z",
+      "finished_at_utc": "2026-10-31T05:16:09.941Z",
+      "status": "no_go",
+      "reason": "The first named coordinate has scalar HDF5 shape (); stopped before reading any value.",
+      "range_payload_bytes": 155324,
+      "range_responses": [
+        {
+          "range": "bytes=0-65535",
+          "content_range": "bytes 0-65535/9264828",
+          "bytes_received": 65536,
+          "etag": "\"b937a7e4432fa3fedcb471dd2ec0a0ca\"",
+          "sha256": "172af72ac3a2d0dd35cca2f582329360ac32380ea532eb59ec9593ff476812fd",
+          "request_start_utc": "2026-10-31T05:16:09.049167Z",
+          "request_end_utc": "2026-10-31T05:16:09.450734Z"
+        },
+        {
+          "range": "bytes=65536-131071",
+          "content_range": "bytes 65536-131071/9264828",
+          "bytes_received": 65536,
+          "etag": "\"b937a7e4432fa3fedcb471dd2ec0a0ca\"",
+          "sha256": "3f580858d6a30cc368b4111e3db69c1c3b432649f60ba295ac3c22d6d4798511",
+          "request_start_utc": "2026-10-31T05:16:09.453787Z",
+          "request_end_utc": "2026-10-31T05:16:09.735349Z"
+        },
+        {
+          "range": "bytes=9240576-9264827",
+          "content_range": "bytes 9240576-9264827/9264828",
+          "bytes_received": 24252,
+          "etag": "\"b937a7e4432fa3fedcb471dd2ec0a0ca\"",
+          "sha256": "e9a16c7bd09bf2c9894a602c8576743c45bb7f3acb010fdb58d9323ea84282ca",
+          "request_start_utc": "2026-10-31T05:16:09.736892Z",
+          "request_end_utc": "2026-10-31T05:16:09.940809Z"
+        }
+      ]
+    },
+    {
+      "started_at_utc": "2026-10-31T05:21:09.196Z",
+      "finished_at_utc": "2026-10-31T05:21:10.220Z",
+      "status": "accepted_scalar_coordinate_metadata",
+      "range_payload_bytes": 155324,
+      "range_responses": [
+        {
+          "range": "bytes=0-65535",
+          "content_range": "bytes 0-65535/9264828",
+          "bytes_received": 65536,
+          "etag": "\"b937a7e4432fa3fedcb471dd2ec0a0ca\"",
+          "sha256": "172af72ac3a2d0dd35cca2f582329360ac32380ea532eb59ec9593ff476812fd",
+          "request_start_utc": "2026-10-31T05:21:09.436380Z",
+          "request_end_utc": "2026-10-31T05:21:09.787692Z"
+        },
+        {
+          "range": "bytes=65536-131071",
+          "content_range": "bytes 65536-131071/9264828",
+          "bytes_received": 65536,
+          "etag": "\"b937a7e4432fa3fedcb471dd2ec0a0ca\"",
+          "sha256": "3f580858d6a30cc368b4111e3db69c1c3b432649f60ba295ac3c22d6d4798511",
+          "request_start_utc": "2026-10-31T05:21:09.794374Z",
+          "request_end_utc": "2026-10-31T05:21:10.026179Z"
+        },
+        {
+          "range": "bytes=9240576-9264827",
+          "content_range": "bytes 9240576-9264827/9264828",
+          "bytes_received": 24252,
+          "etag": "\"b937a7e4432fa3fedcb471dd2ec0a0ca\"",
+          "sha256": "e9a16c7bd09bf2c9894a602c8576743c45bb7f3acb010fdb58d9323ea84282ca",
+          "request_start_utc": "2026-10-31T05:21:10.026814Z",
+          "request_end_utc": "2026-10-31T05:21:10.214625Z"
+        }
+      ]
+    }
+  ],
+  "fields": {
+    "retrieval_local_zenith_angle": {
+      "shape": [],
+      "dtype": "float32",
+      "units": "degree",
+      "value": 90.0,
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality downward shortwave radiation: surface data production",
+      "bounds_attribute": "retrieval_local_zenith_angle_bounds",
+      "fill_value": 9.969209968386869e+36
+    },
+    "quantitative_local_zenith_angle": {
+      "shape": [],
+      "dtype": "float32",
+      "units": "degree",
+      "value": 70.0,
+      "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality downward shortwave radiation: surface data production",
+      "bounds_attribute": "quantitative_local_zenith_angle_bounds",
+      "fill_value": 9.969209968386869e+36
+    },
+    "retrieval_solar_zenith_angle": {
+      "shape": [],
+      "dtype": "float32",
+      "units": "degree",
+      "value": 90.0,
+      "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded quality downward shortwave radiation: surface data production",
+      "bounds_attribute": "retrieval_solar_zenith_angle_bounds",
+      "fill_value": 9.969209968386869e+36
+    },
+    "quantitative_solar_zenith_angle": {
+      "shape": [],
+      "dtype": "float32",
+      "units": "degree",
+      "value": 70.0,
+      "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality downward shortwave radiation: surface data production",
+      "bounds_attribute": "quantitative_solar_zenith_angle_bounds",
+      "fill_value": 9.969209968386869e+36
+    }
+  },
+  "pug_v3_0_interpretation": {
+    "retrieval_thresholds": "90 degrees for good or degraded production",
+    "quantitative_thresholds": "70 degrees for good-quality production",
+    "published_bound_ranges": "0-90 degrees for retrieval fields; 0-70 degrees for quantitative fields",
+    "object_bound_arrays_read": false
+  },
+  "prohibited_inputs_used": []
+}

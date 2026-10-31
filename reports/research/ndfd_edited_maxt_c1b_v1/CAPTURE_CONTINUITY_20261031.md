@@ -278,3 +278,73 @@ second collector. The 75-complete-event-date target and the exact prospective
 event-rule/source, outcome-binding, and separate-preregistration gates remain
 open. No labels, quotes, prices, payouts, outcomes, scores, or market
 comparisons were used or produced.
+
+## Poll 280 and 99-object audit/alignment refresh — 2026-10-31 04:56Z
+
+Poll 280 completed at `2026-10-31T04:52:23.069Z` with HTTP 200 and ten listed
+keys. It discovered `YGUZ98_KWBN_202610310446`; the collector received the
+3,128,401-byte object at `04:52:23.577Z` and completed parsing at
+`04:52:23.932Z`. The object SHA-256 is
+`e23710501b66bb7cc1d8f0e93f2317d903f7f8336f763d337ded1c7a2da1f729`. Its WMO
+issue time is `04:46Z`; encoded band endpoints are `2026-11-01T00:00Z`,
+`2026-11-02T00:00Z`, and `2026-11-03T00:00Z`. The ready record is sequence
+281, hash `5d6ce5309b75762e7638933fde0c5ba64dfa0d3f1ba1f608ca8a4e07cd4b6401`.
+
+The full parser reparse **PASS** now covers 99 objects / 312,176,097 bytes on
+the 282-entry ledger through that tail. The audited UTC-date counts are 43
+objects for Oct 29, 46 for Oct 30, and 10 for Oct 31. Two UTC dates are
+finalized; seven missed-as-of keys remain. Artifact
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_full_parser_reparse_asof_20261031T0454Z.json`
+has SHA-256
+`173c492d4adbee8a21b4c06e1c9e9f45fb61abb7d55d528c86c7b9ad1629d756`.
+
+The receipt-timed alignment reverified 99 raw hashes and maps 2,400 station-band
+rows across the same five event dates. Its source-content summary compares
+1,992 values across 98 adjacent transitions: 47 changed over 13 transitions,
+and two transitions had no comparable values. The last observed value change
+is still in the Oct 30 issue sequence; the new issue extends the forecast
+horizon and is not evidence of skill. The alignment artifact
+`interval_alignment_asof_20261031T0455Z.jsonl` has SHA-256
+`d1278452d8c56fe72cc53943e3ef91dae8f8ed03767ead039c447f2406ba2196`.
+
+The bounded receipt-only availability snapshot uses cutoff
+`2026-10-31T04:55:00Z` and the existing civil-local 05:00–19:00 schedule. It
+finds a locally received source for 912/2,280 rows: 456/456 for Oct 29 and
+456/456 for Oct 30, but 0/456 for each of Oct 31, Nov 1, and Nov 2 because
+those decisions follow the capture cutoff. This remains a bounded availability
+audit, not the canonical event-driven schedule or a score. Artifact
+`decision_feature_availability_asof_20261031T0455Z.jsonl` has SHA-256
+`8f92177f6ab9219dde9e5414ecc547b0d00428f40f0a832900de5925df8fa09a`.
+
+A new parser-lineage sidecar binds all 2,400 alignment rows to the 99 objects
+and the 282-entry ledger prefix while retaining the successful-GET eligibility
+rule. Parser completion and the pre-append ledger marker are recorded, but
+downstream feature-consumer acceptance remains unmeasured. Sidecar
+`parser_acceptance_alignment_asof_20261031T0456Z.jsonl` has SHA-256
+`8e3e0d9b83a94621bf40fb770c81d537ece18c30a5ea4ac712ff2d7b7f96d29c`.
+The earlier 912-row clock-sensitivity result is still limited to its original
+98-object alignment and cutoff.
+
+The metadata-only request for the eight Nov 1 event tickers at 04:53Z failed
+local DNS resolution (`getaddrinfo failed`) for all eight; there was no HTTP
+status or exchange response. It requested no prices, payouts, or outcomes.
+Manifest `data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261031T045324Z.json`
+has SHA-256
+`6158b1c85912821b1cd266dc2255c33327999ac9ed9ea8526b3f2a91ee76166b`.
+
+At 04:56Z a read-only Win32 check confirmed PID 5548 is still the original
+collector matching the preserved lock. Keep it running; do not start a second
+collector. The 75-complete-event-date target, exact event-rule/source and
+outcome binding, and separate preregistration remain open. No labels, market
+quotes, payouts, outcomes, or scores were used or produced.
+
+Poll 282 completed at `2026-10-31T04:57:24.805Z` with HTTP 200, ten listed
+keys, and no new object. Hash-only audit **PASS** verified the same 99 objects
+/ 312,176,097 bytes on the current 283-entry ledger, whose sequence-282 tail
+is `df9c82186640d5d495f1364b2ef3cb51ee8eb4b66e6b991e20ca92d5c56b51a0`.
+Artifact `data/derived/ndfd_edited_maxt_c1b_v1/capture_hash_audit_asof_20261031T0458Z.json`
+has SHA-256
+`e3be625ab05490180051d3593b6687c0b7e2e96d24381bd251c84f9dc41cc098`.
+Because poll 282 added no object, the full parser reparse remains valid for
+the unchanged 99-object set. The original PID 5548 was confirmed alive at
+04:58Z; the existing collector and lock remain untouched.

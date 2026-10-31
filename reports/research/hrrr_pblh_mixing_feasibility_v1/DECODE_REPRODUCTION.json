@@ -1,6 +1,6 @@
 {
   "artifact_id": "hrrr_pblh_sample_decode_reproduction_v1",
-  "decoder_sha256": "2007131fa7cd85f69558f36092bf4f1bfa622e6d91df26929ad506e4d17c98ae",
+  "decoder_sha256": "d2f20f090b823fbacfe405bdf74ea4c03025690b105a52da2ef39092254ec03d",
   "ecCodes_api_version": "2.47.0",
   "grid_map_config_sha256": "34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f",
   "sample_count": 4,

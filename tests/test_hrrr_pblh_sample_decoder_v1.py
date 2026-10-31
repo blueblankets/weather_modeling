@@ -4,6 +4,8 @@ import unittest
 from datetime import datetime, timezone
 
 from scripts.research.decode_hrrr_pblh_sample_v1 import (
+    DATA_ROOT,
+    build_capture_sample,
     derive_cycle_and_lead,
     resolve_raw_sample_path,
     validate_grib_metadata,
@@ -58,6 +60,30 @@ def expected_metadata() -> dict:
     }
 
 
+def capture_record() -> dict:
+    url = sample_record()["grib_object_url"]
+    return {
+        "schema_version": 1,
+        "status": "accepted",
+        "field": "HPBL:surface:1 hour fcst",
+        "payload_grib_framing_valid": True,
+        "field_url": url,
+        "index_url": f"{url}.idx",
+        "cycle_utc": "2018-07-20T03:00:00.000Z",
+        "valid_time_utc": "2018-07-20T04:00:00.000Z",
+        "hpbl_index_line": "134:95906775:d=2018072003:HPBL:surface:1 hour fcst:",
+        "range_start": 95_906_775,
+        "range_end_inclusive": 98_908_716,
+        "range_bytes": 3_001_942,
+        "collector_sha256": "a" * 64,
+        "index_sha256": "b" * 64,
+        "ledger_sha256": "c" * 64,
+        "payload_sha256": "d" * 64,
+        "run_manifest_sha256": "e" * 64,
+        "payload_path_outside_git": str(DATA_ROOT / "live_capture_test" / "hpbl.grib2"),
+    }
+
+
 class HrrrPblhSampleDecoderTests(unittest.TestCase):
     def test_cycle_and_lead_are_bound_to_archive_url(self) -> None:
         cycle, lead = derive_cycle_and_lead(sample_record())
@@ -69,6 +95,32 @@ class HrrrPblhSampleDecoderTests(unittest.TestCase):
         sample["range_path"] = "reports/research/outside.grib2"
         with self.assertRaisesRegex(ValueError, "escapes"):
             resolve_raw_sample_path(sample)
+
+    def test_live_receipt_binds_cycle_lead_and_range(self) -> None:
+        sample, payload_path, cycle, valid_time = build_capture_sample(capture_record())
+        self.assertEqual(cycle, datetime(2018, 7, 20, 3, tzinfo=timezone.utc))
+        self.assertEqual(valid_time, datetime(2018, 7, 20, 4, tzinfo=timezone.utc))
+        self.assertEqual(sample["forecast_hour"], 1)
+        self.assertEqual(sample["range_bytes"], 3_001_942)
+        self.assertEqual(payload_path.parent.name, "live_capture_test")
+
+    def test_live_receipt_valid_time_mismatch_fails_closed(self) -> None:
+        receipt = capture_record()
+        receipt["valid_time_utc"] = "2018-07-20T05:00:00.000Z"
+        with self.assertRaisesRegex(ValueError, "valid time"):
+            build_capture_sample(receipt)
+
+    def test_live_receipt_index_line_mismatch_fails_closed(self) -> None:
+        receipt = capture_record()
+        receipt["hpbl_index_line"] = "134:95906775:d=2018072103:HPBL:surface:1 hour fcst:"
+        with self.assertRaisesRegex(ValueError, "index line"):
+            build_capture_sample(receipt)
+
+    def test_live_payload_path_cannot_escape_data_directory(self) -> None:
+        receipt = capture_record()
+        receipt["payload_path_outside_git"] = str(DATA_ROOT.parent / "outside.grib2")
+        with self.assertRaisesRegex(ValueError, "escapes"):
+            build_capture_sample(receipt)
 
     def test_cycle_metadata_mismatch_fails_closed(self) -> None:
         actual = expected_metadata()

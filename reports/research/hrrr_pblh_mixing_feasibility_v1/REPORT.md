@@ -120,11 +120,11 @@ the frozen station-grid coordinates, or the eight station values. With ecCodes
 2.47.0, all four saved ranges reproduced all 32 station values and whole-grid
 checks. Two consecutive runs produced the same
 `DECODE_REPRODUCTION.json` bytes (SHA-256
-`4f520e0654feb137261070d35cf7b937e9d17f301e95d32d2f51c07feb585e78`). The
+`5ce069a51805b476a41a1122a9c5713cfbef9f8360c208964ba5a1ba07dde9fa`). The
 decoder SHA-256 is
-`2007131fa7cd85f69558f36092bf4f1bfa622e6d91df26929ad506e4d17c98ae`; the
-bound sample-manifest and grid-map hashes are unchanged. Six focused identity,
-cycle, path-safety, and grid/value tests pass. This repairs decode
+`d2f20f090b823fbacfe405bdf74ea4c03025690b105a52da2ef39092254ec03d`; the
+bound sample-manifest and grid-map hashes are unchanged. Ten focused identity,
+cycle, receipt, path-safety, and grid/value tests pass. This repairs decode
 reproducibility only; it does not establish historical first availability, an
 event-driven C1+B cycle map, predictive value, or a scoring authorization.
 
@@ -232,13 +232,42 @@ decode was performed for this second sample. S3 Last-Modified 06:53:50Z is
 metadata only and does not close the monitoring gap. This does not provide a
 latency distribution or a historical first-public-availability rule.
 
+### Third bounded live capture: 2026-10-31 03Z/f01
+
+The monitor was configured for one 03Z/f01 cycle with a fixed 05:00Z deadline;
+it stopped after a successful receipt at 03:55Z. Its first 54 index checks
+returned retryable HTTP 404. The 55th completed at 03:54:00.225Z with HTTP 200
+and exactly one matching `HPBL:surface:1 hour fcst` record for the 03Z cycle.
+The indexed range (`118117650-121026070`, 2,908,421 bytes) returned HTTP 206;
+the payload GET completed at 03:55:00.535Z, about 4m59s before its 04:00Z valid
+time. The receipt and decoder validate the index, run-manifest, collector,
+append-only ledger, and payload hashes. `LIVE_CAPTURE_T03Z_20261031.json` is
+SHA-256 `47e08afbd3e709447c3f6e7a949738f9af1c7c1aba123fe8712b40c530479138`.
+
+The local payload re-decodes with ecCodes 2.47.0 as `blh` / Boundary layer
+height in meters, surface level, with the expected 03Z cycle, f01 lead, and
+04Z valid time. All 1,905,141 grid values are finite (grid range 18.324–
+2,899.699 m); all eight frozen station-grid coordinates match within 1e-5
+degrees. KDEN is 301.324 m. Two consecutive runs produced the same decode
+artifact bytes. The reproducible result is
+`LIVE_CAPTURE_DECODE_T03Z_20261031.json`, SHA-256
+`f72a3bfe174ca2b0dba2ac132bf55a46bb2aa895680ae4d9c9c71c1aad92cd3a`.
+
+This is one locally timed cycle. The 54 preceding 404s and later receipt are
+not a NOAA first-public time or a general availability rule. The capture is
+not an accepted C1+B event: the event-driven schedule and producer remain
+unavailable. No labels, Kalshi prices, scores, or feature-value claims were
+produced.
+
 ## Verdict and next gates
 
 **Source sample and index feasibility: PASS. Model feasibility: OPEN.** The
-required field decodes in four public HRRR samples, maps to all eight target
-grid points, and is listed for all 5,436 records in the bounded V5 schedule
-under the stated mapping. This does not show incremental model value, causal
-availability for historical scoring, or a Kalshi edge.
+required field decodes in four hash-bound archive samples and in two separate
+receipt-timed live captures, maps to all eight target grid points, and is
+listed for all 5,436 records in the bounded V5 schedule under the stated
+mapping. The separate 06Z live capture remains receipt-only. This does not
+show incremental model value, causal availability for historical scoring, or
+a Kalshi edge.
 
 Before any score:
 
@@ -246,10 +275,11 @@ Before any score:
    key schedule. If its keys or cycle/lead mapping differ, repeat this index
    audit for that exact scope before scoring.
 2. Establish continuous receipt-time capture or another conservative
-   availability rule before the intended event-driven inputs. The 05Z sample
-   was received before its 06Z valid time, while the 06Z sample was received
-   after its 07Z valid time following a long monitoring gap; neither is a
-   general latency or historical first-public-availability rule.
+   availability rule before the intended event-driven inputs. The 05Z and
+   03Z samples were locally received before their 06Z and 04Z valid times; the
+   06Z sample was received after its 07Z valid time following a long monitoring
+   gap. These remain isolated local receipts, not a general latency or
+   historical first-public-availability rule.
 3. Freeze and commit a separate one-scalar candidate registration before
    opening labels or producing a score. Keep the C1+B baseline, rows, folds,
    target, and station-date uncertainty unchanged; do not add interactions or

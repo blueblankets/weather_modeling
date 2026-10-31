@@ -109,6 +109,25 @@ points within 1e-5 degrees. Station-to-cell distances were 0.685–1.896 km, and
 all 32 station-sample values were finite. The source/config identities are
 recorded in the sample manifest.
 
+### Decoder reproducibility repair (2026-10-31)
+
+The prior source report did not include the code that produced its decoded
+sample values. `scripts/research/decode_hrrr_pblh_sample_v1.py` now replays each
+manifest-bound byte range and fails closed on payload hashes/lengths, archive
+cycle and forecast lead, GRIB field identity (`blh`, boundary-layer height,
+meters, surface level), valid time, grid shape, finite-value count and extrema,
+the frozen station-grid coordinates, or the eight station values. With ecCodes
+2.47.0, all four saved ranges reproduced all 32 station values and whole-grid
+checks. Two consecutive runs produced the same
+`DECODE_REPRODUCTION.json` bytes (SHA-256
+`4f520e0654feb137261070d35cf7b937e9d17f301e95d32d2f51c07feb585e78`). The
+decoder SHA-256 is
+`2007131fa7cd85f69558f36092bf4f1bfa622e6d91df26929ad506e4d17c98ae`; the
+bound sample-manifest and grid-map hashes are unchanged. Six focused identity,
+cycle, path-safety, and grid/value tests pass. This repairs decode
+reproducibility only; it does not establish historical first availability, an
+event-driven C1+B cycle map, predictive value, or a scoring authorization.
+
 ## Key-only V5 panel schedule and storage screen
 
 The bounded historical schedule was read from the eight hash-bound

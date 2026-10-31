@@ -1,0 +1,283 @@
+{
+  "artifact_id": "hrrr_pblh_sample_decode_reproduction_v1",
+  "decoder_sha256": "2007131fa7cd85f69558f36092bf4f1bfa622e6d91df26929ad506e4d17c98ae",
+  "ecCodes_api_version": "2.47.0",
+  "grid_map_config_sha256": "34452665627672a201486e87206c6a3ddbf8b9be568eab4efb27b5f645837d4f",
+  "sample_count": 4,
+  "sample_manifest_sha256": "abbfd9adb68d2037c077534434a3ae8d16a909ffc0b7ecf453c55a40281c8b45",
+  "samples": [
+    {
+      "finite_grid_values": 1905141,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20180720/conus/hrrr.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 4623.137481689453,
+      "grid_min_m": 17.262481689453125,
+      "metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20180720,
+        "dataTime": 300,
+        "endStep": 1,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m",
+        "validityDate": 20180720,
+        "validityTime": 400
+      },
+      "range_sha256": "5bf5c0b7ce068ffeb0ea55717e89d5b661561ee97d2134c910907784ac4f1b06",
+      "sample_id": "hrrr.20180720.t03z.f01.hpbl.grib2",
+      "station_points": {
+        "KATL": {
+          "grid_lat": 33.62671858217279,
+          "grid_lon": -84.41810670968249,
+          "value_m": 475.6374816894531
+        },
+        "KAUS": {
+          "grid_lat": 30.18916214389748,
+          "grid_lon": -97.6907318084385,
+          "value_m": 202.63748168945312
+        },
+        "KBOS": {
+          "grid_lat": 42.3573770676665,
+          "grid_lon": -71.02611906987818,
+          "value_m": 73.19998168945312
+        },
+        "KDEN": {
+          "grid_lat": 39.84692842642,
+          "grid_lon": -104.67983843789295,
+          "value_m": 31.137481689453125
+        },
+        "KLAX": {
+          "grid_lat": 33.94554697556787,
+          "grid_lon": -118.40164890245538,
+          "value_m": 358.5124816894531
+        },
+        "KMSY": {
+          "grid_lat": 29.997933684198316,
+          "grid_lon": -90.28567677216779,
+          "value_m": 56.324981689453125
+        },
+        "KPHX": {
+          "grid_lat": 33.444575434698905,
+          "grid_lon": -112.02781169934818,
+          "value_m": 1149.2624816894531
+        },
+        "KSEA": {
+          "grid_lat": 47.46027896706885,
+          "grid_lon": -122.30923171729336,
+          "value_m": 929.3874816894531
+        }
+      }
+    },
+    {
+      "finite_grid_values": 1905141,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20201203/conus/hrrr.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 2254.1371898651123,
+      "grid_min_m": 16.574689865112305,
+      "metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20201203,
+        "dataTime": 300,
+        "endStep": 1,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m",
+        "validityDate": 20201203,
+        "validityTime": 400
+      },
+      "range_sha256": "8f9f9839786e079ee44df994cfc2d8f951ddab79e6aeeeb4260d6d2ab7febedb",
+      "sample_id": "hrrr.20201203.t03z.f01.hpbl.grib2",
+      "station_points": {
+        "KATL": {
+          "grid_lat": 33.62671858217279,
+          "grid_lon": -84.41810670968249,
+          "value_m": 33.387189865112305
+        },
+        "KAUS": {
+          "grid_lat": 30.18916214389748,
+          "grid_lon": -97.6907318084385,
+          "value_m": 713.1371898651123
+        },
+        "KBOS": {
+          "grid_lat": 42.3573770676665,
+          "grid_lon": -71.02611906987818,
+          "value_m": 1421.6996898651123
+        },
+        "KDEN": {
+          "grid_lat": 39.84692842642,
+          "grid_lon": -104.67983843789295,
+          "value_m": 373.1996898651123
+        },
+        "KLAX": {
+          "grid_lat": 33.94554697556787,
+          "grid_lon": -118.40164890245538,
+          "value_m": 23.137189865112305
+        },
+        "KMSY": {
+          "grid_lat": 29.997933684198316,
+          "grid_lon": -90.28567677216779,
+          "value_m": 313.6996898651123
+        },
+        "KPHX": {
+          "grid_lat": 33.444575434698905,
+          "grid_lon": -112.02781169934818,
+          "value_m": 443.4496898651123
+        },
+        "KSEA": {
+          "grid_lat": 47.46027896706885,
+          "grid_lon": -122.30923171729336,
+          "value_m": 73.9496898651123
+        }
+      }
+    },
+    {
+      "finite_grid_values": 1905141,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20260916/conus/hrrr.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 2841.3121643066406,
+      "grid_min_m": 19.937164306640625,
+      "metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20260916,
+        "dataTime": 300,
+        "endStep": 1,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m",
+        "validityDate": 20260916,
+        "validityTime": 400
+      },
+      "range_sha256": "92553e0f2e2537292f7a83120b8f6a7ad399a25004661cb75fce8c60c4dbc7f5",
+      "sample_id": "hrrr.20260916.t03z.f01.hpbl.grib2",
+      "station_points": {
+        "KATL": {
+          "grid_lat": 33.62671858217279,
+          "grid_lon": -84.41810670968249,
+          "value_m": 465.6871643066406
+        },
+        "KAUS": {
+          "grid_lat": 30.18916214389748,
+          "grid_lon": -97.6907318084385,
+          "value_m": 401.4996643066406
+        },
+        "KBOS": {
+          "grid_lat": 42.3573770676665,
+          "grid_lon": -71.02611906987818,
+          "value_m": 121.18716430664062
+        },
+        "KDEN": {
+          "grid_lat": 39.84692842642,
+          "grid_lon": -104.67983843789295,
+          "value_m": 411.0621643066406
+        },
+        "KLAX": {
+          "grid_lat": 33.94554697556787,
+          "grid_lon": -118.40164890245538,
+          "value_m": 638.7496643066406
+        },
+        "KMSY": {
+          "grid_lat": 29.997933684198316,
+          "grid_lon": -90.28567677216779,
+          "value_m": 345.0621643066406
+        },
+        "KPHX": {
+          "grid_lat": 33.444575434698905,
+          "grid_lon": -112.02781169934818,
+          "value_m": 2148.8121643066406
+        },
+        "KSEA": {
+          "grid_lat": 47.46027896706885,
+          "grid_lon": -122.30923171729336,
+          "value_m": 451.6246643066406
+        }
+      }
+    },
+    {
+      "finite_grid_values": 1905141,
+      "grib_object_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20261029/conus/hrrr.t03z.wrfsfcf01.grib2",
+      "grid_max_m": 3360.42169380188,
+      "grid_min_m": 18.234193801879883,
+      "metadata": {
+        "Ni": 1799,
+        "Nj": 1059,
+        "dataDate": 20261029,
+        "dataTime": 300,
+        "endStep": 1,
+        "forecastTime": 1,
+        "gridType": "lambert",
+        "level": 0,
+        "name": "Boundary layer height",
+        "numberOfPoints": 1905141,
+        "shortName": "blh",
+        "stepType": "instant",
+        "typeOfLevel": "surface",
+        "units": "m",
+        "validityDate": 20261029,
+        "validityTime": 400
+      },
+      "range_sha256": "a8d9c207129056d1c7dc979ff4e9c4c3d488798c04ce591de61c98bb220aba24",
+      "sample_id": "hrrr.20261029.t03z.f01.hpbl.grib2",
+      "station_points": {
+        "KATL": {
+          "grid_lat": 33.62671858217279,
+          "grid_lon": -84.41810670968249,
+          "value_m": 145.92169380187988
+        },
+        "KAUS": {
+          "grid_lat": 30.18916214389748,
+          "grid_lon": -97.6907318084385,
+          "value_m": 352.8591938018799
+        },
+        "KBOS": {
+          "grid_lat": 42.3573770676665,
+          "grid_lon": -71.02611906987818,
+          "value_m": 126.42169380187988
+        },
+        "KDEN": {
+          "grid_lat": 39.84692842642,
+          "grid_lon": -104.67983843789295,
+          "value_m": 90.67169380187988
+        },
+        "KLAX": {
+          "grid_lat": 33.94554697556787,
+          "grid_lon": -118.40164890245538,
+          "value_m": 829.9841938018799
+        },
+        "KMSY": {
+          "grid_lat": 29.997933684198316,
+          "grid_lon": -90.28567677216779,
+          "value_m": 26.046693801879883
+        },
+        "KPHX": {
+          "grid_lat": 33.444575434698905,
+          "grid_lon": -112.02781169934818,
+          "value_m": 974.9216938018799
+        },
+        "KSEA": {
+          "grid_lat": 47.46027896706885,
+          "grid_lon": -122.30923171729336,
+          "value_m": 250.67169380187988
+        }
+      }
+    }
+  ],
+  "status": "PASS"
+}

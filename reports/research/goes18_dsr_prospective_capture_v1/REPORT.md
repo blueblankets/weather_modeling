@@ -1,6 +1,6 @@
 # GOES-18 DSR prospective capture — implementation checkpoint
 
-**Status:** source-capture infrastructure validated and running; two
+**Status:** source-capture infrastructure validated and running; three
 post-start station-window scans have been accepted. Coverage, quality, latency,
 and model-value conclusions remain preliminary. This is not a forecast-skill,
 settlement, market-price, or trading-edge result.
@@ -49,35 +49,38 @@ Checks completed on 2026-10-31:
 
 ## Prospective source checkpoint
 
-At the latest audited checkpoint, the DSR summary was current through
-2026-10-31 04:37:45 UTC and the CSM ledger through 04:36:54 UTC. The DSR
-collector remained running after 19 one-minute polls, with 3,064,282 bytes
-reserved and 2,010,694 actual range-payload bytes under the 8 GB cap. Two scans
-were accepted with no missing, retryable or terminal receipts. Their intervals
-were 04:10:21–04:19:51.800 UTC and 04:20:21–04:29:51.800 UTC. Both scans had
-DQF=0 at every station pixel, but all raw DSR values were fill, so usable
-nonfill flux was 0/400 pixels across the eight 5×5 windows. Both intervals are
-nighttime at the target stations. NOAA's current PUG limits DSR production to
-solar zenith angles through 90 degrees and specifies good-quality conditions
-through 70 degrees, so these fills are consistent with the product's daylight
-coverage boundary rather than evidence of a daytime product failure. The
-station-center SZA calculation ranges from 123.859 to 156.372 degrees. The
-observed DQF=0 plus fill combination remains unexplained; per-pixel SZA was not
-extracted. See the [source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md)
-for method and station values.
+The latest receipt-validated overlap snapshot is bound to the DSR ledger and
+CSM manifest/ledger through 2026-10-31 04:48:19 UTC. It validates three accepted
+DSR receipts and 275 accepted CSM object identities from task #26. The DSR
+summary was current through 04:47:51 UTC after 29 one-minute polls; at that
+summary checkpoint the collector remained running, with 4,722,066 bytes
+reserved and 3,119,498 actual range-payload bytes under the 8 GB cap. There
+were no missing, retryable or terminal receipts. The three scan intervals were
+04:10:21–04:19:51.800, 04:20:21–04:29:51.800, and 04:30:21–04:39:51.800 UTC.
 
-The read-only overlap audit validated two accepted DSR receipts and 273
-accepted CSM receipt identities from task #26. Three CSM scans fell within the
-run time window; the second DSR interval had positive temporal overlap with two
-of them (157.5 and 157.4 seconds), while the first DSR scan and one CSM scan
-had no pair. This is scan-time overlap only: it does not imply identical pixel
-acquisition, data assimilation or contemporaneous availability. The CSM
-collector provides KSEA geometry evidence only, not eight-station quality
-coverage.
+All three scans had DQF=0 at every station pixel, but every raw DSR value was
+fill, so usable nonfill flux was 0/600 pixels across the eight 5×5 windows.
+All three intervals are nighttime at the target stations. NOAA's current PUG
+limits DSR production to solar zenith angles through 90 degrees and specifies
+good-quality conditions through 70 degrees, so these fills are consistent
+with the product's daylight coverage boundary rather than evidence of a
+daytime product failure. Approximate station-center SZA across the three scan
+midpoints ranges from 123.859 to 157.519 degrees. The observed DQF=0 plus fill
+combination remains unexplained; per-pixel SZA was not extracted. See the
+[source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md) for method and
+station values.
 
-Across the two DSR scans, scan-end-to-first-local-listing lags were
-342.531–348.368 seconds and scan-end-to-accepted-retrieval lags were
-346.151–353.320 seconds. For the three CSM scans, corresponding local lags
+Five CSM scans fell within the DSR run window. Four unique DSR/CSM scan pairs
+had positive temporal overlap: the second DSR scan overlapped two CSM scans by
+157.5 and 157.4 seconds, and the third overlapped two by 157.4 seconds each.
+The first DSR scan and one CSM scan had no pair. This is scan-time overlap
+only: it does not imply identical pixel acquisition, data assimilation or
+contemporaneous availability. The CSM collector provides KSEA geometry
+evidence only, not eight-station quality coverage.
+
+Across the three DSR scans, scan-end-to-first-local-listing lags were
+342.531–355.684 seconds and scan-end-to-accepted-retrieval lags were
+346.151–359.483 seconds. For the five CSM scans, corresponding local lags
 were 54.799–103.601 and 55.250–104.052 seconds. These are local receipt times,
 not NOAA first-publication latency. The sample remains too small to estimate
 coverage or stable product-availability distributions.
@@ -87,13 +90,15 @@ The source-only matching rule and validation requirements are frozen in
 [`OVERLAP_SNAPSHOT_20261031T0433Z.json`](OVERLAP_SNAPSHOT_20261031T0433Z.json)
 is retained; the refreshed
 [`OVERLAP_SNAPSHOT_20261031T0438Z.json`](OVERLAP_SNAPSHOT_20261031T0438Z.json)
-binds the current DSR run config/ledger and task-26 CSM manifest/ledger hashes.
+is retained. The latest
+[`OVERLAP_SNAPSHOT_20261031T0448Z.json`](OVERLAP_SNAPSHOT_20261031T0448Z.json)
+binds three accepted DSR receipts and the current task-26 CSM manifest/ledger.
 Neither used forecasts, labels, market prices, probabilities or scores.
 
 ## Interpretation and remaining limits
 
 The collector has passed bounded parser, listing, interruption/restart, lock,
-budget and integrity checks. Two all-fill overnight scans are not enough to
+budget and integrity checks. Three all-fill overnight scans are not enough to
 estimate prospective availability, daylight quality or stable latency. The
 scan overlap makes the source comparison feasible, but no daylight flux has
 been observed. A DSR station-window feature remains a hypothesis and
@@ -121,7 +126,8 @@ product-specific resolution.
 - External/local evidence: `source_register.md`
 - Scan overlap method: `OVERLAP_AUDIT_PROTOCOL.md`
 - Initial live source snapshot: `OVERLAP_SNAPSHOT_20261031T0433Z.json`
-- Refreshed live source snapshot: `OVERLAP_SNAPSHOT_20261031T0438Z.json`
+- Earlier refreshed live snapshot: `OVERLAP_SNAPSHOT_20261031T0438Z.json`
+- Latest live source snapshot: `OVERLAP_SNAPSHOT_20261031T0448Z.json`
 - DQF/fill interpretation: `SOURCE_QUALITY_ADDENDUM_20261031.md`
 - Collector: `scripts/research/collect_goes18_dsr_prospective_v1.py`
 - Read-only comparison: `scripts/research/audit_goes18_dsr_csm_overlap_v1.py`

@@ -14,18 +14,18 @@ of a daytime product failure. The scan audit did not extract per-pixel SZA, so
 this is a scan-time/station-geography interpretation.
 
 Using the eight frozen station-center coordinates in the panel configurations,
-approximate solar zenith angles at the two scan midpoints were:
+approximate solar zenith angles at the three scan midpoints were:
 
-| Station | 04:15:06.4 UTC | 04:25:06.4 UTC |
-|---|---:|---:|
-| KATL | 155.072° | 156.372° |
-| KAUS | 148.000° | 149.949° |
-| KBOS | 151.262° | 151.388° |
-| KDEN | 138.538° | 140.204° |
-| KLAX | 130.156° | 132.186° |
-| KMSY | 153.709° | 155.481° |
-| KPHX | 135.453° | 137.456° |
-| KSEA | 123.859° | 125.459° |
+| Station | 04:15:06.4 UTC | 04:25:06.4 UTC | 04:35:06.4 UTC |
+|---|---:|---:|---:|
+| KATL | 155.072° | 156.372° | 157.519° |
+| KAUS | 148.000° | 149.949° | 151.847° |
+| KBOS | 151.262° | 151.388° | 151.351° |
+| KDEN | 138.538° | 140.204° | 141.822° |
+| KLAX | 130.156° | 132.186° | 134.202° |
+| KMSY | 153.709° | 155.481° | 157.158° |
+| KPHX | 135.453° | 137.456° | 139.438° |
+| KSEA | 123.859° | 125.459° | 127.036° |
 
 The estimate uses the standard equation-of-time and solar-declination
 approximation: `gamma = 2π/365 × (day_of_year − 1 + (UTC_hour − 12)/24)`;
@@ -38,7 +38,8 @@ of time plus four minutes per east longitude degree; hour angle is true solar
 time / 4 − 180 degrees. Zenith follows `cos(SZA) = sin(latitude) sin(declination)
 + cos(latitude) cos(declination) cos(hour_angle)`. The calculation is at the
 station reference point, not each product pixel. All eight centers are at
-least 33.859 degrees beyond the 90-degree production limit.
+least 33.859 degrees beyond the 90-degree production limit across all three
+scan midpoints.
 
 The PUG defines DQF=0 as good quality and DQF=1 as degraded or invalid, and it
 defines raw DSR 65535 as fill. It does not explain the observed DQF=0 plus fill

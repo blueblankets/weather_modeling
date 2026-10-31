@@ -76,6 +76,26 @@ assuming that an event date proves which HRRR version supplied the feature.
 This is a pre-score scope recommendation only; no candidate population or
 registration has been frozen.
 
+## Tmax mechanism literature screen (qualitative only; 2026-10-31)
+
+A short-range ECMWF-IFS ensemble study over Central European summers 2015–20
+found that downwelling shortwave-radiation forecast errors were the dominant
+Tmax-error correlate outside heatwaves. During heatwaves, residual-layer
+temperature, low-wind conditions, and regional surface processes gained
+importance. This is not an HRRR study and does not test PBL height as an
+incremental predictor; it only bounds the mechanism claim. [Lemburg and Fink,
+*Weather and Forecasting* (2022)](https://journals.ametsoc.org/view/journals/wefo/37/10/WAF-D-22-0033.1.xml).
+
+NOAA documents HRRR's HPBL as a model-diagnosed hybrid mixing-depth quantity,
+not a direct observation. Together, these sources make a causal relation to
+high-temperature evolution physically plausible, especially through mixing and
+residual-layer state, but do not establish useful new information beyond C1+B's
+existing temperature, wind, cloud, and solar-state fields. This is a researcher
+inference, not source or predictive evidence. If the feature later clears the
+schedule and lineage gates, keep the first test to the predeclared single
+scalar and judge incremental value by a separate frozen experiment. No labels,
+market data, or scores were used for this literature screen.
+
 ## Bounded sample evidence
 
 Four single-field byte-range samples were obtained from the NOAA public S3

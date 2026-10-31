@@ -56,6 +56,17 @@ to 18 hours, with output every 15 minutes through forecast hour 18. These
 product schedules do not establish file-publication or decision-time
 availability.
 
+Older NWS delivery notices give useful context but are not a current
+availability rule. The 2014 initial HRRR notice says runs began 24 minutes past
+the hour, forecast-hour-00 files were available at about +47 minutes, and the
+final 15-hour products at about +82 minutes. A 2016 HRRRv2 notice says analysis
+products arrived about six minutes later after that upgrade, with the delay
+diminishing by forecast hour 15. Both notices predate HRRRv4 and the current
+public S3 archive; neither identifies the present HPBL f01 object or its AWS
+visibility. They reinforce that receipt needs to be measured by exact product
+and lead. Sources: [NWS TIN 14-32](https://www.weather.gov/media/notification/tins/tin14-32hrrr_aaa.pdf),
+[NWS TIN 16-26](https://www.weather.gov/media/notification/tins/tin16-26rap_hrrr.pdf).
+
 The candidate mechanism is therefore a model-diagnosed mixing-depth state that
 is absent as an explicit column from the frozen C1+B schema, not an independent
 measurement of the atmosphere. Its incremental value may be small because the

@@ -23,7 +23,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
-**HRRR prospective intake note (2026-10-31):** The NOAA HRRR AWS Registry lists a `NewHRRRObject` SNS topic, and the linked AWS guide describes new-object notifications with SQS/Lambda subscription examples. Its README inconsistently says "GFS chunks" in the HRRR guide and specifies no delivery latency. Treat notification-driven capture as an unverified prospective lead only; no subscription or cloud resource was created. See the bounded details in `hrrr_pblh_mixing_feasibility_v1/REPORT.md`.
+**HRRR prospective timing and intake note (2026-10-31):** NOAA TIN 14-32 and TIN 16-26 give historical, pre-v4 delivery timing context but no current HPBL f01 AWS availability rule. The HRRR AWS Registry lists a `NewHRRRObject` SNS topic, and its linked guide describes new-object notifications with SQS/Lambda subscription examples. The README inconsistently mentions GFS chunks and specifies no delivery latency. Treat notification-driven capture as an unverified prospective lead only; no subscription or cloud resource was created. See the bounded details in `hrrr_pblh_mixing_feasibility_v1/REPORT.md`.
 
 ## Index update rule
 

@@ -177,6 +177,13 @@ does not bind the station point, measurement window, outcome revision policy,
 or exchange adjudication. Task #12's rejected historical CLI audit remains
 bound only to its frozen event set.
 
+A metadata-only check for all eight November 1 event tickers at
+2026-10-31T03:46:01Z–03:46:04Z returned HTTP 404. All eight 52-byte response
+bodies were hash-verified; manifest SHA-256
+`a38ee264df42018b99f61ad0e50fcf6320f758bf8314e01b4365d6f554aa380a`. This is
+only a request-time availability result; do not infer the eventual source or
+rules from the October 31 contracts.
+
 Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight
 calendar-day forecast highs, and 07:00–07:00 local historical summaries). It

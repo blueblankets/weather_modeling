@@ -1495,3 +1495,20 @@ prior scripted 404 responses. The endpoint does not return full event rules,
 the exact station point, measurement window, final outcome record/version, or
 exchange adjudication. The source/version gate remains open. The request did
 not ask for quotes, payouts, outcomes, or prices; no score was run.
+
+### November 1 exact-event metadata availability check — 2026-10-31 03:46Z
+
+At `2026-10-31T03:46:01Z`–`03:46:04Z`, the metadata-only collector requested
+the eight exact November 1 event tickers. All eight returned HTTP 404. Each
+52-byte response body was saved and hash-verified; the common body SHA-256 is
+`dea78f843e46c45482b84c9d9db6d16b10a294376e65bcf67a43484f071428c1`. Manifest:
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261031T034601Z.json`
+(SHA-256
+`a38ee264df42018b99f61ad0e50fcf6320f758bf8314e01b4365d6f554aa380a`). Raw
+responses are under
+`data/raw/kalshi_event_metadata_ndfd_v1/20261031T034601Z/26NOV01/`.
+
+This is point-in-time metadata-endpoint unavailability only; it does not prove
+that the contracts, full rules, or another official source were unavailable.
+Do not carry the October 31 TWC metadata to November 1. No quotes, payouts, or
+outcomes were requested, and no score was run.

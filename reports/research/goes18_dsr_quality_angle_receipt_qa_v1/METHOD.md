@@ -1,20 +1,27 @@
-# GOES-18 DSR quality-angle sidecar method
+# GOES-18 DSR quality-angle coordinate sidecar
 
 **Board task:** #35  
 **Experiment ID:** `goes18_dsr_quality_angle_receipt_qa_v1`  
-**Status:** registered before any sidecar NOAA range read  
 **Owner:** Researcher 2  
+**Amendment:** scalar-coordinate inspection after metadata preflight
 
-## Question
+## Question and scope
 
-The task-34 nighttime receipts have DQF=0 and raw DSR fill at every selected
-pixel. Current receipt metadata names retrieval and quantitative local- and
-solar-zenith coordinate fields, but the task-34 collector did not capture those
-arrays. This one-object sidecar will determine whether their per-pixel values
-clarify that combination and check station-center angle screens against actual
-window geometry. It is not a daylight availability, forecast, or market test.
+The accepted task-34 nighttime object has DQF=0 and raw DSR fill at the chosen
+pixels. The task-34 receipt names retrieval and quantitative local- and
+solar-zenith coordinate variables, but does not contain their metadata. This
+sidecar checks whether those named variables are scalar quality thresholds or
+per-pixel geometry fields, and records their scalar metadata and values if they
+are scalars.
 
-## Frozen source and transfer bound
+The first sidecar metadata preflight found the first named coordinate had HDF5
+shape `()`. It stopped before reading any angle value or raster. Its three
+range responses totaled 155,324 bytes. The amended scope therefore reads only
+HDF5 metadata and bounded scalar values for the four named variables. It does
+not read any of the eight 5x5 station windows or make a station-window geometry
+claim.
+
+## Frozen source and cumulative transfer bound
 
 Read only the already accepted nighttime object:
 
@@ -22,43 +29,44 @@ Read only the already accepted nighttime object:
 - accepted receipt SHA-256: `f2939e5e4fe93be49eb719073edec2d71d08ddd258ecc3799b8fd058fdb894bf`
 - ETag: `b937a7e4432fa3fedcb471dd2ec0a0ca`
 - object size: 9,264,828 bytes
-- selection: the same eight frozen 5x5 windows and recorded row/column identities
 - fields: `retrieval_local_zenith_angle`, `quantitative_local_zenith_angle`,
   `retrieval_solar_zenith_angle`, and `quantitative_solar_zenith_angle`
 
-The hard cap is **2,097,152 new range-response payload bytes** across metadata and
-angle data, less than 23% of this object. This replaces the sidecar task's
-initial generic 64 MiB ceiling. No full-object GET or reconstruction is
-permitted. Every response must be an exact HTTP 206 range with matching object
-size, ETag, and Content-Range; each payload hash and byte count is retained.
-The reader must stop before requesting any range that would exceed the cap.
+The hard cap is **2,097,152 range-response payload bytes cumulative across all
+sidecar attempts**. The first attempt used 155,324 bytes, leaving 1,941,828
+bytes before the amended attempt. Repeated metadata reads count again. The
+reader validates its prior ignored runtime receipt before accessing the
+source, then gives the range reader only the remaining allowance. It rejects
+unexpected response headers before reading a range body and pins each GET to
+the accepted ETag. Full-object GETs and object reconstruction are prohibited.
 
-## Two-phase procedure
+## Procedure
 
-1. Verify the local accepted receipt's SHA-256 and use only its frozen object
-   identity and pixel windows.
-2. Before angle data reads, open the source using bounded range access; verify
-   HEAD size and ETag; inspect only HDF5 metadata for the four named variables.
-3. Determine the deduplicated, 65,536-byte-aligned response-block plan for the
-   selected 5x5 chunks. Count metadata requests already made and require the
-   projected total to stay within the remaining cap. If the plan cannot be
-   bounded, stop with no-go.
-4. Fetch only the selected chunks, pin each request with `If-Match`, verify exact
-   response identity and hash, and preserve field fill/missing values.
-5. Compare the four angle fields with the receipt's raw DSR/DQF pixels and
-   current GOES-R PUG v3.0 geometry limits. Report only source-quality evidence.
+1. Verify the accepted receipt using the collector's canonical JSON digest and
+   confirm the frozen object identity and station set locally.
+2. Validate the existing sidecar byte ledger and derive the remaining
+   cumulative allowance before opening the source.
+3. Issue a HEAD and metadata-first range reads; require the exact accepted size,
+   ETag, and byte-range support.
+4. Inspect the four named HDF5 variables' shape, dtype, storage, fill value, and
+   attributes. Require all four to be scalars (`shape == ()`) before planning
+   any value read. If any are not scalar or their storage cannot be bounded,
+   stop without reading angle-array payloads.
+5. Deduplicate the aligned range blocks needed for the scalar values. Include
+   all prior attempt bytes and all metadata ranges in the cap calculation. Read
+   only those scalar values if the complete plan stays within the remaining
+   budget.
+6. Preserve per-range hashes, byte counts, ETag, Content-Range, and every
+   attempt in the ignored runtime ledger. Commit only compact metadata and
+   interpretation, never raw pixel arrays.
 
-The station-center schedule uses a derived solar-elevation threshold; the
-sidecar will check actual pixel coordinate values without claiming the center
-calculation represents every pixel. DQF and raw DSR remain separate evidence: a
-DQF value alone never makes a fill-valued flux usable.
+## Interpretation limits
 
-## Stop conditions and prohibited inputs
+Scalar quality-angle coordinates describe quality thresholds or bounds; they
+are not per-pixel local/solar geometry. Their values cannot validate each
+station window or establish daylight usability. DQF and raw DSR remain separate
+evidence: DQF=0 alone does not make fill-valued flux usable. This one nighttime
+object cannot establish daylight coverage, forecast skill, or trading value.
 
-Stop before a data payload request if any coordinate field is absent, the source
-identity changed, the planned transfer exceeds the 2 MiB bound, or the reader
-would need a non-range/full-object request. Do not access labels, forecasts,
-Kalshi prices, candidate scores, or trading decisions. Do not edit or interrupt
-the task-34 collector or its source. Keep raw pixel arrays out of Git; commit
-only the method, compact receipt identities/range hashes, interpretation, and
-report.
+Do not access labels, forecasts, Kalshi prices, candidate scores, or trading
+decisions. Do not edit or interrupt the task-34 collector.

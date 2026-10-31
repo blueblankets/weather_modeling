@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture selected GOES-18 DSR angle fields under a strict range-only budget."""
+"""Inspect scalar GOES-18 DSR quality-angle coordinates under a byte cap."""
 from __future__ import annotations
 
 import argparse
@@ -87,23 +87,6 @@ def load_accepted_receipt(path: Path) -> tuple[dict[str, Any], bytes, str]:
     return receipt, raw, file_digest
 
 
-def coord_index(dataset: h5py.Dataset, row: int, col: int) -> tuple[int, ...]:
-    shape = tuple(int(v) for v in dataset.shape)
-    if shape == (5424, 5424):
-        return row, col
-    if len(shape) == 3 and shape[0] == 1 and shape[1:] == (5424, 5424):
-        return 0, row, col
-    raise RangeReadError(f"unexpected angle shape for {dataset.name}: {shape}")
-
-
-def windows_slice(dataset: h5py.Dataset, row: int, col: int) -> tuple[slice, ...]:
-    if dataset.ndim == 2:
-        return slice(row - 2, row + 3), slice(col - 2, col + 3)
-    if dataset.ndim == 3 and dataset.shape[0] == 1:
-        return slice(0, 1), slice(row - 2, row + 3), slice(col - 2, col + 3)
-    raise RangeReadError(f"unexpected angle shape for {dataset.name}: {dataset.shape}")
-
-
 def blocks_for_extent(offset: int, size: int, object_size: int) -> set[int]:
     if offset < 0 or size <= 0 or offset + size > object_size:
         raise RangeReadError(f"invalid chunk extent: offset={offset}, size={size}")
@@ -112,38 +95,60 @@ def blocks_for_extent(offset: int, size: int, object_size: int) -> set[int]:
     return set(range(first, last + 1, BLOCK_SIZE))
 
 
-def selected_chunk_plan(dataset: h5py.Dataset, windows: dict[str, Any]) -> tuple[set[int], list[dict[str, Any]]]:
-    if not dataset.chunks:
-        raise RangeReadError(f"preflight supports only chunked fields; got {dataset.name}")
-    block_starts: set[int] = set()
-    chunks: dict[tuple[int, ...], dict[str, Any]] = {}
-    for station, window in windows.items():
-        row0, col0 = int(window["row"]), int(window["column"])
-        for row in range(row0 - 2, row0 + 3):
-            for col in range(col0 - 2, col0 + 3):
-                coord = coord_index(dataset, row, col)
-                info = dataset.id.get_chunk_info_by_coord(coord)
-                key = tuple(int(v) for v in info.chunk_offset) if info.chunk_offset else coord
-                if key in chunks:
-                    chunks[key]["stations"].add(station)
-                    continue
-                offset = info.byte_offset
-                size = int(info.size)
-                chunk = {
-                    "chunk_offset": list(key),
-                    "byte_offset": int(offset) if offset is not None else None,
-                    "size_bytes": size,
-                    "stations": {station},
-                    "allocated": offset is not None and size > 0,
-                }
-                chunks[key] = chunk
-                if chunk["allocated"]:
-                    block_starts.update(blocks_for_extent(int(offset), size, OBJECT_SIZE))
-    out = []
-    for chunk in chunks.values():
-        chunk["stations"] = sorted(chunk["stations"])
-        out.append(chunk)
-    return block_starts, out
+def scalar_storage_extent(dataset: h5py.Dataset) -> tuple[int, int]:
+    if dataset.shape != ():
+        raise RangeReadError(f"expected scalar coordinate {dataset.name}; got shape {dataset.shape}")
+    if dataset.dtype.kind not in "fiub" or dataset.dtype.itemsize < 1:
+        raise RangeReadError(f"unsupported scalar dtype for {dataset.name}: {dataset.dtype}")
+    if dataset.chunks:
+        info = dataset.id.get_chunk_info_by_coord(())
+        offset, size = info.byte_offset, int(info.size)
+    else:
+        offset, size = dataset.id.get_offset(), int(dataset.dtype.itemsize)
+    if offset is None or size <= 0:
+        raise RangeReadError(f"could not bound scalar storage for {dataset.name}")
+    return int(offset), size
+
+
+def load_prior_ledger(path: Path) -> tuple[int, list[dict[str, Any]], list[dict[str, Any]]]:
+    if not path.exists():
+        return 0, [], []
+    prior = json.loads(path.read_text(encoding="utf-8"))
+    expected = {
+        "experiment_id": EXPERIMENT_ID,
+        "accepted_receipt_sha256": RECEIPT_SHA256,
+        "object_key": OBJECT_KEY,
+        "object_size_bytes": OBJECT_SIZE,
+        "object_etag": OBJECT_ETAG,
+        "hard_cap_bytes": MAX_NEW_RANGE_BYTES,
+    }
+    for key, value in expected.items():
+        if prior.get(key) != value:
+            raise RangeReadError(f"prior sidecar ledger identity mismatch at {key}")
+    receipts = list(prior.get("range_receipts", []))
+    payload_bytes = sum(
+        int(item.get("bytes_received", 0))
+        for item in receipts
+    )
+    recorded = int(prior.get("cumulative_range_payload_bytes", prior.get("range_payload_bytes", 0)))
+    if payload_bytes != recorded:
+        raise RangeReadError(
+            f"prior sidecar ledger byte mismatch: receipts={payload_bytes}, recorded={recorded}"
+        )
+    if recorded > MAX_NEW_RANGE_BYTES:
+        raise RangeReadError("prior sidecar ledger already exceeds the cumulative cap")
+    attempts = list(prior.get("attempts", []))
+    if not attempts and receipts:
+        attempts = [{
+            "started_at_utc": prior.get("started_at_utc"),
+            "finished_at_utc": prior.get("finished_at_utc"),
+            "status": prior.get("status"),
+            "error": prior.get("error"),
+            "range_payload_bytes": recorded,
+            "range_request_count": len(receipts),
+            "range_receipts": receipts,
+        }]
+    return recorded, attempts, receipts
 
 
 def make_pinned_opener(phase: dict[str, Any]):
@@ -153,13 +158,25 @@ def make_pinned_opener(phase: dict[str, Any]):
         range_value = request.get_header("Range") or request.get_header("range")
         if not range_value or not range_value.startswith("bytes="):
             raise RangeReadError("blocked request without a byte range")
-        start = int(range_value[6:].split("-", 1)[0])
+        range_start, range_end = range_value[6:].split("-", 1)
+        start, end = int(range_start), int(range_end)
         if phase["name"] == "payload" and start not in phase["allowed_blocks"]:
             raise RangeReadError(f"blocked unplanned range before request: {range_value}")
         headers = dict(request.header_items())
         pinned = urllib.request.Request(request.full_url, headers=headers, method="GET")
         pinned.add_header("If-Match", f'"{OBJECT_ETAG}"')
-        return urllib.request.urlopen(pinned, timeout=timeout)
+        response = urllib.request.urlopen(pinned, timeout=timeout)
+        expected_range = f"bytes {start}-{end}/{OBJECT_SIZE}"
+        expected_length = end - start + 1
+        if (
+            int(response.status) != 206
+            or response.headers.get("Content-Range") != expected_range
+            or response.headers.get("ETag") != f'"{OBJECT_ETAG}"'
+            or int(response.headers.get("Content-Length", "-1")) != expected_length
+        ):
+            response.close()
+            raise RangeReadError("rejected range response headers before reading its body")
+        return response
     return opener
 
 
@@ -172,7 +189,8 @@ def write_result(path: Path, result: dict[str, Any]) -> None:
 
 def run(receipt_path: Path, output_path: Path) -> int:
     receipt, _, receipt_file_sha256 = load_accepted_receipt(receipt_path)
-    windows = receipt["station_windows"]
+    prior_bytes, prior_attempts, prior_receipts = load_prior_ledger(output_path)
+    remaining_cap = MAX_NEW_RANGE_BYTES - prior_bytes
     phase: dict[str, Any] = {"name": "metadata", "allowed_blocks": set()}
     remote: HTTPRangeFile | None = None
     result: dict[str, Any] = {
@@ -186,11 +204,12 @@ def run(receipt_path: Path, output_path: Path) -> int:
         "object_size_bytes": OBJECT_SIZE,
         "object_etag": OBJECT_ETAG,
         "hard_cap_bytes": MAX_NEW_RANGE_BYTES,
-        "station_windows": {},
         "field_metadata": {},
-        "chunk_plan": {},
-        "raw_angle_windows": {},
-        "range_receipts": [],
+        "scalar_values": {},
+        "attempts": list(prior_attempts),
+        "range_receipts": list(prior_receipts),
+        "prior_range_payload_bytes": prior_bytes,
+        "remaining_cap_before_attempt_bytes": remaining_cap,
         "prohibited_inputs_used": [],
     }
     try:
@@ -198,7 +217,7 @@ def run(receipt_path: Path, output_path: Path) -> int:
         remote = HTTPRangeFile(
             url,
             block_size=BLOCK_SIZE,
-            byte_cap=MAX_NEW_RANGE_BYTES,
+            byte_cap=remaining_cap,
             urlopen_fn=make_pinned_opener(phase),
             timeout=60,
         )
@@ -212,22 +231,25 @@ def run(receipt_path: Path, output_path: Path) -> int:
             if absent:
                 raise RangeReadError(f"angle fields missing: {absent}")
             datasets = {name: source[name] for name in FIELDS}
+            extents: dict[str, tuple[int, int]] = {}
             for name, dataset in datasets.items():
-                coord_index(dataset, int(windows["KATL"]["row"]), int(windows["KATL"]["column"]))
+                if dataset.shape != ():
+                    raise RangeReadError(f"expected scalar coordinate for {name}; got {dataset.shape}")
+                offset, size = scalar_storage_extent(dataset)
+                extents[name] = (offset, size)
                 result["field_metadata"][name] = {
                     "shape": list(dataset.shape),
                     "dtype": str(dataset.dtype),
                     "chunks": list(dataset.chunks) if dataset.chunks else None,
                     "compression": dataset.compression,
                     "storage_size_bytes": int(dataset.id.get_storage_size()),
+                    "scalar_storage_extent": {"byte_offset": offset, "size_bytes": size},
                     "fill_value": safe(dataset.fillvalue),
                     "attributes": {str(k): safe(v) for k, v in dataset.attrs.items()},
                 }
             planned_blocks: set[int] = set()
-            for name, dataset in datasets.items():
-                starts, chunks = selected_chunk_plan(dataset, windows)
-                planned_blocks.update(starts)
-                result["chunk_plan"][name] = chunks
+            for offset, size in extents.values():
+                planned_blocks.update(blocks_for_extent(offset, size, OBJECT_SIZE))
             preflight_count = len(remote.range_receipts)
             preflight_blocks = {
                 int(item["range"].removeprefix("bytes=").split("-", 1)[0])
@@ -236,61 +258,66 @@ def run(receipt_path: Path, output_path: Path) -> int:
             }
             new_blocks = planned_blocks - preflight_blocks
             data_bytes = sum(min(BLOCK_SIZE, OBJECT_SIZE - start) for start in new_blocks)
-            projected = remote.bytes_transferred + data_bytes
+            projected_attempt = remote.bytes_transferred + data_bytes
+            projected_cumulative = prior_bytes + projected_attempt
             result["preflight"] = {
                 "metadata_request_count": preflight_count,
                 "metadata_payload_bytes": remote.bytes_transferred,
-                "planned_data_block_starts": sorted(new_blocks),
-                "planned_data_payload_bytes": data_bytes,
-                "projected_total_payload_bytes": projected,
+                "planned_scalar_block_starts": sorted(new_blocks),
+                "planned_scalar_payload_bytes": data_bytes,
+                "projected_attempt_payload_bytes": projected_attempt,
+                "projected_cumulative_payload_bytes": projected_cumulative,
+                "prior_attempt_payload_bytes": prior_bytes,
+                "remaining_cap_before_attempt_bytes": remaining_cap,
                 "hard_cap_bytes": MAX_NEW_RANGE_BYTES,
             }
-            if projected > MAX_NEW_RANGE_BYTES:
-                raise RangeReadError(f"precomputed ranges exceed cap: {projected}")
+            if projected_cumulative > MAX_NEW_RANGE_BYTES:
+                raise RangeReadError(f"cumulative precomputed ranges exceed cap: {projected_cumulative}")
             phase["name"] = "payload"
             phase["allowed_blocks"] = planned_blocks | preflight_blocks
-            raw_windows: dict[str, Any] = {}
-            for station, window in windows.items():
-                row, col = int(window["row"]), int(window["column"])
-                raw_windows[station] = {
-                    "row": row,
-                    "column": col,
-                    "raw_dsr_5x5": window["raw_dsr_5x5"],
-                    "raw_dqf_5x5": window["raw_dqf_5x5"],
-                    "angles": {},
-                }
-                for name, dataset in datasets.items():
-                    values = np.asarray(dataset[windows_slice(dataset, row, col)])
-                    if values.ndim == 3:
-                        values = values[0]
-                    if values.shape != (5, 5):
-                        raise RangeReadError(f"{name} returned {values.shape} at {station}")
-                    raw_windows[station]["angles"][name] = {
-                        "raw_5x5": safe(values),
-                        "fill_value": safe(dataset.fillvalue),
-                    }
-            result["raw_angle_windows"] = raw_windows
-            result["status"] = "accepted_metadata_and_angle_windows"
+            for name, dataset in datasets.items():
+                result["scalar_values"][name] = safe(dataset[()])
+            result["status"] = "accepted_scalar_coordinate_metadata"
         result["finished_at_utc"] = utc_now()
     except Exception as exc:
         result["error"] = f"{type(exc).__name__}: {exc}"
         result["finished_at_utc"] = utc_now()
     finally:
         if remote is not None:
-            result["range_receipts"] = list(remote.range_receipts)
-            result["range_payload_bytes"] = remote.bytes_transferred
-            result["range_request_count"] = len(remote.range_receipts)
+            current_receipts = list(remote.range_receipts)
+            current_bytes = remote.bytes_transferred
             remote.close()
+        else:
+            current_receipts = []
+            current_bytes = 0
+        finished = result.get("finished_at_utc", utc_now())
+        result["attempt_range_receipts"] = current_receipts
+        result["attempt_range_payload_bytes"] = current_bytes
+        result["attempt_range_request_count"] = len(current_receipts)
+        result["range_receipts"] = prior_receipts + current_receipts
+        result["cumulative_range_payload_bytes"] = prior_bytes + current_bytes
+        result["range_payload_bytes"] = prior_bytes + current_bytes
+        result["range_request_count"] = len(result["range_receipts"])
+        result["attempts"] = prior_attempts + [{
+            "started_at_utc": result.get("started_at_utc"),
+            "finished_at_utc": finished,
+            "status": result.get("status"),
+            "error": result.get("error"),
+            "range_payload_bytes": current_bytes,
+            "range_request_count": len(current_receipts),
+            "range_receipts": current_receipts,
+        }]
         write_result(output_path, result)
     print(json.dumps({
         "status": result["status"],
         "error": result.get("error"),
-        "range_payload_bytes": result.get("range_payload_bytes"),
+        "attempt_range_payload_bytes": result.get("attempt_range_payload_bytes"),
+        "cumulative_range_payload_bytes": result.get("cumulative_range_payload_bytes"),
         "range_request_count": result.get("range_request_count"),
         "preflight": result.get("preflight"),
         "output": str(output_path),
     }, indent=2))
-    return 0 if result["status"] == "accepted_metadata_and_angle_windows" else 2
+    return 0 if result["status"] == "accepted_scalar_coordinate_metadata" else 2
 
 
 def main() -> int:

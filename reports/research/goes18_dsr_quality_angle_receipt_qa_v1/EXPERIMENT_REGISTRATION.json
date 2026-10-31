@@ -3,17 +3,23 @@
   "experiment_id": "goes18_dsr_quality_angle_receipt_qa_v1",
   "board_task_id": 35,
   "owner": "Researcher 2",
-  "status": "registered_pre_read",
+  "status": "scope_amended_after_metadata_preflight",
   "branch": "codex/goes18-dsr-quality-angle-sidecar-v1",
   "base_commit": "c877331",
-  "question": "Do the operational per-pixel local/solar zenith coordinate fields clarify the nighttime DQF=0 plus DSR-fill pattern and validate station-center angular eligibility?",
+  "question": "Are the four named DSR quality-angle coordinates scalar thresholds or per-pixel geometry fields, and what scalar values/metadata does the accepted object record?",
   "scope": {
     "source_object_key": "ABI-L2-DSRF/2026/304/04/OR_ABI-L2-DSRF-M6_G18_s20263040440210_e20263040449518_c20263040455133.nc",
     "source_object_size_bytes": 9264828,
     "source_etag": "b937a7e4432fa3fedcb471dd2ec0a0ca",
     "source_accepted_receipt_sha256": "f2939e5e4fe93be49eb719073edec2d71d08ddd258ecc3799b8fd058fdb894bf",
     "source_collector": "board task #34; no changes to its running collector or source code",
-    "station_windows": "same eight frozen 5x5 windows, coordinates from the accepted receipt",
+    "initial_preflight": {
+      "first_coordinate_shape": [],
+      "per_pixel_angle_payload_read": false,
+      "range_payload_bytes_already_used": 155324,
+      "remaining_range_payload_bytes": 1941828
+    },
+    "inspection": "metadata and scalar values only for the four named coordinate variables; no station-window or raster angle reads",
     "fields": [
       "retrieval_local_zenith_angle",
       "quantitative_local_zenith_angle",
@@ -21,25 +27,27 @@
       "quantitative_solar_zenith_angle"
     ],
     "maximum_objects": 1,
-    "maximum_new_range_payload_bytes": 2097152,
+    "maximum_cumulative_range_payload_bytes_across_all_attempts": 2097152,
     "maximum_fraction_of_object_bytes": 0.23,
     "range_only": true,
     "full_object_get_or_reconstruction_allowed": false,
     "model_or_market_inputs_allowed": false
   },
   "preflight_gates": [
-    "Read the already accepted receipt locally and verify its SHA-256 before using its ETag, size, station row/column identities, DQF and raw DSR values.",
-    "Issue a metadata-only HEAD/range preflight; require exact object size and ETag match to the accepted receipt. Count every range response body byte against the 2 MiB cap.",
-    "Inspect only HDF5 metadata for the four named fields and compute the deduplicated, aligned byte-range plan for their selected 5x5 windows. Do not read angle array payloads during this phase.",
-    "Proceed to angle payload ranges only if all four field extents can be retrieved within the remaining 2 MiB and without a full-object GET or object reconstruction; otherwise stop and report no-go.",
+    "Read the already accepted receipt locally and verify its canonical JSON SHA-256 and frozen object identity.",
+    "Issue a metadata-only HEAD/range preflight; require exact object size and ETag match to the accepted receipt. Count every range response body byte against the 2 MiB cumulative cap.",
+    "Validate the existing sidecar receipt ledger locally and subtract all previously received range payload bytes from the hard cap before opening the source.",
+    "Inspect only HDF5 metadata for the four named variables. Require every variable to be scalar before planning or reading any values; if any variable is non-scalar, stop without reading angle arrays.",
+    "Compute deduplicated aligned extents for the four scalar values and ensure the projected cumulative payload across every attempt remains within 2 MiB; otherwise stop and report no-go.",
+    "Read only the four bounded scalar values and metadata. Reject non-206, mismatched Content-Range/ETag, or unexpected Content-Length response headers before reading a range body.",
     "Pin every range GET to the accepted ETag, require HTTP 206 and exact Content-Range, and hash each returned range.",
-    "Preserve raw angle values and fill states; compare to the accepted receipt DQF/DSR windows and PUG v3.0 constraints, but make no forecast, price, score, or edge claims."
+    "Preserve the four scalar values and field metadata; compare their interpretation with PUG v3.0 coordinate definitions, but make no station-window, forecast, price, score, or edge claims."
   ],
   "decision_rules": {
     "production_geometry": "PUG permits production through local zenith 90 degrees and solar zenith 90 degrees.",
     "good_quality_geometry": "PUG v3.0 performance conditions include local zenith <=70 degrees during daytime, solar elevation >25 degrees, and solar zenith <=70 degrees.",
-    "usable_flux": "DQF=0, raw DSR nonfill, decoded flux finite, and relevant per-pixel geometry consistent with the product specification.",
-    "scope_limit": "One nighttime scan can test metadata/angle interpretation, not daylight coverage, model skill, or trading value."
+    "angle_coordinate_interpretation": "Scalar quality-angle coordinates are thresholds/metadata, not per-pixel geometric values; no station-window geometry claim is allowed.",
+    "scope_limit": "One nighttime scan can test coordinate-variable interpretation, not daylight coverage, model skill, or trading value."
   },
   "prohibited_inputs": [
     "weather labels",

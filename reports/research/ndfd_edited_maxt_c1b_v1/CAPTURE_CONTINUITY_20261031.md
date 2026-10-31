@@ -348,3 +348,14 @@ has SHA-256
 Because poll 282 added no object, the full parser reparse remains valid for
 the unchanged 99-object set. The original PID 5548 was confirmed alive at
 04:58Z; the existing collector and lock remain untouched.
+
+## Latest adjacent-issue content comparison
+
+I compared the two latest locally received issues, `YGUZ98_KWBN_202610310407`
+(receipt `04:12:17.282Z`) and `YGUZ98_KWBN_202610310446` (receipt
+`04:52:23.577Z`), using exact station, band, interval-start, and interval-end
+identities from `interval_alignment_asof_20261031T0455Z.jsonl`. All 24
+station-band intervals matched, and **0/24 values changed**. The newer object
+extends the source horizon but does not revise values for these exact matching
+intervals. This is a one-transition source-content finding only; it does not
+measure forecast skill, settlement accuracy, or Kalshi value.

@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `goes18_dsr_window_read_feasibility_v1/` | one GOES-18 DSR full-disk object; eight fixed airport 5x5 windows | HTTP range reads exactly match full parse at 5.36% of full-object bytes; source-feasibility only, prospective capture and forecast value untested | branch `codex/goes18-dsr-window-read-feasibility-v1` |
 
 ## Index update rule
 

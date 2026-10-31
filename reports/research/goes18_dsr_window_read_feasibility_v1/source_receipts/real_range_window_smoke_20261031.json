@@ -1,0 +1,1196 @@
+{
+  "acceptance": {
+    "exact_station_grid_gate": true,
+    "range_byte_fraction_gate": true,
+    "range_byte_threshold": 9175747,
+    "range_status_gate": true,
+    "raw_dsr_dqf_parity_gate": true
+  },
+  "created_utc": "2026-10-31T03:41:46.989493Z",
+  "disclaimer": "One historical archive object tests byte-range correctness and transfer volume only. It does not prove historical first-public availability, forecast skill, or market value.",
+  "experiment_id": "goes18_dsr_window_read_feasibility_v1",
+  "full_reference_get": {
+    "bytes_received": 36702988,
+    "content_length_header": 36702988,
+    "elapsed_seconds": 1.51074,
+    "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+    "request_end_utc": "2026-10-31T03:41:56.293155Z",
+    "request_start_utc": "2026-10-31T03:41:54.782460Z",
+    "sha256": "a02fd0bc4c0c9ee26b600d94a10516888efaaf236fed944e0903db92108227a3",
+    "status": 200
+  },
+  "hdf5_metadata": {
+    "coordinate_metadata": {
+      "projection": {
+        "grid_mapping_name": "geostationary",
+        "inverse_flattening": 298.2572221,
+        "latitude_of_projection_origin": 0.0,
+        "long_name": "GOES-R ABI fixed grid projection",
+        "longitude_of_projection_origin": -137.0,
+        "perspective_point_height": 35786023.0,
+        "semi_major_axis": 6378137.0,
+        "semi_minor_axis": 6356752.31414,
+        "sweep_angle_axis": "x"
+      },
+      "x_add_offset": -0.15184399485588074,
+      "x_dtype": "int16",
+      "x_scale_factor": 5.6000000768108293e-05,
+      "x_shape": [
+        5424
+      ],
+      "x_units": "rad",
+      "y_add_offset": 0.15184399485588074,
+      "y_dtype": "int16",
+      "y_scale_factor": -5.6000000768108293e-05,
+      "y_shape": [
+        5424
+      ],
+      "y_units": "rad"
+    },
+    "dqf_chunks": [
+      48,
+      5424
+    ],
+    "dqf_compression": "gzip",
+    "dqf_compression_opts": 5,
+    "dqf_dtype": "uint8",
+    "dqf_fill_value": 255,
+    "dqf_shape": [
+      5424,
+      5424
+    ],
+    "dsr_add_offset": 0.0,
+    "dsr_chunks": [
+      24,
+      5424
+    ],
+    "dsr_compression": "gzip",
+    "dsr_compression_opts": 5,
+    "dsr_dtype": "uint16",
+    "dsr_fill_value": 65535,
+    "dsr_scale_factor": 0.022890279069542885,
+    "dsr_shape": [
+      5424,
+      5424
+    ]
+  },
+  "predeclaration_sha256": "79e50bf64fe3af38b2d79cf7b4025ee4033e410260349621b6c9485468c8fa4d",
+  "producer": {
+    "h5py_version": "3.16.0",
+    "netcdf4_version": "1.7.3",
+    "numpy_version": "2.3.4",
+    "python_version": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "script_path": "scripts\\research\\audit_goes18_dsr_window_ranges_v1.py",
+    "script_sha256": "5366f137d9b5dadc9ba02596f04cb5499b0e2cd92fc5a6e617f0255dc2b13c3d"
+  },
+  "range_read": {
+    "all_requests_http_206_exact_range_stable_etag": true,
+    "block_size_bytes": 65536,
+    "byte_cap": 9175747,
+    "head_receipt": {
+      "accept_ranges": "bytes",
+      "content_length": 36702988,
+      "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+      "request_end_utc": "2026-10-31T03:41:47.264388Z",
+      "request_start_utc": "2026-10-31T03:41:46.990275Z",
+      "status": 200
+    },
+    "range_bytes": 1966080,
+    "range_fraction": 0.053567300842100374,
+    "range_requests": [
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 0-65535/36702988",
+        "elapsed_seconds": 0.335951,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=0-65535",
+        "request_end_utc": "2026-10-31T03:41:47.606282Z",
+        "request_start_utc": "2026-10-31T03:41:47.270271Z",
+        "sha256": "9597a4c032d0b0f20913fa2d6f6cd4c916a4a3dc5f93087ce9527fd02ae6ada2",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 65536-131071/36702988",
+        "elapsed_seconds": 0.217261,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=65536-131071",
+        "request_end_utc": "2026-10-31T03:41:47.835179Z",
+        "request_start_utc": "2026-10-31T03:41:47.617835Z",
+        "sha256": "d0922b263bcf5a95caa77b7aa96b859cabc6fb8e85c4d4dcf40f0053468b958d",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 7798784-7864319/36702988",
+        "elapsed_seconds": 0.233334,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=7798784-7864319",
+        "request_end_utc": "2026-10-31T03:41:48.154143Z",
+        "request_start_utc": "2026-10-31T03:41:47.920722Z",
+        "sha256": "3aab3ff6439ac2bfb978c7cb6c0344d052db157feab6b9089c12d839a179c86c",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4390912-4456447/36702988",
+        "elapsed_seconds": 0.226192,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4390912-4456447",
+        "request_end_utc": "2026-10-31T03:41:48.380502Z",
+        "request_start_utc": "2026-10-31T03:41:48.154292Z",
+        "sha256": "4554e79dcffb9f8452f0a44a333e1ad0bac364378f53124dc3755634aaa24b3d",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4456448-4521983/36702988",
+        "elapsed_seconds": 0.2124,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4456448-4521983",
+        "request_end_utc": "2026-10-31T03:41:48.593142Z",
+        "request_start_utc": "2026-10-31T03:41:48.380674Z",
+        "sha256": "38fd2b17a1d27835a1d803569fda5b8e0db1e3a2b20b79373937d4d29c24294c",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4521984-4587519/36702988",
+        "elapsed_seconds": 0.220165,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4521984-4587519",
+        "request_end_utc": "2026-10-31T03:41:48.813507Z",
+        "request_start_utc": "2026-10-31T03:41:48.593287Z",
+        "sha256": "a4106edef751dce00506acd575c6fef1788c0c6bd63b37aa60a89e9f498931ba",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4587520-4653055/36702988",
+        "elapsed_seconds": 0.22609,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4587520-4653055",
+        "request_end_utc": "2026-10-31T03:41:49.057961Z",
+        "request_start_utc": "2026-10-31T03:41:48.831820Z",
+        "sha256": "e6dbac0e5bdd9b81e68cc48c45152989fc8951a790a94a8051aab44882f9707e",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4653056-4718591/36702988",
+        "elapsed_seconds": 0.232918,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4653056-4718591",
+        "request_end_utc": "2026-10-31T03:41:49.291033Z",
+        "request_start_utc": "2026-10-31T03:41:49.058072Z",
+        "sha256": "738bb4ec16a27691a13175017e47d8f3e421c99f904d5fc14143777063ec89e6",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4718592-4784127/36702988",
+        "elapsed_seconds": 0.330391,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4718592-4784127",
+        "request_end_utc": "2026-10-31T03:41:49.621557Z",
+        "request_start_utc": "2026-10-31T03:41:49.291118Z",
+        "sha256": "e37aab850514d139edd59af85a8c46732fbce4b661d2e261e464f29a7caca77a",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 36634624-36700159/36702988",
+        "elapsed_seconds": 0.32935,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=36634624-36700159",
+        "request_end_utc": "2026-10-31T03:41:49.952608Z",
+        "request_start_utc": "2026-10-31T03:41:49.623227Z",
+        "sha256": "6c3016b11e73c6a9755045794ea4458211fa26395a213b11be604991fd82d363",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 36569088-36634623/36702988",
+        "elapsed_seconds": 0.253907,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=36569088-36634623",
+        "request_end_utc": "2026-10-31T03:41:50.206669Z",
+        "request_start_utc": "2026-10-31T03:41:49.952734Z",
+        "sha256": "07e90703ac6743ffe263b163173146e184db6f161fcb0f08f2049e0074574c46",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 5177344-5242879/36702988",
+        "elapsed_seconds": 0.228544,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=5177344-5242879",
+        "request_end_utc": "2026-10-31T03:41:50.437687Z",
+        "request_start_utc": "2026-10-31T03:41:50.209063Z",
+        "sha256": "2b53a2b4aff7e90847110fceb8728ed13d870e73055ad40d2e0fd612301083c9",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 5242880-5308415/36702988",
+        "elapsed_seconds": 0.332712,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=5242880-5308415",
+        "request_end_utc": "2026-10-31T03:41:50.770514Z",
+        "request_start_utc": "2026-10-31T03:41:50.437760Z",
+        "sha256": "ea8b4662c6421bd92a6400178d163343182154b3ff72819fe095c54660dae861",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 5308416-5373951/36702988",
+        "elapsed_seconds": 0.256002,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=5308416-5373951",
+        "request_end_utc": "2026-10-31T03:41:51.026615Z",
+        "request_start_utc": "2026-10-31T03:41:50.770584Z",
+        "sha256": "e1377b537fa6dec0b487e1b677a70a44bec5745484322a056d897a899de43093",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 5373952-5439487/36702988",
+        "elapsed_seconds": 0.245382,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=5373952-5439487",
+        "request_end_utc": "2026-10-31T03:41:51.272121Z",
+        "request_start_utc": "2026-10-31T03:41:51.026702Z",
+        "sha256": "34dd343016cdcc74c72d03ba52f1469c15f0bb76f5d51589d76ba6c18e8962a1",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 2818048-2883583/36702988",
+        "elapsed_seconds": 0.228627,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=2818048-2883583",
+        "request_end_utc": "2026-10-31T03:41:51.504635Z",
+        "request_start_utc": "2026-10-31T03:41:51.275930Z",
+        "sha256": "5af1130733689dfedd54b316a347c74174e1bb0508b4247c5dfaaa3a9451c9a9",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 2883584-2949119/36702988",
+        "elapsed_seconds": 0.248872,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=2883584-2949119",
+        "request_end_utc": "2026-10-31T03:41:51.753612Z",
+        "request_start_utc": "2026-10-31T03:41:51.504719Z",
+        "sha256": "d0be8aaa805dce73897fbeac5f6190d4ade57a67ac5adfb2aa358e3aacf3bc0b",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 2949120-3014655/36702988",
+        "elapsed_seconds": 0.201455,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=2949120-3014655",
+        "request_end_utc": "2026-10-31T03:41:51.955281Z",
+        "request_start_utc": "2026-10-31T03:41:51.753758Z",
+        "sha256": "be408a10cbccef574b31c314da40d3c59a1f1a2e6c59f05a6fc190e31e7eb1f4",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 2686976-2752511/36702988",
+        "elapsed_seconds": 0.262294,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=2686976-2752511",
+        "request_end_utc": "2026-10-31T03:41:52.221699Z",
+        "request_start_utc": "2026-10-31T03:41:51.959292Z",
+        "sha256": "d12e9081443a67835bf9ec9aee4ba4314e13d99595591da2766f198d07c8924a",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 2752512-2818047/36702988",
+        "elapsed_seconds": 0.223134,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=2752512-2818047",
+        "request_end_utc": "2026-10-31T03:41:52.445100Z",
+        "request_start_utc": "2026-10-31T03:41:52.221878Z",
+        "sha256": "d4320681df9d999609fb47e60b1048848a98205e1be0bb655bf285af5a5bb162",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 3932160-3997695/36702988",
+        "elapsed_seconds": 0.221437,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=3932160-3997695",
+        "request_end_utc": "2026-10-31T03:41:52.673142Z",
+        "request_start_utc": "2026-10-31T03:41:52.451569Z",
+        "sha256": "c94c06a43e0c66f2c9f56c05d32416467edb6159115da6bdd1027695a5d4aff3",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 3997696-4063231/36702988",
+        "elapsed_seconds": 0.242017,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=3997696-4063231",
+        "request_end_utc": "2026-10-31T03:41:52.915383Z",
+        "request_start_utc": "2026-10-31T03:41:52.673287Z",
+        "sha256": "f4bd601cede2de3190c6dfa6fa8e54db0e60a87f31dba8c3d8da2daa8654c52c",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4063232-4128767/36702988",
+        "elapsed_seconds": 0.229614,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4063232-4128767",
+        "request_end_utc": "2026-10-31T03:41:53.145216Z",
+        "request_start_utc": "2026-10-31T03:41:52.915528Z",
+        "sha256": "9f2d85d5077bb31c42e7a4a80a46f08c5abcba83d774b2185b2c07440c4a8ccd",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 5439488-5505023/36702988",
+        "elapsed_seconds": 0.256614,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=5439488-5505023",
+        "request_end_utc": "2026-10-31T03:41:53.407789Z",
+        "request_start_utc": "2026-10-31T03:41:53.151099Z",
+        "sha256": "6fb9311c1b0adb1b605d87745f4bfaf9c1052c03e7df2e246487723932512d0c",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 5505024-5570559/36702988",
+        "elapsed_seconds": 0.241203,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=5505024-5570559",
+        "request_end_utc": "2026-10-31T03:41:53.649094Z",
+        "request_start_utc": "2026-10-31T03:41:53.407874Z",
+        "sha256": "6f8daf1fa554adea4216da833345a196f5341f39ea9a5f2a0493919d42611652",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4128768-4194303/36702988",
+        "elapsed_seconds": 0.212042,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4128768-4194303",
+        "request_end_utc": "2026-10-31T03:41:53.865080Z",
+        "request_start_utc": "2026-10-31T03:41:53.652970Z",
+        "sha256": "116499d8d1f4d15e1847528ea4328725c309b85ed90ef787642061fc05feabef",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 4194304-4259839/36702988",
+        "elapsed_seconds": 0.218378,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=4194304-4259839",
+        "request_end_utc": "2026-10-31T03:41:54.083692Z",
+        "request_start_utc": "2026-10-31T03:41:53.865224Z",
+        "sha256": "5b894c0f1cbdb7eb7ff2a4d8234c00d41443cdf3d9ced94851e195b627479161",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 1245184-1310719/36702988",
+        "elapsed_seconds": 0.232931,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=1245184-1310719",
+        "request_end_utc": "2026-10-31T03:41:54.320453Z",
+        "request_start_utc": "2026-10-31T03:41:54.087452Z",
+        "sha256": "78095a500cfc927d4a285a89c553dd353dfb6f3473344a10951085f9af77d716",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 1310720-1376255/36702988",
+        "elapsed_seconds": 0.22911,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=1310720-1376255",
+        "request_end_utc": "2026-10-31T03:41:54.549710Z",
+        "request_start_utc": "2026-10-31T03:41:54.320551Z",
+        "sha256": "d13e79ce91ae4cb8edcc2098372992bc068cb39263a6b481f1c3bc29e93930af",
+        "status": 206
+      },
+      {
+        "bytes_received": 65536,
+        "content_range": "bytes 1376256-1441791/36702988",
+        "elapsed_seconds": 0.223161,
+        "etag": "\"f689e53901c63f15da25ef878552e0a0\"",
+        "range": "bytes=1376256-1441791",
+        "request_end_utc": "2026-10-31T03:41:54.773182Z",
+        "request_start_utc": "2026-10-31T03:41:54.549896Z",
+        "sha256": "67f423bc462045421be021d7beb54e01639ba21b132fa7857f45b41ba28d0938",
+        "status": 206
+      }
+    ]
+  },
+  "reference_artifact": {
+    "parent_commit": "6e85f64",
+    "parent_receipt_sha256": "134dfea69aac4f904279f8855989b0b2922142da351a7ed94b0349d43a8450b3",
+    "path": "reports\\research\\goes18_dsr_window_read_feasibility_v1\\source_receipts\\task32_full_object_reference.json",
+    "sha256": "8f529efea2f73a05360033f6925d7845dc28a46f6727e61b5a589ec9decbaaf2"
+  },
+  "researcher": "Researcher 2",
+  "schema_version": 1,
+  "source": {
+    "bucket": "noaa-goes18",
+    "expected_etag": "f689e53901c63f15da25ef878552e0a0",
+    "expected_payload_sha256": "a02fd0bc4c0c9ee26b600d94a10516888efaaf236fed944e0903db92108227a3",
+    "expected_size_bytes": 36702988,
+    "key": "ABI-L2-DSRF/2026/303/18/OR_ABI-L2-DSRF-M6_G18_s20263031800211_e20263031809520_c20263031815439.nc",
+    "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-DSRF/2026/303/18/OR_ABI-L2-DSRF-M6_G18_s20263031800211_e20263031809520_c20263031815439.nc"
+  },
+  "station_results": {
+    "KATL": {
+      "column": 4632,
+      "range_raw_dqf_5x5": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          29299,
+          29337,
+          29440,
+          29346,
+          29231
+        ],
+        [
+          29370,
+          29379,
+          29328,
+          29529,
+          29294
+        ],
+        [
+          29830,
+          29449,
+          29637,
+          29390,
+          29524
+        ],
+        [
+          29430,
+          29566,
+          29381,
+          29443,
+          29300
+        ],
+        [
+          29660,
+          29359,
+          29127,
+          29194,
+          29254
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 1104,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 0,
+        "center_dsr": 678.3992007840425,
+        "dqf_counts": {
+          "0": 25
+        },
+        "max_dsr": 682.8170246444643,
+        "median_dsr": 672.4935087841004,
+        "min_dsr": 666.7251584585756,
+        "valid_dqf_zero_pixels": 25
+      },
+      "task32_summary_matches": true
+    },
+    "KAUS": {
+      "column": 4349,
+      "range_raw_dqf_5x5": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          12326,
+          8425,
+          10274,
+          10565,
+          10256
+        ],
+        [
+          11054,
+          8350,
+          7519,
+          9492,
+          10045
+        ],
+        [
+          10676,
+          9417,
+          9189,
+          13045,
+          12822
+        ],
+        [
+          10464,
+          8712,
+          10101,
+          13770,
+          8973
+        ],
+        [
+          9679,
+          9125,
+          7462,
+          13288,
+          9220
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 1213,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 0,
+        "center_dsr": 210.33877437002957,
+        "dqf_counts": {
+          "0": 25
+        },
+        "max_dsr": 315.1991427876055,
+        "median_dsr": 229.93285325355828,
+        "min_dsr": 170.807262416929,
+        "valid_dqf_zero_pixels": 25
+      },
+      "task32_summary_matches": true
+    },
+    "KBOS": {
+      "column": 4607,
+      "range_raw_dqf_5x5": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          21840,
+          18400,
+          21123,
+          18053,
+          18424
+        ],
+        [
+          21801,
+          19305,
+          19348,
+          19235,
+          22697
+        ],
+        [
+          21878,
+          21758,
+          19374,
+          18552,
+          19254
+        ],
+        [
+          22063,
+          21837,
+          21793,
+          17014,
+          18479
+        ],
+        [
+          22047,
+          21986,
+          22001,
+          21896,
+          16643
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 821,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 1,
+        "center_dsr": 443.47626669332385,
+        "dqf_counts": {
+          "1": 25
+        },
+        "max_dsr": 519.5406640414149,
+        "median_dsr": 483.51136478595436,
+        "min_dsr": 380.96291455440223,
+        "valid_dqf_zero_pixels": 0
+      },
+      "task32_summary_matches": true
+    },
+    "KDEN": {
+      "column": 3934,
+      "range_raw_dqf_5x5": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          26642,
+          26404,
+          26125,
+          25537,
+          25552
+        ],
+        [
+          26969,
+          26718,
+          26890,
+          26793,
+          26880
+        ],
+        [
+          26666,
+          26843,
+          26418,
+          26940,
+          26806
+        ],
+        [
+          26540,
+          26726,
+          26778,
+          27023,
+          26843
+        ],
+        [
+          26632,
+          26598,
+          26896,
+          27074,
+          26909
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 809,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 0,
+        "center_dsr": 604.7153924591839,
+        "dqf_counts": {
+          "0": 25
+        },
+        "max_dsr": 619.7314155288041,
+        "median_dsr": 612.9558929242194,
+        "min_dsr": 584.5490565989166,
+        "valid_dqf_zero_pixels": 25
+      },
+      "task32_summary_matches": true
+    },
+    "KLAX": {
+      "column": 3519,
+      "range_raw_dqf_5x5": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          7538,
+          6112,
+          8567,
+          7937,
+          5873
+        ],
+        [
+          9958,
+          8514,
+          9112,
+          10756,
+          11465
+        ],
+        [
+          12667,
+          12143,
+          13286,
+          13688,
+          12533
+        ],
+        [
+          17489,
+          15381,
+          17386,
+          16146,
+          13816
+        ],
+        [
+          16748,
+          19604,
+          17337,
+          17755,
+          15473
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 1014,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 0,
+        "center_dsr": 304.12024771794677,
+        "dqf_counts": {
+          "0": 25
+        },
+        "max_dsr": 448.7410308793187,
+        "median_dsr": 289.9511649738997,
+        "min_dsr": 134.43460897542536,
+        "valid_dqf_zero_pixels": 25
+      },
+      "task32_summary_matches": true
+    },
+    "KMSY": {
+      "column": 4571,
+      "range_raw_dqf_5x5": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          23161,
+          21910,
+          22042,
+          20620,
+          19297
+        ],
+        [
+          22166,
+          21497,
+          21460,
+          20844,
+          18757
+        ],
+        [
+          20682,
+          19843,
+          20494,
+          19862,
+          18763
+        ],
+        [
+          20934,
+          20748,
+          20172,
+          19417,
+          19679
+        ],
+        [
+          22671,
+          21829,
+          20098,
+          20162,
+          20348
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 1240,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 0,
+        "center_dsr": 469.1133792512119,
+        "dqf_counts": {
+          "0": 25
+        },
+        "max_dsr": 530.1617535296828,
+        "median_dsr": 471.9975544139743,
+        "min_dsr": 429.3529645074159,
+        "valid_dqf_zero_pixels": 25
+      },
+      "task32_summary_matches": true
+    },
+    "KPHX": {
+      "column": 3782,
+      "range_raw_dqf_5x5": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          16273,
+          15778,
+          16381,
+          16371,
+          17818
+        ],
+        [
+          18873,
+          17200,
+          18168,
+          18190,
+          17953
+        ],
+        [
+          15424,
+          17665,
+          16505,
+          15706,
+          16929
+        ],
+        [
+          17698,
+          12313,
+          19590,
+          21039,
+          20305
+        ],
+        [
+          21686,
+          18385,
+          17805,
+          18403,
+          14393
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 1045,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 0,
+        "center_dsr": 377.8040560428053,
+        "dqf_counts": {
+          "0": 25
+        },
+        "max_dsr": 496.398591902107,
+        "median_dsr": 405.11215897277,
+        "min_dsr": 281.84800618328154,
+        "valid_dqf_zero_pixels": 25
+      },
+      "task32_summary_matches": true
+    },
+    "KSEA": {
+      "column": 3223,
+      "range_raw_dqf_5x5": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "range_raw_dsr_5x5": [
+        [
+          3206,
+          5599,
+          7182,
+          7525,
+          4099
+        ],
+        [
+          6594,
+          7868,
+          8774,
+          6015,
+          415
+        ],
+        [
+          5950,
+          6630,
+          5565,
+          1182,
+          1549
+        ],
+        [
+          4364,
+          3556,
+          3828,
+          3441,
+          4702
+        ],
+        [
+          3368,
+          2588,
+          3613,
+          3153,
+          4531
+        ]
+      ],
+      "raw_dqf_exact_match": true,
+      "raw_dsr_exact_match": true,
+      "row": 524,
+      "row_column_matches_task32": true,
+      "summary": {
+        "center_dqf": 0,
+        "center_dsr": 127.38440302200615,
+        "dqf_counts": {
+          "0": 25
+        },
+        "max_dsr": 200.83930855616927,
+        "median_dsr": 99.89317785948515,
+        "min_dsr": 9.499465813860297,
+        "valid_dqf_zero_pixels": 25
+      },
+      "task32_summary_matches": true
+    }
+  },
+  "verdict": "PASS"
+}

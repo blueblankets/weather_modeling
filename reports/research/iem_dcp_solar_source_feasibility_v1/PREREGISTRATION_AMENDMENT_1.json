@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "experiment_id": "iem_dcp_solar_source_feasibility_v1",
+  "board_task_id": 38,
+  "amendment_number": 1,
+  "amended_at_utc": "2026-10-31T05:46:38Z",
+  "amendment_commit_preceding_data_access": true,
+  "reason": "The IEM current.php page can expose several recent SHEF rows, so it is a poor fit for a one-observation feasibility screen. The official API documentation lists a Current Obs service that may support a single current-record query.",
+  "changes": {
+    "official_sources_add": ["IEM API documentation: Current Obs endpoint help page"],
+    "maximum_requests_after_registration": {"previous": 18, "new": 19},
+    "request_budget": "At most 3 documentation/terms pages, 1 station-metadata request for each of the 8 named networks, and 1 latest-current-observation API request for each eligible nearest site. No retries.",
+    "observation_request": "Use the documented Current Obs endpoint filtered to the selected station when supported. Do not use sites/current.php, because it can display multiple recent SHEF records. If the endpoint cannot be narrowed to the selected station or returns history, stop without requesting observations.",
+    "byte_cap": 10485760
+  },
+  "unchanged": [
+    "Frozen airports, coordinates identity, networks, 50 km distance screen, 120 minute freshness screen, four-market continuation gate, public-use/terms gate, quarantined station IDs, exclusion of forecasts/labels/markets/scoring/trading."
+  ]
+}

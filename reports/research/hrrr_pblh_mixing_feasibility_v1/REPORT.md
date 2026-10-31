@@ -61,10 +61,20 @@ is absent as an explicit column from the frozen C1+B schema, not an independent
 measurement of the atmosphere. Its incremental value may be small because the
 baseline already has HRRR temperature, wind, cloud, and residual inputs. The
 four decoded samples span an HRRRv3-era date (2018-07) and an HRRRv4-era date
-(2020-12), while the bounded V5 schedule is 2025-09 through 2026-06. Any
-future fit must bind the exact HRRR product/version represented in training and
-scoring rows and must not silently pool across a diagnostic-generation change.
-The exact version identity in the current C1+B candidate view remains open.
+(2020-12), while the bounded V5 schedule is 2025-09 through 2026-06. NOAA's
+operational history dates HRRRv4 to 2020-12-02; the frozen C1+B training view
+starts in 2018-07 and therefore spans more than one operational generation.
+
+For a later single-scalar screen, the conservative preference is to freeze an
+HRRRv4-only population and bind version by the selected forecast-cycle
+timestamp, not by event-local date. The frozen C1+B row identity contains only
+station, event-local date, and decision UTC; product/version belongs in a
+separate source receipt or sidecar, not as a second model feature. The exact
+row-to-selected-cycle mapping is not yet established. If that mapping cannot be
+reconstructed from immutable source lineage, remain no-score rather than
+assuming that an event date proves which HRRR version supplied the feature.
+This is a pre-score scope recommendation only; no candidate population or
+registration has been frozen.
 
 ## Bounded sample evidence
 

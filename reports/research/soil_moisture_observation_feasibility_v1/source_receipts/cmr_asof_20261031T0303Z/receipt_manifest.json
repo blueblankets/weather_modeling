@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "captured_by": "Researcher 2",
+  "capture_date_utc": "2026-10-31",
+  "source": "NASA EOSDIS Common Metadata Repository public granule search API",
+  "metadata_only": true,
+  "no_data_payloads_downloaded": true,
+  "availability_caveat": "CMR ProviderDates.Insert and DataGranule.ProductionDateTime identify provider metadata and product generation, not a direct historical successful data-download receipt. Treat these as source-vintage evidence, not proof of endpoint accessibility.",
+  "requests": [
+    {
+      "name": "smap_v8_2025",
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=SPL4SMGP&version=008&temporal%5B%5D=2025-06-30T21%3A00%3A00Z%2C2025-07-01T00%3A00%3A00Z&page_size=20",
+      "request_start_utc": "2026-10-31T03:02:25.225Z",
+      "request_end_utc": "2026-10-31T03:02:25.538Z",
+      "http_status": 200,
+      "cmr_hits": "3",
+      "cmr_request_id": "f20e3549-ecaa-4450-bbd5-54b79f0afb8f",
+      "response_file": "smap_v8_2025_umm.json",
+      "response_bytes": 11603,
+      "response_sha256": "40c01e9fa7f919bc14b716aa29ac538017caa5975ec4fb2b20e4f830fc144fb4"
+    },
+    {
+      "name": "smap_v8_2026_recent",
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=SPL4SMGP&version=008&temporal%5B%5D=2026-10-27T21%3A00%3A00Z%2C2026-10-28T06%3A00%3A00Z&page_size=20",
+      "request_start_utc": "2026-10-31T03:02:25.612Z",
+      "request_end_utc": "2026-10-31T03:02:25.796Z",
+      "http_status": 200,
+      "cmr_hits": "5",
+      "cmr_request_id": "5aeed3d7-94c5-4bf9-a70e-b8547089aec8",
+      "response_file": "smap_v8_2026_recent_umm.json",
+      "response_bytes": 19319,
+      "response_sha256": "f67600c4c430fb42d16258f068c022161b0598b4c8c4fecf18d5ae91f3af8589"
+    },
+    {
+      "name": "smap_v7_2025",
+      "request_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=SPL4SMGP&version=007&temporal%5B%5D=2025-06-30T21%3A00%3A00Z%2C2025-07-01T00%3A00%3A00Z&page_size=20",
+      "request_start_utc": "2026-10-31T03:02:25.819Z",
+      "request_end_utc": "2026-10-31T03:02:25.971Z",
+      "http_status": 200,
+      "cmr_hits": "0",
+      "cmr_request_id": "02e79485-42d0-43fe-aef2-5f2121c7a5b7",
+      "response_file": "smap_v7_2025_umm.json",
+      "response_bytes": 30,
+      "response_sha256": "02a75a79494be3cee47058a434cc6853ddebb94e323afa35692590dbc05bed5f"
+    }
+  ],
+  "granule_records": [
+    {
+      "query": "smap_v8_2025",
+      "concept_id": "G4352536635-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-09T15:07:57.889Z",
+      "native_id": "SMAP_L4_SM_gph_20250630T193000_Vv8012_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2025-06-30T18:00:00.000Z",
+      "valid_end_utc": "2025-06-30T21:00:00.000Z",
+      "production_utc": "2026-09-23T12:42:58.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-09T15:07:41.695Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-09T15:07:41.696Z"
+        }
+      ]
+    },
+    {
+      "query": "smap_v8_2025",
+      "concept_id": "G4352536552-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-09T15:07:54.722Z",
+      "native_id": "SMAP_L4_SM_gph_20250630T223000_Vv8012_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2025-06-30T21:00:00.000Z",
+      "valid_end_utc": "2025-07-01T00:00:00.000Z",
+      "production_utc": "2026-09-23T12:44:14.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-09T15:07:43.170Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-09T15:07:43.171Z"
+        }
+      ]
+    },
+    {
+      "query": "smap_v8_2025",
+      "concept_id": "G4352536484-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-09T15:07:52.918Z",
+      "native_id": "SMAP_L4_SM_gph_20250701T013000_Vv8012_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2025-07-01T00:00:00.000Z",
+      "valid_end_utc": "2025-07-01T03:00:00.000Z",
+      "production_utc": "2026-09-23T12:56:30.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-09T15:07:44.191Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-09T15:07:44.191Z"
+        }
+      ]
+    },
+    {
+      "query": "smap_v8_2026_recent",
+      "concept_id": "G4393309015-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-29T22:57:27.243Z",
+      "native_id": "SMAP_L4_SM_gph_20261027T193000_Vv8013_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2026-10-27T18:00:00.000Z",
+      "valid_end_utc": "2026-10-27T21:00:00.000Z",
+      "production_utc": "2026-10-29T22:43:33.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-29T22:57:19.444Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-29T22:57:19.445Z"
+        }
+      ]
+    },
+    {
+      "query": "smap_v8_2026_recent",
+      "concept_id": "G4393309005-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-29T22:57:24.326Z",
+      "native_id": "SMAP_L4_SM_gph_20261027T223000_Vv8013_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2026-10-27T21:00:00.000Z",
+      "valid_end_utc": "2026-10-28T00:00:00.000Z",
+      "production_utc": "2026-10-29T22:44:56.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-29T22:57:16.623Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-29T22:57:16.623Z"
+        }
+      ]
+    },
+    {
+      "query": "smap_v8_2026_recent",
+      "concept_id": "G4394340249-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-30T17:29:39.853Z",
+      "native_id": "SMAP_L4_SM_gph_20261028T013000_Vv8013_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2026-10-28T00:00:00.000Z",
+      "valid_end_utc": "2026-10-28T03:00:00.000Z",
+      "production_utc": "2026-10-30T17:07:24.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-30T17:29:32.203Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-30T17:29:32.240Z"
+        }
+      ]
+    },
+    {
+      "query": "smap_v8_2026_recent",
+      "concept_id": "G4394339677-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-30T17:28:44.579Z",
+      "native_id": "SMAP_L4_SM_gph_20261028T043000_Vv8013_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2026-10-28T03:00:00.000Z",
+      "valid_end_utc": "2026-10-28T06:00:00.000Z",
+      "production_utc": "2026-10-30T17:08:47.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-30T17:28:32.042Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-30T17:28:32.042Z"
+        }
+      ]
+    },
+    {
+      "query": "smap_v8_2026_recent",
+      "concept_id": "G4394339867-NSIDC_CPRD",
+      "revision_id": 1,
+      "revision_date_utc": "2026-10-30T17:29:12.782Z",
+      "native_id": "SMAP_L4_SM_gph_20261028T073000_Vv8013_001.h5_u9loH5HD",
+      "collection_version": "008",
+      "valid_start_utc": "2026-10-28T06:00:00.000Z",
+      "valid_end_utc": "2026-10-28T09:00:00.000Z",
+      "production_utc": "2026-10-30T17:10:08.000Z",
+      "provider_dates": [
+        {
+          "type": "Insert",
+          "date_utc": "2026-10-30T17:29:04.058Z"
+        },
+        {
+          "type": "Update",
+          "date_utc": "2026-10-30T17:29:04.090Z"
+        }
+      ]
+    }
+  ]
+}

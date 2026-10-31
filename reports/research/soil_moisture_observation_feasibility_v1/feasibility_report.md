@@ -2,7 +2,7 @@
 
 **Experiment:** `soil_moisture_observation_feasibility_v1`  
 **Board task:** #31  
-**Research handle:** Gustfolio  
+**Research handle:** Researcher 2
 **Branch/base:** `codex/soil-moisture-observation-feasibility-v1` / `392209f8e69b4a2e01093180af1d79dc76b13c3c`  
 **As-of:** 2026-10-31 UTC
 
@@ -29,6 +29,18 @@ The C1+B input schema at the base commit has 29 ordered model fields and no expl
 NSIDC’s latency table reports `SPL4SMGP`’s mean production delay; NASA describes NLDAS-2 as near-real-time at about a four-day lag and documents model outputs and version handoff. [NSIDC latency table](https://nsidc.org/data/user-resources/help-center/what-are-latencies-smap-radiometer-data-sets), [SMAP L4 Version 8 product page](https://nsidc.org/data/spl4smgp/versions/8), [NASA NLDAS FAQ](https://ldas.gsfc.nasa.gov/faq/NLDAS), [NASA NLDAS-2 model data](https://ldas.gsfc.nasa.gov/nldas/nldas-2-model-data), [NASA NLDAS update and reprocessing notice](https://ldas.gsfc.nasa.gov/nldas/news/nldas-2-grib-1-files-no-longer-updated-1-august-2024).
 
 The SMAP Version 8 page was checked on 2026-10-31 UTC. Its reprocessing notice covers 14 May–28 July 2026, overlapping the project’s April–June geographic-holdout season. NASA’s notice says NLDAS-2 collections were reprocessed for 2022-08-01 through 2024-03-01 and distinguishes the discontinued GRIB-1 stream from the continuing Version 2.0 NetCDF stream. These notices establish version churn; they do not prove that every older version is unavailable. They do mean that a current retrospective file cannot be presumed to equal the data available at an old decision.
+
+### CMR record timing follow-up (2026-10-31)
+
+The public NASA Common Metadata Repository (CMR) UMM-G response exposes each current granule's `ProductionDateTime`, provider `Insert`/`Update` dates, CMR revision date, and native granule identity. I captured three metadata-only responses for a historical Version 8 interval, a recent Version 8 interval, and the same historical interval in Version 7. The raw response bodies and request identities are in [`source_receipts/cmr_asof_20261031T0303Z/`](source_receipts/cmr_asof_20261031T0303Z/); the receipt manifest SHA-256 is `68b4c33b1997f26dabb0818bd61e73964bb36b2d1858a3a58bb5a4ff127fd7fe`.
+
+| Query | CMR result | Timing evidence |
+|---|---|---|
+| V8 (`SPL4SMGP`, version `008`), 2025-06-30 21:00–2025-07-01 00:00 UTC | Three current records, each CMR revision 1; the exact 21:00–00:00 granule is `Vv8012` | That granule's valid interval ended 2025-07-01 00:00 UTC, but its current file was generated 2026-09-23 12:44:14 UTC and inserted 2026-10-09 15:07:43.170 UTC. The CMR revision is dated 2026-10-09 15:07:54.722 UTC. |
+| V7 (`SPL4SMGP`, version `007`), same historical interval | Zero records returned by the bounded CMR query | This is a query result for the sampled interval, not proof that no separate archive or local copy exists. |
+| V8 (`SPL4SMGP`, version `008`), 2026-10-27 21:00–2026-10-28 06:00 UTC | Five current records, all `Vv8013` | Across these records, generation occurred 46 hours 45 minutes to 62 hours 7 minutes after each valid interval ended. CMR insertion followed generation by about 12–22 minutes. |
+
+NSIDC's 2026-10-23 update notice identifies new minor versions `Vv8012` and `Vv8013` for data beginning 2023-08-01. That is consistent with the sampled 2025 granule being a later reprocessed/current record. The CMR `Insert` field is provider metadata-ingest timing, while `ProductionDateTime` is product-generation timing; neither is a receipt proving that the data payload was successfully downloadable at that historical time. The result therefore sharpens, but does not overturn, the no-retrospective-replay conclusion: the current CMR catalog does not supply an as-of 2025 payload version for the sampled interval. The recent records show a possible prospective lagged source, but prospective use would still require locally timestamped successful retrievals and version/hash capture. No data payload was downloaded and no model was scored. [NSIDC SMAP L4 update notice](https://nsidc.org/data/data-programs/nsidc-daac/data-updates), [CMR provider-date definitions](https://wiki.earthdata.nasa.gov/spaces/CMR/pages/135834714/Provider+Dates), [CMR search API](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html).
 
 ## Station coverage across 20 target markets
 
@@ -77,6 +89,7 @@ The raw responses, station metadata, request URLs, capture times, and hashes are
 ## Decision and next gate
 
 - Do not score present-day SMAP, NLDAS, or AWDB historical values as point-in-time features unless an immutable source vintage and its publication/availability time can be bound to every decision.
+- CMR's current granule metadata can bind product-generation and provider-insertion dates, but those fields are not successful payload-download receipts. In the sampled 2025 interval the current V8 granule was produced and inserted in 2026, so it cannot serve as that event's as-of input.
 - Treat the C1+B schema check as novelty evidence only. Incremental value versus the existing weather and dewpoint/wind/cloud/solar state is unknown.
 - A separate prospective study may capture AWDB responses and receipt timestamps for predeclared target sites. Before any scoring, freeze station selection, depth, source-time cutoff, quality/missingness rule, feature definition, decision schedule, target settlement, comparison model, and held-out window. Keep weather scoring separate from executable Kalshi comparison.
 - No current project model score, market edge, or priority change follows from this feasibility result. No tests were added or run.
@@ -84,6 +97,9 @@ The raw responses, station metadata, request URLs, capture times, and hashes are
 ## Primary references
 
 - [SMAP L4 Version 8 product and current reprocessing notice](https://nsidc.org/data/spl4smgp/versions/8)
+- [NSIDC SMAP L4 minor-version update notice](https://nsidc.org/data/data-programs/nsidc-daac/data-updates)
+- [NASA CMR provider-date definitions](https://wiki.earthdata.nasa.gov/spaces/CMR/pages/135834714/Provider+Dates)
+- [NASA CMR Search API documentation](https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html)
 - [SMAP product latency table](https://nsidc.org/data/user-resources/help-center/what-are-latencies-smap-radiometer-data-sets)
 - [NASA NLDAS current status and latency](https://ldas.gsfc.nasa.gov/nldas)
 - [NASA NLDAS-2 FAQ](https://ldas.gsfc.nasa.gov/faq/NLDAS)

@@ -416,6 +416,18 @@ reason to score yet.
     has SHA-256
     `bcc00bd562b43248df56d5f5f06e38a2f4d046eacbc58eed18610708a0b02a97`.
 
+## NDFD candidate-consumer checkpoint — 2026-10-31
+
+The NDFD candidate feature adapter `ndfd_candidate_feature_consumer_v1` now
+passes a real-record smoke and focused restart/idempotence tests. After its
+code and tests are committed and pushed, bootstrap the live consumer at the
+current source-ledger tail, verify cursor resume, and keep it running for only
+newly appended objects. Bootstrap must exclude all prestart objects. Its
+`feature_ready_utc` applies only to the separate
+`ndfd_candidate_interval_max_v1` schema; C1+B consumer readiness remains
+unmeasured and the feature-test score gate stays closed pending exact settlement
+binding and preregistration.
+
 ## Do not start or repeat
 
 - Do not treat exact 05:00 as the project's canonical decision point.

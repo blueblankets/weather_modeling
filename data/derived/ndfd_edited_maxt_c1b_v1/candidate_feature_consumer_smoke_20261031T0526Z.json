@@ -1,0 +1,23 @@
+{
+  "record_type": "candidate_feature_consumer_smoke",
+  "schema_version": 1,
+  "adapter_version": "ndfd_candidate_feature_consumer_v1",
+  "feature_schema_id": "ndfd_candidate_interval_max_v1",
+  "adapter_config_sha256": "441f1a0a17287a2771e2307c9ccab164a152d26b618720e93ab58d7734ee7756",
+  "source_object_key": "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310506",
+  "source_object_sha256": "91cd8bde0ac3942c30a4373099d5d47a6eb32ccf2c263d10ccf6c59d396dfc6e",
+  "source_object_bytes": 3127086,
+  "source_ledger_sequence": 287,
+  "source_get_receipt_utc": "2026-10-31T05:17:27.972Z",
+  "source_parser_completed_utc": "2026-10-31T05:17:28.409Z",
+  "feature_ready_utc": "2026-10-31T05:26:25.915Z",
+  "feature_ready_semantics": "Recorded after schema checks, fsync, atomic rename, and final-path SHA-256 verification.",
+  "feature_batch_id": "0c094ef4034b811a1ff537f6f9ab8b102d7e6ab2d4e5a12338d4c0564581d2d0",
+  "feature_batch_path": "data/derived/ndfd_edited_maxt_c1b_v1/candidate_feature_batch_smoke_20261031T0526Z.jsonl",
+  "feature_batch_sha256": "bd1d11efe747004e54765ea0e7e661bc691e1b8987a8878cca40495746a96ce8",
+  "feature_rows": 24,
+  "consumer_ledger_entry_sha256": "53c5620a139e93fc17826161658a27b8b9772279343ce25026173eb94ebdfc0d",
+  "labels_or_market_data_read": false,
+  "forecast_or_trading_scores_created": false,
+  "scope_limit": "This records readiness for the NDFD candidate interval feature adapter only. It does not establish acceptance by the frozen C1+B 29-feature consumer or probability producer."
+}

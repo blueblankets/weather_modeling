@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "retrieved_at_utc": "2026-10-31T03:56:34Z",
+  "scope": "Official Kalshi API documentation schema review only; no event, market, quote, order-book, candle, settlement, or outcome API was called.",
+  "documents": [
+    {
+      "url": "https://docs.kalshi.com/api-reference/events/get-event-metadata",
+      "endpoint": "GET /events/{event_ticker}/metadata",
+      "documented_response_fields_reviewed": [
+        "settlement_sources",
+        "market_details[].market_ticker",
+        "market_details[].image_url",
+        "market_details[].color_code"
+      ],
+      "rules_primary_or_secondary_documented": false
+    },
+    {
+      "url": "https://docs.kalshi.com/api-reference/events/get-event",
+      "endpoint": "GET /events/{event_ticker}",
+      "documented_market_fields_reviewed": [
+        "rules_primary",
+        "rules_secondary",
+        "yes_bid_dollars",
+        "yes_ask_dollars",
+        "last_price_dollars",
+        "result",
+        "settlement_value_dollars"
+      ],
+      "rules_colocated_with_price_or_outcome_fields": true
+    },
+    {
+      "url": "https://docs.kalshi.com/api-reference/market/get-market",
+      "endpoint": "GET /markets/{ticker}",
+      "documented_market_fields_reviewed": [
+        "rules_primary",
+        "rules_secondary",
+        "yes_bid_dollars",
+        "yes_ask_dollars",
+        "last_price_dollars",
+        "result",
+        "settlement_value_dollars"
+      ],
+      "rules_colocated_with_price_or_outcome_fields": true
+    }
+  ],
+  "finding": "Among these documented public endpoints, no rules-only response path was identified. The metadata endpoint omits rule text; the documented event and market objects put rule fields alongside price and result/settlement fields.",
+  "limitation": "This reviews the published API schemas only. It does not establish whether another official public surface exposes event-specific full rules without quote or outcome fields.",
+  "result": "Keep the event-specific rule and settlement binding gate closed; no price or outcome data were requested or accessed."
+}

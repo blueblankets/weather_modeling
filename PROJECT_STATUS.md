@@ -199,6 +199,13 @@ the 225.58-minute gap, incomplete 75-date coverage, and settlement/source
 binding and preregistration gates remain. No labels, market prices, payouts,
 outcomes, or forecast scores were accessed or produced.
 
+An official API-schema review found that Kalshi's documented event-metadata
+endpoint omits full rule text, while the documented event and market objects
+place rule fields alongside price and result/settlement fields. No event or
+market endpoint was called. No rules-only API path was identified among the
+reviewed docs; this leaves the event-specific rule/source binding gate open.
+See the hash-bound schema note and links in the NDFD source-feasibility report.
+
 Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight
 calendar-day forecast highs, and 07:00–07:00 local historical summaries). It

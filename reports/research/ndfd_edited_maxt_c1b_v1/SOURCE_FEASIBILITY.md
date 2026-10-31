@@ -1512,3 +1512,9 @@ This is point-in-time metadata-endpoint unavailability only; it does not prove
 that the contracts, full rules, or another official source were unavailable.
 Do not carry the October 31 TWC metadata to November 1. No quotes, payouts, or
 outcomes were requested, and no score was run.
+
+### Official Kalshi API rule-field schema check — 2026-10-31 03:56Z
+
+I reviewed the current official API documentation for [Get Event Metadata](https://docs.kalshi.com/api-reference/events/get-event-metadata), [Get Event](https://docs.kalshi.com/api-reference/events/get-event), and [Get Market](https://docs.kalshi.com/api-reference/market/get-market). The metadata endpoint documents `settlement_sources` and market ticker/image details, but no `rules_primary` or `rules_secondary` fields. The event and market endpoints document rule fields inside market objects alongside bid/ask prices, last price, result, and settlement values. I did not call either endpoint or request any event or market data.
+
+Among these documented public endpoints, no rules-only response path was identified. This does not rule out another official public surface with event-specific terms. It does explain why the existing metadata-only capture cannot supply the missing rule text without using a response that also carries prices and outcome fields. Keep the exact event-rule/source binding and no-score gates closed until an acceptable official rule snapshot is available. The schema summary is `data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_rules_api_schema_audit_asof_20261031T0356Z.json` (SHA-256 `344ee9e4be2cb7694ec189cfa18a68faf27aebd74918f2685f3e67c9aff35607`).

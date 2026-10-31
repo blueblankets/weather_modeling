@@ -1,0 +1,165 @@
+{
+  "capture_completed_utc": "2026-10-31T03:40:44.996Z",
+  "capture_id": "20261031T034041Z",
+  "capture_started_utc": "2026-10-31T03:40:41.979Z",
+  "endpoint": "Kalshi public event metadata only",
+  "outcome_values_requested": false,
+  "payouts_requested": false,
+  "prices_requested": false,
+  "records": [
+    {
+      "body_bytes": 1155,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHTATL-26OCT31.json",
+      "body_sha256": "5cf8a6b81dc5fddea4f048e902b6c89ef2dbc3a58435bb50fa924550b449140e",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHTATL-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:41.979Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTATL-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:42.159Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KATL"
+    },
+    {
+      "body_bytes": 1141,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHAUS-26OCT31.json",
+      "body_sha256": "3c40a2ac79fa858a81562df1d928d391ee1fe987a0132b78ef29f6a11e188835",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHAUS-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:42.413Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHAUS-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:42.520Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KAUS"
+    },
+    {
+      "body_bytes": 1155,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHTBOS-26OCT31.json",
+      "body_sha256": "454c38eb348fa55b0cd9097e321b53054fede5205f3336328d5f79ad91258053",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHTBOS-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:42.772Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTBOS-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:42.891Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KBOS"
+    },
+    {
+      "body_bytes": 1141,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHDEN-26OCT31.json",
+      "body_sha256": "3fdab3c00ccb27a53a8eab4a62d80d80d99201d1e2aba66b5d7f17582126ae2c",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHDEN-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:43.144Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHDEN-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:43.253Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KDEN"
+    },
+    {
+      "body_bytes": 1141,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHLAX-26OCT31.json",
+      "body_sha256": "fdf60c84f9643d4eaebac34bf5a6e62669e6cc40a2f3ba28dc0688ae5b893f09",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHLAX-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:43.506Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHLAX-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:43.620Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KLAX"
+    },
+    {
+      "body_bytes": 1169,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHTNOLA-26OCT31.json",
+      "body_sha256": "ee2fae092690290a726f414405627a203ddc9efd9db2ddf7dfce010c6716dd9e",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHTNOLA-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:43.873Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTNOLA-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:44.007Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KMSY"
+    },
+    {
+      "body_bytes": 1155,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHTPHX-26OCT31.json",
+      "body_sha256": "3b71702660f6fa35524ad27a3d92f42d051e279b0ab5823fba28a3b9f200202c",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHTPHX-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:44.259Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTPHX-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:44.380Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KPHX"
+    },
+    {
+      "body_bytes": 1155,
+      "body_relative_path": "data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/KXHIGHTSEA-26OCT31.json",
+      "body_sha256": "b93c92978f1c624b95bac9a6ad85b8faa23d61e591198d0fed29cec14b110220",
+      "event_date": "2026-10-31",
+      "event_ticker": "KXHIGHTSEA-26OCT31",
+      "http_status": 200,
+      "request_error": null,
+      "request_started_utc": "2026-10-31T03:40:44.634Z",
+      "request_url": "https://external-api.kalshi.com/trade-api/v2/events/KXHIGHTSEA-26OCT31/metadata",
+      "response_received_utc": "2026-10-31T03:40:44.743Z",
+      "settlement_sources": [
+        {
+          "name": "The Weather Company",
+          "url": "https://weather.com/kalshi"
+        }
+      ],
+      "station": "KSEA"
+    }
+  ],
+  "schema_version": 1,
+  "scope_note": "Point-in-time metadata-only availability and settlement-source check; not full rule text, outcome version, or exchange adjudication."
+}

@@ -1476,3 +1476,22 @@ October 29 missed-as-of keys remain explicit. The machine-readable audit is
 `cd3bcf3b0d44d38544121d19e43cd45738daaf7d743fb114be9bff2192129794`). This
 is source integrity evidence only; no labels, quotes, payouts, outcomes, or
 forecast scores were read.
+
+### Hash-bound exact-event metadata refresh — 2026-10-31 03:40Z
+
+The metadata-only collector captured the eight exact October 31 event tickers
+at 03:40:41.979Z–03:40:44.743Z. All eight returned HTTP 200, and every
+`settlement_sources` field named The Weather Company at
+`https://weather.com/kalshi`. The eight raw response bodies were rehashed and
+matched the capture manifest. Manifest:
+`data/derived/ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261031T034041Z.json`
+(SHA-256
+`3c99c0a64e06ef53a1307abeb0a45c8bd6b8f149827ddf54f2ce6b0f87148ccb`). Raw
+response bodies are under
+`data/raw/kalshi_event_metadata_ndfd_v1/20261031T034041Z/26OCT31/`.
+
+This supplies a timestamped, hash-bound source-metadata observation after the
+prior scripted 404 responses. The endpoint does not return full event rules,
+the exact station point, measurement window, final outcome record/version, or
+exchange adjudication. The source/version gate remains open. The request did
+not ask for quotes, payouts, outcomes, or prices; no score was run.

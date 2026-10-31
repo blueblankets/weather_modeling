@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-10-30**
+As of: **2026-10-31**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -55,6 +55,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `ndfd_edited_maxt_c1b_v1/PRIOR_EVIDENCE_REVIEW.md` | Primary literature and current NOAA product/version context for NDFD MaxT | Supports testing the whole NDFD composite: older human forecast results vary by region and do not beat every strong comparator; current NBM v5.0 adds AIFS inputs and a seasonal-transition temperature update, while C1+B has no direct NBM/AIFS fields. No direct evidence for current NDFD incremental skill or Kalshi value | branch `codex/ndfd-edited-maxt-c1b-v1` |
 | `ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261031T032207Z.jsonl` | Receipt-timed fixed-LST interval map through poll 260 | **PASS** — 96 raw hashes verified; 2,328 rows map unambiguously to five forecast-valid dates. 47/1,920 comparable values changed across 13/95 transitions; source-content only, no skill claim. SHA-256 `4e1516201ea24d0914e50e542cb2a7ba896d08c1eb7522c9204c71a06f2c9a22` | branch `codex/ndfd-edited-maxt-c1b-v1` |
 | `ndfd_edited_maxt_c1b_v1/decision_feature_availability_asof_20261031T032207Z.jsonl` | Receipt-only selection on Oct 29–30 bounded decision grids at poll-260 cutoff | **PASS** — 912/912 rows have a locally received source; per date, 44/378/34 rows are before/within/at-or-after selected interval. Availability/timing only; not the canonical event-driven schedule or skill evidence. SHA-256 `bcc00bd562b43248df56d5f5f06e38a2f4d046eacbc58eed18610708a0b02a97` | branch `codex/ndfd-edited-maxt-c1b-v1` |
+| `ndfd_edited_maxt_c1b_v1/prospective_event_source_metadata_asof_20261031T034041Z.json` | Exact October 31 event settlement-source metadata, captured 03:40Z | **PASS** — 8/8 HTTP 200; all name The Weather Company; all eight raw body hashes verify. Metadata only; exact rule, station, period, outcome version, and adjudication remain open. Manifest SHA-256 `3c99c0a64e06ef53a1307abeb0a45c8bd6b8f149827ddf54f2ce6b0f87148ccb` | branch `codex/ndfd-edited-maxt-c1b-v1` |
 
 ## Index update rule
 

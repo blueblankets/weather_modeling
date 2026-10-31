@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-10-30**
+As of: **2026-10-31**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -161,15 +161,21 @@ not sufficient to override the October 29 event-level TWC evidence or to infer
 the source for a future date. Capture the full rule text/version for each exact
 event and bind its named station, source, outcome record, measurement method,
 and revision path before labels or scoring. A public event-metadata snapshot at
-2026-10-29T17:25Z named TWC for all eight October 30 target events; the eight
-October 31 metadata requests returned 404 then, so those sources remain
-unbound. Metadata alone does not bind the station point or outcome revision
-policy. Metadata-only rechecks of all eight exact October 31 tickers at
-19:37Z, 20:03:42–20:03:45Z, and 20:19:43–20:19:47Z returned HTTP 404 (latest
-manifest SHA-256
-`08e917371f53d4ccd7945b5a73a9b40a7284c0b5aa29bae3ef800a46c3f4ff4a`); this is
-point-in-time unavailability only. Task #12's rejected historical CLI audit
-remains bound only to its frozen event set.
+2026-10-29T17:25Z named TWC for all eight October 30 target events. Scripted
+exact-event metadata checks for all eight October 31 tickers returned HTTP 404
+through 2026-10-30T04:57:40Z. Three later scripted attempts failed local DNS;
+the 2026-10-30T14:31Z browser view rendered TWC metadata for all eight but did
+not retain request status, exact request time, or raw response bodies. A
+hash-bound metadata-only capture at 2026-10-31T03:40:41Z–03:40:44Z then returned
+HTTP 200 for all eight October 31 event tickers and named The Weather Company
+for each. All eight saved response bodies match their manifest hashes; the
+manifest SHA-256 is
+`3c99c0a64e06ef53a1307abeb0a45c8bd6b8f149827ddf54f2ce6b0f87148ccb`.
+This confirms source-metadata availability at that capture time, not when it
+first became available or which rule version applied earlier. Metadata alone
+does not bind the station point, measurement window, outcome revision policy,
+or exchange adjudication. Task #12's rejected historical CLI audit remains
+bound only to its frozen event set.
 
 Related TWC developer documentation describes separate forecast and historical
 summary windows (07:00–19:00 local forecast highs, midnight-to-midnight
@@ -247,12 +253,12 @@ one-shot resume on access-denied process inspection. Since poll 257 advanced
 the same ledger, preserve the possibly active session; no lock was cleared and
 no second collector was launched.
 
-Prospective metadata-only captures on Oct 30 now link all eight Oct 31 event
-tickers to their series and record TWC as the source; the Oct 2026 series terms
-PDF adds generic source and finality semantics. The linked Dec 2025 product
-certification instead lists NWS first, and the reviewed public material did
-not explain the version difference. This is a provenance discrepancy, not a
-reason to discard the current event metadata. Event-specific station, period,
-overrides, final TWC response/version, and exchange adjudication remain open.
-The evidence is hash-bound in the NDFD derived-data directory; the work remains
-source-only with no scoring.
+Prospective metadata-only captures on Oct 30 linked all eight Oct 31 event
+tickers to their series and recorded TWC as the source; the Oct 31 03:40Z
+hash-bound exact-event capture confirms the same source name for all eight.
+The Oct 2026 series terms PDF adds generic source and finality semantics. The
+linked Dec 2025 product certification instead lists NWS first, and the reviewed
+public material did not explain the version difference. This is a provenance
+discrepancy, not a reason to discard current event metadata. Event-specific
+station, period, overrides, final TWC response/version, and exchange
+adjudication remain open. The work remains source-only with no scoring.

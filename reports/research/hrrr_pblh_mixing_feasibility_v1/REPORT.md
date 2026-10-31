@@ -95,9 +95,20 @@ NOAA's HRRR entry in the AWS Open Data Registry lists the public
 for each new object and mentions SQS or Lambda subscriptions. Its HRRR README
 contains an inconsistent phrase referring to "GFS chunks," so the exact topic
 filter/prefix and message-to-object relationship still need verification from
-a real notification. Neither source specifies notification delivery latency.
+a real notification. The HRRR pages do not specify this topic's delivery latency.
 Sources: [NOAA HRRR AWS Registry](https://registry.opendata.aws/noaa-hrrr-pds/),
 [AWS Open Data HRRR guide](https://github.com/awslabs/open-data-docs/blob/main/docs/noaa/noaa-hrrr/README.md).
+
+General AWS S3 documentation says event notifications are at-least-once,
+typically delivered within seconds but sometimes taking a minute or more, and
+may be duplicated or arrive out of order. Because the HRRR guide's topic
+description is ambiguous, those general S3 semantics must not yet be assumed
+for `NewHRRRObject`. If verified, a collector would need to deduplicate by
+object/event identity and record notification receipt separately from exact
+index/range retrieval and consumer readiness. A notification could reduce
+polling-discovery lag; it cannot make the underlying forecast object exist
+earlier. Sources: [AWS S3 event-notification delivery](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html),
+[AWS S3 event ordering and duplicate events](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html).
 
 This is a prospective ingestion lead, not receipt-time evidence. A future
 source collector could assess the notification as a trigger, then independently

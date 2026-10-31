@@ -25,6 +25,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 
 **HRRR prospective timing and intake note (2026-10-31):** NOAA TIN 14-32 and TIN 16-26 give historical, pre-v4 delivery timing context but no current HPBL f01 AWS availability rule. The HRRR AWS Registry lists a `NewHRRRObject` SNS topic, and its linked guide describes new-object notifications with SQS/Lambda subscription examples. The README inconsistently mentions GFS chunks and specifies no delivery latency. Treat notification-driven capture as an unverified prospective lead only; no subscription or cloud resource was created. See the bounded details in `hrrr_pblh_mixing_feasibility_v1/REPORT.md`.
 
+**AWS notification caveat:** General S3 event notifications are at-least-once, usually seconds-level but sometimes delayed a minute or more, and can be duplicated or reordered. The actual semantics of `NewHRRRObject` remain unverified because its linked HRRR guide has an inconsistent object-family phrase; any prospective trigger would only reduce discovery lag and cannot establish or advance forecast-object publication. No subscription/resource was created. See the HRRR report for primary links and limitations.
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

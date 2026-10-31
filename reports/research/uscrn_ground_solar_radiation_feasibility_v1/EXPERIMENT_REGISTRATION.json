@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "uscrn_ground_solar_radiation_feasibility_v1",
+  "board_task_id": 36,
+  "owner": "Serev Kest",
+  "status": "registered_before_station_record_access",
+  "branch": "codex/uscrn-ground-solar-radiation-feasibility-v1",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "hypothesis": "Receipt-timed USCRN pyranometer observations may add independent, local evidence of realized cloud attenuation and surface heating beyond GOES Enterprise DSR and frozen C1+B, helping explain some large daytime daily-high center misses.",
+  "novel_information": "Ground-measured global solar radiation from a calibrated surface pyranometer, distinct from satellite-derived Enterprise DSR; it may provide a local verification signal for cloud-transmission/heating state.",
+  "baseline_and_candidate": {
+    "baseline": "No model baseline is evaluated in this source-feasibility task; future work would freeze corrected C1+B.",
+    "candidate": "None in this task. Any station-specific accumulated/instantaneous radiation feature requires a separately registered experiment.",
+    "model_or_market_scores": false
+  },
+  "target_scope": {
+    "markets": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "target_coordinates_source": {
+      "path": "configs/geographic_rich_native_transfer_v1.json",
+      "sha256": "3eb7638563f288fc6f593ba727b7400cb0e70abc8916ee0c58fe96154758073c"
+    },
+    "distance_tiers_km": {
+      "locally_representative_candidate": 50,
+      "exploratory_only_upper_bound": 100
+    },
+    "station_mapping_rule": "Map every listed USCRN station to the nearest frozen airport coordinate by great-circle distance; never substitute another target coordinate or hide uncovered markets."
+  },
+  "sources": {
+    "primary": "NCEI USCRN near-real-time raw observations and official station inventory/metadata",
+    "measurement_documentation": "NCEI USCRN Measurements and Data pages; 5-minute global solar-radiation measurement and raw/QC semantics",
+    "comparison_only": "NCEI quality-controlled subhourly product documentation, for field/flag semantics only; not a causal feature source",
+    "existing_project_context": ["task #32 GOES ABI DSR source feasibility", "task #34 GOES-18 DSR prospective capture"],
+    "source_terms": "Public NOAA/NCEI pages and data only; no authentication, paid service, or bulk archive collection."
+  },
+  "bounded_collection": {
+    "allowed_source_objects": "Official USCRN station inventory plus at most one current near-real-time raw-observation snapshot and minimal linked schema documentation.",
+    "maximum_station_records_inspected": 150,
+    "maximum_station_data_days": 1,
+    "maximum_cumulative_download_bytes": 10485760,
+    "full_historical_archive": false,
+    "repeat_polling_or_long_running_collector": false,
+    "required_receipt_fields": ["source_url", "request_start_utc", "request_end_utc", "response_status", "etag_or_last_modified_if_present", "content_length", "sha256", "latest_valid_time", "units", "quality_flags"]
+  },
+  "causal_availability": {
+    "task_rule": "Separate observation valid time, server publication/Last-Modified metadata, first local retrieval, and source refresh cadence. One snapshot does not prove historical first-public time.",
+    "future_feature_gate": "A later scored feature must use only records whose validated local receipt is at or before each decision; NCEI's 'near real time' label alone is insufficient.",
+    "freshness_screen_minutes": 120
+  },
+  "predeclared_feasibility_gates": [
+    "At least four of eight airport markets have a USCRN site within 50 km for a broad-network continuation; sites at 50-100 km are reported as exploratory, not treated as equivalent airport observations.",
+    "The NRT source contains solar-radiation values, units, and interpretable quality/validity flags for the nearest sites.",
+    "A live snapshot returns at least one valid solar-radiation record with a valid time within 120 minutes of local receipt; absent publication timestamps remain an explicit causal-availability limitation.",
+    "Reject as a model feature if station coverage is too distant/sparse, live data are too stale, radiation quality is not interpretable, or timing cannot be bound.",
+    "Even if source-feasible, no model value is established until a separately preregistered, station-date-blocked ablation against frozen C1+B and the GOES DSR/CSM context passes station and regime safeguards."
+  ],
+  "evaluation": {
+    "training_interval": null,
+    "development_folds": null,
+    "primary_metric": null,
+    "station_regime_safety_checks": "No scores in this task; future experiment must preregister them before fitting/scoring.",
+    "search_limit": 0,
+    "sealed_submission_budget": 0,
+    "market_prices_used": false,
+    "market_probabilities_produced": false,
+    "trade_decisions_produced": false
+  },
+  "prohibited_inputs_and_actions": [
+    "weather labels or settlements",
+    "forecast values or candidate scores",
+    "Kalshi prices, quotes, or trade results",
+    "bulk historical collection",
+    "credentials, paid services, or cloud spending",
+    "changes to active task #32 or #34 worktrees/collectors"
+  ],
+  "rejection_rule": "If any required source, coverage, quality, or timing gate fails, preserve the negative feasibility result and stop. A scored follow-up is a new experiment, not a scope extension.",
+  "artifacts": ["EXPERIMENT_REGISTRATION.json", "REPORT.md", "source_register.md", "station_coverage.csv"]
+}

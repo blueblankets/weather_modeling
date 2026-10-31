@@ -14,18 +14,18 @@ of a daytime product failure. The scan audit did not extract per-pixel SZA, so
 this is a scan-time/station-geography interpretation.
 
 Using the eight frozen station-center coordinates in the panel configurations,
-approximate solar zenith angles at the three scan midpoints were:
+approximate solar zenith angles at the four scan midpoints were:
 
-| Station | 04:15:06.4 UTC | 04:25:06.4 UTC | 04:35:06.4 UTC |
-|---|---:|---:|---:|
-| KATL | 155.072° | 156.372° | 157.519° |
-| KAUS | 148.000° | 149.949° | 151.847° |
-| KBOS | 151.262° | 151.388° | 151.351° |
-| KDEN | 138.538° | 140.204° | 141.822° |
-| KLAX | 130.156° | 132.186° | 134.202° |
-| KMSY | 153.709° | 155.481° | 157.158° |
-| KPHX | 135.453° | 137.456° | 139.438° |
-| KSEA | 123.859° | 125.459° | 127.036° |
+| Station | 04:15:06.4 UTC | 04:25:06.4 UTC | 04:35:06.4 UTC | 04:45:06.4 UTC |
+|---|---:|---:|---:|---:|
+| KATL | 155.072° | 156.372° | 157.519° | 158.487° |
+| KAUS | 148.000° | 149.949° | 151.847° | 153.682° |
+| KBOS | 151.262° | 151.388° | 151.351° | 151.151° |
+| KDEN | 138.538° | 140.204° | 141.822° | 143.384° |
+| KLAX | 130.156° | 132.186° | 134.202° | 136.199° |
+| KMSY | 153.709° | 155.481° | 157.158° | 158.718° |
+| KPHX | 135.453° | 137.456° | 139.438° | 141.392° |
+| KSEA | 123.859° | 125.459° | 127.036° | 128.587° |
 
 The estimate uses the standard equation-of-time and solar-declination
 approximation: `gamma = 2π/365 × (day_of_year − 1 + (UTC_hour − 12)/24)`;
@@ -38,7 +38,7 @@ of time plus four minutes per east longitude degree; hour angle is true solar
 time / 4 − 180 degrees. Zenith follows `cos(SZA) = sin(latitude) sin(declination)
 + cos(latitude) cos(declination) cos(hour_angle)`. The calculation is at the
 station reference point, not each product pixel. All eight centers are at
-least 33.859 degrees beyond the 90-degree production limit across all three
+least 33.859 degrees beyond the 90-degree production limit across all four
 scan midpoints.
 
 ### Prospective daylight watch windows

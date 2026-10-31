@@ -56,10 +56,13 @@ reserved and 2,010,694 actual range-payload bytes under the 8 GB cap. Two scans
 were accepted with no missing, retryable or terminal receipts. Their intervals
 were 04:10:21–04:19:51.800 UTC and 04:20:21–04:29:51.800 UTC. Both scans had
 DQF=0 at every station pixel, but all raw DSR values were fill, so usable
-nonfill flux was 0/400 pixels across the eight 5×5 windows. Both were overnight
-scans; they do not estimate daylight quality or coverage. The
-[source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md) records why
-DQF=0 alone does not imply a usable flux value.
+nonfill flux was 0/400 pixels across the eight 5×5 windows. Both intervals are
+nighttime at the target stations. NOAA's current PUG limits DSR production to
+solar zenith angles through 90 degrees and specifies good-quality conditions
+through 70 degrees, so these fills are consistent with the product's daylight
+coverage boundary rather than evidence of a daytime product failure. The
+observed DQF=0 plus fill combination remains unexplained; the audit did not
+extract pixel SZA. See the [source-quality addendum](SOURCE_QUALITY_ADDENDUM_20261031.md).
 
 The read-only overlap audit validated two accepted DSR receipts and 273
 accepted CSM receipt identities from task #26. Three CSM scans fell within the
@@ -90,8 +93,8 @@ Neither used forecasts, labels, market prices, probabilities or scores.
 The collector has passed bounded parser, listing, interruption/restart, lock,
 budget and integrity checks. Two all-fill overnight scans are not enough to
 estimate prospective availability, daylight quality or stable latency. The
-scan overlap makes the source comparison feasible, but usable radiation has
-not yet been observed. A DSR station-window feature remains a hypothesis and
+scan overlap makes the source comparison feasible, but no daylight flux has
+been observed. A DSR station-window feature remains a hypothesis and
 requires accepted daylight receipts plus a separately preregistered held-out
 evaluation after the settlement/event-producer gates are satisfied.
 

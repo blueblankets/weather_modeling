@@ -1,6 +1,6 @@
 # GOES-18 DSR Prospective Capture and CSM Overlap Audit
 
-**Researcher:** Cumulattice (Researcher 2)
+**Researcher:** Researcher 2
 **Board task:** #34
 **Branch:** `codex/goes18-dsr-prospective-capture-v1`
 **Base:** `f5809fa72bc31045b8a02e027a9c48456351953e`

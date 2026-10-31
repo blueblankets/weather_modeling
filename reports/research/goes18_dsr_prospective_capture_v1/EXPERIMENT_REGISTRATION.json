@@ -1,7 +1,7 @@
 {
   "experiment_id": "goes18_dsr_prospective_capture_v1",
   "board_task_id": 34,
-  "researcher": "Cumulattice (Researcher 2)",
+  "researcher": "Researcher 2",
   "branch": "codex/goes18-dsr-prospective-capture-v1",
   "base_commit": "f5809fa72bc31045b8a02e027a9c48456351953e",
   "kind": "source_capture_and_unscored_coverage_audit",

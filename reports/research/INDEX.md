@@ -22,7 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | `goes18_dsr_window_read_feasibility_v1/` | one GOES-18 DSR full-disk object; eight fixed airport 5x5 windows | HTTP range reads exactly match full parse at 5.36% of full-object bytes; source-feasibility only, prospective capture and forecast value untested | branch `codex/goes18-dsr-window-read-feasibility-v1` |
-| `goes18_dsr_prospective_capture_v1/` | preregistered GOES-18 DSR receipt-only capture for eight frozen airport windows | Collector checks passed and a live chunked listing was parsed; no post-start station scan or forecast-value result yet | branch `codex/goes18-dsr-prospective-capture-v1` |
+| `goes18_dsr_prospective_capture_v1/` | preregistered GOES-18 DSR capture for eight frozen airport windows and source-only CSM overlap | One prospective overnight scan is all-fill despite DQF=0; no interval overlap with two task-26 CSM scans; too early for coverage or value conclusions | branch `codex/goes18-dsr-prospective-capture-v1` |
 
 ## Index update rule
 

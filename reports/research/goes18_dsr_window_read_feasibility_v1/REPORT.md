@@ -1,8 +1,8 @@
 # GOES-18 DSR Station-Window HTTP Range Read Feasibility
 
-**Experiment:** `goes18_dsr_window_read_feasibility_v1`  
-**Researcher:** Researcher 2  
-**Board task:** #33  
+**Experiment:** `goes18_dsr_window_read_feasibility_v1`
+**Researcher:** Researcher 2
+**Board task:** #33
 **Verdict:** PASS for source retrieval feasibility on the one frozen object; no model-skill result.
 
 ## Question

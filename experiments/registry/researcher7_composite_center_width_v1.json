@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher7_composite_center_width_v1",
+  "owner": "Researcher 7",
+  "board_task": 50,
+  "state": "frozen_before_development_scoring",
+  "base_commit": "84a780584ff1d11c6ac65779a86c3a8f5cef8f5c",
+  "branch": "codex/researcher7-composite-center-width-v1",
+  "hypothesis": "The nonlinear center correction from experiment #42 and the preceding-OOF-day calibrated logistic width from experiment #45 capture complementary errors in frozen C1+B, and their unchanged deterministic composition produces lower proper scores than either component alone.",
+  "candidate_family": "Fixed, no-refit logistic CDF composed from Researcher 5 candidate_location_f and Researcher 4 candidate_scale_f, no added features, thresholds 40..110 inclusive, all rows retained.",
+  "new_information": "The combined predictive distribution has never been evaluated: #42 adjusted the center while retaining B width, and #45 adjusted the width while retaining B center. The hypothesis tests their interaction without selecting new model parameters.",
+  "allowed_datasets": [
+    "researcher4_online_width_v1/scored/predictions.csv.gz at commit 84a7805, SHA256 70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc; available in this checkout",
+    "researcher5_nonlinear_c1b_v1/scored/scored_rows.csv.gz at original committed #42 branch, SHA256 55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca; pass --nonlinear-predictions path to SHA-verified existing local file, no downloads",
+    "Original frozen C1+B prediction artifact SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c; same 42657 original keys in both component source datasets"
+  ],
+  "input_hashes": {
+    "width": "70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc",
+    "nonlinear": "55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca",
+    "c1b": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+  },
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "No new per-row sources. Use only #42 and #45 frozen out-of-fold decisions on the same original decision timestamps. #45 scale was learned on earlier OOF event dates at least seven days before the evaluated fold; #42 nonlinear boosters use earlier training-fold ACIS labels, but incorrectly used in-sample B residual targets despite its registry describing out-of-sample residual training. Historical feature availability is assumption-qualified and exact outcome source remains ACIS proxy. No causal/settlement certification claimed.",
+  "training_interval": "No fitting, tuning, weight learning or recalibration in this experiment. Component models and fold-specific scales are immutable; use original 2026-02-03 through 2026-06-29 28 chronological station-fold test blocks, existing 814 station-dates, 8 stations, 42657 decision rows.",
+  "development_folds": ["All original 28 frozen #42/#45 shared station-fold blocks, retaining all 42657 exact station/fold/event-date/decision-time keys; all previously exposed ACIS-proxy development outcomes."],
+  "model": {
+    "center": "Exactly nonlinear candidate_location_f from SHA-pinned #42 saved output; no floor change.",
+    "scale": "Exactly candidate_scale_f from SHA-pinned #45 saved output; no update/recalibration.",
+    "survival": "P(T >= k) = 1 / (1 + exp((k-center)/scale)), k integer 40..110; full discrete-contract mass is formed from adjacent survival differences with open tails",
+    "comparators": "Frozen C1+B, #42 nonlinear center/B width, #45 B center/online width, matched key by key",
+    "search": "Exactly one deterministic composition; no fitted or selected mixing parameter, time gate, station switch or hyperparameter search."
+  },
+  "primary_metric": "Each station-date: mean squared threshold error for 40..110 inclusive across all its intraday rows; then mean dates within station and equal-weight mean across all 8 stations. Candidate-minus-#42 and candidate-minus-#45 jointly primary, candidate-minus-frozen-B also reported.",
+  "uncertainty": "4000 station-stratified station-date block bootstrap draws, seed 20261103, for each paired contrast. Same-calendar-day block bootstrap and station/time-band/month diagnostics are descriptive. All intraday rows of each station-date remain dependent.",
+  "safety_checks": [
+    "Stop NO_SCORE if any input hash or exact 42657-row/fold/station key parity fails, B location/width/label mismatch or source/comparator score cannot be reconstructed within 1e-6 F.",
+    "Every station candidate-minus-frozen-B mean CRPS must be <= +0.02 F; no station candidate-minus-either-component mean may exceed +0.02 F.",
+    "Candidate p99 row CRPS may not exceed the better individual component p99 by > +0.25 F; central logistic 90% nominal interval coverage may not degrade >3 percentage points against the better component pooled.",
+    "From the unchanged logistic survival 40..110F grid compute nonnegative normalized integer-temperature bracket masses; this is a representation check, not settled Kalshi event-rule binding.",
+    "No price, payout, bid/ask, fill, fee or profit claim; #21 accepted-event producer, #11 source-bound outcome/market stream and exact event-specific source/version gates required before exchange evaluation."
+  ],
+  "stop_conditions": [
+    "ADVANCE_FRESH_CONFIRMATION_ONLY if candidate beats each #42 and #45 by at least 0.005 F equal-station-date mean CRPS and each paired 95% CI upper < 0, and all safety checks pass; otherwise REJECT or INCONCLUSIVE with no post-score changes under this ID.",
+    "A pass is only exploratory development evidence because both source models and labels have been exposed, #42 has a registry training-target mismatch, and historical feature receipt / current settlement source are unverified; no deployment or baseline replacement.",
+    "One frozen deterministic composition and one development score, one future sealed request maximum if separately owner-authorized and data available. No added data or downloads."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

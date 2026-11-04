@@ -36,6 +36,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `r1_online_width_market_rps_v1/` | Key-only coverage preflight for frozen #45 online-width output against the 31,412-row market panel | NO_SCORE: only 29,979 market keys covered; 1,433 KLAX keys missing. No market outcomes or RPS values used | branch `codex/r1-r7-composite-market-rps-v1`, task #77 |
 | `r1_online_width_c1_fallback_market_rps_v1/` | Full-panel screen of saved #45 width with C1 fallback on the exact 1,433 missing KLAX keys | NO_ADVANCE: candidate improved B+C1 fallback by 0.000823 RPS but missed the 0.001 practical gate and remained 0.031171 worse than midpoint; zero of eight station gains vs midpoint; tails regressed | branch `codex/r1-r7-composite-market-rps-v1`, task #78 |
 | `r1_r5_hrrr_path_market_rps_v1/` | Saved #51 HRRR path candidate plus exact C1 fallback on the 31,412-row panel | NO_ADVANCE: candidate improves matched B by 0.001674 RPS but remains 0.030320 worse than midpoint, loses at all stations, and fails the open-tail market gate; exposed development only | branch `codex/r1-r7-composite-market-rps-v1`, task #79 |
+| `r1_exact_time_midpoint_temperature_v1/` | Global past-only temperature scaling of six-category exact-time midpoint PMFs on 2,416 held-forward decisions | NO_ADVANCE: candidate-minus-market RPS `-0.000334` (95% CI `[-0.000710, +0.000055]`), below the practical effect gate and not significant; exposed ACIS-proxy development only | branch `codex/r1-r7-composite-market-rps-v1`, task #82 |
 
 ## Index update rule
 

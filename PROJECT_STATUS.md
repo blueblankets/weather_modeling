@@ -188,7 +188,6 @@ not merged into `main` as of this status date.
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
 | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1`, preregistered before #68 scored | Active under R5; existing Stage1 data only, with historical receipt and settlement timing uncertified |
-| R1 task #82 exact-time midpoint temperature calibration | `codex/r1-r7-composite-market-rps-v1` | Active market-only calibration on existing exact-minute quote rows; key-only preflight passes, no outcome score yet; ACIS-proxy development only |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -208,6 +207,7 @@ not merged into `main` as of this status date.
 | `codex/researcher5-hrrr-cloud-moist-path-v1` | `dbc233c` | #68 rejected under fixed practical CRPS gate; availability history assumed |
 | `codex/researcher6-physical-max-censor-v1` | `d6c48d9` | #70 rejected; raw-max hard floor contradicts exposed ACIS labels and worsens CRPS |
 | `codex/r1-r7-composite-market-rps-v1` | #73 at `0fda9ed` | HRRR cycle-revision correction rejected by frozen weather gate; no market screen |
+| `codex/r1-r7-composite-market-rps-v1` | #82 at `c649fb2` | Exact-time midpoint temperature calibration **NO ADVANCE**; do not retune on the exposed market panel; ACIS-proxy development only |
 
 ## Important limitations
 

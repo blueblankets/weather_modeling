@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "metrics.json": {
+      "bytes": 12393,
+      "sha256": "e765d60406656142d1fb3a681208d9cb8de60d438dcfd5fccb4743836f32d9e8"
+    },
+    "scored_rows.csv.gz": {
+      "bytes": 128310,
+      "sha256": "df6e797558b0d3c599cf5bf67ecdc467261e067ac1ee4aabeeecf941fb00ef35"
+    }
+  },
+  "exact_minute_key_set_sha256": "27bb3a5475f92737c7546ecabfce49d250b1fab891817cdd2c76c09c537467a0",
+  "experiment_id": "r1_exact_time_midpoint_temperature_v1",
+  "market_rows_commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+  "market_rows_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+  "prediction_rows": 2416,
+  "preflight_sha256": "27b9defccb56901823c194e76c3436744d781da7402c233ffcf414f5b92145b4",
+  "protocol_sha256": "52f7f156725004397ac1c0eb7f887c264cc632d9f9b89548eccc07548699f39c",
+  "schema_version": 1,
+  "scorer_sha256": "803a5c63bc11f139a9fb6be318320524c16127e56f28a82ea10df74c1912edd0",
+  "scoring_commit": "c649fb28be160b61b77a87e09f98a25df141b719",
+  "status": "NO_ADVANCE",
+  "test_key_set_sha256": "2e3f59d6b1badd4c504e3a3c3fb9faaf7f65ac29b4816f51390915f5a10a545e",
+  "verdict": "EXPOSED_ACIS_PROXY_DEVELOPMENT_ONLY"
+}

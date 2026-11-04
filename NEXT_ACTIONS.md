@@ -16,7 +16,6 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | R1 task #82 exact-time midpoint temperature calibration | `codex/r1-r7-composite-market-rps-v1` | One market-only scalar calibration on exact-minute quote rows with strictly earlier-date fitting; existing data only, no weather-feature fit, and proxy-only interpretation. Distinct from blocked #24 and R2 #80/#81; do not touch their worktrees |
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
 
 ## Model experiment status and gate
@@ -86,6 +85,15 @@ Reject this fixed market policy; do not retune #51 on the exposed panel. Any
 next market-facing model must be a distinct, separately registered use of
 existing data, with strict point-in-time inputs and proxy-only interpretation.
 See `reports/research/r1_r5_hrrr_path_market_rps_v1/REPORT.md`.
+
+R1 task #82's exact-time market-midpoint temperature calibration is **NO
+ADVANCE**: it improved midpoint RPS by only `0.000334` (candidate-minus-market
+`-0.000334`; 95% CI `[-0.000710, +0.000055]`), missing both the `0.001` effect
+gate and the interval gate. Seven of eight station points improved and
+open-tail RPS improved, but the global result is too small and uncertain. Do
+not retune gamma or add station/time variants on this exposed panel. The
+experiment used only the frozen existing rows and collected no data. See
+`reports/research/r1_exact_time_midpoint_temperature_v1/REPORT.md`.
 
 ## Dependency-ordered queue
 

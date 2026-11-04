@@ -1,0 +1,374 @@
+{
+  "advance_gate": {
+    "all_exact_minute_test_rows_required": true,
+    "all_pass": false,
+    "candidate_minus_market_ci_pass": false,
+    "candidate_minus_market_practical_pass": false,
+    "minimum_station_gains_pass": true,
+    "nonidentity_gamma_blocks_pass": true,
+    "open_tail_safeguard_pass": true,
+    "station_safeguards_pass": true
+  },
+  "by_local_time_band": {
+    "08_to_10": {
+      "decisions": 376,
+      "means": {
+        "c1_rps": 0.10159687032608576,
+        "candidate_minus_c1_rps": -0.014239264943201676,
+        "candidate_minus_market_rps": 4.068067409402802e-05,
+        "candidate_rps": 0.08735760538288406,
+        "market_rps": 0.08731692470879004
+      }
+    },
+    "10_to_12": {
+      "decisions": 341,
+      "means": {
+        "c1_rps": 0.09583917640466705,
+        "candidate_minus_c1_rps": -0.021052048067120025,
+        "candidate_minus_market_rps": 0.00024381804923753948,
+        "candidate_rps": 0.07478712833754703,
+        "market_rps": 0.07454331028830948
+      }
+    },
+    "12_to_14": {
+      "decisions": 378,
+      "means": {
+        "c1_rps": 0.08131236536783953,
+        "candidate_minus_c1_rps": -0.024285278819353995,
+        "candidate_minus_market_rps": -0.00012888496103108314,
+        "candidate_rps": 0.05702708654848554,
+        "market_rps": 0.05715597150951662
+      }
+    },
+    "14_or_later": {
+      "decisions": 722,
+      "means": {
+        "c1_rps": 0.0569570457969403,
+        "candidate_minus_c1_rps": -0.02636864217958597,
+        "candidate_minus_market_rps": -0.00027212698789337266,
+        "candidate_rps": 0.030588403617354334,
+        "market_rps": 0.030860530605247707
+      }
+    },
+    "before_08": {
+      "decisions": 599,
+      "means": {
+        "c1_rps": 0.10118820454440439,
+        "candidate_minus_c1_rps": -0.02111417391327214,
+        "candidate_minus_market_rps": -0.0005033558906358171,
+        "candidate_rps": 0.08007403063113225,
+        "market_rps": 0.08057738652176806
+      }
+    }
+  },
+  "decisions": 2416,
+  "equal_station_date_means": {
+    "c1_rps": 0.07954874603501856,
+    "candidate_minus_c1_rps": -0.02355956831247572,
+    "candidate_minus_market_rps": -0.00033436144110276465,
+    "candidate_rps": 0.055989177722542846,
+    "market_rps": 0.05632353916364561
+  },
+  "event_dates": 75,
+  "exact_settlement_labels": false,
+  "execution_edge_established": false,
+  "experiment_id": "r1_exact_time_midpoint_temperature_v1",
+  "fresh_independent_dates": 0,
+  "limitations": [
+    "This is a market-only calibration model and does not improve weather-feature fitting.",
+    "The existing market panel and labels are exposed retrospective evidence; this cannot be treated as fresh confirmation.",
+    "The target is an ACIS proxy category. The historical quote-time rule version and exact settlement-source parity are not certified, so no contract-settlement edge can be claimed.",
+    "The normalized midpoint comparison omits executable bid/ask, fees, spread, liquidity, latency, fills, and risk limits.",
+    "No new weather, market, or outcome data may be collected, refreshed, recovered, or backfilled for this assignment."
+  ],
+  "maximum_station_point_degradation_vs_market": 0.0003871512505641083,
+  "new_data_collected": false,
+  "no_station_ci_entirely_adverse_vs_market": true,
+  "nonidentity_gamma_blocks": 5,
+  "open_tail_diagnostics": {
+    "decisions": 401,
+    "equal_station_date_means": {
+      "c1_rps": 0.08647398908788043,
+      "candidate_minus_c1_rps": -0.02470674259611898,
+      "candidate_minus_market_rps": -0.0025423432980307106,
+      "candidate_rps": 0.06176724649176145,
+      "market_rps": 0.06430958978979216
+    }
+  },
+  "outer_blocks": [
+    {
+      "block": 1,
+      "selected_gamma": 1.1,
+      "test_date_end": "2026-04-30",
+      "test_date_start": "2026-04-16",
+      "test_equal_station_date_means": {
+        "c1_rps": 0.08490330962696396,
+        "candidate_minus_c1_rps": -0.026619227003441052,
+        "candidate_minus_market_rps": 3.769467155176435e-05,
+        "candidate_rps": 0.05828408262352291,
+        "market_rps": 0.05824638795197114
+      },
+      "test_rows": 472,
+      "test_station_dates": 79,
+      "test_unique_dates": 15,
+      "training_cutoff_inclusive": "2026-04-09",
+      "training_rows": 7953,
+      "training_rps_at_selected_gamma": 0.05796058250172869,
+      "training_station_dates": 319,
+      "training_stations": 8,
+      "training_support_pass": true
+    },
+    {
+      "block": 2,
+      "selected_gamma": 1.15,
+      "test_date_end": "2026-05-15",
+      "test_date_start": "2026-05-01",
+      "test_equal_station_date_means": {
+        "c1_rps": 0.07660051050711922,
+        "candidate_minus_c1_rps": -0.02155381902555057,
+        "candidate_minus_market_rps": -0.0011542910404794072,
+        "candidate_rps": 0.05504669148156864,
+        "market_rps": 0.056200982522048054
+      },
+      "test_rows": 697,
+      "test_station_dates": 108,
+      "test_unique_dates": 15,
+      "training_cutoff_inclusive": "2026-04-24",
+      "training_rows": 8515,
+      "training_rps_at_selected_gamma": 0.05827843021872666,
+      "training_station_dates": 389,
+      "training_stations": 8,
+      "training_support_pass": true
+    },
+    {
+      "block": 3,
+      "selected_gamma": 1.15,
+      "test_date_end": "2026-05-30",
+      "test_date_start": "2026-05-16",
+      "test_equal_station_date_means": {
+        "c1_rps": 0.07882357778174869,
+        "candidate_minus_c1_rps": -0.022704760275646597,
+        "candidate_minus_market_rps": 0.0002896083365934869,
+        "candidate_rps": 0.056118817506102106,
+        "market_rps": 0.05582920916950861
+      },
+      "test_rows": 533,
+      "test_station_dates": 108,
+      "test_unique_dates": 15,
+      "training_cutoff_inclusive": "2026-05-09",
+      "training_rows": 9072,
+      "training_rps_at_selected_gamma": 0.05794290704243939,
+      "training_station_dates": 490,
+      "training_stations": 8,
+      "training_support_pass": true
+    },
+    {
+      "block": 4,
+      "selected_gamma": 1.15,
+      "test_date_end": "2026-06-14",
+      "test_date_start": "2026-05-31",
+      "test_equal_station_date_means": {
+        "c1_rps": 0.08763869794171872,
+        "candidate_minus_c1_rps": -0.032383733256658886,
+        "candidate_minus_market_rps": -0.00035304572536621237,
+        "candidate_rps": 0.05525496468505983,
+        "market_rps": 0.05560801041042605
+      },
+      "test_rows": 520,
+      "test_station_dates": 83,
+      "test_unique_dates": 15,
+      "training_cutoff_inclusive": "2026-05-24",
+      "training_rows": 9751,
+      "training_rps_at_selected_gamma": 0.05776660507513346,
+      "training_station_dates": 598,
+      "training_stations": 8,
+      "training_support_pass": true
+    },
+    {
+      "block": 5,
+      "selected_gamma": 1.15,
+      "test_date_end": "2026-06-29",
+      "test_date_start": "2026-06-15",
+      "test_equal_station_date_means": {
+        "c1_rps": 0.07788943299860186,
+        "candidate_minus_c1_rps": -0.02022420635920793,
+        "candidate_minus_market_rps": 0.00015841242953816906,
+        "candidate_rps": 0.05766522663939393,
+        "market_rps": 0.05750681420985576
+      },
+      "test_rows": 194,
+      "test_station_dates": 30,
+      "test_unique_dates": 15,
+      "training_cutoff_inclusive": "2026-06-08",
+      "training_rows": 10256,
+      "training_rps_at_selected_gamma": 0.057576604246243855,
+      "training_station_dates": 695,
+      "training_stations": 8,
+      "training_support_pass": true
+    }
+  ],
+  "paired_station_stratified_date_bootstrap_95pct_ci": {
+    "candidate_minus_c1_rps": [
+      -0.029338393427679393,
+      -0.017733444056264706
+    ],
+    "candidate_minus_market_rps": [
+      -0.0007102292222431874,
+      5.495492094075332e-05
+    ]
+  },
+  "preflight_sha256": "27b9defccb56901823c194e76c3436744d781da7402c233ffcf414f5b92145b4",
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "protocol_sha256": "52f7f156725004397ac1c0eb7f887c264cc632d9f9b89548eccc07548699f39c",
+  "schema_version": 1,
+  "scorer_sha256": "803a5c63bc11f139a9fb6be318320524c16127e56f28a82ea10df74c1912edd0",
+  "scoring_commit": "c649fb28be160b61b77a87e09f98a25df141b719",
+  "station_bootstrap_95pct_ci": {
+    "KATL": {
+      "candidate_minus_c1_rps": [
+        -0.05087604497805652,
+        -0.0058253905300898155
+      ],
+      "candidate_minus_market_rps": [
+        -0.0010833222941729098,
+        0.001999809965997074
+      ]
+    },
+    "KAUS": {
+      "candidate_minus_c1_rps": [
+        -0.04444504127056598,
+        -0.0032269639515551223
+      ],
+      "candidate_minus_market_rps": [
+        -0.0015749090430794168,
+        0.0004409700022075419
+      ]
+    },
+    "KBOS": {
+      "candidate_minus_c1_rps": [
+        -0.03352301554714385,
+        -0.01033095818717139
+      ],
+      "candidate_minus_market_rps": [
+        -0.0014142016868030276,
+        0.0009895781623840444
+      ]
+    },
+    "KDEN": {
+      "candidate_minus_c1_rps": [
+        -0.02255665650014452,
+        -0.0035878258857684944
+      ],
+      "candidate_minus_market_rps": [
+        -0.0016855334734108016,
+        1.7198696680873805e-05
+      ]
+    },
+    "KLAX": {
+      "candidate_minus_c1_rps": [
+        -0.06461624898975478,
+        -0.03953001683816216
+      ],
+      "candidate_minus_market_rps": [
+        -0.0013644094008898782,
+        -0.0001769060808238527
+      ]
+    },
+    "KMSY": {
+      "candidate_minus_c1_rps": [
+        -0.0398279478418089,
+        0.003422408399446127
+      ],
+      "candidate_minus_market_rps": [
+        -0.0016524131666875706,
+        0.0010315742774557777
+      ]
+    },
+    "KPHX": {
+      "candidate_minus_c1_rps": [
+        -0.026666173844015033,
+        0.0017890903007264417
+      ],
+      "candidate_minus_market_rps": [
+        -0.0009738105383092469,
+        0.0008676782550096599
+      ]
+    },
+    "KSEA": {
+      "candidate_minus_c1_rps": [
+        -0.03291459765631077,
+        -0.006198070624859199
+      ],
+      "candidate_minus_market_rps": [
+        -0.0009222922336877834,
+        0.0009085724248367885
+      ]
+    }
+  },
+  "station_count": 8,
+  "station_dates": 408,
+  "station_equal_date_means": {
+    "KATL": {
+      "c1_rps": 0.0980286614278471,
+      "candidate_minus_c1_rps": -0.028117985617053448,
+      "candidate_minus_market_rps": 0.0003871512505641083,
+      "candidate_rps": 0.06991067581079366,
+      "market_rps": 0.06952352456022956
+    },
+    "KAUS": {
+      "c1_rps": 0.07324178731065002,
+      "candidate_minus_c1_rps": -0.02286807964867429,
+      "candidate_minus_market_rps": -0.0006259985330394499,
+      "candidate_rps": 0.05037370766197573,
+      "market_rps": 0.05099970619501518
+    },
+    "KBOS": {
+      "c1_rps": 0.09008573236337787,
+      "candidate_minus_c1_rps": -0.021800361166664044,
+      "candidate_minus_market_rps": -0.000252761357950939,
+      "candidate_rps": 0.06828537119671382,
+      "market_rps": 0.06853813255466477
+    },
+    "KDEN": {
+      "c1_rps": 0.06261870532865695,
+      "candidate_minus_c1_rps": -0.013104899139883289,
+      "candidate_minus_market_rps": -0.000868282940557057,
+      "candidate_rps": 0.04951380618877366,
+      "market_rps": 0.05038208912933072
+    },
+    "KLAX": {
+      "c1_rps": 0.09447947689269356,
+      "candidate_minus_c1_rps": -0.05211680268297511,
+      "candidate_minus_market_rps": -0.0007886634805426641,
+      "candidate_rps": 0.04236267420971845,
+      "market_rps": 0.04315133769026112
+    },
+    "KMSY": {
+      "c1_rps": 0.0748755966541629,
+      "candidate_minus_c1_rps": -0.018109967042588708,
+      "candidate_minus_market_rps": -0.0003963733261220216,
+      "candidate_rps": 0.05676562961157421,
+      "market_rps": 0.05716200293769624
+    },
+    "KPHX": {
+      "c1_rps": 0.05839615426056733,
+      "candidate_minus_c1_rps": -0.012509574196116995,
+      "candidate_minus_market_rps": -0.00010502112476215336,
+      "candidate_rps": 0.04588658006445032,
+      "market_rps": 0.04599160118921249
+    },
+    "KSEA": {
+      "c1_rps": 0.08466385404219272,
+      "candidate_minus_c1_rps": -0.019848877005849856,
+      "candidate_minus_market_rps": -2.494201641194046e-05,
+      "candidate_rps": 0.06481497703634288,
+      "market_rps": 0.06483991905275481
+    }
+  },
+  "station_point_improvement_count_vs_market": 7,
+  "status": "NO_ADVANCE",
+  "task": 82,
+  "uses_market_prices_for_model_fit": true,
+  "verdict": "EXPOSED_ACIS_PROXY_DEVELOPMENT_ONLY"
+}

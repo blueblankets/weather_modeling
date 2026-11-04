@@ -51,6 +51,16 @@ review must bind event-specific labels, check midday/KDEN adverse regimes,
 station and tail calibration, and source timestamp eligibility. Do not merge
 the width adapter into the live model on this retrospective score alone.
 
+**Researcher 7 composition lead (task #50, branch-only):**
+The frozen no-fit #42-center + #45-width combination passes its development
+numerical gate on exposed ACIS-proxy rows (0.883200F CRPS vs B 0.913720F,
+#42 0.896832F, and #45 0.900116F). #42 has since been formally rejected for
+registration mismatch, so this composition cannot be treated as an approved
+model. Wait for the distinct, compliant OOF nonlinear candidate to be frozen
+and for #21/#11 to provide real accepted event/label evidence; any future
+combination requires a new registration and independent future evaluation.
+Do not schedule duplicate #42/#45 audits or re-score task #50's used dates.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

@@ -1,0 +1,15 @@
+{
+  "experiment_id": "researcher7_composite_center_width_v1",
+  "metrics_sha256": "32007da269658dbdd0fdfeeebe8e92c61feea0b5a7f1a8f6a24617baea3de617",
+  "new_weather_data_collected": false,
+  "nonlinear_reacquisition": "git show codex/researcher5-nonlinear-c1b-v1:reports/research/researcher5_nonlinear_c1b_v1/scored/scored_rows.csv.gz (verify original SHA, do not read dirty source code)",
+  "nonlinear_sha256": "55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca",
+  "original_c1b_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "output_units": "F; grid 40..110F integer survival",
+  "prediction_sha256": "a1941bede689558c7e01d8eda11a920d4c20d5c0b8cc942e0878d84eb0ca01e9",
+  "registration_verdict": "ADVANCE_FRESH_CONFIRMATION_ONLY",
+  "registry_sha256": "39e1f87abea6d0339a9ff6a6914f6ede164eaa9289f17abbffb87338a92b083b",
+  "scorer_sha256": "f65b11be734d186ece47c43d2d1deaef59b937c6f80016019b3c1afb298ab279",
+  "source_rows": 42657,
+  "width_sha256": "70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc"
+}

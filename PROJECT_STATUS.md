@@ -96,9 +96,10 @@ merged into `main` as of this status date.
   four time-gated residual-center interactions on frozen B were rejected
   (CRPS delta −0.003160 F, 95% date-bootstrap CI crossing zero).
 - Task #42, `codex/researcher5-nonlinear-c1b-v1`:
-  a separately owned nonlinear center experiment reports a frozen B OOF
-  development gain; independent upstream-source and untouched confirmation
-  still required. No main/production model change.
+  the saved nonlinear center improves exposed B OOF development CRPS by 1.85%,
+  but task #46 independently found a registered training-target mismatch
+  (in-sample rather than OOF residuals). Task #42 is **REJECTED for registered
+  model advancement**; no main/production model change.
 - Task #45, `codex/researcher4-online-width-v1`:
   frozen B-center, chronological out-of-fold, hierarchical uncertainty-width
   experiment advanced **for fresh confirmation only** on 42,657 matching
@@ -107,6 +108,13 @@ merged into `main` as of this status date.
   decisions worsen, one KDEN fold worsens and 90% interval coverage remains
   inadequate. An opt-in shadow-only adapter is available, with default live
   behavior unchanged. Neither exact settlement skill nor trading edge is shown.
+- Task #50, `codex/researcher7-composite-center-width-v1`:
+  a preregistered no-fit combination of #42's saved nonlinear center and
+  #45's saved calibrated width scores **0.883200F** equal-station-date CRPS
+  on 42,657 exposed OOF rows, versus 0.913720F for frozen B, 0.896832F for
+  #42 and 0.900116F for #45. Numerical incremental gates and station/tail
+  safeguards pass, but #42 registration compliance and all fresh/source/market
+  confirmation gates remain unsatisfied. **Exploratory branch evidence only.**
 
 The active critical path remains the accepted raw-source 29-field event
 producer (#21), followed by prospective paired forecast/outcome/quote

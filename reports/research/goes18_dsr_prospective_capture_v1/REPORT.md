@@ -1,9 +1,12 @@
 # GOES-18 DSR prospective capture — implementation checkpoint
 
-**Status:** the collector is stopped and is being safely recovered. Its latest
-verified checkpoint is poll 96 at 2026-10-31T06:18:47.850Z, with seven accepted
-objects. The prior PID is absent. No daylight receipt, forecast improvement,
-settlement, market-price, or trading-edge result has been established.
+**Status:** the original run was recovered and the 64 MiB daylight preflight
+was armed at 2026-11-04T02:01:37Z. The collector is running in a tracked
+terminal session. Latest verified poll 101 at 2026-11-04T02:12:59Z failed on
+retryable DNS resolution before a listing response. Seven accepted receipts
+remain nighttime fill; both recovered objects remain retryable. No daylight
+receipt, forecast improvement, settlement, market-price, or trading-edge
+result has been established.
 
 ## Scope and preregistered boundaries
 
@@ -23,13 +26,25 @@ provenance and resume behavior.
 
 ## Current recovery checkpoint — 2026-11-04
 
-The run summary at poll 96 records seven accepted DSR objects, 12,720,516
-reserved bytes of the 8,000,000,000-byte cap, and two terminal object states.
-Both terminal states are the same local `PermissionError [WinError 5]` while
-replacing `budget_state.json`; the failed requests did not reach a range body.
-All 1,400 sampled station-window pixels were DQF=0 but raw fill at nighttime.
-The last verified poll had one retryable DNS listing error. The lock file's
-PID 35384 is absent, so process liveness is not inferred from that file.
+Before recovery, the run summary at poll 96 had seven accepted DSR objects,
+12,720,516 reserved bytes of the 8,000,000,000-byte cap, and two terminal
+object states. Both were local `PermissionError [WinError 5]` failures while
+replacing `budget_state.json`; neither failed attempt reached a range body.
+The 1,400 pixels in those seven accepted station-window receipts were DQF=0
+but raw fill at nighttime. Recovery reopened only those two registered keys.
+After switching the collector to the approved network session, poll 102
+accepted one recovery key; the second remains retryable. Twelve older
+pre-arm objects were marked stale and are not being backfilled.
+
+The daylight preflight was armed at 02:01:37Z. At poll 102, 13,604,084 bytes
+were reserved under the original 8 GB cap and 818,032 bytes of the 67,108,864
+additional DSR-range cap had been reserved. Those range bytes came from the
+explicit recovery retry, not a daylight sample. The recovered scan ended on
+October 31 and was accepted locally about 93.1 hours later; it is excluded
+from the post-arm 12+3 sample and is not evidence of NOAA publication delay.
+The tracked collector session is 70803. The latest poll succeeded, but no
+daylight sample is available yet. Polls 97–101 had retryable DNS failures
+before a listing response; network-enabled polling then succeeded.
 
 The recovery code makes the journal authoritative for reservations, uses a
 bounded replace retry, records its active code hash without changing the
@@ -51,9 +66,14 @@ This remains source-only.
 ## Implementation and checks
 
 The collector is `scripts/research/collect_goes18_dsr_prospective_v1.py`.
-The optional `satellite` dependency group contains h5py, netCDF4, and pyproj.
-The test module covers key parsing, durable budget enforcement, chunked S3
-listing, range response bounds, receipt integrity, and torn-ledger recovery.
+The read-only preflight auditor is
+`scripts/research/audit_goes18_dsr_daylight_preflight_v1.py`. It verifies
+sample membership, receipt hashes, raw DQF/DSR grids, geometry, the 64 MiB
+reservation cap, station usable-pixel counts and receipt timing before it emits
+a pass/fail result. The optional `satellite` dependency group contains h5py,
+netCDF4, and pyproj. Focused tests cover collection persistence and the
+preflight auditor's complete, failed-coverage, incomplete and tampered-receipt
+cases.
 
 Checks completed on 2026-10-31:
 
@@ -74,6 +94,11 @@ Checks completed on 2026-10-31:
   the object then completed. An intentionally modified receipt was rejected
   by its digest check. Both checks used ignored smoke directories and are not
   part of the prospective run.
+- On 2026-11-04, the 20 prospective-collector tests and four new daylight
+  preflight auditor tests passed. The new auditor's synthetic checks cover a
+  passing sample, insufficient eligible-station coverage, incomplete sample
+  status and modified-receipt rejection. No live daylight sample has yet been
+  audited.
 
 ## Prospective source checkpoint
 
@@ -170,7 +195,11 @@ product-specific resolution.
   `RECOVERY_AND_DAYLIGHT_QUALIFICATION_AMENDMENT_20261104.md`
 - Collector: `scripts/research/collect_goes18_dsr_prospective_v1.py`
 - Read-only comparison: `scripts/research/audit_goes18_dsr_csm_overlap_v1.py`
-- Focused tests: `tests/research/test_goes18_dsr_prospective_v1.py`
+- Focused tests:
+  `tests/research/test_goes18_dsr_prospective_v1.py` and
+  `tests/research/test_goes18_dsr_daylight_preflight_v1.py`
+- Daylight preflight auditor:
+  `scripts/research/audit_goes18_dsr_daylight_preflight_v1.py`
 - Bounded listing smoke ledger: ignored runtime directory
   `data/raw/goes18_dsr_prospective_capture_v1_listing_smoke_v3`
 - Historical object and interruption smoke outputs are likewise under ignored

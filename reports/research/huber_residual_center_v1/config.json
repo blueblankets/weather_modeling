@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "experiment_id": "huber_residual_center_v1",
+  "status": "PREDECLARED_NO_CANDIDATE_SCORING",
+  "registered_task": {
+    "board_id": 57,
+    "owner": "Researcher 2",
+    "branch": "codex/huber-residual-center-v1",
+    "base_commit": "392209f"
+  },
+  "collection_policy": {
+    "existing_data_only": true,
+    "network_access": false,
+    "downloads": false,
+    "collectors": false,
+    "market_prices_or_payouts": false
+  },
+  "resolution": {
+    "c1_baseline_artifact_root": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1",
+    "rule": "Resolve the baseline artifacts from the frozen feature-family config against this root and verify every recorded byte count and digest."
+  },
+  "inputs": {
+    "stage1_panel_manifest": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/data/processed/full_history_causal_training_panel_v1/PANEL_MANIFEST.json",
+      "bytes": 114300,
+      "sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325"
+    },
+    "feature_family_config": {
+      "path": "reports/research/full_history_feature_mechanisms_v1/config.json",
+      "bytes": 3317,
+      "sha256": "79c0f8c688db8086d97d4a8018b10ba368c5058bd91363f84c5d489a00515e3f"
+    },
+    "feature_family_scorer": {
+      "path": "scripts/research/score_full_history_feature_family_v1.py",
+      "bytes": 17107,
+      "sha256": "c322c29d7e81836ed4566dfd58a0caf176081f3fa6d0143cc7aaacc73e78b98c"
+    },
+    "b_sidecar_manifest": {
+      "path": "reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json",
+      "bytes": 3339,
+      "sha256": "d091a7ce37c7f80214270b67c69d4da1f5f313aab84ab769919ed2a5bdcb18e8"
+    },
+    "b_sidecar": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1/reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz",
+      "bytes": 10335159,
+      "sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"
+    },
+    "b_oof_manifest": {
+      "path": "reports/research/full_history_feature_mechanisms_v1/scored/B/manifest.json",
+      "bytes": 1927,
+      "sha256": "b651294a6e1419d5ab540318df4844b778a8b08d30d9e3d0c32178ddcf9fd292"
+    },
+    "b_oof_predictions": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1/reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz",
+      "bytes": 3077374,
+      "rows": 42657,
+      "sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+    },
+    "b_oof_folds": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1/reports/research/full_history_feature_mechanisms_v1/scored/B/folds.json",
+      "bytes": 5625,
+      "sha256": "e3ba376ecdf1ea6fc2fda33615511d61c257c917e942af6ef15deaeabed968ee"
+    }
+  },
+  "design": {
+    "hypothesis": "The frozen C1+B ridge residual correction may be sensitive to a small number of extreme training residuals. A fixed Huber loss may improve the center correction on later station-dates without changing features or coverage.",
+    "population": "Eight stations and all exact frozen B OOF test keys (42,657 decisions, 28 station-folds); ACIS proxy labels, already exposed development dates.",
+    "features": "Exactly the existing 29 C1+B features from the frozen B family; no new feature, interaction, or missingness rule.",
+    "target": "r = label_max_temp_f - operator_base_f, using the existing V5 base=max(consensus_remaining_max_f,max_temp_so_far_f).",
+    "huber_delta_degf": 2.0,
+    "objective": "Minimize sum_i date_weight_i * Huber_delta(r_i - intercept - x_i beta) + alpha/2 * ||beta||^2; date_weight_i=1/count(rows in its event_local_date); intercept is unpenalized.",
+    "solver": {
+      "algorithm": "IRLS weighted centered ridge equations with unpenalized intercept",
+      "maximum_iterations": 100,
+      "tolerance": 1e-08,
+      "robust_weight": "min(1, delta/abs(residual))"
+    },
+    "preprocessing": "Reuse V5 training-only date-weighted median imputation and scaling, fit on full-training dates only. Missing B fields use those training medians; all frozen parent rows remain eligible.",
+    "no_search": "Delta=2.0 F is fixed. No feature, station, time-band, threshold, delta, or source search."
+  },
+  "model": {
+    "control": "Reproduced standard V5 ridge correction with the same 29 features and rows.",
+    "candidate": "Huber-loss ridge correction with the same 29 features and rows.",
+    "ridge_alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "threshold_grid_degf": [
+      40,
+      110,
+      1
+    ],
+    "residual_clip_degf": 8.0,
+    "scale": "Fixed by station/fold to candidate_scale_f in the frozen B folds artifact; shared by control and candidate.",
+    "alpha_selection": "Choose alpha on the fold's chronological calibration dates only by equal-date mean CRPS at the fixed B scale; ties choose the larger alpha."
+  },
+  "preflight_gate": {
+    "exact_oof_key_parity": true,
+    "fold_count": 28,
+    "ridge_parent_alpha_match_each_fold": true,
+    "ridge_parent_location_max_abs_difference_degf": 1e-08,
+    "huber_convergence_required_for_every_selected_fold": true
+  },
+  "evaluation": {
+    "primary": "Candidate minus reproduced ridge control CRPS, averaged within station-date then equally across stations.",
+    "bootstrap": {
+      "unit": "event_local_date within station; station means equally weighted",
+      "resamples": 10000,
+      "seed": 20260919,
+      "confidence": 0.95
+    },
+    "advance_gate": {
+      "primary_delta_crps_degf_at_most": -0.01,
+      "primary_95pct_ci_upper_below_zero": true,
+      "minimum_station_point_improvements": 6,
+      "no_station_95pct_ci_entirely_adverse": true,
+      "maximum_station_degradation_degf": 0.02,
+      "p95_absolute_error_degradation_max_degf": 0.25,
+      "p99_crps_degradation_max_degf": 0.25
+    },
+    "outcome_policy": "Even a pass is exposed development-only and can authorize only fresh confirmation after #21/#11 causal-input and market-outcome gates. No model promotion, exact settlement claim, Kalshi-edge claim, or trading claim."
+  }
+}

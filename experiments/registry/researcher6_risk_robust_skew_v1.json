@@ -1,0 +1,58 @@
+{
+  "experiment_id": "researcher6_risk_robust_skew_v1",
+  "owner": "Researcher 6",
+  "branch": "codex/researcher6-risk-robust-skew-v1",
+  "base_commit": "63f2651",
+  "hypothesis": "Choosing a signed asymmetric logistic temperature shape to minimize a fixed mixture of mean chronological calibration CRPS, worst-of-three ten-date block CRPS, and empirical central-90% undercoverage penalty, while hard-guarding against worse calibration coverage than the original B distribution, can keep #55's shape-related CRPS benefit with fewer adverse held-out folds and less 90% interval undercoverage. Unlike failed #60, do not inflate either tail or change baseline scale.",
+  "candidate_family": "Original B 29-feature ridge location and fold-specific logistic scale never changed. Three fixed station/civil-local time bands; each signed skew e selected solely on the original earlier 30-day calibration labels using a worst-block proper-score plus coverage objective, not #55's mean-only CRPS or #60's 20/10 tail inflation. A fixed seven-value signed skew grid only; no model refit, feature addition, missing-row dropping, source download, market price or trading action.",
+  "new_information": "Original #55 across exposed 42,657 decisions improved CRPS 2.51% but increased central-90% undercoverage to 87.68% and regressed 4 folds, including KSEA3 +0.07975F. Separate #60 chronological split tail inflation restored coverage to 92.81% but had 10 adverse folds, worst KBOS4 +0.08634F and worse CRPS than #55. These outcomes suggest overly aggressive expansion is not robust. A risk-aware shape *selection* objective that retains original B central interval width while redistributing tail asymmetry is materially distinct from both architectures, and meteorological skew postprocessing plus date-dependent model error motivate it. Each added historical test remains already exposed and cannot constitute independent confirmation.",
+  "scientific_sources": [
+    "Gebetsberger et al. 2019, https://ascmo.copernicus.org/articles/5/87/2019/ (asymmetric logistic temperature postprocessing)",
+    "Barber and Pananjady 2026, https://proceedings.mlr.press/v313/barber26a.html (temporal dependence limits inferential calibration guarantees)",
+    "Worst-block calibration risk and hard empirical coverage guard are predeclared experiments, not theoretical guarantees of future coverage."
+  ],
+  "method": {
+    "inference": "For each original frozen B location mu, original positive scale s, and integer temperature threshold t, S(t)=sigmoid(clip((mu-t)/(s*(1+e)),-40,40)) for t<mu and sigmoid(clip((mu-t)/(s*(1-e)),-40,40)) for t>=mu. No tail factors. e=0 reproduces exact B; e changes distribution tails but leaves median mu and central90 interval total width 2*ln(19)*s unchanged.",
+    "bands": ["05:00-08:59 civil-local", "09:00-13:59 civil-local", "14:00-19:00 civil-local"],
+    "skew_grid": [-0.45, -0.30, -0.15, 0.0, 0.15, 0.30, 0.45],
+    "calibration_date_partition": "sort each ORIGINAL fold's 30 distinct earlier station-local calibration dates. Partition into three consecutive 10-date blocks B1,B2,B3. For each clock band require at least 21 distinct calibration dates in all, and at least seven distinct supported dates in each block, otherwise choose e=0 for that band. Never pool across stations or clock bands.",
+    "score_per_skew": "On the original B centers and scale and all calibration rows of a station/fold/band compute inclusive 40..110F logistic CRPS by date and empirical central90 coverage. Let M_e be mean per-supported-date CRPS, W_e be maximum across the three chronological 10-date blocks of their independent date-mean CRPS, C_e be mean of date-equal empirical 90% interval coverage; C_B is exactly C_e at e=0 on the same rows. Reject any e with C_e < C_B-0.005-1e-12 (hard no-worse-coverage guard). Among eligible values select minimum J_e=0.60*M_e+0.40*W_e+0.015*e^2+0.75*max(0,0.90-C_e), tie breaking (J_e,abs(e),signed e). At least e=0 is always eligible. The risk block is an ordered date block, not the repeated 15-minute prediction sample.",
+    "scale_and_other_models": "Original B ridge alpha, physical maximum floor, fold-specific logistic scale, 29 source features and source chronology reproduced exactly. No new width parameter, no modification of original #55/#60, and no original #48 booster refitting."
+  },
+  "allowed_datasets": [
+    "Existing canonical Stage1 panel sha256 3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "Frozen original B OOF predictions SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "Frozen original B feature sidecar SHA256 4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+    "Frozen #55 signed two-piece logistic predictions SHA256 88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+    "Frozen #48 compliant prequential center predictions SHA256 2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+    "Earlier negative #60 score is mechanism background only. Do not use #60 heldout adverse-fold values for further fit or station/time gating."
+  ],
+  "causal_availability_rules": "At inference only already accepted B center and scale, station and earlier source-ready decision timestamp are needed; e is selected exclusively on original station-local calibration dates strictly earlier than test dates, under original outer source folds with original two-day embargo. Every chosen worst block comprises distinct pre-test calendar dates, not 15min updates as independent samples. The original B ridge/scale may have been fitted or calibrated using those 30 original dates as its frozen protocol allowed; the new e parameters do not see any test labels. Historical forecast publication/receipt/parser/consumer-ready times and ACIS proxy vs exchange settlement operator are unverified, so neither chronological label separation nor this model implies real as-of source availability, fresh skill or trading edge.",
+  "training_interval": "Exactly 28 original eight-station frozen B chronological folds; test date range 2026-02-03 through 2026-06-29, 42,657 existing test keys and 814 station-event days. Each fold's original 30 calibration dates partitioned deterministically into three consecutive 10-date blocks, with 21/7 date support fallback. Not new independent development labels; July consumed historical sealed set excluded.",
+  "development_folds": [
+    "All 42,657 exact original frozen B keys, 28 folds, eight stations, no dropped/missing B feature decisions, parent B row location/scale/label/CRPS fully reproduced on original 29 features before any candidate score.",
+    "Frozen #55 saved scored rows and #48 saved compliant center predictions for same-key comparisons; only secondary/no-fit application of newly B-calibrated e to #48 center, no new selection or training.",
+    "Fully exposed historical ACIS proxy only; no future source-bound complete station dates available and no independent confirmation asserted."
+  ],
+  "primary_metric": "B-risk-robust-shape minus frozen B equal-station/date 40..110F proper survival CRPS, averaged over all 15min decisions per station/date, dates per station, then eight stations equally. 3000 within-station station-date paired bootstrap 95pct CI seed 20261103, plus non-gating 7-observed-day contiguous block bootstrap from saved score deltas. Compare directly vs frozen #55 and optional no-fit #48. Empirical central90 interval coverage pooled by original 42,657 decisions and per station/time/fold, separate lower/upper tail misses, interval width parity with original B, station/fold CRPS, adverse-fold count and maximum, p95 center absolute error, >=5F error rate and p99 CRPS; log per-band block support, signed e and coverage-guard exclusions.",
+  "baseline": "Original frozen C1+B B logistic location+scale on 42,657 decisions; equal-station-date CRPS 0.9137202436243906F; central90 coverage 0.8897484586351595. Direct comparison also to frozen #55 mean-only asymmetric e, CRPS 0.8907928451637482F and coverage 0.876831469629838. Saved #48 compliant center comparison is secondary context only.",
+  "safety_checks": [
+    "Hash-check original B, original B 29-feature local sidecar, Stage1 source manifest and saved #55/#48. Reproduce all original B locations, scales, labels and 28 fold/42,657 original test keys from clean Git model, no unhanded worktree I/O.",
+    "For every station/fold and band explicitly log 30 unique original pre-test calibration dates, 3 chronological 10-date blocks, 21 date total/7 each block minimum and exact e=0 B fallback if insufficient; all testing after original calibration with original embargo.",
+    "Fixed seven-point signed e, objective and hard empirical 90-coverage guard versus B; finite, bounded, monotone CDF; 90% interval width exactly equals B for every key (same s), bracket probabilities sum to one.",
+    "One full 42,657-key heldout run: pooled CRPS, station/date bootstrap, date-block sensitivity, all 8 stations, 28 folds, 3 time bands, lower+upper side miss rates, any adverse fold and calibration support/fallback. Never choose a favorable station or clock band after score.",
+    "Do not claim empirical calibration guarantees with dependent forecasts, source first-public readiness, true TWC/Weather Company payout parity or Kalshi executable trading edge. No new weather data, collector, download, market quote, production change, or sealed history reuse."
+  ],
+  "stop_conditions": [
+    "Exactly one fixed 0.60 mean + 0.40 worst10-date-block proper-score objective, one 0.75 coverage shortfall penalty and 0.005 hard original B calibration-coverage tolerance, seven e choices and three fixed local bands. No postscore adaptation of weights, signed skew grid, block support, fallback or station selection on the exposed test rows.",
+    "Historical development advancement only if B+robust e minus B CRPS <= -0.010F with paired 95pct CI upper below zero; candidate minus frozen #55 CRPS <= +0.008F; >=6/8 station aggregate B improvements; no station mean B deterioration >+0.020F or strictly positive date-CI; p95 absolute B-center error rise <=+0.25F, >=5F rate rise <=+0.01 and p99 CRPS rise <=+0.25F.",
+    "Coverage and fold-risk advancement must ALSO show central90 test empirical coverage at least #55+0.005 fraction, at least original B-0.005 fraction, no station central90 loss relative B >0.025 fraction, neither lower nor upper candidate-tail miss > corresponding #55+0.010 fraction; no more than FOUR adverse original B test folds and maximum adverse original B fold delta <=0.07975F. If any gate fails record NO_ADVANCE; do not cherry-pick source folds or refit postscore.",
+    "No actual model promotion or market-edge inference without separate independent source/model review, real certified #21 accepted 29-feature event, authoritative operator/settlement revision-bound #11 weather outcomes and quote timestamps, 75 complete future eight-station dates in fixed 90-day prospective window and model hash/chronology verification."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "output_type": "probabilities"
+}

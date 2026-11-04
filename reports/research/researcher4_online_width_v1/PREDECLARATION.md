@@ -42,3 +42,16 @@ over 0.03. Inspect every station and temporal band, with no post-score station
 selection. This panel has ACIS proxy outcomes and historical availability
 assumptions, so no result represents new independent confirmation, settlement
 accuracy, or executable trading profit.
+
+### Post-score metric implementation correction
+
+The initial output used `log(9)` as the two-sided logistic interval radius
+while labeling the resulting safety diagnostic as **central 90% coverage**.
+`log(9)` is actually the central **80%** interval radius; the preregistered
+central 90% gate requires `log(19)` (5th/95th percentiles). This is a coding
+error in an auxiliary safety metric, not a permitted post-hoc new evaluation
+gate or model modification. Correct the metric to `log(19)` and rerun the
+**original unchanged 0.03 station coverage threshold**, then regenerate all
+hash-bound metrics and decisions. Retain disclosure of the previous wrong
+diagnostic; the candidate's model, selected multipliers, paired CRPS,
+station/date folds, and primary gate are not changed.

@@ -164,8 +164,10 @@ def summarize(out: list[dict], cfg: dict) -> dict:
         per_station[st] = {"decisions": len(z), "station_dates": len(daily[st]),
                            "delta_crps_f": float(np.mean(list(daily[st].values()))),
                            "date_bootstrap_95pct_ci": station_cis[st],
-                           "b_90pct_coverage": float(np.mean(abs(labels-loc) <= math.log(9)*a)),
-                           "candidate_90pct_coverage": float(np.mean(abs(labels-loc) <= math.log(9)*b))}
+                           # Central 90% logistic interval uses 5th/95th
+                           # percentiles: +/- log(0.95/0.05) = +/- log(19).
+                           "b_90pct_coverage": float(np.mean(abs(labels-loc) <= math.log(19)*a)),
+                           "candidate_90pct_coverage": float(np.mean(abs(labels-loc) <= math.log(19)*b))}
     deltas = np.asarray([r["delta_crps_f"] for r in out]); b = np.asarray([r["b_crps_f"] for r in out]); cand = b+deltas
     by_band = {str(band): {"decisions": len(z), "delta_crps_f": float(np.mean([r["delta_crps_f"] for r in z]))}
                for band in (0,1,2) if (z := [r for r in out if r["band"] == band])}

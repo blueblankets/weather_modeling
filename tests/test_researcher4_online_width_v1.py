@@ -1,5 +1,6 @@
 """Causal selection, missing-history fallback and local clock boundaries."""
 import importlib.util
+import math
 import pathlib
 import unittest
 
@@ -34,6 +35,13 @@ class WidthTests(unittest.TestCase):
         idx,details = MOD.choose_multiplier([],"KSEA",2,"2026-05-01",CFG)
         self.assertEqual(idx,CFG["scale_multipliers"].index(1.0))
         self.assertEqual(details["multiplier"],1.0)
+
+    def test_logistic_central_ninety_percent_interval(self):
+        # The 5th and 95th logistic quantiles are +/-ln(19) times scale.
+        # +/-ln(9) instead covers only 80% and must not be labeled 90%.
+        edge=1/(1+math.exp(-math.log(19)))
+        self.assertAlmostEqual(edge,0.95,places=12)
+        self.assertNotAlmostEqual(1/(1+math.exp(-math.log(9))),0.95,places=3)
 
 
 if __name__ == "__main__":unittest.main()

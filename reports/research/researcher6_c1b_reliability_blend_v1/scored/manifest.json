@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "metrics.json": {
+      "bytes": 10631,
+      "sha256": "6a17c2555fff88b3d50abc11c3ab0b4143f3934b303a4ddf79b203d962feca94"
+    },
+    "predictions.csv.gz": {
+      "bytes": 883730,
+      "sha256": "a66532bd9212412fcd6e00678dbfb51bdcd655a5d11485055fdd73acc422457e"
+    }
+  },
+  "experiment_id": "researcher6_c1b_reliability_blend_v1",
+  "input_hashes": {
+    "reports\\research\\full_history_c1_baseline_v1\\scored\\predictions.csv.gz": "3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489",
+    "reports\\research\\full_history_feature_mechanisms_v1\\scored\\B\\predictions.csv.gz": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+  },
+  "market_data_used": false,
+  "status": "EXPOSED_DEVELOPMENT_SCORE"
+}

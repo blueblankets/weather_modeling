@@ -1,0 +1,320 @@
+{
+  "baseline_equal_station_date_crps_degf": 0.9137202436243906,
+  "blend_equal_station_date_crps_degf": 0.9137818536744008,
+  "blend_minus_baseline_degf": 6.16100500101524e-05,
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 20261103,
+  "decisions": 42657,
+  "evidence": "EXPOSED_DEVELOPMENT_ONLY",
+  "experiment_id": "researcher6_c1b_reliability_blend_v1",
+  "fold_weights": {
+    "KATL/1": {
+      "earliest_test_date": "2026-02-12",
+      "latest_allowed_training_date": "2026-02-05",
+      "latest_test_date": "2026-03-15",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KATL/2": {
+      "earliest_test_date": "2026-03-16",
+      "latest_allowed_training_date": "2026-03-09",
+      "latest_test_date": "2026-05-06",
+      "previous_fold_dates_used": 24,
+      "previous_fold_rows_used": 1261,
+      "weight_B": 1.0
+    },
+    "KATL/3": {
+      "earliest_test_date": "2026-05-07",
+      "latest_allowed_training_date": "2026-04-30",
+      "latest_test_date": "2026-06-05",
+      "previous_fold_dates_used": 54,
+      "previous_fold_rows_used": 2928,
+      "weight_B": 1.0
+    },
+    "KAUS/1": {
+      "earliest_test_date": "2026-03-09",
+      "latest_allowed_training_date": "2026-03-02",
+      "latest_test_date": "2026-05-02",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KAUS/2": {
+      "earliest_test_date": "2026-05-03",
+      "latest_allowed_training_date": "2026-04-26",
+      "latest_test_date": "2026-06-04",
+      "previous_fold_dates_used": 24,
+      "previous_fold_rows_used": 1256,
+      "weight_B": 0.7002876186870747
+    },
+    "KBOS/1": {
+      "earliest_test_date": "2026-02-18",
+      "latest_allowed_training_date": "2026-02-11",
+      "latest_test_date": "2026-03-24",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KBOS/2": {
+      "earliest_test_date": "2026-03-25",
+      "latest_allowed_training_date": "2026-03-18",
+      "latest_test_date": "2026-04-23",
+      "previous_fold_dates_used": 24,
+      "previous_fold_rows_used": 1057,
+      "weight_B": 1.0
+    },
+    "KBOS/3": {
+      "earliest_test_date": "2026-04-24",
+      "latest_allowed_training_date": "2026-04-17",
+      "latest_test_date": "2026-05-23",
+      "previous_fold_dates_used": 54,
+      "previous_fold_rows_used": 2536,
+      "weight_B": 1.0
+    },
+    "KBOS/4": {
+      "earliest_test_date": "2026-05-24",
+      "latest_allowed_training_date": "2026-05-17",
+      "latest_test_date": "2026-06-22",
+      "previous_fold_dates_used": 84,
+      "previous_fold_rows_used": 4125,
+      "weight_B": 1.0
+    },
+    "KDEN/1": {
+      "earliest_test_date": "2026-02-13",
+      "latest_allowed_training_date": "2026-02-06",
+      "latest_test_date": "2026-03-18",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KDEN/2": {
+      "earliest_test_date": "2026-03-19",
+      "latest_allowed_training_date": "2026-03-12",
+      "latest_test_date": "2026-04-18",
+      "previous_fold_dates_used": 24,
+      "previous_fold_rows_used": 1348,
+      "weight_B": 0.7879795988520031
+    },
+    "KDEN/3": {
+      "earliest_test_date": "2026-04-19",
+      "latest_allowed_training_date": "2026-04-12",
+      "latest_test_date": "2026-05-18",
+      "previous_fold_dates_used": 54,
+      "previous_fold_rows_used": 3039,
+      "weight_B": 0.790984458744516
+    },
+    "KDEN/4": {
+      "earliest_test_date": "2026-05-19",
+      "latest_allowed_training_date": "2026-05-12",
+      "latest_test_date": "2026-06-17",
+      "previous_fold_dates_used": 84,
+      "previous_fold_rows_used": 4566,
+      "weight_B": 0.8050797152389533
+    },
+    "KLAX/1": {
+      "earliest_test_date": "2026-02-03",
+      "latest_allowed_training_date": "2026-01-27",
+      "latest_test_date": "2026-03-01",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KLAX/2": {
+      "earliest_test_date": "2026-03-02",
+      "latest_allowed_training_date": "2026-02-23",
+      "latest_test_date": "2026-03-31",
+      "previous_fold_dates_used": 13,
+      "previous_fold_rows_used": 653,
+      "weight_B": 1.0
+    },
+    "KLAX/3": {
+      "earliest_test_date": "2026-04-01",
+      "latest_allowed_training_date": "2026-03-25",
+      "latest_test_date": "2026-04-30",
+      "previous_fold_dates_used": 39,
+      "previous_fold_rows_used": 2135,
+      "weight_B": 0.8929800694156488
+    },
+    "KLAX/4": {
+      "earliest_test_date": "2026-05-01",
+      "latest_allowed_training_date": "2026-04-24",
+      "latest_test_date": "2026-05-30",
+      "previous_fold_dates_used": 66,
+      "previous_fold_rows_used": 3618,
+      "weight_B": 0.8146587570507067
+    },
+    "KLAX/5": {
+      "earliest_test_date": "2026-05-31",
+      "latest_allowed_training_date": "2026-05-24",
+      "latest_test_date": "2026-06-29",
+      "previous_fold_dates_used": 91,
+      "previous_fold_rows_used": 4984,
+      "weight_B": 0.8519498870714748
+    },
+    "KMSY/1": {
+      "earliest_test_date": "2026-02-17",
+      "latest_allowed_training_date": "2026-02-10",
+      "latest_test_date": "2026-03-20",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KMSY/2": {
+      "earliest_test_date": "2026-03-21",
+      "latest_allowed_training_date": "2026-03-14",
+      "latest_test_date": "2026-05-04",
+      "previous_fold_dates_used": 24,
+      "previous_fold_rows_used": 1229,
+      "weight_B": 0.9424108586465287
+    },
+    "KMSY/3": {
+      "earliest_test_date": "2026-05-05",
+      "latest_allowed_training_date": "2026-04-28",
+      "latest_test_date": "2026-06-03",
+      "previous_fold_dates_used": 54,
+      "previous_fold_rows_used": 2650,
+      "weight_B": 1.0
+    },
+    "KPHX/1": {
+      "earliest_test_date": "2026-03-07",
+      "latest_allowed_training_date": "2026-02-28",
+      "latest_test_date": "2026-04-10",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KPHX/2": {
+      "earliest_test_date": "2026-04-12",
+      "latest_allowed_training_date": "2026-04-05",
+      "latest_test_date": "2026-05-15",
+      "previous_fold_dates_used": 25,
+      "previous_fold_rows_used": 1223,
+      "weight_B": 0.6551513525187121
+    },
+    "KPHX/3": {
+      "earliest_test_date": "2026-05-16",
+      "latest_allowed_training_date": "2026-05-09",
+      "latest_test_date": "2026-06-15",
+      "previous_fold_dates_used": 55,
+      "previous_fold_rows_used": 2634,
+      "weight_B": 0.7763068065647243
+    },
+    "KSEA/1": {
+      "earliest_test_date": "2026-02-14",
+      "latest_allowed_training_date": "2026-02-07",
+      "latest_test_date": "2026-03-18",
+      "previous_fold_dates_used": 0,
+      "previous_fold_rows_used": 0,
+      "weight_B": 1.0
+    },
+    "KSEA/2": {
+      "earliest_test_date": "2026-03-19",
+      "latest_allowed_training_date": "2026-03-12",
+      "latest_test_date": "2026-04-18",
+      "previous_fold_dates_used": 24,
+      "previous_fold_rows_used": 1277,
+      "weight_B": 1.0
+    },
+    "KSEA/3": {
+      "earliest_test_date": "2026-04-19",
+      "latest_allowed_training_date": "2026-04-12",
+      "latest_test_date": "2026-05-18",
+      "previous_fold_dates_used": 54,
+      "previous_fold_rows_used": 2782,
+      "weight_B": 1.0
+    },
+    "KSEA/4": {
+      "earliest_test_date": "2026-05-19",
+      "latest_allowed_training_date": "2026-05-12",
+      "latest_test_date": "2026-06-17",
+      "previous_fold_dates_used": 84,
+      "previous_fold_rows_used": 4363,
+      "weight_B": 1.0
+    }
+  },
+  "no_exact_settlement_certification": true,
+  "no_market_data_used": true,
+  "no_new_downloads": true,
+  "paired_station_date_bootstrap_95pct_ci_degf": [
+    -0.0004944378659910402,
+    0.0006380119376738904
+  ],
+  "source_hashes": {
+    "reports\\research\\full_history_c1_baseline_v1\\scored\\predictions.csv.gz": "3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489",
+    "reports\\research\\full_history_feature_mechanisms_v1\\scored\\B\\predictions.csv.gz": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+  },
+  "stations": {
+    "KATL": {
+      "baseline_crps_degf": 1.0531313703737277,
+      "blend_crps_degf": 1.0531313703737277,
+      "blend_minus_baseline_degf": 0.0,
+      "dates": 90,
+      "decisions": 4966
+    },
+    "KAUS": {
+      "baseline_crps_degf": 0.9720467727882938,
+      "blend_crps_degf": 0.9721689464814361,
+      "blend_minus_baseline_degf": 0.00012217369314238374,
+      "dates": 60,
+      "decisions": 3067
+    },
+    "KBOS": {
+      "baseline_crps_degf": 1.094498278460666,
+      "blend_crps_degf": 1.094498278460666,
+      "blend_minus_baseline_degf": 0.0,
+      "dates": 120,
+      "decisions": 6077
+    },
+    "KDEN": {
+      "baseline_crps_degf": 0.9385512722275475,
+      "blend_crps_degf": 0.9386993112962777,
+      "blend_minus_baseline_degf": 0.00014803906873009134,
+      "dates": 120,
+      "decisions": 6485
+    },
+    "KLAX": {
+      "baseline_crps_degf": 0.9000174705767854,
+      "blend_crps_degf": 0.8998446998847539,
+      "blend_minus_baseline_degf": -0.00017277069203138065,
+      "dates": 124,
+      "decisions": 6835
+    },
+    "KMSY": {
+      "baseline_crps_degf": 0.8170229156177633,
+      "blend_crps_degf": 0.8170202948684356,
+      "blend_minus_baseline_degf": -2.6207493277240354e-06,
+      "dates": 90,
+      "decisions": 4577
+    },
+    "KPHX": {
+      "baseline_crps_degf": 0.6559643278130093,
+      "blend_crps_degf": 0.6563623868925771,
+      "blend_minus_baseline_degf": 0.0003980590795677974,
+      "dates": 90,
+      "decisions": 4325
+    },
+    "KSEA": {
+      "baseline_crps_degf": 0.8785295411373326,
+      "blend_crps_degf": 0.8785295411373326,
+      "blend_minus_baseline_degf": 0.0,
+      "dates": 120,
+      "decisions": 6325
+    }
+  },
+  "time_band_deltas": {
+    "05:00-08:59": {
+      "blend_minus_baseline_degf": -0.0007915007854672391,
+      "decisions": 11922
+    },
+    "09:00-13:59": {
+      "blend_minus_baseline_degf": 0.00012044111665297742,
+      "decisions": 15020
+    },
+    "14:00-19:00": {
+      "blend_minus_baseline_degf": 0.0003147134759355458,
+      "decisions": 15715
+    }
+  },
+  "verdict": "REJECT_OR_INCONCLUSIVE"
+}

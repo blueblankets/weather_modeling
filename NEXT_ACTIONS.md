@@ -1,10 +1,13 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-11-04**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
+
+Researcher 2 scope: use existing committed data only. No new weather or market
+data collection.
 
 ## Active workers
 
@@ -12,19 +15,17 @@ in research reports and the archive.
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 
-## Authorized controlled model experiment
+## Existing-data model follow-up
 
-1. **Freeze C1 and isolate an adaptive discrete settlement head.**
-   Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
-   labels, and row eligibility. Fit integer-settlement probabilities with only
-   causal weather, observation, trajectory, forecast-state, station, and regime
-   inputs. Evaluate late-day calibration explicitly and reject the candidate if
-   pooled improvement hides material station regressions.
+1. **Obtain an independent audit of the fixed task #2 bracket-RPS screen.**
+   Verify the committed scorer, exact D011 mapping, full-key fallback, baseline
+   reproduction, aggregate metrics, and exposure labels from committed bytes.
+   The result remains development-only pending that review.
 
-2. **Change the center only after the head result is frozen.**
-   Preserve the accepted head and separately test a station-aware center using
-   existing forecast/LAV/observation trajectory evidence. Report head-only,
-   center-only, and combined effects without adding oracle fractions.
+2. **Do not retune the GEFS shape/timing candidate or R6 #55 on the exposed
+   2026 benchmark outcomes.** A further change needs a separately frozen
+   training-only method and an untouched evaluation population. Researcher 2
+   work uses existing committed data only and makes no new collections.
 
 ## Dependency-ordered queue
 
@@ -82,6 +83,7 @@ in research reports and the archive.
 - Do not adopt NBM globally or at KDEN from the exposed development result.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
+- Do not retune task #2 GEFS shape/timing or R6 #55 distributions on the\n  exposed 2026 benchmark panel.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result
   as a complete corrected-window experiment.
 - Do not rerun immutable V6 full history for ordinary feature additions.

@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-11-04**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
+| Settlement-aware discrete probability head | codex/settlement-aware-discrete-head-v1 at 333b7c2 | **REJECTED** — pooled gains failed the KMSY station guardrail and open-tail contracts regressed |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -101,6 +101,14 @@ merged into `main` as of this status date.
   This is exposed ACIS-proxy development evidence, not exact-settlement skill,
   an executable edge, or an adopted model. See
   `reports/research/researcher2_r6_asymmetric_market_rps_v1/REPORT.md`.
+- codex/researcher2-gefs-shape-market-rps-v1 at 4cc261e: the fixed task #2
+  GEFS member-shape candidate scored all-key RPS 0.08517 versus C1 0.08820
+  and normalized midpoint 0.05654. Candidate-minus-C1 was -0.00303 (nominal
+  interval [-0.00495, -0.00112]), but candidate-minus-midpoint was +0.02863;
+  KLAX and open-tail outcomes regressed. This is exposed ACIS-proxy evidence
+  with assumed source availability, not promotion or an executable edge. See
+  reports/research/researcher2_gefs_shape_market_rps_v1/REPORT.md.
+
 ## Important limitations
 
 - Fixed-LST membership repairs the climate-day boundary but does not resolve the

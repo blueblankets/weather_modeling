@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1_c1_fallback_policy_v1",
+  "board_task": 66,
+  "owner": "Researcher 1",
+  "frozen_at": "2026-11-04",
+  "candidate": "saved researcher7_prequential_width_v1 composite output",
+  "fallback": "full-history C1 on every C1 key without a valid exact-key #53 score",
+  "expected_counts": {
+    "candidate_rows": 42657,
+    "c1_rows": 42657
+  },
+  "inputs": {
+    "candidate_predictions": {
+      "commit": "ac17457",
+      "path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+      "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264"
+    },
+    "c1_predictions": {
+      "commit": "a18556c",
+      "path": "reports/research/full_history_c1_baseline_v1/scored/predictions.csv.gz",
+      "sha256": "3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489"
+    }
+  },
+  "supporting_artifacts": {
+    "candidate_metrics": {
+      "commit": "ac17457",
+      "path": "reports/research/researcher7_prequential_width_v1/scored/metrics.json",
+      "sha256": "3752b128ae724983593ad7cfac8d81b480bfe54aabea18e27f65ab77606cb093"
+    },
+    "candidate_independent_audit": {
+      "commit": "c5a7309",
+      "path": "reports/research/researcher2_r7_composition_audit_v1/AUDIT.json",
+      "sha256": "9635130d22433d77178c9004a761a2037a6a45b627fd58cd178d62947fd55459"
+    },
+    "c1_independent_audit": {
+      "commit": "a18556c",
+      "path": "reports/research/full_history_c1_baseline_v1/scored/INDEPENDENT_AUDIT.json",
+      "sha256": "217e9dc61fcf70a7a574173b8cd94065baab97e00e315c24340fd7dcdec84f85"
+    }
+  },
+  "join_key": [
+    "station",
+    "fold_id",
+    "event_local_date",
+    "decision_time_utc"
+  ],
+  "required_stations": [
+    "KATL",
+    "KAUS",
+    "KBOS",
+    "KDEN",
+    "KLAX",
+    "KMSY",
+    "KPHX",
+    "KSEA"
+  ],
+  "estimands": [
+    "#53 versus full-history C1 on exact common keys",
+    "#53 with C1 fallback versus full-history C1 over all C1 keys"
+  ],
+  "primary_metric": "per-decision weather CRPS over integer survival thresholds 40-110F",
+  "weighting": "mean decisions within station-date, dates equally within station, stations equally",
+  "uncertainty": {
+    "method": "paired station-stratified station-date bootstrap",
+    "replicates": 20000,
+    "seed": 20261104,
+    "interval": "two-sided 95%"
+  },
+  "advance_gate": {
+    "common_and_all_key_delta_at_most_f": -0.01,
+    "both_interval_upper_bounds_below_zero": true,
+    "minimum_point_improving_stations": 6,
+    "maximum_material_adverse_station_delta_f": 0.01,
+    "minimum_candidate_coverage": 0.9,
+    "disposition_on_pass": "DEVELOPMENT POSITIVE - FRESH CONFIRMATION ONLY",
+    "disposition_on_fail": "NO ADVANCE"
+  },
+  "market_prices_quotes_or_payouts_used": false,
+  "refit_or_tuning": false,
+  "data_collection": false,
+  "exposure": "All dates are exposed development evidence."
+}

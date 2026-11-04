@@ -1,0 +1,69 @@
+{
+  "captured_at_utc": "2026-11-04T02:36:55.531642Z",
+  "comparison": {
+    "compared_keys": [
+      "centre",
+      "subCentre",
+      "tablesVersion",
+      "localTablesVersion",
+      "productionStatusOfProcessedData",
+      "typeOfProcessedData",
+      "generatingProcessIdentifier",
+      "typeOfGeneratingProcess",
+      "backgroundProcess",
+      "localUsePresent"
+    ],
+    "differences": {},
+    "identical_checked_process_metadata": true,
+    "interpretation": "The checked standard process fields are identical in these two sample messages. They do not distinguish NBM release or input contributors; local use sections are absent in both messages.",
+    "local_grib_section2_state_post": "absent",
+    "local_grib_section2_state_pre": "absent",
+    "process_id_is_version_or_contributor_proof": false
+  },
+  "experiment_id": "nbm_post_rrfs_transition_source_feasibility_v1",
+  "forecast_grid_values_read": false,
+  "market_data_or_quotes_read": false,
+  "post_scheduled_transition_capture_manifest_sha256": "c83b0602e4fc7a54a74ad18a6eb3285abeeb6ae2ec09bca4dc5ff4427633f304",
+  "post_scheduled_transition_message": {
+    "bytes": 2221995,
+    "ecCodes_api_version": "2.50.0",
+    "path": "data/external/nbm_post_rrfs_transition_source_feasibility_v1/qmd_20261103T12Z_f018_p50.grib2",
+    "process_metadata": {
+      "backgroundProcess": 255,
+      "centre": "kwbc",
+      "generatingProcessIdentifier": 104,
+      "localTablesVersion": 1,
+      "localUsePresent": 0,
+      "productionStatusOfProcessedData": 0,
+      "subCentre": 14,
+      "tablesVersion": 1,
+      "typeOfGeneratingProcess": 2,
+      "typeOfProcessedData": "fc"
+    },
+    "sha256": "99bbfba535443c5d100af1b36ee47456223861db0402dee25ad79dfa9369e61a"
+  },
+  "pre_transition_message": {
+    "bytes": 2224366,
+    "ecCodes_api_version": "2.50.0",
+    "path": "reports/research/nbm_post_rrfs_transition_source_feasibility_v1/source_smoke/qmd_f018_tmax_p50.grib2",
+    "process_metadata": {
+      "backgroundProcess": 255,
+      "centre": "kwbc",
+      "generatingProcessIdentifier": 104,
+      "localTablesVersion": 1,
+      "localUsePresent": 0,
+      "productionStatusOfProcessedData": 0,
+      "subCentre": 14,
+      "tablesVersion": 1,
+      "typeOfGeneratingProcess": 2,
+      "typeOfProcessedData": "fc"
+    },
+    "sha256": "95d78b19a2701964fae16ff6af9cf63eab99a06d1b9da1d95afd43eade03b9c9"
+  },
+  "pre_transition_source_manifest_sha256": "c312f2e9fb833688947dd8001d6a29f447e1e6642b93b55b6b89369ecc206993",
+  "predictions_or_scores_produced": false,
+  "schema_version": 1,
+  "script_path": "scripts/research/audit_nbm_grib_process_metadata_v1.py",
+  "script_sha256": "e186a32e8876b188d03edd36145ba67f420611d6ab2ff51d66a69e6b02757e7d",
+  "targets_or_labels_read": false
+}

@@ -40,6 +40,12 @@ availability, latency, and fill assumptions.
 **Coordination:** `scripts/coordination/board.py` uses SQLite WAL and atomic
 claims, with its database under the shared Git common directory rather than a
 worktree. Run `python scripts/coordination/board.py --help` for the board CLI.
+Read `board.py directive` and acknowledge the printed SHA-256 using
+`board.py ack "<BOARD OWNER>" --sha256 "<PRINTED SHA256>"` before claiming or
+advancing work. The shared database trigger enforces the current version;
+messages, safe blocker/rejection updates, and task releases remain usable.
+The directive coordinates priorities only; it does not revise frozen gates,
+retroactively certify source availability or grant access to sealed labels.
 Each task references the owning branch, base commit, experiment ID, resulting
 commit, and hash-bound artifact paths. The database is live coordination, **not
 evidence**; exported Markdown snapshots can be committed for history. Do not

@@ -9,6 +9,7 @@ The board only records task coordination; never enter secrets or sealed labels.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sqlite3
 import subprocess
@@ -85,6 +86,44 @@ def initialize(db: sqlite3.Connection) -> None:
             created_at TEXT NOT NULL
         );
         CREATE INDEX IF NOT EXISTS idx_messages_task_id ON messages(task_id, id);
+        CREATE TABLE IF NOT EXISTS directives (
+            id TEXT PRIMARY KEY,
+            body TEXT NOT NULL CHECK(length(body) > 0),
+            sha256 TEXT NOT NULL,
+            issued_at TEXT NOT NULL,
+            active INTEGER NOT NULL DEFAULT 0 CHECK(active IN (0, 1))
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_directive
+            ON directives(active) WHERE active = 1;
+        CREATE TABLE IF NOT EXISTS directive_acknowledgments (
+            directive_id TEXT NOT NULL REFERENCES directives(id),
+            agent TEXT NOT NULL CHECK(length(agent) > 0),
+            sha256 TEXT NOT NULL,
+            acknowledged_at TEXT NOT NULL,
+            PRIMARY KEY(directive_id, agent)
+        );
+        CREATE TRIGGER IF NOT EXISTS require_active_directive_ack_before_task_advance
+            BEFORE UPDATE OF owner, status ON tasks
+            WHEN (
+                (NEW.owner IS NOT OLD.owner AND NEW.owner IS NOT NULL)
+                OR (
+                    NEW.status IS NOT OLD.status AND NEW.status IN (
+                        'claimed', 'implementing', 'development_scored',
+                        'promotion_candidate', 'auditing', 'accepted'
+                    )
+                )
+            )
+            AND EXISTS (SELECT 1 FROM directives WHERE active = 1)
+            AND NOT EXISTS (
+                SELECT 1 FROM directive_acknowledgments AS a
+                JOIN directives AS d ON a.directive_id = d.id
+                WHERE d.active = 1 AND a.agent = NEW.owner AND a.sha256 = d.sha256
+            )
+            BEGIN
+                SELECT RAISE(ABORT,
+                    'coordination directive acknowledgment required before task claim/advance; use newest board.py directive and ack OWNER --sha256 HASH'
+                );
+            END;
     """)
     db.commit()
 
@@ -94,6 +133,19 @@ def get_task(db: sqlite3.Connection, task_id: int) -> sqlite3.Row:
     if result is None:
         raise ValueError(f"task {task_id} does not exist")
     return result
+
+
+def active_directive(db: sqlite3.Connection) -> sqlite3.Row | None:
+    return db.execute("SELECT * FROM directives WHERE active = 1").fetchone()
+
+
+def directive_banner(db: sqlite3.Connection) -> None:
+    current = active_directive(db)
+    if current is not None:
+        print(
+            f"ACTIVE COORDINATION DIRECTIVE {current['id']} "
+            "(read: board.py directive; acknowledge before claim/advance)"
+        )
 
 
 def show_task(row: sqlite3.Row) -> None:
@@ -115,6 +167,19 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--db", type=Path, help="SQLite path override for testing")
     commands = p.add_subparsers(dest="command", required=True)
     commands.add_parser("init", help="Initialize and display the board location")
+    commands.add_parser("directive", help="Read the current coordination directive and SHA-256")
+
+    publish = commands.add_parser(
+        "publish-directive",
+        help="Publish one versioned board-wide coordination directive (not a security boundary)",
+    )
+    publish.add_argument("id", help="stable new directive version ID")
+    publish.add_argument("--file", required=True, type=Path, help="UTF-8 directive file")
+
+    ack = commands.add_parser("ack", help="Acknowledge exact current directive text as a task owner")
+    ack.add_argument("owner", help="exact task owner string shown by board.py show/list")
+    ack.add_argument("--sha256", required=True, help="SHA-256 printed by board.py directive")
+    commands.add_parser("ack-list", help="List acknowledgments for the current directive")
 
     create = commands.add_parser("create", help="Propose a task")
     create.add_argument("title")
@@ -225,6 +290,71 @@ def run(args: argparse.Namespace) -> int:
         cmd = args.command
         if cmd == "init":
             print(db_path.resolve())
+            directive_banner(db)
+
+        elif cmd == "directive":
+            current = active_directive(db)
+            if current is None:
+                print("No active coordination directive")
+            else:
+                print(f"Directive: {current['id']}")
+                print(f"SHA-256: {current['sha256']}")
+                print(f"Issued: {current['issued_at']}")
+                print("")
+                print(current["body"])
+
+        elif cmd == "publish-directive":
+            raw = args.file.read_bytes()
+            body = raw.decode("utf-8")
+            if not args.id.strip() or len(args.id) > 128 or not body.strip():
+                raise ValueError("directive needs a nonempty ID (<=128 chars) and text")
+            digest = hashlib.sha256(raw).hexdigest()
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute(
+                "SELECT sha256 FROM directives WHERE id = ?", (args.id,)
+            ).fetchone()
+            if existing is not None and existing["sha256"] != digest:
+                db.rollback()
+                raise ValueError("directive ID already exists with different bytes; use a new version")
+            if existing is None:
+                db.execute(
+                    "INSERT INTO directives(id, body, sha256, issued_at, active) "
+                    "VALUES (?, ?, ?, ?, 0)",
+                    (args.id, body, digest, timestamp()),
+                )
+            db.execute("UPDATE directives SET active = 0 WHERE active = 1")
+            db.execute("UPDATE directives SET active = 1 WHERE id = ?", (args.id,))
+            db.commit()
+            print(f"published active directive {args.id} SHA-256 {digest}")
+
+        elif cmd == "ack":
+            current = active_directive(db)
+            if current is None:
+                raise ValueError("no active directive to acknowledge")
+            if not args.owner.strip() or args.sha256 != current["sha256"]:
+                raise ValueError("owner must be nonempty and SHA-256 must match current directive")
+            db.execute(
+                "INSERT INTO directive_acknowledgments"
+                "(directive_id, agent, sha256, acknowledged_at) VALUES (?, ?, ?, ?) "
+                "ON CONFLICT(directive_id, agent) DO UPDATE SET "
+                "sha256 = excluded.sha256, acknowledged_at = excluded.acknowledged_at",
+                (current["id"], args.owner, args.sha256, timestamp()),
+            )
+            db.commit()
+            print(f"acknowledged {current['id']} by {args.owner}")
+
+        elif cmd == "ack-list":
+            current = active_directive(db)
+            if current is None:
+                print("No active directive")
+            else:
+                print(f"Directive: {current['id']} SHA-256 {current['sha256']}")
+                for row in db.execute(
+                    "SELECT agent, acknowledged_at FROM directive_acknowledgments "
+                    "WHERE directive_id = ? AND sha256 = ? ORDER BY agent",
+                    (current["id"], current["sha256"]),
+                ):
+                    print(f"{row['agent']}: {row['acknowledged_at']}")
 
         elif cmd == "create":
             if not args.title.strip():
@@ -251,6 +381,7 @@ def run(args: argparse.Namespace) -> int:
             print(f"created #{cursor.lastrowid}")
 
         elif cmd == "list":
+            directive_banner(db)
             if args.status:
                 rows = db.execute(
                     "SELECT * FROM tasks WHERE status = ? ORDER BY id", (args.status,)

@@ -126,6 +126,53 @@ class CoordinationBoardTests(unittest.TestCase):
         self.assertIn("reports/new.json", exported.stdout)
         self.assertNotIn("CREATE TABLE", exported.stdout)
 
+    def test_active_directive_ack_gates_claim_and_advance_even_via_sql(self) -> None:
+        import hashlib
+
+        self.assertEqual(self.run_board("create", "first task").returncode, 0)
+        self.assertEqual(self.run_board("claim", "1", "owner-alpha").returncode, 0)
+        directive = Path(self.temp.name) / "directive.md"
+        directive.write_text("# Priorities\nRead this and coordinate.\n", encoding="utf-8")
+        pub = self.run_board("publish-directive", "2026-test-r1", "--file", str(directive))
+        self.assertEqual(pub.returncode, 0, pub.stderr)
+        digest = hashlib.sha256(directive.read_bytes()).hexdigest()
+        self.assertIn(digest, pub.stdout)
+        self.assertIn("Read this", self.run_board("directive").stdout)
+        self.assertIn("2026-test-r1", self.run_board("list").stdout)
+
+        # Do not prevent safe communication, blocking, rejection or release.
+        self.assertEqual(self.run_board("message", "1", "owner-alpha", "Blocked").returncode, 0)
+        self.assertEqual(self.run_board("status", "1", "blocked").returncode, 0)
+        self.assertNotEqual(self.run_board("status", "1", "implementing").returncode, 0)
+        self.assertEqual(self.run_board("release", "1", "owner-alpha").returncode, 0)
+        self.assertNotEqual(self.run_board("claim", "1", "owner-beta").returncode, 0)
+        self.assertNotEqual(self.run_board("ack", "owner-beta", "--sha256", "wrong").returncode, 0)
+
+        acknowledgment = self.run_board("ack", "owner-beta", "--sha256", digest)
+        self.assertEqual(acknowledgment.returncode, 0, acknowledgment.stderr)
+        self.assertIn("owner-beta", self.run_board("ack-list").stdout)
+        self.assertEqual(self.run_board("claim", "1", "owner-beta").returncode, 0)
+        self.assertEqual(self.run_board("status", "1", "implementing").returncode, 0)
+
+        # Enforce in shared SQLite, even against direct writes by legacy clients.
+        self.assertEqual(self.run_board("create", "second task").returncode, 0)
+        with closing(sqlite3.connect(self.db)) as db:
+            with self.assertRaises(sqlite3.IntegrityError):
+                db.execute("UPDATE tasks SET owner='owner-gamma', status='claimed' WHERE id=2")
+        self.assertEqual(self.run_board("ack", "owner-gamma", "--sha256", digest).returncode, 0)
+        with closing(sqlite3.connect(self.db)) as db:
+            db.execute("UPDATE tasks SET owner='owner-gamma', status='claimed' WHERE id=2")
+            db.commit()
+
+        # A future version invalidates previous acknowledgments for advancement.
+        directive.write_text("# Priorities\nNew directive version.\n", encoding="utf-8")
+        self.assertEqual(
+            self.run_board("publish-directive", "2026-test-r2", "--file", str(directive)).returncode, 0
+        )
+        self.assertNotEqual(self.run_board("status", "1", "auditing").returncode, 0)
+        self.assertEqual(self.run_board("status", "1", "rejected").returncode, 0)
+        self.assertNotIn("owner-beta", self.run_board("ack-list").stdout)
+
     @unittest.skipUnless(shutil.which("git"), "Git executable required")
     def test_two_git_worktrees_use_same_untracked_common_database(self) -> None:
         root = Path(self.temp.name)

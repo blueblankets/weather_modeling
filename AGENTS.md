@@ -5,10 +5,32 @@ Last reviewed: **2026-10-28**
 
 Every agent or worker operating in this repository must follow this file.
 
+## Active coordination directive — mandatory acknowledgment
+
+At the start of each session and before claiming or advancing a board task,
+read `python scripts/coordination/board.py directive` and acknowledge the
+exact current text with `python scripts/coordination/board.py ack "<BOARD OWNER>"
+--sha256 "<PRINTED SHA256>"`. Use the exact existing task-owner identity
+shown by `board.py show`. Older worktrees may invoke the upgraded board CLI
+by its absolute approved repo-local path while keeping their own checkout as
+the current working directory.
+
+The shared SQLite board enforces acknowledgments on task claims and advances,
+including via older clients. Messages, safe blocked/rejected status updates,
+and release remain available without acknowledgment. This is a coordination
+attestation, not proof of reading or an adversarial security boundary.
+
+The current owner's priority instruction is archived at
+`docs/coordination_directive_2026-11-03.md` on
+`codex/coordination-enforcement-v1`. Read the current *board* directive
+because it may have been superseded. Post a brief status, verified artifact,
+blocker/next gate, and cross-task handoff on your task.
+
 ## Parallel experiment startup (required before scoring)
 
 1. Read `PROJECT_STATUS.md` and `WORKFLOW.md` after the authority documents below.
-2. Inspect the shared task board (see `WORKFLOW.md`, **Parallel experiments**).
+2. Read and acknowledge the active directive, then inspect the shared task
+   board (see `WORKFLOW.md`, **Parallel experiments**).
 3. Claim an existing task or create and claim one specific experiment task.
 4. Work in a separate Git worktree on a `codex/...` branch, never in another
    agent's dirty tree.

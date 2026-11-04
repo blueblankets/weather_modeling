@@ -1,0 +1,593 @@
+{
+  "artifact_sha256": {
+    "b": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "preq": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+    "r7_metrics": "3752b128ae724983593ad7cfac8d81b480bfe54aabea18e27f65ab77606cb093",
+    "r7_predictions": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "r7_registry": "bcbbf8cf9332606abff0de5c813539539ef45c5ed2fb2c27d926022d113a4282",
+    "r7_scorer": "ddbaef04ac754a6290d4b215b7c6bc3c00811b974c984f1337273bfc5184791d",
+    "width": "70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc"
+  },
+  "audit_status": "PASS_BOUNDED_NUMERICAL_RECONSTRUCTION",
+  "board_task": 62,
+  "by_fold_row_crps_f": [
+    {
+      "b": 1.0361241536593795,
+      "composite": 0.9874704988078838,
+      "fold": "1",
+      "prequential": 0.9874704988078838,
+      "station": "KATL",
+      "width": 1.0361241536593795
+    },
+    {
+      "b": 0.985460443649108,
+      "composite": 0.9551966610827531,
+      "fold": "2",
+      "prequential": 0.9721774976919009,
+      "station": "KATL",
+      "width": 0.9679058386940497
+    },
+    {
+      "b": 1.0946308939853073,
+      "composite": 1.0490128452836922,
+      "fold": "3",
+      "prequential": 1.0791582291460835,
+      "station": "KATL",
+      "width": 1.064567924491903
+    },
+    {
+      "b": 1.000333444551399,
+      "composite": 0.9840585264879135,
+      "fold": "1",
+      "prequential": 1.000333444551399,
+      "station": "KAUS",
+      "width": 0.9840585264879135
+    },
+    {
+      "b": 0.8910053825686925,
+      "composite": 0.8699403567808882,
+      "fold": "2",
+      "prequential": 0.8910053825686925,
+      "station": "KAUS",
+      "width": 0.8699403567808882
+    },
+    {
+      "b": 0.9133499852571125,
+      "composite": 0.9122272976142121,
+      "fold": "1",
+      "prequential": 0.9122272976142121,
+      "station": "KBOS",
+      "width": 0.9133499852571125
+    },
+    {
+      "b": 1.3075529474855343,
+      "composite": 1.2905326345337447,
+      "fold": "2",
+      "prequential": 1.3075529474855343,
+      "station": "KBOS",
+      "width": 1.2905326345337447
+    },
+    {
+      "b": 1.0771160364645938,
+      "composite": 1.0413392441282945,
+      "fold": "3",
+      "prequential": 1.0667571847244421,
+      "station": "KBOS",
+      "width": 1.0520844747931195
+    },
+    {
+      "b": 0.8354035544991116,
+      "composite": 0.7947249006975456,
+      "fold": "4",
+      "prequential": 0.80466348666432,
+      "station": "KBOS",
+      "width": 0.8248284839993418
+    },
+    {
+      "b": 1.0701460607614444,
+      "composite": 1.0815524074954785,
+      "fold": "1",
+      "prequential": 1.0815524074954785,
+      "station": "KDEN",
+      "width": 1.0701460607614444
+    },
+    {
+      "b": 1.163855405322915,
+      "composite": 1.1327339523028976,
+      "fold": "2",
+      "prequential": 1.163855405322915,
+      "station": "KDEN",
+      "width": 1.1327339523028976
+    },
+    {
+      "b": 0.7172382705193905,
+      "composite": 0.7407113524528907,
+      "fold": "3",
+      "prequential": 0.7140297918290589,
+      "station": "KDEN",
+      "width": 0.7450798995908474
+    },
+    {
+      "b": 0.8403139567230602,
+      "composite": 0.809397559671227,
+      "fold": "4",
+      "prequential": 0.8240181656596424,
+      "station": "KDEN",
+      "width": 0.8244810355409163
+    },
+    {
+      "b": 1.1819298097232358,
+      "composite": 1.1838831154655147,
+      "fold": "1",
+      "prequential": 1.1838831154655147,
+      "station": "KLAX",
+      "width": 1.1819298097232358
+    },
+    {
+      "b": 0.8673455346639827,
+      "composite": 0.870113100118664,
+      "fold": "2",
+      "prequential": 0.870113100118664,
+      "station": "KLAX",
+      "width": 0.8673455346639827
+    },
+    {
+      "b": 1.089212062668642,
+      "composite": 1.0445312486715514,
+      "fold": "3",
+      "prequential": 1.089212062668642,
+      "station": "KLAX",
+      "width": 1.0445312486715514
+    },
+    {
+      "b": 0.7946013661316691,
+      "composite": 0.7697511568882782,
+      "fold": "4",
+      "prequential": 0.7977376756361181,
+      "station": "KLAX",
+      "width": 0.7675298247105797
+    },
+    {
+      "b": 0.7647612729793853,
+      "composite": 0.7142759844977011,
+      "fold": "5",
+      "prequential": 0.7173720502821017,
+      "station": "KLAX",
+      "width": 0.7576591997232052
+    },
+    {
+      "b": 0.702941850883161,
+      "composite": 0.702941850883161,
+      "fold": "1",
+      "prequential": 0.702941850883161,
+      "station": "KMSY",
+      "width": 0.702941850883161
+    },
+    {
+      "b": 0.9195901015829504,
+      "composite": 0.8163735170650364,
+      "fold": "2",
+      "prequential": 0.8435795429283021,
+      "station": "KMSY",
+      "width": 0.890634328988566
+    },
+    {
+      "b": 0.8931913560860537,
+      "composite": 0.8145369139510541,
+      "fold": "3",
+      "prequential": 0.84750182441929,
+      "station": "KMSY",
+      "width": 0.855163409068521
+    },
+    {
+      "b": 0.815407699738269,
+      "composite": 0.7940205598929155,
+      "fold": "1",
+      "prequential": 0.815407699738269,
+      "station": "KPHX",
+      "width": 0.7940205598929155
+    },
+    {
+      "b": 0.6523213336797495,
+      "composite": 0.6481693239902269,
+      "fold": "2",
+      "prequential": 0.6523213336797495,
+      "station": "KPHX",
+      "width": 0.6481693239902269
+    },
+    {
+      "b": 0.5305706292084151,
+      "composite": 0.5300804913638772,
+      "fold": "3",
+      "prequential": 0.5340827090927468,
+      "station": "KPHX",
+      "width": 0.5264385013715525
+    },
+    {
+      "b": 0.6103161165307482,
+      "composite": 0.6103161165307482,
+      "fold": "1",
+      "prequential": 0.6103161165307482,
+      "station": "KSEA",
+      "width": 0.6103161165307482
+    },
+    {
+      "b": 0.9653613303377899,
+      "composite": 0.945852682872232,
+      "fold": "2",
+      "prequential": 0.9653613303377899,
+      "station": "KSEA",
+      "width": 0.945852682872232
+    },
+    {
+      "b": 0.9962973268794206,
+      "composite": 0.9700707572246692,
+      "fold": "3",
+      "prequential": 0.9962973268794206,
+      "station": "KSEA",
+      "width": 0.9700707572246692
+    },
+    {
+      "b": 0.908478758399496,
+      "composite": 0.8840343255975918,
+      "fold": "4",
+      "prequential": 0.908478758399496,
+      "station": "KSEA",
+      "width": 0.8840343255975918
+    }
+  ],
+  "by_time_band_row_crps_f": [
+    {
+      "b": 1.2183007333414801,
+      "band": 0,
+      "composite": 1.1961443316981473,
+      "prequential": 1.2025744500484834,
+      "width": 1.2101020201345094
+    },
+    {
+      "b": 0.9200043922413996,
+      "band": 1,
+      "composite": 0.9133305485520722,
+      "prequential": 0.9096388100740493,
+      "width": 0.9237689474820946
+    },
+    {
+      "b": 0.5508079115309796,
+      "band": 2,
+      "composite": 0.5017286688513827,
+      "prequential": 0.5462830625391277,
+      "width": 0.506903974491333
+    }
+  ],
+  "center_error_ge5_fraction": {
+    "b": 0.020489017042923788,
+    "composite": 0.019574747403708653,
+    "prequential": 0.019574747403708653,
+    "width": 0.020489017042923788
+  },
+  "center_mae_f": {
+    "b": 1.2625372602737466,
+    "composite": 1.246812921777385,
+    "prequential": 1.246812921777385,
+    "width": 1.2625372602737466
+  },
+  "center_p95_abs_error_f": {
+    "b": 3.6942380373065,
+    "composite": 3.6420222726640454,
+    "prequential": 3.6420222726640454,
+    "width": 3.6942380373065
+  },
+  "central90_coverage": {
+    "b": 0.8897484586351595,
+    "composite": 0.9046580865977448,
+    "prequential": 0.892491267552805,
+    "width": 0.9021262629814567
+  },
+  "equal_station_date_crps_f": {
+    "b": 0.9137202436243906,
+    "composite": 0.8886623427517314,
+    "prequential": 0.901758493041134,
+    "width": 0.9001155037581257
+  },
+  "frozen_safeguards": {
+    "all_station_delta_vs_b_improves": true,
+    "central90_within_3pp_of_best_component": true,
+    "integer_mass_valid": true,
+    "p99_no_worse_than_best_component_plus_0p25": true,
+    "station_delta_within_plus_0p02_vs_all_arms": true
+  },
+  "limitations": [
+    "All 42,657 decisions reuse exposed 2026 ACIS proxy labels.",
+    "The audit verifies committed #53 composition artifacts, not #48's training chronology or #45 calibration implementation.",
+    "Historical first-public source availability is not certified by these files.",
+    "No exact contract settlement labels, Kalshi quotes, executable fills, or market RPS were evaluated.",
+    "No data were collected, downloaded, or refit for this audit."
+  ],
+  "mean_per_decision_crps_f": {
+    "b": 0.9144793771851663,
+    "composite": 0.8897043417530739,
+    "prequential": 0.9039759128225355,
+    "width": 0.8998065733415213
+  },
+  "p99_decision_crps_f": {
+    "b": 5.048919243650211,
+    "composite": 4.9027162486144364,
+    "prequential": 5.009413382182486,
+    "width": 4.9444338250691775
+  },
+  "population": {
+    "decision_times": "05:00-19:00 civil-local at 15-minute intervals",
+    "first_event_date": "2026-02-03",
+    "last_event_date": "2026-06-29",
+    "rows": 42657,
+    "station_dates": 814,
+    "station_folds": 28,
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "primary_paired": {
+    "b": {
+      "by_station_ci95_f": {
+        "KATL": [
+          -0.06206606179423235,
+          -0.026811649705734766
+        ],
+        "KAUS": [
+          -0.029052757423720467,
+          -0.009661705744275063
+        ],
+        "KBOS": [
+          -0.034421290357969085,
+          -0.010182315658842839
+        ],
+        "KDEN": [
+          -0.02181668046041249,
+          0.014570403403802768
+        ],
+        "KLAX": [
+          -0.034317341021713105,
+          -0.01663081116270584
+        ],
+        "KMSY": [
+          -0.08146057090245701,
+          -0.03877877358287214
+        ],
+        "KPHX": [
+          -0.02047337139925596,
+          0.0031510641274943574
+        ],
+        "KSEA": [
+          -0.02519916148137851,
+          -0.012276419157123002
+        ]
+      },
+      "delta_f": -0.025057900872659328,
+      "joint_7day_calendar_block_ci95_f": [
+        -0.033165995790909404,
+        -0.017269984450432197
+      ],
+      "joint_week_ci_max_abs_difference_from_registered": 1.3877787807814457e-17,
+      "station_date_ci95_f": [
+        -0.030055093196308558,
+        -0.020066832845271058
+      ],
+      "station_date_ci95_max_abs_difference_from_registered": 2.0816681711721685e-17
+    },
+    "prequential": {
+      "by_station_ci95_f": {
+        "KATL": [
+          -0.024926116963345426,
+          -0.007229535822024032
+        ],
+        "KAUS": [
+          -0.029052757423720467,
+          -0.009661705744275063
+        ],
+        "KBOS": [
+          -0.019099847977440087,
+          0.0009157955674701288
+        ],
+        "KDEN": [
+          -0.013325018799488907,
+          0.011602744907658896
+        ],
+        "KLAX": [
+          -0.023872265789140423,
+          -0.009017029943558777
+        ],
+        "KMSY": [
+          -0.025136299467535397,
+          -0.013916977600115557
+        ],
+        "KPHX": [
+          -0.014747017034130963,
+          0.003973659784175483
+        ],
+        "KSEA": [
+          -0.02519916148137851,
+          -0.012276419157123002
+        ]
+      },
+      "delta_f": -0.013096150289402614,
+      "joint_7day_calendar_block_ci95_f": [
+        -0.01805363062523427,
+        -0.008000281319256387
+      ],
+      "joint_week_ci_max_abs_difference_from_registered": 1.3877787807814457e-17,
+      "station_date_ci95_f": [
+        -0.01624574019096347,
+        -0.010000795694982498
+      ],
+      "station_date_ci95_max_abs_difference_from_registered": 1.0408340855860843e-17
+    },
+    "width": {
+      "by_station_ci95_f": {
+        "KATL": [
+          -0.0435716757478549,
+          -0.013056685891419475
+        ],
+        "KAUS": [
+          0.0,
+          0.0
+        ],
+        "KBOS": [
+          -0.02201046194077005,
+          -0.003719599272261941
+        ],
+        "KDEN": [
+          -0.014453480008286628,
+          0.008609746023273553
+        ],
+        "KLAX": [
+          -0.0140777297059743,
+          -0.0030468028756041564
+        ],
+        "KMSY": [
+          -0.055986357970199734,
+          -0.02086785039559521
+        ],
+        "KPHX": [
+          -0.010575606378722116,
+          0.005867993057125962
+        ],
+        "KSEA": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_f": -0.011453161006394295,
+      "joint_7day_calendar_block_ci95_f": [
+        -0.015548028482269445,
+        -0.007748349168140748
+      ],
+      "joint_week_ci_max_abs_difference_from_registered": 1.3877787807814457e-17,
+      "station_date_ci95_f": [
+        -0.015120505388042011,
+        -0.007846345527453362
+      ],
+      "station_date_ci95_max_abs_difference_from_registered": 8.673617379884035e-18
+    }
+  },
+  "registered_numerical_gate_pass": true,
+  "row_reconstruction": {
+    "max_abs_crps_difference_from_committed_output": {
+      "b": 4.937916742164816e-11,
+      "composite": 4.60858018414001e-11,
+      "prequential": 4.937916742164816e-11,
+      "width": 4.60858018414001e-11
+    },
+    "max_survival_rounding_difference": 4.999990421694633e-10,
+    "maximum_mass_sum_error": 3.3306690738754696e-16,
+    "minimum_integer_mass": -0.0
+  },
+  "scope": "Task #53 composition and saved metric reconstruction only; does not audit underlying #48 training chronology or prove source availability, settlement truth, market edge, or production qualification.",
+  "source_commits": {
+    "frozen_b": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+    "r4_width": "84a780584ff1d11c6ac65779a86c3a8f5cef8f5c",
+    "r6_preq": "3831ebbe930b09eff41782b0124396f9751513d6",
+    "r7_result": "ac17457c97db5069acb16c74c2d8aba00fff6a4a"
+  },
+  "source_field_max_abs_differences": {
+    "#45 width vs #53": 2.220446049250313e-16,
+    "#48 center vs #53": 4.998241820430849e-10,
+    "#53 B center": 4.998241820430849e-10,
+    "#53 B scale": 0.0,
+    "B center vs #45": 0.0,
+    "B center vs #48": 0.0,
+    "B scale vs #45": 0.0,
+    "B scale vs #48": 0.0,
+    "label #48/#45": 0.0,
+    "label B/#45": 0.0
+  },
+  "station_means": {
+    "KATL": {
+      "b": 1.0531313703737277,
+      "composite": 1.0091037578459776,
+      "delta_b": -0.04402761252774999,
+      "delta_prequential": -0.01579205912995465,
+      "delta_width": -0.028013810100268325,
+      "prequential": 1.0248958169759323,
+      "station_dates": 90,
+      "width": 1.0371175679462459
+    },
+    "KAUS": {
+      "b": 0.9720467727882938,
+      "composite": 0.952890560423217,
+      "delta_b": -0.019156212365076954,
+      "delta_prequential": -0.019156212365076954,
+      "delta_width": 0.0,
+      "prequential": 0.9720467727882938,
+      "station_dates": 60,
+      "width": 0.952890560423217
+    },
+    "KBOS": {
+      "b": 1.094498278460666,
+      "composite": 1.0725238449586925,
+      "delta_b": -0.021974433501973548,
+      "delta_prequential": -0.0094433737060213,
+      "delta_width": -0.012391130604297185,
+      "prequential": 1.0819672186647133,
+      "station_dates": 120,
+      "width": 1.0849149755629897
+    },
+    "KDEN": {
+      "b": 0.9385512722275475,
+      "composite": 0.9350035475880427,
+      "delta_b": -0.003547724639504805,
+      "delta_prequential": -0.0006927126263803448,
+      "delta_width": -0.002777033169880229,
+      "prequential": 0.9356962602144231,
+      "station_dates": 120,
+      "width": 0.937780580757923
+    },
+    "KLAX": {
+      "b": 0.9000174705767854,
+      "composite": 0.8746069378429384,
+      "delta_b": -0.025410532733846896,
+      "delta_prequential": -0.016380409775308604,
+      "delta_width": -0.008347874465875866,
+      "prequential": 0.890987347618247,
+      "station_dates": 124,
+      "width": 0.8829548123088143
+    },
+    "KMSY": {
+      "b": 0.8170229156177633,
+      "composite": 0.7576528226537208,
+      "delta_b": -0.059370092964042415,
+      "delta_prequential": -0.019355811145930282,
+      "delta_width": -0.03774693674858094,
+      "prequential": 0.7770086337996511,
+      "station_dates": 90,
+      "width": 0.7953997594023016
+    },
+    "KPHX": {
+      "b": 0.6559643278130093,
+      "composite": 0.6474054270920939,
+      "delta_b": -0.008558900720915523,
+      "delta_prequential": -0.005530926038384288,
+      "delta_width": -0.0023485029622518226,
+      "prequential": 0.6529363531304783,
+      "station_dates": 90,
+      "width": 0.6497539300543457
+    },
+    "KSEA": {
+      "b": 0.8785295411373326,
+      "composite": 0.8601118436091681,
+      "delta_b": -0.0184176975281645,
+      "delta_prequential": -0.0184176975281645,
+      "delta_width": 0.0,
+      "prequential": 0.8785295411373326,
+      "station_dates": 120,
+      "width": 0.8601118436091681
+    }
+  },
+  "verdict": "NUMERICALLY_REPRODUCED; RETAIN AS EXPOSED DEVELOPMENT CANDIDATE ONLY"
+}

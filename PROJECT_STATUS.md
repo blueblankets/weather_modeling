@@ -1,8 +1,9 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
-Integrated baseline: documentation authority and fixed-LST settlement-window repair
+As of: **2026-11-04**
+Branch evidence reviewed through: **2026-11-04**
+Integrated baseline as of: **2026-09-11** — documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
 work integrated into `main`.
@@ -71,9 +72,17 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- codex/researcher2-r7-composition-audit-v1 (board #62): an independent
+  reconstruction from hash-pinned existing B, #45, #48, and #53 artifacts
+  reproduces all 42,657 keys and the registered #53 equal-station-date CRPS
+  (0.888662°F versus B 0.913720°F, #45 0.900116°F, and #48 0.901758°F).
+  Both incremental station-date confidence intervals remain below zero and the
+  registered station/tail/coverage safeguards pass. This is exposed ACIS-proxy
+  development evidence only; it does not audit #48 training chronology or
+  certify historical source availability, settlement truth, or Kalshi edge.
 
-These conclusions are valid only for their frozen scopes. Neither branch is
-merged into `main` as of this status date.
+These conclusions are valid only for their frozen scopes. None of these branch
+results is merged into `main` as of this status date.
 
 ## Active work
 

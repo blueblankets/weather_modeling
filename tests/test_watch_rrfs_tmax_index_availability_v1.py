@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,8 +9,10 @@ from tempfile import TemporaryDirectory
 
 from scripts.research.watch_rrfs_tmax_index_availability_v1 import (
     observe_index,
+    finalize_manifest,
     parse_utc,
     read_ledger,
+    write_manifest,
 )
 
 UTC = timezone.utc
@@ -109,6 +112,25 @@ class TestRRFSIndexAvailability(unittest.TestCase):
             ledger.write_bytes(b'{"record_type":"poll"}')
             with self.assertRaises(RuntimeError):
                 read_ledger(ledger)
+
+    def test_final_manifest_is_hash_bound_idempotent_and_immutable(self):
+        with TemporaryDirectory(dir=REPO_ROOT) as temp:
+            output_dir = Path(temp)
+            ledger = output_dir / "availability.jsonl"
+            ledger.write_bytes(b'{"record_type":"config"}\n')
+            config = {"lead_hours": [6], "endpoints": {"s3": "https://example.invalid/"}}
+
+            path = finalize_manifest(output_dir, ledger, config, [], "window_closed_missing_index")
+            ledger_hash = hashlib.sha256(ledger.read_bytes()).hexdigest()
+            self.assertEqual(path.name, f"manifest_{ledger_hash}.json")
+            self.assertEqual(json.loads(path.read_text("utf-8"))["availability_ledger_sha256"], ledger_hash)
+            original = path.read_bytes()
+
+            write_manifest(path, json.loads(original.decode("utf-8")))
+            self.assertEqual(path.read_bytes(), original)
+            with self.assertRaises(RuntimeError):
+                write_manifest(path, {"different": True})
+            self.assertEqual(path.read_bytes(), original)
 
 
 if __name__ == "__main__":

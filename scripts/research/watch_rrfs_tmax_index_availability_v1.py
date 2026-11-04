@@ -310,7 +310,27 @@ def summarize(config: dict[str, Any], rows: list[dict[str, Any]], end_state: str
 
 
 def write_manifest(path: Path, manifest: dict[str, Any]) -> None:
-    atomic_write(path, (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    payload = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    if path.exists():
+        if path.read_bytes() != payload:
+            raise RuntimeError(f"immutable manifest path already exists with different contents: {path}")
+        return
+    atomic_write(path, payload)
+
+
+def finalize_manifest(
+    output_dir: Path,
+    ledger_path: Path,
+    config: dict[str, Any],
+    rows: list[dict[str, Any]],
+    end_state: str,
+) -> Path:
+    ledger_hash = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
+    manifest = summarize(config, rows, end_state)
+    manifest["availability_ledger_sha256"] = ledger_hash
+    path = output_dir / f"manifest_{ledger_hash}.json"
+    write_manifest(path, manifest)
+    return path
 
 
 def run(args: argparse.Namespace) -> int:
@@ -328,7 +348,6 @@ def run(args: argparse.Namespace) -> int:
     output_dir = Path(args.output_dir).resolve()
     snapshot_dir = output_dir / "first_observed_indexes"
     ledger_path = output_dir / "availability.jsonl"
-    manifest_path = output_dir / "manifest.json"
     lock_path = output_dir / ".watcher.lock"
     endpoints = source_urls(cycle, leads[0], args.feed)
     endpoint_names = list(endpoints)
@@ -395,9 +414,7 @@ def run(args: argparse.Namespace) -> int:
                     {"record_type": "end", "ended_utc": stamp(utc_now()), "end_state": end_state, "config_sha256": fingerprint},
                 )
             rows = read_ledger(ledger_path)
-            manifest = summarize(config, rows, end_state)
-            manifest["availability_ledger_sha256"] = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
-            write_manifest(manifest_path, manifest)
+            manifest_path = finalize_manifest(output_dir, ledger_path, config, rows, end_state)
             print(f"end_state={end_state}; manifest={manifest_path}")
             return 0
 
@@ -409,18 +426,14 @@ def run(args: argparse.Namespace) -> int:
                     {"record_type": "end", "ended_utc": stamp(utc_now()), "end_state": end_state, "config_sha256": fingerprint},
                 )
             rows = read_ledger(ledger_path)
-            manifest = summarize(config, rows, end_state)
-            manifest["availability_ledger_sha256"] = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
-            write_manifest(manifest_path, manifest)
+            manifest_path = finalize_manifest(output_dir, ledger_path, config, rows, end_state)
             print(f"end_state={end_state}; manifest={manifest_path}")
             return 0
 
         prior_end = next((row for row in reversed(rows) if row.get("record_type") == "end"), None)
         if prior_end and utc_now() >= stop_at:
             end_state = prior_end.get("end_state", "window_closed_missing_index")
-            manifest = summarize(config, rows, end_state)
-            manifest["availability_ledger_sha256"] = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
-            write_manifest(manifest_path, manifest)
+            manifest_path = finalize_manifest(output_dir, ledger_path, config, rows, end_state)
             print(f"end_state={end_state}; manifest={manifest_path}")
             return 0
 
@@ -484,7 +497,6 @@ def run(args: argparse.Namespace) -> int:
             if set(keys).issubset(success | access_restricted):
                 end_state = "endpoint_access_restricted_before_all_indexes"
                 break
-            write_manifest(manifest_path, summarize(config, rows, "watching"))
             now = utc_now()
             if now >= stop_at:
                 break
@@ -498,9 +510,7 @@ def run(args: argparse.Namespace) -> int:
             {"record_type": "end", "ended_utc": stamp(utc_now()), "end_state": end_state, "config_sha256": fingerprint},
         )
         rows = read_ledger(ledger_path)
-        manifest = summarize(config, rows, end_state)
-        manifest["availability_ledger_sha256"] = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
-        write_manifest(manifest_path, manifest)
+        manifest_path = finalize_manifest(output_dir, ledger_path, config, rows, end_state)
         print(f"end_state={end_state}; manifest={manifest_path}")
     return 0
 

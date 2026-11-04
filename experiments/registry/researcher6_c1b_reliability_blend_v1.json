@@ -1,0 +1,41 @@
+{
+  "experiment_id": "researcher6_c1b_reliability_blend_v1",
+  "owner": "Researcher 6",
+  "base_commit": "1efc109b1e1c7ef1ae7076e449ca990a2c828437",
+  "branch": "codex/researcher6-c1b-reliability-blend-v1",
+  "hypothesis": "A station-specific, regularized combination of existing C1 and B out-of-fold logistic survival forecasts can improve frozen B CRPS by reducing the station-specific regressions caused by unreliable B features.",
+  "candidate_family": "Single fixed walk-forward convex mixture of frozen C1 and C1+B logistic survival probabilities. For each station's fold, use only prior out-of-fold station-date predictions at least seven calendar days old. Select w_B=clip((0.03 - mean_date[sum_threshold((pC-y)*(pB-pC))])/(0.03 + mean_date[sum_threshold((pB-pC)^2)]),0,1); set w_B=1 without eligible prior folds. Prediction P=w_B*P_B+(1-w_B)*P_C. No grid search, re-fitting of either base model, or selection based on later scores.",
+  "new_information": "Earlier independently predicted station-days reveal whether adding the existing B feature family improves out-of-fold probability skill for this station. The model introduces zero new weather sources and tests a simple shrinkage ensemble instead of another source feature or conditional discrete residual head.",
+  "allowed_datasets": [
+    "reports/research/full_history_c1_baseline_v1/scored/predictions.csv.gz SHA256 3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489; manifest reports/research/full_history_c1_baseline_v1/scored/manifest.json",
+    "reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c; manifest reports/research/full_history_feature_mechanisms_v1/scored/B/manifest.json",
+    "Original C1 and B scored fold files, parsed as JSON and checked for station/fold and key parity; no raw downloads or collection"
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "All same-day prediction inputs are the frozen parent and B as-of decision-time inputs; blend weights use past out-of-fold weather proxy outcomes from station-dates at least seven calendar days before the earliest decision in the evaluated test fold. Seven-day age is a conservative assumption, not verified ACIS publication proof; no prospective claim until source-timed receipt and exact settlement gates pass. No labels, prices, or future outcomes are inputs to the predicted row.",
+  "training_interval": "Historical 8-station, 2026-02-03 to 2026-06-29, 42657 unique scored OOF decision keys. For each station, use only earlier test folds whose dates precede the test fold by at least 7 calendar days; one constant weight per station/fold. First available fold is unchanged B. Original ridge training/calibration/test and embargo folds are preserved without fitting the parent or B again.",
+  "development_folds": [
+    "Exactly the frozen full_history_c1_baseline_v1 28 station-specific OOF folds and matching full_history_feature_mechanisms_v1 B rows; station, fold_id, event_local_date, decision_time_utc key parity required",
+    "The entire already exposed historical period is development only; no fresh or sealed confirmation claim"
+  ],
+  "primary_metric": "Candidate-minus-frozen-B 40..110F unit-grid logistic survival CRPS in degF, averaged first across 15-minute decisions per station-date, then across dates within station, then equally across all 8 stations. A deterministic seed-20261103 station-stratified bootstrap resamples station-dates 2000 times for a two-sided percentile 95% CI. Report pooled B and blend, all station deltas, 05-09/09-14/14-19 local-time subgroup deltas and n dates. Lower is better.",
+  "baseline": "Frozen B family predictions from full_history_feature_mechanisms_v1; the matching C1 parent predictions only provide an alternative distribution. Check baseline reproduction per key against stored parent and B CRPS within 1e-8 degF and unchanged label/location/scale identity. No Kalshi comparison is performed.",
+  "safety_checks": [
+    "Reject on any baseline/fold/source hash or exact (station,date,decision_time,fold) parity failure; report zero score",
+    "Do not use a station's present or later fold outcomes to set its mixture weight; 7-day embargo on available retrospective labels",
+    "No new feature/data downloads, canonical dataset changes, or market quote/label use",
+    "Reject if any station candidate-minus-B mean station-date CRPS exceeds +0.02 degF; also report time-of-day regressions without post-hoc selection",
+    "Verify mixture survival monotonicity and 0..1 range; derive Kalshi contract probabilities using 1-S(c), S(f)-S(c+1), S(f+1) for the three canonical contract structures; no trading decisions"
+  ],
+  "stop_conditions": [
+    "One frozen λ=0.03 degF estimator and one scored run; no tuning against results under this experiment ID",
+    "Advance to independent audit and future-confirmation design only if pooled candidate-minus-B CRPS <= -0.005 degF, station/date 95% bootstrap upper endpoint < 0, and no station regression above +0.02 degF",
+    "Otherwise REJECT or INCONCLUSIVE as development experiment; no production or executable-market-edge claim",
+    "No sealed evaluation submission in this phase (maximum authorized budget 1, unused)"
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

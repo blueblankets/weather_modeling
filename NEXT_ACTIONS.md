@@ -15,7 +15,7 @@ in research reports and the archive.
 
 ## Current NDFD capture checkpoint — 2026-11-04
 
-The original source-only session resumed after a 91h06m11s outage; the missed issues remain explicit and were not backfilled. At poll 309 the hash-only audit passes for 104 objects / 327,816,774 bytes, with 187 missed-as-of keys. The receipt-timed alignment contains 2,520 rows. The separate candidate adapter has four live batches / 96 rows, while frozen C1+B consumer readiness is 0/2,520. Continue the 75-date capture and preserve its gaps. Keep scoring closed until exact event settlement/source/version binding and preregistration are complete. Details and artifact hashes: `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_RESUMPTION_20261104.md`.
+The original source-only session resumed after a 91h06m11s outage; the missed issues remain explicit and were not backfilled. The hash-only audit passes through poll 309 for 104 objects / 327,816,774 bytes, with 187 missed-as-of keys. The latest live checkpoint `candidate_feature_consumer_live_checkpoint_asof_20261104T0142Z.json` (SHA-256 `afa204ace5c15f036077499381abfebd3934b4cd334f149b7c53472411857cba`) binds source poll and consumer cursor 311 at 01:39Z; polls 310–311 added no objects. Four separate candidate-adapter batches contain 96 rows; frozen C1+B readiness is 0/2,520. The exact #21 integration blocker is a clean handoff of its upstream raw-source builder and a shared accepted-event/29-feature interface, owned by Researcher 2. Preserve that dirty worktree; #21 is P0 and #13 remains P1. Keep scoring closed until source, event-settlement, and preregistration gates pass. Details: `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_RESUMPTION_20261104.md`.
 
 ## Completed controlled experiment — do not repeat
 

@@ -99,6 +99,33 @@ experiment; the existing METAR arms remain frozen. Researcher 2 and Researcher
 after same-decision receipt overlap is demonstrated. That overlap and the
 settlement gate are not established here.
 
+## Latest consumer cursor and task #21 handoff — 2026-11-04 01:42Z
+
+The latest hash-bound live checkpoint is
+`candidate_feature_consumer_live_checkpoint_asof_20261104T0142Z.json` (SHA-256
+`afa204ace5c15f036077499381abfebd3934b4cd334f149b7c53472411857cba`). It
+records 312 source-ledger entries through poll sequence 311 (tail
+`700ff5d774afb7f01ac5d3f4af94cf7e7855a1c861e572e664893bb57fc4cae4`) and 19
+consumer-ledger entries through sequence 18 (tail
+`8d5f1691de10ebd46e2979c969a0f2330f026ff70b5a6cbee886e88613546504`). The
+consumer cursor matches source sequence 311. Polls 310 and 311 added no source
+objects, so the 104-object set remains the one hash-audited through sequence
+309. Four accepted candidate batches still total 96 rows. The last accepted
+source issue is `YGUZ98_KWBN_202611040116`, with candidate
+`feature_ready_utc=2026-11-04T01:23:59.694Z`.
+
+This does not unblock task #21. Its accepted-event producer consumes the
+frozen C1+B 29-feature model space and requires a stable event key plus
+accepted-input readiness. The NDFD adapter emits a distinct
+`ndfd_candidate_interval_max_v1` schema with 24 station/band rows per source
+object; it has not produced the frozen 29-feature event row or a shared
+accepted-event key. Frozen C1+B readiness remains 0/2,520. Task #21 is blocked
+under Researcher 2 pending a clean handoff of its upstream raw-source builder
+and an agreed accepted-event interface. Do not touch the owner's dirty
+`freeze-b-prospective-shadow` worktree. Task #21 is P0; this NDFD feasibility
+task remains P1. No scoring or promotion follows from these receipt or
+consumer timestamps.
+
 ## Bound artifacts
 
 - `capture_audit_asof_20261104T012930Z.json` — SHA-256

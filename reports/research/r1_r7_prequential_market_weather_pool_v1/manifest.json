@@ -1,0 +1,24 @@
+{
+  "amendment": {
+    "bytes": 1294,
+    "path": "AMENDMENT_001_METRIC_LABEL_CORRECTION.md",
+    "sha256": "081c7ae98e2ad990d6381ef3aaba638000b7e63e4165f505de2a2276f674b42b"
+  },
+  "experiment_id": "r1_r7_prequential_market_weather_pool_v1",
+  "metrics": {
+    "bytes": 13015,
+    "path": "metrics.json",
+    "sha256": "c0c970e64d678a1f2d1f7fdcfd8bf6c0a1f32765fbeab4925b990d7210535cbd"
+  },
+  "new_data_collected": false,
+  "preregistration_commit": "2ab4fc591959355ec8a5c1b63e423d1beab9ac8d",
+  "report": {
+    "bytes": 2860,
+    "path": "REPORT.md",
+    "sha256": "c7b5d9abfce830612a6bd851e631b593d73815fc173a57a695943a3651c95e95"
+  },
+  "row_level_join_persisted": false,
+  "schema_version": 1,
+  "scorer_sha256": "67ce8dd4c657c913522a6997ee1720bb5411debba65ecba06fb0b17c35ac78a7",
+  "status": "SCORED_DEVELOPMENT_ONLY"
+}

@@ -3,7 +3,7 @@
   "experiment_id": "r1_r7_prequential_market_weather_pool_v1",
   "board_task": 85,
   "owner": "Researcher 1",
-  "status": "PREDECLARED",
+  "status": "SCORED_DEVELOPMENT_ONLY",
   "branch": "codex/r1-r7-weather-market-pool-v1",
   "base_commit": "a9ab011b991dbeba82f63ac0e6b5289135a6035e",
   "thesis": "The frozen R7 #53 prequential location and width may add information not already reflected in exact-time Kalshi midpoint probabilities. A fixed past-only arithmetic-pool weight tests whether the weather distribution improves six-bin RPS beyond the midpoint.",
@@ -100,5 +100,23 @@
     "path": "scripts/research/evaluate_r1_r7_prequential_market_weather_pool_v1.py",
     "bytes": 37401,
     "sha256": "67ce8dd4c657c913522a6997ee1720bb5411debba65ecba06fb0b17c35ac78a7"
+  },
+  "result": {
+    "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA",
+    "all_row_policy_rps": 0.05708614533442068,
+    "midpoint_rps": 0.057187186747831936,
+    "all_row_delta_vs_midpoint": -0.00010104141341123649,
+    "all_row_delta_ci95": [-0.00024426317668255513, 0.00003831393778216487],
+    "matched_rows": 9890,
+    "matched_only_delta_vs_midpoint": -0.00009956801752430053,
+    "matched_only_delta_ci95": [-0.0002480758548604087, 0.00004397400057412301],
+    "station_means_improved": 6,
+    "open_tail_delta_vs_midpoint": 0.0002198588865643814,
+    "positive_weather_weight_fraction": 0.42406471183013145,
+    "mean_weather_weight": 0.024388270980788673,
+    "weather_only_policy_delta_vs_midpoint_corrected": 0.022503313846231346,
+    "amendment": "reports/research/r1_r7_prequential_market_weather_pool_v1/AMENDMENT_001_METRIC_LABEL_CORRECTION.md",
+    "report": "reports/research/r1_r7_prequential_market_weather_pool_v1/REPORT.md",
+    "metrics": "reports/research/r1_r7_prequential_market_weather_pool_v1/metrics.json"
   }
 }

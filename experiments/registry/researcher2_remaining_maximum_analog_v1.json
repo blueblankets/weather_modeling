@@ -129,6 +129,7 @@
     "path": "reports/research/researcher2_remaining_maximum_analog_v1/PREDECLARATION.md",
     "sha256": "a74ddaaf4d7f659d10a01d82fa50f8836f26c0ac78729d0b15710722a14585ea"
   },
+  "predeclaration_commit": "0e825d1593e7a4ec0bb46b9aa596ae03a3f15cc7",
   "schema_version": 1,
   "scorer": {
     "bytes": 29585,

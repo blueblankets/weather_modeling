@@ -1,6 +1,6 @@
 # RRFSv1 Temperature Source Feasibility
 
-Status: **POST-TRANSITION PRODUCTION IDENTITY, ONE-CYCLE COVERAGE, AND ONE-FIELD OPERATIONAL S3 PARITY PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
+Status: **THREE POST-TRANSITION PRODUCTION CYCLE IDENTITIES, ONE-CYCLE TARGET COVERAGE, AND TWO-FIELD OPERATIONAL S3/NOMADS PARITY PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
 Evaluation date: **2026-11-04**
 Task: **#20**
 Branch: codex/rrfs-operational-temperature-feasibility-v1
@@ -348,22 +348,49 @@ skill, or Kalshi value. The complete request/receipt/decode record is
 retrieved GRIB range remains in the ignored raw-data directory named by that
 manifest.
 
+### Second post-transition production S3/NOMADS parity sample (Nov 4 06Z)
+
+A bounded one-field audit checked the production 06Z/f006 TMAX message from
+both the NOAA operational S3 bucket and NOMADS. The S3 index returned HTTP 200
+at 10:10:05Z; its exact field range returned HTTP 206 at 10:10:06Z. NOMADS
+returned its index at 10:10:07Z and the identical indexed field range at
+10:10:07Z. Each payload was 1,651,747 bytes; the shared SHA-256 is
+`b5cea7f581bef2e7ed08ffd01f9bf8a19cab96e66d1764b539b4ec157cbd5942`.
+
+The decoded field is 2-m `tmax`, in kelvin, with `stepType=max`, `stepRange=5-6`,
+and valid time 12Z. Its one-hour maximum period is 11–12Z, so the local receipt
+preceded that period by about 50 minutes. The grid contains 1,905,141 finite
+values, and all eight frozen station-map points pass. This is the third
+post-transition production cycle and the second with exact S3/NOMADS field
+parity. It is a research-side receipt; it does not establish first-public time,
+receipt by the C1+B producer, or an eligible decision-time event.
+
+The S3 `Last-Modified` header was `Wed, 04 Nov 2026 07:27:39 GMT`; the NOMADS
+header was `Wed, 04 Nov 2026 07:26:35 GMT`. These are preserved metadata only,
+not treated as first-public availability. Index and request identities, range
+headers, parser identity, and decode checks are bound in
+`TMAX_CYCLE_AUDIT_20261104T06Z_prod_f006.json` (SHA-256
+`b17ab8fbdd68bb9943ea59f2056d3fc76552419406aef87a0bed5d170557f188`). The
+1,651,747-byte indexed raw range is stored in the ignored raw-data directory
+named in the manifest.
+
 ## Verdict and gates
 
-**The pre-implementation parallel captures and two post-transition production
+**The pre-implementation parallel captures and three post-transition production
 cycles pass field identity, decode, and existing HRRR grid checks for native
-hourly-maximum TMAX. One post-transition production TMAX field has also passed
-exact NOMADS/operational-S3 byte parity and decode/grid checks. One 00Z
+hourly-maximum TMAX. Two post-transition production TMAX fields have also
+passed exact NOMADS/operational-S3 byte parity and decode/grid checks. One 00Z
 production cycle covers every Nov 4 fixed-LST target interval at the eight
 stations and was locally captured from NOMADS before the target windows began.
 The separate 12Z/f01 sample was received 12 hours 32 minutes after its valid
-time. First-public and accepted-input timing, recurring availability, and
-model value remain open.**
+time. The 06Z/f006 S3/NOMADS sample was locally received at 10:10Z, 50 minutes
+before its 11–12Z valid interval began. First-public and accepted-input timing,
+repeated eligible-event availability, and model value remain open.**
 
 **Recommendation:** retain RRFS as a candidate for a separately predeclared,
 one-feature prospective test, but do not score it yet. The operational
-transition, observed production layout, one-field S3/NOMADS production parity,
-two production-cycle identities, and one target-complete fixed-LST window
+transition, observed production layout, two-field S3/NOMADS production parity,
+three production-cycle identities, and one target-complete fixed-LST window
 capture are verified. Next, establish
 recurring accepted-input receipts before eligible
 event-driven decisions using the canonical schedule after the upstream C1+B
@@ -382,12 +409,14 @@ the event-driven schedule.
 
 Before any score:
 
-1. Observe the actual production transition and bind the post-implementation
-   object path, product identity, and field metadata. Do not treat parallel
-   files as operational production evidence.
+1. The post-implementation production path and field identity are bound to the
+   official notice and observed keys. Keep parallel-feed evidence separate from
+   production evidence.
 2. Obtain a production-shaped receipt tied to a defined eligible decision
-   event. Current samples are hours after valid time, and the receipt traces
-   have gaps that prevent a first-public or decision-time bound.
+   event. The 06Z/f006 sample was locally received before its 11–12Z forecast
+   interval, but it is not tied to the producer event schedule and does not
+   bound first-public time; older receipts include hours-after-valid samples
+   and intermittent polling.
 3. Define the C1+B event-driven input schedule and producer. The frozen shadow
    schema has identity keys and feature columns but no fixed event schedule; the
    shadow ledger still has only its freeze entry.

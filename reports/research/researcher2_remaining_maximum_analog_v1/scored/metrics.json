@@ -1,0 +1,217 @@
+{
+  "advance_gates": {
+    "at_least_6_of_8_station_means_improve": false,
+    "central90_absolute_coverage_error_degrades_at_most_1pp": false,
+    "no_station_worsens_more_than_0_02f": false,
+    "p99_row_crps_degrades_at_most_0_25f": false,
+    "paired_station_date_ci_upper_below_zero": false,
+    "practical_crps_delta_le_minus_0_005f": false
+  },
+  "analog_support": {
+    "fallback_reasons": {
+      "analog_ensemble": 42657
+    },
+    "k": 50,
+    "rows_fallback": 0,
+    "rows_using_analog_distribution": 42657,
+    "support_count_quantiles": {
+      "max": 669,
+      "median": 599.0,
+      "min": 476,
+      "p25": 575.0,
+      "p75": 618.0
+    }
+  },
+  "board_task": 87,
+  "by_event_month": [
+    {
+      "baseline_crps_f": 0.8439204130540533,
+      "candidate_crps_f": 0.8616937945521989,
+      "delta_f": 0.017773381498145464,
+      "month": "2026-02",
+      "rows": 3702
+    },
+    {
+      "baseline_crps_f": 0.9072204797496402,
+      "candidate_crps_f": 0.9465684385116323,
+      "delta_f": 0.03934795876199221,
+      "month": "2026-03",
+      "rows": 11631
+    },
+    {
+      "baseline_crps_f": 0.9973648463893359,
+      "candidate_crps_f": 1.1175999946634902,
+      "delta_f": 0.12023514827415442,
+      "month": "2026-04",
+      "rows": 8751
+    },
+    {
+      "baseline_crps_f": 0.9089130949989072,
+      "candidate_crps_f": 0.9429199863091804,
+      "delta_f": 0.03400689131027318,
+      "month": "2026-05",
+      "rows": 12617
+    },
+    {
+      "baseline_crps_f": 0.7115837035556964,
+      "candidate_crps_f": 0.7978720752044173,
+      "delta_f": 0.0862883716487208,
+      "month": "2026-06",
+      "rows": 5956
+    }
+  ],
+  "by_local_time_band": [
+    {
+      "band": "05-09",
+      "baseline_crps_f": 1.1793760782308942,
+      "candidate_crps_f": 1.3127698907508982,
+      "delta_f": 0.13339381252000432,
+      "rows": 14978
+    },
+    {
+      "band": "10-14",
+      "baseline_crps_f": 0.9153438723348333,
+      "candidate_crps_f": 0.9853882062603692,
+      "delta_f": 0.07004433392553605,
+      "rows": 14939
+    },
+    {
+      "band": "15-19",
+      "baseline_crps_f": 0.4862228325218811,
+      "candidate_crps_f": 0.4417896994866176,
+      "delta_f": -0.0444331330352635,
+      "rows": 12740
+    }
+  ],
+  "data_collection": "none; existing local files only",
+  "distribution_diagnostics": {
+    "baseline_central90_coverage": 0.9042485257943429,
+    "baseline_p99_row_crps_f": 4.902716249247633,
+    "candidate_central90_coverage": 0.9367457999117478,
+    "candidate_p99_row_crps_f": 5.9765760000000006,
+    "central90_absolute_coverage_error_degradation_pp": 3.2497274117404884,
+    "p99_row_crps_delta_f": 1.0738597507523675
+  },
+  "experiment_id": "researcher2_remaining_maximum_analog_v1",
+  "exposure": "exposed ACIS-proxy development only; no settlement/execution/production claim",
+  "input_identities": {
+    "candidate_predictions_sha256": "7663f1170204cd188cc3e4b4255f20c340b9fa6298b0f7a8ddac89f3c60f60c6",
+    "panel_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "partition_count": 768,
+    "preflight_inventory_sha256": "74167d3b8a79eb71fa22374cd671ea8d8370a669a2d3e5398c58133b656773be",
+    "preflight_sha256": "d92c23b56d0943c8b88d2d396a4043d641276cf16649d96975c8bc51233bed17",
+    "r7_53_predictions_sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "r7_53_source_commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "registry_sha256": "9192db75dc3401814d24f3481f7f381897b94b8885d4bfd20d55e257eb97d798",
+    "schema_sha256": "b856bd4b2471bc9a563bee04567d1cefb8b43a9d9204953a8791dc3812c4ec8c",
+    "scored_predictions_sha256": "33b59624017bd7cd929adc3b9904c932c803afc7576f147b1dbb3f2b008f0538",
+    "scorer_sha256": "c2f688e39cd1de2376218d793265aba40a39945a553264854e87ca6fda27a8c0"
+  },
+  "notes": [
+    "Candidate distribution is built and written before #53 label_f and stored score columns are opened.",
+    "The source maximum is a soft distribution origin; negative historical increments are retained.",
+    "Training analog eligibility is strictly earlier than the target event date minus seven calendar days.",
+    "All scores are retrospective, exposed ACIS-proxy development results; source receipt and exact settlement operators are unresolved."
+  ],
+  "primary": {
+    "baseline_r7_53_crps_f": 0.8886623427251668,
+    "bootstrap": {
+      "ci95_high": 0.07880793118324433,
+      "ci95_low": 0.017447486620922357,
+      "draws": 4000,
+      "seed": 20261105,
+      "station_date_counts": {
+        "KATL": 90,
+        "KAUS": 60,
+        "KBOS": 120,
+        "KDEN": 120,
+        "KLAX": 124,
+        "KMSY": 90,
+        "KPHX": 90,
+        "KSEA": 120
+      }
+    },
+    "candidate_crps_f": 0.9367263880871485,
+    "delta_f": 0.04806404536198172,
+    "improving_stations": 3,
+    "paired_station_date_bootstrap_95ci_f": [
+      0.017447486620922357,
+      0.07880793118324433
+    ],
+    "worst_station_delta_f": 0.14903091767425114
+  },
+  "scope": {
+    "rows": 42657,
+    "station_dates": 814,
+    "station_fold_groups": 28,
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "station_results": [
+    {
+      "baseline_crps_f": 1.0091037578186142,
+      "candidate_crps_f": 0.9282363637820757,
+      "delta_f": -0.08086739403653842,
+      "station": "KATL",
+      "station_dates": 90
+    },
+    {
+      "baseline_crps_f": 0.9528905604007001,
+      "candidate_crps_f": 0.9150005908380134,
+      "delta_f": -0.03788996956268664,
+      "station": "KAUS",
+      "station_dates": 60
+    },
+    {
+      "baseline_crps_f": 1.0725238449231733,
+      "candidate_crps_f": 1.181177529151085,
+      "delta_f": 0.10865368422791177,
+      "station": "KBOS",
+      "station_dates": 120
+    },
+    {
+      "baseline_crps_f": 0.9350035475610622,
+      "candidate_crps_f": 1.0701494770007287,
+      "delta_f": 0.13514592943966652,
+      "station": "KDEN",
+      "station_dates": 120
+    },
+    {
+      "baseline_crps_f": 0.8746069378157594,
+      "candidate_crps_f": 0.9643861845319021,
+      "delta_f": 0.08977924671614268,
+      "station": "KLAX",
+      "station_dates": 124
+    },
+    {
+      "baseline_crps_f": 0.7576528226032658,
+      "candidate_crps_f": 0.906683740277517,
+      "delta_f": 0.14903091767425114,
+      "station": "KMSY",
+      "station_dates": 90
+    },
+    {
+      "baseline_crps_f": 0.6474054270720918,
+      "candidate_crps_f": 0.6238232890108267,
+      "delta_f": -0.02358213806126508,
+      "station": "KPHX",
+      "station_dates": 90
+    },
+    {
+      "baseline_crps_f": 0.8601118436066671,
+      "candidate_crps_f": 0.9043539301050384,
+      "delta_f": 0.04424208649837125,
+      "station": "KSEA",
+      "station_dates": 120
+    }
+  ],
+  "verdict": "REJECT"
+}

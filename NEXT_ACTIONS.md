@@ -84,6 +84,9 @@ data collection.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
 - Do not retune task #2 GEFS shape/timing or R6 #55 distributions on the\n  exposed 2026 benchmark panel.
+- Do not retune task #87's remaining-maximum analog distribution on its exposed
+  2026 #53 dates; the frozen CRPS result is materially worse than #53. A
+  follow-up requires a materially different hypothesis and untouched evaluation.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result
   as a complete corrected-window experiment.
 - Do not rerun immutable V6 full history for ordinary feature additions.

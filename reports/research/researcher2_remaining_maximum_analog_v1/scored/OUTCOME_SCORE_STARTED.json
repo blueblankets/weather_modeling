@@ -1,0 +1,8 @@
+{
+  "candidate_predictions_sha256": "7663f1170204cd188cc3e4b4255f20c340b9fa6298b0f7a8ddac89f3c60f60c6",
+  "experiment_id": "researcher2_remaining_maximum_analog_v1",
+  "outcome_scoring_started_utc": "2026-11-04T21:37:51.439663+00:00",
+  "preflight_sha256": "d92c23b56d0943c8b88d2d396a4043d641276cf16649d96975c8bc51233bed17",
+  "score_allowance": "consumed before loading #53 label_f or saved CRPS fields",
+  "scorer_sha256": "c2f688e39cd1de2376218d793265aba40a39945a553264854e87ca6fda27a8c0"
+}

@@ -109,6 +109,15 @@ merged into `main` as of this status date.
   with assumed source availability, not promotion or an executable edge. See
   reports/research/researcher2_gefs_shape_market_rps_v1/REPORT.md.
 
+- `codex/researcher2-remaining-maximum-analog-v1` (task #87): the fixed K=50
+  remaining-high analog distribution worsened #53 integer-grid CRPS by
+  `+0.04806°F` (station-date bootstrap 95% CI `[+0.01745, +0.07881]`); only
+  three of eight station means improved, and central-90 coverage and p99 row
+  CRPS degraded. This is exposed ACIS-proxy weather-only development evidence;
+  no Kalshi market comparison was performed. The candidate is rejected and
+  has not changed the integrated baseline. See
+  `reports/research/researcher2_remaining_maximum_analog_v1/REPORT.md`.
+
 ## Important limitations
 
 - Fixed-LST membership repairs the climate-day boundary but does not resolve the

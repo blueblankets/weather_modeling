@@ -29,6 +29,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `researcher2_r6_market_weather_pool_v1/` | Past-only R6 #55 arithmetic-pool update to exact-time midpoint on 10,652 existing decisions | Full-population delta -0.000094 RPS; matched-only 9,890-row delta -0.000094 with 95% date-cluster CI [-0.000245, +0.000053]; both miss the practical gate; weather-only #55 remains +0.021965 RPS worse than midpoint | branch `codex/researcher2-r6-market-weather-pool-v1`; exposed development only; see AMENDMENT_002 |
 | `researcher2_market_path_smoothing_v1/` | Past-only smoothing of exact-time midpoint PMFs using the prior same-ladder quote, 10,652 existing decisions | Full-population delta -0.0000047 RPS; 95% date-cluster CI [-0.0000194, +0.0000084]; only 3/8 station means improve; 8,089 eligible prior rows; misses the practical gate; no weather or executable edge | branch `codex/researcher2-market-path-smoothing-v1`; exposed development only |
 
+| `researcher2_remaining_maximum_analog_v1/` | K=50 same-station/time/season analog distribution for remaining daily-high increments; 42,657 #53 decisions | Rejected: CRPS worsens +0.04806°F (station-date bootstrap 95% CI [+0.01745, +0.07881]); only 3/8 stations improve; central-90 coverage and p99 row CRPS degrade. Weather-only exposed ACIS-proxy evidence; no market beat tested. | branch `codex/researcher2-remaining-maximum-analog-v1`; do not retune on these dates |
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

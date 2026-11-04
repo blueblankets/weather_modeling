@@ -1,0 +1,65 @@
+{
+  "canonical_receipt_sha256": "f2939e5e4fe93be49eb719073edec2d71d08ddd258ecc3799b8fd058fdb894bf",
+  "coordinate_method": {
+    "axes": "zero-based index multiplied by the receipt scale_factor plus add_offset",
+    "collector_script_sha256": "f73ee3e3ac18dcaec5ecb187919a9da6db5119ecbb2bf81f542b495fff10538a",
+    "projection": "GOES geostationary CRS from the accepted receipt projection attributes",
+    "validation": "all 8 reconstructed airport centers match the accepted receipt row/column"
+  },
+  "diagnostic_scope": "metadata-only regular-grid station-center consistency check",
+  "experiment_id": "goes18_dsr_receipt_center_mapping_diagnostic_v1",
+  "limitations": [
+    "Raw x/y axis sample values and 5x5 pixel centers were not retained in this receipt. The regular-grid reconstruction is checked against the eight accepted center indices, not byte-compared to the original arrays.",
+    "This diagnostic does not classify per-pixel geometry, DQF, or flux and does not change the frozen station-center gate.",
+    "The receipt is a nighttime all-fill observation; it provides no usable DSR flux, model score, or market-edge evidence."
+  ],
+  "local_receipt_file_sha256": "d7cea5eea280dd6c28137899737c1cdcd801c817f54ee79d29699eb382aa9d02",
+  "no_labels_prices_scores_or_probabilities": true,
+  "object_etag": "b937a7e4432fa3fedcb471dd2ec0a0ca",
+  "object_key": "ABI-L2-DSRF/2026/304/04/OR_ABI-L2-DSRF-M6_G18_s20263040440210_e20263040449518_c20263040455133.nc",
+  "schema_version": 1,
+  "source_experiment_id": "goes18_dsr_prospective_capture_v1",
+  "station_center_count": 8,
+  "station_centers": {
+    "KATL": {
+      "accepted_center_column": 4632,
+      "accepted_center_row": 1104,
+      "reconstructed_center_matches": true
+    },
+    "KAUS": {
+      "accepted_center_column": 4349,
+      "accepted_center_row": 1213,
+      "reconstructed_center_matches": true
+    },
+    "KBOS": {
+      "accepted_center_column": 4607,
+      "accepted_center_row": 821,
+      "reconstructed_center_matches": true
+    },
+    "KDEN": {
+      "accepted_center_column": 3934,
+      "accepted_center_row": 809,
+      "reconstructed_center_matches": true
+    },
+    "KLAX": {
+      "accepted_center_column": 3519,
+      "accepted_center_row": 1014,
+      "reconstructed_center_matches": true
+    },
+    "KMSY": {
+      "accepted_center_column": 4571,
+      "accepted_center_row": 1240,
+      "reconstructed_center_matches": true
+    },
+    "KPHX": {
+      "accepted_center_column": 3782,
+      "accepted_center_row": 1045,
+      "reconstructed_center_matches": true
+    },
+    "KSEA": {
+      "accepted_center_column": 3223,
+      "accepted_center_row": 524,
+      "reconstructed_center_matches": true
+    }
+  }
+}

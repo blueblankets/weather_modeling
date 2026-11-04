@@ -69,9 +69,23 @@ The first replay is superseded for provenance. Only the subsequent full
 replay with output-bound `source_resolution` evidence can establish that
 this audit read from the approved clean sidecar.
 
+**Corrected full replay: PASS.** The audit reran the frozen B and nonlinear
+model with the clean-sidecar redirect enabled. The output record binds
+`reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz`
+to SHA-256
+`4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375`
+and sets `foreign_source_path_opened=false`. Every one of the 42,657
+published prediction keys, 28 fold identities, and selected blend weights
+matched. The maximum candidate location difference remained
+`1.9895196601282805e-12°F`, maximum row CRPS difference
+`1.5285550603039155e-12°F`, and pooled score difference
+`2.338407245616736e-15°F`. The clean replay's scored gzip SHA-256 was
+`8651ef907a9e94642cc7d12b37674ce6175ac26215745c2628db4b4ba39c193d`.
+This is the final computational evidence for task #46.
+
 Machine-readable verification, containing every original SHA and restored
 byte count, is in `REPRODUCTION.json`. The audit's own generated full
-prediction output is ignored because it is reproducible from the committed
+prediction output is ignored by Git because it is reproducible from the committed
 code and existing local inputs. Its SHA-256 is
 `8651ef907a9e94642cc7d12b37674ce6175ac26215745c2628db4b4ba39c193d`;
 the original gzip has a different byte digest but the rows match to the

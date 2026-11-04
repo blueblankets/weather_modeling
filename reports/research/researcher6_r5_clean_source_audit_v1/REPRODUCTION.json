@@ -1,0 +1,93 @@
+{
+  "audit_id": "researcher6_r5_clean_source_audit_v1",
+  "candidate": {
+    "date_bootstrap_ci95": [
+      -0.02151251060278947,
+      -0.012288690839076456
+    ],
+    "pooled_delta_crps_f": -0.016887884564804737,
+    "verdict": "ADVANCE_FRESH_CONFIRMATION_ONLY"
+  },
+  "canonical_stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+  "frozen_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "metadata_reconstruction": {
+    "reports/research/full_history_c1_baseline_v1/scored/INDEPENDENT_AUDIT.json": {
+      "canonical_bytes": 2280,
+      "clean_checkout_sha256": "217e9dc61fcf70a7a574173b8cd94065baab97e00e315c24340fd7dcdec84f85",
+      "original_bytes": 2218,
+      "restored_crlf_count": 62,
+      "restored_sha256": "e82aef2e47dfa2b87d355ea9416aa50817fa5f57c0932058a2a33834a2324189",
+      "sole_difference": "CRLF normalized to LF by Git checkout"
+    },
+    "reports/research/full_history_c1_baseline_v1/scored/folds.json": {
+      "canonical_bytes": 94847,
+      "clean_checkout_sha256": "760fb9e8077b61c7f37dad94dcf646a02e0fd734d6329a28b65e8b406544d095",
+      "original_bytes": 94846,
+      "restored_crlf_count": 1,
+      "restored_sha256": "54781142099c0b6c4c81bca4ebaabfa99214e64074fc817e4eebb00e8d664f50",
+      "sole_difference": "CRLF normalized to LF by Git checkout"
+    },
+    "reports/research/full_history_c1_baseline_v1/scored/manifest.json": {
+      "canonical_bytes": 916,
+      "clean_checkout_sha256": "05b090588ef9a6d5bb7c41e415e023363b3f9764b195e10fc9cfa56cb8563fca",
+      "original_bytes": 915,
+      "restored_crlf_count": 1,
+      "restored_sha256": "e8b07c0f9d5398e1c256045a082c93da9c1ceb346ff8a37e7267615cabba07fe",
+      "sole_difference": "CRLF normalized to LF by Git checkout"
+    },
+    "reports/research/full_history_c1_baseline_v1/scored/metrics.json": {
+      "canonical_bytes": 12869,
+      "clean_checkout_sha256": "cbb19980c15cf85a5a6edf2ec1aee437496a2a9d519cfc69e5a817757b480bc9",
+      "original_bytes": 12868,
+      "restored_crlf_count": 1,
+      "restored_sha256": "400147cbd4ce135e38c1edca72261a9afd81974d4b14ecb60525e9c075daa821",
+      "sole_difference": "CRLF normalized to LF by Git checkout"
+    },
+    "reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json": {
+      "canonical_bytes": 3340,
+      "clean_checkout_sha256": "d091a7ce37c7f80214270b67c69d4da1f5f313aab84ab769919ed2a5bdcb18e8",
+      "original_bytes": 3339,
+      "restored_crlf_count": 1,
+      "restored_sha256": "22a2a90c45738f6bfbe978b853e1c0a9231c5fff0eb63c704c6bff045f91ad62",
+      "sole_difference": "CRLF normalized to LF by Git checkout"
+    }
+  },
+  "no_dirty_builder_access": true,
+  "no_external_data_downloads": true,
+  "original_baseline_reproduction": {
+    "decision_keys": 42657,
+    "experiment_registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
+    "fold_count": 28,
+    "frozen_b_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "max_absolute_difference": {
+      "crps_f": 0.0,
+      "location_f": 0.0,
+      "scale_f": 0.0
+    },
+    "verdict": "PASS"
+  },
+  "output_comparison": {
+    "clean_replay_scored_sha256": "8651ef907a9e94642cc7d12b37674ce6175ac26215745c2628db4b4ba39c193d",
+    "matched_scored_decisions": 42657,
+    "matched_station_folds": 28,
+    "max_saved_row_absolute_difference": {
+      "b_location_f": 0.0,
+      "candidate_crps_f": 1.5285550603039155e-12,
+      "candidate_location_f": 1.9895196601282805e-12
+    },
+    "original_scored_sha256": "55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca",
+    "pooled_score_absolute_difference": 2.338407245616736e-15
+  },
+  "r5_code_sha256": "7577a4e3a183793895c5428163d9ecc012b4cfb4eca72fe1413add110b8b4495",
+  "r5_published_git_commit": "3b63cf6",
+  "r5_registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
+  "score_reproduced": true,
+  "source_resolution": {
+    "B_sidecar": {
+      "actual_read_relative_path": "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz",
+      "actual_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+      "foreign_source_path_opened": false,
+      "source_manifest_reference": "external_absolute_path/reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz"
+    }
+  }
+}

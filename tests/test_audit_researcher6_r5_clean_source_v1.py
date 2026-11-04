@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -53,3 +54,13 @@ def test_clean_local_b_sidecar_matches_original_manifest():
     sidecar = AUDIT.ROOT / "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz"
     assert sidecar.is_file()
     assert AUDIT.sha_file(sidecar) == AUDIT.B_SIDECAR_SHA
+
+
+def test_manifest_absolute_b_sidecar_path_is_redirected_before_open():
+    r5 = AUDIT.load_r5_scorer()
+    manifest_path = AUDIT.ROOT / "reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json"
+    declared = json.loads(manifest_path.read_text(encoding="utf-8"))["output"]["path"]
+    actual = r5.family.resolve(declared)
+    assert actual == AUDIT.ROOT / "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz"
+    assert AUDIT.sha_file(actual) == AUDIT.B_SIDECAR_SHA
+    assert AUDIT.source_redirects["B_sidecar"]["foreign_source_path_opened"] is False

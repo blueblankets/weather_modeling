@@ -23,6 +23,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | `researcher6_c1b_reliability_blend_v1/` | frozen C1/B, 42,657 OOF decisions across eight stations, 28 folds | Preregistered past-fold reliability blend failed: CRPS +0.00006161°F vs B, CI includes zero; no new feature or edge | branch `codex/researcher6-c1b-reliability-blend-v1`; not integrated |
 | `researcher6_abc_stacking_v1/` | A/B/C frozen OOF distributions, identical 42,657 decisions and 28 folds | Tiny pooled gain −0.000298°F vs B fails practical/CI gates; KLAX exploratory benefit, KDEN regression; no edge or model adoption | branch `codex/researcher6-abc-stacking-v1`; not integrated |
+| `researcher6_r5_clean_source_audit_v1/` | independent code/data/score replay of R5 nonlinear C1+B model on 42,657 exposed 2026 decisions | **Reproducibility PASS**: all 28 folds, 42,657 rows and −0.016888°F CRPS gain replicated from clean Git/data; SHA-pinned CRLF fix verified on fresh checkout. **Preregistration compliance FAIL**: in-sample, not declared out-of-sample, residual training. No fresh confirmation or market edge | branch `codex/researcher6-r5-clean-source-audit-v1`; independent audit, not integrated |
 
 ## Index update rule
 

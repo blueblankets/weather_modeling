@@ -1,7 +1,8 @@
 # Researcher 4: online hierarchical width calibration of frozen C1+B
 
-**Board:** #45 | **Verdict:** `ADVANCE_FRESH_CONFIRMATION_ONLY` (retrospective development pass)  
-**Branch:** `codex/researcher4-online-width-v1` | **Candidate:** unchanged C1+B centers, learned logistic scales  
+**Board:** #45 | **Verdict:** `ADVANCE_FRESH_CONFIRMATION_ONLY` (retrospective development pass)
+
+**Branch:** `codex/researcher4-online-width-v1` | **Candidate:** unchanged C1+B centers, learned logistic scales
 **No data downloaded; no live trading, model promotion, or production integration.**
 
 ## Why this hypothesis

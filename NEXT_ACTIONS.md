@@ -45,10 +45,12 @@ in research reports and the archive.
    the Nov 3 12Z target while it was inside the rolling 24h selector, so that
    route is not usable run-specific evidence. The MDL v5.1 matrix lists RRFS
    09Z, RRFSX 06Z, and REFS 06Z as expected inputs for a 12Z NBM issuance, but
-   this schedule does not establish what entered the QMD field. Obtain a
-   separate run-level contributor record and production-side accepted-input
-   receipt for the target run; preserve the 18h versus 24h target mismatch
-   before any new feature preregistration or score access. This remains behind
+   this schedule does not establish what entered the QMD field. An NCO SDM
+   administrative message confirms upstream RRFS/REFS operational implementation
+   effective at 12Z Nov 3, but not the exact NBM contributor set or downstream
+   acceptance. Obtain a separate run-level contributor record and production-side
+   accepted-input receipt for the target run; preserve the 18h versus 24h
+   target mismatch before any new feature preregistration or score access. This remains behind
    P0 tasks #21 and #11 on the coordination board.
 
 3. **Finish collector acceptance before bulk collection.**

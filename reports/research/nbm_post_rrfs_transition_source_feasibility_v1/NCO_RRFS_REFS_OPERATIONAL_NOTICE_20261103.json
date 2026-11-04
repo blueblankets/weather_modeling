@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "experiment_id": "nbm_post_rrfs_transition_source_feasibility_v1",
+  "source_title": "NWS Central Operations SDM Administrative Messages",
+  "source_url": "https://www.nco.ncep.noaa.gov/status/messages/",
+  "source_message_issued_utc": "2026-11-03T15:46:00Z",
+  "source_message_heading": "RRFS/REFS NOW OPERATIONAL",
+  "reviewed_at_utc": "2026-11-04T07:44:43Z",
+  "excerpt": "The NWS implemented the Rapid Refresh Forecast System (RRFS) and RRFS Ensemble Forecast System (REFS) effective at 12Z this morning, 3 Nov 2026.",
+  "interpretation": {
+    "upstream_rrfs_refs_operational_go_live_confirmed": true,
+    "confirms_nbm_qmd_specific_contributors": false,
+    "confirms_downstream_accepted_input_or_parse_ready_time": false,
+    "confirms_first_public_time_of_qmd_field": false,
+    "forecast_values_read": false,
+    "outcomes_labels_or_market_data_read": false
+  },
+  "limitation": "This NCO notice confirms the RRFS/REFS operational implementation date, but does not identify which inputs were used by the Nov 3 12Z NBM Core/QMD run or when the QMD field was accepted downstream. The source page is a live administrative-message index; this artifact preserves the specific message excerpt and timestamp, not a raw page response."
+}

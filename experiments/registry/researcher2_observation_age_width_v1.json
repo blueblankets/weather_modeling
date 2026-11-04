@@ -116,7 +116,7 @@
   "amendments": [
     {
       "id": "AMENDMENT_001_SOURCE_REGISTER_CORRECTION",
-      "commit": "pending",
+      "commit": "0cf4b9e21b025ba10215c59e46626703e7f6e74a",
       "summary": "Corrected a copied KAUS observation-archive SHA-256 from a mistaken final '1' to the frozen panel manifest's final '8'. The archive byte count and contents match the canonical manifest. The first scorer invocation stopped at this source-identity gate before any performance metric was calculated; it produced no score artifact. No model parameter, key population, threshold, gate, or evaluation rule changed."
     }
   ],

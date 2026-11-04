@@ -10,3 +10,5 @@ Only previously committed artifacts are used; this experiment performs no extern
 The exact-time filter is `match_type=exact_minute`, each selected quote epoch equals `decision_epoch`, and market completion equals `decision_epoch`. Expected support is 9,890 exact #53 matches across 727 station-dates and 138 event dates; 762 unmatched rows are KLAX midpoint fallbacks.
 
 The scorer is `scripts/research/evaluate_r1_r7_disagreement_overlay_v1.py`, 36,501 Git-blob bytes, SHA-256 `f38db0b8bcee5b0ad068be12ccf5e96b5d67a1fa9a25c838bc0aa545f4eb8129`. Its `--preflight-only` mode verifies source identities and computes trigger coverage from existing forecast/market PMFs without loading outcome labels or score fields.
+
+The input-only preflight passed on protocol commit `d71d096d291b8a0505b90ce360d39d5fc9360c3d`; it verified the identities and row counts above, reported `outcome_fields_loaded: false`, and found no fail-closed mismatch. Detailed support and trigger counts are in `COVERAGE_PREFLIGHT.md`. No source collection, refresh, or backfill occurred.

@@ -95,6 +95,19 @@ timestamps: never fabricate them or claim the two protocols are equivalent.
 The first real accepted same-cycle B+A event and authoritative #11 outcome
 remain blockers to actual prospective evaluation.
 
+**Downstream native #21 source-format compatibility (Researcher 5, no fit):**
+`scripts/research/verify_researcher5_native_hrrr_shadow_v1.py` now verifies a
+declared accepted event's original `event_json_path` and canonical event ID,
+rechecks original 29-feature B lineage and raw-source SHA/cycle/receipt fields,
+then checks a separately hash-bound HRRR A extractor/ready-time record without
+fabricating the legacy #51 parser stages. It computes an explicitly unconfirmed
+B + #51 transferred-head paired forecast for research-only inspection, and
+falls back exactly to B when A is explicitly missing. This does **not**
+authenticate producer receipts or ledger, validate real source-to-feature
+derivation, obtain a new accepted event, or add #51/#64 to the operational
+#47 first cohort. Full contract and tests:
+`reports/research/researcher5_hrrr_calibration_split_v1/NATIVE_21_A_BRIDGE_HANDOFF.md`.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

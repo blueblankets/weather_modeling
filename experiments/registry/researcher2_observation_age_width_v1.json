@@ -113,10 +113,17 @@
     "new_outcome_data": false,
     "output_policy": "Aggregate metrics only; do not persist row-level joined candidate, label, observation-age, or quote data"
   },
+  "amendments": [
+    {
+      "id": "AMENDMENT_001_SOURCE_REGISTER_CORRECTION",
+      "commit": "pending",
+      "summary": "Corrected a copied KAUS observation-archive SHA-256 from a mistaken final '1' to the frozen panel manifest's final '8'. The archive byte count and contents match the canonical manifest. The first scorer invocation stopped at this source-identity gate before any performance metric was calculated; it produced no score artifact. No model parameter, key population, threshold, gate, or evaluation rule changed."
+    }
+  ],
   "exposure": "2026 candidate rows, labels, and market benchmark are exposed historical development evidence; no fresh confirmation or independent settlement certification",
   "scorer": {
     "path": "scripts/research/evaluate_researcher2_observation_age_width_v1.py",
     "bytes": 39015,
-    "sha256": "6cb0a3e6ba74040beaa20b915c9437d3cd49917f84e96b453f8dcc9a00e8434e"
+    "sha256": "53ace0434ae869c0059a18dc9f6af7bab70893f25fd3dce18b49eead7f12515f"
   }
 }

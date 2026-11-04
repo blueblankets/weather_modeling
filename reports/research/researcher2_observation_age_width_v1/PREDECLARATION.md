@@ -64,3 +64,7 @@ Stop with `NO_SCORE` on any frozen commit, byte count, SHA-256, row count, uniqu
 All dates are exposed development data. ACIS proxy labels are not independently verified event-specific Kalshi settlements. Observation availability follows an assumed archive delay rather than certified receipts. Historical normalized midpoint probabilities are not executable bids or asks. Fees, spread, slippage, latency, queue position, fills, liquidity, capital constraints, and risk are outside scope. No promotion, production-readiness, or trading-edge claim may follow from this experiment.
 
 The frozen scoring implementation is [`evaluate_researcher2_observation_age_width_v1.py`](../../../scripts/research/evaluate_researcher2_observation_age_width_v1.py); exact inputs are listed in [`SOURCE_REGISTER.md`](SOURCE_REGISTER.md) and `experiments/registry/researcher2_observation_age_width_v1.json`.
+
+## Amendment 001: source-register transcription correction
+
+The first scorer invocation stopped before calculating any performance metric because the preregistered KAUS archive SHA-256 had a transcription error in its final character. The corrected SHA-256 is `80af205ca7785bc7449f3b37ad79e49ea1e631618a4a026a6837e2fa3b080be8`, which matches the frozen Stage-1 panel manifest and the local archive byte-for-byte. No score artifact was produced, and no model, sample, threshold, gate, or scoring rule changed. This amendment and corrected scorer are committed before the outcome-scoring rerun.

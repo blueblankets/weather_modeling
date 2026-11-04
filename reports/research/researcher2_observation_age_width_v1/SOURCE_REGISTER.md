@@ -17,7 +17,7 @@ All paths are under `data/processed/full_history_causal_training_panel_v1/prepar
 | Station | Bytes | SHA-256 |
 |---|---:|---|
 | KATL | 31,742,826 | `3f07cc4aae7bb6d6091866c4cb69f50fad47e1bc9a6db2ef061d67e896f52836` |
-| KAUS | 29,227,724 | `80af205ca7785bc7449f3b37ad79e49ea1e631618a4a026a6837e2fa3b080be1` |
+| KAUS | 29,227,724 | `80af205ca7785bc7449f3b37ad79e49ea1e631618a4a026a6837e2fa3b080be8` |
 | KBOS | 32,253,383 | `0f43772f6a9995e065dde9d24cbc34bf8862888b433957a61b031feed8608ba3` |
 | KDEN | 31,875,877 | `3d39906e9fce48443853e90b3853de95ce92da556fa3139a6877fc3fbdd33ea3` |
 | KLAX | 30,785,291 | `5320994d6dc2b3e12cca02c001883e12ae10d4736db418ae338ea9bf67126cc2` |

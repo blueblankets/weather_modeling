@@ -1,7 +1,7 @@
 # Project Decisions
 
 Status: **CANONICAL DECISION REGISTER**
-Last reviewed: **2026-09-11**
+Last reviewed: **2026-11-04**
 
 This register records interpretations that future work must not silently reverse.
 A later entry may supersede an earlier one only with new audited evidence.
@@ -20,6 +20,7 @@ A later entry may supersede an earlier one only with new audited evidence.
 | D010 | Settlement-day valid-time membership uses fixed Local Standard Time, while decision clocks remain civil local time. | Accepted 2026-09-09 | `intraday_settlement_window_alignment_v1/` proves the climate day is `[00:00 LST, next 00:00 LST)` with fixed station offsets; corrected configurations must bind the versioned rules and hash. |
 | D011 | Kalshi integer brackets derived from the weather survival head use `1-S(c)`, `S(f)-S(c+1)`, and `S(f+1)`; the one-degree-shifted formulas are prohibited. | Integrated 2026-09-11 | `weather_vs_kalshi_authoritative_benchmark_v1/` makes corrected C1 RPS `0.08820` authoritative and adds a manual mapping regression test. |
 | D012 | C1 remains frozen as the comparator while adaptive discrete uncertainty is evaluated before any center change. | Accepted experiment order 2026-09-11 | The root-cause audit found overlapping center and distribution deficits. Isolating the head first preserves attribution; oracle results are not candidate performance. |
+| D013 | The frozen R6 #55 asymmetric B distribution does not establish a Kalshi midpoint beat on its tested exposed scope; do not promote it from this result. | Provisional branch result; independent audit pending | Task #67 / `researcher2_r6_asymmetric_market_rps_v1`: candidate-minus-C1 RPS -0.00528 (95% interval [-0.00732,-0.00319]); candidate-minus-midpoint +0.02638 ([+0.02298,+0.02999]); open-tail outcomes regress +0.01535. This is ACIS-proxy and informational midpoint evidence only; see `reports/research/researcher2_r6_asymmetric_market_rps_v1/REPORT.md`. |
 
 ## Reversal procedure
 

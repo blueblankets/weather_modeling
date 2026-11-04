@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-11-04**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -37,7 +37,13 @@ in research reports and the archive.
 2. **Repair NBM corrected-window source coverage.**
    Collect or recover the missing fixed-LST valid hours in a new version while
    retaining all source-certificate gates. The current 43-date / nine-ridge-row
-   result is a source-coverage NO-GO and cannot support promotion.
+   result is a source-coverage NO-GO and cannot support promotion. A separate
+   source-only branch verified one Nov 3 12Z post-scheduled-transition QMD
+   field and matching public bytes, but did not establish its RRFS/REFS
+   contributors or downstream accepted-input time. Obtain those run-level
+   source receipts and preserve the 18h versus 24h target mismatch before any
+   new feature preregistration or score access; this remains behind P0 tasks
+   #21 and #11 on the coordination board.
 
 3. **Finish collector acceptance before bulk collection.**
    The LAV adapter and frozen local plan exist, but no bulk run is authorized by

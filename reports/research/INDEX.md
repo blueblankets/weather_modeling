@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-09-11**
+As of: **2026-11-04**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -14,7 +14,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `intraday_probability_model_v5_conditional_width/` | frozen V5 location plus conditional scale | Development improvement; requires corrected/fresh confirmation | main |
 | `intraday_kalshi_settlement_rule_audit_v1/` | captured station/series rules and payouts | Exact settlement sources/rules are station/version specific | main |
 | `nbm_native_feature_identity_repair_v1/` | KATL/KDEN/KLAX NBM development screen | Global acceptance failed; KDEN exploratory only | generated result not fully integrated |
-| `nbm_post_rrfs_transition_source_feasibility_v1/` | October 28, 2026 12Z pre-transition NBM Core/QMD source smoke; eight corrected-panel stations | GRIB PDT 4.10 confirms QMD p50 maximum over 18h; overlap with fixed-LST target is 17–18h and no station matches 24h. SCN 26-89 specifies planned RRFS and all RRFS-based REFS configurations for Core/QMD; run-level contributor identity/receipt and predictive value remain unverified; no score | branch `codex/nbm-post-rrfs-transition-source-v1` |
+| `nbm_post_rrfs_transition_source_feasibility_v1/` | October 28 pre-transition and November 3 12Z post-scheduled-transition NBM Core/QMD source captures; eight corrected-panel stations | Exact Nov 3 QMD f018 p50 field range independently matches on NOMADS/S3; post-transition production-path object identity verified once. GRIB does not identify per-run RRFS/REFS contributors, dashboard capture is stale, downstream accepted receipt is unverified, and 18h overlap does not cover the fixed-LST 24h target; no values or scores | branch `codex/nbm-post-rrfs-transition-source-v1` |
 | `weather_feature_priority_audit_v1/` | feature availability and prioritization | Residual-state families are hypotheses; seasonality not identified from half-year support | branch `a438e80` |
 | `intraday_settlement_running_lower_bound_v1/` | V5 held-out decisions and exact-payout subset | Raw running max invalid as hard floor; reconstructed candidates soft-feature only | branch `f6de1e2` |
 | `intraday_probability_residual_innovation_v2/` | exact 05:00, July-August 2026 | Universal HRRR residual not promoted; station diagnostics exploratory | branch `8b192fb` |

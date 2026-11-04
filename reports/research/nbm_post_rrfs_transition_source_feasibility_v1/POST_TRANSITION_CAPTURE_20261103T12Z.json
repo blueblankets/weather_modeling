@@ -1,0 +1,399 @@
+{
+  "audit_script_path": "scripts/research/audit_nbm_post_transition_capture_v1.py",
+  "audit_script_sha256": "cedb1710fb19edeea774f081991615f344d6a82ed77a4b57289e77fc307ede3e",
+  "board_task_id": 23,
+  "branch": "codex/nbm-post-rrfs-transition-source-v1",
+  "cycle_utc": "2026-11-03T12:00:00Z",
+  "dashboard_context": {
+    "content_role": "supplementary contributor dashboard; not an official NWS product",
+    "displayed_reference_time": "2026-11-02 12:00 UTC",
+    "displayed_version": "5.0",
+    "http_status": 200,
+    "matches_target_cycle": false,
+    "request_started_utc": "2026-11-04T02:04:57.022004Z",
+    "response_bytes": 767940,
+    "response_completed_utc": "2026-11-04T02:04:57.380193Z",
+    "response_sha256": "ac111b4d182cff4d25ff3428ebf61d65c2dcf9a46f73b162723b0cdcee38d97b",
+    "url": "https://blend.mdl.nws.noaa.gov/nbm/html/Max_Temperature_12.html"
+  },
+  "decoded_metadata": {
+    "DxInMetres": 2539.703,
+    "DyInMetres": 2539.703,
+    "LaDInDegrees": 25.0,
+    "Latin1InDegrees": 25.0,
+    "Latin2InDegrees": 25.0,
+    "LoVInDegrees": 265.0,
+    "Ni": 2345,
+    "Nj": 1597,
+    "dataDate": 20261103,
+    "dataTime": 1200,
+    "ecCodes_api_version": "2.50.0",
+    "endStep": 18,
+    "gridType": "lambert",
+    "level": 2,
+    "name": "Time-maximum 2 metre temperature",
+    "numberOfDataPoints": 3744965,
+    "pdt410_header_only": {
+      "continuous_or_near_continuous_statistic": true,
+      "forecast_time_unit_code": 1,
+      "forecast_time_value": 0,
+      "interval_end_utc": "2026-11-04T06:00:00Z",
+      "interval_start_utc": "2026-11-03T12:00:00Z",
+      "message_length_bytes": 2221995,
+      "nominal_interval_duration_hours": 18.0,
+      "number_of_time_ranges": 1,
+      "percentile_value": 50,
+      "product_definition_template": "percentile forecast over an interval",
+      "product_definition_template_number": 10,
+      "reference_time_utc": "2026-11-03T12:00:00Z",
+      "section4_end_offset_bytes": 177,
+      "section5_data_representation_read": false,
+      "section6_bitmap_read": false,
+      "section7_forecast_values_read": false,
+      "section_numbers_read": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "section_prefix_sha256": "49156b9d038d9a02ad819e3692202a78cae58c093ab4d320bc1d5decb058e6c7",
+      "statistical_processing": "maximum",
+      "statistical_processing_code": 2,
+      "time_increment": 0,
+      "time_increment_type_code": 2,
+      "time_increment_unit_code": 1,
+      "time_range_length": 18,
+      "time_range_unit_code": 1
+    },
+    "percentileValue": 50,
+    "shortName": "max_2t",
+    "startStep": 0,
+    "stepRange": "0-18",
+    "stepType": "max",
+    "typeOfLevel": "heightAboveGround",
+    "units": "K",
+    "validityDate": 20261104,
+    "validityTime": 600
+  },
+  "endpoints": {
+    "nomads": {
+      "endpoint": "nomads",
+      "head": {
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Content-Length": "624314210",
+          "Content-Range": "",
+          "ETag": "",
+          "Last-Modified": "Tue, 03 Nov 2026 19:14:28 GMT"
+        },
+        "http_status": 200,
+        "method": "HEAD",
+        "request_started_utc": "2026-11-04T02:04:54.370776Z",
+        "response_bytes": 0,
+        "response_completed_utc": "2026-11-04T02:04:54.556739Z",
+        "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/blend/prod/blend.20261103/12/qmd/blend.t12z.qmd.f018.co.grib2"
+      },
+      "index": {
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Content-Length": "24433",
+          "Content-Range": "",
+          "ETag": "",
+          "Last-Modified": "Tue, 03 Nov 2026 19:13:50 GMT"
+        },
+        "http_status": 200,
+        "method": "GET",
+        "request_started_utc": "2026-11-04T02:04:54.556788Z",
+        "response_bytes": 24433,
+        "response_completed_utc": "2026-11-04T02:04:54.714977Z",
+        "response_sha256": "fe5fc845c9ab803d758c9549f73741c3358eac3fa1932288eb23ad1e6bcad19a",
+        "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/blend/prod/blend.20261103/12/qmd/blend.t12z.qmd.f018.co.grib2.idx"
+      },
+      "range": {
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Content-Length": "2221995",
+          "Content-Range": "bytes 380317929-382539923/624314210",
+          "ETag": "",
+          "Last-Modified": "Tue, 03 Nov 2026 19:14:28 GMT"
+        },
+        "http_status": 206,
+        "method": "GET",
+        "request_started_utc": "2026-11-04T02:04:54.715599Z",
+        "response_bytes": 2221995,
+        "response_completed_utc": "2026-11-04T02:04:55.651627Z",
+        "response_sha256": "99bbfba535443c5d100af1b36ee47456223861db0402dee25ad79dfa9369e61a",
+        "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/blend/prod/blend.20261103/12/qmd/blend.t12z.qmd.f018.co.grib2"
+      },
+      "selected_range": {
+        "bytes": 2221995,
+        "end_byte_inclusive": 382539923,
+        "field_line": "222:380317929:d=2026110312:TMP:2 m above ground:0-18 hour max fcst:50% level",
+        "index_line_number": 222,
+        "message_number": 222,
+        "next_message_start_byte": 382539924,
+        "start_byte": 380317929
+      }
+    },
+    "s3": {
+      "endpoint": "s3",
+      "head": {
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Content-Length": "624314210",
+          "Content-Range": "",
+          "ETag": "\"c65cee25a6ded6a5972fdbbaa2487b8b\"",
+          "Last-Modified": "Tue, 03 Nov 2026 19:25:11 GMT"
+        },
+        "http_status": 200,
+        "method": "HEAD",
+        "request_started_utc": "2026-11-04T02:04:55.652858Z",
+        "response_bytes": 0,
+        "response_completed_utc": "2026-11-04T02:04:55.821607Z",
+        "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20261103/12/qmd/blend.t12z.qmd.f018.co.grib2"
+      },
+      "index": {
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Content-Length": "24433",
+          "Content-Range": "",
+          "ETag": "\"8a6dea448a3a2c2a7e7d777fc95395d0\"",
+          "Last-Modified": "Tue, 03 Nov 2026 19:25:43 GMT"
+        },
+        "http_status": 200,
+        "method": "GET",
+        "request_started_utc": "2026-11-04T02:04:55.821684Z",
+        "response_bytes": 24433,
+        "response_completed_utc": "2026-11-04T02:04:56.050873Z",
+        "response_sha256": "fe5fc845c9ab803d758c9549f73741c3358eac3fa1932288eb23ad1e6bcad19a",
+        "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20261103/12/qmd/blend.t12z.qmd.f018.co.grib2.idx"
+      },
+      "range": {
+        "headers": {
+          "Accept-Ranges": "bytes",
+          "Content-Length": "2221995",
+          "Content-Range": "bytes 380317929-382539923/624314210",
+          "ETag": "\"c65cee25a6ded6a5972fdbbaa2487b8b\"",
+          "Last-Modified": "Tue, 03 Nov 2026 19:25:11 GMT"
+        },
+        "http_status": 206,
+        "method": "GET",
+        "request_started_utc": "2026-11-04T02:04:56.051123Z",
+        "response_bytes": 2221995,
+        "response_completed_utc": "2026-11-04T02:04:56.541474Z",
+        "response_sha256": "99bbfba535443c5d100af1b36ee47456223861db0402dee25ad79dfa9369e61a",
+        "url": "https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.20261103/12/qmd/blend.t12z.qmd.f018.co.grib2"
+      },
+      "selected_range": {
+        "bytes": 2221995,
+        "end_byte_inclusive": 382539923,
+        "field_line": "222:380317929:d=2026110312:TMP:2 m above ground:0-18 hour max fcst:50% level",
+        "index_line_number": 222,
+        "message_number": 222,
+        "next_message_start_byte": 382539924,
+        "start_byte": 380317929
+      }
+    }
+  },
+  "experiment_id": "nbm_post_rrfs_transition_source_feasibility_v1",
+  "forecast_grid_values_read": false,
+  "index_identity": {
+    "bytes_by_endpoint": {
+      "nomads": 24433,
+      "s3": 24433
+    },
+    "expected_0_to_100_by_5_ladder": true,
+    "indexes_byte_identical": true,
+    "matching_message_count": 30,
+    "quantile_percentile_levels": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100
+    ],
+    "selected_message": {
+      "bytes": 2221995,
+      "end_byte_inclusive": 382539923,
+      "field_line": "222:380317929:d=2026110312:TMP:2 m above ground:0-18 hour max fcst:50% level",
+      "index_line_number": 222,
+      "message_number": 222,
+      "next_message_start_byte": 382539924,
+      "start_byte": 380317929
+    },
+    "sha256_by_endpoint": {
+      "nomads": "fe5fc845c9ab803d758c9549f73741c3358eac3fa1932288eb23ad1e6bcad19a",
+      "s3": "fe5fc845c9ab803d758c9549f73741c3358eac3fa1932288eb23ad1e6bcad19a"
+    },
+    "threshold_probability_message_count": 8
+  },
+  "interval_limits": {
+    "duration_hours": 18.0,
+    "encoded_end_utc": "2026-11-04T06:00:00Z",
+    "encoded_start_utc": "2026-11-03T12:00:00Z",
+    "event_date_overlap": {
+      "event_date": "2026-11-03",
+      "settlement_rules_path": "configs/intraday_settlement_window_rules_v1.json",
+      "settlement_rules_sha256": "0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb",
+      "station_windows": {
+        "KATL": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 17.0,
+          "nominal_source_overhang_after_target_hours": 1.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 0.0,
+          "nominal_target_uncovered_before_source_hours": 7.0,
+          "overlap_end_utc": "2026-11-04T05:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHTATL",
+          "standard_utc_offset_minutes": -300
+        },
+        "KAUS": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 18.0,
+          "nominal_source_overhang_after_target_hours": 0.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 0.0,
+          "nominal_target_uncovered_before_source_hours": 6.0,
+          "overlap_end_utc": "2026-11-04T06:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHAUS",
+          "standard_utc_offset_minutes": -360
+        },
+        "KBOS": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 17.0,
+          "nominal_source_overhang_after_target_hours": 1.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 0.0,
+          "nominal_target_uncovered_before_source_hours": 7.0,
+          "overlap_end_utc": "2026-11-04T05:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHTBOS",
+          "standard_utc_offset_minutes": -300
+        },
+        "KDEN": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 18.0,
+          "nominal_source_overhang_after_target_hours": 0.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 1.0,
+          "nominal_target_uncovered_before_source_hours": 5.0,
+          "overlap_end_utc": "2026-11-04T06:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHDEN",
+          "standard_utc_offset_minutes": -420
+        },
+        "KLAX": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 18.0,
+          "nominal_source_overhang_after_target_hours": 0.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 2.0,
+          "nominal_target_uncovered_before_source_hours": 4.0,
+          "overlap_end_utc": "2026-11-04T06:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHLAX",
+          "standard_utc_offset_minutes": -480
+        },
+        "KMSY": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 18.0,
+          "nominal_source_overhang_after_target_hours": 0.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 0.0,
+          "nominal_target_uncovered_before_source_hours": 6.0,
+          "overlap_end_utc": "2026-11-04T06:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHTNOLA",
+          "standard_utc_offset_minutes": -360
+        },
+        "KPHX": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 18.0,
+          "nominal_source_overhang_after_target_hours": 0.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 1.0,
+          "nominal_target_uncovered_before_source_hours": 5.0,
+          "overlap_end_utc": "2026-11-04T06:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHTPHX",
+          "standard_utc_offset_minutes": -420
+        },
+        "KSEA": {
+          "exact_target_interval_match": false,
+          "full_target_interval_covered": false,
+          "nominal_overlap_hours": 18.0,
+          "nominal_source_overhang_after_target_hours": 0.0,
+          "nominal_source_overhang_before_target_hours": 0.0,
+          "nominal_target_uncovered_after_source_hours": 2.0,
+          "nominal_target_uncovered_before_source_hours": 4.0,
+          "overlap_end_utc": "2026-11-04T06:00:00Z",
+          "overlap_start_utc": "2026-11-03T12:00:00Z",
+          "series_ticker": "KXHIGHTSEA",
+          "standard_utc_offset_minutes": -480
+        }
+      }
+    },
+    "exact_endpoint_inclusion_equivalent_to_settlement_proven": false,
+    "full_fixed_lst_24_hour_target_covered": false
+  },
+  "lead_hours": 18,
+  "market_data_or_quotes_read": false,
+  "predictions_or_scores_produced": false,
+  "product": "NBM QMD CONUS",
+  "range_payload_sha256_by_endpoint": {
+    "nomads": "99bbfba535443c5d100af1b36ee47456223861db0402dee25ad79dfa9369e61a",
+    "s3": "99bbfba535443c5d100af1b36ee47456223861db0402dee25ad79dfa9369e61a"
+  },
+  "range_payloads_byte_identical": true,
+  "raw_payload_path_ignored": "data/external/nbm_post_rrfs_transition_source_feasibility_v1/qmd_20261103T12Z_f018_p50.grib2",
+  "researcher": "Researcher 3",
+  "schema_version": 1,
+  "selected_field": "TMP:2 m above ground:0-18 hour max fcst:50% level",
+  "source_availability": {
+    "cycle_to_exact_range_completion_minutes": 844.928,
+    "cycle_to_first_index_request_minutes": 844.909,
+    "downstream_accepted_input_time_established": false,
+    "first_public_time_established": false,
+    "last_modified_is_first_public_evidence": false,
+    "local_get_receipts_recorded": true,
+    "range_completion_to_valid_time_minutes": 235.072
+  },
+  "source_regime": "post-scheduled-transition run; exact per-run contributors not verified",
+  "targets_or_labels_read": false,
+  "transition_context": {
+    "dashboard_observation_is_supplementary_only": true,
+    "official_mdl_documentation_says_nbm_v5_1_current_from_2026-11-03": true,
+    "official_notice_says_nbm_core_and_qmd_use_rrfs_and_refs_beginning_2026-11-03T12:00:00Z": true,
+    "official_transition_notice": "https://www.weather.gov/media/notification/pdf_2026/scn26-89_RRFS_Downstream.pdf",
+    "specific_rrfs_refs_contributors_proven_by_grib_object": false,
+    "specific_run_dashboard_matches_cycle": false
+  },
+  "valid_time_utc": "2026-11-04T06:00:00Z"
+}

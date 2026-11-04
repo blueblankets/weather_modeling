@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-11-04**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -91,6 +91,7 @@ merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
+| `codex/nbm-post-rrfs-transition-source-v1` | pending commit | one post-scheduled-transition NBM QMD production-path p50 field and exact NOMADS/S3 byte-range receipt verified; per-run RRFS/REFS contributors and downstream accepted-input timing remain unverified; 18-hour interval does not cover the fixed-LST 24-hour target; source-only, no values or scores |
 
 ## Important limitations
 

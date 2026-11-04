@@ -16,3 +16,10 @@ bytes, SHA-256
 `670d0dc507be29dcd67d658e720813a1afc1a314c085cb5090ee0b7d21c2bfc5`.
 Its `--preflight-only` mode checks inputs, PMFs, and fit support without loading
 winner labels or score fields.
+
+The input-only preflight passed on protocol commit
+`35910290da8d66d57ed97bfa77c502941de145e3`: all frozen identities and row
+counts matched, all 9,890 candidate and 10,652 midpoint PMFs validated, and
+fit-support coverage matched the registered rule. It reported
+`outcome_fields_loaded: false` and `score_fields_loaded: false`. See
+`COVERAGE_PREFLIGHT.md`; no collection, refresh, or backfill occurred.

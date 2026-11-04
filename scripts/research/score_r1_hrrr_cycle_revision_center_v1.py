@@ -8,6 +8,8 @@ import hashlib
 import importlib.util
 import json
 import math
+import subprocess
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -21,6 +23,10 @@ PREDECL = EXP_ROOT / "PREDECLARATION.json"
 CFG = ROOT / "reports/research/full_history_feature_mechanisms_v1/config.json"
 BASE_EVALUATOR = ROOT / "scripts/research/evaluate_full_history_c1_baseline_v1.py"
 BASE_CONFIG = ROOT / "reports/research/full_history_c1_baseline_v1/config.json"
+STAGE1_ROOT = Path(r"C:\Users\foodg\OneDrive\Documents\Kalshi_projects\prediction_markets\weather_markets\data\processed\full_history_causal_training_panel_v1")
+LAV_SOURCE_COMMIT = "b9ccf78fa2fded18f93a5b52b5745b8fbee17ed8"
+LAV_FEATURE_PATH = "reports/research/lav_native_feature_integration_v1/features.csv.gz"
+LAV_FOLDS_PATH = "reports/research/lav_native_feature_integration_v1/folds.json"
 FEATURE = "hrrr_remaining_max_cycle_revision_f"
 FEATURE_FILE = EXP_ROOT / "inputs/HRRR_CYCLE_REVISION.csv.gz"
 FEATURE_MANIFEST = EXP_ROOT / "inputs/HRRR_CYCLE_REVISION.MANIFEST.json"
@@ -52,6 +58,16 @@ def load_module(path: Path, name: str):
     return module
 
 
+def committed_blob(commit: str, relpath: str, expected_bytes: int, expected_sha256: str) -> bytes:
+    payload = subprocess.run(
+        ["git", "show", f"{commit}:{relpath}"], cwd=ROOT,
+        check=True, capture_output=True,
+    ).stdout
+    if len(payload) != int(expected_bytes) or hashlib.sha256(payload).hexdigest() != expected_sha256:
+        raise ScoreError(f"pinned Git source identity mismatch: {relpath}")
+    return payload
+
+
 def verify(path: Path, byte_count: int, digest: str) -> None:
     if not path.is_file() or path.stat().st_size != int(byte_count) or sha(path) != digest:
         raise ScoreError(f"frozen artifact identity mismatch: {path}")
@@ -71,6 +87,11 @@ def frozen_inputs() -> tuple[dict, list[dict], dict, dict, dict]:
     protocol = read_json(PREDECL)
     if protocol.get("status") != "FROZEN_BEFORE_SCORING":
         raise ScoreError("the predeclaration is not frozen")
+    accepted_source = protocol.get("accepted_key_source", {})
+    if accepted_source.get("commit") != LAV_SOURCE_COMMIT:
+        raise ScoreError("accepted-key source commit differs from the frozen protocol")
+    for item in accepted_source.get("artifacts", []):
+        committed_blob(LAV_SOURCE_COMMIT, item["path"], item["bytes"], item["sha256"])
     verify(Path(__file__), protocol["scorer"]["bytes"], protocol["scorer"]["sha256"])
     verify(FEATURE_FILE, protocol["feature_sidecar"]["bytes"], protocol["feature_sidecar"]["sha256"])
     verify(FEATURE_MANIFEST, protocol["feature_manifest"]["bytes"], protocol["feature_manifest"]["sha256"])
@@ -83,6 +104,10 @@ def frozen_inputs() -> tuple[dict, list[dict], dict, dict, dict]:
     verify(CFG, protocol["family_config"]["bytes"], protocol["family_config"]["sha256"])
     verify(BASE_EVALUATOR, protocol["baseline_evaluator"]["bytes"], protocol["baseline_evaluator"]["sha256"])
     verify(BASE_CONFIG, protocol["baseline_config"]["bytes"], protocol["baseline_config"]["sha256"])
+    panel_manifest = STAGE1_ROOT / "PANEL_MANIFEST.json"
+    verify(panel_manifest, protocol["stage1_panel"]["manifest_bytes"], protocol["stage1_panel"]["manifest_sha256"])
+    if str(STAGE1_ROOT) != protocol["stage1_panel"]["root"]:
+        raise ScoreError("Stage-1 panel root differs from the frozen protocol")
     feature_manifest = read_json(FEATURE_MANIFEST)
     feature_output = feature_manifest.get("output", {})
     if (feature_output.get("sha256") != protocol["feature_sidecar"]["sha256"]
@@ -240,7 +265,19 @@ def score() -> dict:
     protocol, folds, prediction_map, features, _ = frozen_inputs()
     base = load_module(BASE_EVALUATOR, "r1_frozen_c1_parent")
     base_config = base.load_config(BASE_CONFIG)
-    accepted_keys, _ = base.accepted_contract(base_config)
+    accepted = base_config["accepted_primary_lag"]
+    feature_blob = committed_blob(LAV_SOURCE_COMMIT, LAV_FEATURE_PATH, accepted["features_bytes"], accepted["features_sha256"])
+    folds_blob = committed_blob(LAV_SOURCE_COMMIT, LAV_FOLDS_PATH, accepted["folds_bytes"], accepted["folds_sha256"])
+    with tempfile.TemporaryDirectory(prefix="r1_lav_contract_", dir=EXP_ROOT) as temp_dir:
+        temp_root = Path(temp_dir)
+        feature_file = temp_root / "features.csv.gz"
+        folds_file = temp_root / "folds.json"
+        feature_file.write_bytes(feature_blob)
+        folds_file.write_bytes(folds_blob)
+        accepted["features_path"] = str(feature_file)
+        accepted["folds_path"] = str(folds_file)
+        accepted_keys, _ = base.accepted_contract(base_config)
+    base_config["stage1"]["root"] = str(STAGE1_ROOT)
     by_station, _ = base.load_stage1(base_config, accepted_keys)
     v5 = base.V5
     row_map = {}

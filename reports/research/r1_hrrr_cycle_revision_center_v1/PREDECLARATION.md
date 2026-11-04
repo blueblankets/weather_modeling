@@ -26,6 +26,15 @@ rows over the existing 28 station/time folds. Evaluation uses the same test
 keys and folds; candidate outcomes do not select rows. Family B predictions
 are used as the location and scale baseline.
 
+Stage-1 accepted-key eligibility uses the exact LAV feature and fold blobs from
+commit `b9ccf78fa2fded18f93a5b52b5745b8fbee17ed8`, byte-bound in the JSON
+predeclaration. They are read from the local Git object store, so this screen
+does not depend on or modify another worktree.
+
+Stage-1 rows and proxy labels are read from the existing archived panel at
+`data/processed/full_history_causal_training_panel_v1`, bound by its frozen
+manifest hash in the JSON predeclaration. The source is read-only.
+
 For each station and fold, estimate a no-intercept ridge slope from rows in the
 fold's calibration dates that already have a frozen out-of-sample family B
 prediction from an earlier test fold and a finite feature. The response is

@@ -17,6 +17,15 @@ reports/research/intraday_probability_source_adapter_v5/validation_result_v5.jso
 # Preserve the resumed settlement diagnostic's audited raw bytes.
 reports/research/intraday_settlement_window_alignment_v1/summary.json text eol=crlf
 
+# Recover original SHA-pinned CRLF bytes of the frozen full-history C1+B
+# metadata on fresh checkouts. These files' index blobs are normalized LF,
+# while their original manifests require CRLF. Do not change source content.
+reports/research/full_history_c1_baseline_v1/scored/folds.json text eol=crlf
+reports/research/full_history_c1_baseline_v1/scored/metrics.json text eol=crlf
+reports/research/full_history_c1_baseline_v1/scored/manifest.json text eol=crlf
+reports/research/full_history_c1_baseline_v1/scored/INDEPENDENT_AUDIT.json text eol=crlf
+reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json text eol=crlf
+
 # This recovered cloud program is byte-locked to its historical CRLF hash.
 scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py text eol=crlf whitespace=-blank-at-eol,-blank-at-eof
 

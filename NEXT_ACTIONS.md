@@ -40,6 +40,17 @@ then, local mock results are plumbing tests, never promotion evidence.
 
 ## Dependency-ordered queue
 
+**Recent independent model-development confirmation gate (task #45):**
+The frozen C1+B chronological online-width study reports a 0.013605 F CRPS
+gain on exposed dates and passes its preregistered *development* gate. Preserve
+the hashed prefit state and disabled-by-default shadow adapter. Once task #21
+has an accepted 29-field event forecast with actual source and consumer
+readiness timestamps, append this candidate as a parallel prediction and
+accumulate genuinely unseen station/date outcomes under #11. Independent
+review must bind event-specific labels, check midday/KDEN adverse regimes,
+station and tail calibration, and source timestamp eligibility. Do not merge
+the width adapter into the live model on this retrospective score alone.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

@@ -90,6 +90,28 @@ merged into `main` as of this status date.
 
 ## Active work
 
+### New isolated modeling evidence (2026-11-04, not integrated)
+
+- Task #40, `codex/time-gated-residual-interactions-v1` at `3511a6f`:
+  four time-gated residual-center interactions on frozen B were rejected
+  (CRPS delta −0.003160 F, 95% date-bootstrap CI crossing zero).
+- Task #42, `codex/researcher5-nonlinear-c1b-v1`:
+  a separately owned nonlinear center experiment reports a frozen B OOF
+  development gain; independent upstream-source and untouched confirmation
+  still required. No main/production model change.
+- Task #45, `codex/researcher4-online-width-v1`:
+  frozen B-center, chronological out-of-fold, hierarchical uncertainty-width
+  experiment advanced **for fresh confirmation only** on 42,657 matching
+  decisions, with CRPS delta −0.013605 F and station/date 95% CI
+  [−0.016771, −0.010486]. Eight station point means improve, but midday
+  decisions worsen, one KDEN fold worsens and 90% interval coverage remains
+  inadequate. An opt-in shadow-only adapter is available, with default live
+  behavior unchanged. Neither exact settlement skill nor trading edge is shown.
+
+The active critical path remains the accepted raw-source 29-field event
+producer (#21), followed by prospective paired forecast/outcome/quote
+confirmation (#11). Past weather scores are exposed proxy-label evidence.
+
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |

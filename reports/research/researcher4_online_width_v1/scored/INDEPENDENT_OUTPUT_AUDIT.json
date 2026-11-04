@@ -1,0 +1,210 @@
+{
+  "candidate_rows": 42657,
+  "chronological_training_factors_recomputed": 84,
+  "cross_station_lookahead": false,
+  "fold_diagnostics": [
+    {
+      "decisions": 1600,
+      "fold": 1,
+      "mean_delta_crps_f": 0.0,
+      "station": "KATL"
+    },
+    {
+      "decisions": 1670,
+      "fold": 2,
+      "mean_delta_crps_f": -0.017554604955058256,
+      "station": "KATL"
+    },
+    {
+      "decisions": 1696,
+      "fold": 3,
+      "mean_delta_crps_f": -0.030062969493404312,
+      "station": "KATL"
+    },
+    {
+      "decisions": 1505,
+      "fold": 1,
+      "mean_delta_crps_f": -0.016274918063485543,
+      "station": "KAUS"
+    },
+    {
+      "decisions": 1562,
+      "fold": 2,
+      "mean_delta_crps_f": -0.021065025787804278,
+      "station": "KAUS"
+    },
+    {
+      "decisions": 1352,
+      "fold": 1,
+      "mean_delta_crps_f": 0.0,
+      "station": "KBOS"
+    },
+    {
+      "decisions": 1521,
+      "fold": 2,
+      "mean_delta_crps_f": -0.017020312951789452,
+      "station": "KBOS"
+    },
+    {
+      "decisions": 1594,
+      "fold": 3,
+      "mean_delta_crps_f": -0.02503156167147427,
+      "station": "KBOS"
+    },
+    {
+      "decisions": 1610,
+      "fold": 4,
+      "mean_delta_crps_f": -0.010575070499769981,
+      "station": "KBOS"
+    },
+    {
+      "decisions": 1690,
+      "fold": 1,
+      "mean_delta_crps_f": 0.0,
+      "station": "KDEN"
+    },
+    {
+      "decisions": 1691,
+      "fold": 2,
+      "mean_delta_crps_f": -0.03112145302001718,
+      "station": "KDEN"
+    },
+    {
+      "decisions": 1518,
+      "fold": 3,
+      "mean_delta_crps_f": 0.02784162907145691,
+      "station": "KDEN"
+    },
+    {
+      "decisions": 1586,
+      "fold": 4,
+      "mean_delta_crps_f": -0.015832921182143665,
+      "station": "KDEN"
+    },
+    {
+      "decisions": 881,
+      "fold": 1,
+      "mean_delta_crps_f": 0.0,
+      "station": "KLAX"
+    },
+    {
+      "decisions": 1539,
+      "fold": 2,
+      "mean_delta_crps_f": 0.0,
+      "station": "KLAX"
+    },
+    {
+      "decisions": 1396,
+      "fold": 3,
+      "mean_delta_crps_f": -0.044680813997090355,
+      "station": "KLAX"
+    },
+    {
+      "decisions": 1453,
+      "fold": 4,
+      "mean_delta_crps_f": -0.02707154142108934,
+      "station": "KLAX"
+    },
+    {
+      "decisions": 1566,
+      "fold": 5,
+      "mean_delta_crps_f": -0.007102073256180066,
+      "station": "KLAX"
+    },
+    {
+      "decisions": 1522,
+      "fold": 1,
+      "mean_delta_crps_f": 0.0,
+      "station": "KMSY"
+    },
+    {
+      "decisions": 1470,
+      "fold": 2,
+      "mean_delta_crps_f": -0.028955772594384494,
+      "station": "KMSY"
+    },
+    {
+      "decisions": 1585,
+      "fold": 3,
+      "mean_delta_crps_f": -0.038027947017532863,
+      "station": "KMSY"
+    },
+    {
+      "decisions": 1480,
+      "fold": 1,
+      "mean_delta_crps_f": -0.021387139845353485,
+      "station": "KPHX"
+    },
+    {
+      "decisions": 1418,
+      "fold": 2,
+      "mean_delta_crps_f": -0.004152009689522786,
+      "station": "KPHX"
+    },
+    {
+      "decisions": 1427,
+      "fold": 3,
+      "mean_delta_crps_f": -0.004132127836862764,
+      "station": "KPHX"
+    },
+    {
+      "decisions": 1604,
+      "fold": 1,
+      "mean_delta_crps_f": 0.0,
+      "station": "KSEA"
+    },
+    {
+      "decisions": 1505,
+      "fold": 2,
+      "mean_delta_crps_f": -0.019508647465558037,
+      "station": "KSEA"
+    },
+    {
+      "decisions": 1587,
+      "fold": 3,
+      "mean_delta_crps_f": -0.026226569654751373,
+      "station": "KSEA"
+    },
+    {
+      "decisions": 1629,
+      "fold": 4,
+      "mean_delta_crps_f": -0.024444432801904163,
+      "station": "KSEA"
+    }
+  ],
+  "folds": 28,
+  "frozen_parent_rows": 42657,
+  "leave_one_station_out_delta_f": {
+    "KATL": -0.013260588071805524,
+    "KAUS": -0.012811672366434766,
+    "KBOS": -0.014179230861777704,
+    "KDEN": -0.015438175351499392,
+    "KLAX": -0.013110751523164179,
+    "KMSY": -0.012459251816379833,
+    "KPHX": -0.014661074453065233,
+    "KSEA": -0.012917174485993685
+  },
+  "max_candidate_reconstruction_error_f": 0.0,
+  "max_parent_reconstruction_error_f": 0.0,
+  "primary_delta_crps_f": -0.013604739866265038,
+  "shared_date_robustness": {
+    "calendar_dates": 141,
+    "shared_date_bootstrap_95pct_ci_f": [
+      -0.017341614687631342,
+      -0.010064150063554411
+    ],
+    "valid_draws": 4000
+  },
+  "source_downloads": false,
+  "station_support": {
+    "KATL": 90,
+    "KAUS": 60,
+    "KBOS": 120,
+    "KDEN": 120,
+    "KLAX": 124,
+    "KMSY": 90,
+    "KPHX": 90,
+    "KSEA": 120
+  },
+  "verdict": "PASS"
+}

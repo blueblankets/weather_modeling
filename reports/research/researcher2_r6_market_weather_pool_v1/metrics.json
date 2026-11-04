@@ -1,0 +1,230 @@
+{
+  "all_key_equal_station_date": {
+    "means": {
+      "adapted_rps": 0.05709338046463692,
+      "delta_vs_market": -9.380628319500278e-05,
+      "delta_vs_weather_policy": -0.022059005121658808,
+      "market_rps_rebuilt": 0.057187186747831936,
+      "weather_only_policy_rps": 0.07915238558629574
+    },
+    "stations": {
+      "KATL": {
+        "adapted_rps": 0.06714969944649635,
+        "candidate_matches": 1126,
+        "delta_vs_market": -4.7633705197913136e-05,
+        "market_only_fallback_rows": 0,
+        "midpoint_rps": 0.06719733315169427,
+        "station_dates": 84,
+        "weather_only_with_market_fallback_rps": 0.09029218971799627
+      },
+      "KAUS": {
+        "adapted_rps": 0.05244242181101154,
+        "candidate_matches": 642,
+        "delta_vs_market": 0.00013120292592781822,
+        "market_only_fallback_rows": 0,
+        "midpoint_rps": 0.052311218885083714,
+        "station_dates": 53,
+        "weather_only_with_market_fallback_rps": 0.07600887662734296
+      },
+      "KBOS": {
+        "adapted_rps": 0.07730083841340332,
+        "candidate_matches": 1057,
+        "delta_vs_market": -0.0002083699946065495,
+        "market_only_fallback_rows": 0,
+        "midpoint_rps": 0.07750920840800986,
+        "station_dates": 107,
+        "weather_only_with_market_fallback_rps": 0.10149967988905652
+      },
+      "KDEN": {
+        "adapted_rps": 0.05926098366427951,
+        "candidate_matches": 1640,
+        "delta_vs_market": 0.00021041360362368904,
+        "market_only_fallback_rows": 0,
+        "midpoint_rps": 0.059050570060655824,
+        "station_dates": 112,
+        "weather_only_with_market_fallback_rps": 0.08279477211479233
+      },
+      "KLAX": {
+        "adapted_rps": 0.04555638068969885,
+        "candidate_matches": 2898,
+        "delta_vs_market": -5.3611100078331824e-05,
+        "market_only_fallback_rows": 762,
+        "midpoint_rps": 0.045609991789777184,
+        "station_dates": 149,
+        "weather_only_with_market_fallback_rps": 0.0723333756424018
+      },
+      "KMSY": {
+        "adapted_rps": 0.049694328266009176,
+        "candidate_matches": 600,
+        "delta_vs_market": -0.0003773633675735722,
+        "market_only_fallback_rows": 0,
+        "midpoint_rps": 0.05007169163358275,
+        "station_dates": 56,
+        "weather_only_with_market_fallback_rps": 0.07220796685368033
+      },
+      "KPHX": {
+        "adapted_rps": 0.047854984603201395,
+        "candidate_matches": 514,
+        "delta_vs_market": -0.0003167813192994089,
+        "market_only_fallback_rows": 0,
+        "midpoint_rps": 0.04817176592250081,
+        "station_dates": 80,
+        "weather_only_with_market_fallback_rps": 0.0631184441512794
+      },
+      "KSEA": {
+        "adapted_rps": 0.057487406822995205,
+        "candidate_matches": 1413,
+        "delta_vs_market": -8.830730835575402e-05,
+        "market_only_fallback_rows": 0,
+        "midpoint_rps": 0.05757571413135096,
+        "station_dates": 114,
+        "weather_only_with_market_fallback_rps": 0.07496377969381621
+      }
+    }
+  },
+  "benchmark": {
+    "bytes": 16518194,
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "date_range": [
+      "2026-01-31",
+      "2026-06-29"
+    ],
+    "exact_candidate_matches": 9890,
+    "exact_time_rows": 10652,
+    "fallback_by_station": {
+      "KLAX": 762
+    },
+    "market_only_fallback_rows": 762,
+    "parent_rows": 31412,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "station_dates": 755
+  },
+  "candidate": {
+    "bytes": 2768389,
+    "commit": "92b3c69d7976d076fd79ca1ed082db04746cead1",
+    "distribution": "frozen b_location_f, b_scale_f, selected_skew",
+    "rows": 42657,
+    "sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+    "source_task": 55
+  },
+  "data_collection": {
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "new_weather_data": false
+  },
+  "diagnostics": {
+    "by_local_time_band": {
+      "08_to_10": {
+        "delta_vs_market": -0.0003092603661615655,
+        "positive_weather_weight_rows": 634,
+        "rows": 1596
+      },
+      "10_to_12": {
+        "delta_vs_market": -5.632861188778927e-05,
+        "positive_weather_weight_rows": 600,
+        "rows": 1503
+      },
+      "12_to_14": {
+        "delta_vs_market": -1.824451760974837e-05,
+        "positive_weather_weight_rows": 647,
+        "rows": 1434
+      },
+      "14_or_later": {
+        "delta_vs_market": -3.040898781712039e-05,
+        "positive_weather_weight_rows": 1514,
+        "rows": 3530
+      },
+      "before_08": {
+        "delta_vs_market": -0.00020052087508243437,
+        "positive_weather_weight_rows": 1035,
+        "rows": 2589
+      }
+    },
+    "by_winner_class": {
+      "interior": {
+        "delta_vs_market": -0.00022196768633369596,
+        "rows": 8658
+      },
+      "open_tail": {
+        "delta_vs_market": 0.0003464894028990457,
+        "rows": 1994
+      }
+    },
+    "tail_delta_vs_market": 0.0003464894028990457
+  },
+  "experiment_id": "researcher2_r6_market_weather_pool_v1",
+  "fit": {
+    "assigned_matched_rows_by_weather_weight": {
+      "0.00": 5460,
+      "0.05": 4007,
+      "0.10": 78,
+      "0.15": 345,
+      "0.20": 0,
+      "0.25": 0,
+      "0.30": 0,
+      "0.35": 0,
+      "0.40": 0,
+      "0.45": 0,
+      "0.50": 0,
+      "0.55": 0,
+      "0.60": 0,
+      "0.65": 0,
+      "0.70": 0,
+      "0.75": 0,
+      "0.80": 0,
+      "0.85": 0,
+      "0.90": 0,
+      "0.95": 0,
+      "1.00": 0
+    },
+    "baseline_weather_weight": 0.0,
+    "default_weight_days": 36,
+    "eligible_fit_days": 103,
+    "embargo_days": 7,
+    "grid_max": 1.0,
+    "grid_min": 0.0,
+    "grid_step": 0.05,
+    "mean_assigned_weather_weight": 0.02627906976744186,
+    "minimum_train_rows": 1000,
+    "minimum_train_station_dates": 30,
+    "minimum_train_stations": 8,
+    "positive_weather_weight_fraction_on_matched_rows": 0.44792719919110213,
+    "utc_days": 139
+  },
+  "gates": {
+    "market_incremental_rps_pass": false,
+    "market_rps_delta": -9.380628319500278e-05,
+    "market_rps_delta_ci_upper": 5.044067100414604e-05,
+    "open_tail_delta_vs_market": 0.0003464894028990457,
+    "positive_weather_weight_fraction": 0.44792719919110213,
+    "station_means_improved_vs_market": 6,
+    "adapted_policy_delta_vs_weather_only_policy": -0.022059005121658808,
+    "weather_only_policy_delta_vs_market": 0.021965198838463804
+  },
+  "limitations": [
+    "The winner_index remains an ACIS proxy; exact-time quotes do not bind historical event rule versions or independently verified settlement lineage.",
+    "All candidate, outcome, and midpoint rows are exposed historical development evidence; intervals are descriptive only.",
+    "Normalized midpoint probabilities are not executable bids or asks; fees, spread, slippage, latency, queue position, fills, liquidity, capital, and risk are not evaluated.",
+    "Source-ready timing for the historical #55 forecasts is not independently certified.",
+    "No historical score establishes market inefficiency, trading edge, fresh confirmation, or production eligibility."
+  ],
+  "paired_date_cluster_intervals95": {
+    "delta_vs_market": {
+      "lower_95": -0.00023678903375862467,
+      "replicates": 20000,
+      "seed": 20261117,
+      "unit": "calendar event date, resampled jointly across stations",
+      "upper_95": 5.044067100414604e-05
+    },
+    "delta_vs_weather_only_with_market_fallback": {
+      "lower_95": -0.02556706739742204,
+      "replicates": 20000,
+      "seed": 20261118,
+      "unit": "calendar event date, resampled jointly across stations",
+      "upper_95": -0.018646642673281626
+    }
+  },
+  "preregistration_commit": "84258683f2dd48cb42019bffa0825ae9988142e2",
+  "status": "SCORED_DEVELOPMENT_ONLY",
+  "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA"
+}

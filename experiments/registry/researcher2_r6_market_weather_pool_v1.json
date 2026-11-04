@@ -4,7 +4,7 @@
   "board_task": 83,
   "display_name": "ThermoSkein",
   "owner": "Researcher 2",
-  "status": "PREDECLARED",
+  "status": "SCORED_DEVELOPMENT_ONLY",
   "mode": "prequential exact-time market-anchored R6 #55 probability pool",
   "thesis": "The frozen asymmetric R6 #55 distribution may contain information not already reflected in exact-time Kalshi midpoint probabilities. A past-only global arithmetic-pool weight can test whether that information improves six-bin RPS beyond the market-only PMF.",
   "distinct_from_prior_work": {
@@ -93,6 +93,25 @@
     "Source-ready timing for the historical #55 forecasts is not independently certified",
     "The exact-time sample covers January through June 2026 and is highly imbalanced by month; no full-year or live-market generalization is allowed"
   ],
+  "result": {
+    "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA",
+    "adapted_rps": 0.05709338046463692,
+    "market_rps": 0.057187186747831936,
+    "delta_vs_market": -0.00009380628319500278,
+    "delta_vs_market_ci95": [-0.00023678903375862467, 0.00005044067100414604],
+    "station_means_improved_vs_market": 6,
+    "open_tail_delta_vs_market": 0.0003464894028990457,
+    "positive_weather_weight_fraction": 0.44792719919110213,
+    "mean_weather_weight": 0.02627906976744186,
+    "weather_only_policy_rps": 0.07915238558629574,
+    "weather_only_delta_vs_market": 0.021965198838463804,
+    "adapted_delta_vs_weather_only": -0.022059005121658808,
+    "adapted_delta_vs_weather_only_ci95": [-0.02556706739742204, -0.018646642673281626],
+    "interpretation": "The weather-market pool has a small favorable point estimate against midpoint but its date-cluster interval crosses zero and it misses the practical gate. Weather-only R6 #55 remains much worse than midpoint. No market score beat or executable value is established.",
+    "report": "reports/research/researcher2_r6_market_weather_pool_v1/REPORT.md",
+    "aggregate_metrics": "reports/research/researcher2_r6_market_weather_pool_v1/metrics.json",
+    "label_correction": "reports/research/researcher2_r6_market_weather_pool_v1/AMENDMENT_001_RESULT_LABEL_CORRECTION.md"
+  },
   "scorer": {
     "path": "scripts/research/evaluate_researcher2_r6_market_weather_pool_v1.py",
     "bytes": 30998,

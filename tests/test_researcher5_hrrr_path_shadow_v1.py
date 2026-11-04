@@ -41,6 +41,8 @@ def fixture(tmp_path):
         "a_features": dict(zip(m["A_feature_order"], [180., -2., 3., 3.])),
         "a_forecast_cycle_utc": "2026-11-06T16:00:00Z",
         "a_feature_ready_utc": "2026-11-06T16:25:00Z",
+        "a_raw_hrrr_sha256": next(p["artifact_sha256"] for p in receipts if p["family"] == "hrrr"),
+        "a_feature_extractor_version": "SYNTHETIC_TEST_ONLY",
         "source_receipts": receipts, "missing_sources": {},
     }
     source = tmp_path / "synthetic_accepted_event.jsonl"
@@ -81,6 +83,7 @@ def test_missing_A_falls_back_exact_B_and_bad_sources_fail(tmp_path):
     raw["a_features"] = {k: None for k in raw["a_features"]}
     raw.pop("a_forecast_cycle_utc")
     raw.pop("a_feature_ready_utc")
+    raw.pop("a_raw_hrrr_sha256")
     raw["missing_sources"] = {"hrrr": "missing source"}
     raw["source_receipts"] = [r for r in raw["source_receipts"] if r["family"] != "hrrr"]
     raw["features"]["is_missing_hrrr"] = 1
@@ -107,3 +110,36 @@ def test_source_a_cycle_ready_late_rejected(tmp_path):
     path.write_text(json.dumps(raw) + "\n")
     with pytest.raises(RuntimeError, match="as-of"):
         shadow.score(path, tmp_path / "late_a")
+
+
+def test_a_cannot_claim_readiness_before_cited_hrrr_feature_pipeline(tmp_path):
+    raw, path = fixture(tmp_path)
+    # This timestamp follows raw receipt 16:15 but precedes the HRRR feature
+    # completion 16:20. Previous adapter incorrectly allowed this A row.
+    raw["a_feature_ready_utc"] = "2026-11-06T16:18:00Z"
+    path.write_text(json.dumps(raw) + "\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="as-of"):
+        shadow.score(path, tmp_path / "too_early")
+
+
+def test_present_hrrr_requires_a_missing_reason_not_silent_suppression(tmp_path):
+    raw, path = fixture(tmp_path)
+    raw["a_features"] = {k: None for k in raw["a_features"]}
+    path.write_text(json.dumps(raw) + "\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="explicit missing reason"):
+        shadow.score(path, tmp_path / "silent_suppression")
+    raw["a_missing_reason"] = "path_not_ready"
+    path.write_text(json.dumps(raw) + "\n", encoding="utf-8")
+    result = shadow.score(path, tmp_path / "declared_missing")
+    assert result["gate_count"] == 0
+    row = json.loads((tmp_path / "declared_missing" / result["input_sha256"][:20] / "predictions.jsonl").read_text())
+    assert row["candidate_location_f"] == row["b_location_f"]
+    assert row["A_missing_reason"] == "path_not_ready"
+
+
+def test_a_raw_sha_requires_exact_cited_hrrr_receipt(tmp_path):
+    raw, path = fixture(tmp_path)
+    raw["a_raw_hrrr_sha256"] = "0" * 64
+    path.write_text(json.dumps(raw) + "\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="raw source bytes"):
+        shadow.score(path, tmp_path / "wrong_lineage")

@@ -11,6 +11,7 @@ ATTEST = BASE / "shadow/RUNTIME_ATTESTATION.json"
 SHADOW_SCORER = ROOT / "scripts/research/score_researcher5_hrrr_path_shadow_v1.py"
 FROZEN_B_SCORER = ROOT / "scripts/research/score_full_history_c1_b_shadow_v1.py"
 FEATURE_SCORER = ROOT / "scripts/research/score_researcher5_hrrr_path_gate_v1.py"
+PROVENANCE_AMENDMENT = BASE / "SHADOW_INPUT_PROVENANCE_AMENDMENT_v2.md"
 
 
 def create_or_verify():
@@ -22,6 +23,7 @@ def create_or_verify():
             "shadow_scorer_sha256": sha(SHADOW_SCORER),
             "original_B_scorer_sha256": sha(FROZEN_B_SCORER),
             "A_feature_gate_scorer_sha256": sha(FEATURE_SCORER),
+            "input_contract_amendment_sha256": sha(PROVENANCE_AMENDMENT),
             "historical_51_exposed_development_only": True,
             "real_source_producer_not_certified": True}
     blob = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode("utf-8")

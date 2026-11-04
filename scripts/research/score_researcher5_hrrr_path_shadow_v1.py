@@ -23,6 +23,7 @@ from freeze_researcher5_hrrr_path_shadow_v1 import BASE, DEST, PARENT_ROOT, sha
 OUT = BASE / "shadow/batches"
 ATTEST = BASE / "shadow/RUNTIME_ATTESTATION.json"
 RULES = ROOT / "configs/intraday_settlement_window_rules_v1.json"
+PROVENANCE_AMENDMENT = BASE / "SHADOW_INPUT_PROVENANCE_AMENDMENT_v2.md"
 
 
 def canonical(obj) -> bytes:
@@ -36,7 +37,8 @@ def validate_attestation():
     if (contract.get("status") != "NO_FIT_EXPERIMENTAL_TRANSFER_ONLY"
         or contract.get("transfer_sha256") != sha(DEST)
         or contract.get("shadow_scorer_sha256") != sha(Path(__file__))
-        or contract.get("original_B_scorer_sha256") != sha(ROOT / "scripts/research/score_full_history_c1_b_shadow_v1.py")):
+        or contract.get("original_B_scorer_sha256") != sha(ROOT / "scripts/research/score_full_history_c1_b_shadow_v1.py")
+        or contract.get("input_contract_amendment_sha256") != sha(PROVENANCE_AMENDMENT)):
         raise RuntimeError("experimental shadow runtime changed")
     return contract
 
@@ -109,15 +111,34 @@ def score(input_path: Path, output_dir: Path = OUT):
         if any(math.isfinite(v) for v in values):
             if not all(math.isfinite(v) for v in values) or hrrr is None:
                 raise RuntimeError("A forecast path cannot use partial or unavailable HRRR cycle")
+            if x.get("a_missing_reason"):
+                raise RuntimeError("A input cannot be simultaneously present and missing")
             if x.get("a_forecast_cycle_utc") != hrrr["source_cycle_utc"]:
                 raise RuntimeError("A forecast cycle does not equal B HRRR cycle")
+            if x.get("a_raw_hrrr_sha256") != hrrr["artifact_sha256"]:
+                raise RuntimeError("A HRRR feature does not bind cited raw source bytes")
+            if not isinstance(x.get("a_feature_extractor_version"), str) or not x["a_feature_extractor_version"].strip():
+                raise RuntimeError("A extraction code/version provenance is missing")
             ready = original_proof.parse_utc(x["a_feature_ready_utc"])
-            if ready < original_proof.parse_utc(hrrr["first_received_utc"]) or ready > original_proof.parse_utc(x["decision_time_utc"]):
+            # A is derived from the same HRRR cycle as B. It cannot be
+            # available before that cycle's parsed/model-ready feature state.
+            # A first-received alone is not sufficient causal evidence.
+            if ready < original_proof.parse_utc(hrrr["feature_ready_utc"]) or ready > original_proof.parse_utc(x["decision_time_utc"]):
                 raise RuntimeError("A feature ready timestamp fails as-of check")
-        elif hrrr is not None and x.get("a_forecast_cycle_utc"):
-            # Not producing A must not silently substitute a different cycle.
-            if x["a_forecast_cycle_utc"] != hrrr["source_cycle_utc"]:
-                raise RuntimeError("missing A source cycle identity inconsistent")
+        else:
+            if hrrr is not None:
+                # With a usable HRRR receipt, suppressing four A values must
+                # be explicitly justified; otherwise the producer could
+                # selectively disable a scored candidate after outcomes.
+                if x.get("a_missing_reason") not in ("path_derivation_failed", "path_not_ready", "source_path_not_covered"):
+                    raise RuntimeError("A unavailable despite HRRR source: explicit missing reason required")
+                if x.get("a_forecast_cycle_utc") != hrrr["source_cycle_utc"] or x.get("a_raw_hrrr_sha256") != hrrr["artifact_sha256"]:
+                    raise RuntimeError("missing A source must bind the same HRRR cycle and bytes")
+            else:
+                if x.get("a_missing_reason") not in (None, "no_hrrr_source"):
+                    raise RuntimeError("A missing reason conflicts with absent HRRR source")
+                if x.get("a_forecast_cycle_utc") or x.get("a_raw_hrrr_sha256"):
+                    raise RuntimeError("A cannot cite an absent HRRR receipt")
         bmax = float(x["max_temp_so_far_f"])
         base = max(bmax, float(x["consensus_remaining_max_f"]))
         _, b_location = parent.predict(model_features, base, bmax, arm, float(frozen["residual_clip_degf"]))
@@ -139,6 +160,8 @@ def score(input_path: Path, output_dir: Path = OUT):
             "b_location_f": b_location, "candidate_location_f": candidate,
             "b_scale_f": arm["scale_f"], "candidate_scale_f": arm["scale_f"],
             "A_correction_f": addition, "A_gate_active": bool(gate_row[0]),
+            "A_missing_reason": x.get("a_missing_reason"),
+            "A_extractor_identity_declared_not_independently_certified": bool(x.get("a_feature_extractor_version")),
             "b_survival_40_to_110_f": parent.enc(b_probs),
             "candidate_survival_40_to_110_f": parent.enc(c_probs),
             "source_receipt_hash": hashlib.sha256(canonical(x["source_receipts"])).hexdigest(),

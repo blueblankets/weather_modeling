@@ -1,9 +1,10 @@
 {
   "A_feature_gate_scorer_sha256": "e5a7dfa073fbf9f44fb375d8f6e8d746179b58647459d39fd42d0d20a2819859",
   "historical_51_exposed_development_only": true,
+  "input_contract_amendment_sha256": "50c5c4c38c1e41d2ae365af62d3a45350519d48d6d57ace91db7b6f4838e9d12",
   "original_B_scorer_sha256": "b4d12b612624a83cd60e5c5291d0ec8446b6cdf37ecb74b1b911effabf062140",
   "real_source_producer_not_certified": true,
-  "shadow_scorer_sha256": "61c3a832e01cb28d4199c718640ef3e496c3359cb31ee130f527881692598dda",
+  "shadow_scorer_sha256": "a65e646de172e9e706fdac801b95c480323e96c2717715b8d593e8a5f8a16196",
   "status": "NO_FIT_EXPERIMENTAL_TRANSFER_ONLY",
   "transfer_sha256": "8db876a5c0d74fc84dcad3c471c2ab1b33426421bf3e467f29f6044a55fb8541"
 }

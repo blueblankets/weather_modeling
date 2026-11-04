@@ -181,6 +181,21 @@ not merged into `main` as of this status date.
   remains exposed development evidence, not fresh confirmation. No execution
   edge was shown. See `reports/research/r1_r5_hrrr_path_market_rps_v1/REPORT.md`.
 
+- R1 task #85, `r1_r7_prequential_market_weather_pool_v1` at `5ae388b`: the
+  past-only R7 #53-to-midpoint pool scored `0.05708615` RPS versus midpoint
+  `0.05718719`, delta `-0.00010104` (95% date-cluster CI
+  `[-0.00024426, +0.00003831]`). It misses both the `-0.001` practical gate
+  and the interval gate. The separate 9,890-row matched-only delta is
+  `-0.00009957` (95% CI `[-0.00024808, +0.00004397]`). Six of eight station
+  means improve and the open-tail delta is `+0.00021986`, but neither changes
+  the primary failure. The #53-only policy with midpoint fallback is
+  `+0.02250331` RPS worse than midpoint after the aggregate-only metric-label
+  correction. Do not retune this pool on exposed rows. This result overlaps
+  #66 and is correlated with #82, #83, and #84; it does not establish market
+  edge, settlement parity, or source-ready timing. No new data were collected.
+  See the report and `AMENDMENT_001_METRIC_LABEL_CORRECTION.md` under
+  `reports/research/r1_r7_prequential_market_weather_pool_v1/`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |
@@ -208,6 +223,7 @@ not merged into `main` as of this status date.
 | `codex/researcher6-physical-max-censor-v1` | `d6c48d9` | #70 rejected; raw-max hard floor contradicts exposed ACIS labels and worsens CRPS |
 | `codex/r1-r7-composite-market-rps-v1` | #73 at `0fda9ed` | HRRR cycle-revision correction rejected by frozen weather gate; no market screen |
 | `codex/r1-r7-composite-market-rps-v1` | #82 at `c649fb2` | Exact-time midpoint temperature calibration **NO ADVANCE**; execution exceeded the one-score allowance, so retain only as a development diagnostic; do not retune on the exposed panel |
+| `codex/r1-r7-weather-market-pool-v1` | #85 at `5ae388b` | R7 #53 weather-to-midpoint pool is inconclusive and does not advance; exposed, correlated development only |
 
 ## Important limitations
 
@@ -227,9 +243,9 @@ not merged into `main` as of this status date.
 
 ## Next dependency
 
-Keep #53 as an exposed development lead only; do not retune its rows or call it
-a market edge. R2's same-policy market screen is still materially worse than
-midpoint and has an adverse tail slice. The current user direction prohibits
-new collection, so fresh source-bound confirmation is not available in this
-assignment. The ASOS five-minute operator limitation remains a separate
-settlement gate. See `NEXT_ACTIONS.md`.
+Keep #53 as an exposed weather-skill lead only; do not retune its rows or call
+it a market edge. R2's same-policy market screen remains materially worse than
+midpoint, and R1 #85's conditional pool has only a tiny, uncertain improvement.
+The current user direction prohibits new collection, so fresh source-bound
+confirmation is not available in this assignment. The ASOS five-minute
+operator limitation remains a separate settlement gate. See `NEXT_ACTIONS.md`.

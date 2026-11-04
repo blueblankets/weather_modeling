@@ -17,7 +17,6 @@ collector code and artifacts remain preserved.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
-| P2 | R1 task #85 R7 #53 weather contribution to exact-time midpoint | `codex/r1-r7-weather-market-pool-v1` | Protocol committed at `84da8c4`; key-only census passes (10,652 exact rows, 9,890 matches, 762 midpoint fallbacks); run one fixed score from existing files, report matched-only and all-row views separately, correlated development only |
 
 ## Model experiment status and gate
 
@@ -99,6 +98,19 @@ scoring invocation computed held-forward means before a later invocation
 produced the saved output, exceeding the execution-level one-score allowance;
 retain the result as development diagnostic only and do not score these rows
 again.
+
+R1 task #85's frozen R7 #53-to-midpoint pool is **NO ADVANCE** on the exposed
+exact-time panel. The all-row adapted-minus-midpoint delta was `-0.000101` RPS
+(95% date-cluster CI `[-0.000244, +0.000038]`), missing both the `-0.001`
+practical gate and the interval gate. The matched-only delta was `-0.000100`
+(95% CI `[-0.000248, +0.000044]`). Six of eight station means improved and
+the open-tail delta was `+0.000220`, but neither changes the primary failure.
+The #53-only policy with midpoint fallback was `+0.022503` RPS worse than
+midpoint after the secondary-label correction. Do not retune the weight grid
+or reuse this panel for confirmation. This result is correlated with #82,
+#83, #84, and #66 and establishes no executable edge. See
+`reports/research/r1_r7_prequential_market_weather_pool_v1/REPORT.md` and its
+`AMENDMENT_001_METRIC_LABEL_CORRECTION.md`. No new data were collected.
 
 ## Dependency-ordered queue
 

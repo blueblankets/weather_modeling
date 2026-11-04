@@ -4,6 +4,93 @@
 task #11's later source-certified outcomes. The runner is opt-in and does
 not modify C1+B. Existing calendar history is not a valid fresh holdout.
 
+## Preferred operational supervisor (new integration)
+
+Use the integrated **foreground** read-only-upstream supervisor, not a manual
+sequence of `scan`, `outcome`, and `evaluate`. It works directly against
+the immutable #21 `EVENT_LEDGER.jsonl` and its real emitted manifests, not
+only a directory of JSON fixtures. Its delayed-outcome scanner processes
+locally exported #11 source-bound certificates in the **same** cycle,
+*after* forecast capture attempts, then recomputes paired monitoring.
+Neither command launches a weather collector, makes network requests,
+fits any model or changes C1+B:
+
+```powershell
+# One complete capture/outcome/score cycle. Safe to rerun after interruption.
+python scripts/research/run_researcher4_width_service_v1.py once --producer-root ../coordination-enforcement-v1/.worktrees/event-driven-c1b-shadow-producer-v1 --ready-dir C:/approved/ready_certs --outcome-cert-dir C:/approved/outcome_cert_export --outcome-source-root C:/approved/outcome_source_archive
+
+# Continuous foreground polling, only if source owners authorize actual operation:
+python scripts/research/run_researcher4_width_service_v1.py watch --producer-root ../coordination-enforcement-v1/.worktrees/event-driven-c1b-shadow-producer-v1 --ready-dir C:/approved/ready_certs --outcome-cert-dir C:/approved/outcome_cert_export --outcome-source-root C:/approved/outcome_source_archive --poll-seconds 30
+
+# Current state of the last completed cycle (monitor only, not evidence):
+python scripts/research/run_researcher4_width_service_v1.py status
+```
+
+Replace the `C:/approved/...` **examples** with real *already-existing*,
+reviewed local paths. They are not provided by this branch or automatically
+created. Until they exist, omit those options and the supervisor reports
+`WAITING_FOR_FIRST_REAL_ACCEPTED_EVENT` and zero fresh evidence. Do **not**
+generate or invent a consumer-ready or exact settlement certificate to
+make the status green. `--replay-only` permanently excludes any newly
+scanned items from prospective scoring.
+
+By default, journal writes go to the persistent, Git-ignored shared root
+`/weather_markets/data/raw/researcher4_width_prospective_v1/`, **not** the
+short-lived Researcher 4 Git worktree. An immutable `control/producer_binding.json`
+pins the absolute producer root, its code/config/schema hashes, the original
+B model version, parent #45 state SHA, and protocol SHA **before any forecast
+is captured**. This ensures zero-capture outages do not move the initial
+90-day clock. A change of producer or protocol fails closed rather than
+silently forking a holdout. Retain/back up this folder and the upstream
+original source files; hash identities alone do not archive their bytes.
+
+The OS advisory single-writer lock automatically releases after crashes.
+Restart re-enumerates the complete accepted producer ledger plus #11
+certificate folder and trusts immutable per-event/per-label hashes, not a
+mutable cursor. Two simultaneous writers are rejected. Already-frozen
+events return the exact original capture even after the one-hour live
+deadline; an accepted event first discovered *after* that limit is stored as
+`LATE_RECOVERY_DIAGNOSTIC`, never relabeled fresh. An accepted event
+initially missing its independent consumer-ready certificate is held
+pending within that hour instead of permanently recording a false verified
+state. If none is available by the deadline, it becomes permanently
+ineligible late recovery. Every such missed/unsupported update still counts
+against complete-station-day coverage.
+
+The supervisor verifies the full two-ledger hash chain **once per cycle**,
+using an in-memory verified index for individual forecast/source/score
+checks; it never retains a trust cache across process restarts or polling
+cycles. Immutable full evaluation snapshots are written at daily boundaries
+or newly received outcome certificates, not on every minute-level update.
+Every observed accepted producer ledger tip is preserved as an append-only
+prefix witness under `ledger_witness/`; a later valid-looking but truncated
+or forked ledger is rejected. Once per day the supervisor also re-verifies
+existing captured events against their original source, scorer, model
+inputs and producer manifest, not merely their locally stored identity.
+Live capture timestamps are taken at the actual immutable write boundary,
+not backdated to the beginning of a lengthy ledger scan.
+High-frequency monitor state resides in a replaceable
+`control/last_operational_status.json`, explicitly **not prospective evidence**.
+When the final scoring window is closed and *75 genuinely complete dates*
+exist, the first persisted final evaluation creates
+`control/final_cohort_lock.json`. It binds the first 75 selected dates,
+accepted event-universe identity and the **exact scored prediction and
+outcome record hashes**. Monitoring-only `evaluate(persist=False)`
+cannot create this irreversible lock; an incomplete first restart cannot
+permanently freeze an artificial NO_GO cohort before already-source-received
+certificates are imported. Outcomes whose source receipt is later than the
+fixed seven-day publication grace cannot qualify. A later revised outcome,
+producer backfill or favorable date reselection instead produces
+`FROZEN_COHORT_CHANGED_AFTER_FINALIZATION_NO_GO`.
+Watch mode exits nonzero on rejected source/capture/outcome integrity or
+finalized-cohort conflict, requiring operator review before any further
+capture. It is **not** a background service and is never auto-started.
+
+Existing `run_researcher4_width_prospective_v1.py` `scan`/`watch`
+commands now delegate to this same locked producer-ledger-first route;
+individual `capture`/`outcome`/`evaluate` commands also use the writer
+lock. Use the new service entrypoint for combined delayed outcome monitoring.
+
 ## Before running
 
 1. Obtain a real task #21 event producer root containing
@@ -34,14 +121,15 @@ python scripts/research/run_researcher4_width_prospective_v1.py inspect
 python scripts/research/run_researcher4_width_prospective_v1.py scan --producer-root ../coordination-enforcement-v1/.worktrees/event-driven-c1b-shadow-producer-v1 --cert-dir C:/approved/ready_certs/
 ```
 
-After #21 produces new accepted events, optionally start
-`python scripts/research/run_researcher4_width_prospective_v1.py watch
---producer-root <approved producer root> --cert-dir <approved ready cert dir>`.
-This is **downstream only**, it never invokes #21 to produce forecasts or
-collect source data. A missing manifest directory returns
-`WAITING_FOR_FIRST_ACCEPTED_PRODUCER_MANIFEST` without creating upstream
-files. The `--mode replay` option allows fixture/recovery diagnostics and
-is permanently ineligible for prospective evaluation.
+After #21 produces new accepted events, use the integrated supervisor
+`run_researcher4_width_service_v1.py` shown above. A legacy
+`run_researcher4_width_prospective_v1.py watch` invocation now requires
+both `--outcome-cert-dir` and `--outcome-source-root` so that it cannot
+appear to monitor #11 while silently skipping delayed labels.
+This is **downstream only**; neither entrypoint invokes #21 to produce
+forecasts or collect source data. With no accepted event ledger the service
+returns `WAITING_FOR_FIRST_REAL_ACCEPTED_EVENT`. The `--mode replay`
+option is permanently ineligible for prospective evaluation.
 
 Individual event:
 

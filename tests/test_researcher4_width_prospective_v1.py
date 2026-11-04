@@ -9,6 +9,7 @@ import csv
 import gzip
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -56,6 +57,11 @@ class ProspectiveTests(unittest.TestCase):
             source=source[:-1]+b"\r\n"
             assert len(source)==contract["bytes"] and core.hash_bytes(source)==contract["sha256"]
             (frozen_dir/name).write_bytes(source)
+        upstream=(core.ROOT.parent/"coordination-enforcement-v1/.worktrees/event-driven-c1b-shadow-producer-v1")
+        for relative in core.PRODUCER_FILES.values():
+            target=self.prod/relative
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(upstream/relative,target)
         self.decision=datetime(2026,11,5,18,0,tzinfo=timezone.utc)
         self.at=self.decision+timedelta(minutes=15)
         self.manifest,self.ready=self.make_forecast()
@@ -165,7 +171,8 @@ class ProspectiveTests(unittest.TestCase):
                              "freeze_manifest_sha256":core.hash_file(core.B_MANIFEST),
                              "frozen_model_sha256":fixed["output"]["sha256"],
                              "input_schema_sha256":fixed["input_schema"]["sha256"],
-                             "settlement_window_rules_sha256":core.hash_file(core.RULES)}
+                             "settlement_window_rules_sha256":core.hash_file(core.RULES),
+                             **{k:core.hash_file(self.prod/v) for k,v in core.PRODUCER_FILES.items()}}
                     genesis["entry_hash"]=core.hash_bytes(core.canonical(genesis))
                 prior=[genesis]
             entry={"sequence":len(prior),"previous_hash":prior[-1]["entry_hash"],**payload}
@@ -496,10 +503,17 @@ class ProspectiveTests(unittest.TestCase):
                     "b_50pct_covered":True,"candidate_50pct_covered":True,
                     "b_pit":.5,"candidate_pit":.5,
                     "b_abs_center_error_f":0.,"candidate_abs_center_error_f":0.
+                    ,"capture_record_hash":pred["record_hash"],
+                    "outcome_record_hash":label["record_hash"],
+                    "outcome_source_received_time_utc":core.timestamp(
+                        self.decision+timedelta(days=i+1)),
+                    "outcome_first_public_time_utc":core.timestamp(
+                        self.decision+timedelta(days=i+1,minutes=-5)),
+                    "outcome_source_version":"synthetic-test"
                 }
         def fake_load(_runtime,category):
             return forecasts if category=="predictions" else labels if category=="outcomes" else []
-        def fake_classification(pred,source,_rules):
+        def fake_classification(pred,source,_rules,index=None):
             return ("EXACT_SETTLEMENT_CANDIDATE_FOR_AUDIT",source[0]) if source else ("OUTCOME_MISSING",None)
         later=self.decision+timedelta(days=106)
         with patch.object(scoring,"load_records",side_effect=fake_load), \
@@ -509,6 +523,9 @@ class ProspectiveTests(unittest.TestCase):
             early=scoring.evaluate(self.runtime,now=self.decision+timedelta(days=40))
             self.assertEqual(early["status"],"ACCRUING_NOT_YET_CONFIRMABLE")
             self.assertIsNone(early["prospective_metric"])
+            preview=scoring.evaluate(self.runtime,now=later,persist=False)
+            self.assertEqual(preview["status"],"FINALIZATION_SNAPSHOT_REQUIRED")
+            self.assertFalse((self.runtime/"control/final_cohort_lock.json").exists())
             result=scoring.evaluate(self.runtime,now=later)
             self.assertEqual(result["complete_date_count"],75)
             self.assertEqual(result["status"],"METRIC_PASS_REQUIRES_INDEPENDENT_SOURCE_CONFIRMATION")
@@ -517,8 +534,9 @@ class ProspectiveTests(unittest.TestCase):
             # A source-accepted update with no R4 capture invalidates one day.
             forecasts.pop()
             incomplete=scoring.evaluate(self.runtime,now=later)
-            self.assertEqual(incomplete["status"],"COVERAGE_NO_GO")
+            self.assertEqual(incomplete["status"],"FROZEN_COHORT_CHANGED_AFTER_FINALIZATION_NO_GO")
             self.assertEqual(incomplete["complete_date_count"],74)
+            self.assertTrue(incomplete["final_cohort_reselection_or_revision_conflict"])
 
 
 if __name__=="__main__":

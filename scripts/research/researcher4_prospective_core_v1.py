@@ -27,7 +27,9 @@ B_CONFIG = ROOT / "reports/research/full_history_c1_b_shadow_v1/config.json"
 B_MANIFEST = ROOT / "reports/research/full_history_c1_b_shadow_v1/FREEZE_MANIFEST.json"
 RULES = ROOT / "configs/intraday_settlement_window_rules_v1.json"
 INPUT_SCHEMA = ROOT / "reports/research/full_history_c1_b_shadow_v1/SHADOW_INPUT_SCHEMA.json"
-DEFAULT_RUNTIME = ROOT / "data/raw/researcher4_width_prospective_v1"
+# The forecast journal must outlive short-lived Git worktrees. Keep it in the
+# stable, Git-ignored shared project data root, not this code branch's checkout.
+DEFAULT_RUNTIME = REPO_HOST / "data/raw/researcher4_width_prospective_v1"
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 STATIONS = ("KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA")
 FORBIDDEN = ("label", "outcome", "settlement", "market", "quote", "price", "payout", "result")
@@ -159,23 +161,73 @@ def chain_ledger(path:Path, *, expected_first:str) -> list[dict]:
     return entries
 
 
-def accepted_ledger_event(producer_root:Path, event_id:str, manifest_sha:str,
-                          input_sha:str, predictions_sha:str, model_ledger_hash:str) -> dict:
-    path=producer_root/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
-    entries=chain_ledger(path,expected_first="GENESIS")
-    genesis=entries[0]
+def verified_ledger_index(producer_root:Path) -> dict:
+    """Validate the two original producer hash chains ONCE per operation.
+
+    Both capture and evaluation can examine tens of thousands of decisions.
+    Revalidating an N-line ledger for each decision would be O(N^2) and
+    nonoperational. Never persist this cache across cycles: a changed producer
+    ledger is fully rechecked on the next invocation.
+    """
+    root=producer_root.resolve()
     frozen=strict_json(B_MANIFEST)
-    for field,expected in (
-        ("freeze_manifest_sha256",hash_file(B_MANIFEST)),
-        ("frozen_model_sha256",frozen["output"]["sha256"]),
-        ("input_schema_sha256",frozen["input_schema"]["sha256"]),
-        ("settlement_window_rules_sha256",hash_file(RULES))):
+    model_path=root/"reports/research/full_history_c1_b_shadow_v1/shadow/LEDGER.jsonl"
+    models=chain_ledger(model_path,expected_first="FREEZE")
+    if models[0].get("entry_hash")!=frozen["ledger_genesis_entry_hash"]:
+        raise EvidenceError("frozen scorer ledger is not the hash-pinned release")
+    model_map={}
+    for item in models[1:]:
+        value=item["entry_hash"]
+        if value in model_map:
+            raise EvidenceError("duplicate frozen scorer ledger hash")
+        model_map[value]=item
+    event_path=root/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+    if not event_path.is_file():
+        return {"producer_root":str(root),"events":[],"ledger_entries":[],"by_id":{},"model_map":model_map,
+                "event_ledger_sha256":None,"model_ledger_sha256":hash_file(model_path)}
+    before=hash_file(event_path)
+    entries=chain_ledger(event_path,expected_first="GENESIS")
+    after=hash_file(event_path)
+    if before!=after:
+        raise EvidenceError("#21 event ledger changed during hash-chain verification; retry a stable snapshot")
+    genesis=entries[0]
+    expectations={
+        "freeze_manifest_sha256":hash_file(B_MANIFEST),
+        "frozen_model_sha256":frozen["output"]["sha256"],
+        "input_schema_sha256":frozen["input_schema"]["sha256"],
+        "settlement_window_rules_sha256":hash_file(RULES),
+        **{name:hash_file(root/relative) for name,relative in PRODUCER_FILES.items()}
+    }
+    for field,expected in expectations.items():
         if genesis.get(field)!=expected:
-            raise EvidenceError(f"#21 event ledger genesis identity drift: {field}")
-    matches=[e for e in entries[1:] if e.get("event_id")==event_id]
-    if len(matches)!=1:
+            raise EvidenceError(f"#21 event ledger genesis version drift: {field}")
+    by_id={}
+    seen_keys=set()
+    for row in entries[1:]:
+        if row.get("entry_type")!="SHADOW_EVENT":
+            raise EvidenceError("unknown #21 producer ledger event type")
+        event_id=row.get("event_id")
+        key=(row.get("station"),row.get("event_local_date"),row.get("decision_time_utc"))
+        if event_id in by_id or key in seen_keys:
+            raise EvidenceError("duplicate #21 event or decision key")
+        by_id[event_id]=row
+        seen_keys.add(key)
+    return {"producer_root":str(root),"events":entries[1:],"ledger_entries":entries,
+            "by_id":by_id,"model_map":model_map,
+            "event_ledger_sha256":after,
+            "model_ledger_sha256":hash_file(model_path)}
+
+
+def accepted_ledger_event(producer_root:Path, event_id:str, manifest_sha:str,
+                          input_sha:str, predictions_sha:str, model_ledger_hash:str,
+                          *, index:dict|None=None) -> dict:
+    index=index or verified_ledger_index(producer_root)
+    if index["producer_root"]!=str(producer_root.resolve()):
+        raise EvidenceError("cached ledger bound to another producer root")
+    frozen=strict_json(B_MANIFEST)
+    entry=index["by_id"].get(event_id)
+    if entry is None:
         raise EvidenceError("event manifest is not durably accepted in #21 producer ledger")
-    entry=matches[0]
     if entry.get("entry_type")!="SHADOW_EVENT" or any(
         entry.get(k)!=v for k,v in (
             ("event_manifest_sha256",manifest_sha),("input_sha256",input_sha),
@@ -183,15 +235,9 @@ def accepted_ledger_event(producer_root:Path, event_id:str, manifest_sha:str,
             ("model_shadow_ledger_entry_hash",model_ledger_hash))
     ):
         raise EvidenceError("producer event ledger and immutable manifest identities differ")
-    model_path=producer_root/"reports/research/full_history_c1_b_shadow_v1/shadow/LEDGER.jsonl"
-    m=chain_ledger(model_path,expected_first="FREEZE")
-    if m[0]["entry_hash"]!=frozen["ledger_genesis_entry_hash"]:
-        raise EvidenceError("frozen scorer ledger genesis is not the accepted release")
-    model_entries=[x for x in m[1:] if x.get("entry_hash")==model_ledger_hash]
-    if len(model_entries)!=1:
+    run=index["model_map"].get(model_ledger_hash)
+    if run is None:
         raise EvidenceError("missing matching accepted frozen scorer ledger run")
-    run=model_entries[0]
-    frozen=strict_json(B_MANIFEST)
     if any(run.get(k)!=v for k,v in (
         ("entry_type","SHADOW_RUN"),("input_sha256",input_sha),
         ("predictions_sha256",predictions_sha),
@@ -279,6 +325,68 @@ def record_ok(file: Path) -> dict:
         raise EvidenceError(f"immutable record digest mismatch: {file}")
     row["record_hash"] = digest
     return row
+
+
+PRODUCER_FILES = {
+    "producer_config_sha256": "reports/research/event_driven_c1_b_shadow_producer_v1/config.json",
+    "event_schema_sha256": "reports/research/event_driven_c1_b_shadow_producer_v1/EVENT_SCHEMA.json",
+    "producer_sha256": "scripts/research/produce_event_driven_c1_b_shadow_v1.py",
+    "model_config_sha256": "reports/research/full_history_c1_b_shadow_v1/config.json",
+}
+
+
+def bind_runtime_producer(runtime: Path, producer_root: Path) -> dict:
+    """Freeze upstream root even when not a single accepted event exists.
+
+    This is an evidence identity, not a permission to change task #21's input
+    pipeline. An outage must not move the start of the prospective horizon.
+    """
+    spec, _, _ = load_policy()
+    root=producer_root.resolve(strict=True)
+    verified_frozen_assets(root)
+    identities={name:hash_file(root/relative) for name,relative in PRODUCER_FILES.items()}
+    if identities["model_config_sha256"] != spec["frozen_b_config_sha256"]:
+        raise EvidenceError("producer model config diverged from frozen B")
+    binding={
+        "schema_version":1,
+        "type":"PRODUCER_BINDING",
+        "producer_root":str(root),
+        "producer_files":identities,
+        "model_state_sha256":spec["parent_state_sha256"],
+        "frozen_B_manifest_sha256":hash_file(B_MANIFEST),
+        "width_protocol_sha256":hash_file(PROTOCOL),
+        "event_ledger_relative_path":"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+    }
+    path=runtime/"control"/"producer_binding.json"
+    if path.exists():
+        previous=record_ok(path)
+        if canonical({k:v for k,v in previous.items() if k!="record_hash"})!=canonical(binding):
+            raise EvidenceError("runtime was initialized with another producer or model version")
+        return previous
+    if (runtime/"predictions").exists() and any((runtime/"predictions").glob("*.json")):
+        raise EvidenceError("cannot retrofit unbound historical forecasts without explicit independent migration audit")
+    return put_immutable(path,binding)
+
+
+def load_runtime_producer(runtime: Path) -> Path | None:
+    path=runtime/"control"/"producer_binding.json"
+    if not path.is_file():
+        return None
+    record=record_ok(path)
+    if record.get("type")!="PRODUCER_BINDING":
+        raise EvidenceError("runtime producer binding has wrong record type")
+    root=Path(record["producer_root"])
+    if not root.is_dir():
+        raise EvidenceError("bound producer root no longer exists: cannot verify prospective history")
+    spec,_,_=load_policy()
+    if record["width_protocol_sha256"]!=hash_file(PROTOCOL) or record["model_state_sha256"]!=spec["parent_state_sha256"]:
+        raise EvidenceError("prospective producer binding protocol or calibration version drift")
+    if record["frozen_B_manifest_sha256"]!=hash_file(B_MANIFEST):
+        raise EvidenceError("frozen B manifest identity drift")
+    for name,relative in PRODUCER_FILES.items():
+        if hash_file(root/relative)!=record["producer_files"][name]:
+            raise EvidenceError(f"producer version drift from frozen runtime binding: {name}")
+    return root
 
 
 def parse_survival(raw: str) -> np.ndarray:
@@ -408,7 +516,7 @@ def snapshot_state(runtime: Path) -> str:
 
 def capture(producer_root: Path, manifest_path: Path, runtime: Path,
             *, mode: str = "live", ready_cert: Path | None = None,
-            now: datetime | None = None) -> dict:
+            now: datetime | None = None, _verified_index: dict | None = None) -> dict:
     spec, state, rules = load_policy()
     producer_root = producer_root.resolve()
     manifest_path = manifest_path.resolve()
@@ -416,12 +524,14 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
         raise EvidenceError("producer manifest is outside producer root")
     if not manifest_path.as_posix().replace("\\", "/").endswith(".json"):
         raise EvidenceError("producer manifest must be JSON")
-    if not mode in ("live", "replay"):
+    if not mode in ("live", "replay", "late_recovery"):
         raise EvidenceError("invalid capture mode")
     model,frozen_schema=verified_frozen_assets(producer_root)
     manifest = strict_json(manifest_path)
     if manifest.get("status") != "SHADOW_EVENT_ACCEPTED" or manifest.get("schema_version") != 1:
         raise EvidenceError("not a #21 accepted event manifest")
+    if manifest.get("experiment_id") != "event_driven_c1_b_shadow_producer_v1":
+        raise EvidenceError("accepted event is from an unexpected producer protocol")
     if manifest.get("labels_or_market_data_read") is not False or manifest.get("fit_performed") is not False:
         raise EvidenceError("accepted B prediction is not frozen/no-label")
     manifest_hash = hash_file(manifest_path)
@@ -499,7 +609,7 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
     producer_entry=accepted_ledger_event(producer_root, manifest["event_id"],manifest_hash,
          manifest["canonical_model_input"]["sha256"],
          manifest["prediction_distribution"]["sha256"],
-         manifest["model_shadow_ledger_entry_hash"])
+         manifest["model_shadow_ledger_entry_hash"],index=_verified_index)
     with gzip.open(scored_file, "rt", encoding="utf-8", newline="") as f:
         pred = list(csv.DictReader(f))
     if len(pred) != 1:
@@ -529,7 +639,30 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
     readiness = check_ready_certificate(ready_cert, manifest_hash, decision,
                                         source_identity, max(arrival_times),
                                         producer_entry["entry_hash"])
+    externally_fixed_clock = now is not None
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    # A committed prediction is authoritative across restarts. Recompute all
+    # producer/source/model identities first, but do not apply today's
+    # one-hour live capture deadline to a byte-identical historical record.
+    # A certificate arriving later cannot retroactively upgrade readiness.
+    keyhash = event_key(key["station"], key["event_local_date"], key["decision_time_utc"])
+    target = runtime / "predictions" / f"{keyhash}.json"
+    if target.exists():
+        old = record_ok(target)
+        if (old["event_id"] != manifest["event_id"] or
+            old["producer_manifest_sha256"] != manifest_hash or
+            old["producer_event_ledger_entry_hash"] != producer_entry["entry_hash"] or
+            old["producer_prediction_sha256"] != manifest["prediction_distribution"]["sha256"] or
+            old["model_input_sha256"] != manifest["canonical_model_input"]["sha256"] or
+            old["candidate_state_sha256"] != spec["parent_state_sha256"] or
+            old["width_protocol_sha256"] != hash_file(PROTOCOL)):
+            raise EvidenceError("existing immutable forecast differs from verified producer identity")
+        if readiness and (not old["readiness_certificate"] or
+                          old["readiness_certificate"]["sha256"] != readiness["sha256"]):
+            raise EvidenceError("cannot retroactively add or change an as-of readiness certificate")
+        if hash_file(runtime / "calibration_state" / f"{old['candidate_state_sha256']}.json") != old["candidate_state_sha256"]:
+            raise EvidenceError("persisted frozen calibration state changed")
+        return old
     if now < decision - timedelta(seconds=spec["capture_policy"]["maximum_future_clock_skew_seconds"]):
         raise EvidenceError("event decision is in the future")
     lag = (now - decision).total_seconds()
@@ -552,11 +685,22 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
             band = None
     except KeyError as exc:
         raise EvidenceError("frozen width factor absent") from exc
+    if not externally_fixed_clock:
+        # Compute the evidence timestamp at the END of expensive hash/ledger
+        # verification, not at the beginning of a long producer scan. Never
+        # backdate a forecast to a prior supervisor tick.
+        now=datetime.now(timezone.utc)
+        if mode=="live" and not (
+            decision<=now<=decision+timedelta(
+                seconds=spec["capture_policy"]["maximum_live_capture_delay_seconds"])
+        ):
+            raise EvidenceError("live capture exceeded the as-of deadline before immutable write")
     entry = {
         "schema_version":1, "type":"PAIR_PREDICTION", "event_id":manifest["event_id"],
         "station":key["station"],"event_local_date":key["event_local_date"],
         "decision_time_utc":timestamp(decision), "captured_at_utc":timestamp(now),
-        "mode":"LIVE_AT_CAPTURE" if mode=="live" else "REPLAY_DIAGNOSTIC",
+        "mode":{"live":"LIVE_AT_CAPTURE", "replay":"REPLAY_DIAGNOSTIC",
+                "late_recovery":"LATE_RECOVERY_DIAGNOSTIC"}[mode],
         "fresh_source_ready_claimed":bool(readiness is not None and mode=="live"),
         "readiness_certificate":readiness,
         "producer_root":str(producer_root), "producer_manifest_path":str(manifest_path),
@@ -578,15 +722,12 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
         "candidate_survival":None if candidate is None else [float(x) for x in candidate],
         "no_outcomes_or_market_used":True
     }
-    keyhash = event_key(entry["station"],entry["event_local_date"],entry["decision_time_utc"])
-    target = runtime / "predictions" / f"{keyhash}.json"
-    if target.exists():
-        old = record_ok(target)
-        if old["event_id"] != entry["event_id"] or old["producer_manifest_sha256"] != manifest_hash:
-            raise EvidenceError("different accepted event already owns the same immutable decision key")
-        if old["candidate_state_sha256"] != state_hash or old["width_protocol_sha256"] != hash_file(PROTOCOL):
-            raise EvidenceError("repeat event tries to change its frozen prediction policy")
-        return old
+    if not externally_fixed_clock:
+        actual_write_time=datetime.now(timezone.utc)
+        if mode=="live" and actual_write_time>decision+timedelta(
+                seconds=spec["capture_policy"]["maximum_live_capture_delay_seconds"]):
+            raise EvidenceError("live capture became stale before fsynced forecast record")
+        entry["captured_at_utc"]=timestamp(actual_write_time)
     return put_immutable(target,entry)
 
 

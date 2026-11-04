@@ -64,6 +64,14 @@ operator/source/revision. First fresh evidence requires the new fixed
 90-day capture window + 7-day label grace, 75 complete dates, station/tail/
 calibration gates and independent source audit. **Do not promote #45** based
 on historical weather scores or synthetic smoke tests.
+The successor foreground operational route is now
+`scripts/research/run_researcher4_width_service_v1.py once|watch`;
+it freezes #21 producer identity before any capture, processes delayed #11
+certificates after accepted forecasts, recovers idempotently on restart,
+reports missed/late events and stores the capture journal in shared
+`data/raw` rather than in an ephemeral worktree. See the updated runbook.
+Do not claim that the watcher is already running, or substitute a fake
+source-ready certificate for the blocked #21/#11 upstream handoff.
 
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the

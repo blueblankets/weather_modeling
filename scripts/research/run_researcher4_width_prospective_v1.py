@@ -28,6 +28,8 @@ from researcher4_prospective_core_v1 import (
     load_records, record_ok,
 )
 from score_researcher4_width_prospective_v1 import evaluate
+from researcher4_prospective_core_v1 import bind_runtime_producer, load_runtime_producer
+from run_researcher4_width_service_v1 import collect_tick, single_writer
 
 
 def report_state(runtime: Path) -> dict:
@@ -52,29 +54,13 @@ def report_state(runtime: Path) -> dict:
 
 
 def batch_scan(args) -> dict:
-    if args.producer_root is None:
-        raise EvidenceError("scan needs --producer-root")
-    root=args.producer_root.resolve()
-    directory=(root/"data/raw/full_history_c1_b_shadow_event_v1/manifests").resolve()
-    if not directory.is_relative_to(root):
-        raise EvidenceError("producer manifest folder escaped its root")
-    if not directory.is_dir():
-        return {"status":"WAITING_FOR_FIRST_ACCEPTED_PRODUCER_MANIFEST",
-                "scanned":0,"results":{},"errors":[],"runtime":str(args.runtime)}
-    results=Counter()
-    failures=[]
-    for path in sorted(directory.glob("*.json")):
-        cert=args.cert_dir / f"{path.stem}.json" if args.cert_dir else None
-        try:
-            entry=capture(root,path,args.runtime,mode=args.mode,ready_cert=cert if cert and cert.is_file() else None)
-            results[entry["candidate_status"]]+=1
-            if not entry["fresh_source_ready_claimed"]:
-                results["UNVERIFIED_CONSUMER_READY"]+=1
-        except (EvidenceError,FileNotFoundError) as exc:
-            results["REJECTED"]+=1
-            failures.append({"manifest":str(path),"reason":str(exc)})
-    return {"scanned":sum(results.values())-results["UNVERIFIED_CONSUMER_READY"],
-            "results":dict(results), "errors":failures[:30], "runtime":str(args.runtime)}
+    # Legacy scan must never bypass the new producer-ledger-driven supervisor:
+    # a blind glob may capture not-yet-accepted manifests or freeze missing
+    # readiness forever. Reuse the identical locked service path.
+    return collect_tick(runtime=args.runtime,producer_root=args.producer_root,
+                        ready_dir=args.cert_dir,outcome_cert_dir=args.outcome_cert_dir,
+                        outcome_source_root=args.outcome_source_root,
+                        replay_only=args.mode=="replay")
 
 
 def parse_args():
@@ -97,6 +83,8 @@ def parse_args():
         scan=commands.add_parser(name)
         scan.add_argument("--producer-root",type=Path,required=True)
         scan.add_argument("--cert-dir",type=Path,help="optional event-id keyed external consumer-ready certificate directory")
+        scan.add_argument("--outcome-cert-dir",type=Path,help="existing #11 local outcome certificate export folder")
+        scan.add_argument("--outcome-source-root",type=Path,help="existing #11 hash-bound raw outcome source archive")
         scan.add_argument("--mode",choices=["live","replay"],default="live")
         scan.add_argument("--poll-seconds",type=float,default=5.,help="watch only, must be between 1 and 60")
     return p.parse_args()
@@ -108,15 +96,23 @@ def main() -> int:
         if args.action=="inspect":
             result=report_state(args.runtime)
         elif args.action=="capture":
-            result=capture(args.producer_root,args.manifest,args.runtime,mode=args.mode,
-                           ready_cert=args.readiness_cert)
+            with single_writer(args.runtime):
+                bind_runtime_producer(args.runtime,args.producer_root)
+                result=capture(args.producer_root,args.manifest,args.runtime,mode=args.mode,
+                               ready_cert=args.readiness_cert)
         elif args.action=="outcome":
-            result=ingest_outcome(args.certificate,args.source_root,args.runtime,mode=args.mode)
+            with single_writer(args.runtime):
+                if load_runtime_producer(args.runtime) is None:
+                    raise EvidenceError("initialize producer binding before ingesting labels")
+                result=ingest_outcome(args.certificate,args.source_root,args.runtime,mode=args.mode)
         elif args.action=="evaluate":
-            result=evaluate(args.runtime,now=datetime.now(timezone.utc))
+            with single_writer(args.runtime):
+                result=evaluate(args.runtime,now=datetime.now(timezone.utc))
         elif args.action=="scan":
             result=batch_scan(args)
         else:
+            if args.outcome_cert_dir is None or args.outcome_source_root is None:
+                raise EvidenceError("legacy watch requires --outcome-cert-dir and --outcome-source-root; use integrated run_researcher4_width_service_v1.py for monitoring")
             if not 1<=args.poll_seconds<=60:
                 raise EvidenceError("--poll-seconds must be in [1,60]")
             while True:

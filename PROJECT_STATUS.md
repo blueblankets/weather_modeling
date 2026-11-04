@@ -117,6 +117,14 @@ merged into `main` as of this status date.
   accepted #21 event and no source-certified #11 outcome exists locally**;
   readiness audit verifies zero captured future model predictions and zero
   fresh CRPS confirmation. Model defaults stay unchanged.
+  Subsequent operational bridge work adds an integrated foreground
+  `run_researcher4_width_service_v1.py` once/watch runner, real committed
+  #21 producer/scorer cross-component temporary-fixture tests, durable
+  shared-root journal/source-version binding, crash-released single-writer
+  lock, restart late-capture diagnostics, delayed #11 certificate scanning,
+  per-cycle validated ledger index, daily/label score snapshots and immutable
+  final cohort selection. Existing #21 source-ready certificate and #11
+  event-specific exact outcome proof still do not exist.
 
 The active critical path remains the accepted raw-source 29-field event
 producer (#21), followed by prospective paired forecast/outcome/quote

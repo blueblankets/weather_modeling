@@ -9,15 +9,16 @@ import hashlib
 import json
 import math
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
 
 from researcher4_prospective_core_v1 import (
     GRID, PROTOCOL, RULES, STATIONS, EvidenceError, canonical, hash_bytes, hash_file,
-    load_policy, load_records, put_immutable, strict_json, timestamp, utc,
-    verify_artifact, chain_ledger, accepted_ledger_event
+    load_policy, load_records, load_runtime_producer, record_ok, put_immutable,
+    strict_json, timestamp, utc,
+    verify_artifact, chain_ledger, accepted_ledger_event, verified_ledger_index
 )
 
 
@@ -51,11 +52,14 @@ def paired_scores(pred: dict, label: dict) -> dict:
         "candidate_abs_center_error_f":abs(y-center),
         "label_kind":label["label_kind"],
         "capture_record_hash":pred["record_hash"],
-        "outcome_record_hash":label["record_hash"]
+        "outcome_record_hash":label["record_hash"],
+        "outcome_first_public_time_utc":label["first_public_time_utc"],
+        "outcome_source_received_time_utc":label["source_received_time_utc"],
+        "outcome_source_version":label["source_version"]
     }
 
 
-def verify_saved_sources(pred: dict, label: dict) -> None:
+def verify_saved_sources(pred: dict, label: dict, index:dict|None=None) -> None:
     for path_key, sha_key in (
         ("producer_manifest_path","producer_manifest_sha256"),
     ):
@@ -75,7 +79,8 @@ def verify_saved_sources(pred: dict, label: dict) -> None:
         verify_artifact(producer_root,manifest[field],field)
     accepted_ledger_event(producer_root,pred["event_id"],
           pred["producer_manifest_sha256"],pred["model_input_sha256"],
-          pred["producer_prediction_sha256"],manifest["model_shadow_ledger_entry_hash"])
+          pred["producer_prediction_sha256"],manifest["model_shadow_ledger_entry_hash"],
+          index=index)
     readiness=pred["readiness_certificate"]
     if readiness:
         cert=Path(readiness["path"])
@@ -101,7 +106,8 @@ def verify_saved_sources(pred: dict, label: dict) -> None:
                 raise EvidenceError("bound exact-label operator/revision evidence changed")
 
 
-def paired_classification(pred: dict, outcomes: list[dict], rules: dict) -> tuple[str, dict | None]:
+def paired_classification(pred: dict, outcomes: list[dict], rules: dict,
+                          index:dict|None=None) -> tuple[str, dict | None]:
     if pred["mode"]!="LIVE_AT_CAPTURE":
         return "REPLAY_ONLY", None
     if pred["candidate_status"]!="SUPPORTED":
@@ -130,7 +136,7 @@ def paired_classification(pred: dict, outcomes: list[dict], rules: dict) -> tupl
         return "PREDICTION_NOT_FROZEN_BEFORE_FIRST_PUBLIC_LABEL", None
     if not capture < utc(label["source_received_time_utc"]):
         return "PREDICTION_NOT_FROZEN_BEFORE_LABEL_RECEIPT", None
-    verify_saved_sources(pred,label)
+    verify_saved_sources(pred,label,index=index)
     if label["label_kind"]=="ACIS_PROXY":
         return "ACIS_PROXY_DIAGNOSTIC", label
     rule=rules["rules"][pred["station"]]
@@ -266,21 +272,29 @@ def final_metric(rows: list[dict], policy: dict) -> dict:
     }
 
 
-def accepted_daytime_events(forecasts:list[dict]) -> tuple[dict, list[str]]:
+def accepted_daytime_events(forecasts:list[dict], producer_root:Path|None=None,
+                            *, index:dict|None=None) -> tuple[dict, list[str]]:
     """Enumerate the *whole* #21 accepted event ledger, including uncaptured keys."""
     from zoneinfo import ZoneInfo
     rules=strict_json(RULES)["rules"]
-    roots={str(x["producer_root"]) for x in forecasts}
+    roots={str(Path(x["producer_root"]).resolve()) for x in forecasts}
+    if producer_root is not None:
+        roots.add(str(producer_root.resolve()))
     if len(roots)>1:
         raise EvidenceError("multiple active #21 producer roots need a separately frozen source-version protocol")
     if not roots:
         return {},[]
     root=Path(next(iter(roots)))
-    entries=chain_ledger(root/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl",
-                         expected_first="GENESIS")
+    ledger=root/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+    if not ledger.exists() and not forecasts:
+        # The #21 producer has not emitted its first event. The immutable
+        # runtime binding still exists so a later event will start the clock.
+        return {},[]
+    entries=index["events"] if index is not None else chain_ledger(
+        ledger,expected_first="GENESIS")[1:]
     expected={}
     started=[]
-    for e in entries[1:]:
+    for e in entries:
         if e.get("entry_type")!="SHADOW_EVENT":
             raise EvidenceError("unexpected #21 event ledger record")
         station=e["station"]
@@ -301,22 +315,29 @@ def accepted_daytime_events(forecasts:list[dict]) -> tuple[dict, list[str]]:
     return expected,sorted(set(started))
 
 
-def evaluate(runtime: Path, *, now=None) -> dict:
+def evaluate(runtime: Path, *, now=None, _verified_index:dict|None=None,
+             persist:bool=True) -> dict:
     spec,_,rules=load_policy()
     forecasts=load_records(runtime,"predictions")
     outcomes=load_records(runtime,"outcomes")
+    producer_root=load_runtime_producer(runtime)
+    root=producer_root or (Path(forecasts[0]["producer_root"])
+                           if forecasts and "producer_root" in forecasts[0] else None)
+    ledger_index=(_verified_index if _verified_index is not None else
+                  verified_ledger_index(root) if root is not None else None)
     linked=defaultdict(list)
     for x in outcomes:
         linked[(x["station"],x["event_local_date"])].append(x)
     strata=defaultdict(list)
     counts=Counter()
     for pred in forecasts:
-        status,label=paired_classification(pred,linked.get((pred["station"],pred["event_local_date"]),[]),rules)
+        status,label=paired_classification(pred,linked.get((pred["station"],pred["event_local_date"]),[]),
+                                            rules,index=ledger_index)
         counts[status]+=1
         if label is not None:
             strata[label["label_kind"]].append(paired_scores(pred,label))
     fresh=strata["EXACT_SETTLEMENT"]
-    accepted, producer_dates=accepted_daytime_events(forecasts)
+    accepted, producer_dates=accepted_daytime_events(forecasts,producer_root,index=ledger_index)
     # The first producer-accepted event starts the clock, including out-of-grid
     # or missing-source-ready events. Missing captures cannot shift start later.
     first_event_dates=producer_dates
@@ -352,15 +373,78 @@ def evaluate(runtime: Path, *, now=None) -> dict:
     required=settings["required_complete_8_station_dates"]
     selected=complete_dates[:required]
     metric=None
-    horizon_closed=bool(end and now is not None and now.date()>=end+timedelta(days=7))
+    # The publication grace must not end at 00:00 UTC while western stations
+    # are still inside their fixed-LST calendar day.
+    after_grace=(max(
+        datetime.combine(end+timedelta(days=7),datetime.min.time(),tzinfo=timezone.utc)
+        - timedelta(minutes=rule["standard_utc_offset_minutes"])
+        for rule in rules["rules"].values()) if end else None)
+    horizon_closed=bool(after_grace and now is not None and now>=after_grace)
+    eligible_producer_hash=hash_bytes(canonical(sorted(
+        (st,day,clock,on_grid) for (st,day,clock),on_grid in accepted.items()
+        if start is not None and start<=date.fromisoformat(day)<end)))
+    cohort_lock=None
+    cohort_conflict=False
+    # A full 75-date cohort must exist before fixing its identity. If the
+    # owner exports a pre-cutoff source certificate after an outage, we must
+    # not permanently lock an incomplete subset simply because the scanner
+    # happened to run first. Labels whose *source receipt* was beyond the
+    # seven-day grace cannot enter a confirmation cohort.
+    final_rows=[r for r in fresh if (not horizon_closed or
+                utc(r["outcome_source_received_time_utc"])<=after_grace)]
+    if horizon_closed:
+        grouped_final=defaultdict(set)
+        final_keys={(r["station"],r["event_local_date"],timestamp(utc(r["decision_time_utc"])))
+                    for r in final_rows}
+        for (station,day),stats in station_coverage.items():
+            expected_keys={(s,d,k) for (s,d,k),supported in accepted.items()
+                           if s==station and d==day and supported}
+            if (stats["supported_fraction"]>=settings["minimum_frozen_study_support_fraction"]
+                and expected_keys and expected_keys.issubset(final_keys)):
+                grouped_final[day].add(station)
+        complete_dates=sorted(d for d,group in grouped_final.items() if group==set(STATIONS))
+        selected=complete_dates[:required]
+    selected_evidence_hash=hash_bytes(canonical(sorted(
+        (r["station"],r["event_local_date"],r["decision_time_utc"],
+         r["capture_record_hash"],r["outcome_record_hash"])
+        for r in final_rows if r["event_local_date"] in selected)))
+    lock_path=runtime/"control"/"final_cohort_lock.json"
+    if horizon_closed and (lock_path.exists() or (persist and len(selected)>=required)):
+        proposal={
+            "schema_version":1,"type":"FINAL_PREDECLARED_75_DATE_COHORT",
+            "first_full_day":start.isoformat(),"end_exclusive":end.isoformat(),
+            "eligible_producer_event_universe_sha256":eligible_producer_hash,
+            "selected_pair_evidence_sha256":selected_evidence_hash,
+            "locked_first_complete_dates":selected,
+            "complete_eight_station_dates_at_freeze":len(complete_dates),
+            "protocol_sha256":hash_file(PROTOCOL),
+            "not_an_automatic_promotion":True
+        }
+        if lock_path.exists():
+            cohort_lock=record_ok(lock_path)
+            if any(cohort_lock.get(k)!=proposal[k] for k in (
+                    "first_full_day","end_exclusive","eligible_producer_event_universe_sha256",
+                    "locked_first_complete_dates","selected_pair_evidence_sha256",
+                    "protocol_sha256")):
+                # A new final label/revision or backfilled #21 event must not
+                # move the first-75-date sample after the score was revealed.
+                # Retain the original cohort and fail closed instead.
+                cohort_conflict=True
+        else:
+            cohort_lock=put_immutable(lock_path,proposal)
+        selected=cohort_lock["locked_first_complete_dates"]
     # No confirmatory selection until the fixed full 90-day capture horizon
     # and seven-day publication grace have both expired. Otherwise a late label
     # could make an earlier date complete and revise the selected first 75.
-    if horizon_closed and len(selected)>=required:
-        subset=[r for r in fresh if r["event_local_date"] in selected]
+    if cohort_conflict:
+        status="FROZEN_COHORT_CHANGED_AFTER_FINALIZATION_NO_GO"
+    elif horizon_closed and len(selected)>=required and cohort_lock is not None:
+        subset=[r for r in final_rows if r["event_local_date"] in selected]
         metric=final_metric(subset,spec)
         status=("METRIC_PASS_REQUIRES_INDEPENDENT_SOURCE_CONFIRMATION"
                 if metric["weather_score_gate_pass"] else "NO_GO_PROSPECTIVE_WEATHER_SKILL")
+    elif horizon_closed and len(selected)>=required:
+        status="FINALIZATION_SNAPSHOT_REQUIRED"
     elif not start:
         status="WAITING_FOR_FIRST_REAL_ACCEPTED_EVENT"
     elif horizon_closed:
@@ -391,7 +475,12 @@ def evaluate(runtime: Path, *, now=None) -> dict:
         "exact_settlement_preliminary":descriptive(fresh,spec),
         "confirmation_start_first_full_day":None if start is None else start.isoformat(),
         "confirmation_end_exclusive":None if end is None else end.isoformat(),
+        "confirmation_final_scoring_after_utc":None if after_grace is None else timestamp(after_grace),
         "confirmatory_horizon_closed":horizon_closed,
+        "eligible_horizon_event_universe_sha256":eligible_producer_hash,
+        "final_cohort_lock_record_hash":None if cohort_lock is None else cohort_lock["record_hash"],
+        "selected_pair_evidence_sha256":selected_evidence_hash,
+        "final_cohort_reselection_or_revision_conflict":cohort_conflict,
         "required_complete_8_station_dates":required,
         "complete_date_count":len(complete_dates),
         "first_eligible_complete_dates":selected,
@@ -402,14 +491,18 @@ def evaluate(runtime: Path, *, now=None) -> dict:
         "operational_c1_b_modified":False,
         "market_trades_or_prices_used":False
     }
+    if not persist:
+        # High-frequency monitoring has a replaceable status file in the
+        # supervisor. Immutable daily/label/final score snapshots remain
+        # available, but do not duplicate a growing date-coverage table for
+        # every accepted minute-level update (tens of thousands of files).
+        return result
     # The digest keys an immutable result snapshot. An updated label set writes
     # another snapshot; nothing rewrites the previous scored comparison.
     snapshot_path=runtime/"evaluations"/f"{input_digest}.json"
     if snapshot_path.exists():
-        saved=load_records(runtime,"evaluations")
-        for x in saved:
-            if x["input_set_sha256"]==input_digest:
-                if canonical({k:v for k,v in x.items() if k!="record_hash"})!=canonical(result):
-                    raise EvidenceError("existing immutable evaluation snapshot differs")
-                return x
+        x=record_ok(snapshot_path)
+        if canonical({k:v for k,v in x.items() if k!="record_hash"})!=canonical(result):
+            raise EvidenceError("existing immutable evaluation snapshot differs")
+        return x
     return put_immutable(snapshot_path,result)

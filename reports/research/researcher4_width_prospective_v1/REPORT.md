@@ -99,6 +99,58 @@ independent upstream responsibilities. An arbitrary self-authored
 No executable market price, PnL, trade or comparison to Kalshi was
 estimated by #47.
 
+## Operational bridge continuation (after initial e030db5 checkpoint)
+
+The former standalone `scan` and manual `outcome`/`evaluate` steps are
+now joined in `run_researcher4_width_service_v1.py`: one deterministic
+upstream-read-only cycle enumerates #21's **durably accepted** ledger events,
+atomically freezes both B and unchanged #45 width before label processing,
+ingests any existing delayed #11 certificate export and updates paired
+monitoring. `watch` repeats this foreground cycle. An OS single-writer lock
+is released on process termination; all evidence is append-only and
+restart discovery reconstructs state from hashes instead of a cursor.
+The persistent default journal is at the shared project `data/raw` root,
+independent of the temporary code checkout, and an immutable producer
+binding exists even when zero forecasts have been captured.
+
+New cross-component tests copy the **actual committed #21 producer and
+frozen scorer** into a disposable project root, create a labeled
+*synthetic* accepted event through its authentic `process_event` path,
+and exercise #47 forecast capture, subsequent original source-bound
+synthetic label ingestion, proper-score monitoring and restart replay.
+They demonstrate exact producer file/ledger/scorer compatibility, **not**
+real-world source readiness or forecast skill.
+
+The full event/model ledger is now hash-validated once per supervisor
+cycle, then reused through an in-memory identity index for each accepted
+key and matched label; the index is never trusted across cycles. This
+avoids repeated full-ledger verification for every dense forecast.
+An append-once ledger-tip witness detects rollback/fork on later restarts;
+daily source/model byte re-verification catches tampered already-captured
+evidence, and the service cannot classify a live forecast by backdating
+its write time to the start of a slow polling cycle. The remaining
+whole-ledger and evidence verification work scales with the accepted
+history per cycle: this is safer than trusting an unaudited cursor, but
+its throughput under a fully populated 90-day real event stream is not
+established by the synthetic functional tests.
+Immutable full evaluation snapshots occur on daily or new-outcome
+boundaries rather than at every update, preventing avoidable large
+evaluation-file growth. A terminal 90-day + seven-day cohort lock
+is created only once enough complete dates and already-source-received
+outcomes exist and binds the exact scored record hashes; it prevents
+later labels or event insertions from retrospectively changing the first
+75 complete station-dates or their scored evidence.
+
+The operational service was executed in `once` mode against the real
+clean #21 checkout; the response remained **zero accepted events,
+WAITING_FOR_FIRST_REAL_ACCEPTED_EVENT**. No long-running background
+service was started, no new weather data was collected and no predictions
+or certified outcomes were fabricated. The optional source-ready
+certificate is an external attestation and still does **not**
+independently prove that a weather source was publicly available at the
+asserted time. The #11 source-authoritative station/series/operator mapping
+and a genuine accepted #21 event remain external blockers.
+
 ## Remaining dependencies
 
 1. Task #21 must hand off one **genuine**, source-receipt-timed, durably

@@ -33,6 +33,12 @@ B_CSV = ROOT / "reports/research/full_history_feature_mechanisms_v1/sidecars/B.c
 EXPECTED_A = "1cae3286d4f0891754e79f66aebe21f1225ec272b7df02065e2a8a652b6ceba3"
 EXPECTED_B = "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"
 EXPECTED_B_PRED = "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+LINEAGE_FILE = ROOT / "reports/research/researcher5_hrrr_signed_geometry_v1/lineage/A_B_SELECTED_CYCLES.csv.gz"
+LINEAGE_MANIFEST = ROOT / "reports/research/researcher5_hrrr_signed_geometry_v1/lineage/MANIFEST.json"
+PINNED_LINEAGE_FILE_SHA = "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420"
+PINNED_LINEAGE_MANIFEST_SHA = "5e80fcf58ccbc6c3a749ae05451c73dd4f6625684f092561c29f4b8c30d774bf"
+PINNED_V5_FEATURE_SCHEMA_SHA = "ea9bee894cb4e7a64933b82833e95918fc51e38b8d6fcc73128577896cd42c44"
+EXPECTED_FIRST3 = ["hrrr_minus_operator_base_f", "gfs_minus_operator_base_f", "gefs_mean_minus_operator_base_f"]
 A_FEATURES = ["hrrr_path_peak_lead_minutes", "hrrr_path_end_minus_peak_f",
               "hrrr_path_next3h_change_f", "hrrr_path_next3h_range_f"]
 GRID = np.arange(40., 111.)
@@ -72,6 +78,12 @@ def prepare_sources():
     # Never infer model displacement from the B residual sidecar instead.
     if int(cfg["model"]["parent_feature_count"]) != 25:
         raise RuntimeError("frozen C1 model feature vector/offset order changed")
+    v5_schema_path = ROOT / "configs/intraday_probability_model_v5_operator_residual.json"
+    if sha(v5_schema_path) != PINNED_V5_FEATURE_SCHEMA_SHA:
+        raise RuntimeError("original V5 named weather input feature schema modified")
+    v5_names = json.loads(v5_schema_path.read_text(encoding="utf-8"))["location_residual_model"]["features"]
+    if len(v5_names) != 21 or v5_names[:3] != EXPECTED_FIRST3:
+        raise RuntimeError("original HRRR/GFS/GEFS first-three ordered B feature semantics changed")
     # The ORIGINAL A and B manifests contain a historical absolute path into
     # the unhanded dirty source tree. Never follow it. Materialize a derived
     # local only B manifest with identical source, keys and bytes but a clean
@@ -116,6 +128,68 @@ def collect_a(needed: set[tuple], expected_fields: list[str]) -> dict[tuple, lis
     if len(rows) != len(needed):
         raise RuntimeError(f"A path sidecar missing {len(needed) - len(rows)} original B keys")
     return rows
+
+
+def read_verified_A_B_lineage(needed: set[tuple], source_a: dict[tuple, list[float]], by_station: dict):
+    """Fail closed before candidate fitting unless every A/B HRRR cycle agrees.
+
+    Independent prescore proof reselects the HRRR cycle from SHA-pinned local
+    forecast caches and matches original corrected-panel B cycle *plus* the
+    signed A numeric path and B's actual forecast offsets. Receipts remain
+    historical-assumed, never live certified.
+    """
+    if sha(LINEAGE_FILE) != PINNED_LINEAGE_FILE_SHA or sha(LINEAGE_MANIFEST) != PINNED_LINEAGE_MANIFEST_SHA:
+        raise RuntimeError("prescore signed HRRR A/B cycle proof missing or changed")
+    meta = json.loads(LINEAGE_MANIFEST.read_text(encoding="utf-8"))
+    if (meta.get("status") != "HISTORIC_ASSUMED_CYCLE_AND_SIGNED_PATH_SOURCE_MATCH_NOT_REAL_RECEIPT_CERTIFICATION"
+        or meta.get("cycle_file_sha256") != PINNED_LINEAGE_FILE_SHA
+        or meta.get("all_keys_A_and_B_same_HRRR_selected_cycle") is not True
+        or meta.get("all_signed_A_values_match_reconstruction") is not True
+        or meta.get("all_B_HRRR_remaining_max_match_canonical_A_issued_forecast_cycle") is not True
+        or meta.get("labels_or_outcomes_read") is not False
+        or meta.get("model_fitting_or_scoring_performed") is not False):
+        raise RuntimeError("source-cycle lineage certificate contract invalid")
+    lineage = {}
+    with gzip.open(LINEAGE_FILE, "rt", encoding="utf-8", newline="") as stream:
+        for x in csv.DictReader(stream):
+            key = (x["station"], x["event_local_date"], x["decision_time_utc"])
+            if key not in needed:
+                continue
+            if key in lineage:
+                raise RuntimeError("duplicate prescore A/B selected-cycle key")
+            if x["hrrr_selected_cycle_utc"] != x["a_forecast_selected_cycle_utc"]:
+                raise RuntimeError("signed A path selected a different HRRR cycle than frozen B")
+            if key not in source_a:
+                raise RuntimeError("source A path unavailable for verified cycle key")
+            for original, name in zip(source_a[key], ("a_path_peak_lead_minutes", "a_path_end_minus_peak_f",
+                                                         "a_path_next3h_change_f", "a_path_next3h_range_f")):
+                text = x[name]
+                if (math.isfinite(original) != bool(text)) or (text and abs(float(text)-original) > 1e-6):
+                    raise RuntimeError("signed A numeric forecast changed after cycle proof")
+            lineage[key] = x
+    if set(lineage) != needed:
+        raise RuntimeError(f"A/B cycle proof lacks {len(needed-set(lineage))} required B cal/test decisions")
+    for st, rows in by_station.items():
+        for r in rows:
+            key = (st, r["date"], r["time"])
+            if key not in needed:
+                continue
+            proof = lineage[key]
+            base = float(r["base"])
+            if not proof["operator_base_f"] or abs(base-float(proof["operator_base_f"])) > 1e-7:
+                raise RuntimeError("B location operator base not identical to original Stage1 source")
+            for i, field in enumerate(("hrrr_remaining_max_f", "gfs_remaining_max_f", "gefs_mean_max_f")):
+                text = proof[field]
+                got = float(r["features"][i])
+                if text:
+                    if not math.isfinite(got) or abs(got-(float(text)-base)) > 1e-7:
+                        raise RuntimeError(f"frozen B first-three ordered NWP displacement source mismatch {field}")
+                elif math.isfinite(got):
+                    raise RuntimeError(f"frozen B unexpectedly supplies unavailable NWP displacement {field}")
+    return {"status": "PASS_SOURCE_CYCLE_CONSISTENCY_ASSUMED_NOT_RECEIPT_CERTIFIED",
+            "verified_station_date_decision_keys": len(lineage),
+            "signed_A_and_B_model_offset_lineage_sha256": sha(LINEAGE_FILE),
+            "lineage_manifest_sha256": sha(LINEAGE_MANIFEST)}
 
 
 def feature_row(vals: list[float], local_hour: float, b_model_offsets: list[float]) -> np.ndarray:
@@ -238,9 +312,11 @@ def run(preflight: bool = False):
             for r in base.rows_for_dates(rows[st], fold[kind]):
                 needed.add((st, r["date"], r["time"]))
     side_a = collect_a(needed, a_meta["output"]["fields"])
+    source_lineage = read_verified_A_B_lineage(needed, side_a, rows)
     receipt = {"A_csv_sha256": sha(A_CSV), "B_csv_sha256": sha(B_CSV),
                "frozen_B_predictions_sha256": sha(previous.B_PREDICTIONS),
                "source_A_join_keys": len(side_a), "source_B_local_only": True,
+               "source_cycle_lineage": source_lineage,
                "no_foreign_worktree_read": True,
                "stage1_manifest_sha256": cfg["stage1"]["panel_manifest_sha256"],
                "label_source": "ACIS_proxy_daily_high_not_Kalshi_exact",

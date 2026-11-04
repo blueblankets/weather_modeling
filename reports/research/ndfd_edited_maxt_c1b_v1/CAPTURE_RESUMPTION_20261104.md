@@ -1,0 +1,119 @@
+# NDFD source capture resumption — 2026-11-04
+
+**Scope:** prospective, source-only collection for the existing NDFD edited
+MaxT C1+B investigation. This checkpoint does not evaluate forecasts against
+settlement labels or Kalshi prices.
+
+## Result
+
+The original 75-event-date capture session resumed in place on November 4. Its
+session identity and planned end remain unchanged: it started at
+`2026-10-29T03:32:02.112Z`, covers eight stations and 75 event-local dates
+through January 11, 2027, and has planned end `2027-01-12T08:00:00Z`.
+
+The last pre-outage poll completed at `2026-10-31T05:52:33.727Z`. The first
+post-outage listing response completed at `2026-11-04T00:58:45.122Z`, a gap of
+91 hours, 6 minutes, and 11.4 seconds. The collector does not backfill previous
+UTC dates. It recorded those misses instead of assigning the later receipt
+times to the missed issues.
+
+After the old collector and consumer PIDs were confirmed absent, the same
+capture and consumer commands resumed through the project's lock handling.
+The replacement collector PID 40968 and consumer PID 11224 were confirmed live
+at `01:19Z`, with process start times matching their lock records. Poll 309 at
+`01:28:58.195Z` and the consumer cursor update at `01:28:59.792Z` show both
+continued advancing. No lock was cleared while either process was live.
+
+## Missed keys and captured objects
+
+The ledger finalized six UTC dates. Missed-as-of counts are 5 for October 29,
+2 for October 30, 36 for October 31, and 48 each for November 1, 2, and 3: 187
+in total. The November 1–3 objects were not backfilled. These remain explicit
+capture gaps.
+
+Three new November 4 issues were locally received and parsed:
+
+| Issue | Local GET receipt (UTC) | Parser completion (UTC) | Bytes | Raw SHA-256 |
+|---|---|---|---:|---|
+| `YGUZ98_KWBN_202611040016` | 00:58:45.583 | 00:58:49.416 | 3,130,884 | `b29b63f7e96abb46947af5d7d640b0d73e937f8c2504acc6c5129e765cb98b73` |
+| `YGUZ98_KWBN_202611040046` | 00:58:49.821 | 00:58:50.104 | 3,130,884 | `9da216306ca391b3062d9b9e9d9c944c41b70e608362dfe8d314755e15c3b89f` |
+| `YGUZ98_KWBN_202611040116` | 01:23:56.316 | 01:23:57.031 | 3,131,326 | `d2e7f345200decb0a3eca5d823e2cc9c44a223792c3dc2db0b657ba5eddbc014` |
+
+The source audit through poll 309 passes in hash-only mode: 310 ledger entries,
+104 verified objects, 327,816,774 bytes, and tail
+`ac8705ba101cebdd3f0d2a107e8070c4b5ef9e57aadcc764ef57c2634ea43044`. The
+current capture manifest reports six finalized dates and 187 missed-as-of
+keys. A prior full parser reparse passed for the 101-object prefix through
+sequence 295; the two objects at sequences 298 and 299 were separately
+reparsed and matched. The new sequence-308 object also passes an exact-object
+reparse, bound by
+`ndfd_object_reparse_20261104T0124Z.json` (SHA-256
+`08e542d81aad018f60869daa9e64a5e99faeabaa661d8e886d899c8e3ad995f7`).
+
+The receipt-timed alignment verifies all 104 raw object hashes and contains
+2,520 station-band rows across eight stations. Forty-nine of 2,088 comparable
+values changed over 14 of 103 adjacent issue transitions; this is source
+revision evidence only. The November 4 issue pairs 00:16→00:46 and 00:46→01:16
+each have 24 matching station/band/interval identities and zero value changes.
+No aligned row is ambiguous, spans multiple fixed-LST dates, ends at an LST
+midnight boundary, or lacks a local GET receipt.
+
+## Consumer readiness
+
+The separate `ndfd_candidate_interval_max_v1` consumer has accepted four live
+post-bootstrap batches (96 feature rows total). The three resumed-session
+batches are:
+
+| Source issue | Candidate `feature_ready_utc` | Batch SHA-256 |
+|---|---|---|
+| `YGUZ98_KWBN_202611040016` | `2026-11-04T00:59:29.135Z` | `5857e039b0d99f238980fb5310a88289326390901bd75d5eaa09b8eccf849320` |
+| `YGUZ98_KWBN_202611040046` | `2026-11-04T00:59:29.159Z` | `0bae682057f674692a1b376e2adef072db3e1dcda7b5f361329547c86f6b6859` |
+| `YGUZ98_KWBN_202611040116` | `2026-11-04T01:23:59.694Z` | `32ba6939305b11980f189c09c486cfca4a8256dd34565ce3287f1d9618c81051` |
+
+These timestamps apply only to the candidate adapter. The frozen C1+B
+consumer-readiness sidecar still records zero ready rows and 2,520 unmeasured
+rows. The live checkpoint
+`candidate_feature_consumer_live_checkpoint_asof_20261104T0130Z.json` binds the
+four batches to source poll 309 and the consumer cursor at sequence 309; its
+SHA-256 is `9ca416e543041589be55f32aa4c8e4360ff7a47b7cba62003258cfd6a954b08a`.
+
+## Decision and remaining gates
+
+The collection remains source-only. No labels, Kalshi prices, payouts,
+outcomes, or forecast/trading scores were read or produced. The exact
+event-level settlement source, measurement operator, outcome version, and
+revision path remain unbound. Current general Kalshi material is not a
+substitute for that event binding: the [Weather Markets help article](https://help.kalshi.com/en/articles/13823837-weather-markets)
+describes the final NWS Daily Climate Report for daily highs, while the
+[August 2026 TWC partnership announcement](https://news.kalshi.com/p/kalshi-weather-company-partnership)
+describes TWC verification feeds without specifying the affected event rules
+or effective dates. Keep the score gate closed until the exact event rule and
+its named source's final, versioned record are bound, then preregister the
+feature comparison before opening outcomes.
+
+The next task action is to preserve the running capture and continue the
+75-date collection while keeping every gap and receipt time explicit. Any later
+NDFD or NDFD-by-neighbor-METAR model test is a separate, preregistered
+experiment; the existing METAR arms remain frozen. Researcher 2 and Researcher
+3 independently recommended the interaction as a distinct hypothesis only
+after same-decision receipt overlap is demonstrated. That overlap and the
+settlement gate are not established here.
+
+## Bound artifacts
+
+- `capture_audit_asof_20261104T012930Z.json` — SHA-256
+  `931a14f2eaae3a268a86d6720f8cb8231628f97957ecec3ea536788352c0a932`.
+- `interval_alignment_asof_20261104T0129Z.jsonl` — SHA-256
+  `a5713f0c70e763fc0b65de1d514d7d51fa31d2a2d2d366448d82884a4e5303d7`.
+- `parser_acceptance_alignment_asof_20261104T0129Z.jsonl` — SHA-256
+  `61fa365315eedf9fdd8941de35c3104a921092f6f3635f834f4fe135d59ff5cf`.
+- `consumer_readiness_sidecar_asof_20261104T0129Z.jsonl` — SHA-256
+  `faea0d9aba318e00574f2bb8864cd30da586e1a64cf8040c290e844479b69966`.
+- `grib_cycle_clock_audit_asof_20261104T012930Z.json` — SHA-256
+  `56cf1bae20536e233af9119c3f8de35385ef688d68ca01a45de4a7ebbf95743a`.
+- `receipt_interval_timing_asof_20261104T012930Z.json` — SHA-256
+  `de7716709566e0948efea538bc19b01ceb869fde39fcb15ee55ba4ea5346f5cd`.
+
+All artifacts are under `data/derived/ndfd_edited_maxt_c1b_v1/` and are bound
+to the source ledger prefix ending at sequence 309. This checkpoint changes no
+project-wide decision and does not relax a scoring gate.

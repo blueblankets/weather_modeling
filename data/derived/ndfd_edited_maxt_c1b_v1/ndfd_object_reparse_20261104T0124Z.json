@@ -1,0 +1,19 @@
+{
+  "audit_completed_utc": "2026-11-04T01:26:54.828Z",
+  "forecast_or_trading_scores_created": false,
+  "labels_or_market_data_read": false,
+  "parsed_payload_sha256": "d8dc361d0657a2bf7d47a0d7163eccd63857746c66dfee21c54b0f9f5651fde0",
+  "parser_version": "ndfd_maxt_rasterio_v1",
+  "raw_bytes": 3131326,
+  "raw_path": "data/raw/ndfd_edited_maxt_c1b_v1/objects/wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040116.grb2",
+  "raw_sha256": "d2e7f345200decb0a3eca5d823e2cc9c44a223792c3dc2db0b657ba5eddbc014",
+  "record_type": "ndfd_single_object_parser_reparse",
+  "reparsed_payload_sha256": "d8dc361d0657a2bf7d47a0d7163eccd63857746c66dfee21c54b0f9f5651fde0",
+  "schema_version": 1,
+  "source_ledger_entry_hash": "593d8dec72ee84c71b24f99bf7dc5b3d4dc331844e0d65c321e260d3fe2464d6",
+  "source_ledger_prefix_entries": 309,
+  "source_ledger_prefix_tail_sha256": "593d8dec72ee84c71b24f99bf7dc5b3d4dc331844e0d65c321e260d3fe2464d6",
+  "source_ledger_sequence": 308,
+  "source_object_key": "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040116",
+  "status": "PASS"
+}

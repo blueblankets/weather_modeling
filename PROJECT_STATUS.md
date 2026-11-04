@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-10-31**
+As of: **2026-11-04**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| NDFD edited MaxT C1+B source capture | codex/ndfd-edited-maxt-c1b-v1 | **ACTIVE; full parser and alignment PASS** — The 05:21Z full reparse verified 100 objects / 315,303,183 bytes on a 288-entry ledger through sequence 287 (tail d48e39c0f0e5de3250fd0fecf6206c4e6ffc1c89cea559b673469366c41d6a6a); poll 288 at 05:22:29Z added no object. The 05:24Z alignment verified 100 raw hashes and 2,424 station-band rows over five dates on the 289-entry ledger (tail b5b9ccd4591231b1565e03f7fb17bda11df42f4765491af9acb66f46613bec56). Bounded GET-receipt availability is 912/2,280 rows on the legacy 05:00–19:00 grid. Frozen C1+B downstream readiness remains 0/2,424. A separate candidate adapter real-object smoke produced 24 rows, feature-ready at 05:26:25.915Z; the committed live consumer PID 8652 bootstrapped at sequence 289, excluded all 100 prior objects, passed resume verification, and is monitoring for future arrivals. Original source collector PID 5548 remains live; preserve its lock. Seven missed-as-of keys and the 225.58-minute capture gap remain; two UTC dates are finalized. The 75-date capture, exact event source/outcome binding, and preregistration remain open. No labels, quotes, outcomes, or scores. See reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_CONTINUITY_20261031.md. |
+| NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | **ACTIVE; same source session resumed 2026-11-04** — The 75-event-date/eight-station session resumed at 00:58:45Z after a 91h06m11s gap from the last pre-outage poll (2026-10-31 05:52:33.727Z); no backfill. Hash-only audit PASS through poll 309: 104 objects / 327,816,774 bytes on 310 ledger entries (tail `ac8705ba101cebdd3f0d2a107e8070c4b5ef9e57aadcc764ef57c2634ea43044`); six dates finalized and 187 missed-as-of keys remain. Current alignment verifies 104 raw hashes across 2,520 rows. The candidate adapter has four accepted batches / 96 rows; frozen C1+B readiness remains 0/2,520. PIDs 40968 and 11224 matched their locks at 01:19Z and continued through poll/cursor 309 at 01:28Z. Exact event settlement/source binding and preregistration remain open. No labels, quotes, outcomes, or scores. See `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_RESUMPTION_20261104.md`. |
 | Model experiment selection | C1 comparator and active causal-source work | **NOT SELECTED** — the audited adaptive discrete head V1 is rejected; keep C1 frozen and choose a materially different candidate after active source evidence is ready. See `NEXT_ACTIONS.md`. |
 
 The 2026-10-30 source-timing review found a candidate as-of clock for the

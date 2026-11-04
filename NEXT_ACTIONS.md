@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-10-30**
+As of: **2026-11-04**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -12,6 +12,10 @@ in research reports and the archive.
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 | 2 | NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | source-only capture of 75 complete event-local dates, verified object/ledger audit, and report of coverage gaps and measured storage; no model score in the collection task |
+
+## Current NDFD capture checkpoint — 2026-11-04
+
+The original source-only session resumed after a 91h06m11s outage; the missed issues remain explicit and were not backfilled. At poll 309 the hash-only audit passes for 104 objects / 327,816,774 bytes, with 187 missed-as-of keys. The receipt-timed alignment contains 2,520 rows. The separate candidate adapter has four live batches / 96 rows, while frozen C1+B consumer readiness is 0/2,520. Continue the 75-date capture and preserve its gaps. Keep scoring closed until exact event settlement/source/version binding and preregistration are complete. Details and artifact hashes: `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_RESUMPTION_20261104.md`.
 
 ## Completed controlled experiment — do not repeat
 
@@ -416,7 +420,7 @@ reason to score yet.
     has SHA-256
     `bcc00bd562b43248df56d5f5f06e38a2f4d046eacbc58eed18610708a0b02a97`.
 
-## NDFD candidate-consumer checkpoint — 2026-10-31
+## Initial NDFD candidate-consumer bootstrap — 2026-10-31 (historical)
 
 Commit `76dfdd46e2347110ed88cf6c22b991604dac2e8b` is pushed. The default
 consumer bootstrapped at source sequence 289 / tail

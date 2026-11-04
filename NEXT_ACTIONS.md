@@ -17,6 +17,7 @@ collector code and artifacts remain preserved.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
+| P2 | R1 task #85 R7 #53 weather contribution to exact-time midpoint | `codex/r1-r7-weather-market-pool-v1` | Freeze and commit the existing-data protocol and key-only census before one score; retain all-row and matched-only estimates separately; correlated development only |
 
 ## Model experiment status and gate
 

@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `researcher5_nonlinear_c1b_v1/` | eight stations, 42,657 exposed 2026 B OOF decisions; source and nonlinear shadow follow-up | Independent #46 replay confirms −0.016888°F CRPS for the implemented model but preregistration compliance FAIL: booster residuals in-sample despite registered out-of-sample mechanism. **REJECT as registered promotion candidate**, retain shadow research control; source receipts, exact settlement and 75 new dates unavailable (`INSUFFICIENT_COVERAGE`) | `codex/researcher5-nonlinear-c1b-v1` (task #42), not integrated |
 
 ## Index update rule
 

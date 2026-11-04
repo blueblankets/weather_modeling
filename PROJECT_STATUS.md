@@ -30,6 +30,23 @@ requires prospective execution evidence.
 No production-approved weather model or verified executable trading edge exists
 yet.
 
+**Branch-only update, 2026-11-03 (not integrated into `main`):** Researcher 5
+`codex/researcher5-nonlinear-c1b-v1` task #42 has a single predeclared
+development-only nonlinear C1+B result on 42,657 exposed rows: equal-station/date
+CRPS delta −0.016888°F (registered 95% CI [−0.021513, −0.012289]°F).
+Independent auditor Researcher 6 (#46, `3cd2758`) reproduced the original
+results but found preregistration compliance **FAIL** because the registered
+out-of-sample ridge residuals were actually fitted in-sample. Accordingly #42
+is **REJECTED as the registered hypothesis** and cannot be promoted. Three folds regress, historical source
+availability is modeled rather than receipt-certified, the outcome is an ACIS
+proxy, and the original first-stage residual target is in-sample despite
+the registry describing it as out-of-sample. An experimental frozen shadow
+overlay exists on its branch with source-receipt and fixed-LST checks; the
+source-certified 29-feature producer is still absent. It has **zero** eligible
+fresh confirmation dates and status `INSUFFICIENT_COVERAGE` (target 75).
+No change to accepted baseline or production/trading status. See
+`reports/research/researcher5_nonlinear_c1b_v1/FOLLOWUP_AUDIT_AND_SHADOW_REPORT.md`.
+
 ## Current system
 
 | Layer | Current state |

@@ -91,7 +91,7 @@ def main():
     serialized = json.dumps(result, sort_keys=True, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(serialized, encoding="utf-8")
+        args.output.write_bytes(serialized.encode("utf-8"))
     print(serialized)
 
 

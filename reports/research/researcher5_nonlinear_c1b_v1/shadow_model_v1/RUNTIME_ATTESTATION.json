@@ -1,0 +1,62 @@
+{
+  "parent_frozen_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "schema_version": 1,
+  "source_files_sha256": {
+    "coverage_evaluator": {
+      "path": "scripts/research/evaluate_researcher5_shadow_v1.py",
+      "sha256": "a4f8f41da5ab339aadeb1e2746784899ea6af2034226775c0211e4e316915646"
+    },
+    "frozen_model_manifest": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/MANIFEST.json",
+      "sha256": "990572a65aacb2bc330ddc41ec7ca8769c8f921a970b71f967083f75a5c40e9d"
+    },
+    "model_freezer": {
+      "path": "scripts/research/freeze_researcher5_shadow_v1.py",
+      "sha256": "8b30c4d4c18a07b3a5f187025540c260942b4754f290c1594810cd1c30bb94a8"
+    },
+    "original_b_scorer": {
+      "path": "scripts/research/score_full_history_c1_b_shadow_v1.py",
+      "sha256": "b4d12b612624a83cd60e5c5291d0ec8446b6cdf37ecb74b1b911effabf062140"
+    },
+    "shadow_scorer": {
+      "path": "scripts/research/score_researcher5_shadow_v1.py",
+      "sha256": "0f7b09e00acc089cc2431a5c9ec67366fd4074f25d8d4a1e9f02ee1df4611cae"
+    }
+  },
+  "source_receipt_and_producer_certification_pending": true,
+  "stations": {
+    "KATL": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KATL.joblib",
+      "sha256": "142c979b7dbf9f619ff49f0886a425a9d69afeb4853001dcc425f616c0de624a"
+    },
+    "KAUS": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KAUS.joblib",
+      "sha256": "52739c918db35506b09c2fc037f6d8b7d00503f21ddb5414e2048ec1cd7dd2ff"
+    },
+    "KBOS": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KBOS.joblib",
+      "sha256": "5bc01084026402da27ebd55f698d1d71872800032c39a5f8c758a18be9620ff6"
+    },
+    "KDEN": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KDEN.joblib",
+      "sha256": "552bcb38da53b331e56d55bf1bc887e867b87b0fbf3f3fc08c658e09b5b951f6"
+    },
+    "KLAX": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KLAX.joblib",
+      "sha256": "c71fd674e06222461d33e3714251ed347fa619ae0640ef5d11a597c2abc7f506"
+    },
+    "KMSY": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KMSY.joblib",
+      "sha256": "1fa9a428c5202b1246bfa445de9841e1a3a4f162ac1c789c14eab7864e924bb9"
+    },
+    "KPHX": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KPHX.joblib",
+      "sha256": "514c95941641e8202fd710229c87415092a152be27e3656ebec56adb8933fc8c"
+    },
+    "KSEA": {
+      "path": "reports/research/researcher5_nonlinear_c1b_v1/shadow_model_v1/booster_KSEA.joblib",
+      "sha256": "82033508270d18401074e89cf03bd9e7c1ba24809d9d534c03acec5e97225aa8"
+    }
+  },
+  "status": "EXPERIMENTAL_SHADOW_RUNTIME_PINNED_NO_PROMOTION"
+}

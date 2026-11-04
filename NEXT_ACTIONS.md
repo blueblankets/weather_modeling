@@ -40,6 +40,20 @@ then, local mock results are plumbing tests, never promotion evidence.
 
 ## Dependency-ordered queue
 
+**Researcher 5 task #42 confirmation dependency (branch-only, November 2026):**
+after task #21 supplies an independently accepted receipt-stamped raw-to-29-feature
+event and task #11 binds settlement-correct new outcomes, retain the original
+nonlinear overlay as a shadow-only **research control** alongside frozen C1+B.
+The original #42 registered OOF-residual hypothesis is **REJECTED for advancement**
+because its implemented in-sample training target failed independent registration
+compliance (task #46). Any compliant cross-fitted candidate needs a **new precommitted
+experiment and genuinely untouched 75-date all-station confirmation**, using the
+same or stricter frozen gates. The tested deployment adapter is currently
+`SOURCE_HASH_READY_INTERFACE_ONLY_NO_CONFIRMATION`; the evaluator reports 0/75
+eligible dates. Require independent audit of time availability, outcome
+operator, training cutoffs, regressing folds, and versioned model/source hashes
+before promotion. Do not tune the 28 already exposed development folds.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

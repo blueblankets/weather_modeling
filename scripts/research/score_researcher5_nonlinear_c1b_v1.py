@@ -81,7 +81,12 @@ def verified_reference(relative_path: str, expected_sha: str, expected_bytes: in
 def strict_source_paths(cfg: dict) -> dict:
     """Keep the committed config untouched; redirect only inputs to hash-identical originals."""
     for artifact in cfg["parent"]["artifacts"].values():
-        artifact["path"] = str(verified_reference(artifact["path"], artifact["sha256"], int(artifact["bytes"])))
+        if artifact["path"].endswith(".json"):
+            artifact["path"] = str(verified_reference(artifact["path"], artifact["sha256"], int(artifact["bytes"])))
+        else:
+            original = ROOT / artifact["path"]
+            if not original.is_file() or original.stat().st_size != int(artifact["bytes"]) or sha(original) != artifact["sha256"]:
+                raise RuntimeError("unchanged binary frozen artifact was unavailable")
     b = cfg["families"]["B"]
     b["manifest_path"] = str(verified_reference(
         b["manifest_path"], "22a2a90c45738f6bfbe978b853e1c0a9231c5fff0eb63c704c6bff045f91ad62", 3340
@@ -250,6 +255,8 @@ def summarize(scored, folds):
 
 
 def run(preflight_only: bool):
+    if not preflight_only and (OUTPUT / "manifest.json").is_file():
+        raise RuntimeError("single frozen #42 development score is immutable; use --preflight-only and the independent saved-row audit")
     guard_registry()
     original = read_original()
     cfg = strict_source_paths(family.load_config(family.CFG))
@@ -262,10 +269,20 @@ def run(preflight_only: bool):
     s0, s1, step = map(float, cfg["model"]["scale_grid_degf"])
     scales = np.arange(s0, s1 + step / 2, step)
     models, parity = verify_baseline(folds, original, base, rows, side, features, v5, alphas, scales)
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    (OUTPUT / "PARENT_REPRODUCTION.json").write_text(json.dumps(parity, indent=2, sort_keys=True) + "\n")
+    existing = OUTPUT / "PARENT_REPRODUCTION.json"
+    if existing.is_file() and json.loads(existing.read_text()) != parity:
+        raise RuntimeError("clean-source B parity differs from original immutable parent reproduction")
+    if not preflight_only:
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        if not existing.exists():
+            existing.write_text(json.dumps(parity, indent=2, sort_keys=True) + "\n")
     print("FROZEN PARENT REPRODUCED ON ALL 28 FOLDS", flush=True)
     if preflight_only:
+        proof = ROOT / "reports/research/researcher5_nonlinear_c1b_v1/CLEAN_GIT_PARENT_REPLAY.json"
+        proof.write_bytes((json.dumps({"status": "EXACT_CLEAN_SOURCE_PARENT_REPLAY_PASS",
+                                     "original_parent_reproduction": parity,
+                                     "independent_clean_git_recovery_used": True,
+                                     "dirty_other_worktrees_accessed": False}, indent=2, sort_keys=True) + "\n").encode("utf-8"))
         return parity
 
     scored = []

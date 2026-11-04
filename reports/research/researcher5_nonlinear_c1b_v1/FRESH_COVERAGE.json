@@ -1,0 +1,14 @@
+{
+  "all_station_eligible_dates": 0,
+  "batch_manifest_count": 0,
+  "earliest_eligible_event_date": "2026-11-05",
+  "frozen_model_sha256": "990572a65aacb2bc330ddc41ec7ca8769c8f921a970b71f967083f75a5c40e9d",
+  "historical_2026_development_rows_counted_as_confirmation": 0,
+  "maximum_elapsed_calendar_dates": 90,
+  "production_or_market_edge_certified": false,
+  "reason": "NO_SETTLED_ELIGIBLE_FORECASTS",
+  "source_certified_rows": 0,
+  "status": "INSUFFICIENT_COVERAGE",
+  "target_dates": 75,
+  "uncertified_interface_rows": 0
+}

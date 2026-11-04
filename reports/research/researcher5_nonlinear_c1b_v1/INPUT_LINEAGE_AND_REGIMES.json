@@ -1,0 +1,855 @@
+{
+  "reused_original_exposed_scores_only": true,
+  "score_regimes": {
+    "diagnostics_are_postscore_hypotheses_not_new_candidate_selection": true,
+    "exploratory_regimes": {
+      "by_gfs_innovation_band": {
+        "(-2,0]F": {
+          "decisions": 23633,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.018791417844441913,
+            -0.009214553203702337
+          ],
+          "station_date_equal_delta_crps_f": -0.01409949270318676,
+          "station_dates": 810,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "(0,2]F": {
+          "decisions": 13298,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.02427091002094157,
+            -0.014648536510481163
+          ],
+          "station_date_equal_delta_crps_f": -0.0194688597034073,
+          "station_dates": 807,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "<=-2F": {
+          "decisions": 3419,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.014259065938327237,
+            -0.0045397269839210505
+          ],
+          "station_date_equal_delta_crps_f": -0.009270774249090879,
+          "station_dates": 737,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        ">2F": {
+          "decisions": 1438,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.026477251551217204,
+            -0.01135102667334614
+          ],
+          "station_date_equal_delta_crps_f": -0.019227920003244,
+          "station_dates": 552,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "missing": {
+          "decisions": 869,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.03285592047570349,
+            -0.0055555419818828465
+          ],
+          "station_date_equal_delta_crps_f": -0.018654776906894592,
+          "station_dates": 224,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        }
+      },
+      "by_hrrr_innovation_band": {
+        "(-2,0]F": {
+          "decisions": 5653,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.020587056459878406,
+            -0.010148479903970819
+          ],
+          "station_date_equal_delta_crps_f": -0.015281148954395083,
+          "station_dates": 804,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "(0,2]F": {
+          "decisions": 3230,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.024418779678607665,
+            -0.013109989525943425
+          ],
+          "station_date_equal_delta_crps_f": -0.018387034290815597,
+          "station_dates": 763,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "<=-2F": {
+          "decisions": 423,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.02061596555726291,
+            0.0028696486161809242
+          ],
+          "station_date_equal_delta_crps_f": -0.007945333975670134,
+          "station_dates": 318,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        ">2F": {
+          "decisions": 228,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.034110133943365255,
+            -0.0013760893847820127
+          ],
+          "station_date_equal_delta_crps_f": -0.016914180897724167,
+          "station_dates": 172,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "missing": {
+          "decisions": 33123,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.02121233525369109,
+            -0.01292729082826588
+          ],
+          "station_date_equal_delta_crps_f": -0.017057019283273595,
+          "station_dates": 814,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        }
+      },
+      "by_time_band": {
+        "05-09": {
+          "decisions": 14978,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.026480571196623205,
+            -0.013014200657691313
+          ],
+          "station_date_equal_delta_crps_f": -0.01965009669338824,
+          "station_dates": 790,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "10-13": {
+          "decisions": 11964,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.03153434211527218,
+            -0.018161081117307007
+          ],
+          "station_date_equal_delta_crps_f": -0.024660626876551475,
+          "station_dates": 785,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        },
+        "14-19": {
+          "decisions": 15715,
+          "exploratory_station_date_bootstrap_95pct_ci": [
+            -0.013737653821885722,
+            -0.00611306446461507
+          ],
+          "station_date_equal_delta_crps_f": -0.00994778528793009,
+          "station_dates": 777,
+          "stations": [
+            "KATL",
+            "KAUS",
+            "KBOS",
+            "KDEN",
+            "KLAX",
+            "KMSY",
+            "KPHX",
+            "KSEA"
+          ]
+        }
+      }
+    },
+    "population": {
+      "decisions": 42657,
+      "exploratory_station_date_bootstrap_95pct_ci": [
+        -0.02110270142452524,
+        -0.0127163504546147
+      ],
+      "station_date_equal_delta_crps_f": -0.016887884564802398,
+      "station_dates": 814,
+      "stations": [
+        "KATL",
+        "KAUS",
+        "KBOS",
+        "KDEN",
+        "KLAX",
+        "KMSY",
+        "KPHX",
+        "KSEA"
+      ]
+    },
+    "regressing_folds": [
+      {
+        "days_with_regression": 16,
+        "decisions": 1505,
+        "exploratory_station_date_bootstrap_95pct_ci": [
+          -0.032133437567969596,
+          0.043375191987321586
+        ],
+        "five_worst_dates": [
+          {
+            "count": 57,
+            "crps_delta_f": 0.17313630290880552,
+            "event_date": "2026-03-11",
+            "mean_location_shift_f": -0.28331257798631737
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.1220789913437157,
+            "event_date": "2026-03-25",
+            "mean_location_shift_f": -0.17751803189758283
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.1180470366633,
+            "event_date": "2026-05-02",
+            "mean_location_shift_f": -0.2159667384798683
+          },
+          {
+            "count": 52,
+            "crps_delta_f": 0.11501712186261057,
+            "event_date": "2026-03-23",
+            "mean_location_shift_f": -0.18700046529352113
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.11110977263948846,
+            "event_date": "2026-03-29",
+            "mean_location_shift_f": -0.38435280287395795
+          }
+        ],
+        "fold_id": 1,
+        "mean_location_shift_f": -0.1437721145019469,
+        "station": "KAUS",
+        "station_date_equal_delta_crps_f": 0.00746902695740201,
+        "station_dates": 30,
+        "stations": [
+          "KAUS"
+        ],
+        "time_bands": {
+          "05-09": {
+            "decisions": 526,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.042080287335789855,
+              0.07280075797389994
+            ],
+            "station_date_equal_delta_crps_f": 0.017158046780025103,
+            "station_dates": 30,
+            "stations": [
+              "KAUS"
+            ]
+          },
+          "10-13": {
+            "decisions": 400,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.05255320286714623,
+              0.04914906203418234
+            ],
+            "station_date_equal_delta_crps_f": 0.0003117584819726099,
+            "station_dates": 27,
+            "stations": [
+              "KAUS"
+            ]
+          },
+          "14-19": {
+            "decisions": 579,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.0028681368086074213,
+              0.02724666764545918
+            ],
+            "station_date_equal_delta_crps_f": 0.011681170364684686,
+            "station_dates": 28,
+            "stations": [
+              "KAUS"
+            ]
+          }
+        }
+      },
+      {
+        "days_with_regression": 20,
+        "decisions": 1586,
+        "exploratory_station_date_bootstrap_95pct_ci": [
+          -0.013998996642076267,
+          0.05620975068809234
+        ],
+        "five_worst_dates": [
+          {
+            "count": 53,
+            "crps_delta_f": 0.26999652110776445,
+            "event_date": "2026-05-19",
+            "mean_location_shift_f": -0.4871908048192307
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.15944673861700612,
+            "event_date": "2026-06-08",
+            "mean_location_shift_f": -0.18255669145662348
+          },
+          {
+            "count": 53,
+            "crps_delta_f": 0.15897846410933925,
+            "event_date": "2026-06-04",
+            "mean_location_shift_f": 0.1794292677832895
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.137867615635175,
+            "event_date": "2026-06-03",
+            "mean_location_shift_f": 0.13856484369759614
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.13246302913827646,
+            "event_date": "2026-06-07",
+            "mean_location_shift_f": 0.13919157226365142
+          }
+        ],
+        "fold_id": 4,
+        "mean_location_shift_f": -0.02976245992221163,
+        "station": "KDEN",
+        "station_date_equal_delta_crps_f": 0.022016660276019426,
+        "station_dates": 30,
+        "stations": [
+          "KDEN"
+        ],
+        "time_bands": {
+          "05-09": {
+            "decisions": 580,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              0.02140708360718853,
+              0.1006304168723808
+            ],
+            "station_date_equal_delta_crps_f": 0.05726371388838212,
+            "station_dates": 29,
+            "stations": [
+              "KDEN"
+            ]
+          },
+          "10-13": {
+            "decisions": 434,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.030399367465287135,
+              0.09357291369625817
+            ],
+            "station_date_equal_delta_crps_f": 0.03550165272508133,
+            "station_dates": 30,
+            "stations": [
+              "KDEN"
+            ]
+          },
+          "14-19": {
+            "decisions": 572,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.0391341096202933,
+              0.0036852913624318352
+            ],
+            "station_date_equal_delta_crps_f": -0.017722004831083406,
+            "station_dates": 28,
+            "stations": [
+              "KDEN"
+            ]
+          }
+        }
+      },
+      {
+        "days_with_regression": 18,
+        "decisions": 1604,
+        "exploratory_station_date_bootstrap_95pct_ci": [
+          -0.003286081205930222,
+          0.008734742986920993
+        ],
+        "five_worst_dates": [
+          {
+            "count": 57,
+            "crps_delta_f": 0.06487349981072929,
+            "event_date": "2026-03-10",
+            "mean_location_shift_f": -0.08215434724429889
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.020927736707973467,
+            "event_date": "2026-03-09",
+            "mean_location_shift_f": -0.025143738072187175
+          },
+          {
+            "count": 54,
+            "crps_delta_f": 0.019604099529732962,
+            "event_date": "2026-02-17",
+            "mean_location_shift_f": -0.02109150705163919
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.01689426191856642,
+            "event_date": "2026-02-25",
+            "mean_location_shift_f": -0.03684747625094936
+          },
+          {
+            "count": 57,
+            "crps_delta_f": 0.011348229530055369,
+            "event_date": "2026-03-01",
+            "mean_location_shift_f": -0.022017160999617147
+          }
+        ],
+        "fold_id": 1,
+        "mean_location_shift_f": -0.02294371991404563,
+        "station": "KSEA",
+        "station_date_equal_delta_crps_f": 0.0027063327615556073,
+        "station_dates": 30,
+        "stations": [
+          "KSEA"
+        ],
+        "time_bands": {
+          "05-09": {
+            "decisions": 546,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.002539628713093044,
+              0.018715531390820106
+            ],
+            "station_date_equal_delta_crps_f": 0.007413396640296031,
+            "station_dates": 30,
+            "stations": [
+              "KSEA"
+            ]
+          },
+          "10-13": {
+            "decisions": 453,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.005264265078231896,
+              0.011709049013175599
+            ],
+            "station_date_equal_delta_crps_f": 0.0031778333121399117,
+            "station_dates": 29,
+            "stations": [
+              "KSEA"
+            ]
+          },
+          "14-19": {
+            "decisions": 605,
+            "exploratory_station_date_bootstrap_95pct_ci": [
+              -0.006968998014803956,
+              0.0015345433976629412
+            ],
+            "station_date_equal_delta_crps_f": -0.002391101296135058,
+            "station_dates": 29,
+            "stations": [
+              "KSEA"
+            ]
+          }
+        }
+      }
+    ],
+    "selected_threshold_brier_and_probability": {
+      "65": {
+        "brier_b": 0.01975380801047862,
+        "brier_candidate": 0.01915661128032476,
+        "calibration_b": 0.7452372811330651,
+        "calibration_candidate": 0.7458822280276156,
+        "observed": 0.7515062006235788
+      },
+      "75": {
+        "brier_b": 0.021550445819537134,
+        "brier_candidate": 0.02115149019081788,
+        "calibration_b": 0.4670095001778681,
+        "calibration_candidate": 0.46681532601716014,
+        "observed": 0.4761234967297278
+      },
+      "85": {
+        "brier_b": 0.020526052044345527,
+        "brier_candidate": 0.02037711902981727,
+        "calibration_b": 0.2312236533542747,
+        "calibration_candidate": 0.23075234806064654,
+        "observed": 0.22910659446280798
+      },
+      "95": {
+        "brier_b": 0.002676147940491288,
+        "brier_candidate": 0.0024228978669811672,
+        "calibration_b": 0.059371167302536554,
+        "calibration_candidate": 0.059257494277140915,
+        "observed": 0.05886489907869752
+      }
+    }
+  },
+  "source_and_fit_timing": {
+    "first_calibration_day_label_availability": {
+      "assumed_hours_after_day_end": 24,
+      "details": [
+        {
+          "assumed_label_first_available_utc": "2026-01-12T05:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-11",
+          "first_calibration_decision_utc": "2026-01-11T10:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2026-01-10",
+          "station": "KATL"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-02-11T05:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-02-10",
+          "first_calibration_decision_utc": "2026-02-10T10:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-02-09",
+          "station": "KATL"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-15T04:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-14",
+          "first_calibration_decision_utc": "2026-03-14T09:00:00+00:00",
+          "fold_id": 3,
+          "latest_possible_training_label_date": "2026-03-13",
+          "station": "KATL"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-01-27T06:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-26",
+          "first_calibration_decision_utc": "2026-01-26T11:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2026-01-25",
+          "station": "KAUS"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-07T06:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-06",
+          "first_calibration_decision_utc": "2026-03-06T11:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-03-05",
+          "station": "KAUS"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-01-17T05:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-16",
+          "first_calibration_decision_utc": "2026-01-16T10:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2026-01-15",
+          "station": "KBOS"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-02-17T05:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-02-16",
+          "first_calibration_decision_utc": "2026-02-16T10:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-02-15",
+          "station": "KBOS"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-24T04:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-23",
+          "first_calibration_decision_utc": "2026-03-23T09:00:00+00:00",
+          "fold_id": 3,
+          "latest_possible_training_label_date": "2026-03-22",
+          "station": "KBOS"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-04-23T04:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-04-22",
+          "first_calibration_decision_utc": "2026-04-22T09:00:00+00:00",
+          "fold_id": 4,
+          "latest_possible_training_label_date": "2026-04-21",
+          "station": "KBOS"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-01-13T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-12",
+          "first_calibration_decision_utc": "2026-01-12T12:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2026-01-11",
+          "station": "KDEN"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-02-12T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-02-11",
+          "first_calibration_decision_utc": "2026-02-11T12:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-02-10",
+          "station": "KDEN"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-18T06:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-17",
+          "first_calibration_decision_utc": "2026-03-17T11:00:00+00:00",
+          "fold_id": 3,
+          "latest_possible_training_label_date": "2026-03-16",
+          "station": "KDEN"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-04-18T06:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-04-17",
+          "first_calibration_decision_utc": "2026-04-17T11:00:00+00:00",
+          "fold_id": 4,
+          "latest_possible_training_label_date": "2026-04-16",
+          "station": "KDEN"
+        },
+        {
+          "assumed_label_first_available_utc": "2025-12-31T08:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2025-12-30",
+          "first_calibration_decision_utc": "2025-12-30T13:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2025-12-29",
+          "station": "KLAX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-01-30T08:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-29",
+          "first_calibration_decision_utc": "2026-01-29T13:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-01-28",
+          "station": "KLAX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-01T08:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-02-28",
+          "first_calibration_decision_utc": "2026-02-28T13:00:00+00:00",
+          "fold_id": 3,
+          "latest_possible_training_label_date": "2026-02-27",
+          "station": "KLAX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-31T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-30",
+          "first_calibration_decision_utc": "2026-03-30T12:00:00+00:00",
+          "fold_id": 4,
+          "latest_possible_training_label_date": "2026-03-29",
+          "station": "KLAX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-04-30T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-04-29",
+          "first_calibration_decision_utc": "2026-04-29T12:00:00+00:00",
+          "fold_id": 5,
+          "latest_possible_training_label_date": "2026-04-28",
+          "station": "KLAX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-01-17T06:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-16",
+          "first_calibration_decision_utc": "2026-01-16T11:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2026-01-15",
+          "station": "KMSY"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-02-16T06:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-02-15",
+          "first_calibration_decision_utc": "2026-02-15T11:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-02-14",
+          "station": "KMSY"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-20T05:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-19",
+          "first_calibration_decision_utc": "2026-03-19T10:00:00+00:00",
+          "fold_id": 3,
+          "latest_possible_training_label_date": "2026-03-18",
+          "station": "KMSY"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-01-24T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-23",
+          "first_calibration_decision_utc": "2026-01-23T12:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2026-01-22",
+          "station": "KPHX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-06T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-05",
+          "first_calibration_decision_utc": "2026-03-05T12:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-03-04",
+          "station": "KPHX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-04-10T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-04-09",
+          "first_calibration_decision_utc": "2026-04-09T12:00:00+00:00",
+          "fold_id": 3,
+          "latest_possible_training_label_date": "2026-04-08",
+          "station": "KPHX"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-01-14T08:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-01-13",
+          "first_calibration_decision_utc": "2026-01-13T13:00:00+00:00",
+          "fold_id": 1,
+          "latest_possible_training_label_date": "2026-01-12",
+          "station": "KSEA"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-02-13T08:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-02-12",
+          "first_calibration_decision_utc": "2026-02-12T13:00:00+00:00",
+          "fold_id": 2,
+          "latest_possible_training_label_date": "2026-02-11",
+          "station": "KSEA"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-03-18T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-03-17",
+          "first_calibration_decision_utc": "2026-03-17T12:00:00+00:00",
+          "fold_id": 3,
+          "latest_possible_training_label_date": "2026-03-16",
+          "station": "KSEA"
+        },
+        {
+          "assumed_label_first_available_utc": "2026-04-18T07:00:00+00:00",
+          "comment": "Model fit available at test time, but not at first calibration decision under the assumed label-release rule",
+          "first_calibration_date": "2026-04-17",
+          "first_calibration_decision_utc": "2026-04-17T12:00:00+00:00",
+          "fold_id": 4,
+          "latest_possible_training_label_date": "2026-04-16",
+          "station": "KSEA"
+        }
+      ],
+      "folds_checked": 28,
+      "folds_with_previous_training_day_label_unavailable_at_first_calibration_decision": 28,
+      "meaning": "A pre-calibration-time ridge fit would be infeasible. By test time these labels may already be known; not direct test-label leakage. Refit-on-actual-fit-timestamp is required for causal deployment equivalence."
+    },
+    "lineage": {
+      "accepted_lav_c1_features": 4,
+      "b_observation_forecast_residual_features": 4,
+      "historical_asof_filter_enforced_under_assumed_delay": true,
+      "historical_forecast_receipt_certified": false,
+      "historical_lav_publication_certified": false,
+      "historical_observation_received_time_certified": false,
+      "proxy_weather_max_authoritative_for_Kalshi": false,
+      "raw_observation_max_proven_as_hard_settlement_floor": false,
+      "v5_stage1_features": 21
+    },
+    "source_bindings": {
+      "b_source_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+      "existing_original_shadow_ledger_entries": 1,
+      "first_station_month": "2018-07",
+      "frozen_C1B_model_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+      "frozen_b_start_for_existing_prospective_shadow": "2026-09-21",
+      "frozen_b_training_last_event_date": "2026-06-29",
+      "last_station_month": "2026-06",
+      "original_C1B_shadow_scorer_sha256": "b4d12b612624a83cd60e5c5291d0ec8446b6cdf37ecb74b1b911effabf062140",
+      "stage1_canonical_months": 96
+    }
+  },
+  "status": "INDEPENDENT_INPUT_AND_REGIME_AUDIT"
+}

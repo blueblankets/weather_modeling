@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1_c1_fallback_policy_v1",
+  "board_task": 66,
+  "status": "DEVELOPMENT_POSITIVE_FRESH_CONFIRMATION_ONLY",
+  "pre_score_commit": "8df5ace",
+  "code_sha256": "e6c2f077d0b0c26256bafde519dec79cf8fecba48300f8060cc9dbb4e524fbe7",
+  "config_sha256": "6e7f5fac6e7ae25818fa06d5a2e3a3762a4392de2c0a25af07d98f4a4bb55069",
+  "predeclaration_sha256": "4f94aaa5cd22dc53d76ec9c577274a56858a635b890d53f6b73679e14a87f3ad",
+  "summary_sha256": "a915f23e338cf752fbd1cd65dc7350142e413e9a62e249c32fe9ce26cea497ee",
+  "input_sha256": {
+    "candidate_predictions": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "candidate_metrics": "3752b128ae724983593ad7cfac8d81b480bfe54aabea18e27f65ab77606cb093",
+    "candidate_independent_audit": "9635130d22433d77178c9004a761a2037a6a45b627fd58cd178d62947fd55459",
+    "c1_predictions": "3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489",
+    "c1_independent_audit": "217e9dc61fcf70a7a574173b8cd94065baab97e00e315c24340fd7dcdec84f85"
+  },
+  "key_audit": {
+    "candidate_rows": 42657,
+    "c1_rows": 42657,
+    "common_keys": 42657,
+    "common_key_sha256": "4916ba03206e1ecbda0d62236e8219944fd9cc779ec55e55d23e6660005e289e",
+    "candidate_coverage": 1.0,
+    "fallback_rows": 0,
+    "station_dates": 814
+  },
+  "result": {
+    "c1_crps_f": 0.9277512696798255,
+    "candidate_crps_f": 0.8886623427517308,
+    "candidate_minus_c1_crps_f": -0.03908892692809464,
+    "all_key_ci95_f": [-0.04635085909069405, -0.03194381625214252],
+    "all_eight_station_point_estimates_improve": true,
+    "market_prices_quotes_or_payouts_used": false,
+    "data_collection_or_refit": false,
+    "independent_component_audits": "PASS"
+  }
+}

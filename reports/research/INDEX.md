@@ -24,6 +24,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `settlement_aware_discrete_head_v1/` | adaptive integer settlement head on frozen C1 rows | Pooled bracket RPS improved to 0.08292, but KMSY regressed +0.01459 (95% CI +0.00992 to +0.01895) and tail RPS +0.01195; independently reconstructed and rejected | branch `codex/settlement-aware-discrete-head-v1` at `333b7c2` |
 | `settlement_distribution_representation_v2/` | bounded soft-prior successor on the same corrected C1 rows | Pooled RPS improved to 0.07852, but KMSY regressed +0.00690 (95% CI +0.00302 to +0.01086) and tail RPS +0.00475 exceeded the +0.001 limit; independent audit passed, candidate rejected | branch `codex/settlement-distribution-representation-v2` at `775863a` |
 | `c1b_seasonal_residual_modulation_v2/` | eight stations, monthly 2023-01–2024-10, full eligible local grid | Retrospective CRPS improved 0.00583°F, but the frozen effect-size and station gates failed; no promotion or Kalshi-edge claim | branch `f926733`, task #58 |
+| `r1_c1_fallback_policy_v1/` | saved #53 versus full-history C1 on 42,657 identical decisions | CRPS delta -0.03909°F (95% date-block CI -0.04635 to -0.03194); all stations improve by point estimate, 100% key coverage, zero fallback rows. Exposed weather-only development; fresh confirmation only; no Kalshi-edge claim | branch `codex/c1b-seasonal-residual-modulation-v2`, task #66 |
 
 ## Index update rule
 

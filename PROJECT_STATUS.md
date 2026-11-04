@@ -97,12 +97,27 @@ yet.
 These conclusions are valid only for their frozen scopes. These branches are
 not merged into `main` as of this status date.
 
+### New owner-scored existing-data result
+
+- Task #66 compares saved #53 prequential center plus online width against the
+  independently audited full-history C1 predictions. On 42,657 exactly matched
+  decisions (814 station-dates, eight stations), CRPS fell from `0.92775°F` to
+  `0.88866°F` (delta `-0.03909°F`, 95% date-block CI
+  `[-0.04635, -0.03194]`). All eight station point estimates improved and
+  coverage was 100%; therefore the C1 fallback had zero rows. This is a strong
+  **exposed development result, fresh confirmation only**. No Kalshi prices,
+  exact bracket RPS, settlement-exact outcomes, or execution evidence were used.
+  Historical availability is partly assumed and #48 chronology review remains
+  pending. See `reports/research/r1_c1_fallback_policy_v1/REPORT.md` and
+  `RESULT_MANIFEST.json`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
+| #53 versus full-history C1 | task #66, current Researcher 1 branch | **DEVELOPMENT POSITIVE — FRESH CONFIRMATION ONLY**; identical keys, 100% coverage, no fallback rows; no market or settlement claim |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -113,7 +128,7 @@ not merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
-| `codex/c1b-seasonal-residual-modulation-v2` | `f926733` | scored no-advance; do not promote; not integrated |
+| `codex/c1b-seasonal-residual-modulation-v2` | #58 at `79f2dd0`; #66 artifacts in current branch | #58 no-advance; #66 positive exposed weather-CRPS comparison versus full-history C1; fresh confirmation only |
 | `codex/settlement-aware-discrete-head-v1` | `333b7c2` | independently reconstructed; rejected on KMSY and tail safety |
 | `codex/settlement-distribution-representation-v2` | `775863a` | independently audited; rejected on KMSY and tail safety |
 
@@ -135,9 +150,9 @@ not merged into `main` as of this status date.
 
 ## Next dependency
 
-For this assignment, select a materially distinct model hypothesis from existing
-hash-bound artifacts only, after checking overlap with active board work. Do not
-retune exposed seasonal or discrete-head rows. Collection-dependent source
-recovery and collector acceptance remain deferred under the current user
-direction. The ASOS five-minute operator limitation remains a separate
-settlement gate. See `NEXT_ACTIONS.md`.
+Keep the #53 result as a development lead; do not retune its exposed keys or
+call it a market edge. The current user direction prohibits new collection, so
+fresh source-bound confirmation is not available in this assignment. Any next
+existing-data candidate must be distinct from active board work and use a
+predeclared evaluation. The ASOS five-minute operator limitation remains a
+separate settlement gate. See `NEXT_ACTIONS.md`.

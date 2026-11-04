@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | Existing-data model research | current Researcher 1 branch | choose a distinct, preregistered candidate using already available inputs; avoid overlap with active experiments and do not claim fresh confirmation from exposed rows |
+| — | #53 versus C1 policy evaluation | current Researcher 1 branch, task #66 | **DEVELOPMENT POSITIVE — FRESH CONFIRMATION ONLY**; do not retune the exposed rows or claim market edge |
 
 ## Model experiment status and gate
 
@@ -33,6 +33,14 @@ those station/tail failures. Do not rerun either arm or treat the discrete head
 as the active next experiment. C1 remains the comparator. Any new model work
 must use existing data, have a materially distinct predeclared mechanism, and
 avoid active experiments already registered on the board.
+
+Task #66's saved-output comparison passed its development gates: full-history
+C1 CRPS `0.92775°F` versus #53 CRPS `0.88866°F` on the same 42,657 rows, delta
+`-0.03909°F` (95% CI `[-0.04635, -0.03194]`). All stations improved by point
+estimate and #53 covered every C1 key. Keep this as a candidate for fresh
+confirmation only. It is not Kalshi RPS or evidence of executable value; the
+current no-collection direction prevents starting the source-bound #21/#11
+confirmation stream in this assignment.
 
 ## Dependency-ordered queue
 

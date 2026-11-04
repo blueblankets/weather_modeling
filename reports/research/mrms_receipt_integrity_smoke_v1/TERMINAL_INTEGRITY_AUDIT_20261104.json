@@ -1,0 +1,481 @@
+{
+  "audit_status": "partial",
+  "byte_budget": {
+    "accepted_object_bytes": 499018204,
+    "accepted_object_cap_satisfied": true,
+    "actual_get_payload_bytes_including_retries": 505409394,
+    "configured_unique_accepted_object_cap": 500000000,
+    "get_payload_over_cap_value_bytes": 5409394,
+    "note": "The collector guards accepted_object_bytes; transfer_bytes counts repeated and unaccepted GET payloads separately."
+  },
+  "cap_stop_at": "2026-10-31T03:11:41.369Z",
+  "cap_stop_key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-015836.grib2.gz",
+  "cap_stop_record_status": "listed",
+  "capture_complete": false,
+  "capture_status": "cap_reached",
+  "coverage": {
+    "accepted_local_receipt_end": "2026-10-31T03:11:33.978Z",
+    "accepted_local_receipt_start": "2026-10-30T14:17:41.731Z",
+    "accepted_object_count": 451,
+    "accepted_source_time_end": "2026-10-31T00:12:39Z",
+    "accepted_source_time_start": "2026-10-30T09:00:37Z",
+    "object_status_counts": {
+      "accepted": 451,
+      "listed": 53,
+      "retryable_error": 6
+    },
+    "poll_count": 76,
+    "station_nearest_point_total_counts": {
+      "KATL": 451,
+      "KAUS": 451,
+      "KBOS": 451,
+      "KDEN": 451,
+      "KLAX": 451,
+      "KMSY": 451,
+      "KPHX": 451,
+      "KSEA": 451
+    },
+    "station_nearest_point_valid_counts": {
+      "KATL": 0,
+      "KAUS": 289,
+      "KBOS": 18,
+      "KDEN": 0,
+      "KLAX": 0,
+      "KMSY": 0,
+      "KPHX": 60,
+      "KSEA": 298
+    },
+    "unresolved_object_count": 59,
+    "unresolved_objects": [
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-200438.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1169806,
+        "status": "retryable_error"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-203038.grib2.gz",
+        "partial_bytes": 786432,
+        "size_bytes": 1170970,
+        "status": "retryable_error"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-203838.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1177566,
+        "status": "retryable_error"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-211242.grib2.gz",
+        "partial_bytes": 1048576,
+        "size_bytes": 1162616,
+        "status": "retryable_error"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-225439.grib2.gz",
+        "partial_bytes": 1195387,
+        "size_bytes": 1195387,
+        "status": "retryable_error"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-232839.grib2.gz",
+        "partial_bytes": 1048576,
+        "size_bytes": 1172788,
+        "status": "retryable_error"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-001440.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1148785,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-001640.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1144219,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-001842.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1143942,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-002040.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1141943,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-002240.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1135180,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-002438.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1137006,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-002638.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1132095,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-002842.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1124733,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-003039.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1123425,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-003239.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1123423,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-003441.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1117255,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-003642.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1116635,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-003841.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1114973,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-004040.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1112892,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-004239.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1112127,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-004440.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1113319,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-004640.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1109854,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-004839.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1107597,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-005042.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1098930,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-005238.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1098314,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-005441.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1097511,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-005641.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1095006,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-005842.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1089795,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-010039.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1091979,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-010238.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1093591,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-010439.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1086242,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-010641.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1087563,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-010843.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1089131,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-011040.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1083099,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-011239.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1076453,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-011439.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1078248,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-011639.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1077457,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-011840.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1075606,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-012037.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1073954,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-012239.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1072116,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-012439.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1072950,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-012638.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1071288,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-012839.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1069222,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-013036.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1071149,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-013240.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1069639,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-013440.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1066413,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-013643.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1067256,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-013837.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1065351,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-014042.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1066563,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-014238.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1070434,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-014441.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1069569,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-014641.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1059259,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-014840.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1058526,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-015038.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1061235,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-015240.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1057736,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-015440.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1054825,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-015643.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1056054,
+        "status": "listed"
+      },
+      {
+        "key": "CONUS/MergedReflectivityQC_02.00/20261031/MRMS_MergedReflectivityQC_02.00_20261031-015836.grib2.gz",
+        "partial_bytes": 0,
+        "size_bytes": 1050898,
+        "status": "listed"
+      }
+    ]
+  },
+  "deadline_at": "2026-10-31T04:52:30.495Z",
+  "duration_seconds": 80470.939,
+  "ended_at": "2026-10-31T03:13:41.434Z",
+  "error_count": 73,
+  "error_kinds": {
+    "PermissionError": 14,
+    "URLError": 59
+  },
+  "evidence_gaps": [
+    {
+      "code": "listing_response_body_not_retained",
+      "listing_date": "20261029",
+      "page_index": 0,
+      "poll_index": 0,
+      "response_bytes": 273888,
+      "response_sha256": "7F7E9B1C7E239520B1E709050C0222FFC0B28C8CE88B3178831081F5C3405F5C",
+      "status": 200
+    },
+    {
+      "code": "listing_response_body_not_retained",
+      "listing_date": "20261030",
+      "page_index": 1,
+      "poll_index": 0,
+      "response_bytes": 55768,
+      "response_sha256": "49385FC603D5B042ADEE9A6B087D352D41E35FC58ACBBC75ED087BF62EB1F4E7",
+      "status": 200
+    }
+  ],
+  "experiment_id": "mrms_receipt_integrity_smoke_v1",
+  "failures": [],
+  "integrity_checks": {
+    "accepted_file_bytes": 499018204,
+    "accepted_payload_files_verified": 451,
+    "all_local_payloads_verified": 452,
+    "corrupt_quarantine_files_verified": 2,
+    "listing_evidence_pages_missing": 2,
+    "listing_evidence_pages_verified": 150,
+    "listing_pages_seen": 152,
+    "listing_response_bytes_not_retained": 329656,
+    "listing_response_bytes_reported": 32648312,
+    "listing_uncompressed_bytes_verified": 32318656,
+    "manifest_accepted_bytes": 499018204,
+    "manifest_listing_payload_bytes": 32318656,
+    "object_file_inventory_count": 452,
+    "partial_files": [
+      {
+        "bytes": 786432,
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-203038.grib2.gz",
+        "status": "retryable_error"
+      },
+      {
+        "bytes": 1048576,
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-211242.grib2.gz",
+        "status": "retryable_error"
+      },
+      {
+        "bytes": 1048576,
+        "key": "CONUS/MergedReflectivityQC_02.00/20261030/MRMS_MergedReflectivityQC_02.00_20261030-232839.grib2.gz",
+        "status": "retryable_error"
+      }
+    ]
+  },
+  "integrity_status": "pass",
+  "manifest_path": "data/raw/mrms_receipt_integrity_smoke_v1/manifest.json",
+  "manifest_sha256": "6DF117367D38C5069E99FA52BCB3271DBA43ED319B05E906C39D4C40B2BAD003",
+  "raw_storage_bytes": 510799679,
+  "schema_version": 1,
+  "script_identities": {
+    "auditor_path": "scripts/research/audit_mrms_receipt_integrity_smoke_v1.py",
+    "auditor_sha256": "A5746BAF871DC185A6BCB389C7737BAC15D05E2C413FD576EE3B1BF6D42A0072",
+    "collector_path": "scripts/research/capture_mrms_receipt_integrity_smoke_v1.py",
+    "collector_sha256": "C5DEE17D4B72A5AF12E8BACF845521062285E410ADA0D9EB603CB0DDF993D982"
+  },
+  "started_at": "2026-10-30T04:52:30.495Z",
+  "terminal_reason": "unique_accepted_object_byte_cap_reached"
+}

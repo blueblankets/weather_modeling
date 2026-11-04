@@ -106,6 +106,51 @@ error, median p95 absolute error and ≥5°F median-error
 frequency are unchanged from B. Candidate p99 CRPS
 does not worsen versus B.
 
+### Supplementary label-free activation and bracket-mass diagnostic
+
+Following Researcher 3's board request, an additional
+**postscore purely descriptive** script
+`scripts/research/describe_researcher6_fixed_tail_mass_v1.py`
+reads only SHA-frozen forecast centers/scales/signed skews
+and fixed multipliers, with **no label or CRPS access**.
+It reports original #55→#65 and original B→#65
+mass changes over a generic **72-bucket integer-temperature
+lattice**: below 40°F, bins [40,41) through [109,110),
+and at least 110°F. This is NOT a Kalshi settlement-rule
+or quoted market bracket reconstruction. Each distribution
+has total probability one, and original B median change
+is mathematically exactly zero.
+
+Of 42,657 original decisions, **26,873 (63.00%)**
+activate e<0 lower-tail dressing. Average total-variation
+distance of the 72-bin mass distribution to #55 is
+**0.02352** (maximum **0.04072**); relative to
+original symmetric B, **0.08585** on average
+(maximum **0.20918**). These measure a nontrivial
+redistribution of integer-temperature event mass
+despite unchanged continuous median/upper-side
+tail probabilities. They do not measure new forecast
+skill or trading edge.
+
+| Station | Changed rows | Share active | Mean mass TV #55→#65 |
+| --- | ---: | ---: | ---: |
+| KATL | 3,920 | 78.94% | 0.0300 |
+| KAUS | 2,488 | 81.12% | 0.0314 |
+| KBOS | 5,578 | 91.79% | 0.0334 |
+| KDEN | 1,545 | 23.82% | 0.0087 |
+| KLAX | 3,281 | 48.00% | 0.0181 |
+| KMSY | 961 | 21.00% | 0.0080 |
+| KPHX | 3,833 | 88.62% | 0.0327 |
+| KSEA | 5,267 | 83.27% | 0.0311 |
+
+The complete **24 station-by-civil-time-band records**
+and the exact scored-prediction SHA are in
+`SHAPE_MASS_DIAGNOSTICS.json` (SHA-256
+`ee0e5c21f781df9bfb0ab900241c3b4af579bc009ac2d040af11e09fb9a13e28`).
+This file was calculated *after* the registered result
+and cannot be used for a new activation gate or
+new candidate selection on exposed labels.
+
 ### Station and fold regressions (not discarded)
 
 | Station | #65 minus B CRPS, °F | #65 minus #55 CRPS, °F | 90% coverage B → #65 |
@@ -183,8 +228,9 @@ identical to #55. One saved-only, non-gating 7-day
 bootstrap provides serial-date sensitivity without
 another model search.
 
-**Twelve focused tests passed** across source/geometry,
-score-audit, and disabled shadow interfaces.
+**Fourteen focused tests passed** across source/geometry,
+score-audit, disabled shadow interfaces, and the
+additional label-free 72-bucket mass identity checks.
 The eight-station prospective research state is
 explicitly **DISABLED** and synthetic-only. It
 checks the frozen original B 29-feature model/schema

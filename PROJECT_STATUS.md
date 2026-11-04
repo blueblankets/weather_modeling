@@ -91,7 +91,7 @@ merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
-| `codex/nbm-post-rrfs-transition-source-v1` | `3843d68` + current dashboard recapture | one post-scheduled-transition NBM QMD production-path p50 field and exact NOMADS/S3 byte-range receipt verified; per-run RRFS/REFS contributors and downstream accepted-input timing remain unverified; two captures show the MDL dashboard 12Z page still at Nov 2 while the Nov 3 target is within its selector; 18-hour interval does not cover the fixed-LST 24-hour target; source-only, no values or scores |
+| `codex/nbm-post-rrfs-transition-source-v1` | `02b2ca9` + MDL v5.1 cycle-schedule note | one post-scheduled-transition NBM QMD production-path p50 field and exact NOMADS/S3 byte-range receipt verified; actual contributors and downstream accepted-input timing remain unverified; two captures show the MDL dashboard 12Z page still at Nov 2 while the Nov 3 target is within its selector; static matrix expects RRFS 09Z, RRFSX 06Z, and REFS 06Z for a 12Z issue but does not prove QMD inclusion; 18-hour interval does not cover fixed-LST 24-hour target; source-only, no values or scores |
 
 ## Important limitations
 

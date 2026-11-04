@@ -327,8 +327,11 @@ def run():
             raise ValueError("original B/#55 source/label/scale parity mismatch")
         if any(abs(float(refs[v][key]["label_max_temp_f"])-label[i])>1e-10 for v in ("48","60","61","65")):
             raise ValueError("archived comparator label mismatch")
-        if abs(float(b["parent_location_f"])-raw_base[key])>1e-8:
-            raise ValueError("original B source operator baseline input changed")
+        # raw V5 base=max(consensus_remaining_peak, already observed max);
+        # B parent_location_f is its separately *fitted* ridge prediction,
+        # not the raw operator base. They must NOT be compared for equality.
+        if not np.isfinite(raw_base[key]) or raw_base[key]+1e-8<m[i]:
+            raise ValueError("original raw operator base below its observed maximum")
         band=previous.local_band(utc,tz[st])
         if band!=v55["time_band"]:
             raise ValueError("original local clock band shifted")

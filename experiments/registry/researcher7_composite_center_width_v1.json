@@ -33,6 +33,7 @@
     "search": "Exactly one deterministic composition; no fitted or selected mixing parameter, time gate, station switch or hyperparameter search."
   },
   "primary_metric": "Each station-date: mean squared threshold error for 40..110 inclusive across all its intraday rows; then mean dates within station and equal-weight mean across all 8 stations. Candidate-minus-#42 and candidate-minus-#45 jointly primary, candidate-minus-frozen-B also reported.",
+  "baseline": "Original frozen C1+B (SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c), plus two primary component comparators: original frozen #42 center with B width (saved scored rows SHA256 55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca), and frozen #45 B center with calibrated width (SHA256 70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc). All comparators share 42657 development keys and 814 station-dates. No model promotion is implied.",
   "uncertainty": "4000 station-stratified station-date block bootstrap draws, seed 20261103, for each paired contrast. Same-calendar-day block bootstrap and station/time-band/month diagnostics are descriptive. All intraday rows of each station-date remain dependent.",
   "safety_checks": [
     "Stop NO_SCORE if any input hash or exact 42657-row/fold/station key parity fails, B location/width/label mismatch or source/comparator score cannot be reconstructed within 1e-6 F.",

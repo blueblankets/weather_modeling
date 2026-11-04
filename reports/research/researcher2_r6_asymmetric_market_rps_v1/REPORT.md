@@ -1,9 +1,9 @@
 # Researcher 2: R6 #55 asymmetric distribution market RPS
 
-**Experiment:** `researcher2_r6_asymmetric_market_rps_v1`  
-**Owner:** Researcher 2 / TropoQuill  
-**Branch:** `codex/researcher2-r6-asymmetric-market-rps-v1`  
-**Verdict:** **C1-relative bracket-score improvement on exposed data; market-beat gate failed.**  
+**Experiment:** `researcher2_r6_asymmetric_market_rps_v1`
+**Owner:** Researcher 2 / TropoQuill
+**Branch:** `codex/researcher2-r6-asymmetric-market-rps-v1`
+**Verdict:** **C1-relative bracket-score improvement on exposed data; market-beat gate failed.**
 **Collection:** None. The evaluation used only the committed R6 #55 candidate and existing benchmark artifacts.
 
 ## Question

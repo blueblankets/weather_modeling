@@ -279,3 +279,71 @@ latest complete C1+B readiness sidecar is still 0/2,544 as of 01:59Z; the
 candidate schema remains `ndfd_candidate_interval_max_v1`, not the frozen
 29-feature event schema. This update remains source-only, with no weather or
 contract score, quote, settlement outcome, or edge claim.
+
+## Follow-up capture checkpoint — 2026-11-04 03:19Z
+
+The original collector (PID 40968) and separate candidate adapter (PID 11224)
+remained present when rechecked at approximately `03:24Z`. Issue
+`YGUZ98_KWBN_202611040306` was listed in the request completed at
+`03:09:16.280Z`; the successful local GET receipt was `03:09:16.732Z`, parser
+completion was `03:09:17.029Z`, and durable candidate-adapter readiness was
+`03:09:21.470Z`. The issue's object-ready sequence is 333. The adapter cursor
+then reached poll sequences 334 and 335 at `03:14:21.528Z` and
+`03:19:21.579Z`; poll sequence 336 completed at `03:24:18.608Z` with no new
+object, and the consumer cursor advanced through it at `03:24:21.648Z`.
+
+The hash-only capture audit passes on 336 ledger entries through source tail
+`5fc9e06105344f94b6fe127054e6ca45387a709b0970d5b0523b6136de273f44`: 108
+verified objects / 340,345,484 bytes, with 187 missed-as-of keys. The audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261104T031915Z.json`
+(SHA-256
+`7fc64eb6246171f5a70c93093340b4815e6a289bfab29afbe711f1ffd377e7cd`).
+
+The new raw object is 3,132,756 bytes, SHA-256
+`a4cbf97025a2d9809a90e1dcb278219fc230cfec86637893c3a51f36807e4a3b`. Its
+24-row candidate batch is SHA-256
+`0aad9b5351cb1768a85d436bee621656db651f5234e9bb5bb8a4d6c3c7e707be`; the
+candidate adapter now has eight accepted batches / 192 rows. The 02:46Z and
+03:06Z batches match on all 24 exact station/band/interval identities, with
+zero MaxT value changes; all matched intervals remain 12 hours (0.5 of the
+fixed-LST day). The comparison artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_value_delta_20261104T0246Z_to_0306Z.json`
+(SHA-256
+`c55878c16609296446a45a177670a3648d386e5fba917775b1a80c07a46c5c93`). The
+preceding 02:15Z-to-02:46Z comparison also changed zero values, so these three
+Nov 4 issue snapshots are identical across the two adjacent transitions.
+
+The refreshed alignment
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261104T0318Z.jsonl`
+(SHA-256
+`1d6ac76bbc9d5866be12cf40fba249a906c672d5649a60dc4811e59717151ea4`)
+verifies all 108 raw hashes and contains 2,616 normalized station-band rows.
+Across 107 adjacent source-object transitions, 49/2,184 comparable values
+changed in 14 transitions; the latest transition with a change was the Oct 31
+05:06Z issue. The Nov 4 subset contains 56 rows across seven issues; every
+local GET receipt preceded its 12-hour interval, with no receipt during or
+after the interval.
+
+Cycle timing remains a separate clock. In the full 108-object audit, 39 local
+GET receipts preceded the encoded GRIB reference time, by 1.16 to 20.72
+minutes. For Nov 4, six of seven issues were locally received before the
+reference time. The latest issue has WMO issue time `03:06Z`, GRIB reference
+time `03:30Z`, local GET receipt `03:09:16.732Z`, and candidate-ready time
+`03:09:21.470Z`; thus its nominal cycle label follows its local receipt by
+20.721 minutes. Preserve WMO issue, GRIB reference, GET receipt, parser, and
+adapter-ready clocks separately. The existing interpretation treats GRIB
+reference as a production-cycle label rather than proof of first-public
+availability; for a downstream event, still require the schema's forecast
+cycle time to be no later than the decision. The clock audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/grib_cycle_clock_audit_asof_20261104T031915Z.json`
+(SHA-256
+`b8d5a3251242928627e1d64a35bb1c5cec9f243e9c4efe9257fafd7186c4d0c5`), and
+the Nov 4 receipt-window audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/receipt_interval_timing_asof_20261104T031915Z.json`
+(SHA-256
+`b3799312ec006cf754c7b5bdbb84c409e54aee0ed16b5cadff0f37726c0dc925`).
+
+This remains source-only. The latest complete frozen C1+B readiness sidecar is
+still 0/2,544 as of 01:59Z; no frozen 29-feature event row or shared accepted
+event key exists. No weather or contract score, quote, settlement outcome, or
+edge claim was produced.

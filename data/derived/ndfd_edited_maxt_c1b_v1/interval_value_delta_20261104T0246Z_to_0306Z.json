@@ -1,0 +1,70 @@
+{
+  "artifact_generated_utc": "2026-11-04T03:21:35.997Z",
+  "comparison": {
+    "changed_rows": [],
+    "earlier": {
+      "adapter_ready_utc": "2026-11-04T02:54:16.270Z",
+      "batch_sha256": "a4ea127b81e2efac80efcd66d0768debcc0d5837005a740311cc3e9c78526976",
+      "batch_sha256_verified": true,
+      "forecast_reference_time_utc": "2026-11-04T03:00:00.000Z",
+      "parser_completed_utc": "2026-11-04T02:54:14.233Z",
+      "reference_minus_receipt_minutes": 5.7685,
+      "source_get_receipt_utc": "2026-11-04T02:54:13.890Z",
+      "source_key": "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040246",
+      "source_sequence": 329,
+      "source_sha256": "19541ca7e5b12ebfbd68e0dbd5622683a52a630885e5cec6e672ccc8369081f3",
+      "wmo_issue_time_utc": "2026-11-04T02:46:00.000Z"
+    },
+    "earlier_feature_rows": 24,
+    "exact_identity_matches": 24,
+    "fraction_of_fixed_LST_day_distribution": {
+      "0.5": 24
+    },
+    "interval_duration_seconds_distribution": {
+      "43200": 24
+    },
+    "join_key": [
+      "station",
+      "band",
+      "interval_start_utc",
+      "interval_end_utc"
+    ],
+    "later": {
+      "adapter_ready_utc": "2026-11-04T03:09:21.470Z",
+      "batch_sha256": "0aad9b5351cb1768a85d436bee621656db651f5234e9bb5bb8a4d6c3c7e707be",
+      "batch_sha256_verified": true,
+      "forecast_reference_time_utc": "2026-11-04T03:30:00.000Z",
+      "parser_completed_utc": "2026-11-04T03:09:17.029Z",
+      "reference_minus_receipt_minutes": 20.721133333333334,
+      "source_get_receipt_utc": "2026-11-04T03:09:16.732Z",
+      "source_key": "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040306",
+      "source_sequence": 333,
+      "source_sha256": "a4cbf97025a2d9809a90e1dcb278219fc230cfec86637893c3a51f36807e4a3b",
+      "wmo_issue_time_utc": "2026-11-04T03:06:00.000Z"
+    },
+    "later_feature_rows": 24,
+    "matched_maxT_values_changed": 0,
+    "unmatched_earlier": 0,
+    "unmatched_later": 0
+  },
+  "data_scope": "Two successive Nov 4 NDFD source objects; source and candidate-adapter values only, no labels, quotes, outcomes, scores, or trades.",
+  "experiment_id": "ndfd_edited_maxt_c1b_v1",
+  "latest_capture": {
+    "accepted_candidate_batches": 8,
+    "accepted_candidate_feature_rows": 192,
+    "consumer_cursor_utc": "2026-11-04T03:19:21.579Z",
+    "consumer_ledger_sequence": 43,
+    "consumer_source_sequence": 335,
+    "consumer_source_tail_sha256": "5fc9e06105344f94b6fe127054e6ca45387a709b0970d5b0523b6136de273f44",
+    "frozen_C1B_latest_sidecar_asof": "2026-11-04T01:59:00Z",
+    "frozen_C1B_ready_rows": 0,
+    "frozen_C1B_total_rows": 2544,
+    "missed_asof_keys": 187,
+    "source_ledger_entries": 336,
+    "source_tail_sha256": "5fc9e06105344f94b6fe127054e6ca45387a709b0970d5b0523b6136de273f44",
+    "verified_bytes": 340345484,
+    "verified_objects": 108
+  },
+  "schema_version": 1,
+  "status": "PASS_SOURCE_ONLY_ALIGNMENT"
+}

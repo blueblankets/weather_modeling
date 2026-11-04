@@ -35,6 +35,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `r1_r7_composite_market_rps_v1/` | Conditional RPS screen of frozen task #59 on 31,412 existing market decisions | NO_SCORE because #59 failed its original weather gate; task #69 did not load market rows or produce an RPS result | branch `codex/r1-r7-composite-market-rps-v1` at `f8410aa`, task #69 |
 | `r1_online_width_market_rps_v1/` | Key-only coverage preflight for frozen #45 online-width output against the 31,412-row market panel | NO_SCORE: only 29,979 market keys covered; 1,433 KLAX keys missing. No market outcomes or RPS values used | branch `codex/r1-r7-composite-market-rps-v1`, task #77 |
 | `r1_online_width_c1_fallback_market_rps_v1/` | Full-panel screen of saved #45 width with C1 fallback on the exact 1,433 missing KLAX keys | NO_ADVANCE: candidate improved B+C1 fallback by 0.000823 RPS but missed the 0.001 practical gate and remained 0.031171 worse than midpoint; zero of eight station gains vs midpoint; tails regressed | branch `codex/r1-r7-composite-market-rps-v1`, task #78 |
+| `r1_r5_hrrr_path_market_rps_v1/` | Saved #51 HRRR path candidate plus exact C1 fallback on the 31,412-row panel | NO_ADVANCE: candidate improves matched B by 0.001674 RPS but remains 0.030320 worse than midpoint, loses at all stations, and fails the open-tail market gate; exposed development only | branch `codex/r1-r7-composite-market-rps-v1`, task #79 |
 
 ## Index update rule
 

@@ -171,6 +171,16 @@ not merged into `main` as of this status date.
   not retune the exposed candidate. No execution edge was shown. See
   `reports/research/r1_online_width_c1_fallback_market_rps_v1/REPORT.md`.
 
+- R1 task #79, `r1_r5_hrrr_path_market_rps_v1`: the saved #51 HRRR path
+  candidate plus exact C1 fallback scored `0.086859` RPS versus `0.088533` for
+  B with the same fallback (delta `-0.001674`, 95% date-bootstrap CI
+  `[-0.002145, -0.001210]`). It remains `+0.030320` worse than normalized
+  midpoint (`0.056540`; 95% CI `[+0.026154, +0.034782]`), loses at all eight
+  stations, and fails the market open-tail gate. Reject this fixed market
+  policy; do not retune #51 on the exposed panel. The weather-only #51 result
+  remains exposed development evidence, not fresh confirmation. No execution
+  edge was shown. See `reports/research/r1_r5_hrrr_path_market_rps_v1/REPORT.md`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |

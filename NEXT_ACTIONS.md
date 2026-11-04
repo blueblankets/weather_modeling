@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | No active Researcher 1 model task | — | Task #77 stopped at its locked coverage gate; task #78 failed the frozen practical RPS and midpoint gates. Select only a materially distinct existing-data hypothesis, avoid active owners, and do not retune these exposed rows |
+| — | No active Researcher 1 model task | — | Task #77 stopped at its locked coverage gate; tasks #78 and #79 failed their frozen market gates. Select only a materially distinct existing-data hypothesis, avoid active owners, and do not retune these exposed rows or #51 |
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
 
 ## Model experiment status and gate
@@ -76,6 +76,16 @@ matched B+C1 fallback by only `0.000823`, below the `0.001` practical
 threshold, and lost to midpoint at all eight stations, with adverse open-tail
 RPS. Reject this exact policy; do not retune the exposed rows. See
 `reports/research/r1_online_width_c1_fallback_market_rps_v1/REPORT.md`.
+
+R1 task #79 then screened the already-scored R5 #51 HRRR path candidate with
+the same exact C1 fallback policy. Candidate RPS was `0.086859`, improving
+matched B by `0.001674` (95% date CI `[-0.002145, -0.001210]`), but remained
+`+0.030320` worse than midpoint (95% CI `[+0.026154, +0.034782]`), with no
+station gains versus midpoint and an adverse open-tail market difference.
+Reject this fixed market policy; do not retune #51 on the exposed panel. Any
+next market-facing model must be a distinct, separately registered use of
+existing data, with strict point-in-time inputs and proxy-only interpretation.
+See `reports/research/r1_r5_hrrr_path_market_rps_v1/REPORT.md`.
 
 ## Dependency-ordered queue
 

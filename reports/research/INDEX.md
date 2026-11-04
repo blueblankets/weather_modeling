@@ -29,5 +29,4 @@ limited to its declared station, date, decision-time, target, and source scope.
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or
 `NEXT_ACTIONS.md`. Keep detailed methods, metrics, hashes, and limitations in
 the experiment directory. Never replace a negative report merely because a new
-experiment supersedes its decision.
-
+experiment supersedes its decision.\n

@@ -37,4 +37,4 @@ The complete machine-readable audit is `PREFLIGHT.json`; its status is `STOP_SAM
 
 ## Research consequence
 
-Close this registered candidate as a coverage no-go for the frozen exposed OOF period. A future experiment should use a feature family with test and calibration coverage in the existing panel and must have its own predeclaration. This result changes no project default, production model, or market-edge claim.
+Close this registered candidate as a coverage no-go for the frozen exposed OOF period. A future experiment should use a feature family with test and calibration coverage in the existing panel and must have its own predeclaration. This result changes no project default, production model, or market-edge claim.\n

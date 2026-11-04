@@ -1,0 +1,56 @@
+{
+  "experiment_id": "researcher6_fixed_lower_tail_v1",
+  "owner": "Researcher 6",
+  "branch": "codex/researcher6-fixed-lower-tail-v1",
+  "base_commit": "f580bc1",
+  "hypothesis": "The original #55 two-piece logistic had 9.03% empirical lower-tail misses versus 6.27% for B but only 3.29% upper misses. Conservatively thickening the lower temperature tail only when signed skew is negative (thus originally narrowing it), without refitting skew or widening the upper side, may recover missing lower-tail coverage without #60's severe per-band two-tail inflation or #61's costly worst-block reoptimization.",
+  "candidate_family": "Deterministic no-fit one-sided scale dressing of original #55's immutable B-calibrated logistic distribution. Factor EXACTLY 1.20 on the lower side iff original #55 selected_skew < 0; lower side otherwise unchanged, upper side ALWAYS unchanged. Original B median, original B scale and #55 signed skew are frozen. No model weights, calibration coefficients, weather features, station/time selection, labels, or new sources are fitted.",
+  "new_information": "Existing exposed development: #55 B CRPS .91372024->.89079285F but lower 5% interval misses 9.03% and nominal 90% coverage only 87.68%; #60 calibrating 7-point two-sided inflation with 10 independent days per group raised coverage but generated 10 adverse folds; #61 coverage-guarded robust signed-skew selection had 8 adverse folds and 88.65% coverage. This one-sided deterministic correction changes a distributional tail without sparse new calibration or refit. Temperature skew distributions and maximizing sharpness subject to calibration are motivated by Gebetsberger et al 2019 DOI 10.5194/ascmo-5-87-2019 and Gneiting, Balabdaoui & Raftery 2007 DOI 10.1111/j.1467-9868.2007.00587.x. Neither proves the fixed +20% factor will work.",
+  "scientific_sources": ["https://ascmo.copernicus.org/articles/5/87/2019/", "https://academic.oup.com/jrsssb/article/69/2/243/7109375"],
+  "method": {
+    "one_registration_one_score": true,
+    "fixed_lower_side_multiplier_if_negative_e": 1.20,
+    "fixed_lower_side_multiplier_otherwise": 1.0,
+    "fixed_upper_side_multiplier": 1.0,
+    "original_55_skew_values": [-0.45,-0.30,-0.15,0.0,0.15,0.30,0.45],
+    "survival": "S(t)=sigmoid(clip((mu-t)/(s*(1+e)*mL),-40,40)) for t<mu and S(t)=sigmoid(clip((mu-t)/(s*(1-e)),-40,40)) for t>=mu. mL=1.20 iff e<0 otherwise mL=1.0. Lower-scale factor never learned or retuned on any label. This is a valid monotone distribution with median mu, exactly the original #55 when e>=0 and original B when e=0, upper tail unchanged from #55.",
+    "inference": "Only the previously frozen #55 station/fold/civil-local clock-band signed skew; original certified future B center and B scale once #21 eventually accepts one, never market data. Historical #55 e was selected entirely on original 30 pretest calibration station dates with original B embargo, not on 42,657 test labels. The new multiplier is constant and needs no outcome publication.",
+    "support": "All original 42,657 B decision keys and 28 original source folds; no row dropping; all e=0/positive bands retain original #55 exactly and no new live source fields."
+  },
+  "allowed_datasets": [
+    "Frozen original B OOF SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "Frozen original B sidecar SHA256 4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+    "Frozen #55 42,657-row predictions SHA256 88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+    "Frozen #55 28-fold coefficients SHA256 922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+    "Frozen #48 saved original center SHA256 2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+    "Frozen #60 42,657-row predictions SHA256 27709d38602094541c3c5eb1cd755a5790562dd3c3cc2f7754c59de2e4636f0c",
+    "Frozen #61 42,657-row predictions SHA256 0669323f325758b5845be4885a747b4f60649776ef5a1211b495131bf46dbc2f"
+  ],
+  "causal_availability_rules": "Fixed lower correction is constant for all stations/decisions with e<0, so no outcome-dependent calibration at deployment; e was previously fitted from exact original earlier station-specific 30 pretest dates with two-day chronology separation. Validate each original #55 per-fold selected e against SHA-locked calibration coefficients, each original B center/scale/label/key, all civil-local times and original folds. No added source feature; historical original B's actual source first-public, receipt, parse/feature-ready and consumer-ready timestamps remain unverified. No fresh event, no claimed settlement accuracy, no forecast/market value from ACIS proxy.",
+  "training_interval": "No new training. Original #55 skew state from all 28 original B folds, e calibrated strictly on original pretest dates and B original physical training/embargo, 42,657 exposed heldout decisions February-June 2026, 814 station dates. Consumed July holdout excluded.",
+  "development_folds": [
+    "Exactly original eight-station B 28 test folds/42,657 keys, fully SHA-bound and same original B centers/scales/labels, existing #55 prior CRPS/coverage compared directly; original #60 and #61 reference score/coverage as historical context, without applying their coefficients.",
+    "Saved #48 prequential center with SAME unchanged #55 skew + single fixed mL as a no-fit SECONDARY transfer, not advancement evidence.",
+    "All original development labels already exposed; no untouched chronological confirmation exists locally."
+  ],
+  "primary_metric": "40..110F threshold-grid survival CRPS equal-station/date with all 42,657 exact keys and 814 station-event dates. Compare candidate minus frozen B and minus frozen #55; paired 3000 station/date bootstrap 95% CI seed 20261103, saved-score seven-observed-day moving-block sensitivity; empirical central90 pooled and per station/fold/band, lower/upper one-sided misses, widths, changed-row counts, adverse-fold CRPS, p99 CRPS, p95 absolute center error and >=5F frequency, full station-fold risk. Original #60 and #61 saved comparator means included without model fitting. Secondary no-fit #48 transfer clearly exploratory.",
+  "baseline": "Frozen original B CRPS .9137202436243906F, central90 .8897484586351595; frozen original #55 CRPS .8907928451637482F, central90 .876831469629838 and lower-tail misses .09027826616967907; original #60 negative CRPS .8978104905928054F and original #61 negative CRPS .8966024101950139F.",
+  "safety_checks": [
+    "Verify SHA and exact key universe of all original B/#55/#48/#60/#61 saved predictions and #55 coefficients; test e selection from frozen original 28 calibration state, fixed B scale/center and labels, original local clock and test/cal dates. No external weather downloads or new data collection.",
+    "Fixed side factor 1.20 only for previously negative e, 1 otherwise. Exactly #55 original output for e>=0 and exactly B fallback for e=0, unchanged #55 upper tail and B center/scale. Valid monotone bounded temperature survival probabilities, bracket sums one.",
+    "Do not refit/rerun or tune #55/#60/#61; no station, test fold, local clock band or outcome-driven gate after scoring; all 42,657 decisions evaluated and reported, source time still assumed and outcome ACIS proxy only.",
+    "Report station-date paired CI, separate 7-date serial sensitivity, eight stations, 28 original folds, morning/midday/late coverage and lower/upper miss rates, p95 center error, >=5F frequency, p99 CRPS, zero live event and no market edge claims."
+  ],
+  "stop_conditions": [
+    "One fixed 1.20 factor on e<0 lower tail; exactly one full historical development score and no alternative factor, conditional threshold, weights, timeband or subset search post hoc.",
+    "Development advancement only if new minus frozen #55 CRPS <= -0.002F with paired 95pct station-date CI upper <0, and new minus B <= -0.015F with paired 95pct CI upper<0; >=6 of 8 station means improve vs B, no B station mean >+0.020F or wholly positive paired CI; p95 B-center abs error and >=5F rate unchanged, p99 CRPS no rise >.25F.",
+    "Coverage/fold advancement ALSO requires candidate central90 pooled coverage >=original B-0.005 fraction and >=frozen #55+0.0075 fraction; lower-tail miss reduction vs #55 >=0.012 absolute fraction; upper-tail miss no more than #55+0.002 fraction; no station coverage loss vs B >0.025 fraction, <=4 original B adverse source folds, maximum original B adverse-fold CRPS <=.07975F. If any gate fails NO_ADVANCE and do not retune fixed 1.20.",
+    "No production/model approval without external independent candidate review, #21 real first-receipt-stamped accepted B 29-feature event, #11 operator/revision-certified authoritative outcome and quote evidence, 75 future full eight-station dates within 90-day source-bound immutable evaluation and independently approved model freeze."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "output_type": "probabilities"
+}

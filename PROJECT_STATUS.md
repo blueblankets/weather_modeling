@@ -94,8 +94,7 @@ merged into `main` as of this status date.
 
 ## New exposed branch result pending integration
 
-- `codex/researcher2-r6-asymmetric-market-rps-v1` at `7d98c6e` plus its
-  unreviewed score: the fixed R6 #55 asymmetric distribution reduced all-key
+- `codex/researcher2-r6-asymmetric-market-rps-v1` at result commit `c7ff797`: the fixed R6 #55 asymmetric distribution reduced all-key
   RPS by 0.00528 versus C1 (95% station-date interval -0.00732 to -0.00319),
   but remained 0.02638 worse than normalized Kalshi midpoint (interval
   +0.02298 to +0.02999). Open-tail outcomes regressed +0.01535 versus C1.

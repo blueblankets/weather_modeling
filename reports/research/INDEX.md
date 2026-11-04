@@ -21,7 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
-| `researcher2_r6_asymmetric_market_rps_v1/` | R6 #55 fixed asymmetric distribution, 31,412 benchmark decisions | Improves exposed C1 RPS but remains worse than normalized midpoint; open-tail RPS regresses | branch `codex/researcher2-r6-asymmetric-market-rps-v1`; independent audit pending |
+| `researcher2_r6_asymmetric_market_rps_v1/` | R6 #55 fixed asymmetric distribution, 31,412 benchmark decisions | Improves exposed C1 RPS but remains worse than normalized midpoint; open-tail RPS regresses | branch `codex/researcher2-r6-asymmetric-market-rps-v1` at `c7ff797`; independent audit pending |
 
 ## Index update rule
 

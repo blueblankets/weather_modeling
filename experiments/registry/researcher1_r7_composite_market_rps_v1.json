@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher1_r7_composite_market_rps_v1",
+  "owner": "Researcher 1",
+  "board_task": 68,
+  "state": "PREDECLARED_AWAITING_TASK_59_RESULT",
+  "branch": "codex/r1-r7-composite-market-rps-v1",
+  "base_commit": "7fe07b3",
+  "hypothesis": "If Researcher 7 task #59's single frozen no-fit composite passes its original weather-CRPS advance gates, then its fixed asymmetric survival distribution may improve all-key six-bracket RPS over corrected C1 on the existing market-matched decisions. Beating the historical normalized Kalshi midpoint is a separate, stricter informational gate.",
+  "candidate": {
+    "board_task": 59,
+    "selection_rule": "Use only the one task #59 composite output named in that task's frozen registry. Proceed only if the owner's committed result reports ADVANCE_FRESH_CONFIRMATION_ONLY under its original gates. Lock the exact source result commit, file SHA-256, bytes, and row count in CANDIDATE_LOCK.json before loading benchmark outcomes.",
+    "source_path": "reports/research/researcher7_prequential_width_skew_v1/scored/predictions.csv.gz",
+    "distribution_column": "composite_survival_40_to_110_f"
+  },
+  "population": {
+    "benchmark_commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "benchmark_path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "benchmark_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "benchmark_bytes": 16518194,
+    "benchmark_rows": 31412,
+    "candidate_rows": 42657,
+    "expected_exact_matches": 29979,
+    "expected_c1_fallbacks": 1433,
+    "expected_fallback_station": "KLAX",
+    "key_columns": ["station", "event_local_date", "decision_time_utc"],
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"]
+  },
+  "method": {
+    "primary_estimand": "All benchmark decisions, using task #59 on exact matching keys and the immutable corrected C1 bracket distribution as fallback on unmatched keys; compare paired six-bracket RPS against C1.",
+    "market_comparison": "Compare the same all-key policy against the normalized historical market-midpoint probabilities on the same decisions. Midpoint is informational and is not an executable price.",
+    "bracket_mapping": "Use saved S(k)=P(T>=k): less-than-c is 1-S(c), inclusive f..c is S(f)-S(c+1), and greater-than-f is S(f+1). The evaluator validates the six ordered probabilities and reproduces row-level C1 and market RPS from the frozen benchmark.",
+    "weighting": "Average decisions within station-date, average dates within each station, then weight the eight stations equally.",
+    "uncertainty": "Paired station-stratified station-date bootstrap, 20000 draws, seed 20260911.",
+    "diagnostics": ["exact-match-only RPS", "fallback count by station", "station effects", "local-time bands", "open-tail versus interior outcomes"],
+    "persistence": "Write aggregate metrics and source hashes only; do not persist joined row-level outcomes, predictions, or prices."
+  },
+  "gates": {
+    "candidate_c1_screen": "Pass only if all-key candidate-minus-C1 RPS 95% CI upper bound is below zero, at least six station means improve, and no station 95% interval is wholly adverse.",
+    "historical_market_screen": "Pass only if all-key candidate-minus-midpoint RPS 95% CI upper bound is below zero. This remains a historical proxy comparison and cannot establish settlement-exact or executable edge.",
+    "weather_candidate_eligibility": "The task #59 result must first pass its unchanged preregistered CRPS gates; otherwise NO_SCORE for this task.",
+    "advance": "Any numerical pass is development evidence on exposed outcomes. No adoption, settlement-exact claim, prospective confirmation, P&L, or live-trading claim."
+  },
+  "exposure_and_limits": {
+    "labels": "ACIS proxy outcomes in the corrected market benchmark; not verified event-specific Kalshi settlement records.",
+    "exposure": "Historical decisions and outcomes are exposed and overlap R2 tasks #62/#67 and R1 task #66. This is a distinct fixed candidate screen, not independent confirmation.",
+    "execution": "No fees, spread crossing, slippage, latency, fills, queue position, liquidity, or capital constraints are modeled.",
+    "data_policy": "Committed artifacts only. No new collection, refresh, recovery, external data, refit, tuning, or candidate selection. One score only."
+  },
+  "scorer": {
+    "path": "scripts/research/evaluate_r1_r7_composite_market_rps_v1.py",
+    "sha256": "b15b51f9e8f0a867a5c482edde59426ce5e99c62358d99af82d2433fb49c38e2"
+  },
+  "result_path": "reports/research/r1_r7_composite_market_rps_v1/AUDIT.json"
+}

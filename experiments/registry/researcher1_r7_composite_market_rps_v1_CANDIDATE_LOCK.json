@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher1_r7_composite_market_rps_v1",
+  "status": "AWAITING_TASK_59_RESULT",
+  "task_59_result_commit": null,
+  "candidate_path": "reports/research/researcher7_prequential_width_skew_v1/scored/predictions.csv.gz",
+  "task_59_metrics_path": "reports/research/researcher7_prequential_width_skew_v1/scored/metrics.json",
+  "candidate_sha256": null,
+  "candidate_bytes": null,
+  "candidate_rows": null,
+  "task_59_disposition": null,
+  "task_59_metrics_sha256": null,
+  "locked_before_market_outcome_read": false
+}

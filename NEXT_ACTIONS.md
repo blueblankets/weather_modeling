@@ -6,46 +6,48 @@ As of: **2026-11-04**
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
 
+## Current user-directed scope
+
+As of 2026-11-04, Researcher 1 must use existing project data only. Do not
+collect, refresh, recover, or launch external data in this assignment. Existing
+collector code and artifacts remain preserved.
+
 ## Active workers
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| — | Existing-data model research | current Researcher 1 branch | choose a distinct, preregistered candidate using already available inputs; avoid overlap with active experiments and do not claim fresh confirmation from exposed rows |
 
-## Authorized controlled model experiment
+## Model experiment status and gate
 
 The existing-data C1+B annual-cycle modulation v2 result on branch `f926733`
 is **NO ADVANCE**: CRPS improved by `0.00583°F`, below the frozen `0.01°F`
 effect threshold, with only five station point improvements and a wholly
 adverse KPHX interval. Do not promote or retune this feature set on its exposed
-2023–2024 rows. The result does not change the experiment priority below.
+2023–2024 rows.
 
-1. **Freeze C1 and isolate an adaptive discrete settlement head.**
-   Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
-   labels, and row eligibility. Fit integer-settlement probabilities with only
-   causal weather, observation, trajectory, forecast-state, station, and regime
-   inputs. Evaluate late-day calibration explicitly and reject the candidate if
-   pooled improvement hides material station regressions.
-
-2. **Change the center only after the head result is frozen.**
-   Preserve the accepted head and separately test a station-aware center using
-   existing forecast/LAV/observation trajectory evidence. Report head-only,
-   center-only, and combined effects without adding oracle fractions.
+The adaptive discrete settlement head and bounded soft-prior successor have
+also already been scored and rejected on exposed rows. The first lowered pooled
+RPS but materially regressed KMSY and tail contracts; the successor repeated
+those station/tail failures. Do not rerun either arm or treat the discrete head
+as the active next experiment. C1 remains the comparator. Any new model work
+must use existing data, have a materially distinct predeclared mechanism, and
+avoid active experiments already registered on the board.
 
 ## Dependency-ordered queue
 
-1. **Recover the 32 missing Innovation V2 source records.**
+1. **Deferred under the current no-collection direction: recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all
    393 original keys under the already-fixed method. Do not retune against the
    exposed July-August dates or reduce the full ledger to the 392-row diagnostic.
 
-2. **Repair NBM corrected-window source coverage.**
+2. **Deferred under the current no-collection direction: repair NBM corrected-window source coverage.**
    Collect or recover the missing fixed-LST valid hours in a new version while
    retaining all source-certificate gates. The current 43-date / nine-ridge-row
    result is a source-coverage NO-GO and cannot support promotion.
 
-3. **Finish collector acceptance before bulk collection.**
+3. **Deferred under the current no-collection direction: finish collector acceptance before bulk collection.**
    The LAV adapter and frozen local plan exist, but no bulk run is authorized by
    code completion alone. Require real-source overnight-readiness evidence and a
    measured estimate. Obtain explicit approval before new Google Cloud spending.
@@ -60,7 +62,7 @@ adverse KPHX interval. Do not promote or retune this feature set on its exposed
    and payout revision semantics before certifying any hard lower bound or exact
    settlement label.
 
-6. **Complete the selected additional-forecast tranche.**
+6. **Deferred under the current no-collection direction: complete the selected additional-forecast tranche.**
    Preserve official source identities and gaps. Add new model families to the
    modeling table only after source and causal-availability gates pass.
 

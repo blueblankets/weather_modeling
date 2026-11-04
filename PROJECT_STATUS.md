@@ -79,6 +79,20 @@ yet.
   Do not promote or retune on those exposed rows; this is not a Kalshi-edge
   result. Task #52's earlier v1 protocol was blocked at no-fit preflight for
   insufficient label support.
+- `codex/settlement-aware-discrete-head-v1` at `333b7c2`: the adaptive integer
+  head reduced pooled bracket RPS from `0.08820` to `0.08292`, but failed the
+  frozen station guard because KMSY regressed by `+0.01459` (95% CI
+  `[+0.00992, +0.01895]`); tail-winning rows also regressed by `+0.01195`.
+  Independent reconstruction passed and the candidate was rejected. Do not
+  proceed to a center change on top of it or retune the exposed rows.
+- `codex/settlement-distribution-representation-v2` at `775863a`: the bounded
+  soft-prior successor reduced overall bracket RPS to `0.07852`, but failed the
+  frozen KMSY guard (`+0.00690`, 95% CI `[+0.00302, +0.01086]`) and tail
+  materiality limit (`+0.00475` versus `+0.001`). The independent audit passed
+  and the candidate was rejected. Its ablation identified mean tilting as the
+  regression source; unshifted integer-bin encoding reproduces C1 without a
+  gain. Both results are exposed retrospective evidence, not executable-edge
+  evidence.
 
 These conclusions are valid only for their frozen scopes. These branches are
 not merged into `main` as of this status date.
@@ -87,8 +101,8 @@ not merged into `main` as of this status date.
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
-| Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
+| Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
+| Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -100,6 +114,8 @@ not merged into `main` as of this status date.
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
 | `codex/c1b-seasonal-residual-modulation-v2` | `f926733` | scored no-advance; do not promote; not integrated |
+| `codex/settlement-aware-discrete-head-v1` | `333b7c2` | independently reconstructed; rejected on KMSY and tail safety |
+| `codex/settlement-distribution-representation-v2` | `775863a` | independently audited; rejected on KMSY and tail safety |
 
 ## Important limitations
 
@@ -113,14 +129,15 @@ not merged into `main` as of this status date.
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New
   promotion decisions require an exposure ledger and untouched confirmation.
-- This goal's current model work follows the 2026-11-03 user direction to use
-  existing data only; the v2 seasonal result used no new collection or market
-  prices.
+- This goal's current model work follows the 2026-11-04 user direction to use
+  existing data only. Researcher 1 will not collect, refresh, or launch sources
+  in this scope. The v2 seasonal result used no new collection or market prices.
 
 ## Next dependency
 
-Recover the 32 source records needed for the complete Innovation V2 ledger,
-repair corrected-window NBM source coverage, obtain fresh Residual V1
-confirmation, and finish the additional-forecast collector acceptance tests.
-The ASOS five-minute operator limitation remains a separate settlement gate. See
-`NEXT_ACTIONS.md`.
+For this assignment, select a materially distinct model hypothesis from existing
+hash-bound artifacts only, after checking overlap with active board work. Do not
+retune exposed seasonal or discrete-head rows. Collection-dependent source
+recovery and collector acceptance remain deferred under the current user
+direction. The ASOS five-minute operator limitation remains a separate
+settlement gate. See `NEXT_ACTIONS.md`.

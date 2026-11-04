@@ -18,9 +18,11 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `intraday_settlement_running_lower_bound_v1/` | V5 held-out decisions and exact-payout subset | Raw running max invalid as hard floor; reconstructed candidates soft-feature only | branch `f6de1e2` |
 | `intraday_probability_residual_innovation_v2/` | exact 05:00, July-August 2026 | Universal HRRR residual not promoted; station diagnostics exploratory | branch `8b192fb` |
 | `intraday_settlement_window_alignment_v1/` | eight-station observation/forecast/label window semantics and corrected V5 reruns | Fixed-LST membership accepted; main V5 gates pass with small score changes; NBM and Innovation V2 remain source-limited | main |
-| `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
+| `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan preserved; no collection run in Researcher 1's current user-directed scope | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `settlement_aware_discrete_head_v1/` | adaptive integer settlement head on frozen C1 rows | Pooled bracket RPS improved to 0.08292, but KMSY regressed +0.01459 (95% CI +0.00992 to +0.01895) and tail RPS +0.01195; independently reconstructed and rejected | branch `codex/settlement-aware-discrete-head-v1` at `333b7c2` |
+| `settlement_distribution_representation_v2/` | bounded soft-prior successor on the same corrected C1 rows | Pooled RPS improved to 0.07852, but KMSY regressed +0.00690 (95% CI +0.00302 to +0.01086) and tail RPS +0.00475 exceeded the +0.001 limit; independent audit passed, candidate rejected | branch `codex/settlement-distribution-representation-v2` at `775863a` |
 | `c1b_seasonal_residual_modulation_v2/` | eight stations, monthly 2023-01–2024-10, full eligible local grid | Retrospective CRPS improved 0.00583°F, but the frozen effect-size and station gates failed; no promotion or Kalshi-edge claim | branch `f926733`, task #58 |
 
 ## Index update rule

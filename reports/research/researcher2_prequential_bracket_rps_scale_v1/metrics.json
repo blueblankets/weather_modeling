@@ -1,0 +1,241 @@
+{
+  "all_key_equal_station_date": {
+    "means": {
+      "adapted_policy_rps": 0.08316923718859129,
+      "base53_policy_rps": 0.08324448112853562,
+      "c1_rps_rebuilt": 0.08820384644044978,
+      "delta_vs_base53": -7.524393994432836e-05,
+      "delta_vs_c1": -0.0050346092518584835,
+      "delta_vs_midpoint": 0.02662966599174406,
+      "midpoint_rps_rebuilt": 0.056539571196847244
+    },
+    "station_dates": 840,
+    "stations": {
+      "KATL": {
+        "adapted_policy_rps": 0.09189102170849461,
+        "base53_policy_rps": 0.09189170813518974,
+        "c1_fallback_rows": 0,
+        "delta_vs_base53": -6.86426695115104e-07,
+        "delta_vs_c1": -0.0049718043062499636,
+        "delta_vs_midpoint": 0.02718251509651891,
+        "station_dates": 90
+      },
+      "KAUS": {
+        "adapted_policy_rps": 0.08803022367506992,
+        "base53_policy_rps": 0.08800713394281366,
+        "c1_fallback_rows": 0,
+        "delta_vs_base53": 2.3089732256269646e-05,
+        "delta_vs_c1": -0.006620082247759995,
+        "delta_vs_midpoint": 0.029842063285823853,
+        "station_dates": 60
+      },
+      "KBOS": {
+        "adapted_policy_rps": 0.09891028384767898,
+        "base53_policy_rps": 0.09896909660842589,
+        "c1_fallback_rows": 0,
+        "delta_vs_base53": -5.8812760746913596e-05,
+        "delta_vs_c1": -0.011088377533893707,
+        "delta_vs_midpoint": 0.029319782935946618,
+        "station_dates": 120
+      },
+      "KDEN": {
+        "adapted_policy_rps": 0.07930890871695558,
+        "base53_policy_rps": 0.07969675136943719,
+        "c1_fallback_rows": 0,
+        "delta_vs_base53": -0.0003878426524816121,
+        "delta_vs_c1": -0.002426417354665436,
+        "delta_vs_midpoint": 0.02070214088450096,
+        "station_dates": 120
+      },
+      "KLAX": {
+        "adapted_policy_rps": 0.0854155861679995,
+        "base53_policy_rps": 0.08543708735411999,
+        "c1_fallback_rows": 1433,
+        "delta_vs_base53": -2.1501186120491204e-05,
+        "delta_vs_c1": 0.0029080179296781337,
+        "delta_vs_midpoint": 0.04463277187074921,
+        "station_dates": 150
+      },
+      "KMSY": {
+        "adapted_policy_rps": 0.07560148288641813,
+        "base53_policy_rps": 0.07554853899803156,
+        "c1_fallback_rows": 0,
+        "delta_vs_base53": 5.2943888386575056e-05,
+        "delta_vs_c1": -0.004121790295491227,
+        "delta_vs_midpoint": 0.01986609603078158,
+        "station_dates": 90
+      },
+      "KPHX": {
+        "adapted_policy_rps": 0.0672146341024806,
+        "base53_policy_rps": 0.06743553410295647,
+        "c1_fallback_rows": 0,
+        "delta_vs_base53": -0.00022090000047586498,
+        "delta_vs_c1": -0.0017626991925989734,
+        "delta_vs_midpoint": 0.022337559698328575,
+        "station_dates": 90
+      },
+      "KSEA": {
+        "adapted_policy_rps": 0.07898175640363303,
+        "base53_policy_rps": 0.0789699985173105,
+        "c1_fallback_rows": 0,
+        "delta_vs_base53": 1.1757886322525336e-05,
+        "delta_vs_c1": -0.012193721013886698,
+        "delta_vs_midpoint": 0.019154398131302767,
+        "station_dates": 120
+      }
+    }
+  },
+  "benchmark": {
+    "bytes": 16518194,
+    "c1_fallback_rows": 1433,
+    "candidate_only_rows": 12678,
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "exact_candidate_matches": 29979,
+    "fallback_by_station": {
+      "KLAX": 1433
+    },
+    "rows": 31412,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77"
+  },
+  "candidate": {
+    "base_distribution": "prequential_location_f plus candidate_scale_f",
+    "bytes": 7453726,
+    "commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "rows": 42657,
+    "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "source_task": 53
+  },
+  "data_collection": {
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "new_weather_data": false
+  },
+  "diagnostics": {
+    "by_local_time_band": {
+      "08_to_10": {
+        "decisions": 4868,
+        "mean_delta_vs_base53": 0.00011268878251333102,
+        "mean_delta_vs_midpoint": 0.029231392258127424
+      },
+      "10_to_12": {
+        "decisions": 4650,
+        "mean_delta_vs_base53": 0.0003288507956958658,
+        "mean_delta_vs_midpoint": 0.029511595342599367
+      },
+      "12_to_14": {
+        "decisions": 4698,
+        "mean_delta_vs_base53": -7.619101465541852e-05,
+        "mean_delta_vs_midpoint": 0.02558842478583018
+      },
+      "14_or_later": {
+        "decisions": 10066,
+        "mean_delta_vs_base53": -0.00030427241247014725,
+        "mean_delta_vs_midpoint": 0.02990081874816977
+      },
+      "before_08": {
+        "decisions": 7130,
+        "mean_delta_vs_base53": 7.064893401151255e-05,
+        "mean_delta_vs_midpoint": 0.02500437027375248
+      }
+    },
+    "by_winner_class": {
+      "interior": {
+        "decisions": 26580,
+        "mean_delta_vs_base53": -0.00014231214961376885,
+        "mean_delta_vs_midpoint": 0.030887626937196287
+      },
+      "open_tail": {
+        "decisions": 4832,
+        "mean_delta_vs_base53": 0.0006091385634770433,
+        "mean_delta_vs_midpoint": 0.01200567737577324
+      }
+    }
+  },
+  "experiment_id": "researcher2_prequential_bracket_rps_scale_v1",
+  "fit": {
+    "assigned_exact_match_rows_by_lambda": {
+      "0.50": 0,
+      "0.55": 0,
+      "0.60": 0,
+      "0.65": 0,
+      "0.70": 0,
+      "0.75": 0,
+      "0.80": 0,
+      "0.85": 0,
+      "0.90": 2151,
+      "0.95": 18886,
+      "1.00": 8942,
+      "1.05": 0,
+      "1.10": 0,
+      "1.15": 0,
+      "1.20": 0,
+      "1.25": 0,
+      "1.30": 0,
+      "1.35": 0,
+      "1.40": 0,
+      "1.45": 0,
+      "1.50": 0,
+      "1.55": 0,
+      "1.60": 0,
+      "1.65": 0,
+      "1.70": 0,
+      "1.75": 0,
+      "1.80": 0,
+      "1.85": 0,
+      "1.90": 0,
+      "1.95": 0,
+      "2.00": 0
+    },
+    "base_lambda": 1.0,
+    "default_lambda_days": 38,
+    "eligible_fit_days": 105,
+    "embargo_days": 7,
+    "grid_max": 2.0,
+    "grid_min": 0.5,
+    "grid_step": 0.05,
+    "minimum_train_rows": 1000,
+    "minimum_train_station_dates": 30,
+    "minimum_train_stations": 8,
+    "utc_days": 143
+  },
+  "gates": {
+    "incremental_rps_delta_vs_base53": -7.524393994432836e-05,
+    "incremental_rps_vs_base53_pass": false,
+    "midpoint_delta": 0.02662966599174406,
+    "midpoint_score_beat_informational": false,
+    "rps_vs_c1_pass": true
+  },
+  "limitations": [
+    "All candidate rows, bracket outcomes, and market summaries are exposed historical development evidence; intervals are descriptive only.",
+    "The winner_index is an ACIS proxy and is not independently certified against event-specific Kalshi settlement.",
+    "Normalized midpoint probabilities are used only for evaluation, not fitting, and are not executable prices.",
+    "No fees, spread, slippage, latency, queue position, fills, liquidity, capital constraints, or risk are evaluated.",
+    "No historical result establishes live edge, fresh confirmation, or production eligibility."
+  ],
+  "paired_station_date_intervals95": {
+    "delta_vs_base53": {
+      "lower_95": -0.00017866524548691346,
+      "replicates": 4000,
+      "seed": 20261108,
+      "unit": "station-date, resampled independently within each station",
+      "upper_95": 3.1316143580023335e-05
+    },
+    "delta_vs_c1": {
+      "lower_95": -0.006879110271141899,
+      "replicates": 4000,
+      "seed": 20261109,
+      "unit": "station-date, resampled independently within each station",
+      "upper_95": -0.003219270186201372
+    },
+    "delta_vs_midpoint": {
+      "lower_95": 0.02301691407836546,
+      "replicates": 4000,
+      "seed": 20261110,
+      "unit": "station-date, resampled independently within each station",
+      "upper_95": 0.03031909236175236
+    }
+  },
+  "preregistration_commit": "c8354efe099740be09a6e044ff648c22efb40555",
+  "status": "SCORED_DEVELOPMENT_ONLY",
+  "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA"
+}

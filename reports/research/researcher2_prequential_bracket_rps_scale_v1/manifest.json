@@ -1,0 +1,19 @@
+{
+  "experiment_id": "researcher2_prequential_bracket_rps_scale_v1",
+  "metrics": {
+    "bytes": 8146,
+    "path": "metrics.json",
+    "sha256": "3fbbe872d2786072e16872feb7a6eb52a0a5c922a69bc85e7916a73ed8852a77"
+  },
+  "new_data_collected": false,
+  "preregistration_commit": "c8354efe099740be09a6e044ff648c22efb40555",
+  "report": {
+    "bytes": 2507,
+    "path": "REPORT.md",
+    "sha256": "ed508cac14554414274cc3729d5f873c45b93772bea073e72135bcf62cfbf209"
+  },
+  "row_level_join_persisted": false,
+  "schema_version": 1,
+  "scorer_sha256": "ccb11ab48ed7b40d40ee1d2a8b624689f2538ca63b31909c2fc48e9ad4515676",
+  "status": "SCORED_DEVELOPMENT_ONLY"
+}

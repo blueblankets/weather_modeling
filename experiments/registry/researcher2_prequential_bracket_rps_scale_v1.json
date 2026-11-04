@@ -4,7 +4,7 @@
   "board_task": 80,
   "owner": "Researcher 2",
   "display_name": "TropoQuill",
-  "status": "PREDECLARED",
+  "status": "SCORED_DEVELOPMENT_ONLY",
   "mode": "prequential contract-outcome scale calibration with fixed development evaluation",
   "thesis": "The frozen #53 scale was selected for continuous weather CRPS. A single pooled scale multiplier fit to strictly past six-bracket outcomes may better calibrate D011 contract boundaries and lower all-key RPS. Midpoint prices are evaluation-only and a score improvement is not presumed.",
   "base": {
@@ -83,6 +83,24 @@
     "output_policy": "Aggregate metrics only; do not persist row-level joined predictions, bracket outcomes, or quote rows"
   },
   "exposure": "All candidate, outcome, and benchmark rows are exposed historical development evidence; no independent settlement certification or fresh confirmation",
+  "result": {
+    "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA",
+    "base53_policy_rps": 0.08324448112853562,
+    "adapted_policy_rps": 0.08316923718859129,
+    "delta_vs_base53": -0.00007524393994432836,
+    "delta_vs_base53_ci95": [-0.00017866524548691346, 0.000031316143580023335],
+    "station_means_improved_vs_base53": 5,
+    "assigned_exact_match_rows_by_lambda": {"0.90": 2151, "0.95": 18886, "1.00": 8942},
+    "corrected_c1_rps": 0.08820384644044978,
+    "delta_vs_c1": -0.0050346092518584835,
+    "delta_vs_c1_ci95": [-0.006879110271141899, -0.003219270186201372],
+    "midpoint_rps": 0.056539571196847244,
+    "delta_vs_midpoint": 0.02662966599174406,
+    "delta_vs_midpoint_ci95": [0.02301691407836546, 0.03031909236175236],
+    "interpretation": "Incremental RPS change versus #53 is small, uncertain, and below the practical gate; the policy does not beat midpoint. A C1 contrast does not replace the primary matched #53 comparison.",
+    "report": "reports/research/researcher2_prequential_bracket_rps_scale_v1/REPORT.md",
+    "aggregate_metrics": "reports/research/researcher2_prequential_bracket_rps_scale_v1/metrics.json"
+  },
   "scorer": {
     "path": "scripts/research/evaluate_researcher2_prequential_bracket_rps_scale_v1.py",
     "bytes": 26930,

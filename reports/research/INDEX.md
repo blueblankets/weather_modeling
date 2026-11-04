@@ -23,7 +23,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
-| `rrfs_operational_temperature_feasibility_v1/SOURCE_AVAILABILITY_PREDECLARATION_20261104T18Z.json` | 2026-11-04 18Z operational RRFS f006/f007 TMAX index availability | Frozen source-only polling window; live watcher smoke passed; actual observation pending. Index responses will not be called first-public or consumer-accepted evidence. | active branch `codex/rrfs-operational-temperature-feasibility-v1` |
+| `rrfs_operational_temperature_feasibility_v1/SOURCE_AVAILABILITY_PREDECLARATION_20261104T18Z.json`, `OBSERVER_STOP_HANDOFF_20261104T1856Z.md` | 2026-11-04 18Z operational RRFS f006/f007 TMAX index availability | Early stop at 18:56Z per direction relayed in board #1531, before 21:00Z cutoff. Partial 24-record ledger SHA-256 `76cf5b7deed263eea31afb92dd0e296be02e28631d781432f16952387101c8a1`; no target index. Last S3 404s were at 18:32/18:34Z, followed by DNS failures through 18:51Z. Incomplete observation; no continuous-absence, first-public, or consumer-acceptance claim. Recovery note: `OBSERVER_RECOVERY_20261104T18Z.md`. | active branch `codex/rrfs-operational-temperature-feasibility-v1` |
 
 ## Index update rule
 

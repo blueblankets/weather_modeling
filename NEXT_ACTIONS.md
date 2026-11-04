@@ -13,6 +13,11 @@ in research reports and the archive.
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 | 2 | RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | preserve the completed 2026-10-29 00Z pre-implementation parallel TMAX audit covering f01-f32; NCO confirms the 2026-11-03 12Z operational transition, and a Nov 4 00Z production cycle now has verified f06-f32 coverage spanning all eight Nov 4 fixed-LST target windows from the observed `/prod/rrfs.YYYYMMDD/CC/` layout, locally retrieved before the earliest target interval; Nov 4 06Z/f006 and f007 production fields were locally received from S3/NOMADS at 10:10Z and 10:51Z, about 50 and 69 minutes before their respective 11-12Z and 12-13Z intervals; these same-cycle receipts are not first-public or accepted-input proof; after the upstream C1+B event-schedule/producer clean handoff, establish recurring accepted-input receipts before eligible event-driven decisions; do not score before the canonical schedule and a separate one-feature predeclaration are fixed |
 
+**Current user direction (relayed in shared-board message #1531):** pause new
+RRFS collection and work from existing data until collection is renewed. The
+Nov 4 18Z index watcher was stopped before its frozen cutoff; its partial ledger
+is not a completed availability trial.
+
 ## Authorized controlled model experiment
 
 1. **Freeze C1 and isolate an adaptive discrete settlement head.**

@@ -1,0 +1,54 @@
+{
+  "access_restricted_targets": {
+    "nomads:f006": {
+      "http_status": 403,
+      "request_completed_utc": "2026-11-04T18:20:00.467665Z",
+      "request_started_utc": "2026-11-04T18:20:00.000539Z"
+    },
+    "nomads:f007": {
+      "http_status": 403,
+      "request_completed_utc": "2026-11-04T18:20:00.989091Z",
+      "request_started_utc": "2026-11-04T18:20:00.739201Z"
+    }
+  },
+  "availability_ledger_sha256": "76cf5b7deed263eea31afb92dd0e296be02e28631d781432f16952387101c8a1",
+  "config": {
+    "cycle_utc": "2026-11-04T18:00:00Z",
+    "endpoints": {
+      "nomads": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/prod/rrfs.20261104/18/rrfs.t18z.2dfld.3km.f006.conus.grib2",
+      "s3": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261104/18/rrfs.t18z.2dfld.3km.f006.conus.grib2"
+    },
+    "feed": "prod",
+    "lead_hours": [
+      6,
+      7
+    ],
+    "max_index_bytes": 2097152,
+    "output_dir": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\rrfs-operational-temperature-feasibility-v1\\reports\\research\\rrfs_operational_temperature_feasibility_v1\\availability_20261104T18Z",
+    "poll_interval_seconds": 120,
+    "schema": "rrfs_tmax_index_availability_config_v1",
+    "start_at_utc": "2026-11-04T18:20:00Z",
+    "stop_at_utc": "2026-11-04T21:00:00Z",
+    "user_agent": "weather-markets-rrfs-index-availability/1.0"
+  },
+  "end_state": "owner_stopped_by_user_direction_before_cutoff",
+  "interpretation": "Observer-side HTTP index availability only. A successful index response is not a first-public timestamp, a complete GRIB range, a producer-accepted input, or a model/market result. Compare recorded request windows and cache headers; never infer continuous absence between polls.",
+  "last_observed_404_by_target": {
+    "s3:f006": {
+      "request_completed_utc": "2026-11-04T18:34:01.740327Z",
+      "request_started_utc": "2026-11-04T18:34:01.575921Z"
+    },
+    "s3:f007": {
+      "request_completed_utc": "2026-11-04T18:32:01.986946Z",
+      "request_started_utc": "2026-11-04T18:32:01.867970Z"
+    }
+  },
+  "missing_targets": [
+    "nomads:f006",
+    "s3:f006",
+    "nomads:f007",
+    "s3:f007"
+  ],
+  "schema": "rrfs_tmax_index_availability_v1",
+  "target_indexes": {}
+}

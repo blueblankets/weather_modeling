@@ -36,3 +36,7 @@ reports/research/intraday_settlement_window_alignment_v1/innovation_v2/AVAILABLE
 
 # RRFS source index snapshots are hash-bound raw bytes; do not normalize them.
 reports/research/rrfs_operational_temperature_feasibility_v1/availability_*/first_observed_indexes/*.idx -text
+
+# RRFS observer JSONL and manifests carry raw-byte hashes; preserve those bytes.
+reports/research/rrfs_operational_temperature_feasibility_v1/availability_*/availability.jsonl -text
+reports/research/rrfs_operational_temperature_feasibility_v1/availability_*/manifest*.json -text

@@ -111,6 +111,12 @@ merged into `main` as of this status date.
   consumer-acceptance evidence; the earlier 12Z/f01 retrieval was still about
   12h32 after its valid time. The f006/f007 samples share one cycle.
   Repeated cycle-to-cycle event availability and model value remain unverified.
+- The separate 2026-11-04 18Z index-availability observer was stopped at the
+  user's direction relayed in shared-board message #1531, before its 21:00Z
+  cutoff. Its partial ledger contains no
+  target index; the last HTTP 404 observations were at 18:34Z and later S3
+  attempts failed DNS through 18:51Z. This incomplete run does not establish
+  later absence, first-public time, or consumer acceptance.
 - Existing intraday panels sample every 15 minutes. They do not yet materialize
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New

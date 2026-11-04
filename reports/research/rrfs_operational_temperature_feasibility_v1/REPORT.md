@@ -489,3 +489,25 @@ claim. An index record is not a complete field range or #21 consumer-accepted
 input. Any successful target index will be followed by the existing bounded
 payload/decode/grid audit; no model score, outcome, label, or market price is
 part of this source-only observation.
+
+### User-directed stop and clean handoff
+
+The owner stopped the observer after shared-board message #1531 relayed the
+user's direction to stop new collection and use existing data. By 18:56:30Z
+the observer session was terminal; the last recorded request completed at
+18:51:00.342339Z. The frozen 18:20–21:00Z window is incomplete by direction.
+Its 24-record ledger passed the watcher parser and is hash-bound in
+`availability_20261104T18Z/manifest_76cf5b7deed263eea31afb92dd0e296be02e28631d781432f16952387101c8a1.json`.
+The ledger contains 15 S3 HTTP 404 observations, two NOMADS HTTP 403 responses,
+and six S3 DNS failures. The last HTTP responses were S3 f006 at 18:34:01.740Z
+and f007 at 18:32:01.986Z; both leads then failed DNS at 18:45, 18:47, and
+18:51Z with 120/240/480-second backoff. No target index or payload was
+observed. The original `manifest.json` is preserved as a stale `watching`
+snapshot through 18:32Z; its SHA-256 is recorded in the recovery handoff.
+
+This is not a completed availability trial and does not support an absence or
+first-public-time claim after 18:34Z. It does not establish consumer
+acceptance. The interruption, repair, stopped-at state, ledger and handoff
+manifest are detailed in `OBSERVER_RECOVERY_20261104T18Z.md` and
+`OBSERVER_STOP_HANDOFF_20261104T1856Z.md`. The narrow repair was pushed at
+`d54cbc5` and adds no model or market score.

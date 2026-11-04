@@ -21,6 +21,11 @@ retains #45's original 0.01 F practical CRPS gain, pooled CI, station, p99
 CRPS, and central-90%-coverage safety thresholds. No date or station may be
 chosen after seeing its score. Missing accepted events, out-of-support
 updates and missing outcome certificates are counted as coverage failures.
+Final confirmation scoring occurs only after the 90-day capture window closes
+**and seven additional calendar days for outcome publication have elapsed**;
+before then, only coverage, chronology, and explicitly nonconfirmatory
+diagnostics are available. This prevents late outcomes from changing the
+first-75-date selection after a provisional winning score.
 
 Capture reads `SHADOW_EVENT_ACCEPTED` manifests **after** task #21 has
 accepted an event. It independently verifies the source receipts, frozen
@@ -34,11 +39,16 @@ Historical or synthetic replay is always flagged diagnostic, never fresh.
 
 The outcome interface consumes a **locally existing** source-bound certificate
 generated after a settled climate day, with fixed Local Standard Time day
-rules, first public time, local receipt time, final product/version and a hash
-of its original source artifact. Conflicting final outcomes are quarantined
-and not silently replaced. ACIS proxy measurements, source revision
-uncertainty, missing consumer-ready evidence and unverified NWS CLI operator
-semantics are never silently upgraded to authoritative settlement skill.
+rules, first public time, local receipt time, final product/version, a parsed
+source-extraction artifact reproducing its label and clocks, and a hash of
+the original raw artifact. EXACT_SETTLEMENT also requires an independent,
+versioned, hash-bound operator/revision proof for each station, including the
+three stations whose legacy fixed-LST rule file still says
+`UNPROVEN_SOURCE_SEMANTICS`. The frozen rule version remains unchanged;
+without future #11 evidence those stations stay unverified. Conflicting
+final outcomes are quarantined and not silently replaced. ACIS proxy,
+missing source readiness or unverifiable revision semantics cannot be
+promoted to authoritative settlement skill.
 Weather-only proper score and prospective trade/market evaluation are separate.
 
 Predictions, receipts and outcomes are append-once, fsynced per-key JSON files,
@@ -53,3 +63,17 @@ requirements for any credible promotion decision.
 An opt-in forward-only shadow runner cannot change the accepted model. A
 passed metric gate yields **REQUIRES_INDEPENDENT_CONFIRMATION**, never
 automatic promotion or claims of exchange execution advantage.
+
+### Pre-capture clarification after independent read-only review
+
+Before any new accepted producer event was recorded, reviewers identified
+three integration defects: the original hardcoded station revision-policy gate
+would permanently exclude KAUS/KDEN/KLAX; a sparse subset of captured events
+could appear to cover an entire date; and a self-asserted label was not parsed
+back from the raw source. We corrected the certification interface above, made
+date completeness depend on the full #21 accepted manifest universe for each
+station/date, and require at least **80%** of accepted daytime event updates to
+fall within the frozen candidate's supported 15-minute grid. Unsupported
+events and missing captures are explicitly accounted for. This amendment
+changes no #45 model weights or retrospective scores and was committed
+before any real prospective forecast/outcome ingestion.

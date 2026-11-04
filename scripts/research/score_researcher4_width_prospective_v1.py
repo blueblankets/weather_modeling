@@ -17,7 +17,7 @@ import numpy as np
 from researcher4_prospective_core_v1 import (
     GRID, PROTOCOL, RULES, STATIONS, EvidenceError, canonical, hash_bytes, hash_file,
     load_policy, load_records, put_immutable, strict_json, timestamp, utc,
-    verify_artifact,
+    verify_artifact, chain_ledger, accepted_ledger_event
 )
 
 
@@ -73,6 +73,9 @@ def verify_saved_sources(pred: dict, label: dict) -> None:
         verify_artifact(producer_root,receipt,"replayed source evidence")
     for field in ("canonical_model_input","shadow_batch_manifest","prediction_distribution"):
         verify_artifact(producer_root,manifest[field],field)
+    accepted_ledger_event(producer_root,pred["event_id"],
+          pred["producer_manifest_sha256"],pred["model_input_sha256"],
+          pred["producer_prediction_sha256"],manifest["model_shadow_ledger_entry_hash"])
     readiness=pred["readiness_certificate"]
     if readiness:
         cert=Path(readiness["path"])
@@ -84,6 +87,18 @@ def verify_saved_sources(pred: dict, label: dict) -> None:
         source=Path(label[path_key])
         if not source.is_file() or hash_file(source)!=label[sha_key]:
             raise EvidenceError(f"outcome source evidence changed: {source}")
+    for key_a,key_h in (("original_raw_source_path","original_raw_source_sha256"),):
+        source=Path(label[key_a])
+        if not source.is_file() or hash_file(source)!=label[key_h]:
+            raise EvidenceError("original raw label evidence modified")
+    proof=label.get("operator_proof")
+    if label["label_kind"]=="EXACT_SETTLEMENT":
+        if not proof:
+            raise EvidenceError("exact label lacks bound final revision proof")
+        for path_key,sha_key in (("path","sha256"),("revision_evidence_path","revision_evidence_sha256")):
+            p=Path(proof[path_key])
+            if not p.is_file() or hash_file(p)!=proof[sha_key]:
+                raise EvidenceError("bound exact-label operator/revision evidence changed")
 
 
 def paired_classification(pred: dict, outcomes: list[dict], rules: dict) -> tuple[str, dict | None]:
@@ -95,11 +110,12 @@ def paired_classification(pred: dict, outcomes: list[dict], rules: dict) -> tupl
         return "SOURCE_READINESS_UNVERIFIED", None
     if not outcomes:
         return "OUTCOME_MISSING", None
-    if any(x["mode"]!="LIVE_LABEL_RECEIPT" for x in outcomes):
+    live=[x for x in outcomes if x["mode"]=="LIVE_LABEL_RECEIPT"]
+    if not live:
         return "REPLAY_LABEL_PRESENT", None
     # Multiple final revisions are not silently selected by their values or dates.
     categories = defaultdict(list)
-    for entry in outcomes:
+    for entry in live:
         categories[entry["label_kind"]].append(entry)
     for group in categories.values():
         if len(group)>1:
@@ -118,7 +134,7 @@ def paired_classification(pred: dict, outcomes: list[dict], rules: dict) -> tupl
     if label["label_kind"]=="ACIS_PROXY":
         return "ACIS_PROXY_DIAGNOSTIC", label
     rule=rules["rules"][pred["station"]]
-    if rule["revision_policy_status"]!="CAPTURED_EXPLICIT_LATEST_VERSION" or rule["window_semantics_status"]!="PROVEN":
+    if rule["window_semantics_status"]!="PROVEN" or label.get("operator_proof") is None:
         return "EXACT_OPERATOR_OR_REVISION_UNCERTIFIED", None
     return "EXACT_SETTLEMENT_CANDIDATE_FOR_AUDIT",label
 
@@ -226,13 +242,18 @@ def final_metric(rows: list[dict], policy: dict) -> dict:
     wins=sum(v["delta_crps_f"]<0 for v in stations.values())
     safety_station=all(v["95pct_station_date_ci_f"][0]<=0 for v in stations.values())
     safety_coverage=all(v["candidate_central_90pct_coverage"]-v["b_central_90pct_coverage"] >= -settings["maximum_station_central_90pct_coverage_drop"] for v in stations.values())
-    pass_primary=(pooled <= -settings["practical_gain_minimum_f"] and interval[1]<0 and wins>=settings["minimum_station_point_gains"] and safety_station and tail<=settings["maximum_p99_crps_degradation_f"] and safety_coverage)
+    weekly=shared_week_bootstrap(dd,settings["bootstrap_resamples"],settings["bootstrap_seed"]+1)
+    pass_primary=(pooled <= -settings["practical_gain_minimum_f"] and interval[1]<0
+                  and weekly is not None and weekly[1]<0
+                  and wins>=settings["minimum_station_point_gains"]
+                  and safety_station and tail<=settings["maximum_p99_crps_degradation_f"]
+                  and safety_coverage)
     return {
         "equal_station_date_b_crps_f":baseline,
         "equal_station_date_candidate_crps_f":candidate,
         "delta_equal_station_date_crps_f":pooled,
         "station_stratified_date_bootstrap_95pct_ci_f":interval,
-        "joint_station_seven_day_block_bootstrap_95pct_ci_f":shared_week_bootstrap(dd,settings["bootstrap_resamples"],settings["bootstrap_seed"]+1),
+        "joint_station_seven_day_block_bootstrap_95pct_ci_f":weekly,
         "stations_improved":wins, "station_safety_pass":safety_station,
         "station_central_90pct_coverage_safety_pass":safety_coverage,
         "delta_p99_crps_f":tail,
@@ -243,6 +264,41 @@ def final_metric(rows: list[dict], policy: dict) -> dict:
         "station_results":stations,"weather_score_gate_pass":pass_primary,
         "verdict":"METRIC_PASS_PENDING_INDEPENDENT_SOURCE_AUDIT" if pass_primary else "NO_GO_PROSPECTIVE_WEATHER_SKILL"
     }
+
+
+def accepted_daytime_events(forecasts:list[dict]) -> tuple[dict, list[str]]:
+    """Enumerate the *whole* #21 accepted event ledger, including uncaptured keys."""
+    from zoneinfo import ZoneInfo
+    rules=strict_json(RULES)["rules"]
+    roots={str(x["producer_root"]) for x in forecasts}
+    if len(roots)>1:
+        raise EvidenceError("multiple active #21 producer roots need a separately frozen source-version protocol")
+    if not roots:
+        return {},[]
+    root=Path(next(iter(roots)))
+    entries=chain_ledger(root/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl",
+                         expected_first="GENESIS")
+    expected={}
+    started=[]
+    for e in entries[1:]:
+        if e.get("entry_type")!="SHADOW_EVENT":
+            raise EvidenceError("unexpected #21 event ledger record")
+        station=e["station"]
+        if station not in STATIONS:
+            continue
+        day=e["event_local_date"]
+        started.append(day)
+        if station not in rules:
+            raise EvidenceError("unknown event station on frozen settlement rules")
+        moment=utc(e["decision_time_utc"])
+        civil=moment.astimezone(ZoneInfo(rules[station]["civil_timezone"]))
+        minutes=civil.hour*60+civil.minute
+        if 300<=minutes<=1140 and civil.date().isoformat()==day:
+            entrykey=(station,day,timestamp(moment))
+            if entrykey in expected:
+                raise EvidenceError("duplicate accepted producer decision key")
+            expected[entrykey] = (minutes%15==0)
+    return expected,sorted(set(started))
 
 
 def evaluate(runtime: Path, *, now=None) -> dict:
@@ -260,39 +316,74 @@ def evaluate(runtime: Path, *, now=None) -> dict:
         if label is not None:
             strata[label["label_kind"]].append(paired_scores(pred,label))
     fresh=strata["EXACT_SETTLEMENT"]
-    dates=sorted({r["event_local_date"] for r in fresh})
-    first_event_dates=sorted({p["event_local_date"] for p in forecasts if p["mode"]=="LIVE_AT_CAPTURE" and p["fresh_source_ready_claimed"] and p["candidate_status"]=="SUPPORTED"})
+    accepted, producer_dates=accepted_daytime_events(forecasts)
+    # The first producer-accepted event starts the clock, including out-of-grid
+    # or missing-source-ready events. Missing captures cannot shift start later.
+    first_event_dates=producer_dates
     settings=spec["confirmation"]
     start=(date.fromisoformat(first_event_dates[0])+timedelta(days=1)) if first_event_dates else None
     end=start+timedelta(days=settings["maximum_elapsed_calendar_days_from_first_full_day"]) if start else None
+    paired_keys={(r["station"],r["event_local_date"],timestamp(utc(r["decision_time_utc"]))) for r in fresh}
+    station_coverage=defaultdict(lambda:{"accepted_daytime_events":0,
+                                         "on_grid_accepted":0,
+                                         "supported_paired":0,
+                                         "missing_supported":0})
+    for (station,day,clock),is_supported in accepted.items():
+        if start and start<=date.fromisoformat(day)<end:
+            stats=station_coverage[(station,day)]
+            stats["accepted_daytime_events"]+=1
+            if is_supported:
+                stats["on_grid_accepted"]+=1
+                if (station,day,clock) in paired_keys:
+                    stats["supported_paired"]+=1
+                else:
+                    stats["missing_supported"]+=1
+    for k,stat in station_coverage.items():
+        count=stat["accepted_daytime_events"]
+        stat["supported_fraction"]=stat["on_grid_accepted"]/count if count else 0
+        stat["complete"]=(count>0 and stat["on_grid_accepted"]>0 and
+                          stat["supported_fraction"]>=settings["minimum_frozen_study_support_fraction"] and
+                          stat["missing_supported"]==0)
     grouped=defaultdict(set)
-    for r in fresh:
-        if start and start<=date.fromisoformat(r["event_local_date"])<end:
-            grouped[r["event_local_date"]].add(r["station"])
+    for (station,day),stat in station_coverage.items():
+        if stat["complete"]:
+            grouped[day].add(station)
     complete_dates=sorted(k for k,v in grouped.items() if v==set(STATIONS))
     required=settings["required_complete_8_station_dates"]
     selected=complete_dates[:required]
     metric=None
-    if len(selected)>=required:
+    horizon_closed=bool(end and now is not None and now.date()>=end+timedelta(days=7))
+    # No confirmatory selection until the fixed full 90-day capture horizon
+    # and seven-day publication grace have both expired. Otherwise a late label
+    # could make an earlier date complete and revise the selected first 75.
+    if horizon_closed and len(selected)>=required:
         subset=[r for r in fresh if r["event_local_date"] in selected]
         metric=final_metric(subset,spec)
         status=("METRIC_PASS_REQUIRES_INDEPENDENT_SOURCE_CONFIRMATION"
                 if metric["weather_score_gate_pass"] else "NO_GO_PROSPECTIVE_WEATHER_SKILL")
     elif not start:
         status="WAITING_FOR_FIRST_REAL_ACCEPTED_EVENT"
-    elif end and (now is not None and now.date() >= end + timedelta(days=7)):
+    elif horizon_closed:
         status="COVERAGE_NO_GO"
     elif end and (now is not None and now.date() >= end):
         status="PENDING_FINAL_LABEL_PUBLICATION_WINDOW"
     else:
         status="ACCRUING_NOT_YET_CONFIRMABLE"
     all_hashes=sorted(x["record_hash"] for x in [*forecasts,*outcomes])
-    input_digest=hash_bytes(canonical({"protocol_sha256":hash_file(PROTOCOL),"inputs":all_hashes}))
+    # A monitoring state changes after the horizon or label-receipt grace.
+    # Freeze that phase into the snapshot identity so later status transitions
+    # never rewrite/collide with previously immutable score snapshots.
+    producer_hash=hash_bytes(canonical(sorted((st,day,clock,on_grid) for (st,day,clock),on_grid in accepted.items())))
+    input_digest=hash_bytes(canonical({"protocol_sha256":hash_file(PROTOCOL),
+                                       "inputs":all_hashes,"producer_universe":producer_hash,
+                                       "monitor_phase":status}))
     result={
         "experiment_id":spec["experiment_id"],"status":status,
         "model_state_sha256":spec["parent_state_sha256"],
         "protocol_sha256":hash_file(PROTOCOL),
         "input_set_sha256":input_digest,
+        "producer_accepted_event_universe_sha256":producer_hash,
+        "all_producer_accepted_daytime_event_count":len(accepted),
         "raw_accepted_events":len(forecasts),"stored_outcome_certificates":len(outcomes),
         "event_quality_counts":dict(sorted(counts.items())),
         "source_segregation":"EXACT_SETTLEMENT can count only with bound sources, ACIS_PROXY always diagnostic",
@@ -300,10 +391,12 @@ def evaluate(runtime: Path, *, now=None) -> dict:
         "exact_settlement_preliminary":descriptive(fresh,spec),
         "confirmation_start_first_full_day":None if start is None else start.isoformat(),
         "confirmation_end_exclusive":None if end is None else end.isoformat(),
+        "confirmatory_horizon_closed":horizon_closed,
         "required_complete_8_station_dates":required,
         "complete_date_count":len(complete_dates),
         "first_eligible_complete_dates":selected,
         "complete_dates_discovered_all":complete_dates,
+        "station_date_coverage":{f"{station}/{day}":stat for (station,day),stat in sorted(station_coverage.items())},
         "prospective_metric":metric,
         "independent_external_verification_pending":True,
         "operational_c1_b_modified":False,

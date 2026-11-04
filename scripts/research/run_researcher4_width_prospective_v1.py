@@ -56,8 +56,11 @@ def batch_scan(args) -> dict:
         raise EvidenceError("scan needs --producer-root")
     root=args.producer_root.resolve()
     directory=(root/"data/raw/full_history_c1_b_shadow_event_v1/manifests").resolve()
-    if not directory.is_relative_to(root) or not directory.is_dir():
-        raise EvidenceError("no accepted #21 manifest directory; producer still blocked")
+    if not directory.is_relative_to(root):
+        raise EvidenceError("producer manifest folder escaped its root")
+    if not directory.is_dir():
+        return {"status":"WAITING_FOR_FIRST_ACCEPTED_PRODUCER_MANIFEST",
+                "scanned":0,"results":{},"errors":[],"runtime":str(args.runtime)}
     results=Counter()
     failures=[]
     for path in sorted(directory.glob("*.json")):
@@ -67,7 +70,7 @@ def batch_scan(args) -> dict:
             results[entry["candidate_status"]]+=1
             if not entry["fresh_source_ready_claimed"]:
                 results["UNVERIFIED_CONSUMER_READY"]+=1
-        except EvidenceError as exc:
+        except (EvidenceError,FileNotFoundError) as exc:
             results["REJECTED"]+=1
             failures.append({"manifest":str(path),"reason":str(exc)})
     return {"scanned":sum(results.values())-results["UNVERIFIED_CONSUMER_READY"],

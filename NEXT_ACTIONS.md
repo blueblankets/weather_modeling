@@ -51,6 +51,20 @@ review must bind event-specific labels, check midday/KDEN adverse regimes,
 station and tail calibration, and source timestamp eligibility. Do not merge
 the width adapter into the live model on this retrospective score alone.
 
+**Downstream prospective measurement implementation (task #47):**
+`codex/researcher4-width-prospective-v1` now implements the optional
+hash-bound #21 accepted-event consumer, immutable C1+B+width captures,
+delayed source/version-certified outcome matching, and frozen 75/90-day
+successor evaluation. See `reports/research/researcher4_width_prospective_v1/`
+for protocol, runbook and readiness audit. Its local live event/outcome count
+is zero; the original Sept 2026 frozen horizon cannot be backfilled. After
+#21 delivers a real event, run the downstream scanner/monitor and preserve
+all journal/source artifacts. #11 independently binds accepted final label
+operator/source/revision. First fresh evidence requires the new fixed
+90-day capture window + 7-day label grace, 75 complete dates, station/tail/
+calibration gates and independent source audit. **Do not promote #45** based
+on historical weather scores or synthetic smoke tests.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

@@ -111,6 +111,125 @@ def verify_artifact(root: Path, item: dict, kind: str) -> Path:
     return path
 
 
+def verified_frozen_assets(producer_root: Path) -> tuple[dict, dict]:
+    """Require byte-exact #21 frozen assets, avoiding Git's JSON newline drift."""
+    frozen = strict_json(B_MANIFEST)
+    relative = "reports/research/event_driven_c1_b_shadow_producer_v1/frozen_assets/"
+    paths = [(relative+"FROZEN_MODEL.json", frozen["output"]),
+             (relative+"SHADOW_INPUT_SCHEMA.json", frozen["input_schema"])]
+    verified=[]
+    for rel, expected in paths:
+        file=verify_artifact(producer_root, {
+            "path":rel,"bytes":expected["bytes"],"sha256":expected["sha256"]
+        }, "frozen asset")
+        verified.append(strict_json(file))
+    model,schema=verified
+    if model.get("status")!="FROZEN_NO_REFIT" or model.get("market_data_used") is not False:
+        raise EvidenceError("unapproved frozen B model")
+    if schema.get("schema_id")!="full_history_c1_b_shadow_v1_model_space_input":
+        raise EvidenceError("unexpected frozen B source schema")
+    return model,schema
+
+
+def chain_ledger(path:Path, *, expected_first:str) -> list[dict]:
+    if not path.is_file():
+        raise EvidenceError(f"missing producer ledger {path}")
+    entries=[]
+    prev=None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            entry=json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise EvidenceError("truncated producer ledger JSON") from exc
+        if not isinstance(entry,dict):
+            raise EvidenceError("malformed producer ledger line")
+        digest=entry.get("entry_hash")
+        if entry.get("sequence")!=len(entries) or entry.get("previous_hash")!=prev:
+            raise EvidenceError("producer ledger order or previous hash drift")
+        if hash_bytes(canonical({k:v for k,v in entry.items() if k!="entry_hash"}))!=digest:
+            raise EvidenceError("producer ledger entry hash mismatch")
+        if len(entries)==0 and entry.get("entry_type")!=expected_first:
+            raise EvidenceError("producer ledger genesis changed")
+        entries.append(entry)
+        prev=digest
+    if not entries:
+        raise EvidenceError("empty producer ledger")
+    return entries
+
+
+def accepted_ledger_event(producer_root:Path, event_id:str, manifest_sha:str,
+                          input_sha:str, predictions_sha:str, model_ledger_hash:str) -> dict:
+    path=producer_root/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+    entries=chain_ledger(path,expected_first="GENESIS")
+    genesis=entries[0]
+    frozen=strict_json(B_MANIFEST)
+    for field,expected in (
+        ("freeze_manifest_sha256",hash_file(B_MANIFEST)),
+        ("frozen_model_sha256",frozen["output"]["sha256"]),
+        ("input_schema_sha256",frozen["input_schema"]["sha256"]),
+        ("settlement_window_rules_sha256",hash_file(RULES))):
+        if genesis.get(field)!=expected:
+            raise EvidenceError(f"#21 event ledger genesis identity drift: {field}")
+    matches=[e for e in entries[1:] if e.get("event_id")==event_id]
+    if len(matches)!=1:
+        raise EvidenceError("event manifest is not durably accepted in #21 producer ledger")
+    entry=matches[0]
+    if entry.get("entry_type")!="SHADOW_EVENT" or any(
+        entry.get(k)!=v for k,v in (
+            ("event_manifest_sha256",manifest_sha),("input_sha256",input_sha),
+            ("predictions_sha256",predictions_sha),
+            ("model_shadow_ledger_entry_hash",model_ledger_hash))
+    ):
+        raise EvidenceError("producer event ledger and immutable manifest identities differ")
+    model_path=producer_root/"reports/research/full_history_c1_b_shadow_v1/shadow/LEDGER.jsonl"
+    m=chain_ledger(model_path,expected_first="FREEZE")
+    if m[0]["entry_hash"]!=frozen["ledger_genesis_entry_hash"]:
+        raise EvidenceError("frozen scorer ledger genesis is not the accepted release")
+    model_entries=[x for x in m[1:] if x.get("entry_hash")==model_ledger_hash]
+    if len(model_entries)!=1:
+        raise EvidenceError("missing matching accepted frozen scorer ledger run")
+    run=model_entries[0]
+    frozen=strict_json(B_MANIFEST)
+    if any(run.get(k)!=v for k,v in (
+        ("entry_type","SHADOW_RUN"),("input_sha256",input_sha),
+        ("predictions_sha256",predictions_sha),
+        ("model_sha256",frozen["output"]["sha256"]),
+        ("scorer_sha256",frozen["shadow_scorer_sha256"]))):
+        raise EvidenceError("model scorer ledger does not match accepted B run")
+    return entry
+
+
+def reconstruct_frozen_centers(row:dict, model:dict, original_pred:dict) -> None:
+    station=row["station"]
+    frozen=model["stations"][station]
+    grid=model["threshold_grid_degf"]
+    if grid!=[40,110,1]:
+        raise EvidenceError("unexpected frozen threshold grid")
+    maximum=float(row["model_input"]["max_temp_so_far_f"])
+    base=max(maximum,float(row["model_input"]["consensus_remaining_max_f"]))
+    for family,prefix in (("baseline","parent"),("B","b")):
+        arm=frozen[family]
+        features=np.asarray([float(row["model_input"].get(k)) if row["model_input"].get(k) is not None else float("nan")
+                             for k in arm["feature_names"]],dtype=float)
+        mdl=arm["ridge_model"]
+        z=(np.where(np.isfinite(features),features,np.asarray(mdl["medians"]))-
+           np.asarray(mdl["means"]))/np.asarray(mdl["scales"])
+        correction=float(np.clip(float(mdl["intercept"])+float(z@np.asarray(mdl["coefficients"])),
+                                 -float(model["residual_clip_degf"]),float(model["residual_clip_degf"])))
+        location=max(maximum,base+correction)
+        if not math.isclose(location,float(original_pred[prefix+"_location_f"]),abs_tol=1e-8,rel_tol=0):
+            raise EvidenceError("producer scorer location cannot be reconstructed from frozen model")
+        if not math.isclose(correction,float(original_pred[prefix+"_residual_correction_f"]),abs_tol=1e-8,rel_tol=0):
+            raise EvidenceError("producer scorer residual correction differs from frozen model")
+        if not math.isclose(float(arm["scale_f"]),float(original_pred[prefix+"_scale_f"]),abs_tol=1e-8,rel_tol=0):
+            raise EvidenceError("producer scorer used a different frozen uncertainty width")
+        survival=parse_survival(original_pred[prefix+"_survival"])
+        if not np.allclose(logistic(location,float(arm["scale_f"])),survival,atol=1e-8,rtol=0):
+            raise EvidenceError("producer baseline/C1+B probabilities differ from frozen reconstruction")
+
+
 def load_policy() -> tuple[dict, dict, dict]:
     spec = strict_json(PROTOCOL)
     state = strict_json(STATE)
@@ -178,7 +297,7 @@ def logistic(location: float, scale: float) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-np.clip((location - GRID) / scale, -40, 40)))
 
 
-def verify_receipts(event: dict, producer_root: Path, decision: datetime) -> None:
+def verify_receipts(event: dict, producer_root: Path, decision: datetime, frozen_schema:dict) -> None:
     def check_no_outcomes(item, name):
         if isinstance(item, dict):
             for key, child in item.items():
@@ -213,7 +332,7 @@ def verify_receipts(event: dict, producer_root: Path, decision: datetime) -> Non
     script = verify_artifact(producer_root, builder, "builder")
     if "scripts" not in script.relative_to(producer_root.resolve()).parts:
         raise EvidenceError("unversioned feature builder")
-    input_schema = strict_json(INPUT_SCHEMA)
+    input_schema = frozen_schema
     model_fields = ["max_temp_so_far_f", "consensus_remaining_max_f",
                     *input_schema["ordered_model_feature_columns"]]
     values=event.get("model_input")
@@ -236,17 +355,21 @@ def verify_receipts(event: dict, producer_root: Path, decision: datetime) -> Non
 
 def check_ready_certificate(path: Path | None, manifest_hash: str,
                             decision: datetime, receipt_identity: str,
-                            earliest_possible_ready: datetime) -> dict | None:
+                            earliest_possible_ready: datetime,
+                            producer_ledger_entry_hash: str) -> dict | None:
     if path is None:
         return None
     cert = strict_json(path)
     required = {"schema_version", "producer_event_manifest_sha256",
                 "source_receipts_sha256", "consumer_ready_time_utc",
-                "builder_output_verified", "real_source_verified", "verified_by"}
+                "builder_output_verified", "real_source_verified", "verified_by",
+                "producer_event_ledger_entry_hash"}
     if set(cert) != required or cert["schema_version"] != 1:
         raise EvidenceError("consumer readiness certificate fields differ from versioned contract")
     if cert["producer_event_manifest_sha256"] != manifest_hash or cert["source_receipts_sha256"] != receipt_identity:
         raise EvidenceError("consumer readiness certificate bound to different source event")
+    if cert["producer_event_ledger_entry_hash"] != producer_ledger_entry_hash:
+        raise EvidenceError("consumer readiness certificate is not bound to #21 durable event acceptance")
     if cert["builder_output_verified"] is not True or cert["real_source_verified"] is not True:
         raise EvidenceError("source receipt not independently accepted")
     if not isinstance(cert["verified_by"], str) or not cert["verified_by"].strip():
@@ -295,13 +418,20 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
         raise EvidenceError("producer manifest must be JSON")
     if not mode in ("live", "replay"):
         raise EvidenceError("invalid capture mode")
+    model,frozen_schema=verified_frozen_assets(producer_root)
     manifest = strict_json(manifest_path)
     if manifest.get("status") != "SHADOW_EVENT_ACCEPTED" or manifest.get("schema_version") != 1:
         raise EvidenceError("not a #21 accepted event manifest")
     if manifest.get("labels_or_market_data_read") is not False or manifest.get("fit_performed") is not False:
         raise EvidenceError("accepted B prediction is not frozen/no-label")
     manifest_hash = hash_file(manifest_path)
-    event = verify_artifact(producer_root, {"path":manifest["event_json_path"], "bytes": within(producer_root, manifest["event_json_path"]).stat().st_size, "sha256":manifest["event_json_sha256"]}, "accepted event JSON")
+    original_path=within(producer_root,manifest["event_json_path"])
+    if not original_path.is_file():
+        raise EvidenceError("original accepted event JSON missing")
+    event=verify_artifact(producer_root, {
+        "path":manifest["event_json_path"], "bytes":original_path.stat().st_size,
+        "sha256":manifest["event_json_sha256"]
+    }, "accepted event JSON")
     original = strict_json(event)
     if original.get("event_id") != manifest["event_id"]:
         raise EvidenceError("event manifest and original ID differ")
@@ -326,13 +456,13 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
         raise EvidenceError("accepted producer date is not fixed Local Standard Time")
     if key["event_local_date"] < spec["capture_policy"]["first_eligible_event_date"]:
         raise EvidenceError("event before frozen B prospective boundary")
-    verify_receipts(original, producer_root, decision)
+    verify_receipts(original, producer_root, decision, frozen_schema)
     if original.get("model_id") != "full_history_c1_b_shadow_v1":
         raise EvidenceError("wrong model identity")
     model_input_file = verify_artifact(producer_root, manifest["canonical_model_input"], "frozen model input")
     expected_fields = ["station","event_local_date","decision_time_utc","max_temp_so_far_f",
                        "consensus_remaining_max_f",
-                       *strict_json(INPUT_SCHEMA)["ordered_model_feature_columns"]]
+                       *frozen_schema["ordered_model_feature_columns"]]
     with model_input_file.open("r",encoding="utf-8",newline="") as f:
         reader=csv.DictReader(f)
         if reader.fieldnames!=expected_fields:
@@ -352,13 +482,24 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
     frozen = strict_json(B_MANIFEST)
     if manifest["frozen_model_sha256"] != frozen["output"]["sha256"]:
         raise EvidenceError("producer scored a different B model")
+    if manifest["frozen_scorer_sha256"]!=frozen["shadow_scorer_sha256"]:
+        raise EvidenceError("producer used a different scorer implementation")
     if manifest["freeze_manifest_sha256"] != hash_file(B_MANIFEST):
         raise EvidenceError("producer B freeze identity differs")
     if manifest["settlement_window_rules_sha256"] != spec["settlement_window_rules_sha256"]:
         raise EvidenceError("producer climate day version differs")
     batch = strict_json(within(producer_root, manifest["shadow_batch_manifest"]["path"]))
-    if batch["predictions"]["sha256"] != manifest["prediction_distribution"]["sha256"]:
+    if (batch["predictions"]["sha256"] != manifest["prediction_distribution"]["sha256"]
+        or batch.get("input",{}).get("sha256") != manifest["canonical_model_input"]["sha256"]
+        or batch.get("scorer_sha256")!=frozen["shadow_scorer_sha256"]
+        or batch.get("frozen_model_sha256")!=frozen["output"]["sha256"]
+        or batch.get("rows")!=1 or batch.get("unique_keys")!=1
+        or batch.get("fit_performed") is not False or batch.get("labels_or_market_data_read") is not False):
         raise EvidenceError("frozen scorer batch and event manifest disagree")
+    producer_entry=accepted_ledger_event(producer_root, manifest["event_id"],manifest_hash,
+         manifest["canonical_model_input"]["sha256"],
+         manifest["prediction_distribution"]["sha256"],
+         manifest["model_shadow_ledger_entry_hash"])
     with gzip.open(scored_file, "rt", encoding="utf-8", newline="") as f:
         pred = list(csv.DictReader(f))
     if len(pred) != 1:
@@ -371,6 +512,7 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
             same=original_pred[field]==key[field]
         if not same:
             raise EvidenceError("frozen scorer prediction key mismatch")
+    reconstruct_frozen_centers(original,model,original_pred)
     b_loc = float(original_pred["b_location_f"])
     b_scale = float(original_pred["b_scale_f"])
     base = parse_survival(original_pred["b_survival"])
@@ -385,7 +527,8 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
             if receipt.get(field):
                 arrival_times.append(utc(receipt[field]))
     readiness = check_ready_certificate(ready_cert, manifest_hash, decision,
-                                        source_identity, max(arrival_times))
+                                        source_identity, max(arrival_times),
+                                        producer_entry["entry_hash"])
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     if now < decision - timedelta(seconds=spec["capture_policy"]["maximum_future_clock_skew_seconds"]):
         raise EvidenceError("event decision is in the future")
@@ -422,6 +565,7 @@ def capture(producer_root: Path, manifest_path: Path, runtime: Path,
         "producer_model_sha256":manifest["frozen_model_sha256"],
         "producer_scorer_sha256":manifest["frozen_scorer_sha256"],
         "producer_prediction_sha256":manifest["prediction_distribution"]["sha256"],
+        "producer_event_ledger_entry_hash":producer_entry["entry_hash"],
         "model_input_sha256":manifest["canonical_model_input"]["sha256"],
         "candidate_state_sha256":state_hash, "width_protocol_sha256":hash_file(PROTOCOL),
         "decision_civil_local":civil.isoformat(),
@@ -457,7 +601,8 @@ def ingest_outcome(certificate_path: Path, source_root: Path, runtime: Path, *,
               "source_artifact_path","source_artifact_bytes","source_artifact_sha256",
               "first_public_time_utc","source_received_time_utc","source_product",
               "source_version","measurement_operator","source_final",
-              "rules_sha256","independent_verifier"}
+              "rules_sha256","independent_verifier",
+              "operator_proof_path","operator_proof_bytes","operator_proof_sha256"}
     if set(certificate) != fields or certificate["schema_version"] != 1:
         raise EvidenceError("outcome certificate does not match frozen contract")
     station = certificate["station"]
@@ -489,6 +634,48 @@ def ingest_outcome(certificate_path: Path, source_root: Path, runtime: Path, *,
         "bytes":certificate["source_artifact_bytes"],
         "sha256":certificate["source_artifact_sha256"]
     }, "label source")
+    # A SHA of arbitrary bytes is insufficient to bind label_f to the source.
+    # Require a machine-readable extracted source record that reproduces all
+    # label/availability/version fields, and itself binds original raw bytes.
+    parsed=strict_json(src)
+    raw_fields={"schema_version","station","event_local_date","label_f","label_kind",
+                "first_public_time_utc","source_received_time_utc","source_product",
+                "source_version","measurement_operator","source_final","raw_source"}
+    if set(parsed)!=raw_fields or parsed["schema_version"]!=1:
+        raise EvidenceError("normalized source-extraction schema incomplete")
+    for field in raw_fields-{"raw_source","schema_version"}:
+        if parsed[field]!=certificate[field]:
+            raise EvidenceError(f"outcome value/clock/product not derived from normalized source: {field}")
+    original_raw=verify_artifact(source_root,parsed["raw_source"],"underlying raw outcome")
+    proof_ref=None
+    if certificate["label_kind"]=="EXACT_SETTLEMENT":
+        proof=verify_artifact(source_root,{
+            "path":certificate["operator_proof_path"],
+            "bytes":certificate["operator_proof_bytes"],
+            "sha256":certificate["operator_proof_sha256"]
+        },"operator/revision proof")
+        details=strict_json(proof)
+        required={"schema_version","station","event_local_date","source_product",
+                  "source_version","measurement_operator","rules_sha256",
+                  "parsed_source_sha256","raw_source_sha256",
+                  "revision_policy","revision_evidence"}
+        if set(details)!=required or details["schema_version"]!=1:
+            raise EvidenceError("exact-settlement operator proof schema incomplete")
+        for field in ("station","event_local_date","source_product","source_version",
+                      "measurement_operator","rules_sha256"):
+            if details[field]!=certificate[field]:
+                raise EvidenceError(f"operator proof disagrees with label field {field}")
+        if (details["parsed_source_sha256"]!=hash_file(src)
+            or details["raw_source_sha256"]!=hash_file(original_raw)
+            or details["revision_policy"]!="FINAL_VERSION_BOUND"):
+            raise EvidenceError("exact source's bound revision identity unresolved")
+        revision=verify_artifact(source_root,details["revision_evidence"],"revision evidence")
+        proof_ref={"path":str(proof),"sha256":hash_file(proof),
+                   "revision_evidence_path":str(revision),
+                   "revision_evidence_sha256":hash_file(revision)}
+    elif any(certificate[x] is not None for x in (
+            "operator_proof_path","operator_proof_bytes","operator_proof_sha256")):
+        raise EvidenceError("ACIS proxy cannot supply exact settlement proof")
     first = utc(certificate["first_public_time_utc"])
     receipt = utc(certificate["source_received_time_utc"])
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
@@ -508,6 +695,9 @@ def ingest_outcome(certificate_path: Path, source_root: Path, runtime: Path, *,
         "source_version":str(certificate["source_version"]),
         "source_final":True,
         "source_artifact_path":str(src),"source_artifact_sha256":hash_file(src),
+        "original_raw_source_path":str(original_raw),
+        "original_raw_source_sha256":hash_file(original_raw),
+        "operator_proof":proof_ref,
         "certificate_path":str(certificate_path.resolve()),"certificate_sha256":hash_file(certificate_path),
         "first_public_time_utc":timestamp(first),"source_received_time_utc":timestamp(receipt),
         "ingested_at_utc":timestamp(now),"mode":"LIVE_LABEL_RECEIPT" if mode=="live" else "REPLAY_DIAGNOSTIC",

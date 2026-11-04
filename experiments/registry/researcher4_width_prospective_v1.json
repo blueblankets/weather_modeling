@@ -26,7 +26,7 @@
     "no_input_labels_prices_or_quotes": true
   },
   "outcome_policy": {
-    "label_certification": "A separate source-bound JSON certificate must name the raw artifact SHA, source receipt and first-public times, source product/operator/revision, exact station/date, and fixed-LST settlement rules. An exact settlement report may be marked final only with separately verified station-specific operator/revision proof.",
+    "label_certification": "A separate source-bound JSON certificate names a normalized machine-readable source-extraction artifact and its SHA; independently parse that artifact to reproduce the reported value, version, publication/receipt clocks and raw original artifact hash. EXACT_SETTLEMENT additionally requires a versioned operator proof artifact linking the parsed result and product/measurement/revision semantics, even where the legacy station policy says UNPROVEN. All assertions still require independent #11 review.",
     "label_eligibility": "Label's first-public time must be >= fixed-LST climate-day end and strictly after immutable forecast capture; ingest date cannot predate source receipt. Conflicting final labels are quarantined. ACIS proxy can be evaluated as diagnostic only.",
     "source_strata": ["EXACT_SETTLEMENT", "ACIS_PROXY"],
     "no_labels_for_training": true
@@ -34,7 +34,12 @@
   "confirmation": {
     "first_full_day": "calendar day immediately after the first eligible real accepted event date",
     "required_complete_8_station_dates": 75,
+    "complete_station_date_definition": "At least one supported source-certified event with later source-bound exact outcome for each station, and every producer-accepted source-supported 05:00-19:00 quarter-hour event for that station/day captured and paired. Enumerate #21 manifests under the producer root, not merely R4 captured subsets. Missing/late/source-unverified supported events invalidate completeness.",
+    "minimum_frozen_study_support_fraction": 0.8,
+    "support_fraction_definition": "Candidate-supported quarter-hour events divided by all #21 accepted 05:00-19:00 civil-local daytime updates, including off-grid events. Include every accepted event in denominator even if R4 capture failed; report off-grid events as support gaps.",
     "maximum_elapsed_calendar_days_from_first_full_day": 90,
+    "post_horizon_label_publication_grace_days": 7,
+    "final_scoring_schedule": "Even if 75 dates appear complete early, do not select or score them for confirmation until the entire 90-day event capture window and an additional 7-calendar-day label availability grace have elapsed. Then select first 75 complete dates by event date under the frozen coverage and source-certification rules; later revisions quarantine rather than retroactively reselect.",
     "station_count": 8,
     "bootstrap_seed": 20261105,
     "bootstrap_resamples": 4000,
@@ -43,13 +48,15 @@
     "primary": "equal-station mean of station-date average candidate-minus-C1+B weather CRPS, on exactly identical captured decision keys over the first 75 complete dates within 90 days",
     "practical_gain_minimum_f": 0.01,
     "pooled_95pct_ci_upper_below_zero": true,
+    "joint_seven_day_block_bootstrap_95pct_ci_upper_below_zero": true,
     "minimum_station_point_gains": 6,
     "no_station_ci_wholly_worse": true,
     "maximum_p99_crps_degradation_f": 0.25,
     "maximum_station_central_90pct_coverage_drop": 0.03,
     "extra_monitoring": ["station-day support", "50/90pct coverage", "time-of-day 3 bands", "midday regression", "KDEN adverse folds", "monthly drift", "tail p99", "revisions", "missed events", "readiness", "missingness"],
-    "promotion": "Never automatic. Even if frozen weather gates pass, an independent owner must verify source/settlement binding and untampered chronological event capture on truly unseen data; live change needs a separate adoption decision."
+    "promotion": "Never automatic. Even if frozen weather and study-support gates pass, an independent owner must verify source/settlement binding and untampered chronological event capture on truly unseen data; live change needs a separate adoption decision."
   },
+  "pre_capture_amendment": "2026-11-03: read-only reviewers found that the original strict legacy station-revision-status check permanently excludes three stations; this protocol now accepts *new separately hash-bound operator proof artifacts* from #11 without revising frozen old policy, and requires machine-derived normalized value/raw source lineage. Complete date explicitly includes #21 manifest enumeration and >=80% supported daytime updates. No accepted future event or outcome existed before this amendment; initial no-data inspection was not a score.",
   "existing_legacy_v1_confirmation": "The Sept-2026 C1+B 75/90-day horizon has no scored events and is not reused/restarted as a successful historical holdout. This is a newly frozen successor protocol starting only after the first genuine new accepted event.",
   "no_external_data_download_or_collection": true,
   "no_orders_or_market_comparison": true

@@ -12,6 +12,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -45,6 +46,16 @@ class ProspectiveTests(unittest.TestCase):
         self.prod=self.root/"producer"
         self.runtime=self.root/"runtime"
         self.lroot=self.root/"labelsource"
+        frozen_dir=self.prod/"reports/research/event_driven_c1_b_shadow_producer_v1/frozen_assets"
+        frozen_dir.mkdir(parents=True,exist_ok=True)
+        original=core.strict_json(core.B_MANIFEST)
+        for name,contract in (("FROZEN_MODEL.json",original["output"]),
+                               ("SHADOW_INPUT_SCHEMA.json",original["input_schema"])):
+            source=(core.ROOT/"reports/research/full_history_c1_b_shadow_v1"/name).read_bytes()
+            # The existing repo checkout normalizes a final CRLF to LF.
+            source=source[:-1]+b"\r\n"
+            assert len(source)==contract["bytes"] and core.hash_bytes(source)==contract["sha256"]
+            (frozen_dir/name).write_bytes(source)
         self.decision=datetime(2026,11,5,18,0,tzinfo=timezone.utc)
         self.at=self.decision+timedelta(minutes=15)
         self.manifest,self.ready=self.make_forecast()
@@ -81,17 +92,34 @@ class ProspectiveTests(unittest.TestCase):
         w.writerow({**{k:event[k] for k in input_field[:3]},**vals})
         inp=artifact(self.prod,f"data/raw/full_history_c1_b_shadow_event_v1/model_inputs/{eid}.csv",buf.getvalue().encode())
         fixed=core.strict_json(core.B_MANIFEST)
+        model=core.strict_json(self.prod/"reports/research/event_driven_c1_b_shadow_producer_v1/frozen_assets/FROZEN_MODEL.json")
+        def forecast_arm(which):
+            arm=model["stations"][station][which]
+            mdl=arm["ridge_model"]
+            vector=np.asarray([vals[x] for x in arm["feature_names"]],dtype=float)
+            normalized=(vector-np.asarray(mdl["means"]))/np.asarray(mdl["scales"])
+            correction=float(np.clip(mdl["intercept"]+normalized@np.asarray(mdl["coefficients"]),-8.,8.))
+            location=max(vals["max_temp_so_far_f"],max(vals["max_temp_so_far_f"],vals["consensus_remaining_max_f"])+correction)
+            return correction,location,arm["scale_f"]
+        pc,pl,ps=forecast_arm("baseline")
+        bc,bl,bs=forecast_arm("B")
         f=io.StringIO(newline="")
-        fields=["station","event_local_date","decision_time_utc","b_location_f","b_scale_f",
+        fields=["station","event_local_date","decision_time_utc","operator_base_location_f",
+                "max_temp_so_far_f","parent_residual_correction_f","b_residual_correction_f",
+                "parent_location_f","b_location_f","parent_scale_f","b_scale_f",
                 "parent_survival","b_survival"]
         w=csv.DictWriter(f,fieldnames=fields,lineterminator="\n")
         w.writeheader()
-        location=85.;scale=1.25
         w.writerow({
             "station":station,"event_local_date":event["event_local_date"],
-            "decision_time_utc":event["decision_time_utc"],"b_location_f":location,"b_scale_f":scale,
-            "parent_survival":"|".join(f"{v:.10f}" for v in core.logistic(location,1.4)),
-            "b_survival":"|".join(f"{v:.10f}" for v in core.logistic(location,scale))
+            "decision_time_utc":event["decision_time_utc"],
+            "operator_base_location_f":85.,"max_temp_so_far_f":78.,
+            "parent_residual_correction_f":f"{pc:.10f}",
+            "b_residual_correction_f":f"{bc:.10f}",
+            "parent_location_f":f"{pl:.10f}","b_location_f":f"{bl:.10f}",
+            "parent_scale_f":f"{ps:.10f}","b_scale_f":f"{bs:.10f}",
+            "parent_survival":"|".join(f"{v:.10f}" for v in core.logistic(pl,ps)),
+            "b_survival":"|".join(f"{v:.10f}" for v in core.logistic(bl,bs))
         })
         pred=self.prod/f"reports/research/full_history_c1_b_shadow_v1/shadow/batches/{eid}/predictions.csv.gz"
         pred.parent.mkdir(parents=True,exist_ok=True)
@@ -100,7 +128,13 @@ class ProspectiveTests(unittest.TestCase):
                 gz.write(f.getvalue().encode())
         pred_ref={"path":pred.relative_to(self.prod).as_posix(),
                   "bytes":pred.stat().st_size,"sha256":core.hash_file(pred)}
-        batch=saved(pred.parent/"manifest.json",{"predictions":{"sha256":pred_ref["sha256"],"path":str(pred)}})
+        batch=saved(pred.parent/"manifest.json",{
+            "schema_version":1,"status":"SHADOW_NO_REFIT",
+            "input":{"path":str(self.prod/inp["artifact_path"]),"sha256":inp["artifact_sha256"],"bytes":inp["artifact_bytes"]},
+            "predictions":{"sha256":pred_ref["sha256"],"path":str(pred),"bytes":pred_ref["bytes"]},
+            "frozen_model_sha256":fixed["output"]["sha256"],
+            "scorer_sha256":fixed["shadow_scorer_sha256"],
+            "rows":1,"unique_keys":1,"labels_or_market_data_read":False,"fit_performed":False})
         batch_ref={"path":batch.relative_to(self.prod).as_posix(),
                    "bytes":batch.stat().st_size,"sha256":core.hash_file(batch)}
         manifest={
@@ -118,10 +152,44 @@ class ProspectiveTests(unittest.TestCase):
             "frozen_scorer_sha256":fixed["shadow_scorer_sha256"],
             "labels_or_market_data_read":False,"fit_performed":False
         }
+        model_ledger=self.prod/"reports/research/full_history_c1_b_shadow_v1/shadow/LEDGER.jsonl"
+        root_ledger=self.prod/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+        def append_chain(path,first,payload):
+            path.parent.mkdir(parents=True,exist_ok=True)
+            prior=[json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+            if not prior:
+                if first=="FREEZE":
+                    genesis=json.loads((core.ROOT/"reports/research/full_history_c1_b_shadow_v1/shadow/LEDGER.jsonl").read_text(encoding="utf-8").splitlines()[0])
+                else:
+                    genesis={"sequence":0,"entry_type":first,"previous_hash":None,
+                             "freeze_manifest_sha256":core.hash_file(core.B_MANIFEST),
+                             "frozen_model_sha256":fixed["output"]["sha256"],
+                             "input_schema_sha256":fixed["input_schema"]["sha256"],
+                             "settlement_window_rules_sha256":core.hash_file(core.RULES)}
+                    genesis["entry_hash"]=core.hash_bytes(core.canonical(genesis))
+                prior=[genesis]
+            entry={"sequence":len(prior),"previous_hash":prior[-1]["entry_hash"],**payload}
+            entry["entry_hash"]=core.hash_bytes(core.canonical(entry))
+            prior.append(entry)
+            path.write_bytes(b"".join(core.canonical(row) for row in prior))
+            return entry
+        run=append_chain(model_ledger,"FREEZE",{
+            "entry_type":"SHADOW_RUN","input_sha256":inp["artifact_sha256"],
+            "predictions_sha256":pred_ref["sha256"],"model_sha256":fixed["output"]["sha256"],
+            "scorer_sha256":fixed["shadow_scorer_sha256"]})
+        manifest["model_shadow_ledger_entry_hash"]=run["entry_hash"]
         path=saved(self.prod/f"data/raw/full_history_c1_b_shadow_event_v1/manifests/{eid}.json",manifest)
+        producer_entry=append_chain(root_ledger,"GENESIS",{
+            "entry_type":"SHADOW_EVENT","event_id":eid,
+            "station":station,"event_local_date":event["event_local_date"],
+            "decision_time_utc":event["decision_time_utc"],
+            "event_manifest_sha256":core.hash_file(path),
+            "input_sha256":inp["artifact_sha256"],"predictions_sha256":pred_ref["sha256"],
+            "model_shadow_ledger_entry_hash":run["entry_hash"]})
         ready=saved(self.root/f"readiness/{eid}.json",{
             "schema_version":1,"producer_event_manifest_sha256":core.hash_file(path),
             "source_receipts_sha256":core.hash_bytes(core.canonical([receipt])),
+            "producer_event_ledger_entry_hash":producer_entry["entry_hash"],
             "consumer_ready_time_utc":at(-2),"builder_output_verified":True,
             "real_source_verified":True,"verified_by":"synthetic_test_fixture_only"
         })
@@ -130,23 +198,52 @@ class ProspectiveTests(unittest.TestCase):
     def make_label(self,station="KATL",kind="EXACT_SETTLEMENT",source_version="v1",value=86,
                    public=None):
         e_date=self.decision.date().isoformat()
-        sample=artifact(self.lroot,f"labels/{station}_{source_version}.txt",f"synthetic maximum {value}".encode())
+        raw=artifact(self.lroot,f"labels/{station}_{kind}_{source_version}_raw.txt",f"synthetic maximum {value}".encode())
         rules=core.strict_json(core.RULES)
         first=public or datetime(2026,11,7,1,0,tzinfo=timezone.utc)
+        parsed={
+            "schema_version":1,"station":station,"event_local_date":e_date,
+            "label_f":value,"label_kind":kind,
+            "first_public_time_utc":core.timestamp(first),
+            "source_received_time_utc":core.timestamp(first+timedelta(minutes=5)),
+            "source_product":rules["rules"][station]["settlement_product"] if kind=="EXACT_SETTLEMENT" else "ACIS proxy",
+            "source_version":source_version,
+            "measurement_operator":"ASOS_CLI_DAILY_MAX" if kind=="EXACT_SETTLEMENT" else "ACIS_DAILY_MAX_PROXY",
+            "source_final":True,"raw_source":{"path":raw["artifact_path"],"bytes":raw["artifact_bytes"],
+                                                "sha256":raw["artifact_sha256"]}
+        }
+        sample=artifact(self.lroot,f"labels/{station}_{kind}_{source_version}_parsed.json",core.canonical(parsed))
         row={
             "schema_version":1,"station":station,"event_local_date":e_date,
             "label_f":value,"label_kind":kind,
             "source_artifact_path":sample["artifact_path"],
             "source_artifact_bytes":sample["artifact_bytes"],
             "source_artifact_sha256":sample["artifact_sha256"],
-            "first_public_time_utc":core.timestamp(first),
-            "source_received_time_utc":core.timestamp(first+timedelta(minutes=5)),
-            "source_product":rules["rules"][station]["settlement_product"] if kind=="EXACT_SETTLEMENT" else "ACIS proxy",
-            "source_version":source_version,
-            "measurement_operator":"ASOS_CLI_DAILY_MAX" if kind=="EXACT_SETTLEMENT" else "ACIS_DAILY_MAX_PROXY",
+            "first_public_time_utc":parsed["first_public_time_utc"],
+            "source_received_time_utc":parsed["source_received_time_utc"],
+            "source_product":parsed["source_product"],
+            "source_version":parsed["source_version"],
+            "measurement_operator":parsed["measurement_operator"],
             "source_final":True,"rules_sha256":core.hash_file(core.RULES),
-            "independent_verifier":"synthetic test fixture"
+            "independent_verifier":"synthetic test fixture",
+            "operator_proof_path":None,"operator_proof_bytes":None,"operator_proof_sha256":None
         }
+        if kind=="EXACT_SETTLEMENT":
+            revision=artifact(self.lroot,f"revision/{station}_{source_version}.txt",
+                              f"synthetic final revision {source_version}".encode())
+            proof={
+                "schema_version":1,"station":station,"event_local_date":e_date,
+                "source_product":row["source_product"],"source_version":source_version,
+                "measurement_operator":row["measurement_operator"],"rules_sha256":row["rules_sha256"],
+                "parsed_source_sha256":sample["artifact_sha256"],"raw_source_sha256":raw["artifact_sha256"],
+                "revision_policy":"FINAL_VERSION_BOUND",
+                "revision_evidence":{"path":revision["artifact_path"],"bytes":revision["artifact_bytes"],
+                                     "sha256":revision["artifact_sha256"]}
+            }
+            verified=artifact(self.lroot,f"revision/{station}_{source_version}_operator.json",core.canonical(proof))
+            row.update({"operator_proof_path":verified["artifact_path"],
+                        "operator_proof_bytes":verified["artifact_bytes"],
+                        "operator_proof_sha256":verified["artifact_sha256"]})
         return saved(self.root/f"certs/{station}_{kind}_{source_version}.json",row),first
 
     def capture(self,mode="live",manifest=None,ready=None,now=None):
@@ -180,6 +277,26 @@ class ProspectiveTests(unittest.TestCase):
         self.assertEqual(score["exact_settlement_preliminary"]["decisions"],1)
         self.assertIsNone(score["prospective_metric"])
         self.assertEqual(scoring.evaluate(self.runtime),score)
+
+    def test_manifest_without_durable_producer_ledger_acceptance_rejected(self):
+        ledger=self.prod/"data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+        lines=ledger.read_text(encoding="utf-8").splitlines()
+        ledger.write_text(lines[0]+"\n",encoding="utf-8")
+        with self.assertRaisesRegex(core.EvidenceError,"not durably accepted"):
+            self.capture()
+
+    def test_pure_model_center_reconstruction_rejects_wrong_location(self):
+        event=core.strict_json(core.within(self.prod,
+            core.strict_json(self.manifest)["event_json_path"]))
+        model,_=core.verified_frozen_assets(self.prod)
+        entry={"parent_location_f":"86.0","parent_residual_correction_f":"0",
+               "parent_scale_f":str(model["stations"]["KATL"]["baseline"]["scale_f"]),
+               "parent_survival":"|".join(str(x) for x in core.logistic(86,1)),
+               "b_location_f":"86.0","b_residual_correction_f":"0",
+               "b_scale_f":str(model["stations"]["KATL"]["B"]["scale_f"]),
+               "b_survival":"|".join(str(x) for x in core.logistic(86,1))}
+        with self.assertRaisesRegex(core.EvidenceError,"cannot be reconstructed"):
+            core.reconstruct_frozen_centers(event,model,entry)
 
     def test_stale_live_capture_rejected_and_replay_remains_excluded(self):
         with self.assertRaisesRegex(core.EvidenceError,"stale"):
@@ -225,6 +342,55 @@ class ProspectiveTests(unittest.TestCase):
         self.assertEqual(output["event_quality_counts"]["OUTCOME_VERSION_CONFLICT"],1)
         self.assertEqual(output["exact_settlement_preliminary"]["decisions"],0)
 
+    def test_replay_proxy_does_not_poison_valid_live_exact_label(self):
+        self.capture()
+        exact,t=self.make_label()
+        core.ingest_outcome(exact,self.lroot,self.runtime,now=t+timedelta(hours=1))
+        proxy,_=self.make_label(kind="ACIS_PROXY")
+        core.ingest_outcome(proxy,self.lroot,self.runtime,mode="replay",now=t+timedelta(hours=1))
+        result=scoring.evaluate(self.runtime)
+        self.assertEqual(result["event_quality_counts"]["EXACT_SETTLEMENT_CANDIDATE_FOR_AUDIT"],1)
+
+    def test_normalized_extraction_value_cannot_diverge_from_certificate(self):
+        certificate,t=self.make_label()
+        document=core.strict_json(certificate)
+        document["label_f"]=document["label_f"]+10
+        certificate.write_bytes(core.canonical(document))
+        with self.assertRaisesRegex(core.EvidenceError,"not derived from normalized source"):
+            core.ingest_outcome(certificate,self.lroot,self.runtime,now=t+timedelta(hours=1))
+
+    def test_delayed_outcome_raw_bytes_mutated_before_scoring(self):
+        self.capture()
+        certificate,t=self.make_label()
+        core.ingest_outcome(certificate,self.lroot,self.runtime,now=t+timedelta(hours=1))
+        raw=self.lroot/"labels/KATL_EXACT_SETTLEMENT_v1_raw.txt"
+        raw.write_bytes(b"tampered")
+        with self.assertRaisesRegex(core.EvidenceError,"raw label evidence modified"):
+            scoring.evaluate(self.runtime)
+
+    def test_asof_status_phase_change_makes_new_immutable_snapshot(self):
+        self.capture()
+        first=scoring.evaluate(self.runtime,now=self.decision+timedelta(days=2))
+        second=scoring.evaluate(self.runtime,now=self.decision+timedelta(days=120))
+        self.assertEqual(first["status"],"ACCRUING_NOT_YET_CONFIRMABLE")
+        self.assertEqual(second["status"],"COVERAGE_NO_GO")
+        self.assertNotEqual(first["input_set_sha256"],second["input_set_sha256"])
+        self.assertEqual(len(core.load_records(self.runtime,"evaluations")),2)
+
+    def test_missing_accepted_producer_event_blocks_station_day_completeness(self):
+        self.capture()
+        other=self.decision+timedelta(minutes=15)
+        self.make_forecast(decision=other)
+        accepted,_=scoring.accepted_daytime_events(core.load_records(self.runtime,"predictions"))
+        self.assertEqual(len(accepted),2)
+        certificate,t=self.make_label()
+        core.ingest_outcome(certificate,self.lroot,self.runtime,now=t+timedelta(hours=1))
+        result=scoring.evaluate(self.runtime)
+        # The initial partial date is intentionally excluded from the 90-day
+        # full-day window; its full accepted-event universe still has 2 keys.
+        self.assertEqual(result["all_producer_accepted_daytime_event_count"],2)
+        self.assertEqual(result["complete_date_count"],0)
+
     def test_acis_is_diagnostic_and_never_exact_settlement(self):
         self.capture()
         label,first=self.make_label(kind="ACIS_PROXY")
@@ -234,14 +400,14 @@ class ProspectiveTests(unittest.TestCase):
         self.assertEqual(scored["proxy_diagnostic"]["decisions"],1)
         self.assertEqual(scored["exact_settlement_preliminary"]["decisions"],0)
 
-    def test_station_with_unresolved_revision_semantics_is_quarantined(self):
+    def test_station_with_new_exact_operator_proof_can_be_recorded_for_audit(self):
         manifest,ready=self.make_forecast(station="KAUS")
         self.capture(manifest=manifest,ready=ready)
         label,first=self.make_label(station="KAUS")
         core.ingest_outcome(label,self.lroot,self.runtime,now=first+timedelta(hours=1))
         result=scoring.evaluate(self.runtime)
-        self.assertEqual(result["event_quality_counts"]["EXACT_OPERATOR_OR_REVISION_UNCERTIFIED"],1)
-        self.assertEqual(result["exact_settlement_preliminary"]["decisions"],0)
+        self.assertEqual(result["event_quality_counts"]["EXACT_SETTLEMENT_CANDIDATE_FOR_AUDIT"],1)
+        self.assertEqual(result["exact_settlement_preliminary"]["decisions"],1)
 
     def test_frozen_source_mutation_detected_after_delayed_label(self):
         self.capture()
@@ -296,6 +462,63 @@ class ProspectiveTests(unittest.TestCase):
         self.assertEqual(conf["stations_improved"],8)
         self.assertTrue(conf["weather_score_gate_pass"])
         self.assertEqual(conf["verdict"],"METRIC_PASS_PENDING_INDEPENDENT_SOURCE_AUDIT")
+
+    def test_full_75_date_confirmation_waits_for_horizon_and_requires_coverage(self):
+        # The evaluation route itself must be exercised, not only final_metric.
+        first=self.decision.date()
+        forecasts=[]
+        accepted={}
+        labels=[]
+        paired={}
+        for i in range(76):
+            day=(first+timedelta(days=i)).isoformat()
+            for station in core.STATIONS:
+                clock=core.timestamp(self.decision+timedelta(days=i))
+                key=(station,day,clock)
+                accepted[key]=True
+                pred={"station":station,"event_local_date":day,
+                      "decision_time_utc":clock,
+                      "record_hash":core.hash_bytes(core.canonical(key)),
+                      "mode":"LIVE_AT_CAPTURE","fresh_source_ready_claimed":True,
+                      "candidate_status":"SUPPORTED"}
+                forecasts.append(pred)
+                if i==0:
+                    continue
+                label={"station":station,"event_local_date":day,"label_kind":"EXACT_SETTLEMENT",
+                       "record_hash":core.hash_bytes(core.canonical(("label",*key)))}
+                labels.append(label)
+                paired[key]={
+                    "station":station,"event_local_date":day,
+                    "decision_time_utc":clock,"band":"1",
+                    "b_crps_f":1.0,"candidate_crps_f":0.95,
+                    "delta_crps_f":-.05,"b_90pct_covered":True,
+                    "candidate_90pct_covered":True,
+                    "b_50pct_covered":True,"candidate_50pct_covered":True,
+                    "b_pit":.5,"candidate_pit":.5,
+                    "b_abs_center_error_f":0.,"candidate_abs_center_error_f":0.
+                }
+        def fake_load(_runtime,category):
+            return forecasts if category=="predictions" else labels if category=="outcomes" else []
+        def fake_classification(pred,source,_rules):
+            return ("EXACT_SETTLEMENT_CANDIDATE_FOR_AUDIT",source[0]) if source else ("OUTCOME_MISSING",None)
+        later=self.decision+timedelta(days=106)
+        with patch.object(scoring,"load_records",side_effect=fake_load), \
+             patch.object(scoring,"paired_classification",side_effect=fake_classification), \
+             patch.object(scoring,"paired_scores",side_effect=lambda pred,label:paired[(pred["station"],pred["event_local_date"],pred["decision_time_utc"])]), \
+             patch.object(scoring,"accepted_daytime_events",return_value=(accepted,sorted({r["event_local_date"] for r in forecasts}))):
+            early=scoring.evaluate(self.runtime,now=self.decision+timedelta(days=40))
+            self.assertEqual(early["status"],"ACCRUING_NOT_YET_CONFIRMABLE")
+            self.assertIsNone(early["prospective_metric"])
+            result=scoring.evaluate(self.runtime,now=later)
+            self.assertEqual(result["complete_date_count"],75)
+            self.assertEqual(result["status"],"METRIC_PASS_REQUIRES_INDEPENDENT_SOURCE_CONFIRMATION")
+            self.assertTrue(result["prospective_metric"]["weather_score_gate_pass"])
+            self.assertTrue(result["independent_external_verification_pending"])
+            # A source-accepted update with no R4 capture invalidates one day.
+            forecasts.pop()
+            incomplete=scoring.evaluate(self.runtime,now=later)
+            self.assertEqual(incomplete["status"],"COVERAGE_NO_GO")
+            self.assertEqual(incomplete["complete_date_count"],74)
 
 
 if __name__=="__main__":

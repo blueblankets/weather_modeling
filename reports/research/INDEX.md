@@ -22,6 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | `researcher4_online_width_v1/` | 42,657 frozen B OOF decisions, 8 stations, 28 folds, online station/time-band width | Retrospective development PASS: 0.913720 -> 0.900116 F CRPS (−0.013605, CI [−0.016771,−0.010486]); fresh confirmation required, midday adverse and low coverage remain | task #45, branch `codex/researcher4-online-width-v1`, shadow-only adapter |
+| `researcher4_width_prospective_v1/` | Independent #21 manifest, scorer and source ledger bridge; immutable width predictions and delayed source/version-based scoring | Engineering handoff complete on synthetic fixtures; 0 real accepted #21 events, 0 source-certified outcomes, 0 fresh scores; original C1+B unchanged | task #47, branch `codex/researcher4-width-prospective-v1`, blocked on #21/#11 |
 
 ## Index update rule
 

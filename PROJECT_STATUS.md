@@ -107,6 +107,16 @@ merged into `main` as of this status date.
   decisions worsen, one KDEN fold worsens and 90% interval coverage remains
   inadequate. An opt-in shadow-only adapter is available, with default live
   behavior unchanged. Neither exact settlement skill nor trading edge is shown.
+- Task #47, `codex/researcher4-width-prospective-v1`:
+  separate downstream integration of the **unmodified** #45 shadow width and
+  immutable C1+B forecast for future #21 accepted events. Producer ledger,
+  frozen model input and C1/B predictions are hash-verified and independently
+  reconstructed; delayed exact or ACIS proxy labels remain source segregated.
+  The 75-complete-eight-station-date successor confirmation scorer and
+  opt-in watcher/monitor are implemented and synthetic-tested. **No genuine
+  accepted #21 event and no source-certified #11 outcome exists locally**;
+  readiness audit verifies zero captured future model predictions and zero
+  fresh CRPS confirmation. Model defaults stay unchanged.
 
 The active critical path remains the accepted raw-source 29-field event
 producer (#21), followed by prospective paired forecast/outcome/quote

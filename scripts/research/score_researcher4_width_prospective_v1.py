@@ -1,0 +1,322 @@
+"""Strictly delayed source-bound weather-only scoring for R4 prospective shadow.
+
+The scorer cannot fit/modify any forecast. Missing, replayed, unverified or
+post-label predictions are tracked but never considered fresh confirmation.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+
+import numpy as np
+
+from researcher4_prospective_core_v1 import (
+    GRID, PROTOCOL, RULES, STATIONS, EvidenceError, canonical, hash_bytes, hash_file,
+    load_policy, load_records, put_immutable, strict_json, timestamp, utc,
+    verify_artifact,
+)
+
+
+def paired_scores(pred: dict, label: dict) -> dict:
+    truth = (float(label["label_f"]) >= GRID).astype(float)
+    b = np.asarray(pred["b_survival"], dtype=float)
+    c = np.asarray(pred["candidate_survival"], dtype=float)
+    if len(b) != 71 or len(c) != 71:
+        raise EvidenceError("paired prediction has wrong survival grid")
+    crps_b = float(np.square(b-truth).sum())
+    crps_c = float(np.square(c-truth).sum())
+    center = float(pred["b_location_f"])
+    y = float(label["label_f"])
+    bwidth = float(pred["b_scale_f"])
+    cwidth = float(pred["candidate_scale_f"])
+    def pit(width):
+        x = max(-40., min(40., (y-center)/width))
+        return float(1/(1+math.exp(-x)))
+    return {
+        "station":pred["station"],"event_local_date":pred["event_local_date"],
+        "decision_time_utc":pred["decision_time_utc"],
+        "band":str(pred["band"]), "label_f":y, "b_location_f":center,
+        "b_scale_f":bwidth, "candidate_scale_f":cwidth,
+        "b_crps_f":crps_b,"candidate_crps_f":crps_c,"delta_crps_f":crps_c-crps_b,
+        "b_50pct_covered":bool(abs(y-center)<=math.log(3)*bwidth),
+        "candidate_50pct_covered":bool(abs(y-center)<=math.log(3)*cwidth),
+        "b_90pct_covered":bool(abs(y-center)<=math.log(19)*bwidth),
+        "candidate_90pct_covered":bool(abs(y-center)<=math.log(19)*cwidth),
+        "b_pit":pit(bwidth),"candidate_pit":pit(cwidth),
+        "b_abs_center_error_f":abs(y-center),
+        "candidate_abs_center_error_f":abs(y-center),
+        "label_kind":label["label_kind"],
+        "capture_record_hash":pred["record_hash"],
+        "outcome_record_hash":label["record_hash"]
+    }
+
+
+def verify_saved_sources(pred: dict, label: dict) -> None:
+    for path_key, sha_key in (
+        ("producer_manifest_path","producer_manifest_sha256"),
+    ):
+        path=Path(pred[path_key])
+        if not path.is_file() or hash_file(path)!=pred[sha_key]:
+            raise EvidenceError(f"recorded producer artifact changed: {path}")
+    producer_root=Path(pred["producer_root"])
+    manifest=strict_json(Path(pred["producer_manifest_path"]))
+    if manifest.get("event_id") != pred["event_id"]:
+        raise EvidenceError("recorded producer event identity drift")
+    receipts=manifest.get("source_receipts")
+    if hash_bytes(canonical(receipts)) != pred["source_receipts_sha256"]:
+        raise EvidenceError("captured source receipt set differs from producer manifest")
+    for receipt in receipts:
+        verify_artifact(producer_root,receipt,"replayed source evidence")
+    for field in ("canonical_model_input","shadow_batch_manifest","prediction_distribution"):
+        verify_artifact(producer_root,manifest[field],field)
+    readiness=pred["readiness_certificate"]
+    if readiness:
+        cert=Path(readiness["path"])
+        if not cert.is_file() or hash_file(cert)!=readiness["sha256"]:
+            raise EvidenceError("original source consumer-ready certificate changed")
+    for path_key,sha_key in (
+        ("certificate_path","certificate_sha256"),("source_artifact_path","source_artifact_sha256")
+    ):
+        source=Path(label[path_key])
+        if not source.is_file() or hash_file(source)!=label[sha_key]:
+            raise EvidenceError(f"outcome source evidence changed: {source}")
+
+
+def paired_classification(pred: dict, outcomes: list[dict], rules: dict) -> tuple[str, dict | None]:
+    if pred["mode"]!="LIVE_AT_CAPTURE":
+        return "REPLAY_ONLY", None
+    if pred["candidate_status"]!="SUPPORTED":
+        return "OUT_OF_SUPPORT", None
+    if not pred["fresh_source_ready_claimed"] or pred["readiness_certificate"] is None:
+        return "SOURCE_READINESS_UNVERIFIED", None
+    if not outcomes:
+        return "OUTCOME_MISSING", None
+    if any(x["mode"]!="LIVE_LABEL_RECEIPT" for x in outcomes):
+        return "REPLAY_LABEL_PRESENT", None
+    # Multiple final revisions are not silently selected by their values or dates.
+    categories = defaultdict(list)
+    for entry in outcomes:
+        categories[entry["label_kind"]].append(entry)
+    for group in categories.values():
+        if len(group)>1:
+            return "OUTCOME_VERSION_CONFLICT", None
+    label=categories.get("EXACT_SETTLEMENT",[None])[0] or categories.get("ACIS_PROXY",[None])[0]
+    if label is None:
+        return "OUTCOME_MISSING", None
+    # All scored predictions must have preceded the first-public label time and
+    # the later local receipt. A later source correction can never rewrite the score.
+    capture=utc(pred["captured_at_utc"])
+    if not capture < utc(label["first_public_time_utc"]):
+        return "PREDICTION_NOT_FROZEN_BEFORE_FIRST_PUBLIC_LABEL", None
+    if not capture < utc(label["source_received_time_utc"]):
+        return "PREDICTION_NOT_FROZEN_BEFORE_LABEL_RECEIPT", None
+    verify_saved_sources(pred,label)
+    if label["label_kind"]=="ACIS_PROXY":
+        return "ACIS_PROXY_DIAGNOSTIC", label
+    rule=rules["rules"][pred["station"]]
+    if rule["revision_policy_status"]!="CAPTURED_EXPLICIT_LATEST_VERSION" or rule["window_semantics_status"]!="PROVEN":
+        return "EXACT_OPERATOR_OR_REVISION_UNCERTIFIED", None
+    return "EXACT_SETTLEMENT_CANDIDATE_FOR_AUDIT",label
+
+
+def daily(rows: list[dict], metric: str) -> dict[str,dict[str,float]]:
+    groups=defaultdict(lambda:defaultdict(list))
+    for item in rows:
+        groups[item["station"]][item["event_local_date"]].append(float(item[metric]))
+    return {station:{day:float(np.mean(v)) for day,v in sorted(daymap.items())}
+            for station,daymap in sorted(groups.items())}
+
+
+def station_bootstrap(values: dict[str,dict[str,float]], seed: int, resamples: int):
+    rng=np.random.default_rng(seed)
+    cis={}
+    pooled=np.zeros(resamples)
+    stations=sorted(values)
+    for station in stations:
+        v=np.asarray(list(values[station].values()))
+        draws=v[rng.integers(0,len(v),(resamples,len(v)))].mean(axis=1)
+        cis[station]=[float(x) for x in np.quantile(draws,[.025,.975])]
+        pooled+=draws/len(stations)
+    return [float(x) for x in np.quantile(pooled,[.025,.975])],cis
+
+
+def shared_week_bootstrap(values: dict[str,dict[str,float]], n: int, seed: int):
+    rng=np.random.default_rng(seed)
+    all_dates=sorted({d for s in values.values() for d in s})
+    if len(all_dates)<14:
+        return None
+    arr=np.full((len(values),len(all_dates)),np.nan)
+    for i,station in enumerate(sorted(values)):
+        for j,day in enumerate(all_dates):
+            if day in values[station]:
+                arr[i,j]=values[station][day]
+    draws=[]
+    for _ in range(n):
+        choices=[]
+        while len(choices)<len(all_dates):
+            start=int(rng.integers(0,len(all_dates)))
+            choices.extend((start+k)%len(all_dates) for k in range(7))
+        with np.errstate(invalid="ignore"):
+            means=np.nanmean(arr[:,choices[:len(all_dates)]],axis=1)
+        if np.all(np.isfinite(means)):
+            draws.append(float(np.mean(means)))
+    return [float(x) for x in np.quantile(draws,[.025,.975])]
+
+
+def descriptive(rows: list[dict], protocol: dict) -> dict:
+    if not rows:
+        return {"decisions":0, "station_dates":0, "message":"no qualified paired labels"}
+    delta=daily(rows,"delta_crps_f")
+    stats={
+        "decisions":len(rows),
+        "station_dates":sum(len(v) for v in delta.values()),
+        "distinct_stations":len(delta),
+        "mean_equal_available_station_date_delta_crps_f":float(np.mean([np.mean(list(v.values())) for v in delta.values()])),
+        "pooled_by_band":{}, "pooled_by_month":{},
+    }
+    for band in ("0","1","2"):
+        subset=[r["delta_crps_f"] for r in rows if r["band"]==band]
+        stats["pooled_by_band"][band]={"decisions":len(subset),"mean_delta_crps_f":float(np.mean(subset)) if subset else None}
+    for month in sorted({r["event_local_date"][:7] for r in rows}):
+        subset=[r["delta_crps_f"] for r in rows if r["event_local_date"].startswith(month)]
+        stats["pooled_by_month"][month]={"decisions":len(subset),"mean_delta_crps_f":float(np.mean(subset))}
+    return stats
+
+
+def final_metric(rows: list[dict], policy: dict) -> dict:
+    if not rows:
+        raise EvidenceError("cannot score a prospective horizon without rows")
+    settings=policy["confirmation"]
+    dd=daily(rows,"delta_crps_f")
+    if sorted(dd)!=sorted(STATIONS):
+        raise EvidenceError("prospective scoring omitted a station")
+    bdays=daily(rows,"b_crps_f")
+    cdays=daily(rows,"candidate_crps_f")
+    pooled=float(np.mean([np.mean(list(dd[s].values())) for s in STATIONS]))
+    baseline=float(np.mean([np.mean(list(bdays[s].values())) for s in STATIONS]))
+    candidate=float(np.mean([np.mean(list(cdays[s].values())) for s in STATIONS]))
+    interval,station_cis=station_bootstrap(dd,settings["bootstrap_seed"],settings["bootstrap_resamples"])
+    stations={}
+    for station in STATIONS:
+        subset=[r for r in rows if r["station"]==station]
+        baseline_90=float(np.mean([r["b_90pct_covered"] for r in subset]))
+        candidate_90=float(np.mean([r["candidate_90pct_covered"] for r in subset]))
+        stations[station]={
+            "station_dates":len(dd[station]),"decisions":len(subset),
+            "b_equal_date_crps_f":float(np.mean(list(bdays[station].values()))),
+            "candidate_equal_date_crps_f":float(np.mean(list(cdays[station].values()))),
+            "delta_crps_f":float(np.mean(list(dd[station].values()))),
+            "95pct_station_date_ci_f":station_cis[station],
+            "b_central_50pct_coverage":float(np.mean([r["b_50pct_covered"] for r in subset])),
+            "candidate_central_50pct_coverage":float(np.mean([r["candidate_50pct_covered"] for r in subset])),
+            "b_central_90pct_coverage":baseline_90,
+            "candidate_central_90pct_coverage":candidate_90,
+            "b_mean_pit":float(np.mean([r["b_pit"] for r in subset])),
+            "candidate_mean_pit":float(np.mean([r["candidate_pit"] for r in subset])),
+            "b_pit_outside_5_95":float(np.mean([(r["b_pit"]<.05 or r["b_pit"]>.95) for r in subset])),
+            "candidate_pit_outside_5_95":float(np.mean([(r["candidate_pit"]<.05 or r["candidate_pit"]>.95) for r in subset])),
+        }
+    cb=np.asarray([r["candidate_crps_f"] for r in rows])
+    pb=np.asarray([r["b_crps_f"] for r in rows])
+    tail=float(np.quantile(cb,.99)-np.quantile(pb,.99))
+    wins=sum(v["delta_crps_f"]<0 for v in stations.values())
+    safety_station=all(v["95pct_station_date_ci_f"][0]<=0 for v in stations.values())
+    safety_coverage=all(v["candidate_central_90pct_coverage"]-v["b_central_90pct_coverage"] >= -settings["maximum_station_central_90pct_coverage_drop"] for v in stations.values())
+    pass_primary=(pooled <= -settings["practical_gain_minimum_f"] and interval[1]<0 and wins>=settings["minimum_station_point_gains"] and safety_station and tail<=settings["maximum_p99_crps_degradation_f"] and safety_coverage)
+    return {
+        "equal_station_date_b_crps_f":baseline,
+        "equal_station_date_candidate_crps_f":candidate,
+        "delta_equal_station_date_crps_f":pooled,
+        "station_stratified_date_bootstrap_95pct_ci_f":interval,
+        "joint_station_seven_day_block_bootstrap_95pct_ci_f":shared_week_bootstrap(dd,settings["bootstrap_resamples"],settings["bootstrap_seed"]+1),
+        "stations_improved":wins, "station_safety_pass":safety_station,
+        "station_central_90pct_coverage_safety_pass":safety_coverage,
+        "delta_p99_crps_f":tail,
+        "delta_p95_absolute_center_error_f":0.0,
+        "b_ge5f_center_error_rate":float(np.mean([r["b_abs_center_error_f"]>=5 for r in rows])),
+        "candidate_ge5f_center_error_rate":float(np.mean([r["candidate_abs_center_error_f"]>=5 for r in rows])),
+        "forecast_clocks":descriptive(rows,policy),
+        "station_results":stations,"weather_score_gate_pass":pass_primary,
+        "verdict":"METRIC_PASS_PENDING_INDEPENDENT_SOURCE_AUDIT" if pass_primary else "NO_GO_PROSPECTIVE_WEATHER_SKILL"
+    }
+
+
+def evaluate(runtime: Path, *, now=None) -> dict:
+    spec,_,rules=load_policy()
+    forecasts=load_records(runtime,"predictions")
+    outcomes=load_records(runtime,"outcomes")
+    linked=defaultdict(list)
+    for x in outcomes:
+        linked[(x["station"],x["event_local_date"])].append(x)
+    strata=defaultdict(list)
+    counts=Counter()
+    for pred in forecasts:
+        status,label=paired_classification(pred,linked.get((pred["station"],pred["event_local_date"]),[]),rules)
+        counts[status]+=1
+        if label is not None:
+            strata[label["label_kind"]].append(paired_scores(pred,label))
+    fresh=strata["EXACT_SETTLEMENT"]
+    dates=sorted({r["event_local_date"] for r in fresh})
+    first_event_dates=sorted({p["event_local_date"] for p in forecasts if p["mode"]=="LIVE_AT_CAPTURE" and p["fresh_source_ready_claimed"] and p["candidate_status"]=="SUPPORTED"})
+    settings=spec["confirmation"]
+    start=(date.fromisoformat(first_event_dates[0])+timedelta(days=1)) if first_event_dates else None
+    end=start+timedelta(days=settings["maximum_elapsed_calendar_days_from_first_full_day"]) if start else None
+    grouped=defaultdict(set)
+    for r in fresh:
+        if start and start<=date.fromisoformat(r["event_local_date"])<end:
+            grouped[r["event_local_date"]].add(r["station"])
+    complete_dates=sorted(k for k,v in grouped.items() if v==set(STATIONS))
+    required=settings["required_complete_8_station_dates"]
+    selected=complete_dates[:required]
+    metric=None
+    if len(selected)>=required:
+        subset=[r for r in fresh if r["event_local_date"] in selected]
+        metric=final_metric(subset,spec)
+        status=("METRIC_PASS_REQUIRES_INDEPENDENT_SOURCE_CONFIRMATION"
+                if metric["weather_score_gate_pass"] else "NO_GO_PROSPECTIVE_WEATHER_SKILL")
+    elif not start:
+        status="WAITING_FOR_FIRST_REAL_ACCEPTED_EVENT"
+    elif end and (now is not None and now.date() >= end + timedelta(days=7)):
+        status="COVERAGE_NO_GO"
+    elif end and (now is not None and now.date() >= end):
+        status="PENDING_FINAL_LABEL_PUBLICATION_WINDOW"
+    else:
+        status="ACCRUING_NOT_YET_CONFIRMABLE"
+    all_hashes=sorted(x["record_hash"] for x in [*forecasts,*outcomes])
+    input_digest=hash_bytes(canonical({"protocol_sha256":hash_file(PROTOCOL),"inputs":all_hashes}))
+    result={
+        "experiment_id":spec["experiment_id"],"status":status,
+        "model_state_sha256":spec["parent_state_sha256"],
+        "protocol_sha256":hash_file(PROTOCOL),
+        "input_set_sha256":input_digest,
+        "raw_accepted_events":len(forecasts),"stored_outcome_certificates":len(outcomes),
+        "event_quality_counts":dict(sorted(counts.items())),
+        "source_segregation":"EXACT_SETTLEMENT can count only with bound sources, ACIS_PROXY always diagnostic",
+        "proxy_diagnostic":descriptive(strata["ACIS_PROXY"],spec),
+        "exact_settlement_preliminary":descriptive(fresh,spec),
+        "confirmation_start_first_full_day":None if start is None else start.isoformat(),
+        "confirmation_end_exclusive":None if end is None else end.isoformat(),
+        "required_complete_8_station_dates":required,
+        "complete_date_count":len(complete_dates),
+        "first_eligible_complete_dates":selected,
+        "complete_dates_discovered_all":complete_dates,
+        "prospective_metric":metric,
+        "independent_external_verification_pending":True,
+        "operational_c1_b_modified":False,
+        "market_trades_or_prices_used":False
+    }
+    # The digest keys an immutable result snapshot. An updated label set writes
+    # another snapshot; nothing rewrites the previous scored comparison.
+    snapshot_path=runtime/"evaluations"/f"{input_digest}.json"
+    if snapshot_path.exists():
+        saved=load_records(runtime,"evaluations")
+        for x in saved:
+            if x["input_set_sha256"]==input_digest:
+                if canonical({k:v for k,v in x.items() if k!="record_hash"})!=canonical(result):
+                    raise EvidenceError("existing immutable evaluation snapshot differs")
+                return x
+    return put_immutable(snapshot_path,result)

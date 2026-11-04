@@ -1,0 +1,152 @@
+{
+  "base": {
+    "branch": "codex/researcher2-r6-market-weather-pool-v1",
+    "commit": "a9e057d60ddf82aaefed36c9e74226d6bf8d5130"
+  },
+  "baseline": "Current exact-time normalized market midpoint PMF on the same 10,652 exact-minute rows.",
+  "benchmark": {
+    "bytes": 16518194,
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "date_range": [
+      "2026-01-31",
+      "2026-06-29"
+    ],
+    "exact_time_filter": "match_type=exact_minute; each of six selected quote epochs equals decision_epoch; market_completion_epoch equals decision_epoch",
+    "exact_time_rows": 10652,
+    "key": [
+      "station",
+      "event_local_date",
+      "decision_time_utc"
+    ],
+    "outcome": "Existing ACIS-proxy winner_index; exposed development only",
+    "parent_rows": 31412,
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "station_dates": 755,
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "board_task": 84,
+  "candidate": {
+    "alpha_grid": "0.00 to 0.30 inclusive by 0.05",
+    "eligibility": "immediately previous exact-time row in the same station/event date; decision timestamp and epoch strictly earlier; lag 15-30 minutes; identical six bracket type/floor/cap fields",
+    "expected_preflight": {
+      "eligible_prior_rows": 8089,
+      "eligible_station_dates": 562,
+      "fallback_rows": 2563,
+      "nonzero_pmf_change_rows": 6738
+    },
+    "fallback": "Use current midpoint PMF exactly when predecessor is missing, stale, or has a different bracket ladder",
+    "formula": "P_t(alpha)=(1-alpha)*midpoint_t+alpha*midpoint_previous"
+  },
+  "candidate_branch": "codex/researcher2-market-path-smoothing-v1",
+  "coverage_preflight": {
+    "bytes": 1982,
+    "path": "reports/research/researcher2_market_path_smoothing_v1/coverage_preflight.json",
+    "sha256": "6f64b1d1ea4eaaea4f352da549942129afa71c2ef82c0589f68dbf6b20d27215"
+  },
+  "data_policy": {
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "new_weather_data": false,
+    "row_level_join_persisted": false
+  },
+  "experiment_id": "researcher2_market_path_smoothing_v1",
+  "exposure": "All exact-time market quotes and ACIS-proxy outcomes have been exposed in prior development work.",
+  "fit": {
+    "objective": "Minimize six-bin RPS; average decisions within station-date, station-dates equally within station, then stations equally",
+    "schedule": "One pooled alpha per UTC calendar day D",
+    "selection": "Use alpha=0 if support is insufficient or no grid point improves alpha=0 by 1e-12; ties among improved minima choose the smallest alpha",
+    "support_on_eligible_pairs": {
+      "minimum_rows": 1000,
+      "minimum_station_dates": 30,
+      "minimum_stations": 8
+    },
+    "training_cutoff": "decision_time_utc strictly earlier than 00:00 UTC on D minus seven calendar days",
+    "training_population": "All exact-time rows before the cutoff; candidate equals current midpoint on predecessor-ineligible rows"
+  },
+  "gates": {
+    "incremental_market_rps": "all-row delta <= -0.001, date-cluster 95% interval upper < 0, at least 6/8 station means improve, no station worsens by more than +0.005, and open-tail mean delta <= +0.005",
+    "pass_interpretation": "Exposed informational score improvement only; no settlement-exact, execution, promotion, or fresh-confirmation claim"
+  },
+  "hypothesis": "The immediately preceding exact-time midpoint PMF, when the six contract brackets match and the quote is 15-30 minutes old, may reduce short-horizon overreaction beyond the current midpoint. A single pooled convex-pool coefficient learned only from embargoed past outcomes tests this mechanism.",
+  "information_source": "Previously observed exact-time market midpoint from the same station/event date; no weather forecasts are used.",
+  "limitations": [
+    "Stored exact quote timestamps do not certify actual historical exchange-feed receipt latency.",
+    "The ACIS-proxy winner_index is not independently verified contract settlement.",
+    "Normalized midpoint probabilities are not executable bids/asks; no costs, fills, liquidity, or capital are modeled.",
+    "This candidate does not use weather forecasts and cannot establish a weather-model improvement."
+  ],
+  "locked_files": [
+    {
+      "bytes": 4857,
+      "path": "reports/research/researcher2_market_path_smoothing_v1/PREDECLARATION.md",
+      "sha256": "883747f3fc13d7411555fbcd42d614c60af17b74dd4705460301c07ae92f02f1"
+    },
+    {
+      "bytes": 2190,
+      "path": "reports/research/researcher2_market_path_smoothing_v1/SOURCE_REGISTER.md",
+      "sha256": "e8cc25c44ced4c0348f47e5fe4fc6af5d69673a9362dea65dfffa32725f7de66"
+    },
+    {
+      "bytes": 1367,
+      "path": "reports/research/researcher2_market_path_smoothing_v1/COVERAGE_PREFLIGHT.md",
+      "sha256": "5686cd444f6bbbd5b0a5b5fd5060d371ba3232eaefc0e7b9bd923b3b97901ed4"
+    },
+    {
+      "bytes": 1982,
+      "path": "reports/research/researcher2_market_path_smoothing_v1/coverage_preflight.json",
+      "sha256": "6f64b1d1ea4eaaea4f352da549942129afa71c2ef82c0589f68dbf6b20d27215"
+    },
+    {
+      "bytes": 7861,
+      "path": "scripts/research/preflight_researcher2_market_path_smoothing_v1.py",
+      "sha256": "da125f3b87d94fd4397ec5d339594e6fae2102bc19e8722f55fa0722aacdcc8c"
+    }
+  ],
+  "market_use": {
+    "produces_market_probabilities": true,
+    "produces_trade_decisions": false,
+    "uses_market_prices": true
+  },
+  "mode": "prequential exact-time market-PMF path smoothing",
+  "owner": "Researcher 2",
+  "predeclaration": {
+    "bytes": 4857,
+    "path": "reports/research/researcher2_market_path_smoothing_v1/PREDECLARATION.md",
+    "sha256": "883747f3fc13d7411555fbcd42d614c60af17b74dd4705460301c07ae92f02f1"
+  },
+  "primary_metric": "All-row equal-station/date adapted-policy RPS minus current midpoint RPS across all 10,652 exact-time decisions.",
+  "schema_version": 1,
+  "scorer": {
+    "bytes": 28648,
+    "path": "scripts/research/evaluate_researcher2_market_path_smoothing_v1.py",
+    "sha256": "44452ea1c65019f15fac9a8c26a5dbf85c42c85f7a26473c72bab9df602f1efe"
+  },
+  "secondary_metrics": [
+    "Eligible-pair-only score on exact rows with a valid previous PMF",
+    "Station, local-time-band, open-tail and interior deltas",
+    "Selected alpha distribution and predecessor fallback coverage"
+  ],
+  "source_register": {
+    "bytes": 2190,
+    "path": "reports/research/researcher2_market_path_smoothing_v1/SOURCE_REGISTER.md",
+    "sha256": "e8cc25c44ced4c0348f47e5fe4fc6af5d69673a9362dea65dfffa32725f7de66"
+  },
+  "status": "PREDECLARED",
+  "uncertainty": {
+    "interpretation": "Descriptive only; all dates and outcomes are exposed historical development evidence",
+    "replicates": 20000,
+    "seed_all_rows": 20261119,
+    "seed_eligible_pairs": 20261120,
+    "unit": "calendar event date, resampled jointly across stations"
+  }
+}

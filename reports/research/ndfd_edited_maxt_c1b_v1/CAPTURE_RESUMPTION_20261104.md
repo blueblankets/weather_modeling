@@ -203,3 +203,44 @@ hash-audited set therefore remains unchanged at 105 objects.
 The refreshed artifacts are source-lineage and consumer-readiness evidence.
 They do not change the model, evaluation population, source gate, or scoring
 protocol.
+
+## Follow-up capture checkpoint — 2026-11-04 02:51Z
+
+The original collector (PID 40968) and candidate adapter (PID 11224) were
+reverified present at `02:49:37Z`; both retain their original start times and
+locks. No process was relaunched. The source collector completed poll 327 at
+`02:49:12.856Z` with HTTP 200 and no new object. The adapter durably advanced
+its cursor through source sequence 327 at `02:49:16.183Z`.
+
+A fresh hash-only audit passes through poll 327: 328 ledger entries, 106
+verified objects / 334,079,969 bytes, 187 missed-as-of keys, and ledger tail
+`702f43c079026a740fb1e99c56736c27e2bff4690099f4d1c94428dba7fae703`. The
+hash-bound audit is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_hash_audit_asof_20261104T0251Z.json`
+(SHA-256
+`eaafe2b139fef9cca78dcb7a6a05cca3eab7cbc15f3e5d9551aff046182ad002`).
+
+The newly accepted source object is `YGUZ98_KWBN_202611040215`, source ledger
+sequence 321, SHA-256
+`cde6a347d2894d0dc2e52520a7a685b4131e025c3e58dde65c681d162f68b93c`. Its
+successful GET receipt was `02:19:08.792Z`, parser completion `02:19:09.074Z`,
+and candidate-adapter feature-ready time `02:19:10.824Z`. The 24-row adapter
+batch SHA-256 is
+`f68149f0a3a2772498583acf05c684001f1b4c7832289608c1f452c18deca6b5`.
+
+Compared with the preceding `01:46Z` issue, the `02:15Z` candidate rows match
+24/24 station, band, and exact interval identities; zero matched MaxT values
+changed. All 24 intervals cover 12 hours (0.5 of the fixed-LST settlement day).
+The comparison sidecar is
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_value_delta_20261104T0146Z_to_0215Z.json`
+(SHA-256
+`3363e9264ab79e5b0ac89bb3dd7ff01fc1c57a018c07c800e38d1cc818817aaf`).
+Across the live adapter ledger there are six accepted batches / 144 candidate
+rows. The latest full C1+B readiness sidecar remains 0/2,544 as of 01:59Z: these
+rows use `ndfd_candidate_interval_max_v1`, not the frozen 29-feature event
+schema or shared accepted-event key.
+
+This is a source-capture and adapter-alignment update only. It includes no
+weather or contract score, market quote, settlement outcome, or edge claim.
+Task #21's clean upstream-builder handoff remains the decisive dependency for
+turning these receipts into comparable C1+B events.

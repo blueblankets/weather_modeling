@@ -165,6 +165,7 @@ not merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
+| R1 task #78 online-width market screen | `codex/r1-r7-composite-market-rps-v1` | Active; fixed #45 saved output with the exact C1 fallback policy is predeclared and key-only preflight passed; market outcomes have not been scored |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
 | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1`, preregistered before #68 scored | Active under R5; existing Stage1 data only, with historical receipt and settlement timing uncertified |
 

@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | No active Researcher 1 model task | — | Tasks #69 and #73 ended without a market screen; select any next work from existing data, do not retune exposed candidate rows, and avoid active owners |
+| — | R1 task #78: saved #45 width market-RPS screen with frozen C1 fallback | `codex/r1-r7-composite-market-rps-v1` | Publish the frozen protocol before one full-panel score; use C1 on exactly 1,433 predeclared KLAX keys, do not refit/tune/collect, and report informationally |
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
 
 ## Model experiment status and gate
@@ -68,7 +68,11 @@ family B, but cover only 29,979 of the authoritative 31,412 market rows. Its
 frozen protocol prohibited fallback and panel shrinkage; 1,433 KLAX keys over
 34 station-dates are uncovered. No market prices, winner indices, or RPS
 outcomes were used. Do not repeat this strict screen or silently alter its
-coverage rule; see `reports/research/r1_online_width_market_rps_v1/REPORT.md`.
+coverage rule. Its separate task #78 preregisters one fixed-output C1 fallback
+policy over the same exact full panel; key-only preflight passed but market
+outcome scoring has not started pending publication of the frozen commit. See
+`reports/research/r1_online_width_market_rps_v1/REPORT.md` and
+`reports/research/r1_online_width_c1_fallback_market_rps_v1/PREDECLARATION.md`.
 
 ## Dependency-ordered queue
 

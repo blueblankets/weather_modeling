@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher2_observation_age_width_v1",
+  "board_task": 76,
+  "owner": "Researcher 2",
+  "display_name": "TropoQuill",
+  "status": "PREDECLARED",
+  "mode": "existing-data prequential width adjustment and fixed development evaluation",
+  "thesis": "The committed #53 prequential weather distribution may be too narrow when its latest quality-accepted temperature observation is stale. A single pooled, strictly prequential observation-age scale factor may lower equal-station/date weather CRPS and improve six-bracket RPS against corrected C1. Beating the historical midpoint is separately measured and does not establish executable edge.",
+  "base": {
+    "branch": "codex/researcher2-observation-age-width-v1",
+    "commit": "9cba0d3c4e5b08278d203ba495c6c27c2d56b45c"
+  },
+  "candidate": {
+    "source_task": 53,
+    "commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+    "bytes": 7453726,
+    "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "rows": 42657,
+    "keys": ["station", "event_local_date", "decision_time_utc"],
+    "center": "prequential_location_f",
+    "base_scale": "candidate_scale_f",
+    "weather_label": "label_f",
+    "base_crps_field": "composite_crps_f",
+    "base_equal_station_date_crps_f": 0.8886623427517313
+  },
+  "age_feature": {
+    "source_panel": "data/processed/full_history_causal_training_panel_v1",
+    "panel_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "panel_builder": "scripts/research/build_intraday_probability_panel_v2.py",
+    "panel_builder_sha256": "b35e373e38a290ee4fa9786090e2dd118ff68c9c24dca75aa72720edffbcae90",
+    "quality_policy": "configs/intraday_observation_feature_qc_v1.json",
+    "quality_policy_sha256": "d0361fd4e529a56b317b27ef576415c800d691ca997ef268b0d14a98302e35fb",
+    "observation_assumed_delay_minutes": 15,
+    "maximum_age_minutes": 180,
+    "parity_rule": "At all 42,657 exact candidate keys, reconstruct the latest QC-accepted temperature whose observation and assumed-availability times are no later than the decision and whose age is at most 180 minutes; require value equality to Stage-1 current_temp_f within 1e-6 F. Missing current_temp_f must be exactly 654 KLAX keys; use exact base #53 distribution there.",
+    "pre_score_parity": {
+      "candidate_rows": 42657,
+      "nonmissing_exact_current_temp_matches": 42003,
+      "missing_age_fallbacks": 654,
+      "station_counts": {
+        "KATL": {"keys": 4966, "matched": 4966, "missing": 0},
+        "KAUS": {"keys": 3067, "matched": 3067, "missing": 0},
+        "KBOS": {"keys": 6077, "matched": 6077, "missing": 0},
+        "KDEN": {"keys": 6485, "matched": 6485, "missing": 0},
+        "KLAX": {"keys": 6835, "matched": 6181, "missing": 654},
+        "KMSY": {"keys": 4577, "matched": 4577, "missing": 0},
+        "KPHX": {"keys": 4325, "matched": 4325, "missing": 0},
+        "KSEA": {"keys": 6325, "matched": 6325, "missing": 0}
+      }
+    }
+  },
+  "model": {
+    "factor": "1 for missing age; otherwise min(2, exp(beta * ln(1 + max(age_minutes - 15, 0) / 15)))",
+    "scale": "candidate_scale_f * factor",
+    "center": "Unchanged prequential_location_f",
+    "beta_grid": "0.00 through 1.00 inclusive in 0.05 increments",
+    "update_schedule": "Once per UTC calendar day D",
+    "training_cutoff": "Only rows with decision_time_utc strictly earlier than 00:00 UTC on D minus 7 calendar days",
+    "training_minimum": {"rows": 1000, "station_dates": 30, "stations": 8},
+    "training_objective": "Integer-threshold weather CRPS; decisions averaged within station-date, dates equally within station, then stations equally",
+    "no_effect_tiebreak": "Keep beta=0 unless the minimum training objective is at least 1e-12 below beta=0; choose the smallest beta on ties",
+    "weather_crps": "Sum squared logistic survival errors for integer thresholds k=40..110 inclusive"
+  },
+  "benchmark": {
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "bytes": 16518194,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "rows": 31412,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "station_dates": 840,
+    "exact_candidate_matches": 29979,
+    "c1_fallback_rows": 1433,
+    "candidate_only_rows": 12678,
+    "label": "Existing ACIS-proxy six-bracket winner_index; not certified exact event-specific Kalshi settlement",
+    "c1_rps_expected": 0.08820384644044978,
+    "normalized_midpoint_rps_expected": 0.05653957119684724,
+    "policy": "Use age-adjusted candidate distribution on exact key match; otherwise the benchmark's frozen C1 six-bracket vector. Never interpolate or alter benchmark population.",
+    "bracket_mapping": "D011: less=1-S(cap), between=S(floor)-S(cap+1), greater=S(floor+1)",
+    "rps": "Mean five squared cumulative probability errors over six ordered outcomes"
+  },
+  "primary_metric": "Equal-station/date age-adjusted weather CRPS minus unmodified #53 composite CRPS on all 42,657 candidate keys",
+  "secondary_market_metrics": [
+    "All-key equal-station/date policy RPS minus corrected C1 RPS",
+    "All-key equal-station/date policy RPS minus normalized Kalshi midpoint RPS (informational market-score comparison)"
+  ],
+  "uncertainty": {
+    "unit": "station-date; resampled independently within each station",
+    "replicates": 4000,
+    "weather_seed": 20261105,
+    "market_vs_c1_seed": 20261106,
+    "market_vs_midpoint_seed": 20261107,
+    "interpretation": "Descriptive intervals only; development data and prior overlapping scores are exposed"
+  },
+  "gates": {
+    "weather_crps_improvement": "delta <= -0.005 F, paired 95% interval upper < 0, at least 6/8 station means improve, and no station mean worsens by more than +0.02 F",
+    "market_rps_vs_c1": "policy-minus-C1 < 0 and paired 95% interval upper < 0",
+    "market_midpoint": "Report whether policy-minus-midpoint < 0 and its paired 95% interval upper < 0; informational only",
+    "no_promotion": "No historical result can establish fresh confirmation, settlement-exact skill, executable edge, or production eligibility"
+  },
+  "fail_closed": [
+    "Any frozen candidate, benchmark, source panel manifest, source observation archive, policy, builder, or used partition identity mismatch",
+    "Any row/key/station/date count or candidate/benchmark overlap/fallback mismatch",
+    "Any nonmissing age/current-temperature parity mismatch or missing-age count other than 654 KLAX keys",
+    "Any invalid candidate scale, distribution, or D011 bracket vector",
+    "Failure to reproduce #53 composite CRPS, corrected C1 RPS, or midpoint RPS baselines within 2e-12"
+  ],
+  "data_policy": {
+    "new_weather_data": false,
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "output_policy": "Aggregate metrics only; do not persist row-level joined candidate, label, observation-age, or quote data"
+  },
+  "exposure": "2026 candidate rows, labels, and market benchmark are exposed historical development evidence; no fresh confirmation or independent settlement certification",
+  "scorer": {
+    "path": "scripts/research/evaluate_researcher2_observation_age_width_v1.py",
+    "bytes": 39015,
+    "sha256": "6cb0a3e6ba74040beaa20b915c9437d3cd49917f84e96b453f8dcc9a00e8434e"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "board_task": 84,
+  "coverage_preflight": {
+    "bytes": 1982,
+    "path": "coverage_preflight.json",
+    "sha256": "6f64b1d1ea4eaaea4f352da549942129afa71c2ef82c0589f68dbf6b20d27215"
+  },
+  "experiment_id": "researcher2_market_path_smoothing_v1",
+  "metrics": {
+    "bytes": 8752,
+    "path": "metrics.json",
+    "sha256": "6ce0eb0df7cfa155814064c53efbb1a1bcbf4700e1db7637b4ac3335e19f0032"
+  },
+  "new_data_collected": false,
+  "predeclaration_commit": "72d12fb7fdcbec40d481b4ae1e126abcaec00fa3",
+  "predeclared_registry_sha256": "8a5620a3ea1ec10cae4fede5443a8790aa7ea59aa2bb7f4a5154d2b26448bd59",
+  "report": {
+    "bytes": 2522,
+    "path": "REPORT.md",
+    "sha256": "253e48d95db4685e5a34146c81972c92741a815370e9ebd58f33733fcd644f89"
+  },
+  "row_level_join_persisted": false,
+  "schema_version": 1,
+  "scorer_sha256": "44452ea1c65019f15fac9a8c26a5dbf85c42c85f7a26473c72bab9df602f1efe",
+  "status": "SCORED_DEVELOPMENT_ONLY"
+}

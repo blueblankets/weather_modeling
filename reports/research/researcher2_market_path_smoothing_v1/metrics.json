@@ -1,0 +1,274 @@
+{
+  "all_key_equal_station_date": {
+    "means": {
+      "adapted_rps": 0.05718250298129767,
+      "delta_vs_market": -4.683766534241424e-06,
+      "market_rps": 0.057187186747831936
+    },
+    "stations": {
+      "KATL": {
+        "adapted_rps": 0.06721528986715401,
+        "delta_vs_midpoint": 1.7956715459736912e-05,
+        "eligible_prior_rows": 834,
+        "midpoint_rps": 0.06719733315169427,
+        "rows": 1126,
+        "station_dates": 84
+      },
+      "KAUS": {
+        "adapted_rps": 0.052271646362005,
+        "delta_vs_midpoint": -3.957252307870888e-05,
+        "eligible_prior_rows": 488,
+        "midpoint_rps": 0.052311218885083714,
+        "rows": 642,
+        "station_dates": 53
+      },
+      "KBOS": {
+        "adapted_rps": 0.07747151053208867,
+        "delta_vs_midpoint": -3.7697875921186516e-05,
+        "eligible_prior_rows": 666,
+        "midpoint_rps": 0.07750920840800986,
+        "rows": 1057,
+        "station_dates": 107
+      },
+      "KDEN": {
+        "adapted_rps": 0.05905563701829904,
+        "delta_vs_midpoint": 5.066957643224577e-06,
+        "eligible_prior_rows": 1227,
+        "midpoint_rps": 0.059050570060655824,
+        "rows": 1640,
+        "station_dates": 112
+      },
+      "KLAX": {
+        "adapted_rps": 0.045616821523531324,
+        "delta_vs_midpoint": 6.8297337541453384e-06,
+        "eligible_prior_rows": 3131,
+        "midpoint_rps": 0.045609991789777184,
+        "rows": 3660,
+        "station_dates": 149
+      },
+      "KMSY": {
+        "adapted_rps": 0.050076875071324474,
+        "delta_vs_midpoint": 5.18343774172518e-06,
+        "eligible_prior_rows": 461,
+        "midpoint_rps": 0.05007169163358275,
+        "rows": 600,
+        "station_dates": 56
+      },
+      "KPHX": {
+        "adapted_rps": 0.04819456009194239,
+        "delta_vs_midpoint": 2.27941694415827e-05,
+        "eligible_prior_rows": 304,
+        "midpoint_rps": 0.04817176592250081,
+        "rows": 514,
+        "station_dates": 80
+      },
+      "KSEA": {
+        "adapted_rps": 0.0575576833840365,
+        "delta_vs_midpoint": -1.80307473144507e-05,
+        "eligible_prior_rows": 978,
+        "midpoint_rps": 0.05757571413135096,
+        "rows": 1413,
+        "station_dates": 114
+      }
+    }
+  },
+  "benchmark": {
+    "bytes": 16518194,
+    "calendar_dates": 149,
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "date_range": [
+      "2026-01-31",
+      "2026-06-29"
+    ],
+    "exact_time_rows": 10652,
+    "parent_rows": 31412,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "station_dates": 755
+  },
+  "board_task": 84,
+  "data_collection": {
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "new_weather_data": false
+  },
+  "diagnostics": {
+    "by_local_time_band": {
+      "08_to_10": {
+        "delta_vs_midpoint": 9.615683101197182e-08,
+        "eligible_prior_rows": 1259,
+        "rows": 1596
+      },
+      "10_to_12": {
+        "delta_vs_midpoint": 8.243514404713513e-06,
+        "eligible_prior_rows": 1125,
+        "rows": 1503
+      },
+      "12_to_14": {
+        "delta_vs_midpoint": 1.7009570185493153e-05,
+        "eligible_prior_rows": 1012,
+        "rows": 1434
+      },
+      "14_or_later": {
+        "delta_vs_midpoint": -1.4930005736376371e-05,
+        "eligible_prior_rows": 2763,
+        "rows": 3530
+      },
+      "before_08": {
+        "delta_vs_midpoint": -1.3976250102775771e-07,
+        "eligible_prior_rows": 1930,
+        "rows": 2589
+      }
+    },
+    "by_winner_class": {
+      "interior": {
+        "delta_vs_midpoint": -6.05643974725303e-06,
+        "rows": 8658
+      },
+      "open_tail": {
+        "delta_vs_midpoint": 1.8208165529450335e-05,
+        "rows": 1994
+      }
+    },
+    "open_tail_delta_vs_midpoint": 1.8208165529450335e-05
+  },
+  "eligible_pair_equal_station_date": {
+    "means": {
+      "adapted_rps": 0.05738371900642184,
+      "delta_vs_market": -9.84545887276296e-06,
+      "market_rps": 0.0573935644652946
+    },
+    "paired_date_cluster_interval95": {
+      "lower_95": -5.753928420867657e-05,
+      "replicates": 20000,
+      "seed": 20261120,
+      "unit": "calendar event date, resampled jointly across stations",
+      "upper_95": 3.406460442941202e-05
+    },
+    "stations": {
+      "KATL": {
+        "adapted_rps": 0.06708299974807685,
+        "delta_vs_market": 4.418481359395839e-05,
+        "market_rps": 0.0670388149344829
+      },
+      "KAUS": {
+        "adapted_rps": 0.05030389040334197,
+        "delta_vs_market": -9.102467688452438e-05,
+        "market_rps": 0.0503949150802265
+      },
+      "KBOS": {
+        "adapted_rps": 0.08692583832780881,
+        "delta_vs_market": -0.00015236540982586789,
+        "market_rps": 0.08707820373763468
+      },
+      "KDEN": {
+        "adapted_rps": 0.06131631283526405,
+        "delta_vs_market": 3.543066004873166e-05,
+        "market_rps": 0.06128088217521532
+      },
+      "KLAX": {
+        "adapted_rps": 0.04694718488654636,
+        "delta_vs_market": 1.8527270266230078e-05,
+        "market_rps": 0.04692865761628013
+      },
+      "KMSY": {
+        "adapted_rps": 0.03762205733374513,
+        "delta_vs_market": 8.21727302103099e-06,
+        "market_rps": 0.037613840060724095
+      },
+      "KPHX": {
+        "adapted_rps": 0.05318095844219675,
+        "delta_vs_market": 0.00010625993810041091,
+        "market_rps": 0.05307469850409635
+      },
+      "KSEA": {
+        "adapted_rps": 0.05569051007439478,
+        "delta_vs_market": -4.7993539302073444e-05,
+        "market_rps": 0.05573850361369685
+      }
+    }
+  },
+  "experiment_id": "researcher2_market_path_smoothing_v1",
+  "fit": {
+    "assigned_alpha_by_all_rows": {
+      "0.00": 7419,
+      "0.05": 2952,
+      "0.10": 281,
+      "0.15": 0,
+      "0.20": 0,
+      "0.25": 0,
+      "0.30": 0
+    },
+    "assigned_alpha_by_eligible_rows": {
+      "0.00": 6240,
+      "0.05": 1603,
+      "0.10": 246,
+      "0.15": 0,
+      "0.20": 0,
+      "0.25": 0,
+      "0.30": 0
+    },
+    "baseline_alpha": 0.0,
+    "default_alpha_days": 44,
+    "eligible_fit_days": 105,
+    "embargo_days": 7,
+    "grid_max": 0.3,
+    "grid_min": 0.0,
+    "grid_step": 0.05,
+    "minimum_eligible_pair_rows": 1000,
+    "minimum_eligible_station_dates": 30,
+    "minimum_eligible_stations": 8,
+    "utc_days": 149
+  },
+  "gates": {
+    "market_path_rps_pass": false,
+    "minimum_practical_delta": -0.001,
+    "open_tail_delta": 1.8208165529450335e-05,
+    "primary_ci_upper": 8.422434889511779e-06,
+    "primary_delta_vs_midpoint": -4.683766534241424e-06,
+    "station_means_improved": 3
+  },
+  "limitations": [
+    "The winner_index is an exposed ACIS proxy rather than independently verified event-specific settlement.",
+    "Exact stored quote epochs establish timestamp alignment in this artifact, not exchange-feed availability latency or executable fills.",
+    "Normalized midpoint probabilities are informational; spreads, fees, slippage, latency, liquidity, queue position, capital, and risk are not evaluated.",
+    "All dates and outcomes in this experiment have been exposed in prior development work; confidence intervals are descriptive, not fresh confirmation.",
+    "This experiment uses no weather forecast and cannot establish a weather-model improvement."
+  ],
+  "paired_date_cluster_interval95": {
+    "lower_95": -1.937593232301335e-05,
+    "replicates": 20000,
+    "seed": 20261119,
+    "unit": "calendar event date, resampled jointly across stations",
+    "upper_95": 8.422434889511779e-06
+  },
+  "predeclaration_commit": "72d12fb7fdcbec40d481b4ae1e126abcaec00fa3",
+  "prior_quote_feature": {
+    "alpha_rows_on_all_exact_rows": {
+      "0.00": 7419,
+      "0.05": 2952,
+      "0.10": 281,
+      "0.15": 0,
+      "0.20": 0,
+      "0.25": 0,
+      "0.30": 0
+    },
+    "alpha_rows_on_eligible_pairs": {
+      "0.00": 6240,
+      "0.05": 1603,
+      "0.10": 246,
+      "0.15": 0,
+      "0.20": 0,
+      "0.25": 0,
+      "0.30": 0
+    },
+    "assigned_alpha_mean_on_eligible_rows": 0.012949684757077513,
+    "eligible_rows": 8089,
+    "eligible_rule": "same station/event date; previous exact-time row; strictly earlier decision time and decision_epoch; 15-30 minutes old; identical six-bracket type/floor/cap fields",
+    "eligible_station_dates": 562,
+    "fallback_rows": 2563,
+    "nonzero_change_rows": 6738,
+    "positive_alpha_fraction_on_eligible_rows": 0.22858202497218444
+  },
+  "status": "SCORED_DEVELOPMENT_ONLY",
+  "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA"
+}

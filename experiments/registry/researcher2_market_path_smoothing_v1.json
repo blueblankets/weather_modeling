@@ -124,7 +124,26 @@
     "path": "reports/research/researcher2_market_path_smoothing_v1/PREDECLARATION.md",
     "sha256": "883747f3fc13d7411555fbcd42d614c60af17b74dd4705460301c07ae92f02f1"
   },
+  "predeclaration_commit": "72d12fb7fdcbec40d481b4ae1e126abcaec00fa3",
   "primary_metric": "All-row equal-station/date adapted-policy RPS minus current midpoint RPS across all 10,652 exact-time decisions.",
+  "result": {
+    "adapted_rps": 0.05718250298129767,
+    "delta_ci95": [
+      -1.937593232301335e-05,
+      8.422434889511779e-06
+    ],
+    "delta_vs_midpoint": -4.683766534241424e-06,
+    "eligible_pair_ci95": [
+      -5.753928420867657e-05,
+      3.406460442941202e-05
+    ],
+    "eligible_pair_delta_vs_midpoint": -9.84545887276296e-06,
+    "market_path_rps_pass": false,
+    "metrics": "reports/research/researcher2_market_path_smoothing_v1/metrics.json",
+    "midpoint_rps": 0.057187186747831936,
+    "report": "reports/research/researcher2_market_path_smoothing_v1/REPORT.md",
+    "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA"
+  },
   "schema_version": 1,
   "scorer": {
     "bytes": 28648,
@@ -141,7 +160,7 @@
     "path": "reports/research/researcher2_market_path_smoothing_v1/SOURCE_REGISTER.md",
     "sha256": "e8cc25c44ced4c0348f47e5fe4fc6af5d69673a9362dea65dfffa32725f7de66"
   },
-  "status": "PREDECLARED",
+  "status": "SCORED_DEVELOPMENT_ONLY",
   "uncertainty": {
     "interpretation": "Descriptive only; all dates and outcomes are exposed historical development evidence",
     "replicates": 20000,

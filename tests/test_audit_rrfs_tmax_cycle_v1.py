@@ -87,7 +87,7 @@ def test_source_urls_bind_cycle_feed_and_lead() -> None:
     prod_urls = rrfs.source_urls(CYCLE, 2, "prod")
     assert set(prod_urls) == {"nomads"}
     assert prod_urls["nomads"].endswith(
-        "/rrfs/prod/rrfs/v1.0/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
+        "/rrfs/prod/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
     )
     assert rrfs.source_urls(CYCLE, 29, "para")["nomads"].endswith(
         "rrfs.t00z.2dfld.3km.f029.conus.grib2"

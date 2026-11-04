@@ -108,12 +108,14 @@ def source_urls(cycle: datetime, lead_hour: int, feed: str) -> dict[str, str]:
         s3 = f"https://noaa-rrfs-ops-pds.s3.amazonaws.com/{folder}{filename}"
         return {"nomads": nomads, "s3": s3}
 
-    # SCN 26-48 lists /rrfs/prod/ as the post-implementation root and
-    # organizes deterministic products under rrfs/v1.0. Do not infer an S3
+    # SCN 26-48 lists /rrfs/prod/ as the post-implementation root. The live
+    # NOMADS production listing exposes rrfs.YYYYMMDD/ directly below that
+    # root; its "Under rrfs/v1.0" product-organization note is not an extra
+    # path component in the current production listing. Do not infer an S3
     # production mirror from the separate pre-implementation bucket.
     nomads = (
         "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/"
-        f"prod/rrfs/v1.0/{folder}{filename}"
+        f"prod/{folder}{filename}"
     )
     return {"nomads": nomads}
 

@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-10-29**
+As of: **2026-11-03**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | **ACTIVE, SOURCE-ONLY** — decoded instantaneous TMP and native 2-m hourly-maximum TMAX from the pre-implementation parallel feed; sampled 00Z/06Z TMP and TMAX fields match across NOMADS and public S3; the 2026-10-29 00Z TMAX cycle now has contiguous f01-f32 coverage: all 32 fields decoded, full grids finite, all eight frozen C1+B station points aligned, and all 32 NOMADS/S3 payload pairs byte-identical (53,474,931 indexed bytes per endpoint); this covers the full 2026-10-29 fixed-LST date for the eight station groups in source space only; NWS SCN 26-48 schedules production for 2026-11-03, subject to deferral to 12Z on the next eligible weekday for a CWD, Enhanced Caution Event, or significant weather; the range-safe audit now supports a documented single-NOMADS `/prod/rrfs/v1.0/` path, but no live production verification exists; 06Z request monitors returned TMP by 14:32Z and TMAX by 14:33Z, but multi-hour polling gaps/DNS errors prevent a first-public or decision-time bound; no score or value claim |
+| RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | **ACTIVE, SOURCE-ONLY** — pre-implementation parallel evidence remains: the 2026-10-29 00Z TMAX cycle has contiguous f01-f32 coverage, all 32 fields decoded with finite grids/eight station points aligned, and all NOMADS/S3 payload pairs byte-identical (53,474,931 indexed bytes per endpoint); NCO confirms RRFS/REFS operational start at 12Z on 2026-11-03; one post-transition NOMADS 12Z/f01 native TMAX field was retrieved from the observed `/prod/rrfs.YYYYMMDD/CC/` layout and passed field, decode, finite-grid, and eight-station checks; local receipt was 12h32 after valid time, so accepted-input availability before eligible decisions remains unverified; no C1+B schedule/producer handoff, score, or value claim |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -101,10 +101,11 @@ merged into `main` as of this status date.
   different operators and revision semantics.
 - ACIS remains a useful weather proxy but is not universally identical to the
   exact contract settlement source/version.
-- RRFSv1 output is still pre-implementation parallel data as of 2026-10-29;
-  NWS schedules production for 2026-11-03, subject to its CWD/ECE/significant-
-  weather deferral rule. Do not treat the parallel endpoint or its receipt
-  timing as production evidence.
+- RRFS/REFS entered operations at 12Z on 2026-11-03. One post-transition
+  production field passes identity/decode/grid checks, but it was locally
+  received about 12h32 after valid time. This does not establish timely
+  accepted-input availability or model value; the parallel-feed receipt traces
+  also lack first-public-time bounds.
 - Existing intraday panels sample every 15 minutes. They do not yet materialize
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New

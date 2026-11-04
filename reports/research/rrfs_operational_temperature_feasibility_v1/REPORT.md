@@ -1,6 +1,6 @@
 # RRFSv1 Temperature Source Feasibility
 
-Status: **THREE POST-TRANSITION PRODUCTION CYCLE IDENTITIES, ONE-CYCLE TARGET COVERAGE, AND TWO-FIELD OPERATIONAL S3/NOMADS PARITY PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
+Status: **THREE POST-TRANSITION PRODUCTION CYCLE IDENTITIES, ONE-CYCLE TARGET COVERAGE, AND THREE-FIELD OPERATIONAL S3/NOMADS PARITY PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
 Evaluation date: **2026-11-04**
 Task: **#20**
 Branch: codex/rrfs-operational-temperature-feasibility-v1
@@ -374,24 +374,54 @@ headers, parser identity, and decode checks are bound in
 1,651,747-byte indexed raw range is stored in the ignored raw-data directory
 named in the manifest.
 
+### Third post-transition production S3/NOMADS parity sample (Nov 4 06Z f007)
+
+A single f007 TMAX range was audited from the same 06Z production cycle. Both
+operational S3 and NOMADS returned HTTP 206 for the indexed 1,649,323-byte
+range. The payloads match at SHA-256
+`da4036153289d4b6aad25824803120a18c419ab70760acd6b1d5470e2b7634b6`.
+The S3 index and range requests completed at 10:51:02.674Z and 10:51:03.656Z;
+NOMADS completed its index and range requests at 10:51:04.345Z and
+10:51:05.115Z. The manifest records completion at 10:51:16.631505Z.
+
+The decoded field is 2-m `tmax`, in kelvin, with `stepType=max`,
+`stepRange=6-7`, and valid time 13Z. Its one-hour maximum covers 12-13Z;
+the local field-range receipts completed about 69 minutes before the interval
+began. The grid contains 1,905,141 finite values, and all eight frozen
+station-map points pass.
+
+The S3 range response Last-Modified was Wed, 04 Nov 2026 07:29:06 GMT;
+NOMADS reported Wed, 04 Nov 2026 07:28:12 GMT. These are preserved metadata
+only and do not establish first-public timing. The exact request, range,
+source, parser, and decode identities are bound in
+`TMAX_CYCLE_AUDIT_20261104T06Z_prod_f007.json` (SHA-256
+`36818bd6a1902dcfa598e6422d1e38e3a4ed2130de095cf6fd36a0f63136374c`).
+The raw range remains in the ignored raw-data directory named in the manifest.
+
+This adds a third post-transition field with S3/NOMADS parity. The f006 and
+f007 receipts are from the same 06Z cycle, so they do not establish
+cycle-to-cycle availability or acceptance by the C1+B event producer.
+
 ## Verdict and gates
 
 **The pre-implementation parallel captures and three post-transition production
 cycles pass field identity, decode, and existing HRRR grid checks for native
-hourly-maximum TMAX. Two post-transition production TMAX fields have also
-passed exact NOMADS/operational-S3 byte parity and decode/grid checks. One 00Z
-production cycle covers every Nov 4 fixed-LST target interval at the eight
-stations and was locally captured from NOMADS before the target windows began.
-The separate 12Z/f01 sample was received 12 hours 32 minutes after its valid
-time. The 06Z/f006 S3/NOMADS sample was locally received at 10:10Z, 50 minutes
-before its 11–12Z valid interval began. First-public and accepted-input timing,
-repeated eligible-event availability, and model value remain open.**
+hourly-maximum TMAX. Three post-transition production TMAX fields have passed
+exact NOMADS/operational-S3 byte parity and decode/grid checks: Nov 4 00Z/f006
+and Nov 4 06Z/f006 and f007. The 00Z production cycle covers every Nov 4
+fixed-LST target interval at the eight stations and was locally captured from
+NOMADS before the target windows began. The separate 12Z/f01 sample was
+received 12 hours 32 minutes after its valid time. The 06Z/f006 and f007
+fields were locally retrieved at 10:10Z and 10:51Z, respectively, about 50
+and 69 minutes before their 11–12Z and 12–13Z intervals. Those two receipts
+are from one cycle. First-public and accepted-input timing, recurring
+cycle-to-cycle availability, and model value remain open.**
 
 **Recommendation:** retain RRFS as a candidate for a separately predeclared,
 one-feature prospective test, but do not score it yet. The operational
-transition, observed production layout, two-field S3/NOMADS production parity,
-three production-cycle identities, and one target-complete fixed-LST window
-capture are verified. Next, establish
+transition, observed production layout, three-field S3/NOMADS parity across
+the Nov 4 00Z and 06Z cycles, three production-cycle identities, and one
+target-complete fixed-LST window capture are verified. Next, establish
 recurring accepted-input receipts before eligible
 event-driven decisions using the canonical schedule after the upstream C1+B
 event-schedule/producer handoff. The current evidence does not justify feature
@@ -413,10 +443,10 @@ Before any score:
    official notice and observed keys. Keep parallel-feed evidence separate from
    production evidence.
 2. Obtain a production-shaped receipt tied to a defined eligible decision
-   event. The 06Z/f006 sample was locally received before its 11–12Z forecast
-   interval, but it is not tied to the producer event schedule and does not
-   bound first-public time; older receipts include hours-after-valid samples
-   and intermittent polling.
+   event. The 06Z/f006 and f007 fields were locally received before their
+   respective 11–12Z and 12–13Z intervals, but neither receipt is tied to the
+   producer event schedule or bounds first-public time; older receipts include
+   hours-after-valid samples and intermittent polling.
 3. Define the C1+B event-driven input schedule and producer. The frozen shadow
    schema has identity keys and feature columns but no fixed event schedule; the
    shadow ledger still has only its freeze entry.

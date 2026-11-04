@@ -23,6 +23,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 import score_full_history_feature_family_v1 as family
 
 ROOT = Path(__file__).resolve().parents[2]
+REFERENCE_ROOT = ROOT.parent / "full-history-causal-training-panel-v1"
 EXPERIMENT = "researcher5_nonlinear_c1b_v1"
 REGISTRY = ROOT / "experiments" / "registry" / (EXPERIMENT + ".json")
 OUTPUT = ROOT / "reports" / "research" / EXPERIMENT / "scored"
@@ -67,6 +68,33 @@ def read_original() -> dict[tuple, dict]:
     if len(result) != 42657:
         raise RuntimeError(f"expected 42657 frozen B decision keys, got {len(result)}")
     return result
+
+
+def verified_reference(relative_path: str, expected_sha: str, expected_bytes: int | None = None) -> Path:
+    """Use exact preserved frozen bytes if a new Git checkout altered trailing newlines.
+
+    This never writes into or changes the original research worktree. A mismatch
+    against *both* copies is a hard failure; silently normalizing SHA-sensitive
+    evidence would undermine comparison to the frozen B scorer.
+    """
+    original = Path(relative_path)
+    candidates = [original] if original.is_absolute() else [ROOT / original, REFERENCE_ROOT / original]
+    for candidate in candidates:
+        if candidate.is_file() and (expected_bytes is None or candidate.stat().st_size == expected_bytes):
+            if sha(candidate) == expected_sha:
+                return candidate.resolve()
+    raise RuntimeError(f"no hash-pinned reference remains for {relative_path}; expected {expected_sha}")
+
+
+def strict_source_paths(cfg: dict) -> dict:
+    """Keep the committed config untouched; redirect only inputs to hash-identical originals."""
+    for artifact in cfg["parent"]["artifacts"].values():
+        artifact["path"] = str(verified_reference(artifact["path"], artifact["sha256"], int(artifact["bytes"])))
+    b = cfg["families"]["B"]
+    b["manifest_path"] = str(verified_reference(
+        b["manifest_path"], "22a2a90c45738f6bfbe978b853e1c0a9231c5fff0eb63c704c6bff045f91ad62", 3340
+    ))
+    return cfg
 
 
 def verify_baseline(folds, original, base, rows, side, features, v5, alphas, scales):
@@ -232,7 +260,7 @@ def summarize(scored, folds):
 def run(preflight_only: bool):
     guard_registry()
     original = read_original()
-    cfg = family.load_config(family.CFG)
+    cfg = strict_source_paths(family.load_config(family.CFG))
     base, _, _, folds, _, rows, side, _, _, _, features = family.prepare(cfg, "B")
     v5 = base.V5
     alphas = [float(x) for x in cfg["model"]["ridge_alphas"]]

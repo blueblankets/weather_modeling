@@ -1,0 +1,106 @@
+{
+  "advance_gate_pass": false,
+  "bootstrap_95pct_ci_f": [
+    -0.009144260608503206,
+    0.00283958182099876
+  ],
+  "candidate_equal_station_date_crps_f": 0.9105597501523266,
+  "candidate_minus_b_equal_station_date_crps_f": -0.0031604934720648944,
+  "decisions": 42657,
+  "downloaded_data": false,
+  "experiment_id": "time_gated_residual_interactions_v1",
+  "limitations": "Exposed retrospective labels, assumed as-of availability, ACIS proxy, not independent confirmation or trade PnL",
+  "market_inputs_used": false,
+  "parent_b_equal_station_date_crps_f": 0.9137202436243914,
+  "station_safety_pass": true,
+  "stations": {
+    "KATL": {
+      "date_bootstrap_95pct_ci": [
+        -0.021645815443084457,
+        -0.0018892462585100279
+      ],
+      "dates": 90,
+      "decisions": 4966,
+      "delta_crps_f": -0.01154114384668758,
+      "delta_mae_f": -0.01275682249779762
+    },
+    "KAUS": {
+      "date_bootstrap_95pct_ci": [
+        -0.03545227927863399,
+        0.04766083979126682
+      ],
+      "dates": 60,
+      "decisions": 3067,
+      "delta_crps_f": 0.0047096130073384064,
+      "delta_mae_f": 0.015171572792832953
+    },
+    "KBOS": {
+      "date_bootstrap_95pct_ci": [
+        -0.015613669669901636,
+        0.0033439462367460403
+      ],
+      "dates": 120,
+      "decisions": 6077,
+      "delta_crps_f": -0.0059315254783608665,
+      "delta_mae_f": -0.015921403541972953
+    },
+    "KDEN": {
+      "date_bootstrap_95pct_ci": [
+        -0.008599193683512862,
+        0.02014302096844881
+      ],
+      "dates": 120,
+      "decisions": 6485,
+      "delta_crps_f": 0.006189962403082725,
+      "delta_mae_f": -0.0067418431033883595
+    },
+    "KLAX": {
+      "date_bootstrap_95pct_ci": [
+        -0.03141132212150679,
+        -0.003446763871865342
+      ],
+      "dates": 124,
+      "decisions": 6835,
+      "delta_crps_f": -0.018002548326420856,
+      "delta_mae_f": -0.03185097279702078
+    },
+    "KMSY": {
+      "date_bootstrap_95pct_ci": [
+        -0.011411321433496397,
+        0.003174684130618928
+      ],
+      "dates": 90,
+      "decisions": 4577,
+      "delta_crps_f": -0.003938822977933287,
+      "delta_mae_f": -0.0040019407347868675
+    },
+    "KPHX": {
+      "date_bootstrap_95pct_ci": [
+        -0.0007317392270774801,
+        0.013072114124012222
+      ],
+      "dates": 90,
+      "decisions": 4325,
+      "delta_crps_f": 0.006032346200219016,
+      "delta_mae_f": -0.004658644292789846
+    },
+    "KSEA": {
+      "date_bootstrap_95pct_ci": [
+        -0.007862132268295519,
+        0.00202028057217799
+      ],
+      "dates": 120,
+      "decisions": 6325,
+      "delta_crps_f": -0.002801828757756713,
+      "delta_mae_f": -0.00036402155063765615
+    }
+  },
+  "stations_count": 8,
+  "stations_improved": 5,
+  "status": "RETROSPECTIVE_EXPOSED_DEVELOPMENT",
+  "tails": {
+    "delta_p95_abs_error_f": 0.021691041647527776,
+    "delta_p99_crps_f": -0.042186686127020145
+  },
+  "verdict": "REJECT_NO_PROMOTION"
+}

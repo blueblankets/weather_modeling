@@ -1,0 +1,26 @@
+{
+  "downloaded_data": false,
+  "experiment_id": "time_gated_residual_interactions_v1",
+  "market_used": false,
+  "output": {
+    "folds.json": {
+      "bytes": 7276,
+      "sha256": "080fab301f2cc20542c06d500ca739c20491386d3abaded36017d3c3bdf73938"
+    },
+    "metrics.json": {
+      "bytes": 3047,
+      "sha256": "d7d0fbea5d225463189ecf1a5009de0546074a0238d147a8334aa0614aa09cd2"
+    },
+    "predictions.csv.gz": {
+      "bytes": 2287167,
+      "sha256": "afc1edc7101e0aa6d44c40e6f82cfb13bca48e152e124d502e8e58c7efdd2f4d"
+    }
+  },
+  "parent_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "parent_scored_manifest_sha256": "b651294a6e1419d5ab540318df4844b778a8b08d30d9e3d0c32178ddcf9fd292",
+  "parent_sidecar_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+  "parents_reproduced": 28,
+  "registry_sha256": "c5e3b47856bcd0b47e46f3864b9f03f2cd4a2536eff1787caa34676bc7a0968b",
+  "scorer_sha256": "d9da6fab423e10db7e2bd030377ed020aad7872f201f704b412ec47c16c73d96",
+  "verdict": "REJECT_NO_PROMOTION"
+}

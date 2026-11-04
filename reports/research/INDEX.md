@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `time_gated_residual_interactions_v1/` | 8 stations, 28 frozen B folds, 42,657 exposed development decisions | Four local-hour × observation-residual additions rejected: CRPS delta -0.003160 F, 95% CI [-0.009144,+0.002840], 5/8 stations improved; frozen gate failed | branch `codex/time-gated-residual-interactions-v1`, task #40 |
 
 ## Index update rule
 

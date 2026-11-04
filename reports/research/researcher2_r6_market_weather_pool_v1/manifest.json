@@ -1,4 +1,16 @@
 {
+  "amendments": [
+    {
+      "bytes": 999,
+      "path": "AMENDMENT_001_RESULT_LABEL_CORRECTION.md",
+      "sha256": "ff67f3635a480024a0350f8fe355ea5ca00deb1f779ace57af400decb71a26e1"
+    },
+    {
+      "bytes": 2068,
+      "path": "AMENDMENT_002_MATCHED_ONLY_DIAGNOSTIC.md",
+      "sha256": "3c82017e56a62ee0194b98325f4544ee2a0d104b8cba252876c29d82fe639e68"
+    }
+  ],
   "experiment_id": "researcher2_r6_market_weather_pool_v1",
   "metrics": {
     "bytes": 8040,
@@ -12,15 +24,19 @@
     "path": "REPORT.md",
     "sha256": "831de3e56e56e3a0366055ce7168f05cf41bda0ac45b7dfd9e7bac1688e798a1"
   },
-  "amendments": [
-    {
-      "path": "AMENDMENT_001_RESULT_LABEL_CORRECTION.md",
-      "bytes": 999,
-      "sha256": "ff67f3635a480024a0350f8fe355ea5ca00deb1f779ace57af400decb71a26e1"
-    }
-  ],
   "row_level_join_persisted": false,
   "schema_version": 1,
   "scorer_sha256": "ce462a75cc67ab2f6c785e113d7a49fefe8cf5e363f9d0a472929ba15e69aeb5",
-  "status": "SCORED_DEVELOPMENT_ONLY"
+  "status": "SCORED_DEVELOPMENT_ONLY",
+  "supplemental_diagnostics": [
+    {
+      "bytes": 2993,
+      "path": "matched_only_diagnostic.json",
+      "script_bytes": 9463,
+      "script_path": "scripts/research/diagnose_researcher2_r6_exact_match_only_v1.py",
+      "script_sha256": "872bfeee1bf20f8af872c95b6c1e7f2d8cd1ed7dd303e43e06b46424a00adfc4",
+      "sha256": "dc51e95cfd069916ca3f6b457ea0280be93a28c4dc6f75e1a31c4ed913f7cd07",
+      "status": "POST_SCORE_DESCRIPTIVE_DIAGNOSTIC"
+    }
+  ]
 }

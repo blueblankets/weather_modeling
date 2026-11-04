@@ -1,0 +1,100 @@
+{
+  "data_collection": {
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "new_weather_data": false
+  },
+  "equal_station_date_means": {
+    "adapted_rps": 0.057006372583943206,
+    "delta_vs_market": -9.444486665494061e-05,
+    "market_rps_rebuilt": 0.057100817450598154
+  },
+  "experiment_id": "researcher2_r6_market_weather_pool_v1",
+  "frozen_weight_check": {
+    "matches_primary_score": true,
+    "mean_weather_weight": 0.02627906976744186,
+    "positive_weather_weight_fraction": 0.44792719919110213,
+    "rows_by_weather_weight": {
+      "0.00": 5460,
+      "0.05": 4007,
+      "0.10": 78,
+      "0.15": 345,
+      "0.20": 0,
+      "0.25": 0,
+      "0.30": 0,
+      "0.35": 0,
+      "0.40": 0,
+      "0.45": 0,
+      "0.50": 0,
+      "0.55": 0,
+      "0.60": 0,
+      "0.65": 0,
+      "0.70": 0,
+      "0.75": 0,
+      "0.80": 0,
+      "0.85": 0,
+      "0.90": 0,
+      "0.95": 0,
+      "1.00": 0
+    }
+  },
+  "input_identities": {
+    "benchmark_commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "benchmark_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "candidate_commit": "92b3c69d7976d076fd79ca1ed082db04746cead1",
+    "candidate_sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46"
+  },
+  "interpretation": "Tiny favorable point estimate; interval crosses zero and misses the -0.001 practical gate. Exposed ACIS-proxy development evidence only.",
+  "not_used_to_change_primary_gate_or_verdict": true,
+  "paired_date_cluster_95_ci": {
+    "lower_95": -0.00024545696524555906,
+    "replicates": 20000,
+    "seed": 20261117,
+    "unit": "calendar event date, resampled jointly across stations",
+    "upper_95": 5.307716992601723e-05
+  },
+  "population": "Exact #55 candidate matches only; original prequential weights reapplied unchanged.",
+  "requested_in_discussion": "board task #83 message #1488",
+  "row_level_join_persisted": false,
+  "station_delta_vs_midpoint": {
+    "KATL": -4.7633705197913136e-05,
+    "KAUS": 0.00013120292592781822,
+    "KBOS": -0.0002083699946065495,
+    "KDEN": 0.00021041360362368904,
+    "KLAX": -5.8719767757834316e-05,
+    "KMSY": -0.0003773633675735722,
+    "KPHX": -0.0003167813192994089,
+    "KSEA": -8.830730835575402e-05
+  },
+  "status": "POST_SCORE_DESCRIPTIVE_DIAGNOSTIC",
+  "support": {
+    "calendar_dates": 138,
+    "date_range": [
+      "2026-02-03",
+      "2026-06-29"
+    ],
+    "market_only_fallback_rows_excluded": 762,
+    "matched_rows": 9890,
+    "rows_by_station": {
+      "KATL": 1126,
+      "KAUS": 642,
+      "KBOS": 1057,
+      "KDEN": 1640,
+      "KLAX": 2898,
+      "KMSY": 600,
+      "KPHX": 514,
+      "KSEA": 1413
+    },
+    "station_dates": 727,
+    "station_dates_by_station": {
+      "KATL": 84,
+      "KAUS": 53,
+      "KBOS": 107,
+      "KDEN": 112,
+      "KLAX": 121,
+      "KMSY": 56,
+      "KPHX": 80,
+      "KSEA": 114
+    }
+  }
+}

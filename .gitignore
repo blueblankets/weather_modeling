@@ -56,3 +56,6 @@ Thumbs.db
 data/intraday_weather_model_backfill/
 data/market_making/mm_sim_huge/
 data/market_candles/
+
+# Runtime locks for resumable RRFS source audits are not evidence artifacts.
+reports/research/rrfs_operational_temperature_feasibility_v1/availability_*/.watcher.lock

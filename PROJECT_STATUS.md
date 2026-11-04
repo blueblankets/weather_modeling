@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-11-03**
+As of: **2026-11-04**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | **ACTIVE, SOURCE-ONLY** — pre-implementation parallel evidence remains: the 2026-10-29 00Z TMAX cycle has contiguous f01-f32 coverage, all 32 fields decoded with finite grids/eight station points aligned, and all NOMADS/S3 payload pairs byte-identical (53,474,931 indexed bytes per endpoint); NCO confirms RRFS/REFS operational start at 12Z on 2026-11-03; one post-transition NOMADS 12Z/f01 native TMAX field was retrieved from the observed `/prod/rrfs.YYYYMMDD/CC/` layout and passed field, decode, finite-grid, and eight-station checks; local receipt was 12h32 after valid time, so accepted-input availability before eligible decisions remains unverified; no C1+B schedule/producer handoff, score, or value claim |
+| RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | **ACTIVE, SOURCE-ONLY** — pre-implementation parallel evidence remains: the 2026-10-29 00Z TMAX cycle has contiguous f01-f32 coverage, all 32 fields decoded with finite grids/eight station points aligned, and all NOMADS/S3 payload pairs byte-identical (53,474,931 indexed bytes per endpoint); NCO confirms RRFS/REFS operational start at 12Z on 2026-11-03; two post-transition production cycles from the observed `/prod/rrfs.YYYYMMDD/CC/` layout pass field/decode/grid checks. One Nov 4 00Z cycle captured f06-f32, the union covering all eight fixed-LST target windows, at 02:54-02:57Z before the earliest 05Z target start. These are research-side retrievals, not first-public or accepted-input receipts; recurring event-time availability, the C1+B producer handoff, score, and model value remain open |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration
@@ -101,11 +101,14 @@ merged into `main` as of this status date.
   different operators and revision semantics.
 - ACIS remains a useful weather proxy but is not universally identical to the
   exact contract settlement source/version.
-- RRFS/REFS entered operations at 12Z on 2026-11-03. One post-transition
-  production field passes identity/decode/grid checks, but it was locally
-  received about 12h32 after valid time. This does not establish timely
-  accepted-input availability or model value; the parallel-feed receipt traces
-  also lack first-public-time bounds.
+- RRFS/REFS entered operations at 12Z on 2026-11-03. Two post-transition
+  production cycles pass identity/decode/grid checks; a Nov 4 00Z cycle
+  covers the complete fixed-LST windows for all eight stations and was locally
+  retrieved before the earliest target interval began. This establishes one
+  cycle of source and valid-time feasibility only. It does not establish
+  first-public or consumer-accepted timing, repeated availability, or model
+  value; the earlier 12Z/f01 retrieval was still about 12h32 after its valid
+  time.
 - Existing intraday panels sample every 15 minutes. They do not yet materialize
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New

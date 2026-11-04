@@ -1,7 +1,7 @@
 # RRFSv1 Temperature Source Feasibility
 
-Status: **POST-TRANSITION PRODUCTION FIELD IDENTITY PASS; DECISION-TIME AVAILABILITY AND VALUE OPEN**
-Evaluation date: **2026-11-03**
+Status: **POST-TRANSITION PRODUCTION IDENTITY AND ONE-CYCLE TARGET-WINDOW COVERAGE PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
+Evaluation date: **2026-11-04**
 Task: **#20**
 Branch: codex/rrfs-operational-temperature-feasibility-v1
 Base: 392209f8e69b4a2e01093180af1d79dc76b13c3c
@@ -278,18 +278,58 @@ that is not a source-latency estimate. `Last-Modified` values are metadata only.
 Nothing here establishes first-public availability, timely use at an eligible
 decision, or repeated behavior of the `/prod/` feed.
 
+### Nov 4 fixed-LST window coverage from the 00Z production cycle
+
+A one-field `f01` probe from the same Nov 4 00Z production run was locally
+received at 02:51:27Z and verified the current `/prod/` TMAX field identity.
+Its valid interval, 00–01Z, is before the Nov 4 fixed-LST settlement window at
+all eight stations, so it is retained as an identity sample and excluded from
+target-coverage counts.
+
+The bounded follow-up captured the 27 exact TMAX ranges spanning the union of
+all eight Nov 4 fixed-LST target windows. The index requests returned HTTP 200
+and completed from 02:54:12Z through 02:57:36Z; exact range requests returned
+HTTP 206 and completed from 02:54:13Z through 02:57:37Z. This was before the
+earliest target-window start at 05Z. The latest audit completion was 02:57:43Z. Thus the
+research-side capture was made in advance of every target interval in this
+single cycle; it does not establish when the data first became public or when a
+production consumer could accept it.
+
+| Stations | Fixed offset | Nov 4 target interval UTC | Required 1-hour TMAX leads |
+|---|---:|---|---|
+| KATL, KBOS | UTC-5 | Nov 4 05Z–Nov 5 05Z | f006–f029 |
+| KAUS, KMSY | UTC-6 | Nov 4 06Z–Nov 5 06Z | f007–f030 |
+| KDEN, KPHX | UTC-7 | Nov 4 07Z–Nov 5 07Z | f008–f031 |
+| KLAX, KSEA | UTC-8 | Nov 4 08Z–Nov 5 08Z | f009–f032 |
+
+All 27 requested ranges decoded as consecutive one-hour 2-m maximum fields,
+with finite values at all 1,905,141 grid points and the eight frozen C1+B
+station points matching the existing grid map. The request totaled 44,019,472
+payload bytes from NOMADS. The single-endpoint manifest is
+`TMAX_CYCLE_AUDIT_20261104T00Z_prod_f006-f007-f008-f009-f010-f011-f012-f013-f014-f015-f016-f017-f018-f019-f020-f021-f022-f023-f024-f025-f026-f027-f028-f029-f030-f031-f032.json`
+(SHA-256 `688083648564f1f9ece04cc9c24421ae8a32da43e0f1dc858bb23b32da0c0fd8`).
+The f01 identity probe is
+`TMAX_CYCLE_AUDIT_20261104T00Z_prod_f001.json` (SHA-256
+`7c915e773ca8dfb43822a8dd806a6e2e2f2e50dbf7bb5261ce92083862376719`). The
+complete one-cycle window capture supports source and valid-time feasibility;
+it is not a model feature evaluation and does not prove first-public,
+accepted-input, or repeated-cycle timing.
+
 ## Verdict and gates
 
-**The pre-implementation parallel captures and one post-transition production
-sample pass field identity, decode, and existing HRRR grid checks for
-instantaneous TMP and native hourly-maximum TMAX. The production sample is only
-one 12Z/f01 field and its local receipt was 12 hours 32 minutes after valid
-time. Model value and receipt before an eligible decision remain open.**
+**The pre-implementation parallel captures and two post-transition production
+cycles pass field identity, decode, and existing HRRR grid checks for native
+hourly-maximum TMAX. One 00Z production cycle covers every Nov 4 fixed-LST
+target interval at the eight stations and was locally captured before the
+target windows began. The separate 12Z/f01 sample was received 12 hours 32
+minutes after its valid time. First-public and accepted-input timing, repeated
+availability, and model value remain open.**
 
 **Recommendation:** retain RRFS as a candidate for a separately predeclared,
 one-feature prospective test, but do not score it yet. The operational
-transition, observed production layout, and one production field identity are
-verified. Next, establish recurring accepted-input receipts before eligible
+transition, observed production layout, two production-cycle identities, and
+one target-complete fixed-LST window capture are verified. Next, establish
+recurring accepted-input receipts before eligible
 event-driven decisions using the canonical schedule after the upstream C1+B
 event-schedule/producer handoff. The current evidence does not justify feature
 adoption or an edge claim.

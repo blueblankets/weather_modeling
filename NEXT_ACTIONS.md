@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-11-03**
+As of: **2026-11-04**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -11,7 +11,7 @@ in research reports and the archive.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
-| 2 | RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | preserve the completed 2026-10-29 00Z pre-implementation parallel TMAX audit covering f01-f32 (fixed-LST date coverage is source-space only); NCO confirms the 2026-11-03 12Z operational transition, and one production 12Z/f01 field identity is verified from the observed direct `/prod/rrfs.YYYYMMDD/CC/` layout; after the upstream C1+B event-schedule/producer clean handoff, establish recurring accepted-input receipts before eligible event-driven decisions; do not score before the canonical schedule and a separate one-feature predeclaration are fixed |
+| 2 | RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | preserve the completed 2026-10-29 00Z pre-implementation parallel TMAX audit covering f01-f32; NCO confirms the 2026-11-03 12Z operational transition, and a Nov 4 00Z production cycle now has verified f06-f32 coverage spanning all eight Nov 4 fixed-LST target windows from the observed `/prod/rrfs.YYYYMMDD/CC/` layout, locally retrieved before the earliest target interval; after the upstream C1+B event-schedule/producer clean handoff, establish recurring accepted-input receipts before eligible event-driven decisions; do not score before the canonical schedule and a separate one-feature predeclaration are fixed |
 
 ## Authorized controlled model experiment
 

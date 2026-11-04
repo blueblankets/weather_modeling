@@ -2,12 +2,15 @@
 
 **Status:** the original run was recovered and the 64 MiB daylight preflight
 was armed at 2026-11-04T02:01:37Z. The collector is active in tracked
-session 70803 with approved NOAA network access. Latest verified poll 114
-completed at 2026-11-04T02:27:49Z. Nine accepted receipts are nighttime fill,
-including two late recovery receipts; fourteen pre-arm objects are stale.
-1,534,267 of 67,108,864 additional DSR-range bytes are reserved. No daylight
-sample, forecast improvement, settlement, market-price, or trading-edge result
-has been established.
+session 70803 with approved NOAA network access. Latest verified poll 124
+completed at 2026-11-04T02:37:51Z. Nine accepted receipts are nighttime fill,
+including two late recovery receipts; fifteen pre-arm objects are stale.
+15,762,111 of 8,000,000,000 total bytes are reserved, including 1,534,267 of
+67,108,864 additional DSR-range bytes. NOAA documents that GOES-18 DSR is
+produced only in daytime below 90 degrees solar zenith, consistent with the
+all-fill nighttime receipts; this does not establish daylight quality or
+causal availability. No daylight sample, forecast improvement, settlement,
+market-price, or trading-edge result has been established.
 
 ## Scope and preregistered boundaries
 
@@ -39,15 +42,25 @@ marked stale and are not being backfilled. All nine accepted scans are
 nighttime at the target stations: all 1,800 window pixels have DQF=0 and raw
 DSR fill 65535, leaving 0 usable nonfill pixels.
 
-The daylight preflight was armed at 02:01:37Z. At poll 114, 15,106,751 bytes
+The daylight preflight was armed at 02:01:37Z. At poll 124, 15,762,111 bytes
 were reserved under the original 8 GB cap and 1,534,267 bytes of the
-67,108,864 additional DSR-range cap had been reserved. Those range bytes came
-from the two explicit recovery retries, not a daylight sample. The recovered
-scans ended on October 31 and were accepted locally roughly 93 hours later;
-they are excluded from the post-arm 12+3 sample and are not evidence of NOAA
-publication delay. The tracked collector session is 70803. Poll 114
-succeeded, but no daylight sample is available yet. Polls 97–101 had retryable
-DNS failures before a listing response; network-enabled polling then succeeded.
+67,108,864 additional DSR-range cap had been reserved. No accepted receipt or
+DSR-range reservation was added after poll 114; stale pre-arm listings rose
+from 14 to 15. The recovered scans ended on October 31 and were accepted
+locally roughly 93 hours later; they are excluded from the post-arm 12+3 sample
+and are not evidence of NOAA publication delay. The tracked collector session
+70803 answered at 02:37:54Z, and poll 124 completed at 02:37:51Z, but no
+qualifying daylight sample is available yet. Polls 97–101 had retryable DNS
+failures before a listing response; network-enabled polling then succeeded.
+
+NOAA's GOES-18 Shortwave Radiation Budget Full Validation ReadMe states that
+DSR retrievals are produced only during daytime when solar zenith angle is
+below 90 degrees ([source register E02](source_register.md#noaa-product-access-and-validation-sources)).
+The nine currently accepted October 31 scan windows were overnight at all
+frozen airport windows, so raw fill 65535 is consistent with declared temporal
+coverage and does not by itself indicate a parser failure. This interpretation
+does not establish usable daylight pixels; only the frozen post-arm geometry,
+nonfill, DQF, and timing gate can do that.
 
 The recovery code makes the journal authoritative for reservations, uses a
 bounded replace retry, records its active code hash without changing the

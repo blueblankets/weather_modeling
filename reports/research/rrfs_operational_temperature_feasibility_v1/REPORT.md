@@ -1,6 +1,6 @@
 # RRFSv1 Temperature Source Feasibility
 
-Status: **POST-TRANSITION PRODUCTION IDENTITY AND ONE-CYCLE TARGET-WINDOW COVERAGE PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
+Status: **POST-TRANSITION PRODUCTION IDENTITY, ONE-CYCLE COVERAGE, AND ONE-FIELD OPERATIONAL S3 PARITY PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
 Evaluation date: **2026-11-04**
 Task: **#20**
 Branch: codex/rrfs-operational-temperature-feasibility-v1
@@ -315,20 +315,56 @@ complete one-cycle window capture supports source and valid-time feasibility;
 it is not a model feature evaluation and does not prove first-public,
 accepted-input, or repeated-cycle timing.
 
+### Operational S3 production-key and field-parity smoke
+
+NOAA's Open Data registry lists `noaa-rrfs-ops-pds` as the operational RRFS
+bucket and says its object naming/layout aligns with the Service Change Notice.
+The NWS notice gives the corresponding `rrfs.YYYYMMDD/CC/` product layout.
+Sources: [operational RRFS/REFS bucket registry](https://registry.opendata.aws/noaa-rrfs-ops/),
+[NWS SCN 26-48](https://www.weather.gov/media/notification/pdf_2026/scn26-048_Updated_RRFS_and_REFS_Implementation.aaf.pdf),
+and [NCEP RRFS product inventory](https://www.nco.ncep.noaa.gov/pmb/products/rrfs/).
+
+To verify the actual operational S3 key rather than infer it from the prototype
+bucket, the 2026-11-04 00Z/f006 index was requested directly from
+`noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261104/00/`. The S3 index returned
+HTTP 200 (22,078 bytes) at 06:04:50Z. The exact indexed bytes
+82,999,994–84,628,956 (1,628,963 bytes) returned HTTP 206 at 06:04:51Z. The
+same index record and exact range from NOMADS identify
+`TMAX:2 m above ground:5-6 hour max fcst`; both payloads have SHA-256
+`24100c63302eefee59bdc3002bb32725ff9340be77df8db3db1c8804bf2112c4`. ecCodes
+2.50.0 decoded the byte-identical field from S3 as 2-m `tmax`, K,
+`stepType=max`, `stepRange=5-6`, valid at 06Z. All 1,905,141 grid values are
+finite, and all eight frozen station-map points match.
+
+This confirms the exact production S3 key and byte parity for this one field
+only. The local S3 request completed about five minutes after the field's 06Z
+valid time; the S3 `Last-Modified` header is metadata, not proof of first-public
+time. The earlier 02:54Z NOMADS full-window capture is separate and does not
+establish when the matching S3 object became publicly available. This is not
+evidence of recurring S3 behavior, timely accepted-input availability, RRFS
+skill, or Kalshi value. The complete request/receipt/decode record is
+`TMAX_CYCLE_AUDIT_20261104T00Z_prod_f006.json` (SHA-256
+`4d938ca7e431aec46fab8fc42bcc66238ad8427347bb5ec2cca7937842c6e61f`); the
+retrieved GRIB range remains in the ignored raw-data directory named by that
+manifest.
+
 ## Verdict and gates
 
 **The pre-implementation parallel captures and two post-transition production
 cycles pass field identity, decode, and existing HRRR grid checks for native
-hourly-maximum TMAX. One 00Z production cycle covers every Nov 4 fixed-LST
-target interval at the eight stations and was locally captured before the
-target windows began. The separate 12Z/f01 sample was received 12 hours 32
-minutes after its valid time. First-public and accepted-input timing, repeated
-availability, and model value remain open.**
+hourly-maximum TMAX. One post-transition production TMAX field has also passed
+exact NOMADS/operational-S3 byte parity and decode/grid checks. One 00Z
+production cycle covers every Nov 4 fixed-LST target interval at the eight
+stations and was locally captured from NOMADS before the target windows began.
+The separate 12Z/f01 sample was received 12 hours 32 minutes after its valid
+time. First-public and accepted-input timing, recurring availability, and
+model value remain open.**
 
 **Recommendation:** retain RRFS as a candidate for a separately predeclared,
 one-feature prospective test, but do not score it yet. The operational
-transition, observed production layout, two production-cycle identities, and
-one target-complete fixed-LST window capture are verified. Next, establish
+transition, observed production layout, one-field S3/NOMADS production parity,
+two production-cycle identities, and one target-complete fixed-LST window
+capture are verified. Next, establish
 recurring accepted-input receipts before eligible
 event-driven decisions using the canonical schedule after the upstream C1+B
 event-schedule/producer handoff. The current evidence does not justify feature

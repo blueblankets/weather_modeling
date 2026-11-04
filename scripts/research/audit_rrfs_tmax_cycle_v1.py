@@ -108,16 +108,19 @@ def source_urls(cycle: datetime, lead_hour: int, feed: str) -> dict[str, str]:
         s3 = f"https://noaa-rrfs-ops-pds.s3.amazonaws.com/{folder}{filename}"
         return {"nomads": nomads, "s3": s3}
 
-    # SCN 26-48 lists /rrfs/prod/ as the post-implementation root. The live
-    # NOMADS production listing exposes rrfs.YYYYMMDD/ directly below that
-    # root; its "Under rrfs/v1.0" product-organization note is not an extra
-    # path component in the current production listing. Do not infer an S3
-    # production mirror from the separate pre-implementation bucket.
+    # SCN 26-48 lists /rrfs/prod/ as the post-implementation NOMADS root. The
+    # live NOMADS production listing exposes rrfs.YYYYMMDD/ directly below
+    # that root; its "Under rrfs/v1.0" product-organization note is not an
+    # extra path component in the current production listing. NOAA's current
+    # Open Data registry separately lists noaa-rrfs-ops-pds as the operational
+    # bucket. The exact production key was verified live before enabling this
+    # S3 URL; do not infer it from the separate pre-implementation bucket.
     nomads = (
         "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/"
         f"prod/{folder}{filename}"
     )
-    return {"nomads": nomads}
+    s3 = f"https://noaa-rrfs-ops-pds.s3.amazonaws.com/{folder}{filename}"
+    return {"nomads": nomads, "s3": s3}
 
 
 def normalize_lead_hours(
@@ -605,7 +608,7 @@ def audit_cycle(
         "feed_status": (
             "pre-implementation parallel; not operational"
             if feed == "para"
-            else "post-implementation NOMADS path requested; independently verify actual NWS transition status"
+            else "post-implementation NOMADS and NOAA operational S3 paths requested"
         ),
         "nomads_feed": feed,
         "endpoints_audited": sorted(endpoint_payload_bytes),
@@ -656,7 +659,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--feed",
         choices=("para", "prod"),
         default="para",
-        help="para audits the pre-implementation mirror pair; prod uses the documented single NOMADS production path",
+        help="para audits the pre-implementation mirror pair; prod audits the NOMADS production path and NOAA operational S3 bucket",
     )
     parser.add_argument(
         "--lead-hours",

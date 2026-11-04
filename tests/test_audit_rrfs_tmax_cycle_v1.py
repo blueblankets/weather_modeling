@@ -85,9 +85,15 @@ def test_source_urls_bind_cycle_feed_and_lead() -> None:
         "/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
     )
     prod_urls = rrfs.source_urls(CYCLE, 2, "prod")
-    assert set(prod_urls) == {"nomads"}
+    assert set(prod_urls) == {"nomads", "s3"}
     assert prod_urls["nomads"].endswith(
         "/rrfs/prod/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
+    )
+    assert prod_urls["s3"].endswith(
+        "/rrfs.20261029/00/rrfs.t00z.2dfld.3km.f002.conus.grib2"
+    )
+    assert prod_urls["s3"].startswith(
+        "https://noaa-rrfs-ops-pds.s3.amazonaws.com/"
     )
     assert rrfs.source_urls(CYCLE, 29, "para")["nomads"].endswith(
         "rrfs.t00z.2dfld.3km.f029.conus.grib2"

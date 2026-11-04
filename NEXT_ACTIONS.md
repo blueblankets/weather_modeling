@@ -10,8 +10,10 @@ in research reports and the archive.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
-| 2 | NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | source-only capture of 75 complete event-local dates, verified object/ledger audit, and report of coverage gaps and measured storage; no model score in the collection task |
+| P0 | #21 accepted-event C1+B probability producer | Existing branch `codex/event-driven-c1b-shadow-producer-v1` | Clean upstream-builder owner handoff; document frozen schema, event key, lineage/readiness times; emit and replay the first complete real event row. Preserve the dirty upstream tree until its owner provides a clean handoff. |
+| P0 | #11 prospective paired weather-market confirmation | Existing branch `codex/prospective-paired-weather-market-confirmation-v1` | After #21 handoff, run the single-event smoke in `reports/research/prospective_paired_weather_market_confirmation_v1/DEPENDENCY_TABLE.md`; keep it outside the scored holdout. Do not bulk-score before collector acceptance, exact contract mapping, and preregistration. |
+| P1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
+| P1 | NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | source-only capture of 75 complete event-local dates, verified object/ledger audit, and report of coverage gaps and measured storage; no model score in the collection task |
 
 ## Current NDFD capture checkpoint — 2026-11-04 01:59Z
 

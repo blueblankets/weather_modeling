@@ -2,7 +2,20 @@
   "schema_version": 1,
   "experiment_id": "r1_c1_fallback_policy_v1",
   "board_task": 66,
-  "status": "DEVELOPMENT_POSITIVE_FRESH_CONFIRMATION_ONLY",
+  "status": "SUPPLEMENTARY_OVERLAPPING_DEVELOPMENT_COMPARISON",
+  "overlap": {
+    "experiment_id": "researcher2_r7_market_rps_fallback_v1",
+    "result_commit": "04bdfda",
+    "same_saved_candidate_and_c1_fallback_policy": true,
+    "difference": "R1 reports weather CRPS on 42,657 full-history C1 keys; R2 reports contract RPS on 31,412 market-matched keys.",
+    "interpretation": "Do not count as an independent confirmation or separate model advance."
+  },
+  "market_context_reported_by_r2": {
+    "candidate_minus_c1_rps": -0.004959,
+    "candidate_minus_midpoint_rps": 0.026705,
+    "tail_outcome_delta_rps": 0.004348,
+    "interpretation": "Improves on C1 but does not beat market midpoint; tails regress."
+  },
   "pre_score_commit": "8df5ace",
   "code_sha256": "e6c2f077d0b0c26256bafde519dec79cf8fecba48300f8060cc9dbb4e524fbe7",
   "config_sha256": "6e7f5fac6e7ae25818fa06d5a2e3a3762a4392de2c0a25af07d98f4a4bb55069",

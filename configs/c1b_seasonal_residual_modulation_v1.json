@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "experiment_id": "c1b_seasonal_residual_modulation_v1",
+  "board_task_id": 52,
+  "status": "PREDECLARED_NO_CANDIDATE_SCORING",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "scorer_sha256": "63683727e378448849d5d4ff0520dc4cc5ae2e6886fd5c26a2f74ec23639d6a4",
+  "data_collection": false,
+  "market_inputs_used": false,
+  "stage1": {
+    "root": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/data/processed/full_history_causal_training_panel_v1",
+    "panel_manifest_bytes": 114300,
+    "panel_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "partition_count": 768,
+    "partition_inventory_sha256": "cb8b5f48e852f144c8d66918cba6193d6ff7575fdcbe14b9ea51c63653af2fec",
+    "rows": 1332318,
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ],
+    "date_start": "2018-07-01",
+    "read_through": "2025-08-31"
+  },
+  "feature_sidecar": {
+    "manifest_path": "reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json",
+    "manifest_bytes": 3339,
+    "manifest_sha256": "d091a7ce37c7f80214270b67c69d4da1f5f313aab84ab769919ed2a5bdcb18e8",
+    "safe_data_path": "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz",
+    "data_bytes": 10335159,
+    "data_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+    "physical_rows": 1332318,
+    "features": [
+      "hrrr_obs_residual_f",
+      "hrrr_obs_residual_innovation_f",
+      "gfs_obs_residual_f",
+      "gfs_obs_residual_innovation_f"
+    ],
+    "path_policy": "Use only the hash-verified tracked safe_data_path in this checkout. Never open the absolute output.path embedded in the sidecar manifest; it names an unhanded worktree."
+  },
+  "code_inputs": {
+    "feature_materialization_config": {
+      "path": "configs/full_history_feature_mechanisms_v1.json",
+      "bytes": 1684,
+      "sha256": "f0c45260fa5ea3afeaa9d9658e2ca0642bd4d1890eec097b72a0073e745be434"
+    },
+    "parent_evaluator": {
+      "path": "scripts/research/evaluate_full_history_c1_baseline_v1.py",
+      "sha256": "5b9b1246d09265ca5723e9b2e84e70bc8e8616f44928ffccb9e9a744f3af3263"
+    },
+    "station_config": {
+      "path": "reports/research/full_history_c1_baseline_v1/config.json",
+      "bytes": 5237,
+      "sha256": "2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26"
+    },
+    "v5_trainer": {
+      "path": "scripts/research/train_intraday_probability_model_v5_operator_residual.py",
+      "sha256": "d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184"
+    },
+    "v5_config": {
+      "path": "configs/intraday_probability_model_v5_operator_residual.json",
+      "bytes": 10254,
+      "sha256": "ea9bee894cb4e7a64933b82833e95918fc51e38b8d6fcc73128577896cd42c44"
+    }
+  },
+  "model": {
+    "baseline_features": "25 canonical C1 Stage-1 features plus the four frozen B-sidecar features; LAV missingness and feature values follow Stage-1",
+    "baseline_feature_count": 29,
+    "candidate_features": [
+      "annual_sin",
+      "annual_cos",
+      "hrrr_obs_residual_f_x_annual_sin",
+      "hrrr_obs_residual_f_x_annual_cos"
+    ],
+    "candidate_feature_count": 33,
+    "annual_phase": "Gregorian station-local event date: days_in_year is 366 in leap years and 365 otherwise; phase=2*pi*(day_of_year-1)/days_in_year. February 29 uses day_of_year=60 in the 366-day cycle; no interpolation or special correction is applied.",
+    "ridge_alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "threshold_grid_f": [
+      40,
+      110,
+      1
+    ],
+    "logistic_scales_f": [
+      0.75,
+      12.0,
+      0.25
+    ],
+    "residual_clip_f": 8.0,
+    "preprocessing": "Frozen V5 training-only median imputation and weighted standardization; date-weighted ridge; unchanged operator maximum floor"
+  },
+  "walk_forward": {
+    "test_month_start": "2023-01-01",
+    "test_month_end_inclusive": "2025-08-31",
+    "test_block": "Each complete calendar month, all eligible 05:00 through 19:00 local decisions",
+    "calibration_start_offset_days": -37,
+    "calibration_end_exclusive_offset_days": -7,
+    "calibration_calendar_days": 30,
+    "training_event_date_exclusive_offset_days": -44,
+    "training_to_calibration_embargo_days": 7,
+    "calibration_to_test_embargo_days": 7,
+    "training_label_available_at_cutoff": "station-local midnight at test_month_start minus 37 calendar days",
+    "calibration_label_available_at_cutoff": "station-local midnight at test_month_start",
+    "test_rows": "Require label_available_at_utc > decision_time_utc; keep the same eligible physical keys in both arms",
+    "feature_availability_limit": "Label availability cutoffs constrain target labels only. They do not certify that historical HRRR observation residuals or other inputs were received by each decision time.",
+    "minimum_training_calendar_dates": 365,
+    "minimum_calibration_event_dates": 15,
+    "minimum_test_event_dates_per_station_fold": 15,
+    "minimum_test_station_dates": 500
+  },
+  "evaluation": {
+    "primary": "Candidate minus baseline CRPS, mean within station-event-date, then equal mean across stations",
+    "bootstrap_unit": "Synchronous circular 7-calendar-day event-date blocks across stations",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261103,
+    "quantile_method": "linear",
+    "advance_gate": {
+      "primary_delta_at_or_below_f": -0.01,
+      "primary_95pct_ci_upper_below_zero": true,
+      "minimum_station_point_improvements": 6,
+      "no_station_95pct_interval_entirely_adverse": true
+    },
+    "diagnostics": [
+      "station CRPS and MAE",
+      "local-time-band CRPS",
+      "meteorological-season CRPS",
+      "90-percent interval coverage and width",
+      "fold support and selected alpha/scale",
+      "per-station physical versus core-eligible Stage-1 row counts and ineligibility reasons",
+      "per-station test-period missing counts and rates for each B-sidecar and added candidate feature"
+    ]
+  },
+  "claim_limits": [
+    "Retrospective ACIS-proxy development only; every test date is historical and the archive has been used by related research.",
+    "Historical publication and feature availability use Stage-1 and sidecar assumptions, not certified receipt times. The outcome label availability cutoff does not establish as-of availability of HRRR observation residual features.",
+    "No exact Kalshi settlement, quotes, payouts, executable edge, trading result, or fresh confirmation is established.",
+    "A passing result advances only to a separate future confirmation gate; it does not promote or replace C1+B."
+  ],
+  "outputs": {
+    "root": "reports/research/c1b_seasonal_residual_modulation_v1/scored",
+    "preflight": "reports/research/c1b_seasonal_residual_modulation_v1/PREFLIGHT.json",
+    "predictions": "predictions.csv.gz",
+    "folds": "folds.json",
+    "metrics": "metrics.json",
+    "manifest": "manifest.json",
+    "report": "reports/research/c1b_seasonal_residual_modulation_v1/REPORT.md"
+  }
+}

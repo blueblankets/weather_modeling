@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher1_r7_composite_market_rps_v1",
+  "status": "NO_SCORE_INELIGIBLE_CANDIDATE",
+  "board_task": 69,
+  "protocol_commit": "728a676",
+  "eligibility": {
+    "upstream_task": 59,
+    "upstream_result_commit": "7955c0e18b409586ff03c4e77e64f34ea4587c1d",
+    "upstream_report": "reports/research/researcher7_prequential_width_skew_v1/REPORT.md",
+    "upstream_disposition": "REJECT",
+    "candidate_crps_f": 0.873262,
+    "reference_53_crps_f": 0.888662,
+    "reference_55_secondary_crps_f": 0.883676,
+    "central90_coverage_candidate": 0.884614,
+    "central90_coverage_53": 0.904658,
+    "calibration_error_degradation_percentage_points": 1.0728,
+    "maximum_allowed_degradation_percentage_points": 1.0,
+    "eligibility_gate_passed": false,
+    "reason": "The #59 candidate failed its preregistered central-90 coverage safeguard despite better CRPS; task #69 required the original #59 advance disposition."
+  },
+  "market_screen": {
+    "status": "NOT_RUN",
+    "market_benchmark_rows_loaded_by_task_69": false,
+    "candidate_market_probabilities_scored": false,
+    "rps_result": null
+  },
+  "data_policy": {
+    "new_data_collected": false,
+    "model_refit_or_tuned": false,
+    "joined_row_level_market_data_persisted": false
+  },
+  "decision": "NO_SCORE under the frozen candidate-eligibility rule. Do not relabel #59 as an eligible candidate, replace it with #55, or reuse this task to tune exposed outcomes."
+}

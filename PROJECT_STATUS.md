@@ -97,7 +97,7 @@ yet.
 These conclusions are valid only for their frozen scopes. These branches are
 not merged into `main` as of this status date.
 
-### New owner-scored existing-data result
+### New owner-scored existing-data results
 
 - Task #66 is a supplementary weather-CRPS comparison of saved #53 against the
   independently audited full-history C1 predictions. On 42,657 exactly matched
@@ -113,13 +113,28 @@ not merged into `main` as of this status date.
   pending. See the #66 report plus R2's
   `researcher2_r7_market_rps_fallback_v1/REPORT.md`.
 
+- R7 task #59, `codex/researcher7-prequential-width-skew-v1` at `7955c0e`:
+  the frozen no-fit #48 center + #45 width + #55 skew composition lowered
+  exposed CRPS to `0.873262°F` from #53 `0.888662°F` and the #55 secondary
+  `0.883676°F`, but failed the predeclared central-90 coverage safeguard.
+  Coverage was `88.4614%` versus `90.4658%` for #53, worsening nominal-90
+  calibration error by `1.0728` percentage points against a `1.0000`-point
+  limit. Reject this exact composition and do not retune it on the exposed
+  folds. R1 task #69 therefore stopped at NO_SCORE; no market RPS was run.
+
+- R2 task #67, `codex/researcher2-r6-asymmetric-market-rps-v1` at `c7ff797`:
+  #55 with exact C1 fallback scored `0.082924` RPS versus C1 `0.088204`
+  (delta `-0.005280`, 95% CI `[-0.007319, -0.003191]`) on exposed market keys,
+  but remained `+0.026384` worse than midpoint (95% CI
+  `[+0.022984, +0.029985]`). Open-tail outcomes regressed `+0.015346` over
+  4,832 decisions. No market beat or executable edge was shown.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
-| #53 versus full-history C1 | task #66, current Researcher 1 branch | Supplementary CRPS view overlapping R2's market-RPS fallback screen; no independent advance or market-edge claim |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -133,6 +148,9 @@ not merged into `main` as of this status date.
 | `codex/c1b-seasonal-residual-modulation-v2` | #58 at `79f2dd0`; #66 artifacts in current branch | #58 no-advance; #66 supplementary CRPS comparison overlaps R2's same-policy market screen; not independent advancement |
 | `codex/settlement-aware-discrete-head-v1` | `333b7c2` | independently reconstructed; rejected on KMSY and tail safety |
 | `codex/settlement-distribution-representation-v2` | `775863a` | independently audited; rejected on KMSY and tail safety |
+| `codex/researcher7-prequential-width-skew-v1` | `7955c0e` | #59 rejected on frozen central-90 coverage safeguard; exposed development only |
+| `codex/researcher2-r6-asymmetric-market-rps-v1` | `c7ff797` | #67 improves C1-relative RPS but fails midpoint gate; exposed development only |
+| `codex/r1-r7-composite-market-rps-v1` | `582b9f1` | #69 closed NO_SCORE because #59 failed candidate eligibility; no market rows loaded |
 
 ## Important limitations
 

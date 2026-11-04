@@ -1,14 +1,16 @@
 {
   "schema_version": 1,
   "experiment_id": "researcher1_r7_composite_market_rps_v1",
-  "status": "AWAITING_TASK_59_RESULT",
-  "task_59_result_commit": null,
+  "status": "INELIGIBLE_TASK_59_FAILED_FROZEN_GATE",
+  "task_59_result_commit": "7955c0e18b409586ff03c4e77e64f34ea4587c1d",
   "candidate_path": "reports/research/researcher7_prequential_width_skew_v1/scored/predictions.csv.gz",
   "task_59_metrics_path": "reports/research/researcher7_prequential_width_skew_v1/scored/metrics.json",
   "candidate_sha256": null,
   "candidate_bytes": null,
   "candidate_rows": null,
-  "task_59_disposition": null,
+  "task_59_disposition": "REJECT",
+  "ineligibility_reason": "Task #59 failed its frozen central-90 coverage safeguard: coverage was 88.4614% versus 90.4658% for #53, worsening nominal-90 coverage error by 1.0728 percentage points against a 1.0000-point maximum.",
+  "market_benchmark_rows_loaded": false,
   "task_59_metrics_sha256": null,
   "locked_before_market_outcome_read": false
 }

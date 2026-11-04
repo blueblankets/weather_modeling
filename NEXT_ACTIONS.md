@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | Conditional R7 #59 market-RPS screen | `codex/r1-r7-composite-market-rps-v1`, task #69 | Score one frozen candidate only if #59 passes its original weather gates; use existing benchmark artifacts and lock the candidate hash before reading outcomes |
+| — | No active Researcher 1 model task | — | Task #69 stopped before market scoring because #59 failed its frozen central-90 coverage gate; select any next work from existing data and do not duplicate active owners |
 
 ## Model experiment status and gate
 
@@ -40,13 +40,18 @@ history C1 `0.92775°F` versus #53 `0.88866°F` on identical 42,657 rows, delta
 fallback screen and is not separate model evidence. R2's market-RPS comparison
 on 31,412 market keys improved C1 by `0.004959` RPS but remained `0.026705`
 worse than midpoint, with tail outcomes `0.004348` RPS worse. Do not call this
-a Kalshi edge or retune the exposed data. Task #69 is preregistered at
-`codex/r1-r7-composite-market-rps-v1` commit `728a676`; it is waiting for
-Researcher 7 task #59's frozen result and will score only if #59 passes its
-original weather gates. It uses the same exposed 31,412-row ACIS-proxy market
-benchmark as prior work, so it cannot provide independent confirmation or
-settlement/execution evidence. The current no-collection direction prevents
-starting the source-bound #21/#11 confirmation stream in this assignment.
+a Kalshi edge or retune the exposed data. R7 task #59 lowered CRPS but failed
+its frozen central-90 calibration safeguard by `0.0728` percentage points
+above the maximum allowed degradation; do not retune the skew on its exposed
+folds. R1 task #69 was preregistered at
+`codex/r1-r7-composite-market-rps-v1` commit `728a676` and ended NO_SCORE
+because #59 did not pass its original weather gate. No market rows were loaded
+by #69. R2 task #67 reports a C1-relative RPS improvement for #55 but remains
+worse than midpoint, with adverse open-tail RPS. Existing-data task #68 is
+owned by R5; do not duplicate it, and preserve the distinction between
+assumed archive issue timing and observed readiness receipts. The current
+no-collection direction prevents starting the source-bound #21/#11
+confirmation stream in this assignment.
 
 ## Dependency-ordered queue
 

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher2_gefs_shape_market_rps_v1",
+  "status": "PRE_SCORE_VALIDATION",
+  "candidate_identity_verified": true,
+  "benchmark_identity_verified": true,
+  "key_only_census": {
+    "candidate_rows": 42657,
+    "benchmark_rows": 31412,
+    "exact_matches": 29979,
+    "c1_fallbacks": 1433,
+    "candidate_only_keys": 12678
+  },
+  "scorer": {
+    "sha256": "b11ad626190b326f02d454288345424fd3a544ec3babaf5551214ca16eb46628",
+    "python_compile": "PASS",
+    "self_test_after_fixture_correction": "PASS"
+  },
+  "pre_score_correction": {
+    "initial_self_test": "FAILED_BEFORE_ANY_CANDIDATE_SCORE because the synthetic test fixture omitted integer 90 at the open-tail boundary",
+    "correction": "Changed the synthetic greater-than floor from 90 to 89 to match the frozen six-bracket partition; production mapping remained unchanged.",
+    "candidate_score_or_benchmark_outcomes_read_during_failed_attempt": false
+  },
+  "exposure_note": "The single candidate label displayed during schema discovery is documented in the predeclaration; the panel was already exposed by task #2 and task #67.",
+  "candidate_score_run": false
+}

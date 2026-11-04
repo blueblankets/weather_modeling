@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher2_gefs_shape_market_rps_v1",
+  "owner": "Researcher 2",
+  "display_name": "TropoQuill",
+  "status": "PREDECLARED",
+  "mode": "fixed candidate market probability evaluation",
+  "hypothesis": "The frozen GEFS member-shape/timing candidate may rank differently on corrected six-bracket RPS than on bounded continuous CRPS; it may improve C1 or normalized midpoint because bracket RPS emphasizes discrete contract boundaries and tails.",
+  "candidate": {
+    "source_task": 2,
+    "source_experiment_id": "gefs_member_shape_timing_v1",
+    "commit": "74b9ae4a13a85f371dfc1fcd77f7f9ab3971cf79",
+    "path": "reports/research/gefs_member_shape_timing_v1/scored/predictions.csv.gz",
+    "bytes": 3090811,
+    "sha256": "dde9877d6c32a6df0c5feca6bc31a75b1f91aaf1aff5770b3695f92b2e416ea5",
+    "rows": 42657,
+    "fields_used": ["station", "event_local_date", "decision_time_utc", "candidate_location_f", "candidate_scale_f"],
+    "model": "Use frozen task #2 candidate_location_f and candidate_scale_f as a symmetric logistic survival forecast. No fit, tuning, calibration, feature selection, row filtering, or candidate search."
+  },
+  "benchmark": {
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "bytes": 16518194,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "rows": 31412,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "station_dates": 840,
+    "label": "Existing ACIS-proxy six-bracket winner_index; not certified exact event-specific settlement"
+  },
+  "key_census": {
+    "candidate_unique_keys": 42657,
+    "benchmark_unique_keys": 31412,
+    "exact_matches": 29979,
+    "c1_fallback_keys": 1433,
+    "fallback_station_counts": {"KLAX": 1433},
+    "candidate_keys_outside_benchmark": 12678
+  },
+  "policy": "For every benchmark key use the frozen task #2 candidate logistic distribution on an exact match; use the benchmark's frozen C1 bracket probability vector otherwise. Do not interpolate, forward-fill, change rows, or use candidate-file labels/metrics.",
+  "distribution": {
+    "survival": "S(k)=logistic((location-k)/scale), using candidate_location_f and candidate_scale_f.",
+    "mapping": "P(T<cap)=1-S(cap); P(floor<=T<=cap)=S(floor)-S(cap+1); P(T>floor)=S(floor+1), following D011.",
+    "rps": "Mean of the five squared cumulative-probability errors over six ordered contract outcomes."
+  },
+  "primary_metrics": [
+    "All-key equal-station/equal-station-date policy RPS minus corrected C1 RPS.",
+    "All-key equal-station/equal-station-date policy RPS minus normalized midpoint RPS."
+  ],
+  "uncertainty": {
+    "unit": "station-date; resampled independently within each station",
+    "replicates": 20000,
+    "seed": 20261104,
+    "interpretation": "Nominal descriptive intervals only; model candidate and outcomes are exposed and multiplicity is not adjusted."
+  },
+  "diagnostics": [
+    "Exact candidate-key matches only.",
+    "Station means and station-date intervals.",
+    "Frozen local-time bands.",
+    "Open-tail winners versus interior winners."
+  ],
+  "falsification_and_fail_closed": [
+    "Fail if input commit, byte count, or SHA-256 differs.",
+    "Fail if row counts, unique key counts, eight-station set, 29979 exact matches, 1433 KLAX fallbacks, or 12678 candidate-only keys differ.",
+    "Fail if candidate location or scale is nonfinite or scale is not positive.",
+    "Fail if any candidate bracket vector is invalid, negative, or not normalized.",
+    "Fail if row-level stored C1 or midpoint RPS, or equal-station/date baseline reproduction, differs from the frozen benchmark beyond 2e-12.",
+    "Fail if registry or scorer bytes are not the committed PREDECLARED versions."
+  ],
+  "data_policy": {
+    "new_weather_data": false,
+    "new_market_data": false,
+    "refit_or_tune": false,
+    "market_use": "Existing normalized midpoint and existing ACIS-proxy bracket outcomes used for evaluation only.",
+    "output_policy": "Aggregate metrics only; do not persist joined candidate, label, or quote rows."
+  },
+  "exposure": {
+    "candidate_task_2_used_same_exposed_historical_proxy_labels": true,
+    "benchmark_outcomes_previously_scored_by_task_67": true,
+    "one_candidate_row_label_printed_during_schema_discovery_before_this_screen": true,
+    "fresh_confirmation": false,
+    "confirmatory_inference": false
+  },
+  "limits": [
+    "This is the same exposed historical development panel; bootstrap intervals are descriptive only.",
+    "ACIS proxy labels are not exact settlement certification.",
+    "Historical normalized midpoint probabilities are informational, not executable quotes, and quote matching may be after the weather decision.",
+    "Task #2 assumed historical forecast availability rather than certifying source-ready timing.",
+    "No fees, spreads, slippage, latency, queue position, fills, liquidity, capital limits, risk, or prospective execution are evaluated.",
+    "No new weather or market data were collected."
+  ],
+  "scorer": {
+    "path": "scripts/research/evaluate_researcher2_gefs_shape_market_rps_v1.py",
+    "sha256": "b11ad626190b326f02d454288345424fd3a544ec3babaf5551214ca16eb46628"
+  }
+}

@@ -37,6 +37,21 @@ wins post hoc. Full evidence is isolated to this branch.
 
 ## New independent task #55 development gate — 2026-11-04
 
+**Researcher 6 task #60 negative handoff:** A newly preregistered
+chronological 20/10-date asymmetric skew + lower/upper tail inflation
+improved C1+B CRPS 1.74% but failed its original positive-fold safety
+(10 positive source folds versus maximum 4), despite raising
+central-90% empirical coverage to 92.81% from #55 87.68%.
+Do not modify the archived #60 parameters or retune its test
+population after the score; preserve its exact fold/side
+miss diagnostics and 18 unsatisfied/6 fallback calibration bands.
+The next genuinely **distinct** Researcher 6 hypothesis is
+robust block-risk and calibration-awareness in the *shape choice*
+without increasing both tail spreads. It requires a new
+registration and a single frozen historical test. #55 and #48
+remain independent-review pending, and #21/#11 are the real
+prospective source/outcome gates; no model promotion or trade.
+
 Researcher 6's separately preregistered three-band, two-piece
 **asymmetric logistic B distribution** passes its *historical development*
 gate: original B 0.91372024 → 0.89079285°F CRPS (−2.51%),

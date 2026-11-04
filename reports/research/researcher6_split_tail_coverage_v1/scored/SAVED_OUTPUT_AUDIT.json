@@ -1,0 +1,32 @@
+{
+  "CRPS_max_row_absolute_deviation": {
+    "B": 0.0,
+    "new": 0.0,
+    "secondary_48": 0.0
+  },
+  "authentic_future_confirmation": false,
+  "central90_55": 0.876831469629838,
+  "central90_B": 0.8897484586351595,
+  "central90_candidate": 0.9280774550484094,
+  "experiment_id": "researcher6_split_tail_coverage_v1",
+  "external_weather_data_downloaded": false,
+  "folds": 28,
+  "keys": 42657,
+  "original_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "primary_non_gating_7observed_day_block_CI": [
+    -0.02650935912436038,
+    -0.006576173116633962
+  ],
+  "primary_paired_CRPS_delta_f": -0.015909753031585205,
+  "prior55_non_gating_7observed_day_block_CI": [
+    -0.0012495065255630415,
+    0.013924963861077916
+  ],
+  "prior55_paired_CRPS_delta_f": 0.007017645429057327,
+  "scored_metrics_sha256": "718f9c1dd7e1d1aa6cca13ab40668edb03552adcade59d6018123afee6d60408",
+  "scored_prediction_sha256": "27709d38602094541c3c5eb1cd755a5790562dd3c3cc2f7754c59de2e4636f0c",
+  "source_certified": false,
+  "station_dates": 814,
+  "training_refit": false,
+  "verdict": "SAVED_OUTPUT_ARITHMETIC_CHRONOLOGY_COVERAGE_PASS"
+}

@@ -1,0 +1,209 @@
+{
+  "exact_Kalshi_settlement_operator_bound": false,
+  "experiment_id": "researcher6_split_tail_coverage_v1",
+  "final_architecture_model_frozen": false,
+  "fresh_authoritative_confirmed_station_dates": 0,
+  "frozen_registration_sha256": "f773e2721af8948864baf0637b6e88857a55bd07e9209eecf74e1195bd7ace0a",
+  "historical_coefficient_sha256": "a778d24b8091a4b4707e12d22cc4ce2197c98bea20c9b237d7da0034e12007ab",
+  "max_calendar_days": 90,
+  "next_requires": "Independent model/calibration review plus #21 genuine source-ready 29-feature accepted event, #11 source/operator/revision-certified later outcome and immutable pre-outcome paired forecast proof",
+  "original_B_event_ledger_genesis_hash": "2d8a12250f3df33d6a4a11f371f96b741e9422ac5ba924b15022394511ab1b40",
+  "original_B_feature_count": 29,
+  "original_B_feature_schema_sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "original_B_frozen_model_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "output_scored_on_exposed_history_only": true,
+  "real_inference_enabled": false,
+  "real_producer_accepted_events": 0,
+  "reference_coefficients_illustrative_not_approved_for_live": {
+    "KATL": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.5,
+          "skew": -0.3,
+          "upper_factor": 1.0
+        },
+        "midday": {
+          "lower_factor": 2.0,
+          "skew": -0.45,
+          "upper_factor": 1.0
+        },
+        "morning": {
+          "lower_factor": 2.0,
+          "skew": -0.3,
+          "upper_factor": 1.2
+        }
+      },
+      "last_historical_test_date": "2026-06-05",
+      "reference_fold": 3,
+      "reference_original_B_scale_f": 0.75
+    },
+    "KAUS": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.0,
+          "skew": -0.3,
+          "upper_factor": 1.0
+        },
+        "midday": {
+          "lower_factor": 2.0,
+          "skew": -0.45,
+          "upper_factor": 1.0
+        },
+        "morning": {
+          "lower_factor": 2.0,
+          "skew": -0.3,
+          "upper_factor": 1.1
+        }
+      },
+      "last_historical_test_date": "2026-06-04",
+      "reference_fold": 2,
+      "reference_original_B_scale_f": 1.0
+    },
+    "KBOS": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.75,
+          "skew": -0.45,
+          "upper_factor": 2.0
+        },
+        "midday": {
+          "lower_factor": 1.2,
+          "skew": -0.3,
+          "upper_factor": 1.0
+        },
+        "morning": {
+          "lower_factor": 1.75,
+          "skew": 0.0,
+          "upper_factor": 1.1
+        }
+      },
+      "last_historical_test_date": "2026-06-22",
+      "reference_fold": 4,
+      "reference_original_B_scale_f": 1.0
+    },
+    "KDEN": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.0,
+          "skew": 0.3,
+          "upper_factor": 1.0
+        },
+        "midday": {
+          "lower_factor": 1.5,
+          "skew": -0.15,
+          "upper_factor": 1.0
+        },
+        "morning": {
+          "lower_factor": 1.35,
+          "skew": 0.15,
+          "upper_factor": 1.0
+        }
+      },
+      "last_historical_test_date": "2026-06-17",
+      "reference_fold": 4,
+      "reference_original_B_scale_f": 0.75
+    },
+    "KLAX": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.0,
+          "skew": -0.15,
+          "upper_factor": 1.0
+        },
+        "midday": {
+          "lower_factor": 1.2,
+          "skew": -0.45,
+          "upper_factor": 1.0
+        },
+        "morning": {
+          "lower_factor": 1.0,
+          "skew": -0.45,
+          "upper_factor": 1.0
+        }
+      },
+      "last_historical_test_date": "2026-06-29",
+      "reference_fold": 5,
+      "reference_original_B_scale_f": 0.75
+    },
+    "KMSY": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.0,
+          "skew": 0.0,
+          "upper_factor": 1.0
+        },
+        "midday": {
+          "lower_factor": 1.5,
+          "skew": 0.45,
+          "upper_factor": 1.0
+        },
+        "morning": {
+          "lower_factor": 1.75,
+          "skew": 0.45,
+          "upper_factor": 1.0
+        }
+      },
+      "last_historical_test_date": "2026-06-03",
+      "reference_fold": 3,
+      "reference_original_B_scale_f": 0.75
+    },
+    "KPHX": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.0,
+          "skew": 0.15,
+          "upper_factor": 1.0
+        },
+        "midday": {
+          "lower_factor": 2.0,
+          "skew": -0.45,
+          "upper_factor": 1.0
+        },
+        "morning": {
+          "lower_factor": 2.0,
+          "skew": -0.15,
+          "upper_factor": 1.0
+        }
+      },
+      "last_historical_test_date": "2026-06-15",
+      "reference_fold": 3,
+      "reference_original_B_scale_f": 0.75
+    },
+    "KSEA": {
+      "bands": {
+        "late": {
+          "lower_factor": 1.0,
+          "skew": 0.15,
+          "upper_factor": 1.1
+        },
+        "midday": {
+          "lower_factor": 1.0,
+          "skew": 0.0,
+          "upper_factor": 1.1
+        },
+        "morning": {
+          "lower_factor": 1.0,
+          "skew": 0.45,
+          "upper_factor": 2.0
+        }
+      },
+      "last_historical_test_date": "2026-06-17",
+      "reference_fold": 4,
+      "reference_original_B_scale_f": 1.0
+    }
+  },
+  "required_complete_dates": 75,
+  "source_receipt_time_certified": false,
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "status": "DISABLED_NO_REAL_PROSPECTIVE_INPUT_OR_MODEL_FREEZE",
+  "synthetic_only": true
+}

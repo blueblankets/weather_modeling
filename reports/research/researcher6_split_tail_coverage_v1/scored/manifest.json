@@ -1,0 +1,27 @@
+{
+  "artifacts": {
+    "coefficients.json": {
+      "bytes": 192322,
+      "sha256": "a778d24b8091a4b4707e12d22cc4ce2197c98bea20c9b237d7da0034e12007ab"
+    },
+    "metrics.json": {
+      "bytes": 22686,
+      "sha256": "718f9c1dd7e1d1aa6cca13ab40668edb03552adcade59d6018123afee6d60408"
+    },
+    "predictions.csv.gz": {
+      "bytes": 3459166,
+      "sha256": "27709d38602094541c3c5eb1cd755a5790562dd3c3cc2f7754c59de2e4636f0c"
+    }
+  },
+  "clean_B_sidecar_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+  "evidence": "EXPOSED_HISTORICAL_DEVELOPMENT_ONLY",
+  "exact_exchange_outcomes_bound": false,
+  "experiment_id": "researcher6_split_tail_coverage_v1",
+  "frozen_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "frozen_registry_sha256": "f773e2721af8948864baf0637b6e88857a55bd07e9209eecf74e1195bd7ace0a",
+  "live_candidate_enabled": false,
+  "ref48_sha256": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+  "ref55_sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+  "source_receipts_certified": false,
+  "stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325"
+}

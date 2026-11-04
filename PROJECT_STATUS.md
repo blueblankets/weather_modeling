@@ -22,6 +22,26 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
+**New Researcher 6 task #60, separate branch**
+`codex/researcher6-split-tail-coverage-v1`: a fixed 20-earlier-day
+shape/10-later-day lower+upper tail calibration restored exposed
+central-90% interval coverage from #55 87.68% to 92.81% and
+retained a 1.74% CRPS reduction against B (0.913720→0.897810°F).
+Nevertheless **NO_ADVANCE** under its frozen fold-risk gate:
+10 adverse test folds, worst KBOS4 +0.08634°F, compared with four
+maximum permitted; #55 remains better CRPS (0.890793°F).
+An immutable 42,657-decision, 28-fold saved-output audit exactly
+reproduces location/scale/proper score, original #55 tail
+indicators, #48 secondary and all 20/10 chronology. Of 84
+station/fold/time calibration units, 18 were unable to meet a
+one-sided miss target even at max factor and six had insufficient
+dates, triggering full B fallback. Ten later calibration dates
+are too few for reliable 5% tail inference and **no time-series
+conformal guarantee** is claimed. Disabled prospective adapter
+has zero real events; #21/#11 remain required. Original frozen B
+operational research baseline unchanged. See
+`reports/research/researcher6_split_tail_coverage_v1/REPORT.md`.
+
 Researcher 6's **task #48**, branch
 `codex/researcher6-prequential-residual-v1`, preregistered a genuine
 past-only out-of-sample residual-training mechanism for the frozen 29-feature

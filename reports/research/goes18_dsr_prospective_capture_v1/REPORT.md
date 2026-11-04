@@ -1,12 +1,13 @@
 # GOES-18 DSR prospective capture — implementation checkpoint
 
 **Status:** the original run was recovered and the 64 MiB daylight preflight
-was armed at 2026-11-04T02:01:37Z. The collector is running in a tracked
-terminal session. Latest verified poll 101 at 2026-11-04T02:12:59Z failed on
-retryable DNS resolution before a listing response. Seven accepted receipts
-remain nighttime fill; both recovered objects remain retryable. No daylight
-receipt, forecast improvement, settlement, market-price, or trading-edge
-result has been established.
+was armed at 2026-11-04T02:01:37Z. The collector is active in a tracked
+terminal session with approved NOAA network access. Latest verified poll 103
+completed at 2026-11-04T02:16:46Z. Nine accepted receipts are nighttime fill,
+including two late recovery receipts; thirteen pre-arm objects are stale.
+1,534,267 of 67,108,864 additional DSR-range bytes are reserved. No daylight
+sample, forecast improvement, settlement, market-price, or trading-edge result
+has been established.
 
 ## Scope and preregistered boundaries
 
@@ -32,19 +33,21 @@ object states. Both were local `PermissionError [WinError 5]` failures while
 replacing `budget_state.json`; neither failed attempt reached a range body.
 The 1,400 pixels in those seven accepted station-window receipts were DQF=0
 but raw fill at nighttime. Recovery reopened only those two registered keys.
-After switching the collector to the approved network session, poll 102
-accepted one recovery key; the second remains retryable. Twelve older
-pre-arm objects were marked stale and are not being backfilled.
+After switching the collector to the approved network session, polls 102
+and 103 accepted the two recovery keys. Thirteen older pre-arm objects were
+marked stale and are not being backfilled. All nine accepted scans are
+nighttime at the target stations: all 1,800 window pixels have DQF=0 and raw
+DSR fill 65535, leaving 0 usable nonfill pixels.
 
-The daylight preflight was armed at 02:01:37Z. At poll 102, 13,604,084 bytes
-were reserved under the original 8 GB cap and 818,032 bytes of the 67,108,864
-additional DSR-range cap had been reserved. Those range bytes came from the
-explicit recovery retry, not a daylight sample. The recovered scan ended on
-October 31 and was accepted locally about 93.1 hours later; it is excluded
-from the post-arm 12+3 sample and is not evidence of NOAA publication delay.
-The tracked collector session is 70803. The latest poll succeeded, but no
-daylight sample is available yet. Polls 97–101 had retryable DNS failures
-before a listing response; network-enabled polling then succeeded.
+The daylight preflight was armed at 02:01:37Z. At poll 103, 14,385,855 bytes
+were reserved under the original 8 GB cap and 1,534,267 bytes of the
+67,108,864 additional DSR-range cap had been reserved. Those range bytes came
+from the two explicit recovery retries, not a daylight sample. The recovered
+scans ended on October 31 and were accepted locally roughly 93 hours later;
+they are excluded from the post-arm 12+3 sample and are not evidence of NOAA
+publication delay. The tracked collector session is 70803. The latest poll
+succeeded, but no daylight sample is available yet. Polls 97–101 had retryable
+DNS failures before a listing response; network-enabled polling then succeeded.
 
 The recovery code makes the journal authoritative for reservations, uses a
 bounded replace retry, records its active code hash without changing the

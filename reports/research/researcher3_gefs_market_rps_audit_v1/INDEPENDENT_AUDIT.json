@@ -1,0 +1,1001 @@
+{
+  "all_key_policy": {
+    "equal_station_date_means": {
+      "c1_rps": 0.08820384644044978,
+      "midpoint_rps": 0.05653957119684724,
+      "policy_minus_c1": -0.0030338161727217366,
+      "policy_minus_midpoint": 0.028630459070880805,
+      "policy_rps": 0.08517003026772804
+    },
+    "owner_interval_endpoint_abs_differences": {
+      "policy_minus_c1": [
+        1.734723475976807e-18,
+        0.0
+      ],
+      "policy_minus_midpoint": [
+        3.469446951953614e-18,
+        0.0
+      ]
+    },
+    "owner_metric_comparison": {
+      "c1_rps": {
+        "absolute_difference": 1.3877787807814457e-17,
+        "independent": 0.08820384644044978,
+        "owner": 0.08820384644044979
+      },
+      "midpoint_rps": {
+        "absolute_difference": 0.0,
+        "independent": 0.05653957119684724,
+        "owner": 0.05653957119684724
+      },
+      "policy_minus_c1": {
+        "absolute_difference": 8.673617379884035e-19,
+        "independent": -0.0030338161727217366,
+        "owner": -0.0030338161727217357
+      },
+      "policy_minus_midpoint": {
+        "absolute_difference": 0.0,
+        "independent": 0.028630459070880805,
+        "owner": 0.028630459070880805
+      },
+      "policy_rps": {
+        "absolute_difference": 0.0,
+        "independent": 0.08517003026772804,
+        "owner": 0.08517003026772804
+      }
+    },
+    "paired_station_stratified_ci95": {
+      "policy_minus_c1": [
+        -0.004949776547350532,
+        -0.0011177075552936356
+      ],
+      "policy_minus_midpoint": [
+        0.024980582507273127,
+        0.032305598362342924
+      ]
+    }
+  },
+  "audit_id": "researcher3_gefs_market_rps_audit_v1",
+  "bootstrap": {
+    "interpretation": "nominal descriptive intervals only",
+    "replicates": 20000,
+    "seed": 20261104,
+    "unit": "station-date, resampled within each station"
+  },
+  "census": {
+    "benchmark_keys": 31412,
+    "c1_fallbacks": 1433,
+    "candidate_keys": 42657,
+    "candidate_only_keys_excluded": 12678,
+    "exact_matches": 29979,
+    "fallback_by_station": {
+      "KLAX": 1433
+    },
+    "station_date_units": 840
+  },
+  "conclusion": {
+    "all_key_candidate_minus_c1": -0.0030338161727217366,
+    "all_key_candidate_minus_midpoint": 0.028630459070880805,
+    "all_open_tail_or_interior_metrics_reconstructed": true,
+    "beats_c1_on_exposed_panel": true,
+    "beats_midpoint_on_exposed_panel": false,
+    "market_edge_or_execution_claim_supported": false,
+    "station_point_regressions_vs_c1": [
+      "KLAX",
+      "KMSY"
+    ]
+  },
+  "exact_key_policy": {
+    "equal_station_date_means": {
+      "c1_rps": 0.08712158749124985,
+      "midpoint_rps": 0.05639593936559208,
+      "policy_minus_c1": -0.002893183626096193,
+      "policy_minus_midpoint": 0.027832464499561584,
+      "policy_rps": 0.08422840386515366
+    },
+    "owner_interval_endpoint_abs_differences": {
+      "policy_minus_c1": [
+        0.0,
+        3.144186300207963e-18
+      ],
+      "policy_minus_midpoint": [
+        0.0,
+        0.0
+      ]
+    },
+    "owner_metric_comparison": {
+      "c1_rps": {
+        "absolute_difference": 0.0,
+        "independent": 0.08712158749124985,
+        "owner": 0.08712158749124985
+      },
+      "midpoint_rps": {
+        "absolute_difference": 6.938893903907228e-18,
+        "independent": 0.05639593936559208,
+        "owner": 0.056395939365592083
+      },
+      "policy_minus_c1": {
+        "absolute_difference": 8.673617379884035e-19,
+        "independent": -0.002893183626096193,
+        "owner": -0.002893183626096192
+      },
+      "policy_minus_midpoint": {
+        "absolute_difference": 0.0,
+        "independent": 0.027832464499561584,
+        "owner": 0.027832464499561584
+      },
+      "policy_rps": {
+        "absolute_difference": 1.3877787807814457e-17,
+        "independent": 0.08422840386515366,
+        "owner": 0.08422840386515368
+      }
+    },
+    "paired_station_stratified_ci95": {
+      "policy_minus_c1": [
+        -0.004865874797956381,
+        -0.0009531435523086084
+      ],
+      "policy_minus_midpoint": [
+        0.024175927049184167,
+        0.03153712445962123
+      ]
+    },
+    "station_date_units": 814
+  },
+  "mapping_and_normalization": {
+    "D011_exact_rows_checked": 29979,
+    "D011_mapping_valid_for_exact_rows": true,
+    "equations": [
+      "P(T<cap)=1-S(cap)",
+      "P(floor<=T<=cap)=S(floor)-S(cap+1)",
+      "P(T>floor)=S(floor+1)"
+    ],
+    "minimum_candidate_class_mass": 2.623012917979395e-12,
+    "probability_normalization_max_abs_error": {
+      "c1_max_abs_sum_error": 1.1102230246251565e-16,
+      "candidate_max_abs_sum_error": 1.1102230246251565e-16,
+      "candidate_min_mass": 2.623012917979395e-12,
+      "midpoint_max_abs_sum_error": 2.220446049250313e-16
+    },
+    "row_rps_baseline_max_abs_error": {
+      "c1": 0.0,
+      "midpoint": 0.0
+    }
+  },
+  "owner_station_diagnostic_comparison": {
+    "KATL": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          8.673617379884035e-19,
+          8.673617379884035e-19
+        ],
+        "candidate_minus_midpoint": [
+          3.469446951953614e-18,
+          0.0
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 4.336808689942018e-19,
+        "candidate_minus_midpoint": 0.0
+      }
+    },
+    "KAUS": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          1.3877787807814457e-17,
+          2.6020852139652106e-18
+        ],
+        "candidate_minus_midpoint": [
+          1.0408340855860843e-17,
+          0.0
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 7.806255641895632e-18,
+        "candidate_minus_midpoint": 6.938893903907228e-18
+      }
+    },
+    "KBOS": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          3.469446951953614e-18,
+          1.734723475976807e-18
+        ],
+        "candidate_minus_midpoint": [
+          0.0,
+          0.0
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 3.469446951953614e-18,
+        "candidate_minus_midpoint": 6.938893903907228e-18
+      }
+    },
+    "KDEN": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          1.734723475976807e-18,
+          8.673617379884035e-18
+        ],
+        "candidate_minus_midpoint": [
+          1.734723475976807e-18,
+          0.0
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 4.336808689942018e-19,
+        "candidate_minus_midpoint": 0.0
+      }
+    },
+    "KLAX": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          6.505213034913027e-19,
+          1.734723475976807e-18
+        ],
+        "candidate_minus_midpoint": [
+          6.938893903907228e-18,
+          0.0
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 0.0,
+        "candidate_minus_midpoint": 0.0
+      }
+    },
+    "KMSY": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          1.734723475976807e-18,
+          8.673617379884035e-19
+        ],
+        "candidate_minus_midpoint": [
+          0.0,
+          6.938893903907228e-18
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 2.8189256484623115e-18,
+        "candidate_minus_midpoint": 3.469446951953614e-18
+      }
+    },
+    "KPHX": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          4.336808689942018e-18,
+          2.168404344971009e-18
+        ],
+        "candidate_minus_midpoint": [
+          1.734723475976807e-18,
+          1.3877787807814457e-17
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 8.673617379884035e-19,
+        "candidate_minus_midpoint": 0.0
+      }
+    },
+    "KSEA": {
+      "interval_endpoint_abs_differences": {
+        "candidate_minus_c1": [
+          1.214306433183765e-17,
+          1.734723475976807e-18
+        ],
+        "candidate_minus_midpoint": [
+          5.204170427930421e-18,
+          3.469446951953614e-18
+        ]
+      },
+      "point_estimate_abs_differences": {
+        "candidate_minus_c1": 5.204170427930421e-18,
+        "candidate_minus_midpoint": 6.938893903907228e-18
+      }
+    }
+  },
+  "owner_subgroup_diagnostic_comparison": {
+    "time_band": {
+      "08_to_10": {
+        "point_estimate_abs_differences": {
+          "c1_rps": 0.0,
+          "midpoint_rps": 0.0,
+          "policy_minus_c1": 3.469446951953614e-18,
+          "policy_minus_midpoint": 3.469446951953614e-18,
+          "policy_rps": 0.0
+        }
+      },
+      "10_to_12": {
+        "point_estimate_abs_differences": {
+          "c1_rps": 0.0,
+          "midpoint_rps": 1.3877787807814457e-17,
+          "policy_minus_c1": 1.734723475976807e-18,
+          "policy_minus_midpoint": 3.469446951953614e-18,
+          "policy_rps": 0.0
+        }
+      },
+      "12_to_14": {
+        "point_estimate_abs_differences": {
+          "c1_rps": 0.0,
+          "midpoint_rps": 0.0,
+          "policy_minus_c1": 7.806255641895632e-18,
+          "policy_minus_midpoint": 1.0408340855860843e-17,
+          "policy_rps": 0.0
+        }
+      },
+      "14_or_later": {
+        "point_estimate_abs_differences": {
+          "c1_rps": 6.938893903907228e-18,
+          "midpoint_rps": 0.0,
+          "policy_minus_c1": 8.673617379884035e-19,
+          "policy_minus_midpoint": 6.938893903907228e-18,
+          "policy_rps": 6.938893903907228e-18
+        }
+      },
+      "before_08": {
+        "point_estimate_abs_differences": {
+          "c1_rps": 0.0,
+          "midpoint_rps": 0.0,
+          "policy_minus_c1": 3.0086610286472748e-18,
+          "policy_minus_midpoint": 6.938893903907228e-18,
+          "policy_rps": 0.0
+        }
+      }
+    },
+    "winner_class": {
+      "interior": {
+        "point_estimate_abs_differences": {
+          "c1_rps": 0.0,
+          "midpoint_rps": 0.0,
+          "policy_minus_c1": 8.673617379884035e-19,
+          "policy_minus_midpoint": 0.0,
+          "policy_rps": 0.0
+        }
+      },
+      "open_tail": {
+        "point_estimate_abs_differences": {
+          "c1_rps": 1.3877787807814457e-17,
+          "midpoint_rps": 1.3877787807814457e-17,
+          "policy_minus_c1": 1.0408340855860843e-17,
+          "policy_minus_midpoint": 1.0408340855860843e-17,
+          "policy_rps": 1.3877787807814457e-17
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "scope": "exposed historical ACIS-proxy development panel; no model refit or data collection",
+  "source_identities": {
+    "auditor_loaded_candidate_fields": [
+      "station",
+      "event_local_date",
+      "decision_time_utc",
+      "candidate_location_f",
+      "candidate_scale_f"
+    ],
+    "benchmark_bytes": 16518194,
+    "benchmark_commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "benchmark_path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "benchmark_rows": 31412,
+    "benchmark_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "candidate_bytes": 3090811,
+    "candidate_commit": "74b9ae4a13a85f371dfc1fcd77f7f9ab3971cf79",
+    "candidate_label_or_saved_score_fields_loaded": false,
+    "candidate_path": "reports/research/gefs_member_shape_timing_v1/scored/predictions.csv.gz",
+    "candidate_rows": 42657,
+    "candidate_sha256": "dde9877d6c32a6df0c5feca6bc31a75b1f91aaf1aff5770b3695f92b2e416ea5",
+    "owner_result_commit": "4cc261e",
+    "owner_scorer_sha256": "b11ad626190b326f02d454288345424fd3a544ec3babaf5551214ca16eb46628",
+    "prescore_freeze_commit": "4f1fc08",
+    "prescore_scorer_sha256": "b11ad626190b326f02d454288345424fd3a544ec3babaf5551214ca16eb46628"
+  },
+  "station_diagnostics": {
+    "KATL": {
+      "c1_fallback_decisions": 0,
+      "candidate_minus_c1": -0.001212789021215895,
+      "candidate_minus_c1_ci95": [
+        -0.006626898917517226,
+        0.004125212440480273
+      ],
+      "candidate_minus_midpoint": 0.030941530381552975,
+      "candidate_minus_midpoint_ci95": [
+        0.02100237574147279,
+        0.0416917391596223
+      ],
+      "station_dates": 90
+    },
+    "KAUS": {
+      "c1_fallback_decisions": 0,
+      "candidate_minus_c1": -0.005417498268595389,
+      "candidate_minus_c1_ci95": [
+        -0.01351812154112824,
+        0.002685947346987174
+      ],
+      "candidate_minus_midpoint": 0.031044647264988463,
+      "candidate_minus_midpoint_ci95": [
+        0.016612277271639084,
+        0.0457618552801325
+      ],
+      "station_dates": 60
+    },
+    "KBOS": {
+      "c1_fallback_decisions": 0,
+      "candidate_minus_c1": -0.00914972134127532,
+      "candidate_minus_c1_ci95": [
+        -0.013527769109691792,
+        -0.00495340722023829
+      ],
+      "candidate_minus_midpoint": 0.031258439128565005,
+      "candidate_minus_midpoint_ci95": [
+        0.019492020231141414,
+        0.04557504548888414
+      ],
+      "station_dates": 120
+    },
+    "KDEN": {
+      "c1_fallback_decisions": 0,
+      "candidate_minus_c1": -0.0023332604660105264,
+      "candidate_minus_c1_ci95": [
+        -0.0088651708789479,
+        0.004232508457377501
+      ],
+      "candidate_minus_midpoint": 0.02079529777315587,
+      "candidate_minus_midpoint_ci95": [
+        0.012893448470742143,
+        0.029218043843897035
+      ],
+      "station_dates": 120
+    },
+    "KLAX": {
+      "c1_fallback_decisions": 1433,
+      "candidate_minus_c1": 0.00544306088944095,
+      "candidate_minus_c1_ci95": [
+        0.0013238860338470363,
+        0.01035855964305103
+      ],
+      "candidate_minus_midpoint": 0.04716781483051202,
+      "candidate_minus_midpoint_ci95": [
+        0.03828930125223302,
+        0.05635112659322404
+      ],
+      "station_dates": 150
+    },
+    "KMSY": {
+      "c1_fallback_decisions": 0,
+      "candidate_minus_c1": 0.0019318506278690334,
+      "candidate_minus_c1_ci95": [
+        -0.0015536685602050354,
+        0.005483042287807746
+      ],
+      "candidate_minus_midpoint": 0.02591973695414184,
+      "candidate_minus_midpoint_ci95": [
+        0.016021073119243577,
+        0.0362113751610125
+      ],
+      "station_dates": 90
+    },
+    "KPHX": {
+      "c1_fallback_decisions": 0,
+      "candidate_minus_c1": -0.002346984633554339,
+      "candidate_minus_c1_ci95": [
+        -0.006842056890207812,
+        0.002398556358187476
+      ],
+      "candidate_minus_midpoint": 0.021753274257373206,
+      "candidate_minus_midpoint_ci95": [
+        0.014818795571131138,
+        0.028925895578529353
+      ],
+      "station_dates": 90
+    },
+    "KSEA": {
+      "c1_fallback_decisions": 0,
+      "candidate_minus_c1": -0.011185187168432408,
+      "candidate_minus_c1_ci95": [
+        -0.015518979871337109,
+        -0.006896930729225546
+      ],
+      "candidate_minus_midpoint": 0.02016293197675706,
+      "candidate_minus_midpoint_ci95": [
+        0.011966019576788162,
+        0.028215184425490685
+      ],
+      "station_dates": 120
+    }
+  },
+  "status": "INDEPENDENT_RECONSTRUCTION_PASS",
+  "subgroups": {
+    "time_band": {
+      "08_to_10": {
+        "decision_rows": 4868,
+        "means": {
+          "c1_rps": 0.11097087705435078,
+          "midpoint_rps": 0.08079375337017942,
+          "policy_minus_c1": -0.0017589749807573338,
+          "policy_minus_midpoint": 0.028418148703414026,
+          "policy_rps": 0.10921190207359345
+        },
+        "station_count": 8,
+        "station_date_count": 782,
+        "station_means": {
+          "KATL": {
+            "c1_rps": 0.12202045177600482,
+            "midpoint_rps": 0.08987888225656017,
+            "policy_minus_c1": 0.001758251266410788,
+            "policy_minus_midpoint": 0.03389982078585545,
+            "policy_rps": 0.1237787030424156
+          },
+          "KAUS": {
+            "c1_rps": 0.11980959966683609,
+            "midpoint_rps": 0.08076738927531132,
+            "policy_minus_c1": -0.012375596995480055,
+            "policy_minus_midpoint": 0.02666661339604472,
+            "policy_rps": 0.10743400267135604
+          },
+          "KBOS": {
+            "c1_rps": 0.1259144611237237,
+            "midpoint_rps": 0.09328699234460876,
+            "policy_minus_c1": -0.01220170813083266,
+            "policy_minus_midpoint": 0.020425760648282294,
+            "policy_rps": 0.11371275299289105
+          },
+          "KDEN": {
+            "c1_rps": 0.10007291400690972,
+            "midpoint_rps": 0.08278236393167276,
+            "policy_minus_c1": 0.004141386068548234,
+            "policy_minus_midpoint": 0.021431936143785184,
+            "policy_rps": 0.10421430007545796
+          },
+          "KLAX": {
+            "c1_rps": 0.11775217562350787,
+            "midpoint_rps": 0.07086081261101507,
+            "policy_minus_c1": 0.006168455989985418,
+            "policy_minus_midpoint": 0.05305981900247823,
+            "policy_rps": 0.1239206316134933
+          },
+          "KMSY": {
+            "c1_rps": 0.1081798951244318,
+            "midpoint_rps": 0.08483885311627873,
+            "policy_minus_c1": 0.008438405897087713,
+            "policy_minus_midpoint": 0.03177944790524078,
+            "policy_rps": 0.1166183010215195
+          },
+          "KPHX": {
+            "c1_rps": 0.0733252948396726,
+            "midpoint_rps": 0.06376117151735407,
+            "policy_minus_c1": 0.011702649256510872,
+            "policy_minus_midpoint": 0.021266772578829404,
+            "policy_rps": 0.08502794409618347
+          },
+          "KSEA": {
+            "c1_rps": 0.12069222427371966,
+            "midpoint_rps": 0.08017356190863452,
+            "policy_minus_c1": -0.02170364319828898,
+            "policy_minus_midpoint": 0.018815019166796162,
+            "policy_rps": 0.09898858107543068
+          }
+        }
+      },
+      "10_to_12": {
+        "decision_rows": 4650,
+        "means": {
+          "c1_rps": 0.10593323089759657,
+          "midpoint_rps": 0.07284480338807083,
+          "policy_minus_c1": -0.007683100764439921,
+          "policy_minus_midpoint": 0.025405326745085832,
+          "policy_rps": 0.09825013013315664
+        },
+        "station_count": 8,
+        "station_date_count": 777,
+        "station_means": {
+          "KATL": {
+            "c1_rps": 0.12007893218903751,
+            "midpoint_rps": 0.08297669079938805,
+            "policy_minus_c1": -0.0015949849222353185,
+            "policy_minus_midpoint": 0.03550725646741414,
+            "policy_rps": 0.11848394726680218
+          },
+          "KAUS": {
+            "c1_rps": 0.11165891370851073,
+            "midpoint_rps": 0.07286279712370589,
+            "policy_minus_c1": -0.003122318837564665,
+            "policy_minus_midpoint": 0.03567379774724019,
+            "policy_rps": 0.10853659487094608
+          },
+          "KBOS": {
+            "c1_rps": 0.12221712628541713,
+            "midpoint_rps": 0.08551671564698418,
+            "policy_minus_c1": -0.010892087786500549,
+            "policy_minus_midpoint": 0.02580832285193241,
+            "policy_rps": 0.11132503849891658
+          },
+          "KDEN": {
+            "c1_rps": 0.09916895323717041,
+            "midpoint_rps": 0.07271132343181348,
+            "policy_minus_c1": -0.017156244161295204,
+            "policy_minus_midpoint": 0.00930138564406174,
+            "policy_rps": 0.08201270907587521
+          },
+          "KLAX": {
+            "c1_rps": 0.10505974742959662,
+            "midpoint_rps": 0.053024750639176624,
+            "policy_minus_c1": -0.0020311115560725256,
+            "policy_minus_midpoint": 0.05000388523434748,
+            "policy_rps": 0.10302863587352411
+          },
+          "KMSY": {
+            "c1_rps": 0.10119648253410823,
+            "midpoint_rps": 0.07858427548429385,
+            "policy_minus_c1": -0.004279284105112046,
+            "policy_minus_midpoint": 0.018332922944702325,
+            "policy_rps": 0.09691719842899617
+          },
+          "KPHX": {
+            "c1_rps": 0.07525975678655321,
+            "midpoint_rps": 0.06063204324809681,
+            "policy_minus_c1": -0.0022156245330068693,
+            "policy_minus_midpoint": 0.012412089005449526,
+            "policy_rps": 0.07304413225354633
+          },
+          "KSEA": {
+            "c1_rps": 0.11282593501037871,
+            "midpoint_rps": 0.07644983073110768,
+            "policy_minus_c1": -0.020173150213732192,
+            "policy_minus_midpoint": 0.016202954065538837,
+            "policy_rps": 0.09265278479664651
+          }
+        }
+      },
+      "12_to_14": {
+        "decision_rows": 4698,
+        "means": {
+          "c1_rps": 0.08685700545518094,
+          "midpoint_rps": 0.0562638677341234,
+          "policy_minus_c1": -0.005152539945462495,
+          "policy_minus_midpoint": 0.025440597775595025,
+          "policy_rps": 0.08170446550971844
+        },
+        "station_count": 8,
+        "station_date_count": 773,
+        "station_means": {
+          "KATL": {
+            "c1_rps": 0.10066058772221771,
+            "midpoint_rps": 0.06587193689835326,
+            "policy_minus_c1": -0.0027005515133710196,
+            "policy_minus_midpoint": 0.03208809931049343,
+            "policy_rps": 0.09796003620884669
+          },
+          "KAUS": {
+            "c1_rps": 0.09203903394298686,
+            "midpoint_rps": 0.05647972071295981,
+            "policy_minus_c1": 0.002943002187123839,
+            "policy_minus_midpoint": 0.038502315417150886,
+            "policy_rps": 0.0949820361301107
+          },
+          "KBOS": {
+            "c1_rps": 0.10068852443848825,
+            "midpoint_rps": 0.06956037089456439,
+            "policy_minus_c1": -0.00815427761598277,
+            "policy_minus_midpoint": 0.02297387592794108,
+            "policy_rps": 0.09253424682250548
+          },
+          "KDEN": {
+            "c1_rps": 0.09421187475540524,
+            "midpoint_rps": 0.06005670094953682,
+            "policy_minus_c1": -0.018560594685481453,
+            "policy_minus_midpoint": 0.015594579120386953,
+            "policy_rps": 0.07565128006992379
+          },
+          "KLAX": {
+            "c1_rps": 0.06551231304203806,
+            "midpoint_rps": 0.026047184656387837,
+            "policy_minus_c1": 0.0035179100258298725,
+            "policy_minus_midpoint": 0.042983038411480094,
+            "policy_rps": 0.06903022306786792
+          },
+          "KMSY": {
+            "c1_rps": 0.0732318576992885,
+            "midpoint_rps": 0.05450363588002955,
+            "policy_minus_c1": -0.0055885145335348675,
+            "policy_minus_midpoint": 0.013139707285724082,
+            "policy_rps": 0.06764334316575363
+          },
+          "KPHX": {
+            "c1_rps": 0.07537159841415857,
+            "midpoint_rps": 0.05482840966089033,
+            "policy_minus_c1": 0.002539726417231756,
+            "policy_minus_midpoint": 0.02308291517049999,
+            "policy_rps": 0.07791132483139032
+          },
+          "KSEA": {
+            "c1_rps": 0.09314025362686426,
+            "midpoint_rps": 0.06276298222026525,
+            "policy_minus_c1": -0.015217019845515318,
+            "policy_minus_midpoint": 0.01516025156108369,
+            "policy_rps": 0.07792323378134894
+          }
+        }
+      },
+      "14_or_later": {
+        "decision_rows": 10066,
+        "means": {
+          "c1_rps": 0.056622619066534874,
+          "midpoint_rps": 0.021407035760084653,
+          "policy_minus_c1": -0.0039124672710705456,
+          "policy_minus_midpoint": 0.03130311603537968,
+          "policy_rps": 0.05271015179546433
+        },
+        "station_count": 8,
+        "station_date_count": 795,
+        "station_means": {
+          "KATL": {
+            "c1_rps": 0.058194604173120695,
+            "midpoint_rps": 0.027487156150796034,
+            "policy_minus_c1": -0.005328891580029382,
+            "policy_minus_midpoint": 0.025378556442295277,
+            "policy_rps": 0.052865712593091314
+          },
+          "KAUS": {
+            "c1_rps": 0.05426505975281174,
+            "midpoint_rps": 0.025030285642549423,
+            "policy_minus_c1": -0.0017513603634127166,
+            "policy_minus_midpoint": 0.027483413746849598,
+            "policy_rps": 0.052513699389399024
+          },
+          "KBOS": {
+            "c1_rps": 0.08172554051004093,
+            "midpoint_rps": 0.03413455155028139,
+            "policy_minus_c1": -0.007023249883802288,
+            "policy_minus_midpoint": 0.04056773907595726,
+            "policy_rps": 0.07470229062623865
+          },
+          "KDEN": {
+            "c1_rps": 0.050187382729711724,
+            "midpoint_rps": 0.020396242432135493,
+            "policy_minus_c1": -0.002279231597049755,
+            "policy_minus_midpoint": 0.027511908700526472,
+            "policy_rps": 0.04790815113266196
+          },
+          "KLAX": {
+            "c1_rps": 0.04391016527937832,
+            "midpoint_rps": 0.003715140748456067,
+            "policy_minus_c1": 0.010033435176493029,
+            "policy_minus_midpoint": 0.05022845970741528,
+            "policy_rps": 0.05394360045587135
+          },
+          "KMSY": {
+            "c1_rps": 0.04736924113218238,
+            "midpoint_rps": 0.015291224706707683,
+            "policy_minus_c1": -0.007861088192612019,
+            "policy_minus_midpoint": 0.02421692823286268,
+            "policy_rps": 0.03950815293957036
+          },
+          "KPHX": {
+            "c1_rps": 0.06288861491668406,
+            "midpoint_rps": 0.02042550727113242,
+            "policy_minus_c1": -0.016273326639801862,
+            "policy_minus_midpoint": 0.026189781005749778,
+            "policy_rps": 0.0466152882768822
+          },
+          "KSEA": {
+            "c1_rps": 0.05444034403834917,
+            "midpoint_rps": 0.024776177578618705,
+            "policy_minus_c1": -0.0008160250883493728,
+            "policy_minus_midpoint": 0.028848141371381097,
+            "policy_rps": 0.0536243189499998
+          }
+        }
+      },
+      "before_08": {
+        "decision_rows": 7130,
+        "means": {
+          "c1_rps": 0.1103962417937397,
+          "midpoint_rps": 0.0831246222222118,
+          "policy_minus_c1": 0.00018875237838350894,
+          "policy_minus_midpoint": 0.027460371949911418,
+          "policy_rps": 0.11058499417212322
+        },
+        "station_count": 8,
+        "station_date_count": 803,
+        "station_means": {
+          "KATL": {
+            "c1_rps": 0.12903805754295422,
+            "midpoint_rps": 0.09293191800569799,
+            "policy_minus_c1": -0.0009292132830139041,
+            "policy_minus_midpoint": 0.03517692625424234,
+            "policy_rps": 0.12810884425994032
+          },
+          "KAUS": {
+            "c1_rps": 0.12221438152154224,
+            "midpoint_rps": 0.08560981355106591,
+            "policy_minus_c1": -0.012603021434115447,
+            "policy_minus_midpoint": 0.024001546536360895,
+            "policy_rps": 0.10961136008742679
+          },
+          "KBOS": {
+            "c1_rps": 0.13066757868512016,
+            "midpoint_rps": 0.1041172208405105,
+            "policy_minus_c1": -0.009619352969374783,
+            "policy_minus_midpoint": 0.016931004875234867,
+            "policy_rps": 0.12104822571574539
+          },
+          "KDEN": {
+            "c1_rps": 0.09851030318647501,
+            "midpoint_rps": 0.08561085556628095,
+            "policy_minus_c1": 0.009874126800349478,
+            "policy_minus_midpoint": 0.022773574420543535,
+            "policy_rps": 0.10838442998682449
+          },
+          "KLAX": {
+            "c1_rps": 0.10550775460699989,
+            "midpoint_rps": 0.07294840439277188,
+            "policy_minus_c1": 0.0021857943501175305,
+            "policy_minus_midpoint": 0.03474514456434554,
+            "policy_rps": 0.10769354895711743
+          },
+          "KMSY": {
+            "c1_rps": 0.10864402653919829,
+            "midpoint_rps": 0.08202154011223443,
+            "policy_minus_c1": 0.017043944616936105,
+            "policy_minus_midpoint": 0.043666431043899966,
+            "policy_rps": 0.12568797115613442
+          },
+          "KPHX": {
+            "c1_rps": 0.07246520608962151,
+            "midpoint_rps": 0.06186465135053814,
+            "policy_minus_c1": 0.011086229550402516,
+            "policy_minus_midpoint": 0.021686784289485887,
+            "policy_rps": 0.08355143564002403
+          },
+          "KSEA": {
+            "c1_rps": 0.11612262617800637,
+            "midpoint_rps": 0.07989257395859463,
+            "policy_minus_c1": -0.015528488604233424,
+            "policy_minus_midpoint": 0.020701563615178324,
+            "policy_rps": 0.10059413757377293
+          }
+        }
+      }
+    },
+    "winner_class": {
+      "interior": {
+        "decision_rows": 26580,
+        "means": {
+          "c1_rps": 0.09036203936464665,
+          "midpoint_rps": 0.055539172816769046,
+          "policy_minus_c1": -0.004053525687709693,
+          "policy_minus_midpoint": 0.03076934086016791,
+          "policy_rps": 0.08630851367693695
+        },
+        "station_count": 8,
+        "station_date_count": 702,
+        "station_means": {
+          "KATL": {
+            "c1_rps": 0.1025235925529482,
+            "midpoint_rps": 0.0664379529747432,
+            "policy_minus_c1": -0.0022197137979296667,
+            "policy_minus_midpoint": 0.033865925780275336,
+            "policy_rps": 0.10030387875501855
+          },
+          "KAUS": {
+            "c1_rps": 0.09226278787233277,
+            "midpoint_rps": 0.05919973918168937,
+            "policy_minus_c1": -0.004169367805785108,
+            "policy_minus_midpoint": 0.02889368088485829,
+            "policy_rps": 0.08809342006654766
+          },
+          "KBOS": {
+            "c1_rps": 0.11990805643764645,
+            "midpoint_rps": 0.07317340446793869,
+            "policy_minus_c1": -0.009498280295175446,
+            "policy_minus_midpoint": 0.0372363716745323,
+            "policy_rps": 0.110409776142471
+          },
+          "KDEN": {
+            "c1_rps": 0.0902705419588817,
+            "midpoint_rps": 0.05668814598296101,
+            "policy_minus_c1": -0.010986582175460625,
+            "policy_minus_midpoint": 0.02259581380046006,
+            "policy_rps": 0.07928395978342107
+          },
+          "KLAX": {
+            "c1_rps": 0.08638110405798778,
+            "midpoint_rps": 0.038607657488427746,
+            "policy_minus_c1": 0.0069659198041759265,
+            "policy_minus_midpoint": 0.05473936637373595,
+            "policy_rps": 0.0933470238621637
+          },
+          "KMSY": {
+            "c1_rps": 0.07181504170948214,
+            "midpoint_rps": 0.04965560009260735,
+            "policy_minus_c1": 0.0017735603659974556,
+            "policy_minus_midpoint": 0.02393300198287224,
+            "policy_rps": 0.0735886020754796
+          },
+          "KPHX": {
+            "c1_rps": 0.06746189277584308,
+            "midpoint_rps": 0.042715393185802246,
+            "policy_minus_c1": -0.003962525612987758,
+            "policy_minus_midpoint": 0.020783973977053064,
+            "policy_rps": 0.06349936716285531
+          },
+          "KSEA": {
+            "c1_rps": 0.09227329755205112,
+            "midpoint_rps": 0.057835489159982774,
+            "policy_minus_c1": -0.010331215984512317,
+            "policy_minus_midpoint": 0.02410659240755603,
+            "policy_rps": 0.08194208156753881
+          }
+        }
+      },
+      "open_tail": {
+        "decision_rows": 4832,
+        "means": {
+          "c1_rps": 0.08685305386711219,
+          "midpoint_rps": 0.07335098870547985,
+          "policy_minus_c1": 0.008267452597655304,
+          "policy_minus_midpoint": 0.02176951775928764,
+          "policy_rps": 0.09512050646476748
+        },
+        "station_count": 8,
+        "station_date_count": 138,
+        "station_means": {
+          "KATL": {
+            "c1_rps": 0.05620822996764581,
+            "midpoint_rps": 0.052287937279372775,
+            "policy_minus_c1": 0.006018761647910282,
+            "policy_minus_midpoint": 0.009939054336183325,
+            "policy_rps": 0.06222699161555609
+          },
+          "KAUS": {
+            "c1_rps": 0.1032821019515504,
+            "midpoint_rps": 0.0545309139857972,
+            "policy_minus_c1": -0.009929969941832557,
+            "policy_minus_midpoint": 0.03882121802392064,
+            "policy_rps": 0.09335213200971783
+          },
+          "KBOS": {
+            "c1_rps": 0.08274782497736989,
+            "midpoint_rps": 0.05973751613216499,
+            "policy_minus_c1": -0.008191184218049976,
+            "policy_minus_midpoint": 0.014819124627154925,
+            "policy_rps": 0.07455664075931993
+          },
+          "KDEN": {
+            "c1_rps": 0.05233624912661196,
+            "midpoint_rps": 0.06521535420293259,
+            "policy_minus_c1": 0.027472625422095373,
+            "policy_minus_midpoint": 0.014593520345774769,
+            "policy_rps": 0.07980887454870735
+          },
+          "KLAX": {
+            "c1_rps": 0.06403378202145084,
+            "midpoint_rps": 0.05115663907778862,
+            "policy_minus_c1": -0.0018198047039104763,
+            "policy_minus_midpoint": 0.011057338239751763,
+            "policy_rps": 0.06221397731754035
+          },
+          "KMSY": {
+            "c1_rps": 0.1192644305440455,
+            "midpoint_rps": 0.08613432067078257,
+            "policy_minus_c1": 0.0027233019372269207,
+            "policy_minus_midpoint": 0.035853411810489844,
+            "policy_rps": 0.1219877324812724
+          },
+          "KPHX": {
+            "c1_rps": 0.13565671614148586,
+            "midpoint_rps": 0.13999104801154233,
+            "policy_minus_c1": 0.0687368184615161,
+            "policy_minus_midpoint": 0.06440248659145954,
+            "policy_rps": 0.20439353460300194
+          },
+          "KSEA": {
+            "c1_rps": 0.08129509620673722,
+            "midpoint_rps": 0.07775418028345767,
+            "policy_minus_c1": -0.01887092782371323,
+            "policy_minus_midpoint": -0.015330011900433697,
+            "policy_rps": 0.062424168383024004
+          }
+        }
+      }
+    }
+  }
+}

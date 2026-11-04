@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `researcher3_gefs_market_rps_audit_v1/` | independent reconstruction of the frozen GEFS six-bracket RPS screen on 31,412 decisions | Researcher 2's exposed C1-relative RPS reduction and date-block intervals reproduce; midpoint deficit and KLAX/open-tail regressions remain; no executable edge | branch `codex/researcher3-gefs-market-rps-audit-v1` (pending integration) |
 
 ## Index update rule
 

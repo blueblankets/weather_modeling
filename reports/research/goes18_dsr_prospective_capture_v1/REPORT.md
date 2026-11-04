@@ -1,16 +1,18 @@
 # GOES-18 DSR prospective capture — implementation checkpoint
 
-**Status:** the original run was recovered and the 64 MiB daylight preflight
-was armed at 2026-11-04T02:01:37Z. The collector is active in tracked
-session 70803 with approved NOAA network access. Latest verified poll 124
-completed at 2026-11-04T02:37:51Z. Nine accepted receipts are nighttime fill,
-including two late recovery receipts; fifteen pre-arm objects are stale.
-15,762,111 of 8,000,000,000 total bytes are reserved, including 1,534,267 of
-67,108,864 additional DSR-range bytes. NOAA documents that GOES-18 DSR is
-produced only in daytime below 90 degrees solar zenith, consistent with the
-all-fill nighttime receipts; this does not establish daylight quality or
-causal availability. No daylight sample, forecast improvement, settlement,
-market-price, or trading-edge result has been established.
+**Status:** capture stopped early at the user's direction after poll 227
+completed at 2026-11-04T04:21:19Z. The final summary records nine accepted
+nighttime all-fill receipts, 25 stale pre-arm objects, no retryable or terminal
+objects, 22,512,319 reserved bytes, and 9,928,233 actual range-payload bytes.
+No qualifying daylight sample was collected, so the frozen source gate remains
+unmet. The tracked collector session exited and its lock was released; its last
+ledger event is `poll_complete`, with no explicit `run_stopped` event. No
+forecast improvement, settlement, market-price, or trading-edge result has
+been established.
+
+The run's intermediate recovery and poll-124 history is retained below as a
+dated checkpoint. The later center-mapping diagnostic is metadata-only; it does
+not infer per-pixel geometry from the missing original x/y axis samples.
 
 ## Scope and preregistered boundaries
 
@@ -20,7 +22,7 @@ objects and the eight frozen 5×5 station windows. It records source receipts,
 raw DSR/DQF pixels, decoded flux, listing/retrieval timings, and range hashes.
 It does not read forecast labels, Kalshi prices, or model scores.
 
-The registered prospective run is bounded to 60-second polling, one object in
+The original prospective run was bounded to 60-second polling, one object in
 flight, an 8,000,000,000-byte durable transfer reservation cap, and stop time
 2026-11-13 08:00 UTC. Only byte ranges are allowed; there is no full-object
 fallback. Each response body is preceded by a durable append-only reservation;

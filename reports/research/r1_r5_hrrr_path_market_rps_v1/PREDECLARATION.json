@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1_r5_hrrr_path_market_rps_v1",
+  "task": 79,
+  "status": "FROZEN_BEFORE_MARKET_ROW_SCORING",
+  "base_commit": "13380c0242357c6e10c87e60be81ff9a77b8f586",
+  "created_date": "2026-11-04",
+  "purpose": "One fixed-output, no-fit market-RPS evaluation of Researcher 5 task #51 saved predictions, using only existing repository artifacts.",
+  "candidate": {
+    "task": 51,
+    "experiment_id": "researcher5_hrrr_path_gate_v1",
+    "commit": "03fcc7ea0a20ce5382dc6cf9ba06103358aefa44",
+    "predictions": {
+      "path": "reports/research/researcher5_hrrr_path_gate_v1/scored/scored_rows.csv.gz",
+      "bytes": 7397988,
+      "rows": 42657,
+      "sha256": "435f7b9893ceef6893c4cba93a52171418d7565ece1ebe6fb2f003330009a275",
+      "key_set_sha256": "0d2872d534dbd733ea231be5ae59310cdc38f26e4aa5afc391f31f56906f6ec9",
+      "survival_field": "candidate_survival_40_to_110_f",
+      "center_field": "candidate_location_f",
+      "scale_field": "candidate_scale_f"
+    },
+    "manifest": {
+      "path": "reports/research/researcher5_hrrr_path_gate_v1/scored/manifest.json",
+      "bytes": 1518,
+      "sha256": "1bdc5df61996d92f5c08f11e4e4bd6c8dac014923e4bb9c56bdefa3198ba10bf"
+    },
+    "metrics": {
+      "path": "reports/research/researcher5_hrrr_path_gate_v1/scored/metrics.json",
+      "bytes": 25012,
+      "sha256": "283291148a977350bad74a8877f4e8facf95ec18ce5ee1c5d5ca91b5dc6907cf"
+    },
+    "saved_output_audit": {
+      "path": "reports/research/researcher5_hrrr_path_gate_v1/scored/OUTPUT_ARITHMETIC_AUDIT.json",
+      "bytes": 1403,
+      "sha256": "d842b42523004615606bc36f39fdd69158f6b9d880b98ae09f8bf1b98d0031fc"
+    },
+    "policy": "Use the exact stored candidate survival vector on matched keys. The vector is outcome-free, 71 thresholds from 40F through 110F inclusive. No refit, replay, tuning, recalibration, or post-hoc gate is permitted.",
+    "weather_result_context": "The saved #51 development report records a 0.015948717F CRPS reduction versus B on its exposed weather-proxy rows and passes its original numerical development gates. It is not independently confirmed and is not promotable."
+  },
+  "family_b_predictions": {
+    "commit": "82ca1ebbe6acee3c9b9782fe2447e1a038d6ee04",
+    "path": "reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz",
+    "bytes": 3077374,
+    "rows": 42657,
+    "sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "key_set_sha256": "0d2872d534dbd733ea231be5ae59310cdc38f26e4aa5afc391f31f56906f6ec9",
+    "policy": "Use original frozen B location and scale; use the same corrected C1 fallback as the candidate on the exact uncovered market keys."
+  },
+  "market_rows": {
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "bytes": 16518194,
+    "rows": 31412,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77"
+  },
+  "benchmark_summary": {
+    "path": "reports/research/weather_vs_kalshi_authoritative_benchmark_v1/BENCHMARK.json",
+    "bytes": 1356,
+    "sha256": "537651b0c325a9a2145494add192d7b9256bfc065a818dbb12680467920a3f93",
+    "status": "AUTHORITATIVE_C1_INFORMATIONAL_BENCHMARK",
+    "mapping": "D011 integer daily-high bracket mapping"
+  },
+  "market_population": {
+    "decisions": 31412,
+    "station_dates": 840,
+    "station_count": 8,
+    "candidate_rows": 42657,
+    "family_b_rows": 42657,
+    "candidate_key_set_sha256": "0d2872d534dbd733ea231be5ae59310cdc38f26e4aa5afc391f31f56906f6ec9",
+    "market_key_set_sha256": "9798fff5360eebeba4d90fe8b47bc7e55c8da8d7922022dc15776e74b8af439e",
+    "candidate_market_matched_rows": 29979,
+    "c1_fallback": {
+      "rows": 1433,
+      "station_counts": {
+        "KLAX": 1433
+      },
+      "station_dates": 34,
+      "keys_sha256": "b8d42d8781757d5580dd922e4566aef7f6a5e1fa5286110b2179f2fef2060229",
+      "source": "c1_fixed_probabilities on the same immutable market row artifact",
+      "same_fallback_for_family_b": true
+    }
+  },
+  "mapping": {
+    "authority": "D011 / corrected market benchmark",
+    "survival_semantics": "S(k)=P(integer settlement temperature >= k)",
+    "lower_tail": "1-S(c)",
+    "inclusive_interior": "S(f)-S(c+1)",
+    "upper_tail": "S(f+1)"
+  },
+  "benchmark_reference": {
+    "weighting": "average decisions within station-date, average dates within station, then weight eight stations equally",
+    "c1_rps": 0.08820384644044978,
+    "normalized_midpoint_rps": 0.05653957119684724
+  },
+  "evaluation": {
+    "primary": "Candidate policy minus normalized midpoint RPS on all 31,412 rows, with station-date weighting.",
+    "secondary": [
+      "Candidate minus original B with the same C1 fallback",
+      "Reconstructed corrected C1 benchmark",
+      "Per-station and local-time-band paired RPS",
+      "Open-tail RPS (winner index 0 or 5)"
+    ],
+    "bootstrap_unit": "Paired event-date resampling stratified by station",
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 20260911,
+    "advance_gate": {
+      "candidate_minus_market_rps_at_or_below": -0.001,
+      "candidate_minus_b_rps_at_or_below": -0.001,
+      "both_paired_ci95_upper_below_zero": true,
+      "minimum_station_point_improvements": 6,
+      "no_station_ci_entirely_adverse_for_either_comparison": true,
+      "open_tail_max_regression_vs_market": 0.001,
+      "open_tail_max_regression_vs_b": 0.001,
+      "all_31412_keys_required": true,
+      "exact_fallback_key_identity_required": true
+    }
+  },
+  "local_sources": {
+    "baseline_evaluator": {
+      "path": "scripts/research/evaluate_full_history_c1_baseline_v1.py",
+      "bytes": 28099,
+      "sha256": "5b9b1246d09265ca5723e9b2e84e70bc8e8616f44928ffccb9e9a744f3af3263"
+    },
+    "v5_operator": {
+      "path": "scripts/research/train_intraday_probability_model_v5_operator_residual.py",
+      "bytes": 27552,
+      "sha256": "d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184"
+    },
+    "market_rps_helpers": {
+      "path": "scripts/research/score_r1_online_width_c1_fallback_market_rps_v1.py",
+      "bytes": 31650,
+      "sha256": "1f4b59928a2bc045cbe5e03ee2d4a54fa2360868606eb5012f5393693905dd87"
+    },
+    "benchmark_summary": {
+      "path": "reports/research/weather_vs_kalshi_authoritative_benchmark_v1/BENCHMARK.json",
+      "bytes": 1356,
+      "sha256": "537651b0c325a9a2145494add192d7b9256bfc065a818dbb12680467920a3f93"
+    }
+  },
+  "scorer": {
+    "path": "scripts/research/score_r1_r5_hrrr_path_market_rps_v1.py",
+    "bytes": 30855,
+    "sha256": "a0e6162004a8e3a1f0030f7af497e6b1fd44a3f669995d8435f88dbb41870257"
+  },
+  "preflight": {
+    "path": "reports/research/r1_r5_hrrr_path_market_rps_v1/PREFLIGHT.json",
+    "bytes": 1538,
+    "sha256": "104bede4c14772b5182c843fb043a65d04cf36febd8f15be5c3125efeff1d8ff"
+  },
+  "market_prices_used_for_model_fit": false,
+  "model_fit_or_tuning_performed": false,
+  "new_data_collected": false,
+  "score_budget": 1,
+  "score_only_after": [
+    "The protocol, scorer, and key-only PREFLIGHT.json are committed and pushed.",
+    "The worktree is clean and the pushed branch head equals the local scoring commit."
+  ],
+  "limits": [
+    "The market panel has already been exposed by prior retrospective screens, including #67 and #78; this is not independent or fresh confirmation.",
+    "The #51 weather result uses exposed ACIS proxy labels, assumed historical source availability, and has zero fresh station-dates; exact Kalshi settlement-source parity is not certified.",
+    "Normalized midpoint RPS does not account for executable bid/ask, fees, spread, liquidity, latency, fills, or risk limits.",
+    "A pass can only identify an informational candidate for separate fresh settlement and execution confirmation; it cannot establish a trading edge or authorize promotion."
+  ]
+}

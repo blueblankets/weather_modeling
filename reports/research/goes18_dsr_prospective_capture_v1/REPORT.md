@@ -1,9 +1,9 @@
 # GOES-18 DSR prospective capture — implementation checkpoint
 
-**Status:** source-capture infrastructure validated and running; four
-post-start station-window scans have been accepted. Coverage, quality, latency,
-and model-value conclusions remain preliminary. This is not a forecast-skill,
-settlement, market-price, or trading-edge result.
+**Status:** the collector is stopped and is being safely recovered. Its latest
+verified checkpoint is poll 96 at 2026-10-31T06:18:47.850Z, with seven accepted
+objects. The prior PID is absent. No daylight receipt, forecast improvement,
+settlement, market-price, or trading-edge result has been established.
 
 ## Scope and preregistered boundaries
 
@@ -16,9 +16,37 @@ It does not read forecast labels, Kalshi prices, or model scores.
 The registered prospective run is bounded to 60-second polling, one object in
 flight, an 8,000,000,000-byte durable transfer reservation cap, and stop time
 2026-11-13 08:00 UTC. Only byte ranges are allowed; there is no full-object
-fallback. Per-request reservations are persisted before a response body is
-consumed. A segmented append-only ledger, atomic receipts, receipt digests,
-ETag pinning, and restart recovery preserve provenance and resume behavior.
+fallback. Each response body is preceded by a durable append-only reservation;
+the JSON budget snapshot is rebuilt from that ledger after an interrupted
+write. Receipts, receipt digests, ETag pinning and restart recovery preserve
+provenance and resume behavior.
+
+## Current recovery checkpoint — 2026-11-04
+
+The run summary at poll 96 records seven accepted DSR objects, 12,720,516
+reserved bytes of the 8,000,000,000-byte cap, and two terminal object states.
+Both terminal states are the same local `PermissionError [WinError 5]` while
+replacing `budget_state.json`; the failed requests did not reach a range body.
+All 1,400 sampled station-window pixels were DQF=0 but raw fill at nighttime.
+The last verified poll had one retryable DNS listing error. The lock file's
+PID 35384 is absent, so process liveness is not inferred from that file.
+
+The recovery code makes the journal authoritative for reservations, uses a
+bounded replace retry, records its active code hash without changing the
+original run configuration, and exposes a one-shot recovery mode limited to
+the two registered WinError 5 records. The full recovery and capped daylight
+qualification rules are in
+[`RECOVERY_AND_DAYLIGHT_QUALIFICATION_AMENDMENT_20261104.md`](RECOVERY_AND_DAYLIGHT_QUALIFICATION_AMENDMENT_20261104.md).
+The sample is 12 strict good-quality scans plus 3 SZA-edge scans, with 64 MiB
+of additional reserved DSR range bytes. The collector stops requests at sample
+completion and remains paused for the audit; listings remain under the
+original 8 GB cap. The gate requires at least 13 of 25 pixels per usable
+window, availability at 6 of 7 eligible stations on 9 of 12 strict scans, and
+local retrieval within 600 seconds for at least 9 of 12 strict receipts. The
+two registered local-write failures remain eligible for one retry; unrelated
+pre-recovery objects are ledgered as stale and not downloaded. Task #35 showed
+the angle fields are scalar thresholds, so no per-pixel angle claim is made.
+This remains source-only.
 
 ## Implementation and checks
 
@@ -138,6 +166,8 @@ product-specific resolution.
 - Earlier refreshed live snapshot: `OVERLAP_SNAPSHOT_20261031T0448Z.json`
 - Latest live source snapshot: `OVERLAP_SNAPSHOT_20261031T0457Z.json`
 - DQF/fill interpretation: `SOURCE_QUALITY_ADDENDUM_20261031.md`
+- Recovery and daylight qualification gate:
+  `RECOVERY_AND_DAYLIGHT_QUALIFICATION_AMENDMENT_20261104.md`
 - Collector: `scripts/research/collect_goes18_dsr_prospective_v1.py`
 - Read-only comparison: `scripts/research/audit_goes18_dsr_csm_overlap_v1.py`
 - Focused tests: `tests/research/test_goes18_dsr_prospective_v1.py`

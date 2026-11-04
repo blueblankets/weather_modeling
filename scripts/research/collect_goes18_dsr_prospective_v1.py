@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import errno
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -49,6 +51,29 @@ STOP_UTC = "2026-11-13T08:00:00Z"
 MAX_ATTEMPTS = 5
 MAX_LIST_XML_BYTES = 2_000_000
 LIST_BODY_CHUNK_BYTES = 65_536
+DAYLIGHT_PREFLIGHT_ID = "goes18_dsr_daylight_qualification_v1"
+DAYLIGHT_PREFLIGHT_CAP_BYTES = 64 * 1024 * 1024
+DAYLIGHT_PREFLIGHT_TARGET_SCAN_COUNT = 12
+DAYLIGHT_PREFLIGHT_EDGE_SCAN_COUNT = 3
+DAYLIGHT_PREFLIGHT_GOOD_STATION_LZA_DEG = {
+    "KATL": 67.633,
+    "KAUS": 55.147,
+    "KDEN": 56.809,
+    "KLAX": 44.188,
+    "KMSY": 61.184,
+    "KPHX": 47.204,
+    "KSEA": 56.353,
+}
+DAYLIGHT_PREFLIGHT_ALL_STATION_LZA_DEG = {
+    **DAYLIGHT_PREFLIGHT_GOOD_STATION_LZA_DEG,
+    "KBOS": 81.084,
+}
+LOCAL_BUDGET_REPLACE_RECOVERY_KEYS = frozenset(
+    {
+        "ABI-L2-DSRF/2026/304/05/OR_ABI-L2-DSRF-M6_G18_s20263040500210_e20263040509518_c20263040515155.nc",
+        "ABI-L2-DSRF/2026/304/05/OR_ABI-L2-DSRF-M6_G18_s20263040510210_e20263040519518_c20263040525155.nc",
+    }
+)
 REFERENCE_PATH = (
     ROOT
     / "reports"
@@ -81,6 +106,10 @@ class MissingObject(CollectorError):
 
 class RetryableSourceError(CollectorError):
     """A transient source or transport failure that may succeed later."""
+
+
+class TransientPersistenceError(CollectorError):
+    """A transient local persistence failure that must prevent source reads."""
 
 
 def utc_now() -> str:
@@ -130,20 +159,47 @@ def scalar_attribute(value: Any, *, name: str) -> Any:
     return result
 
 
+def is_transient_replace_error(exc: OSError) -> bool:
+    return exc.errno in {errno.EACCES, errno.EPERM, errno.EBUSY} or getattr(
+        exc, "winerror", None
+    ) in {5, 32, 33}
+
+
+def replace_with_bounded_retry(source: Path, destination: Path) -> None:
+    delays = (0.05, 0.1, 0.2, 0.4)
+    for attempt in range(len(delays) + 1):
+        try:
+            os.replace(source, destination)
+            return
+        except OSError as exc:
+            if not is_transient_replace_error(exc):
+                raise
+            if attempt == len(delays):
+                raise TransientPersistenceError(
+                    f"transient replace lock persisted after {attempt + 1} attempts: "
+                    f"{source} -> {destination}: {exc}"
+                ) from exc
+            time.sleep(delays[attempt])
+
+
 def atomic_write_bytes(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f"{path.name}.tmp.{os.getpid()}.{uuid.uuid4().hex}")
-    with temporary.open("xb") as handle:
-        handle.write(data)
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.replace(temporary, path)
-    if os.name != "nt":
-        directory_fd = os.open(path.parent, os.O_RDONLY)
-        try:
-            os.fsync(directory_fd)
-        finally:
-            os.close(directory_fd)
+    try:
+        with temporary.open("xb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        replace_with_bounded_retry(temporary, path)
+        if os.name != "nt":
+            directory_fd = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory_fd)
+            finally:
+                os.close(directory_fd)
+    finally:
+        with contextlib.suppress(FileNotFoundError):
+            temporary.unlink()
 
 
 def atomic_write_json(path: Path, value: Any) -> None:
@@ -215,6 +271,254 @@ class Ledger:
         self.events.append(event)
 
 
+def daylight_preflight_events(
+    events: list[dict[str, Any]],
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    start = next(
+        (
+            event
+            for event in events
+            if event.get("event") == "daylight_preflight_started"
+            and event.get("preflight_id") == DAYLIGHT_PREFLIGHT_ID
+        ),
+        None,
+    )
+    if start is None:
+        return None, None
+    start_index = events.index(start)
+    close = next(
+        (
+            event
+            for event in events[start_index + 1 :]
+            if event.get("event") == "daylight_preflight_closed"
+            and event.get("preflight_id") == DAYLIGHT_PREFLIGHT_ID
+        ),
+        None,
+    )
+    return start, close
+
+
+def solar_zenith_deg(at_utc: datetime, latitude_deg: float, longitude_deg: float) -> float:
+    at_utc = at_utc.astimezone(timezone.utc)
+    fractional_hour = (
+        at_utc.hour + at_utc.minute / 60 + at_utc.second / 3600 + at_utc.microsecond / 3.6e9
+    )
+    gamma = (2 * math.pi / 365) * (
+        at_utc.timetuple().tm_yday - 1 + (fractional_hour - 12) / 24
+    )
+    equation_of_time = 229.18 * (
+        0.000075
+        + 0.001868 * math.cos(gamma)
+        - 0.032077 * math.sin(gamma)
+        - 0.014615 * math.cos(2 * gamma)
+        - 0.040849 * math.sin(2 * gamma)
+    )
+    declination = (
+        0.006918
+        - 0.399912 * math.cos(gamma)
+        + 0.070257 * math.sin(gamma)
+        - 0.006758 * math.cos(2 * gamma)
+        + 0.000907 * math.sin(2 * gamma)
+        - 0.002697 * math.cos(3 * gamma)
+        + 0.00148 * math.sin(3 * gamma)
+    )
+    true_solar_minutes = fractional_hour * 60 + equation_of_time + 4 * longitude_deg
+    hour_angle = math.radians(true_solar_minutes / 4 - 180)
+    latitude = math.radians(latitude_deg)
+    cosine_zenith = (
+        math.sin(latitude) * math.sin(declination)
+        + math.cos(latitude) * math.cos(declination) * math.cos(hour_angle)
+    )
+    return math.degrees(math.acos(max(-1.0, min(1.0, cosine_zenith))))
+
+
+def daylight_scan_tier(key: str, reference: dict[str, Any]) -> str | None:
+    scan = parse_object_key(key)
+    scan_start = parse_utc(scan["scan_start_utc"])
+    scan_end = parse_utc(scan["scan_end_utc"])
+    midpoint = scan_start + (scan_end - scan_start) / 2
+    sza_by_station: dict[str, float] = {}
+    for station in DAYLIGHT_PREFLIGHT_ALL_STATION_LZA_DEG:
+        config = reference["station_configs"][station]
+        sza_by_station[station] = solar_zenith_deg(
+            midpoint,
+            float(config["latitude"]),
+            float(config["longitude"]),
+        )
+    strict_good = all(
+        DAYLIGHT_PREFLIGHT_GOOD_STATION_LZA_DEG[station] <= 70
+        and 90 - sza_by_station[station] > 25
+        and sza_by_station[station] <= 70
+        for station in DAYLIGHT_PREFLIGHT_GOOD_STATION_LZA_DEG
+    )
+    if strict_good:
+        return "strict_good"
+    sza_edge = any(
+        DAYLIGHT_PREFLIGHT_GOOD_STATION_LZA_DEG[station] <= 70
+        and 65 <= sza_by_station[station] <= 90
+        for station in DAYLIGHT_PREFLIGHT_GOOD_STATION_LZA_DEG
+    )
+    return "sza_edge" if sza_edge else None
+
+
+def daylight_scan_keys_by_tier(
+    ledger: Ledger, reference: dict[str, Any], *, after_utc: str
+) -> dict[str, list[str]]:
+    accepted = {
+        str(event["object_key"])
+        for event in ledger.events
+        if event.get("event") == "object_accepted"
+        and event.get("object_key")
+        and parse_utc(str(event.get("time_utc"))) >= parse_utc(after_utc)
+    }
+    grouped = {"strict_good": [], "sza_edge": []}
+    for key in accepted:
+        tier = daylight_scan_tier(key, reference)
+        if tier is not None:
+            grouped[tier].append(key)
+    for tier in grouped:
+        grouped[tier].sort(
+            key=lambda key: (parse_utc(parse_object_key(key)["scan_end_utc"]), key)
+        )
+    return grouped
+
+
+def constrain_daylight_preflight_queue(
+    ledger: Ledger,
+    records: dict[str, dict[str, Any]],
+    reference: dict[str, Any],
+    *,
+    preflight_start_utc: str,
+) -> dict[str, dict[str, Any]]:
+    accepted_by_tier = daylight_scan_keys_by_tier(
+        ledger, reference, after_utc=preflight_start_utc
+    )
+    needed = {
+        "strict_good": max(
+            0,
+            DAYLIGHT_PREFLIGHT_TARGET_SCAN_COUNT - len(accepted_by_tier["strict_good"]),
+        ),
+        "sza_edge": max(
+            0,
+            DAYLIGHT_PREFLIGHT_EDGE_SCAN_COUNT - len(accepted_by_tier["sza_edge"]),
+        ),
+    }
+    candidates = {"strict_good": [], "sza_edge": []}
+    reopened_keys = {
+        str(event.get("object_key"))
+        for event in ledger.events
+        if event.get("event") == "budget_state_recovery_reopened"
+    }
+    for key, record in records.items():
+        if record.get("state") not in ("queued", "retryable") or key in reopened_keys:
+            continue
+        try:
+            if parse_utc(parse_object_key(key)["scan_end_utc"]) < parse_utc(
+                preflight_start_utc
+            ):
+                continue
+            tier = daylight_scan_tier(key, reference)
+        except (CollectorError, KeyError, ValueError):
+            continue
+        if tier is not None:
+            candidates[tier].append(key)
+
+    keep: set[str] = set(reopened_keys)
+    for tier, keys in candidates.items():
+        keys.sort(key=lambda key: (parse_utc(parse_object_key(key)["scan_end_utc"]), key))
+        keep.update(keys[: needed[tier]])
+
+    for key, record in records.items():
+        if record.get("state") not in ("queued", "retryable") or key in keep:
+            continue
+        ledger.append(
+            {
+                "event": "object_state",
+                "object_key": key,
+                "state": "stale",
+                "time_utc": utc_now(),
+                "failure_kind": "not_selected_for_capped_daylight_preflight",
+                "error": "not downloaded because this scan is outside the frozen recovery-preflight sample",
+            }
+        )
+    updated, _ = object_states(ledger)
+    return updated
+
+
+def start_daylight_preflight(ledger: Ledger, budget: "TransferBudget") -> dict[str, Any]:
+    existing, close = daylight_preflight_events(ledger.events)
+    if existing is not None:
+        if close is not None:
+            raise CollectorError("daylight preflight is already closed")
+        if int(existing.get("base_reserved_bytes", -1)) > budget.reserved_bytes:
+            raise CollectorError("daylight preflight baseline exceeds current reservation state")
+        return existing
+    event = {
+        "event": "daylight_preflight_started",
+        "preflight_id": DAYLIGHT_PREFLIGHT_ID,
+        "time_utc": utc_now(),
+        "base_reserved_bytes": budget.reserved_bytes,
+        "base_dsr_range_reserved_bytes": sum(
+            int(item.get("expected_bytes", 0))
+            for item in ledger.events
+            if item.get("event") == "transfer_reserved"
+            and item.get("category") == "dsr_range_payload"
+        ),
+        "additional_dsr_range_reserved_byte_cap": DAYLIGHT_PREFLIGHT_CAP_BYTES,
+        "target_scan_count": DAYLIGHT_PREFLIGHT_TARGET_SCAN_COUNT,
+        "target_edge_scan_count": DAYLIGHT_PREFLIGHT_EDGE_SCAN_COUNT,
+        "strict_geometry_station_lza_deg": DAYLIGHT_PREFLIGHT_GOOD_STATION_LZA_DEG,
+        "strict_geometry_rule": "all listed centers have LZA<=70, solar elevation>25, and SZA<=70 at scan midpoint",
+        "reason": "coordinator daylight DQF/nonfill/SZA and receipt-time qualification gate",
+    }
+    ledger.append(event)
+    return event
+
+
+def close_daylight_preflight(
+    ledger: Ledger,
+    *,
+    outcome: str,
+    audit_artifact: Path,
+) -> dict[str, Any]:
+    start, close = daylight_preflight_events(ledger.events)
+    if start is None:
+        raise CollectorError("daylight preflight has not been started")
+    if close is not None:
+        raise CollectorError("daylight preflight is already closed")
+    if outcome not in {"passed", "failed"}:
+        raise CollectorError("daylight preflight outcome must be passed or failed")
+    if outcome == "passed" and not any(
+        event.get("event") == "daylight_preflight_sample_complete"
+        and event.get("preflight_id") == DAYLIGHT_PREFLIGHT_ID
+        for event in ledger.events
+    ):
+        raise CollectorError("daylight preflight cannot pass before its 12-scan sample completes")
+    artifact = audit_artifact.resolve()
+    if not artifact.is_file():
+        raise CollectorError(f"daylight audit artifact is missing: {artifact}")
+    used = sum(
+        int(item.get("expected_bytes", 0))
+        for item in ledger.events
+        if item.get("event") == "transfer_reserved"
+        and item.get("category") == "dsr_range_payload"
+        and parse_utc(str(item.get("time_utc"))) >= parse_utc(str(start["time_utc"]))
+    )
+    if used < 0 or used > int(start["additional_dsr_range_reserved_byte_cap"]):
+        raise CollectorError("daylight preflight reservation total is outside its registered cap")
+    event = {
+        "event": "daylight_preflight_closed",
+        "preflight_id": DAYLIGHT_PREFLIGHT_ID,
+        "time_utc": utc_now(),
+        "outcome": outcome,
+        "additional_dsr_range_reserved_bytes": used,
+        "audit_artifact": str(artifact),
+        "audit_artifact_sha256": sha256_bytes(artifact.read_bytes()),
+    }
+    ledger.append(event)
+    return event
+
+
 class TransferBudget:
     """Durable monotone reservation counter; reserve before every response body."""
 
@@ -222,23 +526,33 @@ class TransferBudget:
         self.path = run_dir / "budget_state.json"
         self.cap_bytes = cap_bytes
         self.ledger = ledger
-        if self.path.exists():
+        snapshot_exists = self.path.exists()
+        if snapshot_exists:
             self.state = json.loads(self.path.read_text(encoding="utf-8"))
             if int(self.state.get("cap_bytes", -1)) != cap_bytes:
                 raise CollectorError("transfer-cap configuration changed on resume")
         else:
             self.state = {"schema_version": 1, "cap_bytes": cap_bytes, "reserved_bytes": 0, "reservations": 0}
-            atomic_write_json(self.path, self.state)
 
-        ledger_reserved = sum(
-            int(event.get("expected_bytes", 0))
-            for event in ledger.events
-            if event.get("event") == "transfer_reserved"
+        reservation_events = [
+            event for event in ledger.events if event.get("event") == "transfer_reserved"
+        ]
+        ledger_reserved = sum(int(event.get("expected_bytes", 0)) for event in reservation_events)
+        ledger_sequence = max(
+            (int(event.get("reservation_id", 0)) for event in reservation_events),
+            default=0,
         )
-        if int(self.state["reserved_bytes"]) < ledger_reserved:
-            raise CollectorError("budget state is below journaled transfer reservations")
-        if int(self.state["reserved_bytes"]) > cap_bytes:
+        if ledger_reserved > cap_bytes or int(self.state["reserved_bytes"]) > cap_bytes:
             raise CollectorError("persisted transfer reservations exceed the hard cap")
+        reconciled = dict(self.state)
+        reconciled["reserved_bytes"] = max(int(self.state["reserved_bytes"]), ledger_reserved)
+        reconciled["reservations"] = max(int(self.state.get("reservations", 0)), ledger_sequence)
+        if not snapshot_exists or reconciled != self.state:
+            if reservation_events:
+                reconciled["last_reservation_utc"] = reservation_events[-1].get("time_utc")
+            atomic_write_json(self.path, reconciled)
+            self.state = reconciled
+        self.preflight_start, self.preflight_close = daylight_preflight_events(ledger.events)
 
     @property
     def reserved_bytes(self) -> int:
@@ -251,30 +565,57 @@ class TransferBudget:
     def reserve(self, expected_bytes: int, metadata: dict[str, Any]) -> int:
         if expected_bytes < 0:
             raise ValueError("reservation must be nonnegative")
+        if self.preflight_close is not None and self.preflight_close.get("outcome") == "failed":
+            raise CollectorError("daylight qualification failed; source requests are disabled")
         if self.reserved_bytes + expected_bytes > self.cap_bytes:
             raise BudgetExceeded(
                 f"request needs {expected_bytes} bytes with {self.remaining_bytes} remaining"
             )
+        if (
+            self.preflight_start is not None
+            and metadata.get("category") == "dsr_range_payload"
+            and (self.preflight_close is None or self.preflight_close.get("outcome") != "passed")
+        ):
+            preflight_used = sum(
+                int(event.get("expected_bytes", 0))
+                for event in self.ledger.events
+                if event.get("event") == "transfer_reserved"
+                and event.get("category") == "dsr_range_payload"
+                and parse_utc(str(event.get("time_utc")))
+                >= parse_utc(str(self.preflight_start["time_utc"]))
+            )
+            preflight_cap = int(
+                self.preflight_start["additional_dsr_range_reserved_byte_cap"]
+            )
+            if preflight_used + expected_bytes > preflight_cap:
+                raise BudgetExceeded(
+                    "daylight preflight additional DSR-range reservation cap would be exceeded"
+                )
         sequence = int(self.state["reservations"]) + 1
-        self.state = {
+        next_state = {
             "schema_version": 1,
             "cap_bytes": self.cap_bytes,
             "reserved_bytes": self.reserved_bytes + expected_bytes,
             "reservations": sequence,
             "last_reservation_utc": utc_now(),
         }
-        # This atomic high-water mark is durable before the network request/body.
-        atomic_write_json(self.path, self.state)
+        # The journal is the reservation authority. A crash after this append
+        # but before the snapshot is repaired by replay in __init__.
         self.ledger.append(
             {
                 "event": "transfer_reserved",
                 "reservation_id": sequence,
                 "time_utc": utc_now(),
                 "expected_bytes": expected_bytes,
-                "reserved_total_bytes": self.reserved_bytes,
+                "reserved_total_bytes": next_state["reserved_bytes"],
                 **metadata,
             }
         )
+        self.state = next_state
+        # No response body is requested unless the reservation journal and
+        # snapshot both complete. If the snapshot fails, the reservation stays
+        # charged in memory and is reconstructed from the journal on resume.
+        atomic_write_json(self.path, self.state)
         return sequence
 
 
@@ -1053,6 +1394,101 @@ def object_states(ledger: Ledger) -> tuple[dict[str, dict[str, Any]], dict[str, 
     return records, attempts
 
 
+def is_local_budget_replace_failure(error: Any) -> bool:
+    if not isinstance(error, str):
+        return False
+    return (
+        "PermissionError: [WinError 5] Access is denied:" in error
+        and "budget_state.json.tmp." in error
+        and " -> " in error
+        and error.rstrip().endswith("budget_state.json'")
+    )
+
+
+def reopen_local_budget_replace_failures(run_dir: Path, ledger: Ledger) -> list[str]:
+    records, attempts = object_states(ledger)
+    previously_opened = {
+        str(event.get("object_key"))
+        for event in ledger.events
+        if event.get("event") == "budget_state_recovery_reopened"
+    }
+    unexpected = [
+        key
+        for key, record in records.items()
+        if is_local_budget_replace_failure(record.get("last_error"))
+        and key not in LOCAL_BUDGET_REPLACE_RECOVERY_KEYS
+    ]
+    if unexpected:
+        raise CollectorError(
+            "found unregistered local budget-state failures; refusing automatic recovery: "
+            + ", ".join(sorted(unexpected))
+        )
+
+    reopened: list[str] = []
+    for key in sorted(LOCAL_BUDGET_REPLACE_RECOVERY_KEYS):
+        record = records.get(key)
+        if record is None:
+            raise CollectorError(f"expected recovery record is absent: {key}")
+        if key in previously_opened:
+            continue
+        prior_error = record.get("last_error")
+        if record.get("state") != "terminal" or not is_local_budget_replace_failure(prior_error):
+            raise CollectorError(f"recovery record does not match the registered WinError 5: {key}")
+        if attempts.get(key, 0) >= MAX_ATTEMPTS:
+            raise CollectorError(f"recovery record exhausted the attempt limit: {key}")
+        if receipt_path_for_key(run_dir, key).exists():
+            raise CollectorError(f"refusing to reopen a key with an existing receipt: {key}")
+        recovery_time = utc_now()
+        ledger.append(
+            {
+                "event": "budget_state_recovery_reopened",
+                "object_key": key,
+                "time_utc": recovery_time,
+                "prior_error": prior_error,
+                "attempt_before_recovery": attempts.get(key, 0),
+                "reason": "verified local budget_state.json replace lock; no request body was read",
+            }
+        )
+        ledger.append(
+            {
+                "event": "object_state",
+                "object_key": key,
+                "state": "retryable",
+                "time_utc": recovery_time,
+                "next_retry_utc": recovery_time,
+                "failure_kind": "explicit_local_persistence_recovery",
+                "error": "reopened after verified local budget_state.json replace lock",
+                "attempt": attempts.get(key, 0),
+            }
+        )
+        reopened.append(key)
+    return reopened
+
+
+def record_collector_code_identity(
+    run_config: dict[str, Any], ledger: Ledger
+) -> None:
+    active_hash = sha256_bytes(SCRIPT_PATH.read_bytes())
+    configured_hash = run_config.get("collector_script_sha256")
+    if active_hash == configured_hash:
+        return
+    if any(
+        event.get("event") == "collector_resume_code_identity"
+        and event.get("active_script_sha256") == active_hash
+        for event in ledger.events
+    ):
+        return
+    ledger.append(
+        {
+            "event": "collector_resume_code_identity",
+            "time_utc": utc_now(),
+            "original_run_config_script_sha256": configured_hash,
+            "active_script_sha256": active_hash,
+            "reason": "source-only recovery code; original run configuration remains immutable",
+        }
+    )
+
+
 def next_retry(attempt: int) -> str:
     delay = min(60 * (2 ** max(0, attempt - 1)), 600)
     return (datetime.now(timezone.utc) + timedelta(seconds=delay)).isoformat().replace(
@@ -1063,6 +1499,8 @@ def next_retry(attempt: int) -> str:
 def classify_failure(exc: Exception) -> str:
     if isinstance(exc, BudgetExceeded):
         return "budget"
+    if isinstance(exc, TransientPersistenceError):
+        return "retryable"
     if isinstance(exc, urllib.error.HTTPError):
         if exc.code == 404:
             return "missing"
@@ -1228,7 +1666,10 @@ def atomic_run_config(run_dir: Path, config: dict[str, Any]) -> dict[str, Any]:
 
 def summarize_run(run_dir: Path, ledger: Ledger, budget: TransferBudget) -> dict[str, Any]:
     records, attempts = object_states(ledger)
-    states = {state: 0 for state in ("queued", "retryable", "accepted", "missing", "terminal")}
+    states = {
+        state: 0
+        for state in ("queued", "retryable", "accepted", "missing", "terminal", "stale")
+    }
     station = {
         code: {"accepted_objects": 0, "dqf_zero_pixels": 0, "total_pixels": 0}
         for code in ("KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA")
@@ -1405,7 +1846,7 @@ def process_one_pending(
     pending: list[tuple[datetime, str, dict[str, Any]]] = []
     for key, record in records.items():
         state = record.get("state", "queued")
-        if state in ("accepted", "missing", "terminal"):
+        if state in ("accepted", "missing", "terminal", "stale"):
             continue
         next_retry_utc = record.get("next_retry_utc")
         if next_retry_utc and parse_utc(next_retry_utc) > now:
@@ -1525,6 +1966,49 @@ def run_smoke(
     return 0 if result == "accepted" else 2
 
 
+def record_daylight_preflight_sample_if_ready(
+    ledger: Ledger, reference: dict[str, Any]
+) -> dict[str, Any] | None:
+    start, close = daylight_preflight_events(ledger.events)
+    if start is None or close is not None:
+        return None
+    completed = next(
+        (
+            event
+            for event in ledger.events
+            if event.get("event") == "daylight_preflight_sample_complete"
+            and event.get("preflight_id") == DAYLIGHT_PREFLIGHT_ID
+        ),
+        None,
+    )
+    if completed is not None:
+        return completed
+    keys_by_tier = daylight_scan_keys_by_tier(
+        ledger, reference, after_utc=str(start["time_utc"])
+    )
+    if (
+        len(keys_by_tier["strict_good"]) < DAYLIGHT_PREFLIGHT_TARGET_SCAN_COUNT
+        or len(keys_by_tier["sza_edge"]) < DAYLIGHT_PREFLIGHT_EDGE_SCAN_COUNT
+    ):
+        return None
+    event = {
+        "event": "daylight_preflight_sample_complete",
+        "preflight_id": DAYLIGHT_PREFLIGHT_ID,
+        "time_utc": utc_now(),
+        "scan_count": DAYLIGHT_PREFLIGHT_TARGET_SCAN_COUNT,
+        "sza_edge_scan_count": DAYLIGHT_PREFLIGHT_EDGE_SCAN_COUNT,
+        "strict_good_sample_object_keys": keys_by_tier["strict_good"][
+            :DAYLIGHT_PREFLIGHT_TARGET_SCAN_COUNT
+        ],
+        "sza_edge_sample_object_keys": keys_by_tier["sza_edge"][
+            :DAYLIGHT_PREFLIGHT_EDGE_SCAN_COUNT
+        ],
+        "geometry_method": "NOAA GML solar-position approximation at frozen station centers and scan midpoints; scalar GOES LZA screen",
+    }
+    ledger.append(event)
+    return event
+
+
 def run_prospective(
     args: argparse.Namespace,
     run_dir: Path,
@@ -1536,6 +2020,31 @@ def run_prospective(
 ) -> int:
     start = parse_utc(run_config["capture_start_utc"])
     stop = parse_utc(run_config["stop_utc"])
+    preflight_start, preflight_close = daylight_preflight_events(ledger.events)
+    if preflight_close is not None and preflight_close.get("outcome") == "failed":
+        raise CollectorError("daylight qualification failed; prospective requests are disabled")
+    if (
+        preflight_start is None
+        and any(event.get("event") == "budget_state_recovery_reopened" for event in ledger.events)
+    ):
+        raise CollectorError("the recovered run must arm its capped daylight preflight before resuming")
+    sample_complete = record_daylight_preflight_sample_if_ready(ledger, reference)
+    if sample_complete is not None:
+        if not any(
+            event.get("event") == "run_stopped"
+            and event.get("reason") == "daylight_preflight_sample_complete"
+            for event in ledger.events
+        ):
+            ledger.append(
+                {
+                    "event": "run_stopped",
+                    "time_utc": utc_now(),
+                    "reason": "daylight_preflight_sample_complete",
+                }
+            )
+        summary = summarize_run(run_dir, ledger, budget)
+        print(json.dumps(summary, indent=2))
+        return 0
     records, attempts = object_states(ledger)
     last_poll_end = next(
         (event.get("poll_end_utc") for event in reversed(ledger.events) if event.get("event") == "poll_complete"),
@@ -1636,6 +2145,16 @@ def run_prospective(
 
         if listing_error is None:
             try:
+                if preflight_start is not None and (
+                    preflight_close is None or preflight_close.get("outcome") != "passed"
+                ):
+                    records = constrain_daylight_preflight_queue(
+                        ledger,
+                        records,
+                        reference,
+                        preflight_start_utc=str(preflight_start["time_utc"]),
+                    )
+                    records, attempts = object_states(ledger)
                 process_one_pending(
                     run_dir=run_dir,
                     records=records,
@@ -1674,6 +2193,18 @@ def run_prospective(
         poll_count += 1
         last_poll_end = poll_end
         summary = summarize_run(run_dir, ledger, budget)
+        sample_complete = record_daylight_preflight_sample_if_ready(ledger, reference)
+        if sample_complete is not None:
+            ledger.append(
+                {
+                    "event": "run_stopped",
+                    "time_utc": utc_now(),
+                    "reason": "daylight_preflight_sample_complete",
+                }
+            )
+            summary = summarize_run(run_dir, ledger, budget)
+            print(json.dumps(summary, indent=2))
+            return 0
         if args.max_polls is not None and poll_count >= args.max_polls:
             ledger.append(
                 {
@@ -1715,6 +2246,26 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--smoke-object-key", help="process one explicit real object, outside the prospective run")
     parser.add_argument("--max-polls", type=int, help="stop after this many polls (bounded smoke only)")
     parser.add_argument(
+        "--reopen-local-budget-write-failures-only",
+        action="store_true",
+        help="reopen only the two preregistered WinError 5 budget-state failures; make no source request",
+    )
+    parser.add_argument(
+        "--start-daylight-preflight-only",
+        action="store_true",
+        help="arm the registered 64 MiB daylight preflight cap without making a source request",
+    )
+    parser.add_argument(
+        "--close-daylight-preflight",
+        choices=("passed", "failed"),
+        help="close the daylight preflight after its audit artifact is saved",
+    )
+    parser.add_argument(
+        "--preflight-audit-artifact",
+        type=Path,
+        help="audit file to hash into the daylight preflight close event",
+    )
+    parser.add_argument(
         "--test-stop-after-range-reservation",
         action="store_true",
         help=argparse.SUPPRESS,
@@ -1729,6 +2280,26 @@ def main(argv: list[str] | None = None) -> int:
         raise CollectorError("--max-polls must be positive")
     if args.test_stop_after_range_reservation and not args.smoke_object_key:
         raise CollectorError("test forced-stop flag is allowed only in smoke mode")
+    if args.reopen_local_budget_write_failures_only and (
+        args.smoke_object_key or args.max_polls is not None
+    ):
+        raise CollectorError(
+            "local budget-state recovery-only mode cannot be combined with smoke or max-polls"
+        )
+    one_shot_modes = sum(
+        bool(value)
+        for value in (
+            args.reopen_local_budget_write_failures_only,
+            args.start_daylight_preflight_only,
+            args.close_daylight_preflight,
+        )
+    )
+    if one_shot_modes > 1 or (one_shot_modes and (args.smoke_object_key or args.max_polls is not None)):
+        raise CollectorError("one-shot recovery/preflight modes cannot be combined with another run mode")
+    if bool(args.close_daylight_preflight) != bool(args.preflight_audit_artifact):
+        raise CollectorError("closing daylight preflight requires --preflight-audit-artifact")
+    if args.preflight_audit_artifact and not args.close_daylight_preflight:
+        raise CollectorError("--preflight-audit-artifact is valid only when closing the preflight")
     if args.smoke_object_key:
         parse_object_key(args.smoke_object_key)
         mode = "smoke"
@@ -1745,6 +2316,30 @@ def main(argv: list[str] | None = None) -> int:
         )
         ledger = Ledger(run_dir)
         budget = TransferBudget(run_dir, TRANSFER_CAP_BYTES, ledger)
+        record_collector_code_identity(config, ledger)
+        if args.reopen_local_budget_write_failures_only:
+            if mode != "prospective":
+                raise CollectorError("local budget-state recovery is only valid for the prospective run")
+            reopened = reopen_local_budget_replace_failures(run_dir, ledger)
+            summary = summarize_run(run_dir, ledger, budget)
+            print(json.dumps({"reopened_local_budget_failures": reopened, "summary": summary}, indent=2))
+            return 0
+        if args.start_daylight_preflight_only:
+            if mode != "prospective":
+                raise CollectorError("daylight preflight is only valid for the prospective run")
+            event = start_daylight_preflight(ledger, budget)
+            print(json.dumps({"daylight_preflight_started": event}, indent=2))
+            return 0
+        if args.close_daylight_preflight:
+            if mode != "prospective":
+                raise CollectorError("daylight preflight is only valid for the prospective run")
+            event = close_daylight_preflight(
+                ledger,
+                outcome=args.close_daylight_preflight,
+                audit_artifact=args.preflight_audit_artifact,
+            )
+            print(json.dumps({"daylight_preflight_closed": event}, indent=2))
+            return 0
         if mode == "smoke":
             return run_smoke(
                 args,

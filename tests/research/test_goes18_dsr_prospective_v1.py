@@ -6,16 +6,21 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
+import scripts.research.collect_goes18_dsr_prospective_v1 as collector
 from scripts.research.audit_goes18_dsr_window_ranges_v1 import HTTPRangeFile, RangeReadError
 from scripts.research.collect_goes18_dsr_prospective_v1 import (
     BudgetExceeded,
     CollectorError,
     Ledger,
+    TransientPersistenceError,
     TransferBudget,
+    atomic_write_bytes,
     list_objects_for_prefix,
     make_range_opener,
     parse_object_key,
+    reopen_local_budget_replace_failures,
     scalar_attribute,
     single_instance_lock,
     verify_receipt,
@@ -141,6 +146,305 @@ class ProspectiveCollectorTests(unittest.TestCase):
             resumed = TransferBudget(run_dir, 10, Ledger(run_dir))
             self.assertEqual(resumed.reserved_bytes, 7)
             self.assertEqual(resumed.remaining_bytes, 3)
+
+    def test_transient_replace_lock_is_bounded_and_retried(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "state.json"
+            real_replace = collector.os.replace
+            calls = 0
+
+            def fail_twice_then_replace(source, destination):
+                nonlocal calls
+                calls += 1
+                if calls < 3:
+                    raise PermissionError(13, "temporarily locked")
+                return real_replace(source, destination)
+
+            with mock.patch.object(collector.os, "replace", side_effect=fail_twice_then_replace):
+                with mock.patch.object(collector.time, "sleep") as sleep:
+                    atomic_write_bytes(target, b"durable")
+
+            self.assertEqual(calls, 3)
+            self.assertEqual(sleep.call_count, 2)
+            self.assertEqual(target.read_bytes(), b"durable")
+            self.assertEqual(list(Path(temporary).glob("state.json.tmp.*")), [])
+
+    def test_persistent_replace_lock_fails_closed_and_cleans_temp_file(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "state.json"
+            target.write_bytes(b"previous")
+            with mock.patch.object(
+                collector.os,
+                "replace",
+                side_effect=PermissionError(13, "temporarily locked"),
+            ) as replace:
+                with mock.patch.object(collector.time, "sleep") as sleep:
+                    with self.assertRaises(TransientPersistenceError):
+                        atomic_write_bytes(target, b"new")
+            self.assertEqual(replace.call_count, 5)
+            self.assertEqual(sleep.call_count, 4)
+            self.assertEqual(target.read_bytes(), b"previous")
+            self.assertEqual(list(Path(temporary).glob("state.json.tmp.*")), [])
+
+    def test_reservation_journal_rebuilds_snapshot_after_replace_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary)
+            ledger = Ledger(run_dir)
+            budget = TransferBudget(run_dir, 10, ledger)
+            write_json = collector.atomic_write_json
+
+            def fail_snapshot(path, value):
+                if Path(path) == budget.path and int(value["reserved_bytes"]) == 7:
+                    raise TransientPersistenceError("simulated transient replace lock")
+                return write_json(path, value)
+
+            with mock.patch.object(collector, "atomic_write_json", side_effect=fail_snapshot):
+                with self.assertRaises(TransientPersistenceError):
+                    budget.reserve(7, {"category": "unit_test"})
+
+            self.assertEqual(budget.reserved_bytes, 7)
+            self.assertEqual(
+                sum(event["expected_bytes"] for event in ledger.events if event["event"] == "transfer_reserved"),
+                7,
+            )
+            self.assertFalse(any(event["event"] == "range_response" for event in ledger.events))
+
+            resumed_ledger = Ledger(run_dir)
+            resumed = TransferBudget(run_dir, 10, resumed_ledger)
+            self.assertEqual(resumed.reserved_bytes, 7)
+            self.assertEqual(resumed.remaining_bytes, 3)
+
+    def test_failed_reservation_journal_does_not_advance_budget(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary)
+            ledger = Ledger(run_dir)
+            budget = TransferBudget(run_dir, 10, ledger)
+            with mock.patch.object(ledger, "append", side_effect=OSError("ledger unavailable")):
+                with self.assertRaises(OSError):
+                    budget.reserve(7, {"category": "unit_test"})
+            self.assertEqual(budget.reserved_bytes, 0)
+            self.assertEqual(budget.remaining_bytes, 10)
+
+    def test_daylight_preflight_cap_limits_reserved_response_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary)
+            ledger = Ledger(run_dir)
+            initial = TransferBudget(run_dir, 200_000_000, ledger)
+            collector.start_daylight_preflight(ledger, initial)
+            budget = TransferBudget(run_dir, 200_000_000, ledger)
+            budget.reserve(
+                collector.DAYLIGHT_PREFLIGHT_CAP_BYTES,
+                {"category": "list_xml_chunk"},
+            )
+            budget.reserve(
+                collector.DAYLIGHT_PREFLIGHT_CAP_BYTES,
+                {"category": "dsr_range_payload"},
+            )
+            with self.assertRaises(BudgetExceeded):
+                budget.reserve(1, {"category": "dsr_range_payload"})
+            self.assertEqual(
+                budget.reserved_bytes,
+                2 * collector.DAYLIGHT_PREFLIGHT_CAP_BYTES,
+            )
+
+    def test_daylight_geometry_selects_shared_strict_good_window(self) -> None:
+        reference, _ = collector.load_reference()
+        shared_window_key = (
+            "ABI-L2-DSRF/2026/308/18/"
+            "OR_ABI-L2-DSRF-M6_G18_s20263081840210_e20263081849518_c20263081855533.nc"
+        )
+        outside_window_key = (
+            "ABI-L2-DSRF/2026/309/06/"
+            "OR_ABI-L2-DSRF-M6_G18_s20263090600210_e20263090609518_c20263090615533.nc"
+        )
+        self.assertEqual(
+            collector.daylight_scan_tier(shared_window_key, reference), "strict_good"
+        )
+        self.assertIsNone(collector.daylight_scan_tier(outside_window_key, reference))
+
+    def test_preflight_stops_at_first_twelve_post_arm_geometry_scans(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary)
+            ledger = Ledger(run_dir)
+            budget = TransferBudget(run_dir, 100_000_000, ledger)
+            preflight = collector.start_daylight_preflight(ledger, budget)
+            sample_times = [(308, 18 * 60 + 10 * index) for index in range(3)]
+            sample_times.extend(
+                (308, 18 * 60 + 40 + 10 * index) for index in range(10)
+            )
+            sample_times.extend((309, 18 * 60 + 40 + 10 * index) for index in range(2))
+            for day_of_year, minute_of_day in sample_times:
+                hour, minute = divmod(minute_of_day, 60)
+                start_digits = f"2026{day_of_year:03d}{hour:02d}{minute:02d}210"
+                end_minute = minute + 9
+                end_hour = hour + end_minute // 60
+                end_minute %= 60
+                end_digits = f"2026{day_of_year:03d}{end_hour:02d}{end_minute:02d}518"
+                creation_hour = end_hour
+                creation_minute = end_minute + 6
+                creation_hour += creation_minute // 60
+                creation_minute %= 60
+                creation_digits = f"2026{day_of_year:03d}{creation_hour:02d}{creation_minute:02d}533"
+                key = (
+                    f"ABI-L2-DSRF/2026/{day_of_year:03d}/{hour:02d}/"
+                    f"OR_ABI-L2-DSRF-M6_G18_s{start_digits}_e{end_digits}_c{creation_digits}.nc"
+                )
+                ledger.append(
+                    {
+                        "event": "object_accepted",
+                        "object_key": key,
+                        "time_utc": preflight["time_utc"],
+                    }
+                )
+
+            sample = collector.record_daylight_preflight_sample_if_ready(
+                ledger, collector.load_reference()[0]
+            )
+            self.assertIsNotNone(sample)
+            self.assertEqual(sample["scan_count"], 12)
+            self.assertEqual(sample["sza_edge_scan_count"], 3)
+            self.assertEqual(len(sample["strict_good_sample_object_keys"]), 12)
+            self.assertEqual(len(sample["sza_edge_sample_object_keys"]), 3)
+            self.assertEqual(
+                collector.record_daylight_preflight_sample_if_ready(
+                    ledger, collector.load_reference()[0]
+                ),
+                sample,
+            )
+
+    def test_preflight_queue_keeps_only_sample_strata_and_registered_retries(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary)
+            ledger = Ledger(run_dir)
+            budget = TransferBudget(run_dir, 100_000_000, ledger)
+            preflight = collector.start_daylight_preflight(ledger, budget)
+            recovery_key = sorted(collector.LOCAL_BUDGET_REPLACE_RECOVERY_KEYS)[0]
+            sample_keys = [
+                (
+                    "ABI-L2-DSRF/2026/308/18/"
+                    "OR_ABI-L2-DSRF-M6_G18_s20263081840210_e20263081849518_c20263081855533.nc"
+                ),
+                (
+                    "ABI-L2-DSRF/2026/308/18/"
+                    "OR_ABI-L2-DSRF-M6_G18_s20263081810210_e20263081819518_c20263081825533.nc"
+                ),
+                (
+                    "ABI-L2-DSRF/2026/309/06/"
+                    "OR_ABI-L2-DSRF-M6_G18_s20263090600210_e20263090609518_c20263090615533.nc"
+                ),
+            ]
+            for key in [recovery_key, *sample_keys]:
+                ledger.append(
+                    {
+                        "event": "object_discovered",
+                        "object_key": key,
+                        "time_utc": preflight["time_utc"],
+                        "first_listed_utc": preflight["time_utc"],
+                        "listing": {"key": key, "etag": "e", "size_bytes": 100},
+                    }
+                )
+            ledger.append(
+                {
+                    "event": "budget_state_recovery_reopened",
+                    "object_key": recovery_key,
+                    "time_utc": preflight["time_utc"],
+                }
+            )
+            ledger.append(
+                {
+                    "event": "object_state",
+                    "object_key": recovery_key,
+                    "state": "retryable",
+                    "time_utc": preflight["time_utc"],
+                }
+            )
+            records, _ = collector.object_states(ledger)
+            records = collector.constrain_daylight_preflight_queue(
+                ledger,
+                records,
+                collector.load_reference()[0],
+                preflight_start_utc=preflight["time_utc"],
+            )
+            self.assertEqual(records[recovery_key]["state"], "retryable")
+            self.assertEqual(records[sample_keys[0]]["state"], "queued")
+            self.assertEqual(records[sample_keys[1]]["state"], "queued")
+            self.assertEqual(records[sample_keys[2]]["state"], "stale")
+
+    def test_failed_daylight_preflight_blocks_later_source_reservations(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary)
+            ledger = Ledger(run_dir)
+            initial = TransferBudget(run_dir, 100_000_000, ledger)
+            collector.start_daylight_preflight(ledger, initial)
+            audit = run_dir / "audit.md"
+            audit.write_text("qualification failed", encoding="utf-8")
+            collector.close_daylight_preflight(
+                ledger,
+                outcome="failed",
+                audit_artifact=audit,
+            )
+            budget = TransferBudget(run_dir, 100_000_000, ledger)
+            with self.assertRaises(CollectorError):
+                budget.reserve(1, {"category": "unit_test"})
+
+    def test_recovery_reopens_only_registered_budget_write_failures(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            run_dir = Path(temporary)
+            ledger = Ledger(run_dir)
+            matching_error = (
+                "PermissionError: [WinError 5] Access is denied: "
+                "'C:\\capture\\budget_state.json.tmp.1.abc' -> "
+                "'C:\\capture\\budget_state.json'"
+            )
+            for key in sorted(collector.LOCAL_BUDGET_REPLACE_RECOVERY_KEYS):
+                ledger.append(
+                    {
+                        "event": "object_discovered",
+                        "object_key": key,
+                        "time_utc": "2026-10-31T05:00:00Z",
+                        "first_listed_utc": "2026-10-31T04:00:00Z",
+                        "listing": {"key": key, "etag": "e", "size_bytes": 100},
+                    }
+                )
+                ledger.append(
+                    {"event": "object_attempt_started", "object_key": key, "attempt": 1}
+                )
+                ledger.append(
+                    {
+                        "event": "object_state",
+                        "object_key": key,
+                        "state": "terminal",
+                        "error": matching_error,
+                        "time_utc": "2026-10-31T05:00:01Z",
+                    }
+                )
+
+            unrelated = "unrelated-terminal"
+            ledger.append(
+                {
+                    "event": "object_discovered",
+                    "object_key": unrelated,
+                    "time_utc": "2026-10-31T05:00:00Z",
+                    "first_listed_utc": "2026-10-31T04:00:00Z",
+                    "listing": {"key": unrelated, "etag": "e", "size_bytes": 100},
+                }
+            )
+            ledger.append(
+                {
+                    "event": "object_state",
+                    "object_key": unrelated,
+                    "state": "terminal",
+                    "error": "invalid source metadata",
+                    "time_utc": "2026-10-31T05:00:02Z",
+                }
+            )
+
+            reopened = reopen_local_budget_replace_failures(run_dir, ledger)
+            self.assertEqual(set(reopened), collector.LOCAL_BUDGET_REPLACE_RECOVERY_KEYS)
+            states, _ = collector.object_states(ledger)
+            self.assertTrue(all(states[key]["state"] == "retryable" for key in reopened))
+            self.assertEqual(states[unrelated]["state"], "terminal")
+            self.assertEqual(reopen_local_budget_replace_failures(run_dir, ledger), [])
 
     def test_single_instance_lock_rejects_a_second_process(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

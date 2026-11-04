@@ -1,0 +1,87 @@
+{
+  "event_date_count": 149,
+  "event_date_end": "2026-06-29",
+  "event_date_start": "2026-01-31",
+  "exact_minute_rows": 10652,
+  "experiment_id": "r1_exact_time_midpoint_temperature_v1",
+  "key_set_sha256": "27bb3a5475f92737c7546ecabfce49d250b1fab891817cdd2c76c09c537467a0",
+  "market_completion_equal_to_decision": true,
+  "market_probabilities_or_outcomes_used": false,
+  "market_rows_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+  "outer_blocks": [
+    {
+      "block": 1,
+      "test_date_end": "2026-04-30",
+      "test_date_start": "2026-04-16",
+      "test_key_set_sha256": "de93f9c856d27a99dcaae1ef7752cf237f82262f013603b15821c8b1cb2f7e65",
+      "test_rows": 472,
+      "test_station_count": 8,
+      "test_station_dates": 79,
+      "test_unique_dates": 15
+    },
+    {
+      "block": 2,
+      "test_date_end": "2026-05-15",
+      "test_date_start": "2026-05-01",
+      "test_key_set_sha256": "633db1f683aa0dd3012da1e4ec90519304c977cbc1dc896b559cdb0b279c77d5",
+      "test_rows": 697,
+      "test_station_count": 8,
+      "test_station_dates": 108,
+      "test_unique_dates": 15
+    },
+    {
+      "block": 3,
+      "test_date_end": "2026-05-30",
+      "test_date_start": "2026-05-16",
+      "test_key_set_sha256": "3d1b4f7c06843dffad5c1898c63c413ea5de8edcf26724c6045c97e3b02dac3f",
+      "test_rows": 533,
+      "test_station_count": 8,
+      "test_station_dates": 108,
+      "test_unique_dates": 15
+    },
+    {
+      "block": 4,
+      "test_date_end": "2026-06-14",
+      "test_date_start": "2026-05-31",
+      "test_key_set_sha256": "af2a978eedb0420fe7dd511caf0766bacf73da717a939685444c6104ac96e692",
+      "test_rows": 520,
+      "test_station_count": 8,
+      "test_station_dates": 83,
+      "test_unique_dates": 15
+    },
+    {
+      "block": 5,
+      "test_date_end": "2026-06-29",
+      "test_date_start": "2026-06-15",
+      "test_key_set_sha256": "09310fe83837b49866acb2e3dbf158d0abd0436ccbb5d1af5f6bb20461e94dbe",
+      "test_rows": 194,
+      "test_station_count": 5,
+      "test_station_dates": 30,
+      "test_unique_dates": 15
+    }
+  ],
+  "outer_test_date_count": 75,
+  "outer_test_key_set_sha256": "2e3f59d6b1badd4c504e3a3c3fb9faaf7f65ac29b4816f51390915f5a10a545e",
+  "outer_test_rows": 2416,
+  "outer_test_station_count": 8,
+  "outer_test_station_counts": {
+    "KATL": 229,
+    "KAUS": 173,
+    "KBOS": 358,
+    "KDEN": 278,
+    "KLAX": 683,
+    "KMSY": 88,
+    "KPHX": 185,
+    "KSEA": 422
+  },
+  "quote_timestamp_equal_to_decision_for_all_six_contracts": true,
+  "scoring_performed": false,
+  "station_count": 8,
+  "station_dates": 755,
+  "status": "PREFLIGHT_PASS_NO_OUTCOME_OR_PROBABILITY_SCORING",
+  "unique_key_count": 10652,
+  "warmup_date_count": 74,
+  "warmup_fraction": 0.5,
+  "warmup_key_set_sha256": "6d296a4085b52d3fa908625fa9cf12846c0e5858dff0c3a75066b8f410c97d0f",
+  "warmup_rows": 8236
+}

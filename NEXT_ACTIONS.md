@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | No active Researcher 1 model task | — | Task #77 stopped at its locked coverage gate; tasks #78 and #79 failed their frozen market gates. Select only a materially distinct existing-data hypothesis, avoid active owners, and do not retune these exposed rows or #51 |
+| — | R1 task #82 exact-time midpoint temperature calibration | `codex/r1-r7-composite-market-rps-v1` | One market-only scalar calibration on exact-minute quote rows with strictly earlier-date fitting; existing data only, no weather-feature fit, and proxy-only interpretation. Distinct from blocked #24 and R2 #80/#81; do not touch their worktrees |
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
 
 ## Model experiment status and gate

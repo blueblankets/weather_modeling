@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1_exact_time_midpoint_temperature_v1",
+  "task": 82,
+  "status": "FROZEN_BEFORE_OUTCOME_SCORING",
+  "base_commit": "8c317389e55e5d9b35af9c931f476245b83efb5a",
+  "created_date": "2026-11-04",
+  "purpose": "Test one low-dimensional market-only probability calibration using existing exact-time quote rows. This is a separately declared market model, not weather-feature fitting.",
+  "market_rows": {
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "bytes": 16518194,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "selection": "Use only rows with match_type=exact_minute and require all six selected_quote_epochs and market_completion_epoch to equal decision_epoch. Exclude all other rows.",
+    "fields_used_for_prediction": ["market_probabilities"],
+    "target": "The source row winner_index, interpreted only as the existing ACIS daily-high proxy category; not an exact Kalshi settlement label."
+  },
+  "population": {
+    "rows": 10652,
+    "station_dates": 755,
+    "station_count": 8,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "event_date_count": 149,
+    "event_date_start": "2026-01-31",
+    "event_date_end": "2026-06-29",
+    "key_set_sha256": "27bb3a5475f92737c7546ecabfce49d250b1fab891817cdd2c76c09c537467a0",
+    "warmup_fraction": 0.5,
+    "warmup_date_count": 74,
+    "outer_test_date_count": 75,
+    "test_block_count": 5
+  },
+  "model": {
+    "mechanism": "For each test block transform the frozen six-category normalized midpoint PMF q with p_i=q_i^gamma/sum_j(q_j^gamma). Gamma=1 is the raw midpoint. This power transform sharpens or flattens the same quote distribution without using weather-model predictions.",
+    "gamma_grid": [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0],
+    "fit_objective": "Minimize D011 six-category RPS on training rows, averaging within station-date, station-dates within station, then weighting stations equally.",
+    "training_rule": "For each outer test block, fit one gamma using only exact-minute rows with event_local_date <= first test date minus seven calendar days. Hold the selected gamma fixed throughout that block.",
+    "label_age_buffer_days": 7,
+    "tie_break": "Among grid values within 1e-12 of the minimum training RPS, choose the value closest to 1.0; if still tied choose the smaller value.",
+    "identity_tolerance": 1e-12,
+    "minimum_training_rows": 1000,
+    "minimum_training_station_dates": 30,
+    "minimum_training_stations": 8,
+    "insufficient_support_fallback": "gamma=1.0",
+    "warmup_and_outer_test": "Sort the 149 unique exact-minute event dates. The first floor(0.50*N)=74 dates are warmup. Split the remaining 75 dates into five contiguous near-equal blocks using integer boundaries floor(i*n/5)."
+  },
+  "comparison": {
+    "primary_baseline": "Raw normalized midpoint PMF from the same exact-time six quotes.",
+    "secondary_context": "Frozen corrected C1 probabilities from the same source rows; C1 is not an input to fitting or the market model.",
+    "metric": "Six-category ranked probability score, lower is better; station-date weighting.",
+    "bootstrap_unit": "Paired event-date resampling stratified by station on concatenated outer-test rows.",
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 20261104
+  },
+  "evaluation": {
+    "advance_gate": {
+      "candidate_minus_market_rps_at_or_below": -0.001,
+      "candidate_minus_market_ci95_upper_below_zero": true,
+      "minimum_station_point_improvements": 6,
+      "maximum_station_point_degradation": 0.005,
+      "no_station_ci_entirely_adverse": true,
+      "open_tail_max_regression_vs_market": 0.001,
+      "minimum_nonidentity_gamma_blocks": 4,
+      "all_exact_minute_test_rows_required": true
+    },
+    "diagnostics": ["gamma by block", "training support and score", "station/date effects and intervals", "local-time bands", "open-tail RPS", "C1 context"]
+  },
+  "local_sources": {
+    "market_rps_helpers": {
+      "path": "scripts/research/score_r1_online_width_c1_fallback_market_rps_v1.py",
+      "bytes": 31650,
+      "sha256": "1f4b59928a2bc045cbe5e03ee2d4a54fa2360868606eb5012f5393693905dd87"
+    },
+    "benchmark_summary": {
+      "path": "reports/research/weather_vs_kalshi_authoritative_benchmark_v1/BENCHMARK.json",
+      "bytes": 1356,
+      "sha256": "537651b0c325a9a2145494add192d7b9256bfc065a818dbb12680467920a3f93"
+    }
+  },
+  "scorer": {
+    "path": "scripts/research/score_r1_exact_time_midpoint_temperature_v1.py",
+    "bytes": 26142,
+    "sha256": "5481ed71fcc2947052e39ffd1c914926c4c1bfb8e2097cda837fba97ed780462"
+  },
+  "preflight": {
+    "path": "reports/research/r1_exact_time_midpoint_temperature_v1/PREFLIGHT.json",
+    "bytes": 2867,
+    "sha256": "27b9defccb56901823c194e76c3436744d781da7402c233ffcf414f5b92145b4"
+  },
+  "market_prices_used_for_model_fit": true,
+  "weather_predictions_used_for_model_fit": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "new_data_collected": false,
+  "score_budget": 1,
+  "score_only_after": [
+    "The protocol, scorer, and key-only exact-time PREFLIGHT.json are committed and pushed.",
+    "The worktree is clean and the pushed branch head equals the local scoring commit."
+  ],
+  "limits": [
+    "This is a market-only calibration model and does not improve weather-feature fitting.",
+    "The existing market panel and labels are exposed retrospective evidence; this cannot be treated as fresh confirmation.",
+    "The target is an ACIS proxy category. The historical quote-time rule version and exact settlement-source parity are not certified, so no contract-settlement edge can be claimed.",
+    "The normalized midpoint comparison omits executable bid/ask, fees, spread, liquidity, latency, fills, and risk limits.",
+    "No new weather, market, or outcome data may be collected, refreshed, recovered, or backfilled for this assignment."
+  ]
+}

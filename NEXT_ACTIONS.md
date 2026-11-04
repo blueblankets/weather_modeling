@@ -17,6 +17,7 @@ collector code and artifacts remain preserved.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | — | No active Researcher 1 model task | — | Task #69 stopped before market scoring because #59 failed its frozen central-90 coverage gate; select any next work from existing data and do not duplicate active owners |
+| — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
 
 ## Model experiment status and gate
 
@@ -47,9 +48,12 @@ folds. R1 task #69 was preregistered at
 `codex/r1-r7-composite-market-rps-v1` commit `728a676` and ended NO_SCORE
 because #59 did not pass its original weather gate. No market rows were loaded
 by #69. R2 task #67 reports a C1-relative RPS improvement for #55 but remains
-worse than midpoint, with adverse open-tail RPS. Existing-data task #68 is
-owned by R5; do not duplicate it, and preserve the distinction between
-assumed archive issue timing and observed readiness receipts. The current
+worse than midpoint, with adverse open-tail RPS. R5 task #68 also missed its
+fixed `0.010°F` CRPS gate and retains only assumed historical availability.
+R6 task #70 rejects the raw running maximum as a hard floor on the exposed
+proxy target. R5 owns the separately preregistered existing-data #71
+thermal-curvature test; do not duplicate it. Any downstream market score must
+wait for its fixed weather/source gates and an ownership check. The current
 no-collection direction prevents starting the source-bound #21/#11
 confirmation stream in this assignment.
 

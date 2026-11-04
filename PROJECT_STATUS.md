@@ -59,6 +59,12 @@ yet.
   authoritative corrected C1 informational RPS is `0.08820`; Kalshi is
   `0.05654`, leaving a `0.03166` gap. The audit identifies mixed center and
   distribution failure and does not establish execution evidence.
+- R6 task #70 tested a training-free hard floor at the raw V5 running maximum
+  on the exposed #55 distribution. The source/operator gate failed: 15.51% of
+  decisions had ACIS final labels below that maximum, and RPS-weather CRPS
+  worsened by `0.04833°F` (95% date-block CI `[+0.03787, +0.05904]`). This
+  reinforces D004 for the proxy target but does not establish exact settlement
+  operator parity; do not impose the raw maximum as a hard floor.
 
 ### Audited branch results pending integration
 
@@ -129,12 +135,20 @@ not merged into `main` as of this status date.
   `[+0.022984, +0.029985]`). Open-tail outcomes regressed `+0.015346` over
   4,832 decisions. No market beat or executable edge was shown.
 
+- R5 task #68, `codex/researcher5-hrrr-cloud-moist-path-v1` at `dbc233c`:
+  the frozen same-cycle HRRR cloud/dewpoint path lowered B CRPS by
+  `0.008979884°F` (95% date CI `[-0.011148654, -0.006894345]`) but missed its
+  preregistered `0.010°F` practical-gain gate. Only six of eight station points
+  improved, and historical issue/feature-ready timing remained assumed. Reject
+  this candidate without station rescue or retuning; frozen B remains.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
+| R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1`, preregistered before #68 scored | Active under R5; existing Stage1 data only, with historical receipt and settlement timing uncertified |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -150,7 +164,9 @@ not merged into `main` as of this status date.
 | `codex/settlement-distribution-representation-v2` | `775863a` | independently audited; rejected on KMSY and tail safety |
 | `codex/researcher7-prequential-width-skew-v1` | `7955c0e` | #59 rejected on frozen central-90 coverage safeguard; exposed development only |
 | `codex/researcher2-r6-asymmetric-market-rps-v1` | `c7ff797` | #67 improves C1-relative RPS but fails midpoint gate; exposed development only |
-| `codex/r1-r7-composite-market-rps-v1` | `582b9f1` | #69 closed NO_SCORE because #59 failed candidate eligibility; no market rows loaded |
+| `codex/r1-r7-composite-market-rps-v1` | `f8410aa` | #69 closed NO_SCORE because #59 failed candidate eligibility; no market rows loaded |
+| `codex/researcher5-hrrr-cloud-moist-path-v1` | `dbc233c` | #68 rejected under fixed practical CRPS gate; availability history assumed |
+| `codex/researcher6-physical-max-censor-v1` | `d6c48d9` | #70 rejected; raw-max hard floor contradicts exposed ACIS labels and worsens CRPS |
 
 ## Important limitations
 

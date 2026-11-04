@@ -36,12 +36,14 @@ R5_SCRIPT_SHA = "7577a4e3a183793895c5428163d9ecc012b4cfb4eca72fe1413add110b8b449
 REGISTRY_REL = "experiments/registry/researcher5_nonlinear_c1b_v1.json"
 REGISTRY_SHA = "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683"
 B_PRED_SHA = "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+B_SIDECAR_SHA = "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"
 FAMILY_CFG_SHA = "79c0f8c688db8086d97d4a8018b10ba368c5058bd91363f84c5d489a00515e3f"
 PARENT_CFG_SHA = "2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26"
 ORIGINAL_SCORED = COMMITTED / "reports/research/researcher5_nonlinear_c1b_v1/scored"
 ORIGINAL_SCORED_SHA = "55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca"
 
 reconstructed: dict[str, dict] = {}
+source_redirects: dict[str, dict] = {}
 
 
 def sha_bytes(raw: bytes) -> str:
@@ -160,6 +162,24 @@ def load_r5_scorer():
         path = Path(value)
         if str(path).replace("\\", "/") == "reports/research/full_history_c1_baseline_v1/config.json":
             return frozen_metadata(ROOT / path, PARENT_CFG_SHA)
+        # B.MANIFEST.json embeds an absolute source-worktree output path.
+        # Intercept it *before* any I/O can occur on the foreign worktree.
+        normalized = str(value).replace("\\", "/")
+        suffix = "/reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz"
+        if path.is_absolute() and normalized.endswith(suffix):
+            clean_sidecar = ROOT / "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz"
+            if sha_file(clean_sidecar) != B_SIDECAR_SHA:
+                raise RuntimeError("clean local B sidecar does not match source manifest")
+            source_redirects["B_sidecar"] = {
+                "source_manifest_reference": "external_absolute_path" + suffix,
+                "actual_read_relative_path": str(clean_sidecar.relative_to(ROOT)).replace("\\", "/"),
+                "actual_sha256": B_SIDECAR_SHA,
+                "foreign_source_path_opened": False,
+            }
+            return clean_sidecar
+        if path.is_absolute():
+            # An unknown absolute source would break the clean-only boundary.
+            path.resolve().relative_to(ROOT.resolve())
         return original_resolve(value)
 
     r5.family.resolve = resolve_parent_config
@@ -217,6 +237,8 @@ def run(*, score: bool) -> dict:
     r5 = load_r5_scorer()
     # No new candidate, search or tuning: call R5's already-frozen scorer.
     result = r5.run(preflight_only=not score)
+    if "B_sidecar" not in source_redirects:
+        raise RuntimeError("absolute B sidecar path was not intercepted; cannot claim isolation")
     output = {
         "audit_id": "researcher6_r5_clean_source_audit_v1",
         "r5_code_sha256": sha_file(R5_SCRIPT),
@@ -225,6 +247,7 @@ def run(*, score: bool) -> dict:
         "frozen_B_sha256": sha_file(r5.B_PREDICTIONS),
         "canonical_stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
         "metadata_reconstruction": reconstructed,
+        "source_resolution": source_redirects,
         "no_dirty_builder_access": True,
         "no_external_data_downloads": True,
         "score_reproduced": score,

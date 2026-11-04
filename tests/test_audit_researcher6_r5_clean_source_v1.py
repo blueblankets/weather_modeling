@@ -47,3 +47,9 @@ def test_reject_any_path_outside_approved_clean_checkout(tmp_path, monkeypatch):
     monkeypatch.setattr(AUDIT, "ROOT", accepted)
     with pytest.raises(ValueError):
         AUDIT.frozen_metadata(outsider, hashlib.sha256(outsider.read_bytes()).hexdigest())
+
+
+def test_clean_local_b_sidecar_matches_original_manifest():
+    sidecar = AUDIT.ROOT / "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz"
+    assert sidecar.is_file()
+    assert AUDIT.sha_file(sidecar) == AUDIT.B_SIDECAR_SHA

@@ -28,6 +28,19 @@ other transformation, or source paths outside this independent checkout
 fail closed. Recovered copies live in an isolated ignored audit directory;
 all source files and protected benchmark files remain unchanged.
 
+The archived B sidecar manifest embeds an absolute location in the
+unhanded upstream worktree. The audit must intercept that exact reference
+before filesystem I/O and use the clean local B sidecar only after checking
+its original SHA-256
+`4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375`.
+Unknown absolute source paths are rejected. The output must record the
+redirected clean path and verified digest.
+
+An initial numerical replay matched the published model but its resolver
+had not intercepted the B sidecar absolute path. That run is **superseded
+for source-provenance purposes**. A full replay after the corrected
+redirection must complete before any clean-isolation claim.
+
 The audit reruns the original B ridge and calibration for all 28 folds
 before running R5's untouched nonlinear candidate training and calibration.
 Every weather prediction key and score is compared to the published

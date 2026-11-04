@@ -13,13 +13,15 @@ in research reports and the archive.
 | P0 | #21 accepted-event C1+B probability producer | Existing branch `codex/event-driven-c1b-shadow-producer-v1` | Clean upstream-builder owner handoff; document frozen schema, event key, lineage/readiness times, and known forecast-cycle/reference <= decision; emit and replay the first complete real event row. Preserve the dirty upstream tree until its owner provides a clean handoff. |
 | P0 | #11 prospective paired weather-market confirmation | Existing branch `codex/prospective-paired-weather-market-confirmation-v1` | After #21 handoff, run the single-event smoke in `reports/research/prospective_paired_weather_market_confirmation_v1/DEPENDENCY_TABLE.md`; keep it outside the scored holdout. Do not bulk-score before collector acceptance, exact contract mapping, and preregistration. |
 | P1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
-| P1 | NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | source-only capture of 75 complete event-local dates, verified object/ledger audit, and report of coverage gaps and measured storage; no model score in the collection task |
+| P1 | NDFD edited MaxT C1+B source evidence | Existing branch `codex/ndfd-edited-maxt-c1b-v1` | **Collection stopped per user direction; do not resume.** Preserve the partial 110-object snapshot (six finalized UTC dates; 187 missed-as-of keys). Use already-held data for any future preregistered model test; no new source collection. |
 
-## Current NDFD capture checkpoint — 2026-11-04 04:10Z
+## Current NDFD capture checkpoint — 2026-11-04 04:23Z
 
 At the preceding 03:52Z checkpoint, the original source-only session had resumed in place after a 91h06m11s outage; missed issues remained explicit and were not backfilled. The hash-only and full-parser audits then passed on 343 ledger entries / 109 objects / 343,482,212 bytes, with 187 missed-as-of keys. The 03:46Z issue was locally received and candidate-adapter-ready before its 04:00Z GRIB reference. Details and hashes for that checkpoint remain in `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_RESUMPTION_20261104.md`.
 
 As of 04:10Z, hash-only and full-parser audits pass on 348 ledger entries through tail `c4d64855a0fdf8d7e019cab5ffc1bb0b04d0b2c7eb421e74b86dadf700f748bc`: 110 verified objects / 346,619,258 bytes, six finalized UTC dates, and 187 missed-as-of keys. The audits are `capture_audit_asof_20261104T0410Z.json` (SHA-256 `C7AE308F2A52349C363C1D3E24697A3FA7318C4A53D5201F68A4FF657C8E392C`) and `capture_full_parser_reparse_asof_20261104T0410Z.json` (SHA-256 `47ADFD857CDC6BB60310BE9B706EE0E6C2530A612B3BC1EF021D7EE66CA76AD5`); the latter reparsed all 110 objects. Alignment has 2,664 rows, zero cross-date or LST-midnight rows, and 49/2,232 comparable values changed across 14/109 transitions; SHA-256 `C8A1D5755D41DDB4D56F70D7432DF2E06E7A6AB9C3652B65F9BEFD70A1E35DBE`. The new issue `YGUZ98_KWBN_202611040406` (3,137,046 bytes; raw SHA-256 `134a96ae14a90fe61604cdcec37a46e79012bfb8a48971b1fb87bbd75bfb4da9`) was received at 04:09:26.552Z, parser-complete at 04:09:26.808Z, and accepted by the separate 24-row candidate adapter at 04:09:27.393Z (batch SHA-256 `c72cae6264f00dc93f10515236f84999d3c59310de4cd9770e7e4ddd4997f956`). Its GRIB reference is 04:30Z, after receipt and adapter readiness, so it remains ineligible before 04:30Z under the conservative cycle gate. The latest 03:46Z-to-04:06Z transition matched 24/24 identities with zero MaxT changes. Frozen C1+B readiness remains 0/2,544; no shared event key, score, or edge exists. #21 handoff remains P0; #13 remains P1 source-only. Full details: `reports/research/ndfd_edited_maxt_c1b_v1/CYCLE_REFERENCE_ELIGIBILITY_20261104.md`.
+
+At 04:23Z, per user instruction, the #13 source collector and its candidate adapter were stopped after poll 349 and consumer-cursor advancement through that source tail. Both polls after the 04:10Z audit found no new objects. The post-stop hash-only audit passes on 350 ledger entries, the same 110 objects / 346,619,258 bytes, and tail `4abbf63cf4fcfec8e420b24f553f05a781387e67f034769549a67e983320674a`; audit SHA-256 `6c7f8bc0259d2372b22dccb643d0945c4e833921b916808315d36b7b7a4bb7a3`. The post-stop alignment SHA-256 is `039d1cd126eae07df2259269671e56e0b9a66e4f3f2616922a657fb80f3f6f2f`. The 04:10 full-parser reparse covers the same unchanged set of 110 source objects. Capture remains incomplete and source-only. Do not resume collection; continue model work only with existing data. See `reports/research/ndfd_edited_maxt_c1b_v1/CYCLE_REFERENCE_ELIGIBILITY_20261104.md`.
 
 ## Completed controlled experiment — do not repeat
 
@@ -96,8 +98,11 @@ availability evidence and is not a reason to score.
    Begin only after the weather model, settlement operator, and evaluation dates
    are frozen. Use executable prices and preserve a prospective holdout.
 
-10. **Complete the NDFD source-only capture, then preregister its feature test.**
-    Treat successful local GET as observed local availability, not the complete
+10. **Use the held NDFD snapshot only in a preregistered existing-data test.**
+    Collection was stopped per user direction after 110 objects; do not resume
+    or start another source collector. Any later NDFD model test must use this
+    held snapshot and pass its existing-data, causal-cycle, settlement, and
+    preregistration gates. Treat successful local GET as observed local availability, not the complete
     decision-eligibility rule. Require source receipt and the applicable
     validated feature-ready/shared consumer-ready time to be no later than the
     decision; when known, the forecast production-cycle/reference time must

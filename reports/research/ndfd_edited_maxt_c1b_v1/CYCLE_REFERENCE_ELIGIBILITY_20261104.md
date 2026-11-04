@@ -1,6 +1,6 @@
 # NDFD cycle-reference and decision-eligibility addendum
 
-As of: **2026-11-04 04:10Z**
+As of: **2026-11-04 04:23Z**
 Scope: `YGUZ98_KWBN` NDFD MaxT source eligibility only. This is a timing and
 lineage clarification, not a model score or market-edge result.
 
@@ -117,3 +117,35 @@ the candidate adapter's append-only ledger proves its 24-row acceptance and
 readiness. Neither creates a shared accepted C1+B event. Frozen C1+B readiness
 remains 0/2,544; no labels, Kalshi quotes, outcomes, scores, or edge claims
 were used.
+
+## User-directed capture stop and final audit — 2026-11-04 04:23Z
+
+The final two polls after the 04:10Z checkpoint, at `04:14:27.982Z` and
+`04:19:28.582Z`, found no new object. The candidate adapter advanced through
+source ledger sequence 349 and tail
+`4abbf63cf4fcfec8e420b24f553f05a781387e67f034769549a67e983320674a` at
+`04:19:32.537Z`. Per user instruction, the #13 collector and its candidate
+adapter were then stopped while idle between polls. No other task's collector
+was stopped. The planned 75-date collection is incomplete; the last ledger
+records six finalized UTC dates and 187 missed-as-of keys. No clean
+`SESSION_END` was written because the processes were stopped between polling
+iterations; the append-only ledger and objects remain intact. Do not resume
+collection without a later owner direction.
+
+The post-stop hash-only audit
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_audit_asof_20261104T0423Z.json`
+passes on 350 ledger entries, the same 110 verified objects / 346,619,258
+bytes, and tail `4abbf63cf4fcfec8e420b24f553f05a781387e67f034769549a67e983320674a`;
+its SHA-256 is
+`6c7f8bc0259d2372b22dccb643d0945c4e833921b916808315d36b7b7a4bb7a3`. The
+04:10Z full-parser audit remains bound to this same 110-object set and verified
+all 110 parses. The post-stop alignment
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_alignment_asof_20261104T0423Z.jsonl`
+reverifies all 110 raw hashes across 2,664 rows, with no cross-date or
+LST-midnight rows; its SHA-256 is
+`039d1cd126eae07df2259269671e56e0b9a66e4f3f2616922a657fb80f3f6f2f`.
+
+Collection is stopped, not complete, and the evidence remains source-only.
+Frozen C1+B readiness remains 0/2,544; this work produced no weather score,
+Kalshi quote/outcome score, or market-edge claim. Subsequent model research
+should use already-held project data and add no source collection.

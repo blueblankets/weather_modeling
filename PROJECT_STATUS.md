@@ -160,12 +160,22 @@ not merged into `main` as of this status date.
   This does not change #45's weather result and says nothing about its market
   value. See `reports/research/r1_online_width_market_rps_v1/REPORT.md`.
 
+- R1 task #78, `r1_online_width_c1_fallback_market_rps_v1`: the exact
+  31,412-key policy scored with C1 fallback on the prespecified 1,433 missing
+  KLAX keys. Candidate RPS was `0.087711` versus `0.088533` for B with the same
+  fallback, a statistically negative delta of `-0.000823` (95% CI
+  `[-0.001147, -0.000501]`) that missed the frozen `-0.001` practical gate.
+  Candidate remained `+0.031171` RPS worse than the midpoint (95% CI
+  `[+0.026968, +0.035663]`), with zero of eight station gains versus market
+  and an adverse open-tail delta of `+0.024329`. Reject this market policy; do
+  not retune the exposed candidate. No execution edge was shown. See
+  `reports/research/r1_online_width_c1_fallback_market_rps_v1/REPORT.md`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
-| R1 task #78 online-width market screen | `codex/r1-r7-composite-market-rps-v1` | Active; fixed #45 saved output with the exact C1 fallback policy is predeclared and key-only preflight passed; market outcomes have not been scored |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
 | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1`, preregistered before #68 scored | Active under R5; existing Stage1 data only, with historical receipt and settlement timing uncertified |
 

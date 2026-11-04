@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | R1 task #78: saved #45 width market-RPS screen with frozen C1 fallback | `codex/r1-r7-composite-market-rps-v1` | Publish the frozen protocol before one full-panel score; use C1 on exactly 1,433 predeclared KLAX keys, do not refit/tune/collect, and report informationally |
+| — | No active Researcher 1 model task | — | Task #77 stopped at its locked coverage gate; task #78 failed the frozen practical RPS and midpoint gates. Select only a materially distinct existing-data hypothesis, avoid active owners, and do not retune these exposed rows |
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
 
 ## Model experiment status and gate
@@ -63,16 +63,19 @@ was **NO ADVANCE** on 42,657 exposed family-B test decisions: CRPS changed by
 stations improved, and the `0.010°F` effect gate failed. Do not retune these
 dates or run a downstream market screen for this candidate. See the #73 report.
 
-R1 task #77 also stopped before market scoring: #45's saved forecast keys match
+R1 task #77 stopped before market scoring: #45's saved forecast keys match
 family B, but cover only 29,979 of the authoritative 31,412 market rows. Its
 frozen protocol prohibited fallback and panel shrinkage; 1,433 KLAX keys over
 34 station-dates are uncovered. No market prices, winner indices, or RPS
-outcomes were used. Do not repeat this strict screen or silently alter its
-coverage rule. Its separate task #78 preregisters one fixed-output C1 fallback
-policy over the same exact full panel; key-only preflight passed but market
-outcome scoring has not started pending publication of the frozen commit. See
-`reports/research/r1_online_width_market_rps_v1/REPORT.md` and
-`reports/research/r1_online_width_c1_fallback_market_rps_v1/PREDECLARATION.md`.
+outcomes were used. See `reports/research/r1_online_width_market_rps_v1/REPORT.md`.
+
+R1 task #78 then scored a separate frozen C1-fallback policy over all market
+keys. Candidate RPS was `0.087711` versus midpoint `0.056540` (delta
+`+0.031171`, 95% date-bootstrap CI `[+0.026968, +0.035663]`). It beat the
+matched B+C1 fallback by only `0.000823`, below the `0.001` practical
+threshold, and lost to midpoint at all eight stations, with adverse open-tail
+RPS. Reject this exact policy; do not retune the exposed rows. See
+`reports/research/r1_online_width_c1_fallback_market_rps_v1/REPORT.md`.
 
 ## Dependency-ordered queue
 

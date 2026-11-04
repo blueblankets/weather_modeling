@@ -98,7 +98,7 @@
   ],
   "scorer": {
     "path": "scripts/research/evaluate_r1_r7_prequential_market_weather_pool_v1.py",
-    "bytes": 37819,
-    "sha256": "780228d60f9964aa24dfa3e6d3ca45522575f2ff241a1b3cbae42e061ca5d780"
+    "bytes": 37401,
+    "sha256": "67ce8dd4c657c913522a6997ee1720bb5411debba65ecba06fb0b17c35ac78a7"
   }
 }

@@ -59,6 +59,11 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def normalized_working_bytes(path: Path) -> bytes:
+    """Normalize Windows CRLF so the worktree matches Git's text blob bytes."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 def git_bytes(repo: Path, spec: str) -> bytes:
     return subprocess.run(
         ["git", "show", spec], cwd=repo, check=True, capture_output=True
@@ -70,7 +75,8 @@ def committed_protocol(repo: Path) -> tuple[dict[str, Any], str]:
     scorer_path = repo / SCORER_REL
     registry_blob = git_bytes(repo, f"HEAD:{REGISTRY_REL.as_posix()}")
     scorer_blob = git_bytes(repo, f"HEAD:{SCORER_REL.as_posix()}")
-    if registry_blob != registry_path.read_bytes() or scorer_blob != scorer_path.read_bytes():
+    if (registry_blob != normalized_working_bytes(registry_path)
+            or scorer_blob != normalized_working_bytes(scorer_path)):
         raise ValueError("registry or scorer differs from its committed PREDECLARED version")
     registry = json.loads(registry_blob)
     if registry.get("experiment_id") != EXPERIMENT_ID or registry.get("status") != "PREDECLARED":
@@ -650,7 +656,7 @@ def main() -> int:
         "experiment_id": EXPERIMENT_ID,
         "status": "SCORED_DEVELOPMENT_ONLY",
         "preregistration_commit": result["preregistration_commit"],
-        "scorer_sha256": sha256_file(Path(__file__).resolve()),
+        "scorer_sha256": sha256_bytes(normalized_working_bytes(Path(__file__).resolve())),
         "metrics": {"path": metrics_path.name, "bytes": metrics_path.stat().st_size,
                     "sha256": sha256_file(metrics_path)},
         "report": {"path": report_path.name, "bytes": report_path.stat().st_size,

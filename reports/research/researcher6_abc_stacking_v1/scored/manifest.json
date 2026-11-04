@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "metrics.json": {
+      "bytes": 11615,
+      "sha256": "b950eb5df15ca840e210e6b75fb9e964900b02f142e1a338f79da3677f2da17e"
+    },
+    "predictions.csv.gz": {
+      "bytes": 969291,
+      "sha256": "394311f2e24c291c5739c39f6e20bd8c837d8a2eec9eacf444e88de9d66df835"
+    }
+  },
+  "experiment_id": "researcher6_abc_stacking_v1",
+  "market_prices_used": false,
+  "source_prediction_hashes": {
+    "A": "745f43b16e55d954011204f43b623b328c44bd210386c30fd6abc193e921b96b",
+    "B": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "C": "98920135d8ee7d17b6a96e1b119756964bb44435531ad14508c6af32136b7e24"
+  }
+}

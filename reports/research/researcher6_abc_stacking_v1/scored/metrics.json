@@ -1,0 +1,434 @@
+{
+  "ABC_equal_station_date_crps_degf": 0.9134222283988476,
+  "ABC_minus_B_crps_degf": -0.00029801522554306903,
+  "baseline_equal_station_date_crps_degf": 0.9137202436243906,
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 20261103,
+  "evidence": "RETROSPECTIVE_EXPOSED_OOF",
+  "experiment_id": "researcher6_abc_stacking_v1",
+  "fold_weights": {
+    "KATL/1": {
+      "earliest_test_date": "2026-02-12",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-02-05",
+      "latest_test_date": "2026-03-15",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KATL/2": {
+      "earliest_test_date": "2026-03-16",
+      "eligible_prior_dates": 24,
+      "eligible_prior_rows": 1261,
+      "latest_allowed_prior_date": "2026-03-09",
+      "latest_test_date": "2026-05-06",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KATL/3": {
+      "earliest_test_date": "2026-05-07",
+      "eligible_prior_dates": 54,
+      "eligible_prior_rows": 2928,
+      "latest_allowed_prior_date": "2026-04-30",
+      "latest_test_date": "2026-06-05",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KAUS/1": {
+      "earliest_test_date": "2026-03-09",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-03-02",
+      "latest_test_date": "2026-05-02",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KAUS/2": {
+      "earliest_test_date": "2026-05-03",
+      "eligible_prior_dates": 24,
+      "eligible_prior_rows": 1256,
+      "latest_allowed_prior_date": "2026-04-26",
+      "latest_test_date": "2026-06-04",
+      "weights_A_B_C": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "KBOS/1": {
+      "earliest_test_date": "2026-02-18",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-02-11",
+      "latest_test_date": "2026-03-24",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KBOS/2": {
+      "earliest_test_date": "2026-03-25",
+      "eligible_prior_dates": 24,
+      "eligible_prior_rows": 1057,
+      "latest_allowed_prior_date": "2026-03-18",
+      "latest_test_date": "2026-04-23",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KBOS/3": {
+      "earliest_test_date": "2026-04-24",
+      "eligible_prior_dates": 54,
+      "eligible_prior_rows": 2536,
+      "latest_allowed_prior_date": "2026-04-17",
+      "latest_test_date": "2026-05-23",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KBOS/4": {
+      "earliest_test_date": "2026-05-24",
+      "eligible_prior_dates": 84,
+      "eligible_prior_rows": 4125,
+      "latest_allowed_prior_date": "2026-05-17",
+      "latest_test_date": "2026-06-22",
+      "weights_A_B_C": [
+        0.25,
+        0.75,
+        0.0
+      ]
+    },
+    "KDEN/1": {
+      "earliest_test_date": "2026-02-13",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-02-06",
+      "latest_test_date": "2026-03-18",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KDEN/2": {
+      "earliest_test_date": "2026-03-19",
+      "eligible_prior_dates": 24,
+      "eligible_prior_rows": 1348,
+      "latest_allowed_prior_date": "2026-03-12",
+      "latest_test_date": "2026-04-18",
+      "weights_A_B_C": [
+        0.5,
+        0.5,
+        0.0
+      ]
+    },
+    "KDEN/3": {
+      "earliest_test_date": "2026-04-19",
+      "eligible_prior_dates": 54,
+      "eligible_prior_rows": 3039,
+      "latest_allowed_prior_date": "2026-04-12",
+      "latest_test_date": "2026-05-18",
+      "weights_A_B_C": [
+        0.25,
+        0.5,
+        0.25
+      ]
+    },
+    "KDEN/4": {
+      "earliest_test_date": "2026-05-19",
+      "eligible_prior_dates": 84,
+      "eligible_prior_rows": 4566,
+      "latest_allowed_prior_date": "2026-05-12",
+      "latest_test_date": "2026-06-17",
+      "weights_A_B_C": [
+        0.5,
+        0.25,
+        0.25
+      ]
+    },
+    "KLAX/1": {
+      "earliest_test_date": "2026-02-03",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-01-27",
+      "latest_test_date": "2026-03-01",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KLAX/2": {
+      "earliest_test_date": "2026-03-02",
+      "eligible_prior_dates": 13,
+      "eligible_prior_rows": 653,
+      "latest_allowed_prior_date": "2026-02-23",
+      "latest_test_date": "2026-03-31",
+      "weights_A_B_C": [
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    "KLAX/3": {
+      "earliest_test_date": "2026-04-01",
+      "eligible_prior_dates": 39,
+      "eligible_prior_rows": 2135,
+      "latest_allowed_prior_date": "2026-03-25",
+      "latest_test_date": "2026-04-30",
+      "weights_A_B_C": [
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    "KLAX/4": {
+      "earliest_test_date": "2026-05-01",
+      "eligible_prior_dates": 66,
+      "eligible_prior_rows": 3618,
+      "latest_allowed_prior_date": "2026-04-24",
+      "latest_test_date": "2026-05-30",
+      "weights_A_B_C": [
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    "KLAX/5": {
+      "earliest_test_date": "2026-05-31",
+      "eligible_prior_dates": 91,
+      "eligible_prior_rows": 4984,
+      "latest_allowed_prior_date": "2026-05-24",
+      "latest_test_date": "2026-06-29",
+      "weights_A_B_C": [
+        0.0,
+        0.5,
+        0.5
+      ]
+    },
+    "KMSY/1": {
+      "earliest_test_date": "2026-02-17",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-02-10",
+      "latest_test_date": "2026-03-20",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KMSY/2": {
+      "earliest_test_date": "2026-03-21",
+      "eligible_prior_dates": 24,
+      "eligible_prior_rows": 1229,
+      "latest_allowed_prior_date": "2026-03-14",
+      "latest_test_date": "2026-05-04",
+      "weights_A_B_C": [
+        0.5,
+        0.25,
+        0.25
+      ]
+    },
+    "KMSY/3": {
+      "earliest_test_date": "2026-05-05",
+      "eligible_prior_dates": 54,
+      "eligible_prior_rows": 2650,
+      "latest_allowed_prior_date": "2026-04-28",
+      "latest_test_date": "2026-06-03",
+      "weights_A_B_C": [
+        0.0,
+        0.75,
+        0.25
+      ]
+    },
+    "KPHX/1": {
+      "earliest_test_date": "2026-03-07",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-02-28",
+      "latest_test_date": "2026-04-10",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KPHX/2": {
+      "earliest_test_date": "2026-04-12",
+      "eligible_prior_dates": 25,
+      "eligible_prior_rows": 1223,
+      "latest_allowed_prior_date": "2026-04-05",
+      "latest_test_date": "2026-05-15",
+      "weights_A_B_C": [
+        0.5,
+        0.25,
+        0.25
+      ]
+    },
+    "KPHX/3": {
+      "earliest_test_date": "2026-05-16",
+      "eligible_prior_dates": 55,
+      "eligible_prior_rows": 2634,
+      "latest_allowed_prior_date": "2026-05-09",
+      "latest_test_date": "2026-06-15",
+      "weights_A_B_C": [
+        0.25,
+        0.5,
+        0.25
+      ]
+    },
+    "KSEA/1": {
+      "earliest_test_date": "2026-02-14",
+      "eligible_prior_dates": 0,
+      "eligible_prior_rows": 0,
+      "latest_allowed_prior_date": "2026-02-07",
+      "latest_test_date": "2026-03-18",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KSEA/2": {
+      "earliest_test_date": "2026-03-19",
+      "eligible_prior_dates": 24,
+      "eligible_prior_rows": 1277,
+      "latest_allowed_prior_date": "2026-03-12",
+      "latest_test_date": "2026-04-18",
+      "weights_A_B_C": [
+        0.25,
+        0.75,
+        0.0
+      ]
+    },
+    "KSEA/3": {
+      "earliest_test_date": "2026-04-19",
+      "eligible_prior_dates": 54,
+      "eligible_prior_rows": 2782,
+      "latest_allowed_prior_date": "2026-04-12",
+      "latest_test_date": "2026-05-18",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "KSEA/4": {
+      "earliest_test_date": "2026-05-19",
+      "eligible_prior_dates": 84,
+      "eligible_prior_rows": 4363,
+      "latest_allowed_prior_date": "2026-05-12",
+      "latest_test_date": "2026-06-17",
+      "weights_A_B_C": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "n_decisions": 42657,
+  "n_station_folds": 28,
+  "no_exact_settlement_claim": true,
+  "no_market_data_used": true,
+  "no_new_data_downloads": true,
+  "source_prediction_hashes": {
+    "A": "745f43b16e55d954011204f43b623b328c44bd210386c30fd6abc193e921b96b",
+    "B": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "C": "98920135d8ee7d17b6a96e1b119756964bb44435531ad14508c6af32136b7e24"
+  },
+  "station_date_bootstrap_95pct_ci_degf": [
+    -0.002787071251724921,
+    0.002334308909727713
+  ],
+  "stations": {
+    "KATL": {
+      "baseline_crps_degf": 1.0531313703737277,
+      "blend_crps_degf": 1.0531313703737277,
+      "blend_minus_baseline_degf": 0.0,
+      "dates": 90,
+      "decisions": 4966
+    },
+    "KAUS": {
+      "baseline_crps_degf": 0.9720467727882938,
+      "blend_crps_degf": 0.9711916490490825,
+      "blend_minus_baseline_degf": -0.0008551237392111795,
+      "dates": 60,
+      "decisions": 3067
+    },
+    "KBOS": {
+      "baseline_crps_degf": 1.094498278460666,
+      "blend_crps_degf": 1.0925076878814803,
+      "blend_minus_baseline_degf": -0.0019905905791857774,
+      "dates": 120,
+      "decisions": 6077
+    },
+    "KDEN": {
+      "baseline_crps_degf": 0.9385512722275475,
+      "blend_crps_degf": 0.945991923809809,
+      "blend_minus_baseline_degf": 0.00744065158226145,
+      "dates": 120,
+      "decisions": 6485
+    },
+    "KLAX": {
+      "baseline_crps_degf": 0.9000174705767854,
+      "blend_crps_degf": 0.8847795072780674,
+      "blend_minus_baseline_degf": -0.015237963298717875,
+      "dates": 124,
+      "decisions": 6835
+    },
+    "KMSY": {
+      "baseline_crps_degf": 0.8170229156177633,
+      "blend_crps_degf": 0.8207772652861209,
+      "blend_minus_baseline_degf": 0.003754349668357678,
+      "dates": 90,
+      "decisions": 4577
+    },
+    "KPHX": {
+      "baseline_crps_degf": 0.6559643278130093,
+      "blend_crps_degf": 0.6591064736386495,
+      "blend_minus_baseline_degf": 0.003142145825640103,
+      "dates": 90,
+      "decisions": 4325
+    },
+    "KSEA": {
+      "baseline_crps_degf": 0.8785295411373326,
+      "blend_crps_degf": 0.8798919498738423,
+      "blend_minus_baseline_degf": 0.0013624087365096571,
+      "dates": 120,
+      "decisions": 6325
+    }
+  },
+  "time_bands": {
+    "05:00-08:59": {
+      "A_B_C_minus_B_crps_degf": -0.0024510808612749043,
+      "decisions": 11922
+    },
+    "09:00-13:59": {
+      "A_B_C_minus_B_crps_degf": 0.002324544489620304,
+      "decisions": 15020
+    },
+    "14:00-19:00": {
+      "A_B_C_minus_B_crps_degf": -0.0024199477694177886,
+      "decisions": 15715
+    }
+  },
+  "verdict": "NO_ADVANCE"
+}

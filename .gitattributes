@@ -35,6 +35,14 @@ reports/research/researcher6_prequential_residual_v1/scored/manifest.json text e
 reports/research/researcher6_prequential_residual_v1/scored/SAVED_OUTPUT_AUDIT.json text eol=crlf
 reports/research/researcher6_prequential_residual_v1/SHADOW_READINESS.json text eol=crlf
 
+# Preserve the exact SHA-pinned #55 asymmetric-logistic score, calibration,
+# audit, and disabled-prospective-state bytes across fresh Windows checkout.
+reports/research/researcher6_asymmetric_logistic_v1/scored/coefficients.json text eol=crlf
+reports/research/researcher6_asymmetric_logistic_v1/scored/metrics.json text eol=crlf
+reports/research/researcher6_asymmetric_logistic_v1/scored/manifest.json text eol=crlf
+reports/research/researcher6_asymmetric_logistic_v1/scored/SAVED_OUTPUT_AUDIT.json text eol=crlf
+reports/research/researcher6_asymmetric_logistic_v1/EXPERIMENTAL_SHADOW_STATE.json text eol=crlf
+
 # This recovered cloud program is byte-locked to its historical CRLF hash.
 scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py text eol=crlf whitespace=-blank-at-eol,-blank-at-eof
 

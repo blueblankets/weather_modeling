@@ -1,0 +1,125 @@
+{
+  "calibration_coefficients_SHA256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "candidate_enabled_for_real_events": false,
+  "eligibility_start": "2026-11-05 only after exact source/model hash freeze and genuine #21 accepted event",
+  "experiment_id": "researcher6_asymmetric_logistic_v1",
+  "fresh_complete_eight_station_dates": 0,
+  "frozen_experiment_registry_SHA256": "ccf32dda1c529112d5f9933267d8ea126445f38f78ae8fe9104600bdcb0162c6",
+  "original_B_model_SHA256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "original_B_schema_SHA256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "producer_accepted_event_count": 0,
+  "required_complete_eight_station_dates": 75,
+  "schema_version": 1,
+  "source_settlement_fully_verified": false,
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "stations": {
+    "KATL": {
+      "band_skews": {
+        "late": -0.3,
+        "midday": -0.3,
+        "morning": 0.0
+      },
+      "calibration_end": "2026-05-04",
+      "original_B_scale_f": 0.75,
+      "reference_original_fold_id": 3,
+      "reference_test_end": "2026-06-05",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    },
+    "KAUS": {
+      "band_skews": {
+        "late": -0.3,
+        "midday": -0.45,
+        "morning": -0.15
+      },
+      "calibration_end": "2026-04-30",
+      "original_B_scale_f": 1.0,
+      "reference_original_fold_id": 2,
+      "reference_test_end": "2026-06-04",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    },
+    "KBOS": {
+      "band_skews": {
+        "late": -0.45,
+        "midday": -0.45,
+        "morning": -0.15
+      },
+      "calibration_end": "2026-05-21",
+      "original_B_scale_f": 1.0,
+      "reference_original_fold_id": 4,
+      "reference_test_end": "2026-06-22",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    },
+    "KDEN": {
+      "band_skews": {
+        "late": 0.3,
+        "midday": 0.0,
+        "morning": 0.3
+      },
+      "calibration_end": "2026-05-16",
+      "original_B_scale_f": 0.75,
+      "reference_original_fold_id": 4,
+      "reference_test_end": "2026-06-17",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    },
+    "KLAX": {
+      "band_skews": {
+        "late": 0.0,
+        "midday": -0.45,
+        "morning": -0.45
+      },
+      "calibration_end": "2026-05-28",
+      "original_B_scale_f": 0.75,
+      "reference_original_fold_id": 5,
+      "reference_test_end": "2026-06-29",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    },
+    "KMSY": {
+      "band_skews": {
+        "late": 0.15,
+        "midday": 0.45,
+        "morning": 0.45
+      },
+      "calibration_end": "2026-05-02",
+      "original_B_scale_f": 0.75,
+      "reference_original_fold_id": 3,
+      "reference_test_end": "2026-06-03",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    },
+    "KPHX": {
+      "band_skews": {
+        "late": 0.15,
+        "midday": -0.45,
+        "morning": -0.15
+      },
+      "calibration_end": "2026-05-12",
+      "original_B_scale_f": 0.75,
+      "reference_original_fold_id": 3,
+      "reference_test_end": "2026-06-15",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    },
+    "KSEA": {
+      "band_skews": {
+        "late": 0.0,
+        "midday": -0.15,
+        "morning": 0.3
+      },
+      "calibration_end": "2026-05-16",
+      "original_B_scale_f": 1.0,
+      "reference_original_fold_id": 4,
+      "reference_test_end": "2026-06-17",
+      "training_mechanism": "frozen original 30-day calibration, no after-test refit"
+    }
+  },
+  "status": "DISABLED_RESEARCH_ONLY_NO_CERTIFIED_INPUT_OR_CONFIRMATION",
+  "training_fold_selection_rule": "Last original test fold per station, date determined without consulting test labels; calibration coefficients only",
+  "training_refit_performed": false
+}

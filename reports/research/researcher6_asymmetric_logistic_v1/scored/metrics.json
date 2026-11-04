@@ -1,0 +1,1900 @@
+{
+  "band_diagnostics": {
+    "late": {
+      "count": 15715,
+      "coverage_B_90pct": 0.9704104358892778,
+      "coverage_candidate_90pct": 0.9609290486796055,
+      "dates": 777,
+      "delta_crps_f": -0.0026752944759692644
+    },
+    "midday": {
+      "count": 15020,
+      "coverage_B_90pct": 0.8752996005326231,
+      "coverage_candidate_90pct": 0.8579227696404793,
+      "dates": 789,
+      "delta_crps_f": -0.041612237732424104
+    },
+    "morning": {
+      "count": 11922,
+      "coverage_B_90pct": 0.8016272437510484,
+      "coverage_candidate_90pct": 0.789800369065593,
+      "dates": 788,
+      "delta_crps_f": -0.026539236430889106
+    }
+  },
+  "blend_by_fold": [
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.49848560741767384,
+            "-0.3": 0.5113038786341059,
+            "-0.45": 0.5303499892086798,
+            "0.0": 0.49043370228403066,
+            "0.15": 0.4865153218747359,
+            "0.3": 0.4866997825105556,
+            "0.45": 0.4915481650736904
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 630,
+          "skew": 0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.165374882268246,
+            "-0.3": 1.1295399474171508,
+            "-0.45": 1.103266292650791,
+            "0.0": 1.21114261843982,
+            "0.15": 1.2676130373993406,
+            "0.3": 1.3357967278038705,
+            "0.45": 1.4167891736074194
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 578,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.1918528581241323,
+            "-0.3": 1.1612677461640772,
+            "-0.45": 1.1402027451296635,
+            "0.0": 1.2321248552174755,
+            "0.15": 1.28262136767022,
+            "0.3": 1.3440266860179328,
+            "0.45": 1.4169518903001201
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 477,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-02-09",
+      "calibration_start": "2026-01-11",
+      "fold_id": 1,
+      "station": "KATL",
+      "test_end": "2026-03-15",
+      "test_start": "2026-02-12"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.5962927887971272,
+            "-0.3": 0.5971585691661169,
+            "-0.45": 0.6055182893878482,
+            "0.0": 0.6011165106496746,
+            "0.15": 0.6109321955314603,
+            "0.3": 0.6256956996017646,
+            "0.45": 0.645852967032041
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 579,
+          "skew": -0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.1915492165442303,
+            "-0.3": 1.1447074532145411,
+            "-0.45": 1.1075493485719887,
+            "0.0": 1.24876664942208,
+            "0.15": 1.317462404304241,
+            "0.3": 1.399062073135795,
+            "0.45": 1.495142684364815
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 567,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.3020147772555215,
+            "-0.3": 1.2633628175554927,
+            "-0.45": 1.2353674285948804,
+            "0.0": 1.351839720327503,
+            "0.15": 1.4136431875830404,
+            "0.3": 1.4885453267924222,
+            "0.45": 1.577967751618764
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 450,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-03-13",
+      "calibration_start": "2026-02-10",
+      "fold_id": 2,
+      "station": "KATL",
+      "test_end": "2026-05-06",
+      "test_start": "2026-03-16"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.6332314328884094,
+            "-0.3": 0.6293549392785764,
+            "-0.45": 0.6315576650010403,
+            "0.0": 0.6423645483766357,
+            "0.15": 0.6565875358118305,
+            "0.3": 0.676345149386682,
+            "0.45": 0.7026065008497534
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 607,
+          "skew": -0.3
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.1136362671286333,
+            "-0.3": 1.1065498330460068,
+            "-0.45": 1.1075836396277583,
+            "0.0": 1.1282561312557295,
+            "0.15": 1.1503313280312615,
+            "0.3": 1.180130329559552,
+            "0.45": 1.2181631441160994
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 599,
+          "skew": -0.3
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.4396557979194442,
+            "-0.3": 1.4498712356264076,
+            "-0.45": 1.4681979652235981,
+            "0.0": 1.4371259415094144,
+            "0.15": 1.4420398358537734,
+            "0.3": 1.4543585181809655,
+            "0.45": 1.4742852263228265
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 464,
+          "skew": 0.0
+        }
+      },
+      "baseline_original_alpha": 10.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-05-04",
+      "calibration_start": "2026-03-14",
+      "fold_id": 3,
+      "station": "KATL",
+      "test_end": "2026-06-05",
+      "test_start": "2026-05-07"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.6301276151189318,
+            "-0.3": 0.6368156263573654,
+            "-0.45": 0.6483830421831025,
+            "0.0": 0.6276457780738357,
+            "0.15": 0.6294096069494257,
+            "0.3": 0.6360741244002729,
+            "0.45": 0.6491505724205316
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 552,
+          "skew": 0.0
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.4547011417158788,
+            "-0.3": 1.406270032067483,
+            "-0.45": 1.368577436935388,
+            "0.0": 1.5164528791343874,
+            "0.15": 1.5948006840914313,
+            "0.3": 1.6938340537672303,
+            "0.45": 1.8183433166060041
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 587,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.4608098022767497,
+            "-0.3": 1.4345441937608907,
+            "-0.45": 1.4165660322939302,
+            "0.0": 1.4962984038162432,
+            "0.15": 1.542489702748341,
+            "0.3": 1.6014765086412952,
+            "0.45": 1.6762259222161175
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 458,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 1000.0,
+      "baseline_original_scale_f": 1.25,
+      "calibration_end": "2026-03-05",
+      "calibration_start": "2026-01-26",
+      "fold_id": 1,
+      "station": "KAUS",
+      "test_end": "2026-05-02",
+      "test_start": "2026-03-09"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.5559100838369277,
+            "-0.3": 0.5543030752481977,
+            "-0.45": 0.5582427119725584,
+            "0.0": 0.5623312408555365,
+            "0.15": 0.5736737894569933,
+            "0.3": 0.5907775308425826,
+            "0.45": 0.6153977557090047
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 579,
+          "skew": -0.3
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.160328048888781,
+            "-0.3": 1.1318154151341235,
+            "-0.45": 1.113573780531259,
+            "0.0": 1.2001937036847166,
+            "0.15": 1.2530013703451828,
+            "0.3": 1.3208425622290643,
+            "0.45": 1.4060622696934093
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 515,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0986875175843391,
+            "-0.3": 1.1046228972667167,
+            "-0.45": 1.1203275960094752,
+            "0.0": 1.1024530944499316,
+            "0.15": 1.1162568689557324,
+            "0.3": 1.1409578370860263,
+            "0.45": 1.178027031119817
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 440,
+          "skew": -0.15
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-04-30",
+      "calibration_start": "2026-03-06",
+      "fold_id": 2,
+      "station": "KAUS",
+      "test_end": "2026-06-04",
+      "test_start": "2026-05-03"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.07065648734458815,
+            "-0.3": 0.07503645221355501,
+            "-0.45": 0.07995600602956345,
+            "0.0": 0.0667743906669049,
+            "0.15": 0.06338865188997707,
+            "0.3": 0.060557554920562216,
+            "0.45": 0.058469929676773676
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 588,
+          "skew": 0.45
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.1813741061302691,
+            "-0.3": 0.18088585220619144,
+            "-0.45": 0.1832089422086721,
+            "0.0": 0.184454527475711,
+            "0.15": 0.19000576125542343,
+            "0.3": 0.1979402782435539,
+            "0.45": 0.20805328884935978
+          },
+          "calibration_date_count": 25,
+          "calibration_decision_count": 475,
+          "skew": -0.15
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.24259253069402262,
+            "-0.3": 0.24375826754833635,
+            "-0.45": 0.2481870589944442,
+            "0.0": 0.24454712507971052,
+            "0.15": 0.24936033791774495,
+            "0.3": 0.2565906468408018,
+            "0.45": 0.26550067602486377
+          },
+          "calibration_date_count": 25,
+          "calibration_decision_count": 368,
+          "skew": -0.15
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 1.5,
+      "calibration_end": "2026-02-15",
+      "calibration_start": "2026-01-16",
+      "fold_id": 1,
+      "station": "KBOS",
+      "test_end": "2026-03-24",
+      "test_start": "2026-02-18"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.4491989033545927,
+            "-0.3": 0.4487427297542381,
+            "-0.45": 0.45229251865148634,
+            "0.0": 0.4529460247807351,
+            "0.15": 0.4597896865890882,
+            "0.3": 0.46993688555169666,
+            "0.45": 0.4841498337119667
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 506,
+          "skew": -0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.929619864873944,
+            "-0.3": 0.899961116688253,
+            "-0.45": 0.8784621422353132,
+            "0.0": 0.9672275156117169,
+            "0.15": 1.0129342751800148,
+            "0.3": 1.067011105458243,
+            "0.45": 1.129598862052304
+          },
+          "calibration_date_count": 25,
+          "calibration_decision_count": 495,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.236407368781831,
+            "-0.3": 1.2060149297842522,
+            "-0.45": 1.1863022134647945,
+            "0.0": 1.2772994074925426,
+            "0.15": 1.328544381612555,
+            "0.3": 1.3899917330441232,
+            "0.45": 1.461267870538128
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 387,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 1.25,
+      "calibration_end": "2026-03-22",
+      "calibration_start": "2026-02-16",
+      "fold_id": 2,
+      "station": "KBOS",
+      "test_end": "2026-04-23",
+      "test_start": "2026-03-25"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.8650042365178565,
+            "-0.3": 0.8470224161599612,
+            "-0.45": 0.8350071248737598,
+            "0.0": 0.8879067599554088,
+            "0.15": 0.9153891483192443,
+            "0.3": 0.9476038072109979,
+            "0.45": 0.9852338972274064
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 587,
+          "skew": -0.45
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.3600280778417806,
+            "-0.3": 1.3488835279258833,
+            "-0.45": 1.3466415861325187,
+            "0.0": 1.3799499025039919,
+            "0.15": 1.4089941169140843,
+            "0.3": 1.4479698173989723,
+            "0.45": 1.498204158437433
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 540,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.730028568479461,
+            "-0.3": 1.7283286932483144,
+            "-0.45": 1.736157617496676,
+            "0.0": 1.7410423177604077,
+            "0.15": 1.7615075263899027,
+            "0.3": 1.791878743315176,
+            "0.45": 1.8328039564835243
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 358,
+          "skew": -0.3
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-04-21",
+      "calibration_start": "2026-03-23",
+      "fold_id": 3,
+      "station": "KBOS",
+      "test_end": "2026-05-23",
+      "test_start": "2026-04-24"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.8707201991050304,
+            "-0.3": 0.8569432344194613,
+            "-0.45": 0.8482537956378151,
+            "0.0": 0.8888273379988348,
+            "0.15": 0.9112163212924996,
+            "0.3": 0.9383820935267809,
+            "0.45": 0.9714991605102719
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 581,
+          "skew": -0.45
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.1811078898893728,
+            "-0.3": 1.1666700364850968,
+            "-0.45": 1.1623829147536335,
+            "0.0": 1.2049209412944752,
+            "0.15": 1.237890463201898,
+            "0.3": 1.2802556720864857,
+            "0.45": 1.3327117562386919
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 580,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.4253577272037035,
+            "-0.3": 1.4337950361039855,
+            "-0.45": 1.4544380149349876,
+            "0.0": 1.4287856059509376,
+            "0.15": 1.443850330111208,
+            "0.3": 1.470559038265822,
+            "0.45": 1.509272663265747
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 433,
+          "skew": -0.15
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-05-21",
+      "calibration_start": "2026-04-22",
+      "fold_id": 4,
+      "station": "KBOS",
+      "test_end": "2026-06-22",
+      "test_start": "2026-05-24"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.35993386036906005,
+            "-0.3": 0.3732618295237999,
+            "-0.45": 0.3921026075765028,
+            "0.0": 0.3508749705785498,
+            "0.15": 0.3453371056550604,
+            "0.3": 0.3430782867034194,
+            "0.45": 0.3443282785680823
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 629,
+          "skew": 0.3
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.6114587255453359,
+            "-0.3": 0.6246367187657769,
+            "-0.45": 0.6458965306753238,
+            "0.0": 0.6052393402855869,
+            "0.15": 0.6052565334190564,
+            "0.3": 0.6111622768126508,
+            "0.45": 0.6230075642257272
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 574,
+          "skew": 0.0
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.7783449984232883,
+            "-0.3": 0.7685441553532544,
+            "-0.45": 0.7654800833421345,
+            "0.0": 0.794984581274837,
+            "0.15": 0.8188951284577023,
+            "0.3": 0.850736926322883,
+            "0.45": 0.891307595723774
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 464,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 10.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-02-10",
+      "calibration_start": "2026-01-12",
+      "fold_id": 1,
+      "station": "KDEN",
+      "test_end": "2026-03-18",
+      "test_start": "2026-02-13"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.5954364397587363,
+            "-0.3": 0.6086332001054553,
+            "-0.45": 0.6299811820604642,
+            "0.0": 0.5884174623212258,
+            "0.15": 0.586574052146076,
+            "0.3": 0.5895240183566527,
+            "0.45": 0.5973845061277139
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 630,
+          "skew": 0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0969421594422386,
+            "-0.3": 1.0888474872804499,
+            "-0.45": 1.0894828448425622,
+            "0.0": 1.114022045314646,
+            "0.15": 1.1407472985439155,
+            "0.3": 1.1781699786356827,
+            "0.45": 1.2276914193444148
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 580,
+          "skew": -0.3
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.4367808590544515,
+            "-0.3": 1.417815054900508,
+            "-0.45": 1.4069698247219828,
+            "0.0": 1.4642594798948534,
+            "0.15": 1.5009415453484416,
+            "0.3": 1.5477724081977955,
+            "0.45": 1.6059054821664618
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 480,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-03-16",
+      "calibration_start": "2026-02-11",
+      "fold_id": 2,
+      "station": "KDEN",
+      "test_end": "2026-04-18",
+      "test_start": "2026-03-19"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.6580233242724717,
+            "-0.3": 0.6754870148666233,
+            "-0.45": 0.7018876061485569,
+            "0.0": 0.647338161079331,
+            "0.15": 0.6422299149865335,
+            "0.3": 0.6421987710975867,
+            "0.45": 0.6473795365024912
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 626,
+          "skew": 0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.3146881594945283,
+            "-0.3": 1.329255058862521,
+            "-0.45": 1.3533495820720243,
+            "0.0": 1.3097338761495236,
+            "0.15": 1.315008233928229,
+            "0.3": 1.3316685004429962,
+            "0.45": 1.3614033783949642
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 585,
+          "skew": 0.0
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.7840081585156002,
+            "-0.3": 1.8209272726583907,
+            "-0.45": 1.8647164341888398,
+            "0.0": 1.7549498210804382,
+            "0.15": 1.7349767042486812,
+            "0.3": 1.7255488183549375,
+            "0.45": 1.7284130141735825
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 480,
+          "skew": 0.3
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-04-16",
+      "calibration_start": "2026-03-17",
+      "fold_id": 3,
+      "station": "KDEN",
+      "test_end": "2026-05-18",
+      "test_start": "2026-04-19"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.465378278544137,
+            "-0.3": 0.48485274639469667,
+            "-0.45": 0.512852165406368,
+            "0.0": 0.45236402095311495,
+            "0.15": 0.44467764957099803,
+            "0.3": 0.4420249048018717,
+            "0.45": 0.4449591049328113
+          },
+          "calibration_date_count": 26,
+          "calibration_decision_count": 518,
+          "skew": 0.3
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.6135401692258209,
+            "-0.3": 0.6246326765950666,
+            "-0.45": 0.6418450766345074,
+            "0.0": 0.6082269733333192,
+            "0.15": 0.6088252616862273,
+            "0.3": 0.6159373605290563,
+            "0.45": 0.6307097907606208
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 520,
+          "skew": 0.0
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.9259884444024497,
+            "-0.3": 0.9533292773858627,
+            "-0.45": 0.987929366273534,
+            "0.0": 0.9053992369886285,
+            "0.15": 0.8913572624453662,
+            "0.3": 0.883940052907976,
+            "0.45": 0.8835486069684185
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 480,
+          "skew": 0.3
+        }
+      },
+      "baseline_original_alpha": 1000.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-05-16",
+      "calibration_start": "2026-04-17",
+      "fold_id": 4,
+      "station": "KDEN",
+      "test_end": "2026-06-17",
+      "test_start": "2026-05-19"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": null,
+            "-0.3": null,
+            "-0.45": null,
+            "0.0": null,
+            "0.15": null,
+            "0.3": null,
+            "0.45": null
+          },
+          "calibration_date_count": 19,
+          "calibration_decision_count": 399,
+          "skew": 0.0
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": null,
+            "-0.3": null,
+            "-0.45": null,
+            "0.0": null,
+            "0.15": null,
+            "0.3": null,
+            "0.45": null
+          },
+          "calibration_date_count": 19,
+          "calibration_decision_count": 365,
+          "skew": 0.0
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": null,
+            "-0.3": null,
+            "-0.45": null,
+            "0.0": null,
+            "0.15": null,
+            "0.3": null,
+            "0.45": null
+          },
+          "calibration_date_count": 18,
+          "calibration_decision_count": 288,
+          "skew": 0.0
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-01-28",
+      "calibration_start": "2025-12-30",
+      "fold_id": 1,
+      "station": "KLAX",
+      "test_end": "2026-03-01",
+      "test_start": "2026-01-31"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": null,
+            "-0.3": null,
+            "-0.45": null,
+            "0.0": null,
+            "0.15": null,
+            "0.3": null,
+            "0.45": null
+          },
+          "calibration_date_count": 17,
+          "calibration_decision_count": 357,
+          "skew": 0.0
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": null,
+            "-0.3": null,
+            "-0.45": null,
+            "0.0": null,
+            "0.15": null,
+            "0.3": null,
+            "0.45": null
+          },
+          "calibration_date_count": 17,
+          "calibration_decision_count": 300,
+          "skew": 0.0
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": null,
+            "-0.3": null,
+            "-0.45": null,
+            "0.0": null,
+            "0.15": null,
+            "0.3": null,
+            "0.45": null
+          },
+          "calibration_date_count": 14,
+          "calibration_decision_count": 224,
+          "skew": 0.0
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-02-27",
+      "calibration_start": "2026-01-29",
+      "fold_id": 2,
+      "station": "KLAX",
+      "test_end": "2026-03-31",
+      "test_start": "2026-03-02"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.9219280064318143,
+            "-0.3": 0.9089198282148189,
+            "-0.45": 0.9018300399505035,
+            "0.0": 0.9396634991915395,
+            "0.15": 0.961634368410224,
+            "0.3": 0.9878605339563489,
+            "0.45": 1.019021140030783
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 588,
+          "skew": -0.45
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.877649536396569,
+            "-0.3": 0.88322358875946,
+            "-0.45": 0.8997868836683895,
+            "0.0": 0.8818014596646707,
+            "0.15": 0.8952107287984411,
+            "0.3": 0.9181255596703658,
+            "0.45": 0.9515423266337254
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 560,
+          "skew": -0.15
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.2073681466150465,
+            "-0.3": 1.196692416656364,
+            "-0.45": 1.1985533056712294,
+            "0.0": 1.2302720432441763,
+            "0.15": 1.2657184831152306,
+            "0.3": 1.3146291117155755,
+            "0.45": 1.378413369254162
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 448,
+          "skew": -0.3
+        }
+      },
+      "baseline_original_alpha": 1.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-03-29",
+      "calibration_start": "2026-02-28",
+      "fold_id": 3,
+      "station": "KLAX",
+      "test_end": "2026-04-30",
+      "test_start": "2026-04-01"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.676660027488444,
+            "-0.3": 0.6885255916412834,
+            "-0.45": 0.7095437479068643,
+            "0.0": 0.6708196141589172,
+            "0.15": 0.6693237830571996,
+            "0.3": 0.6714131263466612,
+            "0.45": 0.6772020535608683
+          },
+          "calibration_date_count": 26,
+          "calibration_decision_count": 546,
+          "skew": 0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.993893620934396,
+            "-0.3": 0.957942924304661,
+            "-0.45": 0.9307495928170497,
+            "0.0": 1.0386068833704585,
+            "0.15": 1.0927867284739627,
+            "0.3": 1.1576441667058721,
+            "0.45": 1.2347438087857632
+          },
+          "calibration_date_count": 26,
+          "calibration_decision_count": 482,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.5608007810282165,
+            "-0.3": 1.4865256772823983,
+            "-0.45": 1.4212237043308231,
+            "0.0": 1.6445229021226533,
+            "0.15": 1.7384291101072573,
+            "0.3": 1.843300040254195,
+            "0.45": 1.9597627250787435
+          },
+          "calibration_date_count": 23,
+          "calibration_decision_count": 368,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-04-28",
+      "calibration_start": "2026-03-30",
+      "fold_id": 4,
+      "station": "KLAX",
+      "test_end": "2026-05-30",
+      "test_start": "2026-05-01"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.46048813380028164,
+            "-0.3": 0.4693062325305617,
+            "-0.45": 0.48553530385925453,
+            "0.0": 0.4568245847566079,
+            "0.15": 0.45716598303573447,
+            "0.3": 0.46121348986554284,
+            "0.45": 0.4694613857965694
+          },
+          "calibration_date_count": 25,
+          "calibration_decision_count": 525,
+          "skew": 0.0
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.8649420693989809,
+            "-0.3": 0.830731514774189,
+            "-0.45": 0.8042889990551012,
+            "0.0": 0.9071746755631241,
+            "0.15": 0.9580699580794633,
+            "0.3": 1.018510095657183,
+            "0.45": 1.0893690513735104
+          },
+          "calibration_date_count": 25,
+          "calibration_decision_count": 487,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0868464476524926,
+            "-0.3": 1.037696291178403,
+            "-0.45": 0.9965178719387485,
+            "0.0": 1.1449638309284014,
+            "0.15": 1.2132542368801045,
+            "0.3": 1.2929245694583185,
+            "0.45": 1.3848900194936042
+          },
+          "calibration_date_count": 24,
+          "calibration_decision_count": 384,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-05-28",
+      "calibration_start": "2026-04-29",
+      "fold_id": 5,
+      "station": "KLAX",
+      "test_end": "2026-06-29",
+      "test_start": "2026-05-31"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.46737295958363967,
+            "-0.3": 0.4752268943901193,
+            "-0.45": 0.48934261210033747,
+            "0.0": 0.46421521295107077,
+            "0.15": 0.46490415730534623,
+            "0.3": 0.46925190877543677,
+            "0.45": 0.4777085969400469
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 605,
+          "skew": 0.0
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.7799607244351127,
+            "-0.3": 0.7720783677208326,
+            "-0.45": 0.7722411990465049,
+            "0.0": 0.7954569558949486,
+            "0.15": 0.8186516917031873,
+            "0.3": 0.8500920634081085,
+            "0.45": 0.8907137396270719
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 595,
+          "skew": -0.3
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0935700983952803,
+            "-0.3": 1.1005114758310983,
+            "-0.45": 1.1164925507051002,
+            "0.0": 1.095226099045971,
+            "0.15": 1.105322006864642,
+            "0.3": 1.1238852643154267,
+            "0.45": 1.1510433740311319
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 444,
+          "skew": -0.15
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-02-14",
+      "calibration_start": "2026-01-16",
+      "fold_id": 1,
+      "station": "KMSY",
+      "test_end": "2026-03-20",
+      "test_start": "2026-02-17"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.4187706248504669,
+            "-0.3": 0.4261802331925932,
+            "-0.45": 0.43902193370040415,
+            "0.0": 0.4156875053989024,
+            "0.15": 0.41646428485701403,
+            "0.3": 0.42118028339125707,
+            "0.45": 0.43030096302012655
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 563,
+          "skew": 0.0
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.8361343734548792,
+            "-0.3": 0.8610005815200706,
+            "-0.45": 0.8949308373830427,
+            "0.0": 0.8187074913914124,
+            "0.15": 0.8078794204417066,
+            "0.3": 0.803366444803473,
+            "0.45": 0.8054028662425714
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 530,
+          "skew": 0.3
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.1071600222876843,
+            "-0.3": 1.1413975691599354,
+            "-0.45": 1.1873825156663866,
+            "0.0": 1.0823937563506083,
+            "0.15": 1.06560772520075,
+            "0.3": 1.0558251729481027,
+            "0.45": 1.0523026641062698
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 436,
+          "skew": 0.45
+        }
+      },
+      "baseline_original_alpha": 1000.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-03-18",
+      "calibration_start": "2026-02-15",
+      "fold_id": 2,
+      "station": "KMSY",
+      "test_end": "2026-05-04",
+      "test_start": "2026-03-21"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.45071038943919584,
+            "-0.3": 0.46115410841039756,
+            "-0.45": 0.47765923201749155,
+            "0.0": 0.44506643998905987,
+            "0.15": 0.4436082854779197,
+            "0.3": 0.4463908795047246,
+            "0.45": 0.4541545843318384
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 528,
+          "skew": 0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.9263402889391533,
+            "-0.3": 0.9717384698832846,
+            "-0.45": 1.0257498883966043,
+            "0.0": 0.8889410621193282,
+            "0.15": 0.8590789243148512,
+            "0.3": 0.8366137109124909,
+            "0.45": 0.8218689546049119
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 535,
+          "skew": 0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.27971725881562,
+            "-0.3": 1.3601105670714344,
+            "-0.45": 1.4522080783242484,
+            "0.0": 1.2101149796777044,
+            "0.15": 1.1503624957801375,
+            "0.3": 1.099758587696764,
+            "0.45": 1.0580359998508277
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 396,
+          "skew": 0.45
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-05-02",
+      "calibration_start": "2026-03-19",
+      "fold_id": 3,
+      "station": "KMSY",
+      "test_end": "2026-06-03",
+      "test_start": "2026-05-05"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.3896126754392074,
+            "-0.3": 0.3913296377804125,
+            "-0.45": 0.39734961023060017,
+            "0.0": 0.3913841175499498,
+            "0.15": 0.3964832971389081,
+            "0.3": 0.40539387738115656,
+            "0.45": 0.41927594208546576
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 561,
+          "skew": -0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0477949552066361,
+            "-0.3": 1.0108538233660198,
+            "-0.45": 0.9825077827539986,
+            "0.0": 1.0940390523310168,
+            "0.15": 1.1504001808282016,
+            "0.3": 1.2176641623946391,
+            "0.45": 1.2963026587326412
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 480,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.1904969002211656,
+            "-0.3": 1.1531538570395004,
+            "-0.45": 1.1230114460447171,
+            "0.0": 1.2358723573281365,
+            "0.15": 1.2902123462048416,
+            "0.3": 1.3545184960302432,
+            "0.45": 1.4297941614922474
+          },
+          "calibration_date_count": 25,
+          "calibration_decision_count": 374,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-03-04",
+      "calibration_start": "2026-01-23",
+      "fold_id": 1,
+      "station": "KPHX",
+      "test_end": "2026-04-10",
+      "test_start": "2026-03-07"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.440805352617588,
+            "-0.3": 0.44489133620410964,
+            "-0.45": 0.454774132433606,
+            "0.0": 0.4413979294152968,
+            "0.15": 0.446226897305488,
+            "0.3": 0.4554800749628781,
+            "0.45": 0.4699576657417274
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 568,
+          "skew": -0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.9647544465470028,
+            "-0.3": 0.925000350589053,
+            "-0.45": 0.892642484330686,
+            "0.0": 1.012997182767008,
+            "0.15": 1.0710177504910978,
+            "0.3": 1.1402307589905678,
+            "0.45": 1.2219947530788302
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 518,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0414155317904084,
+            "-0.3": 1.013300933267544,
+            "-0.45": 0.9909983107747548,
+            "0.0": 1.076267303238126,
+            "0.15": 1.1190888060230082,
+            "0.3": 1.1714319224575476,
+            "0.45": 1.2352342563868008
+          },
+          "calibration_date_count": 26,
+          "calibration_decision_count": 413,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 100.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-04-08",
+      "calibration_start": "2026-03-05",
+      "fold_id": 2,
+      "station": "KPHX",
+      "test_end": "2026-05-15",
+      "test_start": "2026-04-12"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.4336708309063985,
+            "-0.3": 0.4475635950887249,
+            "-0.45": 0.46813454730065984,
+            "0.0": 0.4250142877923373,
+            "0.15": 0.42086405390475784,
+            "0.3": 0.4212792673138833,
+            "0.45": 0.42724672788107
+          },
+          "calibration_date_count": 26,
+          "calibration_decision_count": 496,
+          "skew": 0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.7086472180463642,
+            "-0.3": 0.6931565555392951,
+            "-0.45": 0.6836353136926379,
+            "0.0": 0.7309020471080696,
+            "0.15": 0.7610319000745065,
+            "0.3": 0.8004327156502316,
+            "0.45": 0.8506450553449116
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 488,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.7299574743177912,
+            "-0.3": 0.7298706710347797,
+            "-0.45": 0.7368544239617252,
+            "0.0": 0.7369517197714269,
+            "0.15": 0.7511590530003639,
+            "0.3": 0.7734193279963683,
+            "0.45": 0.8052131960999449
+          },
+          "calibration_date_count": 26,
+          "calibration_decision_count": 413,
+          "skew": -0.15
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-05-12",
+      "calibration_start": "2026-04-09",
+      "fold_id": 3,
+      "station": "KPHX",
+      "test_end": "2026-06-15",
+      "test_start": "2026-05-16"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.41450245152396475,
+            "-0.3": 0.41405193578961724,
+            "-0.45": 0.4183293998911655,
+            "0.0": 0.41882013950739644,
+            "0.15": 0.426817670885514,
+            "0.3": 0.4388957766480259,
+            "0.45": 0.455937207754098
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 609,
+          "skew": -0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.779156322070263,
+            "-0.3": 0.7666292569829609,
+            "-0.45": 0.7621059424139789,
+            "0.0": 0.7992393111298275,
+            "0.15": 0.8270199019310474,
+            "0.3": 0.8631176974382481,
+            "0.45": 0.908644228878827
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 568,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.9123320535527881,
+            "-0.3": 0.9159458443678202,
+            "-0.45": 0.9289986335138235,
+            "0.0": 0.9173258906719439,
+            "0.15": 0.9307355317851879,
+            "0.3": 0.9527052823003828,
+            "0.45": 0.9836209240268492
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 455,
+          "skew": -0.15
+        }
+      },
+      "baseline_original_alpha": 1000.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-02-11",
+      "calibration_start": "2026-01-13",
+      "fold_id": 1,
+      "station": "KSEA",
+      "test_end": "2026-03-18",
+      "test_start": "2026-02-14"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.3956016366428418,
+            "-0.3": 0.3982586543260216,
+            "-0.45": 0.40621719399277123,
+            "0.0": 0.3970708379047992,
+            "0.15": 0.40227168408535974,
+            "0.3": 0.41149249126657855,
+            "0.45": 0.42566626154967013
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 605,
+          "skew": -0.15
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.6732159818258396,
+            "-0.3": 0.6461874823887183,
+            "-0.45": 0.624636751068768,
+            "0.0": 0.7059285571575242,
+            "0.15": 0.7449534724332937,
+            "0.3": 0.7911968872098608,
+            "0.45": 0.845771620430487
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 569,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.7971628215782346,
+            "-0.3": 0.7682254761423672,
+            "-0.45": 0.7459391689850143,
+            "0.0": 0.8326427192799808,
+            "0.15": 0.8748243027331585,
+            "0.3": 0.9239871207621646,
+            "0.45": 0.9803783660183857
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 431,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 1000.0,
+      "baseline_original_scale_f": 0.75,
+      "calibration_end": "2026-03-16",
+      "calibration_start": "2026-02-12",
+      "fold_id": 2,
+      "station": "KSEA",
+      "test_end": "2026-04-18",
+      "test_start": "2026-03-19"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.6662416134704915,
+            "-0.3": 0.6520827386871653,
+            "-0.45": 0.642797354479023,
+            "0.0": 0.6847554739904388,
+            "0.15": 0.7078369602455652,
+            "0.3": 0.7362822256286947,
+            "0.45": 0.7715918161084933
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 593,
+          "skew": -0.45
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0363081891683297,
+            "-0.3": 0.9927973614256612,
+            "-0.45": 0.9587344335263435,
+            "0.0": 1.0898073450816264,
+            "0.15": 1.1544597314150258,
+            "0.3": 1.2318832778853694,
+            "0.45": 1.323938850759633
+          },
+          "calibration_date_count": 28,
+          "calibration_decision_count": 513,
+          "skew": -0.45
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.0911566390810263,
+            "-0.3": 1.053023680508313,
+            "-0.45": 1.0260724721551884,
+            "0.0": 1.1406990433011164,
+            "0.15": 1.2024678097060424,
+            "0.3": 1.2776196094382797,
+            "0.45": 1.3672887684124861
+          },
+          "calibration_date_count": 29,
+          "calibration_decision_count": 394,
+          "skew": -0.45
+        }
+      },
+      "baseline_original_alpha": 1000.0,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-04-16",
+      "calibration_start": "2026-03-17",
+      "fold_id": 3,
+      "station": "KSEA",
+      "test_end": "2026-05-18",
+      "test_start": "2026-04-19"
+    },
+    {
+      "bands": {
+        "late": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 0.55505538708957,
+            "-0.3": 0.5612246714730087,
+            "-0.45": 0.5730154230780287,
+            "0.0": 0.5532722870256701,
+            "0.15": 0.5554840922248113,
+            "0.3": 0.5619096653326178,
+            "0.45": 0.573419221180763
+          },
+          "calibration_date_count": 27,
+          "calibration_decision_count": 561,
+          "skew": 0.0
+        },
+        "midday": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.118944184872955,
+            "-0.3": 1.125418627524273,
+            "-0.45": 1.1421634183217568,
+            "0.0": 1.121617900900383,
+            "0.15": 1.1332360898531004,
+            "0.3": 1.15431066288523,
+            "0.45": 1.185967623735522
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 574,
+          "skew": -0.15
+        },
+        "morning": {
+          "calibration_CRPS_by_skew": {
+            "-0.15": 1.3755262168316937,
+            "-0.3": 1.4150140788103804,
+            "-0.45": 1.4693748492340282,
+            "0.0": 1.3491762502613718,
+            "0.15": 1.3347828714513545,
+            "0.3": 1.331827180814262,
+            "0.45": 1.3404314730704348
+          },
+          "calibration_date_count": 30,
+          "calibration_decision_count": 452,
+          "skew": 0.3
+        }
+      },
+      "baseline_original_alpha": 0.1,
+      "baseline_original_scale_f": 1.0,
+      "calibration_end": "2026-05-16",
+      "calibration_start": "2026-04-17",
+      "fold_id": 4,
+      "station": "KSEA",
+      "test_end": "2026-06-17",
+      "test_start": "2026-05-19"
+    }
+  ],
+  "candidate_settlement_exact_label_confirmed": false,
+  "candidate_source_receipt_confirmed": false,
+  "confirmed_model_improvement": false,
+  "decision_count": 42657,
+  "equal_station_date_b_crps_f": 0.9137202436243906,
+  "equal_station_date_candidate_crps_f": 0.8907928451637482,
+  "equal_station_date_candidate_minus_b_crps_f": -0.022927398460642526,
+  "evidence": "exposed retrospective development",
+  "experiment_id": "researcher6_asymmetric_logistic_v1",
+  "fold_count": 28,
+  "fold_diagnostics": [
+    {
+      "decisions": 1600,
+      "delta_crps_f": -0.08297157712818054,
+      "fold_id": 1,
+      "secondary_delta_48_f": -0.06565406608356718,
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1670,
+      "delta_crps_f": -0.00045359506555010717,
+      "fold_id": 2,
+      "secondary_delta_48_f": 0.011226410526866541,
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1696,
+      "delta_crps_f": -0.019560740538906374,
+      "fold_id": 3,
+      "secondary_delta_48_f": -0.014697417570122185,
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1505,
+      "delta_crps_f": -0.014338266704614529,
+      "fold_id": 1,
+      "secondary_delta_48_f": -0.014338266704614529,
+      "station": "KAUS",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1562,
+      "delta_crps_f": -0.01110678197645158,
+      "fold_id": 2,
+      "secondary_delta_48_f": -0.01110678197645158,
+      "station": "KAUS",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1352,
+      "delta_crps_f": -0.012460660747096116,
+      "fold_id": 1,
+      "secondary_delta_48_f": -0.012508958707525315,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1521,
+      "delta_crps_f": -0.030481792041440265,
+      "fold_id": 2,
+      "secondary_delta_48_f": -0.030481792041440265,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1594,
+      "delta_crps_f": -0.03268751489401825,
+      "fold_id": 3,
+      "secondary_delta_48_f": -0.0187572142730863,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1610,
+      "delta_crps_f": -0.04306776625131723,
+      "fold_id": 4,
+      "secondary_delta_48_f": -0.030858079607612873,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1690,
+      "delta_crps_f": -0.022355877857339678,
+      "fold_id": 1,
+      "secondary_delta_48_f": -0.021393527850476338,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1691,
+      "delta_crps_f": 0.04312966935236819,
+      "fold_id": 2,
+      "secondary_delta_48_f": 0.04312966935236819,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1518,
+      "delta_crps_f": -0.009429358719804238,
+      "fold_id": 3,
+      "secondary_delta_48_f": -0.008496457758473732,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1586,
+      "delta_crps_f": -0.019011316429360745,
+      "fold_id": 4,
+      "secondary_delta_48_f": -0.007256833287073576,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "decisions": 881,
+      "delta_crps_f": 0.0,
+      "fold_id": 1,
+      "secondary_delta_48_f": 0.0,
+      "station": "KLAX",
+      "station_dates": 17
+    },
+    {
+      "decisions": 1539,
+      "delta_crps_f": 0.0,
+      "fold_id": 2,
+      "secondary_delta_48_f": 0.0,
+      "station": "KLAX",
+      "station_dates": 27
+    },
+    {
+      "decisions": 1396,
+      "delta_crps_f": -0.04695729433294165,
+      "fold_id": 3,
+      "secondary_delta_48_f": -0.04695729433294165,
+      "station": "KLAX",
+      "station_dates": 26
+    },
+    {
+      "decisions": 1453,
+      "delta_crps_f": -0.06774212831968905,
+      "fold_id": 4,
+      "secondary_delta_48_f": -0.06823943188278643,
+      "station": "KLAX",
+      "station_dates": 26
+    },
+    {
+      "decisions": 1566,
+      "delta_crps_f": -0.06637811395844735,
+      "fold_id": 5,
+      "secondary_delta_48_f": -0.057495894283985736,
+      "station": "KLAX",
+      "station_dates": 28
+    },
+    {
+      "decisions": 1522,
+      "delta_crps_f": 0.028131004769789872,
+      "fold_id": 1,
+      "secondary_delta_48_f": 0.028131004769789872,
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1470,
+      "delta_crps_f": -0.07265613383961773,
+      "fold_id": 2,
+      "secondary_delta_48_f": -0.058153269668901365,
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1585,
+      "delta_crps_f": -0.05077364788323577,
+      "fold_id": 3,
+      "secondary_delta_48_f": -0.030664586673006606,
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1480,
+      "delta_crps_f": -0.061535265073010895,
+      "fold_id": 1,
+      "secondary_delta_48_f": -0.061535265073010895,
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1418,
+      "delta_crps_f": -0.0184523001268479,
+      "fold_id": 2,
+      "secondary_delta_48_f": -0.0184523001268479,
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1427,
+      "delta_crps_f": -0.0007156681247308163,
+      "fold_id": 3,
+      "secondary_delta_48_f": 0.011585507236639873,
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1604,
+      "delta_crps_f": -0.03717268349288894,
+      "fold_id": 1,
+      "secondary_delta_48_f": -0.03717268349288894,
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1505,
+      "delta_crps_f": -0.08306840056367114,
+      "fold_id": 2,
+      "secondary_delta_48_f": -0.08306840056367114,
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1587,
+      "delta_crps_f": 0.07975228665379003,
+      "fold_id": 3,
+      "secondary_delta_48_f": 0.07975228665379003,
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "decisions": 1629,
+      "delta_crps_f": 0.012204600243433202,
+      "fold_id": 4,
+      "secondary_delta_48_f": 0.012204600243433202,
+      "station": "KSEA",
+      "station_dates": 30
+    }
+  ],
+  "frozen_B_parent_parity": {
+    "decision_keys": 42657,
+    "experiment_registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
+    "fold_count": 28,
+    "frozen_b_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "max_absolute_difference": {
+      "crps_f": 0.0,
+      "location_f": 0.0,
+      "scale_f": 0.0
+    },
+    "verdict": "PASS"
+  },
+  "market_prices_used": false,
+  "mean_90pct_coverage_B": 0.8897484586351595,
+  "mean_90pct_coverage_candidate": 0.876831469629838,
+  "mean_candidate_90pct_width_f": 5.393340826527178,
+  "mean_decision_b_mae_f": 1.2625372602737466,
+  "mean_decision_candidate_mae_f": 1.2625372602737466,
+  "new_weather_data_downloaded": false,
+  "number_of_registered_model_configs_scored": 1,
+  "pooled_gate_pass": true,
+  "primary_development_gate_pass": true,
+  "registration_SHA256": "ccf32dda1c529112d5f9933267d8ea126445f38f78ae8fe9104600bdcb0162c6",
+  "retrospective_development_only": true,
+  "secondary_48_plus_skew_crps_f": 0.883676268557463,
+  "secondary_48_reference_crps_f": 0.901758493041134,
+  "secondary_skew_minus_48_crps_f": -0.018082224483670972,
+  "signed_skew_selection_counts": {
+    "-0.15": 7589,
+    "-0.3": 3681,
+    "-0.45": 15603,
+    "0.0": 7405,
+    "0.15": 3343,
+    "0.3": 3132,
+    "0.45": 1904
+  },
+  "station_date_bootstrap_95pct_ci": [
+    -0.0317478181388707,
+    -0.014147964148692503
+  ],
+  "station_date_count": 814,
+  "station_point_improvement_count": 8,
+  "station_safety_pass": true,
+  "stations": {
+    "KATL": {
+      "bootstrap_95pct_ci": [
+        -0.0650620621320156,
+        -0.004616930836482732
+      ],
+      "decisions": 4966,
+      "delta_crps_f": -0.03432863757754567,
+      "station_safety_pass": true
+    },
+    "KAUS": {
+      "bootstrap_95pct_ci": [
+        -0.04816016548047532,
+        0.027739079257342293
+      ],
+      "decisions": 3067,
+      "delta_crps_f": -0.012722524340533054,
+      "station_safety_pass": true
+    },
+    "KBOS": {
+      "bootstrap_95pct_ci": [
+        -0.057495226775201407,
+        -0.0036429930705131376
+      ],
+      "decisions": 6077,
+      "delta_crps_f": -0.029674433483467974,
+      "station_safety_pass": true
+    },
+    "KDEN": {
+      "bootstrap_95pct_ci": [
+        -0.01768750994167518,
+        0.014725462182093705
+      ],
+      "decisions": 6485,
+      "delta_crps_f": -0.0019167209135341164,
+      "station_safety_pass": true
+    },
+    "KLAX": {
+      "bootstrap_95pct_ci": [
+        -0.051809493539201945,
+        -0.026767151347973688
+      ],
+      "decisions": 6835,
+      "delta_crps_f": -0.03903848532100744,
+      "station_safety_pass": true
+    },
+    "KMSY": {
+      "bootstrap_95pct_ci": [
+        -0.05280020124980488,
+        -0.009791495934099224
+      ],
+      "decisions": 4577,
+      "delta_crps_f": -0.03176625898435455,
+      "station_safety_pass": true
+    },
+    "KPHX": {
+      "bootstrap_95pct_ci": [
+        -0.04706136322392743,
+        -0.00628989852856785
+      ],
+      "decisions": 4325,
+      "delta_crps_f": -0.0269010777748632,
+      "station_safety_pass": true
+    },
+    "KSEA": {
+      "bootstrap_95pct_ci": [
+        -0.030039800812301166,
+        0.01747721905670932
+      ],
+      "decisions": 6325,
+      "delta_crps_f": -0.007071049289834217,
+      "station_safety_pass": true
+    }
+  },
+  "tail_safety_pass": true,
+  "tails": {
+    "ge5f_error_frequency_degradation": 0.0,
+    "p95_absolute_error_degradation_f": 0.0,
+    "p99_crps_degradation_f": -0.03196717742275634
+  },
+  "verdict": "ADVANCE_FRESH_CONFIRMATION_ONLY",
+  "weather_proxy_only": true
+}

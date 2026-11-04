@@ -35,6 +35,30 @@ future outcomes and quotes. Do not infer historical ACIS-proxy gains are
 Kalshi settlement or executable profits; do not compose exposed #42/#45/#48
 wins post hoc. Full evidence is isolated to this branch.
 
+## New independent task #55 development gate — 2026-11-04
+
+Researcher 6's separately preregistered three-band, two-piece
+**asymmetric logistic B distribution** passes its *historical development*
+gate: original B 0.91372024 → 0.89079285°F CRPS (−2.51%),
+CI entirely negative, 8/8 station mean reductions, station and tail
+safeguards pass across the exact 42,657 frozen B keys. Saved-score
+reconstruction matches every CRPS row exactly and a seven-observed-day
+bootstrap sensitivity is also negative. However, central-90% interval
+coverage worsens **88.97% → 87.68%** and some fold regressions are
+large. Request only one independently assigned source/timing/shape
+review, requiring special scrutiny of interval coverage and those folds.
+
+The combined #48 center plus #55 B-calibrated skew has a secondary
+development-only CRPS of 0.88367627°F, with neither #48 retrained nor
+skew reselected. Do not treat it as an independent model promotion,
+or combine it with #53/#54 later without a new preregistration.
+Eight-station disabled synthetic shadow state exists, but **real event
+inference is blocked**; #21/#11 source-ready events and authoritative
+settlement outcomes remain mandatory. The frozen C1+B baseline
+is unchanged, no trading claims are made, and the original #48
+independent R3 source/chronology review remains pending separate
+coordinator assignment.
+
 ## Active workers
 
 | Priority | Task | Branch | Completion condition |

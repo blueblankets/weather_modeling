@@ -45,6 +45,23 @@ trusted future inputs, outcomes and market verification. Full source and
 scoring details:
 `reports/research/researcher6_prequential_residual_v1/REPORT.md`.
 
+**New task #55 (separate distribution-shape hypothesis):** Frozen original
+C1+B symmetric logistic survival CRPS 0.91372024°F improves to 0.89079285°F
+under three-band signed asymmetric logistic tail calibration, a
+**2.51% retrospective development reduction**, original 42,657 matched keys,
+814 station-dates, 28 folds and all 8 station aggregate means improve.
+Paired date bootstrap CI for the effect [−0.03174782, −0.01414796]°F;
+registered station and tail gates pass. An unchanged saved #48 prequential
+center with B-calibrated asymmetry gives 0.88367627°F as a secondary
+development analysis without refit. **Caution:** original B central-90%
+coverage drops from 88.97% to 87.68%, with adverse KSEA/KDEN folds
+despite the pooled gain. This is NOT prospectively confirmed, source
+receipt-certified, exact Kalshi settlement skill or a deployment change.
+The task #55 disabled synthetic-only shadow state does not accept live
+events, and #21/#11 remain blocked. Evidence and future constraints:
+`reports/research/researcher6_asymmetric_logistic_v1/REPORT.md` on
+`codex/researcher6-asymmetric-logistic-v1`.
+
 ## Objective
 
 Build a point-in-time, settlement-aligned intraday probability distribution for

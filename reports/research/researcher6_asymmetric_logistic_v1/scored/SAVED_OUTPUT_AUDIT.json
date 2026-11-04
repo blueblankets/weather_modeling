@@ -1,0 +1,78 @@
+{
+  "external_data_downloaded": false,
+  "frozen_fold_count": 28,
+  "future_confirmation": false,
+  "maximum_scoring_differences_f": {
+    "baseline": 0.0,
+    "candidate": 0.0,
+    "secondary": 0.0
+  },
+  "pooled_candidate_minus_B_crps_f": -0.022927398460642526,
+  "primary_nongating_7observed_day_block_ci_f": [
+    -0.03343191315665224,
+    -0.0118558166617528
+  ],
+  "scored_predictions_sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+  "secondary_48_plus_skew_mean_crps_f": 0.883676268557463,
+  "secondary_minus_saved_48_crps_f": -0.018082224483670972,
+  "secondary_nongating_7observed_day_block_ci_f": [
+    -0.02844216211048328,
+    -0.007132477998124165
+  ],
+  "secondary_p99_crps_delta_f": -0.00570214855792095,
+  "secondary_ref48_central_90pct_coverage": 0.892491267552805,
+  "secondary_ref48_plus_skew_central_90pct_coverage": 0.8741824319572403,
+  "secondary_saved_48_mean_crps_f": 0.901758493041134,
+  "secondary_station_deltas": {
+    "KATL": {
+      "decisions": 4966,
+      "delta_crps_f": -0.023041691042274277,
+      "station_dates": 90
+    },
+    "KAUS": {
+      "decisions": 3067,
+      "delta_crps_f": -0.012722524340533054,
+      "station_dates": 60
+    },
+    "KBOS": {
+      "decisions": 6077,
+      "delta_crps_f": -0.02315151115741619,
+      "station_dates": 120
+    },
+    "KDEN": {
+      "decisions": 6485,
+      "delta_crps_f": 0.0014957126140861365,
+      "station_dates": 120
+    },
+    "KLAX": {
+      "decisions": 6835,
+      "delta_crps_f": -0.03713709614161718,
+      "station_dates": 124
+    },
+    "KMSY": {
+      "decisions": 4577,
+      "delta_crps_f": -0.020228950524039366,
+      "station_dates": 90
+    },
+    "KPHX": {
+      "decisions": 4325,
+      "delta_crps_f": -0.02280068598773964,
+      "station_dates": 90
+    },
+    "KSEA": {
+      "decisions": 6325,
+      "delta_crps_f": -0.007071049289834217,
+      "station_dates": 120
+    }
+  },
+  "secondary_time_band_deltas": {
+    "late": -0.0014335304751405481,
+    "midday": -0.03446137945283434,
+    "morning": -0.01974989046988669
+  },
+  "source_receipt_time_certified": false,
+  "test_keys": 42657,
+  "training_refit_performed": false,
+  "unique_station_dates": 814,
+  "verdict": "SAVED_OUTPUT_ARITHMETIC_AND_CHRONOLOGY_PASS"
+}

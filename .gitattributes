@@ -33,3 +33,6 @@ reports/research/intraday_settlement_window_alignment_v1/DOWNSTREAM_RERUN_CONTRA
 reports/research/intraday_settlement_window_alignment_v1/innovation_v2/AVAILABLE_SOURCE_DIAGNOSTIC_RULE.md -text whitespace=cr-at-eol
 
 .gitattributes text eol=lf
+
+# RRFS source index snapshots are hash-bound raw bytes; do not normalize them.
+reports/research/rrfs_operational_temperature_feasibility_v1/availability_*/first_observed_indexes/*.idx -text

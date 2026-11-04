@@ -134,5 +134,9 @@
       "calibration_rows": 10,
       "calibration_dates": 3
     }
+  },
+  "resolution": {
+    "c1_baseline_artifact_root": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1",
+    "rule": "Resolve the frozen full-history C1 baseline artifact paths against this root and verify each byte count and digest from the feature-family config. The local checkout copies are not used."
   }
 }

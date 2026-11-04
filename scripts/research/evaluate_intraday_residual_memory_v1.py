@@ -212,6 +212,10 @@ def build_context(config_path: Path) -> dict[str, Any]:
 
     family_config_path = resolve(config["inputs"]["feature_family_config"]["path"])
     family_config = json.loads(family_config_path.read_text(encoding="utf-8"))
+    c1_artifact_root = Path(config["resolution"]["c1_baseline_artifact_root"]).resolve()
+    family_config["parent"]["baseline_config_path"] = str(c1_artifact_root / family_config["parent"]["baseline_config_path"])
+    for artifact in family_config["parent"]["artifacts"].values():
+        artifact["path"] = str(c1_artifact_root / artifact["path"])
     family_script_path = resolve(config["inputs"]["feature_family_scorer"]["path"])
     family = load_module(family_script_path, "frozen_full_history_feature_family")
     base, baseline_config, _, c1_folds, _, by_station, side, _, _, _, feature_columns = family.prepare(family_config, "B")

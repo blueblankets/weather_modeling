@@ -10,7 +10,7 @@ Only data already on disk may be used. This task has no network access, download
 
 ## Frozen inputs
 
-Exact byte counts and SHA-256 digests are recorded in `config.json`. The Stage-1 manifest is pinned to SHA-256 `3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325`. The B residual sidecar is pinned to `4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375`; its manifest is pinned to `d091a7ce37c7f80214270b67c69d4da1f5f313aab84ab769919ed2a5bdcb18e8`. Frozen B OOF predictions are pinned to `1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c`. The B scored manifest pins the authoritative fold artifact at `e3ba376ecdf1ea6fc2fda33615511d61c257c917e942af6ef15deaeabed968ee`; a checkout copy with a different digest is not used.
+Exact byte counts and SHA-256 digests are recorded in `config.json`. The local checkout copies of the five frozen C1 baseline outputs differ from their pinned identities; the exact hash-matching copies in the existing full-history-causal-training-panel-v1 worktree are used read-only and verified against the frozen hashes. The Stage-1 manifest is pinned to SHA-256 `3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325`. The B residual sidecar is pinned to `4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375`; its manifest is pinned to `d091a7ce37c7f80214270b67c69d4da1f5f313aab84ab769919ed2a5bdcb18e8`. Frozen B OOF predictions are pinned to `1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c`. The B scored manifest pins the authoritative fold artifact at `e3ba376ecdf1ea6fc2fda33615511d61c257c917e942af6ef15deaeabed968ee`; a checkout copy with a different digest is not used.
 
 ## Feature definition
 

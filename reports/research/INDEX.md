@@ -1,7 +1,7 @@
 # Research Evidence Index
 
 Status: **CANONICAL LOCATOR**
-As of: **2026-09-11**
+As of: **2026-11-03**
 
 This is a curated index of evidence that currently affects project decisions.
 It is not a complete listing of every historical report. A report's verdict is
@@ -22,9 +22,12 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 
+| intraday_residual_memory_v1/ | eight stations, 42,657 frozen OOF decisions | Four-lag HRRR/GFS residual memory had zero eligible OOF test rows; candidate fit stopped before scoring | branch codex/intraday-residual-memory-v1; no model change |
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or
 `NEXT_ACTIONS.md`. Keep detailed methods, metrics, hashes, and limitations in
 the experiment directory. Never replace a negative report merely because a new
 experiment supersedes its decision.
+

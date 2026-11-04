@@ -1,0 +1,117 @@
+{
+  "authoritative_Kalshi_observation_operator_bound": false,
+  "experiment_id": "researcher6_physical_max_censor_v1",
+  "fresh_complete_eight_station_dates": 0,
+  "historical_last_fold_skew_synthetic_only": {
+    "KATL": {
+      "historical_B_scale_f": 0.75,
+      "historical_last_test": "2026-06-05",
+      "original_reference_fold": 3,
+      "signed_skew_by_civil_time_band": {
+        "late": -0.3,
+        "midday": -0.3,
+        "morning": 0.0
+      }
+    },
+    "KAUS": {
+      "historical_B_scale_f": 1.0,
+      "historical_last_test": "2026-06-04",
+      "original_reference_fold": 2,
+      "signed_skew_by_civil_time_band": {
+        "late": -0.3,
+        "midday": -0.45,
+        "morning": -0.15
+      }
+    },
+    "KBOS": {
+      "historical_B_scale_f": 1.0,
+      "historical_last_test": "2026-06-22",
+      "original_reference_fold": 4,
+      "signed_skew_by_civil_time_band": {
+        "late": -0.45,
+        "midday": -0.45,
+        "morning": -0.15
+      }
+    },
+    "KDEN": {
+      "historical_B_scale_f": 0.75,
+      "historical_last_test": "2026-06-17",
+      "original_reference_fold": 4,
+      "signed_skew_by_civil_time_band": {
+        "late": 0.3,
+        "midday": 0.0,
+        "morning": 0.3
+      }
+    },
+    "KLAX": {
+      "historical_B_scale_f": 0.75,
+      "historical_last_test": "2026-06-29",
+      "original_reference_fold": 5,
+      "signed_skew_by_civil_time_band": {
+        "late": 0.0,
+        "midday": -0.45,
+        "morning": -0.45
+      }
+    },
+    "KMSY": {
+      "historical_B_scale_f": 0.75,
+      "historical_last_test": "2026-06-03",
+      "original_reference_fold": 3,
+      "signed_skew_by_civil_time_band": {
+        "late": 0.15,
+        "midday": 0.45,
+        "morning": 0.45
+      }
+    },
+    "KPHX": {
+      "historical_B_scale_f": 0.75,
+      "historical_last_test": "2026-06-15",
+      "original_reference_fold": 3,
+      "signed_skew_by_civil_time_band": {
+        "late": 0.15,
+        "midday": -0.45,
+        "morning": -0.15
+      }
+    },
+    "KSEA": {
+      "historical_B_scale_f": 1.0,
+      "historical_last_test": "2026-06-17",
+      "original_reference_fold": 4,
+      "signed_skew_by_civil_time_band": {
+        "late": 0.0,
+        "midday": -0.15,
+        "morning": 0.3
+      }
+    }
+  },
+  "independent_model_review_completed": false,
+  "live_inference_enabled": false,
+  "maximum_calendar_days": 90,
+  "minimum_fresh_complete_dates": 75,
+  "model_output_publication_enabled": false,
+  "new_candidate_registry_sha256": "7daa73f6e5ec2c2bcc16a7b1d82c70664a821235a1b79e432cc4bfed8d6913de",
+  "next_dependency": "Independent #70 same-operator chronology review, genuine #21 source-ready operator maximum and 29-feature accepted event, #11 authoritative operator/revision-bound future daily-high label and quote evidence, approved immutable model contract before first event",
+  "original_55_fitted_coefficients_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "original_B_feature_schema_sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "original_B_ledger_genesis_sha256": "2d8a12250f3df33d6a4a11f371f96b741e9422ac5ba924b15022394511ab1b40",
+  "original_B_model_feature_count": 29,
+  "original_B_model_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "original_B_operator_asof_receipt_certified": false,
+  "original_B_real_accepted_events_in_freeze_ledger": 0,
+  "original_B_required_operator_columns": [
+    "max_temp_so_far_f",
+    "consensus_remaining_max_f"
+  ],
+  "source_maximum_support_transform": "S(t)=1 when t<=max_temp_so_far_f, else original #55 S(t)",
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "status": "DISABLED_SOURCE_OPERATOR_AND_FUTURE_EVENT_UNCERTIFIED"
+}

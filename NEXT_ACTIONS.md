@@ -8,6 +8,25 @@ in research reports and the archive.
 
 ## Experiment coordination integration (not a research experiment)
 
+**Researcher 6 #70 negative/source-operator handoff:**
+The original B 29-feature Stage1 source maximum
+is NOT an absolute bound on the different historical
+ACIS final verification proxy: 15.51% original test
+decisions (383/814 station-dates) have label below
+the already-observed source high; late local decisions
+38.27%. Censoring all #55 CDF mass below source
+running high worsened CRPS +0.048334°F versus #55,
+reduced nominal90 coverage to 72.80%, and failed
+frozen operator/CRPS/coverage/fold gates.
+**NO_ADVANCE; no prospective hard censor, no
+test-fold selection or retuning.** A new
+predeclared station/time/operator-aware
+*predictive discrepancy* between source max
+and ACIS proxy is a distinct research question,
+but only an exact #11 settlement operator/label
+and real accepted #21 source-ready event can
+enable a genuine future weather-market claim.
+
 **Researcher 6 #65 negative handoff (2026-11-04):**
 Fixed modest lower-only asymmetric logistic correction
 raised #55 90%-interval coverage 87.68→89.58%

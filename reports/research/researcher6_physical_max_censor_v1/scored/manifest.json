@@ -1,0 +1,31 @@
+{
+  "archived_references": {
+    "48": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+    "55": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+    "60": "27709d38602094541c3c5eb1cd755a5790562dd3c3cc2f7754c59de2e4636f0c",
+    "61": "0669323f325758b5845be4885a747b4f60649776ef5a1211b495131bf46dbc2f",
+    "65": "3257af96c7748227bfbbabb255733ecd59d4fe9ef6ffa3969f5bd584f46ca6e4",
+    "B": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+  },
+  "artifacts": {
+    "metrics.json": {
+      "bytes": 23081,
+      "sha256": "8d10e37b5083c487fd616a06993ce25c64c8e20b41f6c196ccdb3da6f70f5476"
+    },
+    "predictions.csv.gz": {
+      "bytes": 3543585,
+      "sha256": "489058a169eba9bb427f80657802c05babf120ea117b81fa9fc1f502f7465712"
+    }
+  },
+  "canonical_stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+  "experiment_id": "researcher6_physical_max_censor_v1",
+  "future_accepted_event_count": 0,
+  "historical_development_only": true,
+  "live_candidate_enabled": false,
+  "original_55_sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+  "original_B_pred_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "registered_protocol_sha256": "7daa73f6e5ec2c2bcc16a7b1d82c70664a821235a1b79e432cc4bfed8d6913de",
+  "source_B_panel_sidecar_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+  "source_first_received_verified": false,
+  "source_operator_matches_ACIS_and_Kalshi": false
+}

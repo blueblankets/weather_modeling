@@ -22,6 +22,24 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
+**Researcher 6 new #70 physical maximum distribution: NO_ADVANCE.**
+Historical full-population CRPS worsens original #55
+0.890793→0.939126°F when censoring CDF mass below
+the original V5 as-of observed daily maximum, despite
+original B already flooring the fitted center.
+15.51% of the original 42,657 ACIS-proxy decisions
+have a final label LOWER than the as-of Stage1
+running maximum (38.27% of late decisions),
+contradicting the assumed same-operator support.
+This is an important original-source/verification
+definition gap, not proof the max law is wrong.
+The registered operator-consistency gate fails;
+all original fold/key SHA and saved-output
+score/quantile audit pass, synthetic shadow
+disabled. **Do not apply a hard live max clamp
+without certified #11 station/operator/window.**
+See reports/research/researcher6_physical_max_censor_v1/REPORT.md.
+
 **Researcher 6 task #65, separate branch**
 `codex/researcher6-fixed-lower-tail-v1`: A one-shot
 precommitted no-fit lower-side 1.20× logistic spread

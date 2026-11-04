@@ -1,0 +1,33 @@
+{
+  "exact_settlement_operator_bound": false,
+  "experiment_id": "researcher6_physical_max_censor_v1",
+  "fresh_chronological_confirmation": false,
+  "integer_grid_floor_contradiction_fraction": 0.1547928827625009,
+  "max_saved_score_error_f": {
+    "55": 0.0,
+    "B": 0.0,
+    "candidate": 0.0
+  },
+  "metric_sha256": "8d10e37b5083c487fd616a06993ce25c64c8e20b41f6c196ccdb3da6f70f5476",
+  "new_minus_55_crps_f": 0.04833361020244416,
+  "new_minus_B_crps_f": 0.02540621174180163,
+  "no_model_refit": true,
+  "no_weather_data_download": true,
+  "non_gating_seven_observed_date_CI_vs_55": [
+    0.03727429357297306,
+    0.057509724156991904
+  ],
+  "non_gating_seven_observed_date_CI_vs_B": [
+    0.009361014580187522,
+    0.039834168661032336
+  ],
+  "original_decisions": 42657,
+  "original_folds": 28,
+  "physical_threshold_cells_modified": 751913,
+  "score_sha256": "489058a169eba9bb427f80657802c05babf120ea117b81fa9fc1f502f7465712",
+  "source_55_coefficients_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "source_ACIS_label_below_max_fraction": 0.1550976393089059,
+  "source_first_public_receipts_certified": false,
+  "station_dates": 814,
+  "verdict": "SAVED_CENSORED_B55_SOURCE_CHRONO_COVERAGE_ARITHMETIC_PASS"
+}

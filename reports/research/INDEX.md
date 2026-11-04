@@ -39,6 +39,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `r1_exact_time_midpoint_temperature_v1/` | Global past-only temperature scaling of six-category exact-time midpoint PMFs on 2,416 held-forward decisions | NO_ADVANCE: candidate-minus-market RPS `-0.000334` (95% CI `[-0.000710, +0.000055]`), below the practical effect gate and not significant; execution-budget deviation recorded, exposed ACIS-proxy development only | branch `codex/r1-r7-composite-market-rps-v1`, task #82 |
 | `r1_r7_prequential_market_weather_pool_v1/` | Past-only R7 #53 arithmetic pool with exact-time midpoint on 10,652 rows; 762 midpoint fallbacks | NO_ADVANCE: all-row RPS delta `-0.000101` (95% CI `[-0.000244, +0.000038]`), missing practical and interval gates; #53-only fallback policy is `+0.022503` worse than midpoint; exposed, correlated development only | branch `codex/r1-r7-weather-market-pool-v1` at `5ae388b`, task #85 |
 
+| `r1_r7_disagreement_overlay_v1/` | Frozen past-only high-disagreement #53 overlay on the exact-time midpoint panel | REJECTED: all-row RPS worsened `+0.003982` (95% CI `[+0.002216, +0.005912]`), matched-only worsened `+0.004203`, and zero of eight stations improved; exposed correlated proxy development only | branch `codex/r1-r7-disagreement-overlay-v1` at `400c214`, task #86 |
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

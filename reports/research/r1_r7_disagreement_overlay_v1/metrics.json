@@ -1,0 +1,343 @@
+{
+  "all_row_equal_station_date": {
+    "means": {
+      "adapted_rps": 0.061169403864832356,
+      "delta_vs_market": 0.003982217117000432,
+      "market_rps_rebuilt": 0.057187186747831936
+    },
+    "stations": {
+      "KATL": {
+        "adapted_rps": 0.0686120017628275,
+        "candidate_matches": 1126,
+        "delta_vs_midpoint": 0.0014146686111332365,
+        "midpoint_only_fallback_rows": 0,
+        "midpoint_rps": 0.06719733315169427,
+        "station_dates": 84,
+        "triggered_rows": 12
+      },
+      "KAUS": {
+        "adapted_rps": 0.05594219147665257,
+        "candidate_matches": 642,
+        "delta_vs_midpoint": 0.00363097259156885,
+        "midpoint_only_fallback_rows": 0,
+        "midpoint_rps": 0.052311218885083714,
+        "station_dates": 53,
+        "triggered_rows": 15
+      },
+      "KBOS": {
+        "adapted_rps": 0.0858611492542435,
+        "candidate_matches": 1057,
+        "delta_vs_midpoint": 0.008351940846233629,
+        "midpoint_only_fallback_rows": 0,
+        "midpoint_rps": 0.07750920840800986,
+        "station_dates": 107,
+        "triggered_rows": 55
+      },
+      "KDEN": {
+        "adapted_rps": 0.061927837811738086,
+        "candidate_matches": 1640,
+        "delta_vs_midpoint": 0.0028772677510822673,
+        "midpoint_only_fallback_rows": 0,
+        "midpoint_rps": 0.059050570060655824,
+        "station_dates": 112,
+        "triggered_rows": 29
+      },
+      "KLAX": {
+        "adapted_rps": 0.05234645947189434,
+        "candidate_matches": 2898,
+        "delta_vs_midpoint": 0.006736467682117167,
+        "midpoint_only_fallback_rows": 762,
+        "midpoint_rps": 0.045609991789777184,
+        "station_dates": 149,
+        "triggered_rows": 161
+      },
+      "KMSY": {
+        "adapted_rps": 0.05014138566692703,
+        "candidate_matches": 600,
+        "delta_vs_midpoint": 6.969403334427785e-05,
+        "midpoint_only_fallback_rows": 0,
+        "midpoint_rps": 0.05007169163358275,
+        "station_dates": 56,
+        "triggered_rows": 5
+      },
+      "KPHX": {
+        "adapted_rps": 0.05318169693571319,
+        "candidate_matches": 514,
+        "delta_vs_midpoint": 0.0050099310132123735,
+        "midpoint_only_fallback_rows": 0,
+        "midpoint_rps": 0.04817176592250081,
+        "station_dates": 80,
+        "triggered_rows": 13
+      },
+      "KSEA": {
+        "adapted_rps": 0.061342508538662605,
+        "candidate_matches": 1413,
+        "delta_vs_midpoint": 0.0037667944073116496,
+        "midpoint_only_fallback_rows": 0,
+        "midpoint_rps": 0.05757571413135096,
+        "station_dates": 114,
+        "triggered_rows": 23
+      }
+    }
+  },
+  "benchmark": {
+    "bytes": 16518194,
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "date_range": [
+      "2026-01-31",
+      "2026-06-29"
+    ],
+    "exact_candidate_matches": 9890,
+    "exact_time_rows": 10652,
+    "fallback_by_station": {
+      "KLAX": 762
+    },
+    "midpoint_only_fallback_rows": 762,
+    "parent_rows": 31412,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "station_dates": 755
+  },
+  "candidate": {
+    "bytes": 7453726,
+    "commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "distribution": "frozen prequential_location_f and candidate_scale_f; S(k)=sigmoid((location-k)/scale)",
+    "rows": 42657,
+    "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "source_task": 53
+  },
+  "data_collection": {
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "new_weather_data": false
+  },
+  "diagnostics": {
+    "by_winner_class": {
+      "interior": {
+        "delta_vs_midpoint": 0.001772088539392865,
+        "rows": 8658,
+        "triggered_rows": 283
+      },
+      "open_tail": {
+        "delta_vs_midpoint": 0.0032014488964119125,
+        "rows": 1994,
+        "triggered_rows": 30
+      }
+    },
+    "gate": {
+      "ci_upper_95": 0.005911528547273929,
+      "delta_vs_midpoint": 0.003982217117000432,
+      "open_tail_delta": 0.0032014488964119125,
+      "passed": false,
+      "stations_improved": 0,
+      "worst_station_delta": 0.008351940846233629
+    },
+    "open_tail_delta_vs_midpoint": 0.0032014488964119125
+  },
+  "experiment_id": "r1_r7_disagreement_overlay_v1",
+  "limitations": [
+    "The winner_index is an ACIS proxy and historical quote rows do not bind event-rule versions or independently verified settlement.",
+    "All exact-time rows and the #53 source output are exposed historical development evidence; intervals are descriptive only.",
+    "Trigger thresholds use only past forecast/market PMF disagreement, but historical source-ready timing for #53 is not certified.",
+    "This panel overlaps #66, #82, #83, #84, and #85; results are correlated and are not independent confirmation.",
+    "Normalized midpoint PMFs are not executable bids or asks; fees, spread, latency, queue position, fills, liquidity, capital, and risk are not evaluated.",
+    "No historical score establishes market inefficiency, trading edge, fresh confirmation, or production eligibility."
+  ],
+  "matched_only_equal_station_date": {
+    "delta_vs_midpoint_ci95": {
+      "lower_95": 0.002398688072260341,
+      "replicates": 20000,
+      "seed": 20261123,
+      "unit": "calendar event date, resampled jointly across stations",
+      "upper_95": 0.006152252143177521
+    },
+    "means": {
+      "adapted_rps": 0.06130404849496353,
+      "delta_vs_market": 0.004203231044365369,
+      "market_rps_rebuilt": 0.057100817450598154
+    },
+    "rows": 9890,
+    "station_dates": 727
+  },
+  "paired_date_cluster_intervals95": {
+    "all_rows_delta_vs_midpoint": {
+      "lower_95": 0.0022156946298521403,
+      "replicates": 20000,
+      "seed": 20261122,
+      "unit": "calendar event date, resampled jointly across stations",
+      "upper_95": 0.005911528547273929
+    },
+    "matched_rows_delta_vs_midpoint": {
+      "lower_95": 0.002398688072260341,
+      "replicates": 20000,
+      "seed": 20261123,
+      "unit": "calendar event date, resampled jointly across stations",
+      "upper_95": 0.006152252143177521
+    }
+  },
+  "preregistration_commit": "400c21441ca348eac53107dd29382e1772063e68",
+  "status": "SCORED_DEVELOPMENT_ONLY",
+  "threshold_fit": {
+    "default_no_trigger_days": 36,
+    "eligible_threshold_days": 103,
+    "embargo_days": 7,
+    "minimum_train_rows": 1000,
+    "minimum_train_station_dates": 30,
+    "minimum_train_stations": 8,
+    "threshold_quantile": 0.9,
+    "threshold_quantile_method": "linear",
+    "threshold_rule": "trigger only when current distance is strictly greater than the past-only threshold",
+    "utc_days": 139
+  },
+  "trigger_coverage": {
+    "all_row_trigger_rate": 0.029384153210664662,
+    "all_row_triggered_rows": 313,
+    "by_local_time_band": {
+      "08_to_10": {
+        "matched_rows": 1464,
+        "trigger_rate": 0.028688524590163935,
+        "triggered_rows": 42
+      },
+      "10_to_12": {
+        "matched_rows": 1363,
+        "trigger_rate": 0.028613352898019074,
+        "triggered_rows": 39
+      },
+      "12_to_14": {
+        "matched_rows": 1338,
+        "trigger_rate": 0.042600896860986545,
+        "triggered_rows": 57
+      },
+      "14_or_later": {
+        "matched_rows": 3338,
+        "trigger_rate": 0.041941282204913125,
+        "triggered_rows": 140
+      },
+      "before_08": {
+        "matched_rows": 2387,
+        "trigger_rate": 0.01466275659824047,
+        "triggered_rows": 35
+      }
+    },
+    "by_month": {
+      "2026-02": {
+        "matched_rows": 1458,
+        "trigger_rate": 0.0,
+        "triggered_rows": 0
+      },
+      "2026-03": {
+        "matched_rows": 5179,
+        "trigger_rate": 0.01428847267812319,
+        "triggered_rows": 74
+      },
+      "2026-04": {
+        "matched_rows": 1370,
+        "trigger_rate": 0.09854014598540146,
+        "triggered_rows": 135
+      },
+      "2026-05": {
+        "matched_rows": 1205,
+        "trigger_rate": 0.05394190871369295,
+        "triggered_rows": 65
+      },
+      "2026-06": {
+        "matched_rows": 678,
+        "trigger_rate": 0.05752212389380531,
+        "triggered_rows": 39
+      }
+    },
+    "by_station": {
+      "KATL": {
+        "matched_rows": 1126,
+        "trigger_rate": 0.010657193605683837,
+        "triggered_rows": 12
+      },
+      "KAUS": {
+        "matched_rows": 642,
+        "trigger_rate": 0.02336448598130841,
+        "triggered_rows": 15
+      },
+      "KBOS": {
+        "matched_rows": 1057,
+        "trigger_rate": 0.05203405865657521,
+        "triggered_rows": 55
+      },
+      "KDEN": {
+        "matched_rows": 1640,
+        "trigger_rate": 0.01768292682926829,
+        "triggered_rows": 29
+      },
+      "KLAX": {
+        "matched_rows": 2898,
+        "trigger_rate": 0.05555555555555555,
+        "triggered_rows": 161
+      },
+      "KMSY": {
+        "matched_rows": 600,
+        "trigger_rate": 0.008333333333333333,
+        "triggered_rows": 5
+      },
+      "KPHX": {
+        "matched_rows": 514,
+        "trigger_rate": 0.02529182879377432,
+        "triggered_rows": 13
+      },
+      "KSEA": {
+        "matched_rows": 1413,
+        "trigger_rate": 0.01627742392073602,
+        "triggered_rows": 23
+      }
+    },
+    "matched_rows": 9890,
+    "station_dates": 727,
+    "station_dates_with_any_trigger": 122,
+    "station_dates_without_trigger": 605,
+    "threshold_summary": {
+      "eligible_row_threshold_max": 0.5503604946728772,
+      "eligible_row_threshold_median": 0.5454617757247923,
+      "eligible_row_threshold_min": 0.5406968341263477
+    },
+    "trigger_rate": 0.031648129423660264,
+    "triggered_rows": 313
+  },
+  "triggered_only_conditional_diagnostic": {
+    "by_station": {
+      "KATL": {
+        "row_mean_delta_vs_midpoint": -0.03603703789444652,
+        "rows": 12
+      },
+      "KAUS": {
+        "row_mean_delta_vs_midpoint": 0.03749743081954042,
+        "rows": 15
+      },
+      "KBOS": {
+        "row_mean_delta_vs_midpoint": 0.10323041769443592,
+        "rows": 55
+      },
+      "KDEN": {
+        "row_mean_delta_vs_midpoint": 0.08575744553240532,
+        "rows": 29
+      },
+      "KLAX": {
+        "row_mean_delta_vs_midpoint": 0.0562763043294129,
+        "rows": 161
+      },
+      "KMSY": {
+        "row_mean_delta_vs_midpoint": -0.04612379931395521,
+        "rows": 5
+      },
+      "KPHX": {
+        "row_mean_delta_vs_midpoint": 0.11548941354898863,
+        "rows": 13
+      },
+      "KSEA": {
+        "row_mean_delta_vs_midpoint": 0.13480640850925002,
+        "rows": 23
+      }
+    },
+    "row_mean_delta_vs_midpoint": 0.06941351972367023,
+    "row_mean_midpoint_rps": 0.07193691742667359,
+    "row_mean_overlay_rps": 0.14135043715034382,
+    "rows": 313
+  },
+  "verdict": "REJECT_ON_EXPOSED_DEVELOPMENT_DATA"
+}

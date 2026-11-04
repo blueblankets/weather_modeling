@@ -196,6 +196,17 @@ not merged into `main` as of this status date.
   See the report and `AMENDMENT_001_METRIC_LABEL_CORRECTION.md` under
   `reports/research/r1_r7_prequential_market_weather_pool_v1/`.
 
+- R1 task #86, `r1_r7_disagreement_overlay_v1` at `400c214`: the frozen
+  high-disagreement #53 overlay worsened all-row exact-time midpoint RPS by
+  `+0.00398222` (95% date-cluster interval `[+0.00221569, +0.00591153]`),
+  worsened matched-only RPS by `+0.00420323`, and improved zero of eight
+  station means. The frozen trigger fired on 313/9,890 matched rows; its
+  triggered-only diagnostic was also adverse. Reject this overlay and do not
+  retune it on the exposed panel. The input-only preflight and single score
+  used committed files only; no new data were collected. Evidence remains
+  correlated ACIS-proxy development and establishes no executable edge. See
+  `reports/research/r1_r7_disagreement_overlay_v1/`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |

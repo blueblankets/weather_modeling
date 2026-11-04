@@ -1,0 +1,19 @@
+{
+  "experiment_id": "r1_r7_disagreement_overlay_v1",
+  "metrics": {
+    "bytes": 10708,
+    "path": "metrics.json",
+    "sha256": "6a5662b432bd40ddf4c8ced3c917f98ac3b0788c097ec5e6f7b68ea495256678"
+  },
+  "new_data_collected": false,
+  "preregistration_commit": "400c21441ca348eac53107dd29382e1772063e68",
+  "report": {
+    "bytes": 2091,
+    "path": "REPORT.md",
+    "sha256": "0e24ea42206377dfe7dbec3aeaead43294497a7546596eb69fcf2777f78b6038"
+  },
+  "row_level_join_persisted": false,
+  "schema_version": 1,
+  "scorer_sha256": "f38db0b8bcee5b0ad068be12ccf5e96b5d67a1fa9a25c838bc0aa545f4eb8129",
+  "status": "SCORED_DEVELOPMENT_ONLY"
+}

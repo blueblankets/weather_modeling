@@ -142,6 +142,16 @@ not merged into `main` as of this status date.
   improved, and historical issue/feature-ready timing remained assumed. Reject
   this candidate without station rescue or retuning; frozen B remains.
 
+- R1 task #73, `codex/r1-r7-composite-market-rps-v1` at the frozen protocol
+  commit `0fda9ed`: the existing-data HRRR cycle-to-cycle remaining-maximum
+  correction scored `0.9137568663°F` versus family B `0.9137202436°F` on 42,657
+  exact decisions (delta `+0.0000366226°F`, 95% date-bootstrap CI
+  `[-0.0001529164, +0.0002235764]`). Only four of eight station points
+  improved; the preregistered effect-size and interval gates failed. No market
+  screen was run. Do not retune these exposed dates. Historical 45-minute
+  availability remains uncertified; see
+  `reports/research/r1_hrrr_cycle_revision_center_v1/REPORT.md`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |
@@ -167,6 +177,7 @@ not merged into `main` as of this status date.
 | `codex/r1-r7-composite-market-rps-v1` | `f8410aa` | #69 closed NO_SCORE because #59 failed candidate eligibility; no market rows loaded |
 | `codex/researcher5-hrrr-cloud-moist-path-v1` | `dbc233c` | #68 rejected under fixed practical CRPS gate; availability history assumed |
 | `codex/researcher6-physical-max-censor-v1` | `d6c48d9` | #70 rejected; raw-max hard floor contradicts exposed ACIS labels and worsens CRPS |
+| `codex/r1-r7-composite-market-rps-v1` | #73 at `0fda9ed` | HRRR cycle-revision correction rejected by frozen weather gate; no market screen |
 
 ## Important limitations
 

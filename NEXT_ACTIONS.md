@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | No active Researcher 1 model task | — | Task #69 stopped before market scoring because #59 failed its frozen central-90 coverage gate; select any next work from existing data and do not duplicate active owners |
+| — | No active Researcher 1 model task | — | Tasks #69 and #73 ended without a market screen; select any next work from existing data, do not retune exposed candidate rows, and avoid active owners |
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
 
 ## Model experiment status and gate
@@ -56,6 +56,12 @@ thermal-curvature test; do not duplicate it. Any downstream market score must
 wait for its fixed weather/source gates and an ownership check. The current
 no-collection direction prevents starting the source-bound #21/#11
 confirmation stream in this assignment.
+
+R1 task #73's preregistered HRRR cycle-to-cycle remaining-maximum correction
+was **NO ADVANCE** on 42,657 exposed family-B test decisions: CRPS changed by
+`+0.0000366°F` (95% date-bootstrap CI `[-0.0001529, +0.0002236]`), only four
+stations improved, and the `0.010°F` effect gate failed. Do not retune these
+dates or run a downstream market screen for this candidate. See the #73 report.
 
 ## Dependency-ordered queue
 

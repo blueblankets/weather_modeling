@@ -23,6 +23,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | `researcher2_r6_asymmetric_market_rps_v1/` | R6 #55 fixed asymmetric distribution, 31,412 benchmark decisions | Improves exposed C1 RPS but remains worse than normalized midpoint; open-tail RPS regresses | branch `codex/researcher2-r6-asymmetric-market-rps-v1` at `c7ff797`; independent audit pending |
 | researcher2_gefs_shape_market_rps_v1/ | Frozen GEFS task #2 candidate, 31,412 benchmark decisions | Improves exposed C1 RPS but remains worse than midpoint; KLAX and open-tail RPS regress | branch codex/researcher2-gefs-shape-market-rps-v1 at 4cc261e; independent audit pending |
+| `researcher2_observation_age_width_v1/` | #53 prequential distribution plus existing observation age, 42,657 weather keys and 31,412 market keys | No incremental weather-CRPS evidence; all-policy RPS improves versus C1 but does not beat midpoint, and the C1 contrast does not isolate age's contribution | branch `codex/researcher2-observation-age-width-v1`; exposed development only |
 
 ## Index update rule
 

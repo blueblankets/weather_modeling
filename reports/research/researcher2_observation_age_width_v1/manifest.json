@@ -1,0 +1,19 @@
+{
+  "experiment_id": "researcher2_observation_age_width_v1",
+  "metrics": {
+    "bytes": 11423,
+    "path": "metrics.json",
+    "sha256": "35b0aad9669012f02cf0b75b86c0eab56b48ca7722ffc75859a48a7951915cf1"
+  },
+  "new_data_collected": false,
+  "preregistration_commit": "0594aec673c68ba9d02a8a642d4cace2e428643c",
+  "report": {
+    "bytes": 3180,
+    "path": "REPORT.md",
+    "sha256": "3fe2381607a4b030963225ed62bfa937daed0b4877bd292276ae9b630a5118a1"
+  },
+  "row_level_join_persisted": false,
+  "schema_version": 1,
+  "scorer_sha256": "53ace0434ae869c0059a18dc9f6af7bab70893f25fd3dce18b49eead7f12515f",
+  "status": "SCORED_DEVELOPMENT_ONLY"
+}

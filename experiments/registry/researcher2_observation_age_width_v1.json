@@ -4,7 +4,7 @@
   "board_task": 76,
   "owner": "Researcher 2",
   "display_name": "TropoQuill",
-  "status": "PREDECLARED",
+  "status": "SCORED_DEVELOPMENT_ONLY",
   "mode": "existing-data prequential width adjustment and fixed development evaluation",
   "thesis": "The committed #53 prequential weather distribution may be too narrow when its latest quality-accepted temperature observation is stale. A single pooled, strictly prequential observation-age scale factor may lower equal-station/date weather CRPS and improve six-bracket RPS against corrected C1. Beating the historical midpoint is separately measured and does not establish executable edge.",
   "base": {
@@ -121,6 +121,25 @@
     }
   ],
   "exposure": "2026 candidate rows, labels, and market benchmark are exposed historical development evidence; no fresh confirmation or independent settlement certification",
+  "result": {
+    "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA",
+    "weather_crps_base_f": 0.8886623427518721,
+    "weather_crps_age_policy_f": 0.8886604124156847,
+    "weather_crps_delta_f": -0.000001930336187313153,
+    "weather_crps_delta_ci95_f": [-0.0000085524516769327, 0.0000035911209272171293],
+    "stations_improved_vs_base": 4,
+    "beta_row_counts": {"0.00": 42218, "0.05": 439},
+    "market_rps_policy": 0.08324485910663079,
+    "market_rps_c1": 0.08820384644044978,
+    "market_rps_delta_vs_c1": -0.004958987333818987,
+    "market_rps_delta_vs_c1_ci95": [-0.006724568926075828, -0.0031428681750598157],
+    "market_midpoint_rps": 0.056539571196847244,
+    "market_rps_delta_vs_midpoint": 0.026705287909783555,
+    "market_rps_delta_vs_midpoint_ci95": [0.023082488655781858, 0.030347867267062515],
+    "interpretation": "The age feature failed its incremental weather-CRPS gate. The all-policy RPS comparison versus C1 does not isolate the effect of age because the preregistered screen did not include unmodified #53 RPS; most rows used beta=0. The policy did not beat the normalized midpoint.",
+    "report": "reports/research/researcher2_observation_age_width_v1/REPORT.md",
+    "aggregate_metrics": "reports/research/researcher2_observation_age_width_v1/metrics.json"
+  },
   "scorer": {
     "path": "scripts/research/evaluate_researcher2_observation_age_width_v1.py",
     "bytes": 39015,

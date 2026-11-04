@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "experiment_id": "intraday_residual_memory_v1",
+  "status": "PREDECLARED_NO_CANDIDATE_SCORING",
+  "registered_task": {
+    "board_id": 49,
+    "owner": "Researcher 2",
+    "branch": "codex/intraday-residual-memory-v1",
+    "base_commit": "392209f"
+  },
+  "collection_policy": {
+    "existing_data_only": true,
+    "network_access": false,
+    "downloads": false,
+    "collectors": false,
+    "market_prices_or_payouts": false
+  },
+  "inputs": {
+    "stage1_panel_manifest": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/data/processed/full_history_causal_training_panel_v1/PANEL_MANIFEST.json",
+      "bytes": 114300,
+      "sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325"
+    },
+    "feature_family_config": {
+      "path": "reports/research/full_history_feature_mechanisms_v1/config.json",
+      "bytes": 3317,
+      "sha256": "79c0f8c688db8086d97d4a8018b10ba368c5058bd91363f84c5d489a00515e3f"
+    },
+    "feature_family_scorer": {
+      "path": "scripts/research/score_full_history_feature_family_v1.py",
+      "bytes": 17107,
+      "sha256": "c322c29d7e81836ed4566dfd58a0caf176081f3fa6d0143cc7aaacc73e78b98c"
+    },
+    "b_sidecar_manifest": {
+      "path": "reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json",
+      "bytes": 3339,
+      "sha256": "d091a7ce37c7f80214270b67c69d4da1f5f313aab84ab769919ed2a5bdcb18e8"
+    },
+    "b_sidecar": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1/reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz",
+      "bytes": 10335159,
+      "sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"
+    },
+    "b_oof_manifest": {
+      "path": "reports/research/full_history_feature_mechanisms_v1/scored/B/manifest.json",
+      "bytes": 1927,
+      "sha256": "b651294a6e1419d5ab540318df4844b778a8b08d30d9e3d0c32178ddcf9fd292"
+    },
+    "b_oof_predictions": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1/reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz",
+      "bytes": 3077374,
+      "rows": 42657,
+      "sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+    },
+    "b_oof_folds": {
+      "path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets/.worktrees/full-history-causal-training-panel-v1/reports/research/full_history_feature_mechanisms_v1/scored/B/folds.json",
+      "bytes": 5625,
+      "sha256": "e3ba376ecdf1ea6fc2fda33615511d61c257c917e942af6ef15deaeabed968ee",
+      "authority": "artifact path and hash recorded in the B scored manifest; the d948... checkout copy is not used"
+    }
+  },
+  "design": {
+    "name": "causal_lagged_residual_memory",
+    "source_features": ["hrrr_obs_residual_f", "gfs_obs_residual_f"],
+    "lags_minutes": [15, 30, 45, 60],
+    "lag_rule": "Use exactly one prior row at each UTC lag on the existing 15-minute grid, matching station and event_local_date; never cross dates or interpolate.",
+    "ewm_half_life_minutes": 30,
+    "weights": "For lag L in {15,30,45,60}, w(L)=2^(-L/30); normalize the four weights to sum to one.",
+    "four_features": [
+      "hrrr_residual_ewm_15m_to_60m_f",
+      "hrrr_residual_ewm_minus_current_f",
+      "gfs_residual_ewm_15m_to_60m_f",
+      "gfs_residual_ewm_minus_current_f"
+    ],
+    "eligibility": "A row is eligible only if the current HRRR and GFS residual and each of their four exact lagged residuals are finite. The four memory features are not imputed. No row outside this complete-history set is used to fit or calibrate either eligible-sample model.",
+    "as_of_limit": "Features use only the existing B residual snapshot at the decision and the four earlier decision snapshots. Their historical publication/receipt times remain assumption-based under Stage 1; this is not a prospective receipt-time certification."
+  },
+  "model": {
+    "control": "C1+B 29-feature ridge refit on eligible rows only.",
+    "candidate": "The identical C1+B control features plus the four frozen memory features.",
+    "ridge_alphas": [0.1, 1.0, 10.0, 100.0, 1000.0],
+    "threshold_grid_degf": [40, 110, 1],
+    "residual_clip_degf": 8.0,
+    "scale": "Fixed per station/fold to candidate_scale_f in the frozen B OOF folds artifact; the same value is used for control and candidate. No scale search.",
+    "alpha_selection": "Choose alpha on the existing chronological calibration dates only, minimizing event-date-mean CRPS at the fixed B scale; ties select the larger alpha. Fit preprocessing and ridge coefficients using only full-training dates."
+  },
+  "evaluation": {
+    "scope": "The frozen B OOF predictions and folds only: 42,657 decisions, 28 station-folds, eight stations; all rows/dates are already exposed development evidence.",
+    "primary": "Candidate minus B-only eligible-refit control CRPS on identical eligible OOF test rows; average within station-date, then equally across stations.",
+    "secondary": "All-row composite uses candidate predictions on eligible test rows and exact frozen B predictions on ineligible rows, compared with frozen B across all 42,657 OOF decisions.",
+    "bootstrap": {
+      "unit": "event_local_date within station; station means weighted equally",
+      "resamples": 10000,
+      "seed": 20260919,
+      "confidence": 0.95
+    },
+    "minimum_coverage_gate": {
+      "eligible_test_decisions": 2000,
+      "eligible_station_dates_per_station": 25
+    },
+    "advance_gate": {
+      "primary_delta_crps_degf_at_most": -0.01,
+      "primary_95pct_ci_upper_below_zero": true,
+      "primary_station_point_improvements_minimum": 6,
+      "no_station_95pct_ci_entirely_adverse": true,
+      "all_row_delta_vs_frozen_b_degf_at_most": -0.005,
+      "all_row_95pct_ci_upper_below_zero": true,
+      "maximum_station_all_row_degradation_degf": 0.02,
+      "p95_absolute_error_degradation_max_degf": 0.25,
+      "p99_crps_degradation_max_degf": 0.25
+    },
+    "outcome_policy": "Any pass is development-only and can authorize only a fresh confirmation after the #21/#11 causal-input and market-outcome gates. No production promotion, settlement-exact claim, Kalshi-edge claim, or trading claim is allowed from these exposed proxy dates."
+  }
+}

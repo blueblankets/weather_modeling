@@ -83,8 +83,9 @@
   ],
   "scorer": {
     "path": "scripts/research/evaluate_researcher2_r6_asymmetric_market_rps_v1.py",
-    "sha256": "4582a8a05296e78b420b3658f3d568e0dfeecefa450245421507d45c8558d306"
+    "sha256": "65f7affef20822230eaaa7663e40a4071be04ae7516686e31c0769db8e1a8bac"
   }
 }
+
 
 

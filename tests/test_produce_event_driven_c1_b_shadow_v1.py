@@ -80,6 +80,29 @@ def test_frozen_model_space_order_and_receipt_gate() -> None:
         producer.validate_event(late_event, context)
 
 
+def test_forecast_cycle_must_not_follow_decision_time() -> None:
+    context = producer.load_context(producer.DEFAULT_CONFIG)
+    decision = datetime(2026, 11, 4, 3, 30, tzinfo=timezone.utc)
+
+    event_at_cycle = make_event(context, decision)
+    receipt = event_at_cycle["source_receipts"][0]
+    receipt["source_kind"] = "forecast"
+    receipt.pop("observation_time_utc")
+    receipt["forecast_cycle_time_utc"] = utc(decision)
+    event_at_cycle["event_id"] = producer.event_hash(event_at_cycle)
+    validated = producer.validate_event(event_at_cycle, context)
+    assert validated["decision_time_utc"] == utc(decision)
+
+    event_before_cycle = make_event(context, decision)
+    receipt = event_before_cycle["source_receipts"][0]
+    receipt["source_kind"] = "forecast"
+    receipt.pop("observation_time_utc")
+    receipt["forecast_cycle_time_utc"] = utc(decision + timedelta(seconds=1))
+    event_before_cycle["event_id"] = producer.event_hash(event_before_cycle)
+    with pytest.raises(producer.ProducerError, match="cycle is from after decision time"):
+        producer.validate_event(event_before_cycle, context)
+
+
 def test_event_runner_writes_complete_distributions_and_replays_idempotently(monkeypatch: pytest.MonkeyPatch) -> None:
     context = producer.load_context(producer.DEFAULT_CONFIG)
     model_ledger = context["scorer"].resolve(context["model_config"]["outputs"]["ledger"])

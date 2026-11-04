@@ -26,6 +26,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `c1b_seasonal_residual_modulation_v2/` | eight stations, monthly 2023-01–2024-10, full eligible local grid | Retrospective CRPS improved 0.00583°F, but the frozen effect-size and station gates failed; no promotion or Kalshi-edge claim | branch `f926733`, task #58 |
 | `r1_c1_fallback_policy_v1/` | saved #53 versus full-history C1 on 42,657 identical decisions | Supplementary weather-CRPS delta -0.03909°F (95% CI -0.04635 to -0.03194); same saved candidate/policy as R2 market-RPS screen, so not independent advancement; no Kalshi-edge claim | branch `codex/c1b-seasonal-residual-modulation-v2`, task #66 |
 | `researcher2_r7_market_rps_fallback_v1/` | #53 plus exact C1 fallback on 31,412 market-matched decisions | RPS improves C1 by 0.004959 but remains 0.026705 worse than midpoint; tail outcomes regress 0.004348; exposed development only | branch `codex/researcher2-r7-market-rps-fallback-v1` at `04bdfda` |
+| `r1_r7_composite_market_rps_v1/` | Conditional RPS screen of frozen task #59 on 31,412 existing market decisions | Predeclared; awaiting #59's original weather gate; exposed ACIS-proxy screen only, not independent confirmation or executable edge | branch `codex/r1-r7-composite-market-rps-v1` at `728a676`, task #69 |
 
 ## Index update rule
 

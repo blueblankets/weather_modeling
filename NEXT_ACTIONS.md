@@ -16,7 +16,7 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | #53 versus C1 policy evaluation | current Researcher 1 branch, task #66 | Supplementary weather-CRPS screen; overlaps R2's same-policy market-RPS screen; no independent advance |
+| — | Conditional R7 #59 market-RPS screen | `codex/r1-r7-composite-market-rps-v1`, task #69 | Score one frozen candidate only if #59 passes its original weather gates; use existing benchmark artifacts and lock the candidate hash before reading outcomes |
 
 ## Model experiment status and gate
 
@@ -40,9 +40,13 @@ history C1 `0.92775°F` versus #53 `0.88866°F` on identical 42,657 rows, delta
 fallback screen and is not separate model evidence. R2's market-RPS comparison
 on 31,412 market keys improved C1 by `0.004959` RPS but remained `0.026705`
 worse than midpoint, with tail outcomes `0.004348` RPS worse. Do not call this
-a Kalshi edge or retune the exposed data. The current no-collection direction
-prevents starting the source-bound #21/#11 confirmation stream in this
-assignment.
+a Kalshi edge or retune the exposed data. Task #69 is preregistered at
+`codex/r1-r7-composite-market-rps-v1` commit `728a676`; it is waiting for
+Researcher 7 task #59's frozen result and will score only if #59 passes its
+original weather gates. It uses the same exposed 31,412-row ACIS-proxy market
+benchmark as prior work, so it cannot provide independent confirmation or
+settlement/execution evidence. The current no-collection direction prevents
+starting the source-bound #21/#11 confirmation stream in this assignment.
 
 ## Dependency-ordered queue
 

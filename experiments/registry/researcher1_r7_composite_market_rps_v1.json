@@ -2,7 +2,7 @@
   "schema_version": 1,
   "experiment_id": "researcher1_r7_composite_market_rps_v1",
   "owner": "Researcher 1",
-  "board_task": 68,
+  "board_task": 69,
   "state": "PREDECLARED_AWAITING_TASK_59_RESULT",
   "branch": "codex/r1-r7-composite-market-rps-v1",
   "base_commit": "7fe07b3",

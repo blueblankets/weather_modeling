@@ -1,7 +1,7 @@
 # Researcher 1 — task #59 market-RPS screen
 
 **Experiment:** `researcher1_r7_composite_market_rps_v1`  
-**Board task:** #68  
+**Board task:** #69  
 **Status:** predeclared; waiting for task #59's frozen weather score  
 **Data policy:** existing committed artifacts only; no collection or refresh
 

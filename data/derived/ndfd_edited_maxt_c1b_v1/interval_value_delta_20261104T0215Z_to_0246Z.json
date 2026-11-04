@@ -1,0 +1,64 @@
+{
+  "artifact_generated_utc": "2026-11-04T02:56:49.247Z",
+  "comparison": {
+    "changed_rows": [],
+    "earlier": {
+      "adapter_ready_utc": "2026-11-04T02:19:10.824Z",
+      "batch_sha256": "f68149f0a3a2772498583acf05c684001f1b4c7832289608c1f452c18deca6b5",
+      "batch_sha256_verified": true,
+      "parser_completed_utc": "2026-11-04T02:19:09.074Z",
+      "source_get_receipt_utc": "2026-11-04T02:19:08.792Z",
+      "source_key": "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040215",
+      "source_sequence": 321,
+      "source_sha256": "cde6a347d2894d0dc2e52520a7a685b4131e025c3e58dde65c681d162f68b93c"
+    },
+    "earlier_feature_rows": 24,
+    "exact_identity_matches": 24,
+    "fraction_of_fixed_LST_day_distribution": {
+      "0.5": 24
+    },
+    "interval_duration_seconds_distribution": {
+      "43200": 24
+    },
+    "join_key": [
+      "station",
+      "band",
+      "interval_start_utc",
+      "interval_end_utc"
+    ],
+    "later": {
+      "adapter_ready_utc": "2026-11-04T02:54:16.270Z",
+      "batch_sha256": "a4ea127b81e2efac80efcd66d0768debcc0d5837005a740311cc3e9c78526976",
+      "batch_sha256_verified": true,
+      "parser_completed_utc": "2026-11-04T02:54:14.233Z",
+      "source_get_receipt_utc": "2026-11-04T02:54:13.890Z",
+      "source_key": "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040246",
+      "source_sequence": 329,
+      "source_sha256": "19541ca7e5b12ebfbd68e0dbd5622683a52a630885e5cec6e672ccc8369081f3"
+    },
+    "later_feature_rows": 24,
+    "matched_maxT_values_changed": 0,
+    "unmatched_earlier": 0,
+    "unmatched_later": 0
+  },
+  "data_scope": "two successive Nov 4 NDFD source objects; no labels, quotes, outcomes, forecasts, or scores",
+  "experiment_id": "ndfd_edited_maxt_c1b_v1",
+  "latest_capture": {
+    "accepted_candidate_batches": 7,
+    "accepted_candidate_feature_rows": 168,
+    "consumer_cursor_utc": "2026-11-04T02:54:16.273Z",
+    "consumer_ledger_sequence": 36,
+    "consumer_source_sequence": 329,
+    "consumer_source_tail_sha256": "63eb43a771ae16f05a6dfbf02e0781bc720e70db7dd2ff0c1a29a95001f1e9f0",
+    "frozen_C1B_latest_sidecar_asof": "2026-11-04T01:59:00Z",
+    "frozen_C1B_ready_rows": 0,
+    "frozen_C1B_total_rows": 2544,
+    "missed_asof_keys": 187,
+    "source_ledger_entries": 330,
+    "source_tail_sha256": "63eb43a771ae16f05a6dfbf02e0781bc720e70db7dd2ff0c1a29a95001f1e9f0",
+    "verified_bytes": 337212728,
+    "verified_objects": 107
+  },
+  "schema_version": 1,
+  "status": "PASS_SOURCE_ONLY_ALIGNMENT"
+}

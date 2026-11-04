@@ -244,3 +244,38 @@ This is a source-capture and adapter-alignment update only. It includes no
 weather or contract score, market quote, settlement outcome, or edge claim.
 Task #21's clean upstream-builder handoff remains the decisive dependency for
 turning these receipts into comparable C1+B events.
+
+## Follow-up capture checkpoint — 2026-11-04 02:56Z
+
+At `02:55:35Z`, the original collector (PID 40968) and candidate adapter (PID
+11224) were still present with their original start times. The source ledger
+now includes sequence 329 for issue `YGUZ98_KWBN_202611040246`, acquired during
+the `02:54:12.880Z` listing. The successful GET receipt was `02:54:13.890Z`,
+parser completion `02:54:14.233Z`, and candidate-adapter feature-ready time
+`02:54:16.270Z`; the consumer cursor reached source sequence 329 at
+`02:54:16.273Z`.
+
+The source-only hash audit passes through sequence 329: 330 ledger entries, 107
+verified objects / 337,212,728 bytes, 187 missed-as-of keys, and source tail
+`63eb43a771ae16f05a6dfbf02e0781bc720e70db7dd2ff0c1a29a95001f1e9f0`. The audit
+artifact is
+`data/derived/ndfd_edited_maxt_c1b_v1/capture_hash_audit_asof_20261104T0256Z.json`
+(SHA-256
+`cfbbdc70a6863d71243cd29ca4fb724fb45b08cdfe55e1445316afa2248d86d5`).
+
+The new object SHA-256 is
+`19541ca7e5b12ebfbd68e0dbd5622683a52a630885e5cec6e672ccc8369081f3`; its
+24-row adapter batch SHA-256 is
+`a4ea127b81e2efac80efcd66d0768debcc0d5837005a740311cc3e9c78526976`. Compared
+with issue `02:15Z`, 24/24 exact station/band/interval identities match and
+zero MaxT values changed. All 24 matched intervals cover 12 hours (0.5 of the
+fixed-LST settlement day). The hash-bound comparison is
+`data/derived/ndfd_edited_maxt_c1b_v1/interval_value_delta_20261104T0215Z_to_0246Z.json`
+(SHA-256
+`be961a29b215581b64bd220667ae4a62a68dda4764d4b0160dfc9c558b80cc38`).
+
+The candidate adapter now has seven accepted batches / 168 rows total. The
+latest complete C1+B readiness sidecar is still 0/2,544 as of 01:59Z; the
+candidate schema remains `ndfd_candidate_interval_max_v1`, not the frozen
+29-feature event schema. This update remains source-only, with no weather or
+contract score, quote, settlement outcome, or edge claim.

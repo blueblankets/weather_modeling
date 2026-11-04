@@ -1,72 +1,41 @@
 {
-  "schema_version": 1,
-  "experiment_id": "researcher2_r7_market_rps_fallback_v1",
-  "owner": "Researcher 2",
-  "display_name": "TropoQuill",
-  "mode": "Prior Strategy Refinement",
-  "status": "PREDECLARED",
-  "thesis": "The single frozen #53 distribution will improve integer Kalshi-bracket RPS versus corrected C1 on the complete exposed benchmark when #53 is used on exact available keys and C1 is the exact fallback elsewhere.",
-  "trigger": {
-    "artifact": "reports/research/researcher2_r7_composition_audit_v1/REPORT.md",
-    "commit": "c5a7309b7358261386009e8b181736b341a176cb",
-    "fact": "Independent reconstruction reproduced the frozen #53 CRPS improvement using existing hash-pinned outputs."
-  },
-  "candidate": {
-    "description": "One saved #53 output only: #48 prequential center plus #45 online width; no refit, recalibration, feature selection, threshold tuning, or alternate candidate.",
-    "commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
-    "path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
-    "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
-    "rows": 42657
+  "aggregation": "Average decisions within station-date; average dates within each station; weight the eight station means equally.",
+  "baseline_reproduction_tolerances": {
+    "absolute_tolerance": 2e-12,
+    "c1_rps": 0.08820384644044978,
+    "market_midpoint_rps": 0.05653957119684724
   },
   "benchmark": {
     "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
-    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
-    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
-    "rows": 31412,
-    "station_dates": 840,
-    "stations": 8,
-    "expected_candidate_overlap": 29979,
     "expected_c1_fallback_rows": 1433,
-    "known_missing_station_scope": "KLAX only, 34 station-dates, per prior key-only B coverage audit; this must be revalidated for #53."
+    "expected_candidate_overlap": 29979,
+    "known_missing_station_scope": "KLAX only, 34 station-dates, per prior key-only B coverage audit; this must be revalidated for #53.",
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "rows": 31412,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "station_dates": 840,
+    "stations": 8
   },
-  "policy": "For each benchmark decision key, use frozen #53 location/scale only on an exact key match; otherwise use the benchmark row's frozen C1 probability vector exactly. No interpolation, nearest-time substitution, backfill, or changed benchmark population.",
+  "brief": "reports/research/researcher2_r7_market_rps_fallback_v1/research_brief.md",
+  "candidate": {
+    "commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "description": "One saved #53 output only: #48 prequential center plus #45 online width; no refit, recalibration, feature selection, threshold tuning, or alternate candidate.",
+    "path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+    "rows": 42657,
+    "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264"
+  },
   "comparators": [
     "Frozen corrected C1 probabilities on the full benchmark population.",
     "Normalized Kalshi midpoint probabilities on the same exact benchmark population."
   ],
-  "target": "The existing benchmark's ACIS-proxy six-bracket winner_index; this is not verified event-specific exchange settlement.",
-  "mapping": {
-    "survival_semantics": "S(k)=P(integer settlement temperature >= k)",
-    "lower_tail": "1-S(c)",
-    "interior": "S(f)-S(c+1)",
-    "upper_tail": "S(f+1)",
-    "rps": "mean of five squared cumulative probability errors for six ordered categories"
+  "data_policy": {
+    "allowed_inputs": "Only immutable committed candidate and benchmark artifacts.",
+    "new_market_data_collection": false,
+    "new_weather_data_collection": false,
+    "row_level_outputs": "Do not write or commit; aggregate-only metrics and report."
   },
-  "primary_metrics": [
-    "All-key policy RPS minus C1 RPS.",
-    "All-key policy RPS minus normalized midpoint RPS."
-  ],
-  "secondary_metrics": [
-    "Exact-match-only #53 RPS minus C1 and normalized midpoint RPS.",
-    "Per-station effects and paired intervals.",
-    "Fallback fraction, local-time bands, and bracket interior/tail diagnostics."
-  ],
-  "aggregation": "Average decisions within station-date; average dates within each station; weight the eight station means equally.",
-  "uncertainty": {
-    "method": "Paired station-stratified bootstrap resampling station-dates within each station.",
-    "replicates": 20000,
-    "seed": 20260911
-  },
-  "gates": {
-    "candidate_vs_c1": "all-key paired 95% CI upper < 0; at least 6/8 station point estimates improve; no station 95% CI lower > 0.",
-    "informational_market_beat": "all-key policy-minus-midpoint paired 95% CI upper < 0.",
-    "interpretation": "All metrics are exposed ACIS-proxy development evidence. No model promotion, fresh confirmation, settlement-exact claim, executable edge, or profitability inference."
-  },
-  "baseline_reproduction_tolerances": {
-    "c1_rps": 0.08820384644044978,
-    "market_midpoint_rps": 0.05653957119684724,
-    "absolute_tolerance": 2e-12
-  },
+  "display_name": "TropoQuill",
+  "experiment_id": "researcher2_r7_market_rps_fallback_v1",
   "falsification_and_fail_closed": [
     "Fail if either immutable input commit, SHA-256, or row count differs.",
     "Fail if candidate or benchmark decision keys are duplicated or invalid.",
@@ -74,15 +43,54 @@
     "Fail if six-contract probability vectors are invalid or C1/market scores do not reproduce.",
     "Reject candidate market translation if the all-key C1 gate fails; do not retune on these exposed dates."
   ],
-  "source_timing_and_settlement": "Historical #53 source-ready timing is not independently certified. Benchmark winner labels are ACIS proxies; exact event rules, named settlement record/revisions, and exchange payouts are not bound for every row.",
-  "market_execution": "Normalized historical midpoint only; no executable bid/ask, fee, slippage, latency, fill, liquidity, or capital model.",
-  "data_policy": {
-    "new_weather_data_collection": false,
-    "new_market_data_collection": false,
-    "allowed_inputs": "Only immutable committed candidate and benchmark artifacts.",
-    "row_level_outputs": "Do not write or commit; aggregate-only metrics and report."
+  "gates": {
+    "candidate_vs_c1": "all-key paired 95% CI upper < 0; at least 6/8 station point estimates improve; no station 95% CI lower > 0.",
+    "informational_market_beat": "all-key policy-minus-midpoint paired 95% CI upper < 0.",
+    "interpretation": "All metrics are exposed ACIS-proxy development evidence. No model promotion, fresh confirmation, settlement-exact claim, executable edge, or profitability inference."
   },
+  "mapping": {
+    "interior": "S(f)-S(c+1)",
+    "lower_tail": "1-S(c)",
+    "rps": "mean of five squared cumulative probability errors for six ordered categories",
+    "survival_semantics": "S(k)=P(integer settlement temperature >= k)",
+    "upper_tail": "S(f+1)"
+  },
+  "market_execution": "Normalized historical midpoint only; no executable bid/ask, fee, slippage, latency, fill, liquidity, or capital model.",
+  "mode": "Prior Strategy Refinement",
+  "owner": "Researcher 2",
+  "policy": "For each benchmark decision key, use frozen #53 location/scale only on an exact key match; otherwise use the benchmark row's frozen C1 probability vector exactly. No interpolation, nearest-time substitution, backfill, or changed benchmark population.",
+  "primary_metrics": [
+    "All-key policy RPS minus C1 RPS.",
+    "All-key policy RPS minus normalized midpoint RPS."
+  ],
+  "protocol_predeclared_commit": "fcd227e",
+  "schema_version": 1,
+  "scorer": {
+    "commit": "cb1c318",
+    "path": "scripts/research/evaluate_researcher2_r7_market_rps_fallback_v1.py",
+    "self_test": "six-bracket mapping, normalization, and RPS passed on synthetic inputs before score lock",
+    "sha256": "31aaeb735cc62a1393125287e8a5302d15dc33b26a24df0ee653d53591b9a041"
+  },
+  "scorer_frozen_commit": "cb1c318",
+  "secondary_metrics": [
+    "Exact-match-only #53 RPS minus C1 and normalized midpoint RPS.",
+    "Per-station effects and paired intervals.",
+    "Fallback fraction, local-time bands, and bracket interior/tail diagnostics."
+  ],
   "selection_and_multiple_testing": "One fixed candidate in this screen; #53 itself was selected from exposed development research. Bootstrap intervals are descriptive and not multiplicity-corrected confirmation.",
   "source_register": "reports/research/researcher2_r7_market_rps_fallback_v1/source_register.md",
-  "brief": "reports/research/researcher2_r7_market_rps_fallback_v1/research_brief.md"
+  "source_timing_and_settlement": "Historical #53 source-ready timing is not independently certified. Benchmark winner labels are ACIS proxies; exact event rules, named settlement record/revisions, and exchange payouts are not bound for every row.",
+  "status": "PREDECLARED",
+  "target": "The existing benchmark's ACIS-proxy six-bracket winner_index; this is not verified event-specific exchange settlement.",
+  "thesis": "The single frozen #53 distribution will improve integer Kalshi-bracket RPS versus corrected C1 on the complete exposed benchmark when #53 is used on exact available keys and C1 is the exact fallback elsewhere.",
+  "trigger": {
+    "artifact": "reports/research/researcher2_r7_composition_audit_v1/REPORT.md",
+    "commit": "c5a7309b7358261386009e8b181736b341a176cb",
+    "fact": "Independent reconstruction reproduced the frozen #53 CRPS improvement using existing hash-pinned outputs."
+  },
+  "uncertainty": {
+    "method": "Paired station-stratified bootstrap resampling station-dates within each station.",
+    "replicates": 20000,
+    "seed": 20260911
+  }
 }

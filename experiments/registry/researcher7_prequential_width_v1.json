@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher7_prequential_width_v1",
+  "owner": "Researcher 7",
+  "board_task": 53,
+  "state": "frozen_before_development_scoring",
+  "base_commit": "29ee6a5c42202ab92ea84af8b9c1e1c34bb6cb74",
+  "branch": "codex/researcher7-prequential-width-v1",
+  "hypothesis": "The explicitly prequential, date-purged, out-of-sample-residual nonlinear center developed by Researcher 6 (#48) combines additively with the strictly earlier-OOF station/time-band dispersion calibration of Researcher 4 (#45). Their fixed logistic center-width combination will lower pooled CRPS against each of the individual components on all identical original frozen B decisions without fitting new parameters or selecting stations or regimes based on test outcomes.",
+  "candidate_family": "Single no-fit logistic CDF P(T>=k)=sigmoid((center_48-k)/scale_45), integer threshold k=40..110F inclusive, with weather-contract integer bracket masses from consecutive survival differences. Exactly one fixed candidate. All original B test decisions included.",
+  "new_information": "The original #50 center/width composition passed a registered historical numerical gate but used #42's noncompliant in-sample-residual booster. #48 learns residuals from preceding ridge models which excluded their own target dates under purged OOF blocks, providing a structurally cleaner center to compose with #45. The proposed no-fit composition has not been scored. EMOS literature supports independent location and dispersion modeling, but improvement is falsifiable and unknown.",
+  "allowed_datasets": [
+    "Frozen original C1+B predictions: reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz, SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "Existing Researcher 4 frozen width predictions: reports/research/researcher4_online_width_v1/scored/predictions.csv.gz, SHA256 70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc, base branch commit 84a7805",
+    "Existing Researcher 6 #48 prequential-OOF residual center predictions, source relative path reports/research/researcher6_prequential_residual_v1/scored/predictions.csv.gz, exact SHA256 2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0, frozen #48 scorer commit 42fb35c, pre-score registry commit bf94cba. The scored artifact must be source-committed by its own owner before #53 runs its one score; no mutable or uncommitted file permitted for scoring.",
+    "Original exploratory task #50 saved scored predictions SHA256 a1941bede689558c7e01d8eda11a920d4c20d5c0b8cc942e0878d84eb0ca01e9 only for a labeled secondary noncompliant-parent historical context, never a primary eligible comparator or future-confirmation source."
+  ],
+  "input_hashes": {
+    "original_b": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "width_45": "70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc",
+    "prequential_48": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0"
+  },
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "No new weather features or dates. #48 inner residual-target ridges use four preceding 21d OOF target blocks, with ridge training strictly before each target block and at least a seven-calendar-day embargo; outer test labels never train #48's correction. #45 uses preceding B OOF weather/labels dated strictly before each outer test fold minus seven calendar days, with station/time band shrinkage. #53 performs no training and simply combines each row's already-frozen center/scale using only the same row's as-of decision key. Historic B forecast/observation source publication delays remain convention-based, not certified receipts; ACIS daily-high labels are proxy rather than source-certified Kalshi contract settlement. Do not assert actual live eligibility until #21/#11 readiness and source-label binding.",
+  "training_interval": "Zero additional training, calibration, or outcome-based parameter selection for #53. #48 inner 4x21d prequential OOF blocks and #45 pre-outer test prior OOF labels are as frozen in their own registries. Evaluate exact all 42657 original chronological out-of-sample decision keys, 28 station-folds, 814 station-dates, 8 stations, 2026-02-03..2026-06-29, 05:00..19:00 civil-local 15-min decisions. No July 2026 previously consumed holdout or any unknown source-ready future rows.",
+  "development_folds": [
+    "All originally frozen C1+B chronological station-fold test decisions: 42657 keys, 28 folds, 814 independent station-dates. Assert all exact (station,fold_id,event_local_date,decision_time_utc) keys, B center/width/label and stored per-row B/#45/#48 scores match after source hash verification.",
+    "Every 15-min prediction of a station-date remains jointly dependent: average within day then equal average over dates per station and eight stations. Keep all stations and all time bands regardless of outcome; no dropping or post-score gates."
+  ],
+  "model": {
+    "center_f": "Unmodified candidate_location_f from committed #48 OOF-prequential trained output.",
+    "scale_f": "Unmodified candidate_scale_f from committed #45 original B-location chronological width calibration.",
+    "survival": "sigmoid((center_f-k)/scale_f), k=40..110 integer inclusive; open tails for <40 and >=110, numerical monotonicity, mass and [0,1] checks.",
+    "comparators": "B (original B center/scale), #48-only (prequential center/B scale), #45-only (B center/calibrated scale), all exact matched keys; #50 is separate secondary qualitative 0.883200F context but noncompliant upstream source.",
+    "selection": "No parameters, weights, fallbacks, stations, time-band switches, shape tuning or held-out outcome selection; exactly one candidate composition and one score."
+  },
+  "primary_metric": "Integer threshold CRPS sum_{k=40}^{110}(P(T>=k)-1{Y>=k})^2 in degrees Fahrenheit, average decisions within each station-date then dates equally within station then stations equally. Joint paired primary incremental contrasts candidate-minus-#48 and candidate-minus-#45; candidate-minus-B is also reported.",
+  "baseline": "Frozen eligible original B OOF baseline SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c with equal-station/date CRPS 0.91372024F. Stronger individual development components #45 width-only 0.90011550F, #48 new prequential OOF center-only 0.90175849F. Test both as incremental comparators. Former #50 historical 0.88320029F cannot count as production-eligible baseline because #42 source failed preregistration.",
+  "bootstrap": {
+    "station_date_within_station_draws": 4000,
+    "seed": 20261103,
+    "confidence_interval": "Two-sided 95% paired percentile interval, resample station-date blocks within each of eight stations, equal weight each station.",
+    "supplemental": "Date-correlated joint 7-calendar-day block bootstrap across stations to assess cross-station calendar weather clustering, 4000 replicates seed 20261104; informational, not an independent test."
+  },
+  "safety_checks": [
+    "Stop NO_SCORE on any of three source hashes mismatch, #48 not yet committed to its own Git branch, source key/fold/date mismatch or any >1e-6F B center/width/label/stored score reproduction deviation.",
+    "Exactly 42657 rows, 814 station-dates and 28 station folds; every station present, all rows finite and positive scale, logistic survival monotone and normalized integer bracket masses.",
+    "No station average composite-minus-B score may be worse than +0.02F; no station average may worsen more than +0.02F relative to #48 or #45.",
+    "Composite 99th-percentile per-decision CRPS no more than +0.25F above the better component #45/#48. Composite absolute empirical central 90pct interval coverage error may be at most +0.03 worse than better calibrated component; report raw coverage and location MAE.",
+    "Report station/fold/month/civil-local 05:00-09:59,10:00-14:59,15:00-19:00 slices and all 8 station-date CI; no automatic gating on cherry-picked slices. Report worst p95 absolute location error, frequency error >=5F and central 90% coverage.",
+    "No model fit, new data collection/download, market quote/outcome scoring, performance re-labeling or live trading; no independent audit of #48 or #45 by Researcher 7."
+  ],
+  "stop_conditions": [
+    "Historical numerical ADVANCE_FRESH_CONFIRMATION_ONLY if both incremental candidate vs #48 and vs #45 CRPS improvements are each >=0.005F (delta <=-0.005F), both paired bootstrap 95% CI upper <0, at least 6 of 8 station means improve versus B, and all station, tail and 90% interval coverage safety checks pass. If not, classify REJECT/INCONCLUSIVE, do not alter candidate or thresholds post-score.",
+    "Despite numerical PASS, #48 is still awaiting independent review and all 2026 dates are exposed development ACIS proxy: only future genuinely unseen source-ready station-dates with exchange-bound label version, approved model and production acceptance may support eventual advancement. Preserve #50 as exploratory. Never claim Kalshi edge without properly timed executable quotes, fees, spreads, slippage and fills.",
+    "Run exactly one fixed registered candidate development score. A subsequent substantially different mechanism requires its own new preregistration and board task, new branch with separate score, never reinterpret reused folds as fresh confirmation."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

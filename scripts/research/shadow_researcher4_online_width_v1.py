@@ -27,6 +27,7 @@ NAME="researcher4_online_width_v1"
 SCORE=ROOT/"scripts/research/score_researcher4_online_width_v1.py"
 REG=ROOT/"experiments/registry/researcher4_online_width_v1.json"
 STATE=ROOT/"reports/research/researcher4_online_width_v1/shadow/CALIBRATION_STATE.json"
+FROZEN_B_POLICY=ROOT/"reports/research/full_history_c1_b_shadow_v1/config.json"
 ZONES={"KATL":"America/New_York","KAUS":"America/Chicago","KBOS":"America/New_York",
        "KDEN":"America/Denver","KLAX":"America/Los_Angeles","KMSY":"America/Chicago",
        "KPHX":"America/Phoenix","KSEA":"America/Los_Angeles"}
@@ -57,7 +58,9 @@ def build_state()->dict:
     per_day=module.aggregate_days(rows,module.scored_matrix(rows,m))
     final_date=max(r["event_local_date"] for r in rows)
     cutoff=(date.fromisoformat(final_date)+timedelta(days=1)).isoformat()
-    earliest=(date.fromisoformat(final_date)+timedelta(days=8)).isoformat()
+    last_label_embargo=(date.fromisoformat(final_date)+timedelta(days=8)).isoformat()
+    frozen_b_start=json.loads(FROZEN_B_POLICY.read_text(encoding="utf-8"))["prospective_start_event_local_date"]
+    earliest=max(last_label_embargo, frozen_b_start)
     factors={}
     diagnostics={}
     for station in sorted(ZONES):
@@ -69,6 +72,9 @@ def build_state()->dict:
     result={"schema_version":1,"mode":"SHADOW_ONLY_NOT_APPROVED_FOR_LIVE_OR_SETTLEMENT",
             "fit_input_sha256":reg["parent_predictions_sha256"],"registry_sha256":sha(REG),
             "training_last_event_date":final_date,"earliest_eligible_event_date":earliest,
+            "label_embargo_earliest_date":last_label_embargo,
+            "frozen_b_prospective_start_date":frozen_b_start,
+            "frozen_b_config_sha256":sha(FROZEN_B_POLICY),
             "time_bands_civil_local":["05:00-09:59","10:00-14:59","15:00-19:00"],
             "station_time_band_factors":factors,"training_support":diagnostics,
             "no_market_or_trade_data":True,"requires_accepted_b_event":True}
@@ -110,6 +116,8 @@ def apply_file(input_path:Path,output_path:Path)->int:
     if not STATE.is_file():raise RuntimeError("no frozen shadow calibration state; run --build-state")
     state=json.loads(STATE.read_text(encoding="utf-8"))
     if state["registry_sha256"]!=sha(REG):raise RuntimeError("registry identity changed")
+    if state.get("frozen_b_config_sha256")!=sha(FROZEN_B_POLICY):
+        raise RuntimeError("frozen B prospective policy identity changed")
     with input_path.open("r",encoding="utf-8",newline="") as f:
         rd=csv.DictReader(f)
         names=rd.fieldnames or []

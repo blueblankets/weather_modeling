@@ -36,6 +36,14 @@ class ShadowTests(unittest.TestCase):
         self.row["event_local_date"]="2026-03-01"
         with self.assertRaises(ValueError):MOD.apply_one(self.row,self.state)
 
+    def test_shadow_model_cannot_start_before_frozen_b_start(self):
+        parent_policy=json.loads(MOD.FROZEN_B_POLICY.read_text(encoding="utf-8"))
+        self.assertEqual(parent_policy["prospective_start_event_local_date"],"2026-09-21")
+        state=dict(self.state)
+        state["earliest_eligible_event_date"]="2026-09-21"
+        row={**self.row,"event_local_date":"2026-09-20","decision_time_utc":"2026-09-20T16:00:00Z"}
+        with self.assertRaises(ValueError):MOD.apply_one(row,state)
+
     def test_wrong_upstream_probability_or_clock_rejected(self):
         self.row["b_survival"]="0"*71
         with self.assertRaises(ValueError):MOD.apply_one(self.row,self.state)
@@ -46,6 +54,8 @@ class ShadowTests(unittest.TestCase):
             cfg=dict(self.state)
             with MOD.REG.open("rb") as f:
                 cfg["registry_sha256"]=hashlib.file_digest(f,"sha256").hexdigest()
+            with MOD.FROZEN_B_POLICY.open("rb") as f:
+                cfg["frozen_b_config_sha256"]=hashlib.file_digest(f,"sha256").hexdigest()
             saved=MOD.STATE
             try:
                 MOD.STATE=target/"CALIBRATION_STATE.json"

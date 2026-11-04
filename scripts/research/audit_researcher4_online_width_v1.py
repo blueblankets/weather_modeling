@@ -62,6 +62,34 @@ def shared_date_bootstrap(rows, n=4000, seed=20261105):
             "shared_date_bootstrap_95pct_ci_f":[float(x) for x in np.quantile(draws,[.025,.975])]}
 
 
+def seven_day_block_bootstrap(rows, n=4000, seed=20261106):
+    """Diagnostic circular-week blocks preserve within-week temporal dependence."""
+    byday=defaultdict(list)
+    for r in rows:
+        byday[(r["station"],r["event_local_date"])].append(float(r["delta_crps_f"]))
+    stations=sorted({s for s,d in byday})
+    days=sorted({d for s,d in byday})
+    idx={d:i for i,d in enumerate(days)}
+    values=np.full((len(stations),len(days)),np.nan)
+    for i,station in enumerate(stations):
+        for (s,day),v in byday.items():
+            if s==station:values[i,idx[day]]=np.mean(v)
+    rng=np.random.default_rng(seed)
+    samples=[]
+    for _ in range(n):
+        blocks=[]
+        while len(blocks)<len(days):
+            start=int(rng.integers(0,len(days)))
+            blocks.extend((start+j)%len(days) for j in range(7))
+        with np.errstate(invalid="ignore"):
+            means=np.nanmean(values[:,blocks[:len(days)]],axis=1)
+        if np.all(np.isfinite(means)):
+            samples.append(float(np.mean(means)))
+    return {"block_length_days":7,"sampled_calendar_days":len(days),
+            "valid_draws":len(samples),
+            "circular_seven_day_block_bootstrap_95pct_ci_f":[float(x) for x in np.quantile(samples,[.025,.975])]}
+
+
 def independently_check_training_factors(source_rows, folds, policy):
     """Recompute every multiplier from *eligible earlier* OOF station-days."""
     factors=np.asarray(policy["scale_multipliers"],dtype=float)
@@ -170,18 +198,31 @@ def run():
     mean=float(np.mean(list(station_deltas.values())))
     assert abs(mean-metrics["candidate_minus_b_equal_station_date_crps_f"])<1e-11
     assert all(abs(v-metrics["stations"][s]["delta_crps_f"])<1e-11 for s,v in station_deltas.items())
+    # A central 90% interval is the 5th--95th percentile logistic interval.
+    # Verify the safety metric independently to catch 80%-vs-90% confusion.
+    for station in per_station:
+        z=[r for r in result if r["station"]==station]
+        baseline=np.mean([abs(float(r["label_f"])-float(r["location_f"])) <=
+                          math.log(19)*float(r["bscale_f"]) for r in z])
+        candidate=np.mean([abs(float(r["label_f"])-float(r["location_f"])) <=
+                           math.log(19)*float(r["candidate_scale_f"]) for r in z])
+        assert abs(float(baseline)-metrics["stations"][station]["b_90pct_coverage"])<1e-12
+        assert abs(float(candidate)-metrics["stations"][station]["candidate_90pct_coverage"])<1e-12
     by_fold=[]
     for f in folds:
         subset=[float(new[k]["delta_crps_f"]) for k in new if k[0]==f["station"] and k[1]==str(f["fold_id"])]
         by_fold.append({"station":f["station"],"fold":f["fold_id"],"decisions":len(subset),"mean_delta_crps_f":float(np.mean(subset))})
     robustness=shared_date_bootstrap(result)
+    weekly_robustness=seven_day_block_bootstrap(result)
     loo={s:float(np.mean([v for name,v in station_deltas.items() if name!=s])) for s in station_deltas}
     return {"verdict":"PASS", "frozen_parent_rows":len(original),"candidate_rows":len(result),"folds":len(folds),
             "chronological_training_factors_recomputed":causal_factors_audited,
             "max_parent_reconstruction_error_f":max_b_error,"max_candidate_reconstruction_error_f":max_candidate_error,
             "primary_delta_crps_f":mean,"shared_date_robustness":robustness,
+            "seven_day_temporal_robustness":weekly_robustness,
             "leave_one_station_out_delta_f":loo,"fold_diagnostics":by_fold,
             "station_support":{s:len(days) for s,days in per_station.items()},
+            "central_ninety_percent_coverage_verified_for_all_stations":True,
             "cross_station_lookahead":False,"source_downloads":False}
 
 

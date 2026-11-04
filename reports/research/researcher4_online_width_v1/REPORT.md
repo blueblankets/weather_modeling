@@ -70,6 +70,13 @@ the dependence from repeated intraday decisions by using whole days as units.
 The joint-calendar CI is supplementary, not a substitute for the frozen
 primary interval.
 
+An additional *post-score sensitivity*, using circular **seven-day blocks**
+of shared calendar dates, gave a 95% interval **[−0.018714, −0.008399] F**.
+This remains negative when retaining approximately week-long temporal
+dependence, but it cannot guarantee correct uncertainty under longer weather
+regimes, calendar-season drift or repeated research selection. The primary
+preregistered interval still governs the frozen gate.
+
 | Station | Distinct station-dates | Decisions | Δ CRPS (F) | Station/date 95% interval (F) |
 |---|---:|---:|---:|---:|
 | KATL | 90 | 4,966 | −0.016014 | [−0.025332, −0.007202] |
@@ -96,12 +103,17 @@ Of 28 folds, **20 improve, seven are unchanged, and KDEN fold 3 regresses
 by about +0.0278 F**. These diagnostics were not used to change a
 multiplier, station policy or the predefined success gate.
 
-**Calibration limitation:** observed 90% central interval coverage is far
-below nominal at several locations, most notably KMSY (B 68.4%, candidate
-69.4%), despite the CRPS improvement. KAUS central 90% coverage modestly
-declines from 88.6% to 88.1%; no station drops by more than the preregistered
-three percentage-point coverage bound. The candidate reduces sharpness errors
-as scored, but does **not** establish fully calibrated tail probabilities.
+**Calibration limitation:** correctly calculated 90% central interval coverage
+is below nominal at several locations, most notably KMSY (B 81.0%, candidate
+82.9%), despite the CRPS improvement. KATL rises from 86.2% to 88.8% and KDEN
+from 85.4% to 87.5%. KAUS central 90% coverage modestly declines from 93.3%
+to 93.1%; KPHX declines from 93.7% to 93.2%. No station drops by more than the
+preregistered three percentage-point coverage bound. The candidate reduces
+sharpness errors as scored, but does **not** establish fully calibrated tail
+probabilities. The first scored artifact mistakenly evaluated central 80%
+coverage while labeling it 90%; the declared 90% safety test was repaired to
+use `log(19)` as recorded in the predeclaration amendment, then scored again
+with unchanged center, factors, folds, CRPS and other gates.
 
 ## Acceptance interpretation
 
@@ -136,18 +148,36 @@ every fold's training cutoff, support and chosen scale factors;
 reconstruction of all 42,657 survival scores with zero deviation, all
 **84** station/fold/time-band factor choices recomputed from past-only OOF
 dates, the primary aggregation, fold diagnostics and the joint-calendar
-bootstrap. This is code-level independent verification, not a separate human
+and seven-day-block bootstrap. It separately verifies central 90% interval
+coverage for every station. This is code-level independent verification, not a separate human
 auditor nor an untouched test set.
+
+A separate read-only Chat On Steroids reviewer also inspected the scorer,
+registry, frozen B fold construction, output audit, and original 42,657-key
+prediction contract. It found no direct train/test label lookahead under the
+7-day gap, and verified that earlier OOF forecasts remain separate from the
+subsequent outer test. The reviewer emphasized the limits of station-date iid
+resampling, repeated model search on exposed dates, uncertain historical
+source receipts and static post-OOF shadow factors. The joint calendar and
+seven-day-block bootstrap sensitivities, the later-of-two shadow start gate
+and explicit static-state limitation were added in response. This read-only
+review does not satisfy the still-required fresh prospective confirmation.
 
 For future forward-only measurement, an optional adapter is at
 `scripts/research/shadow_researcher4_online_width_v1.py` and a state at
 `shadow/CALIBRATION_STATE.json`. The state is trained on historical OOF
 outcomes only through **2026-06-29** and rejects event dates before
-**2026-07-07**. It accepts *only* accepted B event forecasts (station, date,
+**2026-09-21**, the later of the seven-day outcome embargo and the frozen
+C1+B prospective start date. It binds the frozen shadow-model config hash.
+It accepts *only* accepted B event forecasts (station, date,
 UTC decision time, B center, B scale and B survival vector), checks that the
 upstream distribution matches the formula and rejects any label, price or
 market column. The adapter is marked **SHADOW ONLY / UNCONFIRMED**, is
 disabled by default, and has not generated a real accepted event forecast.
+The stored factors are a **static snapshot** trained on the accepted historical
+OOF release. They do not automatically update from newly settled events; an
+operational implementation would need a receipt-timed, versioned chronological
+label-update service and a separately accepted recalibration schedule.
 
 The first real operational gate is task #21's raw-source-to-accepted 29-field
 C1+B event producer. Next, task #11's prospective station-event-date paired

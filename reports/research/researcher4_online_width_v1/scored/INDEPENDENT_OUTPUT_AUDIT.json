@@ -1,5 +1,6 @@
 {
   "candidate_rows": 42657,
+  "central_ninety_percent_coverage_verified_for_all_stations": true,
   "chronological_training_factors_recomputed": 84,
   "cross_station_lookahead": false,
   "fold_diagnostics": [
@@ -187,6 +188,15 @@
   "max_candidate_reconstruction_error_f": 0.0,
   "max_parent_reconstruction_error_f": 0.0,
   "primary_delta_crps_f": -0.013604739866265038,
+  "seven_day_temporal_robustness": {
+    "block_length_days": 7,
+    "circular_seven_day_block_bootstrap_95pct_ci_f": [
+      -0.01871350412621195,
+      -0.008399173130833689
+    ],
+    "sampled_calendar_days": 141,
+    "valid_draws": 4000
+  },
   "shared_date_robustness": {
     "calendar_dates": 141,
     "shared_date_bootstrap_95pct_ci_f": [

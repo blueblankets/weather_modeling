@@ -402,8 +402,8 @@ def score() -> dict:
     means = {field: helper.equal_station_date(joined, field) for field in fields}
     delta_fields = ("candidate_minus_market_rps", "candidate_minus_c1_rps")
     pooled_ci, station_ci = helper.bootstrap(
-        joined, delta_fields, int(protocol["evaluation"]["bootstrap_seed"]),
-        int(protocol["evaluation"]["bootstrap_resamples"]),
+        joined, delta_fields, int(protocol["comparison"]["bootstrap_seed"]),
+        int(protocol["comparison"]["bootstrap_resamples"]),
     )
     station_means = {}
     for station in STATIONS:

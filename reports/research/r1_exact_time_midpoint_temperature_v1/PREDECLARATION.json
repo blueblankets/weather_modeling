@@ -79,7 +79,7 @@
   "scorer": {
     "path": "scripts/research/score_r1_exact_time_midpoint_temperature_v1.py",
     "bytes": 26223,
-    "sha256": "6e7c6cf129230e264732d2c7aa21d9e6439fc59b9fd35a89fbe2ba507ecf773c"
+    "sha256": "803a5c63bc11f139a9fb6be318320524c16127e56f28a82ea10df74c1912edd0"
   },
   "preflight": {
     "path": "reports/research/r1_exact_time_midpoint_temperature_v1/PREFLIGHT.json",
@@ -96,14 +96,24 @@
     "The protocol, scorer, and key-only exact-time PREFLIGHT.json are committed and pushed.",
     "The worktree is clean and the pushed branch head equals the local scoring commit."
   ],
-  "pre_score_execution_correction": {
-    "attempt_commit": "4a4846fbe5a196976377bd79f5e78da5137376f5",
-    "outcome": "ABORTED_BEFORE_OUTER_TEST_EVALUATION_NO_OUTPUT",
-    "error": "The invocation parsed the frozen existing source and completed the past-only gamma fit for block one, then attempted to look up a warmup event date in the outer-test date map and raised KeyError. No held-forward row was scored and no result file or metric was written or emitted.",
-    "correction": "Restrict block test-row selection to dates present in the outer-test date map. The model, data, date split, training rule, and gates are unchanged.",
-    "first_block_training_fit_completed": true,
-    "test_metrics_written": false
-  },
+  "pre_score_execution_corrections": [
+    {
+      "attempt_commit": "4a4846fbe5a196976377bd79f5e78da5137376f5",
+      "outcome": "ABORTED_BEFORE_OUTER_TEST_EVALUATION_NO_OUTPUT",
+      "error": "The invocation parsed the frozen existing source and completed the past-only gamma fit for block one, then attempted to look up a warmup event date in the outer-test date map and raised KeyError. No held-forward row was scored and no result file or metric was written or emitted.",
+      "correction": "Restrict block test-row selection to dates present in the outer-test date map. The model, data, date split, training rule, and gates are unchanged.",
+      "first_block_training_fit_completed": true,
+      "test_metrics_written": false
+    },
+    {
+      "attempt_commit": "c3f81d258497f5d491ca4f885cef13f1fddfb395",
+      "outcome": "ABORTED_AFTER_ROW_LEVEL_TEST_SCORING_BEFORE_BOOTSTRAP_OR_OUTPUT",
+      "error": "After applying the frozen date split, the scorer computed row-level scores for all 2,416 outer-test rows, then raised KeyError because it looked for bootstrap settings under evaluation instead of comparison. No aggregate metric, interval, result file, or score was emitted or written.",
+      "correction": "Read the already frozen bootstrap seed and resample count from the comparison section. No model, data, split, fit rule, or gate changed.",
+      "outer_test_rows_with_ephemeral_row_scores": 2416,
+      "test_metrics_written": false
+    }
+  ],
   "limits": [
     "This is a market-only calibration model and does not improve weather-feature fitting.",
     "The existing market panel and labels are exposed retrospective evidence; this cannot be treated as fresh confirmation.",

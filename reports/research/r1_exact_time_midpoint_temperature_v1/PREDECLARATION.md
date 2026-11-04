@@ -61,10 +61,13 @@ means **NO ADVANCE** for this fixed calibration.
 The first scorer invocation parsed the existing source and completed the
 past-only gamma fit for block one, then aborted while selecting test rows
 because it tried to look up a warmup date in the outer-test block map. No
-held-forward row was scored and no result file, test metric, or gamma was
-emitted. The correction restricts test-row selection to dates in that map. The
-training rule, model, data, split, and gates are unchanged. This correction is
-recorded in `PREDECLARATION.json` before the successful score.
+held-forward row was scored. The second invocation used the corrected selector
+and computed row-level scores for all 2,416 held-forward rows, then aborted
+before bootstrap summaries or output because it looked for bootstrap settings
+under the wrong protocol section. No aggregate score or interval was emitted
+or written. Both corrections are limited to implementation: the training rule,
+model, data, split, and gates are unchanged. They are recorded in
+`PREDECLARATION.json` before the completed result is emitted.
 
 ## Interpretation limits
 

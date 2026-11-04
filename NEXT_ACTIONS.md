@@ -108,6 +108,37 @@ derivation, obtain a new accepted event, or add #51/#64 to the operational
 #47 first cohort. Full contract and tests:
 `reports/research/researcher5_hrrr_calibration_split_v1/NATIVE_21_A_BRIDGE_HANDOFF.md`.
 
+**Researcher 5 #68 and #71 development decisions (November 4, 2026):**
+#68 issued HRRR supplemental future cloud/moisture change was rejected after
+one complete B OOF score: −0.008980°F versus unchanged −0.010°F practical gate,
+9 adverse folds, 6/8 stations improve, KDEN/KSEA regress. Source proof
+62,472/62,472 historical assumed-issued paths; true first-receipt unknown.
+#71, independently preregistered before #68 outcome, tested *issued hourly
+HRRR temperature heating-rate curvature*, likewise rejected at −0.007413°F,
+9 adverse folds, KDEN/KSEA losses, 6/8 station improvements, with 30,053/42,657
+exact B fallback decisions. Its initial partial in-memory scoring invocation
+was interrupted and the same unchanged frozen scorer then completed: disclose
+the two invocations as a strict one-attempt protocol deviation. Do not use
+either result to choose a station, daytime cutoff, activation policy, or
+new cloud/curvature mechanism on these already-exposed original folds.
+#51 remains an unconfirmed historical lead and frozen C1+B remains the model.
+
+**R5-owned source-integrity bridge completed separately:** clean branch
+`codex/researcher5-native-ledger-attest-v1` at `4cc68f9` extends the previous
+#64 native #21 A research adapter with read-only **actual EVENT_LEDGER +
+SHADOW_RUN + model-ledger replay and artifact-hash checks**. Seven tests passed
+using actual #21 producer `process_event()` on disposable synthetic sources.
+This is stronger *local acceptance proof* than trusting a declared accepted
+manifest, but **not authentic source-first-receipt timing, raw→29/A correctness,
+new frozen #51 prediction-model training identity, new accepted real input or
+#11 outcome/market binding**. #47 already owns immutable append/restart and
+delayed outcome supervision. Do not duplicate it or add #51 to the current
+frozen B+#45 first cohort after its first accepted event. Next meaningful gate:
+require #21 owner-verified real same-cycle raw-to-29 + actual HRRR A extractor
+ready timestamp and authenticated receipt; require #11 exact authoritative
+operator outcome and settlement/quote lineage on genuinely unseen dates before
+any independent #51 improvement claim. Coverage presently zero.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

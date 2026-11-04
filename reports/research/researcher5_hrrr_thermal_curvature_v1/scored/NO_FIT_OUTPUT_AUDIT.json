@@ -1,0 +1,37 @@
+{
+  "B_parent_SHA256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "actual_receipts_certified": false,
+  "candidate_minus_original_51_CRPS_same_exposed_dates_exploratory": 0.008535470101674963,
+  "decision_count": 42657,
+  "exact_B_fallback_decisions": 30053,
+  "experiment_id": "researcher5_hrrr_thermal_curvature_v1",
+  "future_confirmation_date_count": 0,
+  "head_activated_decisions": 12604,
+  "head_activated_folds": 28,
+  "historical_hourly_HRRR_label_free_source_sha256": "a300308bba11455472c6ea0ad5f741cdbd6bf74ad4d5a7f0d50b711152a07e77",
+  "historical_same_cycle_label_free_source_proof_sha256": "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420",
+  "market_settlement_operator_certified": false,
+  "max_reconstructed_differences": {
+    "B CRPS parity": 1.6322498908039051e-12,
+    "B center parity": 2.2026824808563106e-12,
+    "candidate CRPS parity": 0.0,
+    "delta arithmetic": 0.0,
+    "label parity": 0.0
+  },
+  "original_frozen_B_model_changed": false,
+  "paired_candidate_minus_B_CRPS": -0.007413246846763817,
+  "registry_SHA256": "9285f02c1afa2725acf35f86d5f9679cb808f4a9a706dd22b26aefc85b4eb273",
+  "score_script_SHA256": "14bd8724d13c0c377f044978bb395395540f14424d51b772fb98b84e66dc8862",
+  "seven_observed_date_block_bootstrap": {
+    "block_width_consecutive_observed_station_dates": 7,
+    "point_estimate_f": -0.007413246846763817,
+    "pooled_95pct_ci": [
+      -0.009884612702083344,
+      -0.005355277536902328
+    ],
+    "resamples": 3000,
+    "seed": 20261103
+  },
+  "station_date_count": 814,
+  "status": "NO_FIT_OUTPUT_AND_SOURCE_ID_AUDIT_PASS_NOT_INDEPENDENT_TRAINING"
+}

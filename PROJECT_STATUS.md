@@ -105,6 +105,39 @@ certification; zero fresh accepted B+A events or authoritative outcomes exist.
 No model promotion, source collection or update to operational C1+B. See
 `reports/research/researcher5_hrrr_calibration_split_v1/REPORT.md`.
 
+**Researcher 5 #68 issued-HRRR supplemental cloud/moisture forecast-path
+experiment — REJECTED (separate clean branch, not merged).** The complete
+historically assumed-available HRRR temperature+HRRR_supp cloud/dewpoint path
+sources were pinned from the existing original Stage1 caches at 62,472/62,472
+original physical decision keys; no additional forecast was collected.
+Registered weather CRPS delta versus frozen C1+B was **−0.00897988°F**, date
+95% CI [−0.01114865,−0.00689434]°F, 6/8 station improvements, but 9/28
+regressing folds and KDEN/KSEA point losses. It **fails the unchanged −0.010°F
+minimum**. The saved 42,657-row score independently passed a no-fit arithmetic
+audit; its post-save diagnostic print failed with an obsolete field key and the
+original result was deliberately not rerun. Final report on clean pushed branch
+`codex/researcher5-hrrr-cloud-moist-path-v1` at `dbc233c`.
+
+**Researcher 5 #71 issued-HRRR hourly-temperature heating-rate experiment —
+REJECTED (branch-only, not merged).** Its distinct protocol was committed at
+`3f29489` **before #68 outcome access**. On the 28 original B folds/42,657
+keys, frozen B 0.91372024→candidate 0.90630700°F, **−0.00741325°F**,
+95% station/date CI [−0.00922434,−0.00569985]°F. Six stations improve,
+KDEN/KSEA regress slightly, 9/28 folds regress and all original tail/station
+gates pass, but the practical −0.010°F rule **fails**. Only 12,604 keys use
+the new source-confirmed-as-historical hourly head; the other 30,053 are exact
+B fallback. Prescore source proof covered 62,472 original keys (47,128 have
+3-hour consecutive forecast temperature geometry). Source issue times are
+historically assumed, not actual receipt-certified; settlement labels remain
+ACIS proxy. An initial partial scoring invocation was interrupted in memory
+before saving, then the frozen scorer was rerun to complete; this is a
+**one-attempt governance deviation** explicitly documented in the report,
+not an independent confirmation. No correction, operational B change or
+model promotion. Separate R5-native accepted-ledger/SHADOW_RUN attestation
+at `4cc68f9` is tested research-only plumbing; #21 real receipts and #11
+authoritative outcomes still absent. Full #71 report:
+`reports/research/researcher5_hrrr_thermal_curvature_v1/REPORT.md`.
+
 ## Current system
 
 | Layer | Current state |

@@ -1,0 +1,54 @@
+{
+  "experiment_id": "researcher6_physical_max_censor_v1",
+  "owner": "Researcher 6",
+  "branch": "codex/researcher6-physical-max-censor-v1",
+  "base_commit": "a7bd619",
+  "hypothesis": "An observed running high is a known lower support bound on the SAME-OPERATOR eventual daily maximum. Frozen B and #55 already clip their location to this as-of maximum, but their logistic probability distributions continue to assign nonzero probability below the observed high. A physically censored daily-maximum distribution obtained as max(observed high so far, latent future maximum) may yield larger and more stable proper-score improvements than the past shape/scale recalibrations, especially after the day's maximum has been reached. Such a model is valid only if the running high shares the target station, measurement operator and fixed-LST window; historical ACIS outcome vs Stage1 source mismatches must be counted and block promotion.",
+  "mechanism": "Deterministic observed-maximum support censoring, not change to forecast center/scale/skew, not R4 width recalibration, R7 #59 composition, R5 HRRR feature experiments, R2 residual memory or R6 #60/#61/#65 shape recalibration. The original B 29-feature source already includes max_temp_so_far_f at every decision, in the original as-of panel. We do not fit, tune or learn any parameter or create any new weather source.",
+  "science": [
+    "Daily maximum is the maximum over time, hence (under matching station/operator/window) daily max cannot be below the already-observed running maximum. Distribution of max(constant m, random X) has an atom at m and unchanged survival for thresholds t>m.",
+    "Jolliffe (2017), Probability forecasts with observation error: what should be forecast? https://doi.org/10.1002/met.1626 : source/observation operator error means the historical floor is not automatically a certified bound for an ACIS proxy or Kalshi contract.",
+    "Gneiting et al. (2005), Calibrated Probabilistic Forecasting Using Ensemble Model Output Statistics and Minimum CRPS Estimation, https://stat.uw.edu/research/tech-reports/calibrated-probabilistic-forecasting-using-ensemble-model-output-statistics-and-minimum-crps : appropriate full probabilistic forecasts and proper scoring."
+  ],
+  "method": {
+    "exact_censoring": "For each original B test/calibration decision with causal observed maximum m=max_temp_so_far_f, original #55 temperature-grid survival S55(t) at t=40..110F, set Snew(t)=1.0 if t<=m else S55(t). This is the survival of max(m,X55), not a truncated conditional and not a new tuned mixture. Discrete threshold t=m is inclusive because target uses Y>=t. Upper/remaining distribution and original B center and scale are unmodified; probabilities remain normalized and nonincreasing. If m nonfinite or physically inconsistent with source as-of baseline input, fail closed rather than silently substituting a future observation.",
+    "causal_provenance": "Recover m for every key directly from the clean SHA-pinned original B Stage1 station rows as the original v5.arrays maximum, requiring original decision_time_utc, station, local-date, parent fold, original location, scale and labels to match B/#55. Exact original B 29-source model data and original two-day train/cal-test embargo, no independent test-label fit. The original Stage1 source is only HISTORICALLY ASSUMED as-of available: no original first-public, GET, receive, parser-ready or consumer-ready receipt certificate; no real prospective event source proof from task #21 and no exact exchange/operator settlement from #11. Never claim source-certified historical causality.",
+    "no_fit": "Zero trained/calibrated parameters, no grid, no alternative source, no label-conditioned fallback, no station/date/clock selection. One frozen censor transform on all 42,657 original B test keys, including missing-source-feature rows; if any mandatory observed max is missing fail entire score, not complete-case selection.",
+    "fixed_benchmark_population": "Original 28 frozen B chronological test folds, eight stations, 814 station-event dates, 42,657 intraday decisions, 40..110F inclusive grid. No new weather data or fresh labels. All results are exposed retrospective ACIS-proxy development. July 2026 was already consumed and will not be called an unseen holdout."
+  },
+  "allowed_datasets": [
+    "Original clean SHA-pinned local Stage1 panel manifest SHA256 3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "Original B 29-feature source local sidecar SHA256 4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+    "Frozen B original 42,657 decisions SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "Frozen #55 predictions SHA256 88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46, original signed-skew coefficients SHA256 922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+    "Original #48 saved predictions SHA256 2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+    "#60 frozen archived negative scored predictions SHA256 27709d38602094541c3c5eb1cd755a5790562dd3c3cc2f7754c59de2e4636f0c",
+    "#61 frozen archived negative scored predictions SHA256 0669323f325758b5845be4885a747b4f60649776ef5a1211b495131bf46dbc2f",
+    "#65 frozen archived negative scored predictions SHA256 3257af96c7748227bfbbabb255733ecd59d4fe9ef6ffa3969f5bd584f46ca6e4"
+  ],
+  "training_interval": "No new training or calibration. Original B location and fold-specific scale on all original 28 chronological station folds, signed skew frozen in #55 from original earlier 30 calibration event dates with original >=2 day train/test separation. Observed high used only as already-available input at each original decision, never later maximum or future label.",
+  "validation": {
+    "primary_CRPS": "Equal-eight-station, equal-station-date average of 15min 40..110F inclusive survival CRPS; new censored #55 vs exact frozen #55 and original B, with original 3000 station/date paired bootstrap seed 20261103 and independent saved-score 7-observed-day moving-block sensitivity.",
+    "secondary_comparison": "Saved #48 prequential center with original fixed #55 skew and same no-fit observed max censor is descriptive only, not a newly trained composite. #60, #61, #65 remain immutable historical comparators; compare scores and coverage without rescoring their models.",
+    "safety_metrics": "Report all exact keys, eight stations/28 folds and 3 civil-local bands, number of modified threshold cells and decision rows, source maximum at or above original B location checks, lower-bound/ACIS proxy label conflicts (label<observed running maximum and integer-grid events contradicting threshold floor), per-station/fold CRPS changes and regressions, empirical continuous central90 CDF quantile coverage of censored law, lower/upper miss frequency, interval width, p99 per-decision CRPS, p95 original B-center absolute error, >=5F frequency, missing maxima/fallback, source receipt/prospective status. Do not interpret ACIS disagreement as invalid physical law for a different target; it is a target/operator mismatch warning."
+  },
+  "safety_checks": [
+    "Reject any source SHA/missing original key/mismatched original B center/scale/label/decision-clock/fold. Exact all original B 42,657 keys and 28 original folds; original max finite for every key, original B mu >= max. No excluded heldout rows.",
+    "Censored survival must be monotone/nonnegative and equals 1 at all integer thresholds <= observed max, equals exact #55 above max, and equals #55 unchanged for original threshold cells above max. All disjoint integer-temperature probabilities nonnegative/sum 1. No Kalshi bracket mapping invented.",
+    "No new training or heldout lookahead; input maxima are raw original pre-decision observations, verified only for historical internal assumptions. Track labeled station/operator mismatch explicitly: if >1% of decisions have historical proxy label < source maximum OR >0.5% have an integer-threshold physical outcome contradiction, then mark SOURCE_OPERATOR_INCONSISTENT_NO_ADVANCE regardless of CRPS. Never label those rows 'future prediction errors' or suppress them.",
+    "Independent saved-output CRPS/central90/tail reconstruction, 28-fold calendar chronology, 3000 station-date and 7-date block confidence interval, eight station/fold/calendar-band safety; flag any central90 interval undercoverage of #55 and B.",
+    "Zero source/network/weather downloads/collection, no label/new model fit, no production or market inference. #21 genuine accepted source-ready event and #11 exact operator/revision-bound settlement remain hard future gates."
+  ],
+  "stop_conditions": [
+    "Exactly one frozen deterministic observed maximum censor applied to original B+#55 on full 42,657 exposed test keys, no revised threshold/timing/weights after score, no band/regime/selected fold gating.",
+    "Historical development ADVANCE_FRESH_CONFIRMATION_ONLY if mean new-minus-55 CRPS <=-0.008F with paired 95% CI upper<0 and new-minus-B CRPS <=-0.020F with 95% CI upper<0; >=6/8 station means improve vs both B and #55; no station mean worsens B by >.020F or has entirely adverse date CI; p99 CRPS worsens B by no more than .25F; original B-center p95/large-error unchanged.",
+    "Coverage/fold: new central90 empirical coverage >= #55-0.005 absolute and >= B-0.015; new lower-tail miss <=#55+0.002 and upper miss <=#55+0.005; no station central90 coverage loses >.025 vs B, no more than FOUR original B adverse source folds and max original B adverse-fold CRPS <=+.07975F; no station label-floor operator conflicts above the preregistered safety threshold.",
+    "If any gate fails NO_ADVANCE. Regardless of pass, no production approval or source-timed Kalshi claim without a single independent reviewer, real accepted #21 consumer-ready forecast event, correct #11 source/operator/revision-bound outcome and quotes, approved frozen model/contract mapping, and 75 complete unseen 8-station dates in fixed 90-day prospective window."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "output_type": "probabilities"
+}

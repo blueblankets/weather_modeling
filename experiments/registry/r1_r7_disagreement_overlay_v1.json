@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1_r7_disagreement_overlay_v1",
+  "board_task": 86,
+  "owner": "Researcher 1",
+  "status": "PREDECLARED",
+  "branch": "codex/r1-r7-disagreement-overlay-v1",
+  "base_commit": "80b13fc",
+  "thesis": "The market is better calibrated overall, but the frozen R7 #53 distribution may add value on the highest-disagreement decisions. A fixed input-only trigger can test this without fitting to outcomes.",
+  "proposal_origin": "Researcher 3 proposed the fixed 90th-percentile high-disagreement overlay on board message #1507 before R1 #85 was scored. This registration fixes its chronology, support, fallback, and scoring rules without using #85 outcomes to change the candidate.",
+  "distinct_from_prior_work": {
+    "task_85": "#85 tested a global past-only arithmetic-pool weight. This candidate either uses the full #53 PMF on a fixed high-disagreement trigger or leaves midpoint unchanged; it does not use or retune #85's fitted weights.",
+    "task_84": "#84 smooths the market PMF from a prior quote and uses no weather candidate. This candidate uses the frozen #53 weather PMF only when it differs strongly from the current midpoint.",
+    "task_83": "#83 tests a global #55 weather contribution; this candidate uses #53 and an input-only trigger. The panel remains shared and correlated.",
+    "task_82": "#82 temperature-calibrates the midpoint alone. This candidate leaves the midpoint untouched on non-triggered and missing-candidate rows."
+  },
+  "candidate": {
+    "source_task": 53,
+    "commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+    "bytes": 7453726,
+    "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "rows": 42657,
+    "key": ["station", "event_local_date", "decision_time_utc"],
+    "fields_used": ["prequential_location_f", "candidate_scale_f"],
+    "fields_excluded": ["label_f", "all stored score fields"],
+    "distribution": "Frozen R7 #53 logistic survival S(k)=sigmoid((prequential_location_f-k)/candidate_scale_f); no center, scale, or shape refit."
+  },
+  "benchmark": {
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "bytes": 16518194,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "parent_rows": 31412,
+    "exact_time_filter": "match_type=exact_minute; all six selected quote epochs equal decision_epoch; market_completion_epoch equals decision_epoch",
+    "exact_time_rows": 10652,
+    "station_dates": 755,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "date_range": ["2026-01-31", "2026-06-29"],
+    "candidate_matches": 9890,
+    "matched_station_dates": 727,
+    "matched_event_dates": 138,
+    "market_only_fallback_rows": 762,
+    "fallback_by_station": {"KLAX": 762},
+    "label": "Existing ACIS-proxy D011 winner_index; not independently verified event-specific Kalshi settlement"
+  },
+  "model": {
+    "d011_mapping": "For less: 1-S(cap). For each between bracket: S(floor)-S(cap+1). For greater: S(floor). Use exact frozen benchmark strikes.",
+    "disagreement": "Total variation distance TV=0.5*sum(abs(p_53-p_midpoint)) over the six ordered D011 probabilities.",
+    "fit_schedule": "One threshold per UTC calendar day D. Use only exact #53-matched rows with decision_time_utc strictly earlier than 00:00 UTC on D minus seven calendar days.",
+    "threshold": "Empirical 90th percentile of past TV distances using the linear quantile definition; trigger only for current TV strictly greater than the threshold.",
+    "training_minimum": {"rows": 1000, "station_dates": 30, "stations": 8},
+    "fallback": "If support is insufficient, do not trigger that UTC day. On every non-trigger and every unmatched exact-time market row, use the normalized midpoint PMF exactly.",
+    "triggered_policy": "On a triggered row, use the frozen #53 PMF at full weight; no mixture weight or other parameter is fit.",
+    "outcomes_used_for_trigger": false,
+    "rps": "Mean of five squared cumulative probability errors over six ordered outcomes"
+  },
+  "primary_metric": "All-row equal-station/date overlay-policy RPS minus raw exact-time midpoint RPS over all 10,652 exact-time rows, including fallbacks.",
+  "secondary_metrics": [
+    "Matched-only (9,890 rows) adapted-policy RPS minus midpoint RPS, with its own paired date-cluster interval.",
+    "Triggered-only raw-row conditional RPS against midpoint as a diagnostic, not a separate pass gate.",
+    "Trigger counts and rates by station, station-date, month, and local-time band; threshold support and distance summaries."
+  ],
+  "uncertainty": {
+    "unit": "calendar event date, resampled jointly across stations; paired station-date means",
+    "replicates": 20000,
+    "seed_all_rows_vs_market": 20261122,
+    "seed_matched_rows_vs_market": 20261123,
+    "interpretation": "Descriptive only; the exact-time panel and proxy labels have already been exposed to prior development experiments."
+  },
+  "gates": {
+    "incremental_market_rps": "All-row delta <= -0.001, paired date-cluster 95% interval upper bound < 0, at least 6/8 station means improve, no station mean worsens by more than +0.005, and raw-row open-tail delta <= +0.005.",
+    "interpretation": "Passing is an exposed ACIS-proxy probability-score improvement only; it cannot establish executable edge or production eligibility."
+  },
+  "fail_closed": [
+    "Candidate or benchmark commit, byte count, SHA-256, rows, unique keys, station set, exact-time population, match/fallback count, matched date support, or fallback station differs from this registry.",
+    "Any D011 boundary, candidate PMF, midpoint PMF, TV distance, or overlay PMF is invalid.",
+    "Any exact-time quote epoch or market completion epoch differs from decision_epoch.",
+    "Any exact-time midpoint row RPS fails reproduction from the frozen PMF and winner_index within 2e-12.",
+    "Any registry or scorer differs from the committed PREDECLARED bytes."
+  ],
+  "data_policy": {
+    "new_weather_data": false,
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "external_collection_or_refresh": false,
+    "output_policy": "Aggregate metrics only; do not persist joined row-level forecasts, prices, labels, or scores."
+  },
+  "exposure": "This is correlated exposed development evidence overlapping #66, #82, #83, #84, and #85; no fresh-confirmation claim is allowed.",
+  "limitations": [
+    "The winner_index is an ACIS proxy, not independently verified event-specific settlement; quote-time contract-rule lineage remains incomplete.",
+    "Historical source-ready timing for the #53 forecasts is not independently certified.",
+    "Normalized midpoint PMFs are not executable bids or asks; fees, spread, latency, queue position, fills, liquidity, capital, and risk are not evaluated.",
+    "The exact-time sample covers January-June 2026 and cannot establish full-year or live-market performance."
+  ],
+  "scorer": {
+    "path": "scripts/research/evaluate_r1_r7_disagreement_overlay_v1.py",
+    "bytes": 36501,
+    "sha256": "f38db0b8bcee5b0ad068be12ccf5e96b5d67a1fa9a25c838bc0aa545f4eb8129"
+  }
+}

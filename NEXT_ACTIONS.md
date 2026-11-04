@@ -17,6 +17,7 @@ collector code and artifacts remain preserved.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
+| P2 | R1 task #86 R7 #53 high-disagreement sparse overlay | `codex/r1-r7-disagreement-overlay-v1` | Commit fixed 90th-percentile past-only TV trigger and scorer, run PMF/trigger preflight without outcomes, then one score with all-row and matched-only views; exposed correlated development only |
 
 ## Model experiment status and gate
 

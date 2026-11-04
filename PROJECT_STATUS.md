@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-11-03**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -80,7 +80,7 @@ merged into `main` as of this status date.
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
-| HRRR PBLH source feasibility | `codex/hrrr-pblh-mixing-feasibility-v1` | **ACTIVE** — source samples decode and all 5,436 bounded V5 schedule index records list HPBL (137,712 decisions; exact indexed ranges total 15.87 GB / 14.780 GiB); one 2026-10-29 t05z/f01 live smoke observed the index at 05:53:25Z and received/decoded the payload at 05:54:02Z for 06:00Z validity; generalized/historical availability and the C1+B event schedule remain open; no model score |
+| HRRR PBLH source feasibility | `codex/hrrr-pblh-mixing-feasibility-v1` | **BLOCKED ON C1+B PRODUCER HANDOFF (branch result)** — all 5,436 bounded V5 schedule index records list HPBL (137,712 decisions; exact indexed ranges total 15.87 GB / 14.780 GiB); three cycle-specific live payloads decoded locally (2026-10-29 05Z/f01; 2026-10-31 03Z/f01 and 04Z/f01). The 2026-10-31 05Z/f01 capture ended `not_observed_by_deadline` after 46 HTTP 404 checks and a 20m38s gap before deadline; this does not establish source absence. The event-driven C1+B schedule and selected-cycle lineage remain unresolved; no model score |
 | Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
 
 ## Completed isolated work awaiting audit or integration

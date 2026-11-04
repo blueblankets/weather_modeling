@@ -390,12 +390,15 @@ model behavior changed in this repair.
 ## Verdict and next gates
 
 **Source sample and index feasibility: PASS. Model feasibility: OPEN.** The
-required field decodes in four hash-bound archive samples and in two separate
-receipt-timed live captures, maps to all eight target grid points, and is
-listed for all 5,436 records in the bounded V5 schedule under the stated
-mapping. The separate 06Z live capture remains receipt-only. This does not
-show incremental model value, causal availability for historical scoring, or
-a Kalshi edge.
+required field decodes in four hash-bound archive samples and three cycle-
+specific locally timed live receipts (2026-10-29 05Z/f01; 2026-10-31 03Z/f01
+and 04Z/f01). It maps to all eight target grid points, and HPBL appears in all
+5,436 records of the bounded V5 schedule under the stated mapping. The separate
+2026-10-29 06Z/f01 capture is receipt-only. The 2026-10-31 05Z/f01 capture
+ended `not_observed_by_deadline` after a 20m38s monitoring gap before the
+fixed deadline, so it adds no decoded source evidence and does not prove the
+field was absent. None of these receipts establishes continuous availability,
+incremental model value, causal historical availability, or a Kalshi edge.
 
 Before any score:
 
@@ -403,13 +406,17 @@ Before any score:
    key schedule. If its keys or cycle/lead mapping differ, repeat this index
    audit for that exact scope before scoring.
 2. Establish continuous receipt-time capture or another conservative
-   availability rule before the intended event-driven inputs. The 05Z and
-   03Z samples were locally received before their 06Z and 04Z valid times; the
-   06Z sample was received after its 07Z valid time following a long monitoring
-   gap. These remain isolated local receipts, not a general latency or
-   historical first-public-availability rule. If a prospective notification
-   trigger is considered, first verify the documented SNS topic's actual HRRR
-   object scope and record notification-to-consumer receipt times.
+   availability rule before the intended event-driven inputs. The 2026-10-29
+   05Z/f01 and 2026-10-31 03Z/f01 and 04Z/f01 payloads were locally received
+   before their respective valid times, but remain isolated manual receipts.
+   The 2026-10-29 06Z/f01 monitor had a 5h20m request gap and received the
+   payload 7h32m after valid time. The 2026-10-31 05Z/f01 monitor ended with
+   46 sequential 404 checks but no requests during the final 20m38s before its
+   deadline. That is a coverage gap, not evidence of source absence. None
+   establishes a general latency or historical first-public-availability rule.
+   If a prospective notification trigger is considered, first verify the
+   documented SNS topic's actual HRRR object scope and record
+   notification-to-consumer receipt times.
 3. Freeze and commit a separate one-scalar candidate registration before
    opening labels or producing a score. Keep the C1+B baseline, rows, folds,
    target, and station-date uncertainty unchanged; do not add interactions or
@@ -435,3 +442,26 @@ range or GRIB payload was requested from NOMADS. The receipt record is
 This is one paired source check, not a latency distribution, a first-public
 time, or a general availability rule. It does not change the open event-driven
 C1+B schedule or authorize model scoring.
+
+### Fifth bounded live capture: 2026-10-31 05Z/f01 — coverage gap
+
+The monitor was bound to the 05Z/f01 HRRR S3 index for 06:00Z validity, with a
+fixed deadline of `2026-10-31T06:15:00.000Z`. Its terminal state is
+`not_observed_by_deadline`. The append-only ledger contains 46 unique,
+sequential index checks, all HTTP 404; no index, field range, or payload was
+accepted. The final request completed at `2026-10-31T05:54:21.893Z`, leaving
+20m38s without another request before the deadline. This is an observation-
+coverage gap: it does not show whether the index appeared during that interval
+or establish that NOAA had not published the field.
+
+The capture summary `LIVE_CAPTURE_T05Z_20261031.json` has SHA-256
+`60aa64ce932d728d26b7370fe88330eebd38e44f1099b783d6f318f31d820a71`; its
+46-event ledger `LIVE_CAPTURE_T05Z_20261031.jsonl` has SHA-256
+`283e4895d21bd353eb348b4073b4f6980bb4808209f68878eb891b9eb2337c6a`. The
+run manifest SHA-256 is
+`1ce98ea0abbf6e09cea350a97c0d78a0e0e50596fd06d251fcc56870b7896ccd`, bound to
+monitor SHA-256
+`3c4fe9a5e114c8a5e2c65e89cd4649d194fa06839734f751fc64e6ca210aed72`. Integrity
+validation confirmed that the manifest, summary, ledger, poll count, and
+terminal status agree. No GRIB payload was received or decoded. No labels,
+Kalshi prices, or scores were used.

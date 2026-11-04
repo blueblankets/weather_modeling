@@ -1,10 +1,10 @@
 # GOES-18 DSR prospective capture — implementation checkpoint
 
 **Status:** the original run was recovered and the 64 MiB daylight preflight
-was armed at 2026-11-04T02:01:37Z. The collector is active in a tracked
-terminal session with approved NOAA network access. Latest verified poll 103
-completed at 2026-11-04T02:16:46Z. Nine accepted receipts are nighttime fill,
-including two late recovery receipts; thirteen pre-arm objects are stale.
+was armed at 2026-11-04T02:01:37Z. The collector is active in tracked
+session 70803 with approved NOAA network access. Latest verified poll 114
+completed at 2026-11-04T02:27:49Z. Nine accepted receipts are nighttime fill,
+including two late recovery receipts; fourteen pre-arm objects are stale.
 1,534,267 of 67,108,864 additional DSR-range bytes are reserved. No daylight
 sample, forecast improvement, settlement, market-price, or trading-edge result
 has been established.
@@ -39,13 +39,13 @@ marked stale and are not being backfilled. All nine accepted scans are
 nighttime at the target stations: all 1,800 window pixels have DQF=0 and raw
 DSR fill 65535, leaving 0 usable nonfill pixels.
 
-The daylight preflight was armed at 02:01:37Z. At poll 103, 14,385,855 bytes
+The daylight preflight was armed at 02:01:37Z. At poll 114, 15,106,751 bytes
 were reserved under the original 8 GB cap and 1,534,267 bytes of the
 67,108,864 additional DSR-range cap had been reserved. Those range bytes came
 from the two explicit recovery retries, not a daylight sample. The recovered
 scans ended on October 31 and were accepted locally roughly 93 hours later;
 they are excluded from the post-arm 12+3 sample and are not evidence of NOAA
-publication delay. The tracked collector session is 70803. The latest poll
+publication delay. The tracked collector session is 70803. Poll 114
 succeeded, but no daylight sample is available yet. Polls 97–101 had retryable
 DNS failures before a listing response; network-enabled polling then succeeded.
 
@@ -97,17 +97,42 @@ Checks completed on 2026-10-31:
   the object then completed. An intentionally modified receipt was rejected
   by its digest check. Both checks used ignored smoke directories and are not
   part of the prospective run.
-- On 2026-11-04, the 20 prospective-collector tests and four new daylight
-  preflight auditor tests passed. The new auditor's synthetic checks cover a
-  passing sample, insufficient eligible-station coverage, incomplete sample
-  status and modified-receipt rejection. No live daylight sample has yet been
-  audited.
+- On 2026-11-04, all 32 focused tests passed across the collector, daylight
+  preflight auditor and DSR/CSM overlap auditor. Synthetic checks cover
+  persistence recovery, a passing preflight, failed station coverage,
+  incomplete samples, tampered receipts, and recovery parser hashes that are
+  accepted only when bound by the append-only ledger. No live daylight sample
+  has yet been audited.
 
-## Prospective source checkpoint
+## Recovered DSR/CSM overlap audit — 2026-11-04
 
-The latest receipt-validated overlap snapshot is bound to the DSR ledger and
-CSM manifest/ledger through 2026-10-31 04:56:38 UTC. It validates four accepted
-DSR receipts and 277 accepted CSM object identities from task #26. The DSR
+The refreshed receipt-bound snapshot
+[OVERLAP_SNAPSHOT_20261104T0222Z.json](OVERLAP_SNAPSHOT_20261104T0222Z.json)
+has SHA-256
+8b5db349be6c88026604b4ca4bd4610d5abaefe106a596da5a0a4693da5832fe.
+It validates all nine accepted DSR receipt identities and 293 accepted CSM
+identities. Sixteen scan-interval pairs overlap across eight of the nine DSR
+scans; one DSR scan has no CSM interval overlap. Seven of the 23 CSM scans
+inside the DSR window have no DSR overlap. This is temporal source coverage,
+not pixel-level identity, CSM station quality or proof that either product was
+ready for a decision.
+
+All nine DSR receipts are nighttime at the target airports, with 1,800/1,800
+pixels DQF=0 but raw fill; usable flux remains zero. Two receipts were accepted
+during recovery roughly 93 hours after their October 31 scan ends. The audit
+therefore shows both first local listing and accepted local retrieval times;
+the late accepted-retrieval lag is a recovery delay, not NOAA first-public
+latency or decision-time feature availability.
+
+The CSM manifest reports 293 accepted objects and status 'running', but its
+last poll is 2026-10-31T06:18:59.070Z. Current process liveness is not inferred
+from this snapshot. CSM coverage in this task remains KSEA-only evidence.
+
+## Earlier prospective source checkpoint — 2026-10-31
+
+The earlier 2026-10-31T0457Z receipt-validated snapshot was bound to the DSR
+ledger and CSM manifest/ledger through 04:56:38 UTC. It validated four
+accepted DSR receipts and 277 accepted CSM object identities from task #26. The DSR
 summary was current through 04:56:57 UTC after 38 one-minute polls; at that
 summary checkpoint 6,122,574 bytes were reserved and 4,029,076 actual
 range-payload bytes were recorded under the 8 GB cap. There were no missing,
@@ -154,9 +179,10 @@ The source-only matching rule and validation requirements are frozen in
 [`OVERLAP_SNAPSHOT_20261031T0433Z.json`](OVERLAP_SNAPSHOT_20261031T0433Z.json)
 is retained; the refreshed
 [`OVERLAP_SNAPSHOT_20261031T0438Z.json`](OVERLAP_SNAPSHOT_20261031T0438Z.json)
-is retained. The latest
+is retained. The
 [`OVERLAP_SNAPSHOT_20261031T0457Z.json`](OVERLAP_SNAPSHOT_20261031T0457Z.json)
-binds four accepted DSR receipts and the current task-26 CSM manifest/ledger.
+binds four accepted DSR receipts and the task-26 CSM manifest/ledger at that
+checkpoint.
 Neither used forecasts, labels, market prices, probabilities or scores.
 
 ## Interpretation and remaining limits
@@ -192,7 +218,8 @@ product-specific resolution.
 - Initial live source snapshot: `OVERLAP_SNAPSHOT_20261031T0433Z.json`
 - Earlier refreshed live snapshot: `OVERLAP_SNAPSHOT_20261031T0438Z.json`
 - Earlier refreshed live snapshot: `OVERLAP_SNAPSHOT_20261031T0448Z.json`
-- Latest live source snapshot: `OVERLAP_SNAPSHOT_20261031T0457Z.json`
+- Earlier live source snapshot: `OVERLAP_SNAPSHOT_20261031T0457Z.json`
+- Recovery overlap snapshot: `OVERLAP_SNAPSHOT_20261104T0222Z.json`
 - DQF/fill interpretation: `SOURCE_QUALITY_ADDENDUM_20261031.md`
 - Recovery and daylight qualification gate:
   `RECOVERY_AND_DAYLIGHT_QUALIFICATION_AMENDMENT_20261104.md`

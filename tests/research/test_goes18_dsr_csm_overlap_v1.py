@@ -36,6 +36,8 @@ def create_inputs(
     csm_end: str = "2026-10-31T04:23:55.200000Z",
     csm_first_listed: str = "2026-10-31T04:24:00Z",
     csm_retrieved: str = "2026-10-31T04:25:00Z",
+    resumed_script_sha: str | None = None,
+    register_resume_identity: bool = True,
 ) -> tuple[Path, Path]:
     dsr_dir = root / "dsr"
     csm_dir = root / "csm"
@@ -94,7 +96,7 @@ def create_inputs(
             },
             "source_metadata": {"dsr_attributes": {"_FillValue": 65535}},
             "parser": {
-                "script_sha256": SCRIPT_SHA,
+                "script_sha256": resumed_script_sha or SCRIPT_SHA,
                 "range_reader_sha256": RANGE_READER_SHA,
                 "task32_reference_sha256": REFERENCE_SHA,
             },
@@ -104,15 +106,25 @@ def create_inputs(
     write_json(dsr_dir / "objects" / "receipt.json", receipt)
     dsr_ledger = dsr_dir / "ledger" / "events_000001.jsonl"
     dsr_ledger.parent.mkdir(parents=True, exist_ok=True)
-    dsr_ledger.write_text(
-        json.dumps(
+    dsr_events = []
+    if resumed_script_sha and register_resume_identity:
+        dsr_events.append(
             {
-                "event": "object_accepted",
-                "object_key": DSR_KEY,
-                "receipt_sha256": receipt["receipt_sha256"],
+                "event": "collector_resume_code_identity",
+                "original_run_config_script_sha256": SCRIPT_SHA,
+                "active_script_sha256": resumed_script_sha,
+                "reason": "source-only recovery code",
             }
         )
-        + "\n"
+    dsr_events.append(
+        {
+            "event": "object_accepted",
+            "object_key": DSR_KEY,
+            "receipt_sha256": receipt["receipt_sha256"],
+        }
+    )
+    dsr_ledger.write_text(
+        "".join(json.dumps(event) + "\n" for event in dsr_events)
     )
 
     accepted_event = {
@@ -151,6 +163,35 @@ def create_inputs(
 
 
 class DsrCsmOverlapAuditTests(unittest.TestCase):
+    def test_recovery_receipt_hash_is_accepted_when_bound_in_ledger(self) -> None:
+        recovery_sha = "4" * 64
+        with tempfile.TemporaryDirectory() as temporary:
+            dsr_dir, csm_dir = create_inputs(
+                Path(temporary), resumed_script_sha=recovery_sha
+            )
+            result = build_audit(dsr_dir, csm_dir)
+            self.assertEqual(result["counts"]["accepted_identity_valid_dsr_receipts"], 1)
+            self.assertEqual(result["counts"]["rejected_dsr_receipts"], [])
+            self.assertIn(
+                recovery_sha,
+                result["input_identities"]["dsr_collector_script_sha256_identities"],
+            )
+
+    def test_recovery_receipt_hash_without_ledger_identity_is_rejected(self) -> None:
+        recovery_sha = "4" * 64
+        with tempfile.TemporaryDirectory() as temporary:
+            dsr_dir, csm_dir = create_inputs(
+                Path(temporary),
+                resumed_script_sha=recovery_sha,
+                register_resume_identity=False,
+            )
+            result = build_audit(dsr_dir, csm_dir)
+            self.assertEqual(result["counts"]["accepted_identity_valid_dsr_receipts"], 0)
+            self.assertIn(
+                "not bound by run configuration or recovery ledger",
+                result["counts"]["rejected_dsr_receipts"][0]["reason"],
+            )
+
     def test_matches_positive_intersection_and_keeps_dqf_coverage_separate(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             dsr_dir, csm_dir = create_inputs(Path(temporary))

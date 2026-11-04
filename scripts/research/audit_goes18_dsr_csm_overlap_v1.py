@@ -127,6 +127,17 @@ def load_dsr_receipts(run_dir: Path) -> tuple[list[dict[str, Any]], dict[str, An
     if not ledger_paths:
         raise AuditError("DSR run has no receipt ledger")
     ledger_events, partial_tails = read_jsonl(ledger_paths)
+    configured_script_hash = str(config.get("collector_script_sha256") or "")
+    require_sha(configured_script_hash, "DSR run-config collector script")
+    accepted_script_hashes = {configured_script_hash}
+    for event in ledger_events:
+        if event.get("event") != "collector_resume_code_identity":
+            continue
+        if str(event.get("original_run_config_script_sha256") or "") != configured_script_hash:
+            raise AuditError("collector resume identity does not bind to the original run configuration")
+        accepted_script_hashes.add(
+            require_sha(event.get("active_script_sha256"), "DSR resume collector script")
+        )
     event_state: dict[str, tuple[str, str | None]] = {}
     for event in ledger_events:
         key = event.get("object_key")
@@ -180,8 +191,8 @@ def load_dsr_receipts(run_dir: Path) -> tuple[list[dict[str, Any]], dict[str, An
                 raise AuditError("DSR listing and HEAD ETags disagree")
             if listed_size <= 0 or int(identity.get("head_size_bytes", 0)) != listed_size:
                 raise AuditError("DSR listing and HEAD sizes disagree")
-            if parser.get("script_sha256") != config.get("collector_script_sha256"):
-                raise AuditError("DSR parser hash does not match run configuration")
+            if str(parser.get("script_sha256") or "") not in accepted_script_hashes:
+                raise AuditError("DSR parser hash is not bound by run configuration or recovery ledger")
             if parser.get("range_reader_sha256") != config.get("range_reader_sha256"):
                 raise AuditError("DSR range-reader hash does not match run configuration")
             if parser.get("task32_reference_sha256") != config.get("task32_reference_sha256"):
@@ -278,6 +289,7 @@ def load_dsr_receipts(run_dir: Path) -> tuple[list[dict[str, Any]], dict[str, An
         "capture_stop": capture_stop,
         "inputs": {
             "run_config_sha256": config_sha,
+            "collector_script_sha256_identities": sorted(accepted_script_hashes),
             "ledger_segments": [
                 {"path": path.name, "sha256": file_sha256(path)} for path in ledger_paths
             ],
@@ -466,6 +478,9 @@ def build_audit(dsr_run_dir: Path, csm_run_dir: Path) -> dict[str, Any]:
         },
         "input_identities": {
             "dsr_run_config_sha256": dsr_meta["inputs"]["run_config_sha256"],
+            "dsr_collector_script_sha256_identities": dsr_meta["inputs"][
+                "collector_script_sha256_identities"
+            ],
             "dsr_ledger_segments": dsr_meta["inputs"]["ledger_segments"],
             "dsr_partial_ledger_tails": dsr_meta["inputs"]["partial_ledger_tails"],
             "csm_manifest_sha256": csm_meta["manifest_sha256"],

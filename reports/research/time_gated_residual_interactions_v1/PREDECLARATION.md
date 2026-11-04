@@ -27,6 +27,16 @@ station improvement, station safety, tail-safety, and practical magnitude.
 All source identities are checked and parent B location and CRPS must
 reproduce within 1e-8 before any candidate score is accepted.
 
+**Pre-score identity amendment:** the first invocation stopped at parent
+prediction hash verification without loading labels, fitting or scoring.
+The registry initially omitted the final `c` of the expected parent prediction
+SHA-256. The original release manifest and checkout-local manifest also have
+different byte hashes (`651e0e...` vs `b651294...`) because of serialization;
+their parsed JSON objects are exactly equal and both specify the same frozen
+prediction hash, row count and source identity. The registry pins both the
+original release identity and the actual local file hash; no metric, feature,
+fold, gate or hyperparameter has changed.
+
 The accepted Stage-1 historical availability uses assumed publication delays.
 ACIS labels are proxy observations; these are previously exposed development
 dates. Passing a gate would **only** warrant a separate prospective audit.

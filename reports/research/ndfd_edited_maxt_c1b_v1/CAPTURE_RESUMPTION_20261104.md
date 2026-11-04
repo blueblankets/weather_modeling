@@ -141,6 +141,65 @@ consumer timestamps.
 - `receipt_interval_timing_asof_20261104T012930Z.json` — SHA-256
   `de7716709566e0948efea538bc19b01ceb869fde39fcb15ee55ba4ea5346f5cd`.
 
-All artifacts are under `data/derived/ndfd_edited_maxt_c1b_v1/` and are bound
-to the source ledger prefix ending at sequence 309. This checkpoint changes no
-project-wide decision and does not relax a scoring gate.
+The artifacts in the preceding list are bound to the source ledger prefix
+ending at sequence 309. This checkpoint changes no project-wide decision and
+does not relax a scoring gate.
+
+## Current capture and candidate-consumer checkpoint — 2026-11-04 01:59Z
+
+The original collector (PID 40968) and candidate consumer (PID 11224) were
+confirmed by process ID and creation time at 01:55:57Z. Both start times match
+their existing locks. An attempted duplicate launch was refused by the lock
+guard; no lock or ledger was changed by that attempt. The original processes
+continued normally.
+
+Poll 314 received `YGUZ98_KWBN_202611040146` at `2026-11-04T01:54:04.098Z`
+(3,131,326 bytes; SHA-256
+`e7fb4b909b988167bd8235c082bf95bbaf058145983e06c79ed17a8479922226`). The
+parser completed at `01:54:04.929Z`; the separate 24-row candidate adapter
+durably accepted its batch at `01:54:05.421Z` (batch SHA-256
+`df13cdab43e67e1b6ca0b8e89a62787f4b94eb4446007dc7a31f49978d008d53`). This
+ready time belongs only to `ndfd_candidate_interval_max_v1`.
+
+The hash-only integrity audit passes through sequence 316: 317 ledger entries,
+105 verified objects, 330,948,100 bytes, and 187 missed-as-of keys. The new
+01:46Z object was independently reparsed. The receipt-time alignment verifies
+all 105 object hashes and contains 2,544 station-band rows. Across 104 adjacent
+issue transitions, 49 of 2,112 comparable values changed in 14 transitions.
+The 01:16Z-to-01:46Z transition has 24 identical station/band/interval
+identities and 0 value changes. This is source-content evidence only.
+
+At the checkpoint, the source ledger had 317 entries through poll sequence
+316 (tail `f44be43628bf71982193bb99e9ba227dd6a28278b467726216a16fea34ec335f`)
+and the candidate-consumer cursor matched sequence 316. Five separate
+post-bootstrap candidate batches total 120 rows. The refreshed downstream
+readiness sidecar records 0/2,544 C1+B consumer-ready rows; the candidate
+adapter has still not produced the frozen 29-feature event row or a shared
+accepted-event key. No labels, prices, outcomes, or model/trading scores were
+read or produced. The settlement-source/version and preregistration gates
+remain closed; #21's clean upstream handoff and accepted-event interface
+remain the P0 dependency, while this source-feasibility work remains P1.
+
+Follow-up verification at `2026-11-04T02:07:32Z` found both original
+processes still present. Poll 317 completed at `02:04:06.733Z` with HTTP 200
+and no new object; the consumer durably advanced through source sequence 317 at
+`02:04:10.629Z` (source tail
+`99c53120bf241bb2ec582b81a606cc30c02bb3f4661918d29ed71e811ca0b64a`). The
+hash-audited set therefore remains unchanged at 105 objects.
+
+## New bound artifacts — 2026-11-04 01:59Z
+
+- `capture_hash_audit_asof_20261104T0159Z.json` — SHA-256
+  `0e15d4992573022f908eda1b2aff328056d99c4d3753b9620221131575a33cb1`.
+- `interval_alignment_asof_20261104T0159Z.jsonl` — SHA-256
+  `e2c21a419cda7e205e285cc75917f544cf4dfbdc4fd561358aeb5ddc59ae03d9`.
+- `parser_acceptance_alignment_asof_20261104T0159Z.jsonl` — SHA-256
+  `a4cf52254e749a4175731c8aecbc7e5e82f4b42db30298723c8c2bed44f21762`.
+- `consumer_readiness_sidecar_asof_20261104T0159Z.jsonl` — SHA-256
+  `c5131932e7ea0b5cff6b0f5655ab65ad9a1d1a582b8fcc297fc5485b9f3f0704`.
+- `candidate_feature_consumer_live_checkpoint_asof_20261104T0159Z.json` —
+  SHA-256 `bec8e554ba8000b251574d93f77f2a51a9c52f224756ab6df0c61a5f336bbfbb`.
+
+The refreshed artifacts are source-lineage and consumer-readiness evidence.
+They do not change the model, evaluation population, source gate, or scoring
+protocol.

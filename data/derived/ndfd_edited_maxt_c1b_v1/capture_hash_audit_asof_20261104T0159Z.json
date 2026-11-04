@@ -1,0 +1,496 @@
+{
+  "artifact_stamp": "20261104T0159Z",
+  "audit_completed_utc": "2026-11-04T02:00:45.757Z",
+  "hash_audit": {
+    "audit_mode": "hash_only",
+    "date_coverage": {
+      "2026/10/29": {
+        "bytes": 134395177,
+        "keys": [
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290016",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290046",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290116",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290146",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290216",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290246",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290306",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290346",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290407",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290446",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290506",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290546",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290606",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290647",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290716",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290746",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290816",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290846",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290916",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610290946",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291016",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291046",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291116",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291146",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291216",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291246",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291316",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291346",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291416",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291446",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291516",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291546",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291616",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291646",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291716",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291746",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291816",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291846",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291916",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610291946",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292016",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292046",
+          "wmo/maxt/2026/10/29/YGUZ98_KWBN_202610292116"
+        ],
+        "object_count": 43
+      },
+      "2026/10/30": {
+        "bytes": 146534242,
+        "keys": [
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300016",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300046",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300116",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300146",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300216",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300246",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300306",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300346",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300407",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300446",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300506",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300546",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300607",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300647",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300717",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300746",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300816",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300846",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300916",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610300946",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301016",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301046",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301116",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301146",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301216",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301246",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301316",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301346",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301416",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301446",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301516",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301546",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301616",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301646",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301716",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301746",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301816",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301846",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301916",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610301946",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302016",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302046",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302116",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302146",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302216",
+          "wmo/maxt/2026/10/30/YGUZ98_KWBN_202610302246"
+        ],
+        "object_count": 46
+      },
+      "2026/10/31": {
+        "bytes": 37494261,
+        "keys": [
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310016",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310046",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310116",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310146",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310216",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310246",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310306",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310346",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310407",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310446",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310506",
+          "wmo/maxt/2026/10/31/YGUZ98_KWBN_202610310546"
+        ],
+        "object_count": 12
+      },
+      "2026/11/04": {
+        "bytes": 12524420,
+        "keys": [
+          "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040016",
+          "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040046",
+          "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040116",
+          "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040146"
+        ],
+        "object_count": 4
+      }
+    },
+    "finalized_utc_dates": 6,
+    "labels_or_market_data_read": false,
+    "ledger_entries": 317,
+    "ledger_path": "C:/Users/foodg/.codex/worktrees/aviation-neighbor-metar-v1/weather_markets/data/raw/ndfd_edited_maxt_c1b_v1/collector_ledger.jsonl",
+    "ledger_tail_sha256": "f44be43628bf71982193bb99e9ba227dd6a28278b467726216a16fea34ec335f",
+    "missed_asof_key_count": 187,
+    "reparsed_verified_objects": 0,
+    "schema_version": 1,
+    "status": "PASS",
+    "unique_verified_objects": 105,
+    "verified_bytes": 330948100
+  },
+  "latest_object_reparse": {
+    "bytes": 3131326,
+    "key": "wmo/maxt/2026/11/04/YGUZ98_KWBN_202611040146",
+    "parsed": {
+      "bands": [
+        {
+          "band": 1,
+          "element": "MaxT",
+          "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+          "forecast_seconds": 36000,
+          "unit": "C",
+          "valid_time_utc": "2026-11-05T00:00:00.000Z"
+        },
+        {
+          "band": 2,
+          "element": "MaxT",
+          "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+          "forecast_seconds": 122400,
+          "unit": "C",
+          "valid_time_utc": "2026-11-06T00:00:00.000Z"
+        },
+        {
+          "band": 3,
+          "element": "MaxT",
+          "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+          "forecast_seconds": 208800,
+          "unit": "C",
+          "valid_time_utc": "2026-11-07T00:00:00.000Z"
+        }
+      ],
+      "grid": {
+        "cells": {
+          "KATL": {
+            "cell_center_distance_m": 824.755,
+            "col": 1477,
+            "row": 878
+          },
+          "KAUS": {
+            "cell_center_distance_m": 455.369,
+            "col": 986,
+            "row": 1044
+          },
+          "KBOS": {
+            "cell_center_distance_m": 762.112,
+            "col": 1899,
+            "row": 428
+          },
+          "KDEN": {
+            "cell_center_distance_m": 1156.861,
+            "col": 752,
+            "row": 602
+          },
+          "KLAX": {
+            "cell_center_distance_m": 370.391,
+            "col": 232,
+            "row": 805
+          },
+          "KMSY": {
+            "cell_center_distance_m": 731.236,
+            "col": 1268,
+            "row": 1050
+          },
+          "KPHX": {
+            "cell_center_distance_m": 1398.101,
+            "col": 461,
+            "row": 862
+          },
+          "KSEA": {
+            "cell_center_distance_m": 1365.714,
+            "col": 214,
+            "row": 173
+          }
+        },
+        "driver": "GRIB",
+        "grid_id_sha256": "6b30e8b703157e0900cc07557f387ff2121bef4030cd46e67e007eefec4659c0",
+        "height": 1377,
+        "width": 2145
+      },
+      "parser_version": "ndfd_maxt_rasterio_v1",
+      "station_values": {
+        "KATL": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 22.749994,
+            "max_temperature_f": 72.949989,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 24.950006,
+            "max_temperature_f": 76.910011,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 23.35,
+            "max_temperature_f": 74.03,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ],
+        "KAUS": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 23.85,
+            "max_temperature_f": 74.93,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 26.650018,
+            "max_temperature_f": 79.970033,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 22.749994,
+            "max_temperature_f": 72.949989,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ],
+        "KBOS": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 23.35,
+            "max_temperature_f": 74.03,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 22.749994,
+            "max_temperature_f": 72.949989,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 19.950006,
+            "max_temperature_f": 67.910011,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ],
+        "KDEN": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 12.749994,
+            "max_temperature_f": 54.949989,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 13.35,
+            "max_temperature_f": 56.03,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 12.749994,
+            "max_temperature_f": 54.949989,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ],
+        "KLAX": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 23.85,
+            "max_temperature_f": 74.93,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 25.550012,
+            "max_temperature_f": 77.990022,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 27.749994,
+            "max_temperature_f": 81.949989,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ],
+        "KMSY": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 26.650018,
+            "max_temperature_f": 79.970033,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 26.650018,
+            "max_temperature_f": 79.970033,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 25.550012,
+            "max_temperature_f": 77.990022,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ],
+        "KPHX": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 24.950006,
+            "max_temperature_f": 76.910011,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 25.550012,
+            "max_temperature_f": 77.990022,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 26.650018,
+            "max_temperature_f": 79.970033,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ],
+        "KSEA": [
+          {
+            "band": 1,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 36000,
+            "max_temperature_c": 13.85,
+            "max_temperature_f": 56.93,
+            "unit": "C",
+            "valid_time_utc": "2026-11-05T00:00:00.000Z"
+          },
+          {
+            "band": 2,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 122400,
+            "max_temperature_c": 14.450006,
+            "max_temperature_f": 58.010011,
+            "unit": "C",
+            "valid_time_utc": "2026-11-06T00:00:00.000Z"
+          },
+          {
+            "band": 3,
+            "element": "MaxT",
+            "forecast_reference_time_utc": "2026-11-04T02:00:00.000Z",
+            "forecast_seconds": 208800,
+            "max_temperature_c": 13.85,
+            "max_temperature_f": 56.93,
+            "unit": "C",
+            "valid_time_utc": "2026-11-07T00:00:00.000Z"
+          }
+        ]
+      },
+      "wmo": {
+        "center": "KWBN",
+        "issue_time_utc": "2026-11-04T01:46:00.000Z",
+        "product": "YGUZ98"
+      }
+    },
+    "sha256": "e7fb4b909b988167bd8235c082bf95bbaf058145983e06c79ed17a8479922226"
+  },
+  "record_type": "ndfd_live_object_integrity_checkpoint",
+  "source_config_sha256": "441f1a0a17287a2771e2307c9ccab164a152d26b618720e93ab58d7734ee7756"
+}

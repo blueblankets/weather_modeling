@@ -1,0 +1,217 @@
+{
+  "base": {
+    "branch": "codex/researcher2-r6-market-weather-pool-v1",
+    "commit": "2d9def9597a9eebcecf7c918bd09693df52aab70"
+  },
+  "baseline": {
+    "key": [
+      "station",
+      "event_local_date",
+      "decision_time_utc"
+    ],
+    "model": "R7 #53 C1+B prequential center with chronological width",
+    "prediction_path": ".worktrees/researcher7-prequential-width-v1/reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+    "prediction_sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "rows": 42657,
+    "source_commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a"
+  },
+  "board_task": 87,
+  "branch": "codex/researcher2-remaining-maximum-analog-v1",
+  "candidate": {
+    "daylight_saving_duplicate_rule": "for multiple UTC rows on one historical station-date/local-slot, keep the row closest in feature-gap distance; exact within-date distance ties use later UTC",
+    "distribution": "current max_temp_so_far_f plus the 50 selected residuals; retain negative increments; no hard floor",
+    "fallback": "use frozen #53 distribution exactly if target features are missing or fewer than 50 labeled station-date analogs remain",
+    "family": "remaining-maximum empirical analog distribution",
+    "local_time_match": "same station and same civil-local 15-minute slot, derived from frozen station time zone",
+    "neighbors": 50,
+    "search_budget": "one fixed candidate; no tuning grid, feature search, station-specific fit, or post-score retuning",
+    "season_match": "circular day-of-year distance at most 45 days on a 366-day calendar",
+    "selection_tie_break": "equal query-to-analog distances favor the more recent event date",
+    "similarity": "absolute difference in consensus_remaining_max_f - max_temp_so_far_f",
+    "target_residual": "label_max_temp_f - max_temp_so_far_f"
+  },
+  "data_policy": {
+    "market_prices_used": false,
+    "network_or_collection": false,
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "new_weather_data": false
+  },
+  "evaluation": {
+    "advance_gates": {
+      "at_least_6_of_8_station_means_improve": true,
+      "bootstrap_95ci_upper_below_zero": true,
+      "central90_absolute_coverage_error_degradation_at_most_1pp": true,
+      "crps_delta_le_minus_0_005_f": true,
+      "no_station_worsens_more_than_0_02_f": true,
+      "row_p99_crps_degradation_at_most_0_25_f": true
+    },
+    "baseline_reproduction_tolerance": 1e-06,
+    "population": {
+      "rows": 42657,
+      "station_dates": 814,
+      "station_fold_groups": 28,
+      "stations": 8
+    },
+    "primary_metric": "candidate minus #53 integer-threshold CRPS, equal station-date means within each station and equal weight across stations",
+    "score_allowance": 1,
+    "sealed_evaluation_submission_budget": 0,
+    "secondary": [
+      "station deltas",
+      "local-time bands",
+      "event-month deltas",
+      "central-90 coverage",
+      "row p99 CRPS",
+      "analog support",
+      "fallback rate"
+    ],
+    "uncertainty": {
+      "method": "paired station-date bootstrap within station; station means equally weighted",
+      "replicates": 4000,
+      "seed": 20261105
+    }
+  },
+  "experiment_id": "researcher2_remaining_maximum_analog_v1",
+  "exposure": "Exposed ACIS-proxy historical development only; no fresh-confirmation, settlement-exact, trading-edge, or production claim.",
+  "hypothesis": "A same-station, same-civil-local-time, season-matched empirical distribution of past remaining-maximum increments, selected by current consensus remaining-high potential, can improve the full temperature distribution over frozen R7 #53.",
+  "limitations": [
+    "The target archive does not certify label publication time; the seven-day event-date embargo is an assumption.",
+    "Forecast-source receipt time is inherited from the frozen Stage-1 panel contract and is not independently reconstructed here.",
+    "The ACIS proxy may not be identical to station-specific Kalshi settlement observations.",
+    "Weather CRPS improvement alone does not establish improvement over Kalshi midpoint prices or an executable strategy."
+  ],
+  "locked_files": [
+    {
+      "bytes": 3657,
+      "path": "reports/research/researcher2_remaining_maximum_analog_v1/RESEARCH_BRIEF.md",
+      "sha256": "6c3e38ca9a2e0c683d4cab4e53bcea25dd179ee6d8e091f9d82dba83aed5f4f2"
+    },
+    {
+      "bytes": 5407,
+      "path": "reports/research/researcher2_remaining_maximum_analog_v1/PREDECLARATION.md",
+      "sha256": "a74ddaaf4d7f659d10a01d82fa50f8836f26c0ac78729d0b15710722a14585ea"
+    },
+    {
+      "bytes": 3024,
+      "path": "reports/research/researcher2_remaining_maximum_analog_v1/SOURCE_REGISTER.md",
+      "sha256": "57546d0d90e80646f14dd24d0bb215ad8feed6dd7f2e3980ca8b278c28c10947"
+    },
+    {
+      "bytes": 741,
+      "path": "reports/research/researcher2_remaining_maximum_analog_v1/PREFLIGHT_ERRATA.md",
+      "sha256": "77fd3ac6dfc0b489c32bda2b2d92887d8ede16cc266a9b44d5ff51f0153f5ea0"
+    },
+    {
+      "bytes": 198027,
+      "path": "reports/research/researcher2_remaining_maximum_analog_v1/PREFLIGHT.json",
+      "sha256": "d92c23b56d0943c8b88d2d396a4043d641276cf16649d96975c8bc51233bed17"
+    },
+    {
+      "bytes": 12915,
+      "path": "scripts/research/preflight_researcher2_remaining_maximum_analog_v1.py",
+      "sha256": "ce981e9fb7a42e629f425543d97f3b334d0ebe10d17f900446c827d4c2f5002d"
+    },
+    {
+      "bytes": 29585,
+      "path": "scripts/research/score_researcher2_remaining_maximum_analog_v1.py",
+      "sha256": "c2f688e39cd1de2376218d793265aba40a39945a553264854e87ca6fda27a8c0"
+    }
+  ],
+  "market_use": {
+    "produces_kalshi_bracket_probabilities": false,
+    "produces_trade_decisions": false,
+    "uses_market_prices": false
+  },
+  "novel_information": "Conditional empirical shape of label_max_temp_f - max_temp_so_far_f from temporally embargoed same-station historical days. No new source family or market data is used.",
+  "owner": "Researcher 2",
+  "predeclaration": {
+    "bytes": 5407,
+    "path": "reports/research/researcher2_remaining_maximum_analog_v1/PREDECLARATION.md",
+    "sha256": "a74ddaaf4d7f659d10a01d82fa50f8836f26c0ac78729d0b15710722a14585ea"
+  },
+  "schema_version": 1,
+  "scorer": {
+    "bytes": 29585,
+    "environment": {
+      "numpy": "2.3.4",
+      "pandas": "2.3.3",
+      "python": "3.13.7"
+    },
+    "path": "scripts/research/score_researcher2_remaining_maximum_analog_v1.py",
+    "sha256": "c2f688e39cd1de2376218d793265aba40a39945a553264854e87ca6fda27a8c0"
+  },
+  "source_register": {
+    "bytes": 3024,
+    "path": "reports/research/researcher2_remaining_maximum_analog_v1/SOURCE_REGISTER.md",
+    "sha256": "57546d0d90e80646f14dd24d0bb215ad8feed6dd7f2e3980ca8b278c28c10947"
+  },
+  "sources": {
+    "frozen_input_schema": {
+      "path": "reports/research/full_history_c1_b_shadow_v1/SHADOW_INPUT_SCHEMA.json",
+      "sha256": "b856bd4b2471bc9a563bee04567d1cefb8b43a9d9204953a8791dc3812c4ec8c"
+    },
+    "input_only_preflight": {
+      "market_or_price_fields_loaded": false,
+      "outcome_values_loaded": false,
+      "path": "reports/research/researcher2_remaining_maximum_analog_v1/PREFLIGHT.json",
+      "sha256": "d92c23b56d0943c8b88d2d396a4043d641276cf16649d96975c8bc51233bed17"
+    },
+    "stage1_panel": {
+      "event_date_coverage": [
+        "2018-07",
+        "2026-06"
+      ],
+      "manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+      "outcome": "ACIS-proxy daily maximum; historical availability by embargo is not independently certified",
+      "partitions": 768,
+      "path": "data/processed/full_history_causal_training_panel_v1/",
+      "read_partition_inventory_sha256": "74167d3b8a79eb71fa22374cd671ea8d8370a669a2d3e5398c58133b656773be",
+      "rows": 1332318
+    }
+  },
+  "status": "FROZEN_PRE_SCORE",
+  "training": {
+    "analog_cutoff": "event date strictly earlier than target event date minus seven calendar days",
+    "available_history": [
+      "2018-07",
+      "2026-06"
+    ],
+    "date_grouping": "each training analog is one distinct station-date",
+    "folds": [
+      {
+        "event_date_max": "2026-05-02",
+        "event_date_min": "2026-02-03",
+        "fold_id": 1,
+        "rows": 11634
+      },
+      {
+        "event_date_max": "2026-06-04",
+        "event_date_min": "2026-03-02",
+        "fold_id": 2,
+        "rows": 12376
+      },
+      {
+        "event_date_max": "2026-06-15",
+        "event_date_min": "2026-04-01",
+        "fold_id": 3,
+        "rows": 10803
+      },
+      {
+        "event_date_max": "2026-06-22",
+        "event_date_min": "2026-05-01",
+        "fold_id": 4,
+        "rows": 6278
+      },
+      {
+        "event_date_max": "2026-06-29",
+        "event_date_min": "2026-05-31",
+        "fold_id": 5,
+        "rows": 1566
+      }
+    ],
+    "visible_development_dates": [
+      "2026-02-03",
+      "2026-06-29"
+    ]
+  }
+}

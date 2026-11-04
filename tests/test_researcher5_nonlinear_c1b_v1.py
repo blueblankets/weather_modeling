@@ -49,3 +49,15 @@ def test_station_date_means_does_not_treat_15min_rows_as_independent():
     ]
     # A's two equal-weight days are 9 and 0; station B is 0.
     assert scorer.mean_station_date(rows, "difference") == pytest.approx(2.25)
+
+
+def test_committed_frozen_json_recovers_exact_historical_sha_without_other_worktrees():
+    import recover_researcher5_frozen_source_v1 as recovery
+
+    receipts = recovery.release()
+    assert len(receipts) == 5
+    assert all(x["source_worktrees_accessed"] is False for x in receipts)
+    assert all(x["original_sha256"] == recovery.sha((recovery.ROOT / x["recovered_path"]).read_bytes()) for x in receipts)
+    assert any(x["recovery"] == "git_eol_lf_to_historical_crlf" for x in receipts)
+    with pytest.raises(RuntimeError, match="no byte-exact"):
+        recovery.recover(receipts[0]["path"], "0" * 64)

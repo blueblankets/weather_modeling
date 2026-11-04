@@ -21,9 +21,9 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
 
 import score_full_history_feature_family_v1 as family
+from recover_researcher5_frozen_source_v1 import recover
 
 ROOT = Path(__file__).resolve().parents[2]
-REFERENCE_ROOT = ROOT.parent / "full-history-causal-training-panel-v1"
 EXPERIMENT = "researcher5_nonlinear_c1b_v1"
 REGISTRY = ROOT / "experiments" / "registry" / (EXPERIMENT + ".json")
 OUTPUT = ROOT / "reports" / "research" / EXPERIMENT / "scored"
@@ -71,19 +71,11 @@ def read_original() -> dict[tuple, dict]:
 
 
 def verified_reference(relative_path: str, expected_sha: str, expected_bytes: int | None = None) -> Path:
-    """Use exact preserved frozen bytes if a new Git checkout altered trailing newlines.
-
-    This never writes into or changes the original research worktree. A mismatch
-    against *both* copies is a hard failure; silently normalizing SHA-sensitive
-    evidence would undermine comparison to the frozen B scorer.
-    """
-    original = Path(relative_path)
-    candidates = [original] if original.is_absolute() else [ROOT / original, REFERENCE_ROOT / original]
-    for candidate in candidates:
-        if candidate.is_file() and (expected_bytes is None or candidate.stat().st_size == expected_bytes):
-            if sha(candidate) == expected_sha:
-                return candidate.resolve()
-    raise RuntimeError(f"no hash-pinned reference remains for {relative_path}; expected {expected_sha}")
+    """Recover frozen byte identities solely from the immutable Git revision."""
+    path, receipt = recover(relative_path, expected_sha, expected_bytes)
+    if sha(path) != receipt["original_sha256"]:
+        raise RuntimeError("clean-source recovery drifted")
+    return path.resolve()
 
 
 def strict_source_paths(cfg: dict) -> dict:

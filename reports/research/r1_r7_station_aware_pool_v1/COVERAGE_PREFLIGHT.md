@@ -1,8 +1,10 @@
 # Input-Only Coverage Preflight
 
 **Experiment:** `r1_r7_station_aware_pool_v1` (board task #88)  
-**Protocol commit:** `35910290da8d66d57ed97bfa77c502941de145e3`  
-**Result:** PASS; safe to proceed to the single preregistered score.
+**Previous protocol commit:** `35910290da8d66d57ed97bfa77c502941de145e3`  
+**Current result:** the previous input-only census passed, but a prescore review
+added an exclusive one-score attempt guard. Repeat the input-only preflight
+against the updated scorer before outcome scoring.
 
 The preflight read only the frozen #53 forecast parameters and keys, exact-time
 quote timestamps, market PMFs, and bracket boundaries. The code excluded

@@ -63,6 +63,12 @@ match/fallback support, and past-only global/station training coverage. It does
 not load winner labels or stored score fields. Stop if any frozen identity,
 coverage, or PMF check differs.
 
+Before loading outcomes, the score path checks that `score_attempt.json`,
+`metrics.json`, `REPORT.md`, and `manifest.json` do not exist, then creates
+`score_attempt.json` using exclusive-create semantics. Any existing marker or
+result output aborts, including after a failed score attempt, to prevent a
+second invocation from overwriting or repeating the score.
+
 Run the scorer exactly once after committing this registry and scorer. The
 primary metric is all-row equal-station/date six-bin RPS minus midpoint RPS over
 all 10,652 decisions. Report matched-only results, station means, local-time

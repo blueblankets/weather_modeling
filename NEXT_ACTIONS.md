@@ -17,7 +17,7 @@ collector code and artifacts remain preserved.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
-| P2 | R1 task #88 station-aware #53 market pool | `codex/r1-r7-station-aware-pool-v1` | Fixed scorer/protocol pushed at `3591029`; input-only identity/PMF/support preflight passed with no outcomes. Next: one score on committed files; correlated development only |
+| P2 | R1 task #88 station-aware #53 market pool | `codex/r1-r7-station-aware-pool-v1` | Exclusive one-score attempt guard is frozen; repeat input-only identity/PMF/support preflight against the updated scorer, then one score only; existing data, correlated development |
 
 ## Model experiment status and gate
 

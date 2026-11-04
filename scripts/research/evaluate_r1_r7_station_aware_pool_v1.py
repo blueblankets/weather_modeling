@@ -730,9 +730,33 @@ def main() -> int:
     if args.preflight_only:
         print(json.dumps(input_only_preflight(repo), indent=2, sort_keys=True))
         return 0
-    result = run(repo)
+    _registry, protocol_commit = committed_protocol(repo)
     out_dir = repo / RESULT_REL
+    one_shot_path = out_dir / "score_attempt.json"
+    output_paths = [
+        one_shot_path,
+        out_dir / "metrics.json",
+        out_dir / "REPORT.md",
+        out_dir / "manifest.json",
+    ]
+    existing_outputs = [path.name for path in output_paths if path.exists()]
+    if existing_outputs:
+        raise FileExistsError(
+            "one-score output already exists; refusing to score or overwrite: "
+            + ", ".join(existing_outputs)
+        )
     out_dir.mkdir(parents=True, exist_ok=True)
+    one_shot_record = {
+        "schema_version": 1,
+        "experiment_id": EXPERIMENT_ID,
+        "preregistration_commit": protocol_commit,
+        "scorer_sha256": sha256_bytes(normalized_working_bytes(Path(__file__).resolve())),
+        "status": "SCORE_ATTEMPT_STARTED",
+    }
+    with one_shot_path.open("x", encoding="utf-8") as handle:
+        json.dump(one_shot_record, handle, indent=2, sort_keys=True)
+        handle.write("\n")
+    result = run(repo)
     metrics_path = out_dir / "metrics.json"
     metrics_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     means = result["all_key_equal_station_date"]["means"]
@@ -773,6 +797,8 @@ def main() -> int:
                     "sha256": sha256_file(metrics_path)},
         "report": {"path": report_path.name, "bytes": report_path.stat().st_size,
                    "sha256": sha256_file(report_path)},
+        "score_attempt": {"path": one_shot_path.name, "bytes": one_shot_path.stat().st_size,
+                          "sha256": sha256_file(one_shot_path)},
         "row_level_join_persisted": False,
         "new_data_collected": False,
     }

@@ -93,7 +93,7 @@
     "new_market_data": false,
     "new_outcome_data": false,
     "external_collection_or_refresh": false,
-    "output_policy": "Aggregate metrics only; do not persist joined row-level forecasts, quotes, labels, or scores."
+    "output_policy": "Aggregate metrics only; do not persist joined row-level forecasts, quotes, labels, or scores. Before loading outcomes, atomically create score_attempt.json with exclusive-create semantics; any existing attempt marker or result file aborts, even after a failed attempt."
   },
   "limitations": [
     "The benchmark winner_index is an ACIS proxy, not independently verified event-specific settlement; quote-time contract-rule lineage remains incomplete.",
@@ -103,7 +103,7 @@
   ],
   "scorer": {
     "path": "scripts/research/evaluate_r1_r7_station_aware_pool_v1.py",
-    "bytes": 43482,
-    "sha256": "670d0dc507be29dcd67d658e720813a1afc1a314c085cb5090ee0b7d21c2bfc5"
+    "bytes": 44606,
+    "sha256": "3e37d9a6416f2db14141fc0c2a8f0ddcc421e62854986d89d0c6824c2a072348"
   }
 }

@@ -1,0 +1,42 @@
+{
+  "b_decision_MAE_f": 1.2625372602737466,
+  "blocked_7day_date_bootstrap": {
+    "block_width_consecutive_observed_station_dates": 7,
+    "point_estimate_f": -0.0025062159813410145,
+    "pooled_95pct_ci": [
+      -0.005519340730572516,
+      0.00024205833321426276
+    ],
+    "resamples": 3000,
+    "seed": 20261103
+  },
+  "candidate_decision_MAE_f": 1.2605682864938763,
+  "candidate_manifest_SHA256": "654dd9cc1473b10ebff64f8fb1148de9ee5ad5ecbed25457d73d19db92764b38",
+  "experiment_id": "researcher5_hrrr_signed_geometry_v1",
+  "gate_counts": {
+    "0": 25805,
+    "1": 16852
+  },
+  "historical_development_only": true,
+  "maximum_absolute_reconstruction_diff_f": {
+    "B_CRPS": 1.6322498908039051e-12,
+    "B_location": 2.2026824808563106e-12,
+    "candidate_CRPS": 0.0,
+    "delta_CRPS": 0.0,
+    "truth": 0.0
+  },
+  "original_B_comparator_SHA256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "outcome_exact_settlement_certified": false,
+  "precommitted_registry_sha256_verified": "777dcd91ee4d4aabdef065b03adeae2fab047511b5ca3ccaf29ed3d15716e625",
+  "prediction_count": 42657,
+  "scorer_code_sha256_verified": "2937bf3e942a9150efa352c0130d75363fb55ef0685761af72e13bfd0b1b508c",
+  "secondary_exploratory_vs_original_51": {
+    "candidate_56_minus_51_station_date_CRPS_f": 0.013442500967097766,
+    "prior_51_source_sha256": "435f7b9893ceef6893c4cba93a52171418d7565ece1ebe6fb2f003330009a275",
+    "reuse_of_exposed_folds_not_independent_confirmation": true
+  },
+  "source_receipt_timing_certified": false,
+  "station_date_count": 814,
+  "station_date_uncertainty_independently_proven_new": false,
+  "status": "PASS_OUTPUT_ARITHMETIC_NOT_INDEPENDENT_TRAINING"
+}

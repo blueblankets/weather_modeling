@@ -64,6 +64,20 @@ model promotion. The shadow model transfer is expressly untested as the exact
 OOF candidate. Frozen C1+B remains unchanged. Full report:
 `reports/research/researcher5_hrrr_path_gate_v1/REPORT.md`.
 
+**Researcher 5 #56 follow-on — REJECTED (branch only, not merged).** Newly
+registered signed HRRR issued-path × global-forecast disagreement center head
+on the original 28 frozen C1+B folds produced candidate-minus-B equal-station/
+date CRPS **−0.002506°F** (95% date CI [−0.004850, −0.000374]°F), versus
+the predeclared practical target −0.010°F. Only 5/8 stations improved; KSEA's
+station CI is entirely positive and a 7-date block CI crosses zero. All 42,657
+B decisions were retained; no operational update is warranted. A critical
+prescore source-lineage gap was repaired by a *label-free*, exact 62,472-key
+HRRR forecast cycle and signed path reconstruction from pinned local caches.
+This certifies historical assumed-cycle consistency, not actual receipt times
+or exact settlement outcomes. The initial run was stopped before any artifact;
+only one source-certified-as-historical complete development score is retained.
+See `reports/research/researcher5_hrrr_signed_geometry_v1/REPORT.md`.
+
 ## Current system
 
 | Layer | Current state |

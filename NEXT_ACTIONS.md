@@ -18,6 +18,23 @@ strict cloud-cost ceiling and evaluator-only submission/version ledger; audit
 the full boundary and submission budget in that private environment. Until
 then, local mock results are plumbing tests, never promotion evidence.
 
+## Branch-only task #48 development handoff — 2026-11-04
+
+The newly preregistered Researcher 6 past-only OOF residual booster met
+its 42,657-row retrospective C1+B improvement, date-CI, station and
+tail thresholds (−0.01196175°F CRPS, 6/8 station improvements). It is
+**development-scored only**, not an operational replacement.
+Next: request **one distinct independent #48 training/date/source lineage
+review**, then only consider hash-frozen experimental model export for
+future shadow use. Current
+`reports/research/researcher6_prequential_residual_v1/SHADOW_READINESS.json`
+is `INSUFFICIENT_COVERAGE_NO_GO`: zero accepted events, no frozen final
+candidate model and no genuinely untouched 75-date outcome stream.
+#21 owns source-certified raw-to-29-feature events and #11 owns paired
+future outcomes and quotes. Do not infer historical ACIS-proxy gains are
+Kalshi settlement or executable profits; do not compose exposed #42/#45/#48
+wins post hoc. Full evidence is isolated to this branch.
+
 ## Active workers
 
 | Priority | Task | Branch | Completion condition |

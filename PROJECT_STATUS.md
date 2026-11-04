@@ -20,6 +20,31 @@ The board is coordination rather than evidence, and a real sealed holdout is
 evaluator is the outstanding integration dependency; no paid deployment was
 initiated.
 
+## New branch-only research evidence — 2026-11-04
+
+Researcher 6's **task #48**, branch
+`codex/researcher6-prequential-residual-v1`, preregistered a genuine
+past-only out-of-sample residual-training mechanism for the frozen 29-feature
+C1+B model. It passed the retrospective *development* score gate on the
+original exposed 42,657 OOF decisions / 28 folds: CRPS 0.91372024 →
+0.90175849°F, difference −0.01196175°F (1.31%), paired date bootstrap
+95% CI [−0.01593377, −0.00813248], six station gains, two no-op stations,
+and all declared station/tail safeguards pass. An independently coded
+saved-output check reconstructed each stored score exactly. A secondary
+7-day date-block interval also excludes zero. This is **not an integrated
+or prospectively confirmed model**, and no live/trading claim follows.
+
+Task #46 independently reproduced Researcher 5's larger in-sample residual
+candidate but found a preregistration mismatch. #42 was rejected for
+advancement under its registered out-of-sample mechanism. Task #48 is
+separately registered and awaits one independent training/availability
+review. A disabled forward shadow interface exists; the frozen B ledger
+contains **zero** real accepted feature-ready events, and no new candidate
+model is frozen for future inference. Tasks #21/#11 remain required for
+trusted future inputs, outcomes and market verification. Full source and
+scoring details:
+`reports/research/researcher6_prequential_residual_v1/REPORT.md`.
+
 ## Objective
 
 Build a point-in-time, settlement-aligned intraday probability distribution for

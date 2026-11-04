@@ -1,0 +1,28 @@
+{
+  "baseline_CRPS_f": 0.9137202436243906,
+  "baseline_SHA256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "candidate_CRPS_f": 0.901758493041134,
+  "candidate_minus_B_CRPS_f": -0.011961750583256717,
+  "candidate_prediction_SHA256": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+  "candidate_training_rerun": false,
+  "decisions": 42657,
+  "experiment_id": "researcher6_prequential_residual_v1",
+  "folds": 28,
+  "manifest_SHA256": "e15ada74422694913a33237c9ea9582fb8315bc35003c6b33cd72a058e9e7fca",
+  "max_row_absolute_difference": {
+    "baseline_crps": 0.0,
+    "baseline_location": 0.0,
+    "baseline_scale": 0.0,
+    "candidate_crps": 0.0
+  },
+  "nonovertuned_secondary_7day_moving_block_95pct_CI_f": [
+    -0.017000433123975752,
+    -0.007659848868920061
+  ],
+  "not_prospective_confirmation": true,
+  "result": "INDEPENDENT_SAVED_OUTPUT_RECONSTRUCTION_PASS",
+  "station_dates": 814,
+  "stations": 8,
+  "used_market_data": false,
+  "used_new_data": false
+}

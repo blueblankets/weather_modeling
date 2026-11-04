@@ -1,0 +1,29 @@
+{
+  "C1_B_baseline_model": {
+    "checkout_recovery": "SHA_verified_CRLF_checkout_normalization",
+    "relative_path": "reports/research/full_history_c1_b_shadow_v1/FROZEN_MODEL.json",
+    "release_bytes": 46376,
+    "sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c"
+  },
+  "C1_B_comparator_verdict": "FROZEN_SOURCE_IDENTITY_PASS",
+  "C1_B_model_input_schema": {
+    "checkout_recovery": "SHA_verified_CRLF_checkout_normalization",
+    "relative_path": "reports/research/full_history_c1_b_shadow_v1/SHADOW_INPUT_SCHEMA.json",
+    "release_bytes": 1428,
+    "sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb"
+  },
+  "C1_B_required_features": 29,
+  "C1_B_shadow_genesis_hash": "2d8a12250f3df33d6a4a11f371f96b741e9422ac5ba924b15022394511ab1b40",
+  "candidate_inference_enabled": false,
+  "candidate_model_frozen": false,
+  "eligible_confirmed_eight_station_dates": 0,
+  "existing_B_accepted_event_records": 0,
+  "experiment_id": "researcher6_prequential_residual_v1",
+  "next_gate": "One model freeze before any real accepted future event; #21 source-certified 29-feature event and #11 source-bound outcome certificates",
+  "no_data_downloaded": true,
+  "no_market_or_label_input": true,
+  "no_model_training_or_refit": true,
+  "outcome": "INSUFFICIENT_COVERAGE_NO_GO",
+  "required_complete_dates": 75,
+  "status": "BLOCKED_NO_PROSPECTIVE_MODEL_OR_CONFIRMED_FUTURE_PAIR"
+}

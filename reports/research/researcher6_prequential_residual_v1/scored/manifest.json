@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "folds.json": {
+      "bytes": 65447,
+      "sha256": "caee19dbf920958a9f43e690811e0a6331a5454d13c6fa6832943ec96edf70f4"
+    },
+    "metrics.json": {
+      "bytes": 79558,
+      "sha256": "244729d4b88c13225a660b164ab13f1d9a7d67f8ea1c3e4a63b6ec31d1ea34d3"
+    },
+    "predictions.csv.gz": {
+      "bytes": 1963980,
+      "sha256": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0"
+    }
+  },
+  "canonical_stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+  "clean_B_sidecar_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+  "clean_source_redirection": {
+    "local_relative_path": "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz",
+    "opened_unhanded_source_path": false,
+    "sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"
+  },
+  "eligible_for_production": false,
+  "experiment_id": "researcher6_prequential_residual_v1",
+  "frozen_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "new_data_downloaded": false,
+  "r5_original_scorer_sha256": "7577a4e3a183793895c5428163d9ecc012b4cfb4eca72fe1413add110b8b4495",
+  "registration_sha256": "2f38ccf2ef3d9661e6d51693f1965f9ea9e714989eef7aa742d7052397c2fe0a",
+  "status": "EXPOSED_DEVELOPMENT_ONLY",
+  "uses_market_prices": false
+}

@@ -1,0 +1,42 @@
+{
+  "experiment_id": "researcher5_nonlinear_c1b_v1",
+  "owner": "Researcher 5",
+  "base_commit": "1efc109",
+  "branch": "codex/researcher5-nonlinear-c1b-v1",
+  "hypothesis": "A shallow histogram gradient-boosting model of out-of-sample ridge residuals, trained only on preceding station dates, can detect nonlinear errors in the fixed 29 C1+B weather features and improve the daily maximum temperature distribution without changing the physical floor or baseline width.",
+  "candidate_family": "One station-specific HistGradientBoostingRegressor on B-ridge location errors per frozen fold, max_iter=40, learning_rate=0.05, max_leaf_nodes=7, min_samples_leaf=120, l2_regularization=100, early_stopping=false, random_state=20261103; B ridge alpha and logistic scale independently reproduced from original calibration, then select residual correction blend from [0,0.25,0.5] on the same historical calibration fold by CRPS (ties to smaller blend). No post-score adjustments.",
+  "new_information": "Nonlinear interactions and thresholds among the existing 29 feature columns, including current observation/forecast residuals, seasonal/diurnal state and ensemble agreement; no additional source family and no market inputs.",
+  "allowed_datasets": [
+    "Existing full-history canonical Stage-1 panel manifest SHA256 3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325, /weather_markets/data/processed/full_history_causal_training_panel_v1 (768 frozen station-month partitions; recover from documented canonical V6 adapter artifact)",
+    "Accepted C1 +30min LAV feature manifest SHA256 64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad, existing /weather_markets/.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/features.csv.gz",
+    "Frozen B 29-feature source sidecar SHA256 4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375 and manifest SHA256 22a2a90c45738f6bfbe978b853e1c0a9231c5fff0eb63c704c6bff045f91ad62",
+    "Frozen B out-of-fold comparator SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c, 42657 rows / 28 station-folds in reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz; no label rows are opened before registration commit",
+    "Original B scorer configuration SHA256 79c0f8c688db8086d97d4a8018b10ba368c5058bd91363f84c5d489a00515e3f and C1 source config SHA256 2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26"
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "Use only features from frozen Stage-1 and B sidecar at the predeclared decision timestamp with existing +30-minute LAV gate. Training labels must have event-local dates strictly before each fold calibration; calibration strictly precedes test; no weather observations from current/future event date after decision. Historical model-cycle publication/receipt-time and ACIS-to-TWC/CLI exact-source parity remain uncertified, therefore scores are retrospective development evidence only.",
+  "training_interval": "Exactly the original 28 station-specific frozen B walk-forward folds, eight stations, all training dates earlier than calibration start, accepted 2025-09+ eligibility keys, 30-day calibration windows, two-day embargo where frozen; test keys from original B prediction manifest only.",
+  "development_folds": [
+    "Identical 28-fold accepted C1 schedule, SHA256 54781142099c0b6c4c81bca4ebaabfa99214e64074fc817e4eebb00e8d664f50; identical 42657 frozen B OOF prediction keys and 8 stations; no resampling, station dropping or extra dates"
+  ],
+  "primary_metric": "Candidate minus frozen B equal-station mean of event-date mean weather CRPS on the original 40..110F inclusive integer survival grid, date-block bootstrap stratified by station with 3000 resamples seed 20261103; secondary location MAE, station diagnostics, >=5F errors and p99 per-decision CRPS. Frozen B location, scale and CRPS must reproduce to 1e-7 before candidate scoring.",
+  "baseline": "Frozen 29-feature C1+B ridge location and station/fold logistic scale on identical immutable OOF keys. Original B out-of-fold predictions SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c, no market input.",
+  "safety_checks": [
+    "Always reproduce original parent B keys, location and scale within 1e-7; fail closed on mismatch before candidate score.",
+    "No station point-estimate CRPS degradation >+0.02F and no station lower 95% bootstrap endpoint >0; require at least six of eight station point improvements.",
+    "Candidate p95 absolute location error degradation <=+0.25F, >=5F absolute-error frequency degradation <=+0.01, and p99 per-decision CRPS degradation <=+0.25F.",
+    "Construct monotone integer-threshold survival and probability mapping lower 1-S(c), inclusive S(f)-S(c+1), upper S(f+1); this does not certify current Kalshi settlement-source mapping or trading profitability.",
+    "Use grouped station-date uncertainty, immutable point-in-time source assumptions; no posthoc station/regime selection, source addition or model retuning after outcomes."
+  ],
+  "stop_conditions": [
+    "Advance to independent/future confirmation only if pooled delta <= -0.01F with upper 95% CI <0 and every station and tail safety gate passes; otherwise record REJECT or INCONCLUSIVE with no promotion.",
+    "Stop with NO_SCORE on any source identity, comparator reproduction, fold/time/key parity failure; preserve original baseline and labels.",
+    "One fixed architecture, one calendar-fold evaluation and no score-driven parameter changes; maximum one development score and one future sealed request after owner-provisioned sealed evaluator.",
+    "Settlement version/observation identity and prospective receipt times must be proven before independent Kalshi-market or execution claims."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

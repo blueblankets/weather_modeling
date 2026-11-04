@@ -1,0 +1,4 @@
+# Rebuildable clean committed objects, SHA-bound recovered bytes, and replay outputs.
+committed_reference/
+reconstructed_source_metadata/
+independently_scored/

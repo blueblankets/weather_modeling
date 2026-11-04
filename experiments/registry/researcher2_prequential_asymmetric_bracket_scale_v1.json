@@ -4,7 +4,7 @@
   "board_task": 81,
   "display_name": "ThermoSkein",
   "owner": "Researcher 2",
-  "status": "PREDECLARED",
+  "status": "SCORED_DEVELOPMENT_ONLY",
   "mode": "prequential D011 outcome scale calibration of frozen asymmetric distribution",
   "thesis": "The frozen R6 #55 asymmetric logistic scale may not be calibrated for the exact six D011 brackets. A single pooled past-only multiplier on b_scale_f may improve bracket RPS while preserving the saved location and selected skew. Midpoint probabilities are evaluation-only and no market beat is presumed.",
   "base": {
@@ -90,6 +90,24 @@
     "Source-ready timing for the historical candidate is not independently certified",
     "Fees, spread, slippage, latency, queue position, fills, liquidity, capital limits, and risk are not evaluated"
   ],
+  "result": {
+    "verdict": "INCONCLUSIVE_ON_EXPOSED_DEVELOPMENT_DATA",
+    "base55_policy_rps": 0.08292402414771594,
+    "adapted_policy_rps": 0.08288885869281892,
+    "delta_vs_base55": -0.00003516545489700907,
+    "delta_vs_base55_ci95": [-0.00013466572111305554, 0.0000643625480931584],
+    "station_means_improved_vs_base55": 5,
+    "assigned_exact_match_rows_by_lambda": {"0.90": 2348, "0.95": 18131, "1.00": 9500},
+    "corrected_c1_rps": 0.08820384644044978,
+    "delta_vs_c1": -0.005314987747630848,
+    "delta_vs_c1_ci95": [-0.007298409701047903, -0.003359634014721629],
+    "midpoint_rps": 0.056539571196847244,
+    "delta_vs_midpoint": 0.026349287495971693,
+    "delta_vs_midpoint_ci95": [0.022860092765958528, 0.0300239924896687],
+    "interpretation": "The past-only scale fit is a tiny, uncertain improvement over matched #55 and misses the practical gate. The adapted policy does not beat midpoint. Its C1 comparison indicates development proxy skill but not incremental value over market.",
+    "report": "reports/research/researcher2_prequential_asymmetric_bracket_scale_v1/REPORT.md",
+    "aggregate_metrics": "reports/research/researcher2_prequential_asymmetric_bracket_scale_v1/metrics.json"
+  },
   "scorer": {
     "path": "scripts/research/evaluate_researcher2_prequential_asymmetric_bracket_scale_v1.py",
     "bytes": 27674,

@@ -25,6 +25,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | researcher2_gefs_shape_market_rps_v1/ | Frozen GEFS task #2 candidate, 31,412 benchmark decisions | Improves exposed C1 RPS but remains worse than midpoint; KLAX and open-tail RPS regress | branch codex/researcher2-gefs-shape-market-rps-v1 at 4cc261e; independent audit pending |
 | `researcher2_observation_age_width_v1/` | #53 prequential distribution plus existing observation age, 42,657 weather keys and 31,412 market keys | No incremental weather-CRPS evidence; all-policy RPS improves versus C1 but does not beat midpoint, and the C1 contrast does not isolate age's contribution | branch `codex/researcher2-observation-age-width-v1`; exposed development only |
 | `researcher2_prequential_bracket_rps_scale_v1/` | Past-only D011 scale calibration of #53 on 31,412 existing bracket keys | Small RPS improvement versus matched #53 policy is uncertain and below the practical gate; remains worse than midpoint, with open-tail regression | branch `codex/researcher2-prequential-bracket-rps-scale-v1`; exposed development only |
+| `researcher2_prequential_asymmetric_bracket_scale_v1/` | Past-only D011 scale calibration of frozen R6 #55 on 31,412 existing bracket keys | Tiny, uncertain improvement versus matched #55 policy, below the practical gate; remains materially worse than midpoint | branch `codex/researcher2-prequential-asymmetric-bracket-scale-v1`; exposed development only |
 
 ## Index update rule
 

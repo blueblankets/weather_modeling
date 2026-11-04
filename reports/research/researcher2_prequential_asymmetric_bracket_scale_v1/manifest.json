@@ -1,0 +1,19 @@
+{
+  "experiment_id": "researcher2_prequential_asymmetric_bracket_scale_v1",
+  "metrics": {
+    "bytes": 8156,
+    "path": "metrics.json",
+    "sha256": "9aaf0ab6cec2b52d95fdf9b19006ba3d924dcfd7c4e749beb68ad15a6071b089"
+  },
+  "new_data_collected": false,
+  "preregistration_commit": "716f4e04a32f47ad22747b83d0e29caa8239a65d",
+  "report": {
+    "bytes": 1930,
+    "path": "REPORT.md",
+    "sha256": "325577f3122cfe5f206e6a524f12b6a356e37d144b4e812abd24fb48680b43c9"
+  },
+  "row_level_join_persisted": false,
+  "schema_version": 1,
+  "scorer_sha256": "2c6b7f0362193fa6b0927ed7c7d7d4672fc97916ddcf786ce4b3c54bdd8b6eb9",
+  "status": "SCORED_DEVELOPMENT_ONLY"
+}

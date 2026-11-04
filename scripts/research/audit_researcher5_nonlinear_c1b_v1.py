@@ -195,6 +195,32 @@ def main():
     accepted = gain <= -.01 and ci[1] < 0 and improve >= 6 and station_pass and tail_pass
     if metrics["verdict"] != ("ADVANCE_FRESH_CONFIRMATION_ONLY" if accepted else "NO_ADVANCE"):
         raise RuntimeError("registered gate assessment mismatch")
+    # All 28 fold-level results are retained, including regressions. These are
+    # descriptive diagnostics from the single immutable test, not gates for
+    # cherry-picking a station or changing the fitted model.
+    fold_rows = defaultdict(list)
+    for r in rows:
+        fold_rows[(r["station"], int(r["fold_id"]))].append(r)
+    fold_stability = []
+    for (st, fid), group in sorted(fold_rows.items()):
+        fold_stability.append({
+            "station": st, "fold_id": fid, "decisions": len(group),
+            "station_dates": len({r["event_local_date"] for r in group}),
+            "start_date": min(r["event_local_date"] for r in group),
+            "end_date": max(r["event_local_date"] for r in group),
+            "baseline_crps_f": equal_station_date(group, "b_crps_f"),
+            "candidate_crps_f": equal_station_date(group, "candidate_crps_f"),
+            "delta_crps_f": equal_station_date(group, "delta_crps_f"),
+        })
+    station_score_details = {}
+    for st in sorted(station_dates):
+        group = [r for r in rows if r["station"] == st]
+        station_score_details[st] = {
+            "decisions": len(group), "station_dates": len(station_dates[st]),
+            "baseline_crps_f": equal_station_date(group, "b_crps_f"),
+            "candidate_crps_f": equal_station_date(group, "candidate_crps_f"),
+            "delta_crps_f": equal_station_date(group, "delta_crps_f"),
+        }
     outcome = {
         "status": "INDEPENDENT_OUTPUT_RECONSTRUCTION_PASS",
         "scope": "exposed retrospective weather-proxy development, not independent model validation",
@@ -214,6 +240,9 @@ def main():
         "point_improved_station_count": improve, "station_guardrail_pass": station_pass,
         "tail_guardrail_pass": tail_pass,
         "verdict_reproduced": metrics["verdict"],
+        "station_absolute_scores_and_support": station_score_details,
+        "fold_stability_development_diagnostic": fold_stability,
+        "nonimproving_fold_count": sum(x["delta_crps_f"] >= 0 for x in fold_stability),
         "exploratory_shared_calendar_date_bootstrap_95pct_ci": shared_calendar_date_bootstrap(rows, "delta_crps_f"),
         "market_or_execution_scoring_performed": False,
     }

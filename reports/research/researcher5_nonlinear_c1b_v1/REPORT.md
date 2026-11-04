@@ -34,18 +34,20 @@ The primary scoring unit is the **station-date**: average each day's decision CR
 
 The station-stratified date bootstrap 95% interval for the CRPS difference is **[−0.021513, −0.012289]°F**, strictly below zero. Both the practical improvement of at least 0.010°F and the upper-bound-below-zero requirements pass.
 
-| Station | Decisions | Candidate − B CRPS, °F | 95% date bootstrap interval, °F | Station gate |
-|---|---:|---:|---:|---|
-| KATL | 4,966 | −0.021981 | [−0.033021, −0.011395] | Pass |
-| KAUS | 3,067 | −0.000990 | [−0.027973, +0.024718] | Pass |
-| KBOS | 6,077 | −0.013844 | [−0.021680, −0.006284] | Pass |
-| KDEN | 6,485 | −0.007473 | [−0.021162, +0.005952] | Pass |
-| KLAX | 6,835 | −0.044443 | [−0.055035, −0.033902] | Pass |
-| KMSY | 4,577 | −0.015035 | [−0.025403, −0.004788] | Pass |
-| KPHX | 4,325 | −0.025614 | [−0.032162, −0.018826] | Pass |
-| KSEA | 6,325 | −0.005723 | [−0.010364, −0.001405] | Pass |
+| Station | Station-dates | Decisions | B CRPS, °F | Candidate CRPS, °F | Candidate − B, °F | 95% date bootstrap interval, °F |
+|---|---:|---:|---:|---:|---:|---:|
+| KATL | 90 | 4,966 | 1.05313 | 1.03115 | −0.021981 | [−0.033021, −0.011395] |
+| KAUS | 60 | 3,067 | 0.97205 | 0.97106 | −0.000990 | [−0.027973, +0.024718] |
+| KBOS | 120 | 6,077 | 1.09450 | 1.08065 | −0.013844 | [−0.021680, −0.006284] |
+| KDEN | 120 | 6,485 | 0.93855 | 0.93108 | −0.007473 | [−0.021162, +0.005952] |
+| KLAX | 124 | 6,835 | 0.90002 | 0.85557 | −0.044443 | [−0.055035, −0.033902] |
+| KMSY | 90 | 4,577 | 0.81702 | 0.80199 | −0.015035 | [−0.025403, −0.004788] |
+| KPHX | 90 | 4,325 | 0.65596 | 0.63035 | −0.025614 | [−0.032162, −0.018826] |
+| KSEA | 120 | 6,325 | 0.87853 | 0.87281 | −0.005723 | [−0.010364, −0.001405] |
 
 All eight stations improve by point estimate and none breaches the frozen +0.02°F station deterioration guardrail or has an entirely positive 95% interval. **KAUS and KDEN have intervals that cross zero**; their individual improvement is unconfirmed. The pooled improvement is driven unequally by stations, with the largest CRPS difference at KLAX.
+
+The audit additionally retained **every one of the 28 original fold-level contrasts** in `scored/INDEPENDENT_OUTPUT_AUDIT.json`. Of these, 23 fold contrasts improve, three regress, and two Seattle folds are essentially unchanged because the calibration rule selected zero correction. The regressing blocks are KAUS fold 1 (+0.007469°F), KDEN fold 4 (+0.022017°F), and KSEA fold 1 (+0.002706°F), each over 30 dates. A global station-level pass does not imply that every 30-day period improves. The KDEN fold 4 worsening deserves special inspection before deciding whether the correction transfers to novel weather regimes; this is a post-score observation and is **not** a basis to retune or suppress a fold.
 
 The frozen tail safeguards all pass: p95 absolute location error changes by **−0.07069°F** (allowed up to +0.25°F), frequency of absolute location errors ≥5°F changes by **−0.001172** (allowed up to +0.01, i.e. +1 percentage point), and p99 per-decision CRPS changes by **−0.10187°F** (allowed up to +0.25°F).
 
@@ -53,7 +55,7 @@ The registered uncertainty procedure resamples station dates independently. As a
 
 ## Independent output audit
 
-`scripts/research/audit_researcher5_nonlinear_c1b_v1.py` reads the saved candidate row file and original frozen B predictions **without importing or rerunning the candidate training code**. It verified all 42,657 unique keys, eight station identities, 28 folds, 814 station-dates, exact source labels and comparator locations/widths, original B CRPS, reconstructed logistic survival probabilities, per-row candidate CRPS, station/date aggregate scores, registered bootstrap draws, tail metrics, and the advancement verdict. Candidate survival reconstruction differed by at most `5.00e-10` probability (due to output decimal formatting), CRPS reconstruction differed by **0.0**, and integer-bracket probability normalization error was at most `2.22e-16`. Verdict: `INDEPENDENT_OUTPUT_RECONSTRUCTION_PASS`.
+`scripts/research/audit_researcher5_nonlinear_c1b_v1.py` reads the saved candidate row file and original frozen B predictions **without importing or rerunning the candidate training code**. It verified all 42,657 unique keys, eight station identities, 28 folds, 814 station-dates, exact source labels and comparator locations/widths, original B CRPS, reconstructed logistic survival probabilities, per-row candidate CRPS, station/date aggregate scores, registered bootstrap draws, tail metrics, and the advancement verdict. Its saved report also includes all 28 fold-level deltas and station-level absolute proper scores and date counts. Candidate survival reconstruction differed by at most `5.00e-10` probability (due to output decimal formatting), CRPS reconstruction differed by **0.0**, and integer-bracket probability normalization error was at most `2.22e-16`. Verdict: `INDEPENDENT_OUTPUT_RECONSTRUCTION_PASS`.
 
 Artifacts: `scored/PARENT_REPRODUCTION.json`, `scored/metrics.json`, `scored/manifest.json`, `scored/INDEPENDENT_OUTPUT_AUDIT.json`, and `scored/scored_rows.csv.gz`. Scored-row SHA-256: `55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca`. Focused unit tests: **3 passed**; Python compilation and Git diff whitespace checks passed.
 

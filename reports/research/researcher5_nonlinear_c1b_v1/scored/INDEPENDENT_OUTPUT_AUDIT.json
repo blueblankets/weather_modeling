@@ -7,6 +7,316 @@
     -0.011937166656891773
   ],
   "fold_count": 28,
+  "fold_stability_development_diagnostic": [
+    {
+      "baseline_crps_f": 1.074321004256318,
+      "candidate_crps_f": 1.0541894977229829,
+      "decisions": 1600,
+      "delta_crps_f": -0.02013150653333508,
+      "end_date": "2026-03-15",
+      "fold_id": 1,
+      "start_date": "2026-02-12",
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.995526225906805,
+      "candidate_crps_f": 0.9699995961799671,
+      "decisions": 1670,
+      "delta_crps_f": -0.0255266297268378,
+      "end_date": "2026-05-06",
+      "fold_id": 2,
+      "start_date": "2026-03-16",
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 1.0895468809580597,
+      "candidate_crps_f": 1.069262368924147,
+      "decisions": 1696,
+      "delta_crps_f": -0.020284512033912704,
+      "end_date": "2026-06-05",
+      "fold_id": 3,
+      "start_date": "2026-05-07",
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.9693622321068903,
+      "candidate_crps_f": 0.9768312590642924,
+      "decisions": 1505,
+      "delta_crps_f": 0.00746902695740201,
+      "end_date": "2026-05-02",
+      "fold_id": 1,
+      "start_date": "2026-03-09",
+      "station": "KAUS",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.9747313134696973,
+      "candidate_crps_f": 0.9652819733598718,
+      "decisions": 1562,
+      "delta_crps_f": -0.009449340109825758,
+      "end_date": "2026-06-04",
+      "fold_id": 2,
+      "start_date": "2026-05-03",
+      "station": "KAUS",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.9530654600032084,
+      "candidate_crps_f": 0.9365692276268436,
+      "decisions": 1352,
+      "delta_crps_f": -0.01649623237636481,
+      "end_date": "2026-03-24",
+      "fold_id": 1,
+      "start_date": "2026-02-18",
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 1.3099337995058962,
+      "candidate_crps_f": 1.2999013452733261,
+      "decisions": 1521,
+      "delta_crps_f": -0.01003245423257036,
+      "end_date": "2026-04-23",
+      "fold_id": 2,
+      "start_date": "2026-03-25",
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 1.268993016602275,
+      "candidate_crps_f": 1.2488975817690648,
+      "decisions": 1594,
+      "delta_crps_f": -0.020095434833210198,
+      "end_date": "2026-05-23",
+      "fold_id": 3,
+      "start_date": "2026-04-24",
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.8460008377312846,
+      "candidate_crps_f": 0.8372493466441174,
+      "decisions": 1610,
+      "delta_crps_f": -0.008751491087167163,
+      "end_date": "2026-06-22",
+      "fold_id": 4,
+      "start_date": "2026-05-24",
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 1.0651495322728761,
+      "candidate_crps_f": 1.041897804468879,
+      "decisions": 1690,
+      "delta_crps_f": -0.023251727803997077,
+      "end_date": "2026-03-18",
+      "fold_id": 1,
+      "start_date": "2026-02-13",
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 1.1605666002718082,
+      "candidate_crps_f": 1.1442189268203282,
+      "decisions": 1691,
+      "delta_crps_f": -0.016347673451480187,
+      "end_date": "2026-04-18",
+      "fold_id": 2,
+      "start_date": "2026-03-19",
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.6903735964422116,
+      "candidate_crps_f": 0.6780638067676678,
+      "decisions": 1518,
+      "delta_crps_f": -0.012309789674543803,
+      "end_date": "2026-05-18",
+      "fold_id": 3,
+      "start_date": "2026-04-19",
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.8381153599232944,
+      "candidate_crps_f": 0.8601320201993138,
+      "decisions": 1586,
+      "delta_crps_f": 0.022016660276019426,
+      "end_date": "2026-06-17",
+      "fold_id": 4,
+      "start_date": "2026-05-19",
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 1.1187075641237727,
+      "candidate_crps_f": 1.1051358402826374,
+      "decisions": 881,
+      "delta_crps_f": -0.01357172384113505,
+      "end_date": "2026-03-01",
+      "fold_id": 1,
+      "start_date": "2026-02-03",
+      "station": "KLAX",
+      "station_dates": 17
+    },
+    {
+      "baseline_crps_f": 0.8673455346639828,
+      "candidate_crps_f": 0.8514476094767208,
+      "decisions": 1539,
+      "delta_crps_f": -0.015897925187261935,
+      "end_date": "2026-03-31",
+      "fold_id": 2,
+      "start_date": "2026-03-02",
+      "station": "KLAX",
+      "station_dates": 27
+    },
+    {
+      "baseline_crps_f": 1.05579189039576,
+      "candidate_crps_f": 1.0048247800419774,
+      "decisions": 1396,
+      "delta_crps_f": -0.05096711035378259,
+      "end_date": "2026-04-30",
+      "fold_id": 3,
+      "start_date": "2026-04-01",
+      "station": "KLAX",
+      "station_dates": 26
+    },
+    {
+      "baseline_crps_f": 0.7884622973172536,
+      "candidate_crps_f": 0.7170108805642008,
+      "decisions": 1453,
+      "delta_crps_f": -0.0714514167530528,
+      "end_date": "2026-05-30",
+      "fold_id": 4,
+      "start_date": "2026-05-01",
+      "station": "KLAX",
+      "station_dates": 26
+    },
+    {
+      "baseline_crps_f": 0.7576856944625482,
+      "candidate_crps_f": 0.6981116733871537,
+      "decisions": 1566,
+      "delta_crps_f": -0.05957402107539457,
+      "end_date": "2026-06-29",
+      "fold_id": 5,
+      "start_date": "2026-05-31",
+      "station": "KLAX",
+      "station_dates": 28
+    },
+    {
+      "baseline_crps_f": 0.6831510030255293,
+      "candidate_crps_f": 0.675388868212948,
+      "decisions": 1522,
+      "delta_crps_f": -0.007762134812581321,
+      "end_date": "2026-03-20",
+      "fold_id": 1,
+      "start_date": "2026-02-17",
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.8903172797985748,
+      "candidate_crps_f": 0.8800712767052812,
+      "decisions": 1470,
+      "delta_crps_f": -0.010246003093293665,
+      "end_date": "2026-05-04",
+      "fold_id": 2,
+      "start_date": "2026-03-21",
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.8776004640291858,
+      "candidate_crps_f": 0.8505040519103352,
+      "decisions": 1585,
+      "delta_crps_f": -0.027096412118850503,
+      "end_date": "2026-06-03",
+      "fold_id": 3,
+      "start_date": "2026-05-05",
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.7986529466140216,
+      "candidate_crps_f": 0.7629999496964033,
+      "decisions": 1480,
+      "delta_crps_f": -0.0356529969176183,
+      "end_date": "2026-04-10",
+      "fold_id": 1,
+      "start_date": "2026-03-07",
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.6362105026134248,
+      "candidate_crps_f": 0.608155392921452,
+      "decisions": 1418,
+      "delta_crps_f": -0.02805510969197282,
+      "end_date": "2026-05-15",
+      "fold_id": 2,
+      "start_date": "2026-04-12",
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.5330295342115815,
+      "candidate_crps_f": 0.5198946741239524,
+      "decisions": 1427,
+      "delta_crps_f": -0.013134860087629213,
+      "end_date": "2026-06-15",
+      "fold_id": 3,
+      "start_date": "2026-05-16",
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.601912954937785,
+      "candidate_crps_f": 0.6046192876993406,
+      "decisions": 1604,
+      "delta_crps_f": 0.0027063327615556073,
+      "end_date": "2026-03-18",
+      "fold_id": 1,
+      "start_date": "2026-02-14",
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.9382918105115635,
+      "candidate_crps_f": 0.9382918105115666,
+      "decisions": 1505,
+      "delta_crps_f": 2.9290373281459714e-15,
+      "end_date": "2026-04-18",
+      "fold_id": 2,
+      "start_date": "2026-03-19",
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 1.0702839362385825,
+      "candidate_crps_f": 1.0702839362385823,
+      "decisions": 1587,
+      "delta_crps_f": -7.170685920143971e-16,
+      "end_date": "2026-05-18",
+      "fold_id": 3,
+      "start_date": "2026-04-19",
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "baseline_crps_f": 0.9036294628613992,
+      "candidate_crps_f": 0.8780313483822865,
+      "decisions": 1629,
+      "delta_crps_f": -0.025598114479112612,
+      "end_date": "2026-06-17",
+      "fold_id": 4,
+      "start_date": "2026-05-19",
+      "station": "KSEA",
+      "station_dates": 30
+    }
+  ],
   "frozen_b_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
   "market_or_execution_scoring_performed": false,
   "max_bracket_probability_sum_error": 2.220446049250313e-16,
@@ -14,11 +324,70 @@
   "max_survival_reconstruction_error": 4.999987016757711e-10,
   "maximum_event_date": "2026-06-29",
   "minimum_event_date": "2026-02-03",
+  "nonimproving_fold_count": 4,
   "point_improved_station_count": 8,
   "registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
   "rows": 42657,
   "scope": "exposed retrospective weather-proxy development, not independent model validation",
   "scored_rows_sha256": "55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca",
+  "station_absolute_scores_and_support": {
+    "KATL": {
+      "baseline_crps_f": 1.0531313703737277,
+      "candidate_crps_f": 1.0311504876090325,
+      "decisions": 4966,
+      "delta_crps_f": -0.021980882764695196,
+      "station_dates": 90
+    },
+    "KAUS": {
+      "baseline_crps_f": 0.9720467727882938,
+      "candidate_crps_f": 0.9710566162120817,
+      "decisions": 3067,
+      "delta_crps_f": -0.0009901565762118739,
+      "station_dates": 60
+    },
+    "KBOS": {
+      "baseline_crps_f": 1.094498278460666,
+      "candidate_crps_f": 1.080654375328338,
+      "decisions": 6077,
+      "delta_crps_f": -0.013843903132328134,
+      "station_dates": 120
+    },
+    "KDEN": {
+      "baseline_crps_f": 0.9385512722275475,
+      "candidate_crps_f": 0.9310781395640471,
+      "decisions": 6485,
+      "delta_crps_f": -0.0074731326635004095,
+      "station_dates": 120
+    },
+    "KLAX": {
+      "baseline_crps_f": 0.9000174705767854,
+      "candidate_crps_f": 0.8555745868651391,
+      "decisions": 6835,
+      "delta_crps_f": -0.04444288371164626,
+      "station_dates": 124
+    },
+    "KMSY": {
+      "baseline_crps_f": 0.8170229156177633,
+      "candidate_crps_f": 0.8019880656095214,
+      "decisions": 4577,
+      "delta_crps_f": -0.015034850008241826,
+      "station_dates": 90
+    },
+    "KPHX": {
+      "baseline_crps_f": 0.6559643278130093,
+      "candidate_crps_f": 0.6303500055806026,
+      "decisions": 4325,
+      "delta_crps_f": -0.02561432223240678,
+      "station_dates": 90
+    },
+    "KSEA": {
+      "baseline_crps_f": 0.8785295411373326,
+      "candidate_crps_f": 0.8728065957079439,
+      "decisions": 6325,
+      "delta_crps_f": -0.005722945429388698,
+      "station_dates": 120
+    }
+  },
   "station_count": 8,
   "station_date_bootstrap_95pct_ci": [
     -0.021512510602787846,

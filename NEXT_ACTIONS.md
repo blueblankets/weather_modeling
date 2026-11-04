@@ -8,6 +8,26 @@ in research reports and the archive.
 
 ## Experiment coordination integration (not a research experiment)
 
+**Researcher 6 #65 negative handoff (2026-11-04):**
+Fixed modest lower-only asymmetric logistic correction
+raised #55 90%-interval coverage 87.68→89.58%
+and lowered 5% left-tail miss rate 9.03→7.13%
+without changing any upper-tail probability,
+but lost CRPS to original #55 by +0.00280050°F
+(paired date interval entirely positive) and
+regressed five original B folds versus registered
+maximum four. The original candidate was
+preregistered/frozen, saved predictions and
+full arithmetic/source-chronology audit published.
+**NO_ADVANCE; no retuning or selected-station rescue.**
+Tasks #60 and #61 were likewise archived negative,
+while #48/#55 remain independent-review pending
+and the source-certified producer #21 plus
+authentic settlement/outcome #11 remain the
+critical prospective blockers. Do not shift
+the frozen baseline C1+B or add an unconfirmed
+arm midway through the planned B+#45 cohort.
+
 **Researcher 6 #61 negative handoff (2026-11-04):**
 The new preregistered original-width-preserving worst-ten-date-block
 asymmetric calibration yielded exposed CRPS 0.896602°F vs B

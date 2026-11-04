@@ -1,0 +1,115 @@
+{
+  "actual_exchange_operator_settlement_proven": false,
+  "experiment_id": "researcher6_fixed_lower_tail_v1",
+  "fixed_lower_multiplier_otherwise": 1.0,
+  "fixed_lower_multiplier_when_negative_skew": 1.2,
+  "fixed_upper_multiplier": 1.0,
+  "frozen_original_55_coefficient_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "genuinely_future_complete_eight_station_dates": 0,
+  "historical_last_fold_coefficients_synthetic_only": {
+    "KATL": {
+      "historical_last_test": "2026-06-05",
+      "illustrative_last_fold_skew": {
+        "late": -0.3,
+        "midday": -0.3,
+        "morning": 0.0
+      },
+      "original_B_scale": 0.75,
+      "original_reference_fold": 3
+    },
+    "KAUS": {
+      "historical_last_test": "2026-06-04",
+      "illustrative_last_fold_skew": {
+        "late": -0.3,
+        "midday": -0.45,
+        "morning": -0.15
+      },
+      "original_B_scale": 1.0,
+      "original_reference_fold": 2
+    },
+    "KBOS": {
+      "historical_last_test": "2026-06-22",
+      "illustrative_last_fold_skew": {
+        "late": -0.45,
+        "midday": -0.45,
+        "morning": -0.15
+      },
+      "original_B_scale": 1.0,
+      "original_reference_fold": 4
+    },
+    "KDEN": {
+      "historical_last_test": "2026-06-17",
+      "illustrative_last_fold_skew": {
+        "late": 0.3,
+        "midday": 0.0,
+        "morning": 0.3
+      },
+      "original_B_scale": 0.75,
+      "original_reference_fold": 4
+    },
+    "KLAX": {
+      "historical_last_test": "2026-06-29",
+      "illustrative_last_fold_skew": {
+        "late": 0.0,
+        "midday": -0.45,
+        "morning": -0.45
+      },
+      "original_B_scale": 0.75,
+      "original_reference_fold": 5
+    },
+    "KMSY": {
+      "historical_last_test": "2026-06-03",
+      "illustrative_last_fold_skew": {
+        "late": 0.15,
+        "midday": 0.45,
+        "morning": 0.45
+      },
+      "original_B_scale": 0.75,
+      "original_reference_fold": 3
+    },
+    "KPHX": {
+      "historical_last_test": "2026-06-15",
+      "illustrative_last_fold_skew": {
+        "late": 0.15,
+        "midday": -0.45,
+        "morning": -0.15
+      },
+      "original_B_scale": 0.75,
+      "original_reference_fold": 3
+    },
+    "KSEA": {
+      "historical_last_test": "2026-06-17",
+      "illustrative_last_fold_skew": {
+        "late": 0.0,
+        "midday": -0.15,
+        "morning": 0.3
+      },
+      "original_B_scale": 1.0,
+      "original_reference_fold": 4
+    }
+  },
+  "maximum_prospective_calendar_days": 90,
+  "new_candidate_registration_sha256": "2486c4bffe5cb74c56efe177fa5d5133a82af459b36a7d24e8331d9853564898",
+  "new_parameters_fitted": 0,
+  "next_gate": "No real inference before an independent #55/#65 review, one authentic source-receipt-certified #21 accepted B event, #11 authoritative weather-settlement outcome binding, and a separate future immutable paired model freeze",
+  "original_B_accepted_events_in_freeze_ledger": 0,
+  "original_B_feature_count": 29,
+  "original_B_genesis_sha256": "2d8a12250f3df33d6a4a11f371f96b741e9422ac5ba924b15022394511ab1b40",
+  "original_B_model_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "original_B_schema_sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "prospective_model_transfer_approved": false,
+  "real_inference_enabled": false,
+  "required_prospective_complete_station_dates": 75,
+  "source_first_public_ready_proven": false,
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "status": "DISABLED_SYNTHETIC_ONLY_NO_CERTIFIED_REAL_FORECAST_OR_SETTLEMENT"
+}

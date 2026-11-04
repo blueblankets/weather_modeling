@@ -1,0 +1,34 @@
+{
+  "all_42657_decisions": 42657,
+  "changed_negative_e_rows": 26873,
+  "coverage_55": 0.876831469629838,
+  "coverage_B": 0.8897484586351595,
+  "coverage_candidate": 0.8957967039407366,
+  "experiment_id": "researcher6_fixed_lower_tail_v1",
+  "genuinely_future_outcome_confirmation": false,
+  "max_independent_crps_reconstruction_deviation_f": {
+    "55": 0.0,
+    "B": 0.0,
+    "candidate": 0.0,
+    "secondary48": 0.0
+  },
+  "new_minus_55_crps_f": 0.0028005022543922706,
+  "new_minus_55_non_gating_week_CI": [
+    0.0004835219960165239,
+    0.004903662315364105
+  ],
+  "new_minus_B_crps_f": -0.020126896206250258,
+  "new_minus_B_non_gating_week_CI": [
+    -0.02910235865943275,
+    -0.010731163718555899
+  ],
+  "no_fitted_candidate_parameter": true,
+  "no_weather_download": true,
+  "original_folds": 28,
+  "score_sha256": "3257af96c7748227bfbbabb255733ecd59d4fe9ef6ffa3969f5bd584f46ca6e4",
+  "source_receipt_timing_certified": false,
+  "station_dates": 814,
+  "unmodified_nonnegative_e_rows": 15784,
+  "upper_tail_identical_to_55": true,
+  "verdict": "HASH_B_55_48_60_61_AND_SAVED_ONE_SIDED_CRPS_COVERAGE_PASS"
+}

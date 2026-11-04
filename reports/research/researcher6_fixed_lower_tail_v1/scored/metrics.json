@@ -1,0 +1,543 @@
+{
+  "adverse_fold_count": 5,
+  "adverse_folds": [
+    {
+      "coverage_B": 0.9095808383233533,
+      "coverage_new": 0.9035928143712575,
+      "decisions": 1670,
+      "delta_to_55_crps_f": 0.003941210743513122,
+      "delta_to_B_crps_f": 0.003487615677963016,
+      "fold_id": 2,
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8480189237137788,
+      "coverage_new": 0.8409225310467179,
+      "decisions": 1691,
+      "delta_to_55_crps_f": -0.01258202001300162,
+      "delta_to_B_crps_f": 0.030547649339366587,
+      "fold_id": 2,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8797634691195795,
+      "coverage_new": 0.8745072273324573,
+      "decisions": 1522,
+      "delta_to_55_crps_f": -0.014954799562531625,
+      "delta_to_B_crps_f": 0.01317620520725824,
+      "fold_id": 1,
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9111531190926276,
+      "coverage_new": 0.8191556395715186,
+      "decisions": 1587,
+      "delta_to_55_crps_f": -0.014952657283953959,
+      "delta_to_B_crps_f": 0.06479962936983605,
+      "fold_id": 3,
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9281767955801105,
+      "coverage_new": 0.9030079803560467,
+      "decisions": 1629,
+      "delta_to_55_crps_f": 0.009007039035415604,
+      "delta_to_B_crps_f": 0.021211639278848813,
+      "fold_id": 4,
+      "station": "KSEA",
+      "station_dates": 30
+    }
+  ],
+  "all_42657_original_test_keys": true,
+  "authoritative_settlement_operator_bound": false,
+  "changed_negative_skew_rows": 26873,
+  "comparison_60_crps_f": 0.8978104905928054,
+  "comparison_61_crps_f": 0.8966024101950139,
+  "coverage_55": 0.876831469629838,
+  "coverage_B": 0.8897484586351595,
+  "coverage_candidate": 0.8957967039407366,
+  "delta_vs_55_crps_f": 0.002800502254392101,
+  "delta_vs_B_crps_f": -0.0201268962062503,
+  "experiment_id": "researcher6_fixed_lower_tail_v1",
+  "fold_stats": [
+    {
+      "coverage_B": 0.8975,
+      "coverage_new": 0.910625,
+      "decisions": 1600,
+      "delta_to_55_crps_f": 0.0038627426007425136,
+      "delta_to_B_crps_f": -0.079108834527438,
+      "fold_id": 1,
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9095808383233533,
+      "coverage_new": 0.9035928143712575,
+      "decisions": 1670,
+      "delta_to_55_crps_f": 0.003941210743513122,
+      "delta_to_B_crps_f": 0.003487615677963016,
+      "fold_id": 2,
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.7824292452830188,
+      "coverage_new": 0.7847877358490566,
+      "decisions": 1696,
+      "delta_to_55_crps_f": 0.004443512945274318,
+      "delta_to_B_crps_f": -0.015117227593632048,
+      "fold_id": 3,
+      "station": "KATL",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9541528239202658,
+      "coverage_new": 0.9335548172757475,
+      "decisions": 1505,
+      "delta_to_55_crps_f": 0.0005477807371549846,
+      "delta_to_B_crps_f": -0.013790485967459543,
+      "fold_id": 1,
+      "station": "KAUS",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.912291933418694,
+      "coverage_new": 0.9097311139564661,
+      "decisions": 1562,
+      "delta_to_55_crps_f": 0.0018988143783667509,
+      "delta_to_B_crps_f": -0.009207967598084834,
+      "fold_id": 2,
+      "station": "KAUS",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9393491124260355,
+      "coverage_new": 0.9423076923076923,
+      "decisions": 1352,
+      "delta_to_55_crps_f": 0.008440144538283002,
+      "delta_to_B_crps_f": -0.004020516208813117,
+      "fold_id": 1,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8941485864562788,
+      "coverage_new": 0.9040105193951348,
+      "decisions": 1521,
+      "delta_to_55_crps_f": 0.012824301800865441,
+      "delta_to_B_crps_f": -0.017657490240574832,
+      "fold_id": 2,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8569636135508155,
+      "coverage_new": 0.8582183186951067,
+      "decisions": 1594,
+      "delta_to_55_crps_f": -0.0005498931999033444,
+      "delta_to_B_crps_f": -0.033237408093921596,
+      "fold_id": 3,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9422360248447205,
+      "coverage_new": 0.9366459627329192,
+      "decisions": 1610,
+      "delta_to_55_crps_f": 0.011973559411827976,
+      "delta_to_B_crps_f": -0.031094206839489272,
+      "fold_id": 4,
+      "station": "KBOS",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.808284023668639,
+      "coverage_new": 0.8100591715976332,
+      "decisions": 1690,
+      "delta_to_55_crps_f": -0.0008271381857190214,
+      "delta_to_B_crps_f": -0.02318301604305871,
+      "fold_id": 1,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8480189237137788,
+      "coverage_new": 0.8409225310467179,
+      "decisions": 1691,
+      "delta_to_55_crps_f": -0.01258202001300162,
+      "delta_to_B_crps_f": 0.030547649339366587,
+      "fold_id": 2,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9387351778656127,
+      "coverage_new": 0.9538866930171278,
+      "decisions": 1518,
+      "delta_to_55_crps_f": 0.0,
+      "delta_to_B_crps_f": -0.009429358719804238,
+      "fold_id": 3,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8272383354350568,
+      "coverage_new": 0.8631778058007566,
+      "decisions": 1586,
+      "delta_to_55_crps_f": 0.0,
+      "delta_to_B_crps_f": -0.019011316429360745,
+      "fold_id": 4,
+      "station": "KDEN",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8921679909194098,
+      "coverage_new": 0.8921679909194098,
+      "decisions": 881,
+      "delta_to_55_crps_f": 0.0,
+      "delta_to_B_crps_f": 0.0,
+      "fold_id": 1,
+      "station": "KLAX",
+      "station_dates": 17
+    },
+    {
+      "coverage_B": 0.8440545808966862,
+      "coverage_new": 0.8440545808966862,
+      "decisions": 1539,
+      "delta_to_55_crps_f": 0.0,
+      "delta_to_B_crps_f": 0.0,
+      "fold_id": 2,
+      "station": "KLAX",
+      "station_dates": 27
+    },
+    {
+      "coverage_B": 0.8939828080229226,
+      "coverage_new": 0.9040114613180515,
+      "decisions": 1396,
+      "delta_to_55_crps_f": 0.016944091592686658,
+      "delta_to_B_crps_f": -0.030013202740254985,
+      "fold_id": 3,
+      "station": "KLAX",
+      "station_dates": 26
+    },
+    {
+      "coverage_B": 0.9635237439779766,
+      "coverage_new": 0.9772883688919477,
+      "decisions": 1453,
+      "delta_to_55_crps_f": 0.0091903714719585,
+      "delta_to_B_crps_f": -0.05855175684773055,
+      "fold_id": 4,
+      "station": "KLAX",
+      "station_dates": 26
+    },
+    {
+      "coverage_B": 0.9508301404853129,
+      "coverage_new": 0.9674329501915708,
+      "decisions": 1566,
+      "delta_to_55_crps_f": 0.007025400414013416,
+      "delta_to_B_crps_f": -0.05935271354443393,
+      "fold_id": 5,
+      "station": "KLAX",
+      "station_dates": 28
+    },
+    {
+      "coverage_B": 0.8797634691195795,
+      "coverage_new": 0.8745072273324573,
+      "decisions": 1522,
+      "delta_to_55_crps_f": -0.014954799562531625,
+      "delta_to_B_crps_f": 0.01317620520725824,
+      "fold_id": 1,
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.7517006802721088,
+      "coverage_new": 0.8489795918367347,
+      "decisions": 1470,
+      "delta_to_55_crps_f": 0.0,
+      "delta_to_B_crps_f": -0.07265613383961773,
+      "fold_id": 2,
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.7962145110410095,
+      "coverage_new": 0.8744479495268139,
+      "decisions": 1585,
+      "delta_to_55_crps_f": 0.0,
+      "delta_to_B_crps_f": -0.05077364788323577,
+      "fold_id": 3,
+      "station": "KMSY",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9,
+      "coverage_new": 0.9351351351351351,
+      "decisions": 1480,
+      "delta_to_55_crps_f": 0.010402078588990409,
+      "delta_to_B_crps_f": -0.051133186484020494,
+      "fold_id": 1,
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9569816643159379,
+      "coverage_new": 0.922425952045134,
+      "decisions": 1418,
+      "delta_to_55_crps_f": 0.0035592942433089686,
+      "delta_to_B_crps_f": -0.01489300588353893,
+      "fold_id": 2,
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9544498948843728,
+      "coverage_new": 0.9194113524877365,
+      "decisions": 1427,
+      "delta_to_55_crps_f": 0.0005063845225233637,
+      "delta_to_B_crps_f": -0.00020928360220745325,
+      "fold_id": 3,
+      "station": "KPHX",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9519950124688279,
+      "coverage_new": 0.9763092269326683,
+      "decisions": 1604,
+      "delta_to_55_crps_f": 0.015378507942548471,
+      "delta_to_B_crps_f": -0.021794175550340467,
+      "fold_id": 1,
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.8617940199335549,
+      "coverage_new": 0.9089700996677741,
+      "decisions": 1505,
+      "delta_to_55_crps_f": 0.012065722379649186,
+      "delta_to_B_crps_f": -0.07100267818402196,
+      "fold_id": 2,
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9111531190926276,
+      "coverage_new": 0.8191556395715186,
+      "decisions": 1587,
+      "delta_to_55_crps_f": -0.014952657283953959,
+      "delta_to_B_crps_f": 0.06479962936983605,
+      "fold_id": 3,
+      "station": "KSEA",
+      "station_dates": 30
+    },
+    {
+      "coverage_B": 0.9281767955801105,
+      "coverage_new": 0.9030079803560467,
+      "decisions": 1629,
+      "delta_to_55_crps_f": 0.009007039035415604,
+      "delta_to_B_crps_f": 0.021211639278848813,
+      "fold_id": 4,
+      "station": "KSEA",
+      "station_dates": 30
+    }
+  ],
+  "gates": {
+    "coverage": true,
+    "fold": false,
+    "skill": false,
+    "station": true,
+    "station_coverage": true,
+    "tail": true
+  },
+  "ge5f_center_error_rate_change": 0.0,
+  "improving_station_count_B": 8,
+  "live_inference_enabled": false,
+  "lower_miss_55": 0.09027826616967907,
+  "lower_miss_B": 0.06266263450312962,
+  "lower_miss_candidate": 0.0713130318587805,
+  "max_adverse_fold_delta_f": 0.06479962936983605,
+  "mean_55_crps_f": 0.8907928451637482,
+  "mean_B_crps_f": 0.9137202436243906,
+  "mean_candidate_crps_f": 0.8935933474181403,
+  "no_new_weather_source": true,
+  "original_28_folds": 28,
+  "p95_center_absolute_error_change_f": 0.0,
+  "p99_candidate_CRPS_minus_B_f": -0.045287774807241554,
+  "paired_CI_to_55": [
+    0.0009293271753282846,
+    0.004510817683084445
+  ],
+  "paired_CI_to_B": [
+    -0.027891332672543328,
+    -0.012709663684898339
+  ],
+  "registration_sha256": "2486c4bffe5cb74c56efe177fa5d5133a82af459b36a7d24e8331d9853564898",
+  "secondary_48_crps_original_f": 0.901758493041134,
+  "secondary_48_fixed_lower_crps_f": 0.8860300703921229,
+  "source_first_receipt_ready_certified": false,
+  "station_dates": 814,
+  "station_stats": {
+    "KATL": {
+      "coverage_55": 0.8449456302859444,
+      "coverage_B": 0.8622633910592026,
+      "coverage_new": 0.8652839307289569,
+      "date_CI_to_B": [
+        -0.05740830157363774,
+        -0.00391663878141775
+      ],
+      "dates": 90,
+      "decisions": 4966,
+      "delta_to_55_crps_f": 0.0040824887631766525,
+      "delta_to_B_crps_f": -0.030246148814369007,
+      "lower_miss_new": 0.08880386629077729,
+      "upper_miss_new": 0.045912202980265805
+    },
+    "KAUS": {
+      "coverage_55": 0.899250081512879,
+      "coverage_B": 0.9328333876752527,
+      "coverage_new": 0.9214215846103685,
+      "date_CI_to_B": [
+        -0.040260067418281364,
+        0.018467785434147836
+      ],
+      "dates": 60,
+      "decisions": 3067,
+      "delta_to_55_crps_f": 0.0012232975577608693,
+      "delta_to_B_crps_f": -0.011499226782772182,
+      "lower_miss_new": 0.07433974567981741,
+      "upper_miss_new": 0.004238669709814151
+    },
+    "KBOS": {
+      "coverage_55": 0.8887609017607372,
+      "coverage_B": 0.9071910482145795,
+      "coverage_new": 0.9091657067632055,
+      "date_CI_to_B": [
+        -0.046405373399529236,
+        0.0003327024556204723
+      ],
+      "dates": 120,
+      "decisions": 6077,
+      "delta_to_55_crps_f": 0.00817202813776827,
+      "delta_to_B_crps_f": -0.021502405345699704,
+      "lower_miss_new": 0.0533157808129011,
+      "upper_miss_new": 0.03751851242389337
+    },
+    "KDEN": {
+      "coverage_55": 0.8579799537393986,
+      "coverage_B": 0.853816499614495,
+      "coverage_new": 0.8647648419429452,
+      "date_CI_to_B": [
+        -0.018675620102585274,
+        0.007800199851636805
+      ],
+      "dates": 120,
+      "decisions": 6485,
+      "delta_to_55_crps_f": -0.0033522895496801595,
+      "delta_to_B_crps_f": -0.005269010463214276,
+      "lower_miss_new": 0.09776407093292212,
+      "upper_miss_new": 0.037471087124132614
+    },
+    "KLAX": {
+      "coverage_55": 0.9138258961228969,
+      "coverage_B": 0.9103145574250183,
+      "coverage_new": 0.9190929041697147,
+      "date_CI_to_B": [
+        -0.043608506104704056,
+        -0.020518469699841422
+      ],
+      "dates": 124,
+      "decisions": 6835,
+      "delta_to_55_crps_f": 0.007066187510267336,
+      "delta_to_B_crps_f": -0.03197229781074011,
+      "lower_miss_new": 0.0316020482809071,
+      "upper_miss_new": 0.0493050475493782
+    },
+    "KMSY": {
+      "coverage_55": 0.8400699147913481,
+      "coverage_B": 0.8097006772995412,
+      "coverage_new": 0.8662879615468647,
+      "date_CI_to_B": [
+        -0.05685696782289773,
+        -0.016184931087780102
+      ],
+      "dates": 90,
+      "decisions": 4577,
+      "delta_to_55_crps_f": -0.004984933187510541,
+      "delta_to_B_crps_f": -0.036751192171865094,
+      "lower_miss_new": 0.11186366615687131,
+      "upper_miss_new": 0.021848372296263928
+    },
+    "KPHX": {
+      "coverage_55": 0.8894797687861272,
+      "coverage_B": 0.9366473988439307,
+      "coverage_new": 0.9257803468208092,
+      "date_CI_to_B": [
+        -0.038886657606281454,
+        -0.00543193565099761
+      ],
+      "dates": 90,
+      "decisions": 4325,
+      "delta_to_55_crps_f": 0.004822585784940913,
+      "delta_to_B_crps_f": -0.02207849198992229,
+      "lower_miss_new": 0.06820809248554913,
+      "upper_miss_new": 0.006011560693641618
+    },
+    "KSEA": {
+      "coverage_55": 0.8768379446640316,
+      "coverage_B": 0.9141501976284585,
+      "coverage_new": 0.9019762845849802,
+      "date_CI_to_B": [
+        -0.02118157979892305,
+        0.019456791347613252
+      ],
+      "dates": 120,
+      "decisions": 6325,
+      "delta_to_55_crps_f": 0.005374653018414824,
+      "delta_to_B_crps_f": -0.0016963962714193889,
+      "lower_miss_new": 0.06197628458498024,
+      "upper_miss_new": 0.03604743083003953
+    }
+  },
+  "test_population_historically_exposed": true,
+  "time_bands": {
+    "late": {
+      "coverage_55": 0.9609290486796055,
+      "coverage_B": 0.9704104358892778,
+      "coverage_new": 0.9682468978682787,
+      "decisions": 15715,
+      "delta_to_55_crps_f": 0.006716502231934707,
+      "delta_to_B_crps_f": 0.004041207755965442,
+      "lower_miss_new": 0.009863188036907413,
+      "upper_miss_new": 0.021889914094813872
+    },
+    "midday": {
+      "coverage_55": 0.8579227696404793,
+      "coverage_B": 0.8752996005326231,
+      "coverage_new": 0.8810918774966711,
+      "decisions": 15020,
+      "delta_to_55_crps_f": 0.0036725295066604457,
+      "delta_to_B_crps_f": -0.03793970822576366,
+      "lower_miss_new": 0.08661784287616511,
+      "upper_miss_new": 0.032290279627163784
+    },
+    "morning": {
+      "coverage_55": 0.789800369065593,
+      "coverage_B": 0.8016272437510484,
+      "coverage_new": 0.8188223452440866,
+      "decisions": 11922,
+      "delta_to_55_crps_f": -0.0029494997447135907,
+      "delta_to_B_crps_f": -0.029488736175602697,
+      "lower_miss_new": 0.13303137057540682,
+      "upper_miss_new": 0.04814628418050663
+    }
+  },
+  "unchanged_positive_or_zero_skew_rows": 15784,
+  "upper_miss_55": 0.032890264200482924,
+  "upper_miss_B": 0.047588906861710856,
+  "upper_miss_candidate": 0.032890264200482924,
+  "verdict": "NO_ADVANCE"
+}

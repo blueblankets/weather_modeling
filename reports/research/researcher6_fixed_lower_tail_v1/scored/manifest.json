@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "fixed_state.json": {
+      "bytes": 469,
+      "sha256": "248ba95cfca2f32799750493aa89a37adfdd982c4ae891b2ff4208590d519fd0"
+    },
+    "metrics.json": {
+      "bytes": 16824,
+      "sha256": "f372cd88020189db85760ee3c7eb2b31269c2dc435a6828f43bc5817f395f83e"
+    },
+    "predictions.csv.gz": {
+      "bytes": 3234563,
+      "sha256": "3257af96c7748227bfbbabb255733ecd59d4fe9ef6ffa3969f5bd584f46ca6e4"
+    }
+  },
+  "evidence": "EXPOSED_DEVELOPMENT_ONLY_NOT_MARKET_OUTCOME",
+  "experiment_id": "researcher6_fixed_lower_tail_v1",
+  "frozen_comparators_sha256": {
+    "48": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+    "55": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+    "55coeff": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+    "60": "27709d38602094541c3c5eb1cd755a5790562dd3c3cc2f7754c59de2e4636f0c",
+    "61": "0669323f325758b5845be4885a747b4f60649776ef5a1211b495131bf46dbc2f",
+    "B": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "side": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"
+  },
+  "live_model_enabled": false,
+  "registration_sha256": "2486c4bffe5cb74c56efe177fa5d5133a82af459b36a7d24e8331d9853564898",
+  "stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325"
+}

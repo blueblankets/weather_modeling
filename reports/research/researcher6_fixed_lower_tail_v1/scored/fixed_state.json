@@ -1,0 +1,11 @@
+{
+  "experiment_id": "researcher6_fixed_lower_tail_v1",
+  "fitted_new_parameters": 0,
+  "fixed_lower_multiplier_if_e_negative": 1.2,
+  "frozen55_coefficient_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "original_B_first_receipt_certified": false,
+  "original_calibration_folds": 28,
+  "original_calibration_uses_pretest_dates_only": true,
+  "original_exchange_settlement_exact": false,
+  "unapproved_live_inference": true
+}

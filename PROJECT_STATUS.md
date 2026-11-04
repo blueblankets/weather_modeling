@@ -22,6 +22,24 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
+**Researcher 6 task #65, separate branch**
+`codex/researcher6-fixed-lower-tail-v1`: A one-shot
+precommitted no-fit lower-side 1.20× logistic spread
+only for originally negative #55 signed skews
+reduced original B CRPS 0.913720→0.893593°F
+(−2.20% exposed development), and improved
+#55's empirical 90%-interval coverage 87.68→89.58%
+while preserving upper-tail miss rates exactly.
+But original #55 CRPS 0.890793°F is still better,
+and **five adverse B folds** exceed the registered
+maximum of four. **NO_ADVANCE**. Exact 42,657-key
+B/#55/#48/#60/#61 frozen lineage; 12 focused tests
+and independent no-fit CRPS and lower/upper miss
+reconstruction pass. No new weather data/source
+receipts or Kalshi outcome confirmation; synthetic-only
+future interface disabled, C1+B operational unchanged.
+See `reports/research/researcher6_fixed_lower_tail_v1/REPORT.md`.
+
 **Researcher 6 task #61 (new separate branch):** Frozen original
 B CRPS 0.913720→0.896602°F (−1.87% exposed historical)
 using worst-of-three chronological ten-date calibration-block

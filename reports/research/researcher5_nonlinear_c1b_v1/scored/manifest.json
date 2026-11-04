@@ -1,0 +1,21 @@
+{
+  "evidence": "exposed retrospective development",
+  "experiment_id": "researcher5_nonlinear_c1b_v1",
+  "frozen_b_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "original_b_reproduction": {
+    "decision_keys": 42657,
+    "experiment_registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
+    "fold_count": 28,
+    "frozen_b_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "max_absolute_difference": {
+      "crps_f": 1.6322498908039051e-12,
+      "location_f": 2.2026824808563106e-12,
+      "scale_f": 0.0
+    },
+    "verdict": "PASS"
+  },
+  "registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
+  "rows": 42657,
+  "scored_rows_sha256": "55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca",
+  "scorer_sha256": "7577a4e3a183793895c5428163d9ecc012b4cfb4eca72fe1413add110b8b4495"
+}

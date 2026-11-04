@@ -1,0 +1,32 @@
+{
+  "delta_crps_f": -0.016887884564802398,
+  "equal_station_date_b_crps_f": 0.9137202436243906,
+  "equal_station_date_candidate_crps_f": 0.8968323590595882,
+  "exploratory_shared_calendar_date_bootstrap_95pct_ci": [
+    -0.02200188101039495,
+    -0.011937166656891773
+  ],
+  "fold_count": 28,
+  "frozen_b_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "market_or_execution_scoring_performed": false,
+  "max_bracket_probability_sum_error": 2.220446049250313e-16,
+  "max_crps_reconstruction_error": 0.0,
+  "max_survival_reconstruction_error": 4.999987016757711e-10,
+  "maximum_event_date": "2026-06-29",
+  "minimum_event_date": "2026-02-03",
+  "point_improved_station_count": 8,
+  "registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
+  "rows": 42657,
+  "scope": "exposed retrospective weather-proxy development, not independent model validation",
+  "scored_rows_sha256": "55a48f98607743df6f3e034fa1d2ceafae1fa41c9b7540d82c19a39d41cd35ca",
+  "station_count": 8,
+  "station_date_bootstrap_95pct_ci": [
+    -0.021512510602787846,
+    -0.012288690839075633
+  ],
+  "station_date_count": 814,
+  "station_guardrail_pass": true,
+  "status": "INDEPENDENT_OUTPUT_RECONSTRUCTION_PASS",
+  "tail_guardrail_pass": true,
+  "verdict_reproduced": "ADVANCE_FRESH_CONFIRMATION_ONLY"
+}

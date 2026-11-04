@@ -17,8 +17,8 @@ bytes, SHA-256
 Its `--preflight-only` mode checks inputs, PMFs, and fit support without loading
 winner labels or score fields.
 
-An initial input-only preflight passed on `3591029` before a prescore review
-added an exclusive one-score attempt marker. That marker is now part of the
-frozen scorer; the input-only preflight must be repeated against this exact
-version before any outcome scoring. The earlier attempt loaded no labels or
-scores and no collection, refresh, or backfill occurred.
+The refreshed input-only preflight passed on protocol commit
+`08befbade0befa12e34809d0d419e6fa44f71050`: all frozen identities, row counts,
+PMFs, and registered fit support matched. The updated scorer reported
+`outcome_fields_loaded: false` and `score_fields_loaded: false`. See
+`COVERAGE_PREFLIGHT.md`; no collection, refresh, or backfill occurred.

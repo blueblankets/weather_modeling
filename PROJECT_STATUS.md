@@ -80,6 +80,7 @@ yet.
   registered station/tail/coverage safeguards pass. This is exposed ACIS-proxy
   development evidence only; it does not audit #48 training chronology or
   certify historical source availability, settlement truth, or Kalshi edge.
+- codex/researcher2-r7-market-rps-fallback-v1: the frozen #53 composition with exact C1 fallback reduced the full 31,412-key exposed ACIS-proxy bracket RPS from 0.088204 to 0.083244 (delta -0.004959; 95% station-stratified CI [-0.006795, -0.003109]). It did not beat normalized Kalshi midpoint RPS 0.056540 (candidate-minus-market +0.026705; CI [+0.023236, +0.030301]); tail-outcome RPS worsened versus C1. This is development evidence only, not settlement-exact skill or executable edge.
 
 These conclusions are valid only for their frozen scopes. None of these branch
 results is merged into `main` as of this status date.

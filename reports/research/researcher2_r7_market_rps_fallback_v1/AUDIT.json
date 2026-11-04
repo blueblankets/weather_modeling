@@ -1,0 +1,358 @@
+{
+  "beats_normalized_market_midpoint_informationally": false,
+  "claim_scope": "exposed retrospective ACIS-proxy contract-probability screen; no exact settlement, prospective skill, executable edge, or profitability claim",
+  "experiment_id": "researcher2_r7_market_rps_fallback_v1",
+  "inputs": {
+    "benchmark_commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "benchmark_path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "benchmark_rows": 31412,
+    "benchmark_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "candidate_commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "candidate_path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+    "candidate_rows": 42657,
+    "candidate_sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "fallback_by_station": {
+      "KATL": 0,
+      "KAUS": 0,
+      "KBOS": 0,
+      "KDEN": 0,
+      "KLAX": 1433,
+      "KMSY": 0,
+      "KPHX": 0,
+      "KSEA": 0
+    },
+    "fallback_fraction": 0.04561950846810136,
+    "fallback_rows": 1433,
+    "overlap_rows": 29979
+  },
+  "limits": [
+    "The 2026 ACIS labels are proxies, not verified event-specific Kalshi payouts or final NWS climate-report records.",
+    "Historical source-ready timing for #53 is not independently certified.",
+    "All evaluation dates and model selection evidence are exposed; intervals are descriptive, not fresh confirmation or multiplicity-adjusted evidence.",
+    "The benchmark uses normalized historical midpoint probabilities, not executable prices; fees, spread, slippage, latency, queue position, fills, liquidity, and risk are not modeled.",
+    "No weather or market data were collected; no candidate was refit; no row-level joined output was written."
+  ],
+  "population": {
+    "decision_keys_all": 31412,
+    "decision_keys_valid_only": 29979,
+    "station_dates_all_key": 840,
+    "station_dates_valid_only": 814,
+    "stations": [
+      "KATL",
+      "KAUS",
+      "KBOS",
+      "KDEN",
+      "KLAX",
+      "KMSY",
+      "KPHX",
+      "KSEA"
+    ]
+  },
+  "protocol_status": "SCORING_COMPLETE",
+  "schema_version": 1,
+  "scoring": {
+    "aggregation": "mean within station-date, then mean dates within station, then equal mean of eight stations",
+    "all_key_c1_fallback_policy": {
+      "candidate_vs_c1_gate_passed": true,
+      "equal_station_date_means": {
+        "c1_rps": 0.08820384644044979,
+        "candidate_rps": 0.08324448112853561,
+        "market_rps": 0.05653957119684724,
+        "policy_minus_c1": -0.0049593653119141545,
+        "policy_minus_market": 0.02670490993168839
+      },
+      "informational_market_beat_passed": false,
+      "no_significant_station_regression": true,
+      "paired_station_stratified_ci95": {
+        "policy_minus_c1": [
+          -0.006795023955883087,
+          -0.003109384896592636
+        ],
+        "policy_minus_market": [
+          0.023236042380698346,
+          0.030300786101570495
+        ]
+      },
+      "station_date_count": 840,
+      "station_means": {
+        "KATL": {
+          "c1_rps": 0.09686282601474458,
+          "candidate_rps": 0.09189170813518974,
+          "market_rps": 0.0647085066119757,
+          "policy_minus_c1": -0.004971117879554848,
+          "policy_minus_market": 0.027183201523214025
+        },
+        "KAUS": {
+          "c1_rps": 0.09465030592282991,
+          "candidate_rps": 0.08800713394281366,
+          "market_rps": 0.058188160389246076,
+          "policy_minus_c1": -0.006643171980016265,
+          "policy_minus_market": 0.02981897355356759
+        },
+        "KBOS": {
+          "c1_rps": 0.10999866138157269,
+          "candidate_rps": 0.09896909660842589,
+          "market_rps": 0.06959050091173237,
+          "policy_minus_c1": -0.011029564773146793,
+          "policy_minus_market": 0.029378595696693533
+        },
+        "KDEN": {
+          "c1_rps": 0.081735326071621,
+          "candidate_rps": 0.07969675136943719,
+          "market_rps": 0.058606767832454616,
+          "policy_minus_c1": -0.002038574702183824,
+          "policy_minus_market": 0.02108998353698257
+        },
+        "KLAX": {
+          "c1_rps": 0.08250756823832137,
+          "candidate_rps": 0.08543708735411999,
+          "market_rps": 0.040782814297250294,
+          "policy_minus_c1": 0.002929519115798625,
+          "policy_minus_market": 0.0446542730568697
+        },
+        "KMSY": {
+          "c1_rps": 0.07972327318190936,
+          "candidate_rps": 0.07554853899803156,
+          "market_rps": 0.05573538685563656,
+          "policy_minus_c1": -0.004174734183877803,
+          "policy_minus_market": 0.019813152142395006
+        },
+        "KPHX": {
+          "c1_rps": 0.06897733329507957,
+          "candidate_rps": 0.06743553410295647,
+          "market_rps": 0.044877074404152034,
+          "policy_minus_c1": -0.001541799192123109,
+          "policy_minus_market": 0.022558459698804437
+        },
+        "KSEA": {
+          "c1_rps": 0.09117547741751973,
+          "candidate_rps": 0.0789699985173105,
+          "market_rps": 0.05982735827233026,
+          "policy_minus_c1": -0.012205478900209225,
+          "policy_minus_market": 0.01914264024498024
+        }
+      },
+      "station_point_improvements": 7
+    },
+    "bootstrap": {
+      "method": "paired station-stratified resampling of station-dates",
+      "replicates": 20000,
+      "seed": 20260911
+    },
+    "fixed_diagnostics": {
+      "local_time_bands": {
+        "08_to_10": {
+          "decision_rows": 4868,
+          "equal_station_date_means": {
+            "policy_minus_c1": -0.003920972197559997,
+            "policy_minus_market": 0.026256151486611357
+          },
+          "station_count": 8
+        },
+        "10_to_12": {
+          "decision_rows": 4650,
+          "equal_station_date_means": {
+            "policy_minus_c1": -0.008358790328779524,
+            "policy_minus_market": 0.02472963718074623
+          },
+          "station_count": 8
+        },
+        "12_to_14": {
+          "decision_rows": 4698,
+          "equal_station_date_means": {
+            "policy_minus_c1": -0.0058700162729662326,
+            "policy_minus_market": 0.024723121448091287
+          },
+          "station_count": 8
+        },
+        "14_or_later": {
+          "decision_rows": 10066,
+          "equal_station_date_means": {
+            "policy_minus_c1": -0.007118632358337402,
+            "policy_minus_market": 0.02809695094811283
+          },
+          "station_count": 8
+        },
+        "before_08": {
+          "decision_rows": 7130,
+          "equal_station_date_means": {
+            "policy_minus_c1": -0.001971314148140839,
+            "policy_minus_market": 0.02530030542338707
+          },
+          "station_count": 8
+        }
+      },
+      "outcome_tail_vs_interior": {
+        "interior": {
+          "decision_rows": 26580,
+          "equal_station_date_means": {
+            "policy_minus_c1": -0.005646655819124571,
+            "policy_minus_market": 0.02917621072875303
+          },
+          "station_count": 8
+        },
+        "tail": {
+          "decision_rows": 4832,
+          "equal_station_date_means": {
+            "policy_minus_c1": 0.0043483263527917,
+            "policy_minus_market": 0.01785039151442403
+          },
+          "station_count": 8
+        }
+      }
+    },
+    "station_effects_all_key_policy_vs_c1": {
+      "KATL": {
+        "ci95": [
+          -0.01018264160452351,
+          -9.760425303586031e-05
+        ],
+        "fallback_decisions": 0,
+        "policy_minus_c1": -0.004971117879554848,
+        "station_dates": 90
+      },
+      "KAUS": {
+        "ci95": [
+          -0.014710620658778885,
+          0.0012996528701060732
+        ],
+        "fallback_decisions": 0,
+        "policy_minus_c1": -0.006643171980016264,
+        "station_dates": 60
+      },
+      "KBOS": {
+        "ci95": [
+          -0.015470324964842769,
+          -0.006783322474810629
+        ],
+        "fallback_decisions": 0,
+        "policy_minus_c1": -0.011029564773146793,
+        "station_dates": 120
+      },
+      "KDEN": {
+        "ci95": [
+          -0.0075471698784325995,
+          0.0034843616943476797
+        ],
+        "fallback_decisions": 0,
+        "policy_minus_c1": -0.002038574702183824,
+        "station_dates": 120
+      },
+      "KLAX": {
+        "ci95": [
+          -0.0012422282917107725,
+          0.007907739810484139
+        ],
+        "fallback_decisions": 1433,
+        "policy_minus_c1": 0.0029295191157986244,
+        "station_dates": 150
+      },
+      "KMSY": {
+        "ci95": [
+          -0.007832594978787894,
+          -0.0005411746363355107
+        ],
+        "fallback_decisions": 0,
+        "policy_minus_c1": -0.004174734183877803,
+        "station_dates": 90
+      },
+      "KPHX": {
+        "ci95": [
+          -0.005966833019192664,
+          0.003208135405818572
+        ],
+        "fallback_decisions": 0,
+        "policy_minus_c1": -0.0015417991921231093,
+        "station_dates": 90
+      },
+      "KSEA": {
+        "ci95": [
+          -0.016500117752624947,
+          -0.007885356384245147
+        ],
+        "fallback_decisions": 0,
+        "policy_minus_c1": -0.012205478900209227,
+        "station_dates": 120
+      }
+    },
+    "valid_key_only_candidate": {
+      "equal_station_date_means": {
+        "c1_rps": 0.08712158749124985,
+        "candidate_rps": 0.08222100675580252,
+        "market_rps": 0.056395939365592083,
+        "valid_minus_c1": -0.004900580735447325,
+        "valid_minus_market": 0.02582506739021045
+      },
+      "paired_station_stratified_ci95": {
+        "valid_minus_c1": [
+          -0.006745931881010799,
+          -0.0030477035307322413
+        ],
+        "valid_minus_market": [
+          0.022321169232995947,
+          0.02946298738157576
+        ]
+      },
+      "station_date_count": 814,
+      "station_means": {
+        "KATL": {
+          "c1_rps": 0.09686282601474458,
+          "candidate_rps": 0.09189170813518974,
+          "market_rps": 0.0647085066119757,
+          "valid_minus_c1": -0.004971117879554848,
+          "valid_minus_market": 0.027183201523214025
+        },
+        "KAUS": {
+          "c1_rps": 0.09465030592282991,
+          "candidate_rps": 0.08800713394281366,
+          "market_rps": 0.058188160389246076,
+          "valid_minus_c1": -0.006643171980016265,
+          "valid_minus_market": 0.02981897355356759
+        },
+        "KBOS": {
+          "c1_rps": 0.10999866138157269,
+          "candidate_rps": 0.09896909660842589,
+          "market_rps": 0.06959050091173237,
+          "valid_minus_c1": -0.011029564773146793,
+          "valid_minus_market": 0.029378595696693533
+        },
+        "KDEN": {
+          "c1_rps": 0.081735326071621,
+          "candidate_rps": 0.07969675136943719,
+          "market_rps": 0.058606767832454616,
+          "valid_minus_c1": -0.002038574702183824,
+          "valid_minus_market": 0.02108998353698257
+        },
+        "KLAX": {
+          "c1_rps": 0.07384949664472196,
+          "candidate_rps": 0.07724929237225522,
+          "market_rps": 0.03963375964720901,
+          "valid_minus_c1": 0.0033997957275332664,
+          "valid_minus_market": 0.03761553272504621
+        },
+        "KMSY": {
+          "c1_rps": 0.07972327318190936,
+          "candidate_rps": 0.07554853899803156,
+          "market_rps": 0.05573538685563656,
+          "valid_minus_c1": -0.004174734183877803,
+          "valid_minus_market": 0.019813152142395006
+        },
+        "KPHX": {
+          "c1_rps": 0.06897733329507957,
+          "candidate_rps": 0.06743553410295647,
+          "market_rps": 0.044877074404152034,
+          "valid_minus_c1": -0.001541799192123109,
+          "valid_minus_market": 0.022558459698804437
+        },
+        "KSEA": {
+          "c1_rps": 0.09117547741751973,
+          "candidate_rps": 0.0789699985173105,
+          "market_rps": 0.05982735827233026,
+          "valid_minus_c1": -0.012205478900209225,
+          "valid_minus_market": 0.01914264024498024
+        }
+      }
+    }
+  },
+  "verdict": "ADVANCE_FRESH_CONFIRMATION_ONLY"
+}

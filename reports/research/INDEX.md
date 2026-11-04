@@ -22,6 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | `researcher2_r7_composition_audit_v1/` | independent reconstruction of Researcher 7 #53 from existing hash-pinned artifacts | #53 numerical CRPS gain reproduces on exposed development rows; no source, settlement, or executable-edge confirmation | branch `codex/researcher2-r7-composition-audit-v1` |
+| `researcher2_r7_market_rps_fallback_v1/` | one fixed #53-to-contract RPS evaluation with exact C1 fallback on missing keys | all-key exposed ACIS-proxy RPS improves over C1 but remains materially worse than midpoint; no settlement or executable-edge claim | branch `codex/researcher2-r7-market-rps-fallback-v1` |
 
 ## Index update rule
 

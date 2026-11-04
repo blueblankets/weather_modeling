@@ -9,4 +9,6 @@ Only previously committed artifacts are used. This experiment performs no extern
 
 The frozen exact-time filter is `match_type=exact_minute`, all six selected quote epochs equal `decision_epoch`, and market completion equals `decision_epoch`. Expected key-only match support is 9,890 #53 rows and 762 midpoint-only KLAX rows, across 727 matched station-dates and 138 event dates. No forecast probability, midpoint probability, winner, or score is needed for the pre-score coverage census.
 
+The committed key-only census is recorded in [`COVERAGE_PREFLIGHT.md`](COVERAGE_PREFLIGHT.md). It passed with the expected identities and counts and loaded no outcome, forecast probability, midpoint probability, or RPS fields.
+
 The scorer is `scripts/research/evaluate_r1_r7_prequential_market_weather_pool_v1.py`, 37,401 Git-blob bytes, SHA-256 `67ce8dd4c657c913522a6997ee1720bb5411debba65ecba06fb0b17c35ac78a7`. Its `--preflight-only` mode reads input identities, keys, and quote timestamps only; it does not load labels, midpoint probability values, or score fields. The scorer normalizes Windows CRLF line endings when checking its committed identity.

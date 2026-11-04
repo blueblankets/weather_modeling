@@ -177,7 +177,7 @@ def generate():
                             if not p.exists():continue
                             if mm not in meta["shards"] or sha(p)!=meta["shards"][mm]["sha256"]:
                                 raise RuntimeError("used forecast month shard checksum drift")
-                            used_shards[f"{st}:{mm}"]]={"sha256":sha(p),"bytes":p.stat().st_size}
+                            used_shards[f"{st}:{mm}"]={"sha256":sha(p),"bytes":p.stat().st_size}
                             if mm not in loaded:loaded[mm]=load_shard(p)
                             for family in all_cycles:all_cycles[family].update(loaded[mm][family])
                         for row in sorted(wanted[st][month],key=lambda r:(r["event_local_date"],r["decision_time_utc"])):

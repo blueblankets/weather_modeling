@@ -1,0 +1,7 @@
+{
+  "experiment_id": "r1_r7_station_aware_pool_v1",
+  "preregistration_commit": "9d9d8a5d83c9b6f54ca8d256a138731dd5c72336",
+  "schema_version": 1,
+  "scorer_sha256": "3e37d9a6416f2db14141fc0c2a8f0ddcc421e62854986d89d0c6824c2a072348",
+  "status": "SCORE_ATTEMPT_STARTED"
+}

@@ -17,7 +17,6 @@ collector code and artifacts remain preserved.
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
 | — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
-| P2 | R1 task #88 station-aware #53 market pool | `codex/r1-r7-station-aware-pool-v1` | Fixed scorer and exclusive one-score guard are pushed at `08befba`; refreshed input-only preflight passed with no outcomes. Next: one score on committed files; correlated development only |
 
 ## Model experiment status and gate
 
@@ -122,6 +121,17 @@ score used only committed files; no collection occurred. See
 `reports/research/r1_r7_disagreement_overlay_v1/REPORT.md` and
 `COVERAGE_PREFLIGHT.md`.
 
+R1 task #88's station-aware #53 pool is **INCONCLUSIVE / NO ADVANCE** on the
+same exposed panel. All-row adapted-minus-midpoint delta was `-0.00002943` RPS
+(95% date-cluster CI `[-0.00016711, +0.00010553]`), with only three of eight
+station means improved. Matched-only delta was `-0.00002162` (95% CI
+`[-0.00016691, +0.00011777]`). The #53-only policy with midpoint fallback is
+`+0.02250331` worse than midpoint. Do not retune the weights or shrinkage rule
+on this panel. The result used only committed data and one score; a diagnostic
+label was corrected from saved aggregate means without reloading rows or
+rerunning the score. See `reports/research/r1_r7_station_aware_pool_v1/REPORT.md`
+and `AMENDMENT_001_METRIC_LABEL_CORRECTION.md`.
+
 ## Dependency-ordered queue
 
 1. **Deferred under the current no-collection direction: recover the 32 missing Innovation V2 source records.**
@@ -154,13 +164,11 @@ score used only committed files; no collection occurred. See
    Preserve official source identities and gaps. Add new model families to the
    modeling table only after source and causal-availability gates pass.
 
-7. **Predeclare station-aware modeling using existing files only.**
-   Test one partially pooled, past-only station-specific weather/market
-   adjustment using saved #53 predictions and exact-time midpoint rows. Freeze
-   fitting, support, embargo, and gates before its one score; keep exposed
-   results as development only. Do not collect or refresh inputs, retune #85 or
-   #86, or turn KDEN/NBM and KSEA/HRRR-residual hypotheses into station
-   overrides without independent confirmation.
+7. **Station-aware #53 adjustment completed with no advance.**
+   Do not retune task #88's weights or shrinkage on the exposed panel. Any
+   future station-aware model requires a distinct preregistration and genuinely
+   untouched confirmation; KDEN/NBM and KSEA/HRRR-residual remain hypotheses,
+   not automatic station overrides.
 
 8. **Build the full intraday residual representation only on the corrected base.**
    If still scientifically justified, use observation-triggered residual level,

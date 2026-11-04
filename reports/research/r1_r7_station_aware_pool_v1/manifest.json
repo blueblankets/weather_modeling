@@ -1,0 +1,29 @@
+{
+  "experiment_id": "r1_r7_station_aware_pool_v1",
+  "amendment": {
+    "bytes": 995,
+    "path": "AMENDMENT_001_METRIC_LABEL_CORRECTION.md",
+    "sha256": "70ed3fcc7a74dc1aff4ce4e29ec275efdc0d110634a1d446f3a6ac6fd5a19c6a"
+  },
+  "metrics": {
+    "bytes": 13356,
+    "path": "metrics.json",
+    "sha256": "0a58db2a95a18a5ec98f6e7ddf41528dc3ee75d5370368c398780414dcdee945"
+  },
+  "new_data_collected": false,
+  "preregistration_commit": "9d9d8a5d83c9b6f54ca8d256a138731dd5c72336",
+  "report": {
+    "bytes": 2677,
+    "path": "REPORT.md",
+    "sha256": "50431c21128c9804f7691d2e50012892b53b0e59f8ccc4a22bf85b50f01330b2"
+  },
+  "row_level_join_persisted": false,
+  "schema_version": 1,
+  "score_attempt": {
+    "bytes": 279,
+    "path": "score_attempt.json",
+    "sha256": "a712e35b35ccb008f0650711ad7ddd5c0af899563a94dfb3a777d69423e1cfc0"
+  },
+  "scorer_sha256": "3e37d9a6416f2db14141fc0c2a8f0ddcc421e62854986d89d0c6824c2a072348",
+  "status": "SCORED_DEVELOPMENT_ONLY"
+}

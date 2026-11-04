@@ -40,6 +40,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `r1_r7_prequential_market_weather_pool_v1/` | Past-only R7 #53 arithmetic pool with exact-time midpoint on 10,652 rows; 762 midpoint fallbacks | NO_ADVANCE: all-row RPS delta `-0.000101` (95% CI `[-0.000244, +0.000038]`), missing practical and interval gates; #53-only fallback policy is `+0.022503` worse than midpoint; exposed, correlated development only | branch `codex/r1-r7-weather-market-pool-v1` at `5ae388b`, task #85 |
 
 | `r1_r7_disagreement_overlay_v1/` | Frozen past-only high-disagreement #53 overlay on the exact-time midpoint panel | REJECTED: all-row RPS worsened `+0.003982` (95% CI `[+0.002216, +0.005912]`), matched-only worsened `+0.004203`, and zero of eight stations improved; exposed correlated proxy development only | branch `codex/r1-r7-disagreement-overlay-v1` at `400c214`, task #86 |
+| `r1_r7_station_aware_pool_v1/` | Fixed continuous partial-pooling of station-specific #53 weather weights against the exact-time midpoint | INCONCLUSIVE / NO ADVANCE: all-row RPS delta `-0.000029` (95% CI `[-0.000167, +0.000106]`), practical gate missed and only 3/8 stations improved; #53-only fallback policy remains `+0.022503` worse; exposed correlated development only | branch `codex/r1-r7-station-aware-pool-v1` at `9d9d8a5`, task #88 |
 
 ## Index update rule
 

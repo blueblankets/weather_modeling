@@ -207,6 +207,17 @@ not merged into `main` as of this status date.
   correlated ACIS-proxy development and establishes no executable edge. See
   `reports/research/r1_r7_disagreement_overlay_v1/`.
 
+- R1 task #88, `r1_r7_station_aware_pool_v1` at `9d9d8a5`: the fixed continuous
+  station-shrunk #53 pool changed all-row midpoint RPS by only `-0.00002943`
+  (95% date-cluster interval `[-0.00016711, +0.00010553]`). Matched-only delta
+  was `-0.00002162` with a CI crossing zero, and only three of eight station
+  means improved. The frozen gate failed; do not retune this estimator on the
+  exposed panel. The #53-only policy with midpoint fallback remains `+0.02250331`
+  worse than midpoint. Score and preflight used committed files only; no new
+  data were collected. A diagnostic label correction used saved aggregate
+  means only; no row-level data were reloaded or score rerun. See
+  `reports/research/r1_r7_station_aware_pool_v1/`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |
@@ -214,7 +225,6 @@ not merged into `main` as of this status date.
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
 | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1`, preregistered before #68 scored | Active under R5; existing Stage1 data only, with historical receipt and settlement timing uncertified |
-| R1 task #88 station-aware #53 market pool | `codex/r1-r7-station-aware-pool-v1` | Active preregistration; fixed partial-pooling rule and exclusive one-score guard are frozen, refreshed input-only preflight passed, no outcome score yet |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -236,6 +246,7 @@ not merged into `main` as of this status date.
 | `codex/r1-r7-composite-market-rps-v1` | #73 at `0fda9ed` | HRRR cycle-revision correction rejected by frozen weather gate; no market screen |
 | `codex/r1-r7-composite-market-rps-v1` | #82 at `c649fb2` | Exact-time midpoint temperature calibration **NO ADVANCE**; execution exceeded the one-score allowance, so retain only as a development diagnostic; do not retune on the exposed panel |
 | `codex/r1-r7-weather-market-pool-v1` | #85 at `5ae388b` | R7 #53 weather-to-midpoint pool is inconclusive and does not advance; exposed, correlated development only |
+| `codex/r1-r7-station-aware-pool-v1` | #88 at `9d9d8a5` | Station-aware #53 pool did not advance; all-row effect was tiny and interval crossed zero; no retuning on exposed panel |
 
 ## Important limitations
 
@@ -256,9 +267,10 @@ not merged into `main` as of this status date.
 ## Next dependency
 
 Keep #53 as an exposed weather-skill lead only; do not retune its rows or call
-it a market edge. R1 #85's global pool was too small to advance and R1 #86's
-high-disagreement overlay was rejected. Task #88 is testing one fixed,
-partially pooled station-aware adjustment on the same committed panel. The
-current user direction prohibits new collection, so fresh source-bound
-confirmation is not available in this assignment. The ASOS five-minute
-operator limitation remains a separate settlement gate. See `NEXT_ACTIONS.md`.
+it a market edge. R1 #85 and #88 did not establish a useful market adjustment,
+and #86's high-disagreement overlay was harmful. The next queued model path is
+a distinct intraday residual representation using existing corrected-base
+inputs, after checking for overlap with active owners. The current user
+direction prohibits new collection, so fresh source-bound confirmation is not
+available in this assignment. The ASOS five-minute operator limitation
+remains a separate settlement gate. See `NEXT_ACTIONS.md`.

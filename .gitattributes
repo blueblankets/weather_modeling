@@ -32,4 +32,9 @@ scripts/research/rerun_settlement_window_v5_v1.py text eol=crlf
 reports/research/intraday_settlement_window_alignment_v1/DOWNSTREAM_RERUN_CONTRACT.md -text whitespace=cr-at-eol
 reports/research/intraday_settlement_window_alignment_v1/innovation_v2/AVAILABLE_SOURCE_DIAGNOSTIC_RULE.md -text whitespace=cr-at-eol
 
+# Scorer writes these two hash-bound JSON artifacts with native Windows CRLF.
+# Store their raw bytes in Git so the scored manifest hashes survive checkout.
+reports/research/researcher7_composite_center_width_v1/scored/metrics.json -text whitespace=cr-at-eol
+reports/research/researcher7_composite_center_width_v1/scored/manifest.json -text whitespace=cr-at-eol
+
 .gitattributes text eol=lf

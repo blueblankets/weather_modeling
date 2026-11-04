@@ -26,6 +26,15 @@ reports/research/full_history_c1_baseline_v1/scored/manifest.json text eol=crlf
 reports/research/full_history_c1_baseline_v1/scored/INDEPENDENT_AUDIT.json text eol=crlf
 reports/research/full_history_feature_mechanisms_v1/sidecars/B.MANIFEST.json text eol=crlf
 
+# Preserve SHA-pinned Researcher 6 scored JSON and read-only shadow readiness
+# artifacts, generated with CRLF on Windows. Do not normalize their checkout
+# bytes; the scored manifest hashes the two frozen fold/metric JSON files.
+reports/research/researcher6_prequential_residual_v1/scored/folds.json text eol=crlf
+reports/research/researcher6_prequential_residual_v1/scored/metrics.json text eol=crlf
+reports/research/researcher6_prequential_residual_v1/scored/manifest.json text eol=crlf
+reports/research/researcher6_prequential_residual_v1/scored/SAVED_OUTPUT_AUDIT.json text eol=crlf
+reports/research/researcher6_prequential_residual_v1/SHADOW_READINESS.json text eol=crlf
+
 # This recovered cloud program is byte-locked to its historical CRLF hash.
 scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py text eol=crlf whitespace=-blank-at-eol,-blank-at-eof
 

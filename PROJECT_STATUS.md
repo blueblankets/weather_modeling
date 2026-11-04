@@ -92,6 +92,19 @@ before the single score, no additional data gathered. No model promotion or
 further retrospective tuning. Full report:
 `reports/research/researcher5_nwp_ensemble_dress_v1/REPORT.md`.
 
+**Researcher 5 #64 split-calibration HRRR reliability gate — REJECTED.**
+Precommitted registration `c21069d` and scorer/tests `dc6702c` before fitting;
+all original 28 frozen B folds and 42,657 exact keys retained. The new head
+fit only on early calibration dates T and was activated only after last-ten-date
+validation V. Nine folds activated, 19 used exact B; balanced C1+B CRPS
+0.91372024°F versus #64 0.90499904°F (−0.00872121°F, 95% station/date CI
+[−0.01105025, −0.00640314]°F). This improves six stations and limits
+adverse folds to one but **fails the unchanged −0.010°F practical gate**.
+Historical same-cycle forecast identity remains assumed, not true receipt
+certification; zero fresh accepted B+A events or authoritative outcomes exist.
+No model promotion, source collection or update to operational C1+B. See
+`reports/research/researcher5_hrrr_calibration_split_v1/REPORT.md`.
+
 ## Current system
 
 | Layer | Current state |

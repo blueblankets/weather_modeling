@@ -81,6 +81,20 @@ if needed for #51 future work, source- and extractor-attested same-cycle A HRRR
 path derivation requires its own honest upstream proof. Task #11 still owns
 source-correct, settlement-correct outcome/quote and latency execution proof.
 
+**Researcher 5 #64 is rejected, not a deployment candidate.** Its
+chronological T-fit/last-ten-V-validation gate reduced #51's 11 adverse folds
+to one, but the full historical paired CRPS benefit was only −0.008721°F,
+short of the locked −0.010°F minimum. Do not retune the V period, safety
+criteria, station flags or HRRR path basis using the exposed 42,657 folds.
+Retain #51 for genuinely new confirmation only; accepted C1+B remains
+unchanged. Native #21 event manifests bind original event bytes but do not
+carry the model_input `feature_lineage`; original event JSON is necessary to
+prove an A HRRR path cites the same `source_id`, forecast cycle and raw SHA as
+B. #21 receipts also lack the legacy #51 `parsed_ready` and `feature_ready`
+timestamps: never fabricate them or claim the two protocols are equivalent.
+The first real accepted same-cycle B+A event and authoritative #11 outcome
+remain blockers to actual prospective evaluation.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

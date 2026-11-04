@@ -1,0 +1,2569 @@
+{
+  "B_original_model_selection_uses_full_calibration_dates": true,
+  "V_is_independent_from_new_head_fit_not_B_scale_selection": true,
+  "active_folds": 9,
+  "authorized_to_pursue_production_promotion": false,
+  "blend_by_fold": [
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1685,
+      "calibration_rows_label_ready_before_test": 1685,
+      "delta_crps_f": -0.032690900434666624,
+      "first_test_decision_utc": "2026-02-12T10:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 697,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.03542065607884028,
+        0.12860529656726055,
+        0.12448073088946729,
+        -0.0031589987383603335,
+        -0.04513386740139059
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1124,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 1.0,
+      "station": "KATL",
+      "test_dates": 30,
+      "test_rows": 1600,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-01-31",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 1.88237295728e-05
+          },
+          {
+            "date": "2026-02-01",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0002586626574346168
+          },
+          {
+            "date": "2026-02-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.09458692759717163
+          },
+          {
+            "date": "2026-02-03",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.050704217821318995
+          },
+          {
+            "date": "2026-02-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0402700053135532
+          },
+          {
+            "date": "2026-02-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.013845629564669093
+          },
+          {
+            "date": "2026-02-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.11191238165878833
+          },
+          {
+            "date": "2026-02-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0663896210644117
+          },
+          {
+            "date": "2026-02-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.09186400621655029
+          },
+          {
+            "date": "2026-02-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06312973168720756
+          }
+        ],
+        "date_wins": 8,
+        "first_five_date_mean_delta_crps_f": -0.037056732869007285,
+        "last_five_date_mean_delta_crps_f": -0.06942827403832538,
+        "mean_delta_crps_f": -0.05324250345366634,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1596,
+      "calibration_rows_label_ready_before_test": 1596,
+      "delta_crps_f": -0.013742556400961862,
+      "first_test_decision_utc": "2026-03-16T09:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 695,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.0865192576068171,
+        0.041099227056629356,
+        0.056218154744308205,
+        0.06052806922347325,
+        -0.1624126577324866
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1035,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 1.0,
+      "station": "KATL",
+      "test_dates": 30,
+      "test_rows": 1670,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-03-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.009100586152812448
+          },
+          {
+            "date": "2026-03-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.08092065721317765
+          },
+          {
+            "date": "2026-03-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06256520719877234
+          },
+          {
+            "date": "2026-03-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.10116226001279278
+          },
+          {
+            "date": "2026-03-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.018269929431240728
+          },
+          {
+            "date": "2026-03-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07904859885592386
+          },
+          {
+            "date": "2026-03-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.11914724074659432
+          },
+          {
+            "date": "2026-03-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.062361637611627
+          },
+          {
+            "date": "2026-03-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.01957004699835938
+          },
+          {
+            "date": "2026-03-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05676419718523291
+          }
+        ],
+        "date_wins": 9,
+        "first_five_date_mean_delta_crps_f": -0.047095756229262896,
+        "last_five_date_mean_delta_crps_f": -0.0673783442795475,
+        "mean_delta_crps_f": -0.057237050254405196,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1670,
+      "calibration_rows_label_ready_before_test": 1670,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-05-07T09:00:00+00:00",
+      "fold_id": 3,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.04013629998939533,
+        0.04005894097826307,
+        0.022034818797287345,
+        -0.015065422858673586,
+        -0.09004199495097966
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1104,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 10.0,
+      "original_B_scale": 0.75,
+      "station": "KATL",
+      "test_dates": 30,
+      "test_rows": 1696,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-04-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.02175112101253031
+          },
+          {
+            "date": "2026-04-26",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.026830957158210017
+          },
+          {
+            "date": "2026-04-27",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.03598633942561661
+          },
+          {
+            "date": "2026-04-28",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.01621154236495081
+          },
+          {
+            "date": "2026-04-29",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.03113182618247106
+          },
+          {
+            "date": "2026-04-30",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.021654568456466385
+          },
+          {
+            "date": "2026-05-01",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.07477106642489832
+          },
+          {
+            "date": "2026-05-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05331272495060033
+          },
+          {
+            "date": "2026-05-03",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.02308239323769099
+          },
+          {
+            "date": "2026-05-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.031038162260730074
+          }
+        ],
+        "date_wins": 5,
+        "first_five_date_mean_delta_crps_f": -0.005503204512528793,
+        "last_five_date_mean_delta_crps_f": 0.010213735790760691,
+        "mean_delta_crps_f": 0.002355265639115949,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1597,
+      "calibration_rows_label_ready_before_test": 1597,
+      "delta_crps_f": -0.02856494540730765,
+      "first_test_decision_utc": "2026-03-09T10:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 597,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.06876755435542019,
+        0.09113868849483253,
+        0.08919421910761248,
+        -0.0109514825398997,
+        -0.11239425274686744
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1062,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 1000.0,
+      "original_B_scale": 1.25,
+      "station": "KAUS",
+      "test_dates": 30,
+      "test_rows": 1505,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-02-24",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.039187974899761814
+          },
+          {
+            "date": "2026-02-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0836530791450832
+          },
+          {
+            "date": "2026-02-26",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.03415035129633647
+          },
+          {
+            "date": "2026-02-27",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.060649727938274035
+          },
+          {
+            "date": "2026-02-28",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.08731015338892348
+          },
+          {
+            "date": "2026-03-01",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07471349452567039
+          },
+          {
+            "date": "2026-03-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06842954878276593
+          },
+          {
+            "date": "2026-03-03",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0636279592732868
+          },
+          {
+            "date": "2026-03-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07518639107711474
+          },
+          {
+            "date": "2026-03-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.09476888782209299
+          }
+        ],
+        "date_wins": 9,
+        "first_five_date_mean_delta_crps_f": -0.04733011681514121,
+        "last_five_date_mean_delta_crps_f": -0.07534525629618616,
+        "mean_delta_crps_f": -0.0613376865556637,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1534,
+      "calibration_rows_label_ready_before_test": 1534,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-05-03T10:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.051304657998537055,
+        0.08400265060785433,
+        0.08682249576755273,
+        -0.005009430689266604,
+        -0.10538953797913743
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1027,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 1.0,
+      "station": "KAUS",
+      "test_dates": 30,
+      "test_rows": 1562,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-03-28",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06268758775081212
+          },
+          {
+            "date": "2026-03-29",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05374848784875347
+          },
+          {
+            "date": "2026-03-30",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05866054192913861
+          },
+          {
+            "date": "2026-04-24",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05852651730854229
+          },
+          {
+            "date": "2026-04-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.012452722859870344
+          },
+          {
+            "date": "2026-04-26",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0270243568497921
+          },
+          {
+            "date": "2026-04-27",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.013858535867550906
+          },
+          {
+            "date": "2026-04-28",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.007420252908003485
+          },
+          {
+            "date": "2026-04-29",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.07365424720225408
+          },
+          {
+            "date": "2026-04-30",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.012140177348552897
+          }
+        ],
+        "date_wins": 6,
+        "first_five_date_mean_delta_crps_f": -0.04921517153942337,
+        "last_five_date_mean_delta_crps_f": 0.016009771295313856,
+        "mean_delta_crps_f": -0.01660270012205476,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1431,
+      "calibration_rows_label_ready_before_test": 1431,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-02-18T10:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.016053026910618596,
+        0.01690419314699033,
+        0.02057518742936699,
+        -0.035107197412998094,
+        -0.03467480085163652
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 976,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 1.5,
+      "station": "KBOS",
+      "test_dates": 30,
+      "test_rows": 1352,
+      "validation_rule": {
+        "A_gated_validation_dates": 9,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-02-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 1.1245116796990215e-06
+          },
+          {
+            "date": "2026-02-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 1.2766430952231565e-07
+          },
+          {
+            "date": "2026-02-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 1.6536942085796147e-10
+          },
+          {
+            "date": "2026-02-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 2.17175182318645e-14
+          },
+          {
+            "date": "2026-02-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 7.182440867494892e-08
+          },
+          {
+            "date": "2026-02-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 4.649394715895673e-05
+          },
+          {
+            "date": "2026-02-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.004584827846444692
+          },
+          {
+            "date": "2026-02-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.001563271379764694
+          },
+          {
+            "date": "2026-02-14",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-02-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 1.252161789371335e-05
+          }
+        ],
+        "date_wins": 2,
+        "first_five_date_mean_delta_crps_f": 2.6483315780693244e-07,
+        "last_five_date_mean_delta_crps_f": -0.001217816732231343,
+        "mean_delta_crps_f": -0.0006087759495367681,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1388,
+      "calibration_rows_label_ready_before_test": 1388,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-03-25T09:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.08138157174234784,
+        0.10810403189933503,
+        0.07822620605975811,
+        0.06935077407928568,
+        -0.20097099669453605
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 971,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 1.25,
+      "station": "KBOS",
+      "test_dates": 30,
+      "test_rows": 1521,
+      "validation_rule": {
+        "A_gated_validation_dates": 6,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-03-11",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-03-12",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-03-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.025584772046430827
+          },
+          {
+            "date": "2026-03-16",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-03-17",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-03-18",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0007476352603208437
+          },
+          {
+            "date": "2026-03-19",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.1114538704458953
+          },
+          {
+            "date": "2026-03-20",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.12462454341005565
+          },
+          {
+            "date": "2026-03-21",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07289311739987633
+          },
+          {
+            "date": "2026-03-22",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.002067994442202436
+          }
+        ],
+        "date_wins": 4,
+        "first_five_date_mean_delta_crps_f": -0.005116954409286166,
+        "last_five_date_mean_delta_crps_f": -0.01747682990918365,
+        "mean_delta_crps_f": -0.01129689215923491,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1485,
+      "calibration_rows_label_ready_before_test": 1485,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-04-24T09:00:00+00:00",
+      "fold_id": 3,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.013683107717542407,
+        0.05170394913368012,
+        -0.04424061913142751,
+        0.029143126042916925,
+        -0.003827579744608028
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 944,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 1.0,
+      "station": "KBOS",
+      "test_dates": 30,
+      "test_rows": 1594,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-04-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.004496630169845028
+          },
+          {
+            "date": "2026-04-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0019854022074499602
+          },
+          {
+            "date": "2026-04-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0006440248314472876
+          },
+          {
+            "date": "2026-04-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0020140988980134476
+          },
+          {
+            "date": "2026-04-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.004696188291811838
+          },
+          {
+            "date": "2026-04-17",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0011931169418732538
+          },
+          {
+            "date": "2026-04-18",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 9.980903487157096e-05
+          },
+          {
+            "date": "2026-04-19",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0020408354590000736
+          },
+          {
+            "date": "2026-04-20",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.005078429714020286
+          },
+          {
+            "date": "2026-04-21",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0037933885079855932
+          }
+        ],
+        "date_wins": 6,
+        "first_five_date_mean_delta_crps_f": 0.0009098585049492342,
+        "last_five_date_mean_delta_crps_f": -0.0008838369144072898,
+        "mean_delta_crps_f": 1.301079527097214e-05,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1594,
+      "calibration_rows_label_ready_before_test": 1594,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-05-24T11:45:00+00:00",
+      "fold_id": 4,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.039051225470138604,
+        -0.03784159937197481,
+        -0.04969304678882489,
+        0.011713110282955705,
+        0.07947944516356154
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1073,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 1.0,
+      "station": "KBOS",
+      "test_dates": 30,
+      "test_rows": 1610,
+      "validation_rule": {
+        "A_gated_validation_dates": 9,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-05-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.047629248068221906
+          },
+          {
+            "date": "2026-05-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.029723230197895335
+          },
+          {
+            "date": "2026-05-14",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-05-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.010796101540720032
+          },
+          {
+            "date": "2026-05-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.058646951501665275
+          },
+          {
+            "date": "2026-05-17",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.048981865512473084
+          },
+          {
+            "date": "2026-05-18",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0065821328003953326
+          },
+          {
+            "date": "2026-05-19",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.03107553906415588
+          },
+          {
+            "date": "2026-05-20",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.04037147411705426
+          },
+          {
+            "date": "2026-05-21",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0009390162714290684
+          }
+        ],
+        "date_wins": 3,
+        "first_five_date_mean_delta_crps_f": 0.013151373566254362,
+        "last_five_date_mean_delta_crps_f": 0.022957152432943394,
+        "mean_delta_crps_f": 0.018054262999598874,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1667,
+      "calibration_rows_label_ready_before_test": 1667,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-02-13T12:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.09708210012107522,
+        -0.004692629404826156,
+        -0.028858659442443837,
+        -0.03030773783477915,
+        0.19291730937004362
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1102,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 10.0,
+      "original_B_scale": 0.75,
+      "station": "KDEN",
+      "test_dates": 30,
+      "test_rows": 1690,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-02-01",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.06834379383432863
+          },
+          {
+            "date": "2026-02-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.09233586874602108
+          },
+          {
+            "date": "2026-02-03",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.01677862686518677
+          },
+          {
+            "date": "2026-02-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.013445587220147182
+          },
+          {
+            "date": "2026-02-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.08146014872488332
+          },
+          {
+            "date": "2026-02-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.09461130874142533
+          },
+          {
+            "date": "2026-02-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.07017393008697453
+          },
+          {
+            "date": "2026-02-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.058293082703062306
+          },
+          {
+            "date": "2026-02-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.09565888017102701
+          },
+          {
+            "date": "2026-02-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.035840966852354036
+          }
+        ],
+        "date_wins": 3,
+        "first_five_date_mean_delta_crps_f": 0.010827006833630255,
+        "last_five_date_mean_delta_crps_f": 0.05657924697002702,
+        "mean_delta_crps_f": 0.033703126901828646,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1690,
+      "calibration_rows_label_ready_before_test": 1690,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-03-19T11:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.044690056779382974,
+        0.09919066533873781,
+        0.08948669401496165,
+        0.022921812046416086,
+        -0.08764190077663911
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1135,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 1.0,
+      "station": "KDEN",
+      "test_dates": 30,
+      "test_rows": 1691,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-03-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07974015393636213
+          },
+          {
+            "date": "2026-03-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.003129851379408336
+          },
+          {
+            "date": "2026-03-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.057676145033269524
+          },
+          {
+            "date": "2026-03-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.12707953644165998
+          },
+          {
+            "date": "2026-03-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.049056686932746105
+          },
+          {
+            "date": "2026-03-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.07989107051081944
+          },
+          {
+            "date": "2026-03-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.09602022300563182
+          },
+          {
+            "date": "2026-03-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.01707315702956808
+          },
+          {
+            "date": "2026-03-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04786842191310444
+          },
+          {
+            "date": "2026-03-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.09567523192293427
+          }
+        ],
+        "date_wins": 5,
+        "first_five_date_mean_delta_crps_f": 0.008369955156836553,
+        "last_five_date_mean_delta_crps_f": 0.003058896530168889,
+        "mean_delta_crps_f": 0.005714425843502723,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1691,
+      "calibration_rows_label_ready_before_test": 1691,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-04-19T11:00:00+00:00",
+      "fold_id": 3,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.03452642434099776,
+        -0.13205709848198535,
+        -0.1394451300655477,
+        -0.025987011663660152,
+        0.06905284868199567
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1126,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 1.0,
+      "station": "KDEN",
+      "test_dates": 30,
+      "test_rows": 1518,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-04-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.09162103151110626
+          },
+          {
+            "date": "2026-04-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.09684629278882512
+          },
+          {
+            "date": "2026-04-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.08137389312902132
+          },
+          {
+            "date": "2026-04-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.16236888505556168
+          },
+          {
+            "date": "2026-04-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.044646824927661324
+          },
+          {
+            "date": "2026-04-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.054033460701603746
+          },
+          {
+            "date": "2026-04-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0545816139286884
+          },
+          {
+            "date": "2026-04-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04079268122103523
+          },
+          {
+            "date": "2026-04-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.012646914698090362
+          },
+          {
+            "date": "2026-04-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.07371039566469506
+          }
+        ],
+        "date_wins": 4,
+        "first_five_date_mean_delta_crps_f": -0.03877413839584056,
+        "last_five_date_mean_delta_crps_f": 0.030835940754408465,
+        "mean_delta_crps_f": -0.003969098820716051,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1518,
+      "calibration_rows_label_ready_before_test": 1518,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-05-19T11:00:00+00:00",
+      "fold_id": 4,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.043577499939315874,
+        -0.062387098235926246,
+        -0.06676734253294442,
+        -0.03432164965707217,
+        0.07821097448226451
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 997,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 1000.0,
+      "original_B_scale": 0.75,
+      "station": "KDEN",
+      "test_dates": 30,
+      "test_rows": 1586,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-05-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.005602842224945048
+          },
+          {
+            "date": "2026-05-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.027650703347099487
+          },
+          {
+            "date": "2026-05-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04742715396801155
+          },
+          {
+            "date": "2026-05-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.004641497581695847
+          },
+          {
+            "date": "2026-05-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0007877482344637933
+          },
+          {
+            "date": "2026-05-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.08346505243678026
+          },
+          {
+            "date": "2026-05-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.030287370382368197
+          },
+          {
+            "date": "2026-05-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0011650190039225845
+          },
+          {
+            "date": "2026-05-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.008417528580513544
+          },
+          {
+            "date": "2026-05-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.03051976805131569
+          }
+        ],
+        "date_wins": 5,
+        "first_five_date_mean_delta_crps_f": -0.013124253148586784,
+        "last_five_date_mean_delta_crps_f": -0.014822980504258324,
+        "mean_delta_crps_f": -0.013973616826422555,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 19,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1052,
+      "calibration_rows_label_ready_before_test": 1052,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-02-03T13:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_training_distinct_dates": 9,
+      "head_training_rows": 0,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 1.0,
+      "station": "KLAX",
+      "test_dates": 17,
+      "test_rows": 881,
+      "validation_rule": {
+        "T_distinct_dates": 9,
+        "V_distinct_dates": 10,
+        "active": false,
+        "reason": "not_enough_training_or_validation_dates",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 17,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 881,
+      "calibration_rows_label_ready_before_test": 881,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-03-02T13:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "head_training_distinct_dates": 7,
+      "head_training_rows": 0,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 0.75,
+      "station": "KLAX",
+      "test_dates": 27,
+      "test_rows": 1539,
+      "validation_rule": {
+        "T_distinct_dates": 7,
+        "V_distinct_dates": 10,
+        "active": false,
+        "reason": "not_enough_training_or_validation_dates",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 28,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1596,
+      "calibration_rows_label_ready_before_test": 1596,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-04-01T12:00:00+00:00",
+      "fold_id": 3,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.0029555333152754444,
+        0.047678830612262975,
+        0.004778977671965188,
+        0.005400467132880432,
+        0.005936826124170778
+      ],
+      "head_training_distinct_dates": 18,
+      "head_training_rows": 1026,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 1.0,
+      "original_B_scale": 1.0,
+      "station": "KLAX",
+      "test_dates": 26,
+      "test_rows": 1396,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-03-19",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.006582743733885773
+          },
+          {
+            "date": "2026-03-20",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.007626835754043184
+          },
+          {
+            "date": "2026-03-21",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0025801617989355415
+          },
+          {
+            "date": "2026-03-22",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0002377446061170764
+          },
+          {
+            "date": "2026-03-23",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.004946089590941447
+          },
+          {
+            "date": "2026-03-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.004647159893417471
+          },
+          {
+            "date": "2026-03-26",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.00402302358509007
+          },
+          {
+            "date": "2026-03-27",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.004958126709791088
+          },
+          {
+            "date": "2026-03-28",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0003196062861022633
+          },
+          {
+            "date": "2026-03-29",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.003646960688691458
+          }
+        ],
+        "date_wins": 8,
+        "first_five_date_mean_delta_crps_f": -0.0033626503772103875,
+        "last_five_date_mean_delta_crps_f": -0.0016601114752514818,
+        "mean_delta_crps_f": -0.002511380926230935,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 26,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1396,
+      "calibration_rows_label_ready_before_test": 1396,
+      "delta_crps_f": -0.045022445357649515,
+      "first_test_decision_utc": "2026-05-01T12:00:00+00:00",
+      "fold_id": 4,
+      "gate_count": 430,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.08911070216906176,
+        0.12616890641645673,
+        0.15210069177571076,
+        0.05453123962913637,
+        -0.17822140433812342
+      ],
+      "head_training_distinct_dates": 16,
+      "head_training_rows": 856,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 1.0,
+      "station": "KLAX",
+      "test_dates": 26,
+      "test_rows": 1453,
+      "validation_rule": {
+        "A_gated_validation_dates": 9,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-04-18",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.050178678191950314
+          },
+          {
+            "date": "2026-04-19",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.020133293024241664
+          },
+          {
+            "date": "2026-04-20",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06483544262904162
+          },
+          {
+            "date": "2026-04-21",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.10102715655724367
+          },
+          {
+            "date": "2026-04-22",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0042127677603292744
+          },
+          {
+            "date": "2026-04-23",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06629910313072739
+          },
+          {
+            "date": "2026-04-24",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.09917469746813065
+          },
+          {
+            "date": "2026-04-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04934431391389727
+          },
+          {
+            "date": "2026-04-26",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0673451378798412
+          },
+          {
+            "date": "2026-04-28",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          }
+        ],
+        "date_wins": 9,
+        "first_five_date_mean_delta_crps_f": -0.04807746763256131,
+        "last_five_date_mean_delta_crps_f": -0.056432650478519295,
+        "mean_delta_crps_f": -0.05225505905554031,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 25,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1396,
+      "calibration_rows_label_ready_before_test": 1396,
+      "delta_crps_f": -0.035829156466187395,
+      "first_test_decision_utc": "2026-05-31T12:00:00+00:00",
+      "fold_id": 5,
+      "gate_count": 518,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.07330447118765014,
+        0.06645668426219804,
+        0.05935364894818459,
+        0.010224303226380582,
+        -0.14489130125887228
+      ],
+      "head_training_distinct_dates": 15,
+      "head_training_rows": 826,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 0.75,
+      "station": "KLAX",
+      "test_dates": 28,
+      "test_rows": 1566,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-05-17",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05707789728266944
+          },
+          {
+            "date": "2026-05-18",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.03531398288537955
+          },
+          {
+            "date": "2026-05-19",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.01446797462653783
+          },
+          {
+            "date": "2026-05-21",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.025311389150316065
+          },
+          {
+            "date": "2026-05-22",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04774556841652006
+          },
+          {
+            "date": "2026-05-23",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05786556194242942
+          },
+          {
+            "date": "2026-05-24",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.059238039881609104
+          },
+          {
+            "date": "2026-05-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.023460699537266698
+          },
+          {
+            "date": "2026-05-27",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06837110668867326
+          },
+          {
+            "date": "2026-05-28",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.056387790158494724
+          }
+        ],
+        "date_wins": 10,
+        "first_five_date_mean_delta_crps_f": -0.035983362472284584,
+        "last_five_date_mean_delta_crps_f": -0.053064639641694646,
+        "mean_delta_crps_f": -0.04452400105698961,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1644,
+      "calibration_rows_label_ready_before_test": 1644,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-02-17T13:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.0745753245594308,
+        -0.02252039613848857,
+        -0.021576411397179987,
+        -0.04931215122192875,
+        0.12275739082290081
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1088,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 0.75,
+      "station": "KMSY",
+      "test_dates": 30,
+      "test_rows": 1522,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-02-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.04096632129831396
+          },
+          {
+            "date": "2026-02-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.08953811679972845
+          },
+          {
+            "date": "2026-02-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.05560474453379374
+          },
+          {
+            "date": "2026-02-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0336035866793679
+          },
+          {
+            "date": "2026-02-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.10157768075913608
+          },
+          {
+            "date": "2026-02-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0732780861353788
+          },
+          {
+            "date": "2026-02-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.03670320190107793
+          },
+          {
+            "date": "2026-02-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.020793950518007937
+          },
+          {
+            "date": "2026-02-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07455065746459041
+          },
+          {
+            "date": "2026-02-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.04849000043701051
+          }
+        ],
+        "date_wins": 2,
+        "first_five_date_mean_delta_crps_f": 0.06425809001406803,
+        "last_five_date_mean_delta_crps_f": 0.012625336098173779,
+        "mean_delta_crps_f": 0.0384417130561209,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1529,
+      "calibration_rows_label_ready_before_test": 1529,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-03-21T10:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.07417699368921156,
+        -0.08936588427007532,
+        -0.1055548029449947,
+        -0.04285406718752932,
+        0.1455000526149258
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1030,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 1000.0,
+      "original_B_scale": 0.75,
+      "station": "KMSY",
+      "test_dates": 30,
+      "test_rows": 1470,
+      "validation_rule": {
+        "A_gated_validation_dates": 8,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-03-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.04485629565357233
+          },
+          {
+            "date": "2026-03-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04000008755786677
+          },
+          {
+            "date": "2026-03-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07449741724858365
+          },
+          {
+            "date": "2026-03-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.007024794532077718
+          },
+          {
+            "date": "2026-03-13",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-03-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.02410781895937368
+          },
+          {
+            "date": "2026-03-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04301875950575337
+          },
+          {
+            "date": "2026-03-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-03-17",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-03-18",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.13589978891115412
+          }
+        ],
+        "date_wins": 5,
+        "first_five_date_mean_delta_crps_f": -0.015333200736991159,
+        "last_five_date_mean_delta_crps_f": -0.030962145891506764,
+        "mean_delta_crps_f": -0.02314767331424896,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1459,
+      "calibration_rows_label_ready_before_test": 1459,
+      "delta_crps_f": -0.03159673494386306,
+      "first_test_decision_utc": "2026-05-05T10:00:00+00:00",
+      "fold_id": 3,
+      "gate_count": 665,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        -0.09679493358491817,
+        -0.12571868717490997,
+        -0.12821085467473792,
+        -0.07704367578637311,
+        0.19384084374501814
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 918,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 0.75,
+      "station": "KMSY",
+      "test_dates": 30,
+      "test_rows": 1585,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-04-23",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.08535055691113923
+          },
+          {
+            "date": "2026-04-24",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.1468926685364626
+          },
+          {
+            "date": "2026-04-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.046446814604742065
+          },
+          {
+            "date": "2026-04-26",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.13193189615567658
+          },
+          {
+            "date": "2026-04-27",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.1432563747381501
+          },
+          {
+            "date": "2026-04-28",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.1710389415800318
+          },
+          {
+            "date": "2026-04-29",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.142040156071531
+          },
+          {
+            "date": "2026-04-30",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07804303263802566
+          },
+          {
+            "date": "2026-05-01",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.02505553759052769
+          },
+          {
+            "date": "2026-05-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.08141520317141925
+          }
+        ],
+        "date_wins": 8,
+        "first_five_date_mean_delta_crps_f": -0.0921969363473373,
+        "last_five_date_mean_delta_crps_f": -0.06695249294173938,
+        "mean_delta_crps_f": -0.07957471464453833,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1415,
+      "calibration_rows_label_ready_before_test": 1415,
+      "delta_crps_f": -0.0325701910397846,
+      "first_test_decision_utc": "2026-03-07T12:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 656,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.03289443109118039,
+        0.06653602964995217,
+        0.05681871874818764,
+        0.04357495581801121,
+        -0.06578886218236062
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 926,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 0.75,
+      "station": "KPHX",
+      "test_dates": 30,
+      "test_rows": 1480,
+      "validation_rule": {
+        "A_gated_validation_dates": 9,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-02-15",
+            "has_physical_A": false,
+            "mean_delta_crps_f": 0.0
+          },
+          {
+            "date": "2026-02-17",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.055962610892128235
+          },
+          {
+            "date": "2026-02-19",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07158913041345291
+          },
+          {
+            "date": "2026-02-23",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.017712317665622517
+          },
+          {
+            "date": "2026-02-24",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.014575374042646486
+          },
+          {
+            "date": "2026-02-25",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06158522310692016
+          },
+          {
+            "date": "2026-02-27",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.011553172129841699
+          },
+          {
+            "date": "2026-03-01",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06324639888653698
+          },
+          {
+            "date": "2026-03-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0791246948797024
+          },
+          {
+            "date": "2026-03-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06372741428896414
+          }
+        ],
+        "date_wins": 8,
+        "first_five_date_mean_delta_crps_f": -0.026137736985711434,
+        "last_five_date_mean_delta_crps_f": -0.05584738065839308,
+        "mean_delta_crps_f": -0.04099255882205226,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1499,
+      "calibration_rows_label_ready_before_test": 1499,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-04-12T12:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        0.0859900295406628,
+        0.09303916824205274,
+        0.09100137183634352,
+        0.0186561122075751,
+        -0.17198005908132546
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 978,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 100.0,
+      "original_B_scale": 0.75,
+      "station": "KPHX",
+      "test_dates": 30,
+      "test_rows": 1418,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-03-29",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.11333559041574341
+          },
+          {
+            "date": "2026-03-30",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0511621024533346
+          },
+          {
+            "date": "2026-03-31",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.14998809130458388
+          },
+          {
+            "date": "2026-04-01",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05783763711102338
+          },
+          {
+            "date": "2026-04-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.045799418721012994
+          },
+          {
+            "date": "2026-04-03",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.013907285160640388
+          },
+          {
+            "date": "2026-04-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.07256155195420083
+          },
+          {
+            "date": "2026-04-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.10489321227997937
+          },
+          {
+            "date": "2026-04-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.00808907706553067
+          },
+          {
+            "date": "2026-04-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.15326157054442208
+          }
+        ],
+        "date_wins": 6,
+        "first_five_date_mean_delta_crps_f": -0.003164490497972264,
+        "last_five_date_mean_delta_crps_f": -0.023022340424706765,
+        "mean_delta_crps_f": -0.013093415461339514,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1397,
+      "calibration_rows_label_ready_before_test": 1397,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-05-16T18:15:00+00:00",
+      "fold_id": 3,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.005132788473112408,
+        0.005691469096555698,
+        0.0023992703524279495,
+        -0.003058498951934206,
+        0.010265576946224883
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 914,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 0.75,
+      "station": "KPHX",
+      "test_dates": 30,
+      "test_rows": 1427,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-05-03",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.002115221347608125
+          },
+          {
+            "date": "2026-05-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.004408967884624415
+          },
+          {
+            "date": "2026-05-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0022548254406201873
+          },
+          {
+            "date": "2026-05-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0021990016796516903
+          },
+          {
+            "date": "2026-05-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0021723562634721263
+          },
+          {
+            "date": "2026-05-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.00021196063714780058
+          },
+          {
+            "date": "2026-05-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0018637111023655905
+          },
+          {
+            "date": "2026-05-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0006115039737016043
+          },
+          {
+            "date": "2026-05-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0013200567846764206
+          },
+          {
+            "date": "2026-05-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.003460048680620916
+          }
+        ],
+        "date_wins": 2,
+        "first_five_date_mean_delta_crps_f": 0.0008664873693455429,
+        "last_five_date_mean_delta_crps_f": 0.001408671980843346,
+        "mean_delta_crps_f": 0.0011375796750944446,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1632,
+      "calibration_rows_label_ready_before_test": 1632,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-02-14T13:00:00+00:00",
+      "fold_id": 1,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.006852139713006289,
+        0.008555144519063468,
+        0.011520263631772564,
+        -0.018041448273492206,
+        0.022188122918834426
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1069,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 1000.0,
+      "original_B_scale": 0.75,
+      "station": "KSEA",
+      "test_dates": 30,
+      "test_rows": 1604,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-02-02",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.002538372060443666
+          },
+          {
+            "date": "2026-02-03",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0029162403495657865
+          },
+          {
+            "date": "2026-02-04",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.007388440218376439
+          },
+          {
+            "date": "2026-02-05",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.004653519071872679
+          },
+          {
+            "date": "2026-02-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.004598207781953856
+          },
+          {
+            "date": "2026-02-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0017530632775810912
+          },
+          {
+            "date": "2026-02-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0032031577712323756
+          },
+          {
+            "date": "2026-02-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.006026598823564459
+          },
+          {
+            "date": "2026-02-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.007156466667982848
+          },
+          {
+            "date": "2026-02-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.0016902281974512622
+          }
+        ],
+        "date_wins": 4,
+        "first_five_date_mean_delta_crps_f": 0.001391052127867099,
+        "last_five_date_mean_delta_crps_f": 0.0019834145280370205,
+        "mean_delta_crps_f": 0.0016872333279520598,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1605,
+      "calibration_rows_label_ready_before_test": 1605,
+      "delta_crps_f": -0.014452831114728736,
+      "first_test_decision_utc": "2026-03-19T12:00:00+00:00",
+      "fold_id": 2,
+      "gate_count": 583,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.024472368239567305,
+        0.03190167647767582,
+        0.029843328915672766,
+        0.02135738422609391,
+        -0.044573858083787526
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1045,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 1000.0,
+      "original_B_scale": 0.75,
+      "station": "KSEA",
+      "test_dates": 30,
+      "test_rows": 1505,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-03-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.004131298495359416
+          },
+          {
+            "date": "2026-03-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.002863204637679322
+          },
+          {
+            "date": "2026-03-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.025418235222661706
+          },
+          {
+            "date": "2026-03-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.02573673727288949
+          },
+          {
+            "date": "2026-03-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.016769379354848717
+          },
+          {
+            "date": "2026-03-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0013147845399788742
+          },
+          {
+            "date": "2026-03-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 3.310918008801028e-06
+          },
+          {
+            "date": "2026-03-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.038843278671067974
+          },
+          {
+            "date": "2026-03-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.017928839562177123
+          },
+          {
+            "date": "2026-03-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.01968819628711259
+          }
+        ],
+        "date_wins": 7,
+        "first_five_date_mean_delta_crps_f": -0.013838489141616003,
+        "last_five_date_mean_delta_crps_f": -0.007679079113620516,
+        "mean_delta_crps_f": -0.010758784127618258,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1500,
+      "calibration_rows_label_ready_before_test": 1500,
+      "delta_crps_f": 0.01009389937834825,
+      "first_test_decision_utc": "2026-04-19T12:00:00+00:00",
+      "fold_id": 3,
+      "gate_count": 677,
+      "head_activated_for_test": true,
+      "head_coefficients_fit_only_on_T": [
+        0.06376638960350525,
+        0.05294999576168866,
+        0.06189473367786424,
+        0.020700434758570002,
+        -0.15344243006122024
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 964,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 1000.0,
+      "original_B_scale": 1.0,
+      "station": "KSEA",
+      "test_dates": 30,
+      "test_rows": 1587,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": true,
+        "by_validation_date": [
+          {
+            "date": "2026-04-06",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.08860914027325877
+          },
+          {
+            "date": "2026-04-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.01954620429445127
+          },
+          {
+            "date": "2026-04-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.014282502310086116
+          },
+          {
+            "date": "2026-04-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.0447129399325496
+          },
+          {
+            "date": "2026-04-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.05777206104064988
+          },
+          {
+            "date": "2026-04-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06233414248907036
+          },
+          {
+            "date": "2026-04-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04150817312217034
+          },
+          {
+            "date": "2026-04-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.038640163470579476
+          },
+          {
+            "date": "2026-04-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.06914526597278521
+          },
+          {
+            "date": "2026-04-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.08301286342876471
+          }
+        ],
+        "date_wins": 7,
+        "first_five_date_mean_delta_crps_f": -0.014057263436158669,
+        "last_five_date_mean_delta_crps_f": -0.043472056308442225,
+        "mean_delta_crps_f": -0.028764659872300445,
+        "reason": "validation_pass",
+        "validation_dates": 10
+      }
+    },
+    {
+      "calibration_dates": 30,
+      "calibration_latest_label_not_ready_count": 0,
+      "calibration_rows": 1587,
+      "calibration_rows_label_ready_before_test": 1587,
+      "delta_crps_f": 0.0,
+      "first_test_decision_utc": "2026-05-19T12:00:00+00:00",
+      "fold_id": 4,
+      "gate_count": 0,
+      "head_activated_for_test": false,
+      "head_coefficients_fit_only_on_T": [
+        -0.09770012333621571,
+        -0.01758317424012065,
+        -0.015058174496151329,
+        -0.10899020759835318,
+        0.19451485963988716
+      ],
+      "head_training_distinct_dates": 20,
+      "head_training_rows": 1036,
+      "head_validation_distinct_dates": 10,
+      "original_B_alpha": 0.1,
+      "original_B_scale": 1.0,
+      "station": "KSEA",
+      "test_dates": 30,
+      "test_rows": 1629,
+      "validation_rule": {
+        "A_gated_validation_dates": 10,
+        "active": false,
+        "by_validation_date": [
+          {
+            "date": "2026-05-07",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04938576434091389
+          },
+          {
+            "date": "2026-05-08",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.04689518212953126
+          },
+          {
+            "date": "2026-05-09",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.03525384680227221
+          },
+          {
+            "date": "2026-05-10",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.005411770196049808
+          },
+          {
+            "date": "2026-05-11",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.07536946028020815
+          },
+          {
+            "date": "2026-05-12",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.1239484955463826
+          },
+          {
+            "date": "2026-05-13",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.05541772135271542
+          },
+          {
+            "date": "2026-05-14",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.04356082019183139
+          },
+          {
+            "date": "2026-05-15",
+            "has_physical_A": true,
+            "mean_delta_crps_f": -0.020813832315505838
+          },
+          {
+            "date": "2026-05-16",
+            "has_physical_A": true,
+            "mean_delta_crps_f": 0.10610219303270457
+          }
+        ],
+        "date_wins": 5,
+        "first_five_date_mean_delta_crps_f": -0.010150712559291888,
+        "last_five_date_mean_delta_crps_f": 0.03947599102053946,
+        "mean_delta_crps_f": 0.014662639230623786,
+        "reason": "insufficient_chronological_validation_skill",
+        "validation_dates": 10
+      }
+    }
+  ],
+  "by_civil_local_time": {
+    "early_05_09": {
+      "activated_fraction": 0.1351982908265456,
+      "candidate_minus_B_crps_f": -0.011519003029363744,
+      "decisions": 14978
+    },
+    "late_14_19": {
+      "activated_fraction": 0.025517021953547565,
+      "candidate_minus_B_crps_f": -0.0010236552734401716,
+      "decisions": 15715
+    },
+    "mid_10_13": {
+      "activated_fraction": 0.2584419926446005,
+      "candidate_minus_B_crps_f": -0.016136668774470782,
+      "decisions": 11964
+    }
+  },
+  "confirmed_model_improvement": false,
+  "decision_count": 42657,
+  "equal_station_date_b_crps_f": 0.9137202436243914,
+  "equal_station_date_candidate_crps_f": 0.9049990380303428,
+  "equal_station_date_candidate_minus_b_crps_f": -0.00872120559404881,
+  "evidence": "exposed retrospective development",
+  "experiment_id": "researcher5_hrrr_calibration_split_v1",
+  "fold_count": 28,
+  "fold_regression_threshold_f": 0.005,
+  "fold_regressions_above_threshold": 1,
+  "folds_with_any_positive_delta": 1,
+  "fresh_confirmation": false,
+  "frozen_parent_comparison": {
+    "frozen_original_B": {
+      "folds": 28,
+      "keys": 42657,
+      "max_diffs": {
+        "crps_f": 1.6322498908039051e-12,
+        "label_f": 0.0,
+        "location_f": 2.2026824808563106e-12,
+        "scale_f": 0.0
+      }
+    }
+  },
+  "future_accepted_event_and_outcome_dates": 0,
+  "head_fit_train_min_dates": 15,
+  "head_validation_last_distinct_dates": 10,
+  "inherited_head_alpha": 25.0,
+  "market_prices_used": false,
+  "mean_decision_b_mae_f": 1.2625372602737484,
+  "mean_decision_candidate_mae_f": 1.2550229309707057,
+  "operational_baseline_changed": false,
+  "pooled_gate_pass": false,
+  "registered_additional_fold_risk_gate_pass": true,
+  "registered_max_fold_regressions": 7,
+  "registered_max_worst_fold_delta_f": 0.035,
+  "registered_original_numerical_gates_pass": false,
+  "seven_observed_date_moving_block_bootstrap": {
+    "block_width_consecutive_observed_station_dates": 7,
+    "point_estimate_f": -0.00872120559404881,
+    "pooled_95pct_ci": [
+      -0.012154836207886006,
+      -0.005295156330035061
+    ],
+    "resamples": 3000,
+    "seed": 20261103
+  },
+  "source_lineage_preflight": {
+    "frozen_B_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "original_29_model_feature_order_frozen": true,
+    "raw_source_downloads": false,
+    "source_A_B_proof": {
+      "lineage_manifest_sha256": "5e80fcf58ccbc6c3a749ae05451c73dd4f6625684f092561c29f4b8c30d774bf",
+      "signed_A_and_B_model_offset_lineage_sha256": "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420",
+      "status": "PASS_SOURCE_CYCLE_CONSISTENCY_ASSUMED_NOT_RECEIPT_CERTIFIED",
+      "verified_station_date_decision_keys": 55673
+    },
+    "source_A_sha256": "1cae3286d4f0891754e79f66aebe21f1225ec272b7df02065e2a8a652b6ceba3",
+    "source_B_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+    "source_cal_and_test_decision_keys": 55673,
+    "status": "SOURCE_PREFLIGHT_SAME_ISSUED_HRRR_CYCLE_ASSUMED_NOT_REAL_RECEIPT"
+  },
+  "station_date_bootstrap_95pct_ci": [
+    -0.011050253504253439,
+    -0.0064031449954305986
+  ],
+  "station_point_improvement_count": 6,
+  "station_safety_pass": true,
+  "stations": {
+    "KATL": {
+      "active_test_decisions": 1392,
+      "bootstrap_95pct_ci": [
+        -0.025294631331723938,
+        -0.006244028199288682
+      ],
+      "calendar_dates": 90,
+      "decisions": 4966,
+      "delta_crps_f": -0.015477818945209497,
+      "station_safety_pass": true
+    },
+    "KAUS": {
+      "active_test_decisions": 597,
+      "bootstrap_95pct_ci": [
+        -0.022953663199700654,
+        -0.005544844247661201
+      ],
+      "calendar_dates": 60,
+      "decisions": 3067,
+      "delta_crps_f": -0.014282472703653827,
+      "station_safety_pass": true
+    },
+    "KBOS": {
+      "active_test_decisions": 0,
+      "bootstrap_95pct_ci": [
+        0.0,
+        0.0
+      ],
+      "calendar_dates": 120,
+      "decisions": 6077,
+      "delta_crps_f": 0.0,
+      "station_safety_pass": true
+    },
+    "KDEN": {
+      "active_test_decisions": 0,
+      "bootstrap_95pct_ci": [
+        0.0,
+        0.0
+      ],
+      "calendar_dates": 120,
+      "decisions": 6485,
+      "delta_crps_f": 0.0,
+      "station_safety_pass": true
+    },
+    "KLAX": {
+      "active_test_decisions": 948,
+      "bootstrap_95pct_ci": [
+        -0.022871749524428827,
+        -0.01215263015611132
+      ],
+      "calendar_dates": 124,
+      "decisions": 6835,
+      "delta_crps_f": -0.017530644841549474,
+      "station_safety_pass": true
+    },
+    "KMSY": {
+      "active_test_decisions": 665,
+      "bootstrap_95pct_ci": [
+        -0.020750276818664343,
+        -0.00033495441347919597
+      ],
+      "calendar_dates": 90,
+      "decisions": 4577,
+      "delta_crps_f": -0.010532244981287688,
+      "station_safety_pass": true
+    },
+    "KPHX": {
+      "active_test_decisions": 656,
+      "bootstrap_95pct_ci": [
+        -0.016785046403171383,
+        -0.005313841550860669
+      ],
+      "calendar_dates": 90,
+      "decisions": 4325,
+      "delta_crps_f": -0.010856730346594862,
+      "station_safety_pass": true
+    },
+    "KSEA": {
+      "active_test_decisions": 1260,
+      "bootstrap_95pct_ci": [
+        -0.006768475910006399,
+        0.004855502876485781
+      ],
+      "calendar_dates": 120,
+      "decisions": 6325,
+      "delta_crps_f": -0.0010897329340951217,
+      "station_safety_pass": true
+    }
+  },
+  "status": "EXPOSED_RETROSPECTIVE_DEVELOPMENT_ONLY",
+  "tail_safety_pass": true,
+  "tails": {
+    "ge5f_error_frequency_degradation": 9.377124504770726e-05,
+    "p95_absolute_error_degradation_f": -0.005990374325514747,
+    "p99_crps_degradation_f": 0.029763499796255033
+  },
+  "threshold_brier_diagnostics": {
+    "65": {
+      "baseline_brier": 0.01975380801047866,
+      "candidate_brier": 0.019701131081417494,
+      "observed_rate": 0.7515062006235788
+    },
+    "75": {
+      "baseline_brier": 0.02155044581953718,
+      "candidate_brier": 0.021371099030439353,
+      "observed_rate": 0.4761234967297278
+    },
+    "85": {
+      "baseline_brier": 0.020526052044345357,
+      "candidate_brier": 0.02041497571685003,
+      "observed_rate": 0.22910659446280798
+    },
+    "95": {
+      "baseline_brier": 0.002676147940491296,
+      "candidate_brier": 0.002615745960192251,
+      "observed_rate": 0.05886489907869752
+    }
+  },
+  "verdict": "NO_ADVANCE",
+  "weather_proxy_only": true,
+  "worst_fold_delta_crps_f": 0.01009389937834825
+}

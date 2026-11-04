@@ -1,0 +1,37 @@
+{
+  "decision_count": 42657,
+  "experiment_id": "researcher5_hrrr_calibration_split_v1",
+  "folds": 28,
+  "fresh_independent_confirmation": false,
+  "metrics_sha256": "44da136b1e564d7425eefb03a75a6f66e6b01280bed054a4183a3f0639038468",
+  "no_data_download_or_collection": true,
+  "predictions_sha256": "41d18dddd62e44796ed6f1ca8d0962f37e2fd185b5c85b83814977cc8d6f7fae",
+  "preregistration_sha256": "8b7763c6b9e94dd446548de93d0eb7ba3bb4c53b8c94a89e3107d30b00440696",
+  "scorer_sha256": "baf69b9b51f94607c41bae703f16589335aad040416a1bff011d67caa35e43d7",
+  "source_outcomes_authoritative": false,
+  "source_proof": {
+    "B_exact_parity": {
+      "crps_f": 1.6322498908039051e-12,
+      "label_f": 0.0,
+      "location_f": 2.2026824808563106e-12,
+      "scale_f": 0.0
+    },
+    "experiment_registry_sha256": "8b7763c6b9e94dd446548de93d0eb7ba3bb4c53b8c94a89e3107d30b00440696",
+    "frozen_B_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "original_29_model_feature_order_frozen": true,
+    "raw_source_downloads": false,
+    "source_A_B_proof": {
+      "lineage_manifest_sha256": "5e80fcf58ccbc6c3a749ae05451c73dd4f6625684f092561c29f4b8c30d774bf",
+      "signed_A_and_B_model_offset_lineage_sha256": "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420",
+      "status": "PASS_SOURCE_CYCLE_CONSISTENCY_ASSUMED_NOT_RECEIPT_CERTIFIED",
+      "verified_station_date_decision_keys": 55673
+    },
+    "source_A_sha256": "1cae3286d4f0891754e79f66aebe21f1225ec272b7df02065e2a8a652b6ceba3",
+    "source_B_exact_key_count": 42657,
+    "source_B_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+    "source_cal_and_test_decision_keys": 55673,
+    "status": "SOURCE_PREFLIGHT_SAME_ISSUED_HRRR_CYCLE_ASSUMED_NOT_REAL_RECEIPT"
+  },
+  "status": "EXPOSED_DEVELOPMENT_NO_PRODUCTION_PROMOTION",
+  "verdict": "NO_ADVANCE"
+}

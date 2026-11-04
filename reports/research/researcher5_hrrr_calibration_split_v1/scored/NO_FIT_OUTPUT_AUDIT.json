@@ -1,0 +1,36 @@
+{
+  "B_parent_SHA256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "actual_receipts_certified": false,
+  "candidate_minus_original_51_CRPS_same_exposed_dates_exploratory": 0.007227511354389975,
+  "decision_count": 42657,
+  "exact_B_fallback_decisions": 37139,
+  "experiment_id": "researcher5_hrrr_calibration_split_v1",
+  "future_confirmation_date_count": 0,
+  "head_activated_decisions": 5518,
+  "head_activated_folds": 9,
+  "historical_same_cycle_label_free_source_proof_sha256": "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420",
+  "market_settlement_operator_certified": false,
+  "max_reconstructed_differences": {
+    "B CRPS parity": 1.6322498908039051e-12,
+    "B center parity": 2.2026824808563106e-12,
+    "candidate CRPS parity": 0.0,
+    "delta arithmetic": 0.0,
+    "label parity": 0.0
+  },
+  "original_frozen_B_model_changed": false,
+  "paired_candidate_minus_B_CRPS": -0.00872120559404881,
+  "registry_SHA256": "8b7763c6b9e94dd446548de93d0eb7ba3bb4c53b8c94a89e3107d30b00440696",
+  "score_script_SHA256": "baf69b9b51f94607c41bae703f16589335aad040416a1bff011d67caa35e43d7",
+  "seven_observed_date_block_bootstrap": {
+    "block_width_consecutive_observed_station_dates": 7,
+    "point_estimate_f": -0.00872120559404881,
+    "pooled_95pct_ci": [
+      -0.012154836207886006,
+      -0.005295156330035061
+    ],
+    "resamples": 3000,
+    "seed": 20261103
+  },
+  "station_date_count": 814,
+  "status": "NO_FIT_OUTPUT_AND_SOURCE_ID_AUDIT_PASS_NOT_INDEPENDENT_TRAINING"
+}

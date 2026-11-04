@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-09-11**
+As of: **2026-11-04**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -71,9 +71,17 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- `codex/c1b-seasonal-residual-modulation-v2` at `f926733`: the existing-data
+  annual-cycle C1+B candidate lowered retrospective ACIS-proxy CRPS by
+  `0.00583°F` (95% date-block interval `[-0.01014, -0.00147]`) over
+  2023-01–2024-10. It failed the frozen `0.01°F` effect-size gate, improved
+  only five of eight stations, and KPHX had a wholly adverse station interval.
+  Do not promote or retune on those exposed rows; this is not a Kalshi-edge
+  result. Task #52's earlier v1 protocol was blocked at no-fit preflight for
+  insufficient label support.
 
-These conclusions are valid only for their frozen scopes. Neither branch is
-merged into `main` as of this status date.
+These conclusions are valid only for their frozen scopes. These branches are
+not merged into `main` as of this status date.
 
 ## Active work
 
@@ -91,6 +99,7 @@ merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
+| `codex/c1b-seasonal-residual-modulation-v2` | `f926733` | scored no-advance; do not promote; not integrated |
 
 ## Important limitations
 
@@ -104,6 +113,9 @@ merged into `main` as of this status date.
   a decision at every accepted observation update.
 - Most recent feature and source experiments use already exposed dates. New
   promotion decisions require an exposure ledger and untouched confirmation.
+- This goal's current model work follows the 2026-11-03 user direction to use
+  existing data only; the v2 seasonal result used no new collection or market
+  prices.
 
 ## Next dependency
 

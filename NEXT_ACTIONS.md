@@ -1,7 +1,7 @@
 # Next Actions
 
 Status: **CANONICAL ACTIVE QUEUE**
-As of: **2026-09-11**
+As of: **2026-11-04**
 
 This file contains only active, dependency-ordered work. Detailed history belongs
 in research reports and the archive.
@@ -13,6 +13,12 @@ in research reports and the archive.
 | 1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 
 ## Authorized controlled model experiment
+
+The existing-data C1+B annual-cycle modulation v2 result on branch `f926733`
+is **NO ADVANCE**: CRPS improved by `0.00583°F`, below the frozen `0.01°F`
+effect threshold, with only five station point improvements and a wholly
+adverse KPHX interval. Do not promote or retune this feature set on its exposed
+2023–2024 rows. The result does not change the experiment priority below.
 
 1. **Freeze C1 and isolate an adaptive discrete settlement head.**
    Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
@@ -82,6 +88,8 @@ in research reports and the archive.
 - Do not adopt NBM globally or at KDEN from the exposed development result.
 - Do not promote KSEA residuals from the exposed exact-05 result.
 - Do not promote corrected Residual V1 without fresh confirmation.
+- Do not retune or promote C1+B annual-cycle modulation v2 on its exposed
+  2023–2024 dates; it failed its frozen advance gate.
 - Do not treat the 392-row Innovation V2 diagnostic or nine-row NBM ridge result
   as a complete corrected-window experiment.
 - Do not rerun immutable V6 full history for ordinary feature additions.

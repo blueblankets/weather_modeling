@@ -10,14 +10,16 @@ in research reports and the archive.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| P0 | #21 accepted-event C1+B probability producer | Existing branch `codex/event-driven-c1b-shadow-producer-v1` | Clean upstream-builder owner handoff; document frozen schema, event key, lineage/readiness times; emit and replay the first complete real event row. Preserve the dirty upstream tree until its owner provides a clean handoff. |
+| P0 | #21 accepted-event C1+B probability producer | Existing branch `codex/event-driven-c1b-shadow-producer-v1` | Clean upstream-builder owner handoff; document frozen schema, event key, lineage/readiness times, and known forecast-cycle/reference <= decision; emit and replay the first complete real event row. Preserve the dirty upstream tree until its owner provides a clean handoff. |
 | P0 | #11 prospective paired weather-market confirmation | Existing branch `codex/prospective-paired-weather-market-confirmation-v1` | After #21 handoff, run the single-event smoke in `reports/research/prospective_paired_weather_market_confirmation_v1/DEPENDENCY_TABLE.md`; keep it outside the scored holdout. Do not bulk-score before collector acceptance, exact contract mapping, and preregistration. |
 | P1 | Additional forecast collector | `codex/additional-forecast-collector-v1` | live real-source smoke, forced interruption/resume, corruption recovery, idempotence, endurance test, measured runtime/storage estimate, and safe launch recommendation |
 | P1 | NDFD edited MaxT C1+B source capture | `codex/ndfd-edited-maxt-c1b-v1` | source-only capture of 75 complete event-local dates, verified object/ledger audit, and report of coverage gaps and measured storage; no model score in the collection task |
 
-## Current NDFD capture checkpoint — 2026-11-04 03:19Z
+## Current NDFD capture checkpoint — 2026-11-04 04:10Z
 
-The original source-only session resumed in place after a 91h06m11s outage; missed issues remain explicit and were not backfilled. The hash-only audit passes as of 03:19Z on 336 ledger entries through tail `5fc9e06105344f94b6fe127054e6ca45387a709b0970d5b0523b6136de273f44`: 108 objects / 340,345,484 bytes, with 187 missed-as-of keys. Audit artifact `capture_audit_asof_20261104T031915Z.json` has SHA-256 `7fc64eb6246171f5a70c93093340b4815e6a289bfab29afbe711f1ffd377e7cd`. The consumer cursor advanced through source poll 335 at 03:19:21.579Z; the latest object sequence 333 was adapter-ready at 03:09:21.470Z. Poll 336 completed at 03:24:18.608Z with no new object, and the consumer cursor advanced through it at 03:24:21.648Z. Eight candidate batches contain 192 rows. Compared with 02:46Z, the 03:06Z issue matched all 24 station/band/interval identities with zero MaxT changes; the preceding 02:15Z-to-02:46Z transition was also unchanged. The full alignment verifies 108 objects / 2,616 normalized rows; 49/2,184 comparable values changed in 14/107 transitions. On Nov 4 all 56 aligned rows have local receipts before the 12-hour forecast intervals. The 03:06Z issue's GRIB reference is 03:30Z, 20.721 minutes after its local GET receipt; carry that cycle clock separately and require it no later than any decision consuming the row. Frozen C1+B readiness remains 0/2,544 on the latest full sidecar (01:59Z), with no frozen 29-feature row or shared accepted-event key. Both original processes remained present when rechecked near 03:24Z. #21's clean raw-source-builder handoff remains P0; #13 remains P1 source-only. Preserve existing worktrees and keep scoring gated until accepted-event, settlement, and preregistration gates pass. Details: `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_RESUMPTION_20261104.md`.
+At the preceding 03:52Z checkpoint, the original source-only session had resumed in place after a 91h06m11s outage; missed issues remained explicit and were not backfilled. The hash-only and full-parser audits then passed on 343 ledger entries / 109 objects / 343,482,212 bytes, with 187 missed-as-of keys. The 03:46Z issue was locally received and candidate-adapter-ready before its 04:00Z GRIB reference. Details and hashes for that checkpoint remain in `reports/research/ndfd_edited_maxt_c1b_v1/CAPTURE_RESUMPTION_20261104.md`.
+
+As of 04:10Z, hash-only and full-parser audits pass on 348 ledger entries through tail `c4d64855a0fdf8d7e019cab5ffc1bb0b04d0b2c7eb421e74b86dadf700f748bc`: 110 verified objects / 346,619,258 bytes, six finalized UTC dates, and 187 missed-as-of keys. The audits are `capture_audit_asof_20261104T0410Z.json` (SHA-256 `C7AE308F2A52349C363C1D3E24697A3FA7318C4A53D5201F68A4FF657C8E392C`) and `capture_full_parser_reparse_asof_20261104T0410Z.json` (SHA-256 `47ADFD857CDC6BB60310BE9B706EE0E6C2530A612B3BC1EF021D7EE66CA76AD5`); the latter reparsed all 110 objects. Alignment has 2,664 rows, zero cross-date or LST-midnight rows, and 49/2,232 comparable values changed across 14/109 transitions; SHA-256 `C8A1D5755D41DDB4D56F70D7432DF2E06E7A6AB9C3652B65F9BEFD70A1E35DBE`. The new issue `YGUZ98_KWBN_202611040406` (3,137,046 bytes; raw SHA-256 `134a96ae14a90fe61604cdcec37a46e79012bfb8a48971b1fb87bbd75bfb4da9`) was received at 04:09:26.552Z, parser-complete at 04:09:26.808Z, and accepted by the separate 24-row candidate adapter at 04:09:27.393Z (batch SHA-256 `c72cae6264f00dc93f10515236f84999d3c59310de4cd9770e7e4ddd4997f956`). Its GRIB reference is 04:30Z, after receipt and adapter readiness, so it remains ineligible before 04:30Z under the conservative cycle gate. The latest 03:46Z-to-04:06Z transition matched 24/24 identities with zero MaxT changes. Frozen C1+B readiness remains 0/2,544; no shared event key, score, or edge exists. #21 handoff remains P0; #13 remains P1 source-only. Full details: `reports/research/ndfd_edited_maxt_c1b_v1/CYCLE_REFERENCE_ELIGIBILITY_20261104.md`.
 
 ## Completed controlled experiment — do not repeat
 
@@ -95,7 +97,12 @@ availability evidence and is not a reason to score.
    are frozen. Use executable prices and preserve a prospective holdout.
 
 10. **Complete the NDFD source-only capture, then preregister its feature test.**
-    Keep local successful-GET receipts as the adopted as-of rule. Evaluate
+    Treat successful local GET as observed local availability, not the complete
+    decision-eligibility rule. Require source receipt and the applicable
+    validated feature-ready/shared consumer-ready time to be no later than the
+    decision; when known, the forecast production-cycle/reference time must
+    also be no later than the decision. Keep valid-period bounds separate.
+    Evaluate
     S3 `LastModified` as a strict cutoff for the current archived object
     version only after historical anonymous-read availability and exact
     ETag-to-bytes binding are validated; the bucket currently has no versioning
@@ -169,8 +176,9 @@ availability evidence and is not a reason to score.
     comparable values changed in six of 53 transitions, with no new value
     change on the latest issue. The 05:06Z WMO issue had a 05:30Z GRIB
     reference time, but the object was locally received at 05:11:20.578Z;
-    continue using the local GET receipt as the as-of cutoff. Its cycle-clock
-    and receipt-timing audits are recorded in the research report. No labels,
+    that GET records local availability but does not make the object eligible
+    before its known production cycle. Its cycle-clock and receipt-timing audits
+    are recorded in the research report. No labels,
     market data, or scores were read.
     Five Oct 29 keys missed during Modern Standby remain explicit gaps.
     Poll 177 at `2026-10-30T09:49:59.976Z` returned HTTP 200 with 20 product
@@ -216,7 +224,8 @@ availability evidence and is not a reason to score.
     12 hours by issue; bands 2–3 are 12 hours in this sample. Oct 30 receipt
     timing is 424/424 before interval start, none during or after; receipt-to-
     end is 19.145599–44.465651 hours (median 33.382447). Nineteen of 53 local
-    GET receipts preceded GRIB reference time by 1.16–18.87 minutes. Storage
+    GET receipts preceded GRIB reference time by 1.16–18.87 minutes; a decision
+    must satisfy both the local-receipt/readiness and known-cycle gates. Storage
     estimates remain 11.24 GB at the historical median rate and 12.16 GB
     conservatively, below the 20 GB cap. Exact event rules, settlement-source/
     revision binding, authorized TWC access, and task #12 settlement lineage

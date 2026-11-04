@@ -19,7 +19,8 @@ EXP = "r1_hrrr_cycle_revision_center_v1"
 EXP_ROOT = ROOT / "reports/research" / EXP
 PREDECL = EXP_ROOT / "PREDECLARATION.json"
 CFG = ROOT / "reports/research/full_history_feature_mechanisms_v1/config.json"
-FAMILY_SCORER = ROOT / "scripts/research/score_full_history_feature_family_v1.py"
+BASE_EVALUATOR = ROOT / "scripts/research/evaluate_full_history_c1_baseline_v1.py"
+BASE_CONFIG = ROOT / "reports/research/full_history_c1_baseline_v1/config.json"
 FEATURE = "hrrr_remaining_max_cycle_revision_f"
 FEATURE_FILE = EXP_ROOT / "inputs/HRRR_CYCLE_REVISION.csv.gz"
 FEATURE_MANIFEST = EXP_ROOT / "inputs/HRRR_CYCLE_REVISION.MANIFEST.json"
@@ -80,7 +81,8 @@ def frozen_inputs() -> tuple[dict, list[dict], dict, dict, dict]:
     verify(B_MANIFEST, protocol["parent_b_manifest"]["bytes"], protocol["parent_b_manifest"]["sha256"])
     verify(BASELINE_FOLDS, protocol["fold_partition"]["bytes"], protocol["fold_partition"]["sha256"])
     verify(CFG, protocol["family_config"]["bytes"], protocol["family_config"]["sha256"])
-    verify(FAMILY_SCORER, protocol["family_scorer"]["bytes"], protocol["family_scorer"]["sha256"])
+    verify(BASE_EVALUATOR, protocol["baseline_evaluator"]["bytes"], protocol["baseline_evaluator"]["sha256"])
+    verify(BASE_CONFIG, protocol["baseline_config"]["bytes"], protocol["baseline_config"]["sha256"])
     feature_manifest = read_json(FEATURE_MANIFEST)
     feature_output = feature_manifest.get("output", {})
     if (feature_output.get("sha256") != protocol["feature_sidecar"]["sha256"]
@@ -236,11 +238,10 @@ def station_bootstrap(rows: list[dict], station: str, seed: int, count: int) -> 
 
 def score() -> dict:
     protocol, folds, prediction_map, features, _ = frozen_inputs()
-    family = load_module(FAMILY_SCORER, "r1_frozen_family_scorer")
-    config = family.load_config(CFG)
-    base, _, _, prepared_folds, _, by_station, _, _, _, _, _ = family.prepare(config, "B")
-    if len(prepared_folds) != len(folds):
-        raise ScoreError("prepared Stage-1 folds differ from preregistered partition")
+    base = load_module(BASE_EVALUATOR, "r1_frozen_c1_parent")
+    base_config = base.load_config(BASE_CONFIG)
+    accepted_keys, _ = base.accepted_contract(base_config)
+    by_station, _ = base.load_stage1(base_config, accepted_keys)
     v5 = base.V5
     row_map = {}
     for station, station_rows in by_station.items():

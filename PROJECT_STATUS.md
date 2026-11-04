@@ -123,6 +123,19 @@ merged into `main` as of this status date.
   pass. Original #42's prereg defect is avoided in this new center source,
   but independent #48 review and prospective source/settlement confirmation
   remain unresolved; **no production adoption**.
+- Task #54, `codex/researcher7-five-minute-trajectory-v1`:
+  the registered OOF residual booster using four existing five-minute
+  observed-temperature increments was REJECTED for lack of incremental skill.
+  C was complete on 41,654/42,657 decisions with exact B fallback; pooled
+  candidate CRPS 0.901877F is worse than #48 B29-only 0.901758F
+  (paired +0.000118F, CI crosses zero). No retuning or adoption.
+- Task #59, `codex/researcher7-prequential-width-skew-v1`:
+  a fixed three-component #48 prequential center + #45 online width + #55
+  skew model achieved the best retrospective CRPS **0.873262F** versus B
+  0.913720F, #53 0.888662F and #55 secondary 0.883676F. Both incremental
+  pooled contrasts pass, but central90 interval coverage regresses from
+  90.47% to 88.46%, failing its preregistered calibration safeguard.
+  **REJECT for advancement**, useful exposed calibration/CRPS tradeoff only.
 
 The active critical path remains the accepted raw-source 29-field event
 producer (#21), followed by prospective paired forecast/outcome/quote

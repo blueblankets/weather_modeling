@@ -1,0 +1,23 @@
+{
+  "experiment": "researcher7_prequential_width_skew_v1",
+  "input_sources": {
+    "center_width": {
+      "relative_path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+      "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+      "source_commit": "abe95d0b19f00718d1027283c9ca8bc4670f8478"
+    },
+    "skew": {
+      "relative_path": "reports/research/researcher6_asymmetric_logistic_v1/scored/predictions.csv.gz",
+      "sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+      "source_commit": "92b3c69d7976d076fd79ca1ed082db04746cead1"
+    }
+  },
+  "metrics_sha256": "95c11f17ee7bb62f2127d6235a4ff7183e2257f2580c4f907a1a96af2c7a7d1b",
+  "prediction_sha256": "9911093c11a27549c1a13c3df1330e305e5ab8692afb0c59a5b29f8db2f933b9",
+  "production_eligible": false,
+  "registrar_sha256": "d99c5e1d40947d3e2c3eba5903e04081228c23c6296f7600e8de19e91e896b03",
+  "rows": 42657,
+  "scorer_sha256": "1336dc3c6feb8c2ca56d55bf493d2497c8d7dcd9dae186f9c97e1675edf72235",
+  "verdict": "REJECT",
+  "weather_data_downloaded": false
+}

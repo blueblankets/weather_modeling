@@ -73,6 +73,21 @@ untouched future paired confirmation. Midday vs #48 and several 30-day
 station-folds regress; no post-hoc station/time switches. This is branch-only
 research; do not change the active model.
 
+**Recent new feature/shape tests (tasks #54 and #59):**
+Task #54's direct C sidecar five-minute observation trajectory B29+C4
+prequential residual booster failed the frozen incremental comparison to
+#48 B29-only center (0.901877F vs 0.901758F), despite 97.65% C coverage;
+do not retune from exposed dates. Task #59's no-fit transfer of earlier
+calibrated #55 asymmetry to #53 prequential center and online width achieved
+**0.873262F** CRPS but failed its independently frozen central 90% interval
+coverage deterioration gate (90.47% baseline #53 to 88.46% triple combination).
+Preserve both as registered development findings; do not loosen #59's
+calibration gate, select time bands or switch cities post-score. Keep #53's
+0.888662F center+width as the best numerically passed cleaner-model candidate,
+subject to #48 component review and real future #21 accepted events/#11
+source-certified labels/quotes. Do not promote any of these historical proxy
+models to active trading.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

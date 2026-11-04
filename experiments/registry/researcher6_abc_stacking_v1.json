@@ -1,0 +1,42 @@
+{
+  "experiment_id": "researcher6_abc_stacking_v1",
+  "owner": "Researcher 6",
+  "base_commit": "14e9af594508847815d139cb0b3b65eacfd62e9e",
+  "branch": "codex/researcher6-abc-stacking-v1",
+  "hypothesis": "A past-fold-only nonnegative combination of the three already fitted A/B/C feature-family distributions reduces B's station-specific failures without fitting a new weather model or acquiring new data.",
+  "candidate_family": "Exactly one station-and-fold weighted linear survival pool of A/B/C out-of-fold logistic predictions. On each station fold, choose wA and wC from {0,0.25,0.50,0.75,1.00}, restricted to wA+wC<=1, with wB=1-wA-wC. Minimize past eligible station-date-average unit-grid CRPS plus 0.01 degF*(wA^2+wC^2). Use only previous OOF test folds at least 7 calendar days old relative to the target fold start. On no eligible history choose B=1. Ties go to larger wB, then smaller wA. No prospective row labels appear in mixture fitting.",
+  "new_information": "A captures HRRR forecast path, B captures HRRR/GFS observation-to-forecast residual innovations, C captures recent five-minute observation changes. Existing disclosed development comparisons suggest that A/C may complement B in certain stations; one common frozen weighting recipe will test whether that complementarity survives a chronological prediction protocol.",
+  "allowed_datasets": [
+    "full_history_feature_mechanisms_v1/scored/A/predictions.csv.gz SHA256 745f43b16e55d954011204f43b623b328c44bd210386c30fd6abc193e921b96b, locally existing",
+    "full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c, locally existing",
+    "full_history_feature_mechanisms_v1/scored/C/predictions.csv.gz SHA256 98920135d8ee7d17b6a96e1b119756964bb44435531ad14508c6af32136b7e24, locally existing",
+    "full_history_c1_baseline_v1/scored/predictions.csv.gz SHA256 3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489; original frozen 28 station/fold partition and C1 identity",
+    "No source download, quote data, outcome retrieval, new collection, or historical artifact mutation"
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "The A/B/C weather fields retain the original assumed as-of panel availability, not prospectively verified receipt. Historical OOF weather proxy outcomes may update a station's weights only for previous test folds ending at least seven calendar days earlier; same-fold and future outcomes cannot be read by the learner. Seven days is an assumed, unproven publication lag. No claim of exact Kalshi settlement or executable returns.",
+  "training_interval": "The original full-history station-specific models were fit within their unchanged 28 frozen folds. The stacker trains only on earlier OOF test predictions, 2026-02-03 through 2026-06-29, excluding any date inside seven calendar days of each new test fold's first day. All 8 stations and 42,657 original accepted OOF decision keys remain in both arms.",
+  "development_folds": [
+    "Unchanged full_history_c1_baseline_v1 and full_history_feature_mechanisms_v1 A/B/C 28 station-specific 2026 chronological OOF folds; exact station/fold/date/decision key parity and parent label/center/scale checks required",
+    "2026-02-03 to 2026-06-29 exposed development only; no genuinely untouched or future fold is supplied"
+  ],
+  "primary_metric": "Candidate-minus-frozen-B 40..110F one-degree-grid survival CRPS (degF), averaged first over 15-minute decisions per station-date, then equally over dates per station, then equally over eight stations. Two-sided 95pct station-stratified, event-date-blocked bootstrap with 2000 replications and seed 20261103. Report source reproduction, weights, station/date/time-of-day/regime diagnostics and paired baseline.",
+  "baseline": "B forecasts and scores from the original full_history_feature_mechanisms_v1/scored/B artifacts. Every A/B/C prediction must reproduce its own stored CRPS and share exact station/date/decision/fold, label and C1 parent identity. B remains unchanged across all 42,657 comparison keys.",
+  "safety_checks": [
+    "Stop with NO_SCORE if hash, parent/fold/label/key parity, per-row source CRPS or 40-110F grid checks fail",
+    "All weight learning uses only older fold outcomes, with >=7 calendar days from each target fold start; no same-fold or future leakage",
+    "Nonnegative A/B/C weights sum to one and the output survival is monotone, in [0,1], and maps integer Kalshi brackets using exactly 1-S(c), S(f)-S(c+1), S(f+1)",
+    "Preserve all station-dates; report each station and morning/midday/evening independently; reject if any station candidate-minus-B CRPS >+0.02F",
+    "Only local historical weather inputs; no additional downloaded data, Kalshi quotes, trading labels or order decisions"
+  ],
+  "stop_conditions": [
+    "One fixed grid of 15 simplex combinations and one fixed lambda=0.01F applied to past-fold-only training; one candidate evaluation, no post-score alterations or retuning under this ID",
+    "Advance to independent audit/fresh-confirmation design only if pooled candidate-minus-B CRPS <=-0.002F, station-date 95pct bootstrap upper endpoint <0 and no station regression above +0.02F",
+    "Any failure is NO_ADVANCE. Even successful retrospective development scoring cannot establish actual weather or trading edge without independently timed inputs/outcomes and executable quotes; no sealed test submission in this phase"
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

@@ -207,7 +207,7 @@ not merged into `main` as of this status date.
 | `codex/researcher5-hrrr-cloud-moist-path-v1` | `dbc233c` | #68 rejected under fixed practical CRPS gate; availability history assumed |
 | `codex/researcher6-physical-max-censor-v1` | `d6c48d9` | #70 rejected; raw-max hard floor contradicts exposed ACIS labels and worsens CRPS |
 | `codex/r1-r7-composite-market-rps-v1` | #73 at `0fda9ed` | HRRR cycle-revision correction rejected by frozen weather gate; no market screen |
-| `codex/r1-r7-composite-market-rps-v1` | #82 at `c649fb2` | Exact-time midpoint temperature calibration **NO ADVANCE**; do not retune on the exposed market panel; ACIS-proxy development only |
+| `codex/r1-r7-composite-market-rps-v1` | #82 at `c649fb2` | Exact-time midpoint temperature calibration **NO ADVANCE**; execution exceeded the one-score allowance, so retain only as a development diagnostic; do not retune on the exposed panel |
 
 ## Important limitations
 

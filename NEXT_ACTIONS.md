@@ -93,7 +93,11 @@ gate and the interval gate. Seven of eight station points improved and
 open-tail RPS improved, but the global result is too small and uncertain. Do
 not retune gamma or add station/time variants on this exposed panel. The
 experiment used only the frozen existing rows and collected no data. See
-`reports/research/r1_exact_time_midpoint_temperature_v1/REPORT.md`.
+`reports/research/r1_exact_time_midpoint_temperature_v1/REPORT.md`. An aborted
+scoring invocation computed held-forward means before a later invocation
+produced the saved output, exceeding the execution-level one-score allowance;
+retain the result as development diagnostic only and do not score these rows
+again.
 
 ## Dependency-ordered queue
 

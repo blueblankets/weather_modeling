@@ -94,12 +94,15 @@ errors. The first stopped during warmup/test-block membership after fitting
 the first block on past-only rows. The second computed row-level scores and
 equal-station-date means in process, then failed at the bootstrap-settings
 lookup before producing an interval or writing any result artifact. Neither
-attempt emitted or persisted performance values. Both errors and the narrow
-implementation corrections are recorded in `PREDECLARATION.json` and
-`PREDECLARATION.md`; the model, source rows, split, fitting rule, and gates did
-not change. The final invocation produced the sole saved metrics and row-level
-score artifacts. This is retrospective development evidence, not independent
-confirmation.
+attempt emitted or persisted performance values. Because the second attempt
+had already computed held-forward means, it consumed the one-score allowance
+at the computational level. A reviewer advised stopping before another run;
+that advice was missed and a third invocation later produced the saved output.
+The result therefore has an execution-protocol deviation and must be treated
+only as a development diagnostic, not as clean single-run confirmation. No
+failed-run values were observed or used to change the model, source rows,
+split, fitting rule, or gates. Both implementation errors and corrections are
+recorded in `PREDECLARATION.json` and `PREDECLARATION.md`.
 
 No forecast, weather, market, or outcome data was collected, refreshed,
 recovered, or backfilled. The scored rows and labels came only from the frozen

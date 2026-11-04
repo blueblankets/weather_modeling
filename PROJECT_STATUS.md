@@ -47,6 +47,23 @@ fresh confirmation dates and status `INSUFFICIENT_COVERAGE` (target 75).
 No change to accepted baseline or production/trading status. See
 `reports/research/researcher5_nonlinear_c1b_v1/FOLLOWUP_AUDIT_AND_SHADOW_REPORT.md`.
 
+**Branch-only Researcher 5 follow-on, 2026-11-03 (not merged):** New task #51,
+`codex/researcher5-hrrr-path-gate-v1`, was precommitted at `ac28830` before the
+only development score. A fixed physically gated, HRRR future-path correction,
+learned solely from earlier B calibration rows with test-time label availability
+checked, improves frozen B equal-station/date CRPS from 0.91372024°F to
+0.89777153°F (delta **−0.01594872°F**, 95% station/date bootstrap CI
+[−0.02037756, −0.01172661]°F) on all 42,657 originally exposed keys.
+Six of eight stations improve; KDEN/KSEA deteriorate, and 11 folds regress;
+numerical development station/tail gates still pass. A separate 7-date-block
+bootstrap CI [−0.02194, −0.01091]°F also excludes zero. Status **development
+scored, advance only for genuinely fresh independent confirmation**, not
+operationally eligible. Source receipts and exact settlement are uncertified;
+no real B+A accepted-event producer exists, so no new confirmation dates or
+model promotion. The shadow model transfer is expressly untested as the exact
+OOF candidate. Frozen C1+B remains unchanged. Full report:
+`reports/research/researcher5_hrrr_path_gate_v1/REPORT.md`.
+
 ## Current system
 
 | Layer | Current state |

@@ -1,0 +1,158 @@
+{
+  "A_feature_order": [
+    "hrrr_path_peak_lead_minutes",
+    "hrrr_path_end_minus_peak_f",
+    "hrrr_path_next3h_change_f",
+    "hrrr_path_next3h_range_f"
+  ],
+  "B_feature_order": [
+    "hrrr_minus_operator_base_f",
+    "gfs_minus_operator_base_f",
+    "gefs_mean_minus_operator_base_f",
+    "gefs_std_max_f",
+    "current_minus_max_f",
+    "mins_since_max_temp",
+    "near_max_count_1f",
+    "near_max_duration_mins",
+    "temp_slope_30m",
+    "temp_slope_60m",
+    "current_minus_dewpoint_f",
+    "hrrr_supp_wind_speed_ms",
+    "hrrr_supp_cloud_pct",
+    "model_disagreement_std_f",
+    "solar_elevation_deg",
+    "local_hour_sin",
+    "local_hour_cos",
+    "is_missing_hrrr",
+    "is_missing_hrrr_supp",
+    "is_missing_gfs",
+    "is_missing_gefs",
+    "lav_remaining_max_minus_operator_base_f",
+    "lav_first_remaining_minus_current_temp_f",
+    "lav_forecast_age_minutes",
+    "is_missing_lav",
+    "hrrr_obs_residual_f",
+    "hrrr_obs_residual_innovation_f",
+    "gfs_obs_residual_f",
+    "gfs_obs_residual_innovation_f"
+  ],
+  "external_A_producer_certified": false,
+  "forecast_head_source": "original_51_last_fold_calibration_coefficients_only",
+  "forward_model_matches_original_OOF_coefficient_training": false,
+  "frozen_parent_B_model_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "frozen_parent_B_schema_sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "future_confirmation_min_date": "2026-11-05",
+  "original_51_manifest_sha256": "1bdc5df61996d92f5c08f11e4e4bd6c8dac014923e4bb9c56bdefa3198ba10bf",
+  "original_51_metrics_sha256": "283291148a977350bad74a8877f4e8facf95ec18ce5ee1c5d5ca91b5dc6907cf",
+  "original_51_scorer_sha256": "e5a7dfa073fbf9f44fb375d8f6e8d746179b58647459d39fd42d0d20a2819859",
+  "protocol_sha256": "4fbf8611a4e84c5acacb1895857562109c21cac918be61c746f5516800c7ac54",
+  "stations": {
+    "KATL": {
+      "beta": [
+        -0.004795257655724127,
+        -0.01679408021426533,
+        -0.025813645825988746,
+        -0.054549375247390314,
+        -0.023574607247325047
+      ],
+      "frozen_parent_B_scale_f": 0.75,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 3,
+      "last_fold_test_decision_utc": "2026-05-07T09:00:00+00:00"
+    },
+    "KAUS": {
+      "beta": [
+        0.03255401169055128,
+        0.11011842315423077,
+        0.06262102466327886,
+        0.001913389909343126,
+        -0.06873629105143442
+      ],
+      "frozen_parent_B_scale_f": 1.0,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 2,
+      "last_fold_test_decision_utc": "2026-05-03T10:00:00+00:00"
+    },
+    "KBOS": {
+      "beta": [
+        -0.018888846816353957,
+        0.030152648606139025,
+        -0.0034563532982233997,
+        0.01352227419369404,
+        0.013194441217154981
+      ],
+      "frozen_parent_B_scale_f": 1.0,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 4,
+      "last_fold_test_decision_utc": "2026-05-24T11:45:00+00:00"
+    },
+    "KDEN": {
+      "beta": [
+        -0.05761025081457212,
+        -0.09467970858849345,
+        -0.09589023766363836,
+        -0.06678870561637645,
+        0.10778665220811848
+      ],
+      "frozen_parent_B_scale_f": 0.75,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 4,
+      "last_fold_test_decision_utc": "2026-05-19T11:00:00+00:00"
+    },
+    "KLAX": {
+      "beta": [
+        0.10056169919634421,
+        0.08960291834331457,
+        0.07148552446840029,
+        0.023341241141016874,
+        -0.19783459980757995
+      ],
+      "frozen_parent_B_scale_f": 0.75,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 5,
+      "last_fold_test_decision_utc": "2026-05-31T12:00:00+00:00"
+    },
+    "KMSY": {
+      "beta": [
+        -0.1526874490170309,
+        -0.15287979820478106,
+        -0.15688741952972748,
+        -0.13234146676140168,
+        0.309371503847184
+      ],
+      "frozen_parent_B_scale_f": 0.75,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 3,
+      "last_fold_test_decision_utc": "2026-05-05T10:00:00+00:00"
+    },
+    "KPHX": {
+      "beta": [
+        -0.005592563575839702,
+        0.009544672861285504,
+        0.0020408521323592183,
+        -0.023489644527715774,
+        0.011149117113256538
+      ],
+      "frozen_parent_B_scale_f": 0.75,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 3,
+      "last_fold_test_decision_utc": "2026-05-16T18:15:00+00:00"
+    },
+    "KSEA": {
+      "beta": [
+        -0.07845276778736256,
+        -0.004560932337603031,
+        0.0015060162054603028,
+        -0.12346232665836415,
+        0.15112358865970127
+      ],
+      "frozen_parent_B_scale_f": 1.0,
+      "frozen_parent_B_training_cutoff": "2026-06-29",
+      "last_development_fold_id": 4,
+      "last_fold_test_decision_utc": "2026-05-19T12:00:00+00:00"
+    }
+  },
+  "status": "FROZEN_EXPERIMENTAL_TRANSFER_NOT_REGISTERED_CONFIRMATION",
+  "training_future_dates_or_outcomes_read": false,
+  "version": 1
+}

@@ -54,6 +54,19 @@ eligible dates. Require independent audit of time availability, outcome
 operator, training cutoffs, regressing folds, and versioned model/source hashes
 before promotion. Do not tune the 28 already exposed development folds.
 
+**Researcher 5 #51 conditional HRRR-path follow-on:** Numerical historical
+development gates passed on 42,657 exposed frozen B keys, but the test contains
+no fresh receipt-certified source events. Task #21 must extend its raw-to-29 B
+producer to produce A's four HRRR forecast path columns from the **same
+receipt-stamped, parser-ready HRRR cycle** used by B, and verify upstream
+raw-to-feature lineage before any new shadow row is eligible. Task #11 must
+independently bind versioned authoritative weather outcomes. The no-fit
+`researcher5_hrrr_path_gate_v1/shadow` transfer demonstrates compatibility only,
+and is *not* the exact historical OOF model because it uses the all-history B
+coefficients; a genuinely new preregistration and 75 complete eight-station
+unseen dates are required for promotion consideration. Do not disable KDEN or
+KSEA after their exposed regressions, or tune a new gate against these scores.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

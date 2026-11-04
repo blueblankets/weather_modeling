@@ -1,0 +1,37 @@
+{
+  "b_decision_MAE_f": 1.2625372602737466,
+  "blocked_7day_date_bootstrap": {
+    "block_width_consecutive_observed_station_dates": 7,
+    "point_estimate_f": -0.015948716948438784,
+    "pooled_95pct_ci": [
+      -0.021938731551395533,
+      -0.010908532078096497
+    ],
+    "resamples": 3000,
+    "seed": 20261103
+  },
+  "candidate_decision_MAE_f": 1.2455421195373166,
+  "candidate_manifest_SHA256": "1bdc5df61996d92f5c08f11e4e4bd6c8dac014923e4bb9c56bdefa3198ba10bf",
+  "experiment_id": "researcher5_hrrr_path_gate_v1",
+  "gate_counts": {
+    "0": 25805,
+    "1": 16852
+  },
+  "historical_development_only": true,
+  "maximum_absolute_reconstruction_diff_f": {
+    "B_CRPS": 1.6322498908039051e-12,
+    "B_location": 2.2026824808563106e-12,
+    "candidate_CRPS": 0.0,
+    "delta_CRPS": 0.0,
+    "truth": 0.0
+  },
+  "original_B_comparator_SHA256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "outcome_exact_settlement_certified": false,
+  "precommitted_registry_sha256_verified": "4764818a6b31d61f00baebaad29d3692e544b46d7b0ccd30d8e35f804e6b5b45",
+  "prediction_count": 42657,
+  "scorer_code_sha256_verified": "e5a7dfa073fbf9f44fb375d8f6e8d746179b58647459d39fd42d0d20a2819859",
+  "source_receipt_timing_certified": false,
+  "station_date_count": 814,
+  "station_date_uncertainty_independently_proven_new": false,
+  "status": "PASS_OUTPUT_ARITHMETIC_NOT_INDEPENDENT_TRAINING"
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher7_prequential_width_skew_v1",
+  "owner": "Researcher 7",
+  "board_task": 59,
+  "state": "frozen_before_development_scoring",
+  "branch": "codex/researcher7-prequential-width-skew-v1",
+  "base_commit": "ac17457",
+  "hypothesis": "The strictly prequential #48 nonlinear location, earlier-OOF #45 dispersion width and separately earlier-calibrated #55 signed tail asymmetry capture different forecast defects. Applying exactly the original per-row #55 signed skew to the unchanged #53 center and width should yield an improved full distribution over both #53 and #55's already-frozen #48-center/B-width skewed distribution, without retraining or selecting any parameter on exposed test outcomes.",
+  "new_information": "Prior #53 improves center and symmetric width (0.888662F CRPS). Separate #55 improves asymmetric tails when holding original B center+scale and reports a no-fit #48-center/B-width skewed distribution at 0.883676F, but empirical central90 coverage worsened. Combining the signed skew parameter with #53 online scale tests whether width correction can preserve calibration while retaining asymmetry benefit, with a frozen strict central coverage safeguard. Neither #53 nor #55 tested this triple combination; no new weather data is needed. Skewed logistic temperature postprocessing is described by Gebetsberger et al 2019 DOI 10.5194/ascmo-5-87-2019, but that literature is mechanism motivation not evidence of station-level gains.",
+  "candidate_family": "Exactly one no-fit two-piece logistic CDF: for each integer threshold k in 40..110F, S(k)=sigmoid((center48-k)/(width45*(1+skew55))) when k<center48 else sigmoid((center48-k)/(width45*(1-skew55))). All source parameters copied without recalibration; original station-time keyed e from task #55 has signed values in {-0.45,-0.30,-0.15,0,0.15,0.30,0.45} and remains zero for no-support folds. No extra features or interventions.",
+  "allowed_datasets": [
+    "Original frozen B OOF SHA256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c; 42657 original station/fold/day/time keys.",
+    "Researcher 7 #53 committed scored predictions (prequential center + prior OOF width) SHA256 41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264, result commit ac17457, present in this worktree; #53 score metrics SHA256 3752b128ae724983593ad7cfac8d81b480bfe54aabea18e27f65ab77606cb093.",
+    "Researcher 6 #55 original earlier-calibrated per-row signed skew saved predictions, SHA256 88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46, committed owner result 92b3c69, source task/registration frozen at 6616ad5, independent saved-output audit separate and not repeated by R7.",
+    "Original #48 prequential OOF center SHA256 2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0 and #45 earlier OOF width SHA256 70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc are the exact ancestors of #53; do not refit either.",
+    "Task #50 original 0.883200F old in-sample residual booster is noncompliant-parent exposed development context only, never qualifying baseline, and #54 recently rejected B29+C4 prequential feature head 0.901877F remains an independent negative result."
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "At each decision the upstream #53 center/width are already-frozen as-of forecasts with original Stage1 assumed publication lags; skew55 is station/fold/local-clock band parameter calibrated using earlier original 30-day B outer calibration dates only and a two-day gap before test. Require strictly identical original station/fold/local-day/time keys and local clock source. This no-fit composition requires no label or source record after forecast decision. However original historical first-public/consumer-ready receipts remain unproven, ACIS proxy differs from potentially exchange authoritative settlement sources, and July consumed heldout cannot be reused as fresh evidence.",
+  "training_interval": "No new training/calibration, no coefficient or fallbacks selected using outcome labels. #48 OOF residual target model trained in four 21-day purged blocks with seven-day gap; #45 scale learned from previously completed B out-of-fold dates seven days before test folds; #55 skew trained only on original 30-day outer calibration dates within three fixed civil-local time bands. Original 28 station-fold chronological OOF decision keys 2026-02-03..2026-06-29, all 42657 decisions, 814 station-dates. No new holdout exposure.",
+  "development_folds": [
+    "One fixed all-decision heldout evaluation on 42657 source-unique exact (station, fold_id, event_local_date, decision_time_utc) keys, 28 station folds, eight stations, 814 station-dates, 05:00..19:00 civil local clock; no subset or outcome-based station selection.",
+    "Each station-date's multiple 15-minute forecasts grouped before cross-day and equal-station comparison. Original #55 skew is sampled by station/fold/clock from pretest calibration, with no new skew fitting or changed band definitions."
+  ],
+  "model": {
+    "center": "Unchanged source #53 prequential_location_f, produced by #48 date-purged OOF residual learner.",
+    "width": "Unchanged source #53 candidate_scale_f, learned by #45 earlier OOF day/clock band shrinkage.",
+    "asymmetry": "Exactly source #55 selected_skew, calibrated using original B (not tuned to #53). No clipping beyond fixed original e grid and no correction for expected undercoverage.",
+    "survival": "For threshold k strictly below #48 center, logistic((center-k)/(scale*(1+skew))); at or above #48 center logistic((center-k)/(scale*(1-skew))), clipping logits +/-40. Continuous at median, monotone. All adjacent integer bracket probabilities nonnegative, sum one including <40 and >=110 tails.",
+    "comparators": "Original B, #48 prequential center, #45 width, #53 prequential center+width symmetric CDF (primary), #55 secondary same skew on #48 center with original B scale (co-primary stronger asymmetric comparator), plus #55 B center+skew as descriptive. All source scores on exact same 42657 keys.",
+    "search": "Exactly one fixed skew transfer to unchanged #53, no fitted coefficient/shape family/threshold grid/time switch/station regime update. No score-driven refit or new candidate under same ID."
+  },
+  "primary_metric": "Sum over integer 40..110F survival thresholds of squared probability-minus-binary-outcome errors, averaged within station-date across decisions then equally across dates/stations. Two co-primary contrasts candidate-minus-#53 and candidate-minus-#55's #48-center B-width skewed distribution. Original B and individual #48/#45 also reported. Negative is improvement.",
+  "baseline": "Legitimate strongest directly scored corrected-component center+width #53 CRPS 0.8886623427517313F and alternate #55 secondary #48-center/B-width skew CRPS 0.88367627F (source #55 saved per-row secondary scores). Compare both directly, not only original B 0.9137202436243906, #48 0.901758493041134 or #45 0.9001155037581257. Historical 2026 labels already used across prior tasks: any gain is exploratory development only.",
+  "uncertainty": "4000 draws of entire station-date means within each of eight stations (seed 20261103), paired score differences and 95% percentile CIs for both primary and B/#48/#45 components. Supplementary 4000 seven-day shared-calendar block bootstrap (seed 20261104). Keep all time bands and station/fold/month diagnostics descriptive, without post-score switching. Report center absolute errors, p99 per-decision CRPS, asymmetric interval lower and upper tail miss fractions, overall central 90% coverage and per-station coverage.",
+  "safety_checks": [
+    "NO_SCORE if source #53 or #55 original saved predictions are not committed with exactly the preregistered SHA bytes; reject differing original B locations, labels, scales, station/clock, 42657-key identities or previous source component scores (>1e-6F tolerance). Never open another agent's dirty worktree to recover unpublished data.",
+    "No row removal; all eight stations and 28 original folds; finite positive widths, skew in prereg seven value grid, monotone survival, normalized integer temperature probabilities. Skew=0 must reconstruct #53 within 1e-10F CRPS.",
+    "Every station's full-population candidate-minus-#53 CRPS mean must not exceed +0.02F; no station 95% date CI entirely above zero against #53. At least six of eight station mean candidate-minus-#53 differences strictly negative.",
+    "P99 row CRPS candidate must not exceed min(p99 #53, p99 #55 secondary) +0.25F; p95 center absolute error and fraction errors >=5F cannot deteriorate more than +0.25F and +0.01 relative to #53 (center remains exactly unchanged).",
+    "Nominal central 90% interval empirical coverage candidate absolute distance from 90% must be <= (#53 absolute distance from 90%) + 0.01 (1 percentage point maximum worsened calibration error), with lower/upper tail misses separately reported. This explicitly guards #55 known undercoverage and cannot be relaxed after test.",
+    "All scores are ACIS proxy and historical source as-of assumptions; no new data downloads/collection, competitor refits, competitor audit, market quote/trade claims or operational promotion."
+  ],
+  "stop_conditions": [
+    "One candidate scored once. ADVANCE_FRESH_CONFIRMATION_ONLY if candidate CRPS improves each primary #53 and #55 secondary by >=0.003F (delta <= -0.003F), both paired station-date CI upper <0, >=6/8 station means beat #53, and every station/tail/central90 safety gate passes. Otherwise REJECT or INCONCLUSIVE without revising this registered test or claiming newly independent evidence.",
+    "Even numerical pass is development evidence from multiple previously exposed 2026 OOF folds, not independent confirmation; #48 prequential model and #55 skew source require their own separate reviews, source-ready event #21 and source-bound outcome/market/fees/fills #11 must be available for any adoption. No sealed/fresh evaluation performed here.",
+    "If no substantive incremental value, retain #53 as the cleaner center-width development candidate and record #55 shape interaction as negative under this exact frozen transfer; any alternative skew recalibration or mixture demands a new independent preregistration and truly untouched outcome evidence."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

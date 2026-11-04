@@ -78,8 +78,8 @@
   },
   "scorer": {
     "path": "scripts/research/score_r1_exact_time_midpoint_temperature_v1.py",
-    "bytes": 26142,
-    "sha256": "5481ed71fcc2947052e39ffd1c914926c4c1bfb8e2097cda837fba97ed780462"
+    "bytes": 26223,
+    "sha256": "6e7c6cf129230e264732d2c7aa21d9e6439fc59b9fd35a89fbe2ba507ecf773c"
   },
   "preflight": {
     "path": "reports/research/r1_exact_time_midpoint_temperature_v1/PREFLIGHT.json",
@@ -96,6 +96,14 @@
     "The protocol, scorer, and key-only exact-time PREFLIGHT.json are committed and pushed.",
     "The worktree is clean and the pushed branch head equals the local scoring commit."
   ],
+  "pre_score_execution_correction": {
+    "attempt_commit": "4a4846fbe5a196976377bd79f5e78da5137376f5",
+    "outcome": "ABORTED_BEFORE_OUTER_TEST_EVALUATION_NO_OUTPUT",
+    "error": "The invocation parsed the frozen existing source and completed the past-only gamma fit for block one, then attempted to look up a warmup event date in the outer-test date map and raised KeyError. No held-forward row was scored and no result file or metric was written or emitted.",
+    "correction": "Restrict block test-row selection to dates present in the outer-test date map. The model, data, date split, training rule, and gates are unchanged.",
+    "first_block_training_fit_completed": true,
+    "test_metrics_written": false
+  },
   "limits": [
     "This is a market-only calibration model and does not improve weather-feature fitting.",
     "The existing market panel and labels are exposed retrospective evidence; this cannot be treated as fresh confirmation.",

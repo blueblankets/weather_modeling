@@ -56,6 +56,16 @@ interval is wholly adverse; open-tail degradation is at most `+0.001`; and a
 nonidentity `gamma` is selected in at least four of five blocks. A failed gate
 means **NO ADVANCE** for this fixed calibration.
 
+## Pre-score execution correction
+
+The first scorer invocation parsed the existing source and completed the
+past-only gamma fit for block one, then aborted while selecting test rows
+because it tried to look up a warmup date in the outer-test block map. No
+held-forward row was scored and no result file, test metric, or gamma was
+emitted. The correction restricts test-row selection to dates in that map. The
+training rule, model, data, split, and gates are unchanged. This correction is
+recorded in `PREDECLARATION.json` before the successful score.
+
 ## Interpretation limits
 
 The panel and proxy labels have been exposed by prior retrospective work, so

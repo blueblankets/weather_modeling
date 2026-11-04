@@ -349,7 +349,9 @@ def score() -> dict:
             gamma, training_rps = fit_gamma(training, gamma_grid, helper)
         else:
             gamma, training_rps = 1.0, None
-        test_rows = [row for row in rows if block_by_date[row["event_date"]] == block_index]
+        test_rows = [row for row in rows
+                     if row["event_date"] in block_by_date
+                     and block_by_date[row["event_date"]] == block_index]
         test_output = []
         for row in test_rows:
             winner = row["winner_index"]

@@ -214,6 +214,7 @@ not merged into `main` as of this status date.
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
 | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1`, preregistered before #68 scored | Active under R5; existing Stage1 data only, with historical receipt and settlement timing uncertified |
+| R1 task #88 station-aware #53 market pool | `codex/r1-r7-station-aware-pool-v1` | Active preregistration; fixed partial-pooling rule is being prepared against committed data only |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -255,8 +256,9 @@ not merged into `main` as of this status date.
 ## Next dependency
 
 Keep #53 as an exposed weather-skill lead only; do not retune its rows or call
-it a market edge. R2's same-policy market screen remains materially worse than
-midpoint, and R1 #85's conditional pool has only a tiny, uncertain improvement.
-The current user direction prohibits new collection, so fresh source-bound
+it a market edge. R1 #85's global pool was too small to advance and R1 #86's
+high-disagreement overlay was rejected. Task #88 is testing one fixed,
+partially pooled station-aware adjustment on the same committed panel. The
+current user direction prohibits new collection, so fresh source-bound
 confirmation is not available in this assignment. The ASOS five-minute
 operator limitation remains a separate settlement gate. See `NEXT_ACTIONS.md`.

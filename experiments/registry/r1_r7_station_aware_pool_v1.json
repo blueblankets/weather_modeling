@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1_r7_station_aware_pool_v1",
+  "board_task": 88,
+  "owner": "Researcher 1",
+  "status": "PREDECLARED",
+  "branch": "codex/r1-r7-station-aware-pool-v1",
+  "base_commit": "6c80c6b",
+  "thesis": "A single global past-only #53 contribution was too small to advance, while a full-weight high-disagreement overlay was harmful. A fixed station-aware shrinkage of continuous RPS-minimizing weights may retain station-specific information without fitting a separate unconstrained policy.",
+  "proposal_origin": "NEXT_ACTIONS.md item 7, written before this experiment was registered. The station-specific shrinkage rule is fixed here before any outcome scoring.",
+  "distinct_from_prior_work": {
+    "task_85": "#85 used one pooled daily weight selected from a 0.05 grid. This experiment uses continuous closed-form global and per-station RPS minimizers with fixed partial pooling; it does not reuse the grid or tune its result.",
+    "task_86": "#86 assigned the full #53 PMF only above a fixed disagreement threshold. This experiment has no disagreement trigger and uses a continuous pooled probability blend on every matched row.",
+    "task_82": "#82 transformed midpoint probabilities without weather input; this experiment leaves the midpoint baseline intact and evaluates only the incremental saved #53 input.",
+    "exposure": "All results remain correlated exposed development evidence on the same historical panel. This is not independent confirmation and cannot establish execution edge."
+  },
+  "candidate": {
+    "source_task": 53,
+    "commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+    "path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+    "bytes": 7453726,
+    "sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "rows": 42657,
+    "key": ["station", "event_local_date", "decision_time_utc"],
+    "fields_used": ["prequential_location_f", "candidate_scale_f"],
+    "fields_excluded": ["label_f", "all stored score fields"],
+    "distribution": "Frozen R7 #53 logistic survival S(k)=sigmoid((prequential_location_f-k)/candidate_scale_f); no center, scale, or shape refit."
+  },
+  "benchmark": {
+    "commit": "79768185f2a97ed9381e2f9e6b3c033eff791c9a",
+    "path": "reports/research/weather_vs_kalshi_root_cause_audit_v1/decomposition_rows.csv.gz",
+    "bytes": 16518194,
+    "sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+    "parent_rows": 31412,
+    "exact_time_filter": "match_type=exact_minute; each selected quote epoch and market completion epoch equal decision_epoch",
+    "exact_time_rows": 10652,
+    "station_dates": 755,
+    "stations": ["KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA"],
+    "date_range": ["2026-01-31", "2026-06-29"],
+    "candidate_matches": 9890,
+    "matched_station_dates": 727,
+    "matched_event_dates": 138,
+    "midpoint_only_fallback_rows": 762,
+    "fallback_by_station": {"KLAX": 762},
+    "label": "Existing ACIS-proxy D011 winner_index; not independently verified event-specific Kalshi settlement"
+  },
+  "model": {
+    "pool": "For matched row i at station s, p_i=(1-w_s)*market_i+w_s*weather_i. Unmatched exact-time rows use market PMF exactly.",
+    "d011_mapping": "For less: 1-S(cap). For each between bracket: S(floor)-S(cap+1). For greater: S(floor). Use frozen benchmark bracket boundaries.",
+    "fit_schedule": "For each UTC calendar day D, use matched rows with decision_time_utc strictly earlier than 00:00 UTC on D minus seven calendar days.",
+    "global_weight": "On eligible past rows, analytically minimize six-bin RPS over a single continuous weight in [0,1]. Row objective weights are inverse station-date count within station and inverse row count within station-date, yielding equal station-date then equal station weighting. If the denominator is zero, use zero.",
+    "station_weight": "For each station with at least 20 past matched station-dates, analytically minimize the same RPS objective with station-dates equally weighted and clip the continuous weight to [0,1]. Set n_s to its past station-date count and shrink to the global weight as (n_s*w_station + 30*w_global)/(n_s+30). If fewer than 20 station-dates, use global weight.",
+    "global_support": {"rows": 1000, "station_dates": 30, "stations": 8},
+    "minimum_station_support": 20,
+    "shrinkage_prior_station_dates": 30,
+    "embargo_days": 7,
+    "outcomes_used_for_training_only": true,
+    "fallback": "If global support is insufficient for a UTC day, use midpoint for all stations. Always use midpoint on the 762 unmatched KLAX rows.",
+    "rps": "Mean of five squared cumulative probability errors over six ordered outcomes"
+  },
+  "preflight": {
+    "mode": "--preflight-only",
+    "allowed_inputs": ["committed forecast parameters and keys", "exact quote timestamps", "market PMFs", "bracket boundaries"],
+    "excluded_inputs": ["winner labels", "stored market RPS", "all candidate score fields"],
+    "checks": ["source identity and row/key counts", "quote timestamp alignment", "candidate/midpoint PMF validity", "exact-match/fallback counts", "past-only global and per-station support"]
+  },
+  "primary_metric": "All-row equal-station/date adapted-policy RPS minus raw exact-time midpoint RPS over all 10,652 decisions, including midpoint fallbacks.",
+  "secondary_metrics": [
+    "Matched-only equal-station/date RPS delta and paired date-cluster interval.",
+    "Station means, open-tail versus interior outcomes, local-time band deltas, and fitted weight coverage by station.",
+    "Frozen #53-only policy with midpoint fallback as a diagnostic, not an advance gate."
+  ],
+  "uncertainty": {
+    "unit": "calendar event date, resampled jointly across stations; paired station-date means",
+    "replicates": 20000,
+    "seed_all_rows_vs_market": 20261128,
+    "seed_all_rows_vs_weather_policy": 20261129,
+    "seed_matched_rows_vs_market": 20261130,
+    "interpretation": "Descriptive only; all rows and outcomes are already exposed to related development experiments."
+  },
+  "gates": {
+    "incremental_market_rps": "All-row adapted-minus-midpoint delta <= -0.001; paired date-cluster 95% interval upper bound < 0; at least 6/8 station means improve; no station mean worsens by more than +0.005; raw-row open-tail delta <= +0.005.",
+    "interpretation": "Even a pass is an exposed ACIS-proxy score improvement only, not settlement parity, executable edge, or production eligibility."
+  },
+  "fail_closed": [
+    "Candidate or benchmark commit, bytes, SHA-256, row/key counts, station set, exact-time subset, match/fallback counts, date range, or station-date census differs.",
+    "Quote-time alignment, bracket mapping, candidate PMF, midpoint PMF, midpoint RPS reproduction, or blended PMF validation fails.",
+    "Any training cutoff includes a timestamp at or after UTC day D minus seven days.",
+    "Any registry or scorer byte differs from its committed PREDECLARED identity."
+  ],
+  "data_policy": {
+    "new_weather_data": false,
+    "new_market_data": false,
+    "new_outcome_data": false,
+    "external_collection_or_refresh": false,
+    "output_policy": "Aggregate metrics only; do not persist joined row-level forecasts, quotes, labels, or scores."
+  },
+  "limitations": [
+    "The benchmark winner_index is an ACIS proxy, not independently verified event-specific settlement; quote-time contract-rule lineage remains incomplete.",
+    "Historical source-ready timing for #53 is not independently certified.",
+    "Normalized midpoint PMFs are not executable bids or asks; fees, spread, latency, queue position, fills, liquidity, capital, and risk are not evaluated.",
+    "The January-June 2026 panel overlaps #66 and R1 #82, #83, #84, #85, and #86 development; it is correlated and cannot serve as fresh confirmation."
+  ],
+  "scorer": {
+    "path": "scripts/research/evaluate_r1_r7_station_aware_pool_v1.py",
+    "bytes": 43482,
+    "sha256": "670d0dc507be29dcd67d658e720813a1afc1a314c085cb5090ee0b7d21c2bfc5"
+  }
+}

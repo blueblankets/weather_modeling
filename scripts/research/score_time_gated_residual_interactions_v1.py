@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+CANONICAL_SOURCE = ROOT.parent / "full-history-causal-training-panel-v1"
 EXPERIMENT = "time_gated_residual_interactions_v1"
 REGISTRY = ROOT / "experiments/registry" / (EXPERIMENT + ".json")
 FAMILY_PATH = ROOT / "scripts/research/score_full_history_feature_family_v1.py"
@@ -155,6 +156,15 @@ def run() -> dict:
         raise RuntimeError("invalid preregistration")
     parent, parent_folds, parent_manifest = load_locked_parent(reg)
     family = load_module(FAMILY_PATH, "frozen_family")
+    # The original hashed release is on disk in this repository-local checkout.
+    # Later branches reserialized several JSON metadata files, preserving their
+    # parsed contents but changing SHA-256. Read the byte-exact release without
+    # modifying any existing checkout, score, source, or benchmark file.
+    if not CANONICAL_SOURCE.is_dir():
+        raise RuntimeError("missing byte-exact local frozen release checkout")
+    family.ROOT = CANONICAL_SOURCE
+    family.CFG = CANONICAL_SOURCE / "reports/research/full_history_feature_mechanisms_v1/config.json"
+    family.BASE_SCRIPT = CANONICAL_SOURCE / "scripts/research/evaluate_full_history_c1_baseline_v1.py"
     c = family.load_config(family.CFG)
     base, bc, _, folds, _, by_station, side, eligibility, counts, side_manifest, features = family.prepare(c, "B")
     if side_manifest["output"]["sha256"] != reg["parent_sidecar_sha256"]:

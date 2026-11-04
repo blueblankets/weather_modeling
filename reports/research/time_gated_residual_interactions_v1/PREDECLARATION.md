@@ -37,6 +37,13 @@ prediction hash, row count and source identity. The registry pins both the
 original release identity and the actual local file hash; no metric, feature,
 fold, gate or hyperparameter has changed.
 
+The accepted parent C1 fold and B sidecar metadata have the same issue in
+newer branches. Therefore, the scorer resolves those hash-checked research
+inputs read-only from the existing local
+`.worktrees/full-history-causal-training-panel-v1` release, while writing only
+new results under this experiment's isolated worktree. No frozen source or
+upstream checkout is edited, and all baseline hashes must still verify.
+
 The accepted Stage-1 historical availability uses assumed publication delays.
 ACIS labels are proxy observations; these are previously exposed development
 dates. Passing a gate would **only** warrant a separate prospective audit.

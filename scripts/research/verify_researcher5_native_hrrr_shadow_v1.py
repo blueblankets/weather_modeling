@@ -23,7 +23,7 @@ from freeze_researcher5_hrrr_path_shadow_v1 import sha as file_sha
 from score_researcher5_hrrr_path_gate_v1 import feature_row
 
 
-CONTRACT = "NATIVE_21_DECLARED_ACCEPTED_A_PROOF_NOT_CERTIFIED_V1"
+CONTRACT = "NATIVE_21_LEDGER_ATTESTED_A_PROOF_NOT_CERTIFIED_V2"
 ORIGINAL_INPUTS = ("max_temp_so_far_f", "consensus_remaining_max_f")
 A_FIELDS = ["hrrr_path_peak_lead_minutes", "hrrr_path_end_minus_peak_f",
             "hrrr_path_next3h_change_f", "hrrr_path_next3h_range_f"]
@@ -83,6 +83,171 @@ def parse_time(text: str):
     return d.astimezone(timezone.utc)
 
 
+def ledger_hash(entry: dict) -> str:
+    return digest(canonical({k: v for k, v in entry.items() if k != "entry_hash"}))
+
+
+def read_hash_chain(path: Path, first_type: str) -> list[dict]:
+    """Read a complete append-only JSONL chain and reject forks/replays."""
+    if not path.is_file():
+        raise RuntimeError(f"required #21 ledger absent: {path}")
+    entries = []
+    previous = None
+    seen_hashes = set()
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise RuntimeError("cannot read #21 ledger") from exc
+    for sequence, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            entry = json.loads(line, object_pairs_hook=lambda pairs: _unique_object(pairs))
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise RuntimeError("malformed #21 ledger JSON") from exc
+        if not isinstance(entry, dict) or entry.get("sequence") != len(entries):
+            raise RuntimeError("#21 ledger sequence is not append-only")
+        if entry.get("previous_hash") != previous or entry.get("entry_hash") != ledger_hash(entry):
+            raise RuntimeError("#21 ledger hash-chain mismatch")
+        if entry["entry_hash"] in seen_hashes:
+            raise RuntimeError("#21 ledger replayed an existing entry hash")
+        if not entries and entry.get("entry_type") != first_type:
+            raise RuntimeError("#21 ledger genesis type mismatch")
+        seen_hashes.add(entry["entry_hash"])
+        entries.append(entry)
+        previous = entry["entry_hash"]
+    if not entries:
+        raise RuntimeError("required #21 ledger is empty")
+    return entries
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key in ledger: {key}")
+        result[key] = value
+    return result
+
+
+def attest_native_acceptance(manifest_path: Path, producer_root: Path, native: dict) -> dict:
+    """Cryptographically bind a manifest to #21's event and frozen-model ledgers.
+
+    This proves repository-local durable acceptance/byte identity only. It does
+    not authenticate the external source, receipt wall clock, or raw->feature
+    computation asserted by the accepted event.
+    """
+    root = producer_root.resolve()
+    config_path = project_file(root, "reports/research/event_driven_c1_b_shadow_producer_v1/config.json")
+    config = strict_json(config_path)
+    if config.get("experiment_id") != "event_driven_c1_b_shadow_producer_v1":
+        raise RuntimeError("unexpected #21 producer identity")
+    expected_manifest = project_file(root, config["event_manifests"] + "/" + native["event_id"] + ".json")
+    if manifest_path.resolve() != expected_manifest.resolve():
+        raise RuntimeError("declared accepted manifest is not at #21's canonical manifest path")
+    if native.get("experiment_id") != config["experiment_id"]:
+        raise RuntimeError("accepted manifest experiment identity differs from #21")
+
+    schema_path = project_file(root, config["event_schema_path"])
+    model_config_path = project_file(root, config["model_config_path"])
+    model_config = strict_json(model_config_path)
+    freeze_path = project_file(root, model_config["outputs"]["freeze_manifest"])
+    freeze = strict_json(freeze_path)
+    scorer_path = project_file(root, "scripts/research/score_full_history_c1_b_shadow_v1.py")
+    producer_path = project_file(root, "scripts/research/produce_event_driven_c1_b_shadow_v1.py")
+    rules_path = project_file(root, config["settlement_window_rules_path"])
+    if (file_sha(freeze_path) != config["freeze_manifest_sha256"] or
+            file_sha(rules_path) != config["settlement_window_rules_sha256"] or
+            file_sha(model_config_path) != freeze["config_sha256"] or
+            file_sha(scorer_path) != freeze["shadow_scorer_sha256"]):
+        raise RuntimeError("#21 producer/frozen model identity drift")
+    manifest_identity = {
+        "producer_config_sha256": file_sha(config_path),
+        "event_schema_sha256": file_sha(schema_path),
+        "producer_sha256": file_sha(producer_path),
+        "model_config_sha256": file_sha(model_config_path),
+        "freeze_manifest_sha256": file_sha(freeze_path),
+        "settlement_window_rules_sha256": file_sha(rules_path),
+        "frozen_model_sha256": freeze["output"]["sha256"],
+        "frozen_scorer_sha256": freeze["shadow_scorer_sha256"],
+    }
+    if any(native.get(k) != v for k, v in manifest_identity.items()):
+        raise RuntimeError("accepted manifest producer/model identities drifted")
+    for key in ("canonical_model_input", "shadow_batch_manifest", "prediction_distribution"):
+        ref = native.get(key)
+        if not isinstance(ref, dict) or set(ref) != {"path", "bytes", "sha256"}:
+            raise RuntimeError(f"accepted manifest {key} reference malformed")
+        path = project_file(root, ref["path"])
+        if path.stat().st_size != ref["bytes"] or file_sha(path) != ref["sha256"]:
+            raise RuntimeError(f"accepted manifest {key} artifact changed")
+    batch = strict_json(project_file(root, native["shadow_batch_manifest"]["path"]))
+    if (batch.get("input", {}).get("sha256") != native["canonical_model_input"]["sha256"] or
+            batch.get("predictions", {}).get("sha256") != native["prediction_distribution"]["sha256"] or
+            batch.get("frozen_model_sha256") != freeze["output"]["sha256"] or
+            batch.get("scorer_sha256") != freeze["shadow_scorer_sha256"] or
+            batch.get("rows") != 1 or batch.get("unique_keys") != 1 or
+            batch.get("fit_performed") is not False or batch.get("labels_or_market_data_read") is not False):
+        raise RuntimeError("accepted scorer batch is not the frozen one-row B run")
+
+    event_ledger_path = project_file(root, config["event_ledger"])
+    event_entries = read_hash_chain(event_ledger_path, "GENESIS")
+    genesis_expected = {
+        "producer_config_sha256": file_sha(config_path),
+        "event_schema_sha256": file_sha(schema_path),
+        "producer_sha256": file_sha(producer_path),
+        "model_config_sha256": file_sha(model_config_path),
+        "freeze_manifest_sha256": file_sha(freeze_path),
+        "frozen_model_sha256": freeze["output"]["sha256"],
+        "input_schema_sha256": freeze["input_schema"]["sha256"],
+        "settlement_window_rules_sha256": file_sha(rules_path),
+    }
+    if any(event_entries[0].get(k) != v for k, v in genesis_expected.items()):
+        raise RuntimeError("#21 event ledger genesis is bound to different code/model bytes")
+    matches = [e for e in event_entries[1:] if e.get("event_id") == native["event_id"]]
+    if len(matches) != 1:
+        raise RuntimeError("declared manifest is not uniquely durably accepted in #21 event ledger")
+    accepted = matches[0]
+    manifest_sha = file_sha(manifest_path)
+    required_event = {
+        "entry_type": "SHADOW_EVENT",
+        "event_hash": native["event_id"],
+        "event_manifest_sha256": manifest_sha,
+        "input_sha256": native["canonical_model_input"]["sha256"],
+        "predictions_sha256": native["prediction_distribution"]["sha256"],
+        "model_shadow_ledger_entry_hash": native["model_shadow_ledger_entry_hash"],
+    }
+    if any(accepted.get(k) != v for k, v in required_event.items()):
+        raise RuntimeError("#21 event ledger acceptance identities differ from manifest")
+    if project_file(root, accepted["event_manifest_path"]).resolve() != manifest_path.resolve():
+        raise RuntimeError("#21 event ledger points to a different manifest path")
+    key = native["decision_key"]
+    if any(accepted.get(k) != key[k] for k in ("station", "event_local_date", "decision_time_utc")):
+        raise RuntimeError("#21 event ledger decision key differs from manifest")
+
+    model_ledger = project_file(root, model_config["outputs"]["ledger"])
+    model_entries = read_hash_chain(model_ledger, "FREEZE")
+    if model_entries[0].get("entry_hash") != freeze["ledger_genesis_entry_hash"]:
+        raise RuntimeError("frozen scorer ledger genesis differs from freeze manifest")
+    runs = [e for e in model_entries[1:] if e.get("entry_hash") == native["model_shadow_ledger_entry_hash"]]
+    if len(runs) != 1:
+        raise RuntimeError("accepted event lacks unique frozen scorer SHADOW_RUN")
+    run = runs[0]
+    required_run = {
+        "entry_type": "SHADOW_RUN",
+        "input_sha256": native["canonical_model_input"]["sha256"],
+        "predictions_sha256": native["prediction_distribution"]["sha256"],
+        "model_sha256": freeze["output"]["sha256"],
+        "scorer_sha256": freeze["shadow_scorer_sha256"],
+        "fit_performed": False,
+    }
+    if any(run.get(k) != v for k, v in required_run.items()):
+        raise RuntimeError("frozen scorer SHADOW_RUN identities differ from accepted event")
+    return {"event_ledger_entry_hash": accepted["entry_hash"],
+            "model_shadow_ledger_entry_hash": run["entry_hash"],
+            "event_ledger_sha256": file_sha(event_ledger_path),
+            "model_ledger_sha256": file_sha(model_ledger)}
+
+
 def validate_native(manifest_path: Path, producer_root: Path, frozen: dict, transfer: dict):
     """Verify original #21 event bound by a declared accepted manifest.
 
@@ -92,6 +257,7 @@ def validate_native(manifest_path: Path, producer_root: Path, frozen: dict, tran
     native = strict_json(manifest_path)
     if native.get("status") != "SHADOW_EVENT_ACCEPTED" or native.get("schema_version") != 1:
         raise RuntimeError("not a native #21 declared accepted event")
+    attestation = attest_native_acceptance(manifest_path, producer_root, native)
     event_path = project_file(producer_root, native.get("event_json_path"))
     if file_sha(event_path) != native.get("event_json_sha256"):
         raise RuntimeError("native accepted manifest does not bind original event bytes")
@@ -168,7 +334,7 @@ def validate_native(manifest_path: Path, producer_root: Path, frozen: dict, tran
         raise RuntimeError("frozen B ordered HRRR/GFS/GEFS columns changed")
     if event["model_input"]["is_missing_hrrr"] not in (0,1):
         raise RuntimeError("native B HRRR missing flag must be Boolean numeric")
-    return {"native":native,"event":event,"sources":sources,
+    return {"native":native,"event":event,"sources":sources,"attestation":attestation,
             "hrrr_lineage":b_head_source,"event_sha256":file_sha(event_path),
             "event_id":event_id,"station":st,"decision":decision}
 
@@ -263,7 +429,7 @@ def score_only(manifest_path: Path, a_path: Path, producer_root: Path):
     if np.any(np.diff(cp)>1e-8) or np.any(cp<0) or np.any(cp>1):
         raise RuntimeError("candidate probability distribution invalid")
     return {
-        "status":"DECLARED_NATIVE_ACCEPTED_SOURCE_CONSISTENT_RESEARCH_ONLY_NO_CONFIRMATION",
+        "status":"LEDGER_ATTESTED_NATIVE_ACCEPTED_SOURCE_CONSISTENT_RESEARCH_ONLY_NO_CONFIRMATION",
         "contract":CONTRACT,
         "source_event_id":native["event_id"],"event_json_sha256":native["event_sha256"],
         "native_accepted_manifest_sha256":file_sha(manifest_path),
@@ -278,7 +444,11 @@ def score_only(manifest_path: Path, a_path: Path, producer_root: Path):
         "original_B_frozen_SHA256":transfer["frozen_parent_B_model_sha256"],
         "transferred_research_head_SHA256":file_sha(shadow.DEST),
         "original_51_OOF_test_model_identical_to_this_transfer":False,
-        "accepted_event_ledger_independently_replayed":False,
+        "accepted_event_ledger_independently_replayed":True,
+        "native_21_event_ledger_entry_hash":native["attestation"]["event_ledger_entry_hash"],
+        "native_21_model_shadow_ledger_entry_hash":native["attestation"]["model_shadow_ledger_entry_hash"],
+        "native_21_event_ledger_sha256":native["attestation"]["event_ledger_sha256"],
+        "native_21_model_ledger_sha256":native["attestation"]["model_ledger_sha256"],
         "raw_to_29_or_A_feature_values_independently_certified":False,
         "source_receipt_timestamps_authenticated":False,
         "native_21_parser_or_feature_ready_times_invented":False,

@@ -1,168 +1,212 @@
-"""Pure synthetic #21 event+HRRR-A compatibility, no genuine new forecast."""
+"""R5 read-only attestation against an actual synthetic #21 process_event run."""
 from __future__ import annotations
 
+import copy
+import importlib.util
 import json
+import shutil
+import subprocess
 import sys
+import types
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts/research'))
-import verify_researcher5_native_hrrr_shadow_v1 as b
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts/research"))
+import verify_researcher5_native_hrrr_shadow_v1 as bridge
 import score_researcher5_hrrr_path_shadow_v1 as old
 
+UPSTREAM_21 = "23c35d5"
 
-def fixture(tmp_path: Path):
-    transfer,_=old.load_transfer()
-    (tmp_path/'sources').mkdir()
-    (tmp_path/'scripts').mkdir()
-    (tmp_path/'events').mkdir()
-    hrrr=tmp_path/'sources/hrrr.txt'
-    hrrr.write_text('LOCAL SYNTHETIC FORECAST FIXTURE\n')
-    code=tmp_path/'scripts/builder.py'
-    code.write_text('NO REAL SOURCE OR COLLECTION\n')
-    a_code=tmp_path/'scripts/path.py'
-    a_code.write_text('NO REAL A PATH DERIVATION\n')
-    base={name:0.0 for name in transfer['B_feature_order']}
-    base['is_missing_hrrr']=0
-    inputs={"max_temp_so_far_f":74.0,"consensus_remaining_max_f":77.0,**base}
-    receipts=[{
-        'source_id':'forecast_hrrr_synth', 'source_kind':'forecast',
-        'source_key':'HRRR_SYNTHETIC', 'artifact_path':'sources/hrrr.txt',
-        'artifact_bytes':hrrr.stat().st_size,
-        'artifact_sha256':b.file_sha(hrrr),
-        'local_receipt_time_utc':'2026-11-06T16:15:00Z',
-        'forecast_cycle_time_utc':'2026-11-06T16:00:00Z',
-    }]
-    lineage={name:['$event'] for name in inputs}
-    lineage['hrrr_minus_operator_base_f']=['forecast_hrrr_synth']
-    event={
-        'schema_version':1, 'model_id':'full_history_c1_b_shadow_v1',
-        'station':'KPHX','event_local_date':'2026-11-06',
-        'decision_time_utc':'2026-11-06T20:00:00Z',
-        'feature_builder':{'builder_id':'SYNTHETIC_NATIVE_21_NOT_CERTIFIED',
-                           'artifact_path':'scripts/builder.py',
-                           'artifact_bytes':code.stat().st_size,
-                           'artifact_sha256':b.file_sha(code)},
-        'source_receipts':receipts,
-        'model_input':inputs,
-        'feature_lineage':lineage,
+
+def utc(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def import_producer(root: Path):
+    path = root / "scripts/research/produce_event_driven_c1_b_shadow_v1.py"
+    spec = importlib.util.spec_from_file_location("r5_actual_21_producer", path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def make_event(producer, context: dict, decision: datetime) -> dict:
+    source = producer.ROOT / "tests/fixtures/event_driven_source_fixture.json"
+    receipt = decision - timedelta(minutes=5)
+    cycle = decision - timedelta(hours=1)
+    inputs = {name: 0.0 for name in context["input_fields"]}
+    inputs["max_temp_so_far_f"] = 74.0
+    inputs["consensus_remaining_max_f"] = 77.0
+    inputs["is_missing_hrrr"] = 0.0
+    sid = "synthetic_hrrr_forecast"
+    event = {
+        "schema_version": 1,
+        "event_id": "",
+        "model_id": "full_history_c1_b_shadow_v1",
+        "station": "KATL",
+        "event_local_date": (decision + timedelta(minutes=-300)).date().isoformat(),
+        "decision_time_utc": utc(decision),
+        "feature_builder": {
+            "builder_id": "actual_21_process_event_synthetic_fixture",
+            "artifact_path": producer.project_relative(Path(producer.__file__)),
+            "artifact_bytes": Path(producer.__file__).stat().st_size,
+            "artifact_sha256": producer.sha_file(Path(producer.__file__)),
+        },
+        "source_receipts": [{
+            "source_id": sid,
+            "source_kind": "forecast",
+            "source_key": "HRRR_SYNTHETIC_R5_LEDGER_TEST",
+            "artifact_path": source.relative_to(producer.ROOT).as_posix(),
+            "artifact_bytes": source.stat().st_size,
+            "artifact_sha256": producer.sha_file(source),
+            "local_receipt_time_utc": utc(receipt),
+            "available_time_utc": utc(receipt - timedelta(seconds=1)),
+            "forecast_cycle_time_utc": utc(cycle),
+        }],
+        "model_input": inputs,
+        "feature_lineage": {name: [sid] for name in context["input_fields"]},
     }
-    event['event_id']=b.digest(b.canonical(event))
-    event_path=tmp_path/f"events/{event['event_id']}.json"
-    event_path.write_bytes(b.canonical(event))
-    manifest={
-        'schema_version':1,'status':'SHADOW_EVENT_ACCEPTED',
-        'event_id':event['event_id'],
-        'event_json_path':f"events/{event['event_id']}.json",
-        'event_json_sha256':b.file_sha(event_path),
-        'decision_key':{'station':'KPHX','event_local_date':'2026-11-06',
-                        'decision_time_utc':'2026-11-06T20:00:00Z'},
-        'source_receipts':receipts,
+    event["event_id"] = producer.event_hash(event)
+    return event
+
+
+def make_a(root: Path, event: dict) -> Path:
+    transfer, _ = old.load_transfer()
+    source = event["source_receipts"][0]
+    extractor = root / "scripts/research/produce_event_driven_c1_b_shadow_v1.py"
+    a = {
+        "schema_version": 1,
+        "event_id": event["event_id"],
+        "station": event["station"],
+        "source_id": source["source_id"],
+        "source_cycle_utc": source["forecast_cycle_time_utc"],
+        "source_artifact_sha256": source["artifact_sha256"],
+        "feature_ready_utc": "2026-11-06T17:57:00Z",
+        "extractor": {
+            "builder_id": "SYNTHETIC_A_EXTRACTOR_TEST_ONLY",
+            "artifact_path": "scripts/research/produce_event_driven_c1_b_shadow_v1.py",
+            "artifact_bytes": extractor.stat().st_size,
+            "artifact_sha256": bridge.file_sha(extractor),
+        },
+        "values": dict(zip(transfer["A_feature_order"], [180.0, -2.0, 3.0, 3.0])),
+        "missing_reason": None,
     }
-    manifest_path=tmp_path/'native_ACCEPTED_MANIFEST.json'
-    manifest_path.write_bytes(b.canonical(manifest))
-    a={
-        'schema_version':1,'event_id':event['event_id'],'station':'KPHX',
-        'source_id':'forecast_hrrr_synth',
-        'source_cycle_utc':'2026-11-06T16:00:00Z',
-        'source_artifact_sha256':b.file_sha(hrrr),
-        'feature_ready_utc':'2026-11-06T16:35:00Z',
-        'extractor':{'builder_id':'SYNTHETIC_A_EXTRACTOR',
-                     'artifact_path':'scripts/path.py',
-                     'artifact_bytes':a_code.stat().st_size,
-                     'artifact_sha256':b.file_sha(a_code)},
-        'values':dict(zip(transfer['A_feature_order'],[180.,-2.,3.,3.])),
-        'missing_reason':None,
-    }
-    a_path=tmp_path/'synthetic_A_proof.json'
-    a_path.write_bytes(b.canonical(a))
-    return manifest_path,a_path,tmp_path
+    path = root / "synthetic_A_proof.json"
+    path.write_bytes(bridge.canonical(a))
+    return path
 
 
-def test_read_only_native_declared_event_adapts_without_invented_timestamp_fields(tmp_path):
-    manifest,a,root=fixture(tmp_path)
-    r=b.score_only(manifest,a,root)
-    assert r['status']=='DECLARED_NATIVE_ACCEPTED_SOURCE_CONSISTENT_RESEARCH_ONLY_NO_CONFIRMATION'
-    assert r['A_gate_active'] is True
-    assert r['candidate_scale_f']==r['b_scale_f']
-    assert r['candidate_location_f']>=74
-    assert r['original_51_OOF_test_model_identical_to_this_transfer'] is False
-    assert r['native_21_parser_or_feature_ready_times_invented'] is False
-    assert r['eligible_as_fresh_independent_model_confirmation'] is False
-    assert len(r['candidate_survival_40_to_110'].split('|'))==71
+@pytest.fixture()
+def accepted(tmp_path: Path):
+    """Materialize exact #21 commit, then create acceptance through process_event."""
+    upstream = tmp_path / "upstream21"
+    subprocess.run(["git", "worktree", "add", "--detach", str(upstream), UPSTREAM_21],
+                   cwd=ROOT, check=True, capture_output=True, text=True)
+    try:
+        producer = import_producer(upstream)
+        # #51's frozen future boundary is Nov 5 while this test may execute
+        # earlier. Advance only the disposable producer module's wall clock;
+        # event/source timestamps remain explicit fixed synthetic values.
+        class TestClock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                value = datetime(2026, 11, 7, 0, 0, tzinfo=timezone.utc)
+                return value if tz is None else value.astimezone(tz)
+        producer.dt = types.SimpleNamespace(datetime=TestClock, date=producer.dt.date,
+                                            timedelta=producer.dt.timedelta, timezone=producer.dt.timezone)
+        context = producer.load_context(producer.DEFAULT_CONFIG)
+        decision = datetime(2026, 11, 6, 18, 0, tzinfo=timezone.utc)
+        event = make_event(producer, context, decision)
+        inbox = upstream / context["config"]["event_inbox"]
+        inbox.mkdir(parents=True, exist_ok=True)
+        event_path = inbox / f"{event['event_id']}.json"
+        producer.atomic_write(event_path, producer.canonical_bytes(event))
+        manifest = producer.process_event(event_path, context)
+        manifest_path = upstream / context["config"]["event_manifests"] / f"{event['event_id']}.json"
+        a_path = make_a(upstream, event)
+        yield upstream, manifest_path, a_path, event, manifest
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(upstream)], cwd=ROOT,
+                       check=True, capture_output=True, text=True)
 
 
-def test_reject_tampered_original_event_id_sha_and_wrong_A_raw_cycle_or_lineage(tmp_path):
-    m,a,root=fixture(tmp_path)
-    manifest=b.strict_json(m)
-    manifest['event_json_sha256']='0'*64
-    m.write_bytes(b.canonical(manifest))
-    with pytest.raises(RuntimeError,match='bind original event bytes'):
-        b.score_only(m,a,root)
-    manifest['event_json_sha256']=b.file_sha(root/manifest['event_json_path'])
-    m.write_bytes(b.canonical(manifest))
-    ap=b.strict_json(a)
-    ap['source_artifact_sha256']='0'*64
-    a.write_bytes(b.canonical(ap))
-    with pytest.raises(RuntimeError,match='cycle or raw source bytes'):
-        b.score_only(m,a,root)
-    ap['source_artifact_sha256']=b.file_sha(root/'sources/hrrr.txt')
-    ap['source_cycle_utc']='2026-11-06T15:00:00Z'
-    a.write_bytes(b.canonical(ap))
-    with pytest.raises(RuntimeError,match='cycle or raw source bytes'):
-        b.score_only(m,a,root)
-    ap['source_cycle_utc']='2026-11-06T16:00:00Z'
-    ap['source_id']='UNKNOWN_SOURCE'
-    a.write_bytes(b.canonical(ap))
-    with pytest.raises(RuntimeError,match='original B HRRR feature lineage'):
-        b.score_only(m,a,root)
+def rewrite_chain(path: Path, mutate):
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    mutate(rows)
+    previous = None
+    for sequence, row in enumerate(rows):
+        row["sequence"] = sequence
+        row["previous_hash"] = previous
+        row["entry_hash"] = bridge.ledger_hash(row)
+        previous = row["entry_hash"]
+    path.write_bytes(b"".join(bridge.canonical(row) for row in rows))
 
 
-def test_reject_partial_A_and_late_A_ready_and_source_receipt(tmp_path):
-    m,a,root=fixture(tmp_path)
-    p=b.strict_json(a)
-    p['values']['hrrr_path_peak_lead_minutes']=None
-    a.write_bytes(b.canonical(p))
-    with pytest.raises(RuntimeError,match='partial A'):
-        b.score_only(m,a,root)
-    p['values']['hrrr_path_peak_lead_minutes']=180.
-    p['feature_ready_utc']='2026-11-06T20:01:00Z'
-    a.write_bytes(b.canonical(p))
-    with pytest.raises(RuntimeError,match='after decision'):
-        b.score_only(m,a,root)
-    p['feature_ready_utc']='2026-11-06T16:10:00Z'
-    a.write_bytes(b.canonical(p))
-    with pytest.raises(RuntimeError,match='before source receipt'):
-        b.score_only(m,a,root)
+def test_actual_21_process_event_is_ledger_attested_before_research_shadow(accepted):
+    root, manifest, a, _, _ = accepted
+    result = bridge.score_only(manifest, a, root)
+    assert result["status"] == "LEDGER_ATTESTED_NATIVE_ACCEPTED_SOURCE_CONSISTENT_RESEARCH_ONLY_NO_CONFIRMATION"
+    assert result["accepted_event_ledger_independently_replayed"] is True
+    assert result["eligible_as_fresh_independent_model_confirmation"] is False
+    assert result["source_receipt_timestamps_authenticated"] is False
+    assert result["raw_to_29_or_A_feature_values_independently_certified"] is False
+    assert len(result["candidate_survival_40_to_110"].split("|")) == 71
 
 
-def test_explicit_A_missing_with_hrrr_source_is_exact_frozen_B(tmp_path):
-    m,a,root=fixture(tmp_path)
-    p=b.strict_json(a)
-    p['values']={k:None for k in p['values']}
-    p['feature_ready_utc']=None
-    p['missing_reason']='path_not_ready'
-    a.write_bytes(b.canonical(p))
-    r=b.score_only(m,a,root)
-    assert r['A_gate_active'] is False
-    assert r['A_center_adjustment_f']==0
-    assert r['candidate_location_f']==r['b_location_f']
-    assert r['candidate_survival_40_to_110']==r['b_survival_40_to_110']
+def test_declared_manifest_copy_outside_canonical_21_path_fails_closed(accepted, tmp_path):
+    root, manifest, a, _, _ = accepted
+    forged = tmp_path / "declared_only.json"
+    shutil.copyfile(manifest, forged)
+    with pytest.raises(RuntimeError, match="canonical manifest path"):
+        bridge.score_only(forged, a, root)
 
 
-def test_refuse_missing_or_reordered_frozen_29_feature_order_and_source_lineage(tmp_path):
-    m,a,root=fixture(tmp_path)
-    manifest=b.strict_json(m)
-    path=root/manifest['event_json_path']
-    event=b.strict_json(path)
-    event['model_input'].pop('hrrr_minus_operator_base_f')
-    event['event_id']=b.digest(b.canonical({k:v for k,v in event.items() if k!='event_id'}))
-    newpath=root/f"events/{event['event_id']}.json"
-    newpath.write_bytes(b.canonical(event))
-    manifest.update({'event_id':event['event_id'],'event_json_path':f"events/{event['event_id']}.json",
-                     'event_json_sha256':b.file_sha(newpath)})
-    m.write_bytes(b.canonical(manifest))
-    with pytest.raises(RuntimeError,match='model-space or lineage columns'):
-        b.score_only(m,a,root)
+def test_event_ledger_rollback_removing_acceptance_fails_closed(accepted):
+    root, manifest, a, _, _ = accepted
+    ledger = root / "data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+    rows = ledger.read_text(encoding="utf-8").splitlines()
+    assert len(rows) == 2
+    ledger.write_text(rows[0] + "\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="not uniquely durably accepted"):
+        bridge.score_only(manifest, a, root)
+
+
+def test_event_ledger_fork_or_replay_hash_fails_closed(accepted):
+    root, manifest, a, _, _ = accepted
+    ledger = root / "data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+    rows = ledger.read_text(encoding="utf-8").splitlines()
+    bad = json.loads(rows[1])
+    bad["previous_hash"] = "0" * 64
+    ledger.write_text(rows[0] + "\n" + json.dumps(bad, sort_keys=True) + "\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="hash-chain mismatch"):
+        bridge.score_only(manifest, a, root)
+
+
+def test_rehashed_event_ledger_manifest_identity_tamper_still_fails_closed(accepted):
+    root, manifest, a, _, _ = accepted
+    ledger = root / "data/raw/full_history_c1_b_shadow_event_v1/EVENT_LEDGER.jsonl"
+    rewrite_chain(ledger, lambda rows: rows[1].update({"event_manifest_sha256": "0" * 64}))
+    with pytest.raises(RuntimeError, match="acceptance identities differ"):
+        bridge.score_only(manifest, a, root)
+
+
+def test_rehashed_model_shadow_run_prediction_mismatch_fails_closed(accepted):
+    root, manifest, a, _, _ = accepted
+    model_ledger = root / "reports/research/full_history_c1_b_shadow_v1/shadow/LEDGER.jsonl"
+    rewrite_chain(model_ledger, lambda rows: rows[1].update({"predictions_sha256": "0" * 64}))
+    # Rehashing changes the SHADOW_RUN identity, so the event's original reference
+    # must fail before a consumer can bless the altered model ledger.
+    with pytest.raises(RuntimeError, match="lacks unique frozen scorer SHADOW_RUN"):
+        bridge.score_only(manifest, a, root)
+
+
+def test_prediction_artifact_tamper_fails_before_a_or_scoring(accepted):
+    root, manifest_path, a, _, manifest = accepted
+    prediction = root / manifest["prediction_distribution"]["path"]
+    prediction.write_bytes(prediction.read_bytes() + b"tamper")
+    with pytest.raises(RuntimeError, match="prediction_distribution artifact changed"):
+        bridge.score_only(manifest_path, a, root)

@@ -1,6 +1,15 @@
 # Researcher 5: native #21 event → #51 research-shadow A adapter
 
-**Status: SOURCE/FORMAT COMPATIBILITY IMPLEMENTED; NOT A REAL ACCEPTED SOURCE EVENT, NOT CONFIRMATION, NOT A PRODUCTION PROMOTION.** Researcher 5 #64 itself is **REJECTED**, and this is a post-score software handoff only. No original #64 scorer, scores, registration, #51 result, accepted C1+B model, native #21 producer, task #11 outcome source, or task #47 operational bridge was modified. This adapter does not export or re-register the rejected #64 head.
+**Status: SOURCE/FORMAT + NATIVE LEDGER ATTESTATION IMPLEMENTED; NOT A REAL ACCEPTED SOURCE EVENT, NOT CONFIRMATION, NOT A PRODUCTION PROMOTION.** Researcher 5 #64 itself is **REJECTED**, and this is a post-score software handoff only. No original #64 scorer, scores, registration, #51 result, accepted C1+B model, native #21 producer, task #11 outcome source, or task #47 operational bridge was modified. This adapter does not export or re-register the rejected #64 head.
+
+Before any R5 A/head calculation, the bridge now requires the canonical #21
+manifest to be uniquely present in #21's hash-chained `EVENT_LEDGER.jsonl`.
+It verifies the manifest-bound canonical input, one-row frozen scorer batch and
+prediction bytes, then requires the referenced `SHADOW_RUN` in the frozen C1+B
+model ledger with matching input, prediction, model and scorer hashes. This is
+repository-local durable-acceptance/byte attestation only; it does not turn an
+asserted source receipt clock or raw-to-feature derivation into an independently
+authenticated external fact.
 
 ## Why a separate bridge is necessary
 
@@ -20,7 +29,7 @@ python scripts/research/verify_researcher5_native_hrrr_shadow_v1.py \
   --output <ignored-research-batch.json>
 ```
 
-Use only a real owner-handover verified **accepted** #21 event and immutable reference files within the specified producer root; never use a dirty/unreviewed producer worktree. The adapter checks the accepted manifest status, original event path and SHA, canonical `event_id`, station/date/decision UTC and fixed-LST membership, exact original 29 frozen B features plus two operator inputs, full source lineage, original feature-builder source bytes, all receipt paths/byte lengths/SHA-256 and receipt/issue timestamps, and exact `hrrr_minus_operator_base_f` forecast `source_id`. A model field may cite `$event` only as defined in the native envelope. The actual native accepted-event ledger chain is not replayed or authenticated by the adapter; responsibility remains with #21's owner and replay verifier.
+Use only a real owner-handover verified **accepted** #21 event and immutable reference files within the specified producer root; never use a dirty/unreviewed producer worktree. The adapter checks the accepted manifest status, original event path and SHA, canonical `event_id`, station/date/decision UTC and fixed-LST membership, exact original 29 frozen B features plus two operator inputs, full source lineage, original feature-builder source bytes, all receipt paths/byte lengths/SHA-256 and receipt/issue timestamps, and exact `hrrr_minus_operator_base_f` forecast `source_id`. A model field may cite `$event` only as defined in the native envelope. The native accepted-event and frozen-model ledger chains are replayed and authenticated before A validation. External source authenticity, receipt-clock authority and raw-to-feature correctness remain upstream/independent responsibilities.
 
 The version-one separate A path record is an object with *exact* keys:
 
@@ -55,8 +64,8 @@ All four A features are numeric together or `null` together. The same native B H
 
 The bridge loads the **already-frozen** all-history B and #51 last-development-fold head transfer at their original attestations. It computes the same physical A gate and ±1°F bounded center head, untouched B scale/floor, and 40–110°F integer survival distributions, and returns a paired result with explicit flags:
 
-`DECLARED_NATIVE_ACCEPTED_SOURCE_CONSISTENT_RESEARCH_ONLY_NO_CONFIRMATION`, `eligible_as_fresh_independent_model_confirmation=false`, `accepted_event_ledger_independently_replayed=false`, `raw_to_29_or_A_feature_values_independently_certified=false`, `source_receipt_timestamps_authenticated=false`, `native_21_parser_or_feature_ready_times_invented=false`, `fits_model=false`, and `original_51_OOF_test_model_identical_to_this_transfer=false`.
+`LEDGER_ATTESTED_NATIVE_ACCEPTED_SOURCE_CONSISTENT_RESEARCH_ONLY_NO_CONFIRMATION`, `eligible_as_fresh_independent_model_confirmation=false`, `accepted_event_ledger_independently_replayed=true`, `raw_to_29_or_A_feature_values_independently_certified=false`, `source_receipt_timestamps_authenticated=false`, `native_21_parser_or_feature_ready_times_invented=false`, `fits_model=false`, and `original_51_OOF_test_model_identical_to_this_transfer=false`.
 
 The transfer uses frozen final all-history B coefficients, which differ from the 28 historical fold-specific B coefficients; therefore it **cannot inherit #51's −0.015949°F retrospective CRPS**. It also cannot declare that an event, source receipt or raw-to-feature computation was independently authentic just because internally consistent hashes were provided. For actual prospective confirmation, upstream owner must verify native producer ledger/replay + source record authenticity and a real hash-bound A extractor ready time. Separately #11 must provide authoritative exact operator weather outcome and contract-market evidence. No real accepted B+A event or source-bound label has yet been supplied; **zero** valid future confirmation dates.
 
-`tests/test_researcher5_native_hrrr_shadow_v1.py` uses a wholly synthetic local fixture and tests B/A paired scoring, historical input schema, event/manifests SHA tampering, unknown A source ID, wrong A cycle/raw bytes, partial A, early/late A readiness and exact B fallback for documented missing A. These are **interface tests, not independent weather evaluation**. The original #51 development score and its status, and rejected #64 development score, remain unchanged; the operational baseline is still frozen C1+B and the only first-cohort candidate wired into #47 remains B+#45.
+`tests/test_researcher5_native_hrrr_shadow_v1.py` materializes exact #21 commit `23c35d5` into disposable Git worktrees and creates a synthetic accepted event through #21's actual `process_event()` path. It verifies the valid ledger-bound path and fail-closed behavior for a declared-only manifest copy, event-ledger rollback, broken fork/hash chain, rehashed event acceptance identity tamper, altered frozen-model run identity and prediction-byte tamper. These are **synthetic interface/cryptographic tests, not independent weather evaluation**. The original #51 development score and its status, and rejected #64 development score, remain unchanged; the operational baseline is still frozen C1+B and the only first-cohort candidate wired into #47 remains B+#45.

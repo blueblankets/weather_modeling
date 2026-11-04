@@ -33,6 +33,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `researcher6_physical_max_censor_v1/` | Training-free raw running-maximum censor of #55 distribution on 42,657 decisions | Rejected: 15.51% ACIS label/source conflicts and CRPS worsened +0.04833°F; exact operator remains unresolved | branch `codex/researcher6-physical-max-censor-v1` at `d6c48d9`, task #70 |
 | `researcher5_hrrr_thermal_curvature_v1/` | Predeclared same-cycle HRRR heating-rate curvature on 42,657 existing decisions | Active preregistered candidate; no result yet; historical receipt and settlement timing uncertified | branch `codex/researcher5-hrrr-thermal-curvature-v1` at `3f29489`, task #71 |
 | `r1_r7_composite_market_rps_v1/` | Conditional RPS screen of frozen task #59 on 31,412 existing market decisions | NO_SCORE because #59 failed its original weather gate; task #69 did not load market rows or produce an RPS result | branch `codex/r1-r7-composite-market-rps-v1` at `f8410aa`, task #69 |
+| `r1_online_width_market_rps_v1/` | Key-only coverage preflight for frozen #45 online-width output against the 31,412-row market panel | NO_SCORE: only 29,979 market keys covered; 1,433 KLAX keys missing. No market outcomes or RPS values used | branch `codex/r1-r7-composite-market-rps-v1`, task #77 |
 
 ## Index update rule
 

@@ -63,6 +63,13 @@ was **NO ADVANCE** on 42,657 exposed family-B test decisions: CRPS changed by
 stations improved, and the `0.010°F` effect gate failed. Do not retune these
 dates or run a downstream market screen for this candidate. See the #73 report.
 
+R1 task #77 also stopped before market scoring: #45's saved forecast keys match
+family B, but cover only 29,979 of the authoritative 31,412 market rows. Its
+frozen protocol prohibited fallback and panel shrinkage; 1,433 KLAX keys over
+34 station-dates are uncovered. No market prices, winner indices, or RPS
+outcomes were used. Do not repeat this strict screen or silently alter its
+coverage rule; see `reports/research/r1_online_width_market_rps_v1/REPORT.md`.
+
 ## Dependency-ordered queue
 
 1. **Deferred under the current no-collection direction: recover the 32 missing Innovation V2 source records.**

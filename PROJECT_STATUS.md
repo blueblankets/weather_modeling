@@ -152,6 +152,14 @@ not merged into `main` as of this status date.
   availability remains uncertified; see
   `reports/research/r1_hrrr_cycle_revision_center_v1/REPORT.md`.
 
+- R1 task #77, `r1_online_width_market_rps_v1`: **NO_SCORE** at key-only
+  preflight. Frozen #45 and family-B forecasts have the same 42,657 keys, but
+  cover only 29,979/31,412 (95.44%) authoritative market rows; 1,433 KLAX keys
+  across 34 station-dates are missing. The locked protocol allowed no fallback
+  or panel shrinkage, so no market outcome values or RPS scores were used.
+  This does not change #45's weather result and says nothing about its market
+  value. See `reports/research/r1_online_width_market_rps_v1/REPORT.md`.
+
 ## Active work
 
 | Work | Branch/worktree state | Status |

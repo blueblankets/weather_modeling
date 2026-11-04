@@ -1,0 +1,3291 @@
+{
+  "C_source_provenance": {
+    "c_manifest_sha256": "c421532f56db927d08456cb896de4c0bfc1a8e328dbbb47a6050a58b77bab669",
+    "c_sidecar_sha256": "7138c4b11814aa8908b76efa1c1123a5b9deece45297faa49c91af32f965f485",
+    "eligible_rows": 97876,
+    "first_target_date": "2025-09-30",
+    "ineligible_rows": 26612,
+    "last_test_date": "2026-06-29",
+    "rows": 124488
+  },
+  "C_test_B_fallback_decisions": 1003,
+  "C_test_eligibility_by_station": {
+    "KATL": {
+      "complete_C_decisions": 4953,
+      "complete_C_fraction": 0.9973821989528796,
+      "decisions": 4966
+    },
+    "KAUS": {
+      "complete_C_decisions": 2999,
+      "complete_C_fraction": 0.9778284969025106,
+      "decisions": 3067
+    },
+    "KBOS": {
+      "complete_C_decisions": 6012,
+      "complete_C_fraction": 0.9893039328616093,
+      "decisions": 6077
+    },
+    "KDEN": {
+      "complete_C_decisions": 6469,
+      "complete_C_fraction": 0.997532767925983,
+      "decisions": 6485
+    },
+    "KLAX": {
+      "complete_C_decisions": 6122,
+      "complete_C_fraction": 0.8956839795171909,
+      "decisions": 6835
+    },
+    "KMSY": {
+      "complete_C_decisions": 4537,
+      "complete_C_fraction": 0.9912606510814944,
+      "decisions": 4577
+    },
+    "KPHX": {
+      "complete_C_decisions": 4286,
+      "complete_C_fraction": 0.9909826589595375,
+      "decisions": 4325
+    },
+    "KSEA": {
+      "complete_C_decisions": 6276,
+      "complete_C_fraction": 0.9922529644268775,
+      "decisions": 6325
+    }
+  },
+  "C_test_valid_decisions": 41654,
+  "baseline_parent_parity": {
+    "decision_keys": 42657,
+    "experiment_registry_sha256": "e1205b3946867ad38ee4a12d59d51b0730edce149dc86398408f19ca8436e683",
+    "fold_count": 28,
+    "frozen_b_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "max_absolute_difference": {
+      "crps_f": 0.0,
+      "location_f": 0.0,
+      "scale_f": 0.0
+    },
+    "verdict": "PASS"
+  },
+  "blend_by_fold": [
+    {
+      "C_calibration_eligible_rows": 1679,
+      "C_test_eligible_rows": 1592,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 0.9436471471387923,
+        "0.25": 0.9177580290920164,
+        "0.5": 0.893326312200639
+      },
+      "calibration_rows": 1685,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-05",
+            "latest_allowed_ridge_train_date": "2025-10-05",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1167,
+            "target_C_missing_rows": 6,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-02",
+            "target_first_date": "2025-10-12",
+            "target_rows": 1173,
+            "training_dates": 2358,
+            "training_rows": 132814
+          },
+          {
+            "actual_last_ridge_train_date": "2025-10-26",
+            "latest_allowed_ridge_train_date": "2025-10-26",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1176,
+            "target_C_missing_rows": 5,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-23",
+            "target_first_date": "2025-11-02",
+            "target_rows": 1181,
+            "training_dates": 2379,
+            "training_rows": 133987
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-16",
+            "latest_allowed_ridge_train_date": "2025-11-16",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 1000,
+            "target_C_missing_rows": 4,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-14",
+            "target_first_date": "2025-11-23",
+            "target_rows": 1004,
+            "training_dates": 2400,
+            "training_rows": 135164
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-04",
+            "latest_allowed_ridge_train_date": "2025-12-07",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1181,
+            "target_C_missing_rows": 6,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-04",
+            "target_first_date": "2025-12-14",
+            "target_rows": 1187,
+            "training_dates": 2418,
+            "training_rows": 136166
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4524
+      },
+      "station": "KATL",
+      "test_rows": 1600,
+      "train_rows_original_B": 138090
+    },
+    {
+      "C_calibration_eligible_rows": 1586,
+      "C_test_eligible_rows": 1667,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.083632383472234,
+        "0.25": 1.0531273791164095,
+        "0.5": 1.0245941358650152
+      },
+      "calibration_rows": 1596,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-04",
+            "latest_allowed_ridge_train_date": "2025-11-04",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1178,
+            "target_C_missing_rows": 3,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-12-02",
+            "target_first_date": "2025-11-11",
+            "target_rows": 1181,
+            "training_dates": 2388,
+            "training_rows": 134490
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-25",
+            "latest_allowed_ridge_train_date": "2025-11-25",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 998,
+            "target_C_missing_rows": 6,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-23",
+            "target_first_date": "2025-12-02",
+            "target_rows": 1004,
+            "training_dates": 2409,
+            "training_rows": 135671
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-16",
+            "latest_allowed_ridge_train_date": "2025-12-16",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1189,
+            "target_C_missing_rows": 3,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-13",
+            "target_first_date": "2025-12-23",
+            "target_rows": 1192,
+            "training_dates": 2427,
+            "training_rows": 136675
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-06",
+            "latest_allowed_ridge_train_date": "2026-01-06",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1173,
+            "target_C_missing_rows": 5,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-03",
+            "target_first_date": "2026-01-13",
+            "target_rows": 1178,
+            "training_dates": 2448,
+            "training_rows": 137862
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4538
+      },
+      "station": "KATL",
+      "test_rows": 1670,
+      "train_rows_original_B": 139775
+    },
+    {
+      "C_calibration_eligible_rows": 1667,
+      "C_test_eligible_rows": 1694,
+      "baseline_ridge_alpha": 10.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 1.001773596340609,
+        "0.25": 0.9883132130059663,
+        "0.5": 0.9788913532827761
+      },
+      "calibration_rows": 1670,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 3,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-12-04",
+            "latest_allowed_ridge_train_date": "2025-12-06",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1181,
+            "target_C_missing_rows": 6,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-03",
+            "target_first_date": "2025-12-13",
+            "target_rows": 1187,
+            "training_dates": 2418,
+            "training_rows": 136166
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-27",
+            "latest_allowed_ridge_train_date": "2025-12-27",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1184,
+            "target_C_missing_rows": 2,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-24",
+            "target_first_date": "2026-01-03",
+            "target_rows": 1186,
+            "training_dates": 2438,
+            "training_rows": 137294
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-17",
+            "latest_allowed_ridge_train_date": "2026-01-17",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1173,
+            "target_C_missing_rows": 6,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-14",
+            "target_first_date": "2026-01-24",
+            "target_rows": 1179,
+            "training_dates": 2459,
+            "training_rows": 138483
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-07",
+            "latest_allowed_ridge_train_date": "2026-02-07",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 978,
+            "target_C_missing_rows": 4,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-03-07",
+            "target_first_date": "2026-02-14",
+            "target_rows": 982,
+            "training_dates": 2480,
+            "training_rows": 139667
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 82,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 82,
+        "oof_target_rows": 4516
+      },
+      "station": "KATL",
+      "test_rows": 1696,
+      "train_rows_original_B": 141371
+    },
+    {
+      "C_calibration_eligible_rows": 1582,
+      "C_test_eligible_rows": 1463,
+      "baseline_ridge_alpha": 1000.0,
+      "baseline_scale_f": 1.25,
+      "calibration_crps_by_blend": {
+        "0.0": 1.1912958590174763,
+        "0.25": 1.2255048920480105,
+        "0.5": 1.2626841105229871
+      },
+      "calibration_rows": 1597,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-20",
+            "latest_allowed_ridge_train_date": "2025-10-20",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 580,
+            "target_C_missing_rows": 23,
+            "target_dates": 17,
+            "target_end_exclusive": "2025-11-17",
+            "target_first_date": "2025-10-27",
+            "target_rows": 603,
+            "training_dates": 2403,
+            "training_rows": 133830
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-08",
+            "latest_allowed_ridge_train_date": "2025-11-10",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 701,
+            "target_C_missing_rows": 24,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-08",
+            "target_first_date": "2025-11-17",
+            "target_rows": 725,
+            "training_dates": 2418,
+            "training_rows": 134365
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-30",
+            "latest_allowed_ridge_train_date": "2025-12-01",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 700,
+            "target_C_missing_rows": 21,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-29",
+            "target_first_date": "2025-12-08",
+            "target_rows": 721,
+            "training_dates": 2436,
+            "training_rows": 135049
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-22",
+            "latest_allowed_ridge_train_date": "2025-12-22",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 679,
+            "target_C_missing_rows": 22,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-01-19",
+            "target_first_date": "2025-12-29",
+            "target_rows": 701,
+            "training_dates": 2454,
+            "training_rows": 135748
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 72,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 72,
+        "oof_target_rows": 2660
+      },
+      "station": "KAUS",
+      "test_rows": 1505,
+      "train_rows_original_B": 137109
+    },
+    {
+      "C_calibration_eligible_rows": 1491,
+      "C_test_eligible_rows": 1536,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 0.9151013387561063,
+        "0.25": 0.9223634993071361,
+        "0.5": 0.9315239950415416
+      },
+      "calibration_rows": 1534,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-28",
+            "latest_allowed_ridge_train_date": "2025-11-28",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 709,
+            "target_C_missing_rows": 25,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-26",
+            "target_first_date": "2025-12-05",
+            "target_rows": 734,
+            "training_dates": 2434,
+            "training_rows": 134959
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-19",
+            "latest_allowed_ridge_train_date": "2025-12-19",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 739,
+            "target_C_missing_rows": 21,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-01-16",
+            "target_first_date": "2025-12-26",
+            "target_rows": 760,
+            "training_dates": 2451,
+            "training_rows": 135682
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-07",
+            "latest_allowed_ridge_train_date": "2026-01-09",
+            "target_C_eligible_dates": 12,
+            "target_C_eligible_rows": 497,
+            "target_C_missing_rows": 9,
+            "target_dates": 12,
+            "target_end_exclusive": "2026-02-06",
+            "target_first_date": "2026-01-16",
+            "target_rows": 506,
+            "training_dates": 2470,
+            "training_rows": 136475
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-27",
+            "latest_allowed_ridge_train_date": "2026-01-30",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1141,
+            "target_C_missing_rows": 12,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-27",
+            "target_first_date": "2026-02-06",
+            "target_rows": 1153,
+            "training_dates": 2488,
+            "training_rows": 137185
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 70,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 70,
+        "oof_target_rows": 3086
+      },
+      "station": "KAUS",
+      "test_rows": 1562,
+      "train_rows_original_B": 138706
+    },
+    {
+      "C_calibration_eligible_rows": 1412,
+      "C_test_eligible_rows": 1334,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 1.5,
+      "calibration_crps_by_blend": {
+        "0.0": 0.13404491318032888,
+        "0.25": 0.13371126295282573,
+        "0.5": 0.1333934869916978
+      },
+      "calibration_rows": 1431,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-10",
+            "latest_allowed_ridge_train_date": "2025-10-10",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 923,
+            "target_C_missing_rows": 14,
+            "target_dates": 20,
+            "target_end_exclusive": "2025-11-07",
+            "target_first_date": "2025-10-17",
+            "target_rows": 937,
+            "training_dates": 2454,
+            "training_rows": 138596
+          },
+          {
+            "actual_last_ridge_train_date": "2025-10-31",
+            "latest_allowed_ridge_train_date": "2025-10-31",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 780,
+            "target_C_missing_rows": 17,
+            "target_dates": 20,
+            "target_end_exclusive": "2025-11-28",
+            "target_first_date": "2025-11-07",
+            "target_rows": 797,
+            "training_dates": 2474,
+            "training_rows": 139537
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-21",
+            "latest_allowed_ridge_train_date": "2025-11-21",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 676,
+            "target_C_missing_rows": 14,
+            "target_dates": 17,
+            "target_end_exclusive": "2025-12-19",
+            "target_first_date": "2025-11-28",
+            "target_rows": 690,
+            "training_dates": 2494,
+            "training_rows": 140350
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-12",
+            "latest_allowed_ridge_train_date": "2025-12-12",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 959,
+            "target_C_missing_rows": 14,
+            "target_dates": 20,
+            "target_end_exclusive": "2026-01-09",
+            "target_first_date": "2025-12-19",
+            "target_rows": 973,
+            "training_dates": 2511,
+            "training_rows": 141001
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 77,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 77,
+        "oof_target_rows": 3338
+      },
+      "station": "KBOS",
+      "test_rows": 1352,
+      "train_rows_original_B": 142483
+    },
+    {
+      "C_calibration_eligible_rows": 1371,
+      "C_test_eligible_rows": 1500,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 1.25,
+      "calibration_crps_by_blend": {
+        "0.0": 0.8982953532064495,
+        "0.25": 0.9000029471047342,
+        "0.5": 0.9018434988053863
+      },
+      "calibration_rows": 1388,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-10",
+            "latest_allowed_ridge_train_date": "2025-11-10",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 731,
+            "target_C_missing_rows": 14,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-08",
+            "target_first_date": "2025-11-17",
+            "target_rows": 745,
+            "training_dates": 2483,
+            "training_rows": 139891
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-01",
+            "latest_allowed_ridge_train_date": "2025-12-01",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 908,
+            "target_C_missing_rows": 16,
+            "target_dates": 20,
+            "target_end_exclusive": "2025-12-29",
+            "target_first_date": "2025-12-08",
+            "target_rows": 924,
+            "training_dates": 2504,
+            "training_rows": 140765
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-22",
+            "latest_allowed_ridge_train_date": "2025-12-22",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 786,
+            "target_C_missing_rows": 16,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-01-19",
+            "target_first_date": "2025-12-29",
+            "target_rows": 802,
+            "training_dates": 2521,
+            "training_rows": 141489
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-12",
+            "latest_allowed_ridge_train_date": "2026-01-12",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1036,
+            "target_C_missing_rows": 15,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-09",
+            "target_first_date": "2026-01-19",
+            "target_rows": 1051,
+            "training_dates": 2540,
+            "training_rows": 142355
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 78,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 78,
+        "oof_target_rows": 3461
+      },
+      "station": "KBOS",
+      "test_rows": 1521,
+      "train_rows_original_B": 143914
+    },
+    {
+      "C_calibration_eligible_rows": 1463,
+      "C_test_eligible_rows": 1577,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.2609824344693168,
+        "0.25": 1.2549716346139541,
+        "0.5": 1.2502273808850934
+      },
+      "calibration_rows": 1485,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 3,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-12-15",
+            "latest_allowed_ridge_train_date": "2025-12-15",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 874,
+            "target_C_missing_rows": 15,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-01-12",
+            "target_first_date": "2025-12-22",
+            "target_rows": 889,
+            "training_dates": 2514,
+            "training_rows": 141140
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-05",
+            "latest_allowed_ridge_train_date": "2026-01-05",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 983,
+            "target_C_missing_rows": 17,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-02",
+            "target_first_date": "2026-01-12",
+            "target_rows": 1000,
+            "training_dates": 2534,
+            "training_rows": 142106
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-26",
+            "latest_allowed_ridge_train_date": "2026-01-26",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 785,
+            "target_C_missing_rows": 7,
+            "target_dates": 17,
+            "target_end_exclusive": "2026-02-23",
+            "target_first_date": "2026-02-02",
+            "target_rows": 792,
+            "training_dates": 2554,
+            "training_rows": 143030
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-16",
+            "latest_allowed_ridge_train_date": "2026-02-16",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 866,
+            "target_C_missing_rows": 12,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-03-16",
+            "target_first_date": "2026-02-23",
+            "target_rows": 878,
+            "training_dates": 2574,
+            "training_rows": 143971
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 76,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 76,
+        "oof_target_rows": 3508
+      },
+      "station": "KBOS",
+      "test_rows": 1594,
+      "train_rows_original_B": 145302
+    },
+    {
+      "C_calibration_eligible_rows": 1577,
+      "C_test_eligible_rows": 1601,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.3123633069815854,
+        "0.25": 1.3006032581909557,
+        "0.5": 1.2905951834901441
+      },
+      "calibration_rows": 1594,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 4,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2026-01-14",
+            "latest_allowed_ridge_train_date": "2026-01-14",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1017,
+            "target_C_missing_rows": 13,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-11",
+            "target_first_date": "2026-01-21",
+            "target_rows": 1030,
+            "training_dates": 2542,
+            "training_rows": 142431
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-04",
+            "latest_allowed_ridge_train_date": "2026-02-04",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 755,
+            "target_C_missing_rows": 9,
+            "target_dates": 17,
+            "target_end_exclusive": "2026-03-04",
+            "target_first_date": "2026-02-11",
+            "target_rows": 764,
+            "training_dates": 2563,
+            "training_rows": 143459
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-25",
+            "latest_allowed_ridge_train_date": "2026-02-25",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 879,
+            "target_C_missing_rows": 11,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-03-25",
+            "target_first_date": "2026-03-04",
+            "target_rows": 890,
+            "training_dates": 2580,
+            "training_rows": 144269
+          },
+          {
+            "actual_last_ridge_train_date": "2026-03-18",
+            "latest_allowed_ridge_train_date": "2026-03-18",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1013,
+            "target_C_missing_rows": 17,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-04-15",
+            "target_first_date": "2026-03-25",
+            "target_rows": 1030,
+            "training_dates": 2599,
+            "training_rows": 145085
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 78,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 78,
+        "oof_target_rows": 3664
+      },
+      "station": "KBOS",
+      "test_rows": 1610,
+      "train_rows_original_B": 146787
+    },
+    {
+      "C_calibration_eligible_rows": 1663,
+      "C_test_eligible_rows": 1684,
+      "baseline_ridge_alpha": 10.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.558940049274359,
+        "0.25": 0.5504815576699477,
+        "0.5": 0.5443790830580661
+      },
+      "calibration_rows": 1667,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-06",
+            "latest_allowed_ridge_train_date": "2025-10-06",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1119,
+            "target_C_missing_rows": 7,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-03",
+            "target_first_date": "2025-10-13",
+            "target_rows": 1126,
+            "training_dates": 2302,
+            "training_rows": 129728
+          },
+          {
+            "actual_last_ridge_train_date": "2025-10-27",
+            "latest_allowed_ridge_train_date": "2025-10-27",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1172,
+            "target_C_missing_rows": 5,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-24",
+            "target_first_date": "2025-11-03",
+            "target_rows": 1177,
+            "training_dates": 2323,
+            "training_rows": 130862
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-17",
+            "latest_allowed_ridge_train_date": "2025-11-17",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 966,
+            "target_C_missing_rows": 6,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-15",
+            "target_first_date": "2025-11-24",
+            "target_rows": 972,
+            "training_dates": 2344,
+            "training_rows": 132031
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-08",
+            "latest_allowed_ridge_train_date": "2025-12-08",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1189,
+            "target_C_missing_rows": 1,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-05",
+            "target_first_date": "2025-12-15",
+            "target_rows": 1190,
+            "training_dates": 2362,
+            "training_rows": 133018
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4446
+      },
+      "station": "KDEN",
+      "test_rows": 1690,
+      "train_rows_original_B": 134929
+    },
+    {
+      "C_calibration_eligible_rows": 1686,
+      "C_test_eligible_rows": 1688,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.0182357707199035,
+        "0.25": 1.0226018047979757,
+        "0.5": 1.0293933205014083
+      },
+      "calibration_rows": 1690,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-05",
+            "latest_allowed_ridge_train_date": "2025-11-05",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1155,
+            "target_C_missing_rows": 7,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-12-03",
+            "target_first_date": "2025-11-12",
+            "target_rows": 1162,
+            "training_dates": 2332,
+            "training_rows": 131362
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-26",
+            "latest_allowed_ridge_train_date": "2025-11-26",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 988,
+            "target_C_missing_rows": 3,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-24",
+            "target_first_date": "2025-12-03",
+            "target_rows": 991,
+            "training_dates": 2353,
+            "training_rows": 132525
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-17",
+            "latest_allowed_ridge_train_date": "2025-12-17",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1190,
+            "target_C_missing_rows": 1,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-14",
+            "target_first_date": "2025-12-24",
+            "target_rows": 1191,
+            "training_dates": 2371,
+            "training_rows": 133511
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-07",
+            "latest_allowed_ridge_train_date": "2026-01-07",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1157,
+            "target_C_missing_rows": 2,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-04",
+            "target_first_date": "2026-01-14",
+            "target_rows": 1159,
+            "training_dates": 2392,
+            "training_rows": 134701
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4490
+      },
+      "station": "KDEN",
+      "test_rows": 1691,
+      "train_rows_original_B": 136596
+    },
+    {
+      "C_calibration_eligible_rows": 1686,
+      "C_test_eligible_rows": 1514,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.1895592877766228,
+        "0.25": 1.189027520171824,
+        "0.5": 1.1895785719625969
+      },
+      "calibration_rows": 1691,
+      "chosen_calibration_blend": 0.25,
+      "fold_id": 3,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-12-09",
+            "latest_allowed_ridge_train_date": "2025-12-09",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1189,
+            "target_C_missing_rows": 1,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-06",
+            "target_first_date": "2025-12-16",
+            "target_rows": 1190,
+            "training_dates": 2363,
+            "training_rows": 133060
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-30",
+            "latest_allowed_ridge_train_date": "2025-12-30",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1157,
+            "target_C_missing_rows": 2,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-27",
+            "target_first_date": "2026-01-06",
+            "target_rows": 1159,
+            "training_dates": 2384,
+            "training_rows": 134246
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-20",
+            "latest_allowed_ridge_train_date": "2026-01-20",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1190,
+            "target_C_missing_rows": 2,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-17",
+            "target_first_date": "2026-01-27",
+            "target_rows": 1192,
+            "training_dates": 2405,
+            "training_rows": 135435
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-10",
+            "latest_allowed_ridge_train_date": "2026-02-10",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 951,
+            "target_C_missing_rows": 3,
+            "target_dates": 17,
+            "target_end_exclusive": "2026-03-10",
+            "target_first_date": "2026-02-17",
+            "target_rows": 954,
+            "training_dates": 2426,
+            "training_rows": 136596
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 80,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 80,
+        "oof_target_rows": 4487
+      },
+      "station": "KDEN",
+      "test_rows": 1518,
+      "train_rows_original_B": 138286
+    },
+    {
+      "C_calibration_eligible_rows": 1514,
+      "C_test_eligible_rows": 1583,
+      "baseline_ridge_alpha": 1000.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.6369613085689135,
+        "0.25": 0.624663067964097,
+        "0.5": 0.619502585516395
+      },
+      "calibration_rows": 1518,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 4,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2026-01-09",
+            "latest_allowed_ridge_train_date": "2026-01-09",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1158,
+            "target_C_missing_rows": 3,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-06",
+            "target_first_date": "2026-01-16",
+            "target_rows": 1161,
+            "training_dates": 2394,
+            "training_rows": 134815
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-30",
+            "latest_allowed_ridge_train_date": "2026-01-30",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 1020,
+            "target_C_missing_rows": 1,
+            "target_dates": 18,
+            "target_end_exclusive": "2026-02-27",
+            "target_first_date": "2026-02-06",
+            "target_rows": 1021,
+            "training_dates": 2415,
+            "training_rows": 135974
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-19",
+            "latest_allowed_ridge_train_date": "2026-02-20",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 1120,
+            "target_C_missing_rows": 5,
+            "target_dates": 20,
+            "target_end_exclusive": "2026-03-20",
+            "target_first_date": "2026-02-27",
+            "target_rows": 1125,
+            "training_dates": 2435,
+            "training_rows": 137104
+          },
+          {
+            "actual_last_ridge_train_date": "2026-03-13",
+            "latest_allowed_ridge_train_date": "2026-03-13",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 1124,
+            "target_C_missing_rows": 2,
+            "target_dates": 20,
+            "target_end_exclusive": "2026-04-10",
+            "target_first_date": "2026-03-20",
+            "target_rows": 1126,
+            "training_dates": 2453,
+            "training_rows": 138115
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 79,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 79,
+        "oof_target_rows": 4422
+      },
+      "station": "KDEN",
+      "test_rows": 1586,
+      "train_rows_original_B": 139977
+    },
+    {
+      "C_calibration_eligible_rows": 833,
+      "C_test_eligible_rows": 708,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.1194595716118585,
+        "0.25": 1.1143205906056268,
+        "0.5": 1.1098626290083928
+      },
+      "calibration_rows": 1052,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-09-21",
+            "latest_allowed_ridge_train_date": "2025-09-23",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 972,
+            "target_C_missing_rows": 142,
+            "target_dates": 20,
+            "target_end_exclusive": "2025-10-21",
+            "target_first_date": "2025-09-30",
+            "target_rows": 1114,
+            "training_dates": 2381,
+            "training_rows": 134291
+          },
+          {
+            "actual_last_ridge_train_date": "2025-10-14",
+            "latest_allowed_ridge_train_date": "2025-10-14",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 918,
+            "target_C_missing_rows": 172,
+            "target_dates": 20,
+            "target_end_exclusive": "2025-11-11",
+            "target_first_date": "2025-10-21",
+            "target_rows": 1090,
+            "training_dates": 2395,
+            "training_rows": 135063
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-04",
+            "latest_allowed_ridge_train_date": "2025-11-04",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1038,
+            "target_C_missing_rows": 88,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-12-02",
+            "target_first_date": "2025-11-11",
+            "target_rows": 1126,
+            "training_dates": 2415,
+            "training_rows": 136165
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-25",
+            "latest_allowed_ridge_train_date": "2025-11-25",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 811,
+            "target_C_missing_rows": 68,
+            "target_dates": 17,
+            "target_end_exclusive": "2025-12-23",
+            "target_first_date": "2025-12-02",
+            "target_rows": 879,
+            "training_dates": 2436,
+            "training_rows": 137279
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 78,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 78,
+        "oof_target_rows": 3739
+      },
+      "station": "KLAX",
+      "test_rows": 881,
+      "train_rows_original_B": 138813
+    },
+    {
+      "C_calibration_eligible_rows": 715,
+      "C_test_eligible_rows": 1360,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 1.0172433254966515,
+        "0.25": 1.0201649994319242,
+        "0.5": 1.0246831935979122
+      },
+      "calibration_rows": 881,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-23",
+            "latest_allowed_ridge_train_date": "2025-10-23",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 936,
+            "target_C_missing_rows": 192,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-20",
+            "target_first_date": "2025-10-30",
+            "target_rows": 1128,
+            "training_dates": 2404,
+            "training_rows": 135562
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-13",
+            "latest_allowed_ridge_train_date": "2025-11-13",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 883,
+            "target_C_missing_rows": 27,
+            "target_dates": 17,
+            "target_end_exclusive": "2025-12-11",
+            "target_first_date": "2025-11-20",
+            "target_rows": 910,
+            "training_dates": 2424,
+            "training_rows": 136666
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-03",
+            "latest_allowed_ridge_train_date": "2025-12-04",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 860,
+            "target_C_missing_rows": 137,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-01-01",
+            "target_first_date": "2025-12-11",
+            "target_rows": 997,
+            "training_dates": 2444,
+            "training_rows": 137735
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-25",
+            "latest_allowed_ridge_train_date": "2025-12-25",
+            "target_C_eligible_dates": 14,
+            "target_C_eligible_rows": 612,
+            "target_C_missing_rows": 186,
+            "target_dates": 14,
+            "target_end_exclusive": "2026-01-22",
+            "target_first_date": "2026-01-01",
+            "target_rows": 798,
+            "training_dates": 2461,
+            "training_rows": 138614
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 71,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 71,
+        "oof_target_rows": 3291
+      },
+      "station": "KLAX",
+      "test_rows": 1539,
+      "train_rows_original_B": 139865
+    },
+    {
+      "C_calibration_eligible_rows": 1352,
+      "C_test_eligible_rows": 1304,
+      "baseline_ridge_alpha": 1.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.000935357337238,
+        "0.25": 1.0058557148253404,
+        "0.5": 1.0115754893475006
+      },
+      "calibration_rows": 1596,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 3,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-22",
+            "latest_allowed_ridge_train_date": "2025-11-22",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 818,
+            "target_C_missing_rows": 61,
+            "target_dates": 17,
+            "target_end_exclusive": "2025-12-20",
+            "target_first_date": "2025-11-29",
+            "target_rows": 879,
+            "training_dates": 2433,
+            "training_rows": 137108
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-13",
+            "latest_allowed_ridge_train_date": "2025-12-13",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 853,
+            "target_C_missing_rows": 144,
+            "target_dates": 18,
+            "target_end_exclusive": "2026-01-10",
+            "target_first_date": "2025-12-20",
+            "target_rows": 997,
+            "training_dates": 2450,
+            "training_rows": 138044
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-03",
+            "latest_allowed_ridge_train_date": "2026-01-03",
+            "target_C_eligible_dates": 11,
+            "target_C_eligible_rows": 426,
+            "target_C_missing_rows": 227,
+            "target_dates": 12,
+            "target_end_exclusive": "2026-01-31",
+            "target_first_date": "2026-01-10",
+            "target_rows": 653,
+            "training_dates": 2469,
+            "training_rows": 139041
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-22",
+            "latest_allowed_ridge_train_date": "2026-01-24",
+            "target_C_eligible_dates": 12,
+            "target_C_eligible_rows": 491,
+            "target_C_missing_rows": 105,
+            "target_dates": 12,
+            "target_end_exclusive": "2026-02-21",
+            "target_first_date": "2026-01-31",
+            "target_rows": 596,
+            "training_dates": 2481,
+            "training_rows": 139725
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 58,
+        "oof_C_eligible_fraction": 0.9830508474576272,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 59,
+        "oof_target_rows": 2588
+      },
+      "station": "KLAX",
+      "test_rows": 1396,
+      "train_rows_original_B": 140746
+    },
+    {
+      "C_calibration_eligible_rows": 1310,
+      "C_test_eligible_rows": 1393,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.0331651457557658,
+        "0.25": 1.0378001024651906,
+        "0.5": 1.0434661458609527
+      },
+      "calibration_rows": 1396,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 4,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-12-22",
+            "latest_allowed_ridge_train_date": "2025-12-22",
+            "target_C_eligible_dates": 15,
+            "target_C_eligible_rows": 672,
+            "target_C_missing_rows": 183,
+            "target_dates": 15,
+            "target_end_exclusive": "2026-01-19",
+            "target_first_date": "2025-12-29",
+            "target_rows": 855,
+            "training_dates": 2459,
+            "training_rows": 138500
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-12",
+            "latest_allowed_ridge_train_date": "2026-01-12",
+            "target_C_eligible_dates": 10,
+            "target_C_eligible_rows": 373,
+            "target_C_missing_rows": 193,
+            "target_dates": 11,
+            "target_end_exclusive": "2026-02-09",
+            "target_first_date": "2026-01-19",
+            "target_rows": 566,
+            "training_dates": 2476,
+            "training_rows": 139440
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-30",
+            "latest_allowed_ridge_train_date": "2026-02-02",
+            "target_C_eligible_dates": 12,
+            "target_C_eligible_rows": 576,
+            "target_C_missing_rows": 107,
+            "target_dates": 13,
+            "target_end_exclusive": "2026-03-02",
+            "target_first_date": "2026-02-09",
+            "target_rows": 683,
+            "training_dates": 2486,
+            "training_rows": 139979
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-23",
+            "latest_allowed_ridge_train_date": "2026-02-23",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 1006,
+            "target_C_missing_rows": 134,
+            "target_dates": 20,
+            "target_end_exclusive": "2026-03-23",
+            "target_first_date": "2026-03-02",
+            "target_rows": 1140,
+            "training_dates": 2499,
+            "training_rows": 140632
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 56,
+        "oof_C_eligible_fraction": 0.9491525423728814,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 59,
+        "oof_target_rows": 2627
+      },
+      "station": "KLAX",
+      "test_rows": 1453,
+      "train_rows_original_B": 142342
+    },
+    {
+      "C_calibration_eligible_rows": 1338,
+      "C_test_eligible_rows": 1357,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.7997678847807053,
+        "0.25": 0.7792730533571336,
+        "0.5": 0.7597427633359698
+      },
+      "calibration_rows": 1396,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 5,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2026-01-21",
+            "latest_allowed_ridge_train_date": "2026-01-21",
+            "target_C_eligible_dates": 12,
+            "target_C_eligible_rows": 494,
+            "target_C_missing_rows": 159,
+            "target_dates": 13,
+            "target_end_exclusive": "2026-02-18",
+            "target_first_date": "2026-01-28",
+            "target_rows": 653,
+            "training_dates": 2480,
+            "training_rows": 139668
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-10",
+            "latest_allowed_ridge_train_date": "2026-02-11",
+            "target_C_eligible_dates": 13,
+            "target_C_eligible_rows": 712,
+            "target_C_missing_rows": 143,
+            "target_dates": 15,
+            "target_end_exclusive": "2026-03-11",
+            "target_first_date": "2026-02-18",
+            "target_rows": 855,
+            "training_dates": 2492,
+            "training_rows": 140261
+          },
+          {
+            "actual_last_ridge_train_date": "2026-03-04",
+            "latest_allowed_ridge_train_date": "2026-03-04",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 975,
+            "target_C_missing_rows": 108,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-04-01",
+            "target_first_date": "2026-03-11",
+            "target_rows": 1083,
+            "training_dates": 2506,
+            "training_rows": 141031
+          },
+          {
+            "actual_last_ridge_train_date": "2026-03-25",
+            "latest_allowed_ridge_train_date": "2026-03-25",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 1003,
+            "target_C_missing_rows": 24,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-04-22",
+            "target_first_date": "2026-04-01",
+            "target_rows": 1027,
+            "training_dates": 2525,
+            "training_rows": 142114
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 63,
+        "oof_C_eligible_fraction": 0.9545454545454546,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 66,
+        "oof_target_rows": 3184
+      },
+      "station": "KLAX",
+      "test_rows": 1566,
+      "train_rows_original_B": 143738
+    },
+    {
+      "C_calibration_eligible_rows": 1631,
+      "C_test_eligible_rows": 1508,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.7699029304872361,
+        "0.25": 0.7766702101547175,
+        "0.5": 0.7872083632670606
+      },
+      "calibration_rows": 1644,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-10",
+            "latest_allowed_ridge_train_date": "2025-10-10",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1112,
+            "target_C_missing_rows": 8,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-07",
+            "target_first_date": "2025-10-17",
+            "target_rows": 1120,
+            "training_dates": 2404,
+            "training_rows": 135557
+          },
+          {
+            "actual_last_ridge_train_date": "2025-10-31",
+            "latest_allowed_ridge_train_date": "2025-10-31",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1098,
+            "target_C_missing_rows": 12,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-28",
+            "target_first_date": "2025-11-07",
+            "target_rows": 1110,
+            "training_dates": 2425,
+            "training_rows": 136619
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-21",
+            "latest_allowed_ridge_train_date": "2025-11-21",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 884,
+            "target_C_missing_rows": 8,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-19",
+            "target_first_date": "2025-11-28",
+            "target_rows": 892,
+            "training_dates": 2446,
+            "training_rows": 137762
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-12",
+            "latest_allowed_ridge_train_date": "2025-12-12",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1036,
+            "target_C_missing_rows": 14,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-09",
+            "target_first_date": "2025-12-19",
+            "target_rows": 1050,
+            "training_dates": 2464,
+            "training_rows": 138646
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4130
+      },
+      "station": "KMSY",
+      "test_rows": 1522,
+      "train_rows_original_B": 140368
+    },
+    {
+      "C_calibration_eligible_rows": 1518,
+      "C_test_eligible_rows": 1455,
+      "baseline_ridge_alpha": 1000.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.7227321723843735,
+        "0.25": 0.7070980095453141,
+        "0.5": 0.6967983186112742
+      },
+      "calibration_rows": 1529,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-09",
+            "latest_allowed_ridge_train_date": "2025-11-09",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 1010,
+            "target_C_missing_rows": 8,
+            "target_dates": 19,
+            "target_end_exclusive": "2025-12-07",
+            "target_first_date": "2025-11-16",
+            "target_rows": 1018,
+            "training_dates": 2434,
+            "training_rows": 137121
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-30",
+            "latest_allowed_ridge_train_date": "2025-11-30",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 992,
+            "target_C_missing_rows": 10,
+            "target_dates": 20,
+            "target_end_exclusive": "2025-12-28",
+            "target_first_date": "2025-12-07",
+            "target_rows": 1002,
+            "training_dates": 2455,
+            "training_rows": 138219
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-21",
+            "latest_allowed_ridge_train_date": "2025-12-21",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1024,
+            "target_C_missing_rows": 15,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-18",
+            "target_first_date": "2025-12-28",
+            "target_rows": 1039,
+            "training_dates": 2473,
+            "training_rows": 139134
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-11",
+            "latest_allowed_ridge_train_date": "2026-01-11",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1136,
+            "target_C_missing_rows": 9,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-08",
+            "target_first_date": "2026-01-18",
+            "target_rows": 1145,
+            "training_dates": 2494,
+            "training_rows": 140143
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4162
+      },
+      "station": "KMSY",
+      "test_rows": 1470,
+      "train_rows_original_B": 142012
+    },
+    {
+      "C_calibration_eligible_rows": 1439,
+      "C_test_eligible_rows": 1574,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.8230260599213601,
+        "0.25": 0.7952541574776307,
+        "0.5": 0.7712044474855807
+      },
+      "calibration_rows": 1459,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 3,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-12-11",
+            "latest_allowed_ridge_train_date": "2025-12-11",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1031,
+            "target_C_missing_rows": 15,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-08",
+            "target_first_date": "2025-12-18",
+            "target_rows": 1046,
+            "training_dates": 2463,
+            "training_rows": 138640
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-01",
+            "latest_allowed_ridge_train_date": "2026-01-01",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1107,
+            "target_C_missing_rows": 9,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-29",
+            "target_first_date": "2026-01-08",
+            "target_rows": 1116,
+            "training_dates": 2484,
+            "training_rows": 139655
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-22",
+            "latest_allowed_ridge_train_date": "2026-01-22",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1145,
+            "target_C_missing_rows": 11,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-19",
+            "target_first_date": "2026-01-29",
+            "target_rows": 1156,
+            "training_dates": 2505,
+            "training_rows": 140759
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-12",
+            "latest_allowed_ridge_train_date": "2026-02-12",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 979,
+            "target_C_missing_rows": 6,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-03-12",
+            "target_first_date": "2026-02-19",
+            "target_rows": 985,
+            "training_dates": 2526,
+            "training_rows": 141904
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 82,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 82,
+        "oof_target_rows": 4262
+      },
+      "station": "KMSY",
+      "test_rows": 1585,
+      "train_rows_original_B": 143541
+    },
+    {
+      "C_calibration_eligible_rows": 1394,
+      "C_test_eligible_rows": 1466,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.8575741112188651,
+        "0.25": 0.8610241411218583,
+        "0.5": 0.8647538510519429
+      },
+      "calibration_rows": 1415,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-17",
+            "latest_allowed_ridge_train_date": "2025-10-17",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 655,
+            "target_C_missing_rows": 16,
+            "target_dates": 20,
+            "target_end_exclusive": "2025-11-14",
+            "target_first_date": "2025-10-24",
+            "target_rows": 671,
+            "training_dates": 2396,
+            "training_rows": 134626
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-07",
+            "latest_allowed_ridge_train_date": "2025-11-07",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 763,
+            "target_C_missing_rows": 11,
+            "target_dates": 17,
+            "target_end_exclusive": "2025-12-05",
+            "target_first_date": "2025-11-14",
+            "target_rows": 774,
+            "training_dates": 2415,
+            "training_rows": 135325
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-28",
+            "latest_allowed_ridge_train_date": "2025-11-28",
+            "target_C_eligible_dates": 17,
+            "target_C_eligible_rows": 852,
+            "target_C_missing_rows": 11,
+            "target_dates": 17,
+            "target_end_exclusive": "2025-12-26",
+            "target_first_date": "2025-12-05",
+            "target_rows": 863,
+            "training_dates": 2434,
+            "training_rows": 136108
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-19",
+            "latest_allowed_ridge_train_date": "2025-12-19",
+            "target_C_eligible_dates": 20,
+            "target_C_eligible_rows": 896,
+            "target_C_missing_rows": 15,
+            "target_dates": 20,
+            "target_end_exclusive": "2026-01-16",
+            "target_first_date": "2025-12-26",
+            "target_rows": 911,
+            "training_dates": 2450,
+            "training_rows": 136876
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 74,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 74,
+        "oof_target_rows": 3166
+      },
+      "station": "KPHX",
+      "test_rows": 1480,
+      "train_rows_original_B": 138388
+    },
+    {
+      "C_calibration_eligible_rows": 1485,
+      "C_test_eligible_rows": 1401,
+      "baseline_ridge_alpha": 100.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.7989733567778693,
+        "0.25": 0.8104279064497761,
+        "0.5": 0.8230814561884364
+      },
+      "calibration_rows": 1499,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-27",
+            "latest_allowed_ridge_train_date": "2025-11-27",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 901,
+            "target_C_missing_rows": 11,
+            "target_dates": 18,
+            "target_end_exclusive": "2025-12-25",
+            "target_first_date": "2025-12-04",
+            "target_rows": 912,
+            "training_dates": 2433,
+            "training_rows": 136102
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-18",
+            "latest_allowed_ridge_train_date": "2025-12-18",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 839,
+            "target_C_missing_rows": 15,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-01-15",
+            "target_first_date": "2025-12-25",
+            "target_rows": 854,
+            "training_dates": 2449,
+            "training_rows": 136856
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-08",
+            "latest_allowed_ridge_train_date": "2026-01-08",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 823,
+            "target_C_missing_rows": 16,
+            "target_dates": 18,
+            "target_end_exclusive": "2026-02-05",
+            "target_first_date": "2026-01-15",
+            "target_rows": 839,
+            "training_dates": 2468,
+            "training_rows": 137691
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-29",
+            "latest_allowed_ridge_train_date": "2026-01-29",
+            "target_C_eligible_dates": 16,
+            "target_C_eligible_rows": 750,
+            "target_C_missing_rows": 10,
+            "target_dates": 16,
+            "target_end_exclusive": "2026-02-26",
+            "target_first_date": "2026-02-05",
+            "target_rows": 760,
+            "training_dates": 2487,
+            "training_rows": 138603
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 71,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 71,
+        "oof_target_rows": 3313
+      },
+      "station": "KPHX",
+      "test_rows": 1418,
+      "train_rows_original_B": 139803
+    },
+    {
+      "C_calibration_eligible_rows": 1379,
+      "C_test_eligible_rows": 1419,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.6141932563879782,
+        "0.25": 0.600077653120449,
+        "0.5": 0.5894050711955751
+      },
+      "calibration_rows": 1397,
+      "chosen_calibration_blend": 0.5,
+      "fold_id": 3,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2026-01-01",
+            "latest_allowed_ridge_train_date": "2026-01-01",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 867,
+            "target_C_missing_rows": 15,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-01-29",
+            "target_first_date": "2026-01-08",
+            "target_rows": 882,
+            "training_dates": 2461,
+            "training_rows": 137408
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-22",
+            "latest_allowed_ridge_train_date": "2026-01-22",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 819,
+            "target_C_missing_rows": 17,
+            "target_dates": 18,
+            "target_end_exclusive": "2026-02-19",
+            "target_first_date": "2026-01-29",
+            "target_rows": 836,
+            "training_dates": 2482,
+            "training_rows": 138388
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-12",
+            "latest_allowed_ridge_train_date": "2026-02-12",
+            "target_C_eligible_dates": 13,
+            "target_C_eligible_rows": 645,
+            "target_C_missing_rows": 5,
+            "target_dates": 13,
+            "target_end_exclusive": "2026-03-12",
+            "target_first_date": "2026-02-19",
+            "target_rows": 650,
+            "training_dates": 2500,
+            "training_rows": 139236
+          },
+          {
+            "actual_last_ridge_train_date": "2026-03-05",
+            "latest_allowed_ridge_train_date": "2026-03-05",
+            "target_C_eligible_dates": 19,
+            "target_C_eligible_rows": 941,
+            "target_C_missing_rows": 8,
+            "target_dates": 19,
+            "target_end_exclusive": "2026-04-02",
+            "target_first_date": "2026-03-12",
+            "target_rows": 949,
+            "training_dates": 2513,
+            "training_rows": 139854
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 69,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 69,
+        "oof_target_rows": 3272
+      },
+      "station": "KPHX",
+      "test_rows": 1427,
+      "train_rows_original_B": 141302
+    },
+    {
+      "C_calibration_eligible_rows": 1619,
+      "C_test_eligible_rows": 1589,
+      "baseline_ridge_alpha": 1000.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.6790858112355607,
+        "0.25": 0.6805473238218925,
+        "0.5": 0.6824652667682604
+      },
+      "calibration_rows": 1632,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 1,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-10-07",
+            "latest_allowed_ridge_train_date": "2025-10-07",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 945,
+            "target_C_missing_rows": 18,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-04",
+            "target_first_date": "2025-10-14",
+            "target_rows": 963,
+            "training_dates": 2373,
+            "training_rows": 134152
+          },
+          {
+            "actual_last_ridge_train_date": "2025-10-28",
+            "latest_allowed_ridge_train_date": "2025-10-28",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1068,
+            "target_C_missing_rows": 6,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-11-25",
+            "target_first_date": "2025-11-04",
+            "target_rows": 1074,
+            "training_dates": 2394,
+            "training_rows": 135209
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-18",
+            "latest_allowed_ridge_train_date": "2025-11-18",
+            "target_C_eligible_dates": 16,
+            "target_C_eligible_rows": 832,
+            "target_C_missing_rows": 10,
+            "target_dates": 16,
+            "target_end_exclusive": "2025-12-16",
+            "target_first_date": "2025-11-25",
+            "target_rows": 842,
+            "training_dates": 2415,
+            "training_rows": 136184
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-09",
+            "latest_allowed_ridge_train_date": "2025-12-09",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1092,
+            "target_C_missing_rows": 10,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-06",
+            "target_first_date": "2025-12-16",
+            "target_rows": 1102,
+            "training_dates": 2433,
+            "training_rows": 137148
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 79,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 79,
+        "oof_target_rows": 3937
+      },
+      "station": "KSEA",
+      "test_rows": 1604,
+      "train_rows_original_B": 138849
+    },
+    {
+      "C_calibration_eligible_rows": 1590,
+      "C_test_eligible_rows": 1490,
+      "baseline_ridge_alpha": 1000.0,
+      "baseline_scale_f": 0.75,
+      "calibration_crps_by_blend": {
+        "0.0": 0.6170020745648125,
+        "0.25": 0.633591781099821,
+        "0.5": 0.6523726990789877
+      },
+      "calibration_rows": 1605,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 2,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-11-06",
+            "latest_allowed_ridge_train_date": "2025-11-06",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1149,
+            "target_C_missing_rows": 8,
+            "target_dates": 21,
+            "target_end_exclusive": "2025-12-04",
+            "target_first_date": "2025-11-13",
+            "target_rows": 1157,
+            "training_dates": 2403,
+            "training_rows": 135597
+          },
+          {
+            "actual_last_ridge_train_date": "2025-11-27",
+            "latest_allowed_ridge_train_date": "2025-11-27",
+            "target_C_eligible_dates": 16,
+            "target_C_eligible_rows": 830,
+            "target_C_missing_rows": 7,
+            "target_dates": 16,
+            "target_end_exclusive": "2025-12-25",
+            "target_first_date": "2025-12-04",
+            "target_rows": 837,
+            "training_dates": 2424,
+            "training_rows": 136678
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-18",
+            "latest_allowed_ridge_train_date": "2025-12-18",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1117,
+            "target_C_missing_rows": 9,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-15",
+            "target_first_date": "2025-12-25",
+            "target_rows": 1126,
+            "training_dates": 2440,
+            "training_rows": 137532
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-08",
+            "latest_allowed_ridge_train_date": "2026-01-08",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1122,
+            "target_C_missing_rows": 5,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-05",
+            "target_first_date": "2026-01-15",
+            "target_rows": 1127,
+            "training_dates": 2461,
+            "training_rows": 138629
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 79,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 79,
+        "oof_target_rows": 4218
+      },
+      "station": "KSEA",
+      "test_rows": 1505,
+      "train_rows_original_B": 140481
+    },
+    {
+      "C_calibration_eligible_rows": 1482,
+      "C_test_eligible_rows": 1577,
+      "baseline_ridge_alpha": 1000.0,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 0.9248921208908855,
+        "0.25": 0.936633351438114,
+        "0.5": 0.9492217115274767
+      },
+      "calibration_rows": 1500,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 3,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2025-12-09",
+            "latest_allowed_ridge_train_date": "2025-12-09",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1092,
+            "target_C_missing_rows": 10,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-06",
+            "target_first_date": "2025-12-16",
+            "target_rows": 1102,
+            "training_dates": 2433,
+            "training_rows": 137148
+          },
+          {
+            "actual_last_ridge_train_date": "2025-12-30",
+            "latest_allowed_ridge_train_date": "2025-12-30",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1145,
+            "target_C_missing_rows": 6,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-01-27",
+            "target_first_date": "2026-01-06",
+            "target_rows": 1151,
+            "training_dates": 2452,
+            "training_rows": 138170
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-20",
+            "latest_allowed_ridge_train_date": "2026-01-20",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1130,
+            "target_C_missing_rows": 14,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-17",
+            "target_first_date": "2026-01-27",
+            "target_rows": 1144,
+            "training_dates": 2473,
+            "training_rows": 139303
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-10",
+            "latest_allowed_ridge_train_date": "2026-02-10",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 933,
+            "target_C_missing_rows": 6,
+            "target_dates": 18,
+            "target_end_exclusive": "2026-03-10",
+            "target_first_date": "2026-02-17",
+            "target_rows": 939,
+            "training_dates": 2494,
+            "training_rows": 140424
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4300
+      },
+      "station": "KSEA",
+      "test_rows": 1587,
+      "train_rows_original_B": 142086
+    },
+    {
+      "C_calibration_eligible_rows": 1577,
+      "C_test_eligible_rows": 1620,
+      "baseline_ridge_alpha": 0.1,
+      "baseline_scale_f": 1.0,
+      "calibration_crps_by_blend": {
+        "0.0": 1.0358903691394241,
+        "0.25": 1.0370033140980384,
+        "0.5": 1.039296284449805
+      },
+      "calibration_rows": 1587,
+      "chosen_calibration_blend": 0.0,
+      "fold_id": 4,
+      "oof": {
+        "added_C_features": [
+          "temp_delta_0_5m_f",
+          "temp_delta_5_10m_f",
+          "temp_delta_10_15m_f",
+          "temp_delta_15_20m_f"
+        ],
+        "blocks": [
+          {
+            "actual_last_ridge_train_date": "2026-01-09",
+            "latest_allowed_ridge_train_date": "2026-01-09",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1122,
+            "target_C_missing_rows": 5,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-02-06",
+            "target_first_date": "2026-01-16",
+            "target_rows": 1127,
+            "training_dates": 2462,
+            "training_rows": 138686
+          },
+          {
+            "actual_last_ridge_train_date": "2026-01-30",
+            "latest_allowed_ridge_train_date": "2026-01-30",
+            "target_C_eligible_dates": 18,
+            "target_C_eligible_rows": 978,
+            "target_C_missing_rows": 15,
+            "target_dates": 18,
+            "target_end_exclusive": "2026-02-27",
+            "target_first_date": "2026-02-06",
+            "target_rows": 993,
+            "training_dates": 2483,
+            "training_rows": 139804
+          },
+          {
+            "actual_last_ridge_train_date": "2026-02-19",
+            "latest_allowed_ridge_train_date": "2026-02-20",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1065,
+            "target_C_missing_rows": 11,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-03-20",
+            "target_first_date": "2026-02-27",
+            "target_rows": 1076,
+            "training_dates": 2503,
+            "training_rows": 140926
+          },
+          {
+            "actual_last_ridge_train_date": "2026-03-13",
+            "latest_allowed_ridge_train_date": "2026-03-13",
+            "target_C_eligible_dates": 21,
+            "target_C_eligible_rows": 1033,
+            "target_C_missing_rows": 11,
+            "target_dates": 21,
+            "target_end_exclusive": "2026-04-10",
+            "target_first_date": "2026-03-20",
+            "target_rows": 1044,
+            "training_dates": 2522,
+            "training_rows": 141922
+          }
+        ],
+        "disabled_no_C_support": false,
+        "fixed_inner_ridge_alpha": 10.0,
+        "frozen_B_features": 29,
+        "oof_C_eligible_dates": 81,
+        "oof_C_eligible_fraction": 1.0,
+        "oof_row_disjoint": true,
+        "oof_target_dates": 81,
+        "oof_target_rows": 4198
+      },
+      "station": "KSEA",
+      "test_rows": 1629,
+      "train_rows_original_B": 143586
+    }
+  ],
+  "confirmed_model_improvement": false,
+  "decision_count": 42657,
+  "diagnostics": {
+    "folds": [
+      {
+        "candidate_minus_B_crps_f": -0.0524319949648061,
+        "decisions": 1600,
+        "fold_id": 1,
+        "station": "KATL",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.016011983376270595,
+        "decisions": 1670,
+        "fold_id": 2,
+        "station": "KATL",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.01548966088790637,
+        "decisions": 1696,
+        "fold_id": 3,
+        "station": "KATL",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1505,
+        "fold_id": 1,
+        "station": "KAUS",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1562,
+        "fold_id": 2,
+        "station": "KAUS",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0005504128732302418,
+        "decisions": 1352,
+        "fold_id": 1,
+        "station": "KBOS",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1521,
+        "fold_id": 2,
+        "station": "KBOS",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.014775375828022698,
+        "decisions": 1594,
+        "fold_id": 3,
+        "station": "KBOS",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.033709683712618774,
+        "decisions": 1610,
+        "fold_id": 4,
+        "station": "KBOS",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.010109368483369461,
+        "decisions": 1690,
+        "fold_id": 1,
+        "station": "KDEN",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1691,
+        "fold_id": 2,
+        "station": "KDEN",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.003048552504910635,
+        "decisions": 1518,
+        "fold_id": 3,
+        "station": "KDEN",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.019156516798208362,
+        "decisions": 1586,
+        "fold_id": 4,
+        "station": "KDEN",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.009656417392817421,
+        "decisions": 881,
+        "fold_id": 1,
+        "station": "KLAX",
+        "station_dates": 17
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1539,
+        "fold_id": 2,
+        "station": "KLAX",
+        "station_dates": 27
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1396,
+        "fold_id": 3,
+        "station": "KLAX",
+        "station_dates": 26
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1453,
+        "fold_id": 4,
+        "station": "KLAX",
+        "station_dates": 26
+      },
+      {
+        "candidate_minus_B_crps_f": -0.03197936613528983,
+        "decisions": 1566,
+        "fold_id": 5,
+        "station": "KLAX",
+        "station_dates": 28
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1522,
+        "fold_id": 1,
+        "station": "KMSY",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.07587471095075952,
+        "decisions": 1470,
+        "fold_id": 2,
+        "station": "KMSY",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.04459892188348281,
+        "decisions": 1585,
+        "fold_id": 3,
+        "station": "KMSY",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1480,
+        "fold_id": 1,
+        "station": "KPHX",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1418,
+        "fold_id": 2,
+        "station": "KPHX",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": -0.00917632046345209,
+        "decisions": 1427,
+        "fold_id": 3,
+        "station": "KPHX",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1604,
+        "fold_id": 1,
+        "station": "KSEA",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1505,
+        "fold_id": 2,
+        "station": "KSEA",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1587,
+        "fold_id": 3,
+        "station": "KSEA",
+        "station_dates": 30
+      },
+      {
+        "candidate_minus_B_crps_f": 0.0,
+        "decisions": 1629,
+        "fold_id": 4,
+        "station": "KSEA",
+        "station_dates": 30
+      }
+    ],
+    "time_bands": {
+      "05:00-08:59": {
+        "candidate_minus_B_crps_f": -0.015949803046580294,
+        "decisions": 11922,
+        "station_dates": 788
+      },
+      "09:00-13:59": {
+        "candidate_minus_B_crps_f": -0.014404806322868773,
+        "decisions": 15020,
+        "station_dates": 789
+      },
+      "14:00-19:00": {
+        "candidate_minus_B_crps_f": -0.0045618399596495385,
+        "decisions": 15715,
+        "station_dates": 777
+      }
+    },
+    "train_oof_total_dates_by_fold": {
+      "KATL/1": 81,
+      "KATL/2": 81,
+      "KATL/3": 82,
+      "KAUS/1": 72,
+      "KAUS/2": 70,
+      "KBOS/1": 77,
+      "KBOS/2": 78,
+      "KBOS/3": 76,
+      "KBOS/4": 78,
+      "KDEN/1": 81,
+      "KDEN/2": 81,
+      "KDEN/3": 80,
+      "KDEN/4": 79,
+      "KLAX/1": 78,
+      "KLAX/2": 71,
+      "KLAX/3": 59,
+      "KLAX/4": 59,
+      "KLAX/5": 66,
+      "KMSY/1": 81,
+      "KMSY/2": 81,
+      "KMSY/3": 82,
+      "KPHX/1": 74,
+      "KPHX/2": 71,
+      "KPHX/3": 69,
+      "KSEA/1": 79,
+      "KSEA/2": 79,
+      "KSEA/3": 81,
+      "KSEA/4": 81
+    },
+    "weather_feature_coverage": {
+      "B_complete": {
+        "candidate_minus_B_crps_f": -0.011556971962644016,
+        "candidate_minus_prequential_48_crps_f": -7.417279988114337e-05,
+        "decision_count": 9534,
+        "station_date_count": 805
+      },
+      "B_partial_or_missing": {
+        "candidate_minus_B_crps_f": -0.011908456335915429,
+        "candidate_minus_prequential_48_crps_f": 0.00014487274094624044,
+        "decision_count": 33123,
+        "station_date_count": 814
+      },
+      "C_trajectory_B_fallback": {
+        "candidate_minus_B_crps_f": 0.0,
+        "candidate_minus_prequential_48_crps_f": 0.008204667599283816,
+        "decision_count": 1003,
+        "station_date_count": 252
+      },
+      "C_trajectory_eligible": {
+        "candidate_minus_B_crps_f": -0.012090883968561342,
+        "candidate_minus_prequential_48_crps_f": -0.00010931524548189,
+        "decision_count": 41654,
+        "station_date_count": 812
+      }
+    }
+  },
+  "equal_station_date_b_crps_f": 0.9137202436243906,
+  "equal_station_date_candidate_crps_f": 0.901876852551806,
+  "equal_station_date_candidate_minus_b_crps_f": -0.011843391072584676,
+  "evidence": "EXPOSED_2026_OOF_DEVELOPMENT_ONLY",
+  "exact_Kalshi_settlement_label_bound": false,
+  "experiment_id": "researcher7_five_minute_trajectory_v1",
+  "fold_count": 28,
+  "forecast_source_arrival_verified": false,
+  "full_population_vs_45": {
+    "by_station": {
+      "KATL": {
+        "ci95_f": [
+          -0.029377006192154127,
+          0.006122713985218508
+        ],
+        "mean_delta_f": -0.011964077315512705,
+        "station_dates": 90
+      },
+      "KAUS": {
+        "ci95_f": [
+          0.009661705744275023,
+          0.029052757423720453
+        ],
+        "mean_delta_f": 0.019156212365076954,
+        "station_dates": 60
+      },
+      "KBOS": {
+        "ci95_f": [
+          -0.017556742407794926,
+          0.011094774758341273
+        ],
+        "mean_delta_f": -0.002400358769176425,
+        "station_dates": 120
+      },
+      "KDEN": {
+        "ci95_f": [
+          -0.017844329932763376,
+          0.01386367512905479
+        ],
+        "mean_delta_f": -0.002253233735312817,
+        "station_dates": 120
+      },
+      "KLAX": {
+        "ci95_f": [
+          0.00027008305438038725,
+          0.016690816124458427
+        ],
+        "mean_delta_f": 0.008517647401309676,
+        "station_dates": 124
+      },
+      "KMSY": {
+        "ci95_f": [
+          -0.033333328506792624,
+          -0.0039634000799242545
+        ],
+        "mean_delta_f": -0.018534721395952636,
+        "station_dates": 90
+      },
+      "KPHX": {
+        "ci95_f": [
+          -0.010245589435213252,
+          0.016426878153997897
+        ],
+        "mean_delta_f": 0.003151624270846327,
+        "station_dates": 90
+      },
+      "KSEA": {
+        "ci95_f": [
+          0.012276419157123042,
+          0.025199161481378556
+        ],
+        "mean_delta_f": 0.018417697528164523,
+        "station_dates": 120
+      }
+    },
+    "ci95_f": [
+      -0.0029348312810122627,
+      0.006334790994337765
+    ],
+    "decisions": 42657,
+    "delta_f": 0.0017613487936803621,
+    "independent_station_dates": 814
+  },
+  "full_population_vs_48": {
+    "by_station": {
+      "KATL": {
+        "ci95_f": [
+          -0.000571576257948949,
+          0.0010772934538405502
+        ],
+        "mean_delta_f": 0.00025767365480099195,
+        "station_dates": 90
+      },
+      "KAUS": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 60
+      },
+      "KBOS": {
+        "ci95_f": [
+          -5.159035422360995e-05,
+          0.0012172779977423277
+        ],
+        "mean_delta_f": 0.0005473981290994299,
+        "station_dates": 120
+      },
+      "KDEN": {
+        "ci95_f": [
+          -0.0006478981656356003,
+          0.00027116944693018544
+        ],
+        "mean_delta_f": -0.0001689131918129352,
+        "station_dates": 120
+      },
+      "KLAX": {
+        "ci95_f": [
+          -0.003650096886817991,
+          0.0047675969766522615
+        ],
+        "mean_delta_f": 0.0004851120918769022,
+        "station_dates": 124
+      },
+      "KMSY": {
+        "ci95_f": [
+          -0.000745577170394807,
+          0.00042712306902918765
+        ],
+        "mean_delta_f": -0.00014359579330195713,
+        "station_dates": 90
+      },
+      "KPHX": {
+        "ci95_f": [
+          -0.0002986759513460458,
+          0.00025642635333641045
+        ],
+        "mean_delta_f": -3.0798805286121164e-05,
+        "station_dates": 90
+      },
+      "KSEA": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 120
+      }
+    },
+    "ci95_f": [
+      -0.00042380358588291466,
+      0.0006970401624747745
+    ],
+    "decisions": 42657,
+    "delta_f": 0.00011835951067203882,
+    "independent_station_dates": 814
+  },
+  "full_population_vs_B": {
+    "by_station": {
+      "KATL": {
+        "ci95_f": [
+          -0.04355110755478575,
+          -0.012632717643256889
+        ],
+        "mean_delta_f": -0.02797787974299435,
+        "station_dates": 90
+      },
+      "KAUS": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 60
+      },
+      "KBOS": {
+        "ci95_f": [
+          -0.021753674301321326,
+          -0.0032139871798749177
+        ],
+        "mean_delta_f": -0.01198366166685281,
+        "station_dates": 120
+      },
+      "KDEN": {
+        "ci95_f": [
+          -0.015160966454288001,
+          0.008822132270925102
+        ],
+        "mean_delta_f": -0.0030239252049373833,
+        "station_dates": 120
+      },
+      "KLAX": {
+        "ci95_f": [
+          -0.012455874412693232,
+          -0.005002050270032606
+        ],
+        "mean_delta_f": -0.008545010866661382,
+        "station_dates": 124
+      },
+      "KMSY": {
+        "ci95_f": [
+          -0.058298012556251166,
+          -0.023216741434141857
+        ],
+        "mean_delta_f": -0.040157877611414115,
+        "station_dates": 90
+      },
+      "KPHX": {
+        "ci95_f": [
+          -0.012065706067375422,
+          0.00587921020478448
+        ],
+        "mean_delta_f": -0.0030587734878173636,
+        "station_dates": 90
+      },
+      "KSEA": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 120
+      }
+    },
+    "ci95_f": [
+      -0.015535239225411517,
+      -0.008158456336383875
+    ],
+    "decisions": 42657,
+    "delta_f": -0.011843391072584676,
+    "independent_station_dates": 814
+  },
+  "market_prices_used": false,
+  "mean_decision_b_mae_f": 1.2625372602737466,
+  "mean_decision_candidate_mae_f": 1.2474631968395935,
+  "no_external_data_downloaded": true,
+  "pooled_gate_pass": true,
+  "prequential_source_commit": {
+    "commit": "3831ebbe930b09eff41782b0124396f9751513d6",
+    "relative_path": "reports/research/researcher6_prequential_residual_v1/scored/predictions.csv.gz",
+    "sha256": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0"
+  },
+  "preregistered_inner_ridge_OOF_targets": true,
+  "preregistered_protocol_sha256": "12633204a4a945732c1ba7c25d005617379d891dc4792c5854a1c188f2b857b6",
+  "previous_B_only_gate_verdict": "ADVANCE_FRESH_CONFIRMATION_ONLY",
+  "registered_gate_verdict": "REJECT",
+  "registered_safety_checks": {
+    "C_eligible_41654_or_more_and_station_min_85pct": true,
+    "OOF_targets_strict_7day_purges_and_original_B_parent_reproduced": true,
+    "all_42657_original_B_keys_included": true,
+    "central90_safety": true,
+    "missing_C_equals_B": true,
+    "parent_source_hashes_28fold_C_geometry_and_availability": true,
+    "station_safety": true,
+    "tail_safety": true
+  },
+  "registered_station_improvement_count": 6,
+  "station_date_bootstrap_95pct_ci": [
+    -0.01576927827660493,
+    -0.008052646417814911
+  ],
+  "station_point_improvement_count": 6,
+  "station_safety_pass": true,
+  "stations": {
+    "KATL": {
+      "bootstrap_95pct_ci": [
+        -0.04319503029266568,
+        -0.012973340951252584
+      ],
+      "decisions": 4966,
+      "delta_crps_f": -0.02797787974299435,
+      "station_safety_pass": true
+    },
+    "KAUS": {
+      "bootstrap_95pct_ci": [
+        0.0,
+        0.0
+      ],
+      "decisions": 3067,
+      "delta_crps_f": 0.0,
+      "station_safety_pass": true
+    },
+    "KBOS": {
+      "bootstrap_95pct_ci": [
+        -0.021374070590258445,
+        -0.0033791823023047733
+      ],
+      "decisions": 6077,
+      "delta_crps_f": -0.01198366166685281,
+      "station_safety_pass": true
+    },
+    "KDEN": {
+      "bootstrap_95pct_ci": [
+        -0.014621440129106308,
+        0.008868163447743018
+      ],
+      "decisions": 6485,
+      "delta_crps_f": -0.0030239252049373833,
+      "station_safety_pass": true
+    },
+    "KLAX": {
+      "bootstrap_95pct_ci": [
+        -0.012282539704329215,
+        -0.005057777151093243
+      ],
+      "decisions": 6835,
+      "delta_crps_f": -0.008545010866661382,
+      "station_safety_pass": true
+    },
+    "KMSY": {
+      "bootstrap_95pct_ci": [
+        -0.0577760594280737,
+        -0.022519758515618694
+      ],
+      "decisions": 4577,
+      "delta_crps_f": -0.040157877611414115,
+      "station_safety_pass": true
+    },
+    "KPHX": {
+      "bootstrap_95pct_ci": [
+        -0.012318348594921083,
+        0.005837525792190335
+      ],
+      "decisions": 4325,
+      "delta_crps_f": -0.0030587734878173636,
+      "station_safety_pass": true
+    },
+    "KSEA": {
+      "bootstrap_95pct_ci": [
+        0.0,
+        0.0
+      ],
+      "decisions": 6325,
+      "delta_crps_f": 0.0,
+      "station_safety_pass": true
+    }
+  },
+  "tail_and_90pct_coverage": {
+    "B_central90_empirical_coverage": 0.8897484586351595,
+    "B_error_ge5_f": 0.020489017042923788,
+    "B_p95_absolute_error_f": 3.6942380373065,
+    "B_p99_row_crps_f": 5.048919243650211,
+    "candidate_central90_empirical_coverage": 0.8926084816091145,
+    "candidate_error_ge5_f": 0.019574747403708653,
+    "candidate_p95_absolute_error_f": 3.6482906630783067,
+    "candidate_p99_row_crps_f": 4.994971166627961
+  },
+  "tail_safety_pass": true,
+  "tails": {
+    "ge5f_error_frequency_degradation": -0.0009142696392151345,
+    "p95_absolute_error_degradation_f": -0.04594737422819328,
+    "p99_crps_degradation_f": -0.05394807702225002
+  },
+  "valid_C_conditional_vs_48": {
+    "by_station": {
+      "KATL": {
+        "ci95_f": [
+          -0.0005523137671034885,
+          0.0010534476402525698
+        ],
+        "mean_delta_f": 0.0002649612368242314,
+        "station_dates": 90
+      },
+      "KAUS": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 60
+      },
+      "KBOS": {
+        "ci95_f": [
+          -0.00021834233132534282,
+          0.0007798386809398554
+        ],
+        "mean_delta_f": 0.0002527361853959642,
+        "station_dates": 120
+      },
+      "KDEN": {
+        "ci95_f": [
+          -0.0006809582368619291,
+          0.00016037024264677202
+        ],
+        "mean_delta_f": -0.00024178034643489917,
+        "station_dates": 120
+      },
+      "KLAX": {
+        "ci95_f": [
+          -0.004659904891230196,
+          0.0029827440144888913
+        ],
+        "mean_delta_f": -0.0007581544462888517,
+        "station_dates": 122
+      },
+      "KMSY": {
+        "ci95_f": [
+          -0.0007071804621551163,
+          0.00020895021203521508
+        ],
+        "mean_delta_f": -0.00025602658527402815,
+        "station_dates": 90
+      },
+      "KPHX": {
+        "ci95_f": [
+          -0.00035340564813363795,
+          8.254071445755154e-05
+        ],
+        "mean_delta_f": -0.00013625800807753663,
+        "station_dates": 90
+      },
+      "KSEA": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 120
+      }
+    },
+    "ci95_f": [
+      -0.0006074316782471684,
+      0.0003783974892616787
+    ],
+    "decisions": 41654,
+    "delta_f": -0.00010931524548189,
+    "independent_station_dates": 812
+  },
+  "valid_C_conditional_vs_B": {
+    "by_station": {
+      "KATL": {
+        "ci95_f": [
+          -0.04361111997962938,
+          -0.012610847704880078
+        ],
+        "mean_delta_f": -0.02800631027402843,
+        "station_dates": 90
+      },
+      "KAUS": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 60
+      },
+      "KBOS": {
+        "ci95_f": [
+          -0.02206578070266674,
+          -0.003368196529202376
+        ],
+        "mean_delta_f": -0.012226684699270973,
+        "station_dates": 120
+      },
+      "KDEN": {
+        "ci95_f": [
+          -0.015242121716281653,
+          0.008783611580560116
+        ],
+        "mean_delta_f": -0.0030933176491182157,
+        "station_dates": 120
+      },
+      "KLAX": {
+        "ci95_f": [
+          -0.014864332153409513,
+          -0.00566669431508495
+        ],
+        "mean_delta_f": -0.010064323395570746,
+        "station_dates": 122
+      },
+      "KMSY": {
+        "ci95_f": [
+          -0.058128458180868356,
+          -0.022635804479700206
+        ],
+        "mean_delta_f": -0.04031449851331053,
+        "station_dates": 90
+      },
+      "KPHX": {
+        "ci95_f": [
+          -0.011982903041919814,
+          0.006034255658465092
+        ],
+        "mean_delta_f": -0.0030219372171918324,
+        "station_dates": 90
+      },
+      "KSEA": {
+        "ci95_f": [
+          0.0,
+          0.0
+        ],
+        "mean_delta_f": 0.0,
+        "station_dates": 120
+      }
+    },
+    "ci95_f": [
+      -0.01593423706215961,
+      -0.008227024814744086
+    ],
+    "decisions": 41654,
+    "delta_f": -0.012090883968561342,
+    "independent_station_dates": 812
+  },
+  "verdict": "REJECT",
+  "weather_proxy_only": true,
+  "width_source_commit": {
+    "commit": "84a780584ff1d11c6ac65779a86c3a8f5cef8f5c",
+    "relative_path": "reports/research/researcher4_online_width_v1/scored/predictions.csv.gz",
+    "sha256": "70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc"
+  }
+}

@@ -40,6 +40,17 @@ then, local mock results are plumbing tests, never promotion evidence.
 
 ## Dependency-ordered queue
 
+**New negative model result (task #54):** The frozen B29+C4
+five-minute observed-temperature trajectory prequential booster failed its
+incremental CRPS criterion against saved #48 B29-only OOF center on the full
+42,657 exposed rows, even though eligible C coverage was 97.65%, the B
+comparator improved, and safety gates passed. Do not retune C lags or choose
+stations/time bands using these exposed test outcomes. Retain task #53's
+registered #48 OOF-center + #45 online-width combination at 0.888662F as
+the strongest Researcher 7 cleaner-mechanism development result. Prioritize
+existing #21 real accepted event inputs, #11 exact source-bound outcomes/quotes
+and genuinely untouched station-date confirmation before model promotion.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

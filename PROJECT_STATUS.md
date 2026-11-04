@@ -90,6 +90,19 @@ merged into `main` as of this status date.
 
 ## Active work
 
+### Researcher 7 isolated experimental result (2026-11-04; branch only)
+
+- Task #54, `codex/researcher7-five-minute-trajectory-v1`: new
+  preregistered time-purged OOF residual booster with four existing five-minute
+  temperature increments from C sidecar. All 42,657 B test decisions and
+  41,654 eligible-C decisions were retained, with 1,003 exact B fallbacks.
+  Score 0.901877F versus original B 0.913720F, but it fails the required
+  incremental gain against the #48 prequential B29-only center (0.901758F).
+  Paired delta +0.000118F with confidence interval spanning zero. **REJECT**;
+  no model integration or deployment. Distinct task #53, which combines #48
+  compliant OOF center with #45 calibrated width, remains a numerical
+  development lead (0.888662F) pending independent #48 and future gates.
+
 | Work | Branch/worktree state | Status |
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |

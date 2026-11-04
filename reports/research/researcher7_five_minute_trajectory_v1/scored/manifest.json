@@ -1,0 +1,44 @@
+{
+  "C_sidecar_manifest_sha256": "c421532f56db927d08456cb896de4c0bfc1a8e328dbbb47a6050a58b77bab669",
+  "C_sidecar_sha256": "7138c4b11814aa8908b76efa1c1123a5b9deece45297faa49c91af32f965f485",
+  "artifacts": {
+    "folds.json": {
+      "bytes": 79712,
+      "sha256": "49dcb2c992f1c42fb17c5a72510a5102201f65a183bd7da20ec50ed27bacf1bd"
+    },
+    "metrics.json": {
+      "bytes": 106594,
+      "sha256": "b3d6472afced678a078e4b54393c7db9fc087b5b016064b88c833ad1a3c96f5e"
+    },
+    "predictions.csv.gz": {
+      "bytes": 2768844,
+      "sha256": "455edaff5dc0e2565ada754478079e6a4fb1a1e64b5dc9ef7902d49eb2b739bf"
+    }
+  },
+  "canonical_stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+  "clean_B_sidecar_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+  "clean_source_redirection": {
+    "local_relative_path": "reports/research/full_history_feature_mechanisms_v1/sidecars/B.csv.gz",
+    "opened_unhanded_source_path": false,
+    "sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375"
+  },
+  "eligible_for_production": false,
+  "experiment_id": "researcher7_five_minute_trajectory_v1",
+  "frozen_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "new_data_downloaded": false,
+  "no_r6_training_or_independent_audit_performed": true,
+  "prequential_reference": {
+    "commit": "3831ebbe930b09eff41782b0124396f9751513d6",
+    "relative_path": "reports/research/researcher6_prequential_residual_v1/scored/predictions.csv.gz",
+    "sha256": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0"
+  },
+  "r5_original_scorer_sha256": "7577a4e3a183793895c5428163d9ecc012b4cfb4eca72fe1413add110b8b4495",
+  "registration_sha256": "12633204a4a945732c1ba7c25d005617379d891dc4792c5854a1c188f2b857b6",
+  "status": "EXPOSED_DEVELOPMENT_ONLY",
+  "uses_market_prices": false,
+  "width_reference": {
+    "commit": "84a780584ff1d11c6ac65779a86c3a8f5cef8f5c",
+    "relative_path": "reports/research/researcher4_online_width_v1/scored/predictions.csv.gz",
+    "sha256": "70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc"
+  }
+}

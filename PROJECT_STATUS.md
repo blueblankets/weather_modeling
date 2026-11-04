@@ -22,6 +22,20 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
+**Researcher 6 task #61 (new separate branch):** Frozen original
+B CRPS 0.913720→0.896602°F (−1.87% exposed historical)
+using worst-of-three chronological ten-date calibration-block
+risk and a pre-test B coverage guard on the seven signed logistic
+skew choices. Central-90 coverage 88.65%, vs B 88.97% and #55
+87.68%. **NO_ADVANCE**: eight original B source folds regress
+(registered max four), KSEA station coverage B 91.42→88.85%
+and worse mean CRPS than #55 0.890793°F. The scorer
+reconstructed B exactly on all 42,657 original 28-fold keys;
+saved output independently verifies all score/interval arithmetic
+with 0.0 max error. Synthetic-only prospective interface disabled,
+no extra data, source receipt/outcome not certified. See
+`reports/research/researcher6_risk_robust_skew_v1/REPORT.md`.
+
 **New Researcher 6 task #60, separate branch**
 `codex/researcher6-split-tail-coverage-v1`: a fixed 20-earlier-day
 shape/10-later-day lower+upper tail calibration restored exposed

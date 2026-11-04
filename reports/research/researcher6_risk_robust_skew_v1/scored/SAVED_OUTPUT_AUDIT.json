@@ -1,0 +1,31 @@
+{
+  "candidate_prediction_sha256": "0669323f325758b5845be4885a747b4f60649776ef5a1211b495131bf46dbc2f",
+  "central90_interval_width_max_difference_B_f": 1.4210854715202004e-14,
+  "coverage_55": 0.876831469629838,
+  "coverage_B": 0.8897484586351595,
+  "coverage_candidate": 0.8865367934922755,
+  "experiment_id": "researcher6_risk_robust_skew_v1",
+  "genuinely_future_confirmation": false,
+  "model_refit": false,
+  "new_minus_55_crps_f": 0.005809565031265635,
+  "new_minus_55_nongating_7observed_day_block_CI_f": [
+    0.00082361848754799,
+    0.010735851587787396
+  ],
+  "new_minus_B_crps_f": -0.017117833429376894,
+  "new_minus_B_nongating_7observed_day_block_CI_f": [
+    -0.026345736456557488,
+    -0.007784604477678771
+  ],
+  "new_weather_data_downloaded": false,
+  "original_folds": 28,
+  "real_source_timing_certified": false,
+  "score_max_differences_f": {
+    "B": 0.0,
+    "candidate": 0.0,
+    "secondary_48": 0.0
+  },
+  "station_dates": 814,
+  "test_decisions": 42657,
+  "verdict": "ORIGINAL_B_55_48_AND_RISK_SHAPE_SAVED_AUDIT_PASS"
+}

@@ -8,6 +8,18 @@ in research reports and the archive.
 
 ## Experiment coordination integration (not a research experiment)
 
+**Researcher 6 #61 negative handoff (2026-11-04):**
+The new preregistered original-width-preserving worst-ten-date-block
+asymmetric calibration yielded exposed CRPS 0.896602°F vs B
+0.913720°F but was weaker than #55 0.890793°F and failed
+its frozen fold and station coverage gates (eight adverse folds,
+KSEA 90%-interval coverage B 91.42→88.85%). Archive without
+retuning. Future complementary lower-tail dressing requires a
+distinct preregistration (and remains development, not
+independent confirmation). The original accepted B, pending
+independent #48/#55 reviews and P0 #21/#11 source/outcome
+dependencies are unchanged.
+
 The `codex/multi-agent-experiment-safety-v1` branch introduces a local agent
 board and candidate/evaluator contract; it has not modified the accepted model
 or authorized trading. The project owner must independently review the branch

@@ -1,0 +1,26 @@
+{
+  "artifacts": {
+    "coefficients.json": {
+      "bytes": 404802,
+      "sha256": "aef9cbb86dabbc5a22dd2e9302e8b71f625afd883e76e719ea2c3291e93e04a4"
+    },
+    "metrics.json": {
+      "bytes": 18534,
+      "sha256": "70a9806e874a94f23242c7ff36b96be80d5a831ebfcc1c88f4d998680e478b34"
+    },
+    "predictions.csv.gz": {
+      "bytes": 2848234,
+      "sha256": "0669323f325758b5845be4885a747b4f60649776ef5a1211b495131bf46dbc2f"
+    }
+  },
+  "canonical_stage1_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+  "clean_B_sidecar_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+  "evidence": "EXPOSED_DEVELOPMENT_ONLY",
+  "exact_settlement_outcome_bound": false,
+  "experiment_id": "researcher6_risk_robust_skew_v1",
+  "frozen_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "live_candidate_enabled": false,
+  "ref48_sha256": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+  "ref55_sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+  "registration_sha256": "92fb5da40b903138610d18781698cd1e9690534a45fa9c2776f040689dd428ba"
+}

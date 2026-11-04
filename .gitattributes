@@ -51,6 +51,14 @@ reports/research/researcher6_split_tail_coverage_v1/scored/manifest.json text eo
 reports/research/researcher6_split_tail_coverage_v1/scored/SAVED_OUTPUT_AUDIT.json text eol=crlf
 reports/research/researcher6_split_tail_coverage_v1/DISABLED_PROSPECTIVE_READINESS.json text eol=crlf
 
+# Exact SHA-pinned Researcher 6 #61 score and disabled prospective state.
+# Keep generated Windows CRLF bytes identical on a brand-new Git checkout.
+reports/research/researcher6_risk_robust_skew_v1/scored/coefficients.json text eol=crlf
+reports/research/researcher6_risk_robust_skew_v1/scored/metrics.json text eol=crlf
+reports/research/researcher6_risk_robust_skew_v1/scored/manifest.json text eol=crlf
+reports/research/researcher6_risk_robust_skew_v1/scored/SAVED_OUTPUT_AUDIT.json text eol=crlf
+reports/research/researcher6_risk_robust_skew_v1/DISABLED_PROSPECTIVE_READINESS.json text eol=crlf
+
 # This recovered cloud program is byte-locked to its historical CRLF hash.
 scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py text eol=crlf whitespace=-blank-at-eol,-blank-at-eof
 

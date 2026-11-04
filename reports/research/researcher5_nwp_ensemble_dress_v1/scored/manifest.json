@@ -1,0 +1,24 @@
+{
+  "experiment_id": "researcher5_nwp_ensemble_dress_v1",
+  "fresh_independent_confirmation": false,
+  "metrics_sha256": "52ce178649641ec96c54f839dcae67c3e6525dc1c82666a02febbb0354141f98",
+  "original_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "preregistration_sha256": "d5ecca42d55e7dd0e999b3380e0c2f0769cb87ce1a50d81ce54f3a3275e88f8a",
+  "scored_rows_count": 42657,
+  "scored_rows_sha256": "cd96efaecd6d9cb568341a2c567244b4d9e6797b73eccbdf09843b95b64439e8",
+  "scorer_sha256": "b7798044eb89b6722294939445ec2ba5dfab575933ae04230da4e72a62fabab7",
+  "source_receipts": {
+    "exact_forecast_proof_joins": 42657,
+    "input_legacy_original_B_SHA256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "model_fitting_performed": false,
+    "original_B_test_rows": 42657,
+    "source_issued_forecast_cycle_consistency": true,
+    "source_proof_manifest_SHA256": "5e80fcf58ccbc6c3a749ae05451c73dd4f6625684f092561c29f4b8c30d774bf",
+    "source_provenance_SHA256": "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420",
+    "source_receipt_availability_certified": false
+  },
+  "status": "EXPOSED_DEVELOPMENT_NO_PRODUCTION_PROMOTION",
+  "uses_market_data": false,
+  "verdict": "NO_ADVANCE",
+  "weather_outcomes_for_model_fitting": false
+}

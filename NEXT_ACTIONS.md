@@ -67,6 +67,20 @@ coefficients; a genuinely new preregistration and 75 complete eight-station
 unseen dates are required for promotion consideration. Do not disable KDEN or
 KSEA after their exposed regressions, or tune a new gate against these scores.
 
+**Closed distinct Researcher 5 experiments #56 and #63:** #56's signed
+HRRR-path×GFS/GEFS displacement center correction failed its required practical
+station-date and KSEA safety gates. #63's no-fit equal-weight NWP forecast
+geometry mixture worsened weather CRPS in all eight stations; a descriptive
+early-day benefit must not become a post-hoc gating rule on the same exposed
+dates. Stop further sweeps, fitting or rerunning on these 42,657 historical
+decisions without a genuinely new preregistered question and preferably new
+untouched dates. Retain accepted B unchanged and keep #51 only for independent
+future source-certified confirmation; #42 remains rejected for preregistration
+noncompliance. Task #21 still owns native raw-to-29 B accepted-event producer;
+if needed for #51 future work, source- and extractor-attested same-cycle A HRRR
+path derivation requires its own honest upstream proof. Task #11 still owns
+source-correct, settlement-correct outcome/quote and latency execution proof.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

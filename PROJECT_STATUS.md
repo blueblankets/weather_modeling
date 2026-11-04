@@ -78,6 +78,20 @@ or exact settlement outcomes. The initial run was stopped before any artifact;
 only one source-certified-as-historical complete development score is retained.
 See `reports/research/researcher5_hrrr_signed_geometry_v1/REPORT.md`.
 
+**Researcher 5 #63 no-fit NWP forecast-geometry experiment — REJECTED.** On
+the same 42,657 SHA-pinned B decisions / 28 original OOF folds, a fixed
+equally weighted, member-mean-centered mixture of HRRR/GFS/GEFS forecast
+remaining-high locations (0.5 damping, same original B logistic component
+scales) **worsened** balanced weather CRPS 0.913720°F → 0.929792°F:
+**+0.016072°F** (95% date-bootstrap CI [+0.011685,+0.020476]°F).
+Zero of eight stations improved; 24 of 28 folds worsened, seven-date-block CI
+also favors original B. The original B center is unchanged and p99 CRPS tail
+improves, but all four 65/75/85/95°F Brier thresholds worsen and late-day
+mean scores degrade sharply. The preregistration and scorer were committed
+before the single score, no additional data gathered. No model promotion or
+further retrospective tuning. Full report:
+`reports/research/researcher5_nwp_ensemble_dress_v1/REPORT.md`.
+
 ## Current system
 
 | Layer | Current state |

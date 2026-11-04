@@ -1,0 +1,33 @@
+{
+  "actual_source_receipt_times_certified": false,
+  "all_42657_frozen_B_keys_reconciled": true,
+  "authoritative_settlement_outcome_certified": false,
+  "candidate_mode_counts": {
+    "ENSEMBLE_GEOMETRY_MIXTURE": 42657
+  },
+  "experiment_id": "researcher5_nwp_ensemble_dress_v1",
+  "independent_training_reproduced": false,
+  "maximum_original_B_CRPS_error_f": 0.0,
+  "maximum_saved_CRPS_reconstruction_error_f": 4.997767533154729e-09,
+  "new_chronological_confirmation": false,
+  "original_B_SHA256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "original_frozen_B_unchanged": true,
+  "registered_SHA256": "d5ecca42d55e7dd0e999b3380e0c2f0769cb87ce1a50d81ce54f3a3275e88f8a",
+  "sampled_maximum_source_to_mixture_survival_deviation": 4.999368858346967e-10,
+  "sampled_raw_source_model_rows": 491,
+  "saved_output_manifest_SHA256": "21743d99b20b5857b9d4a4f3e966133a3fd14bd9a8e5faedd3ca1ba5fd9110e8",
+  "scorer_SHA256": "b7798044eb89b6722294939445ec2ba5dfab575933ae04230da4e72a62fabab7",
+  "secondary_seven_observed_date_block_bootstrap": {
+    "block_width_consecutive_observed_station_dates": 7,
+    "point_estimate_f": 0.016071629198664124,
+    "pooled_95pct_ci": [
+      0.011024186091839883,
+      0.020893229888209054
+    ],
+    "resamples": 3000,
+    "seed": 20261103
+  },
+  "source_SHA256": "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420",
+  "station_date_count": 814,
+  "status": "PASS_SAVED_ARITHMETIC_AND_FIXED_SAMPLED_MIXTURE_FORMULA_NO_FIT"
+}

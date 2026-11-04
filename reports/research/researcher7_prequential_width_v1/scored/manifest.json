@@ -1,0 +1,16 @@
+{
+  "b_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "experiment": "researcher7_prequential_width_v1",
+  "metrics_sha256": "3752b128ae724983593ad7cfac8d81b480bfe54aabea18e27f65ab77606cb093",
+  "new_data_downloaded": false,
+  "predictions_sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+  "production_qualified": false,
+  "registry_sha256": "bcbbf8cf9332606abff0de5c813539539ef45c5ed2fb2c27d926022d113a4282",
+  "rows": 42657,
+  "score_status": "ADVANCE_FRESH_CONFIRMATION_ONLY",
+  "scorer_sha256": "ddbaef04ac754a6290d4b215b7c6bc3c00811b974c984f1337273bfc5184791d",
+  "source_commit": "3831ebbe930b09eff41782b0124396f9751513d6",
+  "source_relpath": "reports/research/researcher6_prequential_residual_v1/scored/predictions.csv.gz",
+  "source_sha256": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+  "width_sha256": "70b12a3d69d89b48e9a18cbc27b1aa872ab2a266dafd6567053ecd93984938bc"
+}

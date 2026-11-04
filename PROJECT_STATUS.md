@@ -115,6 +115,14 @@ merged into `main` as of this status date.
   #42 and 0.900116F for #45. Numerical incremental gates and station/tail
   safeguards pass, but #42 registration compliance and all fresh/source/market
   confirmation gates remain unsatisfied. **Exploratory branch evidence only.**
+- Task #53, `codex/researcher7-prequential-width-v1`:
+  a new preregistered no-fit #48 prequential OOF center plus #45 calibrated
+  width combination scores **0.888662F** equal-station-date CRPS on 42,657
+  historical decisions, versus frozen B 0.913720F, #48 0.901758F and #45
+  0.900116F. Incremental paired intervals and numerical station/tail gates
+  pass. Original #42's prereg defect is avoided in this new center source,
+  but independent #48 review and prospective source/settlement confirmation
+  remain unresolved; **no production adoption**.
 
 The active critical path remains the accepted raw-source 29-field event
 producer (#21), followed by prospective paired forecast/outcome/quote

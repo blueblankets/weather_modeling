@@ -61,6 +61,18 @@ and for #21/#11 to provide real accepted event/label evidence; any future
 combination requires a new registration and independent future evaluation.
 Do not schedule duplicate #42/#45 audits or re-score task #50's used dates.
 
+**New protocol-cleaner center/width development candidate (task #53):**
+Researcher 7 combined frozen #48 prequential OOF nonlinear center and #45
+online calibrated width without fitting or tuning. On the identical exposed
+42,657 B decisions, CRPS improved to 0.888662F versus B 0.913720F, #48
+0.901758F and #45 0.900116F, passing both predeclared incremental and safety
+gates. Preserve its frozen code/source hashes, review #48 chronology/source
+contract through its ONE assigned independent review, and prioritize real
+source-ready 29-feature events (#21), bound outcomes/quotes (#11), and
+untouched future paired confirmation. Midday vs #48 and several 30-day
+station-folds regress; no post-hoc station/time switches. This is branch-only
+research; do not change the active model.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

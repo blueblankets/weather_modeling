@@ -39,9 +39,14 @@ artifact.
 
 C1 remains the frozen comparator. The next model experiment must use a
 materially different causal hypothesis and keep the station and tail safeguards.
-Choose it from new evidence produced by the active source investigations; the
-NDFD prospective receipt capture is availability evidence only and is not a
-reason to score yet.
+Within the frozen 31,412-row root-cause audit, the C1-minus-market gap was 0.00307
+RPS when center error was at most 0.5°F and 0.08523 above 2°F; the diagnostic
+out-of-fold conditional scale recovered only 4.3% of the gap. The oracle arms
+are noncausal. Treat this as candidate-selection evidence, not a model result:
+after the P0 accepted-event producer is ready, prioritize a preregistered causal
+center-update test using already-registered receipt-timed sources, and evaluate
+distribution shape separately. The NDFD receipt capture alone remains
+availability evidence and is not a reason to score.
 
 ## Dependency-ordered queue
 

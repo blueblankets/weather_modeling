@@ -71,6 +71,16 @@ yet.
   confidence interval crossing zero. Do not promote the universal exact-05
   feature. KSEA is exploratory; KLAX degraded. GFS residual arms were worse in
   this formulation.
+- `codex/weather-vs-kalshi-root-cause-audit-v1` at
+  `79768185f2a97ed9381e2f9e6b3c033eff791c9a`: the independent audit passes the
+  corrected 31,412-row benchmark reconstruction. Within that frozen scope, the
+  market gap grows from 0.00307 RPS when C1 center error is at most 0.5°F to
+  0.08523 RPS above 2°F. The diagnostic out-of-fold conditional scale recovers
+  4.3% of the gap; oracle center/scale arms are noncausal upper bounds. This
+  supports testing causal center updates from the existing receipt-timed source
+  work before another generic width-only adjustment; it does not establish that
+  any active source improves C1+B. Corrected mapping integration is in main;
+  this row-level root-cause report remains branch-only.
 
 These conclusions are valid only for their frozen scopes. Neither branch is
 merged into `main` as of this status date.

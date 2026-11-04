@@ -459,3 +459,33 @@ Before any score:
 
 No model scores, Kalshi prices, outcomes, labels, or settlement values were
 used.
+
+## 2026-11-04 18Z index-availability observation
+
+Before polling, I froze a source-only observation of the Nov 4 18Z production
+cycle's f006 and f007 TMAX index records in
+`SOURCE_AVAILABILITY_PREDECLARATION_20261104T18Z.json`. The window is
+18:20–21:00Z, with two-minute GET polls against the NOMADS production endpoint
+and NOAA's operational S3 endpoint. The target intervals are 23–00Z and
+00–01Z. The watcher captures request start/end, status, bounded response hash,
+selected cache and server headers, and a hash-bound copy of each first index
+response containing the exact TMAX record. A 404 is an observation at that
+request only; 401/403 is treated as access-restricted and is not retried.
+
+The expected index transfer is about 7 MB, based on the prior f007 index sizes
+(21,005 and 22,078 bytes); the 2 MiB response cap bounds the 320-request window
+to 640 MiB. C drive had 318,937,681,920 bytes free before collection. Five
+focused tests passed. A live smoke retrieved and parsed the existing 06Z/f007
+index from both endpoints and resumed from the persisted ledger without
+repeating HTTP requests; the smoke ledger and manifest are preserved under
+`availability_smoke_06Z_f007_20261104T18Z/`. A separate future-cycle check returned NOMADS 403 and
+S3 404; the watcher classifies these differently and neither is treated as
+first-public evidence.
+
+This observation starts after the 18Z cycle time and only establishes what the
+observer receives during its polling window. Poll cadence, cache behavior, and
+the absent producer event schedule prevent a first-public or causal-decision
+claim. An index record is not a complete field range or #21 consumer-accepted
+input. Any successful target index will be followed by the existing bounded
+payload/decode/grid audit; no model score, outcome, label, or market price is
+part of this source-only observation.

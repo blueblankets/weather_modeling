@@ -1,0 +1,57 @@
+{
+  "audit_id": "rrfs_tmax_index_availability_20261104t18z_v1",
+  "created_utc": "2026-11-04T18:12:22Z",
+  "status": "frozen_before_observation",
+  "scope": {
+    "cycle_utc": "2026-11-04T18:00:00Z",
+    "feed": "prod",
+    "lead_hours": [6, 7],
+    "target_fields": {
+      "f006": "TMAX:2 m above ground, 5-6 hour max fcst, valid 23:00-00:00Z",
+      "f007": "TMAX:2 m above ground, 6-7 hour max fcst, valid 00:00-01:00Z"
+    },
+    "endpoints": [
+      "NOMADS operational RRFS production path",
+      "NOAA noaa-rrfs-ops-pds operational S3 bucket"
+    ]
+  },
+  "observation_window": {
+    "start_at_utc": "2026-11-04T18:20:00Z",
+    "stop_at_utc": "2026-11-04T21:00:00Z",
+    "poll_interval_seconds": 120,
+    "maximum_request_body_bytes": 2097152,
+    "maximum_requests": 320,
+    "estimated_index_transfer_bytes": 7040000,
+    "estimate_basis": "Four endpoint/lead .idx requests per round; prior 06Z/f007 index bodies were 21,005 and 22,078 bytes. The 2 MiB response cap bounds the 320-request window to 640 MiB before transport framing."
+  },
+  "preflight": {
+    "storage_free_bytes": 318937681920,
+    "storage_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets",
+    "test_command": ".venv\\Scripts\\python.exe -m unittest discover -s tests -p test_watch_rrfs_tmax_index_availability_v1.py -v",
+    "tests_passed": 5,
+    "live_smoke": {
+      "artifact_path": "reports/research/rrfs_operational_temperature_feasibility_v1/availability_smoke_06Z_f007_20261104T18Z/manifest.json",
+      "cycle_utc": "2026-11-04T06:00:00Z",
+      "lead_hour": 7,
+      "nomads_http_status": 200,
+      "nomads_index_bytes": 21005,
+      "nomads_index_sha256": "989a5168e7da92ebc524742a542c5a1aaee4ad130ed7d2c9e0f08390128a1a77",
+      "s3_http_status": 200,
+      "s3_index_bytes": 22078,
+      "s3_index_sha256": "7758f268f569ca575b412e7fc93984c166eee3ee44d2e8e3e7bff941619a477b",
+      "resumed_without_repeating_http_requests": true
+    },
+    "live_negative_check": {
+      "future_cycle_utc": "2026-11-05T18:00:00Z",
+      "lead_hour": 6,
+      "nomads_http_status": 403,
+      "s3_http_status": 404,
+      "interpretation": "403 is treated as access restriction and is not retried; 404 is only an observed response and does not imply continuous absence."
+    },
+    "watcher_script_path": "scripts/research/watch_rrfs_tmax_index_availability_v1.py",
+    "watcher_script_sha256": "4933959437f14652b154ebae8f54b66276e7b3eaa318ffea98e402786a77ce18"
+  },
+  "frozen_interpretation": "Record observer-side requests, selected response headers, body hashes, and the first response containing the exact TMAX index record. Poll gaps and cache behavior prevent a first-public claim. An index listing alone does not prove complete range retrieval, producer acceptance, event-time readiness, model skill, market edge, or executable value.",
+  "post_observation_action": "If any exact target index is observed, use the existing bounded auditor for payload, GRIB identity, interval, decode, finite-grid, and eight-station checks; compare the auditor's index body hash with the saved first-observed index. No outcome, label, market-price, or scoring access is permitted in this source-only audit.",
+  "source_schedule_reference": "https://marine.weather.gov/product.php?format=TXT&glossary=0&issuedby=WSH&product=PNS&site=ILM&version=26"
+}

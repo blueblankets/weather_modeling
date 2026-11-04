@@ -1,0 +1,46 @@
+{
+  "availability_ledger_sha256": "a47dac20876901d65201e1104d9080babcc5e6065146ae865837dbfdbfe4f629",
+  "config": {
+    "cycle_utc": "2026-11-04T06:00:00Z",
+    "endpoints": {
+      "nomads": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/prod/rrfs.20261104/06/rrfs.t06z.2dfld.3km.f007.conus.grib2",
+      "s3": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261104/06/rrfs.t06z.2dfld.3km.f007.conus.grib2"
+    },
+    "feed": "prod",
+    "lead_hours": [
+      7
+    ],
+    "max_index_bytes": 2097152,
+    "output_dir": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\rrfs-operational-temperature-feasibility-v1\\reports\\research\\rrfs_operational_temperature_feasibility_v1\\availability_smoke_06Z_f007_20261104T18Z",
+    "poll_interval_seconds": 30,
+    "schema": "rrfs_tmax_index_availability_config_v1",
+    "start_at_utc": "2026-11-04T18:08:51Z",
+    "stop_at_utc": "2026-11-04T18:14:51Z",
+    "user_agent": "weather-markets-rrfs-index-availability/1.0"
+  },
+  "end_state": "all_target_indexes_observed",
+  "interpretation": "Observer-side HTTP index availability only. A successful index response is not a first-public timestamp, a complete GRIB range, a producer-accepted input, or a model/market result. Compare recorded request windows and cache headers; never infer continuous absence between polls.",
+  "last_observed_404_by_target": {},
+  "missing_targets": [],
+  "schema": "rrfs_tmax_index_availability_v1",
+  "target_indexes": {
+    "nomads:f007": {
+      "index_snapshot": "nomads_f007.idx",
+      "request_completed_utc": "2026-11-04T18:09:52.306750Z",
+      "request_started_utc": "2026-11-04T18:09:52.065246Z",
+      "response_sha256": "989a5168e7da92ebc524742a542c5a1aaee4ad130ed7d2c9e0f08390128a1a77",
+      "target_range_end": 84763288,
+      "target_range_start": 83113966,
+      "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/prod/rrfs.20261104/06/rrfs.t06z.2dfld.3km.f007.conus.grib2.idx"
+    },
+    "s3:f007": {
+      "index_snapshot": "s3_f007.idx",
+      "request_completed_utc": "2026-11-04T18:09:52.455269Z",
+      "request_started_utc": "2026-11-04T18:09:52.315376Z",
+      "response_sha256": "7758f268f569ca575b412e7fc93984c166eee3ee44d2e8e3e7bff941619a477b",
+      "target_range_end": 84763288,
+      "target_range_start": 83113966,
+      "url": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.20261104/06/rrfs.t06z.2dfld.3km.f007.conus.grib2.idx"
+    }
+  }
+}

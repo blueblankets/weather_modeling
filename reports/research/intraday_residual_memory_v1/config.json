@@ -61,8 +61,16 @@
   },
   "design": {
     "name": "causal_lagged_residual_memory",
-    "source_features": ["hrrr_obs_residual_f", "gfs_obs_residual_f"],
-    "lags_minutes": [15, 30, 45, 60],
+    "source_features": [
+      "hrrr_obs_residual_f",
+      "gfs_obs_residual_f"
+    ],
+    "lags_minutes": [
+      15,
+      30,
+      45,
+      60
+    ],
     "lag_rule": "Use exactly one prior row at each UTC lag on the existing 15-minute grid, matching station and event_local_date; never cross dates or interpolate.",
     "ewm_half_life_minutes": 30,
     "weights": "For lag L in {15,30,45,60}, w(L)=2^(-L/30); normalize the four weights to sum to one.",
@@ -78,8 +86,18 @@
   "model": {
     "control": "C1+B 29-feature ridge refit on eligible rows only.",
     "candidate": "The identical C1+B control features plus the four frozen memory features.",
-    "ridge_alphas": [0.1, 1.0, 10.0, 100.0, 1000.0],
-    "threshold_grid_degf": [40, 110, 1],
+    "ridge_alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "threshold_grid_degf": [
+      40,
+      110,
+      1
+    ],
     "residual_clip_degf": 8.0,
     "scale": "Fixed per station/fold to candidate_scale_f in the frozen B OOF folds artifact; the same value is used for control and candidate. No scale search.",
     "alpha_selection": "Choose alpha on the existing chronological calibration dates only, minimizing event-date-mean CRPS at the fixed B scale; ties select the larger alpha. Fit preprocessing and ridge coefficients using only full-training dates."
@@ -109,6 +127,12 @@
       "p95_absolute_error_degradation_max_degf": 0.25,
       "p99_crps_degradation_max_degf": 0.25
     },
-    "outcome_policy": "Any pass is development-only and can authorize only a fresh confirmation after the #21/#11 causal-input and market-outcome gates. No production promotion, settlement-exact claim, Kalshi-edge claim, or trading claim is allowed from these exposed proxy dates."
+    "outcome_policy": "Any pass is development-only and can authorize only a fresh confirmation after the #21/#11 causal-input and market-outcome gates. No production promotion, settlement-exact claim, Kalshi-edge claim, or trading claim is allowed from these exposed proxy dates.",
+    "fit_minimums": {
+      "training_rows": 100,
+      "training_dates": 10,
+      "calibration_rows": 10,
+      "calibration_dates": 3
+    }
   }
 }

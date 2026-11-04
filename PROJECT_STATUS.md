@@ -105,6 +105,21 @@ certification; zero fresh accepted B+A events or authoritative outcomes exist.
 No model promotion, source collection or update to operational C1+B. See
 `reports/research/researcher5_hrrr_calibration_split_v1/REPORT.md`.
 
+**Researcher 5 #68 issued HRRR cloud/moisture future-path model — REJECTED
+(new preregistered development experiment, 2026-11-04).** The historical
+same-cycle HRRR supplemental forecast cloud/dewpoint trajectory source was
+available on all 62,472 original B cal/test physical decisions under assumed
+source timing; no external inputs downloaded. One frozen 28-fold/42,657-key
+score had balanced original B CRPS 0.91372024°F → candidate 0.90474036°F,
+delta **−0.00897988°F**, bootstrap 95% date CI [−0.01114865,−0.00689434]°F;
+6/8 stations point improve but KDEN/KSEA regress and 9 folds worsen.
+**Practical −0.010°F preregistration gate FAIL, #68 REJECT/NO_ADVANCE** despite
+bootstrap and original station/tail safety passing. The immutable full saved
+score passed separate 42,657-row nofit arithmetic audit; only a post-save
+diagnostic print used an obsolete metric name. Frozen B unchanged, source
+receipts and settlement unverifiable, 0 genuine future confirmation. Report:
+`reports/research/researcher5_hrrr_cloud_moist_path_v1/REPORT.md`.
+
 ## Current system
 
 | Layer | Current state |

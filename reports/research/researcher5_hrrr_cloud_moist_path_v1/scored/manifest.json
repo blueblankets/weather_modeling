@@ -1,0 +1,44 @@
+{
+  "experiment_id": "researcher5_hrrr_cloud_moist_path_v1",
+  "frozen_operational_B_changed": false,
+  "independent_confirmation": false,
+  "metrics_sha256": "7f9ce1bee8a4ee880f9a2241ebb82394ff48464aa79e146113563226dc42800a",
+  "original_b_parity": {
+    "folds": 28,
+    "keys": 42657,
+    "max_diffs": {
+      "crps_f": 1.6322498908039051e-12,
+      "label_f": 0.0,
+      "location_f": 2.2026824808563106e-12,
+      "scale_f": 0.0
+    }
+  },
+  "prediction_rows": 42657,
+  "predictions_sha256": "acbc360cb03f3a58850ad607c3d3be7ebfda75a4d4e0b7e1da02eae776b6f538",
+  "registration_sha256": "10a02c0189fa319ff2b0043d1e31dd9ad5befb564105fb412850c3d1dc65259c",
+  "schema_version": 1,
+  "scorer_sha256": "e5048e85c01142483f727bcbf566c340d9199a369aad7fad60ca209bb3fa3fbc",
+  "source_receipts": {
+    "A_csv_sha256": "1cae3286d4f0891754e79f66aebe21f1225ec272b7df02065e2a8a652b6ceba3",
+    "B_csv_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+    "frozen_B_predictions_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+    "label_source": "ACIS_proxy_daily_high_not_Kalshi_exact",
+    "no_foreign_worktree_read": true,
+    "original_A_B_source_only_proof": {
+      "lineage_manifest_sha256": "5e80fcf58ccbc6c3a749ae05451c73dd4f6625684f092561c29f4b8c30d774bf",
+      "signed_A_and_B_model_offset_lineage_sha256": "f265ae3c227d9a2cd4e56bbb7c796a13cd83865f2f7ad5c92e7da380825ec420",
+      "status": "PASS_SOURCE_CYCLE_CONSISTENCY_ASSUMED_NOT_RECEIPT_CERTIFIED",
+      "verified_station_date_decision_keys": 55673
+    },
+    "source_A_join_keys": 55673,
+    "source_B_local_only": true,
+    "source_availability_policy": "assumed_not_certified",
+    "stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+    "supplement_assumed_available": true,
+    "supplement_csv_sha256": "dfdbf5efabb82583d2f39b639c7e04d170526841004e8dcb6c433d973a8fd4f6",
+    "supplement_manifest_sha256": "a3f9152609bd150d6983baef47dced9ec7d2ce84b7af097bdd41f1f2199dc90e"
+  },
+  "status": "EXPOSED_DEVELOPMENT_NO_PROMOTION",
+  "uses_market_prices": false,
+  "verdict": "NO_ADVANCE"
+}

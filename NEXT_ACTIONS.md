@@ -108,6 +108,17 @@ derivation, obtain a new accepted event, or add #51/#64 to the operational
 #47 first cohort. Full contract and tests:
 `reports/research/researcher5_hrrr_calibration_split_v1/NATIVE_21_A_BRIDGE_HANDOFF.md`.
 
+**New distinct Researcher 5 #68 negative result:** Existing canonical HRRR
+supplemental future-cloud/moisture paths cover original Stage1 source keys
+under assumed issue timing, but the frozen four-term station correction
+misses the original practical −0.010°F CRPS gate (−0.008980°F, 6/8 station
+wins, 9 adverse folds). It is rejected and MUST NOT be retuned or promoted on
+these exposed 2026 folds. Separate #71 hourly issued HRRR temperature curve
+was preregistered before #68 outcomes; it is not a posthoc #68 salvage.
+Real native #21 raw-to-29 plus new cloud/moist path source-ready proof, #11
+operator-correct weather labels/quotes and genuinely new accepted dates are
+still absent. Frozen B stays operational and #51 remains future-only.
+
 1. **Recover the 32 missing Innovation V2 source records.**
    Recover genuine source-bound GFS plus all 31 GEFS-member records for the
    KDEN 2026-07-16 ledger row, validate their immutable identities, and rerun all

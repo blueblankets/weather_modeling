@@ -1,7 +1,7 @@
 # Project Status
 
 Status: **CANONICAL CURRENT STATE**
-As of: **2026-11-04**
+As of: **2026-11-05**
 Integrated baseline: documentation authority and fixed-LST settlement-window repair
 
 This file answers what is true now. Branch results are labeled separately from
@@ -81,7 +81,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | **ACTIVE** — source inventory, resumable framework, and LAV adapter/plan committed; required live/interruption/endurance evidence not yet reported |
 | RRFSv1 temperature source feasibility | `codex/rrfs-operational-temperature-feasibility-v1` | **ACTIVE, SOURCE-ONLY** — pre-implementation parallel evidence remains: the 2026-10-29 00Z TMAX cycle has contiguous f01-f32 coverage, all 32 fields decoded with finite grids/eight station points aligned, and all NOMADS/S3 payload pairs byte-identical (53,474,931 indexed bytes per endpoint); NCO confirms RRFS/REFS operational start at 12Z on 2026-11-03; three post-transition production cycles from the observed `/prod/rrfs.YYYYMMDD/CC/` layout pass field/decode/grid checks. One 2026-11-04 00Z/f006 production field from the operational S3 bucket is byte-identical with NOMADS (1,628,963 bytes; SHA-256 `24100c63302eefee59bdc3002bb32725ff9340be77df8db3db1c8804bf2112c4`) and decodes to the expected TMAX period with all eight grid points aligned. Two 2026-11-04 06Z production fields from operational S3 and NOMADS are byte-identical: f006 (1,651,747 bytes; SHA-256 `b5cea7f581bef2e7ed08ffd01f9bf8a19cab96e66d1764b539b4ec157cbd5942`), locally retrieved at 10:10Z about 50 minutes before its 11-12Z interval; and f007 (1,649,323 bytes; SHA-256 `da4036153289d4b6aad25824803120a18c419ab70760acd6b1d5470e2b7634b6`), retrieved at 10:51Z about 69 minutes before its 12-13Z interval. Both pass the same decode/grid checks. Their manifest SHA-256 values are `b17ab8fbdd68bb9943ea59f2056d3fc76552419406aef87a0bed5d170557f188` and `36818bd6a1902dcfa598e6422d1e38e3a4ed2130de095cf6fd36a0f63136374c`, respectively. These are two fields from one cycle and do not prove first-public or consumer-accepted timing. One Nov 4 00Z cycle captured f06-f32, the union covering all eight fixed-LST target windows, at 02:54-02:57Z before the earliest 05Z target start. These are research-side request/response receipts, not first-public timestamps or consumer-accepted input receipts; recurring event-time availability, the C1+B producer handoff, score, and model value remain open |
-| Settlement-aware discrete probability head | branch from corrected benchmark integration | **NEXT CONTROLLED EXPERIMENT** — preserve C1 center and row eligibility; isolate adaptive distribution value before changing location |
+| GOES ABI fractional snow cover source feasibility | `codex/rrfs-operational-temperature-feasibility-v1`, task #99 | **BOUNDED PREFLIGHT NO-GO** — FAA-coordinate audit found 35/144 good station-pixels and zero positive FSC values; historical download receipts do not establish causal first-public timing. No model score. See the indexed source report. |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -89,6 +89,7 @@ merged into `main` as of this status date.
 |---|---|---|
 | `codex/settlement-running-lower-bound-audit-v1` | `f6de1e2` | audited; integrate negative result |
 | `codex/residual-innovation-fresh-confirmation-v2` | `8b192fb` | audited; do not promote universal exact-05 residual |
+| `codex/settlement-distribution-representation-v2` | `775863a` | independently audited; reject bounded soft-prior candidate on KMSY/tail gates; integrate negative result |
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |

@@ -1,0 +1,45 @@
+{
+  "captured_utc": "2026-11-05T09:28:44.513428Z",
+  "objects": [
+    {
+      "bytes": 202932,
+      "headers": {
+        "content-length": "202932",
+        "content-type": "binary/octet-stream",
+        "date": "Thu, 05 Nov 2026 09:28:43 GMT",
+        "etag": "\"33aa07a35345c521a67c0786813f208a\"",
+        "last-modified": "Wed, 04 Nov 2026 18:04:44 GMT",
+        "x-amz-request-id": "6QKFF4JX9VAP7021"
+      },
+      "http_status": 200,
+      "key": "ABI-L2-FSCC/2026/308/18/OR_ABI-L2-FSCC-M6_G18_s20263081801185_e20263081803558_c20263081804346.nc",
+      "path": "reports/research/goes_abi_fsc_snow_source_feasibility_v1/samples/20261104T18Z/G18_ABI-L2-FSCC.nc",
+      "request_completed_utc": "2026-11-05T09:28:44.071912Z",
+      "request_started_utc": "2026-11-05T09:28:43.657747Z",
+      "satellite": "G18",
+      "sha256": "e925dd4c376607307975edb481cefd025afc6f53ce735e3f6637b557acccb2cf",
+      "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FSCC/2026/308/18/OR_ABI-L2-FSCC-M6_G18_s20263081801185_e20263081803558_c20263081804346.nc"
+    },
+    {
+      "bytes": 339577,
+      "headers": {
+        "content-length": "339577",
+        "content-type": "binary/octet-stream",
+        "date": "Thu, 05 Nov 2026 09:28:43 GMT",
+        "etag": "\"caeeddcb754c831d48f734c296bc74e8\"",
+        "last-modified": "Wed, 04 Nov 2026 18:04:43 GMT",
+        "x-amz-request-id": "35YD7WAAAG7H3R1T"
+      },
+      "http_status": 200,
+      "key": "ABI-L2-FSCC/2026/308/18/OR_ABI-L2-FSCC-M6_G19_s20263081801179_e20263081803552_c20263081804323.nc",
+      "path": "reports/research/goes_abi_fsc_snow_source_feasibility_v1/samples/20261104T18Z/G19_ABI-L2-FSCC.nc",
+      "request_completed_utc": "2026-11-05T09:28:44.512323Z",
+      "request_started_utc": "2026-11-05T09:28:44.073150Z",
+      "satellite": "G19",
+      "sha256": "ddd5a0211c7f76e3fd687ee8d69a09d882272facb59e948798a37ed989faefea",
+      "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FSCC/2026/308/18/OR_ABI-L2-FSCC-M6_G19_s20263081801179_e20263081803552_c20263081804323.nc"
+    }
+  ],
+  "schema": "goes_fsc_bounded_real_source_smoke_v1",
+  "scope": "Two public GOES-18/19 ABI-L2-FSCC CONUS products for source-format and station-coverage feasibility only; no model rows, labels, market data, or scores."
+}

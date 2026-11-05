@@ -1,0 +1,65 @@
+{
+  "schema": "goes_fsc_stratified_source_preflight_v1",
+  "selection_method": "public NOAA S3 ListObjectsV2 by exact YYYY/DDD/HH prefixes",
+  "selection_checked_utc": "2026-11-05T09:56:46.691Z",
+  "seasons_windows": [
+    "2026-01-15 15Z",
+    "2026-01-15 21Z",
+    "2026-07-15 15Z",
+    "2026-07-15 20Z"
+  ],
+  "selection_note": "G19 2026-07-15 21Z and 22Z prefixes had zero objects; 20Z was selected as the nearest same-day afternoon scan available from both satellites.",
+  "estimated_new_bytes": 2165040,
+  "existing_sample_bytes_at_run": 542509,
+  "cap_bytes": 20971520,
+  "objects": [
+    {
+      "sample": "winter_morning_20260115T15Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/015/15/OR_ABI-L2-FSCC-M6_G18_s20260151501186_e20260151503559_c20260151505104.nc",
+      "listed_size_bytes": 80013
+    },
+    {
+      "sample": "winter_morning_20260115T15Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/015/15/OR_ABI-L2-FSCC-M6_G19_s20260151501180_e20260151503553_c20260151505084.nc",
+      "listed_size_bytes": 312182
+    },
+    {
+      "sample": "winter_afternoon_20260115T21Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/015/21/OR_ABI-L2-FSCC-M6_G18_s20260152101187_e20260152103560_c20260152105225.nc",
+      "listed_size_bytes": 229816
+    },
+    {
+      "sample": "winter_afternoon_20260115T21Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/015/21/OR_ABI-L2-FSCC-M6_G19_s20260152101164_e20260152103537_c20260152105075.nc",
+      "listed_size_bytes": 385307
+    },
+    {
+      "sample": "summer_morning_20260715T15Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/196/15/OR_ABI-L2-FSCC-M6_G18_s20261961501192_e20261961503566_c20261961504310.nc",
+      "listed_size_bytes": 182802
+    },
+    {
+      "sample": "summer_morning_20260715T15Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/196/15/OR_ABI-L2-FSCC-M6_G19_s20261961501178_e20261961503554_c20261961504299.nc",
+      "listed_size_bytes": 350639
+    },
+    {
+      "sample": "summer_afternoon_20260715T20Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/196/20/OR_ABI-L2-FSCC-M6_G18_s20261962001193_e20261962003566_c20261962004338.nc",
+      "listed_size_bytes": 203004
+    },
+    {
+      "sample": "summer_afternoon_20260715T20Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/196/20/OR_ABI-L2-FSCC-M6_G19_s20261962001179_e20261962003553_c20261962004331.nc",
+      "listed_size_bytes": 421277
+    }
+  ]
+}

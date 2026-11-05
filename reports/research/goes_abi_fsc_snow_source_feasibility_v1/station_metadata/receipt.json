@@ -1,0 +1,79 @@
+{
+  "schema": "aviationweather_airport_coordinate_receipt_v1",
+  "source_url": "https://aviationweather.gov/api/data/airport?ids=KATL%2CKAUS%2CKBOS%2CKDEN%2CKLAX%2CKMSY%2CKPHX%2CKSEA&format=json",
+  "request_started_utc": "2026-11-05T10:06:59.094Z",
+  "request_completed_utc": "2026-11-05T10:06:59.395Z",
+  "http_status": 200,
+  "response_date": "Thu, 05 Nov 2026 10:06:58 GMT",
+  "content_length_header": "5837",
+  "bytes": 5837,
+  "sha256": "64ac11342be50adc3d1bf5bccbc4b920e775744d263ff81e53b0f04428716ef2",
+  "raw_path": "reports/research/goes_abi_fsc_snow_source_feasibility_v1/station_metadata/aviationweather_airport_coordinates_raw.json",
+  "station_count": 8,
+  "coordinates": [
+    {
+      "icao_id": "KATL",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 33.6367,
+      "lon": -84.4279,
+      "name": "ATLANTA/HARTSFIELD/JACKSON ATLANTA INTL "
+    },
+    {
+      "icao_id": "KAUS",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 30.1945,
+      "lon": -97.6699,
+      "name": "AUSTIN/AUSTIN-BERGSTROM INTL "
+    },
+    {
+      "icao_id": "KBOS",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 42.3629,
+      "lon": -71.0064,
+      "name": "BOSTON/GENERAL EDWARD LAWRENCE LOGAN INTL "
+    },
+    {
+      "icao_id": "KDEN",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 39.8617,
+      "lon": -104.6732,
+      "name": "DENVER/DENVER INTL "
+    },
+    {
+      "icao_id": "KLAX",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 33.9425,
+      "lon": -118.408,
+      "name": "LOS ANGELES/LOS ANGELES INTL "
+    },
+    {
+      "icao_id": "KMSY",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 29.9933,
+      "lon": -90.259,
+      "name": "NEW ORLEANS/LOUIS ARMSTRONG NEW ORLEANS INTL "
+    },
+    {
+      "icao_id": "KPHX",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 33.4343,
+      "lon": -112.0116,
+      "name": "PHOENIX/PHOENIX SKY HARBOR INTL "
+    },
+    {
+      "icao_id": "KSEA",
+      "source": "FAA",
+      "type": "ARP",
+      "lat": 47.4499,
+      "lon": -122.3118,
+      "name": "SEATTLE/SEATTLE-TACOMA INTL "
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "goes_fsc_poststorm_sample_v1",
+  "selection_method": "Four GOES scans one day after the NWS/WPC-documented Jan 24-26 2026 winter storm; use product DQF/FSC only, no temperature labels or market outcomes.",
+  "event_reference": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm1/stormsum_5.html",
+  "selected_utc": "2026-11-05T10:05:11.074Z",
+  "prior_sample_bytes": 3955293,
+  "estimated_new_bytes": 1413420,
+  "all_sample_cap_bytes": 20971520,
+  "objects": [
+    {
+      "sample": "poststorm_morning_20260126T15Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/026/15/OR_ABI-L2-FSCC-M6_G18_s20260261501181_e20260261503555_c20260261505160.nc",
+      "listed_size_bytes": 80591
+    },
+    {
+      "sample": "poststorm_morning_20260126T15Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/026/15/OR_ABI-L2-FSCC-M6_G19_s20260261501177_e20260261503550_c20260261505158.nc",
+      "listed_size_bytes": 516688
+    },
+    {
+      "sample": "poststorm_afternoon_20260126T21Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/026/21/OR_ABI-L2-FSCC-M6_G18_s20260262101182_e20260262103555_c20260262105144.nc",
+      "listed_size_bytes": 211250
+    },
+    {
+      "sample": "poststorm_afternoon_20260126T21Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/026/21/OR_ABI-L2-FSCC-M6_G19_s20260262101177_e20260262103550_c20260262105175.nc",
+      "listed_size_bytes": 604891
+    }
+  ]
+}

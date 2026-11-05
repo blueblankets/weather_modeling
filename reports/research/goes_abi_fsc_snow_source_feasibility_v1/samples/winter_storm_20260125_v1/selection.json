@@ -1,0 +1,36 @@
+{
+  "schema": "goes_fsc_winter_storm_sample_v1",
+  "selection_method": "One NWS/WPC-documented winter storm date, sampled at 15Z and 21Z in both GOES views; no temperature labels or market outcomes used.",
+  "event_reference": "https://www.wpc.ncep.noaa.gov/storm_summaries/storm1/stormsum_5.html",
+  "event_context": "NWS WPC Storm Summary Number 5, issued 2026-01-25 09:00 CST, describes widespread snow, sleet, and freezing rain from the southern Plains into the Mid-Atlantic and New England.",
+  "selected_utc": "2026-11-05T10:02:39.041Z",
+  "existing_sample_bytes": 2707549,
+  "estimated_new_bytes": 1247744,
+  "project_cap_bytes": 20971520,
+  "objects": [
+    {
+      "sample": "winter_storm_morning_20260125T15Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/025/15/OR_ABI-L2-FSCC-M6_G18_s20260251501180_e20260251503553_c20260251505089.nc",
+      "listed_size_bytes": 81055
+    },
+    {
+      "sample": "winter_storm_morning_20260125T15Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/025/15/OR_ABI-L2-FSCC-M6_G19_s20260251501176_e20260251503549_c20260251505204.nc",
+      "listed_size_bytes": 357208
+    },
+    {
+      "sample": "winter_storm_afternoon_20260125T21Z",
+      "satellite": "G18",
+      "key": "ABI-L2-FSCC/2026/025/21/OR_ABI-L2-FSCC-M6_G18_s20260252101180_e20260252103553_c20260252105065.nc",
+      "listed_size_bytes": 253419
+    },
+    {
+      "sample": "winter_storm_afternoon_20260125T21Z",
+      "satellite": "G19",
+      "key": "ABI-L2-FSCC/2026/025/21/OR_ABI-L2-FSCC-M6_G19_s20260252101176_e20260252103549_c20260252105105.nc",
+      "listed_size_bytes": 556062
+    }
+  ]
+}

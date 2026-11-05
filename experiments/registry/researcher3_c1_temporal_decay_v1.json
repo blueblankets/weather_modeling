@@ -1,0 +1,43 @@
+{
+  "experiment_id": "researcher3_c1_temporal_decay_v1",
+  "owner": "Researcher 3",
+  "base_commit": "da8372a2b9178ebbc42f810e33e912ba60542861",
+  "branch": "codex/researcher3-c1-temporal-decay-v1",
+  "hypothesis": "A fixed 365-day exponential half-life on full-history C1 training residuals will reduce held-out equal-station/event-date CRPS by at least 0.01°F versus uniform date weights, because recent forecast and observation behavior may better represent the current error regime.",
+  "candidate_family": "One fixed half-life of 365 days. Multiply the accepted equal-event-date training weight by 2^(-age_days/365), with age measured from label_available_at_utc to the first calibration decision; normalize weights to the number of training event dates. Add no predictors. Keep the frozen C1 architecture, alpha and logistic-scale calibration grids, location rule, thresholds, and test keys unchanged.",
+  "new_information": "The full-history C1 trainer gives equal date weight to older and newer records, leaving age-dependent nonstationarity untested. Temporal weighting tests slow drift without opening a new source family. Older rolling-window reports use a different legacy model/target and do not test this C1 trainer.",
+  "allowed_datasets": [
+    "Accepted C1 +30-minute feature artifact: ../../.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/features.csv.gz; 111577 primary keys; SHA-256 64e516bd3c8b794c063755e60c59f64012e6957397cb92af171fde49d6f4d9ad.",
+    "Accepted C1 fold identities: ../../.additional-forecast-collector/reports/research/lav_native_feature_integration_v1/folds.json; SHA-256 481c90fac908dec40313777d9b0b47c207bb1c968b268179637ef9aed9e9ddb3.",
+    "Full-history Stage-1 panel: ../../data/processed/full_history_causal_training_panel_v1/PANEL_MANIFEST.json; 768 partitions; SHA-256 3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325.",
+    "Frozen full-history C1 evaluator config: reports/research/full_history_c1_baseline_v1/config.json; SHA-256 2cb35f1cf982786422c88819cc227234fb2f9b79d24b6ec330648f4273d9ce26.",
+    "Saved full-history C1 output is used only for exact test-key and label identity: reports/research/full_history_c1_baseline_v1/scored/predictions.csv.gz; SHA-256 3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489."
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": false,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "Use the source selection, feature availability, 30-minute accepted-primary lag, and row eligibility already frozen in the Stage-1/C1 manifests; add no source inputs. At each fold, train rows must precede the earliest calibration event date and label_available_at_utc must be no later than the first calibration decision timestamp. Calibration labels must be available by the first test decision. Test keys and feature rows remain the exact frozen C1 accepted +30-minute keys. The data are historical ACIS-proxy development records; no exact settlement or live source certification is claimed.",
+  "training_interval": "For each of the original 28 station/fold partitions, use all Stage-1 model-eligible full-history dates before the earliest calibration date, filtered by the exact training label-availability cutoff above. Use original calibration dates with labels available by the first test decision, original embargo dates, and the exact original test dates/keys.",
+  "development_folds": [
+    "Original accepted C1 +30-minute folds, all eight stations, 28 station/fold identities. Test set must exactly match the saved full-history C1 test keys (42,657 decisions)."
+  ],
+  "primary_metric": "Decayed-arm minus uniform-date-weight full-distribution CRPS over the frozen 40-110°F integer threshold grid; average decisions within station/event-date, event dates equally within stations, then stations equally. Uncertainty is a 10,000-draw station-stratified event-date bootstrap, seed 20261104.",
+  "baseline": "Uniform accepted equal-event-date training weights using the same exact training rows and label availability cutoff, same C1 features and location rule, same alpha/scale selection grids on the same label-available calibration rows, and same test keys. The previously saved full-history score is not the comparator because its date-only training cutoff includes 1,432 repeated decision rows whose labels were not yet available at calibration time.",
+  "safety_checks": [
+    "Verify Stage-1 manifest, accepted C1 features/folds, evaluator config and saved test keys against registered hashes before any fit.",
+    "Require exact 42,657 test-key parity, unchanged test labels, 8 stations and 28 folds; use identical rows for both arms.",
+    "Fail closed if any training label is available after its fold's first calibration decision or any calibration label is available after its fold's first test decision. Require at least 15 calibration event dates per fold; the pre-score support audit found 17 at the minimum.",
+    "Report station-level and early/midday/late CRPS, central-90 interval coverage, fold alpha/scale, and effective training-date counts.",
+    "Advance only if pooled CRPS improves by at least 0.01°F, its 95% interval is below zero, at least 6/8 stations improve, and no station mean regression exceeds +0.02°F.",
+    "Use no market prices, payouts, bracket RPS, trades, or post-score station selection."
+  ],
+  "stop_conditions": [
+    "Stop before fitting if an input hash, fold identity, availability cutoff, test key or label parity check fails, or any fold has fewer than 15 label-available calibration event dates.",
+    "Run exactly one 365-day half-life candidate; do not test or tune alternate half-lives on the test set.",
+    "If the development gate fails or is inconclusive, record the result and stop this specification; no retuning on these exposed dates.",
+    "All retrospective labels and the full-history test period are exposed; no promotion, causal-settlement, market-edge, or profitability claim follows."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "weather_probability_distribution"
+}

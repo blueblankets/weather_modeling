@@ -1,0 +1,42 @@
+{
+  "ACIS_plus7day_publication_certified": false,
+  "Kalshi_settlement_station_operator_revision_bound": false,
+  "experiment_id": "researcher6_latent_operator_mixture_v1",
+  "genuinely_future_complete_eight_station_dates": 0,
+  "historical_last_lambda_by_clock_SYNTHETIC_ONLY": {
+    "late": 0.0,
+    "midday": 0.0,
+    "morning": 0.0
+  },
+  "historical_last_week_SYNTHETIC_ONLY": "2026-06-29",
+  "historical_week_state_sha256": "1c1de668335688531de31e230d858046daacedd52ff708c6e6b7f037bbb4e73d",
+  "independent_model_review_complete": false,
+  "max_future_cohort_calendar_days": 90,
+  "next_gate": "An independent, preregistered prospective model after NO_ADVANCE; #21 receipt-certified original B event; #11 exact settlement and quote operator binding; 75 genuinely unseen complete station-dates",
+  "original_55_coefficients_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "original_B_29feature_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "original_B_genesis_hash": "2d8a12250f3df33d6a4a11f371f96b741e9422ac5ba924b15022394511ab1b40",
+  "original_B_operator_columns": [
+    "max_temp_so_far_f",
+    "consensus_remaining_max_f"
+  ],
+  "original_B_real_accepted_events_in_freeze_ledger": 0,
+  "original_B_schema_sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "original_source_asof_max_predictions_sha256": "489058a169eba9bb427f80657802c05babf120ea117b81fa9fc1f502f7465712",
+  "real_inference_enabled": false,
+  "registered_model_sha256": "adf37122a1b219854368c55584c7354fea04ac51697634169fde086a1de7baea",
+  "required_future_complete_dates": 75,
+  "required_original_B_feature_count": 29,
+  "source_first_public_receive_parser_ready_certified": false,
+  "source_station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "status": "DISABLED_NEGATIVE_DEVELOPMENT_ONLY"
+}

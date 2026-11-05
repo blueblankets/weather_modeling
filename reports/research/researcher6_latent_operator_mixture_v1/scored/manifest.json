@@ -1,0 +1,28 @@
+{
+  "ACIS_proxy_label_plus7_day_publication_certified": false,
+  "artifacts": {
+    "metrics.json": {
+      "bytes": 10446,
+      "sha256": "698f405622b3ee827ac00a7e7b28d41496c9c802e4e41a70f9a7ef74e836b431"
+    },
+    "predictions.csv.gz": {
+      "bytes": 2208506,
+      "sha256": "ee05422eadb535d9ffa3f9e20ff5713ad5b2f43cf9a8a6674831acec0df03acd"
+    },
+    "weekly_parameters.json": {
+      "bytes": 35457,
+      "sha256": "1c1de668335688531de31e230d858046daacedd52ff708c6e6b7f037bbb4e73d"
+    }
+  },
+  "exact_exchange_operator_and_quotes_bound": false,
+  "experiment_id": "researcher6_latent_operator_mixture_v1",
+  "historically_exposed_only": true,
+  "original_55_coefficients_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "original_55_sha256": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+  "original_B_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "original_asof_source_max_sha256": "489058a169eba9bb427f80657802c05babf120ea117b81fa9fc1f502f7465712",
+  "original_stage1_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325",
+  "prospective_live_enabled": false,
+  "registry_sha256": "adf37122a1b219854368c55584c7354fea04ac51697634169fde086a1de7baea",
+  "source_first_received_parser_ready_certified": false
+}

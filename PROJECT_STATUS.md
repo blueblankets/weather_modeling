@@ -22,6 +22,22 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
+**Researcher 6 task #95: NO_ADVANCE two-mode operator
+discrepancy mixture.** The original as-of Stage1
+observed maximum and original #55/B location informed
+a fixed 2°F cooler latent verification-regime mixture
+using only previous OOF station days at least seven
+days before the Monday training week. All 66
+past-only time-band/week candidate training states
+failed registered broad prior CRPS/coverage support,
+so every one of 42,657 predictions is exact
+#55 fallback (CRPS 0.890793°F and central90
+87.68%). No new data, original source receipts
+and ACIS settlement/operator not certified,
+12 tests and full no-fit saved grid/chrono/source
+audits pass. Original C1+B unchanged.
+See reports/research/researcher6_latent_operator_mixture_v1/REPORT.md.
+
 **Researcher 6 task #94 nonlinear beta-CDF shape: NO_ADVANCE.**
 On all 42,657 original B/#55 heldout keys and 28 folds,
 strict Monday-week, seven-day-past OOF CDF calibration

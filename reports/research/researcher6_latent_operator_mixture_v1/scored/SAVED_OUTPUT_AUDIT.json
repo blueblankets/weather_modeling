@@ -1,0 +1,32 @@
+{
+  "activated_week_band_states": 0,
+  "authoritative_market_settlement_bound": false,
+  "experiment_id": "researcher6_latent_operator_mixture_v1",
+  "fresh_chronological_confirmation": false,
+  "new_minus_55_CRPS_f": 0.0,
+  "new_minus_B_CRPS_f": -0.02292739846064253,
+  "no_new_external_data": true,
+  "no_new_fit_in_audit": true,
+  "non_gating_seven_observed_day_CI_vs_55": [
+    0.0,
+    0.0
+  ],
+  "non_gating_seven_observed_day_CI_vs_B": [
+    -0.03343191315665224,
+    -0.011855816661752797
+  ],
+  "original_ACIS_label_7day_publication_certified": false,
+  "original_decisions": 42657,
+  "original_folds": 28,
+  "original_station_dates": 814,
+  "recomputed_CRPS_max_errors": {
+    "55": 0.0,
+    "B": 1.7763568394002505e-15,
+    "new": 0.0
+  },
+  "saved_prediction_sha256": "ee05422eadb535d9ffa3f9e20ff5713ad5b2f43cf9a8a6674831acec0df03acd",
+  "saved_weekly_state_sha256": "1c1de668335688531de31e230d858046daacedd52ff708c6e6b7f037bbb4e73d",
+  "source_first_receipt_certified": false,
+  "verdict": "SAVED_TWO_MODE_B55_SOURCE_CHRONO_AND_CDF_ARITHMETIC_PASS",
+  "week_band_states": 66
+}

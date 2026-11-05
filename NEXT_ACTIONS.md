@@ -8,6 +8,30 @@ in research reports and the archive.
 
 ## Experiment coordination integration (not a research experiment)
 
+**R6 #95 registered latent-operator mixture: NO_ADVANCE.**
+The second distinct post-#72 mechanism tests a
+full two-component distribution, with one main
+frozen #55 mode and fixed -2°F alternative
+whose bounded weight uses only already observed
+source maximum, civil clock, and prior OOF
+outcomes. All 66 frozen past-only Monday/band
+fits chose lambda=0 under registered 7-day
+lag, broad-station, lower-tail coverage and
+proper-score support. New CRPS and coverage
+remain exactly #55 (0.890793°F, 87.68%);
+no forecast changed. Full original 42,657
+decision probability/math/source/chrono
+saved-only audit and 12 tests passed; all
+source/weather downloads excluded.
+Keep #95 rejected and original B operational.
+Avoid post-hoc looser beta/mixture weights or
+city selection on these exposed outcomes.
+Meaningful future improvements need a
+different actual causal predictor mechanism
+or source-certified prospective receipts/target
+operator #21/#11; do not reinterpret
+synthetic #47/standalone shadow as live.
+
 **Researcher 6 task #94 NO_ADVANCE handoff:** A fixed
 nonlinear monotone beta transform of the full #55 CDF,
 using only prior original OOF #55 forecasts and

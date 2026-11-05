@@ -303,6 +303,10 @@ def preflight() -> dict[str, Any]:
             or key_set_sha(fallback_keys) != p["fallback_keys_sha256"]
             or key_set_sha(market_key_set) != p["market_key_set_sha256"]):
         raise ScreenError("candidate-to-market coverage or exact fallback identity mismatch")
+    max_base_center_diff = max(
+        abs(candidate[k]["base_location"] - reference[k]["location"])
+        for k in candidate
+    )
     counts = dict(sorted(Counter(k[0] for k in fallback_keys).items()))
     station_dates = len({(k[0], k[1]) for k in market_key_set})
     result = {

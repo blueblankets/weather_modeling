@@ -102,8 +102,8 @@
   },
   "scorer": {
     "path": "scripts/research/score_r1_r6_operator_aware_market_rps_v1.py",
-    "bytes": 32593,
-    "sha256": "b1ce2a2e39e2c7fb33f3e9834921285efb5d11670011a29390d315de726aaeba"
+    "bytes": 32728,
+    "sha256": "755465640a1933a12bbedfbeed375bfe8fdd5187c687fdbf42fb272358b34583"
   },
   "preflight": {
     "path": "reports/research/r1_r6_operator_aware_market_rps_v1/PREFLIGHT.json",

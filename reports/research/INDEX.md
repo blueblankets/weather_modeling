@@ -26,6 +26,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `researcher7_prequential_width_v1/` | Exact 42,657 frozen B decision keys, #48 date-purged prequential OOF center and #45 prior-OOF calibrated scale | New preregistered combination 0.888662F CRPS vs B 0.913720, #45 0.900116, #48 0.901758; both incremental station-date bootstrap CIs below zero, station/tail gates pass; exposed proxy development, source timing and independent #48 review pending, NO promotion | task #53, branch `codex/researcher7-prequential-width-v1`, `REPORT.md`, score/manifest |
 
 | researcher3_gefs_future_peak_phase_v1/ | Exact 42,657 #53 keys; full-day GEFS member peak phase; May–June 2026 assumed-timing diagnostic | SOURCE-ONLY / NO_SCORE: no certified first-public or feature-ready receipt; retained +0.003313°F diagnostic is non-causal and cannot advance | task #93, branch codex/researcher3-gefs-future-peak-phase-v1, REPORT.md, Amendment 001, scored manifest |
+| researcher3_c1_temporal_decay_v1/ | 42,657 exact C1 test decisions, eight stations, 28 folds | 365-day full-history decay improves pooled CRPS by 0.016470 F but only 5/8 station means improve; preregistered NO_ADVANCE | task #96, branch codex/researcher3-c1-temporal-decay-v1, REPORT.md, scored manifest |
 
 ## Index update rule
 

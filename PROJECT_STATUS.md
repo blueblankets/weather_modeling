@@ -142,6 +142,15 @@ not merged into `main` as of this status date.
   improved, and historical issue/feature-ready timing remained assumed. Reject
   this candidate without station rescue or retuning; frozen B remains.
 
+- R5 task #71, `codex/researcher5-hrrr-thermal-curvature-v1` at `6b441bf`:
+  the preregistered hourly issued-HRRR temperature curvature lowered exposed
+  family-B CRPS by `0.007413°F` (95% station/date CI
+  `[-0.009224, -0.005700]`), but failed the frozen `0.010°F` practical-gain
+  gate. KDEN and KSEA point estimates were adverse, with nine of 28 folds
+  regressing. The saved-output audit passed, but historical first receipt and
+  exact settlement timing remain uncertified. Reject this candidate and stop
+  retuning the exposed curve family; see its branch report.
+
 - R1 task #73, `codex/r1-r7-composite-market-rps-v1` at the frozen protocol
   commit `0fda9ed`: the existing-data HRRR cycle-to-cycle remaining-maximum
   correction scored `0.9137568663°F` versus family B `0.9137202436°F` on 42,657
@@ -224,7 +233,8 @@ not merged into `main` as of this status date.
 |---|---|---|
 | Additional forecast collector | `codex/additional-forecast-collector-v1` at `1c45151` | Existing implementation preserved; no new collection or collector run in Researcher 1's current user-directed scope |
 | Adaptive discrete probability head | `codex/settlement-aware-discrete-head-v1` and `codex/settlement-distribution-representation-v2` | **REJECTED** by station/tail safeguards; do not treat as the next experiment |
-| R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1`, preregistered before #68 scored | Active under R5; existing Stage1 data only, with historical receipt and settlement timing uncertified |
+| R6 task #72 operator-aware center | `codex/researcher6-operator-aware-center-v1` | One frozen existing-data weather score in progress under R6; no source collection |
+| R1 task #89 conditional #72 market-RPS screen | `codex/r1-r6-operator-aware-market-rps-v1` | Predeclared and claimed; no score until #72 passes its weather gate and existing inputs pass key-only preflight |
 
 ## Completed isolated work awaiting audit or integration
 
@@ -247,6 +257,7 @@ not merged into `main` as of this status date.
 | `codex/r1-r7-composite-market-rps-v1` | #82 at `c649fb2` | Exact-time midpoint temperature calibration **NO ADVANCE**; execution exceeded the one-score allowance, so retain only as a development diagnostic; do not retune on the exposed panel |
 | `codex/r1-r7-weather-market-pool-v1` | #85 at `5ae388b` | R7 #53 weather-to-midpoint pool is inconclusive and does not advance; exposed, correlated development only |
 | `codex/r1-r7-station-aware-pool-v1` | #88 at `9d9d8a5` | Station-aware #53 pool did not advance; all-row effect was tiny and interval crossed zero; no retuning on exposed panel |
+| `codex/researcher5-hrrr-thermal-curvature-v1` | #71 at `6b441bf` | Rejected under the frozen practical CRPS gate; no retuning on exposed folds |
 
 ## Important limitations
 
@@ -268,9 +279,10 @@ not merged into `main` as of this status date.
 
 Keep #53 as an exposed weather-skill lead only; do not retune its rows or call
 it a market edge. R1 #85 and #88 did not establish a useful market adjustment,
-and #86's high-disagreement overlay was harmful. The next queued model path is
-a distinct intraday residual representation using existing corrected-base
-inputs, after checking for overlap with active owners. The current user
-direction prohibits new collection, so fresh source-bound confirmation is not
-available in this assignment. The ASOS five-minute operator limitation
-remains a separate settlement gate. See `NEXT_ACTIONS.md`.
+and #86's high-disagreement overlay was harmful. The full intraday-residual
+queue item overlaps the already rejected/no-go #4, #40, #49, and #71 feature
+families; a repeat on the same exposed panel is not justified. R6 #72 is the
+only current owner-scored weather candidate. R1 #89 has frozen one conditional
+screen against existing market rows if #72 passes. No data collection or
+source refresh is part of this assignment. The ASOS five-minute operator
+limitation remains a separate settlement gate. See `NEXT_ACTIONS.md`.

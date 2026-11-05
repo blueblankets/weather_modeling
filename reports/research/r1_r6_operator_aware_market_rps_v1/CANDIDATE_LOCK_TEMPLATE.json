@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "experiment_id": "r1_r6_operator_aware_market_rps_v1",
+  "status": "WAITING_FOR_R6_TASK_72_TERMINAL_RESULT",
+  "source_task": 72,
+  "source_branch": "codex/researcher6-operator-aware-center-v1",
+  "required_registered_verdict": "ADVANCE_FRESH_CONFIRMATION_ONLY",
+  "result_commit": null,
+  "predictions": {
+    "path": "reports/research/researcher6_operator_aware_center_v1/scored/predictions.csv.gz",
+    "bytes": null,
+    "sha256": null
+  },
+  "metrics": {
+    "path": "reports/research/researcher6_operator_aware_center_v1/scored/metrics.json",
+    "bytes": null,
+    "sha256": null
+  },
+  "manifest": {
+    "path": "reports/research/researcher6_operator_aware_center_v1/scored/manifest.json",
+    "bytes": null,
+    "sha256": null
+  },
+  "market_outcomes_read": false,
+  "note": "Replace nulls only after the owner posts a terminal task #72 result; commit this lock before any market outcome scoring. Never change the frozen R6 score."
+}

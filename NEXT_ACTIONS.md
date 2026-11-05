@@ -16,7 +16,8 @@ collector code and artifacts remain preserved.
 
 | Priority | Task | Branch | Completion condition |
 |---:|---|---|---|
-| — | R5 task #71 thermal-curvature follow-up | `codex/researcher5-hrrr-thermal-curvature-v1` | Already preregistered existing-data candidate owned by R5; no duplicate score or market screen until its fixed weather/source gates pass and ownership is clear |
+| — | R6 task #72 operator-aware center | `codex/researcher6-operator-aware-center-v1` | Owner completes its one frozen weather score; no retuning or source work |
+| — | R1 task #89 conditional #72 market-RPS screen | `codex/r1-r6-operator-aware-market-rps-v1` | Score only if #72's frozen weather verdict passes and hash-bound existing market inputs pass key-only preflight; no new weather or quote data |
 
 ## Model experiment status and gate
 
@@ -50,11 +51,20 @@ by #69. R2 task #67 reports a C1-relative RPS improvement for #55 but remains
 worse than midpoint, with adverse open-tail RPS. R5 task #68 also missed its
 fixed `0.010°F` CRPS gate and retains only assumed historical availability.
 R6 task #70 rejects the raw running maximum as a hard floor on the exposed
-proxy target. R5 owns the separately preregistered existing-data #71
-thermal-curvature test; do not duplicate it. Any downstream market score must
-wait for its fixed weather/source gates and an ownership check. The current
-no-collection direction prevents starting the source-bound #21/#11
-confirmation stream in this assignment.
+proxy target. R5 task #71 is now **REJECTED / NO ADVANCE**: its HRRR hourly
+thermal-curvature correction improved CRPS by `0.007413°F`, below the frozen
+`0.010°F` practical gate, with KDEN/KSEA adverse point estimates and nine
+regressing folds. Historical first-receipt and settlement timing remain
+uncertified; do not retune or open another station-specific curve search on
+these exposed folds. See the report at `codex/researcher5-hrrr-thermal-curvature-v1`
+commit `6b441bf`.
+
+R6 task #72 is the current owner-scored weather candidate. R1 task #89 is a
+separately frozen, one-score informational market-RPS screen on the existing
+31,412-row panel; it remains NO_SCORE until #72 passes its original weather
+gates and the exact candidate/market key preflight is committed. No market
+outcomes may be opened before that preflight. The current no-collection
+direction prevents starting the source-bound #21/#11 confirmation stream.
 
 R1 task #73's preregistered HRRR cycle-to-cycle remaining-maximum correction
 was **NO ADVANCE** on 42,657 exposed family-B test decisions: CRPS changed by
@@ -170,14 +180,18 @@ and `AMENDMENT_001_METRIC_LABEL_CORRECTION.md`.
    untouched confirmation; KDEN/NBM and KSEA/HRRR-residual remain hypotheses,
    not automatic station overrides.
 
-8. **Build the full intraday residual representation only on the corrected base.**
-   If still scientifically justified, use observation-triggered residual level,
-   persistence, tendency, time-to-settlement, and uncertainty effects. Do not
-   repeat the rejected universal exact-05 coefficient.
+8. **Do not repeat the current exposed intraday-residual feature families.**
+   The trajectory-state (#4), time-gated observation interaction (#40),
+   lagged residual-memory (#49), and HRRR thermal-curvature (#71) attempts are
+   already rejected or no-go on their registered scopes. A future weather
+   score needs a materially distinct mechanism supported by existing, causal
+   inputs; do not repackage those exposed features as a new full-residual
+   representation.
 
-9. **Compare frozen weather distributions with Kalshi.**
-   Begin only after the weather model, settlement operator, and evaluation dates
-   are frozen. Use executable prices and preserve a prospective holdout.
+9. **Complete the frozen R1 #89 informational screen only if R6 #72 passes.**
+   Use the already-saved market panel and the exact all-row key/fallback policy.
+   Any later claim about edge still requires bound settlement, executable
+   prices, fresh dates, and prospective execution evidence.
 
 ## Do not start or repeat
 

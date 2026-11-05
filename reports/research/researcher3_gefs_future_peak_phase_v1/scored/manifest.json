@@ -1,0 +1,17 @@
+{
+  "experiment_id": "researcher3_gefs_future_peak_phase_v1",
+  "feature_manifest_sha256": "f78048ac44f1634b6f24c52eb6c81221a9e157f3f7075964ccd1c1291a0a0ac0",
+  "metrics": {
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\researcher3-gefs-future-peak-phase-v1\\reports\\research\\researcher3_gefs_future_peak_phase_v1\\scored\\metrics.json",
+    "sha256": "49a183cb06a30c90a2c5bb0e81d5ec902f87b143606d5de7d05ab9ee88a81d25"
+  },
+  "predictions": {
+    "bytes": 4424357,
+    "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\researcher3-gefs-future-peak-phase-v1\\reports\\research\\researcher3_gefs_future_peak_phase_v1\\scored\\predictions.csv.gz",
+    "sha256": "c0e2481c3b848b633b47f8479c5919b75a5ded2c9143cdccc96c028548286b05"
+  },
+  "registry_sha256": "b976255c6fe79f7e167b4f452247e5ee2b22e710942cbccd77626fd6269e3cf3",
+  "schema_version": 1,
+  "scorer_sha256": "f2df5255e82a5e2b8c002c7e09948b6bbf7a031b8604991b9e07b9ca5d579f02",
+  "verdict": "NO_ADVANCE"
+}

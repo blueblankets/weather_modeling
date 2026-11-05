@@ -25,6 +25,8 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `researcher7_composite_center_width_v1/` | 42,657 exact historical B keys, unchanged #42 nonlinear center and #45 calibrated width | New frozen composition scores 0.883200F vs B 0.913720F; incremental score gain vs BOTH sources passes numerical development gates. #42 registration compliance failed and all data are exposed: exploratory only, NO production promotion | task #50, branch `codex/researcher7-composite-center-width-v1`, `REPORT.md` and scored manifest |
 | `researcher7_prequential_width_v1/` | Exact 42,657 frozen B decision keys, #48 date-purged prequential OOF center and #45 prior-OOF calibrated scale | New preregistered combination 0.888662F CRPS vs B 0.913720, #45 0.900116, #48 0.901758; both incremental station-date bootstrap CIs below zero, station/tail gates pass; exposed proxy development, source timing and independent #48 review pending, NO promotion | task #53, branch `codex/researcher7-prequential-width-v1`, `REPORT.md`, score/manifest |
 
+| researcher3_gefs_future_peak_phase_v1/ | Exact 42,657 #53 keys; full-day GEFS member peak phase; May–June 2026 test | NO_ADVANCE: +0.003313°F CRPS, interval crosses zero, 4/8 stations improve; exposed ACIS-proxy development only | task #93, branch codex/researcher3-gefs-future-peak-phase-v1, REPORT.md and scored manifest |
+
 ## Index update rule
 
 Add an entry when an experiment changes `PROJECT_STATUS.md`, `DECISIONS.md`, or

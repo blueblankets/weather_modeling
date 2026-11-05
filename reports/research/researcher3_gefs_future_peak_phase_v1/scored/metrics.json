@@ -1,0 +1,212 @@
+{
+  "advance_gate_pass": false,
+  "experiment_id": "researcher3_gefs_future_peak_phase_v1",
+  "inputs": {
+    "baseline_bytes": 7453726,
+    "baseline_full_population_crps_f": 0.8886623427517313,
+    "baseline_manifest_bytes": 966,
+    "baseline_manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\researcher3-gefs-future-peak-phase-v1\\reports\\research\\researcher7_prequential_width_v1\\scored\\manifest.json",
+    "baseline_manifest_sha256": "234501a1988bfaec48ed77c04165fe497db9348062f01ae77de1db38ba638cda",
+    "baseline_path": "reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz",
+    "baseline_sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+    "candidate_output": {
+      "bytes": 4424357,
+      "path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\researcher3-gefs-future-peak-phase-v1\\reports\\research\\researcher3_gefs_future_peak_phase_v1\\scored\\predictions.csv.gz",
+      "sha256": "c0e2481c3b848b633b47f8479c5919b75a5ded2c9143cdccc96c028548286b05"
+    },
+    "feature_manifest_hash": "9c3a31b83691f60cb3d01df15c175d7d816bdf4487e031b01eac9d96729865b3",
+    "feature_manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\researcher3-gefs-future-peak-phase-v1\\reports\\research\\researcher3_gefs_future_peak_phase_v1\\features\\peak_phase.csv.gz.manifest.json",
+    "feature_manifest_sha256": "f78048ac44f1634b6f24c52eb6c81221a9e157f3f7075964ccd1c1291a0a0ac0",
+    "feature_manifest_source_shards": 38,
+    "feature_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\.worktrees\\researcher3-gefs-future-peak-phase-v1\\reports\\research\\researcher3_gefs_future_peak_phase_v1\\features\\peak_phase.csv.gz",
+    "feature_sha256": "c1ee132993defa16e3b8118ffe5ea020a76a2544744d0a5e79cb3b01a94c5bf6",
+    "registry_sha256": "b976255c6fe79f7e167b4f452247e5ee2b22e710942cbccd77626fd6269e3cf3",
+    "scorer_sha256": "f2df5255e82a5e2b8c002c7e09948b6bbf7a031b8604991b9e07b9ca5d579f02"
+  },
+  "limitations": "Exposed 2026 ACIS-proxy labels and assumed historical GEFS availability; no settled Kalshi truth, market-price comparison, or executable trading test.",
+  "probability_checks": {
+    "baseline_reconstruction_max_abs_error_f": 4.48231673999544e-10,
+    "integer_bins_per_row": 72,
+    "normalized": true,
+    "rows_checked": 18573
+  },
+  "schema_version": 1,
+  "test": {
+    "baseline_central90_coverage": 0.9134765519840629,
+    "baseline_p99_decision_crps_f": 4.608127901122595,
+    "by_local_time_band": {
+      "early_05_00_09_59": {
+        "decisions": 6623,
+        "delta_crps_f": 0.0069393478163158745
+      },
+      "late_15_00_19_00": {
+        "decisions": 5435,
+        "delta_crps_f": 0.018383414624334987
+      },
+      "midday_10_00_14_59": {
+        "decisions": 6515,
+        "delta_crps_f": -0.02652016601023111
+      }
+    },
+    "by_month": {
+      "2026-05": {
+        "decisions": 12617,
+        "delta_crps_f": 0.0007629203917919856
+      },
+      "2026-06": {
+        "decisions": 5956,
+        "delta_crps_f": -0.006133560958558501
+      }
+    },
+    "by_station": {
+      "KATL": {
+        "decision_rows": 2038,
+        "delta_crps_f": -0.0018253797909277038,
+        "station_date_bootstrap_95pct_ci": [
+          -0.04597204174757855,
+          0.04323017217632586
+        ],
+        "station_dates": 36
+      },
+      "KAUS": {
+        "decision_rows": 1646,
+        "delta_crps_f": -0.024950565257321672,
+        "station_date_bootstrap_95pct_ci": [
+          -0.07293760194887244,
+          0.026698267235930825
+        ],
+        "station_dates": 32
+      },
+      "KBOS": {
+        "decision_rows": 2841,
+        "delta_crps_f": 0.0017789506350190654,
+        "station_date_bootstrap_95pct_ci": [
+          -0.03350882503927412,
+          0.037256131754526266
+        ],
+        "station_dates": 53
+      },
+      "KDEN": {
+        "decision_rows": 2483,
+        "delta_crps_f": 0.03178138722878412,
+        "station_date_bootstrap_95pct_ci": [
+          0.001793756730979419,
+          0.060398594606047434
+        ],
+        "station_dates": 48
+      },
+      "KLAX": {
+        "decision_rows": 3019,
+        "delta_crps_f": -0.06653230579022823,
+        "station_date_bootstrap_95pct_ci": [
+          -0.08791270885748959,
+          -0.04417844013676877
+        ],
+        "station_dates": 54
+      },
+      "KMSY": {
+        "decision_rows": 1813,
+        "delta_crps_f": 0.07981678276456575,
+        "station_date_bootstrap_95pct_ci": [
+          0.03895777221346723,
+          0.11897445583569267
+        ],
+        "station_dates": 34
+      },
+      "KPHX": {
+        "decision_rows": 2134,
+        "delta_crps_f": 0.016320789655452042,
+        "station_date_bootstrap_95pct_ci": [
+          -0.01567963158567112,
+          0.0477440034826129
+        ],
+        "station_dates": 44
+      },
+      "KSEA": {
+        "decision_rows": 2599,
+        "delta_crps_f": -0.00988220542481314,
+        "station_date_bootstrap_95pct_ci": [
+          -0.045924678301056246,
+          0.02660698798109651
+        ],
+        "station_dates": 48
+      }
+    },
+    "candidate_central90_coverage": 0.9038389059387283,
+    "candidate_minus_baseline_equal_station_date_crps_f": 0.00331343175256628,
+    "candidate_p99_decision_crps_f": 4.643636517610175,
+    "decision_rows": 18573,
+    "feature_coverage": 1.0,
+    "feature_rows": 18573,
+    "first_date": "2026-05-01",
+    "last_date": "2026-06-29",
+    "safety_checks": {
+      "all_eight_stations_present": true,
+      "at_least_six_station_point_estimates_improve": false,
+      "central90_coverage_within_3pp_of_baseline": true,
+      "no_station_95pct_interval_entirely_adverse": false,
+      "no_station_point_degradation_over_0p02f": false,
+      "p99_crps_no_more_than_0p25f_worse": true
+    },
+    "station_stratified_date_bootstrap_95pct_ci": [
+      -0.009499369962894444,
+      0.016182678154686676
+    ],
+    "stations_count": 8,
+    "stations_improved": 4,
+    "unique_event_dates": 59
+  },
+  "training": {
+    "decision_rows": 21332,
+    "first_date": "2026-02-03",
+    "fit_metric_equal_station_date_crps_f": 0.8744079729476126,
+    "last_date": "2026-04-23",
+    "search_limit": 41,
+    "search_values": [
+      -2.0,
+      -1.9,
+      -1.8,
+      -1.7,
+      -1.6,
+      -1.5,
+      -1.4,
+      -1.3,
+      -1.2,
+      -1.1,
+      -1.0,
+      -0.9,
+      -0.8,
+      -0.7,
+      -0.6,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2.0
+    ],
+    "selected_beta_f_per_fraction": 0.7,
+    "unique_event_dates": 75
+  },
+  "verdict": "NO_ADVANCE"
+}

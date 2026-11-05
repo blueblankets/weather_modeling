@@ -22,7 +22,8 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
-**Researcher 6 task #95: NO_ADVANCE two-mode operator
+**Researcher 6 task #95: historical NO_ADVANCE,
+causal source-gate NO_SCORE two-mode operator
 discrepancy mixture.** The original as-of Stage1
 observed maximum and original #55/B location informed
 a fixed 2°F cooler latent verification-regime mixture
@@ -36,7 +37,13 @@ so every one of 42,657 predictions is exact
 and ACIS settlement/operator not certified,
 12 tests and full no-fit saved grid/chrono/source
 audits pass. Original C1+B unchanged.
-See reports/research/researcher6_latent_operator_mixture_v1/REPORT.md.
+The later P2 source-eligibility check establishes
+the original assumed-as-of sensor lacks authenticated
+first-public/receipt/ready times; its numeric score
+is only an assumption-conditional retrospective
+diagnostic, NOT eligible causal confirmation.
+See reports/research/researcher6_latent_operator_mixture_v1/
+CAUSAL_ELIGIBILITY_AMENDMENT_001.md and REPORT.md.
 
 **Researcher 6 task #94 nonlinear beta-CDF shape: NO_ADVANCE.**
 On all 42,657 original B/#55 heldout keys and 28 folds,

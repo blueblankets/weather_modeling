@@ -1,9 +1,24 @@
-# R6 #95: Causal two-mode operator-discrepancy temperature forecast
+# R6 #95: Assumption-conditioned two-mode operator-discrepancy forecast
 
-**Final registered verdict: NO_ADVANCE.** Every chronological fit
+**Registered historical-development verdict: NO_ADVANCE;
+source-certified causal gate: NO_SCORE.** Every chronological fit
 failed its preregistered past-only skill/support/coverage gate,
 so all 66 weekly × civil-clock-band states use exactly original
 #55. No source/outcome download or model promotion occurred.
+
+**Governance amendment:** The original Stage1 historical
+as-of sensor maximum has **no independently authenticated
+first-public, local receipt, parser-ready or consumer-ready
+timestamp** per February–June 2026 decision. Earlier source
+construction and source-hash parity show only that the values
+were *derived as though available then*, not that they arrived
+by the decision deadline. The shared project directive's
+P2 source-eligibility gate therefore prevents treating
+the numeric candidate score as **causally eligible**.
+The original one-shot numbers are preserved transparently
+as an **assumption-conditioned retrospective diagnostic**,
+not deleted, retuned or promoted. See
+CAUSAL_ELIGIBILITY_AMENDMENT_001.md.
 
 ## Distinct hypothesis and preregistration
 

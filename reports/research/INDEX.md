@@ -27,6 +27,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 
 | researcher3_gefs_future_peak_phase_v1/ | Exact 42,657 #53 keys; full-day GEFS member peak phase; May–June 2026 assumed-timing diagnostic | SOURCE-ONLY / NO_SCORE: no certified first-public or feature-ready receipt; retained +0.003313°F diagnostic is non-causal and cannot advance | task #93, branch codex/researcher3-gefs-future-peak-phase-v1, REPORT.md, Amendment 001, scored manifest |
 | researcher3_c1_temporal_decay_v1/ | 42,657 exact C1 test decisions, eight stations, 28 folds | 365-day full-history decay improves pooled CRPS by 0.016470 F but only 5/8 station means improve; preregistered NO_ADVANCE | task #96, branch codex/researcher3-c1-temporal-decay-v1, REPORT.md, scored manifest |
+| researcher3_online_center_bias_v2/ | 42,657 frozen C1+B decisions, eight stations, 28 folds | Fixed 30-day trailing station-bias update worsened CRPS by 0.015570 F, improved 1/8 stations, and failed the frozen development gates; exposed ACIS-proxy evidence only, NO_ADVANCE | task #97, branch codex/researcher3-online-center-bias-v2, REPORT.md, scored manifest |
 
 ## Index update rule
 

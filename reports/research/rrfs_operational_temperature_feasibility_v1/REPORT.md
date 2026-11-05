@@ -538,3 +538,22 @@ producer is available; it does not establish incremental forecast value.
 The audit was completed with the repository virtual environment
 (eccodes 2.50.0). An initial system-Python invocation lacked that dependency
 and did not produce a decoded audit.
+
+### 2026-11-05 06Z production availability observation
+
+The new bounded watcher observed the f006/f007 target indexes from both
+NOMADS and NOAA operational S3 on its first scheduled poll at 07:45Z. The
+existing exact-range auditor then retrieved and decoded both hourly TMAX
+fields from both endpoints. The payload pairs were byte-identical, all values
+were finite, and all eight frozen station grid points matched. The valid
+intervals were 11:00–12:00Z (f006) and 12:00–13:00Z (f007).
+
+Full request, range, hash, and interpretation details are recorded in
+`AVAILABILITY_OBSERVATION_20261105T06Z.md` and
+`TMAX_CYCLE_AUDIT_20261105T06Z_prod_f006-f007.json`. The observer's first
+successful poll and local decode precede both valid intervals, but this single
+local capture does not establish first-public timing, acceptance by the C1+B
+producer, repeated-cycle reliability, or model value. No labels, outcomes,
+market prices, predictions, or scores were used. RRFS remains an unadopted
+candidate pending the accepted-event schedule and a separately scored model
+test.

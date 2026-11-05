@@ -35,6 +35,7 @@ STATIONS = ("KATL", "KAUS", "KBOS", "KDEN", "KLAX", "KMSY", "KPHX", "KSEA")
 GRID = np.arange(40, 111, dtype=float)
 EXPECTED_ROWS = {"baseline": 42657, "features": 1332318, "benchmark": 31412}
 EXPECTED_OVERLAP = {"benchmark_model": 29979, "benchmark_c1_fallback": 1433}
+EXPECTED_STATION_DATES = {"baseline": 814, "benchmark": 840}
 MIN_FEATURE_STATION_DATES = 200
 MIN_FEATURE_STATIONS = 6
 BOOTSTRAP_DRAWS = 4000
@@ -153,6 +154,12 @@ def key_only_preflight(blobs: dict[str, bytes]) -> dict[str, Any]:
     assert_unique_keys(baseline, "#53 baseline", EXPECTED_ROWS["baseline"])
     assert_unique_keys(features, "GEFS feature sidecar", EXPECTED_ROWS["features"])
     assert_unique_keys(benchmark, "corrected benchmark", EXPECTED_ROWS["benchmark"])
+    date_counts = {
+        "baseline": int(baseline[["station", "event_local_date"]].drop_duplicates().shape[0]),
+        "benchmark": int(benchmark[["station", "event_local_date"]].drop_duplicates().shape[0]),
+    }
+    if date_counts != EXPECTED_STATION_DATES:
+        raise ExperimentError(f"station-date population changed: {date_counts}")
 
     feature_values = pd.to_numeric(features[FEATURE], errors="coerce")
     invalid_feature = features[FEATURE].notna() & (
@@ -175,6 +182,7 @@ def key_only_preflight(blobs: dict[str, bytes]) -> dict[str, Any]:
     return {
         "status": "PASS_KEY_ONLY_NO_LABELS_OR_OUTCOMES_READ",
         "rows": {"baseline": len(baseline), "features": len(features), "benchmark": len(benchmark)},
+        "station_dates": date_counts,
         "benchmark_overlap_with_53": overlap,
         "benchmark_c1_fallback": fallback,
         "weather_keys_with_feature": int(weather_join[FEATURE].notna().sum()),
@@ -418,6 +426,10 @@ def read_full_frames(blobs: dict[str, bytes], spec: dict[str, Any]) -> tuple[pd.
     base["composite_crps_f"] = pd.to_numeric(base["composite_crps_f"], errors="raise")
     if not set(base["station"]) == set(STATIONS):
         raise ExperimentError("#53 station population changed")
+    if base.groupby(["station", "event_local_date"]).ngroups != EXPECTED_STATION_DATES["baseline"]:
+        raise ExperimentError("#53 station-date population changed")
+    if base.groupby(["station", "fold_id"]).ngroups != 28:
+        raise ExperimentError("#53 station-fold population changed")
 
     feature = canonical_keys(csv_bytes(blobs["features"], usecols=RAW_KEY + [FEATURE]))
     assert_unique_keys(feature, "GEFS feature sidecar", EXPECTED_ROWS["features"])
@@ -449,6 +461,8 @@ def read_full_frames(blobs: dict[str, bytes], spec: dict[str, Any]) -> tuple[pd.
         raise ExperimentError("full score #53 overlap differs from key-only preflight")
     if int((~market["_model_present"]).sum()) != EXPECTED_OVERLAP["benchmark_c1_fallback"]:
         raise ExperimentError("full score C1 fallback population differs from key-only preflight")
+    if market.groupby(["station", "event_local_date"]).ngroups != EXPECTED_STATION_DATES["benchmark"]:
+        raise ExperimentError("corrected benchmark station-date population changed")
 
     offsets = {
         station: int(value["standard_utc_offset_minutes"])

@@ -1,11 +1,23 @@
 # Researcher 6 #94 — Prequential nonlinear beta-CDF calibration of frozen #55
 
-**Development verdict: NO_ADVANCE.** A full-CDF nonlinear beta
+**Historical-development verdict: NO_ADVANCE;
+source-certified causal gate: NO_SCORE.** A full-CDF nonlinear beta
 transformation of frozen #55 improved empirical interval coverage
 but did not improve the pooled CRPS and failed station/fold risk gates.
 This is previously exposed ACIS proxy development evidence, not
 independent chronological confirmation or a Kalshi market edge.
 Frozen C1+B remains operational.
+
+**Causal-eligibility amendment:** Unlike source-fitted/chronological
+date identity, actual first-public, receipt, parser-ready and
+consumer-ready times for original February–June Stage1 features
+and seven-day ACIS proxy label availability have no certified
+decision-level proof. The project-owner P2 directive therefore
+requires **source-only / NO_SCORE** for causal model evidence.
+The already-computed registered numerical trial is kept in
+place as an assumption-conditioned historical diagnostic,
+not deleted, retuned, promoted or declared a valid causal
+backtest. See CAUSAL_ELIGIBILITY_AMENDMENT_001.md.
 
 ## Mechanism and prescore freeze
 

@@ -2,7 +2,8 @@
 
 **Board task:** #93
 **Experiment:** researcher3_gefs_future_peak_phase_v1
-**Verdict:** NO_ADVANCE on exposed development data
+**Current disposition:** SOURCE-ONLY / NO_SCORE (Amendment 001)
+**Assumed-timing diagnostic:** the numerical screen below was NO_ADVANCE, but it is not an eligible causal model score
 **Branch:** codex/researcher3-gefs-future-peak-phase-v1
 **Result code:** ed9ce9c
 
@@ -10,7 +11,7 @@
 
 This experiment tested whether the share of GEFS members whose forecast maximum for the full fixed-LST day still lies ahead can correct the frozen #53 probability center. It adds no market information and leaves #53's logistic scale unchanged.
 
-The registered candidate did not improve the later test period. The fitted coefficient was +0.7°F per unit of the feature. On 18,573 May–June decisions, candidate-minus-#53 equal-station/date CRPS was **+0.003313°F** (worse), with a station-stratified date-bootstrap 95% interval of **[−0.009499, +0.016183]°F**. The required improvement was at least −0.005°F with the interval wholly below zero and at least six improved stations. Only four stations improved; KDEN and KMSY had intervals wholly adverse. The experiment is rejected under its frozen gate.
+The registered candidate did not improve the later test period. The fitted coefficient was +0.7°F per unit of the feature. On 18,573 May–June decisions, candidate-minus-#53 equal-station/date CRPS was **+0.003313°F** (worse), with a station-stratified date-bootstrap 95% interval of **[−0.009499, +0.016183]°F**. The required improvement was at least −0.005°F with the interval wholly below zero and at least six improved stations. Only four stations improved; KDEN and KMSY had intervals wholly adverse. The assumed-timing diagnostic fails the frozen metric gate. Amendment 001 supersedes its status for causal advancement because source eligibility could not be established.
 
 ## Feature and causal availability
 

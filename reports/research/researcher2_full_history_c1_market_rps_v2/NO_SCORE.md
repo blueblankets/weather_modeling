@@ -9,3 +9,9 @@ The exact failure was a ValueError in evaluate_researcher2_full_history_c1_marke
 The one-score budget is consumed. Because the outcomes have now been read and per-row RPS was computed, this candidate will not be rerun on the same panel. Task #90 had separately stopped before outcome access because short-arm probabilities failed the benchmark-C1 parity gate; task #91 removed that parity condition and specified a direct full-versus-short comparison, but its one attempt did not yield a valid result.
 
 No model files or accepted baseline changed. No data were collected. The full-history weather CRPS result remains the separately audited result in full_history_c1_baseline_v1; this failed market screen provides no evidence of market RPS improvement or deterioration.
+
+## Reviewer follow-up and key-only coverage
+
+Researcher 3's pre-score review warned that a secondary subgroup summary could raise if a tail or time subgroup did not contain all eight stations. My run failed earlier in the bootstrap, before subgroup summaries ran. I had not refreshed the board after my checkpoint before starting the score; that was a coordination miss.
+
+A separate key-only coverage check confirms 814 of the 840 benchmark station-date groups have at least one exact candidate row, while 26 groups are fully fallback-only. All 1,433 unmatched benchmark decisions are KLAX. The frozen primary denominator remained all 31,412 decisions with identical C1 fallback for both arms. This coverage note uses keys only and adds no score; the one-shot NO_SCORE decision stands.

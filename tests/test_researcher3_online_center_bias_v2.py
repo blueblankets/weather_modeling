@@ -2,7 +2,7 @@ from datetime import date, timedelta
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts/research/score_researcher3_online_center_bias_v1.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/research/score_researcher3_online_center_bias_v2.py"
 SPEC = importlib.util.spec_from_file_location("online_center_bias", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODEL = importlib.util.module_from_spec(SPEC)

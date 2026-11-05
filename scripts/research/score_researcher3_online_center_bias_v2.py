@@ -17,7 +17,7 @@ from typing import Any
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPERIMENT_ID = "researcher3_online_center_bias_v1"
+EXPERIMENT_ID = "researcher3_online_center_bias_v2"
 DECLARATION_PATH = ROOT / "experiments/registry" / f"{EXPERIMENT_ID}.json"
 REPORT_DIR = ROOT / "reports/research" / EXPERIMENT_ID
 OUTPUT_DIR = REPORT_DIR / "scored"
@@ -25,8 +25,8 @@ INPUT_PATH = ROOT / "reports/research/full_history_feature_mechanisms_v1/scored/
 INPUT_SHA256 = "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
 INPUT_MANIFEST_PATH = ROOT / "reports/research/full_history_feature_mechanisms_v1/scored/B/manifest.json"
 INPUT_MANIFEST_SHA256 = "b651294a6e1419d5ab540318df4844b778a8b08d30d9e3d0c32178ddcf9fd292"
-INPUT_FOLDS_PATH = ROOT / "reports/research/full_history_feature_mechanisms_v1/scored/B/folds.json"
-INPUT_FOLDS_SHA256 = "d94869495c355d1e736d022aebd51bb009be9d7df72e0e030e06c87779a69211"
+INPUT_FOLDS_PATH = ROOT / "reports/research/researcher3_online_center_bias_v2/inputs/parent_B_folds.json"
+INPUT_FOLDS_SHA256 = "e3ba376ecdf1ea6fc2fda33615511d61c257c917e942af6ef15deaeabed968ee"
 V5_PATH = ROOT / "scripts/research/train_intraday_probability_model_v5_operator_residual.py"
 V5_SHA256 = "d1cf8bfef163417e818f5c4f6641cdb8dea26e499f1abba4253c7e89a623a184"
 EXPERIMENTS_PATH = ROOT / "scripts/coordination/experiments.py"

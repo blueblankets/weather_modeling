@@ -1,0 +1,41 @@
+{
+  "experiment_id": "researcher3_gefs_future_peak_phase_v1",
+  "owner": "Researcher 3",
+  "base_commit": "ac17457c97db5069acb16c74c2d8aba00fff6a4a",
+  "branch": "codex/researcher3-gefs-future-peak-phase-v1",
+  "hypothesis": "A pooled correction to the frozen #53 location, driven by the fraction of GEFS members whose full fixed-LST-day maximum is still forecast after the current decision, will reduce May-June 2026 equal-station-date CRPS by at least 0.005 F versus #53.",
+  "candidate_family": "Keep #53 logistic scale fixed. Set location_candidate = location_53 + beta * (gefs_predicted_peak_after_fraction - 0.5). Fit one pooled beta from the frozen 41-value grid [-2.0, 2.0] by 0.1 on the registered training dates. Missing feature values use exact #53 location.",
+  "new_information": "A single GEFS run selected by availability at fixed-LST event-day start supplies the full-day member peak phases. The feature is the evolving fraction of member daily maxima after each decision. This is distinct from remaining-window skew/IQR summaries tested in task #2 and the separate IQR width experiment in task #92; it reuses the same underlying GEFS source and is not an independent source claim.",
+  "allowed_datasets": [
+    "#53 prequential-center plus online-width predictions: reports/research/researcher7_prequential_width_v1/scored/predictions.csv.gz, SHA-256 41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264; its exposed ACIS proxy labels are used only for the registered temporal fit/test score.",
+    "GEFS cache source manifest from commit 74b9ae4a13a85f371dfc1fcd77f7f9ab3971cf79, reports/research/gefs_member_shape_timing_v1/SIDECAR_MANIFEST.json; full-history panel manifest SHA-256 3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325. GEFS source manifest SHA-256 9c3a31b83691f60cb3d01df15c175d7d816bdf4487e031b01eac9d96729865b3.",
+    "Fixed-LST settlement-window rules: configs/intraday_settlement_window_rules_v1.json, SHA-256 0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb.",
+    "Outcome-free feature sidecar: reports/research/researcher3_gefs_future_peak_phase_v1/features/peak_phase.csv.gz, SHA-256 c1ee132993defa16e3b8118ffe5ea020a76a2544744d0a5e79cb3b01a94c5bf6; 42,657 exact keys; 100% coverage across all eight stations; materializer manifest records no label or market access.; feature manifest SHA-256 f78048ac44f1634b6f24c52eb6c81221a9e157f3f7075964ccd1c1291a0a0ac0."
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "For each station/event date, use the newest 6-hourly GEFS cycle no more than 12 hours before fixed-LST day start whose recorded assumed_available_at_utc is no later than day start. Require at least max(15, ceil(75% of observed members)) with all eight three-hourly temperatures in the 24-hour settlement window; use each member's earliest tied maximum. At each 15-minute #53 decision, q is the fraction of those maxima strictly after the decision. Missing source/coverage yields an exact #53 fallback. Historical GEFS availability is assumption-based and unverified; no cycle issued after day start is eligible.",
+  "training_interval": "Fit beta using #53 rows dated 2026-02-03 through 2026-04-23 inclusive. Exclude 2026-04-24 through 2026-04-30 as a seven-calendar-day embargo. Score once on 2026-05-01 through 2026-06-29 inclusive. Retain all original #53 rows and use no labels outside the training/test score stages.",
+  "development_folds": [
+    "One chronological split on the exact #53 station/event-date/decision-time keys: pooled beta fit on the early interval; one later test interval; seven-day embargo; no station-date may cross intervals."
+  ],
+  "primary_metric": "Candidate minus frozen #53 40-110 F integer-threshold logistic survival CRPS, with threshold truth label_f >= threshold; average repeated decisions within station/event-date, event dates equally within each of eight stations, then stations equally. Report a 4,000-resample station-stratified event-date bootstrap 95% interval, seed 20261104.",
+  "baseline": "Frozen #53 location_f and candidate_scale_f from researcher7_prequential_width_v1/scored/predictions.csv.gz (SHA-256 41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264), logistic survival S(k)=sigmoid((location-k)/scale), k=40..110. Its previously reported full-population CRPS is 0.8886623427517313 F; test-period baseline is reconstructed from the same frozen rows before comparison.",
+  "safety_checks": [
+    "Exact key parity and frozen #53 row-score reconstruction within 1e-6 F; no row drops and exact baseline fallback when q is missing.",
+    "Require at least six of eight station point estimates to improve, and no station 95% date-bootstrap interval wholly above zero.",
+    "Reject if any station mean CRPS regression exceeds +0.02 F, p99 decision CRPS worsens by more than 0.25 F, or central-90% interval coverage differs from #53 by more than 3 percentage points.",
+    "Report May and June, and early/midday/late decision-time results without selecting or gating on them.",
+    "Convert the frozen survival vector to 72 nonnegative, normalized integer-high contract masses; no market-price or trade claim."
+  ],
+  "stop_conditions": [
+    "Stop without scoring if any source identity, exact-key, causal cutoff, cycle availability, member completeness, or frozen-baseline reconstruction check fails.",
+    "Use the registered 41 beta values once; do not expand or retune after seeing test results.",
+    "Advance only if test CRPS improvement is at least 0.005 F, the primary 95% interval is strictly below zero, at least six stations improve, and every registered safety check passes; otherwise record NO_ADVANCE.",
+    "This exposed retrospective ACIS-proxy experiment cannot establish fresh confirmation, settlement truth, price-beating, or executable profitability; do not use sealed evaluation."
+  ],
+  "search_limit": 41,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

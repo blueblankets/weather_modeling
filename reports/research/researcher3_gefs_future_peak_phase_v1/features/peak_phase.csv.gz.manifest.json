@@ -1,0 +1,276 @@
+{
+  "absent_source_shards": [],
+  "coverage_by_station": {
+    "KATL": {
+      "coverage": 1.0,
+      "feature_rows": 4966,
+      "mean": 0.7358229509048754,
+      "rows": 4966,
+      "unique_feature_values": 29
+    },
+    "KAUS": {
+      "coverage": 1.0,
+      "feature_rows": 3067,
+      "mean": 0.7498343447942261,
+      "rows": 3067,
+      "unique_feature_values": 20
+    },
+    "KBOS": {
+      "coverage": 1.0,
+      "feature_rows": 6077,
+      "mean": 0.6406121441500897,
+      "rows": 6077,
+      "unique_feature_values": 32
+    },
+    "KDEN": {
+      "coverage": 1.0,
+      "feature_rows": 6485,
+      "mean": 0.695187405178214,
+      "rows": 6485,
+      "unique_feature_values": 31
+    },
+    "KLAX": {
+      "coverage": 1.0,
+      "feature_rows": 6835,
+      "mean": 0.6351841800977052,
+      "rows": 6835,
+      "unique_feature_values": 29
+    },
+    "KMSY": {
+      "coverage": 1.0,
+      "feature_rows": 4577,
+      "mean": 0.6439067708810698,
+      "rows": 4577,
+      "unique_feature_values": 30
+    },
+    "KPHX": {
+      "coverage": 1.0,
+      "feature_rows": 4325,
+      "mean": 0.8473690098825359,
+      "rows": 4325,
+      "unique_feature_values": 14
+    },
+    "KSEA": {
+      "coverage": 1.0,
+      "feature_rows": 6325,
+      "mean": 0.6959428790003861,
+      "rows": 6325,
+      "unique_feature_values": 32
+    }
+  },
+  "experiment_id": "researcher3_gefs_future_peak_phase_v1",
+  "feature": "gefs_predicted_peak_after_fraction",
+  "feature_definition": "For each station/event date, select the latest GEFS cycle whose assumed_available_at_utc is no later than fixed-LST day start; among members with all eight three-hourly values in that day, calculate the fraction whose earliest-tied daily forecast maximum is strictly after each decision timestamp.",
+  "gefs_source_commit": "74b9ae4a13a85f371dfc1fcd77f7f9ab3971cf79",
+  "gefs_source_manifest_path": "reports/research/gefs_member_shape_timing_v1/SIDECAR_MANIFEST.json",
+  "gefs_source_manifest_sha256": "9c3a31b83691f60cb3d01df15c175d7d816bdf4487e031b01eac9d96729865b3",
+  "historical_availability_status": "assumed_unverified",
+  "key_count": 42657,
+  "labels_or_outcomes_read": false,
+  "market_data_used": false,
+  "output": {
+    "bytes": 170147,
+    "path": "reports\\research\\researcher3_gefs_future_peak_phase_v1\\features\\peak_phase.csv.gz",
+    "sha256": "c1ee132993defa16e3b8118ffe5ea020a76a2544744d0a5e79cb3b01a94c5bf6"
+  },
+  "predictions_path": "reports\\research\\researcher7_prequential_width_v1\\scored\\predictions.csv.gz",
+  "predictions_sha256": "41dc2784d466a56ed46a03e4b52a604c6ebca05dcde7d69ff96f83de7e2a5264",
+  "schema_version": 1,
+  "settlement_rules_path": "configs\\intraday_settlement_window_rules_v1.json",
+  "settlement_rules_sha256": "0d009c36e645d915f0e9e9d96787b138c36f7ec7f1108d39e5cdc66120e056bb",
+  "source_shards": [
+    {
+      "bytes": 1610692,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KATL/forecast_cycle_month_cache/cycle_2026-02.forecast-shard.gz",
+      "sha256": "b988b6285be3098f9992ac7959070b4edcf3aa90129d2736fdbc19e83a2dedc5"
+    },
+    {
+      "bytes": 1784510,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KATL/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "7c444cdeee2f4ee36d3ac6f842a759bbfac96e587384460be75bb323364ecbb5"
+    },
+    {
+      "bytes": 1726436,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KATL/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "5782990c7afb08227e57f34758b59ed3c101c8baa62e6676f5747538922fdd1e"
+    },
+    {
+      "bytes": 1780556,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KATL/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "c68f40884a5618c996c867078590a3f3367623053be041f6bf2120e66340c45a"
+    },
+    {
+      "bytes": 1673835,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KATL/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "f05639b569c1259ff4bf3d968c0353b4efca0a4782c1a653f72a294a5c9a3212"
+    },
+    {
+      "bytes": 1778726,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KAUS/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "82895b13bf93dd04bb5c93f51711d0952632ca323a2ea15af0bef4a09f10875f"
+    },
+    {
+      "bytes": 1721009,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KAUS/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "fc68828d4c9e73756c956f2f113d83eddb079c2f7d644e8cb637a5295aadb28b"
+    },
+    {
+      "bytes": 1779687,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KAUS/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "2537f3557c097d3a05bb442eb7557e2c4f35f1d3824241cbb5a8e4adf21f52bd"
+    },
+    {
+      "bytes": 1676930,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KAUS/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "292ab432df842eafd532cbb571610188a947102ae1b9e87f2c3521899d98b48f"
+    },
+    {
+      "bytes": 1598704,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KBOS/forecast_cycle_month_cache/cycle_2026-02.forecast-shard.gz",
+      "sha256": "81eb9eb2212b200e767355607b338600b30f04d862dcdcbae37f36d8005e1d22"
+    },
+    {
+      "bytes": 1776881,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KBOS/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "a8cf50431a17637b45ec1120201c915599553770707fb35c27f1748c396ee9e5"
+    },
+    {
+      "bytes": 1720754,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KBOS/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "120baf69bbe739655335a30e11352cf45c9116143764706593cca5090b160fbe"
+    },
+    {
+      "bytes": 1786547,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KBOS/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "842f52e69cf2d82ee3015eed1cd3ebb162b4af13e22b922951eeaf7fab8028fb"
+    },
+    {
+      "bytes": 1685863,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KBOS/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "cdeffb0c9bc5dd74031d2121a702c273e939d15f43aa96b73cafe8fecfdc8a83"
+    },
+    {
+      "bytes": 1612950,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KDEN/forecast_cycle_month_cache/cycle_2026-02.forecast-shard.gz",
+      "sha256": "215edc3864bc9ed88b72d81058ccd2c76d7173bc12c1cc18e0b6758e5e5a550c"
+    },
+    {
+      "bytes": 1785758,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KDEN/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "05a4d66242dc2e68e70d1c21c464a54ce3785347b96b1627754ac1bce34d2e09"
+    },
+    {
+      "bytes": 1737127,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KDEN/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "731c9437b25872a919f5f68455bf7d59e86b8180077bfadfbb87fdd90edbe3a6"
+    },
+    {
+      "bytes": 1792454,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KDEN/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "8cff4fc102cce8fb3ccc28ac1eb82733a4e5afff5f0b673f7076418dd65dace7"
+    },
+    {
+      "bytes": 1698215,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KDEN/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "d77e44a658eb563348300c85ff69e35f826cc47c0fd566793d5b98cbc1a137ba"
+    },
+    {
+      "bytes": 1590537,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KLAX/forecast_cycle_month_cache/cycle_2026-02.forecast-shard.gz",
+      "sha256": "794949c0b9b2af552fbb280bdd888bfd9c15baa95e4d6f0a10c3a52e0caa767a"
+    },
+    {
+      "bytes": 1760069,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KLAX/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "31cbd8c7d4e52792ff87709c8aeb516ce5e1c6c8d4c23bc585109e1b08966158"
+    },
+    {
+      "bytes": 1706299,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KLAX/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "613c98a1a25f83dd5141a4188a7136aaf2d9d24f7ce0cdc422ac80a4d70a8e40"
+    },
+    {
+      "bytes": 1755694,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KLAX/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "33f5c417e4d1b16bcdd6f7757242a23e9e99d3ff5710a6b6b663fc6b1caa5e26"
+    },
+    {
+      "bytes": 1659914,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KLAX/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "e86d6b5c2d3ebe47bbe2f7126794b0cff29ec01e8c8f6481b2ce49795fe4ca0e"
+    },
+    {
+      "bytes": 1609217,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KMSY/forecast_cycle_month_cache/cycle_2026-02.forecast-shard.gz",
+      "sha256": "165fcdd781e8112e6e8ed54b20b04ef6c5574e832e4c8645aa380f61481fcfe8"
+    },
+    {
+      "bytes": 1780564,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KMSY/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "0f29c15c8b4988267b79490311f3731f41672f730d8c402c7fac2df8f15b5eca"
+    },
+    {
+      "bytes": 1724253,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KMSY/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "ded633b1990e6b8521f3aa0f0e127f951dd9a9169c8a6d097a29975601984dc5"
+    },
+    {
+      "bytes": 1772536,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KMSY/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "339d71ca90fad46475b1346bd8418ecb12039c699f3b77c41036959fa07f7814"
+    },
+    {
+      "bytes": 1667508,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KMSY/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "3f812facfeaf4f968cacd560b24a50e6ccba38746dbec39576083afb75cd33be"
+    },
+    {
+      "bytes": 1767763,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KPHX/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "9721bc03f301b9f8e96753e4262fe2c4b0f5753e447d75d618da6c535dccd14b"
+    },
+    {
+      "bytes": 1717112,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KPHX/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "0de56d0086b08b8302f40a4ca4bf161e8bdfbedaff2ce75c2e61452a7b0eb708"
+    },
+    {
+      "bytes": 1764884,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KPHX/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "254f6c62840890ff4400622a63c8d5d804138542fbffa01de945798ff5cf3b5d"
+    },
+    {
+      "bytes": 1678165,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KPHX/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "f71f3a112c528145b3dbe1e6d7713b84f0cbbc02f736ea959b66a7cfdfa8bdf7"
+    },
+    {
+      "bytes": 1585630,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KSEA/forecast_cycle_month_cache/cycle_2026-02.forecast-shard.gz",
+      "sha256": "46ec9d25221dbdf3aff16296530e8b3c52c9eaa98ec238f579edb71b11ade20c"
+    },
+    {
+      "bytes": 1746519,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KSEA/forecast_cycle_month_cache/cycle_2026-03.forecast-shard.gz",
+      "sha256": "93a9889f3eda5817743f47c43c00ae77e5a17eebfa04be6febdc676723445025"
+    },
+    {
+      "bytes": 1711471,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KSEA/forecast_cycle_month_cache/cycle_2026-04.forecast-shard.gz",
+      "sha256": "2b916c9bca96b6069991b64b8718d8ab14f2fcaa8ac6c43b764c2bc900a6999f"
+    },
+    {
+      "bytes": 1776809,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KSEA/forecast_cycle_month_cache/cycle_2026-05.forecast-shard.gz",
+      "sha256": "c3b5f11dc9de382f1c63801ff87dd44d4af71fd51a261e1756570276acb31697"
+    },
+    {
+      "bytes": 1680538,
+      "path": "processed/full_history_causal_training_panel_v1/prepared/KSEA/forecast_cycle_month_cache/cycle_2026-06.forecast-shard.gz",
+      "sha256": "b9aedea6b198edc1c1683dcd93b54748c87f33e352bc07dbefea01c8030e7d95"
+    }
+  ],
+  "stage1_panel_manifest_bytes": 114300,
+  "stage1_panel_manifest_path": "C:\\Users\\foodg\\OneDrive\\Documents\\Kalshi_projects\\prediction_markets\\weather_markets\\data\\processed\\full_history_causal_training_panel_v1\\PANEL_MANIFEST.json",
+  "stage1_panel_manifest_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325"
+}

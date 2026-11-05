@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher3_online_center_bias_v2",
+  "board_task": 97,
+  "owner": "Researcher 3",
+  "base_commit": "5354b56ab878d37706971efae815db6eb1209ddf",
+  "branch": "codex/researcher3-online-center-bias-v2",
+  "hypothesis": "For each station and event date D, adding a fixed trailing station mean C1+B center error from complete prior station-dates in [D-37 days, D-7 days) will lower equal-station/event-date CRPS by at least 0.01 F versus unchanged B, because recent station signed errors may persist over weeks.",
+  "candidate_family": "One station-specific online intercept. For each prior station-date, average label_max_temp_f minus frozen parent_location_f over exactly 57 unique 15-minute decisions from 05:00 through 19:00 local. For target date D, take an equal-weight mean over complete same-station dates D-37 through D-8 inclusive (30 dates, excluding the latest seven days). Apply the same offset to all target-day decisions. Require at least 15 complete history dates; otherwise use exact parent location. Preserve the parent logistic scale and threshold grid. No fit, feature selection, alternate window, lag, support rule, clipping, or station override.",
+  "new_information": "The prior #96 experiment found a pooled benefit from recency-weighted C1 training but failed its 6-of-8 station gate. This experiment tests a distinct post-fit, prequential correction driven by recent settled station-level forecast errors. It does not retune #96 weights and does not duplicate #48's feature-conditioned prequential residual learner, #49's within-day lagged observation residuals, or #45's width-only calibration.",
+  "allowed_datasets": [
+    "reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz; frozen C1+B parent OOF output; SHA-256 1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c; 42,657 rows.",
+    "reports/research/full_history_feature_mechanisms_v1/scored/B/manifest.json; SHA-256 b651294a6e1419d5ab540318df4844b778a8b08d30d9e3d0c32178ddcf9fd292.",
+    "reports/research/researcher3_online_center_bias_v2/inputs/parent_B_folds.json; byte-identical copy from reports/research/full_history_feature_mechanisms_v1/scored/B/folds.json in producing worktree; SHA-256 e3ba376ecdf1ea6fc2fda33615511d61c257c917e942af6ef15deaeabed968ee.",
+    "scripts/research/train_intraday_probability_model_v5_operator_residual.py; frozen parent survival/CRPS implementation, imported only to reconstruct the unchanged baseline metric."
+  ],
+  "uses_market_prices": false,
+  "produces_market_probabilities": false,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "The candidate adds no current-day feature. A prior label may enter the update only if its event date is strictly earlier than target date D minus seven calendar days, i.e. no later than D-8; only event dates D-37 through D-8 are included. This is a fixed conservative lag, not a verified ACIS publication timestamp. The source-defined B OOF predictions also retain their documented historical availability assumptions. Results remain exposed development evidence, with no live-causality claim.",
+  "training_interval": "Prequential development dates 2026-02-03 through 2026-06-29. No history before the first available B OOF date is used; the update cold-starts with exact B fallback until 15 complete prior station-dates are available.",
+  "development_folds": [
+    "Use all 42,657 exact C1+B parent OOF decisions, eight stations, and 28 frozen station-fold identities from the hash-bound B parent prediction artifact. The candidate updates daily using only previously observed station-date proxy labels passing the fixed seven-day lag; no test-date or future outcome enters its own prediction."
+  ],
+  "primary_metric": "Candidate-minus-parent full-distribution CRPS over integer Fahrenheit thresholds 40 through 110 inclusive; average decisions within station-date, dates within station, and stations equally. Primary uncertainty is a 10,000-replicate 30-calendar-day moving-block bootstrap, resampling calendar blocks jointly across stations (seed 20261105); also report the conventional station-stratified event-date bootstrap for comparison.",
+  "baseline": "Unchanged frozen C1+B parent location and logistic scale in reports/research/full_history_feature_mechanisms_v1/scored/B/predictions.csv.gz; exact same decision keys, labels, folds, thresholds, and row weights.",
+  "safety_checks": [
+    "Verify parent predictions, manifest, and folds against the declared SHA-256 values.",
+    "Require exactly 42,657 unique keys, eight stations, 28 folds, and unchanged label identity.",
+    "Reconstruct every parent row CRPS with maximum absolute error no greater than 1e-8 before computing the candidate.",
+    "Treat a prior station-date as complete only when it contains exactly the 57 expected 15-minute local decisions and one consistent label; report completeness counts by station.",
+    "For each target date, verify the correction uses only same-station labels from D-37 through D-8; require 15 complete dates or exact parent fallback.",
+    "Keep the parent scale unchanged; report station, month, early/mid/late time, tail, support, fallback, and central-90 coverage diagnostics.",
+    "Do not use market prices, payouts, quotes, trades, or sealed data."
+  ],
+  "stop_conditions": [
+    "Stop before candidate scoring on any input hash, key, fold, label, scale, threshold, or parent-CRPS reconstruction mismatch.",
+    "Stop before scoring if a correction uses a current-date/future label, a date within the seven-day exclusion, or an incomplete station-date.",
+    "Run exactly the one frozen 30-day/7-day/15-date rule; do not search alternative windows, support thresholds, lags, or station subsets.",
+    "If the exposed development advancement gate fails or is inconclusive, record NO_ADVANCE and do not retune this panel.",
+    "No fresh confirmation, exact-settlement, Kalshi-edge, profitability, or production claim follows from this exposed ACIS-proxy result."
+  ],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "weather_probability_distribution"
+}

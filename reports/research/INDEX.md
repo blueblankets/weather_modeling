@@ -22,6 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | `researcher2_full_history_c1_market_rps_v1/` | fixed-output full-history C1 market-RPS screen preflight | NO_SCORE: short-arm probabilities fail exact benchmark-C1 parity; no RPS computed | branch task #90 |
+| `researcher2_full_history_c1_market_rps_v2/` | paired full/short full-history C1 market-RPS screen | NO_SCORE: one-shot scorer failed in bootstrap after outcome access; no aggregate metrics | branch task #91 |
 
 ## Index update rule
 

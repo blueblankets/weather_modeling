@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "experiment_id": "researcher2_full_history_c1_market_rps_v2",
+  "protocol_commit": "3718023dd6c87cd879e9677a9a4fdb58097f5cfc",
+  "candidate_sha256": "3d067a6cea0da81163cf436423f52835c953de3b406254fd9c824c31fd91d489",
+  "benchmark_sha256": "0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77",
+  "status": "SCORE_FAILED_NO_METRICS",
+  "candidate_label_columns_loaded": false,
+  "benchmark_outcome_and_midpoint_columns_loaded": true,
+  "rowwise_rps_computation_reached": true,
+  "aggregate_metrics_written": false,
+  "failure_stage": "paired station-date bootstrap after all row RPS vectors had been computed in memory",
+  "error": "ValueError: bootstrap tried to add an array shaped (20000, 1, 5) to (20000, 5); the frozen scorer contains a broadcast-shape defect.",
+  "score_attempt_consumed": true,
+  "rerun_allowed": false,
+  "reason": "The frozen protocol permits one score. Outcomes were opened and the model metric computation reached the bootstrap; retrying or registering the same fixed comparison under a new ID would reuse this exposed evaluation."
+}

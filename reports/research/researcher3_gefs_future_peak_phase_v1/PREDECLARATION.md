@@ -17,9 +17,9 @@ For each station/event date, select the newest 6-hourly GEFS cycle within the pr
 
 At each #53 decision, q is the fraction of member maxima strictly after that timestamp. Candidate location is:
 
-    location_candidate = location_53 + beta * (q - 0.5)
+    location_candidate = prequential_location_f + beta * (q - 0.5)
 
-The logistic scale remains the frozen #53 scale. Fit one pooled beta on the fixed 41-value grid from −2.0°F to +2.0°F in 0.1°F steps using training dates only, with equal station/event-date CRPS. Missing feature values preserve the exact #53 forecast.
+The logistic scale remains the frozen #53 scale. Fit one pooled beta on the fixed 41-value grid from −2.0°F to +2.0°F in 0.1°F steps using training dates only, with equal station/event-date CRPS. Ties choose the smallest absolute beta, then the lower beta. Missing feature values preserve the exact #53 forecast.
 
 Historical issue availability is recorded as an assumption and remains unverified. Any cycle issued after fixed-LST day start is excluded.
 

@@ -57,7 +57,7 @@ def _read_baseline(path: Path) -> list[dict[str, Any]]:
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
         needed = set(KEY) | {
-            "location_f", "candidate_scale_f", "label_f", "local_time",
+            "prequential_location_f", "candidate_scale_f", "label_f", "local_time",
             "composite_crps_f",
         }
         if not needed.issubset(reader.fieldnames or ()):
@@ -69,7 +69,7 @@ def _read_baseline(path: Path) -> list[dict[str, Any]]:
             seen.add(key)
             result.append({
                 **dict(zip(KEY, key)),
-                "location_f": float(source["location_f"]),
+                "location_f": float(source["prequential_location_f"]),
                 "scale_f": float(source["candidate_scale_f"]),
                 "label_f": float(source["label_f"]),
                 "local_time": source["local_time"],

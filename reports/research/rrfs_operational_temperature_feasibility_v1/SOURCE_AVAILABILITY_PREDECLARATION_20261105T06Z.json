@@ -1,0 +1,55 @@
+{
+  "audit_id": "rrfs_tmax_index_availability_20261105t06z_f006_f007_v1",
+  "created_utc": "2026-11-05T07:35:57Z",
+  "status": "frozen_before_observation",
+  "task_id": 20,
+  "owner": "Researcher 3",
+  "branch": "codex/rrfs-operational-temperature-feasibility-v1",
+  "base_commit": "392209f8e69b4a2e01093180af1d79dc76b13c3c",
+  "scope": {
+    "cycle_utc": "2026-11-05T06:00:00Z",
+    "feed": "prod",
+    "lead_hours": [6, 7],
+    "target_fields": {
+      "f006": "TMAX:2 m above ground, 5-6 hour maximum forecast, valid 11:00-12:00Z",
+      "f007": "TMAX:2 m above ground, 6-7 hour maximum forecast, valid 12:00-13:00Z"
+    },
+    "target_event_date": "2026-11-05",
+    "target_windows": "Both valid intervals fall inside the fixed-LST settlement date for all eight frozen stations.",
+    "endpoints": [
+      "NOMADS operational RRFS production feed",
+      "NOAA operational S3 bucket noaa-rrfs-ops-pds"
+    ]
+  },
+  "observation_window": {
+    "start_at_utc": "2026-11-05T07:45:00Z",
+    "stop_at_utc": "2026-11-05T13:30:00Z",
+    "poll_interval_seconds": 120,
+    "maximum_index_response_bytes": 2097152,
+    "maximum_error_body_bytes": 16384,
+    "maximum_request_count": 692,
+    "estimated_index_transfer_bytes": 17300000,
+    "maximum_bounded_body_bytes": 1451229184,
+    "estimate_basis": "Two leads times two endpoints per poll round; 25 KB expected per response and 2 MiB maximum body cap; 173 possible rounds over the frozen window."
+  },
+  "preflight": {
+    "storage_free_bytes": 311509626880,
+    "storage_path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets",
+    "watcher_script_path": "scripts/research/watch_rrfs_tmax_index_availability_v1.py",
+    "watcher_script_sha256": "93618ee2f7657ad3629d9f6e0372b4e464129613a314c602ece8e78b3ecdb4dc",
+    "decoder_script_path": "scripts/research/audit_rrfs_tmax_cycle_v1.py",
+    "decoder_script_sha256": "b6e5bc20c7f6594d937ca955e9bb5476bfdb9b44f169072505725861492cf319",
+    "watcher_test_command": ".venv/Scripts/python.exe -m unittest discover -s tests -p test_watch_rrfs_tmax_index_availability_v1.py -v",
+    "watcher_tests_passed": 6,
+    "prior_cycle_basis": "Nov 4 06Z f006 and f007 production fields were decoded with S3/NOMADS byte parity and locally received before their valid intervals.",
+    "prior_watcher_process": "PID 66245 is absent; the Nov 4 watcher ledger is terminal and preserved."
+  },
+  "frozen_interpretation": "The first request completion containing the exact TMAX index record is an observer-side receipt bound for this collection only. It is not the NOAA first-public timestamp. A field is considered research-side feature-ready only after the exact byte range is received and the TMAX field, valid interval, grid and station points are decoded. Neither time proves acceptance by the separate C1+B event producer.",
+  "post_observation_action": "If both target indexes are observed, immediately run the existing bounded production-feed auditor for exactly 2026-11-05T06:00:00Z leads 6 and 7. Compare the auditor's target index lines and byte ranges with the first-observed snapshots. Bind index receipt, range receipt and decode completion separately.",
+  "prohibitions": [
+    "No weather labels, daily outcomes, settlement records, model rows, predictions, scores or market data.",
+    "No model-feature adoption, weather-skill claim, Kalshi-edge claim or trading claim.",
+    "Do not modify task #21's event producer or access the dirty freeze-B worktree.",
+    "A 404 is only an observed response at that request; a 403 is access restriction; neither proves continuous absence."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "audit_id": "rrfs_tmax_index_availability_20261105t12z_f006_f007_v1",
+  "created_utc": "2026-11-05T08:13:18Z",
+  "status": "frozen_before_observation",
+  "task_id": 20,
+  "owner": "Researcher 3",
+  "branch": "codex/rrfs-operational-temperature-feasibility-v1",
+  "base_commit": "631b85166512e0e82342e1e70981e64f7cb4b442",
+  "scope": {
+    "source_feasibility_question": "Does the next post-implementation 12Z production cycle repeat the Nov 5 06Z observer-side availability and decode result for native hourly TMAX f006 and f007?",
+    "cycle_utc": "2026-11-05T12:00:00Z",
+    "feed": "prod",
+    "lead_hours": [6, 7],
+    "target_fields": {
+      "f006": "TMAX:2 m above ground, 5-6 hour maximum forecast, valid 17:00-18:00Z",
+      "f007": "TMAX:2 m above ground, 6-7 hour maximum forecast, valid 18:00-19:00Z"
+    },
+    "target_event_date": "2026-11-05",
+    "target_windows": "Both forecast intervals fall inside the fixed-LST settlement date for all eight frozen stations.",
+    "endpoints": [
+      "NOMADS operational RRFS production feed",
+      "NOAA operational S3 bucket noaa-rrfs-ops-pds"
+    ]
+  },
+  "observation_window": {
+    "start_at_utc": "2026-11-05T13:45:00Z",
+    "stop_at_utc": "2026-11-05T19:30:00Z",
+    "poll_interval_seconds": 300,
+    "maximum_index_response_bytes": 2097152,
+    "maximum_error_body_bytes": 16384,
+    "maximum_poll_rounds": 70,
+    "maximum_request_count": 280,
+    "maximum_audit_request_count": 8,
+    "maximum_total_request_count": 288,
+    "estimated_index_transfer_bytes": 7000000,
+    "maximum_bounded_index_body_bytes": 587202560,
+    "maximum_field_range_bytes_per_endpoint_and_lead": 4194304,
+    "maximum_total_field_range_bytes": 16777216,
+    "maximum_total_transfer_bytes": 612368384,
+    "expected_total_transfer_bytes": 13659040,
+    "estimate_basis": "Seventy possible 5-minute watcher rounds; four index requests per round at 25 KB expected and 2 MiB maximum response. Add four auditor index refetches (25 KB expected, 2 MiB each maximum) and four exact field ranges (each capped at 4 MiB). Expected total includes the prior 6,559,040-byte field payload across both endpoints."
+  },
+  "preflight": {
+    "storage_free_bytes": 311485632512,
+    "storage_path": "C:/Users/foodg/OneDrive/Documents/Kalshi_projects/prediction_markets/weather_markets",
+    "watcher_script_path": "scripts/research/watch_rrfs_tmax_index_availability_v1.py",
+    "watcher_script_sha256": "93618ee2f7657ad3629d9f6e0372b4e464129613a314c602ece8e78b3ecdb4dc",
+    "decoder_script_path": "scripts/research/audit_rrfs_tmax_cycle_v1.py",
+    "decoder_script_sha256": "b6e5bc20c7f6594d937ca955e9bb5476bfdb9b44f169072505725861492cf319",
+    "watcher_test_command": ".venv/Scripts/python.exe -m unittest discover -s tests -p test_watch_rrfs_tmax_index_availability_v1.py -v",
+    "watcher_tests_passed": 6,
+    "prior_cycle_basis": "Nov 5 06Z f006/f007 indexes appeared from both endpoints on the first 07:45Z poll; exact ranges decoded with cross-endpoint byte parity. This new 12Z sample is a distinct cycle replication."
+  },
+  "frozen_interpretation": "The first request completion containing the exact TMAX index record is a local observer receipt bound for this collection only, not the NOAA first-public timestamp. Research-side feature readiness occurs only after exact range receipt and successful TMAX identity, valid-time, grid, and station-point decoding. Neither time proves acceptance by the separate C1+B event producer.",
+  "post_observation_action": "If all target indexes are observed, verify each computed field range is no larger than 4 MiB before invoking the auditor. If any range exceeds the cap, retain the index evidence and skip that field payload. Otherwise run the existing auditor for exactly cycle 2026-11-05T12:00:00Z and leads 6,7, and bind index receipt, exact-range receipt, and audit completion separately.",
+  "prohibitions": [
+    "No weather labels, daily outcomes, settlement records, model rows, predictions, scores, or market data.",
+    "No model-feature adoption, weather-skill claim, Kalshi-edge claim, or trading claim.",
+    "Do not modify task #21's event producer or access the dirty freeze-B worktree.",
+    "A 404 is an observation at that request only; a 403 is access restriction; neither proves continuous absence."
+  ]
+}

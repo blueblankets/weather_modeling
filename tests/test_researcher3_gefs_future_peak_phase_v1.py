@@ -2,8 +2,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts" / "research"))
 
+from score_researcher3_gefs_future_peak_phase_v1 import STATIONS, _bootstrap
 from kalshi_weather_agent.weather.gefs_peak_phase import (
     choose_preday_cycle,
     fixed_lstd_event_window,
@@ -91,3 +94,16 @@ def test_insufficient_complete_members_is_explicitly_missing() -> None:
     assert count == 1
     assert observed == 2
     assert reason == "insufficient_complete_members"
+
+def test_station_date_bootstrap_uses_registered_delta_column() -> None:
+    import pandas as pd
+
+    daily = pd.DataFrame([
+        {"station": station, "event_local_date": f"2026-05-{day:02d}", "delta_crps_f": -0.01 * day}
+        for station in STATIONS
+        for day in (1, 2)
+    ])
+    interval, by_station = _bootstrap(daily)
+    assert interval[1] < 0.0
+    assert set(by_station) == set(STATIONS)
+    assert all(bounds[1] < 0.0 for bounds in by_station.values())

@@ -154,7 +154,7 @@ def _bootstrap(daily: pd.DataFrame) -> tuple[list[float], dict[str, list[float]]
     total = np.zeros(BOOTSTRAP_DRAWS, dtype=float)
     by_station: dict[str, list[float]] = {}
     for station in STATIONS:
-        sample = daily.loc[daily["station"] == station, "delta"].to_numpy(dtype=float)
+        sample = daily.loc[daily["station"] == station, "delta_crps_f"].to_numpy(dtype=float)
         if sample.size == 0:
             raise RuntimeError(f"no station-date test evidence for {station}")
         draws = sample[rng.integers(0, sample.size, size=(BOOTSTRAP_DRAWS, sample.size))].mean(axis=1)

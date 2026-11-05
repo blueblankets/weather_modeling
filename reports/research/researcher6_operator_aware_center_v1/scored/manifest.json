@@ -1,0 +1,35 @@
+{
+  "exact_target_operator_bound": false,
+  "experiment_id": "researcher6_operator_aware_center_v1",
+  "exposed_historical_data_only": true,
+  "first_public_receipt_ready_certified": false,
+  "original_B_pred_sha256": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c",
+  "original_B_sidecar_sha256": "4c6cb42ab2a35b5b0a6863c32034444065c2555e94626e17397bf2f75ae88375",
+  "original_frozen_55_coefficients_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "preregistered_protocol_sha256": "e5d85b3f918252c1d0c10b144b1f1b1142f5a8c3b9892557533968cab39bf103",
+  "production_inference_enabled": false,
+  "reference_sources": {
+    "48": "2fa334b0cf33e144cf4cc07f088850c1677751efb8eec8ca24f3074f6258feb0",
+    "55": "88450c3bb59007c3967d83483cd8d678f809133a5cbaa3c817446e7cf532bb46",
+    "60": "27709d38602094541c3c5eb1cd755a5790562dd3c3cc2f7754c59de2e4636f0c",
+    "61": "0669323f325758b5845be4885a747b4f60649776ef5a1211b495131bf46dbc2f",
+    "65": "3257af96c7748227bfbbabb255733ecd59d4fe9ef6ffa3969f5bd584f46ca6e4",
+    "70": "489058a169eba9bb427f80657802c05babf120ea117b81fa9fc1f502f7465712",
+    "B": "1f1cb3b930ff6312bb1ac38926b5b65fd0b7c9def9a52e6d0e9b3c1c7cc7660c"
+  },
+  "scored_artifacts": {
+    "coefficients.json": {
+      "bytes": 64054,
+      "sha256": "76e12937975ceea064d0e1f225b223b571bb452ad665014c42cb7f923050cab6"
+    },
+    "metrics.json": {
+      "bytes": 13932,
+      "sha256": "d433b51c6516af502e3b4a5f199e012c76436a1e16d5ff5af17e125ffe70e4f2"
+    },
+    "predictions.csv.gz": {
+      "bytes": 3242493,
+      "sha256": "085774ceb2d9357ec31dc01dbc0681d4377e3b97c0222cf36053f902845507b6"
+    }
+  },
+  "source_stage1_sha256": "3c9f3d456b4a90efaae1867c2446cd7310f7b8d53c162cdf5c799095885b3325"
+}

@@ -1,0 +1,125 @@
+{
+  "exact_settlement_operator_window_bound": false,
+  "experiment_id": "researcher6_operator_aware_center_v1",
+  "frozen_55_coefficients_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "frozen_candidate_coefficients_sha256": "76e12937975ceea064d0e1f225b223b571bb452ad665014c42cb7f923050cab6",
+  "frozen_candidate_registry_sha256": "e5d85b3f918252c1d0c10b144b1f1b1142f5a8c3b9892557533968cab39bf103",
+  "genuinely_fresh_complete_station_dates": 0,
+  "historical_fold_examples_SYNTHETIC_ONLY": {
+    "KATL": {
+      "attenuation": 0.0,
+      "beta_f": -0.5600483649406142,
+      "historical_last_fold": 3,
+      "historical_last_test": "2026-06-05",
+      "skew_by_clock": {
+        "late": -0.3,
+        "midday": -0.3,
+        "morning": 0.0
+      }
+    },
+    "KAUS": {
+      "attenuation": 1.0,
+      "beta_f": -0.25230023822713216,
+      "historical_last_fold": 2,
+      "historical_last_test": "2026-06-04",
+      "skew_by_clock": {
+        "late": -0.3,
+        "midday": -0.45,
+        "morning": -0.15
+      }
+    },
+    "KBOS": {
+      "attenuation": 0.0,
+      "beta_f": -0.2553012560508178,
+      "historical_last_fold": 4,
+      "historical_last_test": "2026-06-22",
+      "skew_by_clock": {
+        "late": -0.45,
+        "midday": -0.45,
+        "morning": -0.15
+      }
+    },
+    "KDEN": {
+      "attenuation": 0.5,
+      "beta_f": -0.685527628119471,
+      "historical_last_fold": 4,
+      "historical_last_test": "2026-06-17",
+      "skew_by_clock": {
+        "late": 0.3,
+        "midday": 0.0,
+        "morning": 0.3
+      }
+    },
+    "KLAX": {
+      "attenuation": 0.0,
+      "beta_f": -0.7287462981455395,
+      "historical_last_fold": 5,
+      "historical_last_test": "2026-06-29",
+      "skew_by_clock": {
+        "late": 0.0,
+        "midday": -0.45,
+        "morning": -0.45
+      }
+    },
+    "KMSY": {
+      "attenuation": 0.0,
+      "beta_f": -0.30410655238820605,
+      "historical_last_fold": 3,
+      "historical_last_test": "2026-06-03",
+      "skew_by_clock": {
+        "late": 0.15,
+        "midday": 0.45,
+        "morning": 0.45
+      }
+    },
+    "KPHX": {
+      "attenuation": 0.5,
+      "beta_f": -0.7916153443863913,
+      "historical_last_fold": 3,
+      "historical_last_test": "2026-06-15",
+      "skew_by_clock": {
+        "late": 0.15,
+        "midday": -0.45,
+        "morning": -0.15
+      }
+    },
+    "KSEA": {
+      "attenuation": 0.0,
+      "beta_f": -0.3295959424834912,
+      "historical_last_fold": 4,
+      "historical_last_test": "2026-06-17",
+      "skew_by_clock": {
+        "late": 0.0,
+        "midday": -0.15,
+        "morning": 0.3
+      }
+    }
+  },
+  "independent_review_complete": false,
+  "max_prospective_calendar_days": 90,
+  "new_model_fitted_on_unseen_future_data": false,
+  "next_gate": "Independent source/model review; #21 authentic accepted B event with publication, GET, receive, parser, feature and consumer-ready times; #11 operator/revision/fixed-LST settlement and quotes; prospective frozen model before first unseen outcome",
+  "original_B_accepted_events_in_freeze_ledger": 0,
+  "original_B_feature_count": 29,
+  "original_B_ledger_genesis_hash": "2d8a12250f3df33d6a4a11f371f96b741e9422ac5ba924b15022394511ab1b40",
+  "original_B_model_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "original_B_required_operator_columns": [
+    "max_temp_so_far_f",
+    "consensus_remaining_max_f"
+  ],
+  "original_B_schema_sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "real_inference_enabled": false,
+  "required_future_complete_station_dates": 75,
+  "source_first_receipt_ready_proven": false,
+  "station_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "status": "DISABLED_NO_CERTIFIED_ACCEPTED_EVENT"
+}

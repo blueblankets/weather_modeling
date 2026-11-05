@@ -1,0 +1,34 @@
+{
+  "coverage_55": 0.876831469629838,
+  "coverage_B": 0.8897484586351595,
+  "coverage_new": 0.8780270530041963,
+  "exact_settlement_operator_bound": false,
+  "experiment_id": "researcher6_operator_aware_center_v1",
+  "independent_chronological_confirmation": false,
+  "max_proper_score_reconstruction_errors_f": {
+    "new_candidate": 0.0,
+    "original_55": 0.0,
+    "original_B": 0.0
+  },
+  "model_live_inference_enabled": false,
+  "new_minus_55_crps_f": -0.0013862608727614294,
+  "new_minus_B_crps_f": -0.02431365933340396,
+  "no_external_weather_download": true,
+  "no_training_replay": true,
+  "non_gating_7observed_date_CI_vs_55": [
+    -0.0024159591006244715,
+    -0.0008525071928398347
+  ],
+  "non_gating_7observed_date_CI_vs_B": [
+    -0.03511317668396022,
+    -0.01327863710081576
+  ],
+  "original_decisions": 42657,
+  "original_folds": 28,
+  "original_source_issuance_received_certified": false,
+  "original_station_dates": 814,
+  "registered_protocol_sha256": "e5d85b3f918252c1d0c10b144b1f1b1142f5a8c3b9892557533968cab39bf103",
+  "saved_coefficients_sha256": "76e12937975ceea064d0e1f225b223b571bb452ad665014c42cb7f923050cab6",
+  "saved_prediction_sha256": "085774ceb2d9357ec31dc01dbc0681d4377e3b97c0222cf36053f902845507b6",
+  "verdict": "SAVED_72_ORIGINAL_B_55_CHRONO_OPERATOR_ARITHMETIC_PASS"
+}

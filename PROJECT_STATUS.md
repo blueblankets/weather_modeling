@@ -22,6 +22,24 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
+**Researcher 6 task #72: NO_ADVANCE despite small historical gain.**
+One-source original B near-floor/late-time source-to-ACIS
+operator discrepancy was fitted with disjoint prior 20-date
+train/10-date validation, original #55 signed skew/scale,
+and all 42,657 original test decisions. New historical
+CRPS 0.889407°F vs original #55 0.890793°F and B
+0.913720°F, but misses frozen -0.005°F incremental
+CRPS requirement, ≥6/8 stations improving versus #55,
+the +0.5pp central90 coverage requirement and exact
+KSEA3 +0.079750 B fold safety ceiling.
+Only 5 folds and 2700 test decisions activate.
+Independent no-fit original B/#55/new arithmetic,
+chronological training state and all scores passed.
+**#89 conditional market RPS must remain NO_SCORE.**
+Real source-ready #21 events and #11 settlement
+operator/quotes are blocked; production B unchanged.
+See reports/research/researcher6_operator_aware_center_v1/REPORT.md.
+
 **Researcher 6 new #70 physical maximum distribution: NO_ADVANCE.**
 Historical full-population CRPS worsens original #55
 0.890793→0.939126°F when censoring CDF mass below

@@ -8,6 +8,27 @@ in research reports and the archive.
 
 ## Experiment coordination integration (not a research experiment)
 
+**Task #72 completed scientific handoff: NO_ADVANCE.**
+Owner verified the earlier tool tunnel killed an unfinished
+scorer; no live process or saved score existed before
+resuming the original SHA-frozen one-shot experiment.
+Frozen #72 operator-aware negative near-floor center
+bias improved exposed pooled CRPS by -0.001386°F
+versus #55 but missed registered -0.005°F practical
+threshold; central90 coverage 87.68→87.80% also
+missed +0.5pp safety gate, only KPHX improved versus
+#55 across eight stations and KSEA3 adverse B fold
+exceeded its 0.079750°F maximum by 0.0000023°F.
+All 42,657 saved B/#55/new scores reproduced in a
+no-fit independent arithmetic audit. Publish NO_ADVANCE;
+do not retune KPHX or declare fresh confirmation.
+R1 task #89 must remain NO_SCORE because its
+predeclared conditional weather gate failed.
+Keep original C1+B operational; require #21 accepted
+source-receipt event, #11 exact operator/settlement/
+market quote binding, future 75 complete station dates
+and independent review before any live model promotion.
+
 **Researcher 6 #70 negative/source-operator handoff:**
 The original B 29-feature Stage1 source maximum
 is NOT an absolute bound on the different historical

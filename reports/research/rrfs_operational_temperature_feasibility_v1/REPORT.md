@@ -1,7 +1,7 @@
 # RRFSv1 Temperature Source Feasibility
 
-Status: **THREE POST-TRANSITION PRODUCTION CYCLE IDENTITIES, ONE-CYCLE TARGET COVERAGE, AND THREE-FIELD OPERATIONAL S3/NOMADS PARITY PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
-Evaluation date: **2026-11-04**
+Status: **FOUR POST-TRANSITION PRODUCTION CYCLE IDENTITIES, ONE-CYCLE TARGET COVERAGE, AND FOUR-FIELD OPERATIONAL S3/NOMADS PARITY PASS; ACCEPTED-INPUT TIMING AND VALUE OPEN**
+Evaluation date: **2026-11-05**
 Task: **#20**
 Branch: codex/rrfs-operational-temperature-feasibility-v1
 Base: 392209f8e69b4a2e01093180af1d79dc76b13c3c
@@ -511,3 +511,30 @@ acceptance. The interruption, repair, stopped-at state, ledger and handoff
 manifest are detailed in `OBSERVER_RECOVERY_20261104T18Z.md` and
 `OBSERVER_STOP_HANDOFF_20261104T1856Z.md`. The narrow repair was pushed at
 `d54cbc5` and adds no model or market score.
+
+### 2026-11-05 00Z production TMAX f009 sample
+
+A bounded current-cycle check retrieved the post-transition 00Z production f009
+TMAX field from both official endpoints. The index GETs began at approximately
+06:00:05Z (NOAA operational S3) and 06:00:07Z (NOMADS); the field requests
+followed at 06:00:06Z and 06:00:07Z. Both exact byte-range responses were
+HTTP 206 and carried the same 1,621,263-byte payload (SHA-256
+f487bf739d3cb67c82fd850fbbac8cf57c33e8c4eaa7edb371628608b134f43c).
+
+The GRIB decoder identified TMAX at 2 m above ground, an 8–9 hour maximum
+forecast for the 2026-11-05 08:00–09:00Z interval. All 1,905,141 grid values
+were finite, and all eight frozen station grid points were present. The audit
+manifest is
+TMAX_CYCLE_AUDIT_20261105T00Z_prod_f009.json
+(SHA-256 EB7BBFB91CA2D0DFDB094BE51ABA2790B57C43ABE4C3974D5524547AF46F1D92).
+
+This is one additional production-cycle field sample, not a complete
+fixed-LST event window. Local research-side receipts do not establish
+first-public availability or acceptance by the C1+B event producer. No labels,
+outcomes, market data, model rows, predictions, or scores were used. The
+source result supports continued prospective collection when the event
+producer is available; it does not establish incremental forecast value.
+
+The audit was completed with the repository virtual environment
+(eccodes 2.50.0). An initial system-Python invocation lacked that dependency
+and did not produce a decoded audit.

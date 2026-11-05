@@ -81,6 +81,13 @@ reports/research/researcher6_operator_aware_center_v1/scored/manifest.json text 
 reports/research/researcher6_operator_aware_center_v1/scored/SAVED_OUTPUT_AUDIT.json text eol=crlf
 reports/research/researcher6_operator_aware_center_v1/DISABLED_PROSPECTIVE_READINESS.json text eol=crlf
 
+# Preserve original SHA-pinned scored #94 Windows JSON CRLF bytes on fresh checkout.
+reports/research/researcher6_prequential_beta_cdf_v1/scored/metrics.json text eol=crlf
+reports/research/researcher6_prequential_beta_cdf_v1/scored/weekly_parameters.json text eol=crlf
+reports/research/researcher6_prequential_beta_cdf_v1/scored/manifest.json text eol=crlf
+reports/research/researcher6_prequential_beta_cdf_v1/scored/SAVED_OUTPUT_AUDIT.json text eol=crlf
+reports/research/researcher6_prequential_beta_cdf_v1/DISABLED_PROSPECTIVE_READINESS.json text eol=crlf
+
 # This recovered cloud program is byte-locked to its historical CRLF hash.
 scripts/research/collect_hrrr_zarr_supplemental_variables_v1.py text eol=crlf whitespace=-blank-at-eol,-blank-at-eof
 

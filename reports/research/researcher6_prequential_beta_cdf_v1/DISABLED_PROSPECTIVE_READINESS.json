@@ -1,0 +1,46 @@
+{
+  "authoritative_exchange_settlement_operator_bound": false,
+  "experiment_id": "researcher6_prequential_beta_cdf_v1",
+  "frozen_weekly_parameter_sha256": "48bd01bf3dfb93b0917bfb666c245feec939050092f176d5c969d877d29f963d",
+  "future_complete_eight_station_dates": 0,
+  "historical_ACIS_plus7_label_availability_certified": false,
+  "illustrative_historical_beta_by_time_band_SYNTHETIC_ONLY": {
+    "late": {
+      "alpha": 1.0,
+      "beta": 1.0
+    },
+    "midday": {
+      "alpha": 1.0,
+      "beta": 1.0
+    },
+    "morning": {
+      "alpha": 0.7,
+      "beta": 0.7
+    }
+  },
+  "illustrative_historical_last_week": "2026-06-29",
+  "independent_model_review_completed": false,
+  "maximum_calendar_days": 90,
+  "new_model_registration_sha256": "b3d6c1f74774ed536e7c1e2aae5d609bee0fd0805edf5efe73fd48e25b3cc256",
+  "next_gate": "Independent #94 source and model review, #21 real accepted source-ready 29-feature B event, #11 exact source/operator/revision-bound settlement and quote certificate, separately approved future model freeze and 75 unseen complete station dates",
+  "original_55_coefficients_sha256": "922f939dada8597474579a8fa3e00801fc63c152b75e367379f5459c1de1ed9b",
+  "original_B_feature_count": 29,
+  "original_B_input_schema_sha256": "7a244bfbe7a16ce54916ca8f20479b19e255c21c3241b573bd4ab564052accfb",
+  "original_B_ledger_genesis_sha256": "2d8a12250f3df33d6a4a11f371f96b741e9422ac5ba924b15022394511ab1b40",
+  "original_B_model_sha256": "d9087bdb1c26267c9b62dde48e78cf3f8eeb28f1501165e27f27079de3cab64c",
+  "original_B_real_accepted_events_in_freeze_ledger": 0,
+  "real_inference_enabled": false,
+  "required_future_complete_dates": 75,
+  "source_issued_received_and_consumer_ready_certified": false,
+  "source_timezones": {
+    "KATL": "America/New_York",
+    "KAUS": "America/Chicago",
+    "KBOS": "America/New_York",
+    "KDEN": "America/Denver",
+    "KLAX": "America/Los_Angeles",
+    "KMSY": "America/Chicago",
+    "KPHX": "America/Phoenix",
+    "KSEA": "America/Los_Angeles"
+  },
+  "status": "DISABLED_SYNTHETIC_ONLY_NO_FRESH_ACCEPTED_EVENT"
+}

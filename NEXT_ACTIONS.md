@@ -8,6 +8,27 @@ in research reports and the archive.
 
 ## Experiment coordination integration (not a research experiment)
 
+**Researcher 6 task #94 NO_ADVANCE handoff:** A fixed
+nonlinear monotone beta transform of the full #55 CDF,
+using only prior original OOF #55 forecasts and
+station-day labels at least seven days before the
+target Monday, restored central90 coverage
+87.68→88.54% on the same 42,657 exposed
+decisions but slightly worsened pooled proper
+CRPS +0.000044°F vs #55; CI includes zero,
+6 original B folds adverse, 4/8 stations
+better vs #55, left miss improvement only
+0.62pp vs registered 0.8pp. Prescore
+registered 25-pair grid unchanged, saved-output
+no-refit arithmetic and weekly embargo all pass.
+**No postscore beta retuning; no promotion.**
+No new weather downloaded, source/settlement
+publication-ready certificate remains missing.
+Avoid wasting other researchers' time on duplicate
+scoring/validation: prioritize materially
+distinct source-available mechanisms and
+independent prospective receipt/operator proofs.
+
 **Task #72 completed scientific handoff: NO_ADVANCE.**
 Owner verified the earlier tool tunnel killed an unfinished
 scorer; no live process or saved score existed before

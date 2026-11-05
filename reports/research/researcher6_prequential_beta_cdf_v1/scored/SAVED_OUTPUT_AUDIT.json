@@ -1,0 +1,34 @@
+{
+  "experiment_id": "researcher6_prequential_beta_cdf_v1",
+  "fresh_confirmation": false,
+  "new_minus_55_crps_f": 4.4341673156237174e-05,
+  "new_minus_B_crps_f": -0.02288305678748629,
+  "no_new_fit_in_audit": true,
+  "no_weather_data_download": true,
+  "non_gating_7observed_day_CI_55": [
+    -0.001614118297035984,
+    0.0019271967359331616
+  ],
+  "non_gating_7observed_day_CI_B": [
+    -0.033865926823404315,
+    -0.011051125357440059
+  ],
+  "number_nonidentity_states": 9,
+  "number_week_band_states": 66,
+  "original_B_55_new_max_crps_errors": {
+    "55": 0.0,
+    "B": 1.7763568394002505e-15,
+    "new": 0.0
+  },
+  "original_decisions": 42657,
+  "original_folds": 28,
+  "original_source_asof_receipts_proven": false,
+  "original_station_dates": 814,
+  "prior_lag_days": 7,
+  "saved_metric_sha256": "eae7b0f4d3940505a0e7f6c794f1e7af0d2439711ab97497deeb4324826c8acb",
+  "saved_prediction_sha256": "e68e1dec9b3567e9d90cdb1e72dc77bb2e197a80d220e7fa17788f32b604c7d6",
+  "saved_training_state_sha256": "48bd01bf3dfb93b0917bfb666c245feec939050092f176d5c969d877d29f963d",
+  "settlement_operator_bound": false,
+  "true_proxy_label_plus7_day_availability_proven": false,
+  "verdict": "SAVED_BETA_WEEKLY_B55_DATE_AND_CDF_ARITHMETIC_PASS"
+}

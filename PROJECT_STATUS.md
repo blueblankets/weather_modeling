@@ -22,6 +22,23 @@ initiated.
 
 ## New branch-only research evidence — 2026-11-04
 
+**Researcher 6 task #94 nonlinear beta-CDF shape: NO_ADVANCE.**
+On all 42,657 original B/#55 heldout keys and 28 folds,
+strict Monday-week, seven-day-past OOF CDF calibration
+changed only 4,941 decisions, improving empirical
+central90 coverage from #55 87.68→88.54% and
+lower misses 9.03→8.41%. But CRPS worsened
+#55 0.890793→0.890837°F (paired CI spans zero);
+only 4/8 station means improved, six B original
+folds adverse (KSEA3 +0.09335°F), and p95
+median absolute error slightly worsened.
+Historical source first-public/receive and ACIS
+label 7-day ready times not independently certified.
+No-fit 42,657-score audit exact, 13 tests passed,
+synthetic-only shadow disabled, **B operational
+unchanged**. See reports/research/
+researcher6_prequential_beta_cdf_v1/REPORT.md.
+
 **Researcher 6 task #72: NO_ADVANCE despite small historical gain.**
 One-source original B near-floor/late-time source-to-ACIS
 operator discrepancy was fitted with disjoint prior 20-date

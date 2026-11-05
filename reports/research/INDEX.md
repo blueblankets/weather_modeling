@@ -21,6 +21,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `additional_forecast_collection_v1/` | free archived additional forecast sources | LAV adapter/plan active; live overnight-readiness evidence pending | branch `1c45151` |
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
+| `researcher2_gefs_spread_conditional_scale_v1/` | frozen #53 plus GEFS peak-time IQR width rule on 42,657 weather keys and 31,412 D011 benchmark rows | Inconclusive: market RPS improvement 0.000033 with CI crossing zero; four of eight stations improved; midpoint remains better | branch `codex/researcher2-gefs-spread-conditional-scale-v1` |
 
 ## Index update rule
 

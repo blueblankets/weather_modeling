@@ -91,7 +91,7 @@ merged into `main` as of this status date.
 | `codex/feature-priority-audit-v1` | `a438e80` | worker report complete; retain as hypothesis prioritization, not performance evidence |
 | `codex/luna-max-weather-research-audit-v1` | `c25f5ec` | research/audit branch; integrate only audited conclusions |
 | `codex/wethr-causal-source-audit-v1` | `a59773e` | source feasibility context; paid Wethr access is not the current collection plan |
-| `codex/researcher-x-fixed-center-uncertainty-v1` | scorer `a693976` | fixed-median mixture test rejected on exposed dates, 2.89% gap recovery with New Orleans and tail harm |
+| `codex/researcher-x-fixed-center-uncertainty-v1` | scorers `a693976`, `fae1835` | fixed-median weather mixture rejected at 2.89% recovery with New Orleans and tail harm. Same-minute market shape passed safeguards with 2.73% all-row recovery and missed the required improvement. |
 
 ## Important limitations
 

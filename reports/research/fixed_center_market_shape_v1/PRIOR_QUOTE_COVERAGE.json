@@ -1,0 +1,98 @@
+{
+  "KATL": {
+    "n": 3671,
+    "source": "KXHIGHTATL_1min_2026.csv",
+    "sha256": "ea63513f715e23c0782407d362d1d4d2517fff992dd6703bd8af99d9278d518d",
+    "eligible_by_max_age_minutes": {
+      "30": 3455,
+      "60": 3617,
+      "5": 2439,
+      "15": 3168,
+      "0": 1126
+    }
+  },
+  "KAUS": {
+    "n": 2268,
+    "source": "KXHIGHAUS_1min_2026.csv",
+    "sha256": "67a2347856ce62308ab86cf5560ffe0a88ead582aac2bc1fc762f61687ee02c0",
+    "eligible_by_max_age_minutes": {
+      "0": 642,
+      "5": 1395,
+      "15": 1937,
+      "30": 2123,
+      "60": 2234
+    }
+  },
+  "KBOS": {
+    "n": 4130,
+    "source": "KXHIGHTBOS_1min_2026.csv",
+    "sha256": "8c8c6196015a3df0bcc754fa5a286ba3ffc984cd6c4b7756ae1d0ae7c17d1166",
+    "eligible_by_max_age_minutes": {
+      "15": 3403,
+      "30": 3802,
+      "60": 4036,
+      "0": 1057,
+      "5": 2536
+    }
+  },
+  "KDEN": {
+    "n": 4838,
+    "source": "KXHIGHDEN_1min_2026.csv",
+    "sha256": "826eca15d1e5f1334600e1251bd68620c435cb41489e09330e5251f33143796f",
+    "eligible_by_max_age_minutes": {
+      "5": 3300,
+      "15": 4210,
+      "30": 4566,
+      "60": 4772,
+      "0": 1640
+    }
+  },
+  "KLAX": {
+    "n": 7323,
+    "source": "KXHIGHLAX_1min_2026.csv",
+    "sha256": "63fc7a0d9bb0fe174884c1e18a44ebe0a63ce73939f7f653c6289cf65b8fdcd7",
+    "eligible_by_max_age_minutes": {
+      "0": 3660,
+      "5": 5962,
+      "15": 6841,
+      "30": 7149,
+      "60": 7291
+    }
+  },
+  "KMSY": {
+    "n": 2087,
+    "source": "KXHIGHTNOLA_1min_2026.csv",
+    "sha256": "4f2b7d8e620f60dbaf9d23915fb109c247a906cc07d2f37055303a3186a24841",
+    "eligible_by_max_age_minutes": {
+      "0": 600,
+      "5": 1032,
+      "15": 1464,
+      "30": 1723,
+      "60": 1943
+    }
+  },
+  "KPHX": {
+    "n": 2577,
+    "source": "KXHIGHTPHX_1min_2026.csv",
+    "sha256": "e918d05cfca8fb3ba0ae560a27bff6e5d4196be41ce83d8544909befaa078d2c",
+    "eligible_by_max_age_minutes": {
+      "0": 514,
+      "5": 1353,
+      "15": 2002,
+      "30": 2302,
+      "60": 2494
+    }
+  },
+  "KSEA": {
+    "n": 4518,
+    "source": "KXHIGHTSEA_1min_2026.csv",
+    "sha256": "d2ebcaceb7a71f17717b12f7b40607f3e74b7b0e3faf5a74efa3661b52e235bb",
+    "eligible_by_max_age_minutes": {
+      "0": 1413,
+      "5": 2951,
+      "15": 3867,
+      "30": 4248,
+      "60": 4442
+    }
+  }
+}

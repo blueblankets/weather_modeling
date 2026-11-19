@@ -22,6 +22,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `legacy_openmeteo_validity_v2/` | legacy rolling-ridge input construction | Causal benchmark hard drop due post-decision full-day maxima | completed branch history; integration pending |
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | [`fixed_center_uncertainty_mixture_v1/`](fixed_center_uncertainty_mixture_v1/REPORT.md) | fixed-median adaptive probability distribution on the same C1/Kalshi cohort | rejected, 2.89% gap recovery with airport and tail harm | `codex/researcher-x-fixed-center-uncertainty-v1` |
+| [`fixed_center_market_shape_v1/`](fixed_center_market_shape_v1/PREDECLARATION.md) | contemporaneous market probability shape translated to C1's unchanged median | preregistered comparison with exact C1 fallback | `codex/researcher-x-fixed-center-uncertainty-v1` |
 
 ## Index update rule
 

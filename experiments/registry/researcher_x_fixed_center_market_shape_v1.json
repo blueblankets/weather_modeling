@@ -1,0 +1,23 @@
+{
+  "experiment_id": "researcher_x_fixed_center_market_shape_v1",
+  "owner": "Researcher X",
+  "branch": "codex/researcher-x-fixed-center-uncertainty-v1",
+  "base_commit": "152dbfd99081ccff17a740e19f05b3715f152857",
+  "hypothesis": "The market's contemporaneous distribution shape retains information about confidence after horizontally translating its entire CDF to the unchanged C1 median.",
+  "candidate_family": "One parameter-fixed translation of a piecewise-linear midpoint CDF onto the C1 median, with two-degree exponential tails and exact C1 fallback.",
+  "new_information": "The market's concentration and asymmetry relative to its median. The market's raw location is discarded by translation. This is market-assisted and does not measure improvement from weather inputs alone.",
+  "allowed_datasets": ["Existing corrected C1 benchmark decomposition_rows.csv.gz, SHA-256 0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77, pinned audit 79768185f2a97ed9381e2f9e6b3c033eff791c9a. No acquisition."],
+  "uses_market_prices": true,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "Use the six saved midpoint quotes only on exact-minute rows where all six candle epochs precede or equal the decision and the latest quote equals recorded completion. Reuse C1 exactly on all other rows. Source archive timestamps are not live consumer receipt timestamps, so this is a historical information comparison. No realized winner in shape construction.",
+  "training_interval": "No fit or labeled training. Linear interpolation through the five contract cuts, fixed 2 F exponential tail lengths, locate F=0.5, translate onto C1 latent median, and preserve the D011 cuts.",
+  "development_folds": ["Frozen 31,412 benchmark decisions, including 10,652 exact-minute quote-eligible rows. All rows retained; 20,760 fallback. January to June 2026, eight stations and 840 station-dates."],
+  "primary_metric": "All-row paired ranked probability score, equal station/date weights and 10,000 station-date grouped bootstrap draws within each airport, seed 20261119. Report exact-minute subset, time bands, top picks, airport and open-ended winner performance. Target >=90% of all-row C1 versus market separation; also describe exact-minute recovery separately.",
+  "baseline": "Existing D011 corrected C1 RPS 0.0882038464 and market midpoint 0.0565395712. No changes to C1 point forecasts.",
+  "safety_checks": ["Use only eligible quote records and exact C1 fallback; freeze and hash probability forecasts before label evaluation.", "Validate normalized probabilities and fixed C1 median at each cut; fail closed if timing census or benchmarks differ.", "Reject if any airport worsens by more than +0.001 RPS or has paired 95% interval entirely above zero. Reject if open-ended winning brackets worsen by more than +0.001."],
+  "stop_conditions": ["One construction and one historical comparison; no tuning from these outcomes. Development gain at least 0.002 RPS with paired 95% upper limit below zero, and both safety checks pass.", "No execution or fresh skill claim. No sealed submission. A future study requires contemporaneous probability inputs and independently bound source and outcome timing."],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

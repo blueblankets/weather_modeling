@@ -74,6 +74,7 @@ in research reports and the archive.
 
 ## Do not start or repeat
 
+- Do not retune the fixed-center scale mixture on the corrected C1 benchmark. It recovered 2.89% of the gap and failed the station and tail guards. A separate uncertainty experiment requires a distinct mechanism, fixed location and timing, and its own preregistration.
 - Do not treat exact 05:00 as the project's canonical decision point.
 - Do not impose raw `max_temp_so_far_f` or a post-hoc buffer as a hard floor.
 - Do not use the legacy Open-Meteo rolling ridge as a causal benchmark.

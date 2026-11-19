@@ -1,0 +1,23 @@
+{
+  "experiment_id": "researcher_x_prior_quote_shape_v1",
+  "owner": "Researcher X",
+  "branch": "codex/researcher-x-fixed-center-uncertainty-v1",
+  "base_commit": "bb0ed47d1f174b119ef6dc91e4117732fae2a3c1",
+  "hypothesis": "Applying the same fixed-median market uncertainty translation using an as-of match on stored candles gives materially more coverage and improves all-row RPS.",
+  "candidate_family": "Exactly the previously frozen 2 F tail, piecewise-linear midpoint CDF translation, fed by six latest valid predecision closing quotes with maximum candle age fifteen minutes. Exact C1 fallback otherwise.",
+  "new_information": "Earlier closing quotes existed for more benchmark decisions than the original forward-or-same-minute matcher revealed. This tests timing coverage with unchanged probability structure.",
+  "allowed_datasets": ["Corrected C1 benchmark rows SHA-256 0f6cf97fc4f069cf2d598253f0abe1a6fab0c1ae8e67950d9a828e8de1331f77 and eight already archived candles with hashes in the committed PRIOR_QUOTE_COVERAGE.json. Local inputs only."],
+  "uses_market_prices": true,
+  "produces_market_probabilities": true,
+  "produces_trade_decisions": false,
+  "causal_availability_rules": "Each of six end-period times must be at or before decision, at most 900 seconds old. Latest valid bid/ask close for original contract ticker only. No forward selection, no new data and no evidence of actual original consumer receipt. Per-row forecasts and selected candle clocks are hashed before scoring winners.",
+  "training_interval": "No fit. Reuse precisely the same confidence translation and immutable C1 medians. Single age ceiling of fifteen minutes, the existing project decision interval.",
+  "development_folds": ["Frozen 31,412 saved benchmark decisions, 840 station-dates, eight stations. Prior-candle metadata-only preflight 26,892 eligible and 4,520 original C1 fallback decisions."],
+  "primary_metric": "All-row bracket RPS with original station/date weighting and original market comparison for continuity. Secondary compare the same eligible subset against its own beginning-of-decision as-of midpoint. Paired station-date bootstrap with 10,000 samples, seed 20261119. The stated target remains 90 percent of the original all-row market gap.",
+  "baseline": "Original corrected C1 RPS 0.0882038464, original Kalshi midpoint 0.0565395712. Original market comparator allowed forward quotes and is kept for comparability, with new as-of comparator reported on exactly aligned rows.",
+  "safety_checks": ["Verify all eight source hashes and prescore eligibility count. Reject post-decision clocks. Preserve normalized probabilities, original medians and C1 fallback.", "No station +0.001 or worse and no wholly positive paired confidence interval. No open-ended winner harm above +0.001."],
+  "stop_conditions": ["One frozen timing comparison. Development improvement at least 0.002 RPS with paired 95% upper limit below zero plus station and tail safeguards. No postscore selection of candle age, architecture, or station mask.", "Historical market-assisted result only. Zero authorized sealed submissions, no deployment or trading."],
+  "search_limit": 1,
+  "sealed_submission_budget": 1,
+  "output_type": "probabilities"
+}

@@ -23,7 +23,7 @@ limited to its declared station, date, decision-time, target, and source scope.
 | `weather_vs_kalshi_authoritative_benchmark_v1/` | corrected C1/Kalshi informational RPS on 31,412 decisions and 840 station-dates | C1 RPS 0.08820 is authoritative; one-degree-shifted mapping prohibited | main |
 | [`fixed_center_uncertainty_mixture_v1/`](fixed_center_uncertainty_mixture_v1/REPORT.md) | fixed-median adaptive probability distribution on the same C1/Kalshi cohort | rejected, 2.89% gap recovery with airport and tail harm | `codex/researcher-x-fixed-center-uncertainty-v1` |
 | [`fixed_center_market_shape_v1/`](fixed_center_market_shape_v1/REPORT.md) | contemporaneous market probability shape translated to C1's unchanged median | below development threshold, 2.73% all-row and 9.28% same-minute gap recovery | `codex/researcher-x-fixed-center-uncertainty-v1` |
-| [`fixed_center_prior_quote_shape_v1/`](fixed_center_prior_quote_shape_v1/PREDECLARATION.md) | same probability shape with backwards quote matching and a 15-minute cutoff | preregistered comparison, 26,892 eligible decisions from saved quotes | `codex/researcher-x-fixed-center-uncertainty-v1` |
+| [`fixed_center_prior_quote_shape_v1/`](fixed_center_prior_quote_shape_v1/REPORT.md) | same probability shape with backwards quote matching and a 15-minute cutoff | historical development pass, 7.24% all-row recovery, no adoption | `codex/researcher-x-fixed-center-uncertainty-v1` |
 
 ## Index update rule
 

@@ -14,6 +14,8 @@ in research reports and the archive.
 
 ## Authorized controlled model experiment
 
+The uncertainty-only branch kept C1 locations fixed. Its weather-only mixture failed the harm guards. Its earlier-quote market shape passed the historical development gate at 7.24% recovery, short of 90%, with no adoption. A fresh, independently audited distribution-only test requires documented source-ready inputs and settlement rules. See `reports/research/fixed_center_prior_quote_shape_v1/`.
+
 1. **Freeze C1 and isolate an adaptive discrete settlement head.**
    Use the authoritative corrected RPS `0.08820`, identical C1 centers, folds,
    labels, and row eligibility. Fit integer-settlement probabilities with only
